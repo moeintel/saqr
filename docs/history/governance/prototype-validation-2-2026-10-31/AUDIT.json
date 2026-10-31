@@ -1,0 +1,127 @@
+{
+  "date": "2026-10-31T15:49:45.188355+00:00",
+  "overall": "Transport/accounting repairs verified; end-to-end autonomous acceptance incomplete",
+  "changed_existing_files": 17,
+  "software_checks": {
+    "checked_at": "2026-10-31T15:48:01.844253+00:00",
+    "backend": {
+      "passed": 2881,
+      "skipped": 2,
+      "failed": 0,
+      "shards": [
+        {
+          "shard": 0,
+          "passed": 734,
+          "skipped": 2,
+          "seconds": 658.49
+        },
+        {
+          "shard": 1,
+          "passed": 614,
+          "skipped": 0,
+          "seconds": 398.66
+        },
+        {
+          "shard": 2,
+          "passed": 705,
+          "skipped": 0,
+          "seconds": 586.72
+        },
+        {
+          "shard": 3,
+          "passed": 828,
+          "skipped": 0,
+          "seconds": 684.61
+        }
+      ],
+      "exits": [
+        {
+          "partition": 0,
+          "files": 45,
+          "exit_code": 0
+        },
+        {
+          "partition": 1,
+          "files": 44,
+          "exit_code": 0
+        },
+        {
+          "partition": 2,
+          "files": 44,
+          "exit_code": 0
+        },
+        {
+          "partition": 3,
+          "files": 44,
+          "exit_code": 0
+        }
+      ],
+      "method": "Full suite in four disjoint sorted test-file partitions. Offline network guard active; no real provider calls from tests."
+    },
+    "frontend": {
+      "passed": 1033,
+      "failed": 0,
+      "syntax_exit": 0,
+      "build_exit": 0
+    },
+    "focused": {
+      "lead": 53,
+      "research": 2,
+      "included_in_full_total": true
+    },
+    "git_diff_check": 0,
+    "logs": {
+      "focused-research.log": "c17e4d4954ce5c6ced99db989bed347f8bdf5940fd0064c28dff68784c5afab1",
+      "backend-0.log": "c7766029af0479aa83b566becdd05cd135c9157e224b6c0a046528d42e4f0f02",
+      "backend-1.log": "5b5fbb876047a3153b998a8c57c11b36cd2f16843bc08487cb5673938c666e27",
+      "backend-3.log": "bb09abf8749e88fd82e558ffc63120b62458f0d1f23803119a605296e7b05043",
+      "backend-2.log": "b62e9761f4c527e7cee4dbcb308bc1aabc234c13d95417d6ce5e5579931c02a3",
+      "frontend-tests.log": "1794745ca7d9060f210794e42a33065342ceddd0451fa502024203d23fabd88a",
+      "focused-lead.log": "01923a8a089a2b38e29f87c56051745caf9d657294800e027ac6b1d0323fe8cf",
+      "frontend-check.log": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+      "frontend-build.log": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285"
+    }
+  },
+  "current_document_links": {
+    "checked": 106,
+    "missing": []
+  },
+  "preservation": "PRESERVATION.json and PROTECTED.json",
+  "runtime": {
+    "address": "http://127.0.0.1:4318/?view=desk",
+    "model_dispatch_enabled": false,
+    "requests": 10,
+    "input_units": 28209,
+    "output_units": 38520,
+    "estimate_aed": "0.066729",
+    "unsettled_requests": 0,
+    "outbox_messages": 0
+  },
+  "remaining_acceptance": [
+    "The second Lead decision was withheld during complete support review.",
+    "Saved-source Research failed full response schema validation."
+  ],
+  "browser": {
+    "verified": [
+      "Four-role dashboard, falcon, aligned case rail",
+      "Inline Lead workspace and real delegation counters/results",
+      "Inspection-only header after restart",
+      "Five labelled fixture cases and actual outcome states on Cases route"
+    ],
+    "screenshots": [
+      "screenshots/lead-delegation.png",
+      "screenshots/command-inspection.png"
+    ],
+    "unconfirmed": [
+      "Final sidebar click/keyboard navigation after browser-control timeouts"
+    ]
+  },
+  "excluded": [
+    "Replaying withheld or failed attempts",
+    "Changing old unknown usage",
+    "Live collection or supplier sends",
+    "Private source processing",
+    "Purchase, deployment or primary restart",
+    "PDF exports, commit or push"
+  ]
+}

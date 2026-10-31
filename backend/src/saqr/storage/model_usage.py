@@ -130,6 +130,16 @@ def brief_completion_proof(connection, attempt):
         return None
     preparation = connection.execute('SELECT * FROM sourcing_preparations WHERE id=? AND case_id=?',
                                     (attempt['operation_key'], attempt['case_id'])).fetchone()
+    if not preparation and connection.execute("SELECT 1 FROM sqlite_master WHERE name='sourcing_preparation_batches'").fetchone():
+        packet = connection.execute('SELECT * FROM sourcing_preparation_batches WHERE id=?', (attempt['operation_key'],)).fetchone()
+        if packet and packet['status'] == 'accepted' and packet['result_json']:
+            preparation = connection.execute('SELECT * FROM sourcing_preparations WHERE id=? AND case_id=?',
+                                            (packet['preparation_id'], attempt['case_id'])).fetchone()
+            if preparation:
+                summary = read_json(preparation['result_json'], {})
+                count = connection.execute("SELECT count(*) FROM sourcing_preparation_batches WHERE preparation_id=? AND status='accepted'", (preparation['id'],)).fetchone()[0]
+                if not summary.get('text_traversal_complete') or count != summary.get('packet_count'):
+                    return None
     if (not preparation or preparation['status'] != 'succeeded'
             or preparation['actor_id'] != attempt['requested_by']
             or not preparation['owner_id'] or preparation['owner_id'] != attempt['execution_owner_id']):
@@ -162,11 +172,24 @@ def finish_preparation_attempt(repository, connection, case_id, preparation_id, 
     from saqr.model_service.receipts import AccountingUnavailable
     rows = connection.execute("SELECT * FROM model_calls WHERE case_id=? AND operation_key=? AND origin='case_assistance'",
                               (case_id, preparation_id)).fetchall()
+    batched = connection.execute("SELECT 1 FROM sqlite_master WHERE name='sourcing_preparation_batches'").fetchone() and connection.execute(
+        'SELECT 1 FROM sourcing_preparation_batches WHERE preparation_id=?', (preparation_id,)).fetchone()
+    if batched:
+        rows = connection.execute("SELECT m.* FROM model_calls m JOIN sourcing_preparation_batches b ON b.id=m.operation_key WHERE m.case_id=? AND b.preparation_id=? AND m.origin='case_assistance'", (case_id, preparation_id)).fetchall()
     if not rows and status != 'succeeded':
         return  # Setup can fail before a model attempt exists.
-    if len(rows) != 1:
+    if not rows or (not batched and len(rows) != 1):
         raise AccountingUnavailable('Preparation has no unique admitted model attempt')
-    row = dict(rows[0])
+    if batched and status == 'succeeded':
+        count = connection.execute('SELECT count(*) FROM sourcing_preparation_batches WHERE preparation_id=?', (preparation_id,)).fetchone()[0]
+        if len(rows) != count or len({row['operation_key'] for row in rows}) != count:
+            raise AccountingUnavailable('Every packet requires one unique admitted attempt')
+    for raw in rows:
+        _finish_preparation_row(repository, connection, case_id, preparation_id, status, dict(raw))
+
+
+def _finish_preparation_row(repository, connection, case_id, preparation_id, status, row):
+    from saqr.model_service.receipts import AccountingUnavailable
     preparation = connection.execute('SELECT actor_id,owner_id,status FROM sourcing_preparations WHERE id=? AND case_id=?',
                                      (preparation_id, case_id)).fetchone()
     if (not preparation or preparation['status'] != status or row['scope_key'] != case_id

@@ -1,8 +1,8 @@
 """The Lead selects a native option; it never supplies executable arguments."""
 from saqr.storage.database import json_digest, json_text
 
-PROMPT_VERSION = 'sourcing-lead-decision-v2'
-REVIEW_PROMPT_VERSION = 'sourcing-lead-support-v1'
+PROMPT_VERSION = 'sourcing-lead-decision-v5'
+REVIEW_PROMPT_VERSION = 'sourcing-lead-support-v3'
 MAX_OUTPUT_TOKENS = 2048
 MAX_TIMEOUT_SECONDS = 60
 MAX_OPTIONS = 24

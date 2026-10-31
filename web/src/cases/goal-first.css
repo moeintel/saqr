@@ -81,6 +81,9 @@ html[data-visual-style] .editorial-v2 .brief-chat-workspace .agent-brief-strip {
 .brief-review-data {font-size:var(--goal-copy-size);margin:2px 0}
 .brief-review-data h4 {font-size:var(--goal-copy-size);color:var(--goal-navy);font-weight:550;line-height:1.5;margin:8px 0 4px}
 .brief-review-data p {font-size:var(--goal-copy-size)}
+#goal-coverage-form [data-coverage-segment] {padding:16px 0;border-top:1px solid var(--goal-rule, #d6d8d5)}
+#goal-coverage-form [data-coverage-segment] h3 {margin:0 0 8px;font-size:var(--goal-copy-size)}
+#goal-coverage-form [data-coverage-segment] pre {white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.55}
 .brief-chat-next {margin:16px 0}
 .goal-workspace .small-note {font-size:var(--goal-meta-size);color:var(--goal-muted)}
 .goal-workspace .text-button {border:1px solid var(--goal-line);border-radius:4px;background:transparent;color:var(--goal-navy);padding:6px 9px;min-height:32px;text-decoration:none;line-height:1.4;font-size:var(--goal-copy-size);font-family:inherit}
@@ -98,6 +101,8 @@ html[data-visual-style] .editorial-v2 .brief-chat-workspace .agent-brief-strip {
 .brief-requirement-choices .goal-check :is(strong,span) {min-width:0;overflow-wrap:anywhere}
 .brief-requirement-choices .goal-check strong {font-weight:500}
 .brief-requirement-choices .brief-inline-help {display:inline}
+.brief-confirmation-large .brief-requirement-choices .goal-check>span {grid-template-columns:minmax(0,1fr);gap:4px}
+.brief-confirmation-large [data-confirmation-selection] {font-weight:600;color:var(--goal-navy);margin:8px 0}
 .brief-details-body {padding:8px 0 4px}
 .brief-details-body>section {padding:12px 0;border-bottom:1px solid var(--goal-line)}
 .brief-details-body>section:last-child {border:0}

@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-30",
+  "scope": "SCOPE.json",
+  "checks": {
+    "focused_tests": "46 passed",
+    "frontend_syntax": "passed",
+    "frontend_tests": "1026 passed, 0 failed",
+    "frontend_build": "passed",
+    "protected_bytes": "180 exact matches"
+  },
+  "browser": {
+    "settled": {
+      "borders": [
+        {
+          "filter": "drop-shadow(rgba(0, 0, 0, 0) 0px 0px 0px)",
+          "offset": "0px",
+          "path": "M438 1 H7 Q1 1 1 7 V502 Q1 508 7 508 H438",
+          "side": "left"
+        },
+        {
+          "filter": "drop-shadow(rgba(0, 0, 0, 0) 0px 0px 0px)",
+          "offset": "0px",
+          "path": "M438 1 H869 Q875 1 875 7 V502 Q875 508 869 508 H438",
+          "side": "right"
+        }
+      ],
+      "busy": "false",
+      "column": 876.005859375,
+      "motion": null,
+      "overflow": false,
+      "panel": 876.005859375,
+      "searchX": 1215.1171875,
+      "selected": "Current Commercial Intelligence workspace",
+      "tiles": [
+        {
+          "filter": "none",
+          "transform": "none"
+        },
+        {
+          "filter": "none",
+          "transform": "none"
+        },
+        {
+          "filter": "none",
+          "transform": "none"
+        },
+        {
+          "filter": "none",
+          "transform": "none"
+        }
+      ],
+      "url": "http://127.0.0.1:4310/?view=desk&map_region=Dubai&agent=comparison",
+      "view": "workspace"
+    },
+    "drawing": [
+      {
+        "animation": "1.4s linear both agent-panel-draw",
+        "filter": "drop-shadow(rgb(136, 89, 64) 0px 0px 2.09436px)",
+        "offset": "0.905644px",
+        "path": "M438 1 H7 Q1 1 1 7 V605 Q1 611 7 611 H438",
+        "side": "left"
+      },
+      {
+        "animation": "1.4s linear both agent-panel-draw",
+        "filter": "drop-shadow(rgb(136, 89, 64) 0px 0px 2.09436px)",
+        "offset": "0.905644px",
+        "path": "M438 1 H869 Q875 1 875 7 V605 Q875 611 869 611 H438",
+        "side": "right"
+      }
+    ],
+    "phases": [
+      "closing",
+      "returning",
+      "opening",
+      "settled"
+    ]
+  },
+  "observed": [
+    "Live closing, returning, opening and settled phases observed.",
+    "Lift shadow appears during travel and all four tiles finish with transform/filter none.",
+    "Left/right strokes share the same sampled offset 0.905644 and glow; final offsets are zero and glow is transparent.",
+    "Role switch resizes paths from the taller Supplier Intelligence workspace to Commercial Intelligence.",
+    "No horizontal page overflow, browser warnings or browser errors."
+  ],
+  "limitations": [
+    "Live browser checked at its current desktop width. Geometry tests cover additional widths and changing panel heights.",
+    "Reduced-motion behavior uses existing tests and guarded CSS; user preferences were not changed.",
+    "No cases created, tasks submitted or external actions performed."
+  ],
+  "preview": "/tmp/saqr-glide-dual-border.png"
+}

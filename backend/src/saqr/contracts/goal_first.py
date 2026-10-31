@@ -6,6 +6,8 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator, m
 
 from saqr.contracts.schemas import RequirementInput
 
+MAX_WORKING_FACTS = 256
+
 Action = Literal['edit_brief', 'parse_attachment', 'summarize_attachment', 'lookup_records', 'explore_records',
                  'check_availability', 'check_affordability', 'qualify_supplier',
                  'draft_outreach', 'draft_clarification', 'compare_offers', 'save_candidates']
@@ -215,7 +217,7 @@ class Question(Input):
 
 
 class DraftPatch(Command):
-    facts: list[Fact] = Field(max_length=40)
+    facts: list[Fact] = Field(max_length=MAX_WORKING_FACTS)
     questions: list[Question] = Field(default_factory=list, max_length=20)
 
 
@@ -229,7 +231,7 @@ class Answer(Command):
 class ConfirmationProposal(Command):
     expected_confirmed_requirement_version: int | None = Field(ge=1)
     expected_native_requirement_version: int = Field(ge=1)
-    selected_fact_ids: list[str] = Field(min_length=1, max_length=40)
+    selected_fact_ids: list[str] = Field(min_length=1, max_length=MAX_WORKING_FACTS)
 
 
 class Confirm(ConfirmationProposal):

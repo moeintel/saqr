@@ -5,6 +5,8 @@ from saqr.contracts.goal_first import AdoptCase, Answer, CloseDelegation, Confir
 from saqr.storage.goal_first import SourcingEntry
 from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace
 from saqr.workflows.goal_first import GoalPreparation
+from saqr.contracts.document_coverage import CoverageConfirmation, CoverageDraft
+from saqr.storage.document_coverage import confirm as confirm_coverage, projection as coverage_projection, save_draft as save_coverage_draft
 
 
 def guarded_goal_action(database, method, path):
@@ -68,6 +70,18 @@ def install_goal_first_routes(app):
     @app.get('/api/cases/{case_id}/working-brief')
     def projection(case_id: str, request: Request):
         return GoalRunner(app.state.flow).project(case_id, request.state.principal.id)
+
+    @app.get('/api/cases/{case_id}/working-brief/document-coverage')
+    def document_coverage(case_id: str, request: Request):
+        return coverage_projection(repository, case_id, request.state.principal.id)
+
+    @app.post('/api/cases/{case_id}/working-brief/document-coverage')
+    def review_document_coverage(case_id: str, payload: CoverageConfirmation, request: Request):
+        return confirm_coverage(repository, case_id, payload, request.state.principal.id)
+
+    @app.put('/api/cases/{case_id}/working-brief/document-coverage')
+    def save_document_review_progress(case_id: str, payload: CoverageDraft, request: Request):
+        return save_coverage_draft(repository, case_id, payload, request.state.principal.id)
 
     @app.patch('/api/cases/{case_id}/working-brief')
     def patch(case_id: str, payload: DraftPatch, request: Request, background: BackgroundTasks):

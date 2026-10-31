@@ -1,0 +1,162 @@
+{
+  "saqr-backend-shard-0.log": {
+    "sha256": "1df057a35f2e052eade92ed3b75e8e21120c2db55c6a677e3370a0089c001b67",
+    "tail": [
+      "tests/integration/test_public_validation_fixes.py::test_each_robots_hop_is_charged_and_policy_applies_to_original_origin",
+      "  /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr/backend/.venv/lib/python3.14/site-packages/tld/utils.py:209: DeprecationWarning: codecs.open() is deprecated. Use open() instead.",
+      "    local_file = codecs_open(local_path, \"r\", encoding=\"utf8\")",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "============================= slowest 5 durations ==============================",
+      "2.78s call     tests/integration/test_research_intake_json_flow.py::test_v5_native_intake_preserves_role_quotes_usage_and_never_starts_discovery[None]",
+      "2.74s call     tests/integration/test_unknown_draft_format.py::test_explicit_resume_can_queue_the_same_known_complete_unknown_quantity_draft",
+      "2.68s call     tests/integration/test_draft_format_correction.py::test_one_format_action_and_complete_review_of_honest_partial",
+      "2.61s call     tests/integration/test_unknown_draft_format.py::test_complete_unknown_quantity_draft_keeps_full_estimate_and_one_correction_then_complete_review",
+      "2.58s call     tests/integration/test_commercial_intelligence.py::test_research_records_exact_search_and_preserves_discovery_boundary",
+      "666 passed, 2 warnings in 367.55s (0:06:07)"
+    ]
+  },
+  "saqr-backend-shard-1.log": {
+    "sha256": "9b50555b2a8be69eb9a4f0d26f58ba77a060d78faebf16b9405a7098f6e5a701",
+    "tail": [
+      "",
+      "tests/unit/test_bounded_research_transport.py::test_model_child_uses_requested_socket_deadline_without_hidden_five_second_cap",
+      "  <frozen runpy>:128: RuntimeWarning: 'saqr.model_service.providers.transport' found in sys.modules after import of package 'saqr.model_service.providers', but prior to execution of 'saqr.model_service.providers.transport'; this may result in unpredictable behaviour",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "============================= slowest 5 durations ==============================",
+      "14.69s call     tests/integration/test_automatic_discovery_cleanup.py::test_corrupt_cache_recovers_and_lowered_quota_evicts_only_derived_data",
+      "14.66s call     tests/recovery/test_production_replay.py::test_production_replay_completes_and_preserves_published_results",
+      "4.94s call     tests/integration/test_automatic_discovery_cleanup.py::test_known_rate_limit_is_receipted_and_only_explicitly_retried",
+      "4.50s call     tests/integration/test_agent_conversations.py::test_invalid_citations_and_model_failure_are_saved_and_charged",
+      "3.63s call     tests/integration/test_automatic_discovery_cleanup.py::test_explicit_job_domain_and_page_caps_override_recipe",
+      "711 passed, 3 warnings in 329.38s (0:05:29)"
+    ]
+  },
+  "saqr-backend-shard-2.log": {
+    "sha256": "5dd84460a4b74b17d9d3e0fc3af03073ad53950be64ef1fea4e7694eacd11ef1",
+    "tail": [
+      "tests/integration/test_automatic_supplier_discovery.py::test_received_oversized_item_does_not_abandon_other_admitted_archives",
+      "  /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr/backend/.venv/lib/python3.14/site-packages/tld/utils.py:209: DeprecationWarning: codecs.open() is deprecated. Use open() instead.",
+      "    local_file = codecs_open(local_path, \"r\", encoding=\"utf8\")",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "============================= slowest 5 durations ==============================",
+      "11.64s call     tests/integration/test_upgrade_workflow.py::test_follow_up_limit_and_stop_override_recovery",
+      "10.58s call     tests/integration/test_upgrade_workflow.py::test_replies_complete_the_run_and_raw_reply_requires_review",
+      "6.64s call     tests/integration/test_automatic_supplier_discovery.py::test_automatic_index_reaches_existing_reviewed_qualification_handoff",
+      "6.02s call     tests/integration/test_upgrade_workflow.py::test_continue_sends_once_and_waits_across_restart",
+      "4.98s call     tests/integration/test_automatic_supplier_discovery.py::test_unavailable_announced_catalogue_uses_frozen_supported_alternative",
+      "758 passed, 2 warnings in 338.55s (0:05:38)"
+    ]
+  },
+  "saqr-backend-shard-3.log": {
+    "sha256": "7e45f7f70cb77e2081fb64a178ca6bc5e43b2a68a125ec4035ba2e5e31c3907c",
+    "tail": [
+      "============================= slowest 5 durations ==============================",
+      "21.98s call     tests/integration/test_model_lifecycle.py::test_idle_worker_never_rescans_completed_history_and_queries_use_indexes[10000]",
+      "11.11s call     tests/integration/test_saved_search.py::test_every_authorized_match_is_reachable_in_each_group",
+      "9.73s call     tests/integration/test_collection_request_accounting.py::test_cache_preserves_dates_and_avoids_duplicate_archive_fetches",
+      "7.69s call     tests/integration/test_collection_request_accounting.py::test_invalid_capture_block_cannot_poison_reusable_cache",
+      "6.70s call     tests/integration/test_prototype_workspace.py::test_constructed_workspace_has_five_independent_entries_and_offline_validation",
+      "=========================== short test summary info ============================",
+      "FAILED ../tests/integration/test_documentation_navigation.py::test_all_published_map_and_reader_targets_are_exact_read_only_files",
+      "FAILED ../tests/integration/test_documentation_navigation.py::test_preserved_runtime_modules_keep_exact_script_and_mime[agents/guide-architecture.js-796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c-src]",
+      "FAILED ../tests/integration/test_documentation_navigation.py::test_preserved_runtime_modules_keep_exact_script_and_mime[agents/guide-architecture.js-796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c-dist]",
+      "FAILED ../tests/integration/test_prototype_workspace.py::test_constructed_workspace_has_five_independent_entries_and_offline_validation",
+      "4 failed, 724 passed, 2 skipped, 2 warnings in 348.77s (0:05:48)"
+    ]
+  },
+  "saqr-backend-repairs3.log": {
+    "sha256": "68cceda0f425ad7f27eb60eb14e36d494d7094bca7d13a3934570f5cceecfef4",
+    "tail": [
+      "..........................                                               [100%]",
+      "=============================== warnings summary ===============================",
+      ".venv/lib/python3.14/site-packages/fastapi/testclient.py:1",
+      "  /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+      "    from starlette.testclient import TestClient as TestClient  # noqa",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "26 passed, 1 warning in 11.59s"
+    ]
+  },
+  "saqr-backend-final-focused.log": {
+    "sha256": "44edb51804846bb9081cd3cebf58e4ba67ca7094324046f73150ca826a00f4a1",
+    "tail": [
+      "...........                                                              [100%]",
+      "=============================== warnings summary ===============================",
+      ".venv/lib/python3.14/site-packages/fastapi/testclient.py:1",
+      "  /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+      "    from starlette.testclient import TestClient as TestClient  # noqa",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "11 passed, 1 warning in 7.68s"
+    ]
+  },
+  "saqr-backend-doc-final.log": {
+    "sha256": "fb9f59655b63135c31f4b8ff1a3ee6be6c616620445f25c2c42bbf2eb24d846d",
+    "tail": [
+      ".........................                                                [100%]",
+      "=============================== warnings summary ===============================",
+      "backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1",
+      "  /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+      "    from starlette.testclient import TestClient as TestClient  # noqa",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "25 passed, 1 warning in 6.97s"
+    ]
+  },
+  "saqr-web-final5.log": {
+    "sha256": "1830d4bba770cbba52aef1dc7111ea3a3efcf64ea730a4894fe2334978245bbb",
+    "tail": [
+      "  duration_ms: 0.218959",
+      "  type: 'test'",
+      "  ...",
+      "1..1033",
+      "# tests 1033",
+      "# suites 0",
+      "# pass 1033",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 7793.6095"
+    ]
+  },
+  "saqr-reader-final.log": {
+    "sha256": "2d2f8ca94af13ef524fe4e68e3dd214fc1726a2133b5ecd2ebf91363eb91a943",
+    "tail": [
+      "  duration_ms: 34.988458",
+      "  type: 'test'",
+      "  ...",
+      "1..18",
+      "# tests 18",
+      "# suites 0",
+      "# pass 18",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 2357.39525"
+    ]
+  },
+  "saqr-web-check-final7.log": {
+    "sha256": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+    "tail": [
+      "",
+      "> saqr-web@0.1.0 check",
+      "> node --check src/app.js && node --check src/auth.js && node --check src/components/usage-analyst.js && node --check src/about-view.js && node --check src/cases/delegation.js && node --check src/agents/role-contract.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/orbit.js && node --check src/agents/roles.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/agents/ai-setup.js && node --check src/api.js && node --check src/directory.js && node --check src/portfolio.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/saved-search.js && node --check src/agents/guide-view.js && node --check src/agents/guide-content.js && node --check src/agents/guide-architecture.js && node --check src/cases/goal-first.js && node --check src/cases/sourcing-entry.js && node --check src/cases/brief-chat.js && node --check src/cases/brief-work.js",
+      ""
+    ]
+  },
+  "saqr-build-final9.log": {
+    "sha256": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285",
+    "tail": [
+      "",
+      "> saqr-web@0.1.0 build",
+      "> node scripts/build.mjs",
+      "",
+      "Built Saqr web assets at /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr/web/dist"
+    ]
+  }
+}

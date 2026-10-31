@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-30",
+  "authority": "User browser comment: less width 10% to increase connector on the left and make the connector on down consistent.",
+  "before_after": [
+    "Roster Lead width 360 \u2192 324 design units, preserving its right edge and height.",
+    "Lower rail now derives from the midpoint between the Lead bottom and lower top ports; all three drops are equal.",
+    "Lead metric control width now follows the available content width."
+  ],
+  "affected_representations": [
+    "Roster CSS and geometry, including static and live animated connectors",
+    "Existing focused geometry assertions",
+    "Architecture, status and runbook"
+  ],
+  "exclusions": [
+    "No lower card or falcon position/size change",
+    "No change to compact workspace tabs, right-column placement, portraits, motion timing, theme or user preferences",
+    "No backend, case behavior, proposal, brand asset, export or runtime-permission changes",
+    "No commit, push or merge"
+  ],
+  "predecessor": "Exact source bytes are preserved in BEFORE.json.gz; earlier UI records remain unchanged.",
+  "files": [
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "3ac4f9e5b0c2b8f5127ef1d27df66a46eec6730e48b0fc597565b3b0df9e0d49",
+      "after_sha256": "6d197016cfc7d8b314efc9b9a7b67f70f4e0868fbd37787dc2dc3d8d67904663"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before_sha256": "5370f227bc035c05e594c56094f63733f99f8d56da1deb7f5eab74837519ebfb",
+      "after_sha256": "acb4805036509d1d2266054fc5c9cb635e6e0084151b7675a07b57a40ed938ab"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before_sha256": "b3806e6aeeebf32cff1bf88a9562b0921fe803c77e738ae5093e93e78c7cc558",
+      "after_sha256": "5a9f791631420f396a3e190e2a8e16eda92442a56f2da01d38f754375af51dd4"
+    },
+    {
+      "path": "web/src/agents/orbit.css",
+      "before_sha256": "3a6e6df4d736343ff866a817ddf2da2c2a0e216640d3b9879bb5947c7e5b6c84",
+      "after_sha256": "15d9562bf591999313cb2eeb426ade81f1009b5f4434402b346bed04fb90804b"
+    },
+    {
+      "path": "web/src/agents/orbit.js",
+      "before_sha256": "a5109fe0518eb78b3665c72d8ee126a365c480ea8503ebacb690d9825db4cb60",
+      "after_sha256": "d8e507de077d47c57a39b5c4c60b211e9bb8da39b4619d946d88ac47d837b1fc"
+    },
+    {
+      "path": "web/tests/agent-orbit.test.js",
+      "before_sha256": "3076ae8711ce533d93bb9f7627a069cc3cf5919ecb54b24d90e4fbf3d038f7e1",
+      "after_sha256": "5fd3ae52e62632f357f6fb9e1562497200db9c2e953849e464c4977c88bda3e4"
+    }
+  ]
+}

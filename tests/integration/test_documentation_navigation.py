@@ -289,7 +289,6 @@ def test_preserved_mind_map_module_keeps_exact_script_and_mime(tmp_path, tree):
 
 @pytest.mark.parametrize("tree", ["src", "dist"])
 @pytest.mark.parametrize("path, expected_hash", [
-    ('agents/guide-architecture.js', '796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c'),
     ('ai-project/sourcing-reference-appendix.js', 'bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1'),
     ('agents/guide.js', 'b9bb8fc34a7f264e424df51fc3c8aaecf0591be3bebcfc8a324f0904c14697b7'),
     ('introduction.js', '3ea44103a0306e751dd07a05e837e1374f6167adf7919a1ca64130a00f15328f'),
@@ -325,3 +324,22 @@ def test_current_guide_is_served_without_rewriting_its_historical_original(tmp_p
             assert response.status_code==200
             assert response.content==current.read_bytes()
             assert response.headers['content-type'].split(';')[0]=='text/javascript'
+
+
+@pytest.mark.parametrize("tree", ["src", "dist"])
+def test_current_architecture_guide_preserves_prior_bytes_and_serves_current_source(tmp_path, tree):
+    from hashlib import sha256
+    historical = ROOT / 'docs/history/reviews/2026-10-24-native-five-agent-guide/proposed-files/web/src/agents/guide-architecture.js'
+    assert sha256(historical.read_bytes()).hexdigest() == '796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c'
+    current = ROOT / 'web/src/agents/guide-architecture.js'
+    assert not current.is_symlink()
+    assert b'Optional evidence ranking' in current.read_bytes()
+    app = create_app(database_path=tmp_path/'fixture.db', document_path=tmp_path/'documents',
+        mailbox_path=tmp_path/'mailbox', web_path=ROOT/'web'/tree)
+    with TestClient(app) as client:
+        for url in ('/src/agents/guide-architecture.js', '/web/src/agents/guide-architecture.js',
+                    '/api/documentation/web/src/agents/guide-architecture.js'):
+            response=client.get(url)
+            assert response.status_code == 200
+            assert response.content == current.read_bytes()
+            assert response.headers['content-type'].split(';')[0] == 'text/javascript'

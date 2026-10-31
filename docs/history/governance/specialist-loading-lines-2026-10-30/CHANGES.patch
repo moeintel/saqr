@@ -1,0 +1,99 @@
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -827,7 +827,13 @@
+   // Announce outside the inert canvas so assistive technology receives the status.
+   const announcement=$('agent-transition-announcement');
+   const destination=AGENTS.find(agent=>agent.stage===target);
+-  const opening=destination?'Opening specialist':'Returning to all agents…';
++  const openingLines={
++    lead:'Let’s turn your need into a plan.',
++    supplier_intelligence:'Let’s find you a supplier.',
++    commercial_intelligence:'Let’s find you the best value.',
++    supplier_engagement:'Let’s work toward a better deal.',
++  };
++  const opening=destination?openingLines[ownerOf(destination.stage)]:'Returning to all agents…';
+   const animations=[];
+   const previousAgent=frame.dataset.agentView==='workspace'?(ownerOf(state.deskAgent)==='supplier_intelligence'?'research':state.deskAgent):null;
+   target=ownerOf(target)==='supplier_intelligence'?'research':target;
+--- before/web/src/agents/orbit.js
++++ after/web/src/agents/orbit.js
+@@ -68,7 +68,11 @@
+  const geometry=geometryFor(viewport);
+  const roster=mix(from.view==='roster'?1:0,to.view==='roster'?1:0),zoom=viewport.clientWidth/width;
+  const feedback=viewport.querySelector('.hub-transition-feedback');
+- if(feedback){feedback.style.left=`${geometry.centerX*zoom}px`;feedback.style.top=`${geometry.centerY*zoom}px`;feedback.style.transform=`translate(-50%,-50%) scale(${zoom})`;}
++ if(feedback){
++  feedback.style.left=`${geometry.centerX*zoom}px`;feedback.style.top=`${geometry.centerY*zoom}px`;feedback.style.transform=`translate(-50%,-50%) scale(${zoom})`;
++  feedback.style.setProperty('--opening-space-left',`${geometry.centerX}px`);
++  feedback.style.setProperty('--opening-space-right',`${width-geometry.centerX}px`);
++ }
+  for(const route of svg.querySelectorAll('.orbit-route')) {
+   const i=Number(route.dataset.role)-1,badge=board.querySelector(`.staff-badge[data-agent-stage="${stages[i]}"]`);
+   if(!badge)continue;
+--- before/web/src/agents/orbit.css
++++ after/web/src/agents/orbit.css
+@@ -50,7 +50,8 @@
+ .hub-transition-ring{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;opacity:.95;pointer-events:none;stroke-width:1.8;transform:rotate(-90deg)}
+ .hub-ring-track{stroke:color-mix(in srgb,var(--opening-ink) 15%,transparent);stroke-width:1}
+ .hub-ring-arc{stroke:var(--opening-ink);stroke-dasharray:82 214;stroke-linecap:round}
+-.hub-transition-label{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:260px;padding:4px 9px;border-radius:4px;background:var(--orbit-paper);color:var(--opening-ink);font:500 11.5px/1.5 SaqrIntroSans,Arial,sans-serif;letter-spacing:.01em;text-align:center}
++/* Centre short lines under the falcon; keep longer lines inside the scaled canvas. */
++.hub-transition-label{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(clamp(calc(8px - var(--opening-space-left)), -50%, calc(var(--opening-space-right) - 8px - 100%)));width:max-content;max-width:none;white-space:nowrap;padding:4px 9px;border-radius:4px;background:var(--orbit-paper);color:var(--opening-ink);font:500 11.5px/1.5 SaqrIntroSans,Arial,sans-serif;letter-spacing:.01em;text-align:center}
+ .agent-orbit .hub-destination-layer{position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--destination-color,var(--active-color)) 32%,var(--orbit-paper));border-radius:50%;background:color-mix(in srgb,var(--destination-color,var(--active-color)) 7%,var(--orbit-paper));box-shadow:inset 0 1px 3px color-mix(in srgb,var(--ink) 6%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--white) 55%,transparent);opacity:0}
+ .agent-orbit-viewport[data-agent-transfer=inward]:not([data-transfer-destination=none]) .hub-destination-layer{opacity:.24}
+ .agent-orbit-viewport[data-agent-transfer=center]:not([data-transfer-destination=none]) .hub-destination-layer{opacity:.55}
+--- before/web/tests/inline-agent-panel.test.js
++++ after/web/tests/inline-agent-panel.test.js
+@@ -206,7 +206,7 @@
+  Object.assign(ctx.h.state,{deskAgent:'brief',deskMode:'recorded'});
+  const transition=await ctx.h.foldAgentWorkspace({target:'research'});
+  assert.equal(frame.dataset.agentView,'roster');assert.equal(frame.dataset.agentMotion,'returning');assert.equal(frame.inert,true);assert.equal(panel.draft,draft);
+- assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening specialist');assert.equal(announcement.textContent,label.textContent);
++ assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Let’s find you a supplier.');assert.equal(announcement.textContent,label.textContent);
+  const outward=steps.filter(item=>item.name?.startsWith('badge-'));
+  assert.ok(steps.findIndex(item=>item.layout==='roster')<steps.indexOf(outward[0]),'destination layout is sized before card travel is measured');
+  assert.equal(outward.length,4);assert.equal(Math.max(...outward.map(item=>item.options.duration+item.options.delay)),900);
+@@ -278,7 +278,8 @@
+  assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');
+ });
+ 
+-test('the shared opening label and all five capability themes stay present through panel replacement and clear on completion or cancellation',async()=>{
++test('approved role loading lines and all five capability themes stay present through panel replacement and clear on completion or cancellation',async()=>{
++ const lines={lead:'Let’s turn your need into a plan.',supplier_intelligence:'Let’s find you a supplier.',commercial_intelligence:'Let’s find you the best value.',supplier_engagement:'Let’s work toward a better deal.'};
+  for(const destination of AGENTS){
+   const properties=new Map(),label={textContent:''},announcement={textContent:''},observed=[];
+   const animate=(frames,options)=>{
+@@ -291,7 +292,7 @@
+   const ctx=harness(nodes,{getComputedStyle:()=>({})});
+   Object.assign(ctx.h.state,{deskAgent:destination.stage==='brief'?'research':'brief',deskMode:'recorded'});
+   const transition=await ctx.h.foldAgentWorkspace({target:destination.stage});
+-  const expected='Opening specialist';
++  const expected=lines[ownerOf(destination.stage)];
+   assert.equal(label.textContent,expected);assert.equal(announcement.textContent,expected);
+   assert.equal(properties.get('--opening-color'),`var(--role-${destination.stage==='qualification'?'research':destination.stage})`);
+   // Rendering the destination replaces only its panel, keeping the feedback mounted.
+--- before/web/tests/agent-orbit.test.js
++++ after/web/tests/agent-orbit.test.js
+@@ -196,11 +196,13 @@
+   const stage=selector.match(/data-agent-stage="([^"]+)"/)?.[1],n=geometry.nodes[stages.indexOf(stage)];
+   return n?{getBoundingClientRect:()=>({left:11+n.x+dx,top:21+n.y+dy,right:11+n.x+n.w+dx,bottom:21+n.y+n.h+dy,width:n.w,height:n.h})}:null;
+  }};
+- const feedback={style:{}};
++ const feedback={style:{setProperty(name,value){this[name]=value;}}};
+  const frame={dataset:{agentView:'roster'},clientWidth:968,clientHeight:geometry.height,clientLeft:1,clientTop:1,getBoundingClientRect:()=>({left:10,top:20}),querySelector:s=>s==='.agent-orbit'?board:s==='.hub-transition-feedback'?feedback:null};
+  const full=captureAgentNetwork(frame);syncAgentNetwork(frame);
+  assert.equal(feedback.style.top,`${geometry.centerY}px`);assert.equal(feedback.style.transform,'translate(-50%,-50%) scale(1)');
+  assert.equal(feedback.style.left,`${geometry.centerX}px`,'feedback follows the left-hand falcon');
++ assert.equal(feedback.style['--opening-space-left'],`${geometry.centerX}px`);
++ assert.equal(feedback.style['--opening-space-right'],`${968-geometry.centerX}px`,'single-line labels have the canvas space on both sides of the falcon');
+  assert.equal(svg.values.viewBox,`0 0 968 ${geometry.height}`);assert.equal(svg.style.left,'0px');
+  const initial=routes[0].lines[0].values.d;
+  assert.equal(new Set(routes[0].lines.map(line=>line.values.d)).size,1,'light, aura and base share one live route');
+@@ -214,6 +216,7 @@
+  frame.clientWidth=726;syncAgentNetwork(frame);
+  assert.equal(feedback.style.top,`${geometry.centerY*.75}px`);assert.equal(feedback.style.transform,'translate(-50%,-50%) scale(0.75)','feedback stays aligned at narrower desktop widths');
+  assert.equal(feedback.style.left,`${geometry.centerX*.75}px`);
++ assert.equal(feedback.style['--opening-space-left'],`${geometry.centerX}px`,'label bounds use the same scaled coordinate space as the falcon');
+ });
+ 
+ test('the transition has one falcon ring and keeps the four current routes',()=>{

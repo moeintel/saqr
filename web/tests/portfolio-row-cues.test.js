@@ -34,3 +34,17 @@ test('compact rows prioritize the primary title while retaining full location an
   assert.match(css.slice(compact),/html\[data-visual-style\] \.portfolio-record>\.portfolio-row \.portfolio-record-title small\{display:none\}/);
   assert.match(css,/min-height:44px/);assert.match(html,/<strong>A complete long sourcing case title<\/strong>/);
 });
+
+
+test('current decision and unresolved buyer questions lead to the matching native review',()=>{
+  const decision={status:'decision_ready',is_stale:false,comparison:[],recommendation:{reason:'Current comparable offers.'}};
+  const item={...record,run:null,latest_decision_package:decision};
+  const payload={data:{items:[item],total:1}};
+  const ready=renderPortfolioWorkspace('cases',payload,{expanded:{id:item.id,caseData:item}});
+  assert.match(ready,/class="portfolio-record-next">Review decision<\/span>/);
+  assert.match(ready,/data-portfolio-tools="decision">Review decision →/);
+  const pending={...item,open_question_count:1};
+  const needsInput=renderPortfolioWorkspace('cases',{data:{items:[pending]}},{expanded:{id:pending.id,caseData:pending}});
+  assert.match(needsInput,/data-portfolio-tools="requirements">Review the brief →/);
+  assert.doesNotMatch(needsInput,/data-portfolio-tools="decision"/);
+});

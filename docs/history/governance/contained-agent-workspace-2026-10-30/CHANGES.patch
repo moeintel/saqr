@@ -1,0 +1,138 @@
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -11,7 +11,7 @@
+ | Commercial Intelligence | Offer analysis and deterministic comparison |
+ | Supplier Engagement & Negotiation | Controlled supplier questions and negotiation drafts |
+ 
+-The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. The falcon circle and mark are enlarged by 50%, with connector starts and transition feedback using the same circle size. The Lead adds Brief · Strategy · Coordination detail plus Start a case and Review work shortcuts to the existing entry and saved-case picker; these shortcuts grant no execution or delegation. They hide in the compact workspace tabs. The roster Lead is 324 design units wide (10% narrower than its previous 360), keeping the right edge fixed and leaving more connector space beside the falcon. Straight connectors share one rail centered between the Lead bottom and the lower top ports, with equal drops to all three specialists. The full board is left aligned, with saved-record Search above Your next move in one compact column of up to 200px that stays to the right. Below 900px of available content width, the right column and gap scale proportionally with the specialist area; row offsets are adjusted for that scale so wrapping cannot push the next-move panel away from its matching row. Search aligns with the Lead top and Your next move with the lower specialist row using offsets from the existing canvas layout; resizing and reading-size changes retain that alignment without changing the specialist geometry. Muted headings, transparent inputs and quiet actions keep the tools secondary and follow the selected theme. The Command header is “Your sourcing command.”; its empty next-move panel explains Lead coordination and focused independent specialist work. Existing case counts and error states remain visible when applicable. Wordmark section headings use the selected theme accent, with fine dividers between the team, landscape and work sections. Open specialist workspaces use transparent, borderless outer surfaces while retaining input boundaries, full reading width and the original four compact tabs. The tabs, workspace header and sheet share the parent column’s full width and left edge, without a centered inner strip or a separate panel width cap; destination geometry is recalculated before animated travel, and deferred resizing settles when motion ends. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
++The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. The falcon circle and mark are enlarged by 50%, with connector starts and transition feedback using the same circle size. The Lead adds Brief · Strategy · Coordination detail plus Start a case and Review work shortcuts to the existing entry and saved-case picker; these shortcuts grant no execution or delegation. They hide in the compact workspace tabs. The roster Lead is 324 design units wide (10% narrower than its previous 360), keeping the right edge fixed and leaving more connector space beside the falcon. Straight connectors share one rail centered between the Lead bottom and the lower top ports, with equal drops to all three specialists. The full board is left aligned, with saved-record Search above Your next move in one compact column of up to 200px that stays to the right. Below 900px of available content width, the right column and gap scale proportionally with the specialist area; row offsets are adjusted for that scale so wrapping cannot push the next-move panel away from its matching row. Search aligns with the Lead top and Your next move with the lower specialist row using offsets from the existing canvas layout; resizing and reading-size changes retain that alignment without changing the specialist geometry. Muted headings, transparent inputs and quiet actions keep the tools secondary and follow the selected theme. The Command header is “Your sourcing command.”; its empty next-move panel explains Lead coordination and focused independent specialist work. Existing case counts and error states remain visible when applicable. Wordmark section headings use the selected theme accent, with fine dividers between the team, landscape and work sections. Open specialist workspaces stay inside the same left team column while saved-record Search and Your next move retain their right column throughout opening, switching and return. The existing four live cards animate into compact tabs above the chosen workspace; narrower specialist areas wrap these tabs into two columns and place Connections below the identity header. Transparent, borderless outer surfaces retain input boundaries. Tabs, header and sheet follow that specialist column’s width and left edge; destination geometry is recalculated before animated travel, and deferred resizing settles when motion ends. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
+ 
+ `contracts/agent_roles.json` supplies backend ownership, task mappings and generated frontend labels. New model calls, documents, analyses and conversation rows use role contract v2 plus capability. Migration 035 retains old rows and rowids as v1; readers project their original identity without rewriting it. Unknown historical attribution stays unknown. Conversation identity and the 20-turn ceiling normalize by capability across both versions. Existing exact prompt-version/provider selectors remain capability based.
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,8 @@
+ # Saqr implementation status
++
++## Contained agent workspace · 30 October · layout correction
++
++Expanded specialist work now remains within the original left team column, with saved-record Search and Your next move fixed to the right. This supersedes the earlier full-width expansion: the same four live badges animate into the selected workspace’s compact navigation, without moving the tool column above them. The tab grid wraps at narrower specialist widths; Connections moves below the identity header where needed. Direct workspace loads and resizing use the same column scale and anchors as the roster. The existing transition, case identity, Research/Qualification controls and drafts remain intact. Frontend syntax, **1,025 tests** and build pass. A 500px component preview verifies wrapping and Connections placement without horizontal overflow; the live browser verifies stable columns through opening and return. [Scope and verification](history/governance/contained-agent-workspace-2026-10-30/VERIFICATION.json).
+ 
+ ## Expanded specialist column · 30 October · local frontend
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -4,7 +4,7 @@
+ 
+ The four-role refactor includes migration 035. Merging code does not activate a runtime or migrate a private database; use the controlled cutover below. Master v2.9 and all exports remain exact.
+ 
+-The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with compact Search and Your next move controls in a right column across desktop widths. When the window is squeezed, both columns and their gap contract together; the controls keep their internal layout and remain aligned with the specialist rows. Search starts level with the Lead, and Your next move starts level with the lower specialist row. Their quieter controls follow the selected appearance and reading size while the specialist arrangement stays unchanged; open specialist work retains its full reading width. The larger falcon remains to the Lead’s left, with more connector clearance from the 10% narrower Lead. A centered lower rail keeps all three specialist drops equal. On the Lead card, **Start a case** opens the existing entry and **Review work** opens saved Lead cases; hover or keyboard focus explains each command. Neither starts execution or delegation. Select any card to open its existing workspace; the four compact tabs retain direct switching and align with the header and content in one full-width column. The return control restores the full layout. The empty next-move panel distinguishes Lead coordination from focused specialist work; it grants no delegation. Expanded workspaces use open surfaces and fine dividers, with form controls still defined. Appearance and Quiet motion still apply. This layout changes no case mode or delegated authority.
++The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with compact Search and Your next move controls in a right column across desktop widths. When the window is squeezed, both columns and their gap contract together; the controls keep their internal layout and remain aligned with the specialist rows. Search starts level with the Lead, and Your next move starts level with the lower specialist row. Their quieter controls follow the selected appearance and reading size while the specialist arrangement stays unchanged; open specialist work stays within the same left team column. Search and Your next move remain on the right throughout the transition. The larger falcon remains to the Lead’s left, with more connector clearance from the 10% narrower Lead. A centered lower rail keeps all three specialist drops equal. On the Lead card, **Start a case** opens the existing entry and **Review work** opens saved Lead cases; hover or keyboard focus explains each command. Neither starts execution or delegation. Select any card to open its existing workspace; the four compact tabs retain direct switching and rearrange above the selected agent inside that specialist column. Narrower areas use two tab rows and move Connections below the header. The return control restores the full layout. The empty next-move panel distinguishes Lead coordination from focused specialist work; it grants no delegation. Expanded workspaces use open surfaces and fine dividers, with form controls still defined. Appearance and Quiet motion still apply. This layout changes no case mode or delegated authority.
+ 
+ 1. Choose **Lead my case** or **Use a specialist** at New sourcing. Lead entry saves a request for review; it does not delegate. For an existing specialist case, use **Let the Lead coordinate → Use this case with the Lead** to review adoption of that same case. Settle native work and inputs first. Adoption retains specialist attachments without automatically selecting them as Brief inputs. The existing eight-document/forty-fact working-brief envelope remains; larger cases keep independent use. Supplier Intelligence has separate Research and Qualification tabs in the same case. Saving a task is not case delegation.
+ 2. To delegate, review the exact scope, permitted work, absolute deadline, maximum Lead decisions and maximum work items. Review the exact `lead_decision` and `lead_review` data/service permissions in Lead AI setup. A decision uses at most two accounted calls: one decision and, for new prose, one complete support review. Both stay within the original deadline. This grants no additional operating budget or supplier authority.
+--- before/web/src/agents/orbit.css
++++ after/web/src/agents/orbit.css
+@@ -14,6 +14,9 @@
+ .agent-orbit-viewport[data-agent-view=workspace]>.agent-orbit>.orbit-layer{display:none}
+ .agent-orbit-viewport[data-agent-view=workspace]>.agent-orbit>.staff-grid{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:auto;height:auto;transform:none;zoom:1}
+ .agent-orbit-viewport[data-agent-view=workspace] .orbit-node{position:static;width:auto;height:auto}
++@container specialist-area (max-width:560px){
++ .agent-orbit-viewport[data-agent-view=workspace]>.agent-orbit>.staff-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
++}
+ .agent-orbit-viewport[data-agent-view=workspace]{scroll-margin-top:calc(var(--workspace-header-height,117px) + 14px)}
+ .agent-orbit-viewport[data-agent-view=roster]>.command-agent-panel{display:none}
+ .agent-orbit-viewport>.command-agent-panel{margin:0 auto;border:0}
+--- before/web/src/agents/orbit.js
++++ after/web/src/agents/orbit.js
+@@ -100,7 +100,7 @@
+  if(!board||!viewport.clientWidth)return;
+  const entry=viewport.closest?.('.command-entry');
+  // Below the desktop fit, both columns and their gap contract together.
+- if(entry?.clientWidth&&viewport.dataset.agentView==='roster')entry.style.setProperty('--team-tools-scale',String(Math.min(1,entry.clientWidth/900)));
++ if(entry?.clientWidth)entry.style.setProperty('--team-tools-scale',String(Math.min(1,entry.clientWidth/900)));
+  const zoom=viewport.clientWidth/width;
+  const reading=typeof document==='undefined'?0:Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-step'))||0;
+  // Keep badge text readable at smaller desktop widths and honor saved reading size.
+@@ -113,8 +113,8 @@
+   node.style?.setProperty('--node-width',`${point.w}px`);
+  }
+  const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;}
+- if(entry&&viewport.dataset.agentView==='roster'){
+-  // The quiet tools follow the actual card rows without moving the specialist board.
++ if(entry){
++  // Keep the same roster-based tool anchors on direct workspace loads and resizes.
+   const top=viewport.getBoundingClientRect().top-entry.getBoundingClientRect().top;
+   entry.style.setProperty('--team-lead-top',`${top+geometry.nodes[0].y*zoom}px`);
+   entry.style.setProperty('--team-row-gap',`${(geometry.nodes[1].y-geometry.nodes[0].y)*zoom}px`);
+--- before/web/src/app-consistency.css
++++ after/web/src/app-consistency.css
+@@ -36,6 +36,16 @@
+   #workspace #workspace-content .agent-lobby-summary { display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px; }
+   #workspace #workspace-content .agent-lobby-metrics { margin:0;gap:10px; }
+   #workspace #workspace-content .agent-lobby-actions { margin:0; }
++
++  /* Let the agent area reflow by its own width, independent of the page sidebar. */
++  @container specialist-area (max-width:720px) {
++    #workspace #workspace-content .agent-lobby-head { --agent-portrait-shift:0px;grid-template-columns:minmax(0,1fr) var(--agent-portrait-width); }
++    #workspace #workspace-content .agent-lobby-head>.agent-desk-connections {
++      grid-column:1 / -1;grid-row:2;padding:10px 0 0;border-left:0;border-top:1px solid var(--line);
++    }
++    #workspace #workspace-content .agent-lobby-head .agent-desk-connections ul { display:flex;flex-wrap:wrap;gap:6px 16px;padding-left:0; }
++    #workspace #workspace-content .agent-lobby-head .agent-desk-connections li { border:0; }
++  }
+ 
+   /* Long conversations and results belong to the page, not nested vertical panes. */
+   #workspace #workspace-content .agent-open-case-slot,
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -1573,13 +1573,13 @@
+ #workspace-content .saved-search-root [data-search-more],
+ #workspace-content .saved-search-root [data-search-retry] { padding:10px 14px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; }
+ 
+-/* Compact desktop tools stay to the right of the full team at every width.
+-   Open specialist work and search results keep the full reading width. */
++/* The roster and its active workspace share one left column throughout motion.
++   Saved-record search results alone use the full reading width. */
+ #workspace-content .command-entry{--team-tools-width:200px;--team-tools-scale:1;width:100%;max-width:1100px;margin-inline:auto;min-width:0}
+-#workspace-content .command-entry>.command-specialists{min-width:0}
+-#workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster]){display:grid;grid-template-columns:minmax(0,1fr) calc(var(--team-tools-width) * var(--team-tools-scale));column-gap:calc(24px * var(--team-tools-scale));align-items:start}
+-#workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster])>.command-specialists{grid-column:1;grid-row:1}
+-#workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster])>.command-topbar{grid-column:2;grid-row:1;width:var(--team-tools-width);zoom:var(--team-tools-scale);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,calc(var(--team-row-gap,206px) / var(--team-tools-scale))) auto;gap:0;margin:0;padding-top:calc(var(--team-lead-top,52px) / var(--team-tools-scale))}
++#workspace-content .command-entry>.command-specialists{min-width:0;container-type:inline-size;container-name:specialist-area}
++#workspace-content .command-entry:has(.agent-orbit-viewport){display:grid;grid-template-columns:minmax(0,1fr) calc(var(--team-tools-width) * var(--team-tools-scale));column-gap:calc(24px * var(--team-tools-scale));align-items:start}
++#workspace-content .command-entry:has(.agent-orbit-viewport)>.command-specialists{grid-column:1;grid-row:1}
++#workspace-content .command-entry:has(.agent-orbit-viewport)>.command-topbar{grid-column:2;grid-row:1;width:var(--team-tools-width);zoom:var(--team-tools-scale);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,calc(var(--team-row-gap,206px) / var(--team-tools-scale))) auto;gap:0;margin:0;padding-top:calc(var(--team-lead-top,52px) / var(--team-tools-scale))}
+ #workspace-content .command-topbar{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start;width:100%;margin:0 0 20px}
+ #workspace-content .command-topbar .command-overview-hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;padding:0;gap:10px;border:0;overflow:visible;isolation:auto;flex:none}
+ #workspace-content .command-topbar .command-overview-hero::before{display:none}
+--- before/web/tests/agent-orbit.test.js
++++ after/web/tests/agent-orbit.test.js
+@@ -260,7 +260,7 @@
+  }finally{for(const name of names){if(saved[name]===undefined)delete globalThis[name];else globalThis[name]=saved[name];}}
+ });
+ 
+-test('right-side tools follow the actual roster rows after resize and reading-size changes',()=>{
++test('roster and expanded workspace keep the same tool column through resize and reading-size changes',()=>{
+  const saved={document:globalThis.document,getComputedStyle:globalThis.getComputedStyle};
+  const styles=new Map(),nodes=Array.from({length:4},()=>({style:{values:{},setProperty(key,value){this.values[key]=value;}}}));
+  const board={dataset:{},style:{setProperty(){}},querySelector:()=>null,querySelectorAll:()=>nodes};
+@@ -270,14 +270,15 @@
+  globalThis.document={documentElement:{}};
+  globalThis.getComputedStyle=()=>({getPropertyValue:()=>String(reading)});
+  try{
+-  for(const [width,step,offset,entryWidth,toolsScale] of [[836,0,32,1100,1],[637,4,45,901,1],[424,4,45,600,2/3],[248,0,32,351,.39],[836,0,32,1100,1]]){
++  for(const view of ['roster','workspace'])for(const [width,step,offset,entryWidth,toolsScale] of [[836,0,32,1100,1],[637,4,45,901,1],[424,4,45,600,2/3],[248,0,32,351,.39],[836,0,32,1100,1]]){
++   viewport.dataset.agentView=view;
+    viewport.clientWidth=width;entry.clientWidth=entryWidth;reading=step;top=100+offset;layoutAgentOrbit(viewport);
+    assert.equal(Number(styles.get('--team-tools-scale')),toolsScale,'the tools and gap contract together without growing above their desktop size');
+    const zoom=width/968,lead=Number.parseFloat(nodes[0].style.values['--node-y']),row=Number.parseFloat(nodes[1].style.values['--node-y']);
+    assert.equal(Number.parseFloat(styles.get('--team-lead-top')),offset+lead*zoom,'Search follows the Lead top including the section heading');
+    assert.equal(Number.parseFloat(styles.get('--team-row-gap')),(row-lead)*zoom,'Overview follows the lower row');
+   }
+-  const rosterStyles=[...styles];viewport.dataset.agentView='workspace';top=400;layoutAgentOrbit(viewport);
+-  assert.deepEqual([...styles],rosterStyles,'the full-width workspace does not overwrite roster offsets');
++  const expandedStyles=[...styles];viewport.dataset.agentView='roster';layoutAgentOrbit(viewport);
++  assert.deepEqual([...styles],expandedStyles,'returning to the roster does not move or resize the right column');
+  }finally{for(const [name,value]of Object.entries(saved)){if(value===undefined)delete globalThis[name];else globalThis[name]=value;}}
+ });

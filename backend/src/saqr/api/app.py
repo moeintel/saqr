@@ -264,7 +264,7 @@ def create_app(
             case_id, suffix = match.group(1), match.group(2) or ""
             if suffix.startswith('provider-data') and method!='GET':
                 return 'data:approve',case_id
-            if suffix in {'working-brief/decisions', 'working-brief/confirm', 'working-brief/control', 'working-brief/research-scope', 'working-brief/recover-preparation'} and method != 'GET':
+            if suffix in {'working-brief/decisions', 'working-brief/confirm', 'working-brief/control', 'working-brief/research-scope', 'working-brief/recover-preparation', 'working-brief/document-coverage'} and method != 'GET':
                 return 'case:control',case_id
             if method == "GET":
                 return "case:view", case_id
@@ -664,7 +664,12 @@ def create_app(
             "mailbox": "sandbox",
             "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
             "external_actions": "disabled",
+            "document_coverage_available": True,
+            "document_coverage_version": 2,
             "goal_first_entry": settings.goal_first_enabled(),
+            **({'prototype': {**{k: v for k, v in app.state.prototype.snapshot().items() if k != 'attempts'},
+                               'simulation_available': bool(getattr(app.state, 'prototype_simulation_available', False))}}
+               if getattr(app.state, 'prototype', None) else {}),
             "research_categories": catalogue.names(),
             "validated_scope": {
                 "category": declared_scope["category"],

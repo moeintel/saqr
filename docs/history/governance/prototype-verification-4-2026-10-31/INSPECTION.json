@@ -1,0 +1,20 @@
+{
+  "model_and_research_accounting_unchanged": {
+    "model_calls": true,
+    "budget_reservations": true,
+    "prototype_run": true,
+    "prototype_attempts": true,
+    "prototype_inputs": true,
+    "research_actions": true
+  },
+  "native_research_state_unchanged": true,
+  "native_browser_action": [
+    {
+      "event_type": "case_progress",
+      "actor": "workflow",
+      "detail_json": "{\"action\":null,\"reason\":\"Review the structured brief and answer its material questions before supplier action.\",\"stage\":\"brief\",\"status\":\"needs_buyer\"}",
+      "created_at": "2026-10-31T16:55:09+00:00"
+    }
+  ],
+  "note": "Continue sourcing was exercised after model removal. The deterministic guard recorded needs_buyer for the incomplete structured brief, with no new model attempt, supplier action or Research mutation."
+}

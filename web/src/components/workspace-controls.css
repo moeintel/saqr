@@ -15,10 +15,6 @@
 .workspace-controls :is(button,a):focus-visible { outline:2px solid var(--workspace-brand-accent,#742d3e);outline-offset:3px; }
 .workspace-controls button:disabled { cursor:wait;opacity:.6; }
 .workspace-menu-divider { border-top:1px solid var(--controls-line);margin:5px; }
-.command-overview-hero>header .overview-new-case { margin-left:auto;padding:7px 10px;font-size:11px;white-space:nowrap; }
-.command-overview-hero>header h2 { white-space:nowrap; }
-.command-overview-hero>header .overview-wordmark { font-size:13px; }
-.command-overview-hero>header { gap:10px; }
 .case-controls { display:flex;align-items:center;gap:10px; }
 .editorial-v2 #case-workspace.case-refresh:not(.agent-mode) .case-header { overflow:visible; }
 /* Project document headers use z-index 101. Keep the open utility menu above them. */
@@ -26,4 +22,4 @@
 .ai-project-header-actions { display:flex;align-items:center;gap:20px; }
 .ai-project-header .workspace-controls { --controls-ink:var(--viewer-shell-text);--controls-muted:var(--viewer-shell-muted);--controls-line:var(--viewer-shell-line);--controls-surface:var(--viewer-shell-bg); }
 .workspace-controls-notice { color:var(--viewer-shell-muted);font:12px/1.5 Inter,Arial,sans-serif; }
-@media print { .workspace-controls,.overview-new-case { display:none!important; } }
+@media print { .workspace-controls { display:none!important; } }

@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "syntax": "passed",
+    "frontend_tests": {
+      "passed": 1031,
+      "failed": 0
+    },
+    "build": "passed",
+    "protected_sources": {
+      "matched": 180,
+      "changed": 0
+    }
+  },
+  "browser": {
+    "default_layout": {
+      "visible_rows": 3,
+      "aside_bottom": 486.09375,
+      "fleet_bottom": 602.578125,
+      "list_client_height": 201,
+      "list_scroll_height": 201,
+      "overflow_y": "visible"
+    },
+    "1064px_layout": {
+      "visible_rows": 3,
+      "aside_bottom": 486.09375,
+      "fleet_bottom": 532.2265625,
+      "list_client_height": 201,
+      "list_scroll_height": 201,
+      "list_client_width": 170,
+      "list_scroll_width": 170
+    },
+    "all_cases_scenario": {
+      "visible_full_list_count": 10,
+      "focused_heading": "Browse 10 illustrative cases",
+      "heading_top": 141.015625,
+      "sticky_header_bottom": 117
+    },
+    "viewport_override": "reset",
+    "browser_errors": []
+  },
+  "focused_coverage": [
+    "Preview bounds and full count across 0, 1, 2, 3, 10 and 30 cases",
+    "Full-row fit, restored rows after resize, focused-row handoff to All cases",
+    "Scenario versus recorded All cases destination and navigation guard"
+  ],
+  "limitations": [
+    "Software and local visual checks only; no backend, model, case mutation or supplier action performed."
+  ]
+}

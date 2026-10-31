@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-import {AGENTS,AGENT_TASKS,renderAgentLobby,agentCaseWork} from '../src/agents/workspace.js';
+import {AGENTS,AGENT_TASKS,renderAgentLobby,agentCaseWork,renderAgentConversation} from '../src/agents/workspace.js';
 const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
 function harness(nodes={},extra={}){
  const ctx=vm.createContext({ownerOf,capabilityOf,roleLabel,document:{activeElement:null,documentElement:{dataset:{}},getElementById:id=>nodes[id]},window:{scrollTo(){}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,...extra});
@@ -84,19 +84,52 @@ test('a saved independent goal belongs to its recorded specialist rather than th
 });
 
 
-test('active goal-first entry preserves each specialist direct task without redirecting to Brief or sending before permission',async()=>{
- for(const {stage} of AGENTS.filter(a=>a.stage!=='brief')){
-  const sent=[],message='Please help with this specialist task.',field={value:'',defaultValue:'',type:'textarea'},composer={id:stage==='research'?'research-prepare-form':'agent-conversation-form',elements:{message:field},dataset:{},querySelectorAll:()=>[field]},nodes={'research-prepare-form':composer,'agent-conversation-form':composer,'tab-content':{querySelectorAll:()=>[]}};
-  const c=harness(nodes,{FormData:class{constructor(f){this.f=f;}get(k){return this.f.values[k];}},api:{createCase:async payload=>{sent.push(payload);return{id:'created'};},converse:()=>{throw Error('No provider permission');},prepareResearch:()=>{throw Error('No provider permission');}}});
-  vm.runInContext("openCase=async(id,tab)=>{state.current={id,ai_assistance:{can_send:false},research_assistance:{can_send:false}};state.page='case';state.tab=tab;};goalFirst={start:()=>{throw Error('Must not redirect specialist task to Brief');}};toast=()=>{};sizeChatInput=()=>{};clearResearchPending=()=>{};showError=e=>{throw e;};",c);
-  c.h.state.health={goal_first_entry:true};const button={isConnected:true,disabled:false};await c.h.startAgentTask({dataset:{agent:stage},values:{description:message},reset(){}},button);
-  assert.equal(sent.length,1);assert.equal(sent[0].entry_agent,ownerOf(stage));assert.equal(sent[0].mandate.purchase_authority,false);assert.equal(c.h.state.tab,'agent-'+stage);assert.equal(field.value,message);assert.equal(c.h.state.dirty,true);assert.equal(composer.dataset.unsaved,'true');assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
+test('each specialist direct task uses the same goal-first contract and carries its selected files',async()=>{
+ for(const {stage} of AGENTS){
+  const calls=[],message='Please help with this specialist task.',file={name:'scope.txt',size:10};
+  const c=harness({}, {calls,FormData:class{get(k){return k==='description'?message:null;}}});
+  vm.runInContext("goalFirst={start:async(...args)=>calls.push(args)};setGoalBusy=value=>state.busy=value;",c);
+  c.h.state.health={goal_first_entry:true};const button={isConnected:true,disabled:false};
+  await c.h.startAgentTask({dataset:{agent:stage},elements:{files:{files:[file]}}},button);
+  assert.equal(calls.length,1);assert.equal(calls[0][0],message);assert.equal(calls[0][1][0],file);assert.equal(calls[0][2],stage);
+  assert.equal(calls[0][3],stage==='brief'?'brief_only':'specialist_task');assert.equal(calls[0][4],'specialist');assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
  }
 });
 
-test('Brief alone uses goal-first creation from its first task message',async()=>{
- const calls=[];const c=harness({}, {calls,FormData:class{get(k){return k==='description'?'New sourcing need':null;}}});
- vm.runInContext("goalFirst={start:async(...args)=>calls.push(args)};setGoalBusy=value=>state.busy=value;",c);c.h.state.health={goal_first_entry:true};await c.h.startAgentTask({dataset:{agent:'brief'}},{isConnected:true});assert.equal(calls.length,1);assert.equal(calls[0][2],'brief');assert.equal(c.h.state.busy,false);
+test('an independent specialist can review its saved first request without inventing a reply',()=>{
+ const item={id:'saved',description:'Check this synthetic offer',status:'active',agent_conversations:[],
+   goal_first:{entry_intent:'specialist_task'},agent_entries:{comparison:{first:{kind:'user_direct_new'}}}};
+ const html=renderAgentConversation(item,'comparison');
+ assert.match(html,/>Check this synthetic offer<\/textarea>/);
+ assert.match(html,/Your saved request/);
+ assert.doesNotMatch(html,/Reply pending/);
+});
+
+test('long initial requests remain intact while the specialist instruction stays within its supported bound',()=>{
+ const request='A'.repeat(4001)+' END';
+ const item={id:'saved',description:request,status:'active',agent_conversations:[],goal_first:{entry_intent:'specialist_task'},agent_entries:{comparison:{first:{kind:'user_direct_new'}}}};
+ const html=renderAgentConversation(item,'comparison');
+ assert.ok(html.includes(request));
+ assert.match(html,/full request is saved above/);
+ assert.match(html,/maxlength="4000"[^>]*><\/textarea>/);
+});
+
+test('feature-off direct entry preserves the legacy case and does not send when AI is unavailable',async()=>{
+ const sent=[],message='Please review this synthetic offer.',field={value:'',defaultValue:'',type:'textarea'};
+ const composer={id:'agent-conversation-form',elements:{message:field},dataset:{},querySelectorAll:()=>[field]};
+ const nodes={'agent-conversation-form':composer,'tab-content':{querySelectorAll:()=>[]}};
+ const c=harness(nodes,{FormData:class{constructor(f){this.f=f;}get(k){return this.f.values[k];}},api:{createCase:async body=>{sent.push(body);return{id:'legacy'};},converse:()=>{throw Error('No provider permission');}}});
+ vm.runInContext("openCase=async(id,tab)=>{state.current={id,ai_assistance:{can_send:false}};state.page='case';state.tab=tab;};toast=()=>{};sizeChatInput=()=>{};clearResearchPending=()=>{};showError=e=>{throw e;};",c);
+ c.h.state.health={goal_first_entry:false};await c.h.startAgentTask({dataset:{agent:'comparison'},values:{description:message},reset(){}},{isConnected:true});
+ assert.equal(sent.length,1);assert.equal(sent[0].entry_capability,'comparison');assert.equal(c.h.state.tab,'agent-comparison');assert.equal(field.value,message);
+});
+
+test('optional attachments are available only when the unified entry contract is active',()=>{
+ const active=renderAgentLobby([],'comparison',{}, {goal_first_entry:true});
+ assert.match(active,/name="description" required minlength="3" maxlength="10000"/);
+ assert.match(active,/name="files" type="file" multiple/);
+ assert.match(active,/Saved before AI/);
+ assert.doesNotMatch(renderAgentLobby([],'comparison',{}, {goal_first_entry:false}),/name="files" type="file"/);
 });
 
 

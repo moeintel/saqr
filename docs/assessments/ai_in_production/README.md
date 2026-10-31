@@ -1,6 +1,6 @@
 # AI in Production package
 
-**Single active proposal and main intended submission:** approved [Master v2.9](../../reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md), ten main sections and ten technical appendices. Submission and faculty acceptance remain unconfirmed.
+**Single active proposal and main intended submission:** approved [Master v3.0](../../reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md), ten main sections and ten technical appendices. Submission and faculty acceptance remain unconfirmed.
 
 The former eleven-section course companion is frozen in [History](../../history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md). It is no longer maintained as a separate proposal. The initial semester endpoint remains quotation readiness and a buyer decision package; live supplier communication is a later stage.
 

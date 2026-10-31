@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-30",
+  "scope": "SCOPE.json",
+  "checks": {
+    "focused_motion_geometry": "46 passed",
+    "frontend_syntax": "passed",
+    "frontend_tests": "1026 passed, 0 failed",
+    "frontend_build": "passed"
+  },
+  "browser": [
+    {
+      "clientWidth": 195,
+      "frameLeft": 315.1171875,
+      "frameRight": 1191.123046875,
+      "height": 22.844886779785156,
+      "left": 343.52252197265625,
+      "right": 519.5741271972656,
+      "scrollWidth": 195,
+      "text": "Let\u2019s turn your need into a plan.",
+      "transform": "matrix(1, 0, 0, 1, -97.2705, 0)",
+      "whiteSpace": "nowrap",
+      "width": 176.05160522460938
+    },
+    {
+      "clientWidth": 154,
+      "frameLeft": 315.1171875,
+      "frameRight": 1191.123046875,
+      "height": 22.844886779785156,
+      "left": 361.7763671875,
+      "right": 501.3202819824219,
+      "scrollWidth": 154,
+      "text": "Let\u2019s find you a supplier.",
+      "transform": "matrix(1, 0, 0, 1, -77.0996, 0)",
+      "whiteSpace": "nowrap",
+      "width": 139.54391479492188
+    },
+    {
+      "clientWidth": 179,
+      "frameLeft": 315.1171875,
+      "frameRight": 1191.123046875,
+      "height": 22.844886779785156,
+      "left": 350.65435791015625,
+      "right": 512.4422302246094,
+      "scrollWidth": 179,
+      "text": "Let\u2019s find you the best value.",
+      "transform": "matrix(1, 0, 0, 1, -89.3896, 0)",
+      "whiteSpace": "nowrap",
+      "width": 161.78787231445312
+    },
+    {
+      "clientWidth": 194,
+      "frameLeft": 315.1171875,
+      "frameRight": 1191.123046875,
+      "height": 22.844886779785156,
+      "left": 343.6816101074219,
+      "right": 519.4150695800781,
+      "scrollWidth": 194,
+      "text": "Let\u2019s work toward a better deal.",
+      "transform": "matrix(1, 0, 0, 1, -97.0947, 0)",
+      "whiteSpace": "nowrap",
+      "width": 175.73345947265625
+    }
+  ],
+  "observed": [
+    "All four approved strings rendered during actual role transitions.",
+    "Every line uses nowrap with equal scroll/client widths and bounds inside the specialist canvas.",
+    "All measured labels have the same single-line height.",
+    "Existing geometry test verifies both available-space variables and their shared scaling during a resize."
+  ],
+  "limitations": [
+    "Live visual checks use the current desktop viewport; other widths rely on the existing canvas scaling and the new two-edge clamp.",
+    "No task submitted, case created or user preference changed."
+  ],
+  "preview": "/tmp/saqr-specialist-slogan.png"
+}

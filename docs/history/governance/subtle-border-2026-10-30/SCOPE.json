@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-30",
+  "authority": "User requested faster and more subtle border drawing.",
+  "before_after": [
+    "Duration 1.4s \u2192 650ms.",
+    "Drawing stroke 2px \u2192 1.25px; peak glow 3px \u2192 0.8px; drawing opacity 1 \u2192 0.7\u20130.75.",
+    "Final stroke 1.25px at 0.72 opacity \u2192 1px at 0.58 opacity."
+  ],
+  "preserved": [
+    "Paired top-centre drawing, role color, responsive geometry and reduced-motion support.",
+    "All tile motion, layout, current Supplier Intelligence workspace and Dubai filter.",
+    "All case actions, permissions, backend and locked sources."
+  ],
+  "representations": [
+    "One stylesheet and architecture/status/runbook."
+  ],
+  "files": [
+    {
+      "path": "web/src/agents/workspace.css",
+      "before_sha256": "507e3f79dad529af4a9f26f26c00b110865541004042853e1c57b1416abecc7e",
+      "after_sha256": "2ba44be4bf40b198ac3b459145866573032d10e63a0386498bc39660f4c8ca38"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "8d8847929768e0f3f3d018ddda516d2aa1d09718a0926efa329bde59e9d643f7",
+      "after_sha256": "83bafa7c8dc346e9f2f68887ab97c469b46853e6441dcf11b668a198d5718f1b"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before_sha256": "27af9c12bf4f962a6e83aabd94191212ac677c2be83074482ab8a70f551c4846",
+      "after_sha256": "0c0b5dfbaab2561afa23799e416615f8e3bb8b9db26fa3ad8f3b2b90050c3c4e"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before_sha256": "59464c6ae52497a1b02d94b2226b42978bdabaacae45a1eb17303dd492e8d90e",
+      "after_sha256": "dc0ac503975d589a9676593c1ee9a94263fe673d1543429db65883574f4acc3a"
+    }
+  ],
+  "predecessor": "Exact bytes in BEFORE.json.gz.",
+  "delivery": "Local source and preview only; no commit, push, merge or external action."
+}

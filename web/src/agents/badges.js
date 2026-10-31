@@ -31,7 +31,7 @@ const stages = ['brief', 'research', 'qualification', 'outreach', 'comparison'];
 export const AGENT_DISPLAY_ORDER=ROLE_ROSTER.map(item=>item.stage);
 export const agentDisplayNumber=displayNumber;
 const routineActions = { outreach: limits.outreach.actions, comparison: limits.comparison.actions };
-const attention = new Set(['needs_buyer', 'needs_detail', 'blocked', 'incomplete']);
+const attention = new Set(['needs_buyer', 'needs_detail', 'blocked', 'incomplete', 'failed', 'changed', 'uncertain']);
 
 // Work status and case permission are separate. Neither grants commercial authority.
 export function badgeWork(agent, unavailable = false, now = Date.now()) {

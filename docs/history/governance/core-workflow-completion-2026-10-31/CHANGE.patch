@@ -1,0 +1,749 @@
+--- before/web/src/agents/workspace.js
++++ after/web/src/agents/workspace.js
+@@ -213,6 +213,8 @@
+   const turns=(data.agent_conversations||[]).filter(item=>capabilityOf(item)===stage);
+   const pending=turns.some(requestIsActive);
+   const readiness=data.ai_assistance;
++  const firstRequest=!turns.length&&data.goal_first&&data.goal_first.entry_intent==='specialist_task'&&data.agent_entries?.[stage]?.first?.kind==='user_direct_new'?String(data.description||''):'';
++  const longRequest=firstRequest.length>4000;
+   const stopped=data.status==='stopped', blocked=stopped||pending||turns.length>=20, setupBlocked=readiness?.can_send!==true;
+   const messages=turns.map((turn,index)=>{
+     const key=turn.id||`${stage}-${index}`;
+@@ -222,7 +224,7 @@
+     const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${renderConversationSources(data,turn.source_ids||[])}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
+     return buyer+renderMessage(stage,values,body,{key:key+'-'+turn.status,status:turn.status==='failed'?'failed':turn.status==='pending'?'interrupted':'',metadata:turn.status!=='pending'?replyMetadata(turn):''});
+   }).join('');
+-  return `<section class="specialist-conversation" aria-label="Agent conversation">${renderConversationHeading(stage)}<div id="agent-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved conversation" tabindex="0">${turns.length?messages:`${renderMessage(stage,values,formatReply(data.description),{buyer:true,label:'Your saved request',key:stage+'-saved-request'})}<div class="conversation-empty"><h3>${e(startQuestions[stage])}</h3><p>Add what you know, ask a question, or use the work beside this conversation.</p></div>`}<div id="agent-pending" hidden></div></div><div class="agent-composer-dock">${renderAssistanceStatus(readiness)}<form id="agent-conversation-form" data-agent="${stage}" data-supplier="${e(supplierId||'')}" class="agent-composer"><label class="sr-only" for="specialist-message">Message ${e(AGENTS.find(a=>a.stage===stage).name)}</label>${renderChatInput({id:'specialist-message',placeholder:setupBlocked?'Write a draft while setup is reviewed…':'Message this agent…',disabled:blocked,sendDisabled:blocked||setupBlocked,value:!turns.length&&data.goal_first&&data.goal_first.entry_intent==='specialist_task'&&data.agent_entries?.[stage]?.first?.kind==='user_direct_new'?data.description:''})}<div class="agent-composer-footer"><span>${pending?'Request in progress':stopped?'Saved conversation · work stopped':''}</span><span class="message-budget">${turns.length} / 20</span></div><p class="form-error" role="alert" hidden></p></form></div></section>`;
++  return `<section class="specialist-conversation" aria-label="Agent conversation">${renderConversationHeading(stage)}<div id="agent-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved conversation" tabindex="0">${turns.length?messages:`${renderMessage(stage,values,formatReply(data.description),{buyer:true,label:'Your saved request',key:stage+'-saved-request'})}<div class="conversation-empty"><h3>${e(startQuestions[stage])}</h3><p>Add what you know, ask a question, or use the work beside this conversation.</p></div>`}<div id="agent-pending" hidden></div></div><div class="agent-composer-dock">${renderAssistanceStatus(readiness)}<form id="agent-conversation-form" data-agent="${stage}" data-supplier="${e(supplierId||'')}" class="agent-composer"><label class="sr-only" for="specialist-message">Message ${e(AGENTS.find(a=>a.stage===stage).name)}</label>${renderChatInput({id:'specialist-message',placeholder:setupBlocked?'Write a draft while setup is reviewed…':'Message this agent…',disabled:blocked,sendDisabled:blocked||setupBlocked,value:longRequest?'':firstRequest})}<div class="agent-composer-footer"><span>${pending?'Request in progress':stopped?'Saved conversation · work stopped':longRequest?'Your full request is saved above. Write an instruction of up to 4,000 characters.':''}</span><span class="message-budget">${turns.length} / 20</span></div><p class="form-error" role="alert" hidden></p></form></div></section>`;
+ }
+ function renderAgentSavedOutputs(data,stage) {
+   const jobs=(data.agent_jobs||[]).filter(job=>capabilityOf(job)===stage);
+--- before/web/src/agents/research.js
++++ after/web/src/agents/research.js
+@@ -58,10 +58,12 @@
+   const handoffReadOnly=findingsReadOnly||state?.review_current!==true;
+   const proposed=state?.intake_proposal||state;
+   const conversationReadOnly=stopped||research?.status==='stopped';
+-  const goal=proposed?.goal||data.description;
++  const originalGoal=String(proposed?.goal||data.description||'');
++  const longGoal=originalGoal.length>4000;
++  const goal=longGoal?'':originalGoal;
+   const location=proposed?.location||(/unknown|unconfirmed|unspecified|requires confirmation|tbd/i.test(data.jurisdiction)?'':data.jurisdiction);
+   const limitSummary=data.goal_first?`${state?.limits?.max_requests||16} total case requests / ${state?.initial_minutes||15} initial minutes`:`${state?.limits?.max_requests||16} requests / ${state?.initial_minutes||15} minutes`;
+-  const setup=`<form id="research-start-form" class="agent-form research-plan-form"${data.goal_first?' data-research-window="goal-first"':''}><div class="research-plan-summary"><span class="eyebrow">PROPOSED RESEARCH</span><p data-research-plan-goal>${e(goal)}</p><small data-research-plan-summary>${e(location||'Area still open')} · ${e(state?.depth||'standard')} depth · ${limitSummary}</small></div><label title="Optional number of distinct supplier options. Several pages from one company still count as one option.">Supplier options wanted<input name="target_supplier_count" type="number" min="1" max="100" value="${e(state?.target_supplier_count??(data.goal_first?'':5))}"></label><label>Sources to use<select name="source_mode">${[['all','All permitted sources'],['saved','Saved only'],['public','Public only'],['case','This case only'],['private','My private directory only']].map(([key,label])=>`<option value="${key}" ${key===(proposed?.source_mode||'all')?'selected':''}>${label}</option>`).join('')}</select></label><p class="small-note" data-research-mode-help>${e(researchModeHelp(proposed?.source_mode||'all'))}</p><section data-record-section id="research-search-preferences" data-area-needed="${!location&&proposed?.mode!=='overview'}" class="agent-task-details" ><h3 class="record-section-heading">Adjust goal, area or search preferences</h3><label>What are you looking for?<textarea name="goal" required minlength="10" maxlength="4000" rows="2">${e(goal)}</textarea></label><div class="agent-fields"><label>Service area · required for local suppliers<input name="location" minlength="2" maxlength="160" value="${e(location)}" placeholder="City or operating area"></label><label>Research depth<select name="depth">${[['quick','Quick'],['standard','Standard'],['deep','Deep']].map(([key,text])=>`<option value="${key}" ${key===(state?.depth||'standard')?'selected':''}>${text}</option>`).join('')}</select></label></div><div class="agent-fields"><label>Research purpose<select name="mode">${[['suppliers','Find suppliers'],['overview','Understand the market'],['company','Investigate a company']].map(([key,text])=>`<option value="${key}" ${key===(proposed?.mode||'suppliers')?'selected':''}>${text}</option>`).join('')}</select></label><label>Category<select name="category_group"><option value="">Choose if useful</option>${(health.research_categories||[]).map(name=>`<option ${name===proposed?.category_group?'selected':''}>${e(name)}</option>`).join('')}</select></label></div><label>Specific purchase<input name="specific_purchase" maxlength="240" value="${e(proposed?.specific_purchase||'')}" placeholder="For example: event photography"></label>${location&&data.jurisdiction&&!/unconfirmed|unknown|unspecified|tbd/i.test(data.jurisdiction)?`<label class="small-note"><input name="area_override_confirmed" type="checkbox"> If I change the area, use it for this research only. Saved case area: ${e(data.jurisdiction)}.</label>`:''}<p class="small-note">A general market overview can leave the area open. Local availability needs supplier confirmation.</p></section><section data-record-section id="research-allowance-setup" class="agent-allowance-setup"><h3 class="record-section-heading">Research allowance · separate from your purchase budget</h3><p>Every search, page read and model request counts. Earlier usage stays counted.</p><div class="agent-fields"><label>Maximum requests for this case<input name="max_requests" type="number" min="4" max="${state?200:40}" required value="${state?.limits?.max_requests||16}" ${state?'readonly':''}></label><label>Initial time · minutes<input name="minutes" type="number" min="1" max="15" required value="${state?.initial_minutes||15}" ${state?'readonly':''}></label></div><p class="small-note">AI input and output are capped. ${state?.price_rates?(state.price_rates.every(v=>Number(v)===0)?'Configured model/API rates are zero; local infrastructure costs remain separate.':'Configured AED rates support a cost estimate.'):'Current rates and allowances are checked before dispatch.'}</p></section><div class="agent-actions"><button type="submit" class="button button-primary" ${stopped||inFlight?'disabled':''}>${connected?'Start research':'Review saved records'}</button><span class="small-note">Requirements stay unchanged.</span></div><p class="form-error" role="alert" hidden></p></form>`;
++  const setup=`<form id="research-start-form" class="agent-form research-plan-form"${data.goal_first?' data-research-window="goal-first"':''}><div class="research-plan-summary"><span class="eyebrow">PROPOSED RESEARCH</span><p data-research-plan-goal>${e(goal||'Add a focused research goal. Your full request remains saved in this case.')}</p><small data-research-plan-summary>${e(location||'Area still open')} · ${e(state?.depth||'standard')} depth · ${limitSummary}</small></div><label title="Optional number of distinct supplier options. Several pages from one company still count as one option.">Supplier options wanted<input name="target_supplier_count" type="number" min="1" max="100" value="${e(state?.target_supplier_count??(data.goal_first?'':5))}"></label><label>Sources to use<select name="source_mode">${[['all','All permitted sources'],['saved','Saved only'],['public','Public only'],['case','This case only'],['private','My private directory only']].map(([key,label])=>`<option value="${key}" ${key===(proposed?.source_mode||'all')?'selected':''}>${label}</option>`).join('')}</select></label><p class="small-note" data-research-mode-help>${e(researchModeHelp(proposed?.source_mode||'all'))}</p><section data-record-section id="research-search-preferences" data-area-needed="${!location&&proposed?.mode!=='overview'}" class="agent-task-details" ><h3 class="record-section-heading">Adjust goal, area or search preferences</h3><label>What are you looking for?<textarea name="goal" required minlength="10" maxlength="4000" rows="2">${e(goal)}</textarea></label><div class="agent-fields"><label>Service area · required for local suppliers<input name="location" minlength="2" maxlength="160" value="${e(location)}" placeholder="City or operating area"></label><label>Research depth<select name="depth">${[['quick','Quick'],['standard','Standard'],['deep','Deep']].map(([key,text])=>`<option value="${key}" ${key===(state?.depth||'standard')?'selected':''}>${text}</option>`).join('')}</select></label></div><div class="agent-fields"><label>Research purpose<select name="mode">${[['suppliers','Find suppliers'],['overview','Understand the market'],['company','Investigate a company']].map(([key,text])=>`<option value="${key}" ${key===(proposed?.mode||'suppliers')?'selected':''}>${text}</option>`).join('')}</select></label><label>Category<select name="category_group"><option value="">Choose if useful</option>${(health.research_categories||[]).map(name=>`<option ${name===proposed?.category_group?'selected':''}>${e(name)}</option>`).join('')}</select></label></div><label>Specific purchase<input name="specific_purchase" maxlength="240" value="${e(proposed?.specific_purchase||'')}" placeholder="For example: event photography"></label>${location&&data.jurisdiction&&!/unconfirmed|unknown|unspecified|tbd/i.test(data.jurisdiction)?`<label class="small-note"><input name="area_override_confirmed" type="checkbox"> If I change the area, use it for this research only. Saved case area: ${e(data.jurisdiction)}.</label>`:''}<p class="small-note">A general market overview can leave the area open. Local availability needs supplier confirmation.</p></section><section data-record-section id="research-allowance-setup" class="agent-allowance-setup"><h3 class="record-section-heading">Research allowance · separate from your purchase budget</h3><p>Every search, page read and model request counts. Earlier usage stays counted.</p><div class="agent-fields"><label>Maximum requests for this case<input name="max_requests" type="number" min="4" max="${state?200:40}" required value="${state?.limits?.max_requests||16}" ${state?'readonly':''}></label><label>Initial time · minutes<input name="minutes" type="number" min="1" max="15" required value="${state?.initial_minutes||15}" ${state?'readonly':''}></label></div><p class="small-note">AI input and output are capped. ${state?.price_rates?(state.price_rates.every(v=>Number(v)===0)?'Configured model/API rates are zero; local infrastructure costs remain separate.':'Configured AED rates support a cost estimate.'):'Current rates and allowances are checked before dispatch.'}</p></section><div class="agent-actions"><button type="submit" class="button button-primary" ${stopped||inFlight?'disabled':''}>${connected?'Start research':'Review saved records'}</button><span class="small-note">Requirements stay unchanged.</span></div><p class="form-error" role="alert" hidden></p></form>`;
+   const turns=state?.conversation||[];
+   const composerBlocked=active||inFlight||conversationReadOnly;
+   const setupBlocked=data.research_assistance?.can_send!==true;
+@@ -69,7 +71,7 @@
+     ? renderMessage('research',values,`<p><strong>${e(stateNames[research.status]||'Research needs attention')}</strong></p><p>${e(research.reason)}</p><small>Your message, saved work and usage remain in this case.</small>`,{key:'research-attention-'+research.request_key+'-'+research.status,status:'failed'}) : '';
+   const conversation=`<section class="research-conversation specialist-conversation" aria-label="Research conversation">${renderConversationHeading('research')}
+     <div id="research-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved research conversation" tabindex="0">
+-      ${turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):'<div class="conversation-empty"><h3>Start with what you know.</h3><p>Tell me what you want to research. I’ll ask only what changes the next useful step.</p></div>'}
++      ${turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):`${longGoal?renderMessage('research',values,researchReply(originalGoal),{buyer:true,label:'Your saved request',key:'research-saved-request'}):''}<div class="conversation-empty"><h3>Start with what you know.</h3><p>${longGoal?'Your full request is saved above. Write a focused instruction of up to 4,000 characters.':'Tell me what you want to research. I’ll ask only what changes the next useful step.'}</p></div>`}
+       ${state?.findings?.length?renderMessage('research',values,`<h3>What the research shows</h3>${state.findings.map(f=>`<p>${e(f.statement)} <button type="button" class="text-button" data-research-source="${e(f.source_id)}">Source →</button></p>`).join('')}<small>Recorded findings · supplier statements still need appropriate checks.</small>${findingsReadOnly||research.is_stale?'<small>Earlier context · review current records.</small>':''}`,{label:'Saved research',key:'research-findings-'+research.request_key}):''}
+       ${attention}${renderResearchAttemptUsage(data)}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
+     </div>
+--- before/web/src/components/workflow-view.js
++++ after/web/src/components/workflow-view.js
+@@ -13,11 +13,11 @@
+ } from "../cases/presentation.js?v=20261009-buyer-context-2";
+ 
+ const STAGES = [
+-  ["define", "Define", "Brief", "requirements"],
+-  ["explore", "Explore", "Market", "suppliers"],
+-  ["qualify", "Qualify", "Conditions", "suppliers"],
+-  ["engage", "Engage", "Terms", "suppliers"],
+-  ["decide", "Decide", "Package", "decision"],
++  ["define", "Define", "Brief"],
++  ["explore", "Explore", "Market"],
++  ["qualify", "Qualify", "Conditions"],
++  ["engage", "Engage", "Terms"],
++  ["decide", "Decide", "Package"],
+ ];
+ 
+ const ROLES = [
+@@ -77,17 +77,13 @@
+ 
+ export function renderCaseJourney(caseData, motion = {}, preferences = {}) {
+   const journey = recordedJourney(caseData);
+-  const independent = Boolean(caseData.goal_first);
+-  return `${independent ? '<p class="case-work-areas-caption">Case records · work areas can be used independently</p>' : ''}<nav class="case-journey-rail${independent ? ' independent-areas' : ''}" aria-label="${independent ? 'Case work areas' : 'Sourcing journey'}">${STAGES.map(([key, name, output, view], index) => {
+-    const state = !independent && index === journey.current ? "current"
+-      : journey.completed[index] ? "complete"
+-      : journey.recorded[index] ? "recorded" : "not-recorded";
+-    const status = independent
+-      ? (journey.completed[index] ? ["Requirements confirmed", "Search completed", "Checks complete", "Communication recorded", "Decision ready"][index] : journey.recorded[index] ? "Case records available" : "No records yet")
+-      : (journey.completed[index] ? "Complete" : journey.recorded[index] ? "Recorded · incomplete" : "Not recorded");
++  const outcomes = ["Requirements confirmed", "Search completed", "Checks complete", "Communication recorded", "Decision ready"];
++  return `<p class="case-work-areas-caption">Case records · work areas can be used independently</p><nav class="case-journey-rail independent-areas" aria-label="Case work areas">${STAGES.map(([key, name, output], index) => {
++    const state = journey.completed[index] ? "complete" : journey.recorded[index] ? "recorded" : "not-recorded";
++    const status = journey.completed[index] ? outcomes[index] : journey.recorded[index] ? "Case records available" : "No records yet";
+     const observed = motion.stage === key || motion.stage === ROLES[index]?.[0];
+     const live = caseRoleIsWorking(caseData, ROLES[index][0]);
+-    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""} ${live ? "is-live" : ""}" data-agent-stage="${ROLES[index][0]}" title="${ROLES[index][1]}" data-view="${independent ? `agent-${ROLES[index][0]}` : view}" aria-label="${name}: ${live ? "Working · incomplete" : status}"${independent ? '' : ` aria-current="${state === "current" ? "step" : "false"}"`}>${independent ? '' : `<span class="journey-index">0${index + 1}</span>`}${agentAvatar(ROLES[index][0],preferences,"case-journey-photo")}<span><strong>${name}</strong><small>${live ? "Working · incomplete" : `${output} · ${status}`}</small></span><i aria-hidden="true">${live ? '<span class="case-live-dots"><b></b><b></b><b></b></span>' : journey.completed[index] ? "✓" : journey.recorded[index] ? "•" : "—"}</i></button>`;
++    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""} ${live ? "is-live" : ""}" data-agent-stage="${ROLES[index][0]}" title="${ROLES[index][1]}" data-view="agent-${ROLES[index][0]}" aria-label="${name}: ${live ? "Working · incomplete" : status}">${agentAvatar(ROLES[index][0],preferences,"case-journey-photo")}<span><strong>${name}</strong><small>${live ? "Working · incomplete" : `${output} · ${status}`}</small></span><i aria-hidden="true">${live ? '<span class="case-live-dots"><b></b><b></b><b></b></span>' : journey.completed[index] ? "✓" : journey.recorded[index] ? "•" : "—"}</i></button>`;
+   }).join("")}</nav>`;
+ }
+ 
+--- before/web/src/cases/brief-chat.js
++++ after/web/src/cases/brief-chat.js
+@@ -131,7 +131,7 @@
+   return `<section class="goal-decision brief-confirmation"><span class="eyebrow">YOUR REVIEW · WORKING v${g.draft_version}${g.confirmed_requirement_version?' · CONFIRMED v'+g.confirmed_requirement_version:''}</span><h3>Does this capture what the supplier must provide?</h3><p>Only the checked requirements become the confirmed set.</p><form id="goal-confirm-form" data-draft-version="${g.draft_version}" data-native-version="${nativeVersion}" data-confirmed-version="${g.confirmed_requirement_version??''}">${choices}<div data-confirmation-diff aria-live="polite">${renderRequirementChanges(current,candidates)}</div><p data-confirmation-empty class="small-note" hidden>Select at least one requirement to confirm.</p><button type="button" class="text-button" data-goal-conflict data-stale-review hidden>Review latest saved state</button><section class="brief-review-data"><h4>Add a review note</h4><label>Reason<input name="note" required minlength="3" maxlength="500" value="Reviewed the shown purchasing constraints"></label></section><button class="button button-primary" type="submit" ${disabled?'disabled':''}>Confirm these requirements</button>${errorLine}</form></section>`;
+ }
+ 
+-function briefSummary(g,facts,review='') {
++function briefSummary(g,facts,review='',hasDocuments=false) {
+   const known=facts.filter(f=>f.state!=='unknown'&&f.role!=='research_instruction');
+   const unknown=facts.filter(f=>f.state==='unknown');
+   const groups=[
+@@ -141,7 +141,7 @@
+     ]),
+     ['Buyer context',known.filter(f=>f.role!=='supplier_requirement')],
+   ];
+-  return `<div class="brief-summary"><h3>${g.confirmed_requirement_version?'Your sourcing brief':'Here’s your working brief'}</h3>${review}${groups.filter(([,items])=>items.length).map(([label,items])=>`<section class="brief-summary-group" aria-label="${label}"><h4>${label}</h4><dl class="brief-summary-facts">${items.map(f=>`<div><dt>${e(f.label)}</dt><dd>${factValue(f)}</dd></div>`).join('')}</dl></section>`).join('')}${unknown.length?`<p class="brief-undecided"><strong>Still undecided</strong> ${unknown.map(f=>e(f.label)).join(' · ')}. These details stay open.</p>`:''}${g.confirmed_requirement_version?`<p class="brief-confirmed-state">✓ Requirements confirmed · v${g.confirmed_requirement_version}</p>`:''}</div>`;
++  return `<div class="brief-summary"><h3>${g.confirmed_requirement_version?'Your sourcing brief':'Here’s your working brief'}</h3>${hasDocuments?'<p class="small-note">Document coverage has not been verified. Review the original documents for missing requirements before relying on this brief.</p>':''}${review}${groups.filter(([,items])=>items.length).map(([label,items])=>`<section class="brief-summary-group" aria-label="${label}"><h4>${label}</h4><dl class="brief-summary-facts">${items.map(f=>`<div><dt>${e(f.label)}</dt><dd>${factValue(f)}</dd></div>`).join('')}</dl></section>`).join('')}${unknown.length?`<p class="brief-undecided"><strong>Still undecided</strong> ${unknown.map(f=>e(f.label)).join(' · ')}. These details stay open.</p>`:''}${g.confirmed_requirement_version?`<p class="brief-confirmed-state">✓ Requirements confirmed · v${g.confirmed_requirement_version}</p>`:''}</div>`;
+ }
+ 
+ function details(data,facts,stopped,paused,status) {
+@@ -154,6 +154,14 @@
+ export function renderBriefDetails(data,status) {
+   const g=data.goal_first,facts=g.facts.filter(f=>!(f.key==='goal'&&f.value===g.original_goal));
+   return details(data,facts,data.status==='stopped'||g.permissions?.can_operate===false,g.control_state==='paused',status);
++}
++
++export function renderSharedRequirementReview(data) {
++  const g=data.goal_first, current=data.requirements?.requirements||[];
++  const facts=g.facts.filter(f=>f.role==='supplier_requirement'&&f.requirement&&f.state!=='unknown');
++  const disabled=data.status==='stopped'||g.control_state==='paused'||g.permissions?.can_control===false;
++  const review=confirmation(g,current,facts,disabled,data.active_requirement_version);
++  return `<header><h2>Case requirements</h2><button type="button" class="text-button" data-goal-editor-close>← Back to specialist</button></header><p>These shared requirements stay with the same case. Confirming them does not delegate work.</p>${data.documents?.length?'<p class="small-note">Document coverage has not been verified. Review the original documents for missing requirements before relying on these checks.</p>':''}${facts.length?`<dl class="goal-facts">${facts.map(f=>`<div><dt><button type="button" class="text-button" data-goal-fact="${e(f.id)}" ${disabled?'disabled':''}>${e(f.label)}</button> <small>${e(f.state)}</small></dt><dd>${factValue(f)}</dd></div>`).join('')}</dl>`:'<p>No supplier requirements have been added yet.</p>'}<button type="button" class="text-button" data-goal-action="add-fact" ${disabled?'disabled':''}>Add a requirement</button>${review||(g.confirmed_requirement_version?'<p class="small-note">Review the confirmed set before relying on supplier checks.</p>':'<p class="small-note">Add requirements, then review and confirm them before supplier checks.</p>')}`;
+ }
+ 
+ export function renderGoalInputSettlement(data,stage='brief') {
+@@ -184,7 +192,7 @@
+     ${message(chatText(g.original_goal),{buyer:true,key:'goal:'+data.id})}
+     ${g.input_state==='ready'&&(data.documents||[]).length?`<section class="brief-review-data" aria-label="Saved documents"><h3>Saved documents</h3><ul>${data.documents.map(d=>{const selection=g.input_manifest?.documents?.find(item=>item.id===d.id);const state=d.extraction_status==='extracted'?'Text extracted':'Text needs attention';return `<li>${e(d.filename)} · ${state}${selection?.included===false?' · Not selected for brief preparation':''}</li>`;}).join('')}</ul><p>Documents are saved to this case. AI preparation is a separate step.</p></section>`:''}
+     ${priorPreparations.map(p=>`<p class="chat-caption" data-preparation-id="${e(p.id)}"><span>Earlier preparation · ${e(preparationLabels[p.status]||p.status)}</span>${preparationMetadata(p)}</p>`).join('')}
+-    ${prepared||facts.length?message(briefSummary(g,facts,review),{key:'brief:'+g.draft_version,metadata:preparationMatchesSummary?`<span>Preparation · Proposal saved</span>${preparationMetadata(preparation)}`:''}):''}
++    ${prepared||facts.length?message(briefSummary(g,facts,review,Boolean(data.documents?.length)),{key:'brief:'+g.draft_version,metadata:preparationMatchesSummary?`<span>Preparation · Proposal saved</span>${preparationMetadata(preparation)}`:''}):''}
+     ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></section>`:''}
+     ${!stopped&&!paused&&g.input_state==='ready'&&!preparation&&!g.pending_preparation?renderBriefAiStep(data,'intake'):''}
+     ${g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
+--- before/web/src/cases/goal-first.js
++++ after/web/src/cases/goal-first.js
+@@ -1,5 +1,5 @@
+ import {delegationReview,delegationPayload,delegationSummary} from './delegation.js';
+-import {renderBriefChat,renderBriefDetails,renderBriefAiStep,completeBriefAiStep,updateRequirementReview,confirmationIsCurrent,briefReplyContextReady} from './brief-chat.js';
++import {renderBriefChat,renderBriefDetails,renderSharedRequirementReview,renderBriefAiStep,completeBriefAiStep,updateRequirementReview,confirmationIsCurrent,briefReplyContextReady} from './brief-chat.js';
+ import {escapeHtml as e} from '../comparisons/table.js';
+ import {authorityPayload} from './authority.js';
+ 
+@@ -187,7 +187,7 @@
+   editor.addEventListener('submit',async event=>{
+     event.stopPropagation();
+     event.preventDefault();
+-    if(event.target.id==='goal-ai-editor-form'){await submit(event);return;}
++    if(['goal-ai-editor-form','goal-confirm-form'].includes(event.target.id)){await submit(event);return;}
+     if(isBusy())return;setBusy(true);
+     try {
+     const form=event.target,data=editorBasis||current(),g=data.goal_first;
+@@ -300,6 +300,7 @@
+     if(button.dataset.goalFact){editFact(g.facts.find(f=>f.id===button.dataset.goalFact));return true;}
+     if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document',requirement:'Existing confirmed requirement'})[s.kind]||s.kind)}${s.page?' · page '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
+     if(button.dataset.goalProposal){const turn=data.agent_conversations.find(t=>t.id===button.dataset.goalProposal);editor.innerHTML=`<header><h2>Proposed brief changes</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close proposal">×</button></header><p>Review these proposed facts before applying. Confirmed requirements stay unchanged.</p><ul>${turn.model.proposed_patch.facts.map(f=>`<li>${e(f.label)}: ${e(shown(f.value))}</li>`).join('')}</ul><button type="button" class="button button-primary" id="goal-apply-proposal">Apply to working brief</button>${errorLine}`;showEditor();editor.querySelector('#goal-apply-proposal').onclick=async()=>{try{await api.patchGoal(data.id,{...turn.model.proposed_patch,request_key:'proposal:'+turn.id,expected_draft_version:turn.model.proposed_draft_version});closeEditor();await refresh();}catch(error){fail(error,editor);}};return true;}
++    if(button.dataset.goalAction==='requirements'){editor.innerHTML=renderSharedRequirementReview(data);showEditor(true);const back=editor.querySelector('header [data-goal-editor-close]');if(back){back.textContent='← Back to specialist';back.setAttribute('aria-label','Back to specialist');}return true;}
+     if(button.dataset.goalAction==='add-fact'){editFact();return true;}
+     if(button.dataset.goalAction==='review-prepare'){
+       reviewPreparation(data);return true;
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -1221,7 +1221,7 @@
+   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
+   if(state.current.goal_first&&['desk','agent-brief'].includes(state.tab))$('tab-content').setAttribute('aria-labelledby','goal-workspace-heading');
+   $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+-  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin','<div class="goal-case-return"><button type="button" class="text-button" data-goal-view="agent-brief">← Sourcing Brief</button><span>Same sourcing case · specialist tools</span></div>'+renderGoalInputSettlement(state.current,state.tab.slice(6)));
++  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin','<div class="goal-case-return"><button type="button" class="text-button" data-goal-view="agent-brief">← Sourcing Brief</button><span>Same sourcing case · specialist tools</span></div>'+renderGoalInputSettlement(state.current,state.tab.slice(6))+`<section class="specialist-requirements" data-goal-workspace data-case-id="${escape(state.current.id)}"><div class="goal-main"><div id="goal-thread-scroll"><button type="button" class="text-button" data-goal-action="requirements">Review case requirements →</button></div></div></section>`);
+   if(state.current.goal_first)setGoalBusy(state.busy);
+   const nextThread=$('goal-thread-scroll');
+   if(nextThread)nextThread.scrollTop=previousGoal?.caseId===state.current.id&&!previousGoal.atEnd?previousGoal.top:nextThread.scrollHeight;
+@@ -2501,6 +2501,9 @@
+   if(state.current?.goal_first&&await goalFirst.click(event))return;
+   const button = event.target.closest("button");
+   if (!button || !state.current || state.busy) return;
++  if(button.dataset.simulateDraft){
++    await mutation(button,null,async()=>{await api.simulatePrototypeReply(state.current.id,button.dataset.simulateDraft);await refreshCurrent();toast('Simulated reply saved for review. No message was sent.');});return;
++  }
+   if(button.dataset.agentJob){
+     if((state.current.agent_jobs||[]).some(job=>job.id===button.dataset.agentJob&&capabilityOf(job)===state.tab.slice(6)))openSource(renderSavedJob(state.current,button.dataset.agentJob),button);
+     return;
+--- before/web/src/agents/workspace.css
++++ after/web/src/agents/workspace.css
+@@ -590,3 +590,5 @@
+ .agent-start-attachments .goal-file-label{flex:0 0 auto;width:auto}
+ .agent-start-attachments .small-note{flex:1 1 12rem;min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .agent-selected-files{flex:1 1 100%;font-size:var(--agent-meta-size);color:var(--muted);overflow-wrap:anywhere}.agent-selected-files:empty{display:none}
++
++.specialist-requirements{margin:0 0 12px}.specialist-requirements .goal-inline-editor{margin:8px 0 14px}
+--- before/web/tests/buyer-workspace.test.js
++++ after/web/tests/buyer-workspace.test.js
+@@ -503,7 +503,8 @@
+   assert.match(html, /Define/);
+   assert.match(html, /Explore/);
+   assert.equal((html.match(/class="journey-stage complete/g) || []).length, 1);
+-  assert.equal((html.match(/class="journey-stage current/g) || []).length, 1);
++  assert.doesNotMatch(html, /journey-stage current|aria-current="step"/);
++  for (const capability of ["brief","research","qualification","outreach","comparison"]) assert.match(html, new RegExp(`data-agent-stage="${capability}"[^>]*data-view="agent-${capability}"`));
+ });
+ 
+ test("goal-first work areas do not imply a mandatory sequence or confirm proposed facts", () => {
+@@ -530,6 +531,18 @@
+   assert.doesNotMatch(html,/Explore: (?:Complete|Working)|Engage: (?:Complete|Working)/);
+ });
+ 
++test("supplier simulation is clearly labelled and limited to constructed prototype cases", () => {
++ const item=caseRecord({data_label:'development_fixture',goal_first:{},suppliers:[{id:'supplier-1',name:'Synthetic supplier',data_label:'development_fixture'}],drafts:[{id:'draft-1',supplier_id:'supplier-1',surface:'rfq',status:'proposed',body:'A synthetic draft',source_ids:[],model:{},requirement_version:2}]});
++ const prototype=renderTab(item,'agent-outreach','supplier-1',{health:{prototype:{simulation_available:true}}});
++ assert.match(prototype,/data-simulate-draft="draft-1"/);
++ assert.match(prototype,/No message is sent and the reply needs your review/);
++ assert.doesNotMatch(prototype,/id="message-form"/);
++ const ordinary=renderTab({...item,data_label:'user_supplied'},'agent-outreach','supplier-1',{health:{prototype:{simulation_available:true}}});
++ assert.doesNotMatch(ordinary,/data-simulate-draft=/);
++ assert.doesNotMatch(renderTab(item,'agent-outreach','supplier-1',{health:{prototype:{}}}),/data-simulate-draft=/);
++ assert.doesNotMatch(renderTab(item,'agent-outreach','supplier-1',{health:{}}),/data-simulate-draft=/);
++});
++
+ test("a current decision package activates the recorded Decide stage", () => {
+   const item = caseRecord({
+     latest_decision_package: {
+@@ -539,7 +552,7 @@
+     },
+   });
+   assert.deepEqual(recordedJourney(item).recorded, [true, true, true, true, true]);
+-  assert.match(renderCaseJourney(item), /aria-current="step"[^>]*><span class="journey-index">05/);
++  assert.match(renderCaseJourney(item), /Decide: Decision ready/);
+ });
+ 
+ test("a manually uploaded offer does not complete other agents", () => {
+--- before/web/tests/agent-navigation.test.js
++++ after/web/tests/agent-navigation.test.js
+@@ -105,6 +105,15 @@
+  assert.doesNotMatch(html,/Reply pending/);
+ });
+ 
++test('long initial requests remain intact while the specialist instruction stays within its supported bound',()=>{
++ const request='A'.repeat(4001)+' END';
++ const item={id:'saved',description:request,status:'active',agent_conversations:[],goal_first:{entry_intent:'specialist_task'},agent_entries:{comparison:{first:{kind:'user_direct_new'}}}};
++ const html=renderAgentConversation(item,'comparison');
++ assert.ok(html.includes(request));
++ assert.match(html,/full request is saved above/);
++ assert.match(html,/maxlength="4000"[^>]*><\/textarea>/);
++});
++
+ test('feature-off direct entry preserves the legacy case and does not send when AI is unavailable',async()=>{
+  const sent=[],message='Please review this synthetic offer.',field={value:'',defaultValue:'',type:'textarea'};
+  const composer={id:'agent-conversation-form',elements:{message:field},dataset:{},querySelectorAll:()=>[field]};
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -9,6 +9,10 @@
+ Current source account · 31 October 2026. This source implements the approved four-role refactor. Runtime activation remains a separately controlled operation. Proposal: [Master v3.0](reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
+ 
+ ## One case, four roles, buyer authority
++
++The case work-area links open the matching specialist for both legacy and goal-first cases. In a goal-first specialist workspace, the buyer can review, add and confirm the same version-bound supplier requirements without moving to the Lead or delegating. Requests longer than the specialist's 4,000-character instruction limit remain visible in full as saved case text and require a separate bounded instruction. Brief and specialist review explicitly say document coverage has not been verified; source-linked, complete coverage across large documents is not implemented. A valid proposal and confirmation alone do not establish complete document coverage.
++
++An opt-in constructed prototype can record an explicitly simulated reply against a saved synthetic draft. The endpoint is absent from the normal app, requires a frozen constructed case and supplier, rechecks the current case, access and draft under the event write lock, and performs no send or model call. Buyer review remains required. Goal-first supplier sending is disabled, including sandbox sends; this fixture simulation does not enable it.
+ 
+ | Owner | Independent capability |
+ |---|---|
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -19,6 +19,7 @@
+ The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with compact Search and Your cases controls in a right column across desktop widths. When the window is squeezed, both columns and their gap contract together; the controls keep their internal layout and remain aligned with the specialist rows. Your cases is a peer heading level with Your sourcing specialists. Search appears beneath it in recorded mode, followed by the case list and All cases link; scenario mode omits Search. Their quieter controls follow the selected appearance and reading size while the specialist arrangement stays unchanged; open specialist work stays within the same left team column. Search and Your cases remain on the right throughout the transition. The larger falcon remains to the Lead’s left, with more connector clearance from the 10% narrower Lead. A centered lower rail keeps all three specialist drops equal. On the Lead card, **Start a case** opens the existing entry and **Review work** opens saved Lead cases; hover or keyboard focus explains each command. Neither starts execution or delegation. Select any card to open its existing workspace; the same four cards lift, glide and settle in a staggered sequence above the selected agent inside that specialist column. The active tab has a role-colored edge, tint and check mark. The falcon loading handoff is 20% shorter, with its connector, centre pulse, ring and color transitions kept in sync. The workspace slides in as the cards arrive. Its outline draws from the top centre in both directions while the tiles dock: each arrival completes another quarter, and the final tile completes both strokes at the bottom. The border settles into a fine, still outline in that role color. Direct workspace loads show the finished outline immediately. Narrower areas use two tab rows and retain Connections beside the portrait in the contained desktop layout. The return control restores the full layout. The compact Your cases panel distinguishes Lead coordination from focused specialist work; it grants no delegation. Expanded workspaces use open inner surfaces and fine dividers within that single outline, with form controls still defined. Appearance still applies; Quiet or system reduced motion skips tile travel and shows the completed outline immediately. This layout changes no case mode or delegated authority.
+ 
+ 1. Choose **Lead my case** or **Use a specialist** at New sourcing. Lead entry saves a request for review; it does not delegate. For an existing specialist case, use **Let the Lead coordinate → Use this case with the Lead** to review adoption of that same case. Settle native work and inputs first. Adoption retains specialist attachments without automatically selecting them as Brief inputs. The existing eight-document/forty-fact working-brief envelope remains; larger cases keep independent use. Supplier Intelligence has separate Research and Qualification tabs in the same case. Saving a task is not case delegation.
++   In a goal-first specialist workspace, **Review case requirements** uses the same shared, version-checked buyer confirmation without delegating to the Lead. A long saved request remains intact; supply a separate instruction within the specialist's displayed limit. Document coverage is not verified by preparation or confirmation: inspect the source for missing conditions before relying on a check. Complete large-document coverage remains pending.
+ 2. To delegate, review the exact scope, permitted work, absolute deadline, maximum Lead decisions and maximum work items. Review the exact `lead_decision` and `lead_review` data/service permissions in Lead AI setup. A decision uses at most two accounted calls: one decision and, for new prose, one complete support review. Both stay within the original deadline. This grants no additional operating budget or supplier authority.
+ 3. Review native Research scope separately and explicitly choose independent or delegated execution. An admitted investigation counts once at the parent; each reviewed candidate handoff counts separately. All native Research limits, private-source controls and review gates still apply.
+ 4. Pause/stop and recovery retain the original usage, deadlines, work-item identities and uncertain receipts. Never replay a pending/held Lead decision. Pause/resume and provider-setting changes alone do not create a fresh sourcing question or another failed-decision attempt. A changed input needs a fresh material basis and available original allowance. Reaching a ceiling returns control to the buyer. **Review delegation** shows the actual envelope and counters. **Close delegation** requires stopped/settled native work and preserves all usage. Pending Lead output requires recovery responsibility, proven original-owner exit and settled native records before it can be retired without replay. An expired/exhausted scope can be explicitly replaced; review every new bound. The closed envelope remains in history. Independent Research after closing requires a new request identity and retains the earlier native deadline and limits.
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,10 @@
+ # Saqr implementation status
++
++## Core workflow completion audit · 31 October 2026
++
++Direct specialist work areas now link to the corresponding tools for legacy and goal-first cases. Goal-first specialists can review and confirm shared requirements in place using the existing version and buyer-control checks, without Lead delegation. Long saved requests are preserved in full while a separate specialist instruction remains bounded. An opt-in constructed-only reply path records a fixed reviewable reply with no send or model call; current fixture inputs and access are rechecked under the event write lock. Goal-first sending remains disabled. The saved Lead brief and specialist review now explicitly state that document coverage is unverified.
++
++**Still incomplete:** a source-linked, reviewable coverage model and bounded processing for long documents exceeding the existing forty-fact/requirement envelope; a genuine end-to-end real-model case covering all capabilities and Lead coordination; and verified operational supplier correspondence. Native comparison can still report decision-ready against the selected confirmed requirements; the notices do not gate or prove complete document coverage. The saved user document's earlier uncertain provider request and reservation remain unresolved. Passing local tests or recording a simulated reply does not establish autonomous sourcing, complete extraction, supplier availability or production readiness. See the [completion audit](history/governance/core-workflow-completion-2026-10-31/REPORT.md).
+ 
+ ## Specialist workspace clarity · 31 October 2026
+ 
+--- before/web/src/agents/guide-content.js
++++ after/web/src/agents/guide-content.js
+@@ -10,7 +10,7 @@
+     returns: [['Unclear need', 'Return to you before changing a material requirement.'], ['Missing supplier fact', 'Save a specific question for Outreach; use the recorded answer when work continues.'], ['Changed offer or evidence', 'Repeat the affected checks before relying on an earlier result.']],
+     boundary: 'You approve material requirement changes, exceptions and commercial commitments. Saqr cannot award, sign, pay or purchase on your behalf.',
+     built: 'The Lead uses one bounded decision per material case state, with a separate complete support review for new strategy prose. Both calls are accounted and share the original deadline. Pause/resume cannot retry a failed decision without changed sourcing inputs. Private-derived questions and answers remain local through their provenance. The existing case executor runs eligible native work; deterministic continuations and polling do not request another Lead decision. Research has one parent work-item charge and retains all native counters, review and permissions. Pause, failure and recovery retain original limits. Existing specialist cases can enter the Lead review without duplication. Closing a settled delegation returns control to independent specialists; an explicitly reviewed replacement archives the previous scope and counters. The four roles share saved cases, evidence, permissions and usage records. They are responsibilities within one system; the diagram does not mean four model services run at once. Context control uses transparent rules at defined workflow boundaries; an ordinary chat reply is not evidence of an ACC intervention or measured controller benefit. Qualification, Outreach, Commercial Intelligence and legacy Brief advisory use generic v7. Before native readiness and reservation, Model Service selects the finite IFM/K2 conversation profile: up to 32,768 output tokens / 120 seconds / high reasoning, with canonical JSON syntax and terminal usage. Other providers/replay retain 1,024 / 35 and their existing reasoning behavior. Complete substantive schema and exact citation checks remain; requested display titles keep their native fallback. Goal-first Brief preparation v15 asks IFM/K2 for one bounded complete canonical JSON response. Only a completed stop response is accepted; unexpected tools are rejected. A small validated format example supplies no case evidence. It returns data for buyer review and requests or executes no tool, sourcing action or follow-up model turn. High effort and the existing 32,768-output-token /120-second bound are selected before permission, fingerprint and reservation. Other providers/replay retain canonical Brief 4,096 /120/low. Advisory v8 keeps the shared finite conversation profile. Complete native schema, exact source and buyer-confirmation checks remain; malformed or incomplete output is rejected without repair. The earlier v9 success and rejected v10–v12 candidates remain in Implementation status, which owns actual activation, latency and limitations. Source checks alone prove no native success, general speed, independent quality or deployment readiness. Billing reconciliation needs the exact reviewed AED amount; structured assertions bind the native reservation and any supplied case/operation/model identities. Completion evidence alone cannot settle money, and missing per-attempt usage cannot be replaced by dashboard aggregates. No chat can apply a sourcing action, and unreported usage stays unknown.',
+-    pending: 'Independent quality testing, real supplier confirmations and checks on the machine chosen for deployment remain outstanding. Live Outlook correspondence is planned work.',
++    pending: 'Independent quality testing, complete source-linked coverage of large documents, real supplier confirmations and checks on the machine chosen for deployment remain outstanding. Live Outlook correspondence is planned work. Specialists can review shared requirements without delegating to the Lead.',
+     start: ['Your purchasing goal', 'One saved case. Proposed facts, confirmed requirements and operating authority stay distinct.'],
+     steps: [
+       [roleLabel('brief'), 'Choose the next useful work', 'Save the goal. Use the Lead or any specialist independently, or explicitly delegate scope, permitted work, decision and work-item ceilings, and an absolute deadline.'],
+--- before/backend/src/saqr/prototype_workspace.py
++++ after/backend/src/saqr/prototype_workspace.py
+@@ -23,6 +23,8 @@
+         auth_settings=AuthSettings(environment='development', mode='development',
+                                    local_origin=f'http://127.0.0.1:{port}'))
+     app.state.prototype = PrototypeAllowance(app.state.repository)
++    from saqr.prototype_simulation import install_simulation
++    install_simulation(app)
+     return app
+ 
+ 
+--- before/web/src/api.js
++++ after/web/src/api.js
+@@ -149,6 +149,7 @@
+   addEvidence: (id, body) => send(`${casePath(id)}/evidence`, body),
+   reconcileBudget: (id, reservation, body) => send(`${casePath(id)}/operating-budget/${encodeURIComponent(reservation)}/reconcile`, body),
+   recordReply: (id, body) => send(`${casePath(id)}/events`, body),
++  simulatePrototypeReply: (id, draftId) => send(`${casePath(id)}/prototype/simulated-reply`, {draft_id:draftId}),
+   sendMessage: (id, body) => send(`${casePath(id)}/messages`, body),
+   reviewMessage: (id, message, body) =>
+     send(`${casePath(id)}/messages/${encodeURIComponent(message)}/review`, body),
+--- before/web/src/cases/workspace.js
++++ after/web/src/cases/workspace.js
+@@ -60,8 +60,8 @@
+   let work = "";
+   if (stage === "brief") work = `<section class="agent-requirements-review"><header><h3>Your purchasing requirements</h3><span>Version ${data.active_requirement_version}</span></header><p>Check what suppliers must provide. Chat suggestions become requirements only when you review and save them.</p>${data.requirements?.requirements?.length?`<dl class="agent-requirement-summary">${data.requirements.requirements.map(item=>`<div><dt>${e(item.label)}<small>${item.mandatory?'Must-have':'Preference'}</small></dt><dd>${e(({lte:'At most ',gte:'At least ',contains:'Includes ',true:'Required · '}[item.operator]||'')+valueText(item.value))}${item.unit?' '+e(item.unit):''}</dd></div>`).join('')}</dl>`:'<p class="agent-requirements-empty">No purchasing requirements saved yet. Start with the conversation, then review the proposed brief here.</p>'}<p id="brief-proposal-notice" role="status"></p><section data-record-section id="agent-requirements-editor"><h3 class="record-section-heading">${data.requirements?.requirements?.length?'Review & edit requirements':'Add purchasing requirements'}</h3>${renderRequirements(data)}</section>${renderQuestionForms(data)}</section><section data-record-section id="agent-brief-drafting" class="agent-brief-drafting"><h3 class="record-section-heading">Draft the brief from your saved request</h3><form id="agent-brief-form" class="editor-section"><h3>Describe what you need</h3><label>Your purchasing need<textarea name="description" minlength="10" maxlength="10000" required rows="4">${e(data.description)}</textarea></label><button class="button button-primary" type="submit" ${data.status === "stopped" ? "disabled" : ""}>Help me build the brief</button><p class="form-error" role="alert" hidden></p></form></section>${renderK2Field(data, { surface: "brief", title: "Supplier-ready brief wording", text: data.description, hint: "Prepare clearer wording from the confirmed requirements." })}`;
+   if (stage === "research") work = renderResearch(data, options.health, options.preferences);
+-  if (stage === "qualification") work = `${supplierIntake(data)}<section class="editor-section"><h3>Check suppliers against the brief</h3><p>A failed mandatory condition blocks the supplier. Missing evidence stays unknown. Inspect the source beside each result.</p><button class="button button-primary" type="button" data-action="qualify" ${data.status === "stopped" || !data.requirements?.requirements?.length || !data.suppliers.length ? "disabled" : ""}>Check current suppliers</button>${!data.requirements?.requirements?.length?'<p class="agent-notice">Confirm the purchasing requirements before checking supplier fit.</p>':""}${(data.qualifications || []).some(row => row.is_stale) ? '<p class="stale-warning">Case changed. Check again before relying on these results.</p>' : ""}${(data.qualifications || []).filter(row => !row.is_stale).map((row) => `<article class="editor-section"><h4>${e(row.supplier_name)}</h4>${row.gates.map((gate) => `<p><strong>${e(gate.label)}: ${gate.status === "pass" ? "Meets requirement" : gate.status === "fail" ? "Does not meet requirement" : "Evidence needed"}</strong><br>${e(qualificationExplanation(data, gate))} ${gate.evidence_id ? `<button class="text-button" type="button" data-evidence="${e(gate.evidence_id)}">Check source ↗</button>` : ""}</p>`).join("")}<button class="text-button" type="button" data-view="suppliers" data-supplier="${e(row.supplier_id)}">Review this supplier →</button></article>`).join("") || ((data.qualifications || []).some(row => row.is_stale) ? "<p>Earlier checks remain in the saved case history. Use Check current suppliers above to assess the confirmed brief.</p>" : "<p>No supplier assessment yet. Add a supplied candidate here or inherit one from Market Research, then check its evidence.</p>")}<button class="text-button" type="button" data-view="evidence">Add or review supporting evidence →</button></section>`;
+-  if (stage === "outreach") work = renderOutreachResearchQuestions(data, supplierId||data.suppliers[0]?.id) + renderOutreach(data, supplierId);
++  if (stage === "qualification") work = `${supplierIntake(data)}<section class="editor-section"><h3>Check suppliers against the requirements</h3><p>A failed mandatory condition blocks the supplier. Missing evidence stays unknown. Inspect the source beside each result.</p><button class="button button-primary" type="button" data-action="qualify" ${data.status === "stopped" || !data.requirements?.requirements?.length || !data.suppliers.length ? "disabled" : ""}>Check current suppliers</button>${!data.requirements?.requirements?.length?'<p class="agent-notice">Confirm the purchasing requirements before checking supplier fit.</p>':""}${(data.qualifications || []).some(row => row.is_stale) ? '<p class="stale-warning">Case changed. Check again before relying on these results.</p>' : ""}${(data.qualifications || []).filter(row => !row.is_stale).map((row) => `<article class="editor-section"><h4>${e(row.supplier_name)}</h4>${row.gates.map((gate) => `<p><strong>${e(gate.label)}: ${gate.status === "pass" ? "Meets requirement" : gate.status === "fail" ? "Does not meet requirement" : "Evidence needed"}</strong><br>${e(qualificationExplanation(data, gate))} ${gate.evidence_id ? `<button class="text-button" type="button" data-evidence="${e(gate.evidence_id)}">Check source ↗</button>` : ""}</p>`).join("")}<button class="text-button" type="button" data-view="suppliers" data-supplier="${e(row.supplier_id)}">Review this supplier →</button></article>`).join("") || ((data.qualifications || []).some(row => row.is_stale) ? "<p>Earlier checks remain in the saved case history. Use Check current suppliers above to assess the confirmed requirements.</p>" : "<p>No supplier assessment yet. Add a supplied candidate here or inherit one from Market Research, then check its evidence.</p>")}<button class="text-button" type="button" data-view="evidence">Add or review supporting evidence →</button></section>`;
++  if (stage === "outreach") work = renderOutreachResearchQuestions(data, supplierId||data.suppliers[0]?.id) + renderOutreach(data, supplierId, options.health);
+   return `<div class="content-limit agent-workspace agent-${e(stage)}">${heading}${stage==='research'?work:renderAgentWorkLayout(data,stage,`<section class="agent-role-tools">${work}</section>`,options.health,stage==='brief'?null:(supplierId||data.suppliers[0]?.id),options.preferences)}</div>`;
+ }
+ 
+@@ -69,17 +69,20 @@
+   return `<section data-record-section class="editor-section" ><h3 class="record-section-heading">Add a supplied candidate</h3><p>Use a supplier you already know. Market Research does not have to run first.</p><form id="supplier-form" class="agent-form"><div class="agent-fields"><label>Supplier name<input name="name" minlength="2" maxlength="180" required></label><label>Website<input name="website" type="url"></label></div><button class="button button-secondary" type="submit" ${data.status==='stopped'?'disabled':''}>Add candidate</button><p class="form-error" role="alert" hidden></p></form><button type="button" class="text-button" data-view="evidence">Add supporting evidence →</button></section>`;
+ }
+ 
+-function renderOutreach(data, supplierId) {
++function renderOutreach(data, supplierId, health={}) {
+   const supplier=data.suppliers.find(s=>s.id===supplierId)||data.suppliers[0];
+   if(!supplier) return `<div class="agent-notice"><strong>Add the supplier you want to work with.</strong><p>Provide its identity and the communication goal. Research and qualification do not need to run just to prepare wording.</p></div>${supplierIntake(data)}`;
+   const id=supplier.id, messages=(data.messages||[]).filter(m=>m.supplier_id===id);
++  const simulated=health?.prototype?.simulation_available===true&&data.data_label==='development_fixture'&&supplier.data_label==='development_fixture';
++  const drafts=(data.drafts||[]).filter(d=>d.supplier_id===id&&['rfq','clarification'].includes(d.surface)&&['proposed','applied'].includes(d.status));
++  const simulation=simulated&&drafts.length?`<section class="editor-section"><h3>Simulated supplier reply</h3><p>Constructed case only. No message is sent and the reply needs your review.</p>${drafts.map(d=>`<button type="button" class="button button-secondary" data-simulate-draft="${e(d.id)}">Simulate reply to ${e(d.surface==='rfq'?'request':'clarification')}</button>`).join('')}</section>`:'';
+   const rfq=`Please describe an offer for the current purchasing need: ${data.description}. State inclusions, exclusions, delivery and commercial conditions. No purchase commitment is made.`;
+   const clarification='Please confirm the missing scope and terms for this purchasing need. Preserve any unresolved dates, capacities and conditions. No purchase commitment is made.';
+-  return `<div class="agent-grid"><div class="agent-main"><nav class="agent-supplier-picker" aria-label="Choose a supplier">${data.suppliers.map(s=>`<button class="button button-secondary" type="button" data-view="agent-outreach" data-supplier="${e(s.id)}" aria-current="${s.id===id?'true':'false'}">${e(s.name)}</button>`).join('')}</nav><div class="agent-notice"><strong>${e(supplier.name)}</strong><p>Messages currently go to the local test mailbox. Live delivery is not connected.</p></div>${renderK2Field(data,{surface:'rfq',supplierId:id,title:'Request wording',text:rfq,hint:'Prepare a request for this supplier. Applying wording does not send it.'})}${renderK2Field(data,{surface:'clarification',supplierId:id,title:'Clarification or negotiation wording',text:clarification,hint:'Describe the questions or revision you want. Buyer authority and supplier facts remain unchanged.'})}${renderCorrespondence(data,id,messages)}<section data-record-section class="editor-section"><h3 class="record-section-heading">Record a supplier reply</h3>${replyForm(id,data.status==='stopped')}</section></div><aside class="agent-summary"><section><h3>Sending and authority</h3><p>Drafting is available here. Sending still requires the current buyer mandate. No purchase, price acceptance or contract commitment is delegated.</p><button type="button" class="text-button" data-view="authority">Review authority →</button></section><section data-record-section><h3 class="record-section-heading">Send a sandbox message</h3><form id="message-form" data-supplier="${e(id)}" class="agent-form"><label>Purpose<select name="action_type"><option value="clarify_terms">Clarify terms</option><option value="sandbox_send">Request quotation</option><option value="follow_up">Follow up</option><option value="request_revision">Request revision</option></select></label><label>Subject<input name="subject" required value="Clarification — ${e(currentTitle(data))}"></label><label>Message<textarea name="body" rows="5" required>${e(clarification)}</textarea></label><button type="submit" class="button button-primary" ${data.status==='stopped'?'disabled':''}>Send to sandbox</button><p class="form-error" role="alert" hidden></p></form></section>${supplierIntake(data)}</aside></div>`;
++  return `<div class="agent-grid"><div class="agent-main"><nav class="agent-supplier-picker" aria-label="Choose a supplier">${data.suppliers.map(s=>`<button class="button button-secondary" type="button" data-view="agent-outreach" data-supplier="${e(s.id)}" aria-current="${s.id===id?'true':'false'}">${e(s.name)}</button>`).join('')}</nav><div class="agent-notice"><strong>${e(supplier.name)}</strong><p>${data.goal_first?'Supplier sending is disabled for this case.':'Messages currently go to the local test mailbox. Live delivery is not connected.'}</p></div>${renderK2Field(data,{surface:'rfq',supplierId:id,title:'Request wording',text:rfq,hint:'Prepare a request for this supplier. Applying wording does not send it.'})}${renderK2Field(data,{surface:'clarification',supplierId:id,title:'Clarification or negotiation wording',text:clarification,hint:'Describe the questions or revision you want. Buyer authority and supplier facts remain unchanged.'})}${simulation}${renderCorrespondence(data,id,messages)}<section data-record-section class="editor-section"><h3 class="record-section-heading">Record a supplier reply</h3>${replyForm(id,data.status==='stopped')}</section></div><aside class="agent-summary"><section><h3>Sending and authority</h3><p>Drafting is available here. Sending still requires the current buyer mandate. No purchase, price acceptance or contract commitment is delegated.</p><button type="button" class="text-button" data-view="authority">Review authority →</button></section>${data.goal_first?'<p class="small-note">Supplier sending is disabled for this case.</p>':`<section data-record-section><h3 class="record-section-heading">Send a sandbox message</h3><form id="message-form" data-supplier="${e(id)}" class="agent-form"><label>Purpose<select name="action_type"><option value="clarify_terms">Clarify terms</option><option value="sandbox_send">Request quotation</option><option value="follow_up">Follow up</option><option value="request_revision">Request revision</option></select></label><label>Subject<input name="subject" required value="Clarification — ${e(currentTitle(data))}"></label><label>Message<textarea name="body" rows="5" required>${e(clarification)}</textarea></label><button type="submit" class="button button-primary" ${data.status==='stopped'?'disabled':''}>Send to sandbox</button><p class="form-error" role="alert" hidden></p></form></section>`}${supplierIntake(data)}</aside></div>`;
+ }
+ 
+ function renderCorrespondence(data,id,messages) {
+-  return `<section class="correspondence"><div class="section-heading"><div><h3>Supplier correspondence</h3><p>One controlled thread · local sandbox delivery only</p></div></div>${messages.length ? `<ol class="message-list">${messages.map((message) => `<li data-message-id="${e(message.id)}" tabindex="-1"><div class="message-head"><strong>${e(message.subject)}</strong><span>${message.direction === "inbound" ? "Supplier reply" : "Saqr"} · ${e(label(message.status))} · ${date(message.created_at)}</span></div><pre>${e(message.body)}</pre>${message.direction === "inbound" && message.status === "needs_review" ? `<form class="message-review-form" data-message="${message.id}" data-supplier="${id}"><label>Review note<input name="note" required minlength="3" maxlength="1000" placeholder="What did you verify or leave unresolved?"></label><label class="checkbox-label"><input name="include_quote" type="checkbox"> Capture quotation terms from this reply</label><div class="quote-inputs form-grid" hidden>${quoteFields()}</div><p class="small-note">Check this exact reply. Captured terms will cite its original passage; empty fields stay unknown.</p><button type="submit" class="button button-secondary" ${data.status === "stopped" ? "disabled" : ""}>Mark this reply reviewed</button><p class="form-error" role="alert" hidden></p></form>` : ""}</li>`).join("")}</ol>` : '<p class="muted">No correspondence has been recorded. Continue sourcing to prepare permitted routine messages.</p>'}</section>`;
++  return `<section class="correspondence"><div class="section-heading"><div><h3>Supplier correspondence</h3><p>${data.goal_first ? 'Recorded correspondence · sending disabled for this case' : 'One controlled thread · local sandbox delivery only'}</p></div></div>${messages.length ? `<ol class="message-list">${messages.map((message) => `<li data-message-id="${e(message.id)}" tabindex="-1"><div class="message-head"><strong>${e(message.subject)}</strong><span>${message.direction === "inbound" ? "Supplier reply" : "Saqr"} · ${e(label(message.status))} · ${date(message.created_at)}</span></div><pre>${e(message.body)}</pre>${message.direction === "inbound" && message.status === "needs_review" ? `<form class="message-review-form" data-message="${message.id}" data-supplier="${id}"><label>Review note<input name="note" required minlength="3" maxlength="1000" placeholder="What did you verify or leave unresolved?"></label><label class="checkbox-label"><input name="include_quote" type="checkbox"> Capture quotation terms from this reply</label><div class="quote-inputs form-grid" hidden>${quoteFields()}</div><p class="small-note">Check this exact reply. Captured terms will cite its original passage; empty fields stay unknown.</p><button type="submit" class="button button-secondary" ${data.status === "stopped" ? "disabled" : ""}>Mark this reply reviewed</button><p class="form-error" role="alert" hidden></p></form>` : ""}</li>`).join("")}</ol>` : '<p class="muted">No correspondence has been recorded. Continue sourcing to prepare permitted routine messages.</p>'}</section>`;
+ }
+ 
+ function qualificationExplanation(data, gate) {
+--- before/backend/src/saqr/workflows/case_flow.py
++++ after/backend/src/saqr/workflows/case_flow.py
+@@ -428,7 +428,7 @@
+         )
+ 
+     def process_event(
+-        self, case_id: str, *, event_id: str, event_type: str, payload: dict[str, Any]
++        self, case_id: str, *, event_id: str, event_type: str, payload: dict[str, Any], _precondition=None
+     ) -> dict[str, Any]:
+         """Receipt, message, supplied quotation and resume marker commit together."""
+         from saqr.contracts.schemas import QuotationInput
+@@ -456,6 +456,8 @@
+                 quotation['currency'] = offer.currency
+         now = utc_now()
+         with self.repository.database.transaction() as connection:
++            if _precondition is not None:
++                _precondition(connection)
+             prior = connection.execute(
+                 "SELECT case_id,outcome FROM events WHERE event_id=?", (event_id,)
+             ).fetchone()
+--- before/docs/prototype.md
++++ after/docs/prototype.md
+@@ -42,4 +42,6 @@
+ 
+ The builder uses native case evidence, the index-first checkpoint, explicit constructed buyer statements and exact requirement confirmation. Simulated inbound events are idempotent and cannot accept terms, send a message or exercise buyer authority. Software checks and synthetic functional outcomes establish neither independent sourcing quality nor real supplier availability, ACC benefit, production readiness, faculty acceptance or completed academic study runs. Earlier [repair evidence](history/governance/prototype-repair-2026-10-31/REPORT.md) remains preserved.
+ 
++The opt-in prototype also provides a **Simulate supplier reply** control for an eligible frozen constructed case, constructed supplier and current saved draft. The control appears only when the running backend advertises its simulation endpoint, so an older process cannot display a nonfunctional action after a frontend refresh. The fixed illustrative reply is recorded as needing buyer review; no outgoing message or model request is made. This control is absent from the normal application and unavailable for private or changed inputs. Goal-first sandbox sending itself remains disabled. A source-code change does not update an already-running inspection instance; activation is a separate operational step.
++
+ The [structural repair audit](history/governance/prototype-structural-repair-2026-10-31/REPORT.md) preserves the preceding offline repair checkpoint. The [latest bounded verification](history/governance/prototype-verification-4-2026-10-31/REPORT.md) adds real-model acceptance: two supported Lead decisions, three completed native work items and a buyer handoff; Research’s single correction passed a fresh eleven-item complete review. Research remains a provisional Partial candidate result because availability and delivery are unknown. The earlier failed reviews and unknown accounting records remain preserved rather than rewritten.
+--- before/web/src/agents/working-sheet.js
++++ after/web/src/agents/working-sheet.js
+@@ -46,7 +46,7 @@
+     const checks=(data.qualifications||[]).filter(q=>!q.is_stale);
+     const gates=checks.flatMap(q=>(q.gates||[]).map(g=>({...g,supplier:q.supplier_name})));
+     const confirmed=data.goal_first?data.goal_first.confirmed_requirement_version!=null:requirements.length>0;
+-    summary=gates.length?'Each saved check follows the confirmed requirement. Missing evidence stays unknown.':confirmed?'Review supplier evidence against your confirmed requirements before checking fit.':'Confirm the brief and review supplier evidence before checking fit.';
++    summary=gates.length?'Each saved check follows the confirmed requirement. Missing evidence stays unknown.':confirmed?'Review supplier evidence against your confirmed requirements before checking fit.':'Confirm the case requirements and review supplier evidence before checking fit.';
+     metrics=gates.length?[[gates.filter(g=>g.status==='pass').length,'meets'],[gates.filter(g=>g.status==='fail').length,'fails'],[gates.filter(g=>g.status==='unknown').length,'unknown']]:[[suppliers.length,'suppliers'],[requirements.length,'requirements'],[(data.evidence||[]).length,'sources']];
+     rows=gates.slice(0,3).map(g=>row(g.label,g.supplier,{pass:'Meets',fail:'Fails',unknown:'Unknown'}[g.status]||'Unknown',g.evidence_id?`data-evidence="${e(g.evidence_id)}"`:`data-agent-section="${tools(stage)}"`,g.status==='pass'?'verified':g.status==='fail'?'authority':'review'));
+     label='Review supplier checks';note='A failed must-have condition blocks fit. Earlier checks stay in the saved case.';
+--- before/web/tests/working-sheet.test.js
++++ after/web/tests/working-sheet.test.js
+@@ -33,10 +33,10 @@
+  const requirements=[{key:'seat',label:'Seat height',mandatory:true,value:44}],record={...data,requirements:{requirements}};
+  assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Review supplier evidence against your confirmed requirements/);
+  assert.match(renderWorkingSheet({...record,goal_first:{confirmed_requirement_version:2}},'qualification'),/class="sheet-summary">Review supplier evidence against your confirmed requirements/);
+- assert.doesNotMatch(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Confirm the brief/);
+- assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:null}},'qualification').summary,/Confirm the brief/);
++ assert.doesNotMatch(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Confirm the case requirements/);
++ assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:null}},'qualification').summary,/Confirm the case requirements/);
+  assert.match(sheetModel(record,'qualification').summary,/Review supplier evidence against your confirmed requirements/);
+- assert.match(sheetModel(data,'qualification').summary,/Confirm the brief/);
++ assert.match(sheetModel(data,'qualification').summary,/Confirm the case requirements/);
+ });
+ test('empty Outreach is not saved work and actual messages or selected saved wording retain their state',()=>{
+  assert.equal(sheetModel(data,'outreach').status,'Not started');
+--- before/backend/src/saqr/api/app.py
++++ after/backend/src/saqr/api/app.py
+@@ -665,7 +665,8 @@
+             "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
+             "external_actions": "disabled",
+             "goal_first_entry": settings.goal_first_enabled(),
+-            **({'prototype': {k: v for k, v in app.state.prototype.snapshot().items() if k != 'attempts'}}
++            **({'prototype': {**{k: v for k, v in app.state.prototype.snapshot().items() if k != 'attempts'},
++                               'simulation_available': bool(getattr(app.state, 'prototype_simulation_available', False))}}
+                if getattr(app.state, 'prototype', None) else {}),
+             "research_categories": catalogue.names(),
+             "validated_scope": {
+--- /dev/null
++++ after/backend/src/saqr/prototype_simulation.py
+@@ -0,0 +1,65 @@
++"""A bounded fixture-only supplier reply. It never sends or calls a model."""
++from hashlib import sha256
++
++from fastapi import Request
++from pydantic import BaseModel, ConfigDict, Field
++
++from saqr.controls.provider_data import source_digest
++
++
++class SimulatedReply(BaseModel):
++    model_config = ConfigDict(extra='forbid')
++    draft_id: str = Field(min_length=3, max_length=160)
++
++
++def install_simulation(app):
++    app.state.prototype_simulation_available = True
++    @app.post('/api/cases/{case_id}/prototype/simulated-reply')
++    def simulated_reply(case_id: str, payload: SimulatedReply, request: Request):
++        repo = app.state.repository
++        case = repo.require_case(case_id)
++        if case['data_label'] != 'development_fixture' or case['status'] == 'stopped':
++            raise PermissionError('Simulation requires an active constructed prototype case')
++        draft = repo.database.fetch_one('SELECT * FROM generation_drafts WHERE id=? AND case_id=?', (payload.draft_id, case_id))
++        if not draft or draft['surface'] not in {'rfq', 'clarification'} or draft['status'] not in {'proposed', 'applied'} or not draft['supplier_id'] or not draft['body'].strip():
++            raise ValueError('Choose a saved synthetic supplier draft first')
++        supplier = repo.require_supplier(case_id, draft['supplier_id'])
++        if supplier['data_label'] != 'development_fixture':
++            raise PermissionError('Simulation requires a constructed supplier')
++        frozen = repo.database.fetch_one('SELECT digest FROM prototype_inputs WHERE case_id=?', (case_id,))
++        if not frozen:
++            raise PermissionError('This case has no frozen constructed prototype inputs')
++        event_id = 'prototype-reply-' + sha256((case_id + ':' + payload.draft_id).encode()).hexdigest()
++        previous = repo.database.fetch_one('SELECT case_id,outcome FROM events WHERE event_id=?', (event_id,))
++        if previous:
++            if previous['case_id'] != case_id:
++                raise PermissionError('The simulated event belongs to another case')
++            return {'event_id': event_id, 'status': 'duplicate_ignored', 'outcome': previous['outcome']}
++        def current_synthetic_case(connection):
++            principal = app.state.access.get_principal(request.state.principal.id)
++            if not app.state.access.permits(principal, 'case:operate', case_id)[0]:
++                raise PermissionError('Current case operation access is required')
++            current = connection.execute('SELECT data_label,status FROM cases WHERE id=?', (case_id,)).fetchone()
++            latest = connection.execute('SELECT * FROM generation_drafts WHERE id=? AND case_id=?', (payload.draft_id, case_id)).fetchone()
++            target = connection.execute('SELECT data_label FROM suppliers WHERE id=? AND case_id=?', (draft['supplier_id'], case_id)).fetchone()
++            locked = connection.execute('SELECT digest FROM prototype_inputs WHERE case_id=?', (case_id,)).fetchone()
++            if not current or current['data_label'] != 'development_fixture' or current['status']=='stopped' or not target or target['data_label']!='development_fixture' or not locked:
++                raise PermissionError('The constructed case or supplier is no longer available')
++            if not latest or latest['supplier_id'] != draft['supplier_id'] or latest['surface'] not in {'rfq','clarification'} or latest['status'] not in {'proposed','applied'} or not latest['body'].strip():
++                raise ValueError('Review the current synthetic supplier draft')
++            # A competing request may have committed the same event after the
++            # initial read. Its reply changes the source digest, so recognize it
++            # under the write lock before checking the original frozen inputs.
++            existing = connection.execute('SELECT case_id FROM events WHERE event_id=?', (event_id,)).fetchone()
++            if existing:
++                if existing['case_id'] != case_id:
++                    raise PermissionError('The simulated event belongs to another case')
++                return
++            if locked['digest'] != source_digest(repo, case_id):
++                raise PermissionError('The frozen synthetic case inputs changed; simulation is unavailable')
++            if latest['context_fingerprint'] != repo.context_fingerprint(case_id, draft['supplier_id']):
++                raise ValueError('The draft belongs to earlier case context; review a current draft')
++        return app.state.flow.process_event(case_id, event_id=event_id, event_type='supplier_reply', payload={
++            'supplier_id': draft['supplier_id'],
++            'subject': 'Simulated supplier reply · no message sent',
++            'body': 'Simulated reply for a constructed case: quantity 2, unit price AED 100, delivery 5 days. These illustrative terms need buyer review; no real supplier was contacted.'}, _precondition=current_synthetic_case)
+--- /dev/null
++++ after/tests/integration/test_prototype_simulation.py
+@@ -0,0 +1,207 @@
++"""Constructed-only reply simulation has no supplier or provider side effects."""
++import pytest
++
++from saqr.controls.operations import acting_as
++from saqr.prototype import PrototypeAllowance
++from saqr.prototype_simulation import install_simulation
++from saqr.storage.database import utc_now
++from test_goal_first_intake import enable, create
++
++
++def make_draft(repo, case, supplier):
++    now=utc_now(); fingerprint=repo.context_fingerprint(case,supplier)
++    repo.database.execute('''INSERT INTO generation_drafts
++      (id,case_id,supplier_id,surface,request_key,context_fingerprint,requirement_version,input_text,body,status,created_at,updated_at)
++      VALUES (?,?,?,'rfq','simulation-draft',?,1,'Constructed request','Synthetic request wording','proposed',?,?)''',
++      ('draft-simulated',case,supplier,fingerprint,now,now))
++
++
++@pytest.mark.parametrize('goal_first',[False,True])
++def test_constructed_reply_is_idempotent_reviewable_and_never_sends(client,goal_first):
++    actor=enable(client);repo=client.app.state.repository
++    client.app.state.prototype=PrototypeAllowance(repo);install_simulation(client.app)
++    assert client.get('/api/runtime-status').json()['prototype']['simulation_available'] is True
++    with acting_as(actor): case=client.app.state.flow.create_development_scenario()
++    client.app.state.access.grant_case(actor,case,'owner',granted_by=actor)
++    view=repo.get_case_view(case);supplier=view['suppliers'][0]['id']
++    if goal_first:
++        from saqr.storage.working_brief import WorkingBrief
++        WorkingBrief(repo).adopt(case,{'request_key':'simulation-adopt','expected_context_fingerprint':view['context_fingerprint'],
++            'expected_native_requirement_version':view['active_requirement_version'],'expected_authority_version':view['active_authority_version']},actor)
++    client.app.state.prototype.approve_synthetic_inputs(case);make_draft(repo,case,supplier)
++    path=f'/api/cases/{case}/prototype/simulated-reply'
++    response=client.post(path,json={'draft_id':'draft-simulated'})
++    assert response.status_code==200,response.text
++    assert client.post(path,json={'draft_id':'draft-simulated'}).json()['status']=='duplicate_ignored'
++    message=repo.database.fetch_one('SELECT * FROM messages WHERE case_id=?',(case,))
++    assert message['direction']=='inbound' and message['status']=='needs_review'
++    assert 'Simulated' in message['subject'] and 'no real supplier' in message['body']
++    assert repo.database.fetch_all('SELECT * FROM outbox WHERE case_id=?',(case,))==[]
++    assert repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?',(case,))==[]
++    reviewed=client.post(f'/api/cases/{case}/messages/{message["id"]}/review',json={'note':'Reviewed the constructed reply'})
++    assert reviewed.status_code==200,reviewed.text
++    assert repo.database.fetch_one('SELECT status FROM messages WHERE id=?',(message['id'],))['status']=='reviewed'
++
++
++def test_private_or_changed_case_cannot_be_used_for_simulation(client):
++    actor=enable(client);repo=client.app.state.repository
++    client.app.state.prototype=PrototypeAllowance(repo);install_simulation(client.app)
++    private=create(client)['id']
++    assert client.post(f'/api/cases/{private}/prototype/simulated-reply',json={'draft_id':'missing'}).status_code in {400,403,409}
++    with acting_as(actor): case=client.app.state.flow.create_development_scenario()
++    client.app.state.access.grant_case(actor,case,'owner',granted_by=actor)
++    supplier=repo.get_case_view(case)['suppliers'][0]['id']
++    client.app.state.prototype.approve_synthetic_inputs(case);make_draft(repo,case,supplier)
++    repo.database.execute('UPDATE cases SET description=? WHERE id=?',('Changed case inputs',case))
++    result=client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'draft-simulated'})
++    assert result.status_code in {400,403,409}
++    assert not repo.database.fetch_all('SELECT * FROM messages WHERE case_id=?',(case,))
++
++
++def test_late_case_change_is_rechecked_under_the_event_write_lock(client,monkeypatch):
++    actor=enable(client);repo=client.app.state.repository
++    client.app.state.prototype=PrototypeAllowance(repo);install_simulation(client.app)
++    with acting_as(actor): case=client.app.state.flow.create_development_scenario()
++    client.app.state.access.grant_case(actor,case,'owner',granted_by=actor)
++    supplier=repo.get_case_view(case)['suppliers'][0]['id']
++    client.app.state.prototype.approve_synthetic_inputs(case);make_draft(repo,case,supplier)
++    original=client.app.state.flow.process_event
++    def changed(*args,**kwargs):
++        repo.database.execute('UPDATE cases SET description=? WHERE id=?',('Changed just before event',case))
++        return original(*args,**kwargs)
++    monkeypatch.setattr(client.app.state.flow,'process_event',changed)
++    response=client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'draft-simulated'})
++    assert response.status_code in {400,403,409}
++    assert not repo.database.fetch_all('SELECT * FROM events WHERE case_id=?',(case,))
++    assert not repo.database.fetch_all('SELECT * FROM messages WHERE case_id=?',(case,))
++
++
++def test_competing_duplicate_is_recognized_under_the_event_write_lock(client,monkeypatch):
++    actor=enable(client);repo=client.app.state.repository
++    client.app.state.prototype=PrototypeAllowance(repo);install_simulation(client.app)
++    with acting_as(actor): case=client.app.state.flow.create_development_scenario()
++    client.app.state.access.grant_case(actor,case,'owner',granted_by=actor)
++    supplier=repo.get_case_view(case)['suppliers'][0]['id']
++    client.app.state.prototype.approve_synthetic_inputs(case);make_draft(repo,case,supplier)
++    original=client.app.state.flow.process_event
++    def competing(*args,**kwargs):
++        monkeypatch.setattr(client.app.state.flow,'process_event',original)
++        first=client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'draft-simulated'})
++        assert first.status_code==200,first.text
++        return original(*args,**kwargs)
++    monkeypatch.setattr(client.app.state.flow,'process_event',competing)
++    result=client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'draft-simulated'})
++    assert result.status_code==200,result.text
++    assert result.json()['status']=='duplicate_ignored'
++    assert len(repo.database.fetch_all('SELECT * FROM events WHERE case_id=?',(case,)))==1
++    assert len(repo.database.fetch_all('SELECT * FROM messages WHERE case_id=?',(case,)))==1
++
++
++def test_production_app_has_no_simulation_route(client):
++    enable(client);case=create(client)['id']
++    assert client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'missing'}).status_code==404
++
++
++def test_new_independent_goal_case_can_receive_only_a_simulated_reply(client):
++    actor=enable(client);repo=client.app.state.repository
++    client.app.state.prototype=PrototypeAllowance(repo);install_simulation(client.app)
++    case=create(client)['id']
++    # This isolated test database contains only authored fixture inputs.
++    repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case,))
++    with acting_as(actor): supplier=repo.add_supplier(case,name='Synthetic supplier',website=None,data_label='development_fixture')
++    client.app.state.prototype.approve_synthetic_inputs(case);make_draft(repo,case,supplier)
++    response=client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'draft-simulated'})
++    assert response.status_code==200,response.text
++    current=client.get(f'/api/cases/{case}').json()
++    assert current['id']==case and not current['goal_first'].get('coordination')
++    assert current['messages'][0]['status']=='needs_review'
++    assert not repo.database.fetch_all('SELECT * FROM outbox WHERE case_id=?',(case,))
++    assert not repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?',(case,))
++
++
++def test_new_independent_case_keeps_one_case_through_buyer_review_and_comparison(client):
++    from saqr.storage.working_brief import WorkingBrief
++    actor=enable(client);repo=client.app.state.repository
++    client.app.state.prototype=PrototypeAllowance(repo);install_simulation(client.app)
++    response=client.post('/api/sourcing-tasks',json={'goal':'Buy 2 synthetic GPUs','request_key':'direct-compare',
++        'entry_intent':'specialist_task','entry_capability':'comparison'})
++    assert response.status_code==201,response.text
++    view=response.json();case=view['id'];brief=WorkingBrief(repo)
++    repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case,))
++    brief.patch(case,{'request_key':'quantity','expected_draft_version':1,
++        'facts':[{'key':'quantity','label':'Quantity','role':'supplier_requirement','value':2,
++            'origin':'buyer_statement','sources':[{'kind':'goal','id':case,'passage':'Buy 2 synthetic GPUs'}],
++            'requirement':{'key':'quantity','label':'Quantity','value':2,'mandatory':True,
++                'operator':'gte','value_type':'number','unit':'units'}}], 'questions':[]},actor)
++    state=brief.projection(case)
++    command={'request_key':'review-quantity','expected_draft_version':state['draft_version'],
++        'expected_confirmed_requirement_version':None,'expected_native_requirement_version':view['active_requirement_version'],
++        'selected_fact_ids':[state['facts'][0]['id']]}
++    decision=brief.propose_confirmation(case,command,actor)
++    brief.confirm(case,{**command,'request_key':'confirm-quantity','decision_id':decision['decision_id'],
++        'expected_decision_version':decision['decision_version'],'correction_note':'Buyer confirmed the exact quantity'},actor)
++    authority=client.put(f'/api/cases/{case}/authority',json={
++        'mandate':{**view['mandate'],'allowed_actions':['compare_offers']},
++        'completion':{'minimum_comparable_quotes':1},'expected_version':view['active_authority_version'],
++        'reason':'Buyer authorized a synthetic comparison'})
++    assert authority.status_code==200,authority.text
++    with acting_as(actor): supplier=repo.add_supplier(case,name='Synthetic supplier',website=None,data_label='development_fixture')
++    client.app.state.prototype.approve_synthetic_inputs(case);make_draft(repo,case,supplier)
++    reply=client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'draft-simulated'})
++    assert reply.status_code==200,reply.text
++    message=repo.database.fetch_one('SELECT * FROM messages WHERE case_id=?',(case,))
++    reviewed=client.post(f'/api/cases/{case}/messages/{message["id"]}/review',json={
++        'note':'Reviewed the constructed supplier reply',
++        'quotation':{'supplier_id':supplier,'currency':'AED','unit_price':'100','quantity':2,'lead_time_days':5}})
++    assert reviewed.status_code==200,reviewed.text
++    assert client.post(f'/api/cases/{case}/qualify',json={}).status_code==200
++    compared=client.post(f'/api/cases/{case}/compare',json={})
++    assert compared.status_code==200,compared.text
++    assert any(row['supplier_id']==supplier for row in compared.json()['comparison'])
++    after=client.get(f'/api/cases/{case}').json()
++    assert after['id']==case and not after['goal_first'].get('coordination')
++    assert after['mandate']['purchase_authority'] is False
++    assert not repo.database.fetch_all('SELECT * FROM outbox WHERE case_id=?',(case,))
++    assert not repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?',(case,))
++
++
++@pytest.mark.parametrize('lead_led',[False,True])
++def test_one_goal_first_case_preserves_buyer_review_through_a_simulated_reply(client,lead_led):
++    from datetime import UTC, datetime, timedelta
++    from saqr.storage.working_brief import WorkingBrief
++    from saqr.workflows.coordination import delegate
++    actor=enable(client);repo=client.app.state.repository
++    client.app.state.prototype=PrototypeAllowance(repo);install_simulation(client.app)
++    with acting_as(actor): case=client.app.state.flow.create_development_scenario()
++    client.app.state.access.grant_case(actor,case,'owner',granted_by=actor)
++    before=repo.get_case_view(case);supplier=before['suppliers'][0]['id'];brief=WorkingBrief(repo)
++    brief.adopt(case,{'request_key':'case-adopt','expected_context_fingerprint':before['context_fingerprint'],
++        'expected_native_requirement_version':before['active_requirement_version'],'expected_authority_version':before['active_authority_version']},actor)
++    current=client.get(f'/api/cases/{case}').json();g=current['goal_first']
++    if lead_led:
++        delegate(repo,case,{'request_key':'test-lead-scope','expected_draft_version':g['draft_version'],
++            'expected_input_version':g['input_version'],'expected_control_version':g['control_version'],
++            'expected_native_requirement_version':current['active_requirement_version'],
++            'expected_authority_version':current['active_authority_version'],
++            'scope':'Review the constructed supplier and prepare a draft for buyer review.',
++            'actions':['qualify_supplier','compare_offers'],
++            'deadline':(datetime.now(UTC)+timedelta(minutes=5)).isoformat(),'max_decisions':2,'max_work_items':2},actor)
++    client.app.state.prototype.approve_synthetic_inputs(case);make_draft(repo,case,supplier)
++    reply=client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'draft-simulated'})
++    assert reply.status_code==200,reply.text
++    message=repo.database.fetch_one('SELECT * FROM messages WHERE case_id=?',(case,))
++    assert message['status']=='needs_review'
++    review=client.post(f'/api/cases/{case}/messages/{message["id"]}/review',json={
++        'note':'Reviewed illustrative terms from this simulated reply',
++        'quotation':{'supplier_id':supplier,'currency':'AED','unit_price':'100','quantity':2,'lead_time_days':5}})
++    assert review.status_code==200,review.text
++    assert client.post(f'/api/cases/{case}/qualify',json={}).status_code==200
++    comparison=client.post(f'/api/cases/{case}/compare',json={})
++    assert comparison.status_code==200,comparison.text
++    row=next(item for item in comparison.json()['comparison'] if item['supplier_id']==supplier)
++    assert row['eligible'] is False  # Other suppliers can still make the package decision-ready.
++    after=client.get(f'/api/cases/{case}').json()
++    assert after['id']==case and after['mandate']['purchase_authority'] is False
++    assert bool(after['goal_first'].get('coordination'))==lead_led
++    assert not repo.database.fetch_all('SELECT * FROM outbox WHERE case_id=?',(case,))
++    assert not repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?',(case,))
+--- /dev/null
++++ after/web/tests/core-workflow.test.js
+@@ -0,0 +1,50 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {renderResearch} from '../src/agents/research.js';
++import {renderSharedRequirementReview} from '../src/cases/brief-chat.js';
++import {renderGoalWorkspace} from '../src/cases/goal-first.js';
++
++test('a long research request is visible in full and never silently becomes an oversized instruction',()=>{
++ const text='A'.repeat(4001)+' end';
++ const data={id:'case',description:text,category:'',jurisdiction:'',status:'active',requirements:{requirements:[]},suppliers:[],activity:[],research:null,goal_first:{}};
++ const html=renderResearch(data,{});
++ assert.ok(html.includes(text));
++ assert.match(html,/full request is saved above/);
++ assert.match(html,/name="goal" required minlength="10" maxlength="4000" rows="2"><\/textarea>/);
++});
++
++test('specialist requirement review uses the same version-bound confirmation without delegation',()=>{
++ const data={id:'case',status:'active',active_requirement_version:1,requirements:{requirements:[]},goal_first:{draft_version:2,control_state:'active',confirmed_requirement_version:null,permissions:{can_control:true},facts:[{id:'fact-1',key:'quantity',label:'Quantity',role:'supplier_requirement',state:'proposed',value:2,requirement:{key:'quantity',label:'Quantity',value:2,mandatory:true,operator:'equals'}}]}};
++ const html=renderSharedRequirementReview(data);
++ assert.match(html,/Confirming them does not delegate work/);
++ assert.match(html,/id="goal-confirm-form" data-draft-version="2" data-native-version="1"/);
++ assert.match(html,/name="fact" value="fact-1"/);
++ assert.doesNotMatch(html,/data-case-mode="delegation"/);
++ data.documents=[{id:'document-1'}];
++ assert.match(renderSharedRequirementReview(data),/Document coverage has not been verified/);
++});
++
++test('a working brief with a document does not claim its coverage is verified',()=>{
++ const data={id:'case',status:'active',requirements:{requirements:[]},documents:[{id:'doc',filename:'source.txt',extraction_status:'extracted'}],
++  suppliers:[],quotations:[],evidence:[],activity:[],agent_conversations:[],mandate:{allowed_actions:[],operating_budget:'0'},completion:{},
++  goal_first:{original_goal:'Buy 2 units',draft_version:2,input_version:1,confirmed_requirement_version:null,authority_state:'unconfigured',control_state:'active',input_state:'ready',
++   facts:[{id:'f',key:'qty',label:'Quantity',role:'buyer_fact',state:'proposed',value:2,sources:[]}],questions:[],preparations:[],statements:[]}};
++ assert.match(renderGoalWorkspace(data),/Document coverage has not been verified/);
++});
++
++test('the specialist review editor dispatches exact confirmation without delegation',async t=>{
++ const oldDoc=globalThis.document,oldFormData=globalThis.FormData;
++ const handlers={};
++ globalThis.document={createElement:()=>({setAttribute(){},addEventListener(type,fn){handlers[type]=fn;}})};
++ globalThis.FormData=class {constructor(){} *[Symbol.iterator](){yield ['fact','fact-1'];yield ['note','Buyer reviewed'];} getAll(name){return name==='fact'?['fact-1']:[];}get(name){return name==='note'?'Buyer reviewed':null;}};
++ t.after(()=>{globalThis.document=oldDoc;globalThis.FormData=oldFormData;});
++ const {bindGoalFirst}=await import('../src/cases/goal-first.js');
++ const calls=[],data={id:'case',active_requirement_version:1,goal_first:{draft_version:2,input_version:1,confirmed_requirement_version:null}};
++ const api={proposeGoalConfirmation:async(id,payload)=>{calls.push(['propose',id,payload]);return {decision_id:'decision-1',decision_version:1};},confirmGoal:async(id,payload)=>calls.push(['confirm',id,payload])};
++ bindGoalFirst({api,getCase:()=>data,run:async(_button,_form,fn)=>fn(),refresh:async()=>{},notice:()=>{},isBusy:()=>false,setBusy:()=>{},onClean:()=>{}});
++ const form={id:'goal-confirm-form',dataset:{draftVersion:'2',nativeVersion:'1',confirmedVersion:''}};
++ await handlers.submit({target:form,submitter:{},stopPropagation(){},preventDefault(){}});
++ assert.deepEqual(calls.map(x=>x[0]),['propose','confirm']);
++ assert.deepEqual(calls[0][2].selected_fact_ids,['fact-1']);
++ assert.equal(calls[1][2].decision_id,'decision-1');
++});

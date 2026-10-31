@@ -177,9 +177,25 @@ class AccountedModelService:
         return getattr(self._provider, 'brief_preparation_reasoning_effort', 'low') if self.kind == 'live' else 'low'
 
     @property
+    def narrative_input_bytes(self):
+        """Finite case-writing context; request pricing/admission still use actual bytes."""
+        limit = getattr(self._provider, 'narrative_input_bytes', 48000) if self.kind == 'live' else 48000
+        if type(limit) is not int or limit not in {48000, 128000}:
+            raise ValueError('The declared narrative input bound is invalid')
+        return limit
+
+    @property
     def conversation_profile(self):
         """Finite language-help envelope; workflows do not inspect model families."""
         return dict(getattr(self._provider, 'conversation_profile', {})) if self.kind == 'live' else {}
+
+    @property
+    def lead_profile(self):
+        """Finite decision/review envelope, priced before native admission."""
+        from saqr.contracts.lead import MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
+        defaults = {'max_output_tokens': MAX_OUTPUT_TOKENS,
+                    'timeout_seconds': MAX_TIMEOUT_SECONDS, 'reasoning_effort': 'low'}
+        return {**defaults, **(getattr(self._provider, 'lead_profile', {}) if self.kind == 'live' else {})}
 
     def record_outcome(self, case_id, data, status, error=None):
         """Retain a local accounting fault even if its durable marker cannot be saved."""

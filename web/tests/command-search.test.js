@@ -59,12 +59,13 @@ test('late overview read cannot replace an active search',async()=>{let resolve;
 test('explicit missing supplier renders an unavailable state rather than a different supplier',()=>{const record={id:'c1',title:'Saved case',suppliers:[{id:'s1',name:'First supplier'}],quotations:[],messages:[],evidence:[],drafts:[],conditions:[],questions:[],supplier_checks:[]};const html=renderTab(record,'suppliers','missing');assert.match(html,/no longer available/i);assert.doesNotMatch(html,/id="supplier-detail"/);});
 
 
-test('saved search precedes the compact overview and specialists without duplicating counts or actions',()=>{
+test('saved search precedes the case rail and specialists without duplicating counts or actions',()=>{
  const html=renderSourcingDesk([{id:'c1',status:'active',title:'Saved case'}]);
- const top=html.indexOf('class="command-topbar"'),overview=html.indexOf('class="command-overview-hero"'),search=html.indexOf('id="command-saved-search"'),specialists=html.indexOf('class="command-specialists"');
- assert.ok(top>=0&&top<search&&search<overview&&overview<specialists);
- assert.equal((html.match(/class="overview-metrics"/g)||[]).length,1);
- assert.equal((html.match(/overview-new-case" data-action="new-request"/g)||[]).length,1);
+ const top=html.indexOf('class="command-topbar"'),overview=html.indexOf('class="command-case-panel command-case-rail"'),search=html.indexOf('id="command-saved-search"'),specialists=html.indexOf('class="command-specialists"');
+ const heading=html.indexOf('id="command-cases-heading"');
+ assert.ok(top>=0&&top<heading&&heading<search&&search<overview&&overview<specialists);
+ assert.equal((html.match(/id="command-current-cases"/g)||[]).length,1);
+ assert.equal((html.match(/data-action="all-cases"/g)||[]).length,1);
  assert.doesNotMatch(html,/overview-wordmark|command-brand-hero command-overview-hero/);
 });
 test('shared search keeps its scope explanation in linked contextual help',()=>{

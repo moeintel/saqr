@@ -123,6 +123,9 @@ export const api = {
   answerGoal: (id,question,body) => send(`${casePath(id)}/working-brief/questions/${encodeURIComponent(question)}/answer`,body),
   proposeGoalConfirmation: (id,body) => send(`${casePath(id)}/working-brief/decisions`,body),
   confirmGoal: (id,body) => send(`${casePath(id)}/working-brief/confirm`,body),
+  getDocumentCoverage: id => request(`${casePath(id)}/working-brief/document-coverage`),
+  confirmDocumentCoverage: (id,body) => send(`${casePath(id)}/working-brief/document-coverage`,body),
+  saveDocumentCoverage: (id,body) => send(`${casePath(id)}/working-brief/document-coverage`,body,'PUT'),
   finalizeGoalInputs: (id,body) => send(`${casePath(id)}/working-brief/inputs/finalize`,body),
   prepareGoal: (id,body) => send(`${casePath(id)}/working-brief/prepare`,body),
   controlGoal: (id,body) => send(`${casePath(id)}/working-brief/control`,body),
@@ -149,6 +152,7 @@ export const api = {
   addEvidence: (id, body) => send(`${casePath(id)}/evidence`, body),
   reconcileBudget: (id, reservation, body) => send(`${casePath(id)}/operating-budget/${encodeURIComponent(reservation)}/reconcile`, body),
   recordReply: (id, body) => send(`${casePath(id)}/events`, body),
+  simulatePrototypeReply: (id, draftId) => send(`${casePath(id)}/prototype/simulated-reply`, {draft_id:draftId}),
   sendMessage: (id, body) => send(`${casePath(id)}/messages`, body),
   reviewMessage: (id, message, body) =>
     send(`${casePath(id)}/messages/${encodeURIComponent(message)}/review`, body),

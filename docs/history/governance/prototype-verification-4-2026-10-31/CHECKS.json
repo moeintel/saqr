@@ -1,0 +1,65 @@
+{
+  "completed_at": "2026-10-31T17:01:42.165780+00:00",
+  "backend": {
+    "passed": 2892,
+    "skipped": 2,
+    "partitions": [
+      {
+        "partition": 0,
+        "files": 45,
+        "exit_code": 0,
+        "passed": 786,
+        "skipped": 0
+      },
+      {
+        "partition": 1,
+        "files": 45,
+        "exit_code": 0,
+        "passed": 717,
+        "skipped": 2
+      },
+      {
+        "partition": 2,
+        "files": 45,
+        "exit_code": 0,
+        "passed": 626,
+        "skipped": 0
+      },
+      {
+        "partition": 3,
+        "files": 44,
+        "exit_code": 0,
+        "passed": 763,
+        "skipped": 0
+      }
+    ],
+    "coverage": "All 179 discovered repository test files in four disjoint partitions; identical final backend source."
+  },
+  "frontend": {
+    "check": "passed",
+    "tests_passed": 1034,
+    "tests_failed": 0,
+    "build": "passed",
+    "final_documentation_regressions": 22,
+    "note": "Repeated after the final contained result-layout change."
+  },
+  "focused": {
+    "prototype_unified_and_goal_deadline": 13,
+    "case_mode_regressions": 11
+  },
+  "browser": "BROWSER.json",
+  "runtime_accounting_unchanged_after_inspection": {
+    "model_calls": true,
+    "budget_reservations": true,
+    "prototype_run": true,
+    "prototype_attempts": true,
+    "prototype_inputs": true,
+    "research_actions": true
+  },
+  "source_manifest_matches_final_files": true,
+  "diff_check": "passed",
+  "documentation_links": "All local targets in the four changed guides and this report resolve.",
+  "protected_files": "PROTECTED.json",
+  "prior_run_preservation": "PRESERVATION.json",
+  "exclusions": "No inference after the completed bounded run; no live collection, supplier send, purchase, private input, primary activation, PDF generation or Git publication."
+}

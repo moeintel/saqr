@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-31",
+  "checks": {
+    "focused_tests": "72 passed",
+    "frontend_tests": "1031 passed, 0 failed",
+    "syntax": "passed",
+    "build": "passed",
+    "diff_check": "passed",
+    "protected_entries_unchanged": 180
+  },
+  "browser": {
+    "recorded_workspace": "Restored to /?view=desk; zero saved cases, no writes",
+    "search": "Visible caption removed; accessible label retained as 1px visually-hidden text and help remains available",
+    "map_controls": "Title and controls centres aligned exactly (0px delta)",
+    "removed": {
+      "compact_region_footer": true,
+      "compact_region_selector": true,
+      "replay_buttons": true
+    },
+    "camera": "Zoom to 125%, expanded view preserves camera, reset to 100%, close returns to Command",
+    "scenario_fit": {
+      "visible_cases": 9,
+      "list_height": 284,
+      "scroll_height": 284,
+      "top_delta": 0,
+      "bottom_delta": 0
+    },
+    "1064px_fit": {
+      "visible_cases": 7,
+      "list_height": 223,
+      "scroll_height": 223,
+      "top_delta": 0,
+      "bottom_delta": 0,
+      "no_horizontal_overflow": true
+    },
+    "keyboard_case_details": "Complete reference, title, state and supplier count visible on keyboard focus",
+    "console_warnings_errors": [],
+    "viewport_override": "reset"
+  },
+  "case_reference_evidence": "Focused tests verify PR-207 and PR-042 stay with their case when reordered; actual display_reference takes precedence, missing references use existing portfolio stable-ID convention. Scenario fixtures have no native PR serial and retain their ID fallback.",
+  "scope_review": "Final diff matches five UI comments. Actual identities, loaded ordering, native data, permissions, specialist layout, camera behavior and automatic map flight preserved. Expanded-map selector retained; removed compact controls and Replay handlers/styles have no orphan references."
+}

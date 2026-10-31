@@ -1,0 +1,518 @@
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -4,6 +4,7 @@
+ import {bindAiSetup} from './agents/ai-setup.js';
+ import {bindGoalFirst,renderGoalWorkspace,goalStatus,goalProjectionSignature,goalResearchSignature} from './cases/goal-first.js';
+ import {renderGoalEntry} from './cases/sourcing-entry.js';
++import {renderGoalInputSettlement} from './cases/brief-chat.js';
+ import {directoryPayload} from './directory.js';
+ import {ROLE_ROSTER,ownerOf,capabilityOf} from './agents/roles.js';
+ import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
+@@ -688,8 +689,13 @@
+   const stage = launcher?.querySelector("form")?.dataset.agent;
+   const scope=launcher?.closest('#command-agent-panel')||launcher;
+   if (stage) state.agentStartDrafts[stage] = {
+-    fields: [...scope.querySelectorAll("#agent-direct-form input,#agent-direct-form textarea")].map(node => ({name:node.name, form:node.form?.id, value:node.value})),
++    fields: [...scope.querySelectorAll("#agent-direct-form input:not([type=file]),#agent-direct-form textarea")].map(node => ({name:node.name, form:node.form?.id, value:node.value})),
++    fileInput: scope.querySelector("#agent-direct-form input[type=file]"),
+   };
++}
++function showAgentSelectedFiles(input) {
++  const summary=input.closest?.('form')?.querySelector('[data-agent-files]');
++  if(summary)summary.textContent=[...(input.files||[])].map(file=>file.name).join(' · ');
+ }
+ function restoreAgentStartDraft() {
+   const query=$('agent-conversation-search');
+@@ -697,6 +703,9 @@
+   if(!$("desk-workspace").querySelector('.agent-launcher'))return;
+   const saved = state.agentStartDrafts[state.deskAgent];
+   if (!saved) return;
++  const freshFile=$("desk-workspace").querySelector("#agent-direct-form input[type=file]");
++  if(freshFile&&saved.fileInput&&saved.fileInput!==freshFile)freshFile.replaceWith(saved.fileInput);
++  if(saved.fileInput)showAgentSelectedFiles(saved.fileInput);
+   for (const field of saved.fields) {
+     const node = $("desk-workspace").querySelector(`#${CSS.escape(field.form)} [name="${CSS.escape(field.name)}"]`);
+     if (node) node.value = field.value;
+@@ -720,7 +729,12 @@
+   const values=new FormData(form);
+   if(state.busy)return;state.busy=true;button.disabled=true;
+   const message=String(values.get('description')||'').trim(),stage=form.dataset.agent;
+-  if(stage==='brief'&&state.health?.goal_first_entry){return goalFirst.start(message,[],'brief').catch(error=>showError(error,form)).finally(()=>{setGoalBusy(false);if(button.isConnected)button.disabled=false;});}
++  if(state.health?.goal_first_entry){
++    const files=[...(form.elements?.files?.files||[])];
++    return goalFirst.start(message,files,stage,stage==='brief'?'brief_only':'specialist_task','specialist')
++      .catch(error=>showError(error,form.isConnected?form:$('tab-content')))
++      .finally(()=>{setGoalBusy(false);if(button.isConnected)button.disabled=false;});
++  }
+   let createdId=null,firstRequestKey=null;
+   return api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),auto_title:!String(values.get('title')||'').trim(),description:message,entry_agent:ownerOf(stage),entry_capability:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
+     .then(async created=>{
+@@ -763,7 +777,7 @@
+   if(fromCases)renderDeskAgent();
+   else {
+     panel.dataset.entry='new';slot.hidden=false;
+-    if(!$('agent-start-message'))slot.innerHTML=renderAgentNewConversation(stage);
++    if(!$('agent-start-message'))slot.innerHTML=renderAgentNewConversation(stage,{allowAttachments:state.health?.goal_first_entry===true});
+   }
+   restoreAgentStartDraft();updateUrl('push');
+   $('agent-start-message')?.focus({preventScroll:true});
+@@ -1207,7 +1221,7 @@
+   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
+   if(state.current.goal_first&&['desk','agent-brief'].includes(state.tab))$('tab-content').setAttribute('aria-labelledby','goal-workspace-heading');
+   $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+-  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin','<div class="goal-case-return"><button type="button" class="text-button" data-goal-view="agent-brief">← Sourcing Brief</button><span>Same sourcing case · specialist tools</span></div>');
++  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin','<div class="goal-case-return"><button type="button" class="text-button" data-goal-view="agent-brief">← Sourcing Brief</button><span>Same sourcing case · specialist tools</span></div>'+renderGoalInputSettlement(state.current,state.tab.slice(6)));
+   if(state.current.goal_first)setGoalBusy(state.busy);
+   const nextThread=$('goal-thread-scroll');
+   if(nextThread)nextThread.scrollTop=previousGoal?.caseId===state.current.id&&!previousGoal.atEnd?previousGoal.top:nextThread.scrollHeight;
+@@ -2850,7 +2864,8 @@
+     onAuthorityTemplate:async()=>{const [template,categories]=await Promise.all([api.authorityTemplate(),api.categories()]);return {...template,categories};},
+     onCreate: createCase,
+   });
+-  goalFirst=bindGoalFirst({api,getCase:()=>state.current,openCase,refresh:refreshCurrent,run:mutation,notice:toast,onError:showError,isBusy:()=>state.busy,isDirty:()=>state.dirty,setBusy:setGoalBusy,onWork:stepBriefWork,onSourceIntent:()=>{sourceReadIntent+=1;},onClean:()=>{state.dirty=false;},onEditing:editable=>{if(editable){state.dirty=true;state.editEpoch+=1;}},onCreated:()=>{
++  goalFirst=bindGoalFirst({api,getCase:()=>state.current,openCase,refresh:refreshCurrent,run:mutation,notice:toast,onError:showError,isBusy:()=>state.busy,isDirty:()=>state.dirty,setBusy:setGoalBusy,onWork:stepBriefWork,onSourceIntent:()=>{sourceReadIntent+=1;},onClean:()=>{state.dirty=false;},onEditing:editable=>{if(editable){state.dirty=true;state.editEpoch+=1;}},onCreated:(_id,{source,stage}={})=>{
++    if(source==='specialist'){delete state.agentStartDrafts[stage];return;}
+     const form=$('goal-start-form');if(form){form.reset();form.querySelector('.entry-specialist').hidden=true;form.querySelector('.form-error').hidden=true;form.querySelector('[data-entry-files]').textContent='';}
+     delete state.agentStartDrafts.brief;
+   }});
+@@ -3029,6 +3044,7 @@
+     else if (control.dataset.action === "retry-cases") refreshCases().catch(showError);
+   });
+   $("desk-workspace").addEventListener("change", (event) => {
++    if(event.target.matches('#agent-direct-form input[type=file]')){showAgentSelectedFiles(event.target);return;}
+     if(handleSavedSearchScope(event))return;
+     if (event.target.id === 'badge-authority-case' && state.agentBadgeDetail) {
+       state.agentBadgeDetail.caseId = event.target.value; renderBadgeDetails();
+--- before/web/src/agents/workspace.js
++++ after/web/src/agents/workspace.js
+@@ -138,7 +138,7 @@
+   const work=agentCaseWork(cases,stage);
+   const attention=work.filter(record=>record.state.tone==='attention').length;
+   const goalEntry=health.goal_first_entry===true;
+-  const starter=goalEntry&&stage==='brief'?'':renderAgentNewConversation(stage);
++  const starter=goalEntry&&stage==='brief'?'':renderAgentNewConversation(stage,{allowAttachments:goalEntry});
+   const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':entry==='cases'?`${capabilityTabs(stage)}<div id="agent-new-conversation-slot" hidden></div>${renderAgentCasePicker(cases,stage)}`:`${capabilityTabs(stage)}<div id="agent-new-conversation-slot">${starter}</div>${entry==='new'?'':`<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`}`;
+   return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>${work.length===1?'case':'cases'}</dt><dd>${work.length}</dd></div><div><dt>${attention===1?'needs you':'need you'}</dt><dd>${attention}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="command-agent-content" ${entry==='cases'?'aria-current="page"':''}>Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
+ }
+@@ -151,12 +151,12 @@
+   const agent=AGENTS.find(item=>item.stage===stage);
+   return agentHelp(`${stage}-start-help`,'About starting a task',`${agent.job} ${stage==='brief'?'Your first message opens a sourcing case.':'Your first message opens a task with this specialist, backed by the shared case record. Use an existing case to continue related work.'} You confirm the important decisions. ${stage==='research'?'Review the goal before any search starts.':'Suggestions stay separate from confirmed purchasing decisions.'}`);
+ };
+-function renderAgentStartControls(stage) {
+-  return `<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer agent-intent-composer"><label class="sr-only" for="agent-start-message">${startQuestions[stage]}</label><div class="chat-input-shell agent-start-shell"><textarea id="agent-start-message" name="description" required minlength="10" maxlength="4000" rows="1" placeholder="${startQuestions[stage]} Start with what you know."></textarea><button type="submit" class="chat-send" aria-label="${stage==='brief'?'Start a sourcing case':'Start '+AGENT_TASKS[stage].slice(4).toLowerCase()}" title="Send your request to this agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span class="sr-only">${stage==='brief'?'Start case':'Start task'}</span></button></div><p class="form-error" role="alert" hidden></p></form><div class="agent-starters" aria-label="Example requests">${AGENT_PROMPTS[stage].map(text=>`<button type="button" data-agent-example="${e(text)}">${e(text)}</button>`).join('')}</div>`;
+-}
+-export function renderAgentNewConversation(stage) {
++function renderAgentStartControls(stage,{allowAttachments=false}={}) {
++  return `<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer agent-intent-composer"><label class="sr-only" for="agent-start-message">${startQuestions[stage]}</label><div class="chat-input-shell agent-start-shell"><textarea id="agent-start-message" name="description" required minlength="${allowAttachments?3:10}" maxlength="${allowAttachments?10000:4000}" rows="1" placeholder="${startQuestions[stage]} Start with what you know."></textarea><button type="submit" class="chat-send" aria-label="${stage==='brief'?'Start a sourcing case':'Start '+AGENT_TASKS[stage].slice(4).toLowerCase()}" title="${allowAttachments?'Save your request and open this specialist':'Send your request to this agent'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span class="sr-only">${stage==='brief'?'Start case':'Start task'}</span></button></div>${allowAttachments?`<div class="agent-start-attachments"><label class="goal-file-label">＋ Attach<input name="files" type="file" multiple aria-label="Optional sourcing documents" aria-describedby="agent-file-help"></label><span id="agent-file-help" class="small-note">Up to 8 files · 25 MB each. Saved before AI.</span><span class="agent-selected-files" data-agent-files aria-live="polite"></span></div>`:''}<p class="form-error" role="alert" hidden></p></form><div class="agent-starters" aria-label="Example requests">${AGENT_PROMPTS[stage].map(text=>`<button type="button" data-agent-example="${e(text)}">${e(text)}</button>`).join('')}</div>`;
++}
++export function renderAgentNewConversation(stage,options={}) {
+   if(!AGENTS.some(agent=>agent.stage===stage))return '';
+-  return `<section class="agent-launcher agent-new-conversation agent-start-stable" aria-labelledby="agent-composer-heading"><header><h3 id="agent-composer-heading">${e(startQuestions[stage])}</h3>${startHelp(stage)}</header>${renderAgentStartControls(stage)}</section>`;
++  return `<section class="agent-launcher agent-new-conversation agent-start-stable" aria-labelledby="agent-composer-heading"><header><h3 id="agent-composer-heading">${e(startQuestions[stage])}</h3>${startHelp(stage)}</header>${renderAgentStartControls(stage,options)}</section>`;
+ }
+ export function renderAgentHeader(data, stage, values={}, health={}, {inlineBrief=false}={}) {
+   const agent=AGENTS.find(item=>item.stage===stage), r=data.research;
+@@ -222,7 +222,7 @@
+     const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${renderConversationSources(data,turn.source_ids||[])}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
+     return buyer+renderMessage(stage,values,body,{key:key+'-'+turn.status,status:turn.status==='failed'?'failed':turn.status==='pending'?'interrupted':'',metadata:turn.status!=='pending'?replyMetadata(turn):''});
+   }).join('');
+-  return `<section class="specialist-conversation" aria-label="Agent conversation">${renderConversationHeading(stage)}<div id="agent-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved conversation" tabindex="0">${turns.length?messages:`${renderMessage(stage,values,formatReply(data.description),{buyer:true,label:'Your saved request',key:stage+'-saved-request'})}<div class="conversation-empty"><h3>${e(startQuestions[stage])}</h3><p>Add what you know, ask a question, or use the work beside this conversation.</p></div>`}<div id="agent-pending" hidden></div></div><div class="agent-composer-dock">${renderAssistanceStatus(readiness)}<form id="agent-conversation-form" data-agent="${stage}" data-supplier="${e(supplierId||'')}" class="agent-composer"><label class="sr-only" for="specialist-message">Message ${e(AGENTS.find(a=>a.stage===stage).name)}</label>${renderChatInput({id:'specialist-message',placeholder:setupBlocked?'Write a draft while setup is reviewed…':'Message this agent…',disabled:blocked,sendDisabled:blocked||setupBlocked})}<div class="agent-composer-footer"><span>${pending?'Request in progress':stopped?'Saved conversation · work stopped':''}</span><span class="message-budget">${turns.length} / 20</span></div><p class="form-error" role="alert" hidden></p></form></div></section>`;
++  return `<section class="specialist-conversation" aria-label="Agent conversation">${renderConversationHeading(stage)}<div id="agent-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved conversation" tabindex="0">${turns.length?messages:`${renderMessage(stage,values,formatReply(data.description),{buyer:true,label:'Your saved request',key:stage+'-saved-request'})}<div class="conversation-empty"><h3>${e(startQuestions[stage])}</h3><p>Add what you know, ask a question, or use the work beside this conversation.</p></div>`}<div id="agent-pending" hidden></div></div><div class="agent-composer-dock">${renderAssistanceStatus(readiness)}<form id="agent-conversation-form" data-agent="${stage}" data-supplier="${e(supplierId||'')}" class="agent-composer"><label class="sr-only" for="specialist-message">Message ${e(AGENTS.find(a=>a.stage===stage).name)}</label>${renderChatInput({id:'specialist-message',placeholder:setupBlocked?'Write a draft while setup is reviewed…':'Message this agent…',disabled:blocked,sendDisabled:blocked||setupBlocked,value:!turns.length&&data.goal_first&&data.goal_first.entry_intent==='specialist_task'&&data.agent_entries?.[stage]?.first?.kind==='user_direct_new'?data.description:''})}<div class="agent-composer-footer"><span>${pending?'Request in progress':stopped?'Saved conversation · work stopped':''}</span><span class="message-budget">${turns.length} / 20</span></div><p class="form-error" role="alert" hidden></p></form></div></section>`;
+ }
+ function renderAgentSavedOutputs(data,stage) {
+   const jobs=(data.agent_jobs||[]).filter(job=>capabilityOf(job)===stage);
+--- before/web/src/agents/workspace.css
++++ after/web/src/agents/workspace.css
+@@ -585,3 +585,8 @@
+ .entry-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0 0 14px}.entry-modes legend{font-size:calc(12px + var(--reading-step,0px));padding:0 0 8px;color:var(--muted)}.entry-modes label{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.entry-modes label:has(input:checked){border-color:var(--workspace-brand-accent);background:color-mix(in srgb,var(--workspace-brand-accent) 6%,transparent)}.entry-modes label:focus-within{outline:2px solid var(--workspace-brand-accent);outline-offset:2px}.entry-modes input{accent-color:var(--workspace-brand-accent)}.entry-modes span{display:grid;gap:3px}.entry-modes small{font-size:calc(11px + var(--reading-step,0px));line-height:1.4;color:var(--muted)}.entry-specialist{display:grid;gap:6px;margin-bottom:12px}.entry-specialist[hidden]{display:none}.entry-specialist select{max-width:100%;padding:8px;background:var(--surface);color:inherit;border:1px solid var(--line)}
+ .delegation-summary{padding:12px 0}.delegation-summary li{margin:8px 0}.context-help{font-size:12px;color:var(--muted);cursor:help}.context-help:focus-visible{outline:2px solid var(--workspace-brand-accent)}
+ .agent-mode .case-journey{display:block;position:static;padding:0;background:transparent;border:0}.agent-mode .case-journey-rail{padding:10px 16px;gap:6px}.agent-mode .journey-stage{min-width:0}.agent-mode .case-journey-photo{display:none}.agent-mode .journey-stage small{font-size:calc(10px + var(--reading-step,0px))}
++
++.agent-start-attachments{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
++.agent-start-attachments .goal-file-label{flex:0 0 auto;width:auto}
++.agent-start-attachments .small-note{flex:1 1 12rem;min-width:0;white-space:normal;overflow-wrap:anywhere}
++.agent-selected-files{flex:1 1 100%;font-size:var(--agent-meta-size);color:var(--muted);overflow-wrap:anywhere}.agent-selected-files:empty{display:none}
+--- before/web/src/cases/goal-first.js
++++ after/web/src/cases/goal-first.js
+@@ -133,7 +133,7 @@
+     }
+     return results;
+   }
+-  async function start(goal,files=[],stage=null,intent='brief_only'){
++  async function start(goal,files=[],stage=null,intent='brief_only',source='entry'){
+     if(files.length>8||[...files].some(file=>file.size>25*1024*1024))throw new Error('Choose up to 8 documents, no larger than 25 MB each.');
+     const signature=JSON.stringify([goal,intent,stage,[...files].map(f=>[f.name,f.size,f.lastModified])]);
+     if(entrySignature!==signature){if(savedId)throw new Error('The previous case is saved. Open it to finish its inputs before starting another.');startKey=key();entrySignature=signature;}
+@@ -141,7 +141,7 @@
+     const created=await api.createSourcing({goal,entry_capability:stage||'brief',entry_intent:stage&&stage!=='brief'?'specialist_task':intent,request_key:startKey,has_initial_attachments:files.length>0,initial_attachment_count:files.length});
+     savedId=created.id;onWork('Case saved · opening your conversation',created.id);
+     await openCase(created.id,stage?`agent-${stage}`:'agent-brief',false);
+-    onCreated?.(created.id);
++    onCreated?.(created.id,{source,stage});
+     savedId=null;entrySignature=null;startKey=key();
+     if(files.length){
+       uploadResults=await upload(files,created.id,stage||'brief');await refresh();
+@@ -265,7 +265,7 @@
+         if(fresh.ai_assistance?.can_send===true&&briefReplyContextReady(fresh)){onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{request_key:'context-reply:'+saved.statement_id,message});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);}
+       }else if(form.id==='goal-inputs-form'){
+         const files=[...form.elements.files.files];
+-        const results=files.length?await upload(files,data.id):[];
++        const results=files.length?await upload(files,data.id,form.dataset.agent||'brief'):[];
+         if(results.some(r=>r.error)){throw new Error('Some uploads failed. Their filenames must be explicitly recorded before continuing.');}
+         const fresh=await api.getCase(data.id),fg=fresh.goal_first;
+         await api.finalizeGoalInputs(data.id,{request_key:rk,expected_draft_version:fg.draft_version,expected_input_version:fg.input_version,document_ids:[...new Set([...values.getAll('document'),...results.map(r=>r.doc.id)])],skipped_document_ids:values.getAll('skip'),failed_uploads:String(values.get('failed_uploads')||'').split('\n').map(x=>x.trim()).filter(x=>x&&!results.some(r=>r.doc&&r.file.name===x)),continue_without_failed:values.has('continue_without_failed')});
+--- before/web/src/cases/brief-chat.js
++++ after/web/src/cases/brief-chat.js
+@@ -156,6 +156,11 @@
+   return details(data,facts,data.status==='stopped'||g.permissions?.can_operate===false,g.control_state==='paused',status);
+ }
+ 
++export function renderGoalInputSettlement(data,stage='brief') {
++  const g=data.goal_first;
++  return g.input_state!=='ready'?`<section class="goal-decision"><h3>Finish adding your documents</h3><p>Retry failed uploads, or explicitly continue without them.</p><form id="goal-inputs-form" data-agent="${e(stage)}">${(data.documents||[]).map(d=>`<div class="goal-check"><label><input type="checkbox" name="document" value="${e(d.id)}" checked><span>${e(d.filename)}<small>${e(d.extraction_status)}</small></span></label>${d.extraction_status==='extracted'?'':`<label><input type="checkbox" name="skip" value="${e(d.id)}"> Skip unreadable file</label>`}</div>`).join('')}<label>Add or retry files<input name="files" type="file" multiple></label><label>Files that could not upload<input name="failed_uploads" placeholder="One filename per line"></label><label class="goal-check"><input type="checkbox" name="continue_without_failed" value="1">Continue without the listed failed or skipped files</label><button class="button button-primary" type="submit">Use these documents</button>${errorLine}</form></section>`:'';
++}
++
+ export function renderBriefChat(data,status,{preferences={},health={}}={}) {
+   const message=(body,options={})=>renderMessage('brief',preferences,body,options);
+   const g=data.goal_first,stopped=data.status==='stopped'||g.permissions?.can_operate===false,paused=g.control_state==='paused';
+@@ -183,7 +188,7 @@
+     ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></section>`:''}
+     ${!stopped&&!paused&&g.input_state==='ready'&&!preparation&&!g.pending_preparation?renderBriefAiStep(data,'intake'):''}
+     ${g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
+-    ${g.input_state!=='ready'?`<section class="goal-decision"><h3>Finish adding your documents</h3><p>Retry failed uploads, or explicitly continue without them.</p><form id="goal-inputs-form">${(data.documents||[]).map(d=>`<div class="goal-check"><label><input type="checkbox" name="document" value="${e(d.id)}" checked><span>${e(d.filename)}<small>${e(d.extraction_status)}</small></span></label>${d.extraction_status==='extracted'?'':`<label><input type="checkbox" name="skip" value="${e(d.id)}"> Skip unreadable file</label>`}</div>`).join('')}<label>Add or retry files<input name="files" type="file" multiple></label><label>Files that could not upload<input name="failed_uploads" placeholder="One filename per line"></label><label class="goal-check"><input type="checkbox" name="continue_without_failed" value="1">Continue without the listed failed or skipped files</label><button class="button button-primary" type="submit">Use these documents</button>${errorLine}</form></section>`:''}
++    ${renderGoalInputSettlement(data)}
+     ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>${(String(preparation.error||'').includes('ModelTransportTimeout')||String(preparation.error||'').startsWith('Configured model request timed out:'))?'The AI did not finish before the request timed out. ':String(preparation.error||'').includes('response budget')?'The AI reached its response limit before finishing. ':''}Your request and attempt history are saved. No AI proposal was applied and no retry starts automatically.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></div>`:''}
+     ${['fallback','stale'].includes(preparation?.status)&&!stopped&&!paused&&!g.pending_preparation?`<div class="brief-inline-choices"><button type="button" class="button button-secondary" data-goal-action="review-prepare">Review another attempt</button><button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button></div>`:''}
+     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+--- before/web/src/components/workflow-view.js
++++ after/web/src/components/workflow-view.js
+@@ -78,12 +78,13 @@
+ export function renderCaseJourney(caseData, motion = {}, preferences = {}) {
+   const journey = recordedJourney(caseData);
+   const independent = Boolean(caseData.goal_first);
+-  return `${independent ? '<p class="case-work-areas-caption">Case activity · work areas can be used independently</p>' : ''}<nav class="case-journey-rail${independent ? ' independent-areas' : ''}" aria-label="${independent ? 'Case work areas' : 'Sourcing journey'}">${STAGES.map(([key, name, output, view], index) => {
++  return `${independent ? '<p class="case-work-areas-caption">Case records · work areas can be used independently</p>' : ''}<nav class="case-journey-rail${independent ? ' independent-areas' : ''}" aria-label="${independent ? 'Case work areas' : 'Sourcing journey'}">${STAGES.map(([key, name, output, view], index) => {
+     const state = !independent && index === journey.current ? "current"
+       : journey.completed[index] ? "complete"
+       : journey.recorded[index] ? "recorded" : "not-recorded";
+-    const status = journey.completed[index] ? "Complete"
+-      : journey.recorded[index] ? "Recorded · incomplete" : "Not recorded";
++    const status = independent
++      ? (journey.completed[index] ? ["Requirements confirmed", "Search completed", "Checks complete", "Communication recorded", "Decision ready"][index] : journey.recorded[index] ? "Case records available" : "No records yet")
++      : (journey.completed[index] ? "Complete" : journey.recorded[index] ? "Recorded · incomplete" : "Not recorded");
+     const observed = motion.stage === key || motion.stage === ROLES[index]?.[0];
+     const live = caseRoleIsWorking(caseData, ROLES[index][0]);
+     return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""} ${live ? "is-live" : ""}" data-agent-stage="${ROLES[index][0]}" title="${ROLES[index][1]}" data-view="${independent ? `agent-${ROLES[index][0]}` : view}" aria-label="${name}: ${live ? "Working · incomplete" : status}"${independent ? '' : ` aria-current="${state === "current" ? "step" : "false"}"`}>${independent ? '' : `<span class="journey-index">0${index + 1}</span>`}${agentAvatar(ROLES[index][0],preferences,"case-journey-photo")}<span><strong>${name}</strong><small>${live ? "Working · incomplete" : `${output} · ${status}`}</small></span><i aria-hidden="true">${live ? '<span class="case-live-dots"><b></b><b></b><b></b></span>' : journey.completed[index] ? "✓" : journey.recorded[index] ? "•" : "—"}</i></button>`;
+--- before/web/tests/agent-navigation.test.js
++++ after/web/tests/agent-navigation.test.js
+@@ -3,7 +3,7 @@
+ import assert from 'node:assert/strict';
+ import vm from 'node:vm';
+ import {readFileSync} from 'node:fs';
+-import {AGENTS,AGENT_TASKS,renderAgentLobby,agentCaseWork} from '../src/agents/workspace.js';
++import {AGENTS,AGENT_TASKS,renderAgentLobby,agentCaseWork,renderAgentConversation} from '../src/agents/workspace.js';
+ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+ function harness(nodes={},extra={}){
+  const ctx=vm.createContext({ownerOf,capabilityOf,roleLabel,document:{activeElement:null,documentElement:{dataset:{}},getElementById:id=>nodes[id]},window:{scrollTo(){}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,...extra});
+@@ -84,19 +84,43 @@
+ });
+ 
+ 
+-test('active goal-first entry preserves each specialist direct task without redirecting to Brief or sending before permission',async()=>{
+- for(const {stage} of AGENTS.filter(a=>a.stage!=='brief')){
+-  const sent=[],message='Please help with this specialist task.',field={value:'',defaultValue:'',type:'textarea'},composer={id:stage==='research'?'research-prepare-form':'agent-conversation-form',elements:{message:field},dataset:{},querySelectorAll:()=>[field]},nodes={'research-prepare-form':composer,'agent-conversation-form':composer,'tab-content':{querySelectorAll:()=>[]}};
+-  const c=harness(nodes,{FormData:class{constructor(f){this.f=f;}get(k){return this.f.values[k];}},api:{createCase:async payload=>{sent.push(payload);return{id:'created'};},converse:()=>{throw Error('No provider permission');},prepareResearch:()=>{throw Error('No provider permission');}}});
+-  vm.runInContext("openCase=async(id,tab)=>{state.current={id,ai_assistance:{can_send:false},research_assistance:{can_send:false}};state.page='case';state.tab=tab;};goalFirst={start:()=>{throw Error('Must not redirect specialist task to Brief');}};toast=()=>{};sizeChatInput=()=>{};clearResearchPending=()=>{};showError=e=>{throw e;};",c);
+-  c.h.state.health={goal_first_entry:true};const button={isConnected:true,disabled:false};await c.h.startAgentTask({dataset:{agent:stage},values:{description:message},reset(){}},button);
+-  assert.equal(sent.length,1);assert.equal(sent[0].entry_agent,ownerOf(stage));assert.equal(sent[0].mandate.purchase_authority,false);assert.equal(c.h.state.tab,'agent-'+stage);assert.equal(field.value,message);assert.equal(c.h.state.dirty,true);assert.equal(composer.dataset.unsaved,'true');assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
++test('each specialist direct task uses the same goal-first contract and carries its selected files',async()=>{
++ for(const {stage} of AGENTS){
++  const calls=[],message='Please help with this specialist task.',file={name:'scope.txt',size:10};
++  const c=harness({}, {calls,FormData:class{get(k){return k==='description'?message:null;}}});
++  vm.runInContext("goalFirst={start:async(...args)=>calls.push(args)};setGoalBusy=value=>state.busy=value;",c);
++  c.h.state.health={goal_first_entry:true};const button={isConnected:true,disabled:false};
++  await c.h.startAgentTask({dataset:{agent:stage},elements:{files:{files:[file]}}},button);
++  assert.equal(calls.length,1);assert.equal(calls[0][0],message);assert.equal(calls[0][1][0],file);assert.equal(calls[0][2],stage);
++  assert.equal(calls[0][3],stage==='brief'?'brief_only':'specialist_task');assert.equal(calls[0][4],'specialist');assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
+  }
+ });
+ 
+-test('Brief alone uses goal-first creation from its first task message',async()=>{
+- const calls=[];const c=harness({}, {calls,FormData:class{get(k){return k==='description'?'New sourcing need':null;}}});
+- vm.runInContext("goalFirst={start:async(...args)=>calls.push(args)};setGoalBusy=value=>state.busy=value;",c);c.h.state.health={goal_first_entry:true};await c.h.startAgentTask({dataset:{agent:'brief'}},{isConnected:true});assert.equal(calls.length,1);assert.equal(calls[0][2],'brief');assert.equal(c.h.state.busy,false);
++test('an independent specialist can review its saved first request without inventing a reply',()=>{
++ const item={id:'saved',description:'Check this synthetic offer',status:'active',agent_conversations:[],
++   goal_first:{entry_intent:'specialist_task'},agent_entries:{comparison:{first:{kind:'user_direct_new'}}}};
++ const html=renderAgentConversation(item,'comparison');
++ assert.match(html,/>Check this synthetic offer<\/textarea>/);
++ assert.match(html,/Your saved request/);
++ assert.doesNotMatch(html,/Reply pending/);
++});
++
++test('feature-off direct entry preserves the legacy case and does not send when AI is unavailable',async()=>{
++ const sent=[],message='Please review this synthetic offer.',field={value:'',defaultValue:'',type:'textarea'};
++ const composer={id:'agent-conversation-form',elements:{message:field},dataset:{},querySelectorAll:()=>[field]};
++ const nodes={'agent-conversation-form':composer,'tab-content':{querySelectorAll:()=>[]}};
++ const c=harness(nodes,{FormData:class{constructor(f){this.f=f;}get(k){return this.f.values[k];}},api:{createCase:async body=>{sent.push(body);return{id:'legacy'};},converse:()=>{throw Error('No provider permission');}}});
++ vm.runInContext("openCase=async(id,tab)=>{state.current={id,ai_assistance:{can_send:false}};state.page='case';state.tab=tab;};toast=()=>{};sizeChatInput=()=>{};clearResearchPending=()=>{};showError=e=>{throw e;};",c);
++ c.h.state.health={goal_first_entry:false};await c.h.startAgentTask({dataset:{agent:'comparison'},values:{description:message},reset(){}},{isConnected:true});
++ assert.equal(sent.length,1);assert.equal(sent[0].entry_capability,'comparison');assert.equal(c.h.state.tab,'agent-comparison');assert.equal(field.value,message);
++});
++
++test('optional attachments are available only when the unified entry contract is active',()=>{
++ const active=renderAgentLobby([],'comparison',{}, {goal_first_entry:true});
++ assert.match(active,/name="description" required minlength="3" maxlength="10000"/);
++ assert.match(active,/name="files" type="file" multiple/);
++ assert.match(active,/Saved before AI/);
++ assert.doesNotMatch(renderAgentLobby([],'comparison',{}, {goal_first_entry:false}),/name="files" type="file"/);
+ });
+ 
+ 
+--- before/web/tests/buyer-workspace.test.js
++++ after/web/tests/buyer-workspace.test.js
+@@ -512,12 +512,22 @@
+   assert.equal(journey.recorded[0],true);
+   assert.equal(journey.completed[0],false);
+   const html=renderCaseJourney(item);
+-  assert.match(html,/Case activity · work areas can be used independently/);
+-  assert.match(html,/Define: Recorded · incomplete/);
++  assert.match(html,/Case records · work areas can be used independently/);
++  assert.match(html,/Define: Case records available/);
+   assert.doesNotMatch(html,/journey-index|aria-current="step"/);
+   assert.equal((html.match(/data-agent-stage=/g)||[]).length,5);
+   for (const capability of ['brief','research','qualification','outreach','comparison'])
+     assert.match(html, new RegExp(`data-agent-stage="${capability}"[^>]*data-view="agent-${capability}"`));
++});
++
++test("goal-first shared records do not claim that a specialist performed the work", () => {
++  const item = caseRecord({goal_first:{facts:[],confirmed_requirement_version:null},run:null,
++    agent_activity:{},suppliers:[{id:'manual',name:'Buyer supplied'}],
++    quotations:[{supplier_id:'manual',revision:1}],messages:[],latest_decision_package:null});
++  const html=renderCaseJourney(item);
++  assert.match(html,/Explore: Case records available/);
++  assert.match(html,/Engage: Case records available/);
++  assert.doesNotMatch(html,/Explore: (?:Complete|Working)|Engage: (?:Complete|Working)/);
+ });
+ 
+ test("a current decision package activates the recorded Decide stage", () => {
+--- before/web/src/agents/guide-content.js
++++ after/web/src/agents/guide-content.js
+@@ -30,7 +30,7 @@
+     method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+-    built: 'New sourcing asks for Lead preparation or independent specialist use, then creates one durable case in the chosen capability, with optional documents. The unsaved composer and saved case remain in the shared agent panel, retaining its header and four-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your work follows the recorded specialist entry and saved work; a working brief alone does not assign an independent request to the Lead. Explicit same-case adoption records Lead entry without dispatching work. Brief alone advertises New sourcing case. Other specialists offer their own task chat and existing-case entry, retaining their expertise and the shared case controls. A direct task uses the existing native direct-agent case contract; it does not force the buyer through Brief or authorize execution. AI setup links use native same-tab Settings or inline working limits. Specialist AI-use review stays in a fixed view within the existing work canvas, with Back to work and no modal or expander. Unsent wording, request identity and Research request/time limits survive approval refresh; approval alone sends nothing. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Approved preparation returns to this chat before dispatch; new approval still passes current source, task and readiness checks. An unsaved edit must be saved or cancelled before another preparation. Timeout wording retains the exact error, attempt history and unknown-usage caption. After a terminal preparation failure, a saved message can still receive ordinary advice through the existing native permission and readiness checks. The saved message is reused; preparation is not retried. Pending preparation, unresolved inputs, paused/stopped state and access restrictions still block this continuation. Case details is a fixed view in the same canvas for sources, working limits and specialist tools; Back to chat restores the same thread, composer and page position. Add/edit detail stays as a compact inline form with fine separators inside the retained conversation, preserving matching metadata and requiring an explicit source choice for attributed requirements. The narrower aligned agent header and body use one page scrollbar, with consistent form text and no nested chat/findings scrollers. One quiet outer frame and aligned full-width summary rows group confirmed requirements, proposed requirements and buyer context once; matching bounds and nonmandatory preferences stay visible beside exact values, along with unknown decisions and the confirmed version. Pending confirmation uses one compact selectable requirement list and its fully visible exact change review in the same reply; it replaces the repeated read-only requirement rows and separate confirmation block while keeping buyer context visible. Copy, metadata and headings share a compact type scale that follows the existing reading-size preference. No full value or control is collapsed. Review data, errors and observed work steps stay visible without accordion expanders. Use an existing case replaces the chat with a complete saved-case selection view, including already linked cases, while retaining the unsent Brief draft and selected files. The main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. Current source preparation v15 asks IFM/K2 for one bounded complete canonical JSON response carrying facts, matching metadata, sources and questions. Only a completed stop response is accepted. A small valid canonical example demonstrates format and supplies no actual case evidence. It returns proposal data for buyer review, requests or executes no tool or sourcing action and starts no second model turn. Unexpected tools, incomplete output, duplicate keys, non-finite values and invalid proposals are rejected. Full canonical schema and native source/value/page/identity checks remain unchanged. Requested specifications, quantities, staffing and duration stay distinct from research breadth, inventory, forecasts and buyer budget; exact bounds, units, per-item scope and nonmandatory preferences remain visible. Nothing is silently reclassified or confirmed. Ordinary Brief advisory v8 returns reply and exact source IDs only; it cannot return a proposed patch, including null. Its instructions honor the current requested Markdown list type/count or paragraph format without post-generation repair or guaranteed compliance. Prepare a revised proposal stays in the same chat and uses saved statements, selected current documents and explicit buyer confirmation. Brief advisory source IDs come from the same exact sorted native citation pool as generic advice, with at most 20 unique permitted IDs or an empty list when none is permitted. Buyer wording describes the need and does not prove supplier capability. Earlier preparation v4/v5 and advisory v3 record decoders remain supported. Both requests retain terminal usage reporting. New IFM preparation v15 selects high effort and the existing 32,768-output-token /120-second bound before admission, permission, fingerprint and reservation; the complete selected request must fit the reserved input allowance. Advisory v8 retains its existing finite high-effort profile. Generic providers/replay keep canonical Brief preparation/advisory at 4,096 /120/low. All exact historical transports stay supported without automatic replay. Nonterminal preparation responses retain their original financial/capacity holds even when interim counts arrived. Exact v13/v14 function routes stay preserved; v15 uses a complete JSON response and retains only safe transport reason/phase codes. The earlier v9 functional success and rejected v10–v12 candidates remain linked through Implementation status; current source changes alone establish no native completion, speed or independent quality. The complete selected bound must fit unchanged native case/cost/rolling limits; it grants no extra allowance, clears no hold and starts no automatic retry. Preparation and advisory captions show observed token counts in the same chat. Earlier preparation attempts retain their own status and usage; missing attribution stays unavailable. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage. A failed preparation stays visible with deliberate Review another attempt and manual-edit choices, keeping exact reported usage and the original request.',
++    built: 'New sourcing asks for Lead preparation or independent specialist use, then creates one durable case in the chosen capability, with optional documents. The unsaved composer and saved case remain in the shared agent panel, retaining its header and four-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your work follows the recorded specialist entry and saved work; a working brief alone does not assign an independent request to the Lead. Explicit same-case adoption records Lead entry without dispatching work. Brief alone advertises New sourcing case. Other specialists offer their own task chat and existing-case entry, retaining their expertise and the shared case controls. When goal-first entry is enabled, a direct task uses the same neutral sourcing case contract as New sourcing, opens its selected specialist, and can include files. Non-Brief requests are saved for review before a separate AI send. When the feature is disabled, the existing legacy direct entry remains available without initial attachments. Neither route forces the buyer through Brief or authorizes execution. AI setup links use native same-tab Settings or inline working limits. Specialist AI-use review stays in a fixed view within the existing work canvas, with Back to work and no modal or expander. Unsent wording, request identity and Research request/time limits survive approval refresh; approval alone sends nothing. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Approved preparation returns to this chat before dispatch; new approval still passes current source, task and readiness checks. An unsaved edit must be saved or cancelled before another preparation. Timeout wording retains the exact error, attempt history and unknown-usage caption. After a terminal preparation failure, a saved message can still receive ordinary advice through the existing native permission and readiness checks. The saved message is reused; preparation is not retried. Pending preparation, unresolved inputs, paused/stopped state and access restrictions still block this continuation. Case details is a fixed view in the same canvas for sources, working limits and specialist tools; Back to chat restores the same thread, composer and page position. Add/edit detail stays as a compact inline form with fine separators inside the retained conversation, preserving matching metadata and requiring an explicit source choice for attributed requirements. The narrower aligned agent header and body use one page scrollbar, with consistent form text and no nested chat/findings scrollers. One quiet outer frame and aligned full-width summary rows group confirmed requirements, proposed requirements and buyer context once; matching bounds and nonmandatory preferences stay visible beside exact values, along with unknown decisions and the confirmed version. Pending confirmation uses one compact selectable requirement list and its fully visible exact change review in the same reply; it replaces the repeated read-only requirement rows and separate confirmation block while keeping buyer context visible. Copy, metadata and headings share a compact type scale that follows the existing reading-size preference. No full value or control is collapsed. Review data, errors and observed work steps stay visible without accordion expanders. Use an existing case replaces the chat with a complete saved-case selection view, including already linked cases, while retaining the unsent Brief draft and selected files. The main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. Current source preparation v15 asks IFM/K2 for one bounded complete canonical JSON response carrying facts, matching metadata, sources and questions. Only a completed stop response is accepted. A small valid canonical example demonstrates format and supplies no actual case evidence. It returns proposal data for buyer review, requests or executes no tool or sourcing action and starts no second model turn. Unexpected tools, incomplete output, duplicate keys, non-finite values and invalid proposals are rejected. Full canonical schema and native source/value/page/identity checks remain unchanged. Requested specifications, quantities, staffing and duration stay distinct from research breadth, inventory, forecasts and buyer budget; exact bounds, units, per-item scope and nonmandatory preferences remain visible. Nothing is silently reclassified or confirmed. Ordinary Brief advisory v8 returns reply and exact source IDs only; it cannot return a proposed patch, including null. Its instructions honor the current requested Markdown list type/count or paragraph format without post-generation repair or guaranteed compliance. Prepare a revised proposal stays in the same chat and uses saved statements, selected current documents and explicit buyer confirmation. Brief advisory source IDs come from the same exact sorted native citation pool as generic advice, with at most 20 unique permitted IDs or an empty list when none is permitted. Buyer wording describes the need and does not prove supplier capability. Earlier preparation v4/v5 and advisory v3 record decoders remain supported. Both requests retain terminal usage reporting. New IFM preparation v15 selects high effort and the existing 32,768-output-token /120-second bound before admission, permission, fingerprint and reservation; the complete selected request must fit the reserved input allowance. Advisory v8 retains its existing finite high-effort profile. Generic providers/replay keep canonical Brief preparation/advisory at 4,096 /120/low. All exact historical transports stay supported without automatic replay. Nonterminal preparation responses retain their original financial/capacity holds even when interim counts arrived. Exact v13/v14 function routes stay preserved; v15 uses a complete JSON response and retains only safe transport reason/phase codes. The earlier v9 functional success and rejected v10–v12 candidates remain linked through Implementation status; current source changes alone establish no native completion, speed or independent quality. The complete selected bound must fit unchanged native case/cost/rolling limits; it grants no extra allowance, clears no hold and starts no automatic retry. Preparation and advisory captions show observed token counts in the same chat. Earlier preparation attempts retain their own status and usage; missing attribution stays unavailable. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage. A failed preparation stays visible with deliberate Review another attempt and manual-edit choices, keeping exact reported usage and the original request.',
+     pending: 'General latency, reliability and accuracy across independently reviewed, varied purchasing documents remain to be established. The local functional trial does not settle earlier unknown usage or external billing.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -71,9 +71,9 @@
+ 
+ ## Sourcing Brief entry consistency · 27 October
+ 
+-All goal-first new-case actions resolve to the same persistent Sourcing Brief chat (`?view=desk&agent=brief&entry=new`). The first message creates the case; there is no separate create-brief form or action. The request and optional File objects remain mounted during ordinary navigation and background Command refresh. Entry creation keeps the native request receipt/key and upload settlement barrier; the saved case opens directly at `agent-brief` inside the shared specialist canvas, without a launch dialog. Ordinary Brief selection keeps the shared specialist lobby and its saved cases; New sourcing opens the chat. Saved cases retain the same inline specialist canvas for all four roles. Non-Brief specialists expose their own task chat and existing-case entry, not a New sourcing case action.
+-
+-The specialist entry correction preserves the direct-entry requirement now carried by Master v3.0: Research, Qualification, Outreach & Negotiation and Commercial Intelligence each have their own new-task action and chat. First Send reuses the native direct-agent case contract with `entry_agent` set to that role; existing-case selection retains the original case and versions. These direct tasks retain the existing case contract and native requirements/authority/data-permission checks; they are not implicitly converted into goal-first Brief cases. Brief alone presents New sourcing case. A saved task is not an executed research, qualification, message or commercial result.
++The New sourcing action opens the persistent Sourcing Brief chat (`?view=desk&agent=brief&entry=new`), where the buyer can select Lead preparation or a specialist. With goal-first entry enabled, each direct specialist task uses the same sourcing creation contract and opens its chosen capability; there is no forced Brief handoff. The first message creates the case; there is no separate create-brief form or action. The request and optional File objects remain mounted during ordinary navigation and background Command refresh. Entry creation keeps the native request receipt/key and upload settlement barrier; the saved case opens directly at `agent-brief` inside the shared specialist canvas, without a launch dialog. Ordinary Brief selection keeps the shared specialist lobby and its saved cases; New sourcing opens the chat. Saved cases retain the same inline specialist canvas for all four roles. Non-Brief specialists expose their own task chat and existing-case entry, not a New sourcing case action.
++
++The specialist entry preserves the direct-entry requirement in Master v3.0: Research, Qualification, Outreach & Negotiation and Commercial Intelligence each have their own new-task action and chat. With goal-first entry enabled, the direct composer and New sourcing specialist choice use the same native sourcing contract: one case, the selected entry capability, no inferred allowed actions or completion targets, and optional files settled before work. A non-Brief request is saved in the selected specialist; the buyer reviews and sends the first AI request separately under current guards. When the feature is disabled, the existing legacy entry remains available and does not offer this initial attachment control. Existing cases are not converted and selection retains their original identity and versions. Brief alone presents New sourcing case. A saved task is not an executed research, qualification, message or commercial result.
+ 
+ The fresh-case UX successor uses one conversation column and one persistent Send composer. The shared agent canvas now also mounts the unsaved first-message host and goal-first saved cases. New sourcing presents an explicit Lead or specialist choice, then stays inside the selected capability’s panel with its specialist header and four-role navigation; the original form node is parked before panel replacement, preserving draft text and file selections through polling and same-tab navigation. Selecting New sourcing again focuses that draft. Each specialist’s case list follows recorded capability entry, handovers and saved work. Legacy goal-save/check metadata supplies a Brief fallback only when no native specialist entry exists. Explicit adoption records Lead entry; it creates no model work or delegated authority. Legacy overview links normalize goal-first cases to Brief; specialist switches keep the case identity. AI setup uses native same-tab Settings or the actual inline limits editor, with existing navigation guards. Its shared specialist header, portrait, safe message renderer and composer match the other agents. The **Brief & case details** control opens the fixed work view for exact sources, limits, pause/stop, history and same-case specialists. Add/edit detail stays as a compact card at the end of the retained conversation, temporarily taking the composer position. Existing rule metadata is preserved; source-backed edits require an explicit attribution choice. Closing it restores the chat reading position. Brief facts appear as a readable summary; native exact requirement confirmation remains in the conversation. Research scope is a deliberate secondary action, rather than an expanded prompt competing with Brief preparation. Partial/errors/paused/stopped states remain explicit; no supplier count becomes readiness.
+ 
+@@ -199,4 +199,4 @@
+ Brief preparation accepts a complete, exact selected-source context up to 64,000 encoded bytes. Larger inputs fail before a provider call; no document content is silently truncated. The request still reserves its complete input and output bounds and remains subject to source permission, response validation and buyer review.
+ 
+ 
+-Goal-first case work is presented as five unnumbered capability areas that open the corresponding specialist workspace in the same case, including separate Research and Qualification tools; no active step is inferred from the last recorded area. Proposed Brief facts are recorded, but completion requires the current confirmed requirement version. The compact case rail stays 360px tall in an open specialist workspace, and Connections remains beside the portrait as the specialist column contracts. These are projections of native state, not workflow or authority changes.
++Goal-first case work is presented as five unnumbered capability areas that open the corresponding specialist workspace in the same case, including separate Research and Qualification tools; no active step is inferred from the last recorded area. The goal-first work areas describe shared case records rather than attributing them to specialist execution; completion requires the appropriate native checks. Proposed Brief facts are case records, but Brief completion requires the current confirmed requirement version. The compact case rail stays 360px tall in an open specialist workspace, and Connections remains beside the portrait as the specialist column contracts. These are projections of native state, not workflow or authority changes.
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -2,7 +2,7 @@
+ 
+ ## Specialist workspace clarity · 31 October 2026
+ 
+-**Core workflow audit · 31 October:** Goal-first work-area links now open each corresponding specialist in the same case, including distinct Research and Qualification. The deliberately separate direct-specialist and goal-first creation contracts still have different defaults, initial attachment flows and first-request behavior; their unification is a proposed change, not an existing property. Some activity indicators also infer work from shared records and need a separate truthfulness review. [Audit, evidence and limitations](history/governance/specialist-routing-audit-2026-10-31/REPORT.md).
++**Core workflow correction · 31 October:** With goal-first entry enabled, direct specialist tasks and the New sourcing specialist choice now use the same neutral case contract and optional input settlement. Non-Brief requests open the selected specialist and remain saved for review before a separate AI send. Goal-first work areas describe shared case records without assigning them to a specialist merely because a supplier or quotation exists. Existing cases and the feature-off legacy path remain unchanged. [Audit, approved scope and checks](history/governance/unified-specialist-entry-2026-10-31/REPORT.md). The [earlier audit](history/governance/specialist-routing-audit-2026-10-31/REPORT.md) records the before state.
+ 
+ The goal-first case view now presents five unnumbered work areas as independently accessible capabilities under four roles; it does not infer an active step from the last recorded area. Proposed Brief facts count as recorded work, not confirmed completion. The case rail stays at a compact 360px in an open specialist workspace with fixed-height rows; the roster still aligns it to the fleet. Connections stays to the right of the portrait in the contained desktop layout. Specialist destinations, native state, approvals and the existing visual theme remain unchanged. [Bounded change and verification](history/governance/specialist-layout-clarity-2026-10-31/REPORT.md).
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -128,7 +128,7 @@
+ 
+ **Failed Brief preparation:** The saved outcome and diagnostics remain in chat. **Review another attempt** opens a deliberate fixed review with **Back to chat**; it does not replay the request. An unsent message must be saved before another editor opens. **Shape it myself** uses the existing exact fact/provenance and requirement-confirmation controls. A provider response-limit failure keeps reported usage and does not automatically increase the allowance.
+ 
+-**Agent navigation:** New sourcing opens the first-message composer inside the Brief agent panel. The other four capability tools offer their own new-task chat and an existing-case option. First Send uses that specialist’s native direct-agent case contract, retaining its role; it does not redirect to Brief. Existing-case selection replaces the chat with a fixed same-panel view containing all saved cases, including already linked ones; it does not expand a picker over the composer. Existing-case links keep the selected role and case. Case details replaces the Brief thread in the same canvas, and Back to chat restores its existing composer and scroll position. Required decisions, errors and review data stay visible without accordions. Brief alone advertises case creation. Saving a task or selecting a case starts no collection, supplier send or purchase; native data, requirements, authority and execution checks remain binding. Your cases returns to Brief’s saved-work list, including a new native goal labelled Request saved before any AI work exists. Agent switching and Back/Forward retain the unsent entry node and selected files. Internal AI setup opens native same-tab Settings or the inline limits editor; opening these controls grants no permission or execution.
++**Agent navigation:** New sourcing opens the first-message composer inside the Brief agent panel. The other four capability tools offer their own new-task chat and an existing-case option. With goal-first entry enabled, first Send uses the same neutral sourcing case contract as the New sourcing specialist choice and opens the selected specialist directly. Optional initial files are settled in that workspace; failed inputs remain available for review. The saved request is reviewed before a separate non-Brief AI send. With the feature disabled, the legacy direct entry remains available without the new initial-attachment control. Existing-case selection replaces the chat with a fixed same-panel view containing all saved cases, including already linked ones; it does not expand a picker over the composer. Existing-case links keep the selected role and case. Case details replaces the Brief thread in the same canvas, and Back to chat restores its existing composer and scroll position. Required decisions, errors and review data stay visible without accordions. Brief alone advertises case creation. Saving a task or selecting a case starts no collection, supplier send or purchase; native data, requirements, authority and execution checks remain binding. Your cases returns to Brief’s saved-work list, including a new native goal labelled Request saved before any AI work exists. Agent switching and Back/Forward retain the unsent entry node and selected files. Internal AI setup opens native same-tab Settings or the inline limits editor; opening these controls grants no permission or execution.
+ 
+ **Completed request with reply withheld:** if current operating access, Stop or exact provider-data permission changes before final legacy chat publication, the reply is withheld. The completed model outcome, immutable receipt, reported or unknown usage and original conservative charge remain recorded. This notice starts no retry and releases no uncertain allowance. Ordinary historical stale-context advice remains visibly separate from current case conclusions.
+ 
+@@ -211,4 +211,4 @@
+ Brief preparation accepts up to 64,000 encoded bytes of selected complete context. Larger selections stop before model dispatch; use a smaller explicitly selected source set rather than assuming a partial document was analyzed. Saved proposed facts still require buyer review.
+ 
+ 
+-In a goal-first case, the five unnumbered work areas open their corresponding specialist workspaces in the same case, with Research and Qualification separate; they are not a required order or five separate agents. A Brief with proposed facts is recorded but incomplete until its current requirements are explicitly confirmed. The compact case list shows whole rows and links to all cases; opening or growing the specialist workspace does not expand its rows.
++In a goal-first case, the five unnumbered work areas open their corresponding specialist workspaces in the same case, with Research and Qualification separate; they are not a required order or five separate agents. Case-record labels do not imply a specialist performed work merely because a supplier or offer was saved. A Brief with proposed facts is recorded but incomplete until its current requirements are explicitly confirmed. The compact case list shows whole rows and links to all cases; opening or growing the specialist workspace does not expand its rows.
+--- before/web/tests/inline-agent-panel.test.js
++++ after/web/tests/inline-agent-panel.test.js
+@@ -66,7 +66,7 @@
+ test('collapse respects navigation guards, preserves an unsent start draft and focuses the full board heading',async()=>{
+   let focused,rendered=0;
+   const field={name:'description',value:'Unsent purchasing request',form:{id:'agent-direct-form'}};
+-  const scope={querySelectorAll:()=>[field]};
++  const scope={querySelectorAll:()=>[field],querySelector:()=>null};
+   const launcher={querySelector:s=>s==='form'?{dataset:{agent:'research'}}:null,closest:()=>scope};
+   const desk={querySelector:s=>s==='.agent-launcher'?launcher:s==='.command-specialists'?{scrollIntoView(){}}:s.startsWith('.badge-launch')?{focus:()=>focused=s}:null};
+   const ctx=harness({'desk-workspace':desk,'agent-roster-heading':{focus:()=>focused='heading'}},{rendered:()=>rendered++});
+@@ -96,7 +96,7 @@
+ test('the simplified start form restores its unsent request for each specialist',()=>{
+   for(const {stage} of AGENTS){
+     const field={name:'description',value:`Unsent ${stage} request`,form:{id:'agent-direct-form'}};
+-    const original=field.value,scope={querySelectorAll:()=>[field]};
++    const original=field.value,scope={querySelectorAll:()=>[field],querySelector:()=>null};
+     const launcher={querySelector:selector=>selector==='form'?{dataset:{agent:stage}}:null,closest:()=>scope};
+     const desk={querySelector:selector=>selector==='.agent-launcher'?launcher:selector==='#agent-direct-form [name="description"]'?field:null};
+     const ctx=harness({'desk-workspace':desk},{CSS:{escape:value=>value}});
+@@ -107,6 +107,18 @@
+     assert.equal(field.value,original);
+     assert.equal(ctx.h.state.agentStartDrafts[stage].fields.length,1);
+   }
++});
++
++test('selected attachment survives a specialist panel replacement without reading or copying the file',()=>{
++  const file={name:'scope.txt'},original={files:[file],closest:()=>({querySelector:()=>null})};
++  const field={name:'description',value:'Preserve this request',form:{id:'agent-direct-form'}};
++  const scope={querySelectorAll:()=>[field],querySelector:()=>original};
++  const launcher={querySelector:s=>s==='form'?{dataset:{agent:'research'}}:null,closest:()=>scope};
++  let restored=null;const fresh={replaceWith:node=>{restored=node;}};
++  const desk={querySelector:selector=>selector==='.agent-launcher'?launcher:selector==='#agent-direct-form input[type=file]'?fresh:selector==='#agent-direct-form [name="description"]'?field:null};
++  const ctx=harness({'desk-workspace':desk},{CSS:{escape:value=>value}});ctx.h.state.deskAgent='research';
++  vm.runInContext('saveAgentStartDraft();restoreAgentStartDraft();',ctx);
++  assert.equal(restored,original);assert.equal(restored.files[0],file);
+ });
+ 
+ test('existing-case selection replaces Brief entry through its guarded stable view route',async()=>{
+--- before/web/tests/brief-entry.test.js
++++ after/web/tests/brief-entry.test.js
+@@ -3,7 +3,7 @@
+ import {readFileSync} from 'node:fs';
+ import {renderGoalEntry,SOURCING_EXAMPLES} from '../src/cases/sourcing-entry.js';
+ import {bindGoalFirst,renderGoalWorkspace} from '../src/cases/goal-first.js';
+-import {renderBriefDetails} from '../src/cases/brief-chat.js';
++import {renderBriefDetails,renderGoalInputSettlement} from '../src/cases/brief-chat.js';
+ import {workspaceHeading} from '../src/components/workspace-shell.js';
+ import {AGENTS,renderAgentLobby} from '../src/agents/workspace.js';
+ 
+@@ -41,16 +41,16 @@
+   const previous=globalThis.document;
+   globalThis.document={createElement:()=>({setAttribute(){},addEventListener(){}}),getElementById:()=>null};
+   t.after(()=>{globalThis.document=previous;});
+-  const events=[],keys=[],data={id:'case-example',brief_assistance:{can_send:canPrepare},goal_first:{draft_version:1,input_version:1}};
++  const events=[],keys=[],bodies=[],data={id:'case-example',brief_assistance:{can_send:canPrepare},goal_first:{draft_version:1,input_version:1}};
+   let creates=0;
+   const api={
+-    async createSourcing(body){events.push('create');keys.push(body.request_key);if(createFailsOnce&&++creates===1)throw new Error('Connection interrupted');return {id:data.id};},
++    async createSourcing(body){events.push('create');keys.push(body.request_key);bodies.push(body);if(createFailsOnce&&++creates===1)throw new Error('Connection interrupted');return {id:data.id};},
+     async uploadDocument(id,file){events.push('upload');if(uploadFails)throw new Error('Upload interrupted');return {id:'doc-one',extraction_status:'extracted'};},
+     async finalizeGoalInputs(id,body){events.push('settle');assert.deepEqual(body.document_ids,['doc-one']);},
+     async prepareGoal(){events.push('prepare');},
+   };
+   const bound=bindGoalFirst({api,getCase:()=>data,openCase:async(id,view)=>events.push('open:'+view),refresh:async()=>events.push('refresh'),notice:()=>events.push('notice'),onCreated:()=>events.push('created')});
+-  return {bound,events,keys};
++  return {bound,events,keys,bodies};
+ }
+ 
+ test('entry opens the same Brief case before preparation and has no modal operation',async t=>{
+@@ -79,6 +79,23 @@
+ });
+ 
+ 
++test('unsettled documents can be reviewed in the selected specialist workspace',()=>{
++  const data={goal_first:{input_state:'awaiting_inputs'},documents:[{id:'doc',filename:'scope.docx',extraction_status:'failed'}]};
++  const html=renderGoalInputSettlement(data,'research');
++  assert.match(html,/id="goal-inputs-form" data-agent="research"/);
++  assert.match(html,/scope\.docx/);
++  assert.match(html,/continue_without_failed/);
++  data.goal_first.input_state='ready';assert.equal(renderGoalInputSettlement(data,'research'),'');
++});
++
++test('every specialist saves through the same case contract without starting AI automatically',async t=>{
++  for(const stage of ['research','qualification','comparison','outreach']){
++    const {bound,events,bodies}=controller(t);
++    await bound.start('A specialist sourcing request',[],stage,'specialist_task','specialist');
++    assert.deepEqual(events,['create','open:agent-'+stage,'created','refresh']);
++    assert.equal(bodies[0].entry_capability,stage);assert.equal(bodies[0].entry_intent,'specialist_task');
++  }
++});
+ test('invalid attachment selection cannot create a case',async t=>{
+   const {bound,events}=controller(t);
+   await assert.rejects(bound.start('Example',Array(9).fill({size:1})),/up to 8/);
+--- before/web/src/cases/delegation.js
++++ after/web/src/cases/delegation.js
+@@ -30,7 +30,7 @@
+ export function renderCaseMode(data,{enabled=true}={}) {
+   if(!enabled)return '';
+   const g=data.goal_first,parent=g?.coordination,active=parent?.status==='active';
+-  const mode=active?(labels[parent.effective_status||parent.status]||'Lead-led'):g?.entry_intent==='lead_requested'?'Lead preparation · scope not delegated':'Independent specialists';
++  const mode=active?(labels[parent.effective_status||parent.status]||'Lead-led'):g?.entry_intent==='lead_requested'?'Lead preparation · scope not delegated':g?.entry_intent==='brief_only'?'Brief only · scope not delegated':'Independent specialists';
+   const next=active?data.run?.reason||'Review the current delegation.':g?'Use a specialist, or review the work you want the Lead to coordinate.':'Continue with a specialist, or bring this existing case to the Lead.';
+   const blocked=data.status==='stopped'||g?.permissions?.can_control===false;
+   return `<section class="case-mode-bar" aria-label="Working mode"><div><span class="eyebrow">${e(data.title||'Current case')}</span><strong>${e(mode)}</strong><span>${e(next)}</span></div><button type="button" class="text-button" data-case-mode="${g?'delegation':'adopt'}" ${blocked?'disabled':''}>${active?'Review delegation':'Let the Lead coordinate →'}</button></section>${!g?`<form class="case-adoption-review" data-case-adoption hidden data-case-id="${e(data.id)}"><h3>Bring this case to the Lead</h3><p>The same case, evidence, supplier work, authority and usage are retained. Existing confirmed requirements become the starting working brief. Review a finite delegation next.</p><ul>${(data.requirements?.requirements||[]).map(rule=>`<li>${e(rule.label)}: ${e(typeof rule.value==='object'?JSON.stringify(rule.value):rule.value)}</li>`).join('')||'<li>No confirmed requirements yet.</li>'}</ul><input type="hidden" name="fingerprint" value="${e(data.context_fingerprint)}"><input type="hidden" name="requirements" value="${data.active_requirement_version}"><input type="hidden" name="authority" value="${data.active_authority_version}"><button type="submit" class="button button-primary">Use this case with the Lead</button><button type="button" class="text-button" data-case-mode="cancel-adopt">Cancel</button><p class="form-error" role="alert" hidden></p></form>`:''}`;
+--- before/web/tests/case-modes.test.js
++++ after/web/tests/case-modes.test.js
+@@ -11,6 +11,7 @@
+ test('the mode reflects native delegation rather than which role is open',()=>{
+  assert.match(renderCaseMode(data),/Lead preparation · scope not delegated/);
+  assert.match(renderCaseMode({...data,goal_first:{...data.goal_first,entry_intent:'specialist_task'}}),/Independent specialists/);
++ assert.match(renderCaseMode({...data,goal_first:{...data.goal_first,entry_intent:'brief_only'}}),/Brief only · scope not delegated/);
+  assert.match(renderCaseMode({...data,goal_first:{...data.goal_first,coordination:{status:'active',effective_status:'expired'}}}),/Delegation expired/);
+  assert.doesNotMatch(renderCaseMode(data,{enabled:false}),/data-case-mode/);
+ });
+--- before/tests/integration/test_goal_first_intake.py
++++ after/tests/integration/test_goal_first_intake.py
+@@ -60,6 +60,43 @@
+     assert len(client.app.state.database.fetch_all('SELECT * FROM cases')) == 1
+ 
+ 
++@pytest.mark.parametrize('capability', ['brief', 'research', 'qualification', 'comparison', 'outreach'])
++def test_direct_capabilities_create_one_neutral_case_with_no_implicit_work(client, capability):
++    enable(client)
++    payload = {'goal': 'Review the synthetic sourcing request', 'request_key': 'direct-' + capability,
++               'entry_intent': 'specialist_task', 'entry_capability': capability,
++               'has_initial_attachments': True, 'initial_attachment_count': 1}
++    response = client.post('/api/sourcing-tasks', json=payload)
++    assert response.status_code == 201, response.text
++    view = response.json(); case = view['id']; db = client.app.state.database
++    assert view['goal_first']['entry_intent'] == 'specialist_task'
++    assert view['goal_first']['input_state'] == 'awaiting_inputs'
++    assert view['agent_entries'][capability]['first']['kind'] == 'user_direct_new'
++    assert view['mandate']['allowed_actions'] == [] and not view['mandate']['purchase_authority']
++    assert view['completion'] == {} and view['run'] is None
++    assert not db.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (case,))
++    assert not db.fetch_all('SELECT * FROM actions WHERE case_id=?', (case,))
++    again = client.post('/api/sourcing-tasks', json=payload)
++    assert again.status_code == 201 and again.json()['id'] == case
++    assert len(db.fetch_all('SELECT * FROM cases')) == 1
++    from saqr.contracts.roles import OWNERS
++    upload = client.post(f'/api/cases/{case}/documents',
++        params={'agent': OWNERS[capability], 'capability': capability, 'request_key': 'input-' + capability},
++        files={'file': ('synthetic.txt', b'Synthetic sourcing context', 'text/plain')})
++    assert upload.status_code == 201, upload.text
++    refreshed = client.get(f'/api/cases/{case}/working-brief').json()
++    settlement = client.post(f'/api/cases/{case}/working-brief/inputs/finalize', json={
++        'request_key': 'settle-' + capability, 'expected_draft_version': refreshed['draft_version'],
++        'expected_input_version': refreshed['input_version'], 'document_ids': [upload.json()['id']]})
++    assert settlement.status_code == 200, settlement.text
++    after = client.get(f'/api/cases/{case}').json()
++    assert after['goal_first']['input_state'] == 'ready'
++    assert after['id'] == case and not after['goal_first'].get('coordination')
++    assert after['run']['status'] == 'needs_buyer'  # The native input check is not a delegated run.
++    assert not db.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (case,))
++    assert not db.fetch_all('SELECT * FROM actions WHERE case_id=?', (case,))
++
++
+ @pytest.mark.parametrize('goal', ['', ' ', 'ab'])
+ def test_empty_or_uninformative_goal_is_rejected(client, goal):
+     enable(client)

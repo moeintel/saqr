@@ -1,0 +1,24 @@
+{
+  "request": "a bit more visible also bigger specialist chart by reducing column width for search and overview",
+  "before": "Cinzel headings at weight 500 and existing size; 240px desktop tool column",
+  "after": "Cinzel headings at weight 600 and 2px larger; 200px tool column returns 40px to the specialist chart at desktop scale",
+  "required_sync": [
+    "web/src/agents/orbit.css",
+    "web/src/workspace-appearance.css",
+    "docs/architecture.md"
+  ],
+  "preserved": [
+    "Existing falcon, cards, connectors and animations",
+    "Proportional squeeze scaling and measured row alignment",
+    "Full-width specialist work and search results",
+    "Selected theme, reading size and text"
+  ],
+  "predecessor": "BEFORE.json.gz",
+  "diff": "CHANGE.diff",
+  "excluded": [
+    "Logo/brand/font assets and protected sources",
+    "Backend behavior, runtime authority and case data",
+    "Service restart, database migration or external actions",
+    "Commit, push, merge, deployment and PDF export"
+  ]
+}

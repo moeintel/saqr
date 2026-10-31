@@ -1,0 +1,110 @@
+{
+  "date": "2026-10-30",
+  "authority": "User browser comments requesting a better Command header, elegant section dividers, borderless specialist expansions, a better right panel and theme-aligned section heading colour.",
+  "before_after": [
+    [
+      "Start with what you need / Your sourcing work, in focus",
+      "Your sourcing command. \u2014 Work with a specialist, or let the Lead coordinate your case."
+    ],
+    [
+      "Sourcing overview with repetitive empty prompt",
+      "Your next move with Lead and independent-specialist guidance; existing populated counts and failure states retained"
+    ],
+    [
+      "Boxed specialist viewport, masthead and inner sheet",
+      "Open transparent surfaces; field boundaries and internal rules retained"
+    ],
+    [
+      "Navy wordmark section headings and whitespace-only section transitions",
+      "Selected-theme accent wordmark headings and fine editorial dividers"
+    ]
+  ],
+  "affected_representations": {
+    "required": [
+      "Command and all four expanded specialist views",
+      "Current copy assertions and exact dated snapshot input",
+      "Architecture, implementation status and runbook"
+    ],
+    "optional": []
+  },
+  "unchanged": [
+    "Source/assignment provenance block and workspace status footer: explained in response only",
+    "Specialist chart geometry, portraits, connections, motion and existing 200px proportional right column",
+    "Case actions, task execution, delegation, backend, source permissions, private runtime data, proposal, brand assets, locked history, exports",
+    "Earlier approved wordmark and wider-chart changes remain separate records"
+  ],
+  "prior_versions": "BEFORE.json.gz contains exact base64 predecessor source bytes; dated workspace-controls audit resolves its existing hash-verified archived input. No historical manifest changed.",
+  "delivery": "Local source and preview only; no commit, push or merge in this bounded change.",
+  "files": [
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "f2d5c14233d5bb5fb088abd869df1a5c2380ad39800f044b21e77f2dee276e5d",
+      "after_sha256": "3ac4f9e5b0c2b8f5127ef1d27df66a46eec6730e48b0fc597565b3b0df9e0d49"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before_sha256": "1c9f6500cdb19b42a398a95cc7143ce11c56598edd40659149faeba232637c93",
+      "after_sha256": "5370f227bc035c05e594c56094f63733f99f8d56da1deb7f5eab74837519ebfb"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before_sha256": "b8f012c81b5ce6c9b120a56f583aeac5f3ffcb2cf85e934ebbf76fd99543e001",
+      "after_sha256": "b3806e6aeeebf32cff1bf88a9562b0921fe803c77e738ae5093e93e78c7cc558"
+    },
+    {
+      "path": "web/src/agents/orbit.css",
+      "before_sha256": "33ad9406b0272ec13dbb4e9d014ed8c7393163e48e304c4b4dd9f7feda742d20",
+      "after_sha256": "3a6e6df4d736343ff866a817ddf2da2c2a0e216640d3b9879bb5947c7e5b6c84"
+    },
+    {
+      "path": "web/src/agents/workspace.css",
+      "before_sha256": "92245b38beea4bac042a6b9089fafc2cfaa32d3caad605e6adc6e9e35936edd1",
+      "after_sha256": "4522ce40c1b0ea99e6982025cb725cfab55bee73ed3791ed794f3ec0d640931b"
+    },
+    {
+      "path": "web/src/cases/desk.js",
+      "before_sha256": "f38ea0fd377a8d99300e25619d8c307b1d8683a385c53cc1c0764ab20d8e9ab6",
+      "after_sha256": "95850d31876e018e443392a3e3364c23a1285114539d0c3e4a68866563361dd8"
+    },
+    {
+      "path": "web/src/workspace-appearance.css",
+      "before_sha256": "2266130ced8e9cb0b6f4dc7279cbda2bd686c3c6ebf05230acf91aa6832613d7",
+      "after_sha256": "c1998ea53c5f7d20f17c4581addf9d17f5ca963c05c36126cc4c42b607e361f6"
+    },
+    {
+      "path": "web/tests/agent-badges.test.js",
+      "before_sha256": "17d89fd8099e3be65f509aa7e635a92c65ff933f2e06543e00e7ee17916c5582",
+      "after_sha256": "924492f61b204c9593f64ef643e57435f71d0449825b2849dbc6e331b18845ac"
+    },
+    {
+      "path": "web/tests/buyer-workspace.test.js",
+      "before_sha256": "e66188b1a8dbd19a19eeb7acae555d3f4318fec233d4370d3bfe9ded3a24187e",
+      "after_sha256": "240679dde6eed322672baefb85237bdb4f792ed7191118f7a645167117449cad"
+    },
+    {
+      "path": "web/tests/case-ticker.test.js",
+      "before_sha256": "17864c1badd45a9b4eebd2a193e4c4fbae6919ca06f661c9b4c0fa5ee1e38708",
+      "after_sha256": "8122a4bab3d7f5faf59c9f9cb7c40ee4920ceec7f55565cf4a8cb2c1683b88f5"
+    },
+    {
+      "path": "web/tests/command-refinement.test.js",
+      "before_sha256": "97fb0ebf50f4286f0b26046fad8a9f6ae4fbbf3cfabf264d3d3b849856560c0f",
+      "after_sha256": "400b57dccac564fc71b49438854b8ce246a523215dfa95115b24871fe9f2a699"
+    },
+    {
+      "path": "web/tests/helpers/historical-files.js",
+      "before_sha256": "7800dbc0b23cb125462e60131ffe4875753c64b50661dacb463e55ebde49c4cd",
+      "after_sha256": "3270fccbd04cc72e6f676645f73062f08f5bd3ba90c103d4029d70c9790e2d8a"
+    },
+    {
+      "path": "web/tests/workspace-controls.test.js",
+      "before_sha256": "eca285613fa4bff486639b035153cd2834aefef64adb5b8b54dff5aff231bf73",
+      "after_sha256": "36fe8a250408ea6314900f781ec2cb1eca3322f71c3f7f42fe0d7101071f7e2b"
+    },
+    {
+      "path": "web/tests/workspace-shell.test.js",
+      "before_sha256": "c0c1e83b85c16e972e0951a2fe4b406262fbea1bef82dcd728465ecbace35129",
+      "after_sha256": "ff4f8f50faf94493109d6697a8f0a101f36a35f3727ccb54680533bb31fc21ef"
+    }
+  ]
+}

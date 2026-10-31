@@ -1,0 +1,86 @@
+--- a/backend/src/saqr/workflows/goal_first.py
++++ b/backend/src/saqr/workflows/goal_first.py
+@@ -11,6 +11,8 @@
+ from saqr.storage.model_usage import finish_preparation_attempt
+ from saqr.storage.repository import new_id
+ from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace, full_context_fingerprint
++
++MAX_PREPARATION_CONTEXT_BYTES = 64000
+ 
+ 
+ class BriefRule(RequirementInput):
+@@ -107,7 +109,7 @@
+         for fact in facts:
+             self.brief._sources(con, state, fact)
+         context = {'sources': sources, 'working_facts': facts}
+-        if len(json_text(context).encode()) > 32000:
++        if len(json_text(context).encode()) > MAX_PREPARATION_CONTEXT_BYTES:
+             raise ValueError('The selected inputs exceed one preparation allowance. Settle a smaller selection; no content was silently truncated.')
+         return context
+ 
+--- a/tests/unit/test_brief_chat_contract.py
++++ b/tests/unit/test_brief_chat_contract.py
+@@ -201,3 +201,34 @@
+     assert any(s['kind'] == 'document' and s['id'] == document['id'] and s['passage'] == 'The requested delivery term is DDP.' for s in context['sources'])
+     state = client.get(f'/api/cases/{case}/working-brief').json()
+     assert state['facts'][0]['state'] == 'proposed' and state['confirmed_requirement_version'] is None
++
++
++@pytest.mark.parametrize('text_size,expected_status,expected_calls', [(48000, 'succeeded', 1), (65000, 'fallback', 0)])
++def test_preparation_preserves_full_document_and_rejects_over_bound(client, text_size, expected_status, expected_calls):
++    from test_goal_first_intake import enable, create, model_proposal, prepare
++    enable(client); case = create(client, attachments=1)['id']
++    text = 'A' * text_size
++    response = client.post(f'/api/cases/{case}/documents?request_key=long-source', files={
++        'file': ('constructed.txt', text.encode(), 'text/plain')})
++    assert response.status_code == 201, response.text
++    document = response.json()
++    state = client.get(f'/api/cases/{case}/working-brief').json()
++    settled = client.post(f'/api/cases/{case}/working-brief/inputs/finalize', json={
++        'request_key': 'settle-long-source', 'expected_draft_version': state['draft_version'],
++        'expected_input_version': state['input_version'], 'document_ids': [document['id']]})
++    assert settled.status_code == 200, settled.text
++    requests = []
++    class ObservedReplay(ReplayModelService):
++        def complete(self, request):
++            requests.append(request)
++            return super().complete(request)
++    client.app.state.flow.model = ObservedReplay({'intake': model_proposal(case)})
++    result = prepare(client, case)
++    assert result.status_code == 200 and result.json()['status'] == expected_status, result.text
++    assert len(requests) == expected_calls
++    if requests:
++        context = json.loads(requests[0].prompt.split('\n', 1)[1])
++        assert next(s['passage'] for s in context['sources'] if s['id'] == document['id']) == text
++    else:
++        state = client.get(f'/api/cases/{case}/working-brief').json()
++        assert 'exceed one preparation allowance' in state['preparations'][0]['error']
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -1,4 +1,8 @@
+ # Saqr implementation status
++
++## Brief document capacity · 31 October 2026
++
++A user-authorized Brief request using a real uploaded document timed out waiting for provider headers after 120 seconds. No usable proposal was returned; one request has unknown usage and its AED 0.090085 internal reservation remains uncertain. The original data and buyer approval remain, the temporary provider permission was revoked, and the case operating budget was restored to zero. No automatic retry is allowed. The selected-input context limit for Brief preparation is now 64,000 encoded bytes, increased from 32,000 to accommodate a complete selected document without truncation. The existing source permissions, pre-dispatch cost reservation, native validations and buyer review remain in force. A larger input is rejected before model dispatch. Focused tests verify the full 48,000-character constructed source reaches the request unchanged and a larger source is blocked. See the [bounded repair record](history/governance/brief-document-capacity-2026-10-31/REPORT.md).
+ 
+ ## Document upload feedback · 31 October 2026
+ 
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -194,3 +194,6 @@
+ The case-delegation projection preserves native decision slots. The frontend selects the greatest slot for its latest-decision summary instead of relying on JSON object key order. Native workflow outcomes and buyer decisions remain separate from that reviewed explanation. The [dated verification record](history/governance/prototype-verification-4-2026-10-31/REPORT.md) owns measured outcomes.
+ 
+ The contained specialist workspace uses its existing `specialist-area` container for result layout. Below 960px of available fleet-column width, findings follow the conversation at full width. Wider columns use a 3:2 split with at least 20rem for findings; this keeps source review readable without widening the fleet or adding nested vertical scrolling.
++
++
++Brief preparation accepts a complete, exact selected-source context up to 64,000 encoded bytes. Larger inputs fail before a provider call; no document content is silently truncated. The request still reserves its complete input and output bounds and remains subject to source permission, response validation and buyer review.
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -206,3 +206,6 @@
+ 
+ 
+ After settling initial uploads, the Brief conversation lists saved documents and their extraction state. “Brief preparation has not started” means no AI preparation has run; use the displayed setup or permission review to determine the blocker. A saved or extracted file is not itself an approved provider-data disclosure. Inspection-only prototype sessions do not enable model dispatch.
++
++
++Brief preparation accepts up to 64,000 encoded bytes of selected complete context. Larger selections stop before model dispatch; use a smaller explicitly selected source set rather than assuming a partial document was analyzed. Saved proposed facts still require buyer review.

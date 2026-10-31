@@ -49,8 +49,9 @@ export function renderWorkspaceNavigation({project=false}={}) {
           <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">AI project<small>Proposal · agents · course map</small></span></button>
         </nav>
         <div class="nav-foot">
-          <strong>Commercial authority stays with you.</strong>
-          <section data-record-section class="workspace-details"><h3 class="record-section-heading">Workspace details</h3><p>
+          <button class="workspace-info-toggle" type="button" popovertarget="workspace-info" aria-label="Workspace details" title="Workspace details"><span aria-hidden="true">!</span></button>
+          <section id="workspace-info" class="workspace-details" popover aria-labelledby="workspace-info-heading"><h2 id="workspace-info-heading">Workspace details</h2>
+          <strong>Commercial authority stays with you.</strong><p>
             Local workspace · sandbox mailbox<br />No external supplier sends
           </p>
           <span id="runtime-status" class="connection"
@@ -66,7 +67,6 @@ export function renderWorkspaceNavigation({project=false}={}) {
       const pattern=new RegExp('<button([^>]*id="'+id+'"[^>]*)>([\\s\\S]*?)<\\/button>');
       markup=markup.replace(pattern,(_,attrs,content)=>'<a'+attrs.replace(/ type="button"/,'')+' href="'+e(href)+'">'+content+'</a>');
     }
-    markup=markup.replace('<section data-record-section class="workspace-details"><h3 class="record-section-heading">Workspace details</h3>','<div class="workspace-details">').replace('</button></section>','</button></div>');
     markup=markup.replace('id="load-demo"','id="load-demo" hidden');
     markup=markup.replace('Checking model connection…','Runtime status is not checked in the document viewer.');
   }
@@ -99,11 +99,15 @@ export function syncWorkspaceHeader(root,heading) {
   const fields={'workspace-eyebrow':heading.eyebrow,'workspace-title':heading.title,'workspace-description':heading.description};
   for (const [id,text] of Object.entries(fields)) {const node=root.getElementById(id);if(node&&node.textContent!==text)node.textContent=text;}
 }
-export function currentCaseView(cases=[],{currentId=null,error=null,project=false,scenario=false}={}) {
+export function currentCaseView(cases=[],{currentId=null,error=null,project=false,scenario=false,compact=false}={}) {
   const markup=cases.map(item=>{
     const work=workState(item),title=currentTitle(item),suppliers=item.supplier_count==null?'Suppliers not reported':`${item.supplier_count} suppliers`;
-    const content=`<span class="status-dot ${e(work.tone)}"></span><span><strong>${e(title)}</strong><small>${e(work.label)} · ${e(suppliers)}</small></span>`;
-    const attrs=`${scenario?'data-desk-case':'data-case'}="${e(item.id)}" title="${e(title+' · '+work.label+' · '+suppliers)}" aria-current="${currentId===item.id?'page':'false'}"`;
+    const reference=item.display_reference||String(item.id||'').slice(-8).toUpperCase()||'—';
+    const details=[...(compact?[reference]:[]),title,work.label,suppliers].join(' · ');
+    const content=compact
+      ? `<span class="case-preview-reference">${e(reference)}</span><strong>${e(title)}</strong><i class="status-dot ${e(work.tone)}" aria-hidden="true"></i><span class="saved-search-hint" role="tooltip" aria-hidden="true">${e(details)}</span>`
+      : `<span class="status-dot ${e(work.tone)}"></span><span><strong>${e(title)}</strong><small>${e(work.label)} · ${e(suppliers)}</small></span>`;
+    const attrs=`${scenario?'data-desk-case':'data-case'}="${e(item.id)}" title="${e(details)}"${compact?` aria-label="${e(details)}"`:''} aria-current="${currentId===item.id?'page':'false'}"`;
     return project?`<a ${attrs} href="/?case=${encodeURIComponent(item.id)}&amp;view=desk">${content}</a>`:`<button type="button" class="command-list-row" ${attrs}>${content}</button>`;
   }).join('') || `<p class="case-list-empty">${error?'Saved cases unavailable. Use Retry loading above.':'No saved cases yet.'}</p>`;
   return {markup,count:error&&!cases.length?'Unavailable':cases.length};

@@ -191,7 +191,7 @@ def converse(repository, model, case_id, agent, payload):
     try:
         if preparation_error:
             raise preparation_error
-        if len(request.prompt.encode()) > 48000:
+        if len(request.prompt.encode()) > model.narrative_input_bytes:
             raise ValueError('This case is too large for a conversation reply. Use the source-specific role tools.')
         invoked_model = True
         response = model.complete(request, operation_key=turn_id)

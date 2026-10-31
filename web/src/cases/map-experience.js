@@ -1,6 +1,5 @@
 const FLIGHT_MS = 4020; // The approved 220ms delay and complete 3.8s wing cycle.
 const MIN_HEIGHT = 340;
-const WORK_MIN_WIDTH = 280;
 const MAP_WIDTH = 1000;
 const MAP_HEIGHT = 788;
 const MAX_ZOOM = 3;
@@ -148,12 +147,14 @@ function positive(value) {
 
 export function mapGeometry(gridWidth, size = {}) {
   const available = Math.max(0, gridWidth - 16);
-  const minimumWidth = available * 9 / 14;
-  const maximumWidth = Math.max(minimumWidth, available - WORK_MIN_WIDTH);
+  const priorWidth = available * 9 / 14;
+  const minimumWidth = priorWidth * 1.5;
+  const maximumWidth = available;
   const width = Math.min(maximumWidth, minimumWidth + positive(size.width));
-  // Extra height stops when the SVG fills its width; do not add empty navy space.
-  const minimumHeight = .8 * Math.max(MIN_HEIGHT, Math.min(520, (minimumWidth - 26) * 788 / 1000 + 4));
-  const maximumHeight = Math.max(MIN_HEIGHT, Math.min(760, (width - 26) * 788 / 1000 + 4));
+  // Enlarge the fitted drawing by 50%, keeping the 48px control/padding space fixed.
+  const priorHeight = .8 * Math.max(MIN_HEIGHT, Math.min(520, (priorWidth - 26) * 788 / 1000 + 4));
+  const minimumHeight = (priorHeight - 48) * 1.5 + 48;
+  const maximumHeight = Math.max(minimumHeight, Math.min(1140, (width - 26) * 788 / 1000 + 48));
   const height = Math.min(maximumHeight, minimumHeight + positive(size.height));
   return { width, height, minimumWidth, maximumWidth, maximumHeight, minimumHeight };
 }
@@ -182,8 +183,6 @@ export function createMapFlight({ now = () => performance.now(), schedule = setT
         await Promise.all([...layer.querySelectorAll("img")].map(image => image.decode()));
       } catch {
         if (current === run && current.layer === layer) {
-          layer.closest(".regional-map-panel,dialog")?.querySelector('[data-action="replay-map-falcon"]')
-            ?.setAttribute("title", "Animation could not load. Replay to retry.");
           finish(current);
         }
         return;

@@ -1,0 +1,263 @@
+--- before/web/src/components/workspace-shell.js
++++ after/web/src/components/workspace-shell.js
+@@ -99,10 +99,10 @@
+   const fields={'workspace-eyebrow':heading.eyebrow,'workspace-title':heading.title,'workspace-description':heading.description};
+   for (const [id,text] of Object.entries(fields)) {const node=root.getElementById(id);if(node&&node.textContent!==text)node.textContent=text;}
+ }
+-export function currentCaseView(cases=[],{currentId=null,error=null,project=false,scenario=false}={}) {
+-  const markup=cases.map(item=>{
++export function currentCaseView(cases=[],{currentId=null,error=null,project=false,scenario=false,limit=Infinity}={}) {
++  const markup=cases.slice(0,limit).map(item=>{
+     const work=workState(item),title=currentTitle(item),suppliers=item.supplier_count==null?'Suppliers not reported':`${item.supplier_count} suppliers`;
+-    const content=`<span class="status-dot ${e(work.tone)}"></span><span><strong>${e(title)}</strong><small>${e(work.label)} · ${e(suppliers)}</small></span>`;
++    const content=`<span class="status-dot ${e(work.tone)}"></span><span><strong>${e(title)}</strong><small>${e(work.label)}${Number.isFinite(limit)?'':` · ${e(suppliers)}`}</small></span>`;
+     const attrs=`${scenario?'data-desk-case':'data-case'}="${e(item.id)}" title="${e(title+' · '+work.label+' · '+suppliers)}" aria-current="${currentId===item.id?'page':'false'}"`;
+     return project?`<a ${attrs} href="/?case=${encodeURIComponent(item.id)}&amp;view=desk">${content}</a>`:`<button type="button" class="command-list-row" ${attrs}>${content}</button>`;
+   }).join('') || `<p class="case-list-empty">${error?'Saved cases unavailable. Use Retry loading above.':'No saved cases yet.'}</p>`;
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -595,7 +595,7 @@
+   const rows = orderedCases(sourceCases, options.filter)
+     .filter(item => options.region === "all" || recordedEmirate(item) === options.region)
+     .filter(item => options.mode === "recorded" || options.agent === "all" || recordedAgentStep(item, options.agent));
+-  const currentCases=currentCaseView(options.mode==='scenario'?sourceCases:options.launchCases||cases,{currentId:options.caseId,error:options.loadError,scenario:options.mode==='scenario'});
++  const currentCases=currentCaseView(options.mode==='scenario'?sourceCases:options.launchCases||cases,{currentId:options.caseId,error:options.loadError,scenario:options.mode==='scenario',limit:3});
+   const explicitRegions = Object.values(regions).reduce((sum, count) => sum + count, 0);
+   const focus = focusContent(sourceCases, agents, options);
+   const selectedCase = sourceCases.find(item => item.id === options.caseId);
+@@ -624,7 +624,7 @@
+       <header class="command-cases-heading"><h2 class="command-section-title" id="command-cases-heading">Your cases <span class="count">${currentCases.count}</span></h2></header>
+       ${savedSearch}<section class="command-case-panel command-case-rail" aria-label="Current cases">
+       <nav class="command-current-list" id="command-current-cases" aria-label="Saved sourcing cases">${currentCases.markup}</nav>
+-      <footer><button class="text-button" data-action="all-cases" type="button" aria-label="View all cases">All cases <span aria-hidden="true">↗</span></button></footer>
++      <footer><button class="text-button" data-action="all-cases" type="button" aria-label="View all cases">${typeof currentCases.count === "number" && currentCases.count > 0 ? `View all ${currentCases.count} cases` : "All cases"} <span aria-hidden="true">↗</span></button></footer>
+     </section></aside>
+     <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Four sourcing agents"><header class="command-panel-head"><div><h2 class="command-section-title" id="agent-roster-heading" tabindex="-1">Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: ownerOf(options.agent) === agent.role && options.mode === "recorded" && !options.agentRoster, unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])), {panel:specialistPanel,expanded:options.mode === "recorded" && agents.some(agent=>agent.role===ownerOf(options.agent)) && !options.agentRoster})}</section>
+     </div>
+@@ -637,7 +637,7 @@
+       <section class="command-panel command-activity-panel" aria-label="Recent recorded activity"><header class="command-panel-head"><h2>Recent activity</h2><small>${options.mode === 'scenario'?'Illustrative':'UAE time'}</small></header><div class="command-current-list command-recent-activity">${options.mode === 'scenario'?'<p class="command-empty">Scenario activity is illustrative.</p>':renderRecordedActivity(options.activity)||'<p class="command-empty">No recorded activity available.</p>'}</div></section>
+       ${selectedCase ? `<article class="command-panel command-selected"><span class="eyebrow">SELECTED CASE</span><h2>${escape(currentTitle(selectedCase))}</h2><p>${escape(nextAction(selectedCase).reason || selectedCase.run?.reason || nextAction(selectedCase).title)}</p>${options.mode === "recorded" ? `<div class="command-links"><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="${escape(nextAction(selectedCase).view || "desk")}">${escape(nextAction(selectedCase).title)} →</button><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="evidence">Inspect case sources →</button></div>` : `<small>Illustrative scenario · no saved source</small>`}</article>` : ""}
+     </div></div>
+-    ${firstVisit ? "" : `<section data-record-section class="command-records" data-command-section="cases"><h3 class="record-section-heading">Browse ${rows.length} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases</h3><nav class="command-filters" aria-label="Case state filters">${FILTERS.map(name => `<button type="button" data-filter="${name}" aria-pressed="${options.filter === name}">${name}</button>`).join("")}</nav><div class="command-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("") || '<p class="command-empty">No cases match this view. Choose all regions, all agents, or another case state.</p>'}</div><section data-record-section data-command-section="workflow"><h3 class="record-section-heading">Inspect workflow and case state</h3>${renderWorkflow(focus.item, agents)}<div class="regional-activity-list">${rows.slice(0, 4).map(item => renderActivity(item, options)).join("")}</div></section></section>`}
++    ${firstVisit ? "" : `<section data-record-section class="command-records" data-command-section="cases"><h3 class="record-section-heading" tabindex="-1">Browse ${rows.length} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases</h3><nav class="command-filters" aria-label="Case state filters">${FILTERS.map(name => `<button type="button" data-filter="${name}" aria-pressed="${options.filter === name}">${name}</button>`).join("")}</nav><div class="command-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("") || '<p class="command-empty">No cases match this view. Choose all regions, all agents, or another case state.</p>'}</div><section data-record-section data-command-section="workflow"><h3 class="record-section-heading">Inspect workflow and case state</h3>${renderWorkflow(focus.item, agents)}<div class="regional-activity-list">${rows.slice(0, 4).map(item => renderActivity(item, options)).join("")}</div></section></section>`}
+     <footer class="command-footer"><span>Evidence stays with its case. Commercial authority remains with the buyer.</span><div class="regional-mode-switch" aria-label="Command data mode"><button type="button" data-desk-mode="recorded" aria-pressed="${options.mode === "recorded"}">Recorded cases</button><button type="button" data-desk-mode="scenario" aria-pressed="${options.mode === "scenario"}">Explore illustrative scenario</button></div></footer>
+     <dialog id="command-map-dialog" class="command-map-dialog" aria-labelledby="command-map-heading"><header><h2 id="command-map-heading">UAE regional view</h2><div class="command-map-actions"><button class="text-button" type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button class="text-button" type="button" data-action="close-map" aria-label="Close expanded map">Close ×</button></div></header><div class="command-map-detail"><div class="command-map-expanded-canvas${options.playFalcon && options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents, "expanded", options.preferences)}${renderMapControls("expanded")}</div>${renderRegionSelect(options.region, "expanded")}<p>${escape(regionNote)} Connections show saved agent assignments. Processing and role execution are shown only when confirmed.</p></div></dialog>
+   </section>`;
+--- before/web/src/agents/orbit.js
++++ after/web/src/agents/orbit.js
+@@ -99,6 +99,30 @@
+  const participants=[viewport.dataset?.transferSource,viewport.dataset?.transferDestination].map(canonicalStage);
+  for(const badge of board.querySelectorAll('.staff-badge'))badge.classList.toggle('is-transfer-active',Boolean(viewport.dataset?.agentMotion)&&participants.includes(badge.dataset.agentStage));
+ }
++// Fit whole preview rows above the fleet's lower edge, with no internal scrolling.
++export function fitCommandCasePreview(viewport){
++ const entry=viewport.closest?.('.command-entry'),rail=entry?.querySelector?.('.command-case-rail');
++ if(!rail)return;
++ const list=rail.querySelector('.command-current-list'),footer=rail.querySelector('footer');
++ if(!list||!footer)return;
++ const anchors=viewport.dataset.agentView==='workspace'
++  ? [viewport.querySelector('.command-agent-panel')].filter(Boolean)
++  : [...viewport.querySelectorAll('.staff-badge')];
++ if(!anchors.length)return;
++ const bottom=Math.max(...anchors.map(node=>node.getBoundingClientRect().bottom));
++ const rows=[...list.querySelectorAll('.command-list-row')];
++ rows.forEach(row=>{row.hidden=false;});
++ const heights=rows.map(row=>row.getBoundingClientRect().height);
++ let cursor=list.getBoundingClientRect().top;
++ const available=bottom-footer.getBoundingClientRect().height-8;
++ let full=false;
++ rows.forEach((row,index)=>{
++  full=full||cursor+heights[index]>available;
++  if(full&&row.contains(entry.ownerDocument?.activeElement))footer.querySelector('button')?.focus({preventScroll:true});
++  row.hidden=full;
++  if(!full)cursor+=heights[index];
++ });
++}
+ export function layoutAgentOrbit(viewport){
+  const board=viewport?.querySelector('.agent-orbit');
+  if(!board||!viewport.clientWidth)return;
+@@ -128,6 +152,7 @@
+  }
+  const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;}
+  syncAgentNetwork(viewport);
++ fitCommandCasePreview(viewport);
+ }
+ export function mountAgentOrbit(scope){
+  const viewport=scope.querySelector('.agent-orbit-viewport');
+@@ -140,6 +165,8 @@
+  // A resize deferred during motion must still settle after the handoff.
+  layoutObserver?.observe(viewport,{attributes:true,attributeFilter:['data-agent-motion']});
+  observer.observe(viewport);
++ const caseRail=viewport.closest?.('.command-entry')?.querySelector?.('.command-case-rail');
++ if(caseRail)observer.observe(caseRail);
+  const focusRole=stage=>{
+   const forced=viewport.dataset?.agentMotion?viewport.dataset.transferAgent:null;
+   focusAgentNetwork(viewport,forced==='none'?null:forced||stage);
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -1533,7 +1533,7 @@
+ #workspace-content .command-entry>.command-specialists{min-width:0;container-type:inline-size;container-name:specialist-area}
+ #workspace-content .command-entry:has(.agent-orbit-viewport){display:grid;grid-template-columns:minmax(0,1fr) calc(var(--team-tools-width) * var(--team-tools-scale));column-gap:calc(24px * var(--team-tools-scale));align-items:start}
+ #workspace-content .command-entry:has(.agent-orbit-viewport)>.command-specialists{grid-column:1;grid-row:1}
+-#workspace-content .command-entry:has(.agent-orbit-viewport)>.command-topbar{grid-column:2;grid-row:1;width:100%;grid-template-columns:minmax(0,1fr);gap:18px;margin:0;padding:0 0 24px}
++#workspace-content .command-entry:has(.agent-orbit-viewport)>.command-topbar{grid-column:2;grid-row:1;width:100%;grid-template-columns:minmax(0,1fr);gap:18px;margin:0;padding:0}
+ #workspace-content .command-topbar{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start;width:100%;margin:0 0 20px}
+ #workspace-content .command-topbar .saved-search-label>label{margin:0;color:var(--muted);font:500 calc(11px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face);letter-spacing:.01em;text-transform:none}
+ #workspace-content .command-home[data-search-active="true"] :is(.command-case-rail,.command-cases-heading){display:none}
+@@ -1657,11 +1657,15 @@
+ #workspace-content .command-cases-heading .count{padding:0;background:none;color:var(--muted);font:400 11px/1.4 var(--workspace-heading-face);font-variant-numeric:tabular-nums}
+ #workspace-content .command-case-rail>footer{display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
+ #workspace-content .command-case-rail>footer .text-button{padding:3px 0;border:0;background:transparent;color:var(--muted);font:500 10px/1.4 var(--workspace-heading-face)}
+-#workspace-content .command-case-rail .command-current-list{max-height:420px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+-#workspace-content .command-case-rail .command-list-row{align-items:flex-start;gap:9px;padding:13px 3px;min-height:64px}
+-#workspace-content .command-case-rail .command-list-row .status-dot{flex:none;margin-top:5px}
+-#workspace-content .command-case-rail .command-list-row strong{white-space:normal;overflow-wrap:anywhere;font-size:11px;line-height:1.45}
+-#workspace-content .command-case-rail .command-list-row small{display:block;white-space:normal;font-size:9px;line-height:1.5;color:var(--muted)}
++#workspace-content .command-case-rail .command-current-list{max-height:none;overflow:visible;gap:0}
++#workspace-content .command-case-rail .command-list-row{align-items:flex-start;padding:12px 0;min-height:0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:0}
++#workspace-content .command-case-rail .command-list-row .status-dot{display:none}
++#workspace-content .command-case-rail .command-list-row[hidden]{display:none}
++#workspace-content .command-case-rail .command-list-row:last-child{border-bottom:0}
++#workspace-content .command-case-rail .command-list-row strong{white-space:normal;overflow-wrap:anywhere;font-size:12px;font-weight:550;line-height:1.45}
++#workspace-content .command-case-rail .command-list-row small{display:block;white-space:normal;font-size:10px;line-height:1.5;color:var(--muted)}
+ #workspace-content .command-case-rail .case-list-empty{padding:16px 0;margin:0;color:var(--muted);font:400 11px/1.6 var(--workspace-heading-face)}
+ #workspace-content .command-case-rail :is(button,a):focus-visible{outline:2px solid var(--saqr-logo-mark);outline-offset:-2px}
+ #workspace-content .command-work>.command-activity-panel{grid-column:1 / -1}
++
++#workspace-content [data-command-section="cases"]>.record-section-heading{scroll-margin-top:calc(var(--workspace-header-height,117px) + 24px)}
+--- before/web/tests/case-ticker.test.js
++++ after/web/tests/case-ticker.test.js
+@@ -60,3 +60,43 @@
+  assert.match(list,/Dubai request/);assert.match(list,/Abu Dhabi request/);
+  const scenario=renderSourcingDesk(saved,{mode:'scenario'});assert.match(scenario,/data-desk-case="scenario-/);assert.doesNotMatch(scenario,/case-ticker/);
+ });
++
++
++test('Command previews at most three cases while retaining the full count and All cases destination',()=>{
++ for(const count of [0,1,2,3,10,30]){
++  const saved=records(count),before=JSON.stringify(saved),html=renderSourcingDesk(saved);
++  const list=html.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
++  const shown=[...list.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1]);
++  assert.deepEqual(shown,saved.slice(0,3).map(c=>c.id));
++  assert.match(html,new RegExp(`<span class="count">${count}<\/span>`));
++  assert.match(html,/data-action="all-cases"/);
++  if(count) assert.ok(html.includes(`View all ${count} cases`));
++  assert.equal(JSON.stringify(saved),before);
++ }
++ const scenario=renderSourcingDesk([],{mode:'scenario'}),list=scenario.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
++ assert.equal((list.match(/data-desk-case="scenario-/g)||[]).length,3);
++ assert.match(scenario,/View all 10 cases/);
++});
++
++test('compact rows preserve full contextual details but show only the current status',()=>{
++ const saved=records(2),view=currentCaseView(saved,{limit:3,currentId:'case-1'});
++ assert.equal(view.count,2);
++ assert.match(view.markup,/data-case="case-1"[^>]*aria-current="page"/);
++ for(const text of [...view.markup.matchAll(/<small>(.*?)<\/small>/g)]) assert.doesNotMatch(text[1],/suppliers/);
++ assert.match(view.markup,/title="[^"]*2 suppliers"/);
++ assert.match(currentCaseView([],{limit:3,error:'offline'}).markup,/Saved cases unavailable/);
++});
++
++
++test('All cases opens the complete illustrative list in scenario mode and the portfolio for saved cases',async()=>{
++ const fn=source.slice(source.indexOf('function openDeskCases()'),source.indexOf('function renderDesk({ playFalcon'));
++ let destination=null,rendered=0,focused=0,scrolled=0,allowed=true;
++ const state={deskMode:'scenario',filter:'Needs you',deskRegion:'Dubai',deskAgent:'research'};
++ const heading={focus:()=>focused++,scrollIntoView:()=>scrolled++};
++ const context={state,openPortfolio:async page=>{destination=page;},showError:()=>{},canNavigate:()=>allowed,renderDesk:()=>rendered++,updateUrl:()=>{},motionIsReduced:()=>true,$:()=>({querySelector:()=>heading})};
++ vm.runInNewContext(fn+'\nthis.openCases=openDeskCases;',context);
++ context.openCases();assert.equal(destination,null);assert.equal(rendered,1);assert.equal(focused,1);assert.equal(scrolled,1);
++ assert.equal(state.filter,'All');assert.equal(state.deskRegion,'all');assert.equal(state.deskAgent,'all');
++ allowed=false;context.openCases();assert.equal(rendered,1);
++ state.deskMode='recorded';await context.openCases();assert.equal(destination,'cases');assert.equal(rendered,1);
++});
+--- before/web/tests/agent-orbit.test.js
++++ after/web/tests/agent-orbit.test.js
+@@ -1,6 +1,6 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import {orbitGeometry,renderAgentOrbit,layoutAgentOrbit,mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from '../src/agents/orbit.js';
++import {fitCommandCasePreview,orbitGeometry,renderAgentOrbit,layoutAgentOrbit,mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from '../src/agents/orbit.js';
+ import {agentPortfolio,renderSourcingDesk} from '../src/cases/desk.js';
+ import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
+ 
+@@ -298,3 +298,20 @@
+   assert.deepEqual([...styles],expandedStyles,'returning to the roster does not move or resize the right column');
+  }finally{for(const [name,value]of Object.entries(saved)){if(value===undefined)delete globalThis[name];else globalThis[name]=value;}}
+ });
++
++
++test('case preview fits whole rows to the fleet, restores them after resize and redirects hidden focus',()=>{
++ let fleetBottom=400,listTop=100,focused=false;
++ const rows=Array.from({length:3},()=>({hidden:false,getBoundingClientRect:()=>({height:70}),contains(node){return node===this;}}));
++ const list={querySelectorAll:()=>rows,getBoundingClientRect:()=>({top:listTop})};
++ const footer={getBoundingClientRect:()=>({height:32}),querySelector:()=>({focus(){focused=true;}})};
++ const rail={querySelector:s=>s==='footer'?footer:list};
++ const entry={querySelector:()=>rail,ownerDocument:{activeElement:null}};
++ const frame={dataset:{agentView:'roster'},closest:()=>entry,querySelectorAll:()=>[{getBoundingClientRect:()=>({bottom:fleetBottom})}],querySelector:()=>({getBoundingClientRect:()=>({bottom:700})})};
++ fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false]);
++ fleetBottom=300;entry.ownerDocument.activeElement=rows[2];fitCommandCasePreview(frame);
++ assert.deepEqual(rows.map(r=>r.hidden),[false,false,true]);assert.equal(focused,true);
++ listTop=200;fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[true,true,true]);
++ frame.dataset.agentView='workspace';fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false]);
++ frame.dataset.agentView='roster';listTop=100;fleetBottom=400;fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false]);
++});
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -35,7 +35,7 @@
+ 
+ Evidence gaps return to research or controlled questions. Buyer ambiguity returns to the buyer. A changed source or authority stops affected work. Recovery rechecks current state; it does not replay uncertain effects blindly.
+ 
+-The Desk’s Your cases section uses the existing saved-case list across all regions, below Search when available. Titles wrap; every loaded case remains available in the scrollable rail and All cases opens the portfolio. The map uses the workspace palette without an outer frame. Its default fitted drawing is 50% wider and taller, with saved resize offsets retained within the full landscape column; Recent activity remains below it. The stronger section rule sits closer to the specialist section while the landscape heading retains its position. The repeated onboarding card and bottom source/assignment section are removed from Command; existing case/workflow and map views retain native state. Sidebar workspace, runtime and session information and the development replay action remain behind a labelled, keyboard-accessible ! popover, shared with the document viewer. Its canvas grows through 150% zoom to keep the whole map visible; higher zoom retains panning. Compact and expanded views share the camera and use the saved agent portraits for recorded assignments, without implying that a specialist is currently executing.
++The Desk’s Your cases section uses the existing saved-case list across all regions, below Search when available. The preview keeps at most three cases in saved order, with wrapping titles and current status. The existing canvas resize lifecycle removes whole preview rows when necessary to keep its footer above the fleet’s bottom edge; an expanded workspace supplies that boundary while open. The preview never scrolls internally, and the heading retains the full case count. All cases opens the recorded portfolio, or focuses the complete illustrative list in scenario mode. The map uses the workspace palette without an outer frame. Its default fitted drawing is 50% wider and taller, with saved resize offsets retained within the full landscape column; Recent activity remains below it. The stronger section rule sits closer to the specialist section while the landscape heading retains its position. The repeated onboarding card and bottom source/assignment section are removed from Command; existing case/workflow and map views retain native state. Sidebar workspace, runtime and session information and the development replay action remain behind a labelled, keyboard-accessible ! popover, shared with the document viewer. Its canvas grows through 150% zoom to keep the whole map visible; higher zoom retains panning. Compact and expanded views share the camera and use the saved agent portraits for recorded assignments, without implying that a specialist is currently executing.
+ 
+ The 27 October browser-comment update keeps a compact direct-entry composer mounted in legacy specialist lobbies. The subsequent approved Sourcing Brief revamp supersedes that starter for goal-first entry, as described below. Start focuses that same field without unfolding or replacing it; typed drafts stay in place. The body is inset to 94% beneath the masthead. The sidebar uses “New sourcing case.” Portfolio dashboards place recorded metrics above one compact filter row, with full-value accessible labels and single-line records. Saved search retains its direct-child host and existing result-only mode. The supplier directory separately shows permitted total, needs-review, filtered and loaded counts; none is qualification.
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -1,6 +1,6 @@
+ # Saqr operating and recovery runbook
+ 
+-Command’s right column now lists saved cases beneath Search. The map-region filter does not hide cases from that list; use **All cases** to open the portfolio. The map starts with a 50% larger fitted drawing, keeps saved enlargement offsets, and has no outer frame. Home on **Map size** restores this new starting size. Workspace/runtime/session details and the existing development replay action are available from the sidebar **!** button; Enter opens it and Escape dismisses it. This changes presentation only and grants no new runtime or replay authority.
++Command’s right column now lists saved cases beneath Search. The preview shows up to three cases in saved order and fewer when the fleet height cannot accommodate them. It has no internal scrolling, and the heading keeps the total count. Map filters do not narrow this preview. Use **All cases** for the recorded portfolio; in scenario mode it clears the illustrative region/state/agent filters and opens the full illustrative list. The map starts with a 50% larger fitted drawing, keeps saved enlargement offsets, and has no outer frame. Home on **Map size** restores this new starting size. Workspace/runtime/session details and the existing development replay action are available from the sidebar **!** button; Enter opens it and Escape dismisses it. This changes presentation only and grants no new runtime or replay authority.
+ 
+ ## Four-role operation · 30 October
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,8 @@
+ # Saqr implementation status
++
++## Compact case preview · 30 October 2026
++
++The approved side-list refinement replaces the scrolling list with up to three cases, quieter row separators, and title/status copy. A fit pass in the existing canvas resize lifecycle retains only whole rows whose footer fits above the fleet or expanded workspace bottom; resizing restores available rows. The total count and All cases control remain. Recorded mode opens its existing portfolio; scenario mode now focuses its full illustrative list instead of routing ten demo cases to an empty recorded portfolio. This supersedes the earlier scrolling-rail description below. Scope, preserved predecessor bytes and validation: `docs/history/governance/compact-case-preview-2026-10-30/`. No backend, saved-case, model or supplier action changes.
+ 
+ ## Cases as a peer section · 30 October 2026
+ 
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -1043,6 +1043,15 @@
+   document.documentElement.dataset.agentFocus = String(AGENTS.some(agent=>agent.stage===state.deskAgent));
+   restoreAgentStartDraft(); mountAgentCase(); renderBadgeDetails(); renderNavigation(); updateWorkspaceHeader();
+   if (sharedSearchVisible() && getSavedSearch().active()) getSavedSearch().submit();
++}
++function openDeskCases() {
++  if (state.deskMode !== "scenario") return openPortfolio("cases").catch(showError);
++  if (!canNavigate()) return;
++  state.filter = "All"; state.deskRegion = "all"; state.deskAgent = "all";
++  renderDesk(); updateUrl("replace");
++  const heading = $("desk-workspace").querySelector('[data-command-section="cases"] > .record-section-heading');
++  heading?.focus({preventScroll:true});
++  heading?.scrollIntoView({block:"start",behavior:motionIsReduced()?"instant":"smooth"});
+ }
+ function renderDesk({ playFalcon = false } = {}) {
+   updateWorkspaceHeader();
+@@ -3005,7 +3014,7 @@
+     }
+     else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); updateUrl("replace"); }
+     else if (control.dataset.action === "new-request") openNewSourcing();
+-    else if (control.dataset.action === "all-cases") openPortfolio("cases").catch(showError);
++    else if (control.dataset.action === "all-cases") openDeskCases();
+     else if (control.dataset.action === "expand-map") { $("command-map-dialog").showModal(); renderDesk({ playFalcon: true }); }
+     else if (control.dataset.action === "replay-map-falcon" && !motionIsReduced()) { renderDesk({ playFalcon: true }); const scope = $("command-map-dialog")?.open ? $("command-map-dialog") : $("desk-workspace"); scope.querySelector('[data-action="replay-map-falcon"]')?.focus({preventScroll:true}); }
+     else if (control.dataset.action === "close-map") { $("command-map-dialog").close(); renderDesk(); $("desk-workspace").querySelector('[data-action="expand-map"]')?.focus(); }

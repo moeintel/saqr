@@ -1,0 +1,795 @@
+--- before/backend/src/saqr/prototype.py
++++ after/backend/src/saqr/prototype.py
+@@ -4,14 +4,25 @@
+ No credential, source text or runtime database belongs in the repository.
+ """
+ from dataclasses import replace
++from contextlib import contextmanager
++from contextvars import ContextVar
+ from datetime import UTC, datetime, timedelta
+ from decimal import Decimal
+ from threading import RLock
+ 
+ from saqr.controls.provider_data import source_digest
+ from saqr.model_service.service import (AccountedModelService, ModelUnavailable,
+-                                        configured_prices, request_cost)
++                                        configured_prices, request_cost, model_cost_aed,
++                                        valid_usage_count)
+ from saqr.storage.database import utc_now
++
++
++def validation_prices():
++    """Use positive recorded price bounds; an unverified zero is not a budget."""
++    prices = configured_prices()
++    if any(rate <= 0 for rate in prices):
++        raise ValueError('Prototype validation requires positive recorded input and output price bounds')
++    return prices
+ 
+ 
+ class PrototypeAllowance:
+@@ -19,6 +30,7 @@
+         self.repository = repository
+         self.db = repository.database
+         self.lock = RLock()
++        self._validation_active = ContextVar('prototype_validation', default=False)
+         with self.db.transaction() as con:
+             con.execute('''CREATE TABLE IF NOT EXISTS prototype_run(
+                 id INTEGER PRIMARY KEY CHECK(id=1), deadline TEXT NOT NULL,
+@@ -39,8 +51,17 @@
+     def approve_synthetic_inputs(self, case_id):
+         if self.repository.require_case(case_id)['data_label'] != 'development_fixture':
+             raise ValueError('Only explicitly constructed cases belong to this prototype')
+-        self.db.execute('INSERT OR REPLACE INTO prototype_inputs VALUES (?,?)',
++        self.db.execute('INSERT INTO prototype_inputs VALUES (?,?)',
+                         (case_id, source_digest(self.repository, case_id)))
++
++    @contextmanager
++    def validation_scope(self):
++        """Only the authored runner may dispatch; browser text has no such grant."""
++        token = self._validation_active.set(True)
++        try:
++            yield
++        finally:
++            self._validation_active.reset(token)
+ 
+     def snapshot(self):
+         run = self.db.fetch_one('SELECT * FROM prototype_run WHERE id=1')
+@@ -69,6 +90,8 @@
+ 
+     def complete(self, request, *, operation_key, origin='case_assistance', reservation_id=None):
+         with self.allowance.lock:
++            if not self.allowance._validation_active.get():
++                raise ModelUnavailable('Model execution is limited to the authored synthetic validation')
+             saved = self.allowance.db.fetch_one('SELECT digest FROM prototype_inputs WHERE case_id=?', (request.case_id,))
+             if (not saved or self.repository.require_case(request.case_id)['data_label'] != 'development_fixture'
+                     or saved['digest'] != source_digest(self.repository, request.case_id)):
+@@ -80,7 +103,8 @@
+             if remaining < 1:
+                 raise ModelUnavailable('Prototype allowance expired')
+             request = replace(request, timeout_seconds=min(request.timeout_seconds or self.timeout_seconds, remaining))
+-            bound = request_cost(request, configured_prices())
++            prices = validation_prices()
++            bound = request_cost(request, prices)
+             if Decimal(state['charged_aed']) + bound > Decimal(state['limits']['limit_aed']):
+                 raise ModelUnavailable('The remaining prototype budget cannot cover this bounded request')
+             self.allowance.db.execute('INSERT INTO prototype_attempts VALUES (?,?,?,?,NULL,?,?)',
+@@ -89,17 +113,39 @@
+                 result = super().complete(request, operation_key=operation_key, origin=origin,
+                                           reservation_id=reservation_id)
+             except Exception as exc:
+-                cost = getattr(exc, 'attribution', {}).get('cost_aed')
++                observed = getattr(exc, 'attribution', {})
++                cost = self._observed_cost(observed, prices)
++                native = self.allowance.db.fetch_one(
++                    'SELECT status,charged_aed FROM budget_reservations WHERE id=? AND case_id=? AND operation_key=?',
++                    (observed.get('budget_reservation_id'), request.case_id, operation_key))
++                if native:
++                    # A partial receipt or native overrun must not be turned
++                    # into a settled global charge merely because counts exist.
++                    cost = native['charged_aed'] if native['status'] == 'settled' else None
+                 # Unknown charges retain their entire reservation and block reuse.
+                 self._settle(operation_key, cost)
+                 raise
+-            self._settle(operation_key, result.cost_aed)
++            # Research owns its native reservation and settles after this call.
++            # Its response therefore need not contain cost_aed. Reported counts
++            # still settle the global envelope at the same frozen request rates.
++            self._settle(operation_key, self._observed_cost(vars(result), prices))
+             return result
++
++    @staticmethod
++    def _observed_cost(observed, prices):
++        if observed.get('not_sent') is True:
++            return '0'
++        if observed.get('cost_aed') is not None:
++            return observed['cost_aed']
++        units = observed.get('input_units'), observed.get('output_units')
++        return str(model_cost_aed(prices[0], prices[1], *units)) if all(valid_usage_count(n) for n in units) else None
+ 
+     def _settle(self, key, cost):
+         if cost is not None:
+             value = Decimal(cost)
+             if value.is_finite() and value >= 0:
+-                self.allowance.db.execute("UPDATE prototype_attempts SET charged_aed=?,status='settled' WHERE operation_key=?", (str(value), key))
++                row = self.allowance.db.fetch_one('SELECT reserved_aed FROM prototype_attempts WHERE operation_key=?', (key,))
++                status = 'settled' if value <= Decimal(row['reserved_aed']) else 'overrun'
++                self.allowance.db.execute('UPDATE prototype_attempts SET charged_aed=?,status=? WHERE operation_key=?', (str(value), status, key))
+                 return
+         self.allowance.db.execute("UPDATE prototype_attempts SET status='uncertain' WHERE operation_key=?", (key,))
+--- before/backend/src/saqr/prototype_workspace.py
++++ after/backend/src/saqr/prototype_workspace.py
+@@ -1,11 +1,9 @@
+ """Authored synthetic inputs, executed by the existing Saqr workflows."""
+-from datetime import UTC, datetime
+-from pathlib import Path
+ import json
+ 
+ from saqr.controls.identity import AuthSettings
+ from saqr.controls.operations import acting_as
+-from saqr.integrations.search.replay import ReplaySearchAdapter
++from saqr.integrations.search.replay import DisabledSearchAdapter
+ from saqr.model_service.service import UnavailableModelService
+ from saqr.prototype import PrototypeAllowance
+ from saqr.storage.database import json_text, read_json
+@@ -19,9 +17,7 @@
+     from saqr.api.app import create_app
+     app = create_app(database_path=folder/'saqr.db', document_path=folder/'documents',
+         mailbox_path=folder/'mailbox', model_service=UnavailableModelService(),
+-        search_adapter=ReplaySearchAdapter([{'name': 'Synthetic Harbour Studio',
+-            'website': 'https://harbour.example', 'source_uri': 'https://harbour.example',
+-            'source_label': 'Synthetic source · not a real supplier', 'passage': PHOTO_TEXT}]),
++        search_adapter=DisabledSearchAdapter(),
+         auth_settings=AuthSettings(environment='development', mode='development',
+                                    local_origin=f'http://127.0.0.1:{port}'))
+     app.state.prototype = PrototypeAllowance(app.state.repository)
+@@ -64,6 +60,42 @@
+         entry_agent=OWNERS['research'], entry_capability='research')
+     app.state.access.grant_case(actor, case, 'owner', granted_by=actor)
+     cases['research'] = case
++    repo.add_evidence(case, {'claim_key':'synthetic_photography_source',
++        'claim_type':'capability', 'value':None, 'evidence_status':'supplier_stated',
++        'source_label':'Constructed Harbour Studio passage · not a real supplier',
++        'source_uri':'https://harbour.example', 'passage':PHOTO_TEXT,
++        'scope':'research', 'confidentiality':'case'})
++    # Adopt constructed Lead inputs before freezing them. Validation must never
++    # reapprove a case that a browser edit or upload may have changed meanwhile.
++    from saqr.storage.working_brief import WorkingBrief
++    view = repo.get_case_view(cases['brief'])
++    brief = WorkingBrief(repo)
++    brief.adopt(view['id'], {'request_key':'prototype-adopt',
++        'expected_context_fingerprint':view['context_fingerprint'],
++        'expected_native_requirement_version':view['active_requirement_version'],
++        'expected_authority_version':view['active_authority_version']}, actor)
++    # Adoption alone does not establish disclosure provenance. Construct the
++    # buyer statement and exact native confirmation before the model allowance.
++    wording = 'Source 200 ergonomic task chairs meeting EN 1335 for delivery within 10 days.'
++    statement = brief.statement(view['id'], {'request_key':'prototype-buyer-statement',
++        'expected_draft_version':brief.projection(view['id'])['draft_version'], 'message':wording}, actor)
++    brief.patch(view['id'], {'request_key':'prototype-buyer-constraints',
++        'expected_draft_version':brief.projection(view['id'])['draft_version'],
++        'facts':[{'key':rule['key'], 'label':rule['label'], 'role':'supplier_requirement',
++            'value':rule['value'], 'state':'proposed', 'origin':'buyer_statement', 'requirement':rule,
++            'sources':[{'kind':'statement','id':statement['statement_id'],'passage':wording}]}
++            for rule in view['requirements']['requirements']], 'questions':[]}, actor)
++    state = brief.projection(view['id'])
++    command = {'request_key':'prototype-propose-confirmation', 'expected_draft_version':state['draft_version'],
++        'expected_confirmed_requirement_version':state['confirmed_requirement_version'],
++        'expected_native_requirement_version':view['active_requirement_version'],
++        'selected_fact_ids':[fact['id'] for fact in state['facts']]}
++    decision = brief.propose_confirmation(view['id'], command, actor)
++    confirmation = {**command, **decision, 'request_key':'prototype-confirm-constraints',
++        'expected_decision_version':decision['decision_version'],
++        'correction_note':'Authored synthetic buyer confirms these exact constructed constraints.'}
++    confirmation.pop('parameters_digest'); confirmation.pop('decision_version')
++    brief.confirm(view['id'], confirmation, actor)
+     for case in cases.values():
+         app.state.prototype.approve_synthetic_inputs(case)
+     return {'actor': actor, 'cases': cases, 'data': 'All suppliers, requests, offers and source text are synthetic.'}
+@@ -77,7 +109,7 @@
+ 
+     def step(name, case, fn):
+         try:
+-            with acting_as(actor):
++            with app.state.prototype.validation_scope(), acting_as(actor):
+                 result = fn()
+             # Interpret terminal native state, never success merely because no exception escaped.
+             terminal = result[-1] if isinstance(result, list) and result else result
+@@ -89,7 +121,7 @@
+                     isinstance(item, dict) and item.get('qualification_status') in {'qualified','failed','unknown'}
+                     for item in assessments)
+             blocked = status in {'failed','blocked','withheld','uncertain','unavailable'}
+-            results.append({'step': name, 'case': case, 'status': 'completed' if completed else 'blocked' if blocked else 'incomplete', 'result': result})
++            results.append({'step': name, 'case': case, 'status': 'completed' if completed else 'blocked' if blocked else 'needs_buyer' if status == 'needs_buyer' else 'incomplete', 'result': result})
+         except Exception as exc:
+             results.append({'step': name, 'case': case, 'status': 'blocked', 'reason': str(exc)})
+         report_path.write_text(json.dumps({'steps': results, 'allowance': app.state.prototype.snapshot()}, indent=2, default=str)+'\n')
+@@ -113,17 +145,13 @@
+     step('Unsent supplier draft', case, lambda: flow.generate_draft(case,
+          {'surface':'rfq','supplier_id':supplier,'request_key':'prototype-rfq'}))
+ 
+-    # Adopt existing constraints explicitly; retain their native requirement version.
++    # Delegate only the already confirmed constructed constraints.
+     from saqr.storage.working_brief import WorkingBrief
+     from saqr.workflows.coordination import delegate
+     from saqr.workflows.goal_runner import GoalRunner
+     case = cases['brief']
+     def coordinated():
+         view = repo.get_case_view(case)
+-        WorkingBrief(repo).adopt(case, {'request_key':'prototype-adopt',
+-            'expected_context_fingerprint':view['context_fingerprint'],
+-            'expected_native_requirement_version':view['active_requirement_version'],
+-            'expected_authority_version':view['active_authority_version']}, actor)
+         state = WorkingBrief(repo).projection(case)
+         delegate(repo, case, {'request_key':'prototype-delegation',
+             'expected_draft_version':state['draft_version'], 'expected_input_version':state['input_version'],
+@@ -134,7 +162,6 @@
+             'actions':['qualify_supplier','compare_offers','draft_outreach'],
+             'deadline':app.state.prototype.snapshot()['limits']['deadline'],
+             'max_decisions':4, 'max_work_items':5}, actor)
+-        app.state.prototype.approve_synthetic_inputs(case)
+         outcomes=[]
+         for _ in range(8):
+             result=GoalRunner(flow).advance(case); outcomes.append(result)
+@@ -142,14 +169,29 @@
+         return outcomes
+     step('Lead autonomous native coordination', case, coordinated)
+ 
++    case = cases['outreach']
++    def simulated_reply():
++        draft = repo.database.fetch_one("SELECT * FROM generation_drafts WHERE case_id=? AND request_key='prototype-rfq'", (case,))
++        if not draft or draft['status'] != 'proposed':
++            return {'status':'blocked', 'reason':'An accepted unsent draft is required before the simulated reply.'}
++        event = flow.process_event(case, event_id='prototype-simulated-reply', event_type='supplier_reply',
++            payload={'supplier_id':draft['supplier_id'],
++                'subject':'Simulated supplier reply · terms need review',
++                'body':'Constructed reply: delivery will take 14 days. Please review this change before proceeding.'})
++        # Receipt is native and idempotent. It is deliberately not a buyer review,
++        # quotation acceptance, sent message or permission to continue model work.
++        return {'status':'needs_buyer', 'event':event,
++                'reason':'The simulated reply is saved for review; no terms or buyer decision were accepted.'}
++    step('Simulated supplier reply', case, simulated_reply)
++
+     case = cases['research']
+     def research():
+         from saqr.contracts.research import ResearchStart
+         payload = ResearchStart(goal=repo.require_case(case)['description'],
+-            location='Abu Dhabi',source_mode='public',automatic_public=False,
++            location='Abu Dhabi',source_mode='case',automatic_public=False,
+             category_group='Marketing & Media',specific_purchase='Event photography',
+             request_key='prototype-research',max_requests=12,minutes=10,max_cost_aed='3')
+         flow.research.start(case, payload.model_dump(mode='json'), actor)
+         return flow.research.drive(case)
+-    step('Autonomous research on injected synthetic sources', case, research)
++    step('Autonomous research on saved synthetic sources', case, research)
+     return results
+--- before/scripts/run_prototype.py
++++ after/scripts/run_prototype.py
+@@ -7,7 +7,7 @@
+ import threading
+ 
+ from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+-from saqr.prototype import PrototypeModelService
++from saqr.prototype import PrototypeModelService, validation_prices
+ from saqr.prototype_workspace import workspace, seed, validate
+ 
+ 
+@@ -41,6 +41,7 @@
+             key,sep,value=line.partition('=')
+             if sep and key.strip() in allowed: os.environ[key.strip()]=value.strip().strip('\"\'')
+         if not all(os.environ.get(k) for k in allowed): raise SystemExit('Model connection and recorded prices are required')
++        validation_prices()  # Reject unpriced work before arming the finite clock.
+         provider=OpenAICompatibleProvider(base_url=os.environ['SAQR_MODEL_BASE_URL'],
+             api_key=os.environ['SAQR_MODEL_API_KEY'],model_id=os.environ['SAQR_MODEL_ID'])
+         app.state.prototype.arm_once()
+--- before/tests/integration/test_prototype_allowance.py
++++ after/tests/integration/test_prototype_allowance.py
+@@ -53,11 +53,11 @@
+     request=ModelRequest('decision','Synthetic input',{},case_id=case)
+     repository.database.execute('INSERT INTO prototype_attempts VALUES (?,?,?,?,?,?,?)',
+         ('spent',case,'decision','9','9','settled',datetime.now(UTC).isoformat()))
+-    with pytest.raises(ModelUnavailable,match='budget'):
++    with allowance.validation_scope(), pytest.raises(ModelUnavailable,match='budget'):
+         model.complete(request,operation_key='cannot-fit')
+     assert calls==[] and allowance.snapshot()['requests']==1
+     repository.database.execute("UPDATE cases SET description='Changed unapproved text' WHERE id=?",(case,))
+-    with pytest.raises(ModelUnavailable,match='inputs changed'):
++    with allowance.validation_scope(), pytest.raises(ModelUnavailable,match='inputs changed'):
+         model.complete(request,operation_key='changed-input')
+     assert calls==[] and allowance.snapshot()['requests']==1
+ 
+@@ -72,9 +72,28 @@
+     monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION','1')
+     def unknown(*a,**kw): raise ModelUnavailable('Transport failed; usage unknown')
+     monkeypatch.setattr(AccountedModelService,'complete',unknown)
+-    with pytest.raises(ModelUnavailable):
++    with allowance.validation_scope(), pytest.raises(ModelUnavailable):
+         model.complete(ModelRequest('decision','Synthetic input',{},case_id=case),operation_key='uncertain')
+     state=PrototypeAllowance(repository).snapshot()
+     assert state['status']=='Unsettled request needs review'
+     assert state['attempts'][0]['status']=='uncertain'
+     assert float(state['reserved_aed'])>0
++
++
++@pytest.mark.parametrize('input_rate,output_rate', [('0','1'),('1','0'),('0','0'),(None,'1')])
++def test_unpriced_validation_never_dispatches_or_records_an_attempt(repository, monkeypatch, input_rate, output_rate):
++    from saqr.prototype import PrototypeModelService
++    from saqr.model_service.service import AccountedModelService, ReplayModelService, ModelRequest
++    case = create_case(repository)
++    allowance = PrototypeAllowance(repository); allowance.arm_once()
++    allowance.approve_synthetic_inputs(case)
++    for key, value in [('SAQR_MODEL_INPUT_AED_PER_MILLION', input_rate),
++                       ('SAQR_MODEL_OUTPUT_AED_PER_MILLION', output_rate)]:
++        if value is None: monkeypatch.delenv(key, raising=False)
++        else: monkeypatch.setenv(key, value)
++    calls = []
++    monkeypatch.setattr(AccountedModelService, 'complete', lambda *a, **kw: calls.append(a))
++    model = PrototypeModelService(repository, ReplayModelService({}), allowance)
++    with allowance.validation_scope(), pytest.raises(ValueError, match='price'):
++        model.complete(ModelRequest('rfq','Synthetic input',{},case_id=case), operation_key='unpriced')
++    assert not calls and allowance.snapshot()['requests'] == 0
+--- before/tests/integration/test_prototype_workspace.py
++++ after/tests/integration/test_prototype_workspace.py
+@@ -16,9 +16,150 @@
+         assert entry['capability']==capability
+     app.state.prototype.arm_once()
+     results=validate(app,manifest,tmp_path/'offline.json')
+-    assert len(results)==9
++    assert len(results)==10
+     assert {r['step'] for r in results if r['status']=='completed'}=={'Native qualification','Native commercial comparison'}
+     research=next(r for r in results if r['step'].startswith('Autonomous research'))
+     assert research.get('reason')!="'depth'"
++    saved = repo.get_case_view(manifest['cases']['research'])['research']['state']
++    assert saved['source_mode'] == 'case'
++    assert any('Synthetic Harbour Studio' in source['text'] for source in saved['sources'])
+     assert app.state.prototype.snapshot()['requests']==0
+     assert repo.database.fetch_one('SELECT count(*) n FROM outbox')['n']==0
++
++
++def test_native_lead_executes_eligible_work_and_returns_unresolved_conditions(tmp_path, monkeypatch):
++    import json
++    from saqr.model_service.service import ReplayModelService, ModelResponse
++    from saqr.workflows.lead_decision import HOLD_REASON
++    monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','1')
++    monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION','2')
++    app=workspace(tmp_path); manifest=seed(app); repo=app.state.repository
++
++    class AuthoredWorkflow(ReplayModelService):
++        """Offline action choices exercise execution, not model quality."""
++        def complete(self, request):
++            if request.task == 'lead_decision':
++                packet = json.loads(request.prompt.rsplit('\n', 1)[1])
++                options = packet['options']
++                qualified = {q['supplier_ref'] for q in packet['native_outcomes']['qualifications'] if q['current'] and q['status']=='qualified'}
++                option = next((o for o in options if o['description'].startswith('Check current supplier')),
++                              next((o for o in options if o.get('supplier_ref') in qualified), None))
++                body = {'kind':'execute' if option else 'hold',
++                    'basis':request.response_schema['properties']['basis']['const'],
++                    'option_id':option['option_id'] if option else None,
++                    'claims':[], 'buyer_question':None, 'reason':HOLD_REASON}
++            elif request.task == 'agent_conversation':
++                body = {'reply':'Review the saved synthetic inputs.', 'source_ids':[]}
++            elif request.task == 'rfq':
++                body = {'text':'Please confirm the required quantity and delivery terms.', 'source_ids':[]}
++            else:
++                body = {}  # Deliberately invalid Research answer; it must remain failed.
++            return ModelResponse(body, 'development_replay', 'fixture', '1', 1, 100, 50)
++
++    from saqr.prototype import PrototypeModelService
++    app.state.flow.model = PrototypeModelService(repo, AuthoredWorkflow({}), app.state.prototype)
++    app.state.prototype.arm_once()
++    results = validate(app,manifest,tmp_path/'offline-execution.json')
++    lead = next(r for r in results if r['step']=='Lead autonomous native coordination')
++    assert 'result' in lead, lead
++    assert lead['status'] == 'needs_buyer'
++    assert lead['result'][-1]['status'] == 'needs_buyer'
++    assert lead['result'][-1]['reason'] in {HOLD_REASON, 'A material fact is missing. Review the saved buyer or supplier question before continuing.'}
++    case = manifest['cases']['brief']; view = repo.get_case_view(case)
++    assert all(s['qualification_checked_at'] for s in view['suppliers'])
++    assert view['latest_decision_package']['status'] == 'decision_ready'
++    drafts = repo.database.fetch_all("SELECT * FROM generation_drafts WHERE case_id=? AND surface='rfq'", (case,))
++    assert 1 <= len(drafts) <= 2 and len(view['suppliers']) == 3
++    qualified = {s['id'] for s in view['suppliers'] if s['qualification_status']=='qualified'}
++    assert all(d['supplier_id'] in qualified for d in drafts)
++    assert all(d['status']=='proposed' for d in drafts)
++    actions = repo.database.fetch_all("SELECT action_type,status FROM actions WHERE case_id=? AND action_type IN ('qualify_supplier','compare_offers','draft_outreach')",(case,))
++    assert len(actions) == 2 + len(drafts) and all(a['status']=='completed' for a in actions)
++    assert repo.database.fetch_one('SELECT count(*) n FROM outbox')['n'] == 0
++    assert app.state.prototype.snapshot()['requests'] > 0  # Counted authored replay; no provider network.
++    assert app.state.prototype.snapshot()['unsettled_requests'] == 0
++    exchange = next(r for r in results if r['step']=='Simulated supplier reply')
++    assert exchange['status'] == 'needs_buyer'
++    inbound = repo.database.fetch_all("SELECT * FROM messages WHERE direction='inbound'")
++    assert len(inbound) == 1 and inbound[0]['status'] == 'needs_review'
++    assert 'Constructed reply' in inbound[0]['body']
++
++
++def test_native_comparison_progress_and_reply_review_keep_buyer_authority(tmp_path):
++    from saqr.controls.operations import acting_as
++    from saqr.workflows.goal_runner import GoalRunner
++    app=workspace(tmp_path); manifest=seed(app); repo=app.state.repository
++    case=manifest['cases']['brief']; actor=manifest['actor']; flow=app.state.flow
++    with acting_as(actor):
++        result=flow.compare_case(case)
++        assert result['status']=='decision_ready'
++        GoalRunner(flow).advance(case)  # Settle the queued check after native confirmation.
++        assert GoalRunner(flow).project(case,actor)['progress']['status']=='ready'
++        # Only Supplier B was fully supported in the authored fixture.
++        supplier=next(s for s in repo.suppliers(case) if s['name']=='Fixture Supplier B')
++        event={'event_id':'changed-terms','event_type':'supplier_reply', 'payload':{
++            'supplier_id':supplier['id'], 'subject':'Simulated changed delivery',
++            'body':'Constructed supplier reply: delivery now takes 14 days.'}}
++        flow.process_event(case,**event)
++        assert flow.process_event(case,**event)['status']=='duplicate_ignored'
++        view=repo.get_case_view(case)
++        assert view['latest_decision_package']['is_stale']
++        reply=next(m for m in view['messages'] if m['direction']=='inbound')
++        assert reply['status']=='needs_review'
++        assert flow.compare_case(case)['status']!='decision_ready'
++        # Explicit authored buyer review records the exact reply as quote source.
++        from saqr.contracts.schemas import QuotationInput
++        quote=QuotationInput(supplier_id=supplier['id'],currency='AED',lead_time_days=14).model_dump()
++        repo.review_inbound_message(case,reply['id'],'Reviewed the synthetic delivery change.',quote)
++        source=next(q for q in repo.latest_quotations(case) if q['supplier_id']==supplier['id'])['source_evidence_id']
++        assert next(e for e in repo.evidence(case) if e['id']==source)['passage']==reply['body']
++        flow.qualify_case(case)
++        assert flow.compare_case(case)['status']!='decision_ready' # 14 exceeds the confirmed 10-day ceiling.
++    assert repo.database.fetch_one('SELECT count(*) n FROM outbox')['n']==0
++    assert repo.require_case(case)['mandate']['purchase_authority'] is False
++
++
++def test_saved_source_research_keeps_partial_evidence_without_refreshing_approval(tmp_path, monkeypatch):
++    import json
++    from saqr.contracts.research import ResearchStart
++    from saqr.controls.operations import acting_as
++    from saqr.model_service.service import ModelResponse, ReplayModelService
++    from saqr.prototype import PrototypeModelService
++    from test_market_research_loop import fixture_assessment
++    monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','1')
++    monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION','2')
++    app=workspace(tmp_path); manifest=seed(app); repo=app.state.repository
++    case=manifest['cases']['research']; calls=[]
++
++    class SavedSourcePlanner(ReplayModelService):
++        def complete(self, request):
++            calls.append(request.task)
++            context=json.loads(request.prompt.split('\n',1)[1])
++            assert request.task=='research_plan'
++            source=next(s for s in context['sources'] if s['type']=='saved_record')
++            body=fixture_assessment({'action':'finish','outcome':'diminishing_returns',
++                'rationale':'The constructed passage leaves date and availability unresolved.',
++                'plan':['Saved supplier capability'],
++                'coverage':[{'area':'Saved supplier capability','status':'needs_supplier',
++                    'source_ids':[source['id']], 'requirement_keys':[]}],
++                'findings':[{'statement':'The constructed passage states photography services in Abu Dhabi.',
++                    'source_id':source['id'], 'passage':source['text']}],
++                'gaps':['Confirm date and availability before supplier qualification.']},context)
++            return ModelResponse(body,'development_replay','fixture','1',1,100,50)
++
++    app.state.flow.model=PrototypeModelService(repo,SavedSourcePlanner({}),app.state.prototype)
++    app.state.prototype.arm_once()
++    approval=repo.database.fetch_one('SELECT * FROM prototype_inputs WHERE case_id=?',(case,))
++    with app.state.prototype.validation_scope(), acting_as(manifest['actor']):
++        app.state.flow.research.start(case,ResearchStart(goal=repo.require_case(case)['description'],
++            location='Abu Dhabi',source_mode='case',automatic_public=False,request_key='saved-research',
++            max_requests=12,minutes=10,max_cost_aed='3').model_dump(mode='json'),manifest['actor'])
++        result=app.state.flow.research.drive(case)
++    assert result['status']=='diminishing_returns', result
++    assert result['state']['order']['stage']=='partial'
++    assert calls==['research_plan']
++    assert result['state']['findings'] and result['state']['gaps']
++    assert repo.database.fetch_one('SELECT * FROM prototype_inputs WHERE case_id=?',(case,))==approval
++    assert app.state.prototype.snapshot()['requests']==len(calls)
++    assert app.state.prototype.snapshot()['unsettled_requests']==0
++    assert repo.suppliers(case)==[]
+--- before/docs/prototype.md
++++ after/docs/prototype.md
+@@ -4,15 +4,17 @@
+ 
+ The 31 October authorization permits one real-AI validation using the already configured provider, with a total ceiling of **AED 10, 60 model requests and 45 minutes**, whichever is reached first. Prices come from the existing configured AED rates; unknown charges retain reservations. Supplier delivery stays in the filesystem sandbox. No live search, collection, private source processing, purchases or deployment is authorized.
+ 
++Fresh validation now requires positive recorded input/output price bounds before arming or dispatch. The previous zero-rate configuration is not accepted as proof of free service. Any future allowance needs verified current provider prices or conservative positive bounds; this repair does not rewrite the original recorded charges or unknown usage.
++
+ ## Open and inspect
+ 
+-The current instance uses `http://127.0.0.1:4316/?view=desk`. Its private runtime directory is `/Users/moe/.codex/prototypes/saqr-2026-10-31-v3`. This directory is not version controlled. `prototype.json` identifies the constructed cases; `validation.json` retains each real workflow result and the finite allowance. The native database and Usage Analyst retain model calls, outcomes and costs.
++The current instance uses `http://127.0.0.1:4316/?view=desk`. Its private runtime directory is `/Users/moe/.codex/prototypes/saqr-2026-10-31-v3`. This directory is not version controlled. `prototype.json` identifies the constructed cases; `validation.json` retains each real workflow result and the finite allowance. The native database and Usage Analyst retain model calls, outcomes and costs. The saved 31 October run remains unchanged; subsequent builder repairs apply to newly authorized workspaces.
+ 
+ 1. Open a saved synthetic case from Command, or choose a specialist and its saved work.
+ 2. Inspect requirements, evidence, qualification conditions, offer calculations, drafts and the Lead's bounded delegation. Advisory chat is distinct from executed tools.
+ 3. Use case controls to pause or stop. A missing source, changed input, uncertain charge or expired limit blocks further model work while preserving saved results.
+ 
+-Only the exact constructed input digests accepted by the prototype builder may use the model. Editing sources or importing a real document does not extend the approval. New user cases retain normal permissions and do not inherit this synthetic exception.
++Only the authored validation runner may dispatch model work; browser-entered text has no validation grant. Each constructed input digest is frozen once, after the synthetic buyer statement and exact native requirement confirmation. Editing sources or importing a real document does not extend the approval. New user cases retain normal permissions and do not inherit this synthetic exception.
+ 
+ ## Start a read-only-model session after shutdown
+ 
+@@ -31,3 +33,11 @@
+ The prototype is a working inspection environment, not a completed autonomous acceptance run. The 31 October run completed four advisory chats and native qualification/comparison, then stopped with an unsettled RFQ failure. Research and end-to-end Lead/sandbox execution remain unvalidated. See the [dated outcome record](implementation-status.md#synthetic-real-ai-validation--31-october-2026).
+ 
+ The implemented paths cover native persistence, independent specialist entry, bounded coordination, deterministic qualification/comparison, model-supported writing, source-linked research, visible failure states and usage. A step is successful only if its retained native result supports that claim. Failed/withheld model work is never replaced with a replay answer. Synthetic checks do not establish independent sourcing quality, real supplier availability, ACC benefit, production readiness, faculty acceptance or completed academic study runs.
++
++## Follow-up repair · 31 October 2026
++
++The repaired builder puts its constructed photography passage in native case evidence and researches that saved scope through the existing index-first checkpoint. No external search adapter is enabled. The Lead seed records explicit constructed buyer statements and native confirmation; adoption alone does not establish permission to disclose legacy constraints. Input approvals cannot be refreshed after edits.
++
++The global allowance now accounts for reported Research usage even when its native caller settles the reservation after the model returns. Proven unsent requests and failures with reported usage retain their known costs; HTTP 400 without usage stays uncertain. These are configured-rate amounts, not provider invoices.
++
++Validation separately records a simulated inbound reply after an accepted unsent draft. The reply stays `needs_review`, duplicate events do not create duplicate messages, and no supplier delivery or buyer decision is fabricated. `needs_buyer` is an explicit validation result, not completion. Offline tests exercise native Lead choices, deterministic tools, drafts, reply review, stale comparisons and retained buyer authority. They do not complete the failed real-AI run. See the [repair audit](history/governance/prototype-repair-2026-10-31/REPORT.md).
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -25,7 +25,7 @@
+ 
+ The Lead uses one bounded JSON decision per material case basis (2,048 output tokens, at most 60 seconds). It can explain commercial trade-offs and propose a strategy using permitted buyer constraints, source-linked supplier-stated offer terms and native commercial arithmetic. Research private names, findings and derived questions stay local. Question/answer provenance is checked across prior working-brief versions; answering or relabelling a private-derived question does not declassify it. Current source expiry is part of the decision basis.
+ 
+-Complete schema and exact native support checks can accept a response directly. New prose requires one separately accounted `lead_review` call over the entire permitted context and every material statement, including reasons and buyer questions. Every verdict must be supported; missing, duplicate, unsupported or stale material withholds the whole decision. Both tasks need current exact data/service permission. The review shares the original deadline, adds no decision slot, and never rewrites, corrects or retries the answer. A decision therefore uses at most two model calls. The provider validates each task against its exact contract version: `sourcing-lead-decision-v2` for `lead_decision` and `sourcing-lead-support-v1` for `lead_review`; cross-task prompt versions are rejected before transport. All native action options remain opaque, version-bound IDs; the model cannot supply tool arguments. More than 24 options or oversized complete context requires a narrower scope, never hidden truncation.
++Complete schema and exact native support checks can accept a response directly. New prose requires one separately accounted `lead_review` call over the entire permitted context and every material statement, including reasons and buyer questions. Every verdict must be supported; missing, duplicate, unsupported or stale material withholds the whole decision. Both tasks need current exact data/service permission. The review shares the original deadline, adds no decision slot, and never rewrites, corrects or retries the answer. A decision therefore uses at most two model calls. The provider validates each task against its exact contract version: `sourcing-lead-decision-v3` for `lead_decision` and `sourcing-lead-support-v1` for `lead_review`; cross-task prompt versions are rejected before transport. All native action options remain opaque, version-bound IDs; the model cannot supply tool arguments. When native qualification outcomes may be disclosed, an anonymous supplier reference links each supplier-specific option to its own outcome. Private or withheld outcomes expose no such link. More than 24 options or oversized complete context requires a narrower scope, never hidden truncation.
+ 
+ A buyer can explicitly adopt an idle existing specialist case into a working brief, retaining its case identity, native requirement and authority versions, evidence, conversations and accounting. The adoption review binds the current fingerprint and versions. It holds on unfinished work, unreadable inputs or a case outside the existing eight-document/forty-fact envelope. Adoption sends no model request and grants no delegation. Closing a reviewed delegation requires settled native work and accounting; pending Lead output additionally requires recovery responsibility and proven owner exit, and is withheld without replay. Expired or exhausted delegations can be explicitly replaced; the prior envelope is archived with its original counters. Closing permits a new independent Research request, but does not reset its native usage, deadline or allowance.
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -8,7 +8,7 @@
+ 
+ Command’s right column now lists saved cases beneath Search. The preview fills the available height with complete single-line entries in saved order: saved case reference, title and status dot. Older records without a display reference use the same stable ID fallback as the portfolio. Full details are available on hover, keyboard focus and through the case itself. Remaining cases are available through All cases. Its subtle frame aligns to the fleet’s top and bottom, with All cases anchored at the bottom. It has no internal scrolling, and the heading keeps the total count. Map filters do not narrow this preview. Use **All cases** for the recorded portfolio; in scenario mode it clears the illustrative region/state/agent filters and opens the full illustrative list. The search input retains its accessible label and contextual help without a visible caption. Zoom and Full map sit beside the landscape title; click the percentage to reset zoom. The compact region footer and Replay controls are removed; use direct map choices or the full map’s region selector. The map starts with a 50% larger fitted drawing, keeps saved enlargement offsets, and has no outer frame. Home on **Map size** restores this new starting size. Workspace/runtime/session details and the existing development replay action are available from the sidebar **!** button; Enter opens it and Escape dismisses it. This changes presentation only and grants no new runtime or replay authority.
+ 
+-The 31 October synthetic run stopped with an unsettled provider request; reopening its application is inspection-only for model work. Preserve the native attempt, receipt state and allowance. Do not rearm, retry or infer zero consumption from HTTP 400 or configured zero prices. Current outcomes and repairs are recorded in [implementation status](implementation-status.md#synthetic-real-ai-validation--31-october-2026). Reconciliation requires native evidence; another finite model run requires a new explicit allowance.
++The 31 October synthetic run stopped with an unsettled provider request; reopening its application is inspection-only for model work. Preserve the native attempt, receipt state and allowance. Do not rearm, retry or infer zero consumption from HTTP 400 or configured zero prices. Current outcomes and repairs are recorded in [implementation status](implementation-status.md#synthetic-real-ai-validation--31-october-2026). Reconciliation requires native evidence; another finite model run requires a new explicit allowance. The [follow-up repair](history/governance/prototype-repair-2026-10-31/REPORT.md) changes the builder and offline verification, not that expired allowance. Fresh validation admits only its authored runner, requires positive recorded price bounds, freezes constructed inputs once, and keeps simulated replies pending buyer review.
+ 
+ ## Four-role operation · 30 October
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -13,6 +13,14 @@
+ The native accounting guard blocked subsequent Lead model work. Research did not dispatch: the prototype builder omitted a required `depth` field. The builder now uses the native request contract; narrative drafting now uses an exact versioned JSON transport with local validation. These repairs have offline verification only. **Real-AI Research, autonomous Lead completion and a complete simulated supplier exchange remain unvalidated.** Four successful chats do not establish five executed capabilities or end-to-end autonomy. No purchase, live collection, private case processing or external supplier message occurred.
+ 
+ The retained application is available at the separate loopback prototype address with model dispatch disabled. Command, Cases, Suppliers and Quotations expose labelled synthetic records; failed/changed/uncertain specialist work needs attention. Current commercial packages appear in agent activity, and case review actions follow native decision/question state. The current architecture guide now has its own source file; its previously aliased historical body is preserved exactly. See the [sanitized trial record](history/governance/autonomous-prototype-2026-10-31/TRIAL.json), [phase audit](history/governance/autonomous-prototype-2026-10-31/REPORT.md) and [operating instructions](prototype.md). Software and browser results belong to the phase audit; they are not independent research evidence.
++
++## Prototype follow-up repairs · 31 October 2026
++
++The follow-up source repair connects permitted supplier-specific Lead options to their current native qualification outcomes through the same anonymous reference. Private or withheld outcomes expose no link. The existing native executor, ACC, source checks and buyer decisions remain authoritative. Goal progress now recognizes the native `decision_ready` comparison status instead of displaying a current ready package as Partial.
++
++New synthetic workspaces record explicit constructed buyer statements and exact requirement confirmation before freezing inputs once. Research uses its saved constructed case evidence through the native index-first checkpoint; an injected search adapter is no longer assumed to supply that path. Only the authored validation context can dispatch model work. Browser text or changed inputs cannot acquire or refresh its synthetic approval. Reported Research usage now settles the whole-run envelope even when its native caller owns the later settlement; unknown or overrun usage still blocks continuation. Fresh validation rejects missing or zero prices before arming/dispatch and requires positive recorded cost bounds.
++
++Offline workflow checks exercise eligible Lead choices, qualification, comparison, unsent RFQ generation, a simulated changed supplier reply, idempotent receipt, explicit review and invalidated comparisons. The changed delivery term remains incompatible with the confirmed requirement; no buyer acceptance or supplier delivery is fabricated. These are authored offline responses, not additional real-model results. The original five provider attempts, receipts, input approvals, expired allowance and one uncertain request remain exact. No new provider call occurred. See the [repair audit](history/governance/prototype-repair-2026-10-31/REPORT.md) for final checks and the remaining real-AI acceptance boundary.
+ 
+ ## Single-line case references and quieter map controls · 31 October 2026
+ 
+--- before/backend/src/saqr/workflows/goal_runner.py
++++ after/backend/src/saqr/workflows/goal_runner.py
+@@ -254,7 +254,7 @@
+         elif any(f['role'] == 'supplier_requirement' and f['state'] == 'proposed' for f in g['facts']):
+             status, label, detail = 'needs_confirmation', 'Requirements need review', 'Review the exact proposed constraints; confirmed requirements remain authoritative.'
+         elif view.get('latest_decision_package') and not view['latest_decision_package']['is_stale']:
+-            ready = view['latest_decision_package']['status'] == 'ready'
++            ready = view['latest_decision_package']['status'] == 'decision_ready'
+             status, label, detail = ('ready', 'Ready for buyer review', 'Review the deterministic comparison and its limitations.') if ready else ('partial', 'Partial comparison', 'The saved comparison retains its missing evidence and conditions.')
+         elif not state['research_scope_confirmed']:
+             status, label, detail = 'needs_confirmation', 'Confirm a research scope', 'Choose the exact saved-record scope and finite limits. Purchase budget and date can remain unknown.'
+--- before/backend/src/saqr/workflows/lead_decision.py
++++ after/backend/src/saqr/workflows/lead_decision.py
+@@ -81,7 +81,7 @@
+     observations['buyer_goal'] = 'Buyer request (not supplier evidence): ' + case['description']
+     observations['buyer_constraints'] = 'Confirmed permitted buyer constraints: ' + json_text(constraints)
+     observations['delegated_scope'] = 'Buyer-authorized task scope: ' + parent['scope']
+-    from saqr.workflows.lead_outcomes import native_outcomes
++    from saqr.workflows.lead_outcomes import native_outcomes, supplier_ref
+     outcomes = native_outcomes(repository, case_id, {item['key'] for item in constraints},
+                                constraints_withheld=bool(withheld_constraints))
+     observations['native_outcomes'] = 'Recorded native assessments, not independent verification: ' + json_text(outcomes)
+@@ -111,7 +111,10 @@
+     reasons = sorted({HOLD_REASON, STRATEGY_REASON, *(LABELS[o['action']] for o in options)})
+     return {'basis': basis, 'attempt_basis': attempt_basis, 'bound': bound, 'questions': questions, 'sources': observations, 'reasons': reasons,
+             'context': {'buyer_goal': case['description'], 'delegated_scope': parent['scope'],
+-                        'options': [{'option_id': token, 'description': LABELS[option['action']]} for token, option in bound.items()],
++                        'options': [{'option_id': token, 'description': LABELS[option['action']],
++                            **({'supplier_ref': supplier_ref(option['arguments']['supplier_id'])}
++                               if outcomes['visibility'] == 'native_status_only' and option['arguments'].get('supplier_id') else {})}
++                            for token, option in bound.items()],
+                         'confirmed_buyer_constraints': constraints, 'constraints_retained_locally': withheld_constraints, 'commercial_facts': commercial,
+                         'native_outcomes': outcomes, 'native_observations': observations,
+                         'buyer_questions': questions, 'supported_reasons': reasons}}
+--- before/backend/src/saqr/workflows/lead_outcomes.py
++++ after/backend/src/saqr/workflows/lead_outcomes.py
+@@ -1,5 +1,9 @@
+ """Typed native outcomes for coordination; never import another agent's prose."""
+ from saqr.storage.database import json_digest
++
++
++def supplier_ref(supplier_id):
++    return 'supplier_' + json_digest(supplier_id)[:20]
+ 
+ 
+ def native_outcomes(repository, case_id, permitted_requirement_keys, *, constraints_withheld=False):
+@@ -12,7 +16,7 @@
+     for item in view['qualifications']:
+         current = not item['is_stale']
+         qualifications.append({
+-            'supplier_ref': 'supplier_' + json_digest(item['supplier_id'])[:20],
++            'supplier_ref': supplier_ref(item['supplier_id']),
+             'current': current,
+             'status': item['qualification_status'] if current else 'needs_recheck',
+             'conditions': [{'key': gate['key'], 'status': gate['status']}
+--- before/tests/integration/test_lead_outcomes.py
++++ after/tests/integration/test_lead_outcomes.py
+@@ -52,3 +52,28 @@
+     result = GoalRunner(client.app.state.flow)._lead_packet(view['id'], actor)['context']['native_outcomes']
+     assert result['qualifications'][0]['status'] == 'needs_recheck'
+     assert result['qualifications'][0]['conditions'] == []
++
++
++def test_outreach_choice_links_to_its_native_supplier_result_but_private_lane_stays_unlinked(client):
++    from saqr.model_service.service import ReplayModelService
++    client.app.state.flow.model = ReplayModelService({})
++    repo, view, actor, _, _ = setup(client, actions=['qualify_supplier','draft_outreach'])
++    case = view['id']
++    repo.revise_authority(case, {'allowed_actions':['draft_rfq'], 'purchase_authority':False},
++                          view['completion'], 'Synthetic unsent drafting scope', view['active_authority_version'])
++    supplier = confirm_quantity(repo, view, actor)
++    qualify(client.app.state.flow, case, actor)
++    runner = GoalRunner(client.app.state.flow)
++    prepared = runner._lead_packet(case, actor)
++    option = next(o for o in prepared['context']['options'] if 'unsent quotation' in o['description'])
++    outcome = prepared['context']['native_outcomes']['qualifications'][0]
++    assert option['supplier_ref'] == outcome['supplier_ref']
++    assert supplier not in json.dumps(prepared['context'])
++    assert 'Authored supplier' not in json.dumps(prepared['context'])
++    repo.add_evidence(case, {'supplier_id':supplier, 'claim_key':'quantity', 'claim_type':'capability',
++        'value':2, 'evidence_status':'supported', 'source_label':'Private source',
++        'passage':'PRIVATE-SENTINEL supplies two units.', 'scope':'qualification', 'confidentiality':'private'})
++    private = runner._lead_packet(case, actor)['context']
++    assert private['native_outcomes']['visibility'] == 'retained_locally'
++    assert private['options'] and all('supplier_ref' not in o for o in private['options'])
++    assert 'PRIVATE-SENTINEL' not in json.dumps(private)
+--- before/web/src/agents/guide-content.js
++++ after/web/src/agents/guide-content.js
+@@ -39,7 +39,7 @@
+       ['Dependent work', 'Check the next action', 'A separately confirmed saved-record scope can run while purchase budget or date is unknown. Ask one material question for the action that needs it.'],
+       ['Buyer confirmation', 'Confirm the exact constraints', 'Bind the selected supplier requirements to current draft, native version, account and expiry. Purchase budget and operating allowance stay separate.'],
+       ['Delegation or independent work', 'Choose how work continues', 'Independent tools remain directly available. Explicit finite delegation allows the Lead to select eligible native actions. Qualifications, comparison and unsent drafts keep their own evidence and authority gates.'],
+-      ['Assess and continue', 'Use current results to choose the next step', 'ACC checks each admitted action. Changed evidence triggers reassessment; unsupported or private outcomes remain local. Continue within original limits, ask the buyer, or stop with saved work and usage.'],
++      ['Assess and continue', 'Use current results to choose the next step', 'The Lead connects each permitted specialist choice to its current supplier check. ACC checks each admitted action. Changed evidence triggers reassessment; unsupported or private outcomes remain local. Continue within original limits, ask the buyer, or stop with saved work and usage.'],
+     ],
+     result: ['A durable case and an explained next decision', 'Brief, independent work and delegated coordination share evidence and state. Native outcomes retain freshness and privacy; the buyer decides commitments.'],
+     loop: 'A valid answer or fact change commits a bounded continuation check. Changed supplier constraints return to exact confirmation; unrelated buyer context does not invalidate commercial criteria. Late results are withheld after pause, stop, changed inputs or lost permission. Earlier versions and uncertain charges remain available.',
+--- before/web/tests/documentation-navigation.test.js
++++ after/web/tests/documentation-navigation.test.js
+@@ -23,9 +23,9 @@
+       assert.ok(target.startsWith('/src/'));
+       assert.ok(existsSync(new URL('web/'+target.slice(1),root)),target+' existing export');
+     }
+-    assert.match(html,/data-pdf-label>DOWNLOAD PDF</);assert.doesNotMatch(html,/PREVIOUS (PDF|PPT)/);
++    assert.match(html,/data-pdf-label>(?:v2\.9 PDF|DOWNLOAD PDF)</);assert.match(html,/data-pdf-label>EARLIER PPT</);
+     assert.match(html,/Download the archived presentation/);
+-    if(section==='implementation'){assert.match(html,/data-pdf-label>DOWNLOAD PDF</);assert.match(html,/href="\/docs\//);}
++    if(section==='implementation'){assert.match(html,/data-pdf-label>v2\.9 PDF</);assert.match(html,/href="\/docs\//);}
+     if(section==='production-proposal')assert.match(html,/Historical course companion/);
+   }
+ });
+--- before/web/tests/project-reference-views.test.js
++++ after/web/tests/project-reference-views.test.js
+@@ -48,7 +48,7 @@
+   assert.equal(downloads.length,2);
+   for(const [,attributes,body] of downloads){
+    assert.match(body,/<svg[^>]*class="project-download-artwork"[^>]*aria-hidden="true"/);
+-   assert.match(body,/<span data-pdf-label>DOWNLOAD (?:PDF|PPT)<\/span>/);
++   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : ['nlp-proposal','appendix'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>v2\.9 PDF<\/span>/);
+    assert.match(attributes,/data-pdf-filename="[^"<>]+\.(?:pdf|pptx)"/);
+   }
+   assert.match(header,/role="status" aria-live="polite" data-pdf-status/);
+--- /dev/null
++++ after/tests/integration/test_prototype_transport.py
+@@ -0,0 +1,114 @@
++"""Actual workflow/accounting boundary, with an offline HTTP response only."""
++from io import BytesIO
++import json
++from decimal import Decimal
++from urllib.error import HTTPError
++
++import pytest
++
++from saqr.controls.operations import acting_as
++from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
++from saqr.model_service.service import ModelRequest, ModelUnavailable
++from saqr.prototype import PrototypeModelService
++from saqr.prototype_workspace import workspace, seed
++
++
++def configured(tmp_path, monkeypatch, *, content=None, error=False, usage=True):
++    monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION', '1')
++    monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION', '2')
++    app = workspace(tmp_path); manifest = seed(app)
++    allowance = app.state.prototype; allowance.arm_once()
++    provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='offline',
++                                        model_id='IFM/K2-Horizon-375B-A23B')
++    app.state.flow.model = PrototypeModelService(app.state.repository, provider, allowance)
++    sent = []
++
++    class Response(BytesIO):
++        status = 200
++        headers = {'x-request-id': 'authored-response'}
++
++    def transport(request, **kwargs):
++        sent.append(json.loads(request.data))
++        payload = {'error': {'code': 'wrong_api_format'}} if error else {
++            'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(content or {})}}]}
++        if usage:
++            payload['usage'] = {'prompt_tokens': 17, 'completion_tokens': 19, 'total_tokens': 36}
++        raw = json.dumps(payload).encode()
++        if error:
++            raise HTTPError('https://offline.invalid', 400, 'Rejected', {}, BytesIO(raw))
++        return Response(raw)
++
++    monkeypatch.setattr('saqr.model_service.providers.openai_compatible.urlopen', transport)
++    return app, manifest, sent
++
++
++@pytest.mark.parametrize('body,expected', [
++    ({'text': 'Please confirm the requested chair terms.', 'source_ids': []}, 'proposed'),
++    ({'text': 'Missing the mandatory source array.'}, 'failed'),
++])
++def test_native_rfq_uses_supported_wire_and_keeps_reported_failure_cost(tmp_path, monkeypatch, body, expected):
++    app, manifest, sent = configured(tmp_path, monkeypatch, content=body)
++    repo = app.state.repository; case = manifest['cases']['outreach']
++    supplier = repo.suppliers(case)[0]['id']
++    with app.state.prototype.validation_scope(), acting_as(manifest['actor']):
++        result = app.state.flow.generate_draft(case, {'surface': 'rfq', 'supplier_id': supplier, 'request_key': 'wire-proof'})
++    assert result['status'] == expected
++    assert len(sent) == 1 and sent[0]['response_format'] == {'type': 'json_object'}
++    assert sent[0]['stream_options'] == {'include_usage': True}
++    row = repo.database.fetch_one('SELECT * FROM model_calls')
++    assert row['status'] == ('succeeded' if expected == 'proposed' else 'failed')
++    assert row['usage_state'] == 'reported' and row['usage_receipt_sha256']
++    state = app.state.prototype.snapshot()
++    assert state['unsettled_requests'] == 0
++    assert Decimal(state['charged_aed']) == Decimal('0.000055')
++    assert repo.database.fetch_one('SELECT count(*) n FROM outbox')['n'] == 0
++
++
++def test_research_reported_usage_settles_global_envelope_before_native_caller_settlement(tmp_path, monkeypatch):
++    from saqr.controls.budget import reserve, settle
++    app, manifest, sent = configured(tmp_path, monkeypatch)
++    repo = app.state.repository; case = manifest['cases']['research']
++    request = ModelRequest('research_plan', 'Constructed research input', {'type': 'object'},
++                           case_id=case, agent='research')
++    with repo.database.transaction() as con:
++        reservation = reserve(con, case, 'research-proof', 'research_plan', '0.1')
++    with app.state.prototype.validation_scope(), acting_as(manifest['actor']):
++        result = app.state.flow.model.complete(request, operation_key='research-proof',
++                                               origin='market_research', reservation_id=reservation)
++    assert result.cost_aed is None  # Research, not _with_budget, owns this native reservation.
++    assert app.state.prototype.snapshot()['unsettled_requests'] == 0
++    assert Decimal(app.state.prototype.snapshot()['charged_aed']) == Decimal('0.000055')
++    with repo.database.transaction() as con:
++        settle(con, reservation, '0.000055')
++    assert len(sent) == 1
++
++
++def test_unknown_http400_cannot_be_zeroed_or_retried(tmp_path, monkeypatch):
++    app, manifest, sent = configured(tmp_path, monkeypatch, error=True, usage=False)
++    repo = app.state.repository; case = manifest['cases']['outreach']
++    request = ModelRequest('rfq', 'Constructed RFQ', {}, case_id=case, agent='outreach')
++    with app.state.prototype.validation_scope(), acting_as(manifest['actor']):
++        with pytest.raises(ModelUnavailable):
++            app.state.flow.model.complete(request, operation_key='rejected')
++        with pytest.raises(ModelUnavailable, match='Unsettled'):
++            app.state.flow.model.complete(request, operation_key='no-retry')
++    assert len(sent) == 1
++    assert app.state.prototype.snapshot()['unsettled_requests'] == 1
++    row = repo.database.fetch_one('SELECT * FROM model_calls')
++    assert row['provider_outcome'] == 'request_format_rejected' and row['usage_state'] == 'unknown'
++
++
++def test_browser_text_and_changed_sources_cannot_enter_or_refresh_the_allowance(tmp_path, monkeypatch):
++    app, manifest, sent = configured(tmp_path, monkeypatch)
++    repo = app.state.repository; case = manifest['cases']['brief']
++    request = ModelRequest('rfq', 'Unapproved browser text', {}, case_id=case, agent='outreach')
++    with pytest.raises(ModelUnavailable, match='authored synthetic validation'):
++        app.state.flow.model.complete(request, operation_key='browser')
++    before = repo.database.fetch_one('SELECT * FROM prototype_inputs WHERE case_id=?', (case,))
++    repo.database.execute("UPDATE cases SET description='Unapproved changed source' WHERE id=?", (case,))
++    with pytest.raises(Exception):
++        app.state.prototype.approve_synthetic_inputs(case)
++    with app.state.prototype.validation_scope(), pytest.raises(ModelUnavailable, match='inputs changed'):
++        app.state.flow.model.complete(request, operation_key='changed')
++    assert repo.database.fetch_one('SELECT * FROM prototype_inputs WHERE case_id=?', (case,)) == before
++    assert not sent and app.state.prototype.snapshot()['requests'] == 0

@@ -46,7 +46,7 @@ export function sheetModel(data,stage,supplierId=null) {
     const checks=(data.qualifications||[]).filter(q=>!q.is_stale);
     const gates=checks.flatMap(q=>(q.gates||[]).map(g=>({...g,supplier:q.supplier_name})));
     const confirmed=data.goal_first?data.goal_first.confirmed_requirement_version!=null:requirements.length>0;
-    summary=gates.length?'Each saved check follows the confirmed requirement. Missing evidence stays unknown.':confirmed?'Review supplier evidence against your confirmed requirements before checking fit.':'Confirm the brief and review supplier evidence before checking fit.';
+    summary=gates.length?'Each saved check follows the confirmed requirement. Missing evidence stays unknown.':confirmed?'Review supplier evidence against your confirmed requirements before checking fit.':'Confirm the case requirements and review supplier evidence before checking fit.';
     metrics=gates.length?[[gates.filter(g=>g.status==='pass').length,'meets'],[gates.filter(g=>g.status==='fail').length,'fails'],[gates.filter(g=>g.status==='unknown').length,'unknown']]:[[suppliers.length,'suppliers'],[requirements.length,'requirements'],[(data.evidence||[]).length,'sources']];
     rows=gates.slice(0,3).map(g=>row(g.label,g.supplier,{pass:'Meets',fail:'Fails',unknown:'Unknown'}[g.status]||'Unknown',g.evidence_id?`data-evidence="${e(g.evidence_id)}"`:`data-agent-section="${tools(stage)}"`,g.status==='pass'?'verified':g.status==='fail'?'authority':'review'));
     label='Review supplier checks';note='A failed must-have condition blocks fit. Earlier checks stay in the saved case.';

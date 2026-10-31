@@ -475,6 +475,12 @@ class CaseRepository:
         if checks:
             activity["qualification"] = {"status": "complete" if all(r["qualification_fingerprint"] == case["context_fingerprint"] for r in checks) else "changed",
                 "detail": "Saved supplier fit checks", "updated_at": max(r["qualification_checked_at"] for r in checks), "origin": "independent"}
+        comparison = self.database.fetch_one("SELECT status,context_fingerprint,created_at FROM decision_packages WHERE case_id=? ORDER BY rowid DESC LIMIT 1", (case_id,))
+        if comparison and ("comparison" not in activity or activity["comparison"]["updated_at"] <= comparison["created_at"]):
+            activity["comparison"] = {
+                "status": "changed" if comparison["context_fingerprint"] != case["context_fingerprint"] else "complete" if comparison["status"] == "decision_ready" else "incomplete",
+                "detail": "Saved commercial comparison · buyer decision required",
+                "updated_at": comparison["created_at"], "origin": "independent"}
         if case["status"] == "stopped":
             activity = {stage: {**item, "status": "stopped"} for stage, item in activity.items()}
         return activity
@@ -1489,6 +1495,9 @@ class CaseRepository:
             from saqr.storage.working_brief import require_goal_open
             if _guard: _guard(connection)
             require_goal_open(self, case_id, connection)
+            from saqr.storage.document_coverage import status as coverage_status
+            if any(row['qualification_status'] == 'qualified' for row in rows) and not coverage_status(connection, case_id)['complete']:
+                raise ValueError('Review selected document text before recording a qualified supplier')
             if self.context_fingerprint(case_id) != fingerprint or self.require_case(case_id)["status"] == "stopped":
                 raise ValueError("Case changed while checking suppliers. Check again.")
             for row in rows:
@@ -1911,6 +1920,9 @@ class CaseRepository:
             from saqr.storage.working_brief import require_goal_open
             if _guard: _guard(connection)
             require_goal_open(self, case_id, connection)
+            from saqr.storage.document_coverage import status as coverage_status
+            if status == 'decision_ready' and not coverage_status(connection, case_id)['complete']:
+                raise ValueError('Review selected document text before recording a decision-ready package')
             if (
                 connection.execute(
                     "SELECT status FROM cases WHERE id=?", (case_id,)

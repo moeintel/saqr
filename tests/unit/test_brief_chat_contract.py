@@ -201,3 +201,36 @@ def test_explicit_preparation_still_reads_every_saved_statement_and_selected_doc
     assert any(s['kind'] == 'document' and s['id'] == document['id'] and s['passage'] == 'The requested delivery term is DDP.' for s in context['sources'])
     state = client.get(f'/api/cases/{case}/working-brief').json()
     assert state['facts'][0]['state'] == 'proposed' and state['confirmed_requirement_version'] is None
+
+
+@pytest.mark.parametrize('text_size', [48000,65000])
+def test_preparation_preserves_full_document_across_packets(client, text_size):
+    from test_goal_first_intake import enable, create, model_proposal, prepare
+    enable(client); case = create(client, attachments=1)['id']
+    text = 'A' * text_size
+    response = client.post(f'/api/cases/{case}/documents?request_key=long-source', files={
+        'file': ('constructed.txt', text.encode(), 'text/plain')})
+    assert response.status_code == 201, response.text
+    document = response.json()
+    state = client.get(f'/api/cases/{case}/working-brief').json()
+    settled = client.post(f'/api/cases/{case}/working-brief/inputs/finalize', json={
+        'request_key': 'settle-long-source', 'expected_draft_version': state['draft_version'],
+        'expected_input_version': state['input_version'], 'document_ids': [document['id']]})
+    assert settled.status_code == 200, settled.text
+    requests = []
+    class ObservedReplay(ReplayModelService):
+        def complete(self, request):
+            requests.append(request)
+            packet=json.loads(request.prompt.rsplit('\n',1)[1])
+            result=super().complete(request)
+            return replace(result,content={'facts':model_proposal(case)['facts'] if len(requests)==1 else [],
+                'questions':[], 'reviewed_segments':[packet['segment_id']]})
+    client.app.state.flow.model = ObservedReplay({'intake': model_proposal(case)})
+    result = prepare(client, case)
+    assert result.status_code == 200 and result.json()['status'] == 'succeeded', result.text
+    assert len(requests) == 1+(text_size+3999)//4000
+    contexts=[json.loads(r.prompt.rsplit('\n',1)[1]) for r in requests]
+    assert ''.join(c['text'] for c in contexts if c['sources'][-1]['id']==document['id']) == text
+    state=client.get(f'/api/cases/{case}/working-brief').json()
+    assert state['confirmed_requirement_version'] is None
+    assert state['preparations'][0]['result']['text_traversal_complete'] is True

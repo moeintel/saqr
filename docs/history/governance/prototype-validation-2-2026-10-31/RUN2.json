@@ -1,0 +1,186 @@
+{
+  "observed_at": "2026-10-31T15:35:39.214006+00:00",
+  "steps": [
+    {
+      "step": "brief independent AI",
+      "status": "completed"
+    },
+    {
+      "step": "qualification independent AI",
+      "status": "completed"
+    },
+    {
+      "step": "comparison independent AI",
+      "status": "completed"
+    },
+    {
+      "step": "outreach independent AI",
+      "status": "completed"
+    },
+    {
+      "step": "Native qualification",
+      "status": "completed"
+    },
+    {
+      "step": "Native commercial comparison",
+      "status": "completed"
+    },
+    {
+      "step": "Unsent supplier draft",
+      "status": "completed"
+    },
+    {
+      "step": "Lead autonomous native coordination",
+      "status": "blocked"
+    },
+    {
+      "step": "Simulated supplier reply",
+      "status": "needs_buyer"
+    },
+    {
+      "step": "Autonomous research on saved synthetic sources",
+      "status": "blocked"
+    }
+  ],
+  "allowance": {
+    "label": "Synthetic prototype \u00b7 real AI \u00b7 simulated suppliers",
+    "status": "Unsettled request needs review",
+    "charged_aed": "0.026920",
+    "reserved_aed": "0.057376",
+    "requests": 7,
+    "unsettled_requests": 1,
+    "limits": {
+      "id": 1,
+      "deadline": "2026-10-31T16:13:27.695562+00:00",
+      "limit_aed": "10",
+      "max_requests": 60,
+      "stopped": 0
+    }
+  },
+  "model_calls": [
+    {
+      "id": "model_634443056718415e",
+      "task": "agent_conversation",
+      "capability": "brief",
+      "status": "succeeded",
+      "error": null,
+      "input_units": 3725,
+      "output_units": 1756,
+      "usage_state": "reported",
+      "provider_request_id": "2074e8fd-7307-4523-b719-79606018a775",
+      "prompt_version": "goal-first-brief-conversation-v8"
+    },
+    {
+      "id": "model_afe3cac10f5647a4",
+      "task": "agent_conversation",
+      "capability": "qualification",
+      "status": "succeeded",
+      "error": null,
+      "input_units": 2900,
+      "output_units": 1894,
+      "usage_state": "reported",
+      "provider_request_id": "a533b12d5c615f2e-ORD",
+      "prompt_version": "agent-conversation-v7"
+    },
+    {
+      "id": "model_a086ca5cf777452d",
+      "task": "agent_conversation",
+      "capability": "comparison",
+      "status": "succeeded",
+      "error": null,
+      "input_units": 2971,
+      "output_units": 4448,
+      "usage_state": "reported",
+      "provider_request_id": "a533b144be590d78-SIN",
+      "prompt_version": "agent-conversation-v7"
+    },
+    {
+      "id": "model_db6f7e1b31a34081",
+      "task": "agent_conversation",
+      "capability": "outreach",
+      "status": "succeeded",
+      "error": null,
+      "input_units": 2833,
+      "output_units": 488,
+      "usage_state": "reported",
+      "provider_request_id": "7df6df0c-2f85-4a08-ae47-250a9b7f8faa",
+      "prompt_version": "agent-conversation-v7"
+    },
+    {
+      "id": "model_7267f332912a4772",
+      "task": "rfq",
+      "capability": "outreach",
+      "status": "succeeded",
+      "error": null,
+      "input_units": 1053,
+      "output_units": 529,
+      "usage_state": "reported",
+      "provider_request_id": "fd1e7245-7010-41e7-9790-ced589c6a54b",
+      "prompt_version": "sourcing-narrative-v4-json"
+    },
+    {
+      "id": "model_acf5ff7a12b345b0",
+      "task": "lead_decision",
+      "capability": "coordination",
+      "status": "failed",
+      "error": "output_limit",
+      "input_units": 2275,
+      "output_units": 2048,
+      "usage_state": "reported",
+      "provider_request_id": "a533b1e89802c6f3-SIN",
+      "prompt_version": "sourcing-lead-decision-v3"
+    },
+    {
+      "id": "model_6215faa216174b4e",
+      "task": "research_plan",
+      "capability": "research",
+      "status": "failed",
+      "error": "response_schema",
+      "input_units": null,
+      "output_units": null,
+      "usage_state": "unknown",
+      "provider_request_id": "ffd5adbf-51e7-48ce-a186-7a4fc1bddf18",
+      "prompt_version": "market-research-structured-v5-draft-format"
+    }
+  ],
+  "tables": {
+    "model_calls": {
+      "rows": 7,
+      "sha256": "c1989015603f9a4d5027e8e0a5e31b471bac1fe551d674c9b0fa42a8812eb9b2"
+    },
+    "budget_reservations": {
+      "rows": 8,
+      "sha256": "ee6025a97469d3ea100da7ba477eeaa281717bb4edca39b6624d7f1fc4f1ff0c"
+    },
+    "prototype_run": {
+      "rows": 1,
+      "sha256": "b9f3f02dc91fe3b2d7c945731fb1ac239480bb9e1fca4687d09644dab117ffa7"
+    },
+    "prototype_attempts": {
+      "rows": 7,
+      "sha256": "02289066fb128bf3ff1aaa7c0235d2ed93c47a24e937385336a0bab12a6c7a8d"
+    },
+    "prototype_inputs": {
+      "rows": 5,
+      "sha256": "f875c84072c6cb3cf7f4fdccbeed704a759fef1f11c0209cd772811c952a78f5"
+    }
+  },
+  "receipt_hashes": {
+    "model_acf5ff7a12b345b0.json": "10233d77f0911f965400f5dd4c5df62087669f2f1c10d369c02408b76514237d",
+    "model_afe3cac10f5647a4.json": "9b9d7d1e5191afbfce483e50e122d4b7831b5e6c398c1715f0e63bf5ca39bbb9",
+    "model_6215faa216174b4e.json": "4d2e2e1fccd7f60e3c9c69b4e758d82fcaf939eec23324651d36fa11f811e8db",
+    "model_a086ca5cf777452d.json": "9db214682f5ce9907bf8c86b7347eef54647764367a1a918d0cf5ee3488d2419",
+    "model_7267f332912a4772.json": "323481d564c38cd6729c83c7252434f494580cc582348915366032f71bfb371b",
+    "model_db6f7e1b31a34081.json": "8585ab103c78ef299df42d8f5e25242918aab0c4fbb1bce59302b386d3ce931f",
+    "model_634443056718415e.json": "0ce1f514030156f3d2e0c6b5c936dd5e5e9808c8e93e72a7c6272da42b7270d5"
+  },
+  "validation_sha256": "7a09658f4e293fe7d416b62ebf100cfa56814b1adfab9b92a605aaa47c83ab19",
+  "outbox_count": 0,
+  "inbound": [
+    {
+      "direction": "inbound",
+      "status": "needs_review"
+    }
+  ],
+  "billing": "Owner confirms free account; amounts are conservative internal accounting estimates at AED 1/million input and output, not invoices."
+}

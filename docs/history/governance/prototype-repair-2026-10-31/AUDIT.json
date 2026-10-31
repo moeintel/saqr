@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-31T15:12:36.869676+00:00",
+  "overall": "source repairs verified offline; original real-AI acceptance still incomplete",
+  "changed_existing_files": 16,
+  "new_test_files": 1,
+  "predecessor_snapshots": 16,
+  "preservation": {
+    "protected_tracked_paths": 11660,
+    "unexpected_changes": [],
+    "canonical_v3_lock_and_reader": "unchanged and verified",
+    "old_editions_exports_and_studies": "unchanged",
+    "private_runtime_files_in_changes": []
+  },
+  "original_run_custody": {
+    "native_tables": "all five count/hash pairs unchanged",
+    "model_receipts": "all five exact; no additions",
+    "validation_record": "exact",
+    "new_provider_requests": 0,
+    "unsettled_requests": 1,
+    "deadline": "2026-10-31T12:53:55.920516+00:00",
+    "allowance_reset": false
+  },
+  "links": {
+    "checked": 145,
+    "missing": []
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:4316",
+    "checked": [
+      "Four role fleet and compact five-case rail retained",
+      "Original expired allowance and one unsettled request visible",
+      "About \u2192 Four roles \u2192 Sourcing Lead uses corrected shared guide"
+    ],
+    "screenshots": [
+      "command.png",
+      "lead-guide.png"
+    ],
+    "model_dispatch_enabled": false
+  },
+  "limits": [
+    "Offline authored responses do not establish real-model execution or quality.",
+    "Original unpriced/uncertain RFQ cannot be erased by a code fix.",
+    "Fresh positive price bounds, native billing reconciliation and explicit finite model allowance remain needed.",
+    "No live collection, supplier send, purchase, private data processing, primary activation, PDF export, commit or push."
+  ],
+  "finalized_at": "2026-10-31T15:16:17.644537+00:00",
+  "verification": {
+    "date": "2026-10-31T15:16:17.541339+00:00",
+    "backend": {
+      "current_collected": 2878,
+      "unique_passed": 2876,
+      "skipped": 2,
+      "failed": 0,
+      "full_shards": [
+        {
+          "shard": 0,
+          "passed": 733,
+          "skipped": 2,
+          "exit_code": 0
+        },
+        {
+          "shard": 1,
+          "passed": 614,
+          "skipped": 0,
+          "exit_code": 0
+        },
+        {
+          "shard": 2,
+          "passed": 701,
+          "skipped": 0,
+          "exit_code": 0
+        },
+        {
+          "shard": 3,
+          "passed": 823,
+          "skipped": 0,
+          "exit_code": 0
+        }
+      ],
+      "final_focused_passed": 23,
+      "method": "177 test files in four disjoint partitions: 2,871 passed, 2 skipped. The final focused run passes 23 checks, including five tests added after collection (four price guards and one native partial Research closure); reruns are not double-counted. The focused run covers the final pricing and source cleanup changes."
+    },
+    "frontend": {
+      "passed": 1033,
+      "failed": 0,
+      "syntax_exit_code": 0,
+      "build_exit_code": 0
+    },
+    "launcher_help_exit_code": 0,
+    "git_diff_check_exit_code": 0,
+    "network": "Disabled by the repository autouse socket guard in all pytest runs. HTTP transport responses were authored offline. No real provider execution.",
+    "corrected_iterations": [
+      "Frontend assertions expected old generic export labels; corrected to preserved-edition labels.",
+      "The added Research test incorrectly expected reviewed handoff from an undated passage. Native rejection was correct; the fixture now verifies Partial closure and leaves source dates unknown."
+    ],
+    "logs": {
+      "backend-0.log": "d8b0df0bd51085f448d8ecd4561c36279bd20b429e695390e90e20050b430f39",
+      "backend-1.log": "aa5e50102b1b1c2d934fd43afa520f56a85a166885fd45134f769e443573f135",
+      "backend-2.log": "6c2507ad744b042c6ace2d29b65c52afd16586cb50c01f0eb657d11b2480f953",
+      "backend-3.log": "a79d312596fb535332f58fb062839c7baabb5d0945274823e54b442bdc974928",
+      "focused-final.log": "d37169aba23649a91c5dfd4a20c046e0ed5b902cb2edd4f955cccd18be7bb7bb",
+      "frontend-build.log": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285",
+      "frontend-check.log": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+      "frontend-tests.log": "a51db0890bcf474ddac6661ecab8b530eedc4be6eda15ed1e5b65a021340c44a"
+    }
+  },
+  "final_restart": {
+    "origin": "http://127.0.0.1:4316",
+    "model_validation": false,
+    "original_run_tables_and_receipts": "all exact after restart"
+  }
+}

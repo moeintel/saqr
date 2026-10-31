@@ -1,0 +1,730 @@
+--- before/backend/src/saqr/prototype_workspace.py
++++ after/backend/src/saqr/prototype_workspace.py
+@@ -8,6 +8,7 @@
+ from saqr.prototype import PrototypeAllowance
+ from saqr.storage.database import json_text, read_json
+ 
++RESEARCH_PROTOCOL = 'unified-synthetic-v1'
+ PHOTO_TEXT = ('Synthetic Harbour Studio provides university event photography across Abu Dhabi. '
+               'Two photographers can be requested for five-hour assignments. '
+               'Availability and edited-image delivery must be confirmed. This is constructed prototype data.')
+@@ -32,6 +33,10 @@
+     app.state.settings.ensure_initial_config(actor)
+     config = repo.database.fetch_one("SELECT * FROM operating_config_versions WHERE status='active'")
+     values = read_json(config['config_json']); values['goal_first_entry'] = True
++    # Exercise the same unified Research path as the product. Only the input
++    # corpus is constructed; retrieval, schemas and complete review stay native.
++    values.setdefault('integrations', {}).setdefault('supplier_index', {}).update(
++        category='Marketing & Media', purchase='Event photography', area='Abu Dhabi')
+     repo.database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?', (json_text(values), config['id']))
+     cases = {}
+     from saqr.contracts.roles import OWNERS
+@@ -65,6 +70,20 @@
+         'source_label':'Constructed Harbour Studio passage · not a real supplier',
+         'source_uri':'https://harbour.example', 'passage':PHOTO_TEXT,
+         'scope':'research', 'confidentiality':'case'})
++    from saqr.storage.supplier_index import SupplierIndex
++    from saqr.storage.database import utc_now
++    index = SupplierIndex(repo.database)
++    index.save_profile({'id':'prototype-harbour', 'label':'Constructed supplier page',
++        'kind':'trusted_hub', 'family':'supplier', 'permission':'permitted',
++        'permission_basis':'Authored synthetic fixture only; no remote acquisition or real supplier permission.',
++        'category':'Marketing & Media', 'area':'Abu Dhabi', 'fixture':True,
++        'seed_urls':['https://harbour.example/']}, actor=actor)
++    index.publish('prototype-harbour', {'url':'https://harbour.example/',
++        'title':'Synthetic Harbour Studio', 'supplier_name':'Synthetic Harbour Studio',
++        'supplier_website':'https://harbour.example/', 'text':PHOTO_TEXT,
++        'family':'supplier', 'captured_at':utc_now(), 'checked_at':utc_now()})
++    configure_research(app, {'research_protocol':RESEARCH_PROTOCOL})
++    app.state.prototype.approve_synthetic_corpus()
+     # Adopt constructed Lead inputs before freezing them. Validation must never
+     # reapprove a case that a browser edit or upload may have changed meanwhile.
+     from saqr.storage.working_brief import WorkingBrief
+@@ -98,7 +117,15 @@
+     brief.confirm(view['id'], confirmation, actor)
+     for case in cases.values():
+         app.state.prototype.approve_synthetic_inputs(case)
+-    return {'actor': actor, 'cases': cases, 'data': 'All suppliers, requests, offers and source text are synthetic.'}
++    return {'actor': actor, 'cases': cases, 'research_protocol':RESEARCH_PROTOCOL,
++            'data': 'All suppliers, requests, offers and source text are synthetic.'}
++
++
++def configure_research(app, manifest):
++    """Reopening old prototypes preserves their original disabled-source path."""
++    if manifest.get('research_protocol') == RESEARCH_PROTOCOL:
++        from saqr.integrations.search.owned_index import SupplierIndexAdapter
++        app.state.flow.search = SupplierIndexAdapter(app.state.repository.database, fixture=True)
+ 
+ 
+ def validate(app, manifest, report_path):
+@@ -121,7 +148,10 @@
+                     isinstance(item, dict) and item.get('qualification_status') in {'qualified','failed','unknown'}
+                     for item in assessments)
+             blocked = status in {'failed','blocked','withheld','uncertain','unavailable'}
+-            results.append({'step': name, 'case': case, 'status': 'completed' if completed else 'blocked' if blocked else 'needs_buyer' if status == 'needs_buyer' else 'incomplete', 'result': result})
++            reviewed_partial = (status == 'diminishing_returns' and isinstance(terminal, dict)
++                                and (terminal.get('state', {}).get('review') or {}).get('complete')
++                                and terminal.get('state', {}).get('review_current'))
++            results.append({'step': name, 'case': case, 'status': 'completed' if completed else 'partial' if reviewed_partial else 'blocked' if blocked else 'needs_buyer' if status == 'needs_buyer' else 'incomplete', 'result': result})
+         except Exception as exc:
+             results.append({'step': name, 'case': case, 'status': 'blocked', 'reason': str(exc)})
+         report_path.write_text(json.dumps({'steps': results, 'allowance': app.state.prototype.snapshot()}, indent=2, default=str)+'\n')
+@@ -188,7 +218,7 @@
+     def research():
+         from saqr.contracts.research import ResearchStart
+         payload = ResearchStart(goal=repo.require_case(case)['description'],
+-            location='Abu Dhabi',source_mode='case',automatic_public=False,
++            location='Abu Dhabi',source_mode='saved' if manifest.get('research_protocol') == RESEARCH_PROTOCOL else 'case',automatic_public=False,
+             category_group='Marketing & Media',specific_purchase='Event photography',
+             request_key='prototype-research',max_requests=12,minutes=10,max_cost_aed='3')
+         flow.research.start(case, payload.model_dump(mode='json'), actor)
+--- before/scripts/run_prototype.py
++++ after/scripts/run_prototype.py
+@@ -8,7 +8,7 @@
+ 
+ from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+ from saqr.prototype import PrototypeModelService, validation_prices
+-from saqr.prototype_workspace import workspace, seed, validate
++from saqr.prototype_workspace import workspace, seed, validate, configure_research
+ 
+ 
+ def main():
+@@ -36,6 +36,7 @@
+         manifest=seed(app);(folder/'prototype.json').write_text(json.dumps(manifest,indent=2)+'\n')
+     else:
+         manifest=json.loads((folder/'prototype.json').read_text())
++    configure_research(app, manifest)
+     if args.validate:
+         if not args.model_env: raise SystemExit('--validate requires --model-env; no hidden credential lookup')
+         allowed={'SAQR_MODEL_BASE_URL','SAQR_MODEL_API_KEY','SAQR_MODEL_ID',
+--- before/backend/src/saqr/workflows/lead_decision.py
++++ after/backend/src/saqr/workflows/lead_decision.py
+@@ -107,6 +107,8 @@
+     attempt_basis, _ = bind_options(case_id, parent['run_id'], attempt_material, attempt_options)
+     for offer in commercial:
+         supplier_id = offer.pop('_supplier_id')
++        if outcomes['visibility'] == 'native_status_only':
++            offer['supplier_ref'] = supplier_ref(supplier_id)
+         offer['option_ids'] = [key for key, option in bound.items() if option['arguments'].get('supplier_id') == supplier_id]
+     reasons = sorted({HOLD_REASON, STRATEGY_REASON, *(LABELS[o['action']] for o in options)})
+     return {'basis': basis, 'attempt_basis': attempt_basis, 'bound': bound, 'questions': questions, 'sources': observations, 'reasons': reasons,
+@@ -139,7 +141,7 @@
+         elif claim['source_refs'] and any(prepared['sources'][source] != claim['text'] for source in claim['source_refs']):
+             needs_review = True
+     if needs_review:
+-        if not allow_review or not content['claims'] or any(not c['source_refs'] for c in content['claims']):
++        if not allow_review or any(not c['source_refs'] for c in content['claims']):
+             raise ValueError('A material Lead statement needs complete source-linked review')
+         return None
+     return content
+@@ -174,7 +176,10 @@
+             'Every claim must cite the exact native_observations keys that support it. Supplier-stated terms are not verified promises. '
+             'Do not infer qualification, market coverage or completion from offer totals or progress. '
+             'You may propose a useful strategy or buyer clarification; do not invent missing information or authority. '
+-            'Reason and buyer_question must be fully grounded in those claims. New prose receives a separate complete support review. '
++            'Keep the reason concise and specific to the selected option; describe intended work, never imply it already happened. '
++            'Reason and buyer_question must be grounded in the supplied context. New prose receives a separate complete support review, even without claims. '
++            'Match commercial_facts.supplier_ref to native_outcomes.qualifications.supplier_ref before relating an offer to an assessment. '
++            'A current native qualified status reports this case assessment, not independent verification. Missing or stale assessments remain unresolved. '
+             'An empty choice set requires hold, strategy, summarize or ask_buyer. Never invent actions, supplier facts or completion. '
+             'Use claims only when needed. Return the complete schema once.\n' + json_text(prepared['context']),
+             response_schema(list(prepared['bound']), list(prepared['sources']), prepared['basis']),
+@@ -202,16 +207,20 @@
+         _save(con, case_id, saved)
+         run_id = parent['run_id']
+     attribution = {}
++    stage = 'decision_response'
+     try:
+         response = flow.model.complete(request, operation_key=key)
+         attribution = model_attribution(response)
++        stage = 'native_support'
+         content = support_review(response.content, prepared, allow_review=True)
+         review_receipt = None
+         if content is None:
+             from saqr.workflows.lead_review import review
++            stage = 'complete_support'
+             review_receipt = review(flow, case_id, key, run_id, response.content, prepared, current_packet)
+             content = response.content
+         # Complete native re-evaluation; no reuse of a caller's stale booleans.
++        stage = 'publication_guard'
+         with db.transaction() as con:
+             saved, parent = guard(repository, con, case_id, run_id=run_id)
+             fresh = current_packet()
+@@ -239,7 +248,14 @@
+         attribution = attribution or getattr(exc, 'attribution', {})
+         if attribution:
+             flow.model.record_outcome(case_id, attribution, 'failed', str(exc))
++        from saqr.workflows.lead_review import LeadReviewRejected
++        validation = {'stage':stage}
++        if attribution.get('validation_detail'):
++            validation['schema'] = attribution['validation_detail']
++        if isinstance(exc, LeadReviewRejected):
++            validation.update(exc.diagnostic)
+         result = {'key': key, 'basis': prepared['basis'], 'action_id': action_id, 'status': 'withheld',
++                  'validation':validation,
+                   'attempt_id': attribution.get('attempt_id'),
+                   'reason': 'The Lead decision needs native review; no automatic retry ran.'}
+         with db.transaction() as con:
+@@ -247,6 +263,7 @@
+             if parent and parent['run_id'] == run_id and key in parent['decisions']:
+                 # Do not save unsupported provider prose or invent an outcome.
+                 result = {**parent['decisions'][key], 'status': 'withheld',
++                          'validation':validation,
+                           'attempt_id': attribution.get('attempt_id'), 'reason': 'The Lead decision needs native review; no automatic retry ran.'}
+                 parent['decisions'][key] = result
+                 _save(con, case_id, saved)
+--- before/backend/src/saqr/workflows/lead_review.py
++++ after/backend/src/saqr/workflows/lead_review.py
+@@ -2,12 +2,21 @@
+ from datetime import UTC, datetime
+ 
+ from jsonschema import Draft202012Validator
++from jsonschema.exceptions import ValidationError
+ from referencing import Registry
+ 
+ from saqr.contracts.lead import REVIEW_PROMPT_VERSION
+-from saqr.model_service.service import ModelRequest, model_attribution
++from saqr.model_service.service import ModelRequest, ModelUnavailable, model_attribution
+ from saqr.storage.database import json_digest, json_text
+ from saqr.workflows.coordination import guard
++
++
++class LeadReviewRejected(ValueError):
++    """Fixed diagnostic fields only; rejected prose never enters native state."""
++    def __init__(self, code, attempt_id, verdicts=None):
++        super().__init__('The complete Lead support review did not support every material statement')
++        self.diagnostic = {'code':code, 'review_attempt_id':attempt_id,
++                           'verdicts':verdicts or {}}
+ 
+ 
+ def review(flow, case_id, key, run_id, content, prepared, current_packet):
+@@ -36,7 +45,10 @@
+             'Preserve missing terms, uncertainty, supplier attribution, conditions and contradictions. '
+             'Offer totals do not prove qualification, affordability or complete coverage. Reject unsupported calculations. '
+             'Native calculations are deterministic results, not purchase authorization. No rewriting, tool call or correction.\n'
+-            + json_text({'context': prepared['context'], 'decision_kind': content['kind'], 'items': items}),
++            + json_text({'context': prepared['context'], 'decision_kind': content['kind'],
++                         'selected_option':next((item for item in prepared['context']['options']
++                                                if item['option_id'] == content['option_id']), None),
++                         'items': items}),
+             schema, case_id=case_id, agent='lead', capability='coordination', requested_by=parent['actor'],
+             prompt_version=REVIEW_PROMPT_VERSION, max_output_tokens=profile['max_output_tokens'],
+             timeout_seconds=min(profile['timeout_seconds'], remaining), reasoning_effort=profile['reasoning_effort'])
+@@ -48,9 +60,13 @@
+     try:
+         response = flow.model.complete(request, operation_key=key + ':support')
+         attribution = model_attribution(response)
+-        Draft202012Validator(schema, registry=Registry()).validate(response.content)
++        try:
++            Draft202012Validator(schema, registry=Registry()).validate(response.content)
++        except ValidationError as exc:
++            raise LeadReviewRejected('review_schema', attribution.get('attempt_id')) from exc
+         if any(result['text_support'] != 'supported' for result in response.content.values()):
+-            raise ValueError('The complete Lead support review did not support every material statement')
++            raise LeadReviewRejected('unsupported_material', attribution.get('attempt_id'),
++                                     {key:value['text_support'] for key,value in response.content.items()})
+         with flow.repository.database.transaction() as con:
+             guard(flow.repository, con, case_id, run_id=run_id)
+             if current_packet()['basis'] != prepared['basis']:
+@@ -65,4 +81,9 @@
+         attribution = attribution or getattr(exc, 'attribution', {})
+         if attribution:
+             flow.model.record_outcome(case_id, attribution, 'failed', str(exc))
++        if isinstance(exc, ModelUnavailable) and attribution.get('response_schema_failed'):
++            error = LeadReviewRejected('review_schema', attribution.get('attempt_id'))
++            if attribution.get('validation_detail'):
++                error.diagnostic['schema'] = attribution['validation_detail']
++            raise error from exc
+         raise
+--- before/backend/src/saqr/contracts/lead.py
++++ after/backend/src/saqr/contracts/lead.py
+@@ -1,8 +1,8 @@
+ """The Lead selects a native option; it never supplies executable arguments."""
+ from saqr.storage.database import json_digest, json_text
+ 
+-PROMPT_VERSION = 'sourcing-lead-decision-v4'
+-REVIEW_PROMPT_VERSION = 'sourcing-lead-support-v2'
++PROMPT_VERSION = 'sourcing-lead-decision-v5'
++REVIEW_PROMPT_VERSION = 'sourcing-lead-support-v3'
+ MAX_OUTPUT_TOKENS = 2048
+ MAX_TIMEOUT_SECONDS = 60
+ MAX_OPTIONS = 24
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ after/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -160,7 +160,7 @@
+         self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
+             'units_per_request':48000,'reasoning_effort':'high','intake_reasoning_effort':'high','draft_reasoning_effort':'low',
+             'review_reasoning_effort':'low','streaming':True,'session_routing':True,
+-            'response_format':'none','saved_plan_format':'json-object-v1','schema_validation':'local','draft_wire_format':draft_records.VERSION,'review_wire_format':REVIEW_ALIAS_VERSION,'constrained':True}
++            'response_format':'none','saved_plan_format':'json-object-v1','response_usage_protocol':'terminal-v1','schema_validation':'local','draft_wire_format':draft_records.VERSION,'review_wire_format':REVIEW_ALIAS_VERSION,'constrained':True}
+             if model_id.casefold().startswith('ifm/k2-horizon') else {})
+ 
+     def complete(self, request: ModelRequest) -> ModelResponse:
+@@ -376,6 +376,12 @@
+             else:
+                 body['response_format']={'type':'json_schema','json_schema':{
+                     'name':'saqr_response','strict':True,'schema':schema}}
++        usage_wire = request.response_schema.get('x-saqr-response-usage')
++        if usage_wire is not None:
++            if (usage_wire != 'terminal-v1' or request.task not in {'research_plan','research_review'}
++                    or not self.research_protocol or body.get('stream') is not True):
++                raise ModelUnavailable('Invalid declared research usage protocol', attribution={'not_sent':True})
++            body['stream_options'] = {'include_usage':True}
+         return body
+ 
+     def _complete(self, request: ModelRequest, *, capture_usage) -> ModelResponse:
+@@ -580,6 +586,8 @@
+         except (SchemaValidationError,Unresolvable) as exc:
+             error=failure('Configured model returned JSON that failed its complete local response schema')
+             error.attribution['response_schema_failed']=True
++            from saqr.model_service.validation import schema_diagnostic
++            error.attribution['validation_detail']=schema_diagnostic(exc)
+             raise error from exc
+         except (KeyError, IndexError, TypeError, AttributeError, ValueError) as exc:
+             raise failure("Configured model returned malformed structured output") from exc
+--- before/backend/src/saqr/workflows/market_research.py
++++ after/backend/src/saqr/workflows/market_research.py
+@@ -427,6 +427,7 @@
+                      'private_processing':'local-only-v2' if case['data_label']!='development_fixture' else None,
+                      'phase': 'research', 'repair_cycles': 0, 'requirement_version': case['active_requirement_version'], 'review': None,
+                      'saved_plan_format': previous.get('saved_plan_format') if prior else self.model.research_protocol.get('saved_plan_format'),
++                     'response_usage_protocol': previous.get('response_usage_protocol') if prior else self.model.research_protocol.get('response_usage_protocol'),
+                      'mandatory_keys': [item['key'] for item in self.repository.requirement_versions(case_id)[-1]['requirements'] if item.get('mandatory')]}
+             status, reason = 'queued', 'Research is queued. Saved findings and current requirements will guide the investigation.'
+             if isinstance(self.search, DisabledSearchAdapter) and not (principal_id and self.model.kind!="unavailable"):
+@@ -694,6 +695,9 @@
+             return self._stop_before_dispatch(case_id,token,'needs_review',str(exc))
+         try:
+             request = self._model_request(case_id, state) if kind == 'model' else None
++            if request and request.task in {'research_plan','research_review'} and state.get('response_usage_protocol') == 'terminal-v1':
++                request = replace(request, response_schema={**request.response_schema,
++                                                           'x-saqr-response-usage':'terminal-v1'})
+             if request and request.task in {'research_plan','research_review'} and self.model.research_protocol.get('session_routing') and state.get('unified'):
+                 authorization=state['unified']['authorization_hash']
+                 request=replace(request,session_id=hashlib.sha256(('saqr-ifm-run:'+authorization).encode()).hexdigest())
+@@ -992,6 +996,8 @@
+                     label='source-scan answer' if reviewing and (pending or {}).get('review_stage')=='scan' else 'answer'
+                     reason=f'The model replied, but its {label} failed the complete response schema. No answer was accepted. Reported and uncertain usage remain counted; no automatic retry ran.'
+                     result.update(notice=reason,operational_block='model_schema',received_response=True,validation_stage='response_schema')
++                    if attribution.get('validation_detail'):
++                        result['validation_detail'] = attribution['validation_detail']
+                 elif phase=='request_format_rejected':
+                     reason='The IFM gateway rejected the request format. No answer was accepted. Usage remains recorded; review the connection protocol before continuing.'
+                     result.update(notice=reason,operational_block='model_protocol')
+--- before/tests/integration/test_prototype_workspace.py
++++ after/tests/integration/test_prototype_workspace.py
+@@ -21,7 +21,8 @@
+     research=next(r for r in results if r['step'].startswith('Autonomous research'))
+     assert research.get('reason')!="'depth'"
+     saved = repo.get_case_view(manifest['cases']['research'])['research']['state']
+-    assert saved['source_mode'] == 'case'
++    assert saved['source_mode'] == 'saved'
++    assert saved['unified']['authorization']['automatic_public'] is False
+     assert any('Synthetic Harbour Studio' in source['text'] for source in saved['sources'])
+     assert app.state.prototype.snapshot()['requests']==0
+     assert repo.database.fetch_one('SELECT count(*) n FROM outbox')['n']==0
+@@ -130,6 +131,8 @@
+     monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION','2')
+     app=workspace(tmp_path); manifest=seed(app); repo=app.state.repository
+     case=manifest['cases']['research']; calls=[]
++    from saqr.integrations.search.replay import DisabledSearchAdapter
++    app.state.flow.search = DisabledSearchAdapter()
+ 
+     class SavedSourcePlanner(ReplayModelService):
+         def complete(self, request):
+--- before/tests/integration/test_prototype_transport.py
++++ after/tests/integration/test_prototype_transport.py
+@@ -31,7 +31,7 @@
+         sent.append(json.loads(request.data))
+         answer = content(sent[-1]) if callable(content) else content
+         payload = {'error': {'code': 'wrong_api_format'}} if error else {
+-            'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(answer or {})}}]}
++            'choices': [{'finish_reason': 'stop', 'message': {'content': answer if isinstance(answer, str) else json.dumps(answer or {})}}]}
+         if usage:
+             payload['usage'] = {'prompt_tokens': 17, 'completion_tokens': 19, 'total_tokens': 36}
+         raw = json.dumps(payload).encode()
+@@ -109,6 +109,8 @@
+         return result
+     app, manifest, sent = configured(tmp_path, monkeypatch, content=answer)
+     case = manifest['cases']['research']; repo = app.state.repository
++    from saqr.integrations.search.replay import DisabledSearchAdapter
++    app.state.flow.search = DisabledSearchAdapter()  # Preserve the earlier nonunified wire regression.
+     with app.state.prototype.validation_scope(), acting_as(manifest['actor']):
+         app.state.flow.research.start(case, ResearchStart(goal=repo.require_case(case)['description'],
+             location='Abu Dhabi', source_mode='case', automatic_public=False,
+--- before/tests/integration/test_lead_decisions.py
++++ after/tests/integration/test_lead_decisions.py
+@@ -122,6 +122,9 @@
+     def complete(self, request):
+         self.requests.append(request)
+         context = json.loads(request.prompt.rsplit('\n', 1)[1])
++        if request.task == 'lead_review':
++            return ModelResponse({key:{'text_support':'unsupported', 'reason':'Authored unsupported premise.'}
++                for key in context['items']}, 'development_replay','fixture','1',1)
+         assert request.task == 'lead_decision'
+         content = {'kind': 'hold', 'basis': request.response_schema['properties']['basis']['const'],
+                    'option_id': None, 'claims': [], 'buyer_question': None,
+@@ -158,7 +161,8 @@
+     assert first['status'] == 'withheld'
+     assert 'qualified' not in json.dumps(parent(repo, view['id']))
+     assert decide(runner.flow, view['id'], prepared, current_packet=lambda: runner._lead_packet(view['id'], actor)) == first
+-    assert len(model.requests) == 1
++    assert len(model.requests) == 2
++    assert first['validation']['code'] == 'unsupported_material'
+     assert repo.database.fetch_one('SELECT status FROM model_calls')['status'] == 'failed'
+ 
+ 
+@@ -177,7 +181,8 @@
+     assert fresh['basis'] != prepared['basis']
+     assert fresh['attempt_basis'] == prepared['attempt_basis']
+     assert decide(runner.flow, case, fresh, current_packet=lambda: runner._lead_packet(case, actor)) == first
+-    assert len(model.requests) == parent(repo, case)['decisions_used'] == 1
++    assert len(model.requests) == 2
++    assert parent(repo, case)['decisions_used'] == 1
+     brief = WorkingBrief(repo).projection(case)
+     WorkingBrief(repo).statement(case, dict(request_key='new-input', expected_draft_version=brief['draft_version'],
+         message='Prioritize delivery certainty over price.'), actor)
+@@ -306,3 +311,43 @@
+     assert packet['context']['confirmed_buyer_constraints'] == []
+     assert packet['context']['constraints_retained_locally'] == 1
+     assert 'Private sentinel' not in json.dumps(packet['context'])
++
++
++def test_concise_reason_without_claims_still_receives_complete_review(client):
++    class Concise(StrategyReplay):
++        def complete(self, request):
++            response = super().complete(request)
++            if request.task == 'lead_decision':
++                response.content['claims'] = []
++            return response
++    model=Concise();client.app.state.flow.model=model
++    repo,view,actor,_,_=setup(client);runner=GoalRunner(client.app.state.flow)
++    packet=runner._lead_packet(view['id'],actor)
++    result=decide(runner.flow,view['id'],packet,current_packet=lambda:runner._lead_packet(view['id'],actor))
++    assert result['status']=='reviewed' and result['review']=='complete_text_support'
++    assert result['review_receipt']['item_ids']==['reason']
++    assert [r.task for r in model.requests]==['lead_decision','lead_review']
++
++
++def test_selected_option_is_in_complete_review_and_rejection_keeps_only_safe_verdicts(client):
++    class Selected(StrategyReplay):
++        def complete(self,request):
++            response=super().complete(request)
++            if request.task=='lead_decision':
++                option=json.loads(request.prompt.rsplit('\n',1)[1])['options'][0]
++                response.content.update(kind='execute', option_id=option['option_id'])
++            else:
++                context=json.loads(request.prompt.rsplit('\n',1)[1])
++                assert context['selected_option']['option_id'] == context['context']['options'][0]['option_id']
++                response.content['reason']={'text_support':'unsupported','reason':'REJECTED-PROSE-SENTINEL'}
++            return response
++    model=Selected();client.app.state.flow.model=model
++    repo,view,actor,_,_=setup(client);runner=GoalRunner(client.app.state.flow)
++    from test_coordination_execution import confirm_quantity
++    confirm_quantity(repo,view,actor)
++    packet=runner._lead_packet(view['id'],actor)
++    result=decide(runner.flow,view['id'],packet,current_packet=lambda:runner._lead_packet(view['id'],actor))
++    assert result['status']=='withheld' and 'content' not in result
++    assert result['validation']['verdicts']['reason']=='unsupported'
++    assert result['validation']['review_attempt_id']
++    assert 'REJECTED-PROSE-SENTINEL' not in json.dumps(parent(repo,view['id']))
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -25,7 +25,7 @@
+ 
+ The Lead uses one bounded JSON decision per material case basis. Model Service selects and prices its envelope before native admission: generic/replay retains 2,048 output tokens /60 seconds /low effort; IFM/K2 uses up to 32,768 /120/high for both decision and support review. Each timeout is clipped to the original delegation deadline. These ceilings accommodate the provider's reasoning output; they grant no new decision, work-item or operating allowance. It can explain commercial trade-offs and propose a strategy using permitted buyer constraints, source-linked supplier-stated offer terms and native commercial arithmetic. Research private names, findings and derived questions stay local. Question/answer provenance is checked across prior working-brief versions; answering or relabelling a private-derived question does not declassify it. Current source expiry is part of the decision basis.
+ 
+-Complete schema and exact native support checks can accept a response directly. New prose requires one separately accounted `lead_review` call over the entire permitted context and every material statement, including reasons and buyer questions. Every verdict must be supported; missing, duplicate, unsupported or stale material withholds the whole decision. Both tasks need current exact data/service permission. The review shares the original deadline, adds no decision slot, and never rewrites, corrects or retries the answer. A decision therefore uses at most two model calls. The provider validates each task against its exact contract version: `sourcing-lead-decision-v4` for `lead_decision` and `sourcing-lead-support-v2` for `lead_review`; cross-task prompt versions are rejected before transport. All native action options remain opaque, version-bound IDs; the model cannot supply tool arguments. When native qualification outcomes may be disclosed, an anonymous supplier reference links each supplier-specific option to its own outcome. Private or withheld outcomes expose no such link. More than 24 options or oversized complete context requires a narrower scope, never hidden truncation.
++Complete schema and exact native support checks can accept a response directly. New prose requires one separately accounted `lead_review` call over the entire permitted context and every material statement, including reasons and buyer questions. Every verdict must be supported; missing, duplicate, unsupported or stale material withholds the whole decision. Both tasks need current exact data/service permission. The review shares the original deadline, adds no decision slot, and never rewrites, corrects or retries the answer. A decision therefore uses at most two model calls. A concise reason with an empty claims array still enters complete support review when it is new prose; absence of claims is not automatic acceptance or rejection. Review receives the exact selected native option. Nonprivate commercial offers share the same opaque supplier reference as native qualification outcomes, so identity joins do not depend on price or order. Rejections retain a bounded stage, review attempt ID and fixed item verdicts, never rejected prose. The provider validates each task against its exact contract version: `sourcing-lead-decision-v5` for `lead_decision` and `sourcing-lead-support-v3` for `lead_review`; cross-task prompt versions are rejected before transport. All native action options remain opaque, version-bound IDs; the model cannot supply tool arguments. When native qualification outcomes may be disclosed, an anonymous supplier reference links each supplier-specific option to its own outcome. Private or withheld outcomes expose no such link. More than 24 options or oversized complete context requires a narrower scope, never hidden truncation.
+ 
+ A buyer can explicitly adopt an idle existing specialist case into a working brief, retaining its case identity, native requirement and authority versions, evidence, conversations and accounting. The adoption review binds the current fingerprint and versions. It holds on unfinished work, unreadable inputs or a case outside the existing eight-document/forty-fact envelope. Adoption sends no model request and grants no delegation. Closing a reviewed delegation requires settled native work and accounting; pending Lead output additionally requires recovery responsibility and proven owner exit, and is withheld without replay. Expired or exhausted delegations can be explicitly replaced; the prior envelope is archived with its original counters. Closing permits a new independent Research request, but does not reset its native usage, deadline or allowance.
+ 
+@@ -179,3 +179,9 @@
+ Current generic advisory uses `agent-conversation-v7` and its exact `-title-v1` derivative for Qualification, Outreach, Commercial Intelligence and legacy Brief. Exact IFM task/role/version selection retains canonical JSON syntax and terminal usage. Its provider-local Model Service profile selects up to 32,768 output tokens /120 seconds /high reasoning before final dispatch checks, fingerprint and reservation. Other providers/replay keep 1,024 /35 and their existing effort. Full substantive reply/citation validation and requested display-title fallback remain. Unexpected fields, duplicate/unknown citations and malformed answers still fail. Retained generic v5/v6 routes keep their exact low-effort wire; provider body assembly does not override the new v7 effort. Current Brief preparation v15/advisory v8 and Research intake v5 retain their separate complete contracts; Research draft/review is unchanged. Missing usage stays unknown, and changed settings cannot prove zero usage, settle a charge or authorize replay.
+ 
+ Goal-first Research language intake checks native actor, settled inputs, case controls, accounting and the original finite window without requiring an already-confirmed discovery scope or index receipt. Confirmed scope and index-first evidence remain prerequisites for actual record exploration. Prepare preserves the original absolute deadline and clips stale remaining time. Only the existing explicit Increase action can grant additional minutes; it clips elapsed balance, adds exactly the reviewed interval and does not send or reset usage. Legacy Research chat renewal is unchanged.
++
++## Prototype workflow alignment · 31 October 2026
++
++New prototype manifests declare `unified-synthetic-v1`. The builder publishes one explicitly authored fixture page into the isolated owned index, freezes the exact source/profile corpus, and uses Saved-only unified Research with automatic collection disabled. It exercises the current records-v2 draft, exact review aliases, complete review and native Partial/readiness derivation. Current-case evidence stays local under the normal privacy boundary. Earlier manifests retain their original disabled-search path; no old investigation is upgraded or retried.
++
++New IFM investigations freeze `response_usage_protocol=terminal-v1` at admission. Draft, correction, source-scan and complete-review requests declare `x-saqr-response-usage` before fingerprinting/reservation; the adapter requests terminal usage on each stream. Existing investigations without the marker retain their prior wire. Missing totals remain unknown. Schema failures retain only an allowlisted keyword, structural field path and missing contract fields, never model prose, source IDs or values. See the [structural repair record](history/governance/prototype-structural-repair-2026-10-31/REPORT.md) for verification and remaining real-model limits.
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -6,7 +6,15 @@
+ 
+ The isolated [prototype runbook](prototype.md) describes the synthetic workspace and finite real-AI allowance. Its outcomes must be read from its retained validation record; implementation alone establishes no successful model run. The historical UI, trial and course-coverage entries below describe their own dates, not additional current controls. Current desktop layout preserves the falcon, prominent Lead, three specialist cards, aligned compact case rail and animated inline specialist workspace.
+ 
+-## Latest bounded verification · 31 October 2026
++## Structural prototype repair · 31 October 2026
++
++The previous prototype unintentionally exercised a nonunified Research fixture path. New workspaces now use the current unified Saved-only workflow over one authored fixture page in the isolated owned index, with exact corpus approval and no live acquisition. Every new IFM draft/review stream requests terminal usage through a frozen admission marker. Earlier workspaces and their failed/unknown attempts remain unchanged.
++
++Lead decision v5/support review v3 fix a prompt/validation mismatch: concise new reasons without claims now receive complete support review instead of being rejected before review. Review includes the selected native action, and commercial offers link to native assessments through the same opaque supplier reference when disclosure is permitted. Failed reviews preserve safe stage/item verdict diagnostics; schema failures preserve only safe contract structure, never rejected prose or source values.
++
++The repair is checked through native workflows and authored offline HTTP responses, including the actual provider response parser. It does **not** establish that IFM now produces a valid Research answer or a supported final Lead decision. Earlier rejected bodies were not retained, so their exact offending field/claim remains unknown. The provider allowance has expired; no further real request ran. Software results, browser checks, unchanged-ledger proofs and scope are recorded in the [structural repair audit](history/governance/prototype-structural-repair-2026-10-31/REPORT.md).
++
++## Latest real-model verification · 31 October 2026
+ 
+ The owner confirmed free IFM service and explicitly approved an isolated repair-verification workspace capped at **32 additional requests, AED 3 internal accounting estimate and 20 minutes**, within the earlier overall deadline. It admitted **10 requests**, all with reported terminal usage: **28,209 input + 38,520 output units**, accounting estimate **AED 0.066729**, no new unsettled reservation and no outbox message. Its source results are retained at `http://127.0.0.1:4318/?view=desk`, reopened with model dispatch disabled. The positive AED 1/million input and output rates are conservative internal bounds, not observed provider prices or invoices.
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -10,7 +10,7 @@
+ 
+ The first two 31 October synthetic runs retain separate unresolved provider requests. Reopening either application is inspection-only for model work. Preserve their native attempts, receipts and allowances; do not infer zero consumption from HTTP 400, missing totals or configured zero prices. The account owner subsequently confirmed free service and approved a fresh bounded verification within the remaining overall envelope. Internal accounting uses positive conservative estimates, not provider invoices. Exact outcomes and preserved records are in [implementation status](implementation-status.md). Reconciliation still requires native evidence. Fresh validation admits only its authored runner, freezes constructed inputs once, and keeps simulated replies pending buyer review. The launcher accepts smaller `--limit-aed`, `--max-requests` and `--minutes` ceilings, without reopening or resetting a saved allowance. See [prototype operation](prototype.md) for the current inspection address and exact limits.
+ 
+-Current Lead decision v4 and support review v2 use the Model Service profile before permission, reservation and dispatch: IFM/K2 permits up to 32,768 output tokens /120 seconds /high effort; generic/replay retains 2,048 /60/low. The original delegation deadline and all decision/work-item ceilings still apply. New saved-source IFM Research uses its frozen v6 JSON-object format and explicitly requests terminal usage. Existing investigations keep their original format; earlier failures remain final for their material basis. Complete reported Research failure usage is accounted for, while partial/missing totals remain unresolved. The prototype header separates pending work from uncertain usage and labels amounts as accounting estimates.
++Current Lead decision v5 and support review v3 use the Model Service profile before permission, reservation and dispatch: IFM/K2 permits up to 32,768 output tokens /120 seconds /high effort; generic/replay retains 2,048 /60/low. The original delegation deadline and all decision/work-item ceilings still apply. The retained nonunified saved-source IFM path uses its frozen v6 JSON-object format and requests terminal usage. New unified investigations use records-v2 with terminal usage on every draft/review stream. Existing investigations keep their original format; earlier failures remain final for their material basis. Complete reported Research failure usage is accounted for, while partial/missing totals remain unresolved. The prototype header separates pending work from uncertain usage and labels amounts as accounting estimates.
+ 
+ ## Four-role operation · 30 October
+ 
+@@ -188,3 +188,11 @@
+ Source/details views return to the prior page reading position. Valid goal/statement source links show buyer wording in the existing inspector; this is not supplier evidence. A failed advisory reply keeps reported usage visible. “No provider request” requires native not-sent evidence; missing totals remain unreported. Portfolio record links retain the selected identity across refresh and Back; a missing record is shown explicitly rather than replaced. The [walkthrough report](history/governance/implementation/five-agent-walkthrough-2026-10-28/REPORT.md) records measured results and limits.
+ 
+ For a goal-first case, Research can interpret a draft before its exact discovery scope is confirmed. This interpretation grants no search authority. The original finite deadline remains binding across later messages and restarts; after expiry use the explicit allowance review if additional time is authorized. Adding only requests cannot reopen an expired time window. An increase preserves prior usage and still requires an explicit next action. Start research continues to require confirmed scope, permitted sources and the native index checkpoint.
++
++## Structural repair verification · 31 October 2026
++
++New prototype workspaces use the current unified Saved-only Research path over a frozen authored fixture corpus. Earlier manifests, attempts and investigations retain their original behavior and accounting. A changed corpus blocks dispatch before a provider call. New IFM investigations declare terminal usage for every draft/review stream; missing totals and incomplete responses still hold their reservations.
++
++Lead failures retain the validation stage and, for a completed rejected review, the review attempt ID plus fixed item verdicts. Research schema diagnostics expose only safe contract field names and schema keywords. Use these to diagnose a failure; they do not authorize a retry or establish the cause of an older failure that lacks them. New prose without claims still requires full support review, and the exact selected action is included in that review.
++
++The previous finite provider approvals have expired. This repair uses offline HTTP responses and native workflows, without a new provider call. Do not rearm prior workspaces, reset limits or replace failed results. Exact checks and remaining limits are in the [structural repair audit](history/governance/prototype-structural-repair-2026-10-31/REPORT.md).
+--- before/docs/prototype.md
++++ after/docs/prototype.md
+@@ -18,7 +18,7 @@
+ 
+ The confirmed free account has no observed per-request billing receipt. Amounts are conservative internal accounting estimates at AED 1 per million input and output units, not provider charges or invoices. Unknown usage retains its reservation. Positive price bounds are mandatory before arming or dispatch; configured zero is never evidence of free service. The prototype header distinguishes pending work from uncertain usage and displays the actual request ceiling.
+ 
+-Only the authored validation runner can dispatch model work. Browser-entered text has no validation grant. Each constructed input digest is frozen once after synthetic buyer statements and exact native confirmation. Edits or real document uploads cannot refresh it. No private case/source text, live search, collection, external supplier delivery, purchase or deployment is included. Replies remain simulated and pending explicit review.
++Only the authored validation runner can dispatch model work. Browser-entered text has no validation grant. Each constructed input digest is frozen once after synthetic buyer statements and exact native confirmation. New prototypes also freeze the exact owned-index source/profile corpus; later additions or edits block dispatch. Edits or real document uploads cannot refresh it. No private case/source text, live search, collection, external supplier delivery, purchase or deployment is included. Replies remain simulated and pending explicit review.
+ 
+ ## Reopen saved results after shutdown
+ 
+@@ -38,6 +38,8 @@
+ 
+ The IFM Lead profile now allows enough bounded reasoning output for a decision and its complete support review: up to 32,768 output tokens /120 seconds /high effort per call, clipped to the original delegation deadline and priced before admission. Generic/replay retains 2,048 /60/low. The native decision/work-item limits, opaque action IDs, ACC checks and no-retry rules remain.
+ 
+-New saved-source Research requests JSON-object syntax and terminal usage through an exact versioned transport. Existing investigations retain their original format. Reported terminal failure usage can settle the global estimate before native Research completes its own settlement; partial/missing/overrun usage remains held. No failed answer is replaced with an authored replay.
++New prototype workspaces use unified Saved-only Research over a frozen authored supplier-page fixture in their isolated owned index. The current records-v2 draft and exact short-label review wire preserve complete source review and native completion. New IFM investigations request terminal usage on every draft/review stream. Earlier prototypes retain their original manifest and request format. Reported terminal failure usage can settle the global estimate before native Research completes its own settlement; partial/missing/overrun usage remains held. No failed answer is replaced with an authored replay.
+ 
+ The builder uses native case evidence, the index-first checkpoint, explicit constructed buyer statements and exact requirement confirmation. Simulated inbound events are idempotent and cannot accept terms, send a message or exercise buyer authority. Software checks and synthetic functional outcomes establish neither independent sourcing quality nor real supplier availability, ACC benefit, production readiness, faculty acceptance or completed academic study runs. Earlier [repair evidence](history/governance/prototype-repair-2026-10-31/REPORT.md) remains preserved.
++
++The [structural repair audit](history/governance/prototype-structural-repair-2026-10-31/REPORT.md) records source fixes and offline end-to-end checks after the live allowance expired. A reviewed Partial research result is distinguished from an execution failure. These offline responses are authored engineering controls and do not replace any rejected real-model result. Full current-model acceptance remains unverified.
+--- before/backend/src/saqr/prototype.py
++++ after/backend/src/saqr/prototype.py
+@@ -14,7 +14,7 @@
+ from saqr.model_service.service import (AccountedModelService, ModelUnavailable,
+                                         configured_prices, request_cost, model_cost_aed,
+                                         valid_usage_count)
+-from saqr.storage.database import utc_now
++from saqr.storage.database import utc_now, json_digest
+ 
+ 
+ def validation_prices():
+@@ -53,6 +53,14 @@
+             raise ValueError('Only explicitly constructed cases belong to this prototype')
+         self.db.execute('INSERT INTO prototype_inputs VALUES (?,?)',
+                         (case_id, source_digest(self.repository, case_id)))
++
++    def corpus_digest(self):
++        # Freeze exact authored source/profile bytes, not just a fixture label.
++        return json_digest({table:self.db.fetch_all(f'SELECT * FROM {table} ORDER BY rowid')
++                            for table in ('index_sources', 'index_documents', 'index_suppliers')})
++
++    def approve_synthetic_corpus(self):
++        self.db.execute('INSERT INTO prototype_inputs VALUES (?,?)', ('@public_index', self.corpus_digest()))
+ 
+     @contextmanager
+     def validation_scope(self):
+@@ -98,6 +106,9 @@
+             if (not saved or self.repository.require_case(request.case_id)['data_label'] != 'development_fixture'
+                     or saved['digest'] != source_digest(self.repository, request.case_id)):
+                 raise ModelUnavailable('Prototype inputs changed or are not approved synthetic data')
++            corpus = self.allowance.db.fetch_one("SELECT digest FROM prototype_inputs WHERE case_id='@public_index'")
++            if corpus and corpus['digest'] != self.allowance.corpus_digest():
++                raise ModelUnavailable('The approved synthetic source corpus changed')
+             state = self.allowance.snapshot()
+             if state['status'] != 'Ready':
+                 raise ModelUnavailable('Prototype stopped: ' + state['status'])
+--- /dev/null
++++ after/backend/src/saqr/model_service/validation.py
+@@ -0,0 +1,26 @@
++"""Bounded schema diagnostics without model text, source IDs or source values."""
++from jsonschema.exceptions import ValidationError
++
++# Only application-owned vocabulary can appear in a persisted diagnostic.
++FIELDS = frozenset('''action kind plan candidates findings finding_updates coverage
++coverage_updates open_points open_point_updates removals retrieval_assessment
++retrieval_action_id next_step conditions request_key area status source_refs
++source_id evidence_ref quote_ref supplier_key candidate_ref name website summary
++claims claim_key statement passage questions question requirement_key gap_owner
++rationale outcome reason items text_support buyer_question option_id basis'''.split())
++KEYWORDS = frozenset('''type required additionalProperties enum const minItems maxItems
++uniqueItems minLength maxLength pattern minimum maximum anyOf oneOf allOf contains
++minContains maxContains maxProperties minProperties falseSchema'''.split())
++
++
++def schema_diagnostic(error):
++    if not isinstance(error, ValidationError):
++        return {'code':'schema_resolution'}
++    keyword = error.validator if error.validator in KEYWORDS else 'schema'
++    path = ['item' if isinstance(part, int) else part if part in FIELDS else 'field'
++            for part in list(error.absolute_path)[:12]]
++    result = {'code':'response_schema', 'keyword':keyword, 'path':path}
++    if keyword == 'required' and isinstance(error.instance, dict):
++        result['missing_fields'] = [field for field in error.validator_value
++                                    if field in FIELDS and field not in error.instance][:12]
++    return result
+--- /dev/null
++++ after/tests/unit/test_schema_diagnostics.py
+@@ -0,0 +1,19 @@
++import json
++from jsonschema import Draft202012Validator
++from saqr.model_service.validation import schema_diagnostic
++
++
++def test_diagnostic_names_missing_contract_fields_without_echoing_private_values():
++    schema={'type':'object', 'properties':{'candidates':{'type':'array','items':{
++        'type':'object','required':['name','source_id']}}}}
++    error=next(Draft202012Validator(schema).iter_errors({'candidates':[{'name':'PRIVATE-SENTINEL'}]}))
++    result=schema_diagnostic(error)
++    assert result == {'code':'response_schema','keyword':'required',
++                      'path':['candidates','item'],'missing_fields':['source_id']}
++    assert 'PRIVATE-SENTINEL' not in json.dumps(result)
++
++
++def test_dynamic_keys_enum_values_and_model_prose_never_enter_diagnostics():
++    schema={'properties':{'SECRET-ID':{'enum':['PRIVATE-ALLOWED-VALUE']}}}
++    error=next(Draft202012Validator(schema).iter_errors({'SECRET-ID':'REJECTED-MODEL-PROSE'}))
++    assert schema_diagnostic(error)=={'code':'response_schema','keyword':'enum','path':['field']}
+--- /dev/null
++++ after/tests/integration/test_prototype_unified.py
+@@ -0,0 +1,126 @@
++"""Current native Research through real wire parsing, with authored offline HTTP."""
++import json
++from decimal import Decimal
++
++from saqr.contracts.research import ResearchStart
++from saqr.controls.operations import acting_as
++from test_prototype_transport import configured
++
++
++def authored_research_wire(body):
++    context=json.loads(body['messages'][1]['content'].split('\n',1)[1])
++    if 'items' in context:
++        return '\n'.join(json.dumps({item['item_id']:{'text_support':'supported',
++            'reason':'Authored offline verdict; not model-quality evidence.'}}) for item in context['items'])
++    source=next(s for s in context['sources'] if s.get('supplier_name')=='Synthetic Harbour Studio')
++    ref=source['quote_refs'][0]['ref']
++    rows=[{'record':'header','action':{'kind':'finish'},'plan':context['plan'],
++           'rationale':'The saved constructed supplier page supports a lead; date and availability remain unresolved.'},
++          {'record':'assessment','retrieval_action_id':context['retrieval_receipt']['action_id'],
++           'next_step':'partial','reason':'Review the saved lead without claiming availability or qualification.'}]
++    for condition in context['research_conditions']:
++        key=condition['key']; supported=key in {'area','purchase'}
++        rows.append({'record':'condition','request_key':key,'area':context['plan'][0],
++            'status':'supported' if supported else 'missing',
++            'source_refs':[source['id']] if supported else [],
++            'reason':'The passage states this service and area.' if supported else 'This condition remains unconfirmed.',
++            'gap_owner':'none' if supported else 'public_source'})
++    rows.extend([{'record':'supplier','supplier_key':'s1','candidate_ref':'',
++                  'name':'Synthetic Harbour Studio','website':source['supplier_website'],
++                  'summary':'Synthetic Harbour Studio states event photography across Abu Dhabi.',
++                  'quote_ref':ref},
++                 {'record':'finding_update','item_id':'','evidence_ref':ref,
++                  'statement':'Synthetic Harbour Studio states event photography across Abu Dhabi.'},
++                 {'record':'end'}])
++    return '\n'.join(json.dumps(row) for row in rows)
++
++
++def test_prototype_runs_current_wire_and_complete_review_with_native_partial(tmp_path, monkeypatch):
++    app, manifest, sent=configured(tmp_path,monkeypatch,content=authored_research_wire)
++    case=manifest['cases']['research'];repo=app.state.repository
++    with app.state.prototype.validation_scope(), acting_as(manifest['actor']):
++        app.state.flow.research.start(case,ResearchStart(goal=repo.require_case(case)['description'],
++            source_mode='saved',automatic_public=False,location='Abu Dhabi',
++            category_group='Marketing & Media',specific_purchase='Event photography',
++            request_key='current-wire',max_requests=12,minutes=10,max_cost_aed='3').model_dump(mode='json'),manifest['actor'])
++        before=repo.get_case_view(case)['research']['state']
++        result=app.state.flow.research.drive(case)
++    assert result['status']=='diminishing_returns', result['reason']
++    state=result['state']
++    assert state['unified'] and state['request_facts_policy']
++    assert state['review']['complete'] and state['review_current']
++    assert len(state['candidates']) == 1 and state['findings']
++    assert result['report']['status']=='Partial'
++    assert not result['report']['recommendation']['handover_available']
++    assert state['deadline']==before['deadline'] and state['limits']==before['limits']
++    calls=repo.database.fetch_all('SELECT task,prompt_version,usage_state,status FROM model_calls ORDER BY rowid')
++    assert calls[0]['prompt_version']=='market-research-structured-v8-records-native'
++    assert any(c['task']=='research_review' for c in calls)
++    assert all(c['usage_state']=='reported' and c['status']=='succeeded' for c in calls),calls
++    assert all(body.get('stream_options')=={'include_usage':True} for body in sent)
++    assert app.state.prototype.snapshot()['unsettled_requests']==0
++    assert Decimal(app.state.prototype.snapshot()['charged_aed'])==Decimal('0.000055')*len(sent)
++    assert repo.database.fetch_one('SELECT count(*) n FROM index_jobs')['n']==0
++    assert repo.database.fetch_one('SELECT count(*) n FROM outbox')['n']==0
++
++
++def test_changed_corpus_is_rejected_before_any_provider_request(tmp_path,monkeypatch):
++    import pytest
++    from saqr.model_service.service import ModelRequest,ModelUnavailable
++    app,manifest,sent=configured(tmp_path,monkeypatch,content=authored_research_wire)
++    app.state.repository.database.execute("UPDATE index_documents SET content_hash='UNAPPROVED-SOURCE-SENTINEL'")
++    with app.state.prototype.validation_scope(), acting_as(manifest['actor']):
++        with pytest.raises(ModelUnavailable,match='corpus changed'):
++            app.state.flow.model.complete(ModelRequest('research_plan','Approved authored request',{'type':'object'},
++                case_id=manifest['cases']['research'],agent='research'),operation_key='corpus-guard')
++    assert sent==[] and app.state.prototype.snapshot()['requests']==0
++
++
++def test_old_workspace_reopen_never_silently_adopts_new_research_path(tmp_path):
++    from saqr.prototype_workspace import workspace,configure_research
++    from saqr.integrations.search.replay import DisabledSearchAdapter
++    app=workspace(tmp_path)
++    configure_research(app,{'cases':{}})
++    assert isinstance(app.state.flow.search,DisabledSearchAdapter)
++
++
++def test_all_native_prototype_journeys_use_one_accounted_run_without_external_actions(tmp_path,monkeypatch):
++    from saqr.prototype_workspace import validate
++    def answer(body):
++        prompt=body['messages'][1]['content']
++        if 'Return JSON RECORDS' in body['messages'][0]['content'] or 'short item labels' in body['messages'][0]['content']:
++            return authored_research_wire(body)
++        if 'Review EVERY supplied material statement' in prompt:
++            ctx=json.loads(prompt.rsplit('\n',1)[1])
++            return {key:{'text_support':'supported','reason':'Authored engineering control.'} for key in ctx['items']}
++        if 'procurement and commercial leader' in prompt:
++            ctx=json.loads(prompt.rsplit('\n',1)[1]);options=ctx['options']
++            qualified={q['supplier_ref'] for q in ctx['native_outcomes']['qualifications'] if q['current'] and q['status']=='qualified'}
++            selected=next((o for o in options if o['description'].startswith('Check current supplier')),
++                          next((o for o in options if o.get('supplier_ref') in qualified),None))
++            schema=json.loads(body['messages'][0]['content'].split(': ',1)[1])
++            return {'kind':'execute' if selected else 'hold','basis':schema['properties']['basis']['const'],
++                'option_id':selected['option_id'] if selected else None,'claims':[],'buyer_question':None,
++                'reason':selected['description'] if selected else 'Review the current constraints before admitting another work item.'}
++        schema=json.loads(body['messages'][0]['content'].split(': ',1)[1])
++        if 'reply' in schema.get('properties',{}):
++            return {'reply':'Review the constructed inputs and unresolved supplier terms.','source_ids':[]}
++        return {'text':'Please confirm the requested quantity and delivery terms.','source_ids':[]}
++    app,manifest,sent=configured(tmp_path,monkeypatch,content=answer)
++    results=validate(app,manifest,tmp_path/'workflow-proof.json')
++    assert len(results)==10
++    assert all(row['status'] in {'completed','needs_buyer','partial'} for row in results),[(r['step'],r['status'],r.get('reason')) for r in results]
++    research=results[-1]
++    assert research['status']=='partial' and research['result']['state']['review_current']
++    lead=next(r for r in results if r['step']=='Lead autonomous native coordination')
++    assert lead['status']=='needs_buyer'
++    repo=app.state.repository;case=manifest['cases']['brief']
++    view=repo.get_case_view(case)
++    assert all(s['qualification_checked_at'] for s in view['suppliers'])
++    assert view['latest_decision_package']['status']=='decision_ready'
++    drafts=repo.database.fetch_all("SELECT supplier_id,status FROM generation_drafts WHERE case_id=? AND surface='rfq'",(case,))
++    assert drafts and all(d['status']=='proposed' for d in drafts)
++    assert repo.database.fetch_one('SELECT count(*) n FROM outbox')['n']==0
++    assert repo.database.fetch_one("SELECT count(*) n FROM messages WHERE direction='inbound' AND status='needs_review'")['n']==1
++    assert app.state.prototype.snapshot()['requests']==len(sent)
++    assert app.state.prototype.snapshot()['unsettled_requests']==0

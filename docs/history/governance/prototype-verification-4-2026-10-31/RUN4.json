@@ -1,0 +1,379 @@
+{
+  "observed_at": "2026-10-31T16:50:59.163172+00:00",
+  "steps": [
+    {
+      "step": "brief independent AI",
+      "status": "completed"
+    },
+    {
+      "step": "qualification independent AI",
+      "status": "completed"
+    },
+    {
+      "step": "comparison independent AI",
+      "status": "completed"
+    },
+    {
+      "step": "outreach independent AI",
+      "status": "completed"
+    },
+    {
+      "step": "Native qualification",
+      "status": "completed"
+    },
+    {
+      "step": "Native commercial comparison",
+      "status": "completed"
+    },
+    {
+      "step": "Unsent supplier draft",
+      "status": "completed"
+    },
+    {
+      "step": "Lead autonomous native coordination",
+      "status": "needs_buyer"
+    },
+    {
+      "step": "Simulated supplier reply",
+      "status": "needs_buyer"
+    },
+    {
+      "step": "Autonomous research on saved synthetic sources",
+      "status": "incomplete"
+    }
+  ],
+  "allowance": {
+    "label": "Synthetic prototype \u00b7 real AI \u00b7 simulated suppliers",
+    "status": "Ready",
+    "charged_aed": "0.096139",
+    "reserved_aed": "0",
+    "requests": 16,
+    "unsettled_requests": 0,
+    "pending_requests": 0,
+    "limits": {
+      "id": 1,
+      "deadline": "2026-10-31T16:58:07.794666+00:00",
+      "limit_aed": "3",
+      "max_requests": 32,
+      "stopped": 0
+    }
+  },
+  "model_calls": [
+    {
+      "id": "model_fc7e7843b78a489c",
+      "task": "agent_conversation",
+      "capability": "brief",
+      "status": "succeeded",
+      "input_units": 3802,
+      "output_units": 2880,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "goal-first-brief-conversation-v8"
+    },
+    {
+      "id": "model_6e88011e8d0741b2",
+      "task": "agent_conversation",
+      "capability": "qualification",
+      "status": "succeeded",
+      "input_units": 2873,
+      "output_units": 3526,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "agent-conversation-v7"
+    },
+    {
+      "id": "model_defbdcbf7eac4227",
+      "task": "agent_conversation",
+      "capability": "comparison",
+      "status": "succeeded",
+      "input_units": 2844,
+      "output_units": 2665,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "agent-conversation-v7"
+    },
+    {
+      "id": "model_27e16aca0fec4ec3",
+      "task": "agent_conversation",
+      "capability": "outreach",
+      "status": "succeeded",
+      "input_units": 2879,
+      "output_units": 768,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "agent-conversation-v7"
+    },
+    {
+      "id": "model_24dfce6c30124e35",
+      "task": "rfq",
+      "capability": "outreach",
+      "status": "succeeded",
+      "input_units": 1060,
+      "output_units": 6986,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "sourcing-narrative-v4-json"
+    },
+    {
+      "id": "model_8538e5830a544585",
+      "task": "lead_decision",
+      "capability": "coordination",
+      "status": "succeeded",
+      "input_units": 2219,
+      "output_units": 3460,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "sourcing-lead-decision-v5"
+    },
+    {
+      "id": "model_054749ff1f3944e0",
+      "task": "lead_review",
+      "capability": "coordination",
+      "status": "succeeded",
+      "input_units": 2161,
+      "output_units": 2349,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "sourcing-lead-support-v3"
+    },
+    {
+      "id": "model_e275ac2f6fd04d10",
+      "task": "lead_decision",
+      "capability": "coordination",
+      "status": "succeeded",
+      "input_units": 2120,
+      "output_units": 3333,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "sourcing-lead-decision-v5"
+    },
+    {
+      "id": "model_a5d13ad1fa8e4889",
+      "task": "lead_review",
+      "capability": "coordination",
+      "status": "succeeded",
+      "input_units": 2083,
+      "output_units": 4178,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "sourcing-lead-support-v3"
+    },
+    {
+      "id": "model_6be9b7238d024f3b",
+      "task": "rfq",
+      "capability": "outreach",
+      "status": "succeeded",
+      "input_units": 1197,
+      "output_units": 2199,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "sourcing-narrative-v4-json"
+    },
+    {
+      "id": "model_32fb0f9f7fef4e78",
+      "task": "research_plan",
+      "capability": "research",
+      "status": "succeeded",
+      "input_units": 4981,
+      "output_units": 5930,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "market-research-structured-v8-records-native"
+    },
+    {
+      "id": "model_381f8ff2f28d426a",
+      "task": "research_review",
+      "capability": "research",
+      "status": "succeeded",
+      "input_units": 2627,
+      "output_units": 2989,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "market-research-review-structured-v8-complete-context"
+    },
+    {
+      "id": "model_ad168eb432714891",
+      "task": "research_review",
+      "capability": "research",
+      "status": "succeeded",
+      "input_units": 2408,
+      "output_units": 2181,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "market-research-review-structured-v8-complete-context"
+    },
+    {
+      "id": "model_1ffcb5f1d20c401a",
+      "task": "research_plan",
+      "capability": "research",
+      "status": "succeeded",
+      "input_units": 4210,
+      "output_units": 6207,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "market-research-correction-v7-records-native"
+    },
+    {
+      "id": "model_c4bd85112a4b46ff",
+      "task": "research_review",
+      "capability": "research",
+      "status": "succeeded",
+      "input_units": 2617,
+      "output_units": 2577,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "market-research-review-structured-v8-complete-context"
+    },
+    {
+      "id": "model_dacd93654894435d",
+      "task": "research_review",
+      "capability": "research",
+      "status": "succeeded",
+      "input_units": 2407,
+      "output_units": 1423,
+      "usage_state": "reported",
+      "dispatch_state": "attempted",
+      "finish_reason": "stop",
+      "prompt_version": "market-research-review-structured-v8-complete-context"
+    }
+  ],
+  "total_input_units": 42488,
+  "total_output_units": 53651,
+  "research": {
+    "status": "diminishing_returns",
+    "reason": "All material final statements passed current text-support review. Supplier truth and qualification remain separate.",
+    "phase": "partial",
+    "provisional": true,
+    "review_current": true,
+    "review_complete": true,
+    "review_results": {
+      "review_0bea9ded78ba69ca64ede22d": "supported",
+      "review_2d4606e5e639c16ac4cc6973": "supported",
+      "review_4a025dd2eda8d3f1148d1124": "supported",
+      "review_4b346f7686a60e3efdb50e1f": "supported",
+      "review_669003bd946e4fdf057f75e8": "supported",
+      "review_74293ea08a06bec21cd18db5": "supported",
+      "review_98fc2612901ef00680911ab1": "supported",
+      "review_abf837be43b1a5b98f6ae186": "supported",
+      "review_ace9eef161d05a505c209a07": "supported",
+      "review_b19a1a9deb363234e2b6d6e4": "supported",
+      "review_f99abae82ee37f6de5297ee0": "supported"
+    },
+    "repair_cycles": 1,
+    "candidate_count": 1,
+    "prior_deadline": "2026-10-31T16:52:49.040945+00:00",
+    "additional_minutes": 5,
+    "new_deadline": "2026-10-31T16:57:49.040945+00:00",
+    "finished_at": "2026-10-31T16:48:30+00:00"
+  },
+  "lead": {
+    "decisions_used": 2,
+    "work_items_used": 3,
+    "decisions": [
+      {
+        "slot": 1,
+        "status": "reviewed",
+        "kind": "execute",
+        "option_id": "option_3a34dc2481956cdb7de4d356d9e8d2b1616937e4bfec446ae184195050b0c719",
+        "action_id": "lead_decision_b7a7c8141b0d47d9",
+        "review": "complete_text_support"
+      },
+      {
+        "slot": 2,
+        "status": "reviewed",
+        "kind": "execute",
+        "option_id": "option_18385a72f593941215f554912a0f53bef134fce9058d938b77353252290b3321",
+        "action_id": "lead_decision_da2d0cec0232477c",
+        "review": "complete_text_support"
+      }
+    ],
+    "work_items": [
+      {
+        "action_id": "delegated_work_ac5a47c969c14750",
+        "input_digest": "92e6d488f9b7585919426880fac7b7a00a9374d486ede5ca778c9fd4b219b033",
+        "status": "completed"
+      },
+      {
+        "action_id": "delegated_work_3ecea51049d24dc4",
+        "input_digest": "7d4ef25b4af5ae75fc2b26f020f47e921244b297a71224e87dcaf646f3ea5b51",
+        "status": "completed"
+      },
+      {
+        "action_id": "delegated_work_315bd53c879b4e93",
+        "input_digest": "b591fe4e80530353805245ff80e0940d9c91c293ca5eab4a03a5ce05407e795e",
+        "status": "completed"
+      }
+    ]
+  },
+  "outbox_count": 0,
+  "tables": {
+    "model_calls": {
+      "rows": 16,
+      "sha256": "c6ee4ae183046f7def666873d47a3c135c9d900c88504ad788ba90b10cc137f7"
+    },
+    "budget_reservations": {
+      "rows": 18,
+      "sha256": "15d81d9a27fcd48fc8f730951001e4685353e5794cda861c905c17a5da6c7bb7"
+    },
+    "prototype_run": {
+      "rows": 1,
+      "sha256": "2f0cac37ebfb6d9c5f4bb14e2aa4a7e290401d489fc4d43b362d091c5dd058c1"
+    },
+    "prototype_attempts": {
+      "rows": 16,
+      "sha256": "224269427217302599cbcefba38ea825fa482def302c3cf8c0a686ec27f3f53e"
+    },
+    "prototype_inputs": {
+      "rows": 6,
+      "sha256": "a665ee1281fa27002e384c5989e8cb96b97e6188d818a5c1de82d5a178c16a98"
+    },
+    "research_actions": {
+      "rows": 8,
+      "sha256": "ca9b17f32d24835103b2c9023c31016264d3fd07fbb67b9c430e682d06a260a2"
+    }
+  },
+  "receipt_hashes": {
+    "model_27e16aca0fec4ec3.json": "dec8643d43834d9a33d8f8867cf63099c1c71e4a8b180ab8abad5ae82dcbb70d",
+    "model_32fb0f9f7fef4e78.json": "4c3a1d3897cc0abac44a033c038327be17d853d694a284e9c577d0f9ced80939",
+    "model_24dfce6c30124e35.json": "8773f06fb36a35aeeadefb70d1ac4ec0318cc8046f76542e8efa8de41372f6b4",
+    "model_defbdcbf7eac4227.json": "dc48d84fe48bf025a4c7374ed1b2174db77b28b39ad5ef3a79d4c788654d3cb1",
+    "model_1ffcb5f1d20c401a.json": "94e64eb7f7c74254516e9349da82c40179a138a946bfb57fd18a232d511dd075",
+    "model_8538e5830a544585.json": "18870f870dded43a017c10befccc0c847b2c892111fc0f431412bd800cd3e135",
+    "model_fc7e7843b78a489c.json": "971d05fbd5fa106a682fef6391c68e7c35fcf05b7dff7699a5b2099764a1ecd5",
+    "model_dacd93654894435d.json": "2f908ff35c6311a154fa457181ddedbc07217006fd5be8959fde8e5f4f73dff6",
+    "model_381f8ff2f28d426a.json": "6cb5cdfb18dbebc8f9ca55b07a70c636c73be8144e06c9185b77b0c2723ac021",
+    "model_e275ac2f6fd04d10.json": "cdc47adfd710f0cd827807b4b5f5a8b54b6145208e6344a0eb6e01c88050c1c6",
+    "model_c4bd85112a4b46ff.json": "8cf2fc58ec25f163f848f277d2e65503d449ffd51cab4bce51abad06281cfe45",
+    "model_054749ff1f3944e0.json": "2fb62f834797156721d1c8a910990233e04726d90e05fa068e97d8a9c0d83124",
+    "model_ad168eb432714891.json": "d9ff0f3fadda7f7389573da4e7af7712ba0170a62d3766f5f6a3f1b8919ef5d4",
+    "model_6e88011e8d0741b2.json": "5eba61860dfe9133a54f269911071e005fc1be202861618fe7e138a13aec43b2",
+    "model_a5d13ad1fa8e4889.json": "f0349862f9bcf1ad05ed26a1c51efa5a44b48fa2b714bd23030d8c075784abad",
+    "model_6be9b7238d024f3b.json": "69a4926334e33bbbe82dc461fd056c4e943e66a4e89772a4eeeb634772595bca"
+  },
+  "validation_sha256": "2a804d88e18198fc18dab44319bc510664e24fb5c349e9e484a402f38f1e4450",
+  "continuation_sha256": "1df5267172831718fc7116944ff6f43a5a7ecb41e17297e33e340542492ee6ed",
+  "billing": "Positive internal estimates at AED1/million input and output; not invoices. Owner confirmed free account.",
+  "index_jobs": 0,
+  "simulated_inbound": [
+    {
+      "direction": "inbound",
+      "status": "needs_review",
+      "n": 1
+    }
+  ]
+}

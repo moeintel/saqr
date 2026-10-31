@@ -5,7 +5,7 @@ import json
 import pytest
 from jsonschema import Draft202012Validator
 
-from saqr.contracts.lead import bind_options, decision_key, response_schema, PROMPT_VERSION
+from saqr.contracts.lead import bind_options, decision_key, response_schema, PROMPT_VERSION, REVIEW_PROMPT_VERSION
 from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
 from saqr.model_service.service import ModelRequest, ModelUnavailable
 
@@ -22,7 +22,7 @@ def decision():
 
 
 @pytest.mark.parametrize('model_id', ['fixture', 'ifm/k2-horizon'])
-@pytest.mark.parametrize('task,prompt_version', [('lead_decision', PROMPT_VERSION), ('lead_review', 'sourcing-lead-support-v1')])
+@pytest.mark.parametrize('task,prompt_version', [('lead_decision', PROMPT_VERSION), ('lead_review', REVIEW_PROMPT_VERSION)])
 def test_lead_wire_is_one_buffered_json_object(model_id, task, prompt_version):
     provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id=model_id)
     body = provider.request_body(replace(request(), task=task, prompt_version=prompt_version))
@@ -32,7 +32,7 @@ def test_lead_wire_is_one_buffered_json_object(model_id, task, prompt_version):
     assert json.loads(body['messages'][0]['content'].split(': ', 1)[1]) == request().response_schema
 
 
-@pytest.mark.parametrize('task,prompt_version', [('lead_decision', 'sourcing-lead-support-v1'), ('lead_review', PROMPT_VERSION)])
+@pytest.mark.parametrize('task,prompt_version', [('lead_decision', REVIEW_PROMPT_VERSION), ('lead_review', PROMPT_VERSION)])
 def test_lead_tasks_reject_each_others_prompt_versions(task, prompt_version):
     provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id='fixture')
     with pytest.raises(ModelUnavailable, match='Invalid bounded Lead request'):
@@ -80,6 +80,20 @@ def test_lead_bounds_reject_before_transport(changes):
     provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id='fixture')
     with pytest.raises(ModelUnavailable):
         provider.request_body(replace(request(), **changes))
+
+
+@pytest.mark.parametrize('task,version', [('lead_decision', PROMPT_VERSION), ('lead_review', REVIEW_PROMPT_VERSION)])
+def test_ifm_lead_budget_includes_reasoning_and_keeps_finite_limits(repository, task, version):
+    from saqr.model_service.service import AccountedModelService
+    provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id='IFM/K2-Horizon-375B-A23B')
+    model = AccountedModelService(repository, provider)
+    bounded = replace(request(), task=task, prompt_version=version, **model.lead_profile)
+    body = provider.request_body(bounded)
+    assert body['max_tokens'] == 32768 and bounded.timeout_seconds == 120
+    assert body['chat_template_kwargs']['reasoning_effort'] == 'high'
+    for changed in [replace(bounded, max_output_tokens=32769), replace(bounded, timeout_seconds=121)]:
+        with pytest.raises(ModelUnavailable):
+            provider.request_body(changed)
 
 
 def test_empty_choices_allow_hold_but_no_invented_execution_or_fact():

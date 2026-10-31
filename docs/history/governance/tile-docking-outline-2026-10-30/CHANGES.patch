@@ -1,0 +1,180 @@
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -11,7 +11,7 @@
+ | Commercial Intelligence | Offer analysis and deterministic comparison |
+ | Supplier Engagement & Negotiation | Controlled supplier questions and negotiation drafts |
+ 
+-The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. The falcon circle and mark are enlarged by 50%, with connector starts and transition feedback using the same circle size. The Lead adds Brief · Strategy · Coordination detail plus Start a case and Review work shortcuts to the existing entry and saved-case picker; these shortcuts grant no execution or delegation. They hide in the compact workspace tabs. The roster Lead is 324 design units wide (10% narrower than its previous 360), keeping the right edge fixed and leaving more connector space beside the falcon. Straight connectors share one rail centered between the Lead bottom and the lower top ports, with equal drops to all three specialists. The full board is left aligned, with saved-record Search above Your next move in one compact column of up to 200px that stays to the right. Below 900px of available content width, the right column and gap scale proportionally with the specialist area; row offsets are adjusted for that scale so wrapping cannot push the next-move panel away from its matching row. Search aligns with the Lead top and Your next move with the lower specialist row using offsets from the existing canvas layout; resizing and reading-size changes retain that alignment without changing the specialist geometry. Muted headings, transparent inputs and quiet actions keep the tools secondary and follow the selected theme. The Command header is “Your sourcing command.”; its empty next-move panel explains Lead coordination and focused independent specialist work. Existing case counts and error states remain visible when applicable. Wordmark section headings use the selected theme accent, with fine dividers between the team, landscape and work sections. Open specialist workspaces stay inside the same left team column while saved-record Search and Your next move retain their right column throughout opening, switching and return. The existing four live cards animate into compact tabs above the chosen workspace; narrower specialist areas wrap these tabs into two columns and place Connections below the identity header. Transparent, borderless outer surfaces retain input boundaries. Tabs, header and sheet follow that specialist column’s width and left edge; destination geometry is recalculated before animated travel, and deferred resizing settles when motion ends. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
++The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. The falcon circle and mark are enlarged by 50%, with connector starts and transition feedback using the same circle size. The Lead adds Brief · Strategy · Coordination detail plus Start a case and Review work shortcuts to the existing entry and saved-case picker; these shortcuts grant no execution or delegation. They hide in the compact workspace tabs. The roster Lead is 324 design units wide (10% narrower than its previous 360), keeping the right edge fixed and leaving more connector space beside the falcon. Straight connectors share one rail centered between the Lead bottom and the lower top ports, with equal drops to all three specialists. The full board is left aligned, with saved-record Search above Your next move in one compact column of up to 200px that stays to the right. Below 900px of available content width, the right column and gap scale proportionally with the specialist area; row offsets are adjusted for that scale so wrapping cannot push the next-move panel away from its matching row. Search aligns with the Lead top and Your next move with the lower specialist row using offsets from the existing canvas layout; resizing and reading-size changes retain that alignment without changing the specialist geometry. Muted headings, transparent inputs and quiet actions keep the tools secondary and follow the selected theme. The Command header is “Your sourcing command.”; its empty next-move panel explains Lead coordination and focused independent specialist work. Existing case counts and error states remain visible when applicable. Wordmark section headings use the selected theme accent, with fine dividers between the team, landscape and work sections. Open specialist workspaces stay inside the same left team column while saved-record Search and Your next move retain their right column throughout opening, switching and return. The existing four live cards resize, slide and dock into compact tabs with staggered arrivals; return travel uses the same orthogonal legs in reverse. Narrower specialist areas wrap these tabs into two columns and place Connections below the identity header. The selected tile has a role-colored edge, tint and check mark. After the tiles settle, one role-colored perimeter draws around the expanded workspace over 1.2 seconds, then remains still; reduced motion shows the finished state immediately. Inner surfaces remain open and input boundaries remain defined. Tabs, header and sheet follow that specialist column’s width and left edge; destination geometry is recalculated before animated travel, and deferred resizing settles when motion ends. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
+ 
+ `contracts/agent_roles.json` supplies backend ownership, task mappings and generated frontend labels. New model calls, documents, analyses and conversation rows use role contract v2 plus capability. Migration 035 retains old rows and rowids as v1; readers project their original identity without rewriting it. Unknown historical attribution stays unknown. Conversation identity and the 20-turn ceiling normalize by capability across both versions. Existing exact prompt-version/provider selectors remain capability based.
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,8 @@
+ # Saqr implementation status
++
++## Staged tile docking and selected workspace outline · 30 October · local frontend
++
++The same four live tiles now resize, slide along separate axes and dock with staggered arrivals. A persistent role-colored tint, edge and check mark distinguish the selected compact tile. One matching outline draws around the expanded workspace after the tiles settle, then remains still; Quiet and system reduced motion show the completed state immediately. The existing specialist column, right-side tools, connector transfer, actions, drafts and independent capabilities remain intact. Frontend syntax, **1,025 tests** and build pass, including 31 focused inline-workspace tests. Live browser checks verify the drawing stroke, selected state, role switching and unchanged column bounds. [Scope and verification](history/governance/tile-docking-outline-2026-10-30/VERIFICATION.json).
+ 
+ ## Contained agent workspace · 30 October · layout correction
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -4,7 +4,7 @@
+ 
+ The four-role refactor includes migration 035. Merging code does not activate a runtime or migrate a private database; use the controlled cutover below. Master v2.9 and all exports remain exact.
+ 
+-The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with compact Search and Your next move controls in a right column across desktop widths. When the window is squeezed, both columns and their gap contract together; the controls keep their internal layout and remain aligned with the specialist rows. Search starts level with the Lead, and Your next move starts level with the lower specialist row. Their quieter controls follow the selected appearance and reading size while the specialist arrangement stays unchanged; open specialist work stays within the same left team column. Search and Your next move remain on the right throughout the transition. The larger falcon remains to the Lead’s left, with more connector clearance from the 10% narrower Lead. A centered lower rail keeps all three specialist drops equal. On the Lead card, **Start a case** opens the existing entry and **Review work** opens saved Lead cases; hover or keyboard focus explains each command. Neither starts execution or delegation. Select any card to open its existing workspace; the four compact tabs retain direct switching and rearrange above the selected agent inside that specialist column. Narrower areas use two tab rows and move Connections below the header. The return control restores the full layout. The empty next-move panel distinguishes Lead coordination from focused specialist work; it grants no delegation. Expanded workspaces use open surfaces and fine dividers, with form controls still defined. Appearance and Quiet motion still apply. This layout changes no case mode or delegated authority.
++The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with compact Search and Your next move controls in a right column across desktop widths. When the window is squeezed, both columns and their gap contract together; the controls keep their internal layout and remain aligned with the specialist rows. Search starts level with the Lead, and Your next move starts level with the lower specialist row. Their quieter controls follow the selected appearance and reading size while the specialist arrangement stays unchanged; open specialist work stays within the same left team column. Search and Your next move remain on the right throughout the transition. The larger falcon remains to the Lead’s left, with more connector clearance from the 10% narrower Lead. A centered lower rail keeps all three specialist drops equal. On the Lead card, **Start a case** opens the existing entry and **Review work** opens saved Lead cases; hover or keyboard focus explains each command. Neither starts execution or delegation. Select any card to open its existing workspace; the same four cards resize, slide and dock in staggered steps above the selected agent inside that specialist column. The active tab has a role-colored edge, tint and check mark. Its workspace outline draws once after the cards settle and stays in that role color. Narrower areas use two tab rows and move Connections below the header. The return control restores the full layout. The empty next-move panel distinguishes Lead coordination from focused specialist work; it grants no delegation. Expanded workspaces use open inner surfaces and fine dividers within that single outline, with form controls still defined. Appearance still applies; Quiet or system reduced motion skips tile travel and shows the completed outline immediately. This layout changes no case mode or delegated authority.
+ 
+ 1. Choose **Lead my case** or **Use a specialist** at New sourcing. Lead entry saves a request for review; it does not delegate. For an existing specialist case, use **Let the Lead coordinate → Use this case with the Lead** to review adoption of that same case. Settle native work and inputs first. Adoption retains specialist attachments without automatically selecting them as Brief inputs. The existing eight-document/forty-fact working-brief envelope remains; larger cases keep independent use. Supplier Intelligence has separate Research and Qualification tabs in the same case. Saving a task is not case delegation.
+ 2. To delegate, review the exact scope, permitted work, absolute deadline, maximum Lead decisions and maximum work items. Review the exact `lead_decision` and `lead_review` data/service permissions in Lead AI setup. A decision uses at most two accounted calls: one decision and, for new prose, one complete support review. Both stay within the original deadline. This grants no additional operating budget or supplier authority.
+--- before/web/src/agents/orbit.css
++++ after/web/src/agents/orbit.css
+@@ -303,13 +303,19 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-motion] .staff-badge:not(.is-transfer-active)::before{opacity:0}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-motion] .staff-badge.is-transfer-active::before{opacity:1}
+ /* The Lead has a clear visual hierarchy; all four workspaces remain independently reachable. */
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-agent-stage=brief]{background:color-mix(in srgb,var(--role-brief) 6%,var(--orbit-paper))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--role-brief) 65%,var(--orbit-paper))!important}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-agent-stage=brief] :is(.compact-title,.compact-id b){color:var(--agent-active-ink);opacity:1}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief]{background:color-mix(in srgb,var(--role-brief) 6%,var(--orbit-paper))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--role-brief) 65%,var(--orbit-paper))!important}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] :is(.compact-title,.compact-id b){color:var(--agent-active-ink);opacity:1}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-title{font-size:13px}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .compact-title{font-size:11px}
+ 
+ html[data-appearance=dark] .agent-orbit .compact-title{opacity:.7!important}
+-html[data-appearance=dark] .agent-orbit .staff-badge[data-agent-stage=brief] .compact-title{opacity:1!important}
++html[data-appearance=dark] .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .compact-title{opacity:1!important}
++
++/* Selection is persistent and distinct from a hover or the Lead's roster emphasis. */
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:has(.badge-launch[aria-current=true]){background:color-mix(in srgb,var(--badge-stat-ink) 14%,var(--orbit-paper))!important;border-color:var(--badge-stat-ink)!important;box-shadow:inset 3px 0 0 var(--badge-stat-ink),0 3px 10px -8px var(--badge-stat-ink)!important}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:has(.badge-launch[aria-current=true])::after{width:36px;opacity:1}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:has(.badge-launch[aria-current=true]) :is(.compact-title,.compact-id b){color:var(--agent-active-ink);opacity:1!important}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .badge-launch[aria-current=true]::after{content:"✓";position:absolute;inset:5px 5px auto auto;width:14px;height:14px;display:grid!important;place-items:center;border-radius:50%;background:var(--badge-stat-ink);color:var(--orbit-paper);font:700 10px/1 system-ui;pointer-events:none}
+ 
+ /* Approved Compact Signature. The broad Lead belongs only to the roster;
+    the existing four equal workspace tabs retain their compact dimensions. */
+--- before/web/src/agents/workspace.css
++++ after/web/src/agents/workspace.css
+@@ -95,9 +95,21 @@
+ .agent-composer textarea::placeholder{color:var(--muted);opacity:1}
+ /* The selected specialist opens within Command, beneath its existing roster. */
+ .command-specialists,#command-saved-search{scroll-margin-top:calc(var(--workspace-header-height,117px) + 18px)}
+-.command-agent-panel{--panel-accent:var(--role-brief);margin:16px auto 0;padding:10px 0 20px;width:100%;max-width:none;box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;scroll-margin-top:calc(var(--workspace-header-height,117px) + 18px)}
++.command-agent-panel{--panel-accent:var(--role-brief);position:relative;margin:16px auto 0;padding:14px 16px 20px;width:100%;max-width:none;box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;scroll-margin-top:calc(var(--workspace-header-height,117px) + 18px)}
+ .command-agent-panel[data-agent-stage=research]{--panel-accent:var(--role-research)}.command-agent-panel[data-agent-stage=qualification]{--panel-accent:var(--role-qualification)}.command-agent-panel[data-agent-stage=outreach]{--panel-accent:var(--role-outreach)}.command-agent-panel[data-agent-stage=comparison]{--panel-accent:var(--role-comparison)}
+ .command-agent-panel[hidden]{display:none}
++/* A single perimeter follows the live workspace dimensions; no inner boxes. */
++.command-agent-panel[data-agent-stage=qualification]{--panel-outline-accent:var(--role-research)}
++.agent-panel-outline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;color:color-mix(in srgb,var(--panel-outline-accent,var(--panel-accent)) 80%,var(--ink))}
++.agent-panel-outline rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);rx:6px;fill:none;vector-effect:non-scaling-stroke}
++.agent-panel-outline-track{stroke:var(--line);stroke-width:1;opacity:.65}
++.agent-panel-outline-light{stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;opacity:.72}
++@keyframes agent-panel-draw{0%{stroke-dashoffset:1;stroke-width:2;opacity:1}80%{stroke-width:2;opacity:1}100%{stroke-dashoffset:0;stroke-width:1.25;opacity:.72}}
++@media(prefers-reduced-motion:no-preference){
++ html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .agent-orbit-viewport[data-agent-view=workspace]:not([data-agent-motion]) .agent-panel-outline-light{animation:agent-panel-draw 1.2s linear both!important}
++ html:not(.reduced-motion) .agent-orbit-viewport[data-agent-motion] .agent-panel-outline-light{stroke-dashoffset:1}
++}
++
+ .command-agent-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:0;margin-bottom:0;padding:0 0 5px;border:0;border-bottom:1px solid var(--line);color:var(--muted)}
+ .agent-panel-label{margin-right:auto;font:500 9px/1.4 SaqrIntroSans,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+ html[data-visual-style] .editorial-v2 .agent-inline-launcher{max-width:none;min-height:0;padding:0;background:transparent}
+--- before/web/src/agents/workspace.js
++++ after/web/src/agents/workspace.js
+@@ -145,7 +145,7 @@
+ export function renderAgentPanel(cases, stage, values={}, caseOpen=false,entry='lobby',health={}) {
+   const agent=AGENTS.find(item=>item.stage===stage);
+   const controls=`<header class="command-agent-panel-head"><span class="agent-panel-label">Specialist workspace</span><button type="button" class="agent-roster-back" data-agent-roster aria-label="Show full four-role board"><svg class="agent-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Full agents view</button>${caseOpen?`<button type="button" class="agent-conversations-back" data-agent-conversations="${stage}">← Your work</button>`:''}<button class="agent-command-back" type="button" data-desk-agent="all" aria-label="Return to Command"><svg class="agent-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span>Command</span></button></header>`;
+-  return `<section id="command-agent-panel" class="command-agent-panel" data-agent-stage="${agent?.stage||''}" data-entry="${caseOpen?'case':['new','cases'].includes(entry)?entry:'lobby'}" ${agent?'':'hidden'} aria-label="Agent workspace">${agent?`<div id="command-agent-content">${renderAgentLobby(cases,stage,values,health,{entry,controls,caseOpen})}</div><div class="workspace-support"><div id="command-agent-context"></div><section id="command-agent-details" class="badge-details workspace-inspector" aria-live="polite" hidden></section></div>`:''}</section>`;
++  return `<section id="command-agent-panel" class="command-agent-panel" data-agent-stage="${agent?.stage||''}" data-entry="${caseOpen?'case':['new','cases'].includes(entry)?entry:'lobby'}" ${agent?'':'hidden'} aria-label="Agent workspace">${agent?`<svg class="agent-panel-outline" aria-hidden="true" focusable="false"><rect class="agent-panel-outline-track"/><rect class="agent-panel-outline-light" pathLength="1"/></svg><div id="command-agent-content">${renderAgentLobby(cases,stage,values,health,{entry,controls,caseOpen})}</div><div class="workspace-support"><div id="command-agent-context"></div><section id="command-agent-details" class="badge-details workspace-inspector" aria-live="polite" hidden></section></div>`:''}</section>`;
+ }
+ const startHelp=stage=>{
+   const agent=AGENTS.find(item=>item.stage===stage);
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -862,12 +862,23 @@
+       const zoom=parseFloat(getComputedStyle(node.parentElement).zoom)||1;
+       // Positions are measured in screen pixels; transforms use the destination grid's scale.
+       const x=(previous.left-next.left)/zoom,y=(previous.top-next.top)/zoom,sx=previous.width/next.width,sy=previous.height/next.height;
+-      const keyframes=[{transformOrigin:'0 0',transform:`translate(${x}px,${y}px) scale(${sx},${sy})`}];
+-      // All three lower specialists clear the Lead before travelling sideways.
+-      if(i>=1)keyframes.push({transformOrigin:'0 0',transform:opening?`translate(0,${y}px) scale(1,1)`:`translate(${x}px,0) scale(${sx},${sy})`,offset:opening?.52:.38});
+-      keyframes.push({transformOrigin:'0 0',transform:'none',offset:opening?1:.9});
+-      const delay=opening?(i>=1?160:0):(i>=1?0:160);
+-      waits.push(play(node,keyframes,{duration:duration-delay,delay,easing:ease,fill:'both'}));
++      // Resize, slide along one axis, pause, then dock. Each tile has its own arrival.
++      const keyframes=opening?[
++        {transform:`translate(${x}px,${y}px) scale(${sx},${sy})`,offset:0},
++        {transform:`translate(${x}px,${y}px) scale(1,1)`,offset:.2},
++        {transform:`translate(0,${y}px) scale(1,1)`,offset:.55},
++        {transform:`translate(0,${y}px) scale(1,1)`,offset:.62},
++        {transform:'none',offset:.92},{transform:'none',offset:1},
++      ]:[
++        {transform:`translate(${x}px,${y}px) scale(${sx},${sy})`,offset:0},
++        {transform:`translate(${x}px,0) scale(${sx},${sy})`,offset:.4},
++        {transform:`translate(${x}px,0) scale(${sx},${sy})`,offset:.47},
++        {transform:`translate(0,0) scale(${sx},${sy})`,offset:.82},
++        {transform:'none',offset:1},
++      ];
++      const delay=opening?i*100:(i===0?210:(i-1)*70);
++      const tileDuration=duration-(opening?300:210);
++      waits.push(play(node,keyframes.map(keyframe=>({transformOrigin:'0 0',easing:ease,...keyframe})),{duration:tileDuration,delay,easing:'linear',fill:'both'}));
+     });
+     track(started);
+     return Promise.all(waits);
+@@ -916,8 +927,8 @@
+       const compact=capture();
+       frame.dataset.agentView='roster';frame.dataset.agentMotion='returning';
+       syncAgentNetwork(frame);
+-      const returning=move(compact,760);
+-      const seal=layer?play(layer,[{opacity:0},{opacity:1,offset:.72},{opacity:1}],{duration:760,easing:'ease-in-out',fill:'both'}):Promise.resolve();
++      const returning=move(compact,900);
++      const seal=layer?play(layer,[{opacity:0},{opacity:1,offset:.72},{opacity:1}],{duration:900,easing:'ease-in-out',fill:'both'}):Promise.resolve();
+       await Promise.all([returning,seal]);
+       // Finish the board movement before measuring and illuminating its stable routes.
+       syncAgentNetwork(frame);await transfer();
+@@ -934,9 +945,9 @@
+           const fadingSeal=layer?play(layer,[{opacity:1},{opacity:0}],{duration:440,easing:'ease-in-out',fill:'both'}):Promise.resolve();
+           const network=board.querySelector('.orbit-network');
+           const fadingNetwork=network?play(network,[{opacity:1},{opacity:0}],{duration:440,easing:'ease-in-out',fill:'both'}):Promise.resolve();
+-          const moving=move(roster,840,true);
+-          const revealing=play(incoming,[{opacity:0,transform:'translateY(14px)',clipPath:'inset(0 0 6% 0)'},{opacity:1,transform:'translateY(0)',clipPath:'inset(0)'}],{duration:460,delay:380,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
+-          const finishing=feedback?play(feedback,[{opacity:1},{opacity:0}],{duration:140,delay:700,easing:'ease-out',fill:'both'}):Promise.resolve();
++          const moving=move(roster,1000,true);
++          const revealing=play(incoming,[{opacity:0,transform:'translateY(14px)',clipPath:'inset(0 0 6% 0)'},{opacity:1,transform:'translateY(0)',clipPath:'inset(0)'}],{duration:500,delay:500,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
++          const finishing=feedback?play(feedback,[{opacity:1},{opacity:0}],{duration:140,delay:860,easing:'ease-out',fill:'both'}):Promise.resolve();
+           await Promise.all([moving,revealing,fadingSeal,fadingNetwork,finishing]);
+         } catch {
+           // Interrupted motion leaves the newly selected workspace usable.
+--- before/web/tests/inline-agent-panel.test.js
++++ after/web/tests/inline-agent-panel.test.js
+@@ -208,8 +208,9 @@
+  assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening Supplier Intelligence…');assert.equal(announcement.textContent,label.textContent);
+  const outward=steps.filter(item=>item.name?.startsWith('badge-'));
+  assert.ok(steps.findIndex(item=>item.layout==='roster')<steps.indexOf(outward[0]),'destination layout is sized before card travel is measured');
+- assert.equal(outward.length,4);assert.ok(outward.every(item=>item.options.duration+item.options.delay===760&&item.frames[0].transform.includes('translate(')));
+- assert.equal(outward[0].options.delay,160);assert.ok(outward.slice(1).every(item=>item.options.delay===0&&item.frames.length===3&&item.frames[1].transform.includes('px,0)')));
++ assert.equal(outward.length,4);assert.equal(Math.max(...outward.map(item=>item.options.duration+item.options.delay)),900);
++ assert.deepEqual(outward.map(item=>item.options.delay),[210,0,70,140]);
++ assert.ok(outward.every(item=>item.frames.length===5&&item.frames[1].transform.includes('px,0)')&&item.frames[1].transform===item.frames[2].transform),'returning tiles pause between their vertical and horizontal legs');
+  assert.equal(steps.find(item=>item.name==='panel').options.duration,360);
+  const leaving=steps.find(item=>item.name==='old-light'),entering=steps.find(item=>item.name==='new-light');
+  assert.equal(leaving.frames[0].strokeDashoffset,0);assert.equal(leaving.frames.at(-1).strokeDashoffset,240);
+@@ -232,9 +233,12 @@
+  assert.equal(frame.dataset.transferAgent,'research');
+  frame.dataset.agentView='workspace';await transition.open();
+  const inward=steps.filter(item=>item.name?.startsWith('badge-')).slice(4);
+- assert.equal(inward.length,4);assert.ok(inward.slice(1).every(item=>item.options.duration+item.options.delay===840&&item.options.delay===160));
+- assert.equal(steps.filter(item=>item.name==='panel').at(-1).options.delay,380);
+- const finishing=steps.find(item=>item.name==='feedback');assert.equal(finishing.options.delay+finishing.options.duration,840,'feedback lasts until the reveal ends');
++ assert.equal(inward.length,4);assert.deepEqual(inward.map(item=>item.options.delay),[0,100,200,300]);
++ assert.equal(Math.max(...inward.map(item=>item.options.duration+item.options.delay)),1000);
++ assert.equal(new Set(inward.map(item=>item.options.duration+item.options.delay)).size,4,'each tile docks at a distinct time');
++ assert.ok(inward.every(item=>item.frames.length===6&&item.frames[1].transform.endsWith('scale(1,1)')&&item.frames[2].transform===item.frames[3].transform),'tiles resize before sliding and pause before docking');
++ assert.equal(steps.filter(item=>item.name==='panel').at(-1).options.delay,500);
++ const finishing=steps.find(item=>item.name==='feedback');assert.equal(finishing.options.delay+finishing.options.duration,1000,'feedback lasts until the reveal ends');
+  assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');
+  assert.equal(frame.dataset.agentView,'workspace');assert.equal(frame.inert,false);assert.equal(frame.style.overflow,'visible');assert.equal(frame.dataset.agentMotion,undefined);assert.equal(frame.dataset.agentTransfer,undefined);assert.equal(frame.dataset.transferDestination,undefined);assert.equal(frame.dataset.transferSource,undefined);assert.equal(panel.draft,draft);
+  steps.length=0;frame.dataset.agentView='roster';ctx.h.state.deskAgent='all';

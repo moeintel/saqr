@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-30",
+  "authority": [
+    "User requested a cooler slide.",
+    "During implementation, user requested the workspace border draw from both sides."
+  ],
+  "before_after": [
+    "Paused tile travel \u2192 slight lift, eased two-axis glide, staggered arrivals and small settling rebound.",
+    "Vertical workspace reveal \u2192 side slide as the tiles dock.",
+    "One full-perimeter stroke \u2192 equal left and right paths starting at the top centre, meeting at the bottom and fading from brief glow to a still outline."
+  ],
+  "preserved": [
+    "Same four live tiles, role selection, specialist column and right-side tools.",
+    "Existing overall tile travel durations, connector handoff and reduced-motion guards.",
+    "Case identity, drafts, actions, independent capabilities and buyer authority.",
+    "Original selected Commercial Intelligence workspace and Dubai filter."
+  ],
+  "representations": [
+    "Four frontend source files, two focused test files, architecture, implementation status and runbook."
+  ],
+  "predecessor": "BEFORE.json.gz preserves exact predecessor bytes; earlier records remain unchanged.",
+  "files": [
+    {
+      "path": "web/src/app.js",
+      "before_sha256": "d2f9e7c8162892de9530b2772fd97e611f080b4386c2808840a434869fef8ef2",
+      "after_sha256": "0c2999a499afd51a090e61d930bf4bf880779a676ff9cd1fd6616e80b828bd5a"
+    },
+    {
+      "path": "web/tests/inline-agent-panel.test.js",
+      "before_sha256": "8e9a6e6b8cb33b14706577f67dc22eda041de41519bfe36ff14a3eef10d990dd",
+      "after_sha256": "f5ed7bbcef8b0024f2831c5607d3331d76bfa95d73e156b05c639b69e8e3a8e0"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "fea8c9621d9e9e8c111e8fcef516a297f7a7bd2692928bdfa60125a939b3e62a",
+      "after_sha256": "8d8847929768e0f3f3d018ddda516d2aa1d09718a0926efa329bde59e9d643f7"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before_sha256": "8537d78074cda1c3b7fa334836e9270e5b901b623f0b5d0e6cf5b260335ad455",
+      "after_sha256": "27af9c12bf4f962a6e83aabd94191212ac677c2be83074482ab8a70f551c4846"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before_sha256": "879242abc10b94096e372d48741874c92c6a81d45fced14bfac776f2ee67abdb",
+      "after_sha256": "59464c6ae52497a1b02d94b2226b42978bdabaacae45a1eb17303dd492e8d90e"
+    },
+    {
+      "path": "web/src/agents/orbit.js",
+      "before_sha256": "164c896cce60e5f08d1182890def00f1ccc8ebd4d968ac45bffd0902273f7d46",
+      "after_sha256": "908b6e98664fda68d3976c0680311e9451f18df04f20a20eb600202f3546d22a"
+    },
+    {
+      "path": "web/src/agents/workspace.js",
+      "before_sha256": "d296a201b158578f4bd273b97839026c0be958f7ea54c8509ccc9f436d03895d",
+      "after_sha256": "e730665bd2d748a0bf492206a28a95de45cca54e67da5a34ea62fa7350659416"
+    },
+    {
+      "path": "web/src/agents/workspace.css",
+      "before_sha256": "3bee1e0380bf39ad2dfd0cd336ca8def2cbdb3ea7ff383e92fd39cf41a6e2cba",
+      "after_sha256": "507e3f79dad529af4a9f26f26c00b110865541004042853e1c57b1416abecc7e"
+    },
+    {
+      "path": "web/tests/agent-orbit.test.js",
+      "before_sha256": "501580e60bcb2f3ba81a474a7fc73cfa9eb793284b66fb9bcaaae614bb03bd68",
+      "after_sha256": "0a68be33aa5ef6b26ca968a69bbd0dd97be1c045fd5507f43d05b82d76531ede"
+    }
+  ],
+  "excluded": [
+    "Backend, permissions, provider/supplier actions, branding, proposal, exports and service restart."
+  ],
+  "delivery": "Local source and preview only; no commit, push or merge."
+}

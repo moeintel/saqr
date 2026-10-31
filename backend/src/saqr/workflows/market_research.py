@@ -132,6 +132,12 @@ def research_view(repository, case_id):
         config_changed=SupplierIndex(repository.database).configuration()[0]!=row['state'].get('index_config_id')
     if row['status'] in {'ready_for_qualification','answer_ready'} and (config_changed or not ready_supported(row['state'], for_answer=row['status']=='answer_ready') or not review_is_current(row['state'])):
         row.update(status='needs_review', reason='The final evidence review is missing or no longer current. Saved findings remain inspectable; review them before readiness or handoff.')
+    from saqr.storage.document_coverage import status as document_coverage_status
+    with repository.database.read_snapshot() as connection:
+        document_coverage = document_coverage_status(connection, case_id)
+    if row['status'] in {'ready_for_qualification','answer_ready'} and not document_coverage['complete']:
+        row.update(status='needs_review', document_coverage_incomplete=True,
+                   reason='Review the selected document text and its requirements before treating this research as ready for handoff.')
     row.pop('lease_token', None); row.pop('lease_until', None)
     row['actions'] = []
     current_revisions={r['pool']:r['revision'] for r in repository.database.fetch_all('SELECT * FROM research_corpus_revisions')}
@@ -426,6 +432,8 @@ class ResearchFlow:
                      'index_config_id': self.search.index.configuration()[0] if getattr(self.search,'local',False) else None,
                      'private_processing':'local-only-v2' if case['data_label']!='development_fixture' else None,
                      'phase': 'research', 'repair_cycles': 0, 'requirement_version': case['active_requirement_version'], 'review': None,
+                     'saved_plan_format': previous.get('saved_plan_format') if prior else self.model.research_protocol.get('saved_plan_format'),
+                     'response_usage_protocol': previous.get('response_usage_protocol') if prior else self.model.research_protocol.get('response_usage_protocol'),
                      'mandatory_keys': [item['key'] for item in self.repository.requirement_versions(case_id)[-1]['requirements'] if item.get('mandatory')]}
             status, reason = 'queued', 'Research is queued. Saved findings and current requirements will guide the investigation.'
             if isinstance(self.search, DisabledSearchAdapter) and not (principal_id and self.model.kind!="unavailable"):
@@ -510,7 +518,7 @@ class ResearchFlow:
                     limits['max_cost_aed'] = str(money)
                 limits.update(max_requests=requests, max_model_units=requests * self.model_units_per_request, max_tool_credits=requests * 2)
                 additional = payload.get('additional_minutes', 0) * 60
-                if goal_mode:
+                if goal_mode or state.get('unified'):
                     now = datetime.now(UTC)
                     deadline = datetime.fromisoformat(state['deadline'])
                     state['remaining_seconds'] = min(state['remaining_seconds'], max(0, (deadline - now).total_seconds()))
@@ -693,6 +701,9 @@ class ResearchFlow:
             return self._stop_before_dispatch(case_id,token,'needs_review',str(exc))
         try:
             request = self._model_request(case_id, state) if kind == 'model' else None
+            if request and request.task in {'research_plan','research_review'} and state.get('response_usage_protocol') == 'terminal-v1':
+                request = replace(request, response_schema={**request.response_schema,
+                                                           'x-saqr-response-usage':'terminal-v1'})
             if request and request.task in {'research_plan','research_review'} and self.model.research_protocol.get('session_routing') and state.get('unified'):
                 authorization=state['unified']['authorization_hash']
                 request=replace(request,session_id=hashlib.sha256(('saqr-ifm-run:'+authorization).encode()).hexdigest())
@@ -991,6 +1002,8 @@ class ResearchFlow:
                     label='source-scan answer' if reviewing and (pending or {}).get('review_stage')=='scan' else 'answer'
                     reason=f'The model replied, but its {label} failed the complete response schema. No answer was accepted. Reported and uncertain usage remain counted; no automatic retry ran.'
                     result.update(notice=reason,operational_block='model_schema',received_response=True,validation_stage='response_schema')
+                    if attribution.get('validation_detail'):
+                        result['validation_detail'] = attribution['validation_detail']
                 elif phase=='request_format_rejected':
                     reason='The IFM gateway rejected the request format. No answer was accepted. Usage remains recorded; review the connection protocol before continuing.'
                     result.update(notice=reason,operational_block='model_protocol')
@@ -1251,7 +1264,7 @@ class ResearchFlow:
             inputs=[25000+schema+2048]*batches
             review_seconds=[self.model_review_timeout_seconds]*batches
         batches=len(inputs)
-        finish_input = 25000 + len(json_text(ResearchDecision.model_json_schema()).encode()) + 2048 if include_finish else 0
+        finish_input = self._draft_context_limit() + len(json_text(ResearchDecision.model_json_schema()).encode()) + 2048 if include_finish else 0
         requests = batches + int(include_finish)
         return {'review_requests': batches, 'requests': requests,
             'seconds':sum(review_seconds)+(self.model_draft_timeout_seconds if include_finish else 0),
@@ -1559,6 +1572,12 @@ class ResearchFlow:
         tool, model_in, model_out = map(Decimal, price)
         return str((tool * credits + model_cost_aed(model_in, model_out, input_units, output_units)).quantize(Decimal('.000001'), rounding=ROUND_CEILING))
 
+    def _draft_context_limit(self):
+        limit = self.model.research_protocol.get('draft_prompt_bytes', 25000)
+        if type(limit) is not int or limit not in {25000, 64000, 128000}:
+            raise ResearchContextLimit('The declared research draft context bound is invalid')
+        return limit
+
     def _model_request(self, case_id, state):
         intake=(state.get('pending') or {}).get('action')=='intake'
         protect=bool(state.get('unified') or self.repository.require_case(case_id)['data_label']!='development_fixture')
@@ -1793,7 +1812,7 @@ class ResearchFlow:
         if context.get('public_draft_format_feedback'):
             prefix,separator,body=prompt.partition('\n')
             prompt=prefix+' '+correction.FORMAT_INSTRUCTION+' '+separator+body
-        if len(prompt.encode()) > 25000: raise ResearchContextLimit('Research context exceeded its input limit')
+        if len(prompt.encode()) > self._draft_context_limit(): raise ResearchContextLimit('Research context exceeded its input limit')
         schema=ResearchDecision.model_json_schema()
         if flat_draft and state.get('phase')=='repair':
             for field in ('findings','open_points'):schema['properties'][field]['maxItems']=0
@@ -1937,10 +1956,11 @@ class ResearchFlow:
                 context['draft_structure_instruction']='Use the declared header, assessment, condition, supplier, claim and update records, followed by the fixed end marker. No outer draft object. Preserve every retained public supplier/claim with its exact references. Every accepted correction requires complete re-review.'
                 body=json_text(context)
             prompt=prefix+separator+body
-        if len(prompt.encode())>25000:raise ResearchContextLimit('Final research context exceeded its input limit before dispatch')
+        if len(prompt.encode())>self._draft_context_limit():raise ResearchContextLimit('Final research context exceeded its input limit before dispatch')
         return ModelRequest(task='research_plan', agent='supplier_intelligence', capability='research', case_id=case_id, prompt=prompt, response_schema=schema,
                             prompt_version=('market-research-correction-v7-records-native' if draft_records else 'market-research-correction-v5-flat-native' if flat_draft else 'market-research-correction-v4-draft-format' if keyed_quotes else 'market-research-correction-v2-exact-spans') if state.get('phase')=='repair' and context.get('public_review_feedback') else
                             'market-research-structured-v8-records-native' if draft_records else 'market-research-structured-v6-flat-native' if flat_draft else
+                            'market-research-structured-v6-json' if not state.get('unified') and state.get('saved_plan_format')=='json-object-v1' and state.get('mode','suppliers')=='suppliers' else
                             'market-research-structured-v5-draft-format' if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' else 'market-research-lean-v2', max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_draft_timeout_seconds, reasoning_effort=self.model.research_protocol.get('draft_reasoning_effort',self.model_reasoning_effort))
 
     def _tool(self, kind, pending, case_id, *, reranking_work=None):
@@ -2171,9 +2191,13 @@ class ResearchFlow:
         self.repository.require_case(case_id)
         with self.database.transaction() as connection:
             if _guard: _guard(connection)
+            from saqr.storage.document_coverage import status as document_coverage_status
+            if handoff_to and not document_coverage_status(connection, case_id)['complete']:
+                raise ValueError('Review selected document text before handing over reviewed research')
             view = research_view(self.repository, case_id)
             if not view or view['is_stale'] or view['state'].get('draft_changed') or view['status'] in {'stopped', 'changed'}: raise ValueError('Review the current brief and investigation before saving this candidate')
-            if view['status']=='needs_review' or not review_is_current(view['state']) or view['state'].get('model_binding') != self._model_binding():
+            document_only_hold = view.get('document_coverage_incomplete') and not handoff_to
+            if (view['status']=='needs_review' and not document_only_hold) or not review_is_current(view['state']) or view['state'].get('model_binding') != self._model_binding():
                 raise ValueError('A current complete final evidence review is required before saving or handing over findings')
             order_rules.execution_guard(self.repository,case_id,view['state'],'handoff',connection)
             if order_rules.applies(view['state']) and not order_rules.ready(view['state']):raise ValueError('Current complete search and coverage are required before handoff')

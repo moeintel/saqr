@@ -1,0 +1,267 @@
+--- a/backend/src/saqr/integrations/documents/parser.py
++++ b/backend/src/saqr/integrations/documents/parser.py
+@@ -21,6 +21,37 @@
+         raise UnsupportedDocument("Office document expands beyond the 25 MB read limit")
+ 
+ 
++def _word_text(xml_bytes: bytes) -> str:
++    """Join Word runs within paragraphs and retain paragraph and cell boundaries.
++
++    Run boundaries are formatting details, not word or sentence boundaries.
++    Walk the XML once, including text in nested drawing paragraphs; never
++    silently drop a text run when processing a table or text box.
++    """
++    namespace = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
++    tag = lambda name: f"{{{namespace}}}{name}"
++    parts: list[str] = []
++    stack = [(ElementTree.fromstring(xml_bytes), False)]
++    while stack:
++        node, closing = stack.pop()
++        if closing:
++            if node.tag in {tag('p'), tag('tr')}:
++                parts.append('\n')
++            elif node.tag == tag('tc'):
++                parts.append('\t')
++            continue
++        if node.tag == tag('t'):
++            parts.append(node.text or '')
++        elif node.tag == tag('tab'):
++            parts.append('\t')
++        elif node.tag in {tag('br'), tag('cr')}:
++            parts.append('\n')
++        else:
++            stack.append((node, True))
++            stack.extend((child, False) for child in reversed(node))
++    return ''.join(parts).strip('\n\t')
++
++
+ def extract_text(path: str | Path, media_type: str) -> str:
+     file_path = Path(path)
+     suffix = file_path.suffix.lower()
+@@ -37,8 +68,16 @@
+     if suffix == ".docx" or media_type == "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+         with zipfile.ZipFile(file_path) as archive:
+             _check_archive_budget(archive)
+-            root = ElementTree.fromstring(archive.read("word/document.xml"))
+-        return "\n".join(node.text or "" for node in root.iter() if node.tag.endswith("}t"))
++            body = _word_text(archive.read("word/document.xml"))
++            extras = []
++            # Word stores these text-bearing parts outside document.xml. Label
++            # each separately; their presence is not proof of page placement.
++            for member in sorted(archive.namelist()):
++                if (member.startswith(('word/header', 'word/footer')) or member in {'word/footnotes.xml', 'word/endnotes.xml'}) and member.endswith('.xml'):
++                    text = _word_text(archive.read(member))
++                    if text.strip():
++                        extras.append(f"[Word {Path(member).stem}]\n{text}")
++        return '\n\n'.join([body, *extras])
+     raise UnsupportedDocument(f"Unsupported document type: {media_type or suffix}")
+ 
+ 
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -13,6 +13,8 @@
+ The case work-area links open the matching specialist for both legacy and goal-first cases. In a goal-first specialist workspace, the buyer can review, add and confirm the same version-bound supplier requirements without moving to the Lead or delegating. Requests longer than the specialist's 4,000-character instruction limit remain visible in full as saved case text and require a separate bounded instruction.
+ 
+ For documents explicitly selected as Brief inputs, the buyer can review every extracted-text passage in the Lead or a specialist workspace, save partial progress, add source-linked requirements, and record a final review only after confirming the original files were inspected too. The receipt binds the current documents, working facts, questions and confirmed requirements; a relevant change makes it stale. Incomplete review leaves an explicit unknown in Qualification and Comparison and blocks a Research handoff, but permits otherwise valid provisional research leads. It is a buyer attestation, not proof that extraction captured images, tables or other non-text content, nor that every material requirement was correctly identified. Unsupported size or unreadable text fails explicitly. Existing cases and their previous outputs are not automatically converted into reviewed cases.
++
++New Word uploads join formatting runs within paragraphs and retain paragraph, table-cell, tab and line-break boundaries. Text in Word headers, footers, footnotes and endnotes is included in labelled sections; rendering, page placement, other embedded objects and extraction completeness still need review against the original. Existing stored extractions and citations are not rewritten. Word's single stored text unit is not a physical page count.
+ 
+ The native brief supports at most 256 working facts. A single AI preparation still accepts at most 40 facts and 64 KB of input; it fails without truncating larger saved work. Research retains its separate 40-condition limit. Bounded multi-batch AI preparation and full Research screening for larger briefs remain unimplemented, so this is not yet full automated document-to-decision coverage.
+ 
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -21,6 +21,7 @@
+ 1. Choose **Lead my case** or **Use a specialist** at New sourcing. Lead entry saves a request for review; it does not delegate. For an existing specialist case, use **Let the Lead coordinate → Use this case with the Lead** to review adoption of that same case. Settle native work and inputs first. Adoption retains specialist attachments without automatically selecting them as Brief inputs. Supplier Intelligence has separate Research and Qualification tabs in the same case. Saving a task is not case delegation.
+    In a goal-first specialist workspace, **Review case requirements** uses the same shared, version-checked buyer confirmation without delegating to the Lead. A long saved request remains intact; supply a separate instruction within the specialist's displayed limit. For selected Brief documents, open **Review document text** in the Lead or specialist workspace. Review each extracted passage, add any missing requirement with its exact source quotation and confirm the relevant requirements. Save partial review progress as needed. Inspect the original files as well, including any content extraction missed; attest to that inspection and save the complete review. A relevant case, input or requirement change makes that review stale. This records the buyer's review, not proof of extraction or semantic completeness.
+    Incomplete document review prevents a qualified or decision-ready outcome and Research handoff; a supported provisional research lead may still be saved. The native brief supports up to eight selected documents and 256 facts; single-call AI preparation is limited to 40 facts and 64 KB, and Research to 40 conditions. Larger work is not silently truncated, but automated multi-batch processing is not yet available.
++   New Word uploads preserve text across formatting runs and label extracted headers, footers and notes. Review the original file for layout, embedded content and page references: the single extracted text unit is not a physical page. Earlier saved extractions are retained unchanged.
+ 2. To delegate, review the exact scope, permitted work, absolute deadline, maximum Lead decisions and maximum work items. Review the exact `lead_decision` and `lead_review` data/service permissions in Lead AI setup. A decision uses at most two accounted calls: one decision and, for new prose, one complete support review. Both stay within the original deadline. This grants no additional operating budget or supplier authority.
+ 3. Review native Research scope separately and explicitly choose independent or delegated execution. An admitted investigation counts once at the parent; each reviewed candidate handoff counts separately. All native Research limits, private-source controls and review gates still apply.
+ 4. Pause/stop and recovery retain the original usage, deadlines, work-item identities and uncertain receipts. Never replay a pending/held Lead decision. Pause/resume and provider-setting changes alone do not create a fresh sourcing question or another failed-decision attempt. A changed input needs a fresh material basis and available original allowance. Reaching a ceiling returns control to the buyer. **Review delegation** shows the actual envelope and counters. **Close delegation** requires stopped/settled native work and preserves all usage. Pending Lead output requires recovery responsibility, proven original-owner exit and settled native records before it can be retired without replay. An expired/exhausted scope can be explicitly replaced; review every new bound. The closed envelope remains in history. Independent Research after closing requires a new request identity and retains the earlier native deadline and limits.
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -11,6 +11,8 @@
+ A correctly classified constructed case subsequently passed an offline, authored-replay journey from document review through independent Research, candidate saving, Qualification, an unsent draft, simulated reply and buyer review to an honestly incomplete Comparison. The buyer then explicitly delegated that same case, and the Lead's replayed strategy passed its complete review. This adds a same-case software check; it does not establish delegated work execution in that particular journey, real-model performance or complete large-document automation.
+ 
+ The constructed reply now checks both the draft's recorded requirements version and its context again under the event write lock; a stale draft cannot create a new simulated reply, and an existing duplicate event remains idempotent. See the [synthetic simulation audit](history/governance/synthetic-simulation-audit-2026-11-01/REPORT.md).
++
++New Word uploads now join formatting runs within paragraphs instead of inserting a newline at every run, retain text boundaries and include labelled headers, footers and notes. Existing documents and their citations remain unchanged. The extracted Word text unit does not establish physical page locations or guarantee recovery of non-text embedded content.
+ 
+ ## Specialist workspace clarity · 31 October 2026
+ 
+--- a/backend/src/saqr/storage/document_coverage.py
++++ b/backend/src/saqr/storage/document_coverage.py
+@@ -87,7 +87,8 @@
+                 ident = json_digest({'document': row['id'], 'page_index': number, 'start': start,
+                                      'text': hashlib.sha256(chunk.encode()).hexdigest()})
+                 segments.append({'id': ident, 'document_id': row['id'], 'filename': row['filename'],
+-                                 'page': page_id, 'page_index': number, 'start': start, 'end': start + len(chunk),
++                                 'page': page_id, 'location_label': page.get('label') or (f'Page {page_id}' if page_id else 'Document text'),
++                                 'page_index': number, 'start': start, 'end': start + len(chunk),
+                                  'text': chunk})
+                 if len(segments) > MAX_SEGMENTS:
+                     raise ValueError('Selected extracted text exceeds the coverage segment limit')
+--- a/web/src/cases/document-coverage.js
++++ b/web/src/cases/document-coverage.js
+@@ -13,7 +13,7 @@
+     const links = segment.linked_fact_ids.length
+       ? `<p>Confirmed requirements citing this passage: ${segment.linked_fact_ids.map(id => e(names.get(id) || id)).join(' · ')}</p>`
+       : '<p>No confirmed supplier requirement currently cites this passage.</p>';
+-    return `<section class="brief-review-data" data-coverage-segment="${e(segment.id)}"><h3>${e(segment.filename)}${segment.page ? ' · page ' + e(segment.page) : ''} · passage ${index + 1}</h3><pre>${e(segment.text)}</pre>${links}
++    return `<section class="brief-review-data" data-coverage-segment="${e(segment.id)}"><h3>${e(segment.filename)} · ${e(segment.location_label || 'Document text')} · passage ${index + 1}</h3><pre>${e(segment.text)}</pre>${links}
+       <label>Your review<select name="disposition"><option value="">Choose a disposition</option>${option}</select></label>
+       <label>Review note<input name="note" maxlength="500" value="${e(previous?.note || '')}" placeholder="What did you check?"></label>
+       <label>Missing requirement · exact source passage<textarea name="source_quote" maxlength="2000" rows="2" placeholder="Copy the exact supporting words above"></textarea></label>
+--- a/web/tests/document-coverage.test.js
++++ b/web/tests/document-coverage.test.js
+@@ -1,6 +1,7 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {renderDocumentCoverage,coverageDecisions} from '../src/cases/document-coverage.js';
++import {sourceLocationLabel} from '../src/cases/goal-first.js';
+ 
+ const data={required:true,complete:false,basis:'b'.repeat(64),confirmed_facts:[{id:'fact-1',label:'Quantity'}],segments:[
+  {id:'a'.repeat(64),filename:'<source>',page:'1',text:'Quantity <2>',linked_fact_ids:['fact-1']},
+@@ -20,3 +21,15 @@
+  nodes[1].querySelector=()=>({value:''});
+  assert.throws(()=>coverageDecisions(form,data),/every passage/);
+ });
++
++test('document text units are not presented as physical pages',()=>{
++ const word={...data,segments:[{...data.segments[0],filename:'scope.docx',location_label:'Document text'}]};
++ const html=renderDocumentCoverage(word);
++ assert.match(html,/scope\.docx · Document text · passage 1/);
++ assert.doesNotMatch(html,/page 1/i);
++ const pdf={...data,segments:[{...data.segments[0],filename:'scope.pdf',location_label:'Page 3'}]};
++ assert.match(renderDocumentCoverage(pdf),/scope\.pdf · Page 3 · passage 1/);
++ assert.equal(sourceLocationLabel({kind:'document',id:'w',page:'1'},[{id:'w',filename:'scope.docx'}]),' · document text');
++ assert.equal(sourceLocationLabel({kind:'document',id:'p',page:'3'},[{id:'p',filename:'offer.pdf'}]),' · page 3');
++ assert.equal(sourceLocationLabel({kind:'document',id:'unknown',page:'1'},[]),' · document text');
++});
+--- a/web/tests/helpers/historical-files.js
++++ b/web/tests/helpers/historical-files.js
+@@ -25,6 +25,13 @@
+ };
+ // End four-role predecessors.
+ const containers=new Map(),payloads=new Map();
++// Dated source cutoffs retain the exact parser that preceded Word run repair.
++export function beforeWordExtraction(){
++ const file='docs/history/governance/word-extraction-2026-11-01/before/backend/src/saqr/integrations/documents/parser.py.gz';
++ const bytes=gunzipSync(readFileSync(new URL(file,root)));
++ assert.equal(hash(bytes),'705087151f789e7604107986e3a0e5988ad7b8de28cc27ca5f77c4ffa301eea1','exact historical document parser');
++ return bytes;
++}
+ // These formerly unchanged inputs now have a navigation successor.
+ const retainedInputs={
+   'web/src/agents/guide-architecture.js': {file:'docs/history/reviews/2026-10-24-native-five-agent-guide/proposed-files/web/src/agents/guide-architecture.js',sha256:'796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c'},
+@@ -235,6 +242,10 @@
+     const key=relative(fileURLToPath(root),fileURLToPath(url)).split('\\').join('/');
+     if(Object.hasOwn(data.rejected[name]||{},key))throw new Error(data.rejected[name][key]);
+     if(!Object.hasOwn(data.views[name],key)){
++      if(key==='backend/src/saqr/integrations/documents/parser.py'){
++        const bytes=beforeWordExtraction();const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
++        return encoding?bytes.toString(encoding):bytes;
++      }
+       const retained=retainedInputs[key];
+       if(!retained){
+         if(!Object.hasOwn(setupPredecessors,key))return readBeforeFourRole(path,key,options);
+--- a/web/tests/master-map-alignment.test.js
++++ b/web/tests/master-map-alignment.test.js
+@@ -1,4 +1,4 @@
+-import {snapshot as historicalSnapshot, beforeAiSetup, beforeFourRole, beforePrototype} from './helpers/historical-files.js';
++import {snapshot as historicalSnapshot, beforeAiSetup, beforeFourRole, beforePrototype, beforeWordExtraction} from './helpers/historical-files.js';
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {readFileSync,existsSync,lstatSync,readlinkSync} from 'node:fs';
+@@ -21,7 +21,7 @@
+ // The dated map retains its original source cutoff after navigation-only guide updates.
+ const goalFirstBefore=['backend/src/saqr/workflows/case_flow.py','backend/src/saqr/controls/access.py','backend/src/saqr/storage/repository.py','backend/src/saqr/workflows/research_report.py'];
+ const originalMapCutoffBytes=name=>['backend/src/saqr/storage/model_usage.py','backend/src/saqr/model_service/receipts.py'].includes(name)?read('docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/'+name):name==='backend/src/saqr/model_service/providers/openai_compatible.py'?read('docs/history/governance/implementation/brief-ai-setup-2026-10-27/before/'+name):goalFirstBefore.includes(name)?read('docs/history/governance/implementation/goal-first-2026-10-27/before/'+name):['web/src/comparisons/table.js','web/src/components/usage-analyst.js','backend/src/saqr/model_service/service.py','backend/src/saqr/controls/provider_data.py','backend/src/saqr/controls/operations.py','backend/src/saqr/api/app.py'].includes(name)?beforeAiSetup(name):read(['docs/architecture.md','docs/runbook.md'].includes(name)?'docs/history/reviews/2026-10-25-ai-project-integration/before/'+name:['AGENTS.md','docs/implementation-status.md'].includes(name)?'docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/'+name:name);
+-const mapCutoffBytes=name=>["tests/integration/test_upgrade_workflow.py", "backend/src/saqr/language/extraction/commercial.py", "tests/integration/test_course_runtime_controls.py", "tests/integration/test_controller_study_runner.py", "backend/src/saqr/workflows/outbox.py", "backend/src/saqr/workflows/unified_research.py", "tests/integration/test_accounting_review_regressions.py"].includes(name)?beforeFourRole(name):originalMapCutoffBytes(name);
++const mapCutoffBytes=name=>name==='backend/src/saqr/integrations/documents/parser.py'?beforeWordExtraction():["tests/integration/test_upgrade_workflow.py", "backend/src/saqr/language/extraction/commercial.py", "tests/integration/test_course_runtime_controls.py", "tests/integration/test_controller_study_runner.py", "backend/src/saqr/workflows/outbox.py", "backend/src/saqr/workflows/unified_research.py", "tests/integration/test_accounting_review_regressions.py"].includes(name)?beforeFourRole(name):originalMapCutoffBytes(name);
+ const gov='docs/governance/implementation/master-map-alignment-2026-10-24/';
+ test('historical Master/map alignment retains exact approved successors and locked sources',()=>{
+  const scope=json(gov+'SCOPE.json');
+--- a/web/src/cases/goal-first.js
++++ b/web/src/cases/goal-first.js
+@@ -10,6 +10,13 @@
+ const errorLine = '<p class="form-error" role="alert" hidden></p>';
+ const patchFacts = g => g.facts.map(f => ({...f,state:f.state==='confirmed'?'proposed':f.state}));
+ const patchQuestions = (g, facts) => g.questions.filter(q => ['open','deferred'].includes(q.status) && facts.some(f=>f.key===q.fact_key&&f.state==='unknown')).map(({id,fact_key,text,reason,kind,blocks,deferrable})=>({id,fact_key,text,reason,kind,blocks,deferrable}));
++
++export function sourceLocationLabel(source, documents=[]) {
++  if(source.kind!=='document')return '';
++  const document=(Array.isArray(documents)?documents:[]).find(item=>item.id===source.id);
++  const isPdf=document && (document.media_type==='application/pdf'||/\.pdf$/i.test(document.filename||''));
++  return isPdf&&source.page?` · page ${source.page}`:' · document text';
++}
+ 
+ // Passive evaluation timestamps do not represent a changed case or remount editors.
+ export const goalProjectionSignature = projection => JSON.stringify(projection,(key,value)=>key==='evaluated_at'?undefined:value);
+@@ -327,7 +334,7 @@
+     if(button.dataset.goalReply){if(!briefReplyContextReady(data)){notice('Finish or review the current preparation before requesting a reply. Your saved message is retained.');return true;}const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);await refresh();});return true;}
+     if(button.dataset.goalView){await openCase(data.id,button.dataset.goalView);return true;}
+     if(button.dataset.goalFact){editFact(g.facts.find(f=>f.id===button.dataset.goalFact));return true;}
+-    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document',requirement:'Existing confirmed requirement'})[s.kind]||s.kind)}${s.page?' · page '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
++    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document',requirement:'Existing confirmed requirement'})[s.kind]||s.kind)}${e(sourceLocationLabel(s,data.documents))}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
+     if(button.dataset.goalProposal){const turn=data.agent_conversations.find(t=>t.id===button.dataset.goalProposal);editor.innerHTML=`<header><h2>Proposed brief changes</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close proposal">×</button></header><p>Review these proposed facts before applying. Confirmed requirements stay unchanged.</p><ul>${turn.model.proposed_patch.facts.map(f=>`<li>${e(f.label)}: ${e(shown(f.value))}</li>`).join('')}</ul><button type="button" class="button button-primary" id="goal-apply-proposal">Apply to working brief</button>${errorLine}`;showEditor();editor.querySelector('#goal-apply-proposal').onclick=async()=>{try{await api.patchGoal(data.id,{...turn.model.proposed_patch,request_key:'proposal:'+turn.id,expected_draft_version:turn.model.proposed_draft_version});closeEditor();await refresh();}catch(error){fail(error,editor);}};return true;}
+     if(button.dataset.goalAction==='requirements'){editor.innerHTML=renderSharedRequirementReview(data);showEditor(true);const back=editor.querySelector('header [data-goal-editor-close]');if(back){back.textContent='← Back to specialist';back.setAttribute('aria-label','Back to specialist');}return true;}
+     if(button.dataset.goalAction==='coverage'){
+--- /dev/null
++++ b/tests/unit/test_word_document_extraction.py
+@@ -0,0 +1,44 @@
++"""Synthetic Word structures retain text and boundaries without treating runs as lines."""
++import zipfile
++
++from saqr.integrations.documents.parser import extract_pages, extract_text
++
++
++NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
++
++
++def test_word_runs_tables_breaks_and_separate_text_parts_are_preserved(tmp_path):
++    path=tmp_path/'scope.docx'
++    body=f'''<w:document xmlns:w="{NS}"><w:body>
++      <w:p><w:r><w:t>Supp</w:t></w:r><w:r><w:t>lier must</w:t></w:r>
++        <w:r><w:tab/><w:t>provide</w:t><w:br/><w:t>two units.</w:t></w:r></w:p>
++      <w:tbl><w:tr><w:tc><w:p><w:r><w:t>Fixed</w:t></w:r></w:p></w:tc>
++        <w:tc><w:p><w:r><w:t>Optional</w:t></w:r></w:p></w:tc></w:tr></w:tbl>
++      <w:p><w:r><w:t>Before </w:t><w:p><w:r><w:t>nested box</w:t></w:r></w:p>
++        <w:t>after</w:t></w:r></w:p>
++    </w:body></w:document>'''
++    header=f'<w:hdr xmlns:w="{NS}"><w:p><w:r><w:t>Header condition</w:t></w:r></w:p></w:hdr>'
++    footer=f'<w:ftr xmlns:w="{NS}"><w:p><w:r><w:t>Footer note</w:t></w:r></w:p></w:ftr>'
++    note=f'<w:footnotes xmlns:w="{NS}"><w:footnote><w:p><w:r><w:t>Footnote text</w:t></w:r></w:p></w:footnote></w:footnotes>'
++    with zipfile.ZipFile(path,'w') as z:
++        z.writestr('word/document.xml',body)
++        z.writestr('word/header1.xml',header)
++        z.writestr('word/footer1.xml',footer)
++        z.writestr('word/footnotes.xml',note)
++    text=extract_text(path,'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
++    assert 'Supplier must\tprovide\ntwo units.' in text
++    assert text.index('Fixed') < text.index('Optional') < text.index('nested box') < text.index('after')
++    assert text.count('nested box')==1
++    assert '[Word header1]\nHeader condition' in text
++    assert '[Word footer1]\nFooter note' in text
++    assert '[Word footnotes]\nFootnote text' in text
++    assert extract_pages(path,'application/vnd.openxmlformats-officedocument.wordprocessingml.document')[0]['text']==text
++
++
++def test_deep_word_markup_does_not_exhaust_python_recursion(tmp_path):
++    path=tmp_path/'deep.docx'
++    body=(f'<w:document xmlns:w="{NS}"><w:body><w:p>' + '<w:r>'*2000 +
++          '<w:t>Deep text remains readable.</w:t>' + '</w:r>'*2000 + '</w:p></w:body></w:document>')
++    with zipfile.ZipFile(path,'w') as z:
++        z.writestr('word/document.xml',body)
++    assert extract_text(path,'application/vnd.openxmlformats-officedocument.wordprocessingml.document')=='Deep text remains readable.'
+--- a/web/src/agents/guide-content.js
++++ b/web/src/agents/guide-content.js
+@@ -30,7 +30,7 @@
+     method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+-    built: 'New sourcing asks for Lead preparation or independent specialist use, then creates one durable case in the chosen capability, with optional documents. The unsaved composer and saved case remain in the shared agent panel, retaining its header and four-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your work follows the recorded specialist entry and saved work; a working brief alone does not assign an independent request to the Lead. Explicit same-case adoption records Lead entry without dispatching work. Brief alone advertises New sourcing case. Other specialists offer their own task chat and existing-case entry, retaining their expertise and the shared case controls. When goal-first entry is enabled, a direct task uses the same neutral sourcing case contract as New sourcing, opens its selected specialist, and can include files. Non-Brief requests are saved for review before a separate AI send. When the feature is disabled, the existing legacy direct entry remains available without initial attachments. Neither route forces the buyer through Brief or authorizes execution. AI setup links use native same-tab Settings or inline working limits. Specialist AI-use review stays in a fixed view within the existing work canvas, with Back to work and no modal or expander. Unsent wording, request identity and Research request/time limits survive approval refresh; approval alone sends nothing. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Approved preparation returns to this chat before dispatch; new approval still passes current source, task and readiness checks. An unsaved edit must be saved or cancelled before another preparation. Timeout wording retains the exact error, attempt history and unknown-usage caption. After a terminal preparation failure, a saved message can still receive ordinary advice through the existing native permission and readiness checks. The saved message is reused; preparation is not retried. Pending preparation, unresolved inputs, paused/stopped state and access restrictions still block this continuation. Case details is a fixed view in the same canvas for sources, working limits and specialist tools; Back to chat restores the same thread, composer and page position. Add/edit detail stays as a compact inline form with fine separators inside the retained conversation, preserving matching metadata and requiring an explicit source choice for attributed requirements. The narrower aligned agent header and body use one page scrollbar, with consistent form text and no nested chat/findings scrollers. One quiet outer frame and aligned full-width summary rows group confirmed requirements, proposed requirements and buyer context once; matching bounds and nonmandatory preferences stay visible beside exact values, along with unknown decisions and the confirmed version. Pending confirmation uses one compact selectable requirement list and its fully visible exact change review in the same reply; it replaces the repeated read-only requirement rows and separate confirmation block while keeping buyer context visible. Copy, metadata and headings share a compact type scale that follows the existing reading-size preference. No full value or control is collapsed. Review data, errors and observed work steps stay visible without accordion expanders. Use an existing case replaces the chat with a complete saved-case selection view, including already linked cases, while retaining the unsent Brief draft and selected files. The main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. Current source preparation v15 asks IFM/K2 for one bounded complete canonical JSON response carrying facts, matching metadata, sources and questions. Only a completed stop response is accepted. A small valid canonical example demonstrates format and supplies no actual case evidence. It returns proposal data for buyer review, requests or executes no tool or sourcing action and starts no second model turn. Unexpected tools, incomplete output, duplicate keys, non-finite values and invalid proposals are rejected. Full canonical schema and native source/value/page/identity checks remain unchanged. Requested specifications, quantities, staffing and duration stay distinct from research breadth, inventory, forecasts and buyer budget; exact bounds, units, per-item scope and nonmandatory preferences remain visible. Nothing is silently reclassified or confirmed. Ordinary Brief advisory v8 returns reply and exact source IDs only; it cannot return a proposed patch, including null. Its instructions honor the current requested Markdown list type/count or paragraph format without post-generation repair or guaranteed compliance. Prepare a revised proposal stays in the same chat and uses saved statements, selected current documents and explicit buyer confirmation. Brief advisory source IDs come from the same exact sorted native citation pool as generic advice, with at most 20 unique permitted IDs or an empty list when none is permitted. Buyer wording describes the need and does not prove supplier capability. Earlier preparation v4/v5 and advisory v3 record decoders remain supported. Both requests retain terminal usage reporting. New IFM preparation v15 selects high effort and the existing 32,768-output-token /120-second bound before admission, permission, fingerprint and reservation; the complete selected request must fit the reserved input allowance. Advisory v8 retains its existing finite high-effort profile. Generic providers/replay keep canonical Brief preparation/advisory at 4,096 /120/low. All exact historical transports stay supported without automatic replay. Nonterminal preparation responses retain their original financial/capacity holds even when interim counts arrived. Exact v13/v14 function routes stay preserved; v15 uses a complete JSON response and retains only safe transport reason/phase codes. The earlier v9 functional success and rejected v10–v12 candidates remain linked through Implementation status; current source changes alone establish no native completion, speed or independent quality. The complete selected bound must fit unchanged native case/cost/rolling limits; it grants no extra allowance, clears no hold and starts no automatic retry. Preparation and advisory captions show observed token counts in the same chat. Earlier preparation attempts retain their own status and usage; missing attribution stays unavailable. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage. A failed preparation stays visible with deliberate Review another attempt and manual-edit choices, keeping exact reported usage and the original request.',
++    built: 'New sourcing asks for Lead preparation or independent specialist use, then creates one durable case in the chosen capability, with optional documents. New Word uploads preserve text across formatting runs and label extracted headers, footers and notes. The stored text unit is not a physical page; inspect the original for layout, embedded content and page references. Earlier stored extraction and citations remain unchanged. The unsaved composer and saved case remain in the shared agent panel, retaining its header and four-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your work follows the recorded specialist entry and saved work; a working brief alone does not assign an independent request to the Lead. Explicit same-case adoption records Lead entry without dispatching work. Brief alone advertises New sourcing case. Other specialists offer their own task chat and existing-case entry, retaining their expertise and the shared case controls. When goal-first entry is enabled, a direct task uses the same neutral sourcing case contract as New sourcing, opens its selected specialist, and can include files. Non-Brief requests are saved for review before a separate AI send. When the feature is disabled, the existing legacy direct entry remains available without initial attachments. Neither route forces the buyer through Brief or authorizes execution. AI setup links use native same-tab Settings or inline working limits. Specialist AI-use review stays in a fixed view within the existing work canvas, with Back to work and no modal or expander. Unsent wording, request identity and Research request/time limits survive approval refresh; approval alone sends nothing. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Approved preparation returns to this chat before dispatch; new approval still passes current source, task and readiness checks. An unsaved edit must be saved or cancelled before another preparation. Timeout wording retains the exact error, attempt history and unknown-usage caption. After a terminal preparation failure, a saved message can still receive ordinary advice through the existing native permission and readiness checks. The saved message is reused; preparation is not retried. Pending preparation, unresolved inputs, paused/stopped state and access restrictions still block this continuation. Case details is a fixed view in the same canvas for sources, working limits and specialist tools; Back to chat restores the same thread, composer and page position. Add/edit detail stays as a compact inline form with fine separators inside the retained conversation, preserving matching metadata and requiring an explicit source choice for attributed requirements. The narrower aligned agent header and body use one page scrollbar, with consistent form text and no nested chat/findings scrollers. One quiet outer frame and aligned full-width summary rows group confirmed requirements, proposed requirements and buyer context once; matching bounds and nonmandatory preferences stay visible beside exact values, along with unknown decisions and the confirmed version. Pending confirmation uses one compact selectable requirement list and its fully visible exact change review in the same reply; it replaces the repeated read-only requirement rows and separate confirmation block while keeping buyer context visible. Copy, metadata and headings share a compact type scale that follows the existing reading-size preference. No full value or control is collapsed. Review data, errors and observed work steps stay visible without accordion expanders. Use an existing case replaces the chat with a complete saved-case selection view, including already linked cases, while retaining the unsent Brief draft and selected files. The main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. Current source preparation v15 asks IFM/K2 for one bounded complete canonical JSON response carrying facts, matching metadata, sources and questions. Only a completed stop response is accepted. A small valid canonical example demonstrates format and supplies no actual case evidence. It returns proposal data for buyer review, requests or executes no tool or sourcing action and starts no second model turn. Unexpected tools, incomplete output, duplicate keys, non-finite values and invalid proposals are rejected. Full canonical schema and native source/value/page/identity checks remain unchanged. Requested specifications, quantities, staffing and duration stay distinct from research breadth, inventory, forecasts and buyer budget; exact bounds, units, per-item scope and nonmandatory preferences remain visible. Nothing is silently reclassified or confirmed. Ordinary Brief advisory v8 returns reply and exact source IDs only; it cannot return a proposed patch, including null. Its instructions honor the current requested Markdown list type/count or paragraph format without post-generation repair or guaranteed compliance. Prepare a revised proposal stays in the same chat and uses saved statements, selected current documents and explicit buyer confirmation. Brief advisory source IDs come from the same exact sorted native citation pool as generic advice, with at most 20 unique permitted IDs or an empty list when none is permitted. Buyer wording describes the need and does not prove supplier capability. Earlier preparation v4/v5 and advisory v3 record decoders remain supported. Both requests retain terminal usage reporting. New IFM preparation v15 selects high effort and the existing 32,768-output-token /120-second bound before admission, permission, fingerprint and reservation; the complete selected request must fit the reserved input allowance. Advisory v8 retains its existing finite high-effort profile. Generic providers/replay keep canonical Brief preparation/advisory at 4,096 /120/low. All exact historical transports stay supported without automatic replay. Nonterminal preparation responses retain their original financial/capacity holds even when interim counts arrived. Exact v13/v14 function routes stay preserved; v15 uses a complete JSON response and retains only safe transport reason/phase codes. The earlier v9 functional success and rejected v10–v12 candidates remain linked through Implementation status; current source changes alone establish no native completion, speed or independent quality. The complete selected bound must fit unchanged native case/cost/rolling limits; it grants no extra allowance, clears no hold and starts no automatic retry. Preparation and advisory captions show observed token counts in the same chat. Earlier preparation attempts retain their own status and usage; missing attribution stays unavailable. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage. A failed preparation stays visible with deliberate Review another attempt and manual-edit choices, keeping exact reported usage and the original request.',
+     pending: 'Buyers can record a version-bound review of selected extracted text and inspect the original files, but that attestation does not prove extraction or semantic completeness. Single-call AI preparation and Research remain bounded; multi-batch processing, general latency, reliability and accuracy across independently reviewed purchasing documents remain to be established. The local functional trial does not settle earlier unknown usage or external billing.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [

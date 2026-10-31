@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-import {chatText,renderBriefAiStep,completeBriefAiStep,requirementChanges,renderRequirementChanges,renderBriefDetails,updateRequirementReview} from '../src/cases/brief-chat.js';
+import {chatText,renderBriefAiStep,completeBriefAiStep,requirementChanges,renderRequirementChanges,renderBriefDetails,updateRequirementReview,initialRequirementSelection} from '../src/cases/brief-chat.js';
 import {bindGoalFirst,renderGoalWorkspace,editedRequirement} from '../src/cases/goal-first.js';
 
 const digest='a'.repeat(64),binding='b'.repeat(64);
@@ -277,7 +277,7 @@ for(const error of ['Configured model request failed: ModelTransportTimeout','Co
   data.goal_first.preparations=[{id:'preparation-timeout',status:'fallback',error,model:{attempt_id:'model-timeout',input_units:null,output_units:null}}];
   const html=renderGoalWorkspace(data);
   assert.match(html,/The AI did not finish before the request timed out/);assert.ok(html.includes(error));assert.match(html,/Usage not reported/);
-  assert.match(html,/Nothing was applied and no retry starts automatically/);assert.match(html,/data-goal-action="review-prepare"/);
+  assert.match(html,/No AI proposal was applied and no retry starts automatically/);assert.match(html,/data-goal-action="review-prepare"/);
 });
 
 test('mixed headings, paragraphs and list types form separate safe semantic blocks',()=>{
@@ -529,4 +529,49 @@ test('manual requirement revisions retain exact matching metadata and explicitly
  assert.throws(()=>editedRequirement(original,{...fields,value:'46',value_type:'text'},'recorded'),/numeric tolerance/);
  assert.throws(()=>editedRequirement(original,{...fields,operator:'contains'},'recorded'),/numeric tolerance/);
  assert.deepEqual(editedRequirement(null,fields),fields);
+});
+
+
+test('large requirement review leaves new and changed rules unselected while preserving exact confirmed rules',()=>{
+  const data=example();data.active_requirement_version=7;data.goal_first.confirmed_requirement_version=2;
+  const candidates=Array.from({length:41},(_,i)=>({id:'fact-'+i,key:'rule_'+i,label:'Requirement '+i,
+    value:'Exact complete clause '+i+' <source>',role:'supplier_requirement',state:'proposed',
+    requirement:{key:'rule_'+i,label:'Requirement '+i,value:'Exact complete clause '+i+' <source>',operator:'contains',mandatory:i!==40,source_note:'Exact source note '+i}}));
+  candidates[0].state='confirmed';candidates[1].state='confirmed';
+  data.requirements.requirements=[{...candidates[0].requirement},{...candidates[1].requirement,source_note:'Earlier source note'}];
+  data.goal_first.facts=candidates;
+  const before=JSON.stringify(data);
+  assert.equal(initialRequirementSelection(data.requirements.requirements,candidates.slice(0,40)).length,40,'small review choices stay unchanged');
+  assert.deepEqual(initialRequirementSelection(data.requirements.requirements,candidates),['fact-0']);
+  const html=renderGoalWorkspace(data),form=html.match(/<form id="goal-confirm-form"[\s\S]*?<\/form>/)[0];
+  assert.match(html,/brief-confirmation-large/);assert.match(form,/1 of 41 requirements selected/);
+  const choices=[...form.matchAll(/<input type="checkbox" name="fact" value="([^"]+)"([^>]*)>/g)];
+  assert.equal(choices.length,41);assert.deepEqual(choices.filter(m=>m[2].includes('checked')).map(m=>m[1]),['fact-0']);
+  for(let i=0;i<41;i++)assert.ok(form.includes('Exact complete clause '+i+' &lt;source&gt;'));
+  assert.match(form,/Preference/);assert.doesNotMatch(form,/<source>|data-requirement-change="added"/);
+  assert.match(form,/data-requirement-change="removed"/);assert.match(form,/Earlier source note/);
+  assert.equal(JSON.stringify(data),before);
+});
+
+test('large review starts with no proposed choices selected and tracks deliberate selection without enabling blocked cases',()=>{
+  const data=example();data.active_requirement_version=1;
+  data.goal_first.facts=Array.from({length:41},(_,i)=>({id:'fact-'+i,key:'rule_'+i,label:'Requirement '+i,value:true,
+    role:'supplier_requirement',state:'proposed',requirement:{key:'rule_'+i,label:'Requirement '+i,value:true,operator:'true',mandatory:true}}));
+  const html=renderGoalWorkspace(data),formHtml=html.match(/<form id="goal-confirm-form"[\s\S]*?<\/form>/)[0];
+  assert.match(formHtml,/0 of 41 requirements selected/);assert.doesNotMatch(formHtml,/name="fact"[^>]*checked/);
+  assert.match(formHtml,/type="submit" disabled>Confirm/);assert.doesNotMatch(formHtml,/data-requirement-change="added"/);
+  let selected=[];const output={},button={},error={},empty={},count={};
+  const nodes={'[data-confirmation-diff]':output,'button[type="submit"]':button,'.form-error':error,'[data-confirmation-empty]':empty,'[data-confirmation-selection]':count,'[data-stale-review]':{}};
+  const form={dataset:{draftVersion:'3',nativeVersion:'1',confirmedVersion:''},querySelectorAll:()=>selected,querySelector:s=>nodes[s]||null};
+  updateRequirementReview(form,data);assert.equal(button.disabled,true);assert.equal(count.textContent,'0 of 41 requirements selected');
+  selected=[{value:'fact-40'}];updateRequirementReview(form,data);
+  assert.equal(button.disabled,false);assert.equal(count.textContent,'1 of 41 requirements selected');assert.match(output.innerHTML,/Requirement 40/);assert.doesNotMatch(output.innerHTML,/Requirement 39/);
+  for(const block of ['paused','stopped','denied']){
+    const blocked=structuredClone(data);
+    if(block==='paused')blocked.goal_first.control_state='paused';
+    if(block==='stopped')blocked.status='stopped';
+    if(block==='denied')blocked.goal_first.permissions={can_control:false};
+    updateRequirementReview(form,blocked);assert.equal(button.disabled,true,block);
+  }
+  data.goal_first.draft_version=4;updateRequirementReview(form,data);assert.equal(button.disabled,true);assert.match(error.textContent,/brief changed/);
 });

@@ -156,10 +156,12 @@ class OpenAICompatibleProvider:
         self.brief_preparation_reasoning_effort = 'high' if model_id.casefold().startswith('ifm/k2-horizon') else 'low'
         self.conversation_profile = ({'max_output_tokens': 32768, 'timeout_seconds': 120, 'reasoning_effort': 'high'}
             if model_id.casefold().startswith('ifm/k2-horizon') else {})
-        self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
+        self.lead_profile = dict(self.conversation_profile)
+        self.narrative_input_bytes = 128000 if model_id.casefold().startswith('ifm/k2-horizon') else 48000
+        self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,'draft_prompt_bytes':128000,
             'units_per_request':48000,'reasoning_effort':'high','intake_reasoning_effort':'high','draft_reasoning_effort':'low',
             'review_reasoning_effort':'low','streaming':True,'session_routing':True,
-            'response_format':'none','schema_validation':'local','draft_wire_format':draft_records.VERSION,'review_wire_format':REVIEW_ALIAS_VERSION,'constrained':True}
+            'response_format':'none','saved_plan_format':'json-object-v1','response_usage_protocol':'terminal-v1','schema_validation':'local','draft_wire_format':draft_records.VERSION,'review_wire_format':REVIEW_ALIAS_VERSION,'constrained':True}
             if model_id.casefold().startswith('ifm/k2-horizon') else {})
 
     def complete(self, request: ModelRequest) -> ModelResponse:
@@ -177,6 +179,7 @@ class OpenAICompatibleProvider:
             self._brief_preparation_tool_request(request) or
             self._buffered_brief_preparation_request(request) or
             self._generic_advisory_json_request(request) or
+            self._narrative_json_request(request) or
             request.capability == 'brief' and (
                 request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10'} or
                 request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'}))
@@ -188,7 +191,7 @@ class OpenAICompatibleProvider:
         return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v13','goal-first-brief-v14'}
 
     def _buffered_brief_preparation_request(self, request):
-        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15'}
+        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15','document-brief-packet-v1'}
 
     def _research_intake_json_request(self, request):
         return bool(self.research_protocol) and request.task == 'research_intake' and request.capability == 'research' and request.prompt_version in {
@@ -205,9 +208,16 @@ class OpenAICompatibleProvider:
             'agent-conversation-v5', 'agent-conversation-v5-title-v1', 'agent-conversation-v6', 'agent-conversation-v6-title-v1',
             'agent-conversation-v7', 'agent-conversation-v7-title-v1'}
 
+    def _narrative_json_request(self, request):
+        return bool(self.research_protocol) and request.task in {
+            'brief', 'rfq', 'assessment', 'clarification', 'decision'} and request.prompt_version == 'sourcing-narrative-v4-json'
+
+    def _saved_plan_json_request(self, request):
+        return bool(self.research_protocol) and request.task == 'research_plan' and request.prompt_version == 'market-research-structured-v6-json'
+
     def _brief_json_request(self, request):
         return bool(self.research_protocol) and request.capability == 'brief' and (
-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15'} or
+            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15','document-brief-packet-v1'} or
             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'})
 
     def _brief_records_request(self, request):
@@ -239,10 +249,12 @@ class OpenAICompatibleProvider:
             from saqr.contracts.roles import validate_request
             validate_request(request)
             expected_prompt = REVIEW_PROMPT_VERSION if request.task == 'lead_review' else PROMPT_VERSION
+            output_limit = self.lead_profile.get('max_output_tokens', MAX_OUTPUT_TOKENS)
+            timeout_limit = self.lead_profile.get('timeout_seconds', MAX_TIMEOUT_SECONDS)
             if (request.prompt_version != expected_prompt or type(request.max_output_tokens) is not int
-                    or not 1 <= request.max_output_tokens <= MAX_OUTPUT_TOKENS
+                    or not 1 <= request.max_output_tokens <= output_limit
                     or type(request.timeout_seconds) not in (int, float)
-                    or not 0 < request.timeout_seconds <= MAX_TIMEOUT_SECONDS
+                    or not 0 < request.timeout_seconds <= timeout_limit
                     or request.session_id is not None):
                 raise ModelUnavailable('Invalid bounded Lead request', attribution={'not_sent': True})
             try:
@@ -346,7 +358,7 @@ class OpenAICompatibleProvider:
                     body['response_format']={'type':'json_schema','json_schema':{
                         'name':'saqr_response','strict':True,'schema':schema}}
                     body['stream_options']={'include_usage':True}
-                elif self._brief_json_request(request) or self._research_intake_json_request(request) or self._generic_advisory_json_request(request):
+                elif self._brief_json_request(request) or self._research_intake_json_request(request) or self._generic_advisory_json_request(request) or self._narrative_json_request(request) or self._saved_plan_json_request(request):
                     # Constrain final-answer syntax, not the recursive native
                     # schema or reasoning channel. Request the terminal usage
                     # event explicitly; absent totals still remain unknown.
@@ -365,6 +377,12 @@ class OpenAICompatibleProvider:
             else:
                 body['response_format']={'type':'json_schema','json_schema':{
                     'name':'saqr_response','strict':True,'schema':schema}}
+        usage_wire = request.response_schema.get('x-saqr-response-usage')
+        if usage_wire is not None:
+            if (usage_wire != 'terminal-v1' or request.task not in {'research_plan','research_review'}
+                    or not self.research_protocol or body.get('stream') is not True):
+                raise ModelUnavailable('Invalid declared research usage protocol', attribution={'not_sent':True})
+            body['stream_options'] = {'include_usage':True}
         return body
 
     def _complete(self, request: ModelRequest, *, capture_usage) -> ModelResponse:
@@ -569,6 +587,8 @@ class OpenAICompatibleProvider:
         except (SchemaValidationError,Unresolvable) as exc:
             error=failure('Configured model returned JSON that failed its complete local response schema')
             error.attribution['response_schema_failed']=True
+            from saqr.model_service.validation import schema_diagnostic
+            error.attribution['validation_detail']=schema_diagnostic(exc)
             raise error from exc
         except (KeyError, IndexError, TypeError, AttributeError, ValueError) as exc:
             raise failure("Configured model returned malformed structured output") from exc

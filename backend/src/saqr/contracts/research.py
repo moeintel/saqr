@@ -3,6 +3,9 @@ from decimal import Decimal
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_serializer
 from saqr.contracts.supplier_index import CollectionJob
+from saqr.contracts.goal_first import MAX_WORKING_FACTS
+
+MAX_RESEARCH_CONDITIONS = MAX_WORKING_FACTS + 4
 
 
 class ResearchStart(BaseModel):
@@ -93,7 +96,7 @@ class ResearchCandidate(BaseModel):
     summary: str = Field(min_length=3, max_length=800)
     fit: Literal['potential', 'partial'] = 'partial'
     claims: list[ResearchClaim] = Field(default_factory=list, max_length=8)
-    questions: list[ResearchQuestion] = Field(default_factory=list, max_length=40)
+    questions: list[ResearchQuestion] = Field(default_factory=list, max_length=MAX_RESEARCH_CONDITIONS)
 
 
 class ResearchCoverage(BaseModel):
@@ -101,7 +104,7 @@ class ResearchCoverage(BaseModel):
     area: str = Field(min_length=3, max_length=240)
     status: Literal['investigated', 'needs_supplier', 'open']
     source_ids: list[str] = Field(default_factory=list, max_length=8)
-    requirement_keys: list[str] = Field(default_factory=list, max_length=40)
+    requirement_keys: list[str] = Field(default_factory=list, max_length=MAX_WORKING_FACTS)
 
 
 class ResearchFinding(BaseModel):
@@ -148,7 +151,7 @@ class RetrievalCondition(BaseModel):
 class RetrievalAssessment(BaseModel):
     model_config = ConfigDict(extra='forbid')
     retrieval_action_id: str = Field(min_length=3, max_length=160)
-    conditions: list[RetrievalCondition] = Field(min_length=1, max_length=40)
+    conditions: list[RetrievalCondition] = Field(min_length=1, max_length=MAX_RESEARCH_CONDITIONS)
     next_step: Literal['search_more', 'inspect_current', 'clarify_buyer', 'supplier_questions',
                        'collection_gap', 'review_findings', 'partial']
     reason: str = Field(min_length=3, max_length=600)
@@ -280,7 +283,7 @@ class ScreenedSource(BaseModel):
     model_config = ConfigDict(extra='forbid')
     source_ref: str
     subject_ref: str
-    checks: list[RequirementScreenCheck] = Field(default_factory=list, max_length=40)
+    checks: list[RequirementScreenCheck] = Field(default_factory=list, max_length=MAX_WORKING_FACTS)
 
 
 class RequirementScreenPool(BaseModel):

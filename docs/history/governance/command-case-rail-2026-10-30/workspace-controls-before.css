@@ -1,0 +1,29 @@
+/* Shared desktop utilities. Colours inherit the selected workspace or document frame. */
+.workspace-controls { --controls-ink:var(--ink,#142a3b);--controls-muted:var(--muted,#6a7478);--controls-line:var(--line,#dddcd4);--controls-surface:var(--white,#fffdf8);position:relative;display:flex;align-items:center;gap:9px;flex-shrink:0; }
+.workspace-controls :is(.workspace-theme,.workspace-appearance-trigger,.workspace-profile-trigger) { display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;border:1px solid var(--controls-line);border-radius:6px;background:var(--controls-surface);color:var(--controls-ink);font:600 12px/1.4 Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap; }
+.workspace-controls .workspace-theme { width:36px;padding:8px; }
+.workspace-controls :is(.workspace-appearance-trigger,.workspace-profile-trigger) { padding:6px 10px; }
+.workspace-controls svg { display:block;width:20px;height:20px;flex-shrink:0; }
+.workspace-profile { position:relative; }
+.workspace-profile-menu { position:absolute;z-index:500;right:0;top:calc(100% + 9px);width:244px;padding:7px;background:var(--controls-surface);color:var(--controls-ink);border:1px solid var(--controls-line);border-radius:9px;box-shadow:0 14px 40px #06182329;text-align:left; }
+.workspace-profile-menu[hidden] { display:none; }
+.workspace-profile-menu header { display:grid;gap:3px;padding:10px 11px 12px;border-bottom:1px solid var(--controls-line);margin-bottom:5px; }
+.workspace-profile-menu header strong { font:650 13px/1.4 Inter,Arial,sans-serif;overflow-wrap:anywhere; }
+.workspace-profile-menu header small { color:var(--controls-muted);font:400 10px/1.4 Inter,Arial,sans-serif; }
+.workspace-controls .workspace-profile-menu :is(button,a) { display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border:0;border-radius:5px;background:transparent;color:var(--controls-ink);font:500 12px/1.4 Inter,Arial,sans-serif;text-decoration:none;text-align:left;cursor:pointer; }
+.workspace-profile-menu :is(button,a):hover { background:color-mix(in srgb,var(--controls-ink) 7%,transparent); }
+.workspace-controls :is(button,a):focus-visible { outline:2px solid var(--workspace-brand-accent,#742d3e);outline-offset:3px; }
+.workspace-controls button:disabled { cursor:wait;opacity:.6; }
+.workspace-menu-divider { border-top:1px solid var(--controls-line);margin:5px; }
+.command-overview-hero>header .overview-new-case { margin-left:auto;padding:7px 10px;font-size:11px;white-space:nowrap; }
+.command-overview-hero>header h2 { white-space:nowrap; }
+.command-overview-hero>header .overview-wordmark { font-size:13px; }
+.command-overview-hero>header { gap:10px; }
+.case-controls { display:flex;align-items:center;gap:10px; }
+.editorial-v2 #case-workspace.case-refresh:not(.agent-mode) .case-header { overflow:visible; }
+/* Project document headers use z-index 101. Keep the open utility menu above them. */
+.ai-project-header { z-index:190; }
+.ai-project-header-actions { display:flex;align-items:center;gap:20px; }
+.ai-project-header .workspace-controls { --controls-ink:var(--viewer-shell-text);--controls-muted:var(--viewer-shell-muted);--controls-line:var(--viewer-shell-line);--controls-surface:var(--viewer-shell-bg); }
+.workspace-controls-notice { color:var(--viewer-shell-muted);font:12px/1.5 Inter,Arial,sans-serif; }
+@media print { .workspace-controls,.overview-new-case { display:none!important; } }

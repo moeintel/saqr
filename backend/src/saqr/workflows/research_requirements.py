@@ -9,6 +9,7 @@ from decimal import Decimal, InvalidOperation
 from time import monotonic
 
 from saqr.contracts.research import RequirementScreenReceipt, RequirementScreenCheck
+from saqr.contracts.goal_first import MAX_WORKING_FACTS
 from saqr.language.matching.gates import evaluate_gate
 from saqr.storage.database import json_digest, json_text, read_json
 from saqr.storage.vector_index import source_id
@@ -234,7 +235,7 @@ class RequirementScreen:
         self.sources = pools; result = {}
         try:
             if blocked_reason: raise ScreeningUnavailable(blocked_reason)
-            if len(self.rules) > 40: raise ScreeningUnavailable('Too many confirmed screening rules')
+            if len(self.rules) > MAX_WORKING_FACTS: raise ScreeningUnavailable('Too many confirmed screening rules')
             for rule in self.rules:
                 if rule.get('valid_until'):
                     expiry=datetime.fromisoformat(rule['valid_until']);expiry=expiry.replace(tzinfo=expiry.tzinfo or UTC)

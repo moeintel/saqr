@@ -1,0 +1,70 @@
+{
+  "backend/src/saqr/prototype.py": {
+    "before": "07a9f62ca476ec2867545bf7626276aec3e2749689e9d4a4f928a172e2e980fb",
+    "after": "21debf07c031ba18e9d4eebcf08c50a888079514195c483a357cc3f19f6dfbd4"
+  },
+  "backend/src/saqr/model_service/providers/openai_compatible.py": {
+    "before": "b842b64decb10151706a045fdb4452ce0b2208a0ec0d9a67260e55ba3aa3dc32",
+    "after": "f4b941aeb2e34fd27cdc99f9379b827bd0c31106616dc253c57879bfe2967bd5"
+  },
+  "scripts/run_prototype.py": {
+    "before": "9a7a9b8001fdddee2e773eb61bfaf462b4d338fc12f985bed8a41d472c354096",
+    "after": "f92ff251ce15735ae98a3403102dbd8a03e3ddee8ccfe51343f8e010f543a35f"
+  },
+  "tests/integration/test_prototype_allowance.py": {
+    "before": "e4073d941b04945f7f99526d255214e36d93914a3dabda1b7af0e71db2a16de0",
+    "after": "de61ef7fbfb73ec91c784af4a52125e58d515ce082abcd36c474e1578f201a96"
+  },
+  "tests/integration/test_prototype_transport.py": {
+    "before": "8843a8da9efbf5fe062ec47e321f56a3ca1413178a3cf8e3a27d90f0583dc1ec",
+    "after": "cb37199de719d125785bf480e507d23321d43a07ad4e816c298c99e7f81fa700"
+  },
+  "docs/implementation-status.md": {
+    "before": "cd755e3b4fd889d63f06cb4170cf1b369e6c16d710894cffe7bdc3ea9da28c68",
+    "after": "7388e591986a3b53ed161df3ecf59dceadbe13b835474d40064b2b190ffee5b2"
+  },
+  "docs/prototype.md": {
+    "before": "7b49a76ed730f70f46918b825d7a5065d683cd9d76c1b297dfa25728503d5261",
+    "after": "9fa2074d2230ea4fef2e6b579c2f7e86d0747438aea39c91ba7d4abf9719d5c2"
+  },
+  "docs/runbook.md": {
+    "before": "60929b9f0fa396ff5ea53acceebd3298165bf9b4c032e3128be21a5d91da3896",
+    "after": "77063a8b1ff57cdb85da276926e74c4f91d237f4dad4dbaa63c939e108eff600"
+  },
+  "backend/src/saqr/contracts/lead.py": {
+    "before": "ed80d60077d47c2005fbddd4075de3d9470d5861f79bf084a170ef71ad969d10",
+    "after": "514e86bd86f4aa08464e9f129fe7f311f005cff179c03a9d0d80c9ab7988819e"
+  },
+  "backend/src/saqr/model_service/service.py": {
+    "before": "980c7fa9647eae4271aeb4b69b0a121f7d972625ad0ceac070a347d6fb3e581c",
+    "after": "b90177e30a05bcc7cc51673708b10d44ba7abdf97fae5dab9bc049593f5ebe5d"
+  },
+  "backend/src/saqr/workflows/lead_decision.py": {
+    "before": "5fd6e2a8382307bac6759b8d964b183abb990628f0df1a5402f7cc1319148f26",
+    "after": "682021d46fd60ebbe606fb39079239615421d18683cf319bb8ba1eabc8262c7f"
+  },
+  "backend/src/saqr/workflows/lead_review.py": {
+    "before": "ca2ece918d223a530e98b53eb682ca0abb679abbc473b3bdcae0e708a56b18bd",
+    "after": "ca60da4b9cf968866ceadbd909be3b5f37ba01b3b70259a63ff92c15dfa0627a"
+  },
+  "tests/unit/test_lead_contract.py": {
+    "before": "dc741fab6a8111de3c50b17c00930fecf2f9adbe636dda175b9422a6f93b5528",
+    "after": "f40d72f5772b9dae410ad3084252ba2a21de663383083ef5072506aca0c929aa"
+  },
+  "docs/architecture.md": {
+    "before": "013b0258984a906aec56e6d05e6ea02651c33b6ca72aeba2b958443994b1595c",
+    "after": "505d009398a7061965dbf30dca10932a5b4f50e49d37b8941f6beeb00f5e5cb7"
+  },
+  "web/src/app.js": {
+    "before": "0eb653f285c4eec0192cf87416cbe0876a84bfa01a76d93d7efa643bb32ba7b0",
+    "after": "cc708f81399d7870452f1e6955e83d3cda5cc6deddcc6c9956177d465718fa48"
+  },
+  "tests/integration/test_lead_decisions.py": {
+    "before": "82a3d4b389167eefa2b62508bc9e325eb6554bae516f12715b9e7746ae92d87a",
+    "after": "dffc1a77dd6eb708c60643aef2867871297cfc78e1d0c22abd11f8cb4da18f3c"
+  },
+  "backend/src/saqr/workflows/market_research.py": {
+    "before": "3b089f668d4c288ede42d2ca8886eedf8758139ecf6972f3b3801cae35bfe4b5",
+    "after": "e1939967a7bd33183c7a119610f329140107ff01966b4ed176d9334e2150e15c"
+  }
+}

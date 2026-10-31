@@ -1,9 +1,11 @@
 """Versioned case proposals and exact buyer commands; no models or worker dispatch."""
 import sqlite3
+import re
+from decimal import Decimal
 from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 
-from saqr.contracts.goal_first import AdoptCase, Answer, Confirm, ConfirmationProposal, DraftPatch, Statement, Fact, brief_context
+from saqr.contracts.goal_first import AdoptCase, Answer, Confirm, ConfirmationProposal, DraftPatch, Statement, Fact, brief_context, MAX_WORKING_FACTS
 from saqr.contracts.schemas import RequirementInput
 from saqr.contracts.roles import capability_of
 from saqr.controls.access import AccessService
@@ -14,6 +16,12 @@ from saqr.storage.repository import new_id
 
 class BriefConflict(ValueError):
     """A rejected CAS or reused command key leaves all saved state intact."""
+
+
+def quoted_number(value, passage):
+    """Whole English-source numerals only; no digit-substring or unit inference."""
+    tokens = re.finditer(r'(?<![\w.+−-])(?<!\d,)[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\w|[.,]\d)', passage)
+    return any(Decimal(token[0].replace(',', '').replace('−', '-')) == Decimal(str(value)) for token in tokens)
 
 
 def workspace(database, case_id, connection=None):
@@ -55,11 +63,17 @@ def commercial_binding(database, case_id):
     if binding is None:
         return None
     questions = {row['question_id']: row for row in binding['questions']}
-    return {'confirmed_requirement_version': binding['confirmed_requirement_version'],
+    result = {'confirmed_requirement_version': binding['confirmed_requirement_version'],
             'control_version': (workspace(database, case_id) or {}).get('control_version'),
             'supplier_facts': [f for f in binding['facts'] if f['role'] == 'supplier_requirement'],
             'questions': [q for q in questions.values() if q['status'] == 'open' and
                           set(read_json(q['detail_json'])['blocks']) & {'qualify_supplier', 'draft_outreach', 'compare_offers'}]}
+    from saqr.storage.document_coverage import status as coverage_status
+    with database.read_snapshot() as con:
+        coverage = coverage_status(con, case_id)
+    if coverage['required']:
+        result['document_coverage'] = coverage
+    return result
 
 
 def require_goal_open(repository, case_id, connection):
@@ -127,8 +141,8 @@ class WorkingBrief:
                                     'failed_uploads': [], 'continued_without_failed': False}), case_id))
             version = case['active_requirement_version']
             requirements = self.repository.requirement_versions(case_id)[-1]['requirements']
-            if len(requirements) > 40:
-                raise BriefConflict('This case exceeds the forty-fact working-brief envelope; retain independent specialist use')
+            if len(requirements) > MAX_WORKING_FACTS:
+                raise BriefConflict('This case exceeds the working-brief fact limit; retain independent specialist use')
             facts = []
             for rule in requirements:
                 facts.append({'id': new_id('fact'), 'key': rule['key'], 'label': rule['label'],
@@ -248,7 +262,7 @@ class WorkingBrief:
                 raise ValueError('Fact provenance must quote an exact accessible native passage')
         if isinstance(fact['value'], str) and not any(fact['value'] in s['passage'] for s in fact['sources']):
             raise ValueError('A text value must occur in its exact source passage')
-        if type(fact['value']) in (int, float) and not any(str(fact['value']) in s['passage'] for s in fact['sources']):
+        if type(fact['value']) in (int, float) and not any(quoted_number(fact['value'], s['passage']) for s in fact['sources']):
             raise ValueError('A numeric fact must preserve its exact source value')
 
     def validate_patch(self, con, state, body):

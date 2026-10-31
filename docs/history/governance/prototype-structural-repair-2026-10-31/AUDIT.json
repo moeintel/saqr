@@ -1,0 +1,64 @@
+{
+  "observed_at": "2026-10-31T16:34:46.641928+00:00",
+  "changed_paths": 18,
+  "phases": [
+    {
+      "phase": "Scope and predecessor preservation",
+      "result": "pass",
+      "evidence": [
+        "SCOPE.json",
+        "BASELINE.json",
+        "before/"
+      ]
+    },
+    {
+      "phase": "Lead contract and support",
+      "result": "pass",
+      "findings": [
+        "Reason-only new prose receives full review; facts still require exact references.",
+        "Selected native action and nonprivate supplier association are explicit.",
+        "Rejected reviewer prose is not persisted; stage, fixed verdicts and attempt IDs are.",
+        "No changed ceiling, retry rule, deadline or native action authority."
+      ]
+    },
+    {
+      "phase": "Current Research and usage",
+      "result": "pass",
+      "findings": [
+        "New manifests use unified Saved-only Research, current draft records and exact full-review aliases.",
+        "Frozen authored corpus is checked before provider dispatch.",
+        "Terminal usage marker is frozen at admission and included before fingerprint/reservation.",
+        "Prior manifests and investigations retain their original protocol; no live collection."
+      ]
+    },
+    {
+      "phase": "Native end-to-end offline exercise",
+      "result": "pass",
+      "evidence": [
+        "tests/integration/test_prototype_unified.py"
+      ],
+      "limits": "Authored responses through actual HTTP parsing; not real-model quality evidence. Research remains Partial and buyer authority remains required."
+    },
+    {
+      "phase": "Browser and documents",
+      "result": "pass",
+      "evidence": [
+        "screenshots/dashboard.png",
+        "PROTECTED.json",
+        "PRESERVATION.json"
+      ],
+      "findings": [
+        "Actual navigation controls checked: Cases, Suppliers, Quotations, Evidence, Command, Supplier Intelligence, Qualification, Settings, About, AI project.",
+        "Current architecture, runbook, status and prototype instructions synchronized.",
+        "Premium design and canonical proposal unchanged. Existing prototype reopened with dispatch disabled."
+      ]
+    }
+  ],
+  "unproven": [
+    "Current IFM acceptance of the corrected Research and final Lead output.",
+    "Exact offending field and claim in earlier rejected bodies, which were not retained."
+  ],
+  "new_live_model_requests": 0,
+  "full_checks": "passed: 2889 backend, 2 skipped; 1033 frontend, syntax and build",
+  "finalized_at": "2026-10-31T16:36:14.042879+00:00"
+}

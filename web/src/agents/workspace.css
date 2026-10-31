@@ -95,9 +95,21 @@ html[data-visual-style] .editorial-v2 #case-workspace.agent-mode .case-header h1
 .agent-composer textarea::placeholder{color:var(--muted);opacity:1}
 /* The selected specialist opens within Command, beneath its existing roster. */
 .command-specialists,#command-saved-search{scroll-margin-top:calc(var(--workspace-header-height,117px) + 18px)}
-.command-agent-panel{--panel-accent:var(--role-brief);margin:16px auto 0;padding:10px 18px 16px;width:96%;max-width:none;box-sizing:border-box;border:0;border-top:1px solid color-mix(in srgb,var(--panel-accent) 22%,var(--line));border-bottom:1px solid var(--line);border-radius:0;background:linear-gradient(180deg,color-mix(in srgb,var(--panel-accent) 2%,var(--paper)),transparent 250px);box-shadow:none;overflow:visible;scroll-margin-top:calc(var(--workspace-header-height,117px) + 18px)}
+.command-agent-panel{--panel-accent:var(--role-brief);position:relative;margin:16px auto 0;padding:14px 16px 20px;width:100%;max-width:none;box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;scroll-margin-top:calc(var(--workspace-header-height,117px) + 18px)}
 .command-agent-panel[data-agent-stage=research]{--panel-accent:var(--role-research)}.command-agent-panel[data-agent-stage=qualification]{--panel-accent:var(--role-qualification)}.command-agent-panel[data-agent-stage=outreach]{--panel-accent:var(--role-outreach)}.command-agent-panel[data-agent-stage=comparison]{--panel-accent:var(--role-comparison)}
 .command-agent-panel[hidden]{display:none}
+/* A single perimeter follows the live workspace dimensions; no inner boxes. */
+.command-agent-panel[data-agent-stage=qualification]{--panel-outline-accent:var(--role-research)}
+.agent-panel-outline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;color:color-mix(in srgb,var(--panel-outline-accent,var(--panel-accent)) 80%,var(--ink))}
+.agent-panel-outline :is(rect,path){fill:none;vector-effect:non-scaling-stroke}
+.agent-panel-outline rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);rx:6px}
+.agent-panel-outline-track{stroke:var(--line);stroke-width:1;opacity:.65}
+.agent-panel-outline-light{stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;opacity:.58}
+@media(prefers-reduced-motion:no-preference){
+ /* Drawing is coordinated with the live tiles; direct loads show the finished outline. */
+ html:not(.reduced-motion) .agent-orbit-viewport[data-agent-motion] .agent-panel-outline-light{stroke-dashoffset:1}
+}
+
 .command-agent-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:0;margin-bottom:0;padding:0 0 5px;border:0;border-bottom:1px solid var(--line);color:var(--muted)}
 .agent-panel-label{margin-right:auto;font:500 9px/1.4 SaqrIntroSans,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 html[data-visual-style] .editorial-v2 .agent-inline-launcher{max-width:none;min-height:0;padding:0;background:transparent}
@@ -353,7 +365,7 @@ html[data-visual-style] #tab-content .agent-workspace .agent-heading>.workspace-
 .command-agent-panel:has(.agent-conversation-lobby){background:transparent}
 .agent-lobby-masthead>.command-agent-panel-head{min-height:34px;padding:0;border-color:color-mix(in srgb,var(--line) 50%,transparent)}
 .agent-lobby-masthead>.command-agent-panel-head :is(button,.agent-panel-label){font-size:var(--agent-meta-size)}
-.agent-lobby-head{--agent-head-padding-y:10px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--agent-portrait-width,72px) 220px;gap:12px;align-items:center;box-sizing:border-box;width:100%;min-height:132px;margin:8px auto 0;padding:var(--agent-head-padding-y) 14px;border:1px solid var(--agent-edge);border-block:2px solid color-mix(in srgb,var(--agent-detail-accent) 30%,var(--line));border-radius:6px 6px 0 0;background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 3%,var(--agent-surface)),color-mix(in srgb,var(--agent-detail-accent) 6%,var(--agent-surface)) 58%,color-mix(in srgb,var(--ink) 6%,var(--agent-surface)));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 80%,transparent)}
+.agent-lobby-head{--agent-head-padding-y:10px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--agent-portrait-width,72px) 220px;gap:12px;align-items:center;box-sizing:border-box;width:100%;min-height:132px;margin:8px auto 0;padding:var(--agent-head-padding-y) 0;border:0;border-radius:0;background:transparent;box-shadow:none}
 .agent-lobby-title{min-width:0}
 .agent-conversation-lobby .workspace-portrait{width:var(--agent-portrait-width,72px);height:var(--agent-portrait-height,88px);align-self:center;align-content:end;padding:0;gap:0;margin:0}
 .agent-conversation-lobby .workspace-photo,.agent-conversation-lobby .workspace-photo img{width:var(--agent-portrait-width,72px);height:var(--agent-portrait-height,88px)}
@@ -485,7 +497,7 @@ html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .age
 /* New work unfolds beneath a stable masthead rather than replacing the specialist. */
 .agent-lobby-masthead{position:sticky;top:var(--workspace-header-height,117px);z-index:8;background:var(--paper)}
 .agent-lobby-masthead .agent-lobby-head{margin-bottom:0}
-.agent-lobby-sheet{position:relative;box-sizing:border-box;width:94%;min-width:0;margin:-1px auto 0;padding:0 12px 18px;border:1px solid var(--agent-edge);border-top:0;border-radius:0 0 7px 7px;background:var(--agent-surface);box-shadow:none}
+.agent-lobby-sheet{position:relative;box-sizing:border-box;width:100%;min-width:0;margin:0 auto;padding:0 0 18px;border:0;border-radius:0;background:transparent;box-shadow:none}
 .agent-conversation-toolbar{padding-top:12px}
 html[data-visual-style] .editorial-v2 .command-agent-panel .agent-new-conversation{display:block;grid-template-columns:none;background:transparent;border:0;border-radius:0;box-shadow:none;gap:0;padding:14px 0 16px;border-bottom:1px solid var(--line);margin:0;min-width:0}
 .agent-new-conversation>header{display:flex;align-items:center;gap:8px;margin-bottom:9px}
@@ -573,3 +585,10 @@ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-
 .entry-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0 0 14px}.entry-modes legend{font-size:calc(12px + var(--reading-step,0px));padding:0 0 8px;color:var(--muted)}.entry-modes label{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.entry-modes label:has(input:checked){border-color:var(--workspace-brand-accent);background:color-mix(in srgb,var(--workspace-brand-accent) 6%,transparent)}.entry-modes label:focus-within{outline:2px solid var(--workspace-brand-accent);outline-offset:2px}.entry-modes input{accent-color:var(--workspace-brand-accent)}.entry-modes span{display:grid;gap:3px}.entry-modes small{font-size:calc(11px + var(--reading-step,0px));line-height:1.4;color:var(--muted)}.entry-specialist{display:grid;gap:6px;margin-bottom:12px}.entry-specialist[hidden]{display:none}.entry-specialist select{max-width:100%;padding:8px;background:var(--surface);color:inherit;border:1px solid var(--line)}
 .delegation-summary{padding:12px 0}.delegation-summary li{margin:8px 0}.context-help{font-size:12px;color:var(--muted);cursor:help}.context-help:focus-visible{outline:2px solid var(--workspace-brand-accent)}
 .agent-mode .case-journey{display:block;position:static;padding:0;background:transparent;border:0}.agent-mode .case-journey-rail{padding:10px 16px;gap:6px}.agent-mode .journey-stage{min-width:0}.agent-mode .case-journey-photo{display:none}.agent-mode .journey-stage small{font-size:calc(10px + var(--reading-step,0px))}
+
+.agent-start-attachments{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.agent-start-attachments .goal-file-label{flex:0 0 auto;width:auto}
+.agent-start-attachments .small-note{flex:1 1 12rem;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.agent-selected-files{flex:1 1 100%;font-size:var(--agent-meta-size);color:var(--muted);overflow-wrap:anywhere}.agent-selected-files:empty{display:none}
+
+.specialist-requirements{margin:0 0 12px}.specialist-requirements .goal-inline-editor{margin:8px 0 14px}

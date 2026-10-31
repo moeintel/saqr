@@ -50,13 +50,60 @@ test('Current cases is a visible navigation list and is absent from the sidebar'
  assert.match(html,/id="command-current-cases" aria-label="Saved sourcing cases"/);
  assert.doesNotMatch(source,/bindSidebarCaseMotion|sidebarCaseMotion|toggleSidebarCases/);
  assert.doesNotMatch(navigation,/api\.|fetch\(|setInterval|setTimeout|requestAnimationFrame|persist|savePreference|\.sort\(/);
- assert.ok(html.indexOf('Recent activity')<html.indexOf('aria-label="Current cases"'));
+ assert.ok(html.indexOf('aria-label="Current cases"')<html.indexOf('Recent activity'));
 });
 test('Current cases retains the full saved list beside the region-filtered map',()=>{
  const saved=[item({id:'dubai',title:'Dubai request',location:{region:'dubai'},run:{status:'blocked'}}),item({id:'abudhabi',title:'Abu Dhabi request',location:{region:'abu_dhabi'},run:{status:'waiting'}})];
  const html=renderSourcingDesk(saved,{region:'Dubai',filter:'Needs you'});
- assert.doesNotMatch(html,/case-ticker|pause-case-ticker/);assert.match(html,/Sourcing overview/);assert.match(html,/data-action="new-request"/);
+ assert.doesNotMatch(html,/case-ticker|pause-case-ticker/);assert.match(html,/Your cases/);assert.match(renderWorkspaceNavigation(),/id="new-request"/);
  const list=html.match(/id="command-current-cases"[\s\S]*?<\/nav>/)?.[0];
  assert.match(list,/Dubai request/);assert.match(list,/Abu Dhabi request/);
  const scenario=renderSourcingDesk(saved,{mode:'scenario'});assert.match(scenario,/data-desk-case="scenario-/);assert.doesNotMatch(scenario,/case-ticker/);
+});
+
+
+test('Command supplies all saved cases to the height-fit preview with the full count and All cases destination',()=>{
+ for(const count of [0,1,2,3,10,30]){
+  const saved=records(count),before=JSON.stringify(saved),html=renderSourcingDesk(saved);
+  const list=html.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
+  const shown=[...list.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(shown,saved.map(c=>c.id));
+  assert.match(html,new RegExp(`<span class="count">${count}<\/span>`));
+  assert.match(html,/data-action="all-cases"/);
+  if(count) assert.ok(html.includes(`View all ${count} cases`));
+  assert.equal(JSON.stringify(saved),before);
+ }
+ const scenario=renderSourcingDesk([],{mode:'scenario'}),list=scenario.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
+ assert.equal((list.match(/data-desk-case="scenario-/g)||[]).length,10);
+ assert.match(scenario,/View all 10 cases/);
+});
+
+test('compact rows use saved references independent of position and retain accessible status and full text',()=>{
+ const saved=[item({id:'case-a',display_reference:'PR-207',title:'Long supplier request',status:'stopped'}),item({id:'case-b',display_reference:'PR-042'}),item({id:'case-abcdefgh'})];
+ const view=currentCaseView(saved,{compact:true,currentId:'case-b'});
+ const references=markup=>[...markup.matchAll(/class="case-preview-reference">([^<]+)</g)].map(m=>m[1]);
+ assert.deepEqual(references(view.markup),['PR-207','PR-042','ABCDEFGH']);
+ assert.deepEqual(references(currentCaseView([...saved].reverse(),{compact:true}).markup),['ABCDEFGH','PR-042','PR-207']);
+ assert.doesNotMatch(view.markup,/<small>|case-preview-number/);
+ assert.match(view.markup,/data-case="case-b"[^>]*aria-current="page"/);
+ assert.match(view.markup,/aria-label="PR-207 · Long supplier request · [^"]+ · 2 suppliers"/);
+ assert.match(view.markup,/role="tooltip"/);
+ assert.doesNotMatch(currentCaseView(saved).markup,/case-preview-reference/);
+ const unsafe=currentCaseView([item({display_reference:'<bad "reference>'})],{compact:true});
+ assert.ok(unsafe.markup.includes('&lt;bad &quot;reference&gt;'));assert.doesNotMatch(unsafe.markup,/<bad/);
+ assert.match(currentCaseView([],{compact:true,error:'offline'}).markup,/Saved cases unavailable/);
+});
+
+
+test('All cases opens the complete illustrative list in scenario mode and the portfolio for saved cases',async()=>{
+ const fn=source.slice(source.indexOf('function openDeskCases()'),source.indexOf('function renderDesk({ playFalcon'));
+ let destination=null,rendered=0,focused=0,scrolled=0,allowed=true;
+ const state={deskMode:'scenario',filter:'Needs you',deskRegion:'Dubai',deskAgent:'research'};
+ const heading={focus:()=>focused++,scrollIntoView:()=>scrolled++};
+ const context={state,openPortfolio:async page=>{destination=page;},showError:()=>{},canNavigate:()=>allowed,renderDesk:()=>rendered++,updateUrl:()=>{},motionIsReduced:()=>true,$:()=>({querySelector:()=>heading})};
+ vm.runInNewContext(fn+'\nthis.openCases=openDeskCases;',context);
+ context.openCases();assert.equal(destination,null);assert.equal(rendered,1);assert.equal(focused,1);assert.equal(scrolled,1);
+ assert.equal(state.filter,'All');assert.equal(state.deskRegion,'all');assert.equal(state.deskAgent,'all');
+ allowed=false;context.openCases();assert.equal(rendered,1);
+ state.deskMode='recorded';await context.openCases();assert.equal(destination,'cases');assert.equal(rendered,1);
 });

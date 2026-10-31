@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {renderGoalEntry,SOURCING_EXAMPLES} from '../src/cases/sourcing-entry.js';
 import {bindGoalFirst,renderGoalWorkspace} from '../src/cases/goal-first.js';
-import {renderBriefDetails} from '../src/cases/brief-chat.js';
+import {renderBriefDetails,renderGoalInputSettlement} from '../src/cases/brief-chat.js';
 import {workspaceHeading} from '../src/components/workspace-shell.js';
 import {AGENTS,renderAgentLobby} from '../src/agents/workspace.js';
 
@@ -41,16 +41,16 @@ function controller(t,{uploadFails=false,createFailsOnce=false,canPrepare=true}=
   const previous=globalThis.document;
   globalThis.document={createElement:()=>({setAttribute(){},addEventListener(){}}),getElementById:()=>null};
   t.after(()=>{globalThis.document=previous;});
-  const events=[],keys=[],data={id:'case-example',brief_assistance:{can_send:canPrepare},goal_first:{draft_version:1,input_version:1}};
+  const events=[],keys=[],bodies=[],data={id:'case-example',brief_assistance:{can_send:canPrepare},goal_first:{draft_version:1,input_version:1}};
   let creates=0;
   const api={
-    async createSourcing(body){events.push('create');keys.push(body.request_key);if(createFailsOnce&&++creates===1)throw new Error('Connection interrupted');return {id:data.id};},
+    async createSourcing(body){events.push('create');keys.push(body.request_key);bodies.push(body);if(createFailsOnce&&++creates===1)throw new Error('Connection interrupted');return {id:data.id};},
     async uploadDocument(id,file){events.push('upload');if(uploadFails)throw new Error('Upload interrupted');return {id:'doc-one',extraction_status:'extracted'};},
     async finalizeGoalInputs(id,body){events.push('settle');assert.deepEqual(body.document_ids,['doc-one']);},
     async prepareGoal(){events.push('prepare');},
   };
   const bound=bindGoalFirst({api,getCase:()=>data,openCase:async(id,view)=>events.push('open:'+view),refresh:async()=>events.push('refresh'),notice:()=>events.push('notice'),onCreated:()=>events.push('created')});
-  return {bound,events,keys};
+  return {bound,events,keys,bodies};
 }
 
 test('entry opens the same Brief case before preparation and has no modal operation',async t=>{
@@ -78,6 +78,24 @@ test('an uncertain create retry retains its key; a new completed case receives a
   assert.notEqual(keys[1],keys[2]);
 });
 
+
+test('unsettled documents can be reviewed in the selected specialist workspace',()=>{
+  const data={goal_first:{input_state:'awaiting_inputs'},documents:[{id:'doc',filename:'scope.docx',extraction_status:'failed'}]};
+  const html=renderGoalInputSettlement(data,'research');
+  assert.match(html,/id="goal-inputs-form" data-agent="research"/);
+  assert.match(html,/scope\.docx/);
+  assert.match(html,/continue_without_failed/);
+  data.goal_first.input_state='ready';assert.equal(renderGoalInputSettlement(data,'research'),'');
+});
+
+test('every specialist saves through the same case contract without starting AI automatically',async t=>{
+  for(const stage of ['research','qualification','comparison','outreach']){
+    const {bound,events,bodies}=controller(t);
+    await bound.start('A specialist sourcing request',[],stage,'specialist_task','specialist');
+    assert.deepEqual(events,['create','open:agent-'+stage,'created','refresh']);
+    assert.equal(bodies[0].entry_capability,stage);assert.equal(bodies[0].entry_intent,'specialist_task');
+  }
+});
 test('invalid attachment selection cannot create a case',async t=>{
   const {bound,events}=controller(t);
   await assert.rejects(bound.start('Example',Array(9).fill({size:1})),/up to 8/);

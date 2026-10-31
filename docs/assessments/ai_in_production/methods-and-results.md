@@ -2,7 +2,7 @@
 
 Current software successor · 24 October 2026. Shared admission/drain, native case timing/accounting, four executable controller policies and an isolated predecessor-schema/receipt restore rehearsal now have software paths and engineering checks. The independent 40-case/240-run study, real class GPU work and target-host validation remain unrun. No result table is filled from fixture execution. See the [execution evidence](../../reviews/2026-10-24-course-runtime-completion/index.html).
 
-Current evidence summary · 23 October 2026. The approved Master targets are planned acceptance criteria, not achieved results. Master v2.9 is the single active Production proposal. The former eleven-section companion is frozen in [History](../../history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md).
+Dated evidence summary · 23 October 2026; proposal ownership aligned on 31 October 2026. The approved Master targets are planned acceptance criteria, not achieved results. Master v3.0 is the single active Production proposal. The former eleven-section companion is frozen in [History](../../history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md).
 
 ## Latest bounded real-model functional result
 
@@ -10,7 +10,7 @@ The [Saved-only result](../../governance/implementation/draft-records-2026-10-23
 
 The trial preserved all 616 private Needs review suppliers and 2,414 imported records/grants. It made no new collection request, supplier message, purchase or executed handover. It retained known/uncertain usage and prior failures. Its free API charge does not price hosting, reviewer work or GPU operation.
 
-This establishes one bounded Saved-only functional path. Independent relevance, supplier suitability/availability/terms, five-supplier coverage, the full five-role live journey, target-host performance and buyer benefit remain unproven.
+This establishes one bounded Saved-only functional path. Independent relevance, supplier suitability/availability/terms, five-supplier coverage, the full four-role live journey, target-host performance and buyer benefit remain unproven.
 
 ## Earlier zero-model fixture result
 

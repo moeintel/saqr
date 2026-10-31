@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-30",
+  "scope": "SCOPE.json",
+  "checks": {
+    "frontend_syntax": "passed",
+    "frontend_tests": "1026 passed, 0 failed",
+    "frontend_build": "passed"
+  },
+  "browser": {
+    "drawing": [
+      {
+        "animation": "0.65s linear both agent-panel-draw",
+        "filter": "drop-shadow(rgb(136, 89, 64) 0px 0px 0.624994px)",
+        "offset": "0.875028px",
+        "opacity": "0.706249",
+        "side": "left",
+        "width": "1.25px"
+      },
+      {
+        "animation": "0.65s linear both agent-panel-draw",
+        "filter": "drop-shadow(rgb(136, 89, 64) 0px 0px 0.624994px)",
+        "offset": "0.875028px",
+        "opacity": "0.706249",
+        "side": "right",
+        "width": "1.25px"
+      }
+    ],
+    "settled": {
+      "borders": [
+        {
+          "filter": "drop-shadow(rgba(0, 0, 0, 0) 0px 0px 0px)",
+          "offset": "0px",
+          "opacity": "0.58",
+          "side": "left",
+          "width": "1px"
+        },
+        {
+          "filter": "drop-shadow(rgba(0, 0, 0, 0) 0px 0px 0px)",
+          "offset": "0px",
+          "opacity": "0.58",
+          "side": "right",
+          "width": "1px"
+        }
+      ],
+      "overflow": false,
+      "url": "http://127.0.0.1:4310/?view=desk&map_region=Dubai&agent=research"
+    }
+  },
+  "observed": [
+    "Both drawing strokes have a 650ms animation and identical sampled offsets.",
+    "Both settle at zero dash offset, 1px stroke, 0.58 opacity and transparent glow.",
+    "Current Supplier Intelligence workspace, Dubai filter and page bounds remain intact."
+  ],
+  "preview": "/tmp/saqr-subtle-border.png"
+}

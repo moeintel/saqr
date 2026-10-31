@@ -19,7 +19,7 @@ export function renderAgentGuide(options = {}) {
   const returnNotice=()=>`<aside class="agent-guide-return" aria-labelledby="agent-guide-return-title">${heading(2,'When work returns','agent-guide-return-title')}<p>${escape(item.loop)}</p></aside>`;
   const authority=()=>`<section class="agent-guide-authority" aria-labelledby="agent-guide-authority">${heading(1,'The buyer decides','agent-guide-authority')}<p>${escape(item.boundary)}</p></section>`;
   const architecture=(withReturn=true)=>{
-    const titles={team:'From purchasing need to buyer decision',brief:'From request to confirmed brief',qualification:'From supplier evidence to checked requirements',outreach:'From supplier question to recorded answer',commercial:'From quotations to an explained comparison'};
+    const titles={team:'From purchasing need to buyer decision',brief:'From request to a supported decision',qualification:'From supplier evidence to checked requirements',outreach:'From supplier question to recorded answer',commercial:'From quotations to an explained comparison'};
     const map=group==='research'?researchArchitecture:{
       title:titles[group],subtitle:'One main flow. Decisions and unanswered questions stay visible.',input:item.start,
       stages:item.steps.map(([label,title,text],index)=>({title:`${index+1}. ${title}`,text,label:group==='team'?label:'',frame:index===0?'check':group==='outreach'&&index===2?'optional':'',note:group==='outreach'&&index===2?'Live supplier messages disabled':''})),output:item.result,

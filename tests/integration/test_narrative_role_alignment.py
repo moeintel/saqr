@@ -4,9 +4,9 @@ from saqr.model_service.service import ReplayModelService
 from saqr.contracts.roles import OWNERS, ROLE_GUIDANCE_LABELS
 
 @pytest.mark.parametrize('surface,role,agent,prompt_version',[
-    ('rfq','Outreach & Negotiation Agent','outreach','sourcing-narrative-v3-rfq-role'),
-    ('brief','Sourcing Brief Agent','brief','sourcing-narrative-v2-bounded'),
-    ('clarification','Outreach & Negotiation Agent','outreach','sourcing-narrative-v2-bounded'),
+    ('rfq','Outreach & Negotiation Agent','outreach','sourcing-narrative-v4-json'),
+    ('brief','Sourcing Brief Agent','brief','sourcing-narrative-v4-json'),
+    ('clarification','Outreach & Negotiation Agent','outreach','sourcing-narrative-v4-json'),
 ])
 def test_narrative_role_matches_attribution_without_changing_case_or_sending(client,surface,role,agent,prompt_version):
     requests=[]

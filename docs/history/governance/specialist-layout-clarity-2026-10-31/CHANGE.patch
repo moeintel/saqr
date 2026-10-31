@@ -1,0 +1,161 @@
+--- a/web/src/components/workflow-view.js
++++ b/web/src/components/workflow-view.js
+@@ -41,7 +41,7 @@
+     return !["no-quote", "incomplete"].includes(focus.key);
+   });
+   const recorded = [
+-    Boolean((caseData.requirements?.requirements || caseData.current_requirements || []).length || completedSteps.has("brief")),
++    Boolean((caseData.requirements?.requirements || caseData.current_requirements || []).length || caseData.goal_first?.facts?.length || completedSteps.has("brief")),
+     Boolean((caseData.suppliers || []).length || activity.research || completedSteps.has("research")),
+     Boolean(hasQualification || activity.qualification || completedSteps.has("qualification")),
+     Boolean((caseData.messages || []).length || (caseData.quotations || []).length || completedSteps.has("outreach")),
+@@ -54,7 +54,7 @@
+     && checkRows.every((row) => !row.is_stale && row.gates?.length > 0
+       && row.gates.every((gate) => ["pass", "fail"].includes(gate.status)));
+   const completed = [
+-    recorded[0] && !buyerQuestions,
++    caseData.goal_first ? Boolean(caseData.goal_first.confirmed_requirement_version != null && caseData.goal_first.confirmed_requirement_version === caseData.active_requirement_version && !buyerQuestions) : recorded[0] && !buyerQuestions,
+     completedSteps.has("research") || activity.research?.status === "ready_for_qualification",
+     Boolean(currentChecks),
+     Boolean((caseData.messages || []).some((message) =>
+@@ -77,15 +77,16 @@
+ 
+ export function renderCaseJourney(caseData, motion = {}, preferences = {}) {
+   const journey = recordedJourney(caseData);
+-  return `<nav class="case-journey-rail" aria-label="Sourcing journey">${STAGES.map(([key, name, output, view], index) => {
+-    const state = index === journey.current ? "current"
++  const independent = Boolean(caseData.goal_first);
++  return `${independent ? '<p class="case-work-areas-caption">Case activity · work areas can be used independently</p>' : ''}<nav class="case-journey-rail${independent ? ' independent-areas' : ''}" aria-label="${independent ? 'Case work areas' : 'Sourcing journey'}">${STAGES.map(([key, name, output, view], index) => {
++    const state = !independent && index === journey.current ? "current"
+       : journey.completed[index] ? "complete"
+       : journey.recorded[index] ? "recorded" : "not-recorded";
+     const status = journey.completed[index] ? "Complete"
+       : journey.recorded[index] ? "Recorded · incomplete" : "Not recorded";
+     const observed = motion.stage === key || motion.stage === ROLES[index]?.[0];
+     const live = caseRoleIsWorking(caseData, ROLES[index][0]);
+-    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""} ${live ? "is-live" : ""}" data-agent-stage="${ROLES[index][0]}" title="${ROLES[index][1]}" data-view="${view}" aria-label="${name}: ${live ? "Working · incomplete" : status}" aria-current="${state === "current" ? "step" : "false"}"><span class="journey-index">0${index + 1}</span>${agentAvatar(ROLES[index][0],preferences,"case-journey-photo")}<span><strong>${name}</strong><small>${live ? "Working · incomplete" : `${output} · ${status}`}</small></span><i aria-hidden="true">${live ? '<span class="case-live-dots"><b></b><b></b><b></b></span>' : journey.completed[index] ? "✓" : journey.recorded[index] ? "•" : "—"}</i></button>`;
++    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""} ${live ? "is-live" : ""}" data-agent-stage="${ROLES[index][0]}" title="${ROLES[index][1]}" data-view="${view}" aria-label="${name}: ${live ? "Working · incomplete" : status}"${independent ? '' : ` aria-current="${state === "current" ? "step" : "false"}"`}>${independent ? '' : `<span class="journey-index">0${index + 1}</span>`}${agentAvatar(ROLES[index][0],preferences,"case-journey-photo")}<span><strong>${name}</strong><small>${live ? "Working · incomplete" : `${output} · ${status}`}</small></span><i aria-hidden="true">${live ? '<span class="case-live-dots"><b></b><b></b><b></b></span>' : journey.completed[index] ? "✓" : journey.recorded[index] ? "•" : "—"}</i></button>`;
+   }).join("")}</nav>`;
+ }
+ 
+--- a/web/src/agents/orbit.js
++++ b/web/src/agents/orbit.js
+@@ -112,7 +112,8 @@
+  const top=Math.min(...bounds.map(rect=>rect.top)),bottom=Math.max(...bounds.map(rect=>rect.bottom));
+  const naturalTop=body.getBoundingClientRect().top-(Number.parseFloat(body.style.getPropertyValue('--case-frame-offset'))||0);
+  body.style.setProperty('--case-frame-offset',`${top-naturalTop}px`);
+- body.style.setProperty('--case-frame-height',`${bottom-top}px`);
++ // An open conversation can grow indefinitely; the case rail stays compact.
++ body.style.setProperty('--case-frame-height',`${viewport.dataset.agentView==='workspace'?360:bottom-top}px`);
+  const rows=[...list.querySelectorAll('.command-list-row')];
+  list.style.flex='0 0 auto';
+  rows.forEach(row=>{row.hidden=false;});
+--- a/web/src/workspace-appearance.css
++++ b/web/src/workspace-appearance.css
+@@ -1628,7 +1628,7 @@
+ #workspace-content .command-case-rail>footer{display:flex;flex:none;justify-content:flex-end;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+ #workspace-content .command-case-rail>footer .text-button{padding:3px 0;border:0;background:transparent;color:var(--muted);font:500 10px/1.4 var(--workspace-heading-face)}
+ #workspace-content .command-case-rail .command-current-list{display:flex;flex:1;flex-direction:column;max-height:none;overflow:visible;gap:0}
+-#workspace-content .command-case-rail .command-list-row{position:relative;display:grid;grid-template-columns:minmax(0,52px) minmax(0,1fr) 5px;flex:1 0 auto;align-items:center;align-content:center;gap:7px;padding:7px 0;min-height:30px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:0}
++#workspace-content .command-case-rail .command-list-row{position:relative;display:grid;grid-template-columns:minmax(0,52px) minmax(0,1fr) 5px;flex:0 0 auto;align-items:center;align-content:center;gap:7px;padding:7px 0;min-height:30px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:0}
+ #workspace-content .command-case-rail .case-preview-reference{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font:400 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+ #workspace-content .command-case-rail .command-list-row>.saved-search-hint{display:block;text-align:left;white-space:normal}
+ #workspace-content .command-case-rail .command-list-row:is(:hover,:focus-visible)>.saved-search-hint{opacity:1;visibility:visible}
+--- a/web/src/app-consistency.css
++++ b/web/src/app-consistency.css
+@@ -39,12 +39,10 @@
+ 
+   /* Let the agent area reflow by its own width, independent of the page sidebar. */
+   @container specialist-area (max-width:720px) {
+-    #workspace #workspace-content .agent-lobby-head { --agent-portrait-shift:0px;grid-template-columns:minmax(0,1fr) var(--agent-portrait-width); }
++    #workspace #workspace-content .agent-lobby-head { --agent-portrait-shift:0px;grid-template-columns:minmax(0,1fr) minmax(48px,var(--agent-portrait-width)) minmax(120px,27%); }
+     #workspace #workspace-content .agent-lobby-head>.agent-desk-connections {
+-      grid-column:1 / -1;grid-row:2;padding:10px 0 0;border-left:0;border-top:1px solid var(--line);
++      grid-column:3;grid-row:1;padding:0 0 0 10px;border-left:1px solid var(--line);border-top:0;
+     }
+-    #workspace #workspace-content .agent-lobby-head .agent-desk-connections ul { display:flex;flex-wrap:wrap;gap:6px 16px;padding-left:0; }
+-    #workspace #workspace-content .agent-lobby-head .agent-desk-connections li { border:0; }
+   }
+ 
+   /* Long conversations and results belong to the page, not nested vertical panes. */
+@@ -60,6 +58,8 @@
+   #workspace #workspace-content .agent-focus-layout {
+     grid-template-columns:minmax(0,3fr) minmax(20rem,2fr);overflow:visible;align-items:start;
+   }
++  #workspace #workspace-content .case-work-areas-caption { margin:8px 0 0; color:var(--muted); font:500 11px/1.4 var(--saqr-ui-font); }
++  #workspace #workspace-content .independent-areas .journey-stage::after { display:none; }
+   /* Reports need a readable measure inside the fleet column, not viewport width. */
+   @container specialist-area (max-width:960px) {
+     #workspace #workspace-content .agent-focus-layout { grid-template-columns:minmax(0,1fr); }
+--- a/web/tests/agent-orbit.test.js
++++ b/web/tests/agent-orbit.test.js
+@@ -306,7 +306,7 @@
+  const rows=Array.from({length:6},()=>({hidden:false,getBoundingClientRect:()=>({height:70}),contains(node){return node===this;}}));
+  const list={style:{},querySelectorAll:()=>rows,getBoundingClientRect:()=>({top:listTop})};
+  const footer={getBoundingClientRect:()=>({height:32}),querySelector:()=>({focus(){focused=true;}})};
+- const rail={querySelector:s=>s==='footer'?footer:list,getBoundingClientRect:()=>({bottom:frame.dataset.agentView==='workspace'?685:fleetBottom-15})};
++ const rail={querySelector:s=>s==='footer'?footer:list,getBoundingClientRect:()=>({bottom:frame.dataset.agentView==='workspace'?fleetTop+Number.parseFloat(properties['--case-frame-height'])-15:fleetBottom-15})};
+  const entry={querySelector:s=>s==='.command-case-body'?body:rail,ownerDocument:{activeElement:null}};
+  const frame={dataset:{agentView:'roster'},closest:()=>entry,querySelectorAll:()=>[{getBoundingClientRect:()=>({top:fleetTop,bottom:fleetBottom})}],querySelector:()=>({getBoundingClientRect:()=>({top:140,bottom:700})})};
+  fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,true,true,true]);
+@@ -316,8 +316,8 @@
+  assert.deepEqual(rows.map(r=>r.hidden),[false,false,true,true,true,true]);assert.equal(focused,true);
+  assert.equal(properties['--case-frame-offset'],'40px');assert.equal(properties['--case-frame-height'],'210px');
+  listTop=200;fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[true,true,true,true,true,true]);
+- frame.dataset.agentView='workspace';fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,false,false,false]);
+- assert.equal(properties['--case-frame-height'],'610px','expanded panel bottom and compact tile top share the frame');
++ frame.dataset.agentView='workspace';fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,true,true,true,true]);
++ assert.equal(properties['--case-frame-height'],'360px','expanded workspace does not stretch the case rail');
+  frame.dataset.agentView='roster';listTop=100;fleetBottom=400;fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,true,true,true]);
+  assert.equal(list.style.flex,'','natural-size measurement is cleared');
+ });
+--- a/web/tests/buyer-workspace.test.js
++++ b/web/tests/buyer-workspace.test.js
+@@ -506,6 +506,18 @@
+   assert.equal((html.match(/class="journey-stage current/g) || []).length, 1);
+ });
+ 
++test("goal-first work areas do not imply a mandatory sequence or confirm proposed facts", () => {
++  const item = caseRecord({requirements:{requirements:[]},current_requirements:[],run:null,goal_first:{facts:[{state:'proposed'}],confirmed_requirement_version:null}});
++  const journey = recordedJourney(item);
++  assert.equal(journey.recorded[0],true);
++  assert.equal(journey.completed[0],false);
++  const html=renderCaseJourney(item);
++  assert.match(html,/Case activity · work areas can be used independently/);
++  assert.match(html,/Define: Recorded · incomplete/);
++  assert.doesNotMatch(html,/journey-index|aria-current="step"/);
++  assert.equal((html.match(/data-agent-stage=/g)||[]).length,5);
++});
++
+ test("a current decision package activates the recorded Decide stage", () => {
+   const item = caseRecord({
+     latest_decision_package: {
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -1,4 +1,8 @@
+ # Saqr implementation status
++
++## Specialist workspace clarity · 31 October 2026
++
++The goal-first case view now presents five unnumbered work areas as independently accessible capabilities under four roles; it does not infer an active step from the last recorded area. Proposed Brief facts count as recorded work, not confirmed completion. The case rail stays at a compact 360px in an open specialist workspace with fixed-height rows; the roster still aligns it to the fleet. Connections stays to the right of the portrait in the contained desktop layout. Specialist destinations, native state, approvals and the existing visual theme remain unchanged. [Bounded change and verification](history/governance/specialist-layout-clarity-2026-10-31/REPORT.md).
+ 
+ ## Brief document capacity · 31 October 2026
+ 
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -197,3 +197,6 @@
+ 
+ 
+ Brief preparation accepts a complete, exact selected-source context up to 64,000 encoded bytes. Larger inputs fail before a provider call; no document content is silently truncated. The request still reserves its complete input and output bounds and remains subject to source permission, response validation and buyer review.
++
++
++Goal-first case work is presented as five unnumbered capability areas with direct links to existing case views; no active step is inferred from the last recorded area. Proposed Brief facts are recorded, but completion requires the current confirmed requirement version. The compact case rail stays 360px tall in an open specialist workspace, and Connections remains beside the portrait as the specialist column contracts. These are projections of native state, not workflow or authority changes.
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -209,3 +209,6 @@
+ 
+ 
+ Brief preparation accepts up to 64,000 encoded bytes of selected complete context. Larger selections stop before model dispatch; use a smaller explicitly selected source set rather than assuming a partial document was analyzed. Saved proposed facts still require buyer review.
++
++
++In a goal-first case, the five unnumbered work areas link to the existing case views; they are not a required order or five separate agents. A Brief with proposed facts is recorded but incomplete until its current requirements are explicitly confirmed. The compact case list shows whole rows and links to all cases; opening or growing the specialist workspace does not expand its rows.

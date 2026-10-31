@@ -49,7 +49,7 @@ test('Command badges show role-relevant tools and direct avatar access without n
   assert.match(html, /aria-label="Change Supplier Intelligence avatar"/);
 });
 
-test('Command presents one set of five specialists before the map in visual and keyboard order', () => {
+test('Command presents one set of four specialists before the map in visual and keyboard order', () => {
   for (const view of [{}, {mode:'scenario'}, {loadError:'Saved cases unavailable'}, ...['brief','research','qualification','outreach','comparison'].map(agent => ({agent,mode:'recorded'}))]) {
     const html = renderSourcingDesk(cases, view);
     assert.doesNotMatch(html,/<header class="command-welcome">/);
@@ -66,13 +66,14 @@ test('Command presents one set of five specialists before the map in visual and 
       assert.match(aboveMap, new RegExp(`data-focus-agent="${view.agent}"`));
       assert.match(aboveMap, /aria-label="Return to Command"/);
     }
-    assert.match(html.slice(dashboard), /data-action="expand-map"/);
-    assert.match(html.slice(0,specialists), /data-action="new-request"/);
+    assert.match(aboveMap, /class="command-map-heading"[\s\S]*data-action="expand-map"/);
+    assert.match(html.slice(0,specialists), /data-action="all-cases"/);
   }
   const firstVisit = renderSourcingDesk([]);
-  assert.match(firstVisit, /choose a specialist\./);
+  assert.match(firstVisit, /No saved cases yet/);
+  assert.match(firstVisit, /data-agent-new="brief"/);
   assert.match(firstVisit, /Current cases/);
-  assert.doesNotMatch(firstVisit.match(/<section class="command-overview-hero"[\s\S]*?<\/section>/)[0], /specialist above\./);
+  assert.doesNotMatch(firstVisit, /command-overview-hero/);
 });
 
 test('opening one workspace selects exactly its badge without changing figures, authority or actions', () => {
@@ -432,5 +433,11 @@ test('condensed status is read-only and retains the full-board inspectors and wo
   assert.equal(state.replace(/saqr-family-\d+/g,'saqr-family-ID'),work.replace(/saqr-family-\d+/g,'saqr-family-ID'));
   for(const control of ['badge-work','badge-autonomy','connection-plug','avatar-edit-icon','badge-launch'])
    assert.equal((html.match(new RegExp(`class="${control}"`,'g'))||[]).length,1);
+ }
+});
+
+test('failed, changed and uncertain native work needs attention rather than appearing saved',()=>{
+ for(const status of ['failed','changed','uncertain']) {
+  assert.equal(badgeWork({stage:'outreach',current:{step:{status,detail:'Retained native outcome'},item:{}}}).label,'Needs you');
  }
 });

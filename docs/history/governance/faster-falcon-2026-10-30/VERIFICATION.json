@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-30",
+  "scope": "SCOPE.json",
+  "checks": {
+    "frontend_syntax": "passed",
+    "frontend_tests": "1026 passed, 0 failed",
+    "frontend_build": "passed"
+  },
+  "timing_ms": {
+    "old_handoff": 2440,
+    "new_handoff": 1952,
+    "reduction_percent": 20,
+    "old_single_direction_with_center": 1340,
+    "new_single_direction_with_center": 1072
+  },
+  "browser": {
+    "returnPhases": [
+      "closing",
+      "returning",
+      "inward",
+      "center",
+      "roster"
+    ],
+    "ring": {
+      "motion": "returning",
+      "phase": "inward",
+      "ringDuration": "1.28s",
+      "view": "roster"
+    },
+    "openPhases": [
+      "closing",
+      "returning",
+      "inward",
+      "center",
+      "outward",
+      "workspace"
+    ],
+    "final": {
+      "busy": "false",
+      "motion": null,
+      "phase": null,
+      "url": "http://127.0.0.1:4310/?view=desk&map_region=Dubai&agent=comparison",
+      "view": "workspace"
+    }
+  },
+  "observed": [
+    "Return and opening sequences complete with motion/phase cleared and aria-busy false.",
+    "Live loading ring computes to 1.28 seconds.",
+    "Motion tests assert connector, centre and arrival timing and retain cleanup/reduced-motion coverage."
+  ],
+  "limitations": [
+    "Exact duration reduction is established by configured timings and unit checks, not a frame-accurate browser benchmark.",
+    "No case created or task submitted."
+  ],
+  "preview": "/tmp/saqr-faster-falcon-final.png"
+}

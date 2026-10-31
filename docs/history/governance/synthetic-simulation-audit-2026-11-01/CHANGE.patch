@@ -1,0 +1,94 @@
+--- a/backend/src/saqr/prototype_simulation.py
++++ b/backend/src/saqr/prototype_simulation.py
+@@ -35,11 +35,13 @@
+             if previous['case_id'] != case_id:
+                 raise PermissionError('The simulated event belongs to another case')
+             return {'event_id': event_id, 'status': 'duplicate_ignored', 'outcome': previous['outcome']}
++        if draft['requirement_version'] != case['active_requirement_version']:
++            raise ValueError('The draft belongs to an earlier requirements version; review a current draft')
+         def current_synthetic_case(connection):
+             principal = app.state.access.get_principal(request.state.principal.id)
+             if not app.state.access.permits(principal, 'case:operate', case_id)[0]:
+                 raise PermissionError('Current case operation access is required')
+-            current = connection.execute('SELECT data_label,status FROM cases WHERE id=?', (case_id,)).fetchone()
++            current = connection.execute('SELECT data_label,status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
+             latest = connection.execute('SELECT * FROM generation_drafts WHERE id=? AND case_id=?', (payload.draft_id, case_id)).fetchone()
+             target = connection.execute('SELECT data_label FROM suppliers WHERE id=? AND case_id=?', (draft['supplier_id'], case_id)).fetchone()
+             locked = connection.execute('SELECT digest FROM prototype_inputs WHERE case_id=?', (case_id,)).fetchone()
+@@ -55,6 +57,8 @@
+                 if existing['case_id'] != case_id:
+                     raise PermissionError('The simulated event belongs to another case')
+                 return
++            if latest['requirement_version'] != current['active_requirement_version']:
++                raise ValueError('The draft belongs to an earlier requirements version; review a current draft')
+             if locked['digest'] != source_digest(repo, case_id):
+                 raise PermissionError('The frozen synthetic case inputs changed; simulation is unavailable')
+             if latest['context_fingerprint'] != repo.context_fingerprint(case_id, draft['supplier_id']):
+--- a/tests/integration/test_prototype_simulation.py
++++ b/tests/integration/test_prototype_simulation.py
+@@ -10,10 +10,11 @@
+ 
+ def make_draft(repo, case, supplier):
+     now=utc_now(); fingerprint=repo.context_fingerprint(case,supplier)
++    requirement_version=repo.require_case(case)['active_requirement_version']
+     repo.database.execute('''INSERT INTO generation_drafts
+       (id,case_id,supplier_id,surface,request_key,context_fingerprint,requirement_version,input_text,body,status,created_at,updated_at)
+-      VALUES (?,?,?,'rfq','simulation-draft',?,1,'Constructed request','Synthetic request wording','proposed',?,?)''',
+-      ('draft-simulated',case,supplier,fingerprint,now,now))
++      VALUES (?,?,?,'rfq','simulation-draft',?,?,'Constructed request','Synthetic request wording','proposed',?,?)''',
++      ('draft-simulated',case,supplier,fingerprint,requirement_version,now,now))
+ 
+ 
+ @pytest.mark.parametrize('goal_first',[False,True])
+@@ -32,6 +33,9 @@
+     path=f'/api/cases/{case}/prototype/simulated-reply'
+     response=client.post(path,json={'draft_id':'draft-simulated'})
+     assert response.status_code==200,response.text
++    assert client.post(path,json={'draft_id':'draft-simulated'}).json()['status']=='duplicate_ignored'
++    # An already committed event remains idempotent even if its draft is later stale.
++    repo.database.execute("UPDATE generation_drafts SET requirement_version=requirement_version+1 WHERE id='draft-simulated'")
+     assert client.post(path,json={'draft_id':'draft-simulated'}).json()['status']=='duplicate_ignored'
+     message=repo.database.fetch_one('SELECT * FROM messages WHERE case_id=?',(case,))
+     assert message['direction']=='inbound' and message['status']=='needs_review'
+@@ -72,6 +76,30 @@
+     monkeypatch.setattr(client.app.state.flow,'process_event',changed)
+     response=client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'draft-simulated'})
+     assert response.status_code in {400,403,409}
++    assert not repo.database.fetch_all('SELECT * FROM events WHERE case_id=?',(case,))
++    assert not repo.database.fetch_all('SELECT * FROM messages WHERE case_id=?',(case,))
++
++
++@pytest.mark.parametrize('change_at_write',[False,True])
++def test_simulation_rejects_draft_with_a_different_requirement_version(client,monkeypatch,change_at_write):
++    actor=enable(client);repo=client.app.state.repository
++    client.app.state.prototype=PrototypeAllowance(repo);install_simulation(client.app)
++    with acting_as(actor): case=client.app.state.flow.create_development_scenario()
++    client.app.state.access.grant_case(actor,case,'owner',granted_by=actor)
++    supplier=repo.get_case_view(case)['suppliers'][0]['id']
++    client.app.state.prototype.approve_synthetic_inputs(case);make_draft(repo,case,supplier)
++    def change():
++        repo.database.execute("UPDATE generation_drafts SET requirement_version=requirement_version+1 WHERE id='draft-simulated'")
++    if change_at_write:
++        original=client.app.state.flow.process_event
++        def changed(*args,**kwargs):
++            change()
++            return original(*args,**kwargs)
++        monkeypatch.setattr(client.app.state.flow,'process_event',changed)
++    else:
++        change()
++    response=client.post(f'/api/cases/{case}/prototype/simulated-reply',json={'draft_id':'draft-simulated'})
++    assert response.status_code in {400,409},response.text
+     assert not repo.database.fetch_all('SELECT * FROM events WHERE case_id=?',(case,))
+     assert not repo.database.fetch_all('SELECT * FROM messages WHERE case_id=?',(case,))
+ 
+--- a/backend/src/saqr/workflows/research_order.py
++++ b/backend/src/saqr/workflows/research_order.py
+@@ -59,7 +59,7 @@
+         for detail in intake.get('known_details',[]):
+             if request_facts_enabled(state) and detail['role']!='supplier_requirement':continue
+             items.append({'key':'detail:'+digest(detail)[:20],'text':detail['label']+': '+detail['value'],'buyer_passage':detail['passage']})
+-    if len(items)>40:raise ValueError('Too many research conditions; narrow the goal before confirmation')
++    if len(items)>40:raise ValueError('Too many research conditions for one investigation (maximum 40, including confirmed requirements). Your saved requirements remain unchanged; Qualification is still available independently.')
+     return items
+ 
+ 

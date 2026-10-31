@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-30",
+  "scope": "SCOPE.json",
+  "checks": {
+    "focused_inline_workspace": "31 passed; staged arrivals, axis pauses, connector sequence, draft preservation, interruption cleanup and reduced-motion paths",
+    "frontend_syntax": "passed",
+    "frontend_tests": "1025 passed, 0 failed",
+    "frontend_build": "passed",
+    "protected_bytes": "180 exact matches"
+  },
+  "browser": {
+    "busy": "false",
+    "cardCount": 4,
+    "checkContent": "\"\u2713\"",
+    "checkDisplay": "grid",
+    "column": 876.005859375,
+    "left": 315.1171875,
+    "motion": null,
+    "outline": {
+      "animation": "1.2s linear both agent-panel-draw",
+      "height": 506.9844055175781,
+      "offset": "0px",
+      "stroke": "color(srgb 0.244706 0.387451 0.341176)",
+      "width": 874.005859375
+    },
+    "overflow": false,
+    "panel": 876.005859375,
+    "panelHeight": 508.984375,
+    "searchX": 1215.1171875,
+    "selected": "Current Commercial Intelligence workspace",
+    "selectedCount": 1,
+    "url": "http://127.0.0.1:4310/?view=desk&map_region=Dubai&agent=comparison",
+    "view": "workspace"
+  },
+  "observed": [
+    "Live border animation sampled at stroke offset 0.95141 after reload and 0 after settling.",
+    "Selected pseudo-element check is visible; exactly one current tile.",
+    "Return restores roster, opening and role switching settle with aria-busy false and motion cleared.",
+    "Column and panel widths remain 876.005859375px, left edge 315.1171875px; Search x remains 1215.1171875px through the observed roster/workspace states.",
+    "Supplier Intelligence uses its orange outline and Commercial Intelligence uses its green outline.",
+    "Outline is inset 1px around the live panel dimensions, no page overflow, no browser warnings or errors.",
+    "Original Commercial Intelligence workspace and Dubai filter restored."
+  ],
+  "limitations": [
+    "Live browser used its current desktop viewport; reduced motion is covered by existing functional tests and guarded CSS, not by changing the user preference.",
+    "No case created, task submitted, provider invoked or supplier action performed."
+  ],
+  "preview": "/tmp/saqr-tile-docking.png"
+}

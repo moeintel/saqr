@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import json
 import pytest
 from pydantic import ValidationError
-from saqr.contracts.research import ResearchCandidate
+from saqr.contracts.research import ResearchCandidate,MAX_RESEARCH_CONDITIONS
 from saqr.controls.access import AccessService
 from saqr.integrations.search.owned_index import SupplierIndexAdapter
 from saqr.model_service.service import ReplayModelService,ModelResponse
@@ -54,14 +54,14 @@ def test_more_than_five_questions_retain_exact_keys_values_and_are_idempotent():
     complete_supplier_questions(state,assessed);assert state['candidates'][0]['questions']==first
     candidate={'name':'Example Studio','website':'','source_id':'source','passage':'Exact source text','summary':'A lead', 'questions':first}
     assert len(ResearchCandidate.model_validate(candidate).questions)==7
-    with pytest.raises(ValidationError):ResearchCandidate.model_validate({**candidate,'questions':first*6})
+    with pytest.raises(ValidationError):ResearchCandidate.model_validate({**candidate,'questions':first*(MAX_RESEARCH_CONDITIONS//len(first)+1)})
 
 
 def test_question_overflow_is_reported_without_silent_truncation():
-    state=question_state(40);state['candidates'][0]['questions']=[{'question':'An existing additional question?','reason':'Saved draft','requirement_key':'extra'}]
+    state=question_state(MAX_RESEARCH_CONDITIONS);state['candidates'][0]['questions']=[{'question':'An existing additional question?','reason':'Saved draft','requirement_key':'extra'}]
     with pytest.raises(ValueError,match='complete supplier question pack exceeds'):
         complete_supplier_questions(state,[condition(c['key']) for c in state['research_conditions']])
-    assert len(state['candidates'][0]['questions'])==41
+    assert len(state['candidates'][0]['questions'])==MAX_RESEARCH_CONDITIONS+1
 
 
 @pytest.mark.parametrize('mode,automatic',[('saved',True),('private',True),('case',True),('public',False),('all',False)])

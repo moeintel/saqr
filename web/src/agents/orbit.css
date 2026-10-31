@@ -1,5 +1,5 @@
 /* Final Compact sourcing network. Desktop presentation. */
-.agent-orbit-viewport{--orbit-paper:var(--paper);position:relative;width:100%;max-width:1100px;margin:0 auto 20px;overflow:hidden;border:1px solid #d1c8b6;border-radius:20px;background:var(--orbit-paper);box-shadow:0 18px 46px #19314008,inset 0 1px 0 #fffdf750}
+.agent-orbit-viewport{--orbit-paper:var(--paper);position:relative;width:100%;max-width:1100px;margin:0 auto 20px;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
 /* The same live badges condense above the mounted specialist workspace. */
 .agent-orbit-viewport[data-agent-view=workspace]{padding-block:10px;overflow:visible}
 .agent-orbit-viewport{overflow-anchor:none;scroll-margin-top:calc(var(--workspace-header-height,117px) + 14px)}
@@ -10,10 +10,13 @@
 .agent-orbit-viewport[data-agent-view=workspace]:not([data-agent-motion])>.agent-orbit>.orbit-network{display:none}
 .agent-orbit-viewport[data-agent-motion=closing]>.agent-orbit>.orbit-network{opacity:0}
 .agent-orbit-viewport[data-agent-motion=opening]>.agent-orbit>.orbit-layer,.agent-orbit-viewport[data-agent-motion=returning]>.agent-orbit>.orbit-layer{display:block!important}
-.agent-orbit-viewport[data-agent-view=workspace]>.agent-orbit{width:80%;max-width:880px;height:auto;box-sizing:border-box;margin:0 auto;padding:8px 18px 14px;border-bottom:1px solid var(--line)}
+.agent-orbit-viewport[data-agent-view=workspace]>.agent-orbit{width:100%;max-width:none;height:auto;box-sizing:border-box;margin:0;padding:8px 0 14px;border-bottom:1px solid var(--line)}
 .agent-orbit-viewport[data-agent-view=workspace]>.agent-orbit>.orbit-layer{display:none}
 .agent-orbit-viewport[data-agent-view=workspace]>.agent-orbit>.staff-grid{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:auto;height:auto;transform:none;zoom:1}
 .agent-orbit-viewport[data-agent-view=workspace] .orbit-node{position:static;width:auto;height:auto}
+@container specialist-area (max-width:560px){
+ .agent-orbit-viewport[data-agent-view=workspace]>.agent-orbit>.staff-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+}
 .agent-orbit-viewport[data-agent-view=workspace]{scroll-margin-top:calc(var(--workspace-header-height,117px) + 14px)}
 .agent-orbit-viewport[data-agent-view=roster]>.command-agent-panel{display:none}
 .agent-orbit-viewport>.command-agent-panel{margin:0 auto;border:0}
@@ -47,16 +50,17 @@
 .hub-transition-ring{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;opacity:.95;pointer-events:none;stroke-width:1.8;transform:rotate(-90deg)}
 .hub-ring-track{stroke:color-mix(in srgb,var(--opening-ink) 15%,transparent);stroke-width:1}
 .hub-ring-arc{stroke:var(--opening-ink);stroke-dasharray:82 214;stroke-linecap:round}
-.hub-transition-label{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:260px;padding:4px 9px;border-radius:4px;background:var(--orbit-paper);color:var(--opening-ink);font:500 11.5px/1.5 SaqrIntroSans,Arial,sans-serif;letter-spacing:.01em;text-align:center}
+/* Centre short lines under the falcon; keep longer lines inside the scaled canvas. */
+.hub-transition-label{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(clamp(calc(8px - var(--opening-space-left)), -50%, calc(var(--opening-space-right) - 8px - 100%)));width:max-content;max-width:none;white-space:nowrap;padding:4px 9px;border-radius:4px;background:var(--orbit-paper);color:var(--opening-ink);font:500 11.5px/1.5 SaqrIntroSans,Arial,sans-serif;letter-spacing:.01em;text-align:center}
 .agent-orbit .hub-destination-layer{position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--destination-color,var(--active-color)) 32%,var(--orbit-paper));border-radius:50%;background:color-mix(in srgb,var(--destination-color,var(--active-color)) 7%,var(--orbit-paper));box-shadow:inset 0 1px 3px color-mix(in srgb,var(--ink) 6%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--white) 55%,transparent);opacity:0}
 .agent-orbit-viewport[data-agent-transfer=inward]:not([data-transfer-destination=none]) .hub-destination-layer{opacity:.24}
 .agent-orbit-viewport[data-agent-transfer=center]:not([data-transfer-destination=none]) .hub-destination-layer{opacity:.55}
 .agent-orbit-viewport[data-agent-transfer=outward]:not([data-transfer-destination=none]) .hub-destination-layer{opacity:.9}
 /* Explicitly opt this handoff into motion; the desktop shell resets transitions. */
 @media(prefers-reduced-motion:no-preference){
- html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .hub-destination-layer{transition:opacity 1.1s cubic-bezier(.22,1,.36,1)!important}
- html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .team-center{transition:border-color 1.1s ease!important}
- html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .team-center .hub-seal::after{transition:opacity .85s ease,color 1.15s ease!important}
+ html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .hub-destination-layer{transition:opacity .88s cubic-bezier(.22,1,.36,1)!important}
+ html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .team-center{transition:border-color .88s ease!important}
+ html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .team-center .hub-seal::after{transition:opacity .68s ease,color .92s ease!important}
 }
 .agent-orbit-viewport[data-transfer-destination=brief]{--destination-color:var(--role-brief)}
 .agent-orbit-viewport[data-transfer-destination=research]{--destination-color:var(--role-research)}
@@ -64,7 +68,7 @@
 .agent-orbit-viewport[data-transfer-destination=outreach]{--destination-color:var(--role-outreach)}
 .agent-orbit-viewport[data-transfer-destination=comparison]{--destination-color:var(--role-comparison)}
 @keyframes agent-transfer-ring{to{transform:rotate(270deg)}}
-@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .agent-orbit-viewport[data-agent-motion] .hub-transition-ring{animation:agent-transfer-ring 1.6s linear infinite!important}}
+@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .agent-orbit-viewport[data-agent-motion] .hub-transition-ring{animation:agent-transfer-ring 1.28s linear infinite!important}}
 .agent-orbit.has-focus .team-center{border-color:color-mix(in srgb,var(--active-color) 35%,var(--orbit-paper));background:radial-gradient(circle at 28% 18%,color-mix(in srgb,var(--agent-active-ink) 3%,color-mix(in srgb,var(--orbit-paper) 85%,var(--white))),color-mix(in srgb,var(--agent-active-ink) 3%,var(--orbit-paper)) 63%,color-mix(in srgb,var(--agent-active-ink) 5%,var(--orbit-paper)))}
 .agent-orbit .hub-seal{position:absolute;left:50%;top:50%;width:74px;height:62px;transform:translate(-50%,-50%) scale(1.35);z-index:0;filter:drop-shadow(-.45px -.65px .35px color-mix(in srgb,var(--ink) 35%,transparent)) drop-shadow(.55px .85px .3px color-mix(in srgb,var(--white) 90%,transparent))}
 .agent-orbit .hub-seal::before,.agent-orbit .hub-seal::after{left:-8.6px;top:-16.4px;width:91.2px;height:91.2px}
@@ -161,7 +165,6 @@ html.reduced-motion .agent-orbit :is(.connection-light,.connection-glow){animati
 html.reduced-motion .agent-orbit .staff-badge *,html.reduced-motion .agent-orbit :is(.connection,.port,.team-center){animation:none!important;transition:none!important}
 html.reduced-motion .agent-orbit .hub-seal::before{animation:none!important}
 @media(prefers-reduced-motion:reduce){.agent-orbit :is(.connection-light,.connection-glow){animation:none!important;opacity:0!important}.agent-orbit *, .agent-orbit *::before, .agent-orbit *::after{animation:none!important;transition:none!important}}
-html[data-appearance=dark] .agent-orbit-viewport{border-color:#645f52;box-shadow:none}
 html[data-appearance=dark] .agent-orbit .hub-seal{filter:drop-shadow(-.45px -.65px .4px #000a) drop-shadow(.55px .85px .3px #ffffff35)}
 html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge{--status-ink:#8eaed1}
 html[data-visual-style][data-appearance=dark] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-work-state=Saved]{--status-ink:#7db493}
@@ -263,11 +266,12 @@ html[data-agent-focus=true] .command-specialists:has(>.agent-orbit-viewport) .wo
 
 /* Keep the section heading close to the final aligned specialist board. */
 .command-specialists>.command-panel-head{max-width:1100px;margin-inline:auto;margin-bottom:6px;padding-bottom:4px;align-items:center;gap:16px}
-/* Shared section edges; section type follows the main heading with a gentle slant. */
+/* Shared section edges and the existing SAQR wordmark lettering. */
 .editorial-v2 .command-specialists{padding-inline:0}
 .command-home>.command-dashboard{width:100%;max-width:1100px;margin-inline:auto}
-html[data-visual-style][data-appearance] .editorial-v2 .command-home .command-section-title{margin:0;color:var(--ink);font:italic 400 calc(var(--frame-title-size) - 4px + var(--frame-step))/1.25 var(--frame-title-face);letter-spacing:-.02em;text-transform:none}
-html[data-visual-style][data-appearance] .editorial-v2 .command-home>.command-map-title{width:100%;max-width:1100px;margin:24px auto 14px}
+html[data-visual-style][data-appearance] .editorial-v2 .command-home .command-section-title{margin:0;color:var(--saqr-logo-mark);font:600 calc(var(--frame-title-size) - 2px + var(--frame-step))/1.25 SaqrWordmark,Georgia,serif;letter-spacing:-.02em;text-transform:none}
+html[data-visual-style][data-appearance] .editorial-v2 .command-home>.command-map-heading{position:relative;width:100%;max-width:1100px;margin:18px auto 14px;padding-top:23px;border-top:0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.command-home>.command-map-heading::before{content:"";position:absolute;top:-26px;left:0;width:100%;height:2px;background:linear-gradient(to right,var(--saqr-logo-mark) 0 56px,color-mix(in srgb,var(--saqr-logo-mark) 20%,var(--line)) 56px 100%);pointer-events:none}
 
 /* The working-limit dots give shape-only feedback without changing their position. */
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-autonomy[aria-expanded=true]{opacity:1;color:color-mix(in srgb,var(--badge-stat-ink) 70%,var(--ink))}
@@ -300,23 +304,28 @@ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .age
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-motion] .staff-badge:not(.is-transfer-active)::before{opacity:0}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-motion] .staff-badge.is-transfer-active::before{opacity:1}
 /* The Lead has a clear visual hierarchy; all four workspaces remain independently reachable. */
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-agent-stage=brief]{background:color-mix(in srgb,var(--role-brief) 6%,var(--orbit-paper))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--role-brief) 65%,var(--orbit-paper))!important}
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge[data-agent-stage=brief] :is(.compact-title,.compact-id b){color:var(--agent-active-ink);opacity:1}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief]{background:color-mix(in srgb,var(--role-brief) 6%,var(--orbit-paper))!important;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--role-brief) 65%,var(--orbit-paper))!important}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] :is(.compact-title,.compact-id b){color:var(--agent-active-ink);opacity:1}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-title{font-size:13px}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .compact-title{font-size:11px}
 
 html[data-appearance=dark] .agent-orbit .compact-title{opacity:.7!important}
-html[data-appearance=dark] .agent-orbit .staff-badge[data-agent-stage=brief] .compact-title{opacity:1!important}
+html[data-appearance=dark] .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .compact-title{opacity:1!important}
+
+/* Selection is persistent and distinct from a hover or the Lead's roster emphasis. */
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:has(.badge-launch[aria-current=true]){background:color-mix(in srgb,var(--badge-stat-ink) 14%,var(--orbit-paper))!important;border-color:var(--badge-stat-ink)!important;box-shadow:inset 3px 0 0 var(--badge-stat-ink),0 3px 10px -8px var(--badge-stat-ink)!important}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:has(.badge-launch[aria-current=true])::after{width:36px;opacity:1}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:has(.badge-launch[aria-current=true]) :is(.compact-title,.compact-id b){color:var(--agent-active-ink);opacity:1!important}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .badge-launch[aria-current=true]::after{content:"✓";position:absolute;inset:5px 5px auto auto;width:14px;height:14px;display:grid!important;place-items:center;border-radius:50%;background:var(--badge-stat-ink);color:var(--orbit-paper);font:700 10px/1 system-ui;pointer-events:none}
 
 /* Approved Compact Signature. The broad Lead belongs only to the roster;
    the existing four equal workspace tabs retain their compact dimensions. */
-.agent-orbit-viewport[data-agent-view=roster]{border:0;border-radius:5px;box-shadow:none}
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief]{width:360px}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief]{width:324px}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .number-icon{left:auto;right:5px}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-name-stack{left:66px;top:4px;width:calc(100% - 88px);height:80px;display:block}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .compact-title{position:absolute;left:0;top:10px;font-size:18px;padding:0}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-caption{position:absolute;display:block;left:0;top:39px;width:130px;font-size:9px;line-height:1.35}
-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-metrics{position:absolute;left:164px;top:35px;width:105px;grid-template-rows:18px 18px}
+html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-metrics{position:absolute;left:164px;top:35px;width:calc(100% - 164px);grid-template-rows:18px 18px}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .metric-item>span{font-size:8px}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .metric-value{font-size:15px}
 html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-detail-row{left:66px;width:calc(100% - 74px)}

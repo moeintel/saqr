@@ -1,0 +1,77 @@
+{
+  "authority": "User browser comment: more elegant case listing, fewer rows, no taller than the fleet, no internal scrolling; remainder through All cases.",
+  "before": "Full loaded case list in a 420px scroll area, with title/status/supplier metadata.",
+  "after": "At most three cases in existing order, title and status, quiet separators, full total retained. Existing orbit resize lifecycle measures whole-row fit above the fleet or expanded panel bottom, hiding/restoring rows as space changes. All cases remains available.",
+  "necessary_follow_up": "Scenario All cases now focuses its complete illustrative list and clears demo-only filters; previously it opened the empty recorded portfolio. Recorded cases retain the existing portfolio destination. Disclosed before implementation.",
+  "preserved": [
+    "Case identities, order, states and totals",
+    "Full contextual row details and recorded portfolio navigation",
+    "Four-role layout, portraits and existing animations",
+    "Saved state, data, permissions and provider controls"
+  ],
+  "excluded": [
+    "Backend and live operations",
+    "Locked proposal and brand sources",
+    "Commit, push, merge or deployment"
+  ],
+  "representations": [
+    "Shared case row renderer (default full list preserved)",
+    "Command preview and All cases routing",
+    "Existing orbit layout lifecycle",
+    "Command stylesheet",
+    "Focused frontend tests",
+    "Architecture, runbook, implementation status"
+  ],
+  "files": [
+    {
+      "path": "web/src/components/workspace-shell.js",
+      "before": "c0477ab7b26ff3bc5389b1a423ded28b676a8843ab2c141a4970373d0fca3006",
+      "after": "1439c128ff12cfc00b750ea9ff1a14c25651fe27d03963d8a0e364e422257742"
+    },
+    {
+      "path": "web/src/cases/desk.js",
+      "before": "854d6f9eebeb2a421889499ec4ddab15d0854babac5281d05295d703faaede51",
+      "after": "ff87d2b6649962d772510c6d8dce15e8ae749d89d493201ae6c006a0282a0454"
+    },
+    {
+      "path": "web/src/agents/orbit.js",
+      "before": "0a7612bc29fa5f13186b11b323cf6da9fb777da6497fe2bee8aa515fe613776a",
+      "after": "070acb11a2b2e37ec40a5e516117de7bde399c1e46db3795c77911414846991c"
+    },
+    {
+      "path": "web/src/workspace-appearance.css",
+      "before": "6481d9984b451bee28bf2ef877d28d488361384e41a1d7e51ba295b9ad942489",
+      "after": "d991a3eca80e298ad7b288f500a3805aac2cb54883790d8c5c75ce02f04d1650"
+    },
+    {
+      "path": "web/tests/case-ticker.test.js",
+      "before": "1dc4f0d67cf38de611a041c41bee2a4c96c8fdea0db1c1bb12a39dc573d548d8",
+      "after": "79483896f744174ed74358d9e124eca23de646b6aa317feb254ecd40c8728022"
+    },
+    {
+      "path": "web/tests/agent-orbit.test.js",
+      "before": "92291b7627e06ee2e5132c5c7369ef186ea3842337182c70d4cc2b5f46e1b211",
+      "after": "ba961d9d4ce327804a649abacf960a7011ffd0a65b02c96be18917bf780166bf"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before": "1041a38700b855fe1839cc651e508a910b810a618d608742d51c6eb53f3efd6a",
+      "after": "dab7d2ac567f5c314aab667ee36aba45ec36364b168dce7d978063490748bf3d"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before": "75f739f0410e954afb8dcdb10d6b6a6b6350ada7f250dbbcb1ee639989f8637f",
+      "after": "eed3785370e5131506cf1b143390390eed2f891941669c6262fbb6f99c917eaf"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before": "fd380b0fe0655a5df9fabca2c5310c6ec6a276d6a4f357dcf084226776c060d6",
+      "after": "f8fac7f1565bf68de4aa3b44989b55cd633fc8d76c77cdebfab76bc30d3f8e7b"
+    },
+    {
+      "path": "web/src/app.js",
+      "before": "a7d46da8cdede933604ae28e01dd1576d3617ff9eddf8c3bf8cb98764acf01bc",
+      "after": "120237ad844ca931f2db6d5893d7fedfb26749664d01f797f4de444b1aacdbe5"
+    }
+  ]
+}

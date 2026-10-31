@@ -1,0 +1,93 @@
+{
+  "date": "2026-10-30",
+  "scope": "SCOPE.json",
+  "checks": {
+    "focused_inline_workspace": "31 passed",
+    "frontend_syntax": "passed",
+    "frontend_tests": "1026 passed, 0 failed",
+    "frontend_build": "passed",
+    "protected_bytes": "180 exact matches"
+  },
+  "timing_ms": {
+    "tile_arrivals": [
+      730,
+      820,
+      910,
+      1000
+    ],
+    "border_quarter_completions": [
+      730,
+      820,
+      910,
+      1000
+    ],
+    "border_start": 500,
+    "shared_finish": 1000
+  },
+  "browser": {
+    "directLoad": [
+      {
+        "animation": "none",
+        "offset": "0px"
+      },
+      {
+        "animation": "none",
+        "offset": "0px"
+      }
+    ],
+    "simultaneous": {
+      "border": [
+        {
+          "filter": "drop-shadow(rgb(136, 89, 64) 0px 0px 0.79258px)",
+          "offset": "0.759275px"
+        },
+        {
+          "filter": "drop-shadow(rgb(136, 89, 64) 0px 0px 0.79258px)",
+          "offset": "0.759275px"
+        }
+      ],
+      "busy": "true",
+      "motion": "opening",
+      "role": "research",
+      "tiles": [
+        "matrix(1, 0, 0, 1, 0, -0.253607)",
+        "matrix(1, 0, 0, 1, 0, 11.9697)",
+        "matrix(1, 0, 0, 1, 0, 148.555)",
+        "matrix(1, 0, 0, 1, -1.64477, 201.209)"
+      ],
+      "view": "workspace"
+    },
+    "settled": {
+      "border": [
+        {
+          "filter": "none",
+          "offset": "0px"
+        },
+        {
+          "filter": "none",
+          "offset": "0px"
+        }
+      ],
+      "busy": "false",
+      "motion": null,
+      "role": "research",
+      "tiles": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "view": "workspace"
+    }
+  },
+  "observed": [
+    "Live opening sample has moving tiles and two equal partially drawn border offsets at the same time.",
+    "Settled sample has all tile transforms none, both stroke offsets zero, no glow and aria-busy false.",
+    "Direct load has complete strokes and no separate CSS animation."
+  ],
+  "limitations": [
+    "Arrival equality is checked using actual animation option values; browser sampling is visual verification rather than frame-accurate benchmarking.",
+    "No case or task submitted and no user preference changed."
+  ],
+  "preview": "/tmp/saqr-synchronized-final.png"
+}

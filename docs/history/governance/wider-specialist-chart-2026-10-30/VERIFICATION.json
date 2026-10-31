@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "frontend_tests": 1025,
+  "checks": {
+    "check": {
+      "status": "passed",
+      "log_sha256": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439"
+    },
+    "tests": {
+      "status": "passed",
+      "log_sha256": "aae60c182817829ed3f79937e0a5004b41c25f02177b0a08aba21201f67d013c"
+    },
+    "build": {
+      "status": "passed",
+      "log_sha256": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285"
+    }
+  },
+  "source_diff": "passed",
+  "protected_files_verified": 180,
+  "browser": "BROWSER.json",
+  "screenshot": "/tmp/saqr-wider-specialist-chart.png",
+  "observations": [
+    "Current specialist board width 657px \u2192 697px (+6.1%)",
+    "Right tool column 240px \u2192 200px",
+    "Both section headings 18px/500 \u2192 20px/600 at the current reading setting",
+    "Search/Lead and Overview/lower-row top edges match; no horizontal overflow"
+  ],
+  "scope": "CSS-only layout/typography changes plus exact architecture width synchronization. Existing proportional geometry tests pass. Browser measurement checks the current desktop viewport; other viewport settings were not changed.",
+  "backend_tests": "Not rerun; no backend change.",
+  "publication": "Local preview only; no commit or push."
+}

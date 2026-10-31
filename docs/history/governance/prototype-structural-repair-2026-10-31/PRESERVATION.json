@@ -1,0 +1,40 @@
+{
+  "original": {
+    "baseline": "prototype-repair-2026-10-31/ACCOUNTING.json",
+    "checks": {
+      "model_calls": true,
+      "budget_reservations": true,
+      "prototype_run": true,
+      "prototype_attempts": true,
+      "prototype_inputs": true,
+      "receipts": true,
+      "validation": true
+    }
+  },
+  "second": {
+    "baseline": "prototype-validation-2-2026-10-31/RUN2.json",
+    "checks": {
+      "model_calls": true,
+      "budget_reservations": true,
+      "prototype_run": true,
+      "prototype_attempts": true,
+      "prototype_inputs": true,
+      "receipts": true,
+      "validation": true
+    }
+  },
+  "third": {
+    "baseline": "prototype-validation-2-2026-10-31/RUN3.json",
+    "checks": {
+      "model_calls": true,
+      "budget_reservations": true,
+      "prototype_run": true,
+      "prototype_attempts": true,
+      "prototype_inputs": true,
+      "receipts": true,
+      "validation": true
+    }
+  },
+  "observed_at": "2026-10-31T16:34:12.709601+00:00",
+  "after_inspection_restart": true
+}
