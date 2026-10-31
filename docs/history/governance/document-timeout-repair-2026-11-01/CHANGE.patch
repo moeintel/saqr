@@ -1,0 +1,394 @@
+diff --git a/backend/src/saqr/api/documentation-files.json b/backend/src/saqr/api/documentation-files.json
+index 975761d8..45e455d9 100644
+--- a/backend/src/saqr/api/documentation-files.json
++++ b/backend/src/saqr/api/documentation-files.json
+@@ -182,5 +182,9 @@
+   "docs/history/governance/autonomous-prototype-2026-10-31/AUDIT.json": "docs/history/governance/autonomous-prototype-2026-10-31/AUDIT.json",
+   "backend/src/saqr/workflows/document_preparation.py": "backend/src/saqr/workflows/document_preparation.py",
+   "backend/migrations/037_preparation_batches.sql": "backend/migrations/037_preparation_batches.sql",
+-  "docs/history/governance/full-document-workflow-2026-11-01/REPORT.md": "docs/history/governance/full-document-workflow-2026-11-01/REPORT.md"
++  "docs/history/governance/full-document-workflow-2026-11-01/REPORT.md": "docs/history/governance/full-document-workflow-2026-11-01/REPORT.md",
++  "docs/history/governance/document-timeout-repair-2026-11-01/SCOPE.md": "docs/history/governance/document-timeout-repair-2026-11-01/SCOPE.md",
++  "docs/history/governance/document-timeout-repair-2026-11-01/REPORT.md": "docs/history/governance/document-timeout-repair-2026-11-01/REPORT.md",
++  "docs/history/governance/specialist-ui-simplification-2026-11-01/SCOPE.md": "docs/history/governance/specialist-ui-simplification-2026-11-01/SCOPE.md",
++  "docs/history/governance/specialist-ui-simplification-2026-11-01/REPORT.md": "docs/history/governance/specialist-ui-simplification-2026-11-01/REPORT.md"
+ }
+diff --git a/backend/src/saqr/model_service/providers/openai_compatible.py b/backend/src/saqr/model_service/providers/openai_compatible.py
+index 909c6570..63aaa78a 100644
+--- a/backend/src/saqr/model_service/providers/openai_compatible.py
++++ b/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -178,6 +178,7 @@ class OpenAICompatibleProvider:
+             self._brief_preparation_schema_request(request) or
+             self._brief_preparation_tool_request(request) or
+             self._buffered_brief_preparation_request(request) or
++            self._document_packet_request(request) or
+             self._generic_advisory_json_request(request) or
+             self._narrative_json_request(request) or
+             request.capability == 'brief' and (
+@@ -193,6 +194,12 @@ class OpenAICompatibleProvider:
+     def _buffered_brief_preparation_request(self, request):
+         return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15','document-brief-packet-v1'}
+ 
++    def _document_packet_request(self, request):
++        return request.task=='intake' and request.capability=='brief' and request.prompt_version in {'document-brief-packet-v2','document-brief-packet-v3'} and bool(getattr(self,'research_protocol',{}))
++
++    def _observed_brief_preparation_request(self, request):
++        return self._buffered_brief_preparation_request(request) or self._document_packet_request(request)
++
+     def _research_intake_json_request(self, request):
+         return bool(self.research_protocol) and request.task == 'research_intake' and request.capability == 'research' and request.prompt_version in {
+             'research-intake-v3-fact-roles', 'research-intake-v3-fact-roles-title-v1'}
+@@ -217,7 +224,7 @@ class OpenAICompatibleProvider:
+ 
+     def _brief_json_request(self, request):
+         return bool(self.research_protocol) and request.capability == 'brief' and (
+-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15','document-brief-packet-v1'} or
++            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15','document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3'} or
+             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'})
+ 
+     def _brief_records_request(self, request):
+@@ -445,7 +452,7 @@ class OpenAICompatibleProvider:
+             transport = bounded_urlopen if urlopen is _DEFAULT_URLOPEN else urlopen
+             options={'timeout':timeout_seconds}
+             if transport is bounded_urlopen:
+-                if self._buffered_brief_preparation_request(request):options['diagnostics']=True
++                if self._observed_brief_preparation_request(request):options['diagnostics']=True
+                 elif self._brief_preparation_tool_request(request):options['expected_tool']=BRIEF_PREPARATION_TOOL
+             with transport(http_request, **options) as response:
+                 http_status = getattr(response, 'status', None)
+@@ -455,7 +462,7 @@ class OpenAICompatibleProvider:
+                 if len(raw) > MAX_SUCCESS_BYTES:
+                     raise ValueError("Model response exceeds byte limit")
+                 payload = json.loads(raw.decode("utf-8"),object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
+-                if self._buffered_brief_preparation_request(request):
++                if self._observed_brief_preparation_request(request):
+                     choices=payload.get('choices') if isinstance(payload,dict) else None
+                     if (not isinstance(choices,list) or len(choices)!=1 or not isinstance(choices[0],dict)
+                             or choices[0].get('finish_reason') not in {'stop','length','tool_calls'}):
+@@ -495,7 +502,7 @@ class OpenAICompatibleProvider:
+                 phase=progress.get('phase')
+                 provider_outcome=('response' if progress.get('response_complete') is True else
+                     'timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_body','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
+-            if self._buffered_brief_preparation_request(request):
++            if self._observed_brief_preparation_request(request):
+                 reason=failure_reason(exc)
+                 phase=progress.get('phase')
+                 if phase not in DIAGNOSTIC_PHASES:phase='received_body' if http_status is not None else 'waiting_headers'
+@@ -508,12 +515,12 @@ class OpenAICompatibleProvider:
+ 
+         try:
+             choice = payload["choices"][0]
+-            if (self._buffered_brief_preparation_request(request) or self._lead_request(request)) and (len(payload['choices'])!=1
++            if (self._observed_brief_preparation_request(request) or self._lead_request(request)) and (len(payload['choices'])!=1
+                     or type(choice.get('index',0)) is not int or choice.get('index',0)!=0):
+                 raise ValueError('One exact response choice is required')
+             if choice.get('finish_reason') == 'length':
+                 raise failure('Configured model output exceeded its response budget')
+-            if self._buffered_brief_preparation_request(request) and not self._brief_preparation_tool_request(request) and choice.get('finish_reason')!='stop':
++            if self._observed_brief_preparation_request(request) and not self._brief_preparation_tool_request(request) and choice.get('finish_reason')!='stop':
+                 raise ValueError('A complete stop response is required')
+             if self._lead_request(request) and choice.get('finish_reason') != 'stop':
+                 raise ValueError('A complete Lead stop response is required')
+@@ -564,7 +571,7 @@ class OpenAICompatibleProvider:
+             elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
+                 content=_decode_review_lines(raw,request.response_schema)
+             else:
+-                strict_json = self._brief_preparation_tool_request(request) or self._buffered_brief_preparation_request(request) or self._lead_request(request)
++                strict_json = self._brief_preparation_tool_request(request) or self._observed_brief_preparation_request(request) or self._lead_request(request)
+                 fenced = None if strict_json else re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
+                 options={'parse_float':_finite_float} if strict_json else {}
+                 content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant,**options)
+diff --git a/backend/src/saqr/model_service/service.py b/backend/src/saqr/model_service/service.py
+index ceb34c43..990dfa3f 100644
+--- a/backend/src/saqr/model_service/service.py
++++ b/backend/src/saqr/model_service/service.py
+@@ -104,7 +104,8 @@ def incomplete_brief_tool_attempt(call):
+     from saqr.contracts.roles import capability_of
+     return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
+         and call['model_id'].casefold().startswith('ifm/k2-horizon') and capability_of(call)=='brief'
+-        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15'}
++        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15',
++                                                               'document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3'}
+         and call['provider_outcome']!='response')
+ 
+ 
+@@ -331,7 +332,7 @@ class AccountedModelService:
+             actual=data['input_units']+data['output_units'] if known else 0 if data.get('not_sent') else None
+             completed=response is not None or data.get('finish_reason') in {'stop','length'}
+             from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+-            tool_request=isinstance(self._provider,OpenAICompatibleProvider) and (self._provider._brief_preparation_tool_request(request) or self._provider._buffered_brief_preparation_request(request))
++            tool_request=isinstance(self._provider,OpenAICompatibleProvider) and (self._provider._brief_preparation_tool_request(request) or self._provider._observed_brief_preparation_request(request))
+             if tool_request and not data.get('not_sent'):
+                 if response is not None:data['provider_outcome']='response'
+                 # A usage fragment does not prove a finished tool stream.
+@@ -523,7 +524,7 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
+             with repository.database.transaction() as connection:
+                 observed=(attribution.get('input_units'),attribution.get('output_units'))
+                 actual=0 if attribution.get('not_sent') else model_cost_aed(prices[0],prices[1],*observed) if all(valid_usage_count(n) for n in observed) else None
+-                if (isinstance(model._provider,OpenAICompatibleProvider) and (model._provider._brief_preparation_tool_request(request) or model._provider._buffered_brief_preparation_request(request)) and not attribution.get('not_sent')
++                if (isinstance(model._provider,OpenAICompatibleProvider) and (model._provider._brief_preparation_tool_request(request) or model._provider._observed_brief_preparation_request(request)) and not attribution.get('not_sent')
+                         and attribution.get('provider_outcome')!='response'):
+                     actual=None
+                 settle(connection, reservation, actual)
+diff --git a/backend/src/saqr/workflows/document_preparation.py b/backend/src/saqr/workflows/document_preparation.py
+index 9164ff8d..5c850958 100644
+--- a/backend/src/saqr/workflows/document_preparation.py
++++ b/backend/src/saqr/workflows/document_preparation.py
+@@ -35,6 +35,8 @@ def packets(context):
+         raise ValueError('Selected text exceeds the 256 KB preparation envelope; no text was omitted')
+     result = []
+     goal = context['sources'][0]
++    inventory = [{k: s[k] for k in ('kind', 'id', 'page')} | {'characters': len(s['passage'])}
++                 for s in context['sources']]
+     for source in context['sources']:
+         text = source['passage']
+         if not isinstance(text, str) or not text.strip():
+@@ -50,6 +52,7 @@ def packets(context):
+             passage = text[max(0, start-2000):min(len(text), end+2000)]
+             result.append({'segment_id': segment, 'start': start, 'end': end,
+                            'text': text[start:end], 'governing_heading': governing.strip(),
++                           'source_inventory': inventory,
+                            'sources': [goal] if source == goal else [goal, {**source, 'passage': passage}]})
+             if len(result) > MAX_PACKETS:
+                 raise ValueError('Selected text exceeds 64 finite preparation packets; no text was omitted')
+@@ -121,13 +124,16 @@ class DocumentPreparation:
+                     'Mandatory fixed deliverables are supplier requirements; preferences remain nonmandatory. Unselected optional services remain buyer context. '
+                     'Use exact contiguous source quotations and verbatim text values, exact numeric bounds and units. Never invent or normalize source values. '
+                     'Existing facts are retained natively; extract additional target facts only. Use stable descriptive keys. Do not infer eligibility from buyer context. '
++                    'This packet is only part of the complete selected inputs listed in source_inventory; all listed documents are already saved. '
++                    'Absence from this packet never establishes a missing global fact. Never ask to upload an inventoried document. '
++                    'Propose unknowns/questions only for uncertainty explicitly stated in target source text, not information that may occur in another packet. '
+                     'Unknown values are null with state=unknown and a linked material question; optional date/budget clarifications block only check_availability/check_affordability. '
+                     'Only supplier requirements may carry matching native requirement key/value rules; no source_evidence_id, record IDs, confirmation or authority. '
+                     'If a material clause cannot fit or be interpreted without missing context, fail rather than omit it. Return one compact JSON object. '
+                     + FORMAT_EXAMPLE_GUIDANCE + '\n' + json_text({**{k:v for k,v in packet.items() if k != 'id'},
+                         'existing_fact_keys': list(facts)}),
+                     response_schema=_without_schema_annotations(PacketProposal.model_json_schema()),
+-                    prompt_version='document-brief-packet-v1', max_output_tokens=self.model.brief_preparation_output_tokens,
++                    prompt_version='document-brief-packet-v3', max_output_tokens=self.model.brief_preparation_output_tokens,
+                     timeout_seconds=min(120, max(1, int(remaining))), reasoning_effort=self.model.brief_preparation_reasoning_effort)
+                 last_request = request
+                 with self.database.transaction() as con:
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 5fbf904f..1d798666 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -206,7 +206,13 @@ The case-delegation projection preserves native decision slots. The frontend sel
+ The contained specialist workspace uses its existing `specialist-area` container for result layout. Below 960px of available fleet-column width, findings follow the conversation at full width. Wider columns use a 3:2 split with at least 20rem for findings; this keeps source review readable without widening the fleet or adding nested vertical scrolling.
+ 
+ 
+-Brief preparation accepts a complete, exact selected-source context up to 64,000 encoded bytes. Larger inputs fail before a provider call; no document content is silently truncated. The request still reserves its complete input and output bounds and remains subject to source permission, response validation and buyer review.
++Small Brief preparation accepts a complete, exact selected-source context up to 64,000 encoded bytes. Larger inputs use the finite atomic packet path described above, with explicit 256-KB/64-packet limits; an over-limit input fails before dispatch without omitting text. Every request reserves its complete input and output bounds and remains subject to source permission, response validation and buyer review.
+ 
+ 
+-Goal-first case work is presented as five unnumbered capability areas that open the corresponding specialist workspace in the same case, including separate Research and Qualification tools; no active step is inferred from the last recorded area. The goal-first work areas describe shared case records rather than attributing them to specialist execution; completion requires the appropriate native checks. Proposed Brief facts are case records, but Brief completion requires the current confirmed requirement version. The compact case rail stays 360px tall in an open specialist workspace, and Connections remains beside the portrait as the specialist column contracts. These are projections of native state, not workflow or authority changes.
++Goal-first case-record views present five unnumbered capability areas that open the corresponding specialist in the same case, including separate Research and Qualification tools; no active step is inferred from the last recorded area. Specialist views use the existing four fleet tiles for navigation and omit the duplicate work-area strip and idle mode banner. A compact open-delegation state/review control remains when relevant; legacy adoption and required input, requirement and document review actions remain accessible. The goal-first work areas describe shared case records rather than attributing them to specialist execution; completion requires the appropriate native checks. Proposed Brief facts are case records, but Brief completion requires the current confirmed requirement version. The compact case rail stays 360px tall in an open specialist workspace, and Connections remains beside the portrait as the specialist column contracts. These are projections of native state, not workflow or authority changes.
++
++## Document packet timeout successor · 1 November 2026
++
++New document-brief-packet-v3 requests use streamed JSON and the existing Brief effort profile, bound through the shared Model Service before readiness, permission, fingerprint, capacity and cost admission. IFM keeps its supported high effort, 32,768-output-token ceiling and 120-second request deadline; generic/replay retains 4,096/120/low. [Implementation status](implementation-status.md) owns measured trials and the current activation state. The original ten-minute preparation deadline and every source/packet limit remain. The complete response, stop marker, strict native schema and exact citations are required before packet acceptance; all packets must succeed before one version-bound proposal is applied. No partial answer is published. V1/v2 and all ordinary Brief/advisory request formats remain preserved. Packet v3 includes the complete selected-source inventory and explicitly forbids treating information absent from one packet as globally missing or asking to re-upload an inventoried document. This instruction does not guarantee model compliance; proposals still need complete review. Streaming distinguishes header receipt from token delivery; it does not guarantee provider latency or semantic completeness.
++
++Interrupted v1/v2/v3 packets retain full financial and execution holds even when interim usage or a finish fragment was observed. Recovery requires exact supported completion evidence and real owner exit; counts alone cannot release a hold. Older failed/closed runs, receipts, deadlines and unknown usage remain intact. There is no hidden retry, allowance reset or automatic new run. Independent Brief, Research, Qualification, Comparison and Engagement retain the same shared case and separate buyer-controlled delegation.
+diff --git a/docs/implementation-status.md b/docs/implementation-status.md
+index 1258f089..81b2f920 100644
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -1,5 +1,15 @@
+ # Saqr implementation status
+ 
++## Document packet timeout repair · 1 November 2026
++
++**Software verification:** 2,964 backend checks pass with 2 skipped; all 1,059 web checks, syntax and build pass. Final current packet checks: 39 pass. These checks do not establish real-model completion. [Exact audit and release gate](history/governance/document-timeout-repair-2026-11-01/REPORT.md).
++
++New document-brief-packet-v3 requests use streamed JSON and the existing Brief effort profile, bound through the shared Model Service before readiness, permission, fingerprint, capacity and cost admission. IFM retains the 32,768-output-token and 120-second request ceilings; IFM retains its supported high effort and generic/replay retains 4,096/120/low. The lower-effort v2 trial failed to establish reliable completion or faster latency and was not adopted as the default. The original ten-minute preparation deadline and every source/packet limit remain. The complete response, stop marker, strict native schema and exact citations are required before packet acceptance; all packets must succeed before one version-bound proposal is applied. No partial answer is published. V1/v2 and all ordinary Brief/advisory request formats remain preserved. Packet v3 includes the complete selected-source inventory and explicitly forbids treating information absent from one packet as globally missing or asking to re-upload an inventoried document. This instruction does not guarantee model compliance; proposals still need complete review. Streaming distinguishes header receipt from token delivery; it does not guarantee provider latency or semantic completeness.
++
++Interrupted v1/v2/v3 packets retain full financial and execution holds even when interim usage or a finish fragment was observed. Recovery requires exact supported completion evidence and real owner exit; counts alone cannot release a hold. Older failed/closed runs, receipts, deadlines and unknown usage remain intact. There is no hidden retry, allowance reset or automatic new run. Independent Brief, Research, Qualification, Comparison and Engagement retain the same shared case and separate buyer-controlled delegation.
++
++The fresh approved v2 trial completed its goal packet in 37.187 seconds (1,669 input and 2,827 output units), then stalled for 120.028 seconds after HTTP 200 headers with no token event. Usage for that exact request remains unknown. No document packet completed and no proposal applied. Internal accounting retains AED 0.004496 known estimate and AED 0.051178 held, distinct from provider billing. The native limit was narrowed to 60 requests (within the approved maximum of 64), AED 3 and 30 minutes. An initial 64-request preflight was rejected before any request or run allowance was admitted; the empty ledgers are recorded privately. The later run is stopped. V3 source-awareness instructions were added after its staged goal packet incorrectly asked for an already saved attachment. V3 and downstream real-model behavior remain unverified. Both this run and all earlier unknowns remain preserved. [Repair scope](history/governance/document-timeout-repair-2026-11-01/SCOPE.md).
++
+ ## Full-document packet preparation · 1 November 2026
+ 
+ Large Brief preparation now stages finite immutable text packets and applies one native proposal only after all packets succeed. Individual attempt receipts, exact sources, saved facts/questions, current permission, controls, configuration and original deadline remain bound. Research supports the native 256-rule envelope; the IFM draft prompt bound is 128 KB, with generic profiles retaining 25 KB. Original-file review and buyer confirmation remain separate. [Feature and agent report](history/governance/full-document-workflow-2026-11-01/REPORT.md).
+@@ -24,7 +34,7 @@ New Word uploads now join formatting runs within paragraphs instead of inserting
+ 
+ **Core workflow correction · 31 October:** With goal-first entry enabled, direct specialist tasks and the New sourcing specialist choice now use the same neutral case contract and optional input settlement. Non-Brief requests open the selected specialist and remain saved for review before a separate AI send. Goal-first work areas describe shared case records without assigning them to a specialist merely because a supplier or quotation exists. Existing cases and the feature-off legacy path remain unchanged. [Audit, approved scope and checks](history/governance/unified-specialist-entry-2026-10-31/REPORT.md). The [earlier audit](history/governance/specialist-routing-audit-2026-10-31/REPORT.md) records the before state.
+ 
+-The goal-first case view now presents five unnumbered work areas as independently accessible capabilities under four roles; it does not infer an active step from the last recorded area. Proposed Brief facts count as recorded work, not confirmed completion. The case rail stays at a compact 360px in an open specialist workspace with fixed-height rows; the roster still aligns it to the fleet. Connections stays to the right of the portrait in the contained desktop layout. Specialist destinations, native state, approvals and the existing visual theme remain unchanged. [Bounded change and verification](history/governance/specialist-layout-clarity-2026-10-31/REPORT.md).
++The goal-first case-record view presents five unnumbered work areas as independently accessible capabilities under four roles; it does not infer an active step from the last recorded area. The 1 November UI successor uses the existing fleet tiles inside specialist views and removes the repeated work-area strip and idle mode banner. Compact open-delegation state/review, legacy adoption and required review controls remain. [UI repair and checks](history/governance/specialist-ui-simplification-2026-11-01/REPORT.md). Proposed Brief facts count as recorded work, not confirmed completion. The case rail stays at a compact 360px in an open specialist workspace with fixed-height rows; the roster still aligns it to the fleet. Connections stays to the right of the portrait in the contained desktop layout. Specialist destinations, native state, approvals and the existing visual theme remain unchanged. [Bounded change and verification](history/governance/specialist-layout-clarity-2026-10-31/REPORT.md).
+ 
+ ## Brief document capacity · 31 October 2026
+ 
+diff --git a/docs/runbook.md b/docs/runbook.md
+index 26db15a4..4445e18a 100644
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -214,4 +214,10 @@ After settling initial uploads, the Brief conversation lists saved documents and
+ Brief preparation accepts up to 64,000 encoded bytes of selected complete context. Larger selections stop before model dispatch; use a smaller explicitly selected source set rather than assuming a partial document was analyzed. Saved proposed facts still require buyer review.
+ 
+ 
+-In a goal-first case, the five unnumbered work areas open their corresponding specialist workspaces in the same case, with Research and Qualification separate; they are not a required order or five separate agents. Case-record labels do not imply a specialist performed work merely because a supplier or offer was saved. A Brief with proposed facts is recorded but incomplete until its current requirements are explicitly confirmed. The compact case list shows whole rows and links to all cases; opening or growing the specialist workspace does not expand its rows.
++In a goal-first case-record view, the five unnumbered work areas open their corresponding specialist workspaces in the same case, with Research and Qualification separate; they are not a required order or five separate agents. Inside a specialist, use the existing four fleet tiles and separate Research/Qualification tabs. The repeated work-area strip and idle mode banner are omitted; an open delegation retains its compact native state and Review control. Required input, requirement and document review actions remain available without Lead delegation. Case-record labels do not imply a specialist performed work merely because a supplier or offer was saved. A Brief with proposed facts is recorded but incomplete until its current requirements are explicitly confirmed. The compact case list shows whole rows and links to all cases; opening or growing the specialist workspace does not expand its rows.
++
++## Document packet timeout successor · 1 November 2026
++
++New document-brief-packet-v3 requests use streamed JSON and the existing Brief effort profile, bound through the shared Model Service before readiness, permission, fingerprint, capacity and cost admission. IFM keeps its supported high effort, 32,768-output-token ceiling and 120-second request deadline; generic/replay retains 4,096/120/low. [Implementation status](implementation-status.md) owns measured trials and the current activation state. The original ten-minute preparation deadline and every source/packet limit remain. The complete response, stop marker, strict native schema and exact citations are required before packet acceptance; all packets must succeed before one version-bound proposal is applied. No partial answer is published. V1/v2 and all ordinary Brief/advisory request formats remain preserved. Packet v3 includes the complete selected-source inventory and explicitly forbids treating information absent from one packet as globally missing or asking to re-upload an inventoried document. This instruction does not guarantee model compliance; proposals still need complete review. Streaming distinguishes header receipt from token delivery; it does not guarantee provider latency or semantic completeness.
++
++Interrupted v1/v2/v3 packets retain full financial and execution holds even when interim usage or a finish fragment was observed. Recovery requires exact supported completion evidence and real owner exit; counts alone cannot release a hold. Older failed/closed runs, receipts, deadlines and unknown usage remain intact. There is no hidden retry, allowance reset or automatic new run. Independent Brief, Research, Qualification, Comparison and Engagement retain the same shared case and separate buyer-controlled delegation.
+diff --git a/tests/integration/test_document_preparation_batches.py b/tests/integration/test_document_preparation_batches.py
+index b55e7d11..ad64616b 100644
+--- a/tests/integration/test_document_preparation_batches.py
++++ b/tests/integration/test_document_preparation_batches.py
+@@ -75,6 +75,12 @@ def test_every_text_character_is_planned_and_applied_once_with_accounted_attempt
+         'request_key':'prepare-one','expected_draft_version':2,'expected_input_version':2})
+     # Same key with changed payload is rejected, never replays packets.
+     assert repeated.status_code in {200,409} and len(model.requests) == len(rows)
++    assert all(r.prompt_version=='document-brief-packet-v3' and r.reasoning_effort=='low'
++               and r.max_output_tokens==4096 and 0<r.timeout_seconds<=120 for r in model.requests)
++    first=json.loads(model.requests[0].prompt.rsplit('\n',1)[1])
++    assert {s['kind'] for s in first['source_inventory']}=={'goal','document'}
++    assert first['source_inventory'][1]['characters']==len(text)
++    assert 'Absence from this packet never establishes a missing global fact' in model.requests[0].prompt
+ 
+ 
+ @pytest.mark.parametrize('failure', ['missing_segment','unknown_source','conflicting_key','duplicate_key','pause','changed_input','exception'])
+@@ -110,6 +116,39 @@ def test_packet_envelope_never_drops_over_limit_sources():
+         packets({'sources':[source]})
+ 
+ 
++def test_interrupted_packet_keeps_native_holds_even_after_interim_usage(client,monkeypatch):
++    from saqr.model_service.providers import openai_compatible as provider_module
++    from saqr.model_service.providers.transport import ModelTransportTimeout
++    from saqr.model_service.service import AccountedModelService
++    actor,case,_=large_case(client);repo=client.app.state.repository
++    repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case,))
++    current=repo.require_case(case)
++    repo.revise_authority(case,{**current['mandate'],'operating_budget':'3'},current['completion'],
++                          'Constructed interrupted packet accounting',current['active_authority_version'])
++    for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):
++        monkeypatch.setenv(name,'1')
++    sent=[]
++    def interrupted(request,**options):
++        sent.append(json.loads(request.data))
++        raise ModelTransportTimeout({'phase':'generating_answer','http_status':200,'provider_request_id':'authored-packet',
++            'partial_response':{'choices':[{'message':{},'finish_reason':'stop'}],
++                                'usage':{'prompt_tokens':31,'completion_tokens':47,'total_tokens':78}}})
++    monkeypatch.setattr(provider_module,'bounded_urlopen',interrupted)
++    client.app.state.flow.model=AccountedModelService(repo,provider_module.OpenAICompatibleProvider(
++        base_url='https://offline.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B'))
++    result=prepare(client,case).json()
++    assert result['status']=='fallback' and result['result']['accepted_packets']==0
++    assert len(sent)==1 and sent[0]['stream'] is True and sent[0]['chat_template_kwargs']=={'reasoning_effort':'high'}
++    call=repo.database.fetch_one('SELECT * FROM model_calls WHERE case_id=?',(case,))
++    operation=repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model' AND case_id=?",(case,))
++    budget=repo.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(case,))
++    assert call['input_units']==31 and call['output_units']==47 and call['usage_state']=='reported'
++    assert operation['state']=='uncertain' and operation['actual_units'] is None
++    assert budget['status']=='uncertain' and budget['charged_aed']==budget['reserved_aed']
++    repeat=prepare(client,case).json()
++    assert repeat['id']==result['id'] and len(sent)==1
++
++
+ def test_packet_boundaries_keep_governing_heading_and_every_target_character():
+     from saqr.workflows.document_preparation import packets
+     text='Scope\nOptional items\n'+('A separately priced service.\n'*200)+'\nFixed items\nFinal delivery.'
+diff --git a/tests/unit/test_document_packet_transport.py b/tests/unit/test_document_packet_transport.py
+new file mode 100644
+index 00000000..47c864fe
+--- /dev/null
++++ b/tests/unit/test_document_packet_transport.py
+@@ -0,0 +1,82 @@
++"""Real loopback transport and exact packet accounting; no hosted inference."""
++from dataclasses import replace
++import json
++
++import pytest
++
++from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
++from saqr.model_service.service import AccountedModelService, ModelRequest, ModelUnavailable, incomplete_brief_tool_attempt
++from saqr.workflows.document_preparation import PacketProposal
++from saqr.workflows.goal_first import _without_schema_annotations
++from test_ifm_stream_delivery import endpoint
++
++
++def request(**changes):
++    return replace(ModelRequest('intake', 'Authored packet, never provider instructions',
++        _without_schema_annotations(PacketProposal.model_json_schema()), agent='lead', capability='brief',
++        prompt_version='document-brief-packet-v3', max_output_tokens=32768,
++        timeout_seconds=120, reasoning_effort='high'), **changes)
++
++
++def provider(base='https://offline.invalid', model='IFM/K2-Horizon-375B-A23B'):
++    return OpenAICompatibleProvider(base_url=base, api_key='loopback-only', model_id=model)
++
++
++def test_packet_uses_existing_brief_profile_and_only_new_wire_streams(repository):
++    selected=provider(); model=AccountedModelService(repository, selected)
++    assert model.brief_preparation_reasoning_effort=='high' and model.brief_preparation_output_tokens==32768
++    body=selected.request_body(request())
++    assert body['stream'] is True and body['stream_options']=={'include_usage':True}
++    assert body['chat_template_kwargs']=={'reasoning_effort':'high'}
++    assert body['response_format']=={'type':'json_object'} and 'tools' not in body
++    assert json.loads(body['messages'][0]['content'].split(': ',1)[1])==request().response_schema
++    old=selected.request_body(request(prompt_version='document-brief-packet-v1',reasoning_effort='high'))
++    assert 'stream' not in old and old['chat_template_kwargs']=={'reasoning_effort':'high'}
++    generic=AccountedModelService(repository,provider(model='other'))
++    assert generic.brief_preparation_reasoning_effort=='low' and generic.brief_preparation_output_tokens==4096
++    assert 'stream' not in provider(model='other').request_body(request())
++
++
++def test_complete_packet_stream_assembles_once_and_retains_terminal_receipt():
++    usage=[]
++    content={'facts':[],'questions':[],'reviewed_segments':['authored-segment']}
++    with endpoint(json.dumps(content)) as (base,received):
++        result=provider(base)._complete(request(timeout_seconds=3),capture_usage=lambda value,**kw:usage.append(value))
++    assert result.content==content and result.finish_reason=='stop'
++    assert len(usage)==len(received)==1
++    assert usage[0]['provider_request_id']=='loopback-public-request'
++    assert result.input_units==11 and result.output_units==7
++
++
++@pytest.mark.parametrize('answer,finish,done',[
++    ('{"facts":[],"reviewed_segments":["authored"],"silently_approve":true}', 'stop', True),
++    ('{"facts":[],"facts":[],"reviewed_segments":["authored"]}', 'stop', True),
++    ('{"facts":[],"reviewed_segments":["authored"]}', 'length', True),
++    ('{"facts":[],"reviewed_segments":["authored"]}', 'stop', False),
++])
++def test_incomplete_or_invalid_stream_never_returns_partial_packet(answer,finish,done):
++    usage=[]
++    with endpoint(answer,finish=finish,done=done) as (base,received):
++        with pytest.raises(ModelUnavailable):
++            provider(base)._complete(request(timeout_seconds=3),capture_usage=lambda value,**kw:usage.append(value))
++    assert len(received)==len(usage)==1
++    assert usage[0]['input_units']==11 and usage[0]['output_units']==7
++
++
++def test_stalled_packet_keeps_safe_phase_and_never_calls_again():
++    usage=[]
++    with endpoint(stall=True) as (base,received):
++        with pytest.raises(ModelUnavailable,match=r'deadline_exceeded \(waiting_tokens\)') as caught:
++            provider(base)._complete(request(timeout_seconds=.4),capture_usage=lambda value,**kw:usage.append(value))
++    assert len(received)==len(usage)==1
++    assert caught.value.attribution['provider_outcome']=='incomplete:waiting_tokens:deadline_exceeded'
++    assert usage[0]['provider_request_id']=='loopback-public-request'
++    assert usage[0]['input_units']==11  # Observation is not final settlement.
++
++
++@pytest.mark.parametrize('version',['document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3'])
++def test_both_packet_editions_require_exact_completion_proof_for_recovery(version):
++    call=dict(provider='openai_compatible',model_id='IFM/K2-Horizon-375B-A23B',agent='lead',capability='brief',role_contract_version=2,
++              task='intake',prompt_version=version,provider_outcome='incomplete:waiting_tokens:deadline_exceeded')
++    assert incomplete_brief_tool_attempt(call)
++    assert not incomplete_brief_tool_attempt(call|{'provider_outcome':'response'})
+diff --git a/web/src/agents/guide-content.js b/web/src/agents/guide-content.js
+index 74f60d6d..6dd9fc10 100644
+--- a/web/src/agents/guide-content.js
++++ b/web/src/agents/guide-content.js
+@@ -31,7 +31,7 @@ export const agentGuide = {
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+     built: 'New sourcing asks for Lead preparation or independent specialist use, then creates one durable case in the chosen capability, with optional documents. New Word uploads preserve text across formatting runs and label extracted headers, footers and notes. The stored text unit is not a physical page; inspect the original for layout, embedded content and page references. Earlier stored extraction and citations remain unchanged. Reviews above 40 candidate requirements leave new and changed rules unselected, retain exact unchanged confirmed selections and show the selected count. Full-width clauses and the complete selected diff support deliberate buyer review; smaller reviews keep their existing choices. This changes no Research limit or document-completeness claim. The unsaved composer and saved case remain in the shared agent panel, retaining its header and four-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your work follows the recorded specialist entry and saved work; a working brief alone does not assign an independent request to the Lead. Explicit same-case adoption records Lead entry without dispatching work. Brief alone advertises New sourcing case. Other specialists offer their own task chat and existing-case entry, retaining their expertise and the shared case controls. When goal-first entry is enabled, a direct task uses the same neutral sourcing case contract as New sourcing, opens its selected specialist, and can include files. Non-Brief requests are saved for review before a separate AI send. When the feature is disabled, the existing legacy direct entry remains available without initial attachments. Neither route forces the buyer through Brief or authorizes execution. AI setup links use native same-tab Settings or inline working limits. Specialist AI-use review stays in a fixed view within the existing work canvas, with Back to work and no modal or expander. Unsent wording, request identity and Research request/time limits survive approval refresh; approval alone sends nothing. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Approved preparation returns to this chat before dispatch; new approval still passes current source, task and readiness checks. An unsaved edit must be saved or cancelled before another preparation. Timeout wording retains the exact error, attempt history and unknown-usage caption. After a terminal preparation failure, a saved message can still receive ordinary advice through the existing native permission and readiness checks. The saved message is reused; preparation is not retried. Pending preparation, unresolved inputs, paused/stopped state and access restrictions still block this continuation. Case details is a fixed view in the same canvas for sources, working limits and specialist tools; Back to chat restores the same thread, composer and page position. Add/edit detail stays as a compact inline form with fine separators inside the retained conversation, preserving matching metadata and requiring an explicit source choice for attributed requirements. The narrower aligned agent header and body use one page scrollbar, with consistent form text and no nested chat/findings scrollers. One quiet outer frame and aligned full-width summary rows group confirmed requirements, proposed requirements and buyer context once; matching bounds and nonmandatory preferences stay visible beside exact values, along with unknown decisions and the confirmed version. Pending confirmation uses one compact selectable requirement list and its fully visible exact change review in the same reply; it replaces the repeated read-only requirement rows and separate confirmation block while keeping buyer context visible. Copy, metadata and headings share a compact type scale that follows the existing reading-size preference. No full value or control is collapsed. Review data, errors and observed work steps stay visible without accordion expanders. Use an existing case replaces the chat with a complete saved-case selection view, including already linked cases, while retaining the unsent Brief draft and selected files. The main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. Current source preparation v15 asks IFM/K2 for one bounded complete canonical JSON response carrying facts, matching metadata, sources and questions. Only a completed stop response is accepted. A small valid canonical example demonstrates format and supplies no actual case evidence. It returns proposal data for buyer review, requests or executes no tool or sourcing action and starts no second model turn. Unexpected tools, incomplete output, duplicate keys, non-finite values and invalid proposals are rejected. Full canonical schema and native source/value/page/identity checks remain unchanged. Requested specifications, quantities, staffing and duration stay distinct from research breadth, inventory, forecasts and buyer budget; exact bounds, units, per-item scope and nonmandatory preferences remain visible. Nothing is silently reclassified or confirmed. Ordinary Brief advisory v8 returns reply and exact source IDs only; it cannot return a proposed patch, including null. Its instructions honor the current requested Markdown list type/count or paragraph format without post-generation repair or guaranteed compliance. Prepare a revised proposal stays in the same chat and uses saved statements, selected current documents and explicit buyer confirmation. Brief advisory source IDs come from the same exact sorted native citation pool as generic advice, with at most 20 unique permitted IDs or an empty list when none is permitted. Buyer wording describes the need and does not prove supplier capability. Earlier preparation v4/v5 and advisory v3 record decoders remain supported. Both requests retain terminal usage reporting. New IFM preparation v15 selects high effort and the existing 32,768-output-token /120-second bound before admission, permission, fingerprint and reservation; the complete selected request must fit the reserved input allowance. Advisory v8 retains its existing finite high-effort profile. Generic providers/replay keep canonical Brief preparation/advisory at 4,096 /120/low. All exact historical transports stay supported without automatic replay. Nonterminal preparation responses retain their original financial/capacity holds even when interim counts arrived. Exact v13/v14 function routes stay preserved; v15 uses a complete JSON response and retains only safe transport reason/phase codes. The earlier v9 functional success and rejected v10–v12 candidates remain linked through Implementation status; current source changes alone establish no native completion, speed or independent quality. The complete selected bound must fit unchanged native case/cost/rolling limits; it grants no extra allowance, clears no hold and starts no automatic retry. Preparation and advisory captions show observed token counts in the same chat. Earlier preparation attempts retain their own status and usage; missing attribution stays unavailable. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage. A failed preparation stays visible with deliberate Review another attempt and manual-edit choices, keeping exact reported usage and the original request.',
+-    pending: 'Buyers can record a version-bound review of selected extracted text and inspect the original files, but that attestation does not prove extraction or semantic completeness. Large preparation stages bounded text packets with separate accounted attempts and applies one proposal only after every packet succeeds. Numeric source checks require complete numerals; a digit inside another number cannot support a proposed quantity. Acknowledged text traversal does not prove semantic completeness. Original-file review, general latency, reliability and accuracy across independently reviewed purchasing documents remain to be established. The local functional trial does not settle earlier unknown usage or external billing.',
++    pending: 'Buyers can record a version-bound review of selected extracted text and inspect the original files, but that attestation does not prove extraction or semantic completeness. Large preparation stages bounded text packets with separate accounted attempts and applies one proposal only after every packet succeeds. New packet v3 includes the complete selected-source inventory and forbids interpreting packet-local absence as missing case data or asking to upload a saved document. It uses bounded streamed JSON and the existing Brief effort profile before admission. Current source changes alone do not establish reliable provider latency. It accepts only a complete validated response; interrupted packet editions retain their holds even when partial counts arrived. Older formats and closed runs remain preserved, without automatic retry. Numeric source checks require complete numerals; a digit inside another number cannot support a proposed quantity. Acknowledged text traversal does not prove semantic completeness. Original-file review, general latency, reliability and accuracy across independently reviewed purchasing documents remain to be established. The local functional trial does not settle earlier unknown usage or external billing.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [
+       ['Buyer input', 'Save the goal first', 'No mandatory title, category, area or mandate is needed to retain the goal. Keep selected uploads pending until every outcome is settled.'],

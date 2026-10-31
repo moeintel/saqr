@@ -584,7 +584,10 @@ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-
 .case-adoption-review{padding:20px;max-width:900px;margin:auto}.case-adoption-review[hidden]{display:none}.case-adoption-review h3{margin-top:0}.case-adoption-review li{margin:6px 0}
 .entry-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0 0 14px}.entry-modes legend{font-size:calc(12px + var(--reading-step,0px));padding:0 0 8px;color:var(--muted)}.entry-modes label{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.entry-modes label:has(input:checked){border-color:var(--workspace-brand-accent);background:color-mix(in srgb,var(--workspace-brand-accent) 6%,transparent)}.entry-modes label:focus-within{outline:2px solid var(--workspace-brand-accent);outline-offset:2px}.entry-modes input{accent-color:var(--workspace-brand-accent)}.entry-modes span{display:grid;gap:3px}.entry-modes small{font-size:calc(11px + var(--reading-step,0px));line-height:1.4;color:var(--muted)}.entry-specialist{display:grid;gap:6px;margin-bottom:12px}.entry-specialist[hidden]{display:none}.entry-specialist select{max-width:100%;padding:8px;background:var(--surface);color:inherit;border:1px solid var(--line)}
 .delegation-summary{padding:12px 0}.delegation-summary li{margin:8px 0}.context-help{font-size:12px;color:var(--muted);cursor:help}.context-help:focus-visible{outline:2px solid var(--workspace-brand-accent)}
-.agent-mode .case-journey{display:block;position:static;padding:0;background:transparent;border:0}.agent-mode .case-journey-rail{padding:10px 16px;gap:6px}.agent-mode .journey-stage{min-width:0}.agent-mode .case-journey-photo{display:none}.agent-mode .journey-stage small{font-size:calc(10px + var(--reading-step,0px))}
+.agent-mode .case-journey{display:block;position:static;padding:0;background:transparent;border:0}
+.agent-mode .case-journey:empty{display:none}
+.case-mode-compact{padding:8px 0;gap:12px;background:transparent}
+.case-mode-compact strong{font-size:var(--agent-meta-size,12px)}
 
 .agent-start-attachments{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
 .agent-start-attachments .goal-file-label{flex:0 0 auto;width:auto}
@@ -592,3 +595,4 @@ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-
 .agent-selected-files{flex:1 1 100%;font-size:var(--agent-meta-size);color:var(--muted);overflow-wrap:anywhere}.agent-selected-files:empty{display:none}
 
 .specialist-requirements{margin:0 0 12px}.specialist-requirements .goal-inline-editor{margin:8px 0 14px}
+.specialist-requirements [data-goal-action="requirements"]+[data-goal-action="coverage"]{margin-inline-start:14px}

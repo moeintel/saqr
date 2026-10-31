@@ -1,4 +1,3 @@
-import {renderCaseMode} from './cases/delegation.js';
 import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js';
 import {createBriefWork,renderBriefWork} from './cases/brief-work.js';
 import {bindAiSetup} from './agents/ai-setup.js';
@@ -31,7 +30,7 @@ import {
   workState,
 } from "./cases/presentation.js?v=20261009-integration-repairs";
 import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261016-review-fixes-2";
-import { renderCaseJourney } from "./components/workflow-view.js?v=20261011-icon-placement";
+import { renderCaseNavigation } from "./components/workflow-view.js?v=20261011-icon-placement";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261017-command-final";
 import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261017-command-final";
@@ -1204,7 +1203,8 @@ function renderCase() {
   $("case-workspace").classList.toggle("agent-mode", state.tab.startsWith("agent-"));
   $("case-workspace").classList.toggle("case-refresh", !state.tab.startsWith("agent-"));
   renderHeader();
-  $("case-journey").innerHTML = renderCaseMode(state.current,{enabled:state.health?.goal_first_entry})+renderCaseJourney(state.current, state.motion, state.preferences?.values);
+  $("case-journey").innerHTML = renderCaseNavigation(state.current,{specialist:state.tab.startsWith('agent-'),enabled:state.health?.goal_first_entry,motion:state.motion,preferences:state.preferences?.values});
+  $('tab-content').classList.toggle('goal-specialist-case',Boolean(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief'));
   $('tab-current-specialist')?.remove();
   if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief'){
     const names={research:'Research',qualification:'Qualification',outreach:'Outreach',comparison:'Commercial'};
@@ -1221,7 +1221,7 @@ function renderCase() {
   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
   if(state.current.goal_first&&['desk','agent-brief'].includes(state.tab))$('tab-content').setAttribute('aria-labelledby','goal-workspace-heading');
   $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
-  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin','<div class="goal-case-return"><button type="button" class="text-button" data-goal-view="agent-brief">← Sourcing Brief</button><span>Same sourcing case · specialist tools</span></div>'+renderGoalInputSettlement(state.current,state.tab.slice(6))+`<section class="specialist-requirements" data-goal-workspace data-case-id="${escape(state.current.id)}"><div class="goal-main"><div id="goal-thread-scroll"><button type="button" class="text-button" data-goal-action="requirements">Review case requirements →</button>${state.current.documents?.length&&state.health?.document_coverage_version===2?'<button type="button" class="text-button" data-goal-action="coverage">Review document text →</button>':''}</div></div></section>`);
+  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin',renderGoalInputSettlement(state.current,state.tab.slice(6))+`<section class="specialist-requirements" data-goal-workspace data-case-id="${escape(state.current.id)}"><div class="goal-main"><div id="goal-thread-scroll"><button type="button" class="text-button" data-goal-action="requirements">Review case requirements →</button>${state.current.documents?.length&&state.health?.document_coverage_version===2?'<button type="button" class="text-button" data-goal-action="coverage">Review document text →</button>':''}</div></div></section>`);
   if(state.current.goal_first)setGoalBusy(state.busy);
   const nextThread=$('goal-thread-scroll');
   if(nextThread)nextThread.scrollTop=previousGoal?.caseId===state.current.id&&!previousGoal.atEnd?previousGoal.top:nextThread.scrollHeight;

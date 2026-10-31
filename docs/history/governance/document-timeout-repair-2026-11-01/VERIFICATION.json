@@ -1,0 +1,92 @@
+{
+  "backend": {
+    "collected": 2966,
+    "passed": 2964,
+    "skipped": 2,
+    "groups": [
+      {
+        "group": 0,
+        "passed": 474,
+        "log": "/tmp/saqr-document-timeout-regression/group-0.log"
+      },
+      {
+        "group": 1,
+        "passed": 536,
+        "log": "/tmp/saqr-document-timeout-regression/group-1.log"
+      },
+      {
+        "group": 2,
+        "passed": 422,
+        "skipped": 2,
+        "log": "/tmp/saqr-document-timeout-regression/group-2-repaired.log"
+      },
+      {
+        "group": 3,
+        "passed": 519,
+        "log": "/tmp/saqr-document-timeout-regression/group-3-repaired.log"
+      },
+      {
+        "group": 4,
+        "passed": 521,
+        "log": "/tmp/saqr-document-timeout-regression/group-4-corrected-harness.log"
+      },
+      {
+        "group": 5,
+        "passed": 492,
+        "log": "/tmp/saqr-document-timeout-regression/group-5.log"
+      }
+    ],
+    "final_focused": {
+      "passed": 39,
+      "log": "/tmp/saqr-document-timeout-final-focused.log"
+    },
+    "controls_followup": {
+      "passed": 18,
+      "log": "/tmp/saqr-document-timeout-controls-repaired.log"
+    },
+    "initial_failures_preserved": [
+      "group4 helper import/collection; corrected explicit configuration and absolute helper paths",
+      "group2/group3 optional-profile AttributeError; fixed task-first safe optional selection and reran whole affected groups"
+    ]
+  },
+  "web": {
+    "passed": 1059,
+    "syntax": "passed",
+    "build": "passed",
+    "log": "/tmp/saqr-document-timeout-release-web.log",
+    "latest_assets": "/tmp/saqr-document-timeout-final-assets.log",
+    "browser": "Codex IAB4352 research verified redundant strip absent, fleet/tabs/Connections/review controls retained"
+  },
+  "source_whitespace": "passed; exact history patches excluded",
+  "predecessors_and_successor_hashes": "verified",
+  "canonical_master_role_contract_brand": "unchanged",
+  "private_ledgers": {
+    "current_run_six_tables": "hash-identical across credential-free inspection restart and final browser verification",
+    "previous_run_six_tables": "unchanged with original serialization/hash format"
+  },
+  "live": {
+    "edition": "packet-v2 (low-effort candidate; not retained as default)",
+    "requests": 2,
+    "goal_ms": 37187,
+    "goal_input_units": 1669,
+    "goal_output_units": 2827,
+    "document_ms": 120028,
+    "document_outcome": "HTTP200 then no SSE token event before total deadline",
+    "document_usage": "unknown",
+    "accepted_document_packets": 0,
+    "total_document_packets": 14,
+    "proposal_applied": false,
+    "known_internal_estimate_aed": "0.004496",
+    "retained_internal_hold_aed": "0.051178",
+    "provider_billing": "not established",
+    "run_stopped": true,
+    "v3_live_validation": "not performed",
+    "supplier_to_decision_live_validation": "not reached"
+  },
+  "release": {
+    "full_workflow_verified": false,
+    "push": false,
+    "merge": false,
+    "required_next_evidence": "Exact provider completion/usage receipt; no implicit retry or allowance reset"
+  }
+}

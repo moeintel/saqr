@@ -104,7 +104,8 @@ def incomplete_brief_tool_attempt(call):
     from saqr.contracts.roles import capability_of
     return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
         and call['model_id'].casefold().startswith('ifm/k2-horizon') and capability_of(call)=='brief'
-        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15'}
+        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15',
+                                                               'document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3'}
         and call['provider_outcome']!='response')
 
 
@@ -331,7 +332,7 @@ class AccountedModelService:
             actual=data['input_units']+data['output_units'] if known else 0 if data.get('not_sent') else None
             completed=response is not None or data.get('finish_reason') in {'stop','length'}
             from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
-            tool_request=isinstance(self._provider,OpenAICompatibleProvider) and (self._provider._brief_preparation_tool_request(request) or self._provider._buffered_brief_preparation_request(request))
+            tool_request=isinstance(self._provider,OpenAICompatibleProvider) and (self._provider._brief_preparation_tool_request(request) or self._provider._observed_brief_preparation_request(request))
             if tool_request and not data.get('not_sent'):
                 if response is not None:data['provider_outcome']='response'
                 # A usage fragment does not prove a finished tool stream.
@@ -523,7 +524,7 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
             with repository.database.transaction() as connection:
                 observed=(attribution.get('input_units'),attribution.get('output_units'))
                 actual=0 if attribution.get('not_sent') else model_cost_aed(prices[0],prices[1],*observed) if all(valid_usage_count(n) for n in observed) else None
-                if (isinstance(model._provider,OpenAICompatibleProvider) and (model._provider._brief_preparation_tool_request(request) or model._provider._buffered_brief_preparation_request(request)) and not attribution.get('not_sent')
+                if (isinstance(model._provider,OpenAICompatibleProvider) and (model._provider._brief_preparation_tool_request(request) or model._provider._observed_brief_preparation_request(request)) and not attribution.get('not_sent')
                         and attribution.get('provider_outcome')!='response'):
                     actual=None
                 settle(connection, reservation, actual)

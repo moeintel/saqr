@@ -35,6 +35,8 @@ def packets(context):
         raise ValueError('Selected text exceeds the 256 KB preparation envelope; no text was omitted')
     result = []
     goal = context['sources'][0]
+    inventory = [{k: s[k] for k in ('kind', 'id', 'page')} | {'characters': len(s['passage'])}
+                 for s in context['sources']]
     for source in context['sources']:
         text = source['passage']
         if not isinstance(text, str) or not text.strip():
@@ -50,6 +52,7 @@ def packets(context):
             passage = text[max(0, start-2000):min(len(text), end+2000)]
             result.append({'segment_id': segment, 'start': start, 'end': end,
                            'text': text[start:end], 'governing_heading': governing.strip(),
+                           'source_inventory': inventory,
                            'sources': [goal] if source == goal else [goal, {**source, 'passage': passage}]})
             if len(result) > MAX_PACKETS:
                 raise ValueError('Selected text exceeds 64 finite preparation packets; no text was omitted')
@@ -121,13 +124,16 @@ class DocumentPreparation:
                     'Mandatory fixed deliverables are supplier requirements; preferences remain nonmandatory. Unselected optional services remain buyer context. '
                     'Use exact contiguous source quotations and verbatim text values, exact numeric bounds and units. Never invent or normalize source values. '
                     'Existing facts are retained natively; extract additional target facts only. Use stable descriptive keys. Do not infer eligibility from buyer context. '
+                    'This packet is only part of the complete selected inputs listed in source_inventory; all listed documents are already saved. '
+                    'Absence from this packet never establishes a missing global fact. Never ask to upload an inventoried document. '
+                    'Propose unknowns/questions only for uncertainty explicitly stated in target source text, not information that may occur in another packet. '
                     'Unknown values are null with state=unknown and a linked material question; optional date/budget clarifications block only check_availability/check_affordability. '
                     'Only supplier requirements may carry matching native requirement key/value rules; no source_evidence_id, record IDs, confirmation or authority. '
                     'If a material clause cannot fit or be interpreted without missing context, fail rather than omit it. Return one compact JSON object. '
                     + FORMAT_EXAMPLE_GUIDANCE + '\n' + json_text({**{k:v for k,v in packet.items() if k != 'id'},
                         'existing_fact_keys': list(facts)}),
                     response_schema=_without_schema_annotations(PacketProposal.model_json_schema()),
-                    prompt_version='document-brief-packet-v1', max_output_tokens=self.model.brief_preparation_output_tokens,
+                    prompt_version='document-brief-packet-v3', max_output_tokens=self.model.brief_preparation_output_tokens,
                     timeout_seconds=min(120, max(1, int(remaining))), reasoning_effort=self.model.brief_preparation_reasoning_effort)
                 last_request = request
                 with self.database.transaction() as con:

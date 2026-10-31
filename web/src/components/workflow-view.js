@@ -1,4 +1,5 @@
 import {ROLE_ROSTER,roleLabel} from '../agents/roles.js';
+import {renderCaseMode} from '../cases/delegation.js';
 import {agentAvatar} from "../agents/personas.js?v=20261017-command-final";
 import {badgeWork} from "../agents/badges.js?v=20261011-icon-placement";
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
@@ -85,6 +86,11 @@ export function renderCaseJourney(caseData, motion = {}, preferences = {}) {
     const live = caseRoleIsWorking(caseData, ROLES[index][0]);
     return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""} ${live ? "is-live" : ""}" data-agent-stage="${ROLES[index][0]}" title="${ROLES[index][1]}" data-view="agent-${ROLES[index][0]}" aria-label="${name}: ${live ? "Working · incomplete" : status}">${agentAvatar(ROLES[index][0],preferences,"case-journey-photo")}<span><strong>${name}</strong><small>${live ? "Working · incomplete" : `${output} · ${status}`}</small></span><i aria-hidden="true">${live ? '<span class="case-live-dots"><b></b><b></b><b></b></span>' : journey.completed[index] ? "✓" : journey.recorded[index] ? "•" : "—"}</i></button>`;
   }).join("")}</nav>`;
+}
+
+export function renderCaseNavigation(caseData, {specialist=false,enabled=true,motion={},preferences={}}={}) {
+  return renderCaseMode(caseData,{enabled,compact:specialist})
+    +(specialist?'':renderCaseJourney(caseData,motion,preferences));
 }
 
 export function renderWorkflow(caseData, { motion = {} } = {}) {

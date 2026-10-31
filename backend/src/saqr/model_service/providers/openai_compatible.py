@@ -178,6 +178,7 @@ class OpenAICompatibleProvider:
             self._brief_preparation_schema_request(request) or
             self._brief_preparation_tool_request(request) or
             self._buffered_brief_preparation_request(request) or
+            self._document_packet_request(request) or
             self._generic_advisory_json_request(request) or
             self._narrative_json_request(request) or
             request.capability == 'brief' and (
@@ -192,6 +193,12 @@ class OpenAICompatibleProvider:
 
     def _buffered_brief_preparation_request(self, request):
         return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15','document-brief-packet-v1'}
+
+    def _document_packet_request(self, request):
+        return request.task=='intake' and request.capability=='brief' and request.prompt_version in {'document-brief-packet-v2','document-brief-packet-v3'} and bool(getattr(self,'research_protocol',{}))
+
+    def _observed_brief_preparation_request(self, request):
+        return self._buffered_brief_preparation_request(request) or self._document_packet_request(request)
 
     def _research_intake_json_request(self, request):
         return bool(self.research_protocol) and request.task == 'research_intake' and request.capability == 'research' and request.prompt_version in {
@@ -217,7 +224,7 @@ class OpenAICompatibleProvider:
 
     def _brief_json_request(self, request):
         return bool(self.research_protocol) and request.capability == 'brief' and (
-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15','document-brief-packet-v1'} or
+            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15','document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3'} or
             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'})
 
     def _brief_records_request(self, request):
@@ -445,7 +452,7 @@ class OpenAICompatibleProvider:
             transport = bounded_urlopen if urlopen is _DEFAULT_URLOPEN else urlopen
             options={'timeout':timeout_seconds}
             if transport is bounded_urlopen:
-                if self._buffered_brief_preparation_request(request):options['diagnostics']=True
+                if self._observed_brief_preparation_request(request):options['diagnostics']=True
                 elif self._brief_preparation_tool_request(request):options['expected_tool']=BRIEF_PREPARATION_TOOL
             with transport(http_request, **options) as response:
                 http_status = getattr(response, 'status', None)
@@ -455,7 +462,7 @@ class OpenAICompatibleProvider:
                 if len(raw) > MAX_SUCCESS_BYTES:
                     raise ValueError("Model response exceeds byte limit")
                 payload = json.loads(raw.decode("utf-8"),object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
-                if self._buffered_brief_preparation_request(request):
+                if self._observed_brief_preparation_request(request):
                     choices=payload.get('choices') if isinstance(payload,dict) else None
                     if (not isinstance(choices,list) or len(choices)!=1 or not isinstance(choices[0],dict)
                             or choices[0].get('finish_reason') not in {'stop','length','tool_calls'}):
@@ -495,7 +502,7 @@ class OpenAICompatibleProvider:
                 phase=progress.get('phase')
                 provider_outcome=('response' if progress.get('response_complete') is True else
                     'timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_body','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
-            if self._buffered_brief_preparation_request(request):
+            if self._observed_brief_preparation_request(request):
                 reason=failure_reason(exc)
                 phase=progress.get('phase')
                 if phase not in DIAGNOSTIC_PHASES:phase='received_body' if http_status is not None else 'waiting_headers'
@@ -508,12 +515,12 @@ class OpenAICompatibleProvider:
 
         try:
             choice = payload["choices"][0]
-            if (self._buffered_brief_preparation_request(request) or self._lead_request(request)) and (len(payload['choices'])!=1
+            if (self._observed_brief_preparation_request(request) or self._lead_request(request)) and (len(payload['choices'])!=1
                     or type(choice.get('index',0)) is not int or choice.get('index',0)!=0):
                 raise ValueError('One exact response choice is required')
             if choice.get('finish_reason') == 'length':
                 raise failure('Configured model output exceeded its response budget')
-            if self._buffered_brief_preparation_request(request) and not self._brief_preparation_tool_request(request) and choice.get('finish_reason')!='stop':
+            if self._observed_brief_preparation_request(request) and not self._brief_preparation_tool_request(request) and choice.get('finish_reason')!='stop':
                 raise ValueError('A complete stop response is required')
             if self._lead_request(request) and choice.get('finish_reason') != 'stop':
                 raise ValueError('A complete Lead stop response is required')
@@ -564,7 +571,7 @@ class OpenAICompatibleProvider:
             elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
                 content=_decode_review_lines(raw,request.response_schema)
             else:
-                strict_json = self._brief_preparation_tool_request(request) or self._buffered_brief_preparation_request(request) or self._lead_request(request)
+                strict_json = self._brief_preparation_tool_request(request) or self._observed_brief_preparation_request(request) or self._lead_request(request)
                 fenced = None if strict_json else re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
                 options={'parse_float':_finite_float} if strict_json else {}
                 content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant,**options)

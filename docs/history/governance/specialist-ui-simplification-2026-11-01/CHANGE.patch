@@ -1,0 +1,203 @@
+diff --git a/web/src/agents/workspace.css b/web/src/agents/workspace.css
+index debd6bb3..e078d639 100644
+--- a/web/src/agents/workspace.css
++++ b/web/src/agents/workspace.css
+@@ -584,7 +584,10 @@ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-
+ .case-adoption-review{padding:20px;max-width:900px;margin:auto}.case-adoption-review[hidden]{display:none}.case-adoption-review h3{margin-top:0}.case-adoption-review li{margin:6px 0}
+ .entry-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0 0 14px}.entry-modes legend{font-size:calc(12px + var(--reading-step,0px));padding:0 0 8px;color:var(--muted)}.entry-modes label{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.entry-modes label:has(input:checked){border-color:var(--workspace-brand-accent);background:color-mix(in srgb,var(--workspace-brand-accent) 6%,transparent)}.entry-modes label:focus-within{outline:2px solid var(--workspace-brand-accent);outline-offset:2px}.entry-modes input{accent-color:var(--workspace-brand-accent)}.entry-modes span{display:grid;gap:3px}.entry-modes small{font-size:calc(11px + var(--reading-step,0px));line-height:1.4;color:var(--muted)}.entry-specialist{display:grid;gap:6px;margin-bottom:12px}.entry-specialist[hidden]{display:none}.entry-specialist select{max-width:100%;padding:8px;background:var(--surface);color:inherit;border:1px solid var(--line)}
+ .delegation-summary{padding:12px 0}.delegation-summary li{margin:8px 0}.context-help{font-size:12px;color:var(--muted);cursor:help}.context-help:focus-visible{outline:2px solid var(--workspace-brand-accent)}
+-.agent-mode .case-journey{display:block;position:static;padding:0;background:transparent;border:0}.agent-mode .case-journey-rail{padding:10px 16px;gap:6px}.agent-mode .journey-stage{min-width:0}.agent-mode .case-journey-photo{display:none}.agent-mode .journey-stage small{font-size:calc(10px + var(--reading-step,0px))}
++.agent-mode .case-journey{display:block;position:static;padding:0;background:transparent;border:0}
++.agent-mode .case-journey:empty{display:none}
++.case-mode-compact{padding:8px 0;gap:12px;background:transparent}
++.case-mode-compact strong{font-size:var(--agent-meta-size,12px)}
+ 
+ .agent-start-attachments{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+ .agent-start-attachments .goal-file-label{flex:0 0 auto;width:auto}
+@@ -592,3 +595,4 @@ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-
+ .agent-selected-files{flex:1 1 100%;font-size:var(--agent-meta-size);color:var(--muted);overflow-wrap:anywhere}.agent-selected-files:empty{display:none}
+ 
+ .specialist-requirements{margin:0 0 12px}.specialist-requirements .goal-inline-editor{margin:8px 0 14px}
++.specialist-requirements [data-goal-action="requirements"]+[data-goal-action="coverage"]{margin-inline-start:14px}
+diff --git a/web/src/app-consistency.css b/web/src/app-consistency.css
+index f74d241a..802c0903 100644
+--- a/web/src/app-consistency.css
++++ b/web/src/app-consistency.css
+@@ -51,7 +51,7 @@
+   #workspace #workspace-content .agent-open-case-slot #case-workspace .case-layout,
+   #workspace #workspace-content .agent-open-case-slot #tab-content,
+   #workspace #workspace-content #tab-content .agent-workspace,
+-  #workspace #workspace-content #tab-content:has(>.goal-case-return)>.agent-workspace {
++  #workspace #workspace-content #tab-content.goal-specialist-case>.agent-workspace {
+     height:auto!important;max-height:none;min-height:0;
+   }
+   #workspace #workspace-content #tab-content .agent-workspace { grid-template-rows:auto auto auto!important; }
+diff --git a/web/src/app.js b/web/src/app.js
+index ba07ede6..98c40c41 100644
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -1,4 +1,3 @@
+-import {renderCaseMode} from './cases/delegation.js';
+ import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js';
+ import {createBriefWork,renderBriefWork} from './cases/brief-work.js';
+ import {bindAiSetup} from './agents/ai-setup.js';
+@@ -31,7 +30,7 @@ import {
+   workState,
+ } from "./cases/presentation.js?v=20261009-integration-repairs";
+ import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261016-review-fixes-2";
+-import { renderCaseJourney } from "./components/workflow-view.js?v=20261011-icon-placement";
++import { renderCaseNavigation } from "./components/workflow-view.js?v=20261011-icon-placement";
+ import { bindRequestForm } from "./requests/form.js";
+ import { authorityPayload } from "./cases/authority.js?v=20261017-command-final";
+ import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261017-command-final";
+@@ -1204,7 +1203,8 @@ function renderCase() {
+   $("case-workspace").classList.toggle("agent-mode", state.tab.startsWith("agent-"));
+   $("case-workspace").classList.toggle("case-refresh", !state.tab.startsWith("agent-"));
+   renderHeader();
+-  $("case-journey").innerHTML = renderCaseMode(state.current,{enabled:state.health?.goal_first_entry})+renderCaseJourney(state.current, state.motion, state.preferences?.values);
++  $("case-journey").innerHTML = renderCaseNavigation(state.current,{specialist:state.tab.startsWith('agent-'),enabled:state.health?.goal_first_entry,motion:state.motion,preferences:state.preferences?.values});
++  $('tab-content').classList.toggle('goal-specialist-case',Boolean(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief'));
+   $('tab-current-specialist')?.remove();
+   if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief'){
+     const names={research:'Research',qualification:'Qualification',outreach:'Outreach',comparison:'Commercial'};
+@@ -1221,7 +1221,7 @@ function renderCase() {
+   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
+   if(state.current.goal_first&&['desk','agent-brief'].includes(state.tab))$('tab-content').setAttribute('aria-labelledby','goal-workspace-heading');
+   $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+-  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin','<div class="goal-case-return"><button type="button" class="text-button" data-goal-view="agent-brief">← Sourcing Brief</button><span>Same sourcing case · specialist tools</span></div>'+renderGoalInputSettlement(state.current,state.tab.slice(6))+`<section class="specialist-requirements" data-goal-workspace data-case-id="${escape(state.current.id)}"><div class="goal-main"><div id="goal-thread-scroll"><button type="button" class="text-button" data-goal-action="requirements">Review case requirements →</button>${state.current.documents?.length&&state.health?.document_coverage_version===2?'<button type="button" class="text-button" data-goal-action="coverage">Review document text →</button>':''}</div></div></section>`);
++  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin',renderGoalInputSettlement(state.current,state.tab.slice(6))+`<section class="specialist-requirements" data-goal-workspace data-case-id="${escape(state.current.id)}"><div class="goal-main"><div id="goal-thread-scroll"><button type="button" class="text-button" data-goal-action="requirements">Review case requirements →</button>${state.current.documents?.length&&state.health?.document_coverage_version===2?'<button type="button" class="text-button" data-goal-action="coverage">Review document text →</button>':''}</div></div></section>`);
+   if(state.current.goal_first)setGoalBusy(state.busy);
+   const nextThread=$('goal-thread-scroll');
+   if(nextThread)nextThread.scrollTop=previousGoal?.caseId===state.current.id&&!previousGoal.atEnd?previousGoal.top:nextThread.scrollHeight;
+diff --git a/web/src/cases/delegation.js b/web/src/cases/delegation.js
+index b4b18b95..4a3b5edd 100644
+--- a/web/src/cases/delegation.js
++++ b/web/src/cases/delegation.js
+@@ -27,11 +27,12 @@ export function delegationPayload(data,values,requestKey) {
+     ...(g.coordination?{replaces_run_id:g.coordination.run_id}:{}),
+     deadline:deadline.toISOString(),max_decisions:Number(values.get('max_decisions')),max_work_items:Number(values.get('max_work_items'))};
+ }
+-export function renderCaseMode(data,{enabled=true}={}) {
++export function renderCaseMode(data,{enabled=true,compact=false}={}) {
+   if(!enabled)return '';
+   const g=data.goal_first,parent=g?.coordination,active=parent?.status==='active';
++  if(compact&&g&&!active)return '';
+   const mode=active?(labels[parent.effective_status||parent.status]||'Lead-led'):g?.entry_intent==='lead_requested'?'Lead preparation · scope not delegated':g?.entry_intent==='brief_only'?'Brief only · scope not delegated':'Independent specialists';
+   const next=active?data.run?.reason||'Review the current delegation.':g?'Use a specialist, or review the work you want the Lead to coordinate.':'Continue with a specialist, or bring this existing case to the Lead.';
+   const blocked=data.status==='stopped'||g?.permissions?.can_control===false;
+-  return `<section class="case-mode-bar" aria-label="Working mode"><div><span class="eyebrow">${e(data.title||'Current case')}</span><strong>${e(mode)}</strong><span>${e(next)}</span></div><button type="button" class="text-button" data-case-mode="${g?'delegation':'adopt'}" ${blocked?'disabled':''}>${active?'Review delegation':'Let the Lead coordinate →'}</button></section>${!g?`<form class="case-adoption-review" data-case-adoption hidden data-case-id="${e(data.id)}"><h3>Bring this case to the Lead</h3><p>The same case, evidence, supplier work, authority and usage are retained. Existing confirmed requirements become the starting working brief. Review a finite delegation next.</p><ul>${(data.requirements?.requirements||[]).map(rule=>`<li>${e(rule.label)}: ${e(typeof rule.value==='object'?JSON.stringify(rule.value):rule.value)}</li>`).join('')||'<li>No confirmed requirements yet.</li>'}</ul><input type="hidden" name="fingerprint" value="${e(data.context_fingerprint)}"><input type="hidden" name="requirements" value="${data.active_requirement_version}"><input type="hidden" name="authority" value="${data.active_authority_version}"><button type="submit" class="button button-primary">Use this case with the Lead</button><button type="button" class="text-button" data-case-mode="cancel-adopt">Cancel</button><p class="form-error" role="alert" hidden></p></form>`:''}`;
++  return `<section class="case-mode-bar${compact?' case-mode-compact':''}" aria-label="${compact&&active?'Case delegation':'Working mode'}"><div>${compact?'':`<span class="eyebrow">${e(data.title||'Current case')}</span>`}<strong>${e(mode)}</strong>${!compact||active&&data.run?.reason?`<span>${e(compact?data.run.reason:next)}</span>`:''}</div><button type="button" class="text-button" data-case-mode="${g?'delegation':'adopt'}" ${blocked?'disabled':''}>${active?'Review delegation':'Let the Lead coordinate →'}</button></section>${!g?`<form class="case-adoption-review" data-case-adoption hidden data-case-id="${e(data.id)}"><h3>Bring this case to the Lead</h3><p>The same case, evidence, supplier work, authority and usage are retained. Existing confirmed requirements become the starting working brief. Review a finite delegation next.</p><ul>${(data.requirements?.requirements||[]).map(rule=>`<li>${e(rule.label)}: ${e(typeof rule.value==='object'?JSON.stringify(rule.value):rule.value)}</li>`).join('')||'<li>No confirmed requirements yet.</li>'}</ul><input type="hidden" name="fingerprint" value="${e(data.context_fingerprint)}"><input type="hidden" name="requirements" value="${data.active_requirement_version}"><input type="hidden" name="authority" value="${data.active_authority_version}"><button type="submit" class="button button-primary">Use this case with the Lead</button><button type="button" class="text-button" data-case-mode="cancel-adopt">Cancel</button><p class="form-error" role="alert" hidden></p></form>`:''}`;
+ }
+diff --git a/web/src/cases/goal-first.css b/web/src/cases/goal-first.css
+index 8bf3e7a4..59e5332f 100644
+--- a/web/src/cases/goal-first.css
++++ b/web/src/cases/goal-first.css
+@@ -164,8 +164,6 @@ html[data-visual-style] .editorial-v2 .brief-chat-workspace .agent-brief-strip {
+ .goal-inline-editor article+.goal-inline-editor article {margin-top:12px}
+ .goal-inline-editor .eyebrow {font:var(--goal-meta-size)/1.6 ui-monospace,monospace;color:var(--goal-muted);overflow-wrap:anywhere}
+ .goal-fact-options {padding:8px 0;display:grid;gap:12px}
+-.goal-case-return {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--goal-meta-size)}
+-.goal-case-return span {color:var(--muted);font-size:var(--goal-meta-size)}
+ /* New and saved Brief conversations stay inside the same specialist canvas. */
+ #sourcing-entry-workspace {width:100%;height:500px;min-height:360px;margin:0;display:flex;flex-direction:column;padding:12px 0 0;box-sizing:border-box}
+ #sourcing-entry-workspace[hidden] {display:none!important}
+@@ -199,9 +197,9 @@ html[data-visual-style] .editorial-v2 .agent-open-case-slot #tab-content .agent-
+ html[data-visual-style] .agent-open-case-slot #tab-content .brief-chat-workspace .goal-main {display:flex;flex-direction:column;padding:12px 0 0;border:0;background:transparent}
+ .agent-open-case-slot .brief-chat-workspace .goal-chat-thread {padding:0 8px 16px}
+ .agent-open-case-slot .brief-chat-workspace .goal-composer {padding:10px 0 0}
+-.agent-open-case-slot #tab-content:has(>.goal-case-return) {display:flex;flex-direction:column}
+-.agent-open-case-slot #tab-content>.goal-case-return {flex:none}
+-html[data-visual-style] .agent-open-case-slot #tab-content:has(>.goal-case-return)>.agent-workspace {flex:1;min-height:0;height:0!important}
++.agent-open-case-slot #tab-content.goal-specialist-case {display:flex;flex-direction:column}
++html[data-visual-style] .agent-open-case-slot #tab-content.goal-specialist-case>.agent-workspace {flex:1;min-height:0;height:0!important}
+ .brief-change-counts{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px!important;color:var(--goal-muted);font-size:var(--goal-meta-size)!important}
+ 
+ #case-workspace.goal-mode #case-journey{display:block;position:static;max-width:940px;margin:0 auto;padding:0;background:transparent;border:0}
++#case-workspace.goal-mode #case-journey:empty{display:none}
+diff --git a/web/src/components/workflow-view.js b/web/src/components/workflow-view.js
+index c87eb658..74e79127 100644
+--- a/web/src/components/workflow-view.js
++++ b/web/src/components/workflow-view.js
+@@ -1,4 +1,5 @@
+ import {ROLE_ROSTER,roleLabel} from '../agents/roles.js';
++import {renderCaseMode} from '../cases/delegation.js';
+ import {agentAvatar} from "../agents/personas.js?v=20261017-command-final";
+ import {badgeWork} from "../agents/badges.js?v=20261011-icon-placement";
+ import { escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
+@@ -87,6 +88,11 @@ export function renderCaseJourney(caseData, motion = {}, preferences = {}) {
+   }).join("")}</nav>`;
+ }
+ 
++export function renderCaseNavigation(caseData, {specialist=false,enabled=true,motion={},preferences={}}={}) {
++  return renderCaseMode(caseData,{enabled,compact:specialist})
++    +(specialist?'':renderCaseJourney(caseData,motion,preferences));
++}
++
+ export function renderWorkflow(caseData, { motion = {} } = {}) {
+   const waits = Object.entries(caseData.run?.state?.waiting || {});
+   const journey = recordedJourney(caseData);
+diff --git a/web/tests/specialist-case-navigation.test.js b/web/tests/specialist-case-navigation.test.js
+new file mode 100644
+index 00000000..fdd24bb2
+--- /dev/null
++++ b/web/tests/specialist-case-navigation.test.js
+@@ -0,0 +1,59 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {renderCaseNavigation} from '../src/components/workflow-view.js';
++
++const data={id:'case-one',title:'Equipment',status:'active',context_fingerprint:'a'.repeat(64),
++ active_requirement_version:2,active_authority_version:3,requirements:{requirements:[{label:'Units',value:2}]},
++ goal_first:{entry_intent:'brief_only',draft_version:2,permissions:{can_control:true}}};
++
++test('the specialist fleet replaces idle mode copy and the duplicate five-stage strip',()=>{
++ for(const entry_intent of ['brief_only','lead_requested','specialist_task']) {
++  const item={...data,goal_first:{...data.goal_first,entry_intent}};
++  assert.equal(renderCaseNavigation(item,{specialist:true}), '');
++ }
++ assert.equal(renderCaseNavigation({...data,goal_first:{...data.goal_first,coordination:{status:'closed'}}},{specialist:true}),'');
++ const records=renderCaseNavigation(data);
++ assert.match(records,/aria-label="Case work areas"/);
++ assert.equal((records.match(/class="journey-stage/g)||[]).length,5);
++});
++
++test('an open delegation retains compact native state and its review action in specialist views',()=>{
++ for(const effective_status of ['active','paused','expired','exhausted']) {
++  const item={...data,run:{reason:'Review the current recorded supplier gap.'},goal_first:{...data.goal_first,
++   coordination:{status:'active',effective_status}}};
++  const before=JSON.stringify(item),html=renderCaseNavigation(item,{specialist:true});
++  assert.match(html,/case-mode-compact/);
++  assert.match(html,/aria-label="Case delegation"/);
++  assert.match(html,/data-case-mode="delegation"/);
++  assert.match(html,/Review the current recorded supplier gap/);
++  assert.doesNotMatch(html,/journey-stage|Case records|class="eyebrow"|Use a specialist/);
++  assert.equal(JSON.stringify(item),before);
++ }
++ const denied={...data,goal_first:{...data.goal_first,permissions:{can_control:false},coordination:{status:'active'}}};
++ assert.match(renderCaseNavigation(denied,{specialist:true}),/data-case-mode="delegation" disabled/);
++});
++
++test('legacy specialist case adoption retains its exact snapshot without the duplicate strip',()=>{
++ const html=renderCaseNavigation({...data,goal_first:null},{specialist:true});
++ assert.match(html,/data-case-mode="adopt"/);
++ assert.match(html,/data-case-adoption hidden data-case-id="case-one"/);
++ assert.match(html,/name="fingerprint" value="a{64}"/);
++ assert.match(html,/Units: 2/);
++ assert.doesNotMatch(html,/journey-stage|Case work areas/);
++ assert.equal(renderCaseNavigation(data,{specialist:true,enabled:false}),'');
++});
++
++test('specialist case composition keeps current input and review actions using a stable layout class',()=>{
++ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
++ const css=readFileSync(new URL('../src/cases/goal-first.css',import.meta.url),'utf8');
++ const consistency=readFileSync(new URL('../src/app-consistency.css',import.meta.url),'utf8');
++ assert.match(app,/renderCaseNavigation\(state.current,\{specialist:state.tab.startsWith\('agent-'\)/);
++ assert.match(app,/classList.toggle\('goal-specialist-case'/);
++ assert.match(app,/insertAdjacentHTML\('afterbegin',renderGoalInputSettlement/);
++ assert.match(app,/data-goal-action="requirements"/);
++ assert.match(app,/data-goal-action="coverage"/);
++ assert.doesNotMatch(app+css+consistency,/goal-case-return/);
++ assert.match(css,/#tab-content.goal-specialist-case/);
++ assert.match(consistency,/#tab-content.goal-specialist-case/);
++});

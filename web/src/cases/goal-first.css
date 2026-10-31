@@ -164,8 +164,6 @@ html[data-visual-style] .editorial-v2 .brief-chat-workspace .agent-brief-strip {
 .goal-inline-editor article+.goal-inline-editor article {margin-top:12px}
 .goal-inline-editor .eyebrow {font:var(--goal-meta-size)/1.6 ui-monospace,monospace;color:var(--goal-muted);overflow-wrap:anywhere}
 .goal-fact-options {padding:8px 0;display:grid;gap:12px}
-.goal-case-return {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--goal-meta-size)}
-.goal-case-return span {color:var(--muted);font-size:var(--goal-meta-size)}
 /* New and saved Brief conversations stay inside the same specialist canvas. */
 #sourcing-entry-workspace {width:100%;height:500px;min-height:360px;margin:0;display:flex;flex-direction:column;padding:12px 0 0;box-sizing:border-box}
 #sourcing-entry-workspace[hidden] {display:none!important}
@@ -199,9 +197,9 @@ html[data-visual-style] .editorial-v2 .agent-open-case-slot #tab-content .agent-
 html[data-visual-style] .agent-open-case-slot #tab-content .brief-chat-workspace .goal-main {display:flex;flex-direction:column;padding:12px 0 0;border:0;background:transparent}
 .agent-open-case-slot .brief-chat-workspace .goal-chat-thread {padding:0 8px 16px}
 .agent-open-case-slot .brief-chat-workspace .goal-composer {padding:10px 0 0}
-.agent-open-case-slot #tab-content:has(>.goal-case-return) {display:flex;flex-direction:column}
-.agent-open-case-slot #tab-content>.goal-case-return {flex:none}
-html[data-visual-style] .agent-open-case-slot #tab-content:has(>.goal-case-return)>.agent-workspace {flex:1;min-height:0;height:0!important}
+.agent-open-case-slot #tab-content.goal-specialist-case {display:flex;flex-direction:column}
+html[data-visual-style] .agent-open-case-slot #tab-content.goal-specialist-case>.agent-workspace {flex:1;min-height:0;height:0!important}
 .brief-change-counts{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px!important;color:var(--goal-muted);font-size:var(--goal-meta-size)!important}
 
 #case-workspace.goal-mode #case-journey{display:block;position:static;max-width:940px;margin:0 auto;padding:0;background:transparent;border:0}
+#case-workspace.goal-mode #case-journey:empty{display:none}

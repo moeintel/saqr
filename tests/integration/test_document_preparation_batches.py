@@ -75,6 +75,12 @@ def test_every_text_character_is_planned_and_applied_once_with_accounted_attempt
         'request_key':'prepare-one','expected_draft_version':2,'expected_input_version':2})
     # Same key with changed payload is rejected, never replays packets.
     assert repeated.status_code in {200,409} and len(model.requests) == len(rows)
+    assert all(r.prompt_version=='document-brief-packet-v3' and r.reasoning_effort=='low'
+               and r.max_output_tokens==4096 and 0<r.timeout_seconds<=120 for r in model.requests)
+    first=json.loads(model.requests[0].prompt.rsplit('\n',1)[1])
+    assert {s['kind'] for s in first['source_inventory']}=={'goal','document'}
+    assert first['source_inventory'][1]['characters']==len(text)
+    assert 'Absence from this packet never establishes a missing global fact' in model.requests[0].prompt
 
 
 @pytest.mark.parametrize('failure', ['missing_segment','unknown_source','conflicting_key','duplicate_key','pause','changed_input','exception'])
@@ -108,6 +114,39 @@ def test_packet_envelope_never_drops_over_limit_sources():
     source = {'kind':'goal','id':'constructed','page':None,'passage':'x'*256001}
     with pytest.raises(ValueError,match='no text was omitted'):
         packets({'sources':[source]})
+
+
+def test_interrupted_packet_keeps_native_holds_even_after_interim_usage(client,monkeypatch):
+    from saqr.model_service.providers import openai_compatible as provider_module
+    from saqr.model_service.providers.transport import ModelTransportTimeout
+    from saqr.model_service.service import AccountedModelService
+    actor,case,_=large_case(client);repo=client.app.state.repository
+    repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case,))
+    current=repo.require_case(case)
+    repo.revise_authority(case,{**current['mandate'],'operating_budget':'3'},current['completion'],
+                          'Constructed interrupted packet accounting',current['active_authority_version'])
+    for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):
+        monkeypatch.setenv(name,'1')
+    sent=[]
+    def interrupted(request,**options):
+        sent.append(json.loads(request.data))
+        raise ModelTransportTimeout({'phase':'generating_answer','http_status':200,'provider_request_id':'authored-packet',
+            'partial_response':{'choices':[{'message':{},'finish_reason':'stop'}],
+                                'usage':{'prompt_tokens':31,'completion_tokens':47,'total_tokens':78}}})
+    monkeypatch.setattr(provider_module,'bounded_urlopen',interrupted)
+    client.app.state.flow.model=AccountedModelService(repo,provider_module.OpenAICompatibleProvider(
+        base_url='https://offline.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B'))
+    result=prepare(client,case).json()
+    assert result['status']=='fallback' and result['result']['accepted_packets']==0
+    assert len(sent)==1 and sent[0]['stream'] is True and sent[0]['chat_template_kwargs']=={'reasoning_effort':'high'}
+    call=repo.database.fetch_one('SELECT * FROM model_calls WHERE case_id=?',(case,))
+    operation=repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model' AND case_id=?",(case,))
+    budget=repo.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(case,))
+    assert call['input_units']==31 and call['output_units']==47 and call['usage_state']=='reported'
+    assert operation['state']=='uncertain' and operation['actual_units'] is None
+    assert budget['status']=='uncertain' and budget['charged_aed']==budget['reserved_aed']
+    repeat=prepare(client,case).json()
+    assert repeat['id']==result['id'] and len(sent)==1
 
 
 def test_packet_boundaries_keep_governing_heading_and_every_target_character():
