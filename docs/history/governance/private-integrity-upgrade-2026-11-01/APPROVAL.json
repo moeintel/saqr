@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-01",
+  "user_request": "go ahead and upgrade the private instance with these fixes, then verify the running app against the master core",
+  "selected_target": "Latest private SOW app — port 4363 (Recommended)",
+  "predecessor_commit": "f32b1035f1cf24b7f41db569cf3f30c5947ff991",
+  "scope": [
+    "Deploy exact reviewed source to chosen existing private instance",
+    "Preserve native data, source rights, usage, limits and closed session",
+    "Private coordinated backups and isolated restore verification",
+    "Check actual running app against Master v3.0",
+    "Record dated operating outcome and limits in status/runbook/report"
+  ],
+  "excluded": [
+    "New model work or allowance",
+    "Supplier send, purchase, live collection, external sharing or wider deployment",
+    "Changes to canonical sources, original personal workspace or synthetic companion",
+    "Push, merge, new PDF or other export"
+  ],
+  "repository_changes": [
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "docs/history/governance/private-integrity-upgrade-2026-11-01/"
+  ],
+  "prior_versions": "Preserved at exact predecessor Git commit; original private launchers/custody records retained in restricted backups."
+}

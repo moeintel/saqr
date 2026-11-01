@@ -1,0 +1,134 @@
+{
+  "verified_at": "2026-11-01T14:44:03.888399+00:00",
+  "status": "passed",
+  "url": "http://127.0.0.1:4363",
+  "commit": "f32b1035f1cf24b7f41db569cf3f30c5947ff991",
+  "api_routes_passed": 13,
+  "readiness": {
+    "ready": false,
+    "store": true,
+    "accounting": true,
+    "identity": true,
+    "dispatch": false,
+    "state": "draining",
+    "ownership": true,
+    "provider": "not_probed",
+    "remote_readiness": "unknown"
+  },
+  "runtime_execution_blocker": "session_closed",
+  "master": {
+    "version": "3.0",
+    "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+    "served_settings_citation": true
+  },
+  "roles": {
+    "lead": [
+      "brief",
+      "coordination"
+    ],
+    "supplier_intelligence": [
+      "research",
+      "qualification"
+    ],
+    "commercial_intelligence": [
+      "comparison"
+    ],
+    "supplier_engagement": [
+      "outreach"
+    ]
+  },
+  "served_assets_matched": {
+    "index.html": "20483c5a29f4d4a299edadeb437b6b315115ffc8b4e91d5752584f6080b01da1",
+    "settings-definition.js": "510379e492a509b34e3786d1694d6c06151ed19bf4b3f0c3bc459cccdbb6acba",
+    "agents/role-contract.js": "b583251318d608ca49a90ff4d73e1284bb48c1f7753e758d968bbb2f2d479205",
+    "agents/roles.js": "c48185c2f294c9011c99a146a94b0067d4e90d4335404d233812ce8ea142b304",
+    "agents/guide-content.js": "6cf29335f0a10aa140e704f65bcd9da712342c16ace084286dc5032660766eee",
+    "agents/conversation.js": "e3219221125373c4772078c9828e4f09aa53ccad3d711ddd148c00f2c4a76903"
+  },
+  "original_tables_verified": 110,
+  "original_rows_verified": 478,
+  "changed_tables": [
+    "access_audit",
+    "personal_preferences",
+    "principals",
+    "runtime_control",
+    "runtime_control_versions"
+  ],
+  "allowed_changes": [
+    "native drain v17 -> v18",
+    "one immutable drain-history row",
+    "existing development identity updated_at",
+    "browser last_workspace desk -> settings; all other saved preferences identical",
+    "append-only audit for preference navigation and native operation inspection"
+  ],
+  "all_other_tables_identical": true,
+  "shared_allowance_identical": true,
+  "new_model_calls": 0,
+  "new_allowance_attempts": 0,
+  "new_messages": 0,
+  "new_permissions": 0,
+  "schema_changes": 0,
+  "current_supplier_verdicts_present": 0,
+  "limitations": [
+    "Closed inspection deployment; no inference or end-to-end SOW rerun",
+    "Provider not configured; historical credential path absent",
+    "Original-source binary rollback not proven because historical source directory is absent",
+    "Independent quality, original-SOW acceptance, two-hour health and production target-capacity gates remain outstanding"
+  ],
+  "protected_files_matched": 89,
+  "other_databases_identical": 14,
+  "restore": {
+    "status": "passed",
+    "actual_host": true,
+    "isolated_copy": true,
+    "original_tables_verified": 110,
+    "original_rows_verified": 478,
+    "schema_changed": false,
+    "changed_tables": [
+      "principals",
+      "runtime_control",
+      "runtime_control_versions"
+    ],
+    "identity_change": "Existing development principal updated_at only",
+    "control_change": "Native drain plus one immutable version-history row",
+    "shared_allowance_unchanged": true,
+    "original_documents_mailbox_receipts_unchanged": true,
+    "model_requests": 0,
+    "external_actions": 0,
+    "read_routes_passed": 8
+  },
+  "release_checks": {
+    "focused_backend_navigation_passed": 110,
+    "web_syntax": "passed",
+    "web_build": "passed",
+    "preceding_exact_source_full_suites": {
+      "backend": {
+        "tests": 3176,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2,
+        "passed": 3174
+      },
+      "web": {
+        "tests": 1082,
+        "pass": 1082,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "browser": {
+    "master_citation": "v3.0 with exact SHA-256",
+    "roles": "four; Research and Qualification separate tools within Supplier Intelligence",
+    "buyer_authority": "cannot award, sign, pay or purchase",
+    "live_correspondence": "disabled",
+    "screenshot": "running-settings-master.png"
+  },
+  "evidence_scope": "Only sanitized operational facts; exact native rows, IDs, source material and receipts remain private.",
+  "operating_documentation_checks": {
+    "navigation_tests_passed": 25,
+    "git_diff_check": "passed",
+    "browser_warning_error_logs": 0,
+    "scope": "Later docs-only operating record; running release remains f32b1035"
+  }
+}

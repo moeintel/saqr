@@ -137,7 +137,7 @@ For monetary reconciliation, supported case billing evidence must state the exac
 3. Restore into an isolated target with external effects disabled. Verify integrity/foreign keys, versions, evidence, access, usage and known/uncertain actions. Forward-only migrations require the coordinated backup for data rollback.
 4. Reconcile any uncertain provider effect before retry. Recheck current source, access, scope, model/configuration, parent deadline and allowance before resuming. Failed/unknown work retains its original accounting.
 
-Target-host restore and rollback rehearsal is still pending; existing local fixture checks do not establish it.
+The [private SOW upgrade record](implementation-status.md#private-sow-instance-upgrade--1-november-2026) owns the separately approved actual local-instance backup/restore verification and its closed operating state. Deployment-class target-host restore, original-binary rollback and production acceptance remain unproven; the local record and earlier fixture checks do not establish them.
 
 **Failed Brief preparation:** The saved outcome and diagnostics remain in chat. **Review another attempt** opens a deliberate fixed review with **Back to chat**; it does not replay the request. An unsent message must be saved before another editor opens. **Shape it myself** uses the existing exact fact/provenance and requirement-confirmation controls. A provider response-limit failure keeps reported usage and does not automatically increase the allowance.
 
