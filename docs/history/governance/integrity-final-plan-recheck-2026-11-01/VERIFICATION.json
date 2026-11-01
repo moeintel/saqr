@@ -23,12 +23,174 @@
   "eight_api_probes_corrected": true,
   "provider_calls": 0,
   "skip_reason": "Two existing preparation/display-title combinations are inapplicable.",
-  "phase": "Corrected-source full regression complete; controlled private deployment recorded separately after activation",
-  "master_version": "3.0",
-  "master_sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "status": "passed within approved local software and closed-operation scope",
+  "deployed_commit": "bdefb48958e4f76d35855df4b1ddb795c66940be",
+  "port": 4363,
   "controls_revision": "2026-11-01-source-bound-current-results-r3",
-  "findings": 10,
-  "decisions": 5,
-  "work_packages": 5,
-  "historical_findings_F08_F09": "Remain corrected; no new deviation found"
+  "plan": {
+    "findings_rechecked": 10,
+    "decisions_rechecked": 5,
+    "packages_rechecked": 5,
+    "new_defects_found_and_fixed": [
+      "RC1 explicit expiry relation",
+      "RC2 complete timestamp offset"
+    ],
+    "F08_F09": "Remain corrected"
+  },
+  "release_checks": {
+    "focused_and_navigation_passed": 51,
+    "runtime_config_files_match_tested_source": 640,
+    "web_check": "passed",
+    "web_build": "passed"
+  },
+  "runtime": {
+    "api_routes_passed": 13,
+    "readiness": {
+      "ready": false,
+      "store": true,
+      "accounting": true,
+      "identity": true,
+      "dispatch": false,
+      "state": "draining",
+      "ownership": true,
+      "provider": "not_probed",
+      "remote_readiness": "unknown"
+    },
+    "runtime_execution_blocker": "session_closed",
+    "master": {
+      "version": "3.0",
+      "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+      "served_settings_citation": true
+    },
+    "roles": {
+      "lead": [
+        "brief",
+        "coordination"
+      ],
+      "supplier_intelligence": [
+        "research",
+        "qualification"
+      ],
+      "commercial_intelligence": [
+        "comparison"
+      ],
+      "supplier_engagement": [
+        "outreach"
+      ]
+    },
+    "original_tables_verified": 110,
+    "original_rows_verified": 483,
+    "changed_tables": [
+      "access_audit",
+      "principals",
+      "runtime_control",
+      "runtime_control_versions"
+    ],
+    "allowed_changes": [
+      "native maintenance drain after verified old-owner shutdown",
+      "one immutable drain-history row",
+      "existing development identity updated_at",
+      "normal navigation to Settings; all other saved preferences identical",
+      "append-only audit for preference navigation and native operation inspection"
+    ],
+    "all_other_tables_identical": true,
+    "shared_allowance_identical": true,
+    "new_model_calls": 0,
+    "new_allowance_attempts": 0,
+    "new_messages": 0,
+    "new_permissions": 0,
+    "schema_changes": 0,
+    "current_supplier_verdicts_present": 0,
+    "limitations": [
+      "Closed inspection deployment; no inference or end-to-end SOW rerun",
+      "Provider not configured; historical credential path absent",
+      "Original-source binary rollback not proven because historical source directory is absent",
+      "Independent quality, original-SOW acceptance, two-hour health and production target-capacity gates remain outstanding"
+    ]
+  },
+  "other_databases_identical": 14,
+  "native_artwork_routes": {
+    "/src/ai-project/assets/proposal-artwork/academic-plan-applied-nlp-personal-v1-2026-10-05.png": {
+      "status": 200,
+      "sha256": "d8bef726decd7573959eec86e8d3bc1e503b8a6badecc23435ed2733a16a9133",
+      "mime": "image/png",
+      "matches": true
+    },
+    "/src/ai-project/assets/proposal-artwork/academic-plan-ai-production-personal-v1-2026-10-05.png": {
+      "status": 200,
+      "sha256": "f4e2886f742cc96199371ebacdbdc8d69e81a470eb1ad1cd25f6b12c1881dacb",
+      "mime": "image/png",
+      "matches": true
+    },
+    "/src/ai-project/assets/proposal-artwork/academic-plan-capstone-kc-personal-v1-2026-10-05.png": {
+      "status": 200,
+      "sha256": "3077175026f8046438817a82b4e3cc0fd66a88ed1e50dd9c8929ae053c7fbbac",
+      "mime": "image/png",
+      "matches": true
+    },
+    "/src/ai-project/assets/proposal-artwork/academic-plan-project-system-v1-2026-10-05.png": {
+      "status": 200,
+      "sha256": "f73f085034fb209ab92fbcee79f09a686a065e591b1335cde7cbbedaed89f7ce",
+      "mime": "image/png",
+      "matches": true
+    },
+    "/src/ai-project/assets/proposal-artwork/academic-plan-access-gate-v1-2026-10-05.png": {
+      "status": 200,
+      "sha256": "d2db4fb875861496db3bfa7c845be3d4f120c51ba5825f185ce40daa5585f6fc",
+      "mime": "image/png",
+      "matches": true
+    }
+  },
+  "backup": {
+    "consistent_databases": 15,
+    "old_owner_exit_verified": true,
+    "original_owner_files_retained": true,
+    "fresh_pre_upgrade_and_post_drain_snapshots": true
+  },
+  "restore": {
+    "status": "passed",
+    "actual_host": true,
+    "isolated_copy": true,
+    "original_tables_verified": 110,
+    "original_rows_verified": 483,
+    "schema_changed": false,
+    "changed_tables": [
+      "principals",
+      "runtime_control",
+      "runtime_control_versions"
+    ],
+    "identity_change": "Existing development principal updated_at only",
+    "control_change": "Native drain plus one immutable version-history row",
+    "shared_allowance_unchanged": true,
+    "original_documents_mailbox_receipts_unchanged": true,
+    "model_requests": 0,
+    "external_actions": 0,
+    "read_routes_passed": 8,
+    "readiness": {
+      "ready": false,
+      "store": true,
+      "accounting": true,
+      "identity": true,
+      "dispatch": false,
+      "state": "draining",
+      "ownership": true,
+      "provider": "not_probed",
+      "remote_readiness": "unknown"
+    }
+  },
+  "browser": {
+    "master_v3_exact_citation": true,
+    "four_roles": true,
+    "qualification_within_supplier_intelligence": true,
+    "corrected_commercial_date_help": true,
+    "buyer_authority": true,
+    "AI_session_closed": true
+  },
+  "caveat": "The private case contains no supplier verdicts. Commercial edge cases were verified through isolated source-backed API tests; no new real-model SOW or supplier qualification was run.",
+  "report_validation": {
+    "local_links_passed": 15,
+    "plan_matrix_rows": 20,
+    "visual_inspection": "Not performed: in-app browser file URL policy rejected automatic opening",
+    "running_app_browser_inspection": "Passed on HTTP loopback; screenshot saved"
+  }
 }

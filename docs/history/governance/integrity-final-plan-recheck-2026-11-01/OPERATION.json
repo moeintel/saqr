@@ -1,0 +1,126 @@
+{
+  "commit": "bdefb48958e4f76d35855df4b1ddb795c66940be",
+  "port": 4363,
+  "backup": {
+    "consistent_databases": 15,
+    "old_owner_exit_verified": true,
+    "original_owner_files_retained": true,
+    "fresh_pre_upgrade_and_post_drain_snapshots": true
+  },
+  "restore": {
+    "status": "passed",
+    "actual_host": true,
+    "isolated_copy": true,
+    "original_tables_verified": 110,
+    "original_rows_verified": 483,
+    "schema_changed": false,
+    "changed_tables": [
+      "principals",
+      "runtime_control",
+      "runtime_control_versions"
+    ],
+    "identity_change": "Existing development principal updated_at only",
+    "control_change": "Native drain plus one immutable version-history row",
+    "shared_allowance_unchanged": true,
+    "original_documents_mailbox_receipts_unchanged": true,
+    "model_requests": 0,
+    "external_actions": 0,
+    "read_routes_passed": 8,
+    "readiness": {
+      "ready": false,
+      "store": true,
+      "accounting": true,
+      "identity": true,
+      "dispatch": false,
+      "state": "draining",
+      "ownership": true,
+      "provider": "not_probed",
+      "remote_readiness": "unknown"
+    }
+  },
+  "runtime": {
+    "api_routes_passed": 13,
+    "readiness": {
+      "ready": false,
+      "store": true,
+      "accounting": true,
+      "identity": true,
+      "dispatch": false,
+      "state": "draining",
+      "ownership": true,
+      "provider": "not_probed",
+      "remote_readiness": "unknown"
+    },
+    "runtime_execution_blocker": "session_closed",
+    "master": {
+      "version": "3.0",
+      "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+      "served_settings_citation": true
+    },
+    "roles": {
+      "lead": [
+        "brief",
+        "coordination"
+      ],
+      "supplier_intelligence": [
+        "research",
+        "qualification"
+      ],
+      "commercial_intelligence": [
+        "comparison"
+      ],
+      "supplier_engagement": [
+        "outreach"
+      ]
+    },
+    "original_tables_verified": 110,
+    "original_rows_verified": 483,
+    "changed_tables": [
+      "access_audit",
+      "principals",
+      "runtime_control",
+      "runtime_control_versions"
+    ],
+    "allowed_changes": [
+      "native maintenance drain after verified old-owner shutdown",
+      "one immutable drain-history row",
+      "existing development identity updated_at",
+      "normal navigation to Settings; all other saved preferences identical",
+      "append-only audit for preference navigation and native operation inspection"
+    ],
+    "all_other_tables_identical": true,
+    "shared_allowance_identical": true,
+    "new_model_calls": 0,
+    "new_allowance_attempts": 0,
+    "new_messages": 0,
+    "new_permissions": 0,
+    "schema_changes": 0,
+    "current_supplier_verdicts_present": 0,
+    "limitations": [
+      "Closed inspection deployment; no inference or end-to-end SOW rerun",
+      "Provider not configured; historical credential path absent",
+      "Original-source binary rollback not proven because historical source directory is absent",
+      "Independent quality, original-SOW acceptance, two-hour health and production target-capacity gates remain outstanding"
+    ]
+  },
+  "other_databases_identical": 14,
+  "served_assets_matched": {
+    "index.html": "20483c5a29f4d4a299edadeb437b6b315115ffc8b4e91d5752584f6080b01da1",
+    "settings-definition.js": "510379e492a509b34e3786d1694d6c06151ed19bf4b3f0c3bc459cccdbb6acba",
+    "agents/role-contract.js": "b583251318d608ca49a90ff4d73e1284bb48c1f7753e758d968bbb2f2d479205",
+    "agents/roles.js": "c48185c2f294c9011c99a146a94b0067d4e90d4335404d233812ce8ea142b304",
+    "agents/guide-content.js": "4121f484a963f14e017dc80bf0b43db577be35a357f445d948fe0714d789dc1c",
+    "agents/conversation.js": "e3219221125373c4772078c9828e4f09aa53ccad3d711ddd148c00f2c4a76903"
+  },
+  "browser": {
+    "master_v3_exact_citation": true,
+    "four_roles": true,
+    "qualification_within_supplier_intelligence": true,
+    "corrected_commercial_date_help": true,
+    "buyer_authority": true,
+    "AI_session_closed": true
+  },
+  "controls_revision": "2026-11-01-source-bound-current-results-r3",
+  "model_requests": 0,
+  "external_actions": 0
+}
