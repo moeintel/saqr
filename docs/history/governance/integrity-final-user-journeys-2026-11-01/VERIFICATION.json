@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-01T18:43:31.947657+00:00",
+  "runtime_commit": "867f7c2f8d4253ee3949ff1e61cc419b90e451c0",
+  "predecessor": "2762b2e3",
+  "final_diff_matches_approved_scope": true,
+  "source_test_config_evaluation_files_match": 999,
+  "runtime_config_files_match": 640,
+  "backend": {
+    "tests": 3267,
+    "passed": 3265,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0
+  },
+  "backend_collected_files": 196,
+  "web_tests_passed": 1085,
+  "release_native_checks_passed": 83,
+  "protected_hashes_match": 89,
+  "original_plan_findings": 10,
+  "approved_decisions": 5,
+  "work_packages": 5,
+  "mapped_regression_references": 477,
+  "master_core_areas": 11,
+  "fixture_restart": {
+    "tables": 110,
+    "rows": 654,
+    "changed_tables": []
+  },
+  "private_restore": {
+    "tables": 110,
+    "original_rows": 495,
+    "companion_databases_identical": 14
+  },
+  "running_read_routes": 13,
+  "served_app_assets": 9,
+  "private_case_records_preserved": true,
+  "private_sow_rerun": false,
+  "new_external_provider_calls": 0,
+  "new_supplier_messages": 0,
+  "schema_changes": 0,
+  "disposable_fixture_stopped": true,
+  "private_app_running": true,
+  "push_or_merge": false,
+  "evidence_boundary": "Offline authored browser journeys and engineering checks; real model/SOW completion and independent research/production acceptance remain outstanding."
+}

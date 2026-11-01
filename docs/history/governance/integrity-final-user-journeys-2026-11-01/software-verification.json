@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "backend": {
+    "tests": 3267,
+    "passed": 3265,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0
+  },
+  "backend_files": 196,
+  "exact_collection_ids": 3267,
+  "web_passed": 1085,
+  "web_syntax": "passed",
+  "web_build": "passed",
+  "protected_hashes": 89,
+  "tested_files_match_candidate_and_release": 999,
+  "fixture_restart": {
+    "status": "passed",
+    "original_tables": 110,
+    "original_rows": 654,
+    "changed_tables": [],
+    "all_business_records_identical": true,
+    "outbox": 0,
+    "non_replay_model_rows": 0,
+    "backend": "immutable r5; byte-identical to candidate backend",
+    "web": "built r6 candidate"
+  },
+  "new_regressions": 2,
+  "external_provider_calls": 0,
+  "initial_failures": "Both new regressions failed before fix; six dated preservation tests failed until their exact native-actor predecessor input was retained. Original logs preserved.",
+  "limitations": "Authored offline language outputs; actual private SOW is not rerun; independent quality/research/production acceptance remains outstanding."
+}

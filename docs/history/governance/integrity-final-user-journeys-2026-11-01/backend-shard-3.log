@@ -1,0 +1,28 @@
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 42%]
+........................................................................ [ 51%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 77%]
+........................................................................ [ 85%]
+........................................................................ [ 94%]
+..............................................                           [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+::test_model_child_uses_requested_socket_deadline_without_hidden_five_second_cap
+  <frozen runpy>:128: RuntimeWarning: 'saqr.model_service.providers.transport' found in sys.modules after import of package 'saqr.model_service.providers', but prior to execution of 'saqr.model_service.providers.transport'; this may result in unpredictable behaviour
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+6.63s call     ::test_production_replay_completes_and_preserves_published_results
+5.64s call     ::test_full_correction_updates_exact_suppliers_preserves_website_and_reviews_complete_successor
+5.23s call     ::test_deliberate_continuation_revalidates_saved_packets_without_renewal[chained]
+5.01s call     ::test_deliberate_continuation_revalidates_saved_packets_without_renewal[None]
+4.67s call     ::test_native_packet_application_and_uncertain_hold_use_same_openai_service[complete-gpt-6-luna]
+838 passed, 2 warnings in 306.70s (0:05:06)

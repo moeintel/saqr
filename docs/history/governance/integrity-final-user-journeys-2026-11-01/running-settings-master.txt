@@ -1,0 +1,170 @@
+- link "Skip to sourcing workspace":
+  - /url: "#workspace"
+- complementary "Saqr navigation":
+  - link "Saqr home":
+    - /url: /?view=desk
+    - strong: Saqr
+    - generic: Sourcing team
+  - button "Collapse sidebar" [expanded]:
+  - button "Command":
+    - strong: Command
+  - navigation "Portfolio workspaces":
+    - button "Cases":
+      - strong: Cases
+    - button "Suppliers":
+      - strong: Suppliers
+    - button "Quotations":
+      - strong: Quotations
+    - button "Evidence & knowledge":
+      - strong: Evidence & knowledge
+  - button "New sourcing case":
+    - generic: New sourcing case
+  - navigation "Saqr tools":
+    - button "AI session ended":
+      - generic: AI work
+      - generic: Blocked
+    - status: The approved AI session has ended. Your message is saved. The on/off switch cannot renew a finished allowance.
+    - button "Settings":
+      - generic: Settings
+    - button "Usage Analyst":
+      - generic: Usage Analyst
+    - button "About":
+      - generic: About
+    - button "AI project":
+      - generic: AI project
+  - button "Workspace details":
+    - generic: "!"
+- main:
+  - generic "Workspace header":
+    - generic: Saqr / Settings
+    - heading "Settings" [active] [level=1]
+    - paragraph: Your workspace, connected services and research controls.
+    - generic "Workspace controls":
+      - button "Use dark appearance":
+      - button "Appearance"
+      - 'button "Profile and preferences: Development owner"':
+        - generic: Profile
+        - generic: ⌄
+  - generic: Local development
+  - button "Refresh current Settings records": Refresh records ↻
+  - complementary "Settings navigation":
+    - generic: SETTINGS
+    - searchbox "Search Settings capabilities"
+    - navigation "Settings pages":
+      - heading "Personal" [level=2]
+      - link "Appearance":
+        - /url: "?view=settings&workspace=personal&section=appearance"
+        - generic: Appearance
+      - link "Brand & logo":
+        - /url: "?view=settings&workspace=personal&section=branding"
+        - generic: Brand & logo
+      - link "Comfort & companion":
+        - /url: "?view=settings&workspace=personal&section=comfort"
+        - generic: Comfort & companion
+      - link "Profile & start page":
+        - /url: "?view=settings&workspace=personal&section=profile"
+        - generic: Profile & start page
+      - heading "Workspace" [level=2]
+      - link "Workspace status":
+        - /url: "?view=settings&workspace=administration&section=overview"
+        - generic: Workspace status
+      - link "Categories & artwork":
+        - /url: "?view=settings&workspace=administration&section=categories"
+        - generic: Categories & artwork
+      - link "People & access":
+        - /url: "?view=settings&workspace=administration&section=people"
+        - generic: People & access
+      - link "Scope & policy":
+        - /url: "?view=settings&workspace=administration&section=scope"
+        - generic: Scope & policy
+      - link "Connected services":
+        - /url: "?view=settings&workspace=administration&section=integrations"
+        - generic: Connected services
+      - link "Activity & recovery":
+        - /url: "?view=settings&workspace=administration&section=operations"
+        - generic: Activity & recovery
+      - link "Usage & costs":
+        - /url: "?view=usage"
+        - generic: Usage & costs
+      - link "Versions & release":
+        - /url: "?view=settings&workspace=administration&section=release"
+        - generic: Versions & release
+      - heading "Research" [level=2]
+      - link "Research overview":
+        - /url: "?view=settings&workspace=academic&section=research"
+        - generic: Research overview
+      - link "Agents & architecture":
+        - /url: "?view=settings&workspace=academic&section=architecture"
+        - generic: Agents & architecture
+      - link "Datasets & review":
+        - /url: "?view=settings&workspace=academic&section=datasets"
+        - generic: Datasets & review
+      - link "Experiments":
+        - /url: "?view=settings&workspace=academic&section=runs"
+        - generic: Experiments
+      - link "Findings & limitations":
+        - /url: "?view=settings&workspace=academic&section=results"
+        - generic: Findings & limitations
+      - link "Reference library":
+        - /url: "?view=settings&workspace=academic&section=sources"
+        - generic: Reference library
+  - generic: Research
+  - heading "Reference library" [level=2]
+  - paragraph: Inspect the controlled references, methods and hashed evidence behind each claim.
+  - heading "Locked Master Proposal v3.0" [level=3]
+  - button "About Locked Master Proposal v3.0": i
+  - strong: docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md
+  - text: SHA-256
+  - text: 06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98
+  - paragraph: Approved project authority. This citation does not publish the raw document or establish measured results.
+  - heading "Methods, results & protocols" [level=3]
+  - button "About Methods, results & protocols": i
+  - strong: NLP-Method
+  - generic: methods-and-results.md
+  - text: SHA-256
+  - text: e720384a16707bcc398a7474ff8e1db3bb4990b1a97884d56dd4a8f365a86304
+  - link "Inspect methods-and-results.md":
+    - /url: /api/research-evidence/artifacts/nlp-method
+  - strong: NLP-Result
+  - generic: development_results.json
+  - text: SHA-256
+  - text: c40c94d4f5e24a2c58db282dd1daa0b76e6233cdbaccc0459ebcaf5e3def5bd0
+  - link "Inspect development_results.json":
+    - /url: /api/research-evidence/artifacts/nlp-result
+  - strong: Production-Method
+  - generic: methods-and-results.md
+  - text: SHA-256
+  - text: 50d374eb712fe7243651af0ab67a74579a9ba2d1a7d938a780a1aee2cf024056
+  - link "Inspect methods-and-results.md":
+    - /url: /api/research-evidence/artifacts/production-method
+  - strong: Production-Result
+  - generic: local_replay_results.json
+  - text: SHA-256
+  - text: 47a57247c732992cde911e77c81e25b0cc1403e910ba821f4894d31f98e1bf1c
+  - link "Inspect local_replay_results.json":
+    - /url: /api/research-evidence/artifacts/production-result
+  - strong: ACC-Protocol
+  - generic: variants.json
+  - text: SHA-256
+  - text: 5212fa855d943f9cc7529b1ae6f70f92d26a75a83a3fc0cbba35bead12df4fd1
+  - link "Inspect variants.json":
+    - /url: /api/research-evidence/artifacts/acc-protocol
+  - strong: Reuse-Protocol
+  - generic: README.md
+  - text: SHA-256
+  - text: a46f7cb31d2a8632d9f95d9e3eb4b63eaff90ab61674cbddb7f9d72a51110515
+  - link "Inspect README.md":
+    - /url: /api/research-evidence/artifacts/reuse-protocol
+  - strong: Assessment-Boundaries
+  - generic: assessment-boundaries.md
+  - text: SHA-256
+  - text: ecf43058b6434006698ea28c713334a56448d33ece7eb0ad15e4357a8590bfe0
+  - link "Inspect assessment-boundaries.md":
+    - /url: /api/research-evidence/artifacts/assessment-boundaries
+  - heading "Context, sources & related settings" [level=3]
+  - complementary:
+    - heading "Evidence integrity" [level=3]
+    - paragraph: Full SHA-256 hashes identify exact source bytes. Frozen results retain their original evidence and claim limits.
+    - heading "Academic inspection" [level=3]
+    - paragraph: Methods, sources, negative findings and unrun studies remain visible together.
+    - paragraph: Local access does not constitute an external sharing approval.

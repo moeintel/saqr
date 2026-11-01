@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "method": "Actual in-app browser; native private case/read-only navigation after upgrade",
+  "checks": [
+    "Settings locked Master v3.0 and exact canonical hash",
+    "Actual saved SOW document and earlier failed/partial preparation remain visible",
+    "Private case still has no supported comparison or supplier verdict; no inference rerun",
+    "Deployed generation button says AI and is disabled before a current comparison",
+    "About shows four roles, independent Research/Qualification inside Supplier Intelligence and buyer authority",
+    "Final Settings Reference library with AI session ended/Blocked"
+  ],
+  "console_warnings_errors": 0,
+  "private_case_mutations": 0,
+  "actual_private_sow_rerun": false,
+  "private_screenshot": "running-private-decision.png retained only in restricted private audit folder",
+  "screenshot": "running-settings-master.png",
+  "private_snapshot_location": "/Users/moe/.codex/private-saqr/upgrades/integrity-r6-2026-11-01"
+}
