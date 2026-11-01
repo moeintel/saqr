@@ -1,0 +1,130 @@
+[
+  {
+    "scenario": "valid baseline",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "400.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "omitted second price line",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "400.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "omitted fixed fee",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "400.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "fee changed to discount",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "350.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "percentage tax changed to fixed amount",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "405.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "duplicate tax",
+    "upload_status": 201,
+    "analysis_status": 409,
+    "analysis_error": "Retain every supplier condition from the document before recording",
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "exclusion changed to other",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "400.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "availability changed to other",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "400.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "delivery changed to other",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "400.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "price excerpt shortened",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "100.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  },
+  {
+    "scenario": "unrecognised ordered price collapsed",
+    "upload_status": 201,
+    "analysis_status": 201,
+    "record_status": 201,
+    "comparison_status": "decision_ready",
+    "total": "100.00",
+    "eligible": true,
+    "unknowns": [],
+    "provider_calls": 0,
+    "fixture_model_rows": 1
+  }
+]

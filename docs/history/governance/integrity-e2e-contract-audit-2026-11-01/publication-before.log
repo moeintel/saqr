@@ -1,0 +1,127 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_revocation_after_model_before_analysis_publication[grant] ________
+
+tmp_path = PosixPath('/private/var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/pytest-of-moe/pytest-355/test_revocation_after_model_be0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10dba02b0>
+change = 'grant'
+
+    @pytest.mark.parametrize('change', ['grant', 'role', 'identity'])
+    def test_revocation_after_model_before_analysis_publication(tmp_path, monkeypatch, change):
+        import saqr.workflows.agent_documents as documents
+        with secure_client(tmp_path) as client:
+            repo = client.app.state.repository
+            cid = create_case(repo)
+            sid = repo.add_supplier(cid, name='Protected offer supplier', website=None)
+            _, csrf = sign_in(client, subject='commercial-buyer', role='buyer', case_id=cid, access_level='owner')
+            principal = repo.database.fetch_one("SELECT id FROM principals WHERE subject='commercial-buyer'")['id']
+            raw, text = structured_offer()
+            client.app.state.flow.model = ReplayModelService({'commercial_extraction':raw})
+            base = '/api/cases/' + cid
+            headers = {'X-CSRF-Token':csrf}
+            upload = client.post(base+'/documents', params={'agent':'comparison','supplier_id':sid},
+                files={'file':('offer.txt',text.encode(),'text/plain')}, headers=headers)
+            assert upload.status_code == 201, upload.text
+            original = documents.analyse_offer
+            def revoke(*args, **kwargs):
+                result = original(*args, **kwargs)
+                if change == 'grant': client.app.state.access.revoke_case(principal, cid)
+                elif change == 'role': client.app.state.access.remove_role(principal, 'buyer')
+                else: repo.database.execute("UPDATE principals SET status='disabled' WHERE id=?", (principal,))
+                return result
+            monkeypatch.setattr(documents, 'analyse_offer', revoke)
+            response = client.post(base+'/agents/comparison/analyses', headers=headers,
+                json={'document_id':upload.json()['id'],'supplier_id':sid,'request_key':'late-publication'})
+>           assert response.status_code == 403, response.text
+E           AssertionError: {"id":"analysis_0ef99a6b801c4d01","case_id":"case_f358388d6ae84a69","agent":"commercial_intelligence","supplier_id":"supplier_a1947efa65094e77","document_id":"document_e160dac0c8464687","request_key":"late-publication","context_fingerprint":"f5e3e01bf5ac721dc12f82fb6f621e4f2c4b47145f5386a6843d8a804c168689","status":"proposed","created_at":"2026-11-01T17:52:34+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_a76406041cf144c6","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E           assert 201 == 403
+E            +  where 201 = <Response [201 Created]>.status_code
+
+../tests/security/test_commercial_publication.py:36: AssertionError
+________ test_revocation_after_model_before_analysis_publication[role] _________
+
+tmp_path = PosixPath('/private/var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/pytest-of-moe/pytest-355/test_revocation_after_model_be1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10dba0640>
+change = 'role'
+
+    @pytest.mark.parametrize('change', ['grant', 'role', 'identity'])
+    def test_revocation_after_model_before_analysis_publication(tmp_path, monkeypatch, change):
+        import saqr.workflows.agent_documents as documents
+        with secure_client(tmp_path) as client:
+            repo = client.app.state.repository
+            cid = create_case(repo)
+            sid = repo.add_supplier(cid, name='Protected offer supplier', website=None)
+            _, csrf = sign_in(client, subject='commercial-buyer', role='buyer', case_id=cid, access_level='owner')
+            principal = repo.database.fetch_one("SELECT id FROM principals WHERE subject='commercial-buyer'")['id']
+            raw, text = structured_offer()
+            client.app.state.flow.model = ReplayModelService({'commercial_extraction':raw})
+            base = '/api/cases/' + cid
+            headers = {'X-CSRF-Token':csrf}
+            upload = client.post(base+'/documents', params={'agent':'comparison','supplier_id':sid},
+                files={'file':('offer.txt',text.encode(),'text/plain')}, headers=headers)
+            assert upload.status_code == 201, upload.text
+            original = documents.analyse_offer
+            def revoke(*args, **kwargs):
+                result = original(*args, **kwargs)
+                if change == 'grant': client.app.state.access.revoke_case(principal, cid)
+                elif change == 'role': client.app.state.access.remove_role(principal, 'buyer')
+                else: repo.database.execute("UPDATE principals SET status='disabled' WHERE id=?", (principal,))
+                return result
+            monkeypatch.setattr(documents, 'analyse_offer', revoke)
+            response = client.post(base+'/agents/comparison/analyses', headers=headers,
+                json={'document_id':upload.json()['id'],'supplier_id':sid,'request_key':'late-publication'})
+>           assert response.status_code == 403, response.text
+E           AssertionError: {"id":"analysis_fbd19ce27a6f4029","case_id":"case_0fdfb5dcd2e54b94","agent":"commercial_intelligence","supplier_id":"supplier_6d7dc08d1508410e","document_id":"document_4ed95fe38c3a4176","request_key":"late-publication","context_fingerprint":"ca399b85693f195e1c51cfcdaaeddba8523ec3c9aa2f945525f79a99d3dea7b9","status":"proposed","created_at":"2026-11-01T17:52:34+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_c145282d289b4a69","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E           assert 201 == 403
+E            +  where 201 = <Response [201 Created]>.status_code
+
+../tests/security/test_commercial_publication.py:36: AssertionError
+______ test_revocation_after_model_before_analysis_publication[identity] _______
+
+tmp_path = PosixPath('/private/var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/pytest-of-moe/pytest-355/test_revocation_after_model_be2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10e018710>
+change = 'identity'
+
+    @pytest.mark.parametrize('change', ['grant', 'role', 'identity'])
+    def test_revocation_after_model_before_analysis_publication(tmp_path, monkeypatch, change):
+        import saqr.workflows.agent_documents as documents
+        with secure_client(tmp_path) as client:
+            repo = client.app.state.repository
+            cid = create_case(repo)
+            sid = repo.add_supplier(cid, name='Protected offer supplier', website=None)
+            _, csrf = sign_in(client, subject='commercial-buyer', role='buyer', case_id=cid, access_level='owner')
+            principal = repo.database.fetch_one("SELECT id FROM principals WHERE subject='commercial-buyer'")['id']
+            raw, text = structured_offer()
+            client.app.state.flow.model = ReplayModelService({'commercial_extraction':raw})
+            base = '/api/cases/' + cid
+            headers = {'X-CSRF-Token':csrf}
+            upload = client.post(base+'/documents', params={'agent':'comparison','supplier_id':sid},
+                files={'file':('offer.txt',text.encode(),'text/plain')}, headers=headers)
+            assert upload.status_code == 201, upload.text
+            original = documents.analyse_offer
+            def revoke(*args, **kwargs):
+                result = original(*args, **kwargs)
+                if change == 'grant': client.app.state.access.revoke_case(principal, cid)
+                elif change == 'role': client.app.state.access.remove_role(principal, 'buyer')
+                else: repo.database.execute("UPDATE principals SET status='disabled' WHERE id=?", (principal,))
+                return result
+            monkeypatch.setattr(documents, 'analyse_offer', revoke)
+            response = client.post(base+'/agents/comparison/analyses', headers=headers,
+                json={'document_id':upload.json()['id'],'supplier_id':sid,'request_key':'late-publication'})
+>           assert response.status_code == 403, response.text
+E           AssertionError: {"id":"analysis_b7c545d2ad6f4035","case_id":"case_e3ccbc41fcc741ab","agent":"commercial_intelligence","supplier_id":"supplier_4d9a074055d1476c","document_id":"document_9effe19a233c4788","request_key":"late-publication","context_fingerprint":"d92a4fe79a374dc0578f47f06e132c90e0c3f2e531169f9810c67bde15a67f2c","status":"proposed","created_at":"2026-11-01T17:52:35+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_b994ab5b27ca48f5","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E           assert 201 == 403
+E            +  where 201 = <Response [201 Created]>.status_code
+
+../tests/security/test_commercial_publication.py:36: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/security/test_commercial_publication.py::test_revocation_after_model_before_analysis_publication[grant]
+FAILED ../tests/security/test_commercial_publication.py::test_revocation_after_model_before_analysis_publication[role]
+FAILED ../tests/security/test_commercial_publication.py::test_revocation_after_model_before_analysis_publication[identity]
+3 failed, 1 warning in 0.81s

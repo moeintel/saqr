@@ -278,8 +278,10 @@ def test_lead_commercial_facts_are_source_validated_and_expiry_sensitive(client)
     evidence = repo.add_evidence(case, {'supplier_id':supplier,'document_id':doc.json()['id'],
         'claim_key':'quotation','claim_type':'commercial_terms','value':{},'evidence_status':'supplier_stated',
         'source_label':'Authored offer','passage':TEXT,'scope':'quotation'})
-    quote, _ = repo.add_quotation(case, {'supplier_id':supplier,'source_evidence_id':evidence,
-        'currency':'AED','commercial':CommercialOffer.model_validate(offer()).model_dump()})
+    from saqr.controls.operations import acting_as
+    with acting_as(actor):
+        quote, _ = repo.add_quotation(case, {'supplier_id':supplier,'source_evidence_id':evidence,
+            'currency':'AED','commercial':CommercialOffer.model_validate(offer()).model_dump()})
     runner = GoalRunner(client.app.state.flow)
     first = runner._lead_packet(case, actor)
     facts = first['context']['commercial_facts']

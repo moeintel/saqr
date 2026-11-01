@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "environment": "Disposable native app on 4369; no private records",
+  "api_seed": "Two authored uploads and ReplayModelService analyses; 2 fixture model rows, 0 external calls",
+  "browser_actions": [
+    "Read original source text",
+    "Rejected a source-unsupported quantity and preserved draft edits",
+    "Corrected and recorded valid offer, opened 400 AED ready package",
+    "Changed requirement 80 to 160; historical result shown immediately",
+    "Refreshed comparison: failed condition, zero qualified/comparable",
+    "Recorded mislabelled other travel condition; preserved HOLD, 1 qualified/0 comparable",
+    "Restarted native fixture server and reloaded retained incomplete result"
+  ],
+  "restart_exact_tables": {
+    "cases": 2,
+    "quotations": 2,
+    "agent_analyses": 2,
+    "model_calls": 2,
+    "outbox": 0,
+    "decision_packages": 3
+  },
+  "after_restart": {
+    "valid": {
+      "requirement_version": 2,
+      "status": "incomplete",
+      "qualification": "failed",
+      "quote_count": 1,
+      "comparisons": 2
+    },
+    "hold": {
+      "requirement_version": 1,
+      "status": "incomplete",
+      "qualification": "qualified",
+      "quote_count": 1,
+      "comparisons": 1
+    }
+  },
+  "console_errors": 0,
+  "final_source_revision": "r5",
+  "private_records_changed": 0
+}

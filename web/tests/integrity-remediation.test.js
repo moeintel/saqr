@@ -5,6 +5,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {renderComparison,markResultsStale} from '../src/comparisons/table.js';
 import {renderCaseJourney} from '../src/components/workflow-view.js';
 import {decisionState} from '../src/cases/presentation.js';
+import {renderCaseFacts} from '../src/cases/workspace.js';
 
 const root=new URL('../../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
@@ -49,6 +50,16 @@ function caseView(){
       recommendation:{supplier_name:'One',reason:'Checked sources',buyer_authority:'Buyer decides',completion:{qualified_supplier_count:2,minimum_qualified_suppliers:2,comparable_offer_count:1,minimum_comparable_quotes:1}},
       comparison:[{supplier_id:'one',supplier_name:'One',eligible:false,total:'100',currency:'AED',unknowns:['Conflicting capacity'],gates:[{key:'capacity',label:'Capacity',status:'unknown',explanation:'Current evidence conflicts',evidence_id:'low',evidence_ids:['low','high']}]}]}};
 }
+
+test('case header agrees with current qualification and removes expired results',()=>{
+  const view=caseView();view.evidence=[];
+  assert.match(renderCaseFacts(view),/1 currently qualified/);
+  assert.doesNotMatch(renderCaseFacts(view),/Candidates, not yet qualified/);
+  view.suppliers.push({id:'two',qualification_status:'unknown'},
+    {id:'old',qualification_status:'qualified',qualification_is_stale:true});
+  assert.match(renderCaseFacts(view),/1 currently qualified/);
+  assert.match(renderCaseFacts(markResultsStale(view)),/0 currently qualified/);
+});
 
 test('comparison displays independent counts and every conflict source',()=>{
   const view=caseView();

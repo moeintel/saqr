@@ -89,11 +89,11 @@ def structured_offer(quantity=4, clause=None):
     line = f'{quantity} units 100 rate {quantity * 100} total'
     total = f'Grand total {quantity * 100} including tax'
     location = lambda text: {'page': 1, 'excerpt': text}
-    text = 'AED\n' + line + '\nTax 0%\n' + total
+    text = 'AED\n' + line + '\nTax 0% on subtotal\n' + total
     raw = dict(currency='AED', currency_source=location('AED'),
         lines=[dict(id='item', category='Goods', description='Authored units', quantity=str(quantity),
                     unit='Unit', rate_basis='quantity', unit_rate='100', quoted_total=str(quantity * 100), source=location(line))],
-        charges=[dict(kind='tax', description='Tax', amount='0', source=location('Tax 0%'))],
+        charges=[dict(kind='tax', description='Tax', percent='0', base='subtotal', base_status='stated', source=location('Tax 0% on subtotal'))],
         quoted_grand_total=str(quantity * 100), quoted_total_basis='including_tax', total_source=location(total), conditions=[])
     if clause:
         text += '\n' + clause

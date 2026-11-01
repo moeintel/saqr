@@ -1,0 +1,303 @@
+- link "Skip to sourcing workspace":
+  - /url: "#workspace"
+- complementary "Saqr navigation":
+  - link "Saqr home":
+    - /url: /?view=desk
+    - strong: Saqr
+    - generic: Sourcing team
+  - button "Collapse sidebar" [expanded]:
+  - button "Command":
+    - strong: Command
+  - navigation "Portfolio workspaces":
+    - button "Cases":
+      - strong: Cases
+    - button "Suppliers":
+      - strong: Suppliers
+    - button "Quotations":
+      - strong: Quotations
+    - button "Evidence & knowledge":
+      - strong: Evidence & knowledge
+  - button "New sourcing case":
+    - generic: New sourcing case
+  - navigation "Saqr tools":
+    - switch "AI work" [checked]:
+      - generic: AI work
+      - generic: "On"
+    - button "Settings":
+      - generic: Settings
+    - button "Usage Analyst":
+      - generic: Usage Analyst
+    - button "About":
+      - generic: About
+    - button "AI project":
+      - generic: AI project
+  - button "Workspace details":
+    - generic: "!"
+- main:
+  - generic "Workspace header":
+    - generic: Saqr / Command
+    - heading "Your sourcing command." [level=1]
+    - paragraph: Work with a specialist, or let the Lead coordinate your case.
+    - generic "Workspace controls":
+      - button "Use dark appearance":
+      - button "Appearance"
+      - 'button "Profile and preferences: Development owner"':
+        - generic: Profile
+        - generic: ⌄
+  - region "Sourcing command":
+    - complementary "Your cases 2":
+      - heading "Your cases 2" [level=2]:
+        - text: Your cases
+        - generic: "2"
+      - region "Search saved sourcing records":
+        - region "Search saved sourcing records":
+          - search "Search saved sourcing records":
+            - generic: Search saved sourcing records
+            - button "About saved-record search": i
+            - searchbox "Search saved sourcing records"
+            - button "Search"
+            - button "Clear"
+      - region "Current cases":
+        - navigation "Saved sourcing cases":
+          - button "PR-001 · Browser audit — valid · No run recorded · 1 suppliers":
+            - generic: PR-001
+            - strong: Browser audit — valid
+          - button "PR-002 · Browser audit — hold · No run recorded · 1 suppliers":
+            - generic: PR-002
+            - strong: Browser audit — hold
+        - button "View all cases": View all 2 cases ↗
+    - region "Four sourcing agents":
+      - heading "Your sourcing specialists" [level=2]
+      - article:
+        - generic "Specialist 1":
+          - generic: "01"
+        - heading "Lead" [level=2]
+        - generic: Ready
+        - button "Open Sourcing Lead workspace"
+      - article:
+        - generic "Specialist 2":
+          - generic: "02"
+        - heading "Explore" [level=2]
+        - generic: Ready
+        - button "Open Supplier Intelligence workspace"
+      - article:
+        - generic "Specialist 3":
+          - generic: "03"
+        - heading "Compare" [level=2]
+        - generic: Ready
+        - button "Current Commercial Intelligence workspace": ✓
+      - article:
+        - generic "Specialist 4":
+          - generic: "04"
+        - heading "Engage" [level=2]
+        - generic: Ready
+        - button "Open Supplier Engagement & Negotiation workspace"
+      - region "Agent workspace":
+        - region "Commercial Intelligence dashboard":
+          - generic: Specialist workspace
+          - button "Show full four-role board":
+            - text: Full agents view
+          - button "← Your work"
+          - button "Return to Command":
+            - generic: Command
+          - generic: "03"
+          - text: Sourcing specialist · Decide
+          - heading "Commercial Intelligence" [level=2]
+          - button "About Commercial Intelligence": i
+          - term: cases
+          - definition: "2"
+          - term: need you
+          - definition: "0"
+          - term: working
+          - definition: "0"
+          - button "+ New offer review"
+          - button "Use an existing case"
+          - button "Change Commercial Intelligence avatar":
+          - complementary "Connections for this agent":
+            - heading "Connections" [level=3]
+            - button "About agent connections": i
+            - button "Inspect agent connections":
+            - list:
+              - strong: AI assistance
+              - generic: Development replay
+              - strong: Case documents
+              - strong: Saved case & evidence
+          - tabpanel "Browser audit — valid":
+            - heading "Browser audit — valid" [level=2]
+            - generic: UAE · Brief v1
+            - button "Case overview →"
+            - region "Agent conversation":
+              - heading "Conversation" [level=3]
+              - button "About this conversation": i
+              - region "Saved conversation":
+                - article:
+                  - generic: Your saved request
+                  - paragraph: Authored UI audit only
+                - heading "What would you like to understand?" [level=3]
+                - paragraph: Add what you know, ask a question, or use the work beside this conversation.
+              - generic "Local setup checks passed. Availability, current permission and allowance are checked again when you send.": Development replay
+              - button "Review AI setup"
+              - generic: Message Commercial Intelligence
+              - textbox "Message Commercial Intelligence":
+                - /placeholder: Message this agent…
+              - button "Send message":
+              - generic: 0 / 20
+            - complementary "Commercial work":
+              - heading "Offer review" [level=3]
+              - generic: To review
+              - button "Current work":
+                - generic: ←
+                - text: Current work
+              - heading "Review current work" [level=3]
+              - heading "Choose an offer to review" [level=3]
+              - paragraph: Commercial offers, price schedules and revised quotations. The document stays attached to this case.
+              - text: Supplier · required
+              - combobox "Supplier · required":
+                - option "Choose a supplier" [selected]
+                - option "Authored supplier"
+                - option "Add a supplier"
+              - text: Upload a document
+              - button "Upload a document"
+              - heading "Use a saved document instead" [level=3]
+              - text: Or use an existing document
+              - combobox "Or use an existing document":
+                - option "Choose a saved document" [selected]
+                - option "valid.txt · Authored supplier" [disabled]
+              - paragraph: PDF, DOCX, XLSX, CSV or text · maximum 25 MB. Scanned pages need readable text. Workbook formulas use their saved values.
+              - heading "Review focus · optional" [level=3]
+              - text: What should the agent pay attention to?
+              - textbox "What should the agent pay attention to?":
+                - /placeholder: "Optional: explain the context or a point to check"
+              - button "Review offer"
+              - paragraph
+              - paragraph
+              - heading "Offer review and sources" [level=3]
+              - article:
+                - heading "Review proposal" [level=4]
+                - generic: 2026-11-01T17:56:08+00:00
+                - paragraph: Development replay
+                - button "Open original document text ↗"
+                - paragraph:
+                  - strong: "Supplier stated in document:"
+                  - text: Unknown ·
+                  - strong: "Supplier currency:"
+                  - text: AED
+                - term: Recalculated subtotal
+                - definition: 400.00 AED
+                - term: Before additional tax
+                - definition: 400.00 AED
+                - term: Conditional total
+                - definition: 400.00 AED
+                - term: Proposed action
+                - definition: APPROVE · buyer decides
+                - paragraph: "Quoted total: includes tax. A conditional total depends on the recorded tax base and charging basis. Open issues prevent automatic comparison."
+                - heading "Review 1 service lines and included components" [level=3]
+                - paragraph: Review the charging basis. Supplier quantities, prices and conditions must match the uploaded document; changed supplier facts need a revised document.
+                - table:
+                  - rowgroup:
+                    - row "Category / service Quantity Duration Charging basis Rate Quoted total Check / source":
+                      - columnheader "Category / service"
+                      - columnheader "Quantity"
+                      - columnheader "Duration"
+                      - columnheader "Charging basis"
+                      - columnheader "Rate"
+                      - columnheader "Quoted total"
+                      - columnheader "Check / source"
+                  - rowgroup:
+                    - row "Goods Authored units 4 Quantity × rate 100 400 4 × 100 400.00 AED Source · page 1 ↗":
+                      - cell "Goods Authored units":
+                        - text: Goods
+                        - strong: Authored units
+                      - cell "4":
+                        - spinbutton "quantity for Authored units": "1"
+                      - cell:
+                        - spinbutton "duration for Authored units"
+                      - cell "Quantity × rate":
+                        - combobox "Charging basis for Authored units":
+                          - option "Fixed amount"
+                          - option "Quantity × rate" [selected]
+                          - option "Quantity × duration × rate"
+                          - option "Included component"
+                          - option "Unresolved"
+                      - cell "100":
+                        - spinbutton "Rate for Authored units": "100"
+                      - cell "400":
+                        - spinbutton "Quoted total for Authored units": "400"
+                      - cell "4 × 100 400.00 AED Source · page 1 ↗":
+                        - text: 4 × 100
+                        - text: 400.00 AED
+                        - button "Source · page 1 ↗"
+                - heading "Fees, discounts and tax" [level=4]
+                - paragraph:
+                  - strong: "Tax:"
+                  - text: 0% · subtotal · stated → 0.00 AED
+                  - button "Source · page 1 ↗"
+                - heading "Commercial conditions" [level=3]
+                - paragraph: No conditions extracted; confirm completeness.
+                - heading "Questions and flags" [level=4]
+                - paragraph: No items recorded.
+                - paragraph:
+                  - strong: "Benchmark:"
+                  - text: No verified comparable benchmark available
+                - group "Your planning assumptions":
+                  - generic: Your planning assumptions
+                  - paragraph: Use these when planning. They stay separate from supplier statements and require supplier confirmation.
+                  - text: Assumed currency
+                  - textbox "Assumed currency":
+                    - /placeholder: e.g. AED
+                  - text: Planned delivery date
+                  - textbox "Planned delivery date"
+                - text: Review note
+                - textbox "Review note":
+                  - /placeholder: Confirm what you checked and which questions remain
+                  - text: "Authored browser test: reject a quantity absent from the supplier source."
+                - button "Record reviewed quotation"
+                - paragraph: Recording preserves the source and unresolved questions. It does not approve the offer or send a supplier message. Edits are recalculated when recorded.
+                - alert: "An extracted number is not present in its cited passage (Authored units: 1)"
+              - paragraph: An offer assessment keeps open questions visible. The buyer retains the purchase decision.
+              - button "Review brief →"
+              - button "Open supplier records →"
+              - button "Open evidence →"
+              - navigation "Workspace sections":
+                - button "Current work":
+                  - generic: Work
+                - button "How it works":
+                  - generic: How it works
+                - button "Setup":
+                  - generic: Setup
+                - button "Saved":
+                  - generic: Saved
+      - status
+    - heading "Your sourcing landscape" [level=2]
+    - generic "Map zoom":
+      - button "Zoom out" [disabled]: −
+      - button "Reset map zoom":
+        - status "Map zoom level": 100%
+      - button "Zoom in": +
+      - button "Full map ↗"
+    - complementary:
+      - region "Emirate coverage":
+        - group "United Arab Emirates sourcing field Choose an emirate or specialist to inspect recorded case assignments. UAE-wide recorded cases are not assigned to a region.":
+          - button "Abu Dhabi · 0 recorded cases":
+            - generic: Abu Dhabi
+          - button "Dubai · 0 recorded cases":
+            - generic: Dubai
+          - button "Sharjah · 0 recorded cases":
+            - generic: Sharjah
+          - button "Ajman · 0 recorded cases":
+            - generic: Ajman
+          - button "Umm Al Quwain · 0 recorded cases":
+            - generic: Umm Al Quwain
+          - button "Ras Al Khaimah · 0 recorded cases":
+            - generic: Ras Al Khaimah
+          - button "Fujairah · 0 recorded cases":
+            - generic: Fujairah
+        - button "Map size":
+    - region "Recent recorded activity":
+      - heading "Recent activity" [level=2]
+      - generic: UAE time
+      - paragraph: No recorded activity available.
+    - generic: Evidence stays with its case. Commercial authority remains with the buyer.
+    - generic "Command data mode":
+      - button "Recorded cases" [pressed]
+      - button "Explore illustrative scenario"

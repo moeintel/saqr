@@ -1,0 +1,59 @@
+{
+  "user_request": "why do we keep finding more bugs every time? do a proper end to end check against the full plan and master core, including the running app, and fix anything still missed",
+  "continuing_authorization": [
+    "approved all 5 recommendations. go ahead and implement the full remediation plan, then test everything and check it against the master core",
+    "go ahead and upgrade the private instance with these fixes, then verify the running app against the master core",
+    "Latest private SOW app \u2014 port 4363 (Recommended)"
+  ],
+  "scope": "Complete approved source-grounding and late-publication controls, not a new product policy",
+  "before": "A cited substring could omit priced occurrences, fees or conditions or change charge meaning; commercial analysis could publish after native access revocation. Failed authored native API probes retained.",
+  "after": "Reconcile whole priced occurrences and source charge meaning, preserve material conditions regardless of labels, guard analysis and quotation publication and protected responses with current authority. r5 makes previous verdicts historical. The case header derives current qualification count instead of hardcoded unqualified wording.",
+  "affected_representations": [
+    "backend/src/saqr/agents/commercial_analysis.py",
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/contracts/commercial.py",
+    "backend/src/saqr/language/extraction/commercial.py",
+    "backend/src/saqr/storage/repository.py",
+    "backend/src/saqr/workflows/agent_documents.py",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "tests/integration/test_commercial_intelligence.py",
+    "tests/integration/test_coordination_execution.py",
+    "tests/integration/test_integrity_remediation.py",
+    "tests/integration/test_lead_decisions.py",
+    "tests/integration/test_saved_search.py",
+    "web/src/agents/guide-content.js",
+    "web/src/cases/workspace.js",
+    "web/tests/integrity-remediation.test.js",
+    "tests/integration/test_commercial_source_journeys.py",
+    "tests/security/test_commercial_publication.py",
+    "this evidence checkpoint",
+    "immutable private release and 4363 running app"
+  ],
+  "predecessor_commit": "e35c1f1b25b20dad2e4eb4f68a99d0bca86ec147",
+  "predecessor_hashes": {
+    "backend/src/saqr/agents/commercial_analysis.py": "4feeb97b22fd045df553f0cb20474c6de44a711dab2c798ba3a924b51e075958",
+    "backend/src/saqr/api/app.py": "d5f0cfdcc5875eb9c4b99da45ae817de6fb285b42df4abb784f40ccdf962d200",
+    "backend/src/saqr/contracts/commercial.py": "b835535b2254853ed6545f5d25c28f80e5e3a9d84317a2d7fe4e03960042c080",
+    "backend/src/saqr/language/extraction/commercial.py": "e9cecffa623850a493d85e40ef7e9c7d44497bf6db0b7ac4ff7e83522c6e49c3",
+    "backend/src/saqr/storage/repository.py": "14f522a7a3af79fa1395ebbf83aa90d4a060db2327a28de73ef9bfa47491428b",
+    "backend/src/saqr/workflows/agent_documents.py": "d57ffee3616a7dfa070e31e4e11d1cd1236f842f2e41871d0e03ff3d112fc610",
+    "docs/architecture.md": "1f9cbbb79738ffab9365a811c0d0facde16d01269e0a780d93afad13704c6235",
+    "docs/implementation-status.md": "eebaec2b87b7f283bf0982209e8e5bb8bc8964d2ac40f2a592de4f0a531f22f4",
+    "docs/runbook.md": "adff19267a0d755cfcf8a7b8ee7af0928fba94688c52fa9ae4a496de77a7936a",
+    "tests/integration/test_commercial_intelligence.py": "287097d5643a1d857a50316d374eccd13e61cd1a8f98e2a710eb260ab57ffee0",
+    "tests/integration/test_coordination_execution.py": "af9303f2cd337d96e8b1e53ed16664e3e011df97c67c357d6d51b6b71a2d6885",
+    "tests/integration/test_integrity_remediation.py": "4a1222580e5c3877b71df5ea7a5bece03c77f674954791f0b070f9902e2c2ec4",
+    "tests/integration/test_lead_decisions.py": "edfcea7933747366f9ef60d77a14c0b426421c89b943f1632b06c86d23d73d57",
+    "tests/integration/test_saved_search.py": "f07edbccfbe4214cd0f4951e3e41675ef22535fa8118025029d9ce34302243c9",
+    "web/src/agents/guide-content.js": "41cb36795e57b421b139848962443338f5055d3f44d51ebbe807307d440e4106",
+    "web/src/cases/workspace.js": "4590ef2021105a8046a86a6d9e3084df42b1e1087ed387fe485faf8fdc0bd19c",
+    "web/tests/integrity-remediation.test.js": "3f431efbf63b79d23bdbecbf157e961f478ed393a87046c64f971918568360cc"
+  },
+  "exclusions": [
+    "No approved Master, protocol, role or export revision",
+    "No SQL migration, private data rewrite, model call, new allowance or live action",
+    "No workers, wider deployment, main merge or Git push"
+  ]
+}

@@ -1476,8 +1476,9 @@ def create_app(
             except ValueError as exc:
                 # Recording is already committed and idempotent by analysis ID.
                 comparison = {'status': 'needs_refresh', 'reason': str(exc)}
+        view = repository.get_case_view(case_id)
         repository.require_result_read(case_id)
-        return {'id':quote_id,'revision':revision,'case':repository.get_case_view(case_id), 'comparison_refresh':comparison}
+        return {'id':quote_id,'revision':revision,'case':view, 'comparison_refresh':comparison}
 
     @app.post("/api/cases/{case_id}/suppliers", status_code=201)
     def add_supplier(
@@ -1505,10 +1506,12 @@ def create_app(
                 detail="Link the retained source evidence before recording a quotation.",
             )
         quote_id, revision = repository.add_quotation(case_id, payload.model_dump())
+        view = repository.get_case_view(case_id)
+        repository.require_result_read(case_id)
         return {
             "id": quote_id,
             "revision": revision,
-            "case": repository.get_case_view(case_id),
+            "case": view,
         }
 
     @app.post("/api/cases/{case_id}/messages", status_code=202)

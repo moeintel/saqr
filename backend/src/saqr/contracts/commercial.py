@@ -21,6 +21,37 @@ def stated_total_basis(text: str) -> str:
     return "unknown" if before == included else "before_tax" if before else "including_tax"
 
 
+def stated_condition_kinds(text: str) -> set[str]:
+    """Recognized source meanings; a model label cannot remove a material hold."""
+    patterns = {
+        'advance': r'\b(?:upfront|advance)\b',
+        'cancellation': r'\bcancel\w*|\b(?:terminated|postponed)\b|3rd party',
+        'exclusion': r'\b(?:excluded|optional|extra|additional cost)\b|not included|at cost',
+        'ownership': r'\b(?:rental|CAPEX|dismantled)\b',
+        'availability': r'\bavailability\b',
+        'start': r'\bcommence\w*|\bstart(?:ing)?\b',
+        'delivery': r'\bdelivery\s+(?:date|deadline|time|within|by|subject)|\bdelivered\s+(?:by|within)|\bdelivery\b[^\n]*(?:confirm|TBD|unknown)',
+        'validity': r'\bvalid(?:ity)?\b|\bexpir\w*',
+    }
+    return {kind for kind, pattern in patterns.items() if re.search(pattern, text, re.I)}
+
+
+def stated_charge_kind(text: str) -> str | None:
+    """The first explicit charge label owns the amount; later labels may name its base."""
+    match = re.search(r'\b(VAT|tax|fees?|charges?|surcharges?|discounts?)\b', text, re.I)
+    if not match:
+        return None
+    label = match[0].lower()
+    return 'tax' if label in {'vat', 'tax'} else 'discount' if label.startswith('discount') else 'fee'
+
+
+def material_source_conditions(text: str) -> set[str]:
+    conditions = stated_condition_kinds(text) & {'exclusion', 'availability', 'delivery', 'start'}
+    if re.search(r'\b(?:TBD|unknown|unconfirmed|unless|if)\b|to be confirmed|not specified|subject to|confirmation (?:is )?required|not (?:payable|applicable)|no charge', text, re.I):
+        conditions.add('unresolved condition')
+    return conditions
+
+
 class CommercialRecord(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

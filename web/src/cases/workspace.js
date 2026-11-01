@@ -120,7 +120,8 @@ function renderCapabilityLinks(data) {
 }
 
 export function renderCaseFacts(data) {
-  return `<button type="button" data-view="suppliers">${caseIcon('supplier')}<strong>${data.suppliers.length}</strong><span>suppliers<small>Candidates, not yet qualified</small></span></button><button type="button" data-view="suppliers">${caseIcon('offer')}<strong>${latestQuotes(data).size}</strong><span>offers<small>Latest per supplier</small></span></button><button type="button" data-view="evidence">${caseIcon('evidence')}<strong>${data.evidence.length}</strong><span>sources<small>Attached evidence</small></span></button><div class="case-header-authority"><span class="authority-seal">✓</span><span>You choose the supplier.<small>Purchases and commitments stay with you.</small></span></div>`;
+  const qualified=data.suppliers.filter(supplier=>supplier.qualification_status==='qualified'&&!supplier.qualification_is_stale).length;
+  return `<button type="button" data-view="suppliers">${caseIcon('supplier')}<strong>${data.suppliers.length}</strong><span>suppliers<small>${qualified} currently qualified</small></span></button><button type="button" data-view="suppliers">${caseIcon('offer')}<strong>${latestQuotes(data).size}</strong><span>offers<small>Latest per supplier</small></span></button><button type="button" data-view="evidence">${caseIcon('evidence')}<strong>${data.evidence.length}</strong><span>sources<small>Attached evidence</small></span></button><div class="case-header-authority"><span class="authority-seal">✓</span><span>You choose the supplier.<small>Purchases and commitments stay with you.</small></span></div>`;
 }
 
 function caseIcon(name) {

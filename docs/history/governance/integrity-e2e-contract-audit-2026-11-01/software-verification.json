@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "backend": {
+    "tests": 3267,
+    "passed": 3265,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0,
+    "collected_files": 196,
+    "unique_collected_ids": 3267,
+    "complete_collection_matches_each_file_group_and_test_name": true,
+    "skips": [
+      {
+        "test": "test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-v6-intake-brief-json_object]",
+        "reason": "Preparation has no display-title derivative"
+      },
+      {
+        "test": "test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-v7-intake-brief-json_object]",
+        "reason": "Preparation has no display-title derivative"
+      }
+    ]
+  },
+  "web": {
+    "tests": 1083,
+    "passed": 1083,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "new_backend_cases": 39,
+  "new_web_cases": 1,
+  "protected_hashes": 89,
+  "source_test_hashes": 999,
+  "browser": "passed; API-seeded uploads/analyses, actual UI review/record/amend/compare, real fixture restart",
+  "provider_calls": 0,
+  "initial_failures": "Retained externally; five old native quotation setups now use current actors. Final complete suite rerun after response-read boundary and header changes; no suppressed failures.",
+  "limitations": "Authored fixtures and software tests do not establish independent research quality, full SOW completion, target-host capacity, faculty acceptance or universal prose correctness."
+}

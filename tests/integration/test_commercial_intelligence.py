@@ -566,8 +566,8 @@ def test_sentence_final_prices_match_sources_without_accepting_decimal_fragments
     from saqr.language.extraction.commercial import numbers
     assert numbers('Total 1,000. Fee 50.25. Tax 5%.') == {Decimal('1000'),Decimal('50.25'),Decimal('5')}
     assert numbers('Version v2; identifier X50; decimal 50.25.') == {Decimal('50.25')}
-    raw=offer();raw['lines'][2]['source']=S('Package fixed amount 1000.')
-    pages=[{'page':1,'text':TEXT+'\nPackage fixed amount 1000.'}]
+    raw=offer();raw['lines'][2]['source']=S('Package fixed amount 1000 includes lighting and audio.')
+    pages=[{'page':1,'text':TEXT.replace('Package 1000 includes lighting and audio','Package fixed amount 1000 includes lighting and audio.')}]
     validate_sources(CommercialOffer.model_validate(raw),pages)
     raw['lines'][2]['quantity']='1'
     with pytest.raises(ValueError,match='not present'):

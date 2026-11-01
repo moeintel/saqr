@@ -1677,7 +1677,8 @@ class CaseRepository:
         supplier = self.require_supplier(case_id, record["supplier_id"])
         quotation_id = new_id("quote")
         now = utc_now()
-        with self.database.transaction() as connection:
+        with self.database.transaction() as connection, self.database.bind_reads(connection):
+            self.require_result_publication(case_id, connection)
             if (
                 connection.execute(
                     "SELECT status FROM cases WHERE id=?", (case_id,)
@@ -2034,7 +2035,7 @@ class CaseRepository:
             if not supplier_id or row["supplier_id"] == supplier_id
         ]
         inputs = {
-            "commercial_controls_revision": "2026-11-01-source-bound-current-results-r4",
+            "commercial_controls_revision": "2026-11-01-source-bound-current-results-r5",
             "version": case["active_requirement_version"],
             "requirement_expiry": sorted((r['key'], expired(r.get('valid_until'), as_of=as_of))
                 for version in self.requirement_versions(case_id)

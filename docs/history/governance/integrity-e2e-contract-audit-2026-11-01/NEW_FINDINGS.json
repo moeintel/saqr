@@ -1,0 +1,54 @@
+{
+  "status": "repaired; complete software and disposable browser verification passed; private cutover pending",
+  "findings": [
+    {
+      "id": "R5-1",
+      "plan": [
+        "F02",
+        "F04",
+        "F06",
+        "WP2"
+      ],
+      "problem": "Exact cited fragments could still omit entire prices or fees, change fee/discount or percent/amount meaning, duplicate charges, or hide a material condition under a benign category.",
+      "repair": "Whole monetary-row occurrence accounting, complete ordered price fields, source charge reconciliation and source-derived condition holds. Explicit unsupported forms remain unresolved.",
+      "confidence": "confirmed by authored reproduction and native/browser checks",
+      "source_references": [
+        "backend/src/saqr/language/extraction/commercial.py:57",
+        "backend/src/saqr/language/extraction/commercial.py:94",
+        "backend/src/saqr/contracts/commercial.py:48",
+        "tests/integration/test_commercial_source_journeys.py:71"
+      ]
+    },
+    {
+      "id": "R5-2",
+      "plan": [
+        "F10",
+        "WP1"
+      ],
+      "problem": "Commercial analysis and quotation recording lacked the final writer-bound native-actor guard; protected responses needed checking after case response construction.",
+      "repair": "Reuse current identity/case/stop/drain/goal publication guard; recheck read authority immediately before return. Preserve valid earlier commits.",
+      "confidence": "confirmed by authored reproduction and native/browser checks",
+      "source_references": [
+        "backend/src/saqr/workflows/agent_documents.py:110",
+        "backend/src/saqr/storage/repository.py:1681",
+        "backend/src/saqr/api/app.py:1480",
+        "backend/src/saqr/api/app.py:1510",
+        "tests/security/test_commercial_publication.py:11"
+      ]
+    },
+    {
+      "id": "R5-3",
+      "plan": [
+        "F07",
+        "WP3"
+      ],
+      "problem": "The browser case header always said candidates not yet qualified while the current decision showed a qualified supplier.",
+      "repair": "Display current qualified supplier count and clear stale qualification; preserve separate comparable-offer count.",
+      "confidence": "confirmed by authored reproduction and native/browser checks",
+      "source_references": [
+        "web/src/cases/workspace.js:122",
+        "web/tests/integrity-remediation.test.js"
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 import pytest
 from saqr.contracts.schemas import CompletionInput, MandateInput
 from saqr.storage.repository import CaseRepository
+from saqr.controls.operations import acting_as
 from security.test_identity_access import secure_client, sign_in
 
 def create(client,title="Cursor Audit Café فعاليات",jurisdiction="Abu Dhabi"):
@@ -11,7 +12,9 @@ def create(client,title="Cursor Audit Café فعاليات",jurisdiction="Abu Dh
 def seed(repository,case_id,label="Cursor Audit"):
     supplier=repository.add_supplier(case_id,name=label+" Supplier",website="https://example.test")
     evidence=repository.add_evidence(case_id,{"supplier_id":supplier,"claim_key":"capability","claim_type":"capability","value":label,"evidence_status":"supplier_stated","source_label":label+" source","passage":label+" passage","scope":"supplier_reply","confidentiality":"reusable","valid_until":"2020-01-01T00:00:00+00:00"})
-    quote,_=repository.add_quotation(case_id,{"supplier_id":supplier,"currency":"AED","unit_price":"25","quantity":2,"source_evidence_id":evidence,"terms":{}})
+    actor='fixture:'+case_id if repository.require_case(case_id)['data_label']=='development_fixture' else 'principal_development_owner'
+    with acting_as(actor):
+        quote,_=repository.add_quotation(case_id,{"supplier_id":supplier,"currency":"AED","unit_price":"25","quantity":2,"source_evidence_id":evidence,"terms":{}})
     return supplier,evidence,quote
 
 def group(response,kind):return next(x for x in response["groups"] if x["kind"]==kind)

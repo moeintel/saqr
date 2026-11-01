@@ -6,7 +6,7 @@ from datetime import datetime, UTC
 from decimal import Decimal, ROUND_HALF_UP
 import re
 
-from saqr.contracts.commercial import CommercialOffer
+from saqr.contracts.commercial import CommercialOffer, material_source_conditions
 from saqr.domain.validity import quotation_validity
 
 
@@ -24,6 +24,10 @@ def analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None, 
     categories = defaultdict(lambda: Decimal(0))
     subtotal = Decimal(0)
     complete = True
+    for item in [*offer.lines, *offer.charges]:
+        material = material_source_conditions(item.source.excerpt)
+        if material:
+            unknowns.append(f'Clarify {", ".join(sorted(material))}: {item.source.excerpt}')
 
     def flag(code, text, source=None, severity='Medium', question=None):
         flags.append({'code':code,'severity':severity,'text':text,'source':source.model_dump() if source else None,'question':question})
@@ -137,8 +141,9 @@ def analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None, 
             'validity':'Please confirm the quotation validity and expiry.',
         }
         flag(condition.kind,condition.text,condition.source,question=questions.get(condition.kind))
-        if condition.kind in {'exclusion','availability','delivery','start'}:
-            unknowns.append(f'Clarify {condition.kind}: {condition.text}')
+        material = material_source_conditions(condition.text) | ({condition.kind} & {'exclusion','availability','delivery','start'})
+        if material:
+            unknowns.append(f'Clarify {", ".join(sorted(material))}: {condition.text}')
     management = [l for l in offer.lines if l.rate_basis != 'component' and re.search(r'manager|director|coordina',l.description,re.I)]
     management_fee = next((c for c in offer.charges if c.kind == 'fee' and 'manage' in c.description.lower()),None)
     if management_fee and management:

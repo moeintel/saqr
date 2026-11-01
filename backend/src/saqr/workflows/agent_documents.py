@@ -12,6 +12,7 @@ from saqr.contracts.roles import ROLE_GUIDANCE_LABELS as ROLES, VERSION, OWNERS,
 
 
 def get_analysis(repository, case_id, analysis_id):
+    repository.require_result_read(case_id)
     repository.require_case(case_id)
     row = repository.database.fetch_one('SELECT * FROM agent_analyses WHERE id=? AND case_id=?',(analysis_id,case_id))
     if not row:
@@ -19,6 +20,7 @@ def get_analysis(repository, case_id, analysis_id):
     row['body'] = read_json(row.pop('body_json'))
     row['model'] = read_json(row.pop('model_json'))
     row['is_stale'] = row['context_fingerprint'] != repository.context_fingerprint(case_id)
+    repository.require_result_read(case_id)
     return project(row)
 
 
@@ -104,7 +106,8 @@ def analyse_document(repository, model, case_id, agent, payload):
             _record_model_call(repository, case_id, attribution['failed_attempt'], 'failed', attribution['failed_attempt']['error'], model=model)
         _record_model_call(repository, case_id, attribution,
             'fallback' if attribution['provider'] == 'deterministic_table_extraction' else 'succeeded', model=model)
-        with repository.database.transaction() as connection:
+        with repository.database.transaction() as connection, repository.database.bind_reads(connection):
+            repository.require_result_publication(case_id, connection)
             if connection.execute('SELECT status FROM cases WHERE id=?',(case_id,)).fetchone()[0] == 'stopped' or fingerprint != repository.context_fingerprint(case_id):
                 raise ValueError('Case changed during analysis. Run the agent with current inputs.')
             existing = connection.execute('SELECT * FROM agent_analyses WHERE case_id=? AND request_key=?',(case_id,payload['request_key'])).fetchone()

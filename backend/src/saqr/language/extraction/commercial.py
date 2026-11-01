@@ -6,7 +6,8 @@ from collections import Counter
 from decimal import Decimal
 from typing import Any
 
-from saqr.contracts.commercial import CommercialOffer, stated_total_basis, CommercialReview, CommercialObservation
+from saqr.contracts.commercial import (CommercialOffer, stated_total_basis, CommercialReview,
+    CommercialObservation, stated_condition_kinds, stated_charge_kind, material_source_conditions)
 from saqr.model_service.service import ModelRequest, ModelUnavailable, model_attribution, accounted_model
 from saqr.domain.validity import VALIDITY_CLAUSE
 
@@ -21,26 +22,95 @@ def numbers(text: str) -> set[Decimal]:
     return {Decimal(n.replace(",", "")) for n in re.findall(NUMBER_PATTERN, text)}
 
 
+def source_blocks(text):
+    # Decimal points and ISO timestamp fractions are not sentence boundaries.
+    return [part.strip() for part in re.split(r'\n|(?<=[.!?])\s+', text) if part.strip()]
+
+
+def fixed_charge_amounts(text):
+    return {Decimal(match.replace(',', '')) for match in re.findall(
+        rf'(?:\b(?:VAT|tax|fees?|charges?|surcharges?|discounts?|amount|AED|USD|EUR|GBP|SAR)\b[\s:|]*)(?:AED\s+|USD\s+|EUR\s+|GBP\s+|SAR\s+)?({NUMBER_PATTERN})(?!\s*%)', text, re.I)}
+
+
 def source_terms(pages: list[dict]):
     """Keep whole supplier clauses, ending before the signature fields."""
     seen = set()
-    material = re.compile(r'\b(?:VAT|tax|upfront|advance|excluded|optional|cancellation|cancelled|postponed|terminated|CAPEX|availability|permissions)\b|not included|rental basis|dismantled|will commence', re.I)
+    material = re.compile(r'\b(?:VAT|tax|fees?|surcharges?|discounts?|upfront|advance|excluded|optional|extra|cancellation|cancelled|postponed|terminated|CAPEX|availability|permissions)\b|not included|at cost|rental basis|dismantled|will commence|delivery\s+(?:date|deadline|time|within|by|subject)', re.I)
     footer = re.compile(r'\n(?:[^\n]*\|\s*Client\s*$|(?:Name:|Title:|Date:|Stamp\b|Signature\b)[^\n]*)', re.M)
     for page in pages:
         text = page['text']
         chunks = re.split(r'\n(?=\s*-\s)', text) if re.search(r'^\s*-\s', text, re.M) else text.splitlines()
         # Wrapped bullet clauses stay together; the non-bulleted price preamble does not.
-        blocks = [block for chunk in chunks for block in ([chunk] if chunk.lstrip().startswith('-') else chunk.splitlines())]
+        blocks = [block for chunk in chunks for block in ([chunk] if chunk.lstrip().startswith('-') else source_blocks(chunk))]
         for block in blocks:
             if not block.lstrip().startswith('-') and re.search(r'\b(?:subtotal|grand total|total before tax)\b', block, re.I) and not re.search(r'\d+(?:\.\d+)?\s*%', block):
                 continue
-            if not block.lstrip().startswith('-') and not (VALIDITY_CLAUSE.search(block) or '|' not in block and material.search(block)):
+            if not block.lstrip().startswith('-') and not (VALIDITY_CLAUSE.search(block) or stated_charge_kind(block) or material_source_conditions(block) or '|' not in block and material.search(block)):
                 continue
             clause = footer.split(block, maxsplit=1)[0].strip()
             if not clause or compact(clause) in seen:
                 continue
             seen.add(compact(clause))
             yield {'page':page['page'], 'excerpt':clause}
+
+
+def validate_plain_prices(offer, pages):
+    """Account for whole monetary source rows, rather than selected numeric fragments."""
+    if not offer.lines:
+        return  # A no-line fallback is explicitly incomplete, never comparable.
+    rows = Counter((page['page'], compact(row)) for page in pages for row in source_blocks(page['text']))
+    retained = Counter()
+    for line in offer.lines:
+        if line.rate_basis == 'component':
+            continue
+        key = line.source.page, compact(line.source.excerpt)
+        if key not in rows:
+            raise ValueError('Retain the complete source price row, not a selected fragment')
+        retained[key] += 1
+        if retained[key] > rows[key]:
+            raise ValueError('A source price occurrence cannot be counted more than once')
+        if line.rate_basis == 'unknown':
+            continue
+        stated = [Decimal(n.replace(',', '')) for n in re.findall(NUMBER_PATTERN, line.source.excerpt)]
+        recorded = [Decimal(value) for value in (line.quantity, line.duration, line.unit_rate, line.quoted_total) if value is not None]
+        # One fixed amount can populate both rate and displayed line total.
+        if line.rate_basis == 'fixed' and len(stated) == 1 and recorded == stated * 2:
+            recorded = stated
+        if recorded != stated:
+            raise ValueError('Retain every source price field in its original quantity, duration, rate and total order')
+    expected = Counter()
+    for page in pages:
+        for row in source_blocks(page['text']):
+            if not numbers(row) or re.search(r'\b(?:subtotal|grand total|total before tax)\b', row, re.I):
+                continue
+            if stated_charge_kind(row):
+                continue
+            if re.search(r'\b(?:price|rate|total|each|package|allowance|AED|USD|EUR|GBP|SAR)\b', row, re.I):
+                expected[page['page'], compact(row)] += 1
+    if any(retained[key] != count for key, count in expected.items()):
+        raise ValueError('Retain every source price occurrence; missing or duplicated priced rows need review')
+
+
+def validate_charge(charge):
+    text = charge.source.excerpt
+    if stated_charge_kind(text) != charge.kind:
+        raise ValueError('The fee, discount or tax kind must match the retained source')
+    percentages = {Decimal(match) for match in re.findall(r'(\d+(?:\.\d+)?)\s*%', text)}
+    fixed = fixed_charge_amounts(text)
+    labelled = re.findall(rf'\b(VAT|tax|fees?|charges?|surcharges?|discounts?)\b\s*(?:amount|charge)?[\s:|]*(?:AED\s+|USD\s+|EUR\s+|GBP\s+|SAR\s+)?{NUMBER_PATTERN}', text, re.I)
+    if len(labelled) > 1 or percentages and fixed or len(fixed) > 1:
+        raise ValueError('Combined charge amounts, percentages or kinds need explicit source reconciliation')
+    if charge.percent is not None and percentages != {Decimal(charge.percent)}:
+        raise ValueError('Retain the source charge percentage; ambiguous percentages need review')
+    if charge.amount is not None:
+        if Decimal(charge.amount) not in fixed:
+            raise ValueError('A fixed charge must be stated as an amount, not copied from a percentage')
+    if charge.percent is not None and charge.base_status == 'stated':
+        plus_fees = bool(re.search(r'subtotal\s*(?:\+|plus)\s*fees|final price|total before tax', text, re.I))
+        subtotal = bool(re.search(r'\bsubtotal\b', text, re.I)) and not plus_fees
+        expected = 'subtotal_plus_fees' if plus_fees else 'subtotal' if subtotal else 'unknown'
+        if charge.base != expected or expected == 'unknown':
+            raise ValueError('A stated percentage base must match the retained source; otherwise keep it unresolved')
 
 
 def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
@@ -63,36 +133,13 @@ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
                 field = 'duration' if line.rate_basis == 'quantity_duration' else 'quantity'
                 if not line.unit or unit_name(line.unit) != line_units(line).get(field):
                     raise ValueError('The unit must match its quantity or duration field in the retained source')
-            # Preserve every explicit price field. A buyer may review the
-            # charging basis, but cannot erase the source quantity or total.
-            fields = re.fullmatch(
-                rf'[^\d\n]*?(?P<quantity>{NUMBER_PATTERN})\s+[A-Za-z]+\s+'
-                rf'(?:(?P<duration>{NUMBER_PATTERN})\s+[A-Za-z]+\s+)?'
-                rf'(?:at\s+)?(?:[A-Z]{{3}}\s+)?(?P<unit_rate>{NUMBER_PATTERN})\s+(?:rate|each)\s*,?\s*'
-                rf'(?:(?P<quoted_total>{NUMBER_PATTERN})\s+total|total\s+(?P<total_after>{NUMBER_PATTERN}))\s*\.?\s*',
-                line.source.excerpt, re.I)
-            if fields:
-                fields = fields.groupdict()
-                fields['quoted_total'] = fields['quoted_total'] or fields['total_after']
-                if any(
-                    (Decimal(fields[name].replace(',', '')) if fields[name] is not None else None)
-                    != (Decimal(getattr(line, name)) if getattr(line, name) is not None else None)
-                    for name in ('quantity', 'duration', 'unit_rate', 'quoted_total')
-                ):
-                    raise ValueError('Retain the explicit quantity, duration, rate and total from the source')
-            # In a plain price passage preserve the field order, rather than a
-            # bag of numbers. A fixed price may be stated just once.
-            ordered = [Decimal(n.replace(',', '')) for n in re.findall(NUMBER_PATTERN, line.source.excerpt)]
-            cursor, previous = 0, None
-            for value in (line.quantity, line.duration, line.unit_rate, line.quoted_total):
-                if value is None: continue
-                value = Decimal(value)
-                if value == previous and line.rate_basis == 'fixed': continue
-                try: cursor = ordered.index(value, cursor)+1
-                except ValueError as exc: raise ValueError('Quantity, duration, rate and total must match their source fields') from exc
-                previous = value
+    if not table.lines:
+        validate_plain_prices(offer, pages)
     for charge in offer.charges:
         check(charge.source, (charge.amount, charge.percent), charge.description)
+        validate_charge(charge)
+    if len({compact(charge.source.excerpt) for charge in offer.charges}) != len(offer.charges):
+        raise ValueError('A source charge cannot be counted more than once; distinguish separate charges explicitly')
     for condition in offer.conditions:
         check(condition.source, (condition.percent,))
         if compact(condition.text) != compact(condition.source.excerpt):
@@ -111,7 +158,7 @@ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
     if not table.lines and offer.lines:
         for name, label in (('quoted_subtotal', r'subtotal'), ('quoted_grand_total', r'grand\s+total')):
             stated = {Decimal(match[1].replace(',', '')) for page in pages for match in re.finditer(
-                rf'\b{label}\s*:?\s*(?:[A-Z]{{3}}\s+)?({NUMBER_PATTERN})', page['text'], re.I)}
+                rf'\b{label}[ \t]*:?[ \t]*(?:[A-Z]{{3}}[ \t]+)?({NUMBER_PATTERN})', page['text'], re.I)}
             recorded = getattr(offer, name)
             if stated and (recorded is None or stated != {Decimal(recorded)}):
                 raise ValueError('Retain every explicitly labelled subtotal and grand total; conflicting totals need review')
@@ -125,10 +172,11 @@ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
             if not any(compact(clause.group()) in text for text in retained):
                 raise ValueError('Retain every explicit supplier validity clause before recording')
     for clause in source_terms(pages):
-        if re.search(r'(?:\d+(?:\.\d+)?\s*%\s*(?:VAT|tax)|(?:VAT|tax)\s*\d+(?:\.\d+)?\s*%)', clause['excerpt'], re.I):
-            if not any(charge.kind == 'tax' and compact(clause['excerpt']) == compact(charge.source.excerpt) for charge in offer.charges):
-                raise ValueError('Retain every explicit tax clause from the document')
-        elif compact(clause['excerpt']) not in retained:
+        kind = stated_charge_kind(clause['excerpt'])
+        if kind and numbers(clause['excerpt']):
+            if not any(charge.kind == kind and compact(clause['excerpt']) == compact(charge.source.excerpt) for charge in offer.charges):
+                raise ValueError('Retain every source fee, discount and tax clause before recording')
+        elif not any(compact(clause['excerpt']) in text for text in retained):
             raise ValueError('Retain every supplier condition from the document before recording')
     if table.lines:
         def amount(value):
@@ -293,9 +341,6 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
                 if found: grand = found[-1].replace(",", ""); totals.append(source)
                 continue
             if re.search(r"management fees?", row["text"], re.I):
-                found = re.findall(r"\d[\d,]*(?:\.\d+)?", row["text"])
-                if found:
-                    charges.append({"description":"Management fee", "kind":"fee", "amount":found[-1].replace(",", ""), "source":source})
                 continue
             if current and cells and not cells[0].startswith("-") and len(cells) >= 4 and number.fullmatch(cells[1]) and number.fullmatch(cells[2]):
                 current["rows"].append({"cells":cells, "source":source})
@@ -311,17 +356,27 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
                 continue
             seen_conditions.add(compact(block))
             lower = block.lower()
-            vat = re.search(r"(?:(\d+(?:\.\d+)?)\s*%\s*(?:VAT|tax)|(?:VAT|tax)\s*(\d+(?:\.\d+)?)\s*%)",block,re.I)
-            if vat:
-                charges.append({"description":"Quoted VAT", "kind":"tax", "percent":vat[1] or vat[2], "base":"subtotal_plus_fees", "base_status":"assumed", "source":source})
+            charge_kind = stated_charge_kind(block)
+            if charge_kind and numbers(block):
+                percentages = set(re.findall(r'(\d+(?:\.\d+)?)\s*%', block))
+                amounts = fixed_charge_amounts(block)
+                charge = {"description":f"Quoted {charge_kind}", "kind":charge_kind,"source":source}
+                if len(percentages) == 1:
+                    charge.update(percent=next(iter(percentages)),base="subtotal_plus_fees",base_status="assumed")
+                elif not percentages and len(amounts) == 1:
+                    charge.update(amount=str(next(iter(amounts))))
+                else:
+                    unresolved.append('A source charge has multiple or unsupported amounts; clarify its basis.')
+                charges.append(charge)
                 continue
             kind = "other"
             if "upfront" in lower or "advance" in lower: kind = "advance"
             elif "cancel" in lower or "terminated" in lower or "3rd party" in lower: kind = "cancellation"
-            elif "not included" in lower or "optional" in lower: kind = "exclusion"
+            elif "not included" in lower or "optional" in lower or "excluded" in lower: kind = "exclusion"
             elif "rental" in lower or "capex" in lower or "dismantled" in lower: kind = "ownership"
             elif "availability" in lower: kind = "availability"
             elif "commence" in lower: kind = "start"
+            elif 'delivery' in stated_condition_kinds(block): kind = "delivery"
             elif VALIDITY_CLAUSE.search(block): kind = "validity"
             percent = re.search(r"(\d+(?:\.\d+)?)\s*%",block)
             conditions.append({"kind":kind,"text":block,"percent":percent[1] if percent else None,"source":source})

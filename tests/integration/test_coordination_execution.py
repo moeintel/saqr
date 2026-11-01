@@ -102,7 +102,9 @@ def test_native_qualification_to_comparison_continues_without_another_model_deci
                           {'minimum_comparable_quotes':1},'Synthetic buyer comparison scope',view['active_authority_version'])
     supplier=confirm_quantity(repo,view,actor)
     # A retained incomplete offer may be compared, but cannot become a ready result.
-    repo.add_quotation(case,{'supplier_id':supplier,'currency':'AED','unit_price':'100','quantity':'2'})
+    from saqr.controls.operations import acting_as
+    with acting_as(actor):
+        repo.add_quotation(case,{'supplier_id':supplier,'currency':'AED','unit_price':'100','quantity':'2'})
     runner=GoalRunner(client.app.state.flow)
     first=runner.advance(case)
     assert first['status']=='queued',first
