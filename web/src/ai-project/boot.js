@@ -5,6 +5,7 @@ import {projectReturnPath} from './navigation.js';
 import {api} from '../api.js';
 import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261017-command-final';
 import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
+import {bindWorkspaceAiSwitch} from '../components/workspace-ai-switch.js';
 
 const host = document.getElementById('main-content');
 const workspace = window.MAAI_PROJECT_WORKSPACE;
@@ -22,6 +23,7 @@ let shellThemeSaving = false;
 let documentAppearance;
 let verifiedProfile = null;
 let references;
+let workspaceAi;
 const controlsHost = document.getElementById('workspace-header-controls');
 function controlsNotice(message) {
   const notice = document.getElementById('project-controls-notice');
@@ -96,7 +98,7 @@ bindWorkspaceControls({
   root:document,onTheme:toggleShellAppearance,
   onAppearance:()=>location.assign('/?view=settings&workspace=personal&section=appearance'),
   onDocumentAppearance:()=>documentAppearance?.open(),
-  onLogout:async()=>{await api.logout();location.assign('/?view=desk');},
+  onLogout:async()=>{workspaceAi?.destroy();await api.logout();location.assign('/?view=desk');},
   onError:()=>controlsNotice('The requested action could not finish. Your saved work is retained.'),
 });
 function mountDocumentAppearance() {
@@ -121,6 +123,9 @@ api.authStatus().then(async session=>{
   mountDocumentAppearance();
   document.getElementById('session-status').textContent = session.authenticated ? `Signed in as ${session.principal?.display_name || session.principal?.email || 'your account'}` : 'Not signed in';
   if (!session.authenticated) return;
+  workspaceAi=bindWorkspaceAiSwitch({api,canControl:session.principal.roles.includes('release_owner'),
+    onChanged:runtime=>controlsNotice(runtime.state==='accepting'?'AI work is on. Case approvals and spending limits still apply.':'AI work is off. Saved work is kept; existing work can finish.')});
+  await workspaceAi.refresh();
   await readWorkspaceProfile();
 }).catch(()=>{controlsNotice('Your session could not be verified.');mountDocumentAppearance();});
 

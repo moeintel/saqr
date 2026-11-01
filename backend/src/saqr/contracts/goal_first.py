@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator, m
 
 from saqr.contracts.schemas import RequirementInput
 
-MAX_WORKING_FACTS = 256
+MAX_WORKING_FACTS = 512
 
 Action = Literal['edit_brief', 'parse_attachment', 'summarize_attachment', 'lookup_records', 'explore_records',
                  'check_availability', 'check_affordability', 'qualify_supplier',
@@ -86,6 +86,7 @@ class SettleInputs(Command):
 
 class Prepare(Command):
     expected_input_version: int = Field(ge=1)
+    continue_from: str | None = Field(default=None, min_length=3, max_length=160)
 
 
 class Statement(Command):

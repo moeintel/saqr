@@ -92,6 +92,7 @@ export const api = {
   validateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/validate`, {}),
   activateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/activate`, {}),
   controlRuntime: (action,payload) => send(`/api/settings/runtime-control/${encodeURIComponent(action)}`,payload),
+  runtimeControl: () => request('/api/settings/runtime-control'),
   academicRegistry: () => request("/api/settings/academic"),
   requestAcademicDataset: (body) => send("/api/settings/academic/datasets", body),
   decideAcademicDataset: (id, body) =>

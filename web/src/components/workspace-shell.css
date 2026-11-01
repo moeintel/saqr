@@ -105,3 +105,21 @@
 @media print{#workspace-header,#workspace-navigation,.project-contextbar{display:none!important}#app.workspace-frame{display:block}#workspace-content{padding:0} .project-frame #workspace-content{--header-h:0px}}
 #workspace-header:has(>.prototype-status){row-gap:10px}
 #workspace-header>.prototype-status{grid-column:1/-1;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:6px;margin:0;max-width:none;text-align:left}
+
+@media screen {
+  #workspace-navigation .workspace-ai-control{position:relative;min-width:0}
+  #workspace-navigation .workspace-ai-toggle{gap:8px}
+  #workspace-navigation .workspace-ai-state{margin-left:auto;font:500 10px/1.2 ui-monospace,monospace;color:var(--muted)}
+  #workspace-navigation .workspace-ai-track{position:relative;flex:0 0 26px;width:26px;height:15px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--muted) 18%,var(--paper));transition:background .16s,border-color .16s}
+  #workspace-navigation .workspace-ai-track::after{content:"";position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:50%;background:var(--muted);transition:transform .16s,background .16s}
+  #workspace-navigation .workspace-ai-toggle[aria-checked=true] .workspace-ai-track{border-color:var(--workspace-brand-accent,#742d3e);background:var(--workspace-brand-accent,#742d3e)}
+  #workspace-navigation .workspace-ai-toggle[aria-checked=true] .workspace-ai-track::after{transform:translateX(11px);background:#fbf9f4}
+  #workspace-navigation .workspace-ai-toggle:disabled{opacity:.6;cursor:wait}
+  #workspace-navigation .workspace-ai-help{position:absolute;bottom:calc(100% + 6px);left:0;z-index:280;box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--body);font:400 11px/1.5 Inter,Arial,sans-serif;visibility:hidden;opacity:0;pointer-events:none}
+  #workspace-navigation .workspace-ai-control:is(:hover,:focus-within) .workspace-ai-help{visibility:visible;opacity:1}
+  #workspace-navigation .workspace-ai-feedback{margin:4px 10px 8px;font:400 11px/1.5 Inter,Arial,sans-serif;color:var(--gold,#89651f);overflow-wrap:anywhere}
+  html[data-sidebar-mode=icons] #workspace-navigation .workspace-ai-state,
+  html[data-sidebar-mode=icons] #workspace-navigation .workspace-ai-toggle .nav-icon{display:none}
+  html[data-sidebar-mode=icons] #workspace-navigation .workspace-ai-help{width:180px;left:0}
+}
+@media (prefers-reduced-motion:reduce){#workspace-navigation .workspace-ai-track,#workspace-navigation .workspace-ai-track::after{transition:none}}

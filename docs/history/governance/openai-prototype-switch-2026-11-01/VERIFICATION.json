@@ -1,0 +1,322 @@
+{
+  "recorded_at_utc": "2026-10-31T23:13:50.824587+00:00",
+  "source_candidate": "document-brief-packet-v9",
+  "real_provider_v9_dispatched": false,
+  "focused": {
+    "pre_final_diagnostic_regression": {
+      "passed": 137,
+      "log": "/tmp/saqr-strict-packet-focused.log"
+    },
+    "final_diagnostic_regression": {
+      "passed": 8,
+      "log": "/tmp/saqr-strict-diagnostics-final.log"
+    },
+    "groups_overlap": true
+  },
+  "backend_full": {
+    "status": "passed",
+    "passed": 3033,
+    "skipped": 2,
+    "collected": 3035,
+    "test_files": 188,
+    "groups": [
+      {
+        "group": 0,
+        "passed": 506,
+        "skipped": 0,
+        "seconds": 263.56,
+        "exit_code": 0,
+        "log": "/tmp/saqr-v9-regression/group-0.log",
+        "log_sha256": "ed35ef4bcf503ffc12bdb49eef9414cbc6766c8907989fdaa4a5b17be1bdefb8"
+      },
+      {
+        "group": 1,
+        "passed": 506,
+        "skipped": 0,
+        "seconds": 302.7,
+        "exit_code": 0,
+        "log": "/tmp/saqr-v9-regression/group-1.log",
+        "log_sha256": "aafb537576a8121162c77a2ad47d4d755f84996bd416348b72832787af5f4b8e"
+      },
+      {
+        "group": 2,
+        "passed": 506,
+        "skipped": 0,
+        "seconds": 411.54,
+        "exit_code": 0,
+        "log": "/tmp/saqr-v9-regression/group-2.log",
+        "log_sha256": "61a9a4ab345963ff36d7d388334f2a561c7f8fc6442115c13c9f077dc6865d8c"
+      },
+      {
+        "group": 3,
+        "passed": 506,
+        "skipped": 0,
+        "seconds": 304.43,
+        "exit_code": 0,
+        "log": "/tmp/saqr-v9-regression/group-3.log",
+        "log_sha256": "73fa290e2697e5c9f38ae07c2d31bfc6a97f2a1a77c5662350cf6db264fc6146"
+      },
+      {
+        "group": 4,
+        "passed": 504,
+        "skipped": 2,
+        "seconds": 299.98,
+        "exit_code": 0,
+        "log": "/tmp/saqr-v9-regression/group-4.log",
+        "log_sha256": "7b00afa4a4bf249170600456c4dc44924b51775da9ccc4d929671dd370e34fed"
+      },
+      {
+        "group": 5,
+        "passed": 505,
+        "skipped": 0,
+        "seconds": 139.3,
+        "exit_code": 0,
+        "log": "/tmp/saqr-v9-regression/group-5.log",
+        "log_sha256": "485b7ec8d04a4ae587111d9627491c78c6df57d5a4b20d8f17cc6528a75776fb"
+      }
+    ],
+    "disjoint_complete_inventory": true,
+    "frozen_source_unchanged": true,
+    "source_manifest_sha256": "64d4df5031e0c1aff6fabcfa8a657817bc6a8ade1490ed25de16b2505e9d2ddd",
+    "directory": "/tmp/saqr-v9-regression"
+  },
+  "web": {
+    "check": "passed",
+    "tests_passed": 1059,
+    "build": "passed",
+    "log_directory": "/tmp/saqr-v9-regression",
+    "check_log_sha256": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+    "test_log_sha256": "84baaf8fd6289326402c1b4f8d0cd668d93422236623b06b92bf64a5bc33159b",
+    "build_log_sha256": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285"
+  },
+  "connection": {
+    "provider": "OpenAI",
+    "model": "gpt-6-luna",
+    "real_http_200_observed": true,
+    "model_configured": true,
+    "native_dispatch": "draining",
+    "native_ai_label": "AI work paused",
+    "connected_served_packet_version": 5,
+    "can_send": false,
+    "last_approved_deadline_utc": "2026-10-31T22:59:50.277264+00:00",
+    "allowance_expired": true,
+    "all_runs_stopped": true,
+    "new_model_execution_authorized": false,
+    "supplier_mailbox": "sandbox",
+    "external_actions": "disabled",
+    "unused_trial_servers_4364_to_4366": "gracefully stopped; receipts preserved"
+  },
+  "real_SOW_luna_trials": [
+    {
+      "packet_version": 3,
+      "requests": 2,
+      "calls": [
+        {
+          "input_units": 1805,
+          "output_units": 500,
+          "latency_ms": 8945
+        },
+        {
+          "input_units": 4167,
+          "output_units": 2609,
+          "latency_ms": 25598
+        }
+      ],
+      "accepted_packets": 1,
+      "packet_count": 15,
+      "applied_brief": false,
+      "internal_charged_aed": "0.018408",
+      "unknown_holds": 0,
+      "stopped": true,
+      "native_run_deadline_utc": "2026-10-31T22:44:09.389569+00:00"
+    },
+    {
+      "packet_version": 4,
+      "requests": 3,
+      "calls": [
+        {
+          "input_units": 1564,
+          "output_units": 308,
+          "latency_ms": 4147
+        },
+        {
+          "input_units": 4839,
+          "output_units": 802,
+          "latency_ms": 8517
+        },
+        {
+          "input_units": 5543,
+          "output_units": 1976,
+          "latency_ms": 19967
+        }
+      ],
+      "accepted_packets": 2,
+      "packet_count": 15,
+      "applied_brief": false,
+      "internal_charged_aed": "0.024290",
+      "unknown_holds": 0,
+      "stopped": true,
+      "native_run_deadline_utc": "2026-10-31T22:43:38.962897+00:00"
+    },
+    {
+      "packet_version": 5,
+      "requests": 4,
+      "calls": [
+        {
+          "input_units": 1498,
+          "output_units": 383,
+          "latency_ms": 4721
+        },
+        {
+          "input_units": 4779,
+          "output_units": 521,
+          "latency_ms": 5698
+        },
+        {
+          "input_units": 5457,
+          "output_units": 2358,
+          "latency_ms": 20552
+        },
+        {
+          "input_units": 5632,
+          "output_units": 1759,
+          "latency_ms": 15886
+        }
+      ],
+      "accepted_packets": 3,
+      "packet_count": 15,
+      "applied_brief": false,
+      "internal_charged_aed": "0.037450",
+      "unknown_holds": 0,
+      "stopped": true,
+      "native_run_deadline_utc": "2026-10-31T22:59:50.277264+00:00"
+    },
+    {
+      "packet_version": 6,
+      "requests": 1,
+      "calls": [
+        {
+          "input_units": 1228,
+          "output_units": 301,
+          "latency_ms": 6722
+        }
+      ],
+      "accepted_packets": 0,
+      "packet_count": 15,
+      "applied_brief": false,
+      "internal_charged_aed": "0.002432",
+      "unknown_holds": 0,
+      "stopped": true,
+      "native_run_deadline_utc": "2026-10-31T22:59:20.533140+00:00"
+    },
+    {
+      "packet_version": 7,
+      "requests": 3,
+      "calls": [
+        {
+          "input_units": 1236,
+          "output_units": 267,
+          "latency_ms": 4507
+        },
+        {
+          "input_units": 5488,
+          "output_units": 557,
+          "latency_ms": 9330
+        },
+        {
+          "input_units": 5431,
+          "output_units": 938,
+          "latency_ms": 10852
+        }
+      ],
+      "accepted_packets": 2,
+      "packet_count": 15,
+      "applied_brief": false,
+      "internal_charged_aed": "0.019203",
+      "unknown_holds": 0,
+      "stopped": true,
+      "native_run_deadline_utc": "2026-10-31T22:59:21.968392+00:00"
+    },
+    {
+      "packet_version": 8,
+      "requests": 2,
+      "calls": [
+        {
+          "input_units": 1264,
+          "output_units": 251,
+          "latency_ms": 4452
+        },
+        {
+          "input_units": 5628,
+          "output_units": 1156,
+          "latency_ms": 12197
+        }
+      ],
+      "accepted_packets": 1,
+      "packet_count": 15,
+      "applied_brief": false,
+      "internal_charged_aed": "0.012520",
+      "unknown_holds": 0,
+      "stopped": true,
+      "native_run_deadline_utc": "2026-10-31T22:59:49.278534+00:00"
+    }
+  ],
+  "luna_total": {
+    "requests": 15,
+    "internal_charged_aed": "0.114303",
+    "unknown_holds": 0
+  },
+  "sol_attempt": {
+    "http_status": 429,
+    "latency_ms": 2062,
+    "usage": "unknown",
+    "internal_held_aed": "1.39553",
+    "exact_original_error_code": "not_retained",
+    "accepted_packets": 0,
+    "stopped": true
+  },
+  "setup": {
+    "key_destination": ".env.local",
+    "mode": "0600",
+    "git_ignored": true,
+    "key_tracked": false,
+    "plaintext_printed": false,
+    "small_luna_responses_check": "passed",
+    "credit_claimed_by_user": true
+  },
+  "preservation": {
+    "hash_verified_predecessors": 42,
+    "protected_current_authority_unchanged": true,
+    "earlier_IFM_unknowns": "preserved",
+    "Sol_eight_inspection_ledgers": "unchanged",
+    "Luna_v3_six_financial_and_preparation_tables": "unchanged",
+    "Luna_v3_operation_metadata": "additional completed native workflow check; private proof records byte difference",
+    "Luna_v4_eight_inspection_ledgers": "unchanged",
+    "final_offline_v5_to_v8_eight_table_hashes_unchanged": true
+  },
+  "superseded_checks": [
+    {
+      "log_directory": "/tmp/saqr-literal-regression",
+      "status": "invalid_mixed_source_revision",
+      "failed": 4,
+      "reason": "source changed during collection/execution; not counted as current verification"
+    },
+    {
+      "log": "/tmp/saqr-strict-diagnostics.log",
+      "status": "failed_then_fixed",
+      "failed": 2,
+      "reason": "accounting wrappers hid the safe schema diagnosis"
+    },
+    {
+      "status": "harness_path_failures",
+      "reason": "root uv lacked pytest; later collection node paths were initially resolved relative to backend instead of the tests root; corrected invocations ran separately"
+    }
+  ],
+  "release": {
+    "actual_full_document_workflow_verified": false,
+    "independent_model_quality_verified": false,
+    "downstream_real_model_workflow_reached": false,
+    "push": false,
+    "merge": false
+  }
+}

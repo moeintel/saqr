@@ -24,9 +24,9 @@ function source(fact) {
 export function renderBriefAiStep(data,task,statement=null,formId='goal-ai-form') {
   const status=task==='intake'?data.brief_assistance:data.ai_assistance;
   const review=status?.permission_review, prepare=task==='intake';
-  const label=prepare?(['stale','fallback'].includes(data.goal_first.preparations?.[0]?.status)?'Prepare another proposal':'Prepare my brief'):'Reply to this message';
+  const label=prepare?(['stale','fallback'].includes(data.goal_first.preparations?.[0]?.status)?'Prepare another proposal':'Prepare my brief'):'Send';
   const target=prepare?'data-goal-action="prepare"':`data-goal-reply="${e(statement.id)}"`;
-  if(status?.can_send) return `<div class="brief-chat-next"><button type="button" class="button button-primary" ${target}>${label}</button></div>`;
+  if(status?.can_send) return prepare?`<div class="brief-chat-next"><button type="button" class="button button-primary" ${target}>${label}</button></div>`:`<div class="brief-message-resume"><span>Not sent to the specialist</span><button type="button" class="text-button" aria-label="Send this saved message to the Sourcing Lead" ${target}>Send</button></div>`;
   const blockers=status?.blockers||[];
   const onlyPermission=blockers.length>0&&blockers.every(b=>b.code==='provider_permission');
   if(onlyPermission&&review?.can_approve) {
@@ -37,7 +37,7 @@ export function renderBriefAiStep(data,task,statement=null,formId='goal-ai-form'
         <div class="brief-inline-choices"><button type="submit" class="button button-primary">${prepare?'Allow and prepare brief':'Allow and reply'}</button>${prepare?'<button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button>':''}</div><small class="brief-inline-help">Only this ${prepare?'preparation':'reply'}. No supplier contact or purchase.</small>${errorLine}
       </form></section>`;
   }
-  return `<section class="brief-ai-review brief-ai-blocked" role="status"><h3>${prepare?'Your request is saved':'Your message is saved'}</h3>${prepare?'<p>Brief preparation has not started.</p>':''}${blockers.length?blockers.map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join(''):'<p>AI setup could not be checked. Your wording is retained.</p>'}${onlyPermission&&!review?.can_approve?'<p>A Data Owner with access to this case must review this use.</p>':''}<button type="button" class="text-button" data-goal-action="refresh-ai">Check again</button></section>`;
+  return `<section class="brief-ai-review brief-ai-blocked" role="status">${prepare?'<p>Brief preparation has not started.</p>':''}${blockers.length?blockers.map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join(''):'<p>AI setup could not be checked. Your wording is retained.</p>'}${onlyPermission&&!review?.can_approve?'<p>A Data Owner with access to this case must review this use.</p>':''}<button type="button" class="text-button" data-goal-action="refresh-ai">Check again</button></section>`;
 }
 
 function reviewedOutcome(outcome,onWork,caseId) {
@@ -52,13 +52,13 @@ function replyBody(data,turn) {
 function preparationMetadata(preparation) {
   if(preparation.batches?.length){
     const accepted=preparation.batches.filter(b=>b.status==='accepted').length;
-    return `<span>${accepted}/${preparation.batches.length} text packets processed · original-file review required</span>${(preparation.model_attempts||[]).map(model=>replyMetadata({model,created_at:model.created_at||preparation.created_at},{missingUsage:'Packet usage not reported'})).join('')}`;
+    return `<span>${accepted}/${preparation.batches.length} text packets processed${preparation.result?.reused_packet_ids?.length?` · ${preparation.result.reused_packet_ids.length} revalidated from saved work`:""} · original-file review required</span>${(preparation.model_attempts||[]).map(model=>replyMetadata({model,created_at:model.created_at||preparation.created_at},{missingUsage:'Packet usage not reported'})).join('')}`;
   }
   return replyMetadata(preparation,{missingUsage:'Usage unavailable · no exact model attempt linked'});
 }
 
 export async function completeBriefAiStep(api,data,reviewed,isCurrent=()=>true,onWork=()=>{},onPrepare=()=>{}) {
-  const {task,sourceDigest,providerBinding,statementId,reason,terms,requestKey}=reviewed;
+  const {task,sourceDigest,providerBinding,statementId,reason,terms,requestKey,continueFrom}=reviewed;
   if(!['intake','agent_conversation'].includes(task)||terms!==true||!isCurrent()
     ||!/^[a-f0-9]{64}$/.test(sourceDigest||'')||!/^[a-f0-9]{64}$/.test(providerBinding||'')
     ||typeof reason!=='string'||reason.trim().length<30||typeof requestKey!=='string'||!requestKey)throw new Error('Review this case and use before allowing AI.');
@@ -76,7 +76,8 @@ export async function completeBriefAiStep(api,data,reviewed,isCurrent=()=>true,o
     throw new Error(status?.blockers?.[0]?.detail||'This action is currently blocked. Your saved wording is retained.');
   }
   if(task==='intake'){onPrepare();onWork('Preparing your working brief',data.id);return reviewedOutcome(await api.prepareGoal(data.id,{request_key:requestKey+':prepare',
-    expected_draft_version:fresh.goal_first.draft_version,expected_input_version:fresh.goal_first.input_version}),onWork,data.id);}
+    expected_draft_version:fresh.goal_first.draft_version,expected_input_version:fresh.goal_first.input_version,
+    ...(continueFrom?{continue_from:continueFrom}:{})}),onWork,data.id);}
   if(!briefReplyContextReady(fresh))throw new Error('Finish or review the current preparation before requesting a reply. Your saved message is retained.');
   if(!fresh.goal_first.statements.some(s=>s.id===statement.id&&s.body===statement.body))throw new Error('The saved message changed. Review the current conversation.');
   onWork('Preparing your reply',data.id);
@@ -224,7 +225,7 @@ export function renderBriefChat(data,status,{preferences={},health={}}={}) {
     ${g.pending_preparation?.active_here?`<section class="goal-decision" role="status"><h3>Preparing your document</h3><p>${g.pending_preparation.packet_count?`${e(g.pending_preparation.accepted_packets)} of ${e(g.pending_preparation.packet_count)} text packets processed. `:''}The proposal will be saved after every packet succeeds. Original-file review remains required.</p></section>`:g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
     ${renderGoalInputSettlement(data)}
     ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>${(String(preparation.error||'').includes('ModelTransportTimeout')||String(preparation.error||'').startsWith('Configured model request timed out:'))?'The AI did not finish before the request timed out. ':String(preparation.error||'').includes('response budget')?'The AI reached its response limit before finishing. ':''}Your request and attempt history are saved. No AI proposal was applied and no retry starts automatically.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></div>`:''}
-    ${['fallback','stale'].includes(preparation?.status)&&!stopped&&!paused&&!g.pending_preparation?`<div class="brief-inline-choices"><button type="button" class="button button-secondary" data-goal-action="review-prepare">Review another attempt</button><button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button></div>`:''}
+    ${['fallback','stale'].includes(preparation?.status)&&!stopped&&!paused&&!g.pending_preparation?`<div class="brief-inline-choices">${preparation.status==='fallback'&&preparation.result?.accepted_packets>0&&Date.parse(preparation.result?.deadline)>Date.now()?'<button type="button" class="button button-secondary" data-goal-action="review-continue">Continue saved packets</button>':''}<button type="button" class="button button-secondary" data-goal-action="review-prepare">Review another attempt</button><button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button></div>`:''}
     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
     <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(data,turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
     ${replyPreparationSettled&&pending&&briefReplyContextReady(data)?renderBriefAiStep(data,'agent_conversation',pending):''}

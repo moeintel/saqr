@@ -129,7 +129,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     target.dataset.unsaved='true';target.dispatchEvent(new Event('input',{bubbles:true}));
     const area=target.querySelector('.form-error');area.hidden=false;area.textContent='Latest state loaded. Your wording is kept; review the updated question or constraint set before submitting again.';
   }
-  async function prepare(){const data=current(),g=data.goal_first;onWork('Preparing your working brief',data.id);const outcome=await api.prepareGoal(data.id,{...payload(g),expected_input_version:g.input_version});if(['failed','fallback','stale'].includes(outcome?.status))onWork('Saved result needs attention',data.id,true);await refresh();}
+  async function prepare(continueFrom=null){const data=current(),g=data.goal_first;onWork('Preparing your working brief',data.id);const outcome=await api.prepareGoal(data.id,{...payload(g),expected_input_version:g.input_version,...(continueFrom?{continue_from:continueFrom}:{})});if(['failed','fallback','stale'].includes(outcome?.status))onWork('Saved result needs attention',data.id,true);await refresh();}
   async function upload(files,id,stage=current()?.entry_capability||'brief'){
     if(files.length>8)throw new Error('Choose at most 8 files.');
     const results=[];
@@ -274,7 +274,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
         try{
           await completeBriefAiStep(api,data,{task:form.dataset.task,sourceDigest:form.dataset.sourceDigest,
             providerBinding:form.dataset.providerBinding,statementId:form.dataset.statement,
-            reason:String(values.get('reason')),terms:values.get('terms')==='on',requestKey:rk},()=>current()?.id===data.id,onWork,()=>{if(form.id==='goal-ai-editor-form'){closeEditor();preparingInChat=true;}});
+            reason:String(values.get('reason')),terms:values.get('terms')==='on',requestKey:rk,continueFrom:form.dataset.continueFrom},()=>current()?.id===data.id,onWork,()=>{if(form.id==='goal-ai-editor-form'){closeEditor();preparingInChat=true;}});
         }catch(error){
           const chat=preparingInChat&&current()?.id===data.id?document.querySelector('[data-goal-workspace] #goal-chat-form'):null;
           if(chat)fail(error,chat);
@@ -296,6 +296,10 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
         const message=String(values.get('message')).trim();
         onWork('Saving your message',data.id);
         const saved=await api.goalStatement(data.id,{...base,request_key:rk+':context',message});
+        // Show the durable outgoing bubble before awaiting the specialist.
+        // A failed save leaves the composer untouched; a failed reply keeps it
+        // in the conversation and never triggers another automatic request.
+        clean(form);form.reset?.();await refresh();
         onWork('Message saved · checking AI availability',data.id);
         const fresh=await api.getCase(data.id);
         if(fresh.ai_assistance?.can_send===true&&briefReplyContextReady(fresh)){onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{request_key:'context-reply:'+saved.statement_id,message});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);}
@@ -318,8 +322,12 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;
     editorBasis=structuredClone(data);activeFact=null;editor.innerHTML=delegationReview(data);showEditor();return true;
   }
-  function reviewPreparation(data){
+  function reviewPreparation(data,continueFrom=null){
     editor.innerHTML='<header><h2>Review AI preparation</h2><button type="button" class="text-button" data-goal-editor-close>← Back to chat</button></header>'+renderBriefAiStep(data,'intake',null,'goal-ai-editor-form');
+    if(continueFrom){
+      editor.querySelector('header').insertAdjacentHTML('afterend','<p>Recheck saved packets and continue within the original preparation deadline. This adds no time or money.</p>');
+      editor.querySelectorAll('form,[data-goal-action="prepare"]').forEach(node=>{node.dataset.continueFrom=continueFrom;});
+    }
     showEditor();
   }
   async function click(event){
@@ -328,7 +336,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     const data=current(),g=data.goal_first;
     if(button.dataset.goalAction==='ai-status'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing AI status.');return true;}
     if(button.dataset.goalAction==='prepare'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before preparing this brief.');return true;}
-    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','delegate','recover','review-prepare','coverage'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','delegate','recover','review-prepare','review-continue','coverage'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
     if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
     if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
     if(button.dataset.goalReply){if(!briefReplyContextReady(data)){notice('Finish or review the current preparation before requesting a reply. Your saved message is retained.');return true;}const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);await refresh();});return true;}
@@ -346,8 +354,8 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
       }catch(error){onError(error);}return true;
     }
     if(button.dataset.goalAction==='add-fact'){editFact();return true;}
-    if(button.dataset.goalAction==='review-prepare'){
-      reviewPreparation(data);return true;
+    if(['review-prepare','review-continue'].includes(button.dataset.goalAction)){
+      reviewPreparation(data,button.dataset.goalAction==='review-continue'?g.preparations?.[0]?.id:null);return true;
     }
     if(button.dataset.goalAction==='delegate')return reviewDelegation();
     if(button.dataset.goalAction==='scope'){
@@ -361,7 +369,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     if(button.dataset.goalAction==='limits')return reviewLimits();
     await run(button,null,async()=>{
       if(button.dataset.goalAction==='prepare'){
-        if(data.brief_assistance?.can_send===true){closeEditor();await prepare();return;}
+        if(data.brief_assistance?.can_send===true){closeEditor();await prepare(button.dataset.continueFrom);return;}
         else {reviewPreparation(data);return;}
       }
       else if(button.dataset.goalAction==='refresh-ai'){await refresh();return;}

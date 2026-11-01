@@ -1,6 +1,7 @@
 import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js';
 import {createBriefWork,renderBriefWork} from './cases/brief-work.js';
 import {bindAiSetup} from './agents/ai-setup.js';
+import {bindWorkspaceAiSwitch} from './components/workspace-ai-switch.js';
 import {bindGoalFirst,renderGoalWorkspace,goalStatus,goalProjectionSignature,goalResearchSignature} from './cases/goal-first.js';
 import {renderGoalEntry} from './cases/sourcing-entry.js';
 import {renderGoalInputSettlement} from './cases/brief-chat.js';
@@ -83,17 +84,16 @@ function currentBriefWork(){return briefWork??=createBriefWork({render:work=>{
   const sameCase=work&&(!work.caseId||work.caseId===state.current?.id);
   root.hidden=!sameCase||!work.steps.length;
   if(!sameCase)return;
-  // Updating elapsed time must not repeatedly announce or remount the trail.
+  // Repeated polls must not announce or restart the same status animation.
   const content=renderBriefWork(work),stamp=JSON.stringify([work.steps,work.active,work.failed]);
   const thread=root.closest('.goal-chat-thread'),follow=thread&&thread.scrollHeight-thread.scrollTop-thread.clientHeight<64;
   if(root.dataset.stamp!==stamp){
     root.innerHTML=content;root.dataset.stamp=stamp;
     if(follow)thread.scrollTop=thread.scrollHeight;
   }
-  else {const elapsed=root.querySelector('time');if(elapsed)elapsed.textContent=work.elapsed+'s';}
   const label=$('tab-content')?.querySelector('.agent-heading-state');
-  if(label&&work.active&&work.steps.length){label.dataset.restingLabel??=label.innerHTML;label.dataset.restingState??=label.dataset.workState;label.dataset.workState='working';label.innerHTML='<i aria-hidden="true"></i>'+escape(work.steps.at(-1));}
-  else if(label?.dataset.restingLabel){label.innerHTML=label.dataset.restingLabel;delete label.dataset.restingLabel;label.dataset.workState=label.dataset.restingState||'saved';delete label.dataset.restingState;}
+  if(label&&work.active&&work.steps.length){label.dataset.restingHidden??=String(Boolean(label.hidden));label.hidden=false;label.dataset.restingLabel??=label.innerHTML;label.dataset.restingState??=label.dataset.workState;label.dataset.workState='working';label.innerHTML='<i aria-hidden="true"></i>'+escape(work.steps.at(-1));}
+  else if(label?.dataset.restingLabel){label.hidden=label.dataset.restingHidden==='true';delete label.dataset.restingHidden;label.innerHTML=label.dataset.restingLabel;delete label.dataset.restingLabel;label.dataset.workState=label.dataset.restingState||'saved';delete label.dataset.restingState;}
 }});}
 const stepBriefWork=(label,caseId,failed=false)=>{currentBriefWork().step(label,caseId);if(failed)currentBriefWork().fail();};
 function setGoalBusy(value){
@@ -151,13 +151,14 @@ let pollInFlight = false;
 let pollTimer;
 let authenticationEnded=false;
 let aiSetup;
+let workspaceAi;
 function clearAuthenticatedScreen() {
   parkSourcingEntry();
   goalFirst?.clear();
   if($('sourcing-entry-workspace'))$('sourcing-entry-workspace').replaceChildren();
   if(authenticationEnded)return;
   authenticationEnded=true;invalidateAuthentication();clearInterval(pollTimer);clearTimeout(deskLeaseTimer);clearTimeout(toastTimer);
-  aiSetup?.destroy();removePrivateOverlays(document);conversationPresentation={key:null,messages:null};
+  aiSetup?.destroy();workspaceAi?.destroy();removePrivateOverlays(document);conversationPresentation={key:null,messages:null};
   sourceReturnFocus=null;badgeControlCase=null;badgeControlCaseId='';
   const epoch=state.openEpoch+1;
   unmountAgentOrbit();badgeFigureSnapshots.clear();badgeStateSnapshots.clear();
@@ -646,6 +647,7 @@ async function refreshRuntimeHealth() {
     }
     state.healthRecoveryPending=false;
     $('runtime-status').textContent=health.model_configured?`Model configured: ${health.model}`:'Model not configured';
+    await workspaceAi?.refresh();
     return true;
   } catch(error) {
     if (request !== badgeStatusRequest || !state.session?.authenticated) return false;
@@ -2024,7 +2026,7 @@ async function handleSettingsAction(control) {
     reviewSettingsChange({title:step==='drain'?'Close new work and drain':'Reopen reviewed dispatch',
       detail:step==='drain'?'New dispatch closes across the API and workers. Existing receipts, queued work and uncertain outcomes stay saved. This does not confirm remote cancellation.':'The server rechecks the state version and refuses reopening while active or uncertain work or writer leases remain.',
       rows:[['Dispatch',current.state,step==='drain'?'draining':'accepting']],confirm:step==='drain'?'Drain work':'Reopen dispatch',
-      operation:()=>api.controlRuntime(step,{expected_version:current.version,reason:'Release Owner reviewed shared dispatch '+step+' in Operations'})});return;
+      operation:async()=>{const result=await api.controlRuntime(step,{expected_version:current.version,reason:'Release Owner reviewed shared dispatch '+step+' in Operations'});await workspaceAi?.refresh();return result;}});return;
   }
   if(action==='run-step') {
     const step=control.dataset.step;
@@ -2347,6 +2349,7 @@ async function mutation(button, container, operation) {
       renderCase();restoreView(view);container=$(container.id);
     }
     if(state.current?.goal_first)briefWork?.fail();
+    if(container?.id==='goal-chat-form'&&container.isConnected===false)container=$('goal-chat-form');
     showError(error, container);
   }
   finally {
@@ -2433,7 +2436,7 @@ function closeAgentSource() {
 }
 function setPendingHeading(label) {
   const indicator=$('tab-content').querySelector?.('.agent-heading-state');
-  if(indicator){indicator.dataset.priorState=indicator.dataset.workState;indicator.dataset.workState='working';indicator.dataset.priorLabel=indicator.lastChild.textContent;indicator.lastChild.textContent=label;}
+  if(indicator){indicator.dataset.priorHidden=String(Boolean(indicator.hidden));indicator.hidden=false;indicator.dataset.priorState=indicator.dataset.workState;indicator.dataset.workState='working';indicator.dataset.priorLabel=indicator.lastChild.textContent;indicator.lastChild.textContent=label;}
 }
 function showAgentPending(label,message='') {
   const host=$('agent-pending');if(!host)return;
@@ -2446,7 +2449,7 @@ function showAgentPending(label,message='') {
 function clearAgentPending() {
   const host=$('agent-pending');if(host)host.hidden=true;$('agent-conversation-scroll')?.removeAttribute('aria-busy');
   const indicator=$('tab-content').querySelector?.('.agent-heading-state');
-  if(indicator?.dataset.priorState){indicator.dataset.workState=indicator.dataset.priorState;indicator.lastChild.textContent=indicator.dataset.priorLabel;delete indicator.dataset.priorState;delete indicator.dataset.priorLabel;}
+  if(indicator?.dataset.priorState){indicator.hidden=indicator.dataset.priorHidden==='true';delete indicator.dataset.priorHidden;indicator.dataset.workState=indicator.dataset.priorState;indicator.lastChild.textContent=indicator.dataset.priorLabel;delete indicator.dataset.priorState;delete indicator.dataset.priorLabel;}
 }
 function updateResearchSelection() {
   const count=$("tab-content").querySelectorAll('[data-research-select]:checked').length;
@@ -3237,6 +3240,7 @@ async function poll() {
   if (Date.now() < state.nextPollAt) return;
   pollInFlight = true;
   try {
+    await workspaceAi?.refresh({force:false});
     if(state.healthRecoveryPending||state.health?.prototype)await refreshRuntimeHealth();
     if(!state.session?.authenticated)return;
     if (PORTFOLIO_PAGES.has(state.page)) {
@@ -3289,6 +3293,11 @@ async function boot() {
   $("workspace-header").innerHTML=renderWorkspaceHeader({principal:state.session.principal,appearance:document.documentElement.dataset.appearance});
   observeWorkspaceHeader();
   bindEvents();
+  workspaceAi=bindWorkspaceAiSwitch({api,canControl:state.session.principal.roles.includes('release_owner'),
+    onChanged:async runtime=>{
+      if(state.current)await refreshAiSetup();
+      toast(runtime.state==='accepting'?'AI work is on. Case approvals and spending limits still apply.':'AI work is off. Saved work is kept; existing work can finish.');
+    }});
   applySidebarMode();
   await hydratePreferences();
   workspaceAppearance = createWorkspaceAppearance({

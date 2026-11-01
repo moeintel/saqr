@@ -1,0 +1,48 @@
+{
+  "scope": "Sidebar AI work switch only; existing OpenAI candidate preserved",
+  "web": {
+    "check": "passed",
+    "passed": 1067,
+    "build": "passed",
+    "logs": [
+      "/tmp/saqr-switch-check-verified.log",
+      "/tmp/saqr-switch-tests-verified.log",
+      "/tmp/saqr-switch-build-verified.log"
+    ]
+  },
+  "backend_targeted": {
+    "passed": 52,
+    "log": "/tmp/saqr-switch-backend-verified.log",
+    "backend_runtime_behavior_changed": false
+  },
+  "browser": {
+    "environment": "fresh empty local workspace with unavailable model and disabled search",
+    "native_initial_state": "accepting",
+    "click_off": "draining/version2",
+    "reload_retains_off": true,
+    "click_on": "accepting/version3",
+    "keyboard_space_off": "draining/version4",
+    "collapsed_sidebar": "verified",
+    "project_reader_same_control": "verified Off",
+    "model_calls": 0,
+    "real_workspace": "switch visible above Settings, Off; original existing tab left untouched"
+  },
+  "preservation": {
+    "predecessors_verified": 13,
+    "real_document_run_stopped": true,
+    "real_document_model_calls_unchanged": 4,
+    "real_document_internal_charged_aed": "0.037450",
+    "canonical_proposal_roles_brand_exports_changed": false
+  },
+  "initial_checks": {
+    "web": "3 failures: expected icon inventory and extracted poll harness required new dependency; new report link was checked before creation. Corrected and full suite rerun.",
+    "backend": "51 passed/1 dist guide mismatch before rebuilding assets; after build all 52 passed.",
+    "harness": "Two relative-path setup commands failed from web cwd; corrected absolute/root paths created the intended artifacts."
+  },
+  "release": {
+    "new_external_model_call": false,
+    "new_allowance_or_case_approval": false,
+    "push": false,
+    "merge": false
+  }
+}

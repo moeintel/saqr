@@ -74,7 +74,7 @@ def test_stalled_packet_keeps_safe_phase_and_never_calls_again():
     assert usage[0]['input_units']==11  # Observation is not final settlement.
 
 
-@pytest.mark.parametrize('version',['document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3'])
+@pytest.mark.parametrize('version',['document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10'])
 def test_both_packet_editions_require_exact_completion_proof_for_recovery(version):
     call=dict(provider='openai_compatible',model_id='IFM/K2-Horizon-375B-A23B',agent='lead',capability='brief',role_contract_version=2,
               task='intake',prompt_version=version,provider_outcome='incomplete:waiting_tokens:deadline_exceeded')

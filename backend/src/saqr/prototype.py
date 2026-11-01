@@ -98,6 +98,24 @@ class PrototypeModelService(AccountedModelService):
         super().__init__(repository, provider)
         self.allowance = allowance
 
+    def execution_blocker(self, *, case_id=None, task=None):
+        state = self.allowance.snapshot()['status']
+        if state in {'Not armed','Stopped','Allowance expired','Request limit reached','Cost limit reached'}:
+            return 'session_closed'
+        if state != 'Ready':
+            return 'session_busy'
+        if not self.allowance._validation_active.get():
+            return 'validation_only'
+        if case_id is not None:
+            saved = self.allowance.db.fetch_one('SELECT digest FROM prototype_inputs WHERE case_id=?', (case_id,))
+            if (not saved or self.repository.require_case(case_id)['data_label'] != 'development_fixture'
+                    or saved['digest'] != source_digest(self.repository, case_id)):
+                return 'session_inputs_changed'
+            corpus = self.allowance.db.fetch_one("SELECT digest FROM prototype_inputs WHERE case_id='@public_index'")
+            if corpus and corpus['digest'] != self.allowance.corpus_digest():
+                return 'session_inputs_changed'
+        return None
+
     def complete(self, request, *, operation_key, origin='case_assistance', reservation_id=None):
         with self.allowance.lock:
             if not self.allowance._validation_active.get():

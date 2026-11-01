@@ -182,10 +182,42 @@ def finish_preparation_attempt(repository, connection, case_id, preparation_id, 
         raise AccountingUnavailable('Preparation has no unique admitted model attempt')
     if batched and status == 'succeeded':
         count = connection.execute('SELECT count(*) FROM sourcing_preparation_batches WHERE preparation_id=?', (preparation_id,)).fetchone()[0]
-        if len(rows) != count or len({row['operation_key'] for row in rows}) != count:
+        reused = _reused_preparation_packets(connection, case_id, preparation_id)
+        if len(rows) + reused != count or len({row['operation_key'] for row in rows}) != len(rows):
             raise AccountingUnavailable('Every packet requires one unique admitted attempt')
     for raw in rows:
         _finish_preparation_row(repository, connection, case_id, preparation_id, status, dict(raw))
+
+
+def _reused_preparation_packets(connection, case_id, preparation_id):
+    """Validate exact old provenance without rewriting or recharging old attempts."""
+    from saqr.model_service.receipts import AccountingUnavailable
+    current = connection.execute('SELECT * FROM sourcing_preparations WHERE id=? AND case_id=?', (preparation_id, case_id)).fetchone()
+    summary = read_json(current['result_json'], {})
+    ids = summary.get('reused_packet_ids', [])
+    if not ids:
+        return 0
+    parent = connection.execute('SELECT * FROM sourcing_preparations WHERE id=? AND case_id=? AND actor_id=?',
+        (summary.get('continued_from'), case_id, current['actor_id'])).fetchone()
+    if (not parent or parent['status'] != 'fallback' or parent['basis'] != current['basis']
+            or read_json(parent['result_json'])['deadline'] != summary['deadline'] or len(set(ids)) != len(ids)):
+        raise AccountingUnavailable('Saved packet provenance changed')
+    for ident in ids:
+        old = connection.execute("SELECT * FROM sourcing_preparation_batches WHERE id=? AND status='accepted'", (ident,)).fetchone()
+        ancestor = connection.execute('SELECT * FROM sourcing_preparations WHERE id=? AND case_id=? AND actor_id=?',
+            (old['preparation_id'] if old else '', case_id, current['actor_id'])).fetchone()
+        if (not ancestor or ancestor['status'] != 'fallback' or ancestor['basis'] != current['basis']
+                or read_json(ancestor['result_json'])['deadline'] != summary['deadline']
+                or old['preparation_id'] != parent['id'] and ident not in read_json(parent['result_json']).get('reused_packet_ids', [])):
+            raise AccountingUnavailable('Saved packet does not belong to the reviewed continuation')
+        new = connection.execute("SELECT * FROM sourcing_preparation_batches WHERE preparation_id=? AND ordinal=? AND status='accepted'", (preparation_id, old['ordinal'] if old else -1)).fetchone()
+        call = connection.execute('SELECT m.*,b.status budget_status FROM model_calls m JOIN budget_reservations b ON b.id=m.budget_reservation_id WHERE m.operation_key=? AND m.case_id=?', (ident,case_id)).fetchone()
+        if (not old or not new or not call or call['usage_state'] != 'reported' or call['budget_status'] != 'settled'
+                or call['finish_reason'] != 'stop' or call['provider_outcome'] != 'response'
+                or call['requested_by'] != current['actor_id'] or call['execution_owner_id'] != ancestor['owner_id']
+                or not call['usage_receipt_sha256'] or old['result_json'] != new['result_json']):
+            raise AccountingUnavailable('Saved packet lacks its exact settled original attempt')
+    return len(ids)
 
 
 def _finish_preparation_row(repository, connection, case_id, preparation_id, status, row):

@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "path": "backend/src/saqr/workflows/document_preparation.py",
+      "sha256": "d9adb6bcf606aecdf84ca0a86f6dffe0b702aed5c8b868de82119478e8f40f1b",
+      "predecessor": "before-v6/backend/src/saqr/workflows/document_preparation.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "9cd96d11ff016d79a4c39d9772fa5f28d6f8c115eb5704086341c52f47d535df",
+      "predecessor": "before-v6/backend/src/saqr/model_service/service.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "ff113bd3956549b24768c803f85f1ddbb489e538ef3ee419e3f063b92239b145",
+      "predecessor": "before-v6/backend/src/saqr/model_service/providers/openai_compatible.py.gz"
+    },
+    {
+      "path": "tests/unit/test_document_passage_selection.py",
+      "sha256": "282a9819c7aabbb6e4246b02a49dbddd4ae7dad19b342ea5667231cd3a8306f8",
+      "predecessor": "before-v6/tests/unit/test_document_passage_selection.py.gz"
+    },
+    {
+      "path": "tests/integration/test_openai_document_workflow.py",
+      "sha256": "7563e36a769c4bddfba5055e1e0545a02a73d4d5e10d48cb6a40035a56f2e48d",
+      "predecessor": "before-v6/tests/integration/test_openai_document_workflow.py.gz"
+    }
+  ]
+}

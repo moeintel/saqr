@@ -7,6 +7,8 @@ coverage_updates open_points open_point_updates removals retrieval_assessment
 retrieval_action_id next_step conditions request_key area status source_refs
 source_id evidence_ref quote_ref supplier_key candidate_ref name website summary
 claims claim_key statement passage questions question requirement_key gap_owner
+facts role label start_ref end_ref value_type number boolean operator unit purpose
+reviewed_segments
 rationale outcome reason items text_support buyer_question option_id basis'''.split())
 KEYWORDS = frozenset('''type required additionalProperties enum const minItems maxItems
 uniqueItems minLength maxLength pattern minimum maximum anyOf oneOf allOf contains

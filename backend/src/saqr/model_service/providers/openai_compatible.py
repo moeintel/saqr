@@ -195,7 +195,7 @@ class OpenAICompatibleProvider:
         return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15','document-brief-packet-v1'}
 
     def _document_packet_request(self, request):
-        return request.task=='intake' and request.capability=='brief' and request.prompt_version in {'document-brief-packet-v2','document-brief-packet-v3'} and bool(getattr(self,'research_protocol',{}))
+        return request.task=='intake' and request.capability=='brief' and request.prompt_version in {'document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11'} and bool(getattr(self,'research_protocol',{}))
 
     def _observed_brief_preparation_request(self, request):
         return self._buffered_brief_preparation_request(request) or self._document_packet_request(request)
@@ -224,7 +224,7 @@ class OpenAICompatibleProvider:
 
     def _brief_json_request(self, request):
         return bool(self.research_protocol) and request.capability == 'brief' and (
-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15','document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3'} or
+            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15','document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11'} or
             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'})
 
     def _brief_records_request(self, request):
@@ -489,7 +489,8 @@ class OpenAICompatibleProvider:
                     if accounting_error is not None:
                         raise accounting_error from cleanup_error
                     raise failure('Configured model request failed: HTTP cleanup error') from cleanup_error
-            raise failure('Configured model request failed: HTTP error') from exc
+            label = getattr(self, 'http_error_message', None)
+            raise failure(label(exc.code, payload) if callable(label) else 'Configured model request failed: HTTP error') from exc
         except Exception as exc:
             if accounting_error is not None:
                 if exc is accounting_error:
@@ -571,7 +572,7 @@ class OpenAICompatibleProvider:
             elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
                 content=_decode_review_lines(raw,request.response_schema)
             else:
-                strict_json = self._brief_preparation_tool_request(request) or self._observed_brief_preparation_request(request) or self._lead_request(request)
+                strict_json = self._brief_preparation_tool_request(request) or self._observed_brief_preparation_request(request) or self._lead_request(request) or getattr(self,'strict_json_responses',False)
                 fenced = None if strict_json else re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
                 options={'parse_float':_finite_float} if strict_json else {}
                 content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant,**options)

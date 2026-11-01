@@ -19,9 +19,24 @@ class BriefConflict(ValueError):
 
 
 def quoted_number(value, passage):
-    """Whole English-source numerals only; no digit-substring or unit inference."""
+    """Whole numerals or standalone small English cardinals; never infer units."""
     tokens = re.finditer(r'(?<![\w.+−-])(?<!\d,)[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\w|[.,]\d)', passage)
-    return any(Decimal(token[0].replace(',', '').replace('−', '-')) == Decimal(str(value)) for token in tokens)
+    expected = Decimal(str(value))
+    if any(Decimal(token[0].replace(',', '').replace('−', '-')) == expected for token in tokens):
+        return True
+    words = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+    compounds = set(words + 'twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion point minus negative plus and'.split())
+    # Only complete standalone cardinals are supported here. Never match four
+    # within forty-four, four hundred, minus four or four point five. More
+    # complex written numbers retain their exact text instead of guessed rules.
+    for match in re.finditer(r'(?<![\w−-])(?:'+'|'.join(words)+r')(?![\w−-])', passage, re.I):
+        before = re.search(r'(\w+)\s*$', passage[:match.start()])
+        after = re.match(r'\s*(\w+)', passage[match.end():])
+        if any(neighbour and neighbour[1].casefold() in compounds for neighbour in (before, after)):
+            continue
+        if Decimal(words.index(match[0].casefold())) == expected:
+            return True
+    return False
 
 
 def workspace(database, case_id, connection=None):

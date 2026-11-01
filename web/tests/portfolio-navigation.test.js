@@ -27,7 +27,7 @@ function harness({page='cases',can=true,getCase=async id=>({id}),load}={}){
     normalizeSearchQuery:value=>String(value||'').trim(),getSavedSearch:()=>search,
     sharedSearchVisible:()=>context.PORTFOLIO_PAGES.has(state.page)&&!(state.page==='suppliers'&&state.supplierView!=='cases'),
     searchScope:()=>({data_class:state.portfolioDataClass,region:state.portfolioRegion,stage:state.portfolioStage,state:state.portfolioState}),
-    restoreSearch:query=>search.state.query=query,directoryDefaults:()=>({dataClass:'recorded'}),document:{hidden:false},pollInFlight:false,portfolioRequests:0,refreshCurrent:async()=>{},
+    restoreSearch:query=>search.state.query=query,directoryDefaults:()=>({dataClass:'recorded'}),document:{hidden:false},workspaceAi:null,pollInFlight:false,portfolioRequests:0,refreshCurrent:async()=>{},
     api:{categories:async()=>[],getCase:async id=>{reads.push(id);return getCase(id);}},
     refreshPortfolio:async options=>{pages.push(options);if(load)await load(state,options);else state.portfolioData={items:[item()],next_cursor:null};}};
   vm.runInNewContext(functions+'this.h={updateUrl,expandPortfolioRecord,restorePortfolioRecord,refreshSavedState,openPortfolio,poll};',context);

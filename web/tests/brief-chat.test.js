@@ -29,6 +29,16 @@ test('reply uses the exact saved statement and a stable native reply key',async(
   assert.deepEqual(api.calls.map(x=>x[0]),['approval','read','reply']);
   assert.deepEqual(api.calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:statement-one',message:'Keep the date undecided.'}]);
 });
+
+test('an unanswered saved message uses a quiet Send action, with approvals and errors still visible',()=>{
+  const data=example();let html=renderBriefAiStep(data,'agent_conversation',data.goal_first.statements[0]);
+  assert.match(html,/brief-message-resume/);assert.match(html,/>Send<\/button>/);
+  assert.doesNotMatch(html,/Reply to this message|button-primary/);
+  data.ai_assistance={can_send:false,blockers:[{code:'session_closed',title:'AI session ended',detail:'The approved session ended.'}]};
+  html=renderBriefAiStep(data,'agent_conversation',data.goal_first.statements[0]);
+  assert.match(html,/AI session ended/);assert.match(html,/Check again/);
+  assert.doesNotMatch(html,/<h3>Your message is saved|data-goal-reply=/);
+});
 for(const [name,change] of Object.entries({
   'source changed':d=>d.brief_assistance.permission_review.source_digest='c'.repeat(64),
   'service changed':d=>d.brief_assistance.permission_review.provider_binding='c'.repeat(64),
@@ -574,4 +584,56 @@ test('large review starts with no proposed choices selected and tracks deliberat
     updateRequirementReview(form,blocked);assert.equal(button.disabled,true,block);
   }
   data.goal_first.draft_version=4;updateRequirementReview(form,data);assert.equal(button.disabled,true);assert.match(error.textContent,/brief changed/);
+});
+
+test('only a deliberate continuation carries the prior preparation identity',async()=>{
+  const data=example(),api=apiFor(data);
+  await completeBriefAiStep(api,data,{...consent(),continueFrom:'preparation-reviewed'});
+  assert.equal(api.calls[2][2].continue_from,'preparation-reviewed');
+  assert.equal(api.calls.filter(x=>x[0]==='prepare').length,1);
+});
+
+test('saved packets can be reviewed for continuation only inside the original deadline',()=>{
+  const data=example();data.goal_first.preparations=[{id:'preparation-reviewed',status:'fallback',
+    result:{accepted_packets:2,packet_count:5,deadline:new Date(Date.now()+60000).toISOString()}}];
+  assert.match(renderGoalWorkspace(data),/Continue saved packets/);
+  data.goal_first.preparations[0].result.deadline='2020-01-01T00:00:00Z';
+  assert.doesNotMatch(renderGoalWorkspace(data),/Continue saved packets/);
+  assert.match(renderGoalWorkspace(data),/Review another attempt/);
+});
+
+test('a sent bubble and cleared composer render before the delayed reply completes',async t=>{
+  const previous=globalThis.FormData;t.after(()=>globalThis.FormData=previous);
+  globalThis.FormData=class {constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(name){return this.values[name]??null;}};
+  const message='Please check the schedule.',events=[];let finish,shown='';
+  const api={goalStatement:async(id,body)=>{events.push('saved');view.data.goal_first.statements.push({id:'outgoing',body:body.message,created_at:'2026-11-01T00:00:00Z'});return {statement_id:'outgoing'};},
+    getCase:async()=>view.data,converse:()=>{events.push('dispatch');return new Promise(resolve=>finish=resolve);}};
+  const view=fixedView(t,{api,refresh:async()=>{events.push('render');shown=renderGoalWorkspace(view.data);}});
+  const form={id:'goal-chat-form',dataset:{},values:{message},reset(){events.push('clear');this.values.message='';}};
+  const pending=view.controller.submit({target:form,submitter:{},preventDefault(){}});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(events,['saved','clear','render','dispatch']);
+  assert.match(shown,/Please check the schedule\./);assert.equal(form.values.message,'');assert.equal(view.cleaned(),1);
+  finish({status:'succeeded'});await pending;assert.equal(events.filter(x=>x==='dispatch').length,1);
+});
+
+test('saving failure keeps the unsent composer and does not start a reply',async t=>{
+  const previous=globalThis.FormData;t.after(()=>globalThis.FormData=previous);
+  globalThis.FormData=class {constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(name){return this.values[name]??null;}};
+  const view=fixedView(t,{api:{goalStatement:async()=>{throw Error('Save failed');},converse:async()=>assert.fail('Never dispatch an unsaved message')}});
+  const form={id:'goal-chat-form',dataset:{},values:{message:'Keep my wording'},reset:()=>assert.fail('Keep text on save failure')};
+  await assert.rejects(view.controller.submit({target:form,submitter:{},preventDefault(){}}),/Save failed/);
+  assert.equal(form.values.message,'Keep my wording');assert.equal(view.cleaned(),0);
+});
+
+test('reply transport failure targets the current composer after the outgoing bubble remount',async()=>{
+  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+  const fn=source.slice(source.indexOf('async function mutation('),source.indexOf('async function createCase(',source.indexOf('async function mutation(')));
+  const old={id:'goal-chat-form',isConnected:false,querySelectorAll:()=>[]},live={id:'goal-chat-form'},tab={querySelectorAll:()=>[]};let reported,failed=false;
+  const state={busy:false,current:{goal_first:{}},page:'case'};
+  const ctx={state,$:id=>id==='tab-content'?tab:id==='goal-chat-form'?live:null,setGoalBusy:()=>{},
+    briefWork:{fail:()=>failed=true},showError:(error,target)=>{reported={error,target};},clearResearchPending(){},clearAgentPending(){}};
+  vm.runInNewContext(fn+'this.mutate=mutation',ctx);
+  await ctx.mutate(null,old,async()=>{throw Error('Connection lost');});
+  assert.equal(reported.target,live);assert.equal(reported.error.message,'Connection lost');assert.equal(failed,true);
 });

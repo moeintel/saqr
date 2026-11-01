@@ -1,0 +1,50 @@
+{
+  "scope": "Exact uncommitted Sol candidate before user-requested Luna change",
+  "files": [
+    {
+      "path": "backend/src/saqr/model_service/providers/openai.py",
+      "sha256": "aa2f988b3b1a97b04cd3df4fa0be101cc3ab1f063902c8975a756d7394c70ca5",
+      "predecessor": "before-luna/backend/src/saqr/model_service/providers/openai.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "27562e3c557d736fcb78dcaf90d0346e85ee2bf67e7cc9bc757ca341f122a9b0",
+      "predecessor": "before-luna/backend/src/saqr/model_service/providers/openai_compatible.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "a54b66076a662e0fd49f58b0fe9199fdc9c4a93b3c2c260fc7e877efd23a1f85",
+      "predecessor": "before-luna/backend/src/saqr/model_service/service.py.gz"
+    },
+    {
+      "path": "tests/unit/test_openai_provider.py",
+      "sha256": "b682364f2a02ac28cf296a8ed9974ae3a087f8702e1321cfc8e786c8552fe2e3",
+      "predecessor": "before-luna/tests/unit/test_openai_provider.py.gz"
+    },
+    {
+      "path": "tests/integration/test_openai_document_workflow.py",
+      "sha256": "732097bf9be25a6947bc749790bcc589746b5e01f9ae5d7c6698d32bd6df2e09",
+      "predecessor": "before-luna/tests/integration/test_openai_document_workflow.py.gz"
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "926a1286a4ec0e9998f8942710790223376354be325032751ae819a065ed83a4",
+      "predecessor": "before-luna/docs/architecture.md.gz"
+    },
+    {
+      "path": "docs/runbook.md",
+      "sha256": "169713470c386de77ce231d19ec4a0686cc1045e68762b079a0594437b5dc31f",
+      "predecessor": "before-luna/docs/runbook.md.gz"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "sha256": "200e6153180fee98fbc513ddd6f9f57705d0f1cab9a2dfec8fd51c642e7a4ad0",
+      "predecessor": "before-luna/docs/implementation-status.md.gz"
+    },
+    {
+      "path": "web/src/agents/guide-content.js",
+      "sha256": "25720394966d74e68153fec116c4ba59144f26d09bd91738c819a268ac9beaf4",
+      "predecessor": "before-luna/web/src/agents/guide-content.js.gz"
+    }
+  ]
+}

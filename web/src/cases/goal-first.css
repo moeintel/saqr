@@ -131,15 +131,15 @@ html[data-visual-style] .editorial-v2 .brief-chat-workspace .agent-brief-strip {
 .goal-composer .chat-send svg {width:18px;height:18px}
 .brief-chat-working {color:var(--goal-muted);font-size:var(--goal-meta-size);margin:10px 0 0 30px;max-width:none}
 .brief-chat-working[hidden],.goal-inline-editor[hidden],.goal-chat-thread[hidden],.goal-composer[hidden] {display:none!important}
-.brief-work-trail {font-size:var(--goal-meta-size);padding:5px 0}
-.brief-work-status {display:flex;align-items:center;gap:8px;color:var(--goal-muted);font-weight:500;font-size:var(--goal-meta-size)}
-.brief-work-trail time {font:var(--goal-meta-size) ui-monospace,monospace;margin-left:auto}
-.brief-work-trail ol {padding:6px 0 0 21px;margin:0;font-size:var(--goal-meta-size);line-height:1.9;color:var(--goal-muted)}
-.brief-work-trail li[aria-current=step] {color:var(--goal-navy)}
-.brief-work-dot {width:5px;height:5px;background:currentColor;border-radius:50%;flex:none}
-.brief-work-dot[data-active=true] {animation:brief-work-pulse 1.5s ease-in-out infinite;color:var(--goal-action)}
-@keyframes brief-work-pulse {50% {opacity:.35}}
-@media (prefers-reduced-motion:reduce) {.brief-work-dot[data-active=true] {animation:none}}
+.brief-work-status {display:flex;align-items:center;gap:7px;min-height:18px;padding:2px 0;color:var(--goal-muted);font-size:11px;font-weight:400;line-height:1.5}
+.brief-work-status.is-saved {justify-content:flex-end;animation:brief-saved-fade 2s ease-out both}
+.brief-work-status.is-attention {color:var(--goal-action)}
+.brief-message-resume {display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:2px 0 12px;color:var(--goal-muted);font-size:var(--goal-meta-size)}
+.brief-message-resume .text-button {font:inherit;padding:2px 0}
+#tab-content[aria-busy=true] .brief-message-resume {display:none!important}
+@keyframes brief-saved-fade {0%,75%{opacity:.75}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce) {.brief-work-status.is-saved {animation:none}}
+html.reduced-motion .brief-work-status.is-saved {animation:none}
 .goal-dialog {background:var(--goal-surface);color:var(--goal-ink)}
 .goal-inline-editor {display:block;flex:1;min-height:0;overflow:visible;margin:0;padding:4px 0;border:0;border-radius:0;max-width:100%;width:100%;position:static;box-shadow:none;box-sizing:border-box}
 .goal-inline-editor header {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}

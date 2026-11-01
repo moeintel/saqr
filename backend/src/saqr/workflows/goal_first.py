@@ -116,12 +116,13 @@ class GoalPreparation:
         return context
 
     def prepare(self, case_id, payload, actor):
+        payload = Prepare.model_validate(payload)
         # The established single-call path stays intact for small requests.
         # Large inputs use an immutable packet ledger and one final native patch.
         with self.database.read_snapshot() as con:
             _, _, state = self.brief._authorize(con, case_id, actor)
             context = self.context(con, state, bounded=False)
-        if (len(context['working_facts']) > 40 or
+        if (payload.continue_from or len(context['working_facts']) > 40 or
                 len(json_text(context).encode()) > MAX_PREPARATION_CONTEXT_BYTES or
                 sum(len(s['passage']) for s in context['sources']) > 12000):
             from saqr.workflows.document_preparation import DocumentPreparation
@@ -130,7 +131,7 @@ class GoalPreparation:
 
     def _single_prepare(self, case_id, payload, actor):
         payload = Prepare.model_validate(payload)
-        digest = json_digest(payload.model_dump(mode='json'))
+        digest = json_digest(payload.model_dump(mode='json', exclude_none=True))
         with self.database.transaction() as con:
             actor, case, state = self.brief._authorize(con, case_id, actor)
             prior = con.execute('SELECT * FROM sourcing_preparations WHERE case_id=? AND actor_id=? AND request_key=?',

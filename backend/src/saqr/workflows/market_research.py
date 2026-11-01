@@ -1700,6 +1700,20 @@ class ResearchFlow:
                 database=self.database,case_id=case_id,model_binding=self._model_binding())
         state['selected_source_ids'] = list(dict.fromkeys(source['id'] for source in context['sources']))
         context['condition_evidence']=order_rules.condition_evidence(state,context['sources'])
+        # After privacy projection, share only exact duplicate rule fields.
+        # Every full permitted rule remains in requirements; no condition or
+        # qualifier is cut to make a long confirmed scope fit the prompt.
+        rules_by_key = {r['key']:r for r in context.get('requirements', [])}
+        shared = {'expected':'value','unit':'unit','operator':'operator','value_type':'value_type',
+                  'tolerance':'tolerance','valid_until':'valid_until'}
+        for condition in context.get('research_conditions', []):
+            rule = rules_by_key.get(condition['key'][4:]) if condition['key'].startswith('req:') else None
+            if state.get('phase') != 'repair' and rule and 'expected' in condition and all(condition.get(k) == rule.get(v) for k,v in shared.items()):
+                condition['requirement_ref'] = rule['key']
+                for field in shared:
+                    condition.pop(field, None)
+        if any('requirement_ref' in c for c in context.get('research_conditions', [])):
+            context['requirement_reference_instruction'] = 'For each research condition with requirement_ref, read its complete exact rule in requirements using that key. All values, units, operators, tolerances and expiry remain binding; the reference is not evidence.'
         context.update(mode=state.get('mode', 'suppliers'), category_group=state.get('category_group',''),
                        purchasing_guidance=GUIDANCE.get(state.get('category_group'), 'Identify supplier types and the source best suited to each material question. Keep assumptions and unknowns visible.'))
         keyed_quotes = bool(self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' and state.get('plan'))

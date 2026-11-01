@@ -168,15 +168,16 @@ def test_ifm_draft_context_is_finite_declared_and_generic_profile_stays_bounded(
     assert ifm.narrative_input_bytes==128000 and generic.narrative_input_bytes==48000
 
 
-def test_full_scope_reaches_unsent_supplier_writing_without_slicing_requirements(repository,monkeypatch):
+@pytest.mark.parametrize('count,repetitions',[(91,16),(300,3)])
+def test_full_scope_reaches_unsent_supplier_writing_without_slicing_requirements(repository,monkeypatch,count,repetitions):
     from conftest import create_case
     from saqr.workflows.case_flow import CaseFlow
     from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
     monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','1')
     monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION','1')
     case=create_case(repository)
-    rules=[{'key':f'item_{i}','label':f'Constructed clause {i}', 'value':f'Provide clause {i}. '+('Keep every specified dependency. '*16),
-            'mandatory':True,'operator':'contains'} for i in range(91)]
+    rules=[{'key':f'item_{i}','label':f'Constructed clause {i}', 'value':f'Provide clause {i}. '+('Keep every specified dependency. '*repetitions),
+            'mandatory':True,'operator':'contains'} for i in range(count)]
     repository.revise_requirements(case,rules,[],'Constructed full-scope writing input')
     v=repository.require_case(case)
     repository.revise_authority(case,{**v['mandate'],'operating_budget':'1','allowed_actions':['draft_rfq']},v['completion'],
@@ -196,7 +197,8 @@ def test_full_scope_reaches_unsent_supplier_writing_without_slicing_requirements
     assert not repository.database.fetch_all('SELECT * FROM outbox')
 
 
-def test_long_confirmed_scope_fits_declared_ifm_context_without_omitting_rules(repository):
+@pytest.mark.parametrize('count,repetitions',[(91,16),(300,2)])
+def test_long_confirmed_scope_fits_declared_ifm_context_without_omitting_rules(repository,count,repetitions):
     from test_market_research_loop import start,Tools
     from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
     from saqr.workflows.market_research import ResearchFlow,research_view
@@ -204,8 +206,8 @@ def test_long_confirmed_scope_fits_declared_ifm_context_without_omitting_rules(r
     case,_,_,_,state=start(repository)
     state=research_view(repository,case)['state']
     rules=[{'key':f'delivery_{i}','label':f'Constructed delivery {i}',
-            'value':f'Provide constructed delivery {i}: '+('explicit dependency; '*16),
-            'mandatory':True,'operator':'contains'} for i in range(91)]
+            'value':f'Provide constructed delivery {i}: '+('explicit dependency; '*repetitions),
+            'mandatory':True,'operator':'contains'} for i in range(count)]
     repository.revise_requirements(case,rules,[],'Constructed long source clauses')
     state['unified']={'authorization':{'requirement_screening':'requirement-screen-v1'}}
     state['research_conditions']=conditions(repository,case,state)
@@ -246,3 +248,14 @@ def test_large_supplier_question_pack_keeps_every_full_condition_without_slicing
     assert all(ResearchQuestion.model_validate(q) for q in questions)
     assert all(c['expected'].endswith('with a dependency; '*80) for c in state['research_conditions'])
     assert ResearchCandidate.model_json_schema()['properties']['questions']['maxItems']>=91
+
+@pytest.mark.parametrize('value,text,supported',[
+    (4,'Provide four staff members.',True),(4,'Provide FOUR staff members.',True),
+    (10,'Provide ten assistants.',True),(4,'Provide four hundred staff.',False),
+    (4,'Provide twenty four staff.',False),(4,'Provide forty-four staff.',False),
+    (4,'minus four staff',False),(4,'four point five staff',False),
+    (4,'one hundred and four staff',False),(1,'one and a half staff',False),(4,'fourteen staff',False),(4,'four thousand staff',False),
+])
+def test_only_unambiguous_standalone_number_words_support_numeric_facts(value,text,supported):
+    from saqr.storage.working_brief import quoted_number
+    assert quoted_number(value,text) is supported

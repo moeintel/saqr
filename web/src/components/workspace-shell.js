@@ -43,6 +43,13 @@ export function renderWorkspaceNavigation({project=false}={}) {
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing case</span>
         </button>
         <nav class="utility-nav" aria-label="Saqr tools">
+          <div id="workspace-ai-control" class="workspace-ai-control" hidden>
+            <button id="workspace-ai-toggle" class="workspace-ai-toggle" type="button" aria-label="Check AI work status" aria-describedby="workspace-ai-help">
+              <span class="nav-icon" data-saqr-icon="connections" aria-hidden="true"></span><span class="nav-copy">AI work</span><span id="workspace-ai-state" class="workspace-ai-state">Checking…</span><span class="workspace-ai-track" aria-hidden="true"></span>
+            </button>
+            <span id="workspace-ai-help" class="workspace-ai-help" role="tooltip">Pause or resume new AI and automated work for this workspace. Existing work can finish. Case approvals and spending limits still apply; finished test allowances stay closed. Turning on sends no message.</span>
+            <p id="workspace-ai-feedback" class="workspace-ai-feedback" role="status" hidden></p>
+          </div>
           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
           <button id="usage-analyst-nav" type="button" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="nav-copy">Usage Analyst<small>Tokens · calls · coverage</small></span></button>
           <button id="introduction-nav" type="button" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="nav-copy">About</span></button>

@@ -1,0 +1,163 @@
+{
+  "backend": {
+    "current_collected": 3091,
+    "passed": 3089,
+    "skipped": 2,
+    "files": 188,
+    "full_run_collected": 3090,
+    "full_run_passed": 3088,
+    "groups": [
+      {
+        "group": 0,
+        "exit_code": 0,
+        "collected": 515
+      },
+      {
+        "group": 1,
+        "exit_code": 0,
+        "collected": 515
+      },
+      {
+        "group": 2,
+        "exit_code": 0,
+        "collected": 515
+      },
+      {
+        "group": 3,
+        "exit_code": 0,
+        "collected": 515
+      },
+      {
+        "group": 4,
+        "exit_code": 0,
+        "collected": 515
+      },
+      {
+        "group": 5,
+        "exit_code": 0,
+        "collected": 515
+      }
+    ],
+    "application_source_unchanged_during_checks": true,
+    "full_inventory_changed_during_run": [
+      "one additional chained-continuation test"
+    ],
+    "additional_current_tests": [
+      "integration/test_openai_document_workflow.py::test_deliberate_continuation_revalidates_saved_packets_without_renewal[chained]"
+    ],
+    "additional_passed": 1,
+    "removed_tests": []
+  },
+  "web": {
+    "passed": 1071,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "model_functional_checkpoint": {
+    "requests": 57,
+    "charged_aed": "0.511782",
+    "unknown_or_pending": 0,
+    "timeout_rows": 0,
+    "nonterminal": 0,
+    "tasks": {
+      "agent_conversation": {
+        "requests": 6,
+        "median_ms": 3608.0
+      },
+      "assessment": {
+        "requests": 1,
+        "median_ms": 3006
+      },
+      "brief": {
+        "requests": 1,
+        "median_ms": 2907
+      },
+      "clarification": {
+        "requests": 1,
+        "median_ms": 2799
+      },
+      "commercial_extraction": {
+        "requests": 1,
+        "median_ms": 18772
+      },
+      "commercial_review": {
+        "requests": 1,
+        "median_ms": 4065
+      },
+      "decision": {
+        "requests": 1,
+        "median_ms": 3004
+      },
+      "intake": {
+        "requests": 33,
+        "median_ms": 6602
+      },
+      "lead_decision": {
+        "requests": 2,
+        "median_ms": 4983.0
+      },
+      "lead_review": {
+        "requests": 2,
+        "median_ms": 4053.0
+      },
+      "research_intake": {
+        "requests": 2,
+        "median_ms": 6236.5
+      },
+      "research_plan": {
+        "requests": 1,
+        "median_ms": 9696
+      },
+      "research_review": {
+        "requests": 2,
+        "median_ms": 8186.5
+      },
+      "rfq": {
+        "requests": 3,
+        "median_ms": 2803
+      }
+    },
+    "sow_complete": false,
+    "typed_synthetic_whole_text_complete": true,
+    "no_push_or_merge": true
+  },
+  "browser": {
+    "in_app_only": true,
+    "real_case": "Setup checked; successful final Luna greeting and original failures preserved; requirements unconfirmed",
+    "constructed_case": "Proposal saved, 5/5 packets processed; original-document review and buyer confirmation still required",
+    "independence": "Existing four-role card navigation remains; Research/Qualification remain separate capabilities"
+  },
+  "preservation": {
+    "original_stopped_runs_and_unknown_holds": "retained",
+    "canonical_proposal_role_brand_style_exports": "unchanged",
+    "private_data_and_keys_in_git": false,
+    "source_predecessor_hashes": "31 verified saved predecessors across four manifests"
+  },
+  "release": {
+    "push": false,
+    "merge": false,
+    "original_sow_final_revision_complete": false,
+    "reason": "Insufficient original remaining request allowance for a fresh complete SOW run; no implicit extension"
+  },
+  "authority": {
+    "limit_aed_internal": "2",
+    "max_requests": 60,
+    "activation_utc": "2026-11-01T00:07:30+00:00",
+    "deadline_utc": "2026-11-01T00:37:30.208070+00:00",
+    "request_checkpoint": 57,
+    "expired_native_cutoff_verified": true,
+    "final_requests": 57,
+    "final_global_stopped": true,
+    "both_app_views_closed": [
+      {
+        "port": 4363,
+        "code": "session_closed"
+      },
+      {
+        "port": 4368,
+        "code": "session_closed"
+      }
+    ]
+  }
+}

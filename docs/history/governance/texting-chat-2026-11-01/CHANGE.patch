@@ -1,0 +1,310 @@
+--- a/web/src/cases/brief-chat.js
++++ b/web/src/cases/brief-chat.js
+@@ -24,9 +24,9 @@
+ export function renderBriefAiStep(data,task,statement=null,formId='goal-ai-form') {
+   const status=task==='intake'?data.brief_assistance:data.ai_assistance;
+   const review=status?.permission_review, prepare=task==='intake';
+-  const label=prepare?(['stale','fallback'].includes(data.goal_first.preparations?.[0]?.status)?'Prepare another proposal':'Prepare my brief'):'Reply to this message';
++  const label=prepare?(['stale','fallback'].includes(data.goal_first.preparations?.[0]?.status)?'Prepare another proposal':'Prepare my brief'):'Send';
+   const target=prepare?'data-goal-action="prepare"':`data-goal-reply="${e(statement.id)}"`;
+-  if(status?.can_send) return `<div class="brief-chat-next"><button type="button" class="button button-primary" ${target}>${label}</button></div>`;
++  if(status?.can_send) return prepare?`<div class="brief-chat-next"><button type="button" class="button button-primary" ${target}>${label}</button></div>`:`<div class="brief-message-resume"><span>Not sent to the specialist</span><button type="button" class="text-button" aria-label="Send this saved message to the Sourcing Lead" ${target}>Send</button></div>`;
+   const blockers=status?.blockers||[];
+   const onlyPermission=blockers.length>0&&blockers.every(b=>b.code==='provider_permission');
+   if(onlyPermission&&review?.can_approve) {
+@@ -37,7 +37,7 @@
+         <div class="brief-inline-choices"><button type="submit" class="button button-primary">${prepare?'Allow and prepare brief':'Allow and reply'}</button>${prepare?'<button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button>':''}</div><small class="brief-inline-help">Only this ${prepare?'preparation':'reply'}. No supplier contact or purchase.</small>${errorLine}
+       </form></section>`;
+   }
+-  return `<section class="brief-ai-review brief-ai-blocked" role="status"><h3>${prepare?'Your request is saved':'Your message is saved'}</h3>${prepare?'<p>Brief preparation has not started.</p>':''}${blockers.length?blockers.map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join(''):'<p>AI setup could not be checked. Your wording is retained.</p>'}${onlyPermission&&!review?.can_approve?'<p>A Data Owner with access to this case must review this use.</p>':''}<button type="button" class="text-button" data-goal-action="refresh-ai">Check again</button></section>`;
++  return `<section class="brief-ai-review brief-ai-blocked" role="status">${prepare?'<p>Brief preparation has not started.</p>':''}${blockers.length?blockers.map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join(''):'<p>AI setup could not be checked. Your wording is retained.</p>'}${onlyPermission&&!review?.can_approve?'<p>A Data Owner with access to this case must review this use.</p>':''}<button type="button" class="text-button" data-goal-action="refresh-ai">Check again</button></section>`;
+ }
+ 
+ function reviewedOutcome(outcome,onWork,caseId) {
+--- a/web/src/cases/brief-work.js
++++ b/web/src/cases/brief-work.js
+@@ -1,11 +1,16 @@
+ import {escapeHtml as e} from '../comparisons/table.js';
+ 
+-// A trail of application events. No simulated model reasoning or timed stages.
++// Actual application events; successful feedback is temporary, failures persist.
+ export function createBriefWork({render,now=()=>Date.now(),schedule=fn=>setInterval(fn,1000),cancel=id=>clearInterval(id)}) {
+   let work=null,timer=null;
+-  const sync=()=>render(work?{...work,elapsed:Math.max(0,Math.floor(((work.ended??now())-work.started)/1000))}:null);
++  const stop=()=>{if(timer!==null)cancel(timer);timer=null;};
++  const sync=()=>{
++    if(work&&!work.active&&!work.failed&&now()-work.ended>=2000){work=null;stop();}
++    render(work?{...work,elapsed:Math.max(0,Math.floor(((work.ended??now())-work.started)/1000))}:null);
++  };
+   function begin(caseId=null) {
+     if(work?.active)return;
++    stop();
+     work={caseId,active:true,started:now(),steps:[],failed:false};timer=schedule(sync);sync();
+   }
+   return {begin,sync,step(label,caseId=null){
+@@ -15,12 +20,11 @@
+     sync();
+   },fail(){if(work?.active){work.failed=true;sync();}},finish(){
+     if(!work?.active)return;
+-    work.active=false;work.ended=now();cancel(timer);timer=null;sync();
++    work.active=false;work.ended=now();if(work.failed||!work.steps.length)stop();sync();
+   }};
+ }
+ export function renderBriefWork(work) {
+   if(!work?.steps.length)return '';
+   const summary=work.active?work.steps.at(-1):work.failed?'Step needs attention':'Saved';
+-  const steps=work.active?work.steps.slice(-3):work.steps;
+-  return `<section class="brief-work-trail" aria-label="Application work"><div class="brief-work-status"><span class="brief-work-dot" ${work.active?'data-active="true"':''} aria-hidden="true"></span><span data-brief-work-label>${e(summary)}</span><time aria-label="Elapsed time">${work.elapsed}s</time></div><ol aria-label="Work steps">${steps.map((label,i)=>`<li ${work.active&&i===steps.length-1?'aria-current="step"':''}>${e(label)}</li>`).join('')}</ol></section>`;
++  return `<div class="brief-work-status${work.active?' is-active':work.failed?' is-attention':' is-saved'}">${work.active?'<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>':`<span aria-hidden="true">${work.failed?'!':'✓'}</span>`}<span data-brief-work-label>${e(summary)}</span></div>`;
+ }
+--- a/web/src/cases/goal-first.js
++++ b/web/src/cases/goal-first.js
+@@ -296,6 +296,10 @@
+         const message=String(values.get('message')).trim();
+         onWork('Saving your message',data.id);
+         const saved=await api.goalStatement(data.id,{...base,request_key:rk+':context',message});
++        // Show the durable outgoing bubble before awaiting the specialist.
++        // A failed save leaves the composer untouched; a failed reply keeps it
++        // in the conversation and never triggers another automatic request.
++        clean(form);form.reset?.();await refresh();
+         onWork('Message saved · checking AI availability',data.id);
+         const fresh=await api.getCase(data.id);
+         if(fresh.ai_assistance?.can_send===true&&briefReplyContextReady(fresh)){onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{request_key:'context-reply:'+saved.statement_id,message});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);}
+--- a/web/src/cases/goal-first.css
++++ b/web/src/cases/goal-first.css
+@@ -131,15 +131,15 @@
+ .goal-composer .chat-send svg {width:18px;height:18px}
+ .brief-chat-working {color:var(--goal-muted);font-size:var(--goal-meta-size);margin:10px 0 0 30px;max-width:none}
+ .brief-chat-working[hidden],.goal-inline-editor[hidden],.goal-chat-thread[hidden],.goal-composer[hidden] {display:none!important}
+-.brief-work-trail {font-size:var(--goal-meta-size);padding:5px 0}
+-.brief-work-status {display:flex;align-items:center;gap:8px;color:var(--goal-muted);font-weight:500;font-size:var(--goal-meta-size)}
+-.brief-work-trail time {font:var(--goal-meta-size) ui-monospace,monospace;margin-left:auto}
+-.brief-work-trail ol {padding:6px 0 0 21px;margin:0;font-size:var(--goal-meta-size);line-height:1.9;color:var(--goal-muted)}
+-.brief-work-trail li[aria-current=step] {color:var(--goal-navy)}
+-.brief-work-dot {width:5px;height:5px;background:currentColor;border-radius:50%;flex:none}
+-.brief-work-dot[data-active=true] {animation:brief-work-pulse 1.5s ease-in-out infinite;color:var(--goal-action)}
+-@keyframes brief-work-pulse {50% {opacity:.35}}
+-@media (prefers-reduced-motion:reduce) {.brief-work-dot[data-active=true] {animation:none}}
++.brief-work-status {display:flex;align-items:center;gap:7px;min-height:18px;padding:2px 0;color:var(--goal-muted);font-size:11px;font-weight:400;line-height:1.5}
++.brief-work-status.is-saved {justify-content:flex-end;animation:brief-saved-fade 2s ease-out both}
++.brief-work-status.is-attention {color:var(--goal-action)}
++.brief-message-resume {display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:2px 0 12px;color:var(--goal-muted);font-size:var(--goal-meta-size)}
++.brief-message-resume .text-button {font:inherit;padding:2px 0}
++#tab-content[aria-busy=true] .brief-message-resume {display:none!important}
++@keyframes brief-saved-fade {0%,75%{opacity:.75}100%{opacity:0}}
++@media (prefers-reduced-motion:reduce) {.brief-work-status.is-saved {animation:none}}
++html.reduced-motion .brief-work-status.is-saved {animation:none}
+ .goal-dialog {background:var(--goal-surface);color:var(--goal-ink)}
+ .goal-inline-editor {display:block;flex:1;min-height:0;overflow:visible;margin:0;padding:4px 0;border:0;border-radius:0;max-width:100%;width:100%;position:static;box-shadow:none;box-sizing:border-box}
+ .goal-inline-editor header {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+--- a/web/src/agents/workspace.js
++++ b/web/src/agents/workspace.js
+@@ -175,7 +175,7 @@
+   const requirementVersion=data.active_requirement_version??data.requirements?.version??confirmedVersion;
+   const briefState=data.goal_first?(confirmedVersion?`Requirements v${e(requirementVersion)}`:`${data.goal_first.draft_version?`Working v${e(data.goal_first.draft_version)} · `:''}Requirements not confirmed`):`Brief v${e(data.active_requirement_version||data.requirements?.version||1)}`;
+   const strip=inlineBrief?`<span>Working v${data.goal_first.draft_version}${data.goal_first.confirmed_requirement_version?` · requirements v${data.goal_first.confirmed_requirement_version}`:' · Requirements not confirmed'}</span><button type="button" class="text-button" data-goal-action="details" aria-controls="goal-case-editor">Case details</button>`:null;
+-  return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header>${capabilityTabs(stage,{caseId:data.id})}<div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||'Area not confirmed':data.jurisdiction||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}</div>`;
++  return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" ${!active&&!attention&&!stopped?'hidden':''} data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header>${capabilityTabs(stage,{caseId:data.id})}<div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||'Area not confirmed':data.jurisdiction||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}</div>`;
+ }
+ function advisorySource(data,id) {
+   if(!data?.goal_first)return null;
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -84,17 +84,16 @@
+   const sameCase=work&&(!work.caseId||work.caseId===state.current?.id);
+   root.hidden=!sameCase||!work.steps.length;
+   if(!sameCase)return;
+-  // Updating elapsed time must not repeatedly announce or remount the trail.
++  // Repeated polls must not announce or restart the same status animation.
+   const content=renderBriefWork(work),stamp=JSON.stringify([work.steps,work.active,work.failed]);
+   const thread=root.closest('.goal-chat-thread'),follow=thread&&thread.scrollHeight-thread.scrollTop-thread.clientHeight<64;
+   if(root.dataset.stamp!==stamp){
+     root.innerHTML=content;root.dataset.stamp=stamp;
+     if(follow)thread.scrollTop=thread.scrollHeight;
+   }
+-  else {const elapsed=root.querySelector('time');if(elapsed)elapsed.textContent=work.elapsed+'s';}
+   const label=$('tab-content')?.querySelector('.agent-heading-state');
+-  if(label&&work.active&&work.steps.length){label.dataset.restingLabel??=label.innerHTML;label.dataset.restingState??=label.dataset.workState;label.dataset.workState='working';label.innerHTML='<i aria-hidden="true"></i>'+escape(work.steps.at(-1));}
+-  else if(label?.dataset.restingLabel){label.innerHTML=label.dataset.restingLabel;delete label.dataset.restingLabel;label.dataset.workState=label.dataset.restingState||'saved';delete label.dataset.restingState;}
++  if(label&&work.active&&work.steps.length){label.dataset.restingHidden??=String(Boolean(label.hidden));label.hidden=false;label.dataset.restingLabel??=label.innerHTML;label.dataset.restingState??=label.dataset.workState;label.dataset.workState='working';label.innerHTML='<i aria-hidden="true"></i>'+escape(work.steps.at(-1));}
++  else if(label?.dataset.restingLabel){label.hidden=label.dataset.restingHidden==='true';delete label.dataset.restingHidden;label.innerHTML=label.dataset.restingLabel;delete label.dataset.restingLabel;label.dataset.workState=label.dataset.restingState||'saved';delete label.dataset.restingState;}
+ }});}
+ const stepBriefWork=(label,caseId,failed=false)=>{currentBriefWork().step(label,caseId);if(failed)currentBriefWork().fail();};
+ function setGoalBusy(value){
+@@ -2350,6 +2349,7 @@
+       renderCase();restoreView(view);container=$(container.id);
+     }
+     if(state.current?.goal_first)briefWork?.fail();
++    if(container?.id==='goal-chat-form'&&container.isConnected===false)container=$('goal-chat-form');
+     showError(error, container);
+   }
+   finally {
+@@ -2436,7 +2436,7 @@
+ }
+ function setPendingHeading(label) {
+   const indicator=$('tab-content').querySelector?.('.agent-heading-state');
+-  if(indicator){indicator.dataset.priorState=indicator.dataset.workState;indicator.dataset.workState='working';indicator.dataset.priorLabel=indicator.lastChild.textContent;indicator.lastChild.textContent=label;}
++  if(indicator){indicator.dataset.priorHidden=String(Boolean(indicator.hidden));indicator.hidden=false;indicator.dataset.priorState=indicator.dataset.workState;indicator.dataset.workState='working';indicator.dataset.priorLabel=indicator.lastChild.textContent;indicator.lastChild.textContent=label;}
+ }
+ function showAgentPending(label,message='') {
+   const host=$('agent-pending');if(!host)return;
+@@ -2449,7 +2449,7 @@
+ function clearAgentPending() {
+   const host=$('agent-pending');if(host)host.hidden=true;$('agent-conversation-scroll')?.removeAttribute('aria-busy');
+   const indicator=$('tab-content').querySelector?.('.agent-heading-state');
+-  if(indicator?.dataset.priorState){indicator.dataset.workState=indicator.dataset.priorState;indicator.lastChild.textContent=indicator.dataset.priorLabel;delete indicator.dataset.priorState;delete indicator.dataset.priorLabel;}
++  if(indicator?.dataset.priorState){indicator.hidden=indicator.dataset.priorHidden==='true';delete indicator.dataset.priorHidden;indicator.dataset.workState=indicator.dataset.priorState;indicator.lastChild.textContent=indicator.dataset.priorLabel;delete indicator.dataset.priorState;delete indicator.dataset.priorLabel;}
+ }
+ function updateResearchSelection() {
+   const count=$("tab-content").querySelectorAll('[data-research-select]:checked').length;
+--- a/web/tests/brief-chat.test.js
++++ b/web/tests/brief-chat.test.js
+@@ -28,6 +28,16 @@
+   const data=example(),api=apiFor(data);await completeBriefAiStep(api,data,consent('agent_conversation'));
+   assert.deepEqual(api.calls.map(x=>x[0]),['approval','read','reply']);
+   assert.deepEqual(api.calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:statement-one',message:'Keep the date undecided.'}]);
++});
++
++test('an unanswered saved message uses a quiet Send action, with approvals and errors still visible',()=>{
++  const data=example();let html=renderBriefAiStep(data,'agent_conversation',data.goal_first.statements[0]);
++  assert.match(html,/brief-message-resume/);assert.match(html,/>Send<\/button>/);
++  assert.doesNotMatch(html,/Reply to this message|button-primary/);
++  data.ai_assistance={can_send:false,blockers:[{code:'session_closed',title:'AI session ended',detail:'The approved session ended.'}]};
++  html=renderBriefAiStep(data,'agent_conversation',data.goal_first.statements[0]);
++  assert.match(html,/AI session ended/);assert.match(html,/Check again/);
++  assert.doesNotMatch(html,/<h3>Your message is saved|data-goal-reply=/);
+ });
+ for(const [name,change] of Object.entries({
+   'source changed':d=>d.brief_assistance.permission_review.source_digest='c'.repeat(64),
+@@ -591,3 +601,39 @@
+   assert.doesNotMatch(renderGoalWorkspace(data),/Continue saved packets/);
+   assert.match(renderGoalWorkspace(data),/Review another attempt/);
+ });
++
++test('a sent bubble and cleared composer render before the delayed reply completes',async t=>{
++  const previous=globalThis.FormData;t.after(()=>globalThis.FormData=previous);
++  globalThis.FormData=class {constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(name){return this.values[name]??null;}};
++  const message='Please check the schedule.',events=[];let finish,shown='';
++  const api={goalStatement:async(id,body)=>{events.push('saved');view.data.goal_first.statements.push({id:'outgoing',body:body.message,created_at:'2026-11-01T00:00:00Z'});return {statement_id:'outgoing'};},
++    getCase:async()=>view.data,converse:()=>{events.push('dispatch');return new Promise(resolve=>finish=resolve);}};
++  const view=fixedView(t,{api,refresh:async()=>{events.push('render');shown=renderGoalWorkspace(view.data);}});
++  const form={id:'goal-chat-form',dataset:{},values:{message},reset(){events.push('clear');this.values.message='';}};
++  const pending=view.controller.submit({target:form,submitter:{},preventDefault(){}});
++  await new Promise(resolve=>setImmediate(resolve));
++  assert.deepEqual(events,['saved','clear','render','dispatch']);
++  assert.match(shown,/Please check the schedule\./);assert.equal(form.values.message,'');assert.equal(view.cleaned(),1);
++  finish({status:'succeeded'});await pending;assert.equal(events.filter(x=>x==='dispatch').length,1);
++});
++
++test('saving failure keeps the unsent composer and does not start a reply',async t=>{
++  const previous=globalThis.FormData;t.after(()=>globalThis.FormData=previous);
++  globalThis.FormData=class {constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(name){return this.values[name]??null;}};
++  const view=fixedView(t,{api:{goalStatement:async()=>{throw Error('Save failed');},converse:async()=>assert.fail('Never dispatch an unsaved message')}});
++  const form={id:'goal-chat-form',dataset:{},values:{message:'Keep my wording'},reset:()=>assert.fail('Keep text on save failure')};
++  await assert.rejects(view.controller.submit({target:form,submitter:{},preventDefault(){}}),/Save failed/);
++  assert.equal(form.values.message,'Keep my wording');assert.equal(view.cleaned(),0);
++});
++
++test('reply transport failure targets the current composer after the outgoing bubble remount',async()=>{
++  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
++  const fn=source.slice(source.indexOf('async function mutation('),source.indexOf('async function createCase(',source.indexOf('async function mutation(')));
++  const old={id:'goal-chat-form',isConnected:false,querySelectorAll:()=>[]},live={id:'goal-chat-form'},tab={querySelectorAll:()=>[]};let reported,failed=false;
++  const state={busy:false,current:{goal_first:{}},page:'case'};
++  const ctx={state,$:id=>id==='tab-content'?tab:id==='goal-chat-form'?live:null,setGoalBusy:()=>{},
++    briefWork:{fail:()=>failed=true},showError:(error,target)=>{reported={error,target};},clearResearchPending(){},clearAgentPending(){}};
++  vm.runInNewContext(fn+'this.mutate=mutation',ctx);
++  await ctx.mutate(null,old,async()=>{throw Error('Connection lost');});
++  assert.equal(reported.target,live);assert.equal(reported.error.message,'Connection lost');assert.equal(failed,true);
++});
+--- a/web/tests/brief-work.test.js
++++ b/web/tests/brief-work.test.js
+@@ -3,22 +3,34 @@
+ import {createBriefWork,renderBriefWork} from '../src/cases/brief-work.js';
+ import {completeBriefAiStep} from '../src/cases/brief-chat.js';
+ 
+-test('elapsed time never invents stages; finish stops the clock and preserves the observed trail',()=>{
++test('successful feedback is small, keeps only the observed current step and expires',()=>{
+   let now=0,tick,cancelled=0,last;const work=createBriefWork({now:()=>now,schedule:fn=>(tick=fn,7),cancel:id=>{assert.equal(id,7);cancelled++;},render:value=>{last=value;}});
+   work.begin('case-a');work.step('Saving approval');now=23000;tick();
+   assert.equal(last.elapsed,23);assert.deepEqual(last.steps,['Saving approval']);assert.equal(last.caseId,'case-a');
+   work.step('Checking current case');work.step('Checking current case');assert.equal(last.steps.length,2);
+-  work.finish();assert.equal(cancelled,1);assert.equal(last.active,false);now=90000;work.sync();assert.equal(last.elapsed,23);
+-  assert.match(renderBriefWork(last),/>Saved</);assert.doesNotMatch(renderBriefWork(last),/ open|aria-current="step"/);
++  work.finish();assert.equal(cancelled,0);assert.equal(last.active,false);
++  assert.match(renderBriefWork(last),/>Saved</);assert.doesNotMatch(renderBriefWork(last),/<ol|<section|<time/);
++  now=24999;tick();assert.equal(last.active,false);assert.equal(last.elapsed,23);
++  now=25000;tick();assert.equal(last,null);assert.equal(cancelled,1);
+ });
+ test('failed work remains an attention state and a new operation gets a fresh clock and case',()=>{
+   let last;const work=createBriefWork({now:()=>100,schedule:()=>1,cancel:()=>{},render:value=>{last=value;}});
+   work.begin('a');work.step('Preparing a reply');work.fail();work.finish();assert.match(renderBriefWork(last),/Step needs attention/);
+   work.begin('b');assert.equal(last.failed,false);assert.equal(last.caseId,'b');assert.deepEqual(last.steps,[]);work.finish();
+ });
+-test('work labels remain escaped and active work has an accessible current stage',()=>{
++test('current work remains escaped without a persistent checklist or elapsed counter',()=>{
+   const html=renderBriefWork({active:true,elapsed:9,steps:['Saved','Checking <img src=x onerror=x>']});
+-  assert.match(html,/aria-current="step"/);assert.match(html,/aria-label="Elapsed time"/);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img|<details|<summary/);assert.match(html,/class="brief-work-status"/);
++  assert.match(html,/data-brief-work-label/);assert.match(html,/typing-dots/);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img|<details|<summary|<ol|<time/);assert.match(html,/brief-work-status is-active/);
++});
++
++test('a new message cancels the old receipt expiry and failures never fade',()=>{
++  let now=0,tick,last,cancelled=0;
++  const work=createBriefWork({now:()=>now,schedule:fn=>(tick=fn,1),cancel:()=>cancelled++,render:value=>last=value});
++  work.step('First message saved','a');work.finish();
++  now=1900;work.begin('b');assert.equal(cancelled,1);work.step('Preparing a reply');
++  now=5000;tick();assert.equal(last.active,true);assert.equal(last.caseId,'b');
++  work.fail();work.finish();now=90000;work.sync();assert.equal(last.failed,true);assert.equal(last.active,false);
++  assert.match(renderBriefWork(last),/Step needs attention/);assert.equal(cancelled,2);
+ });
+ test('real approval, fresh-state check and one dispatch advance only at their awaited boundaries',async()=>{
+   const digest='a'.repeat(64),binding='b'.repeat(64),steps=[];let approve,read,reply;
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -240,3 +240,5 @@
+ The local document-test workspace was restarted closed with the current source and this preflight. Its original allowance, financial records, saved messages and failed attempts remain; no new model request was sent. A private scripted runner is not an interactive app session. [Exact repair and limits](history/governance/ai-session-readiness-2026-11-01/REPORT.md).
+ 
+ Large confirmed scopes share exact repeated rule fields in Research draft prompts only after privacy projection. Every full permitted rule remains present and every condition keeps its native key. Differing qualifiers are never shared away; established correction context is unchanged. Finite byte/prompt admission still rejects oversized scopes rather than truncating them.
++
++Chat sends persist the exact message and render its outgoing bubble before awaiting one specialist reply. Routine saved headings are hidden. Brief feedback shows one current application status, a small success receipt that clears after about two seconds, and persistent attention on failure. An unanswered saved message has a quiet explicit Send recovery action; approval, source, expiry and buyer-review gates remain unchanged.
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -249,3 +249,5 @@
+ After a known settled packet failure, **Continue saved packets** is available only before the original preparation deadline. Review and select that action explicitly. Native controls require the same actor, exact current inputs/source packets, current provider/model, permissions and settled original usage. All reused facts/questions are revalidated. The new attempt names original packet IDs, keeps the original deadline and does not rewrite failed attempts or charge cached work again. Changed, expired, malformed or uncertain work is rejected. This is not automatic retry; **Review another attempt** remains separate. Current byte/request/cost admission can still stop work. The fact/review/Research ceiling is 512; it does not guarantee that 512 long clauses fit a particular prompt or execution allowance.
+ 
+ Large confirmed scopes share exact repeated rule fields in Research draft prompts only after privacy projection. Every full permitted rule remains present and every condition keeps its native key. Differing qualifiers are never shared away; established correction context is unchanged. Finite byte/prompt admission still rejects oversized scopes rather than truncating them.
++
++In Brief chat, press Enter or Send once. After native persistence, the outgoing message appears and the composer clears while the reply is pending. Successful save feedback is a small temporary tick; errors and required AI decisions stay visible. A quiet Send action on an unanswered saved message is deliberate recovery, not automatic retry. A failed save retains the composer wording.
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -426,3 +426,5 @@
+ The [old status page](archive/2026-10-23-before-whole-system-cleanup/docs/implementation-status.md) retains its earlier tables and exact hashes as history. The [methods/results page](assessments/ai_in_production/methods-and-results.md) separates old zero-model replay from the later real-model functional result. No locked proposal or prior export is rewritten by this status cleanup.
+ 
+ The 26 October AI assistance repair adds case-specific setup checks before chat admission, an explicit existing-permission review UI and editable draft retention. Missing pricing is reported as setup rather than exhausted budget. Known local blockers create no new chat turn or model-call record; existing failed attempts and uncertain accounting remain intact. This is software behavior, not a new provider-data approval, dispatch resumption or model trial.
++
++Texting-style Brief feedback now renders the durable outgoing message before awaiting the specialist. One compact work line replaces the persistent checklist; success clears after about two seconds, while required decisions/errors remain. Shared routine saved headings are hidden, and the unanswered-message recovery action is a quiet Send link. This UI repair does not authorize provider work or complete the original SOW. [Scope and verification](history/governance/texting-chat-2026-11-01/REPORT.md).
+--- a/web/src/agents/guide-content.js
++++ b/web/src/agents/guide-content.js
+@@ -9,7 +9,7 @@
+     method: [[roleLabel('brief'), 'Clarifies the brief and commercial strategy. With explicit delegation, selects bounded eligible work.'], [roleLabel('research'), 'Research finds candidates; the separate Qualification tool checks each confirmed condition.'], [roleLabel('comparison'), 'Checks offer terms and calculates supported commercial comparisons.'], [roleLabel('outreach'), 'Prepares controlled supplier questions and negotiations for buyer review.']],
+     returns: [['Unclear need', 'Return to you before changing a material requirement.'], ['Missing supplier fact', 'Save a specific question for Outreach; use the recorded answer when work continues.'], ['Changed offer or evidence', 'Repeat the affected checks before relying on an earlier result.']],
+     boundary: 'You approve material requirement changes, exceptions and commercial commitments. Saqr cannot award, sign, pay or purchase on your behalf.',
+-    built: 'The Lead uses one bounded decision per material case state, with a separate complete support review for new strategy prose. Both calls are accounted and share the original deadline. Pause/resume cannot retry a failed decision without changed sourcing inputs. Private-derived questions and answers remain local through their provenance. The existing case executor runs eligible native work; deterministic continuations and polling do not request another Lead decision. Research has one parent work-item charge and retains all native counters, review and permissions. Pause, failure and recovery retain original limits. Existing specialist cases can enter the Lead review without duplication. Closing a settled delegation returns control to independent specialists; an explicitly reviewed replacement archives the previous scope and counters. The four roles share saved cases, evidence, permissions and usage records. The sidebar AI work switch above Settings pauses or resumes new shared automated work for a Release Owner. It uses native server state and never sends a message, approves case data, resets a finished test allowance or changes buyer authority. A closed or scripted-only session is checked before submission; the sidebar shows Blocked and keeps the saved message. Ordinary interactive AI uses the existing case controls and its own valid allowance. They are responsibilities within one system; the diagram does not mean four model services run at once. Context control uses transparent rules at defined workflow boundaries; an ordinary chat reply is not evidence of an ACC intervention or measured controller benefit. Qualification, Outreach, Commercial Intelligence and legacy Brief advisory use generic v7. Before native readiness and reservation, Model Service selects the finite IFM/K2 conversation profile: up to 32,768 output tokens / 120 seconds / high reasoning, with canonical JSON syntax and terminal usage. An explicitly selected GPT-6 Luna or Sol adapter uses its bounded 32,768 /120/low conversation profile; generic providers/replay retain 1,024 /35 and their existing reasoning behavior. Complete substantive schema and exact citation checks remain; requested display titles keep their native fallback. Goal-first Brief preparation v15 asks IFM/K2 for one bounded complete canonical JSON response. Only a completed stop response is accepted; unexpected tools are rejected. A small validated format example supplies no case evidence. It returns data for buyer review and requests or executes no tool, sourcing action or follow-up model turn. High effort and the existing 32,768-output-token /120-second bound are selected before permission, fingerprint and reservation. The explicitly selected GPT-6 Luna or Sol adapter uses 32,768 /120/low, canonical JSON and terminal streamed usage. Current source OpenAI packet v9 uses strict structured output and exact native source ranges. Native code copies literal values and quotations, owns identities and question controls, and rechecks scalar provenance. All packets must succeed before one proposal applies. Historical packets stay supported without automatic replay. Full source review and buyer confirmation remain separate. Generic providers/replay retain canonical Brief 4,096 /120/low. Advisory v8 keeps the shared finite conversation profile. Complete native schema, exact source and buyer-confirmation checks remain; malformed or incomplete output is rejected without repair. The earlier v9 success and rejected v10–v12 candidates remain in Implementation status, which owns actual activation, latency and limitations. Source checks alone prove no native success, general speed, independent quality or deployment readiness. Billing reconciliation needs the exact reviewed AED amount; structured assertions bind the native reservation and any supplied case/operation/model identities. Completion evidence alone cannot settle money, and missing per-attempt usage cannot be replaced by dashboard aggregates. No chat can apply a sourcing action, and unreported usage stays unknown.',
++    built: 'The Lead uses one bounded decision per material case state, with a separate complete support review for new strategy prose. Both calls are accounted and share the original deadline. Pause/resume cannot retry a failed decision without changed sourcing inputs. Private-derived questions and answers remain local through their provenance. The existing case executor runs eligible native work; deterministic continuations and polling do not request another Lead decision. Research has one parent work-item charge and retains all native counters, review and permissions. Pause, failure and recovery retain original limits. Existing specialist cases can enter the Lead review without duplication. Closing a settled delegation returns control to independent specialists; an explicitly reviewed replacement archives the previous scope and counters. The four roles share saved cases, evidence, permissions and usage records. Chat renders a saved outgoing message before waiting for the reply. Its compact success tick clears after about two seconds; required decisions and errors remain. The sidebar AI work switch above Settings pauses or resumes new shared automated work for a Release Owner. It uses native server state and never sends a message, approves case data, resets a finished test allowance or changes buyer authority. A closed or scripted-only session is checked before submission; the sidebar shows Blocked and keeps the saved message. Ordinary interactive AI uses the existing case controls and its own valid allowance. They are responsibilities within one system; the diagram does not mean four model services run at once. Context control uses transparent rules at defined workflow boundaries; an ordinary chat reply is not evidence of an ACC intervention or measured controller benefit. Qualification, Outreach, Commercial Intelligence and legacy Brief advisory use generic v7. Before native readiness and reservation, Model Service selects the finite IFM/K2 conversation profile: up to 32,768 output tokens / 120 seconds / high reasoning, with canonical JSON syntax and terminal usage. An explicitly selected GPT-6 Luna or Sol adapter uses its bounded 32,768 /120/low conversation profile; generic providers/replay retain 1,024 /35 and their existing reasoning behavior. Complete substantive schema and exact citation checks remain; requested display titles keep their native fallback. Goal-first Brief preparation v15 asks IFM/K2 for one bounded complete canonical JSON response. Only a completed stop response is accepted; unexpected tools are rejected. A small validated format example supplies no case evidence. It returns data for buyer review and requests or executes no tool, sourcing action or follow-up model turn. High effort and the existing 32,768-output-token /120-second bound are selected before permission, fingerprint and reservation. The explicitly selected GPT-6 Luna or Sol adapter uses 32,768 /120/low, canonical JSON and terminal streamed usage. Current source OpenAI packet v9 uses strict structured output and exact native source ranges. Native code copies literal values and quotations, owns identities and question controls, and rechecks scalar provenance. All packets must succeed before one proposal applies. Historical packets stay supported without automatic replay. Full source review and buyer confirmation remain separate. Generic providers/replay retain canonical Brief 4,096 /120/low. Advisory v8 keeps the shared finite conversation profile. Complete native schema, exact source and buyer-confirmation checks remain; malformed or incomplete output is rejected without repair. The earlier v9 success and rejected v10–v12 candidates remain in Implementation status, which owns actual activation, latency and limitations. Source checks alone prove no native success, general speed, independent quality or deployment readiness. Billing reconciliation needs the exact reviewed AED amount; structured assertions bind the native reservation and any supplied case/operation/model identities. Completion evidence alone cannot settle money, and missing per-attempt usage cannot be replaced by dashboard aggregates. No chat can apply a sourcing action, and unreported usage stays unknown.',
+     pending: 'The temporary OpenAI adapter requires current exact source/terms permission, a finite run allowance, sufficient account credit and compatible model rate limits; a saved key grants no execution authority. Luna connectivity is verified, but the SOW trials stopped before a complete brief applied. The local document-test process remains closed after its expired allowance; source v9 has offline verification only. Implementation status owns the exact results. Independent quality testing, measured large-document model reliability, real supplier confirmations and checks on the machine chosen for deployment remain outstanding. Live Outlook correspondence is planned work. Specialists can review shared requirements and selected document text without delegating to the Lead.',
+     start: ['Your purchasing goal', 'One saved case. Proposed facts, confirmed requirements and operating authority stay distinct.'],
+     steps: [
+--- a/web/tests/agent-workspaces.test.js
++++ b/web/tests/agent-workspaces.test.js
+@@ -235,3 +235,12 @@
+  ]}},'agent-brief');
+  assert.match(html,/<dd>At least 2<\/dd>/);assert.match(html,/<dd>At most 7 days<\/dd>/);assert.match(html,/<dd>Includes Edited images<\/dd>/);assert.match(html,/Must-have/);assert.match(html,/Preference/);
+ });
++
++test('routine saved headers stay quiet while work and attention remain visible',()=>{
++  for(const stage of ['brief','qualification','comparison','outreach']){
++    const idle=renderAgentHeader({...data,agent_conversations:[]},stage);
++    assert.match(idle,/<span class="agent-heading-state" hidden data-work-state="saved"/);
++    const failed=renderAgentHeader({...data,agent_conversations:[{agent:stage,status:'failed'}]},stage);
++    assert.match(failed,/<span class="agent-heading-state"  data-work-state="attention"/);
++  }
++});

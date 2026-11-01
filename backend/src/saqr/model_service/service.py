@@ -103,9 +103,9 @@ def incomplete_brief_tool_attempt(call):
     """Observed tool-response counts are not final without terminal completion."""
     from saqr.contracts.roles import capability_of
     return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
-        and call['model_id'].casefold().startswith('ifm/k2-horizon') and capability_of(call)=='brief'
+        and (call['model_id'].casefold().startswith('ifm/k2-horizon') or call['model_id'] in {'gpt-6.1-sol','gpt-6-luna'}) and capability_of(call)=='brief'
         and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15',
-                                                               'document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3'}
+                                                               'document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11'}
         and call['provider_outcome']!='response')
 
 
@@ -162,10 +162,23 @@ class AccountedModelService:
         except OSError:
             return True
 
+    def execution_blocker(self, *, case_id=None, task=None):
+        """Optional local execution restriction; ordinary case controls stay native.
+
+        Bounded validation wrappers override this without contacting a provider.
+        The final complete() guard must still enforce its original scope.
+        """
+        return None
+
     @property
     def research_protocol(self):
         """Measured provider protocol; workflows never inspect model-family IDs."""
         return dict(getattr(self._provider,'research_protocol',{})) if self.kind=='live' else {}
+
+    @property
+    def brief_preparation_passage_selection(self):
+        """Provider opt-in to exact native passage selection; no guessed citations."""
+        return self.kind == 'live' and getattr(self._provider, 'brief_preparation_passage_selection', False) is True
 
     @property
     def brief_preparation_output_tokens(self):
@@ -552,6 +565,9 @@ def configured_model(repository) -> AccountedModelService:
     )
     if not all((base_url, api_key, model_id)):
         return AccountedModelService(repository, UnavailableModelService())
+    if model_id in {'gpt-6.1-sol','gpt-6-luna'}:
+        from saqr.model_service.providers.openai import OpenAIProvider
+        return AccountedModelService(repository, OpenAIProvider(base_url=base_url,api_key=api_key,model_id=model_id))
     return AccountedModelService(repository, OpenAICompatibleProvider(
         base_url=base_url, api_key=api_key, model_id=model_id
     ))
