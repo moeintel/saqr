@@ -1,0 +1,65 @@
+{
+  "backend": {
+    "passed": 2953,
+    "skipped": 2,
+    "groups": [
+      {
+        "group": 0,
+        "passed": 569,
+        "skipped": 0,
+        "log_sha256": "503c1d8cbad128810a7d5f4dd835c2e23ea3dc597127ac79c5845c92adbcb33c"
+      },
+      {
+        "group": 1,
+        "passed": 620,
+        "skipped": 2,
+        "log_sha256": "57a8748d0222cb46aca5898591151200d550a941c63154459475c98ac74f6413"
+      },
+      {
+        "group": 2,
+        "passed": 481,
+        "skipped": 0,
+        "log_sha256": "62b470f663cc44e0349802c044abaa52aabc0d5038334ccaa7b0d7f744c3f606"
+      },
+      {
+        "group": 3,
+        "passed": 511,
+        "skipped": 0,
+        "log_sha256": "8cb41d2bf4dfdd822a349752c71d96e7363e8e7505dde9a94780db7285237c06"
+      },
+      {
+        "group": 4,
+        "passed": 399,
+        "skipped": 0,
+        "log_sha256": "038be646bbc7bb537e11e058fdb4b8d0c74d20e9e458a9a9fec74f943dd2c13a"
+      },
+      {
+        "group": 5,
+        "passed": 373,
+        "skipped": 0,
+        "log_sha256": "a7e651e1849eadad43e63006f2f78c9562941a8b1f06c2f301d864907ead4a06"
+      }
+    ],
+    "note": "Complete test-file coverage; group 4 rerun after rebuilding updated guide assets."
+  },
+  "frontend": {
+    "tests": 1055,
+    "failures": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "log_sha256": "91fb604f01f6c3f7991084055c150145a56a5247ed5035b91a2f6bdf59c1bba8"
+  },
+  "final_metadata_followup": {
+    "passed": 59,
+    "log_sha256": "986adc8baaa897b254c26fec1059d850db370ca98279a32aa6e1a5e7c21ad149"
+  },
+  "live_acceptance": "blocked_timeout_unknown_usage",
+  "merge_acceptance": false,
+  "private_runtime_in_repository": false,
+  "source_diff_check": "passed, excluding immutable history artifacts whose unified-diff context prefixes are meaningful bytes",
+  "inspection_restart": {
+    "six_ledgers_unchanged": true,
+    "model_dispatch": "unavailable",
+    "new_model_requests": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "frontend_tests": 1025,
+  "syntax_check": "passed",
+  "build": "passed",
+  "source_diff_check": "passed",
+  "protected_files_verified": 180,
+  "browser": {
+    "url": "http://127.0.0.1:4310/?view=desk",
+    "observed": "Both section headings visibly use the existing upright Cinzel wordmark lettering. Existing text, card arrangement, falcon and right-side alignment remain.",
+    "warnings_or_errors": [],
+    "screenshot": "/tmp/saqr-wordmark-headings.png"
+  },
+  "changed_css_sha256": "b5432a341140278d64651ae25809c9c4e2eb6a3a115d3c5fd61b17e6be8b51bf",
+  "log_sha256": {
+    "check": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+    "tests": "bec1d6bd4b50b9133ee554aac57e9da5396ddcc94a991a43fc2a9eea5c9c5596",
+    "build": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285"
+  },
+  "backend_tests": "Not rerun; CSS-only change.",
+  "new_tests": "None; existing frontend checks and browser inspection cover this reversible typography edit.",
+  "publication": "Local preview updated; not committed or pushed."
+}

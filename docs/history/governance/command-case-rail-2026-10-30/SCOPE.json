@@ -1,0 +1,132 @@
+{
+  "date": "2026-10-30",
+  "authority": "Six explicit browser comments: replace Your next move with cases; stronger divider nearer upper section; borderless 50% larger map; remove onboarding and bottom assignment details; workspace details behind !. Existing specialist arrangement and motion preserved.",
+  "before_after": {
+    "right_column": "Generic next-move guidance \u2192 existing full saved-case list below Search, wrapped titles, bounded vertical scrolling, All cases navigation.",
+    "divider": "Fine rule adjacent to heading \u2192 stronger rule 26px closer to upper section, heading position retained.",
+    "map": "Framed smaller map \u2192 borderless panel and fitted drawing 50% larger in both dimensions; saved resize offsets retained and full landscape width available.",
+    "bottom": "Duplicate current cases, onboarding and source/assignment sections \u2192 cases moved above, repeated onboarding and assignment section removed; activity and existing populated case/workflow controls retained.",
+    "sidebar": "Verbose runtime/session/replay block \u2192 labelled native ! popover, Enter/Escape support, usable in compact sidebar."
+  },
+  "representations": [
+    "Command markup and styles",
+    "Shared navigation in app and AI project viewer",
+    "Map sizing and resize controls",
+    "Affected frontend tests",
+    "Architecture, runbook and implementation status"
+  ],
+  "preservation": "BEFORE.json.gz preserves exact affected predecessor bytes. Two explicit historical inputs retain dated audit checks without rewriting historical expectations.",
+  "exclusions": [
+    "Backend, models, permissions, runtime data, external actions",
+    "Locked Master v2.9, brand and protected source records",
+    "Specialist behavior, typography/portraits and tile/falcon/border motion",
+    "Commit, push, merge and deployment"
+  ],
+  "files": [
+    {
+      "path": "web/src/cases/desk.js",
+      "before": "95850d31876e018e443392a3e3364c23a1285114539d0c3e4a68866563361dd8",
+      "after": "65cb47a9bd642031266fe4a7da728490fe7a5b0184e836779dcbb9fbda19f646"
+    },
+    {
+      "path": "web/src/cases/map-experience.js",
+      "before": "10e9899edb7a25ebf98b94f6bb9c2b7c5c57dc522134c8d18d06979dd3f352dc",
+      "after": "4530e02bce0680f382ca4a2f75d6d428e4e2b849b1efe6dc81d5afec5ba5f6c7"
+    },
+    {
+      "path": "web/src/components/workspace-shell.js",
+      "before": "0e970b76435f62929118454f6f739baad1f0da6fc3faeb9377c81b9cc8271200",
+      "after": "c0477ab7b26ff3bc5389b1a423ded28b676a8843ab2c141a4970373d0fca3006"
+    },
+    {
+      "path": "web/src/components/workspace-shell.css",
+      "before": "8017b1f8d4501d1494ebe6323b71c7fafc946ea33f831b780da1ce76552098a0",
+      "after": "876b546c8569cc7b70615a8eb279157a112b36552054292db0795bedd24a2f0b"
+    },
+    {
+      "path": "web/src/workspace-appearance.css",
+      "before": "dc7e324980f49557153b32653004e391d7cdf7434089ce3ce4374329496d5983",
+      "after": "89075f9ee366bc88b535e76f2a181d540161b12014beb43869d6218514263cb7"
+    },
+    {
+      "path": "web/src/agents/orbit.css",
+      "before": "f0910c8be28e64c218d4967896cf45c59ed5ce923546eff373cd852a5fd17c83",
+      "after": "78061ec37e672294dfb2e3d0699ae4fbf24eddac13a6fe5ee1f2b9db5c534b89"
+    },
+    {
+      "path": "web/src/app-consistency.css",
+      "before": "e7caf9d28bcbbb4e60e77a6b8ed962ffc791125111239a2a1a81ef2d6cecfb0b",
+      "after": "9b5bdb053bc3e6bb930a8d995c9997eb0c54a3231330b8c850c52775fe3384e8"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before": "df4bdd5fdd3ee01fc32145fc01c9291f3a1e090228938ecba7207c11f868b933",
+      "after": "57fd0f1d813d132aa82b60faca56033ede31c32864963027d06dfeba65f82a81"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before": "94d2580118335c34e0d9f41ed2e19d8154c807aff9fc137fc7a9f95431912521",
+      "after": "61c82b21bc49b26f1db0f8b12adcfb8c557709e639a66348de7c8562065e60ee"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before": "eccd11f20cd4c5ff5d366fd15e4db88683639154f203a576568964a588b9d39a",
+      "after": "2828b6aa5fa269f80485c5943eac32cf698d77bb5f0921fabfca6a75e085c997"
+    },
+    {
+      "path": "web/tests/workspace-shell.test.js",
+      "before": "ff4f8f50faf94493109d6697a8f0a101f36a35f3727ccb54680533bb31fc21ef",
+      "after": "7d974d25af04e789e8ad9a809080f1daf5a27c393a7b0b1b19fcdf5611898aa4"
+    },
+    {
+      "path": "web/tests/project-reference-views.test.js",
+      "before": "015fec58a078c63685bc8519400428e80c3e1827dee3fd1aa5b0a5387aa6d7f5",
+      "after": "65c9b45219c3b85d5f4e0a2994893ee05fc125187cb8ded684e78c0e70ef9d97"
+    },
+    {
+      "path": "web/tests/buyer-workspace.test.js",
+      "before": "240679dde6eed322672baefb85237bdb4f792ed7191118f7a645167117449cad",
+      "after": "5c33d298c55f6263f46529f3621d73192e742b4c60c8ab117fefae9c34f7b94f"
+    },
+    {
+      "path": "web/tests/map-experience.test.js",
+      "before": "d2d9f937d6e651137858f08132e54c37114250955ace57d1e608cf09040a6d22",
+      "after": "5f0005c6273fd663fd64bcfc671aab2cac2a677c9c46b59110e33f829f9230d7"
+    },
+    {
+      "path": "web/tests/case-ticker.test.js",
+      "before": "8122a4bab3d7f5faf59c9f9cb7c40ee4920ceec7f55565cf4a8cb2c1683b88f5",
+      "after": "1dc4f0d67cf38de611a041c41bee2a4c96c8fdea0db1c1bb12a39dc573d548d8"
+    },
+    {
+      "path": "web/tests/workspace-controls.test.js",
+      "before": "36fe8a250408ea6314900f781ec2cb1eca3322f71c3f7f42fe0d7101071f7e2b",
+      "after": "0b1ca03075e87a788a0fe609943d527bd55e716cb52314d747193e6d6dab2760"
+    },
+    {
+      "path": "web/tests/command-refinement.test.js",
+      "before": "400b57dccac564fc71b49438854b8ce246a523215dfa95115b24871fe9f2a699",
+      "after": "35ac50324ae28d4c7f86c8d4e08a21221ac27fa78500eb6b0dbabec331c3cf4b"
+    },
+    {
+      "path": "web/tests/agent-badges.test.js",
+      "before": "924492f61b204c9593f64ef643e57435f71d0449825b2849dbc6e331b18845ac",
+      "after": "f23ae67ee0d290f1938f4db56bc79e9deb0772e0591bc12e0f754a4b9d8fd1f4"
+    },
+    {
+      "path": "web/tests/command-search.test.js",
+      "before": "06f681aebdf356e1cac5b8512248eec9a490dd7da93286eb1b910b05d1c60e2b",
+      "after": "b0d6d5e1da05ef82d518da2c19606eccad3b06e71ef095a00344c54083db45f6"
+    },
+    {
+      "path": "web/src/components/workspace-controls.css",
+      "before": "c62adb55f8f745a4d6586586299db33445ae80685c50373ef20a204fb9be5d75",
+      "after": "c9ac28c7565b26d43abc46af565d8ca9af1cf4a69a65b09a6d7fe7c5f52f8ff2"
+    },
+    {
+      "path": "web/tests/helpers/historical-files.js",
+      "before": "3270fccbd04cc72e6f676645f73062f08f5bd3ba90c103d4029d70c9790e2d8a",
+      "after": "3cbfa42bba799f71d3c6129c842fd27495967c82cdf6ac935a7509ae40955773"
+    }
+  ]
+}

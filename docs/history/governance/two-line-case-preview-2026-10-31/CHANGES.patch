@@ -1,0 +1,113 @@
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -595,7 +595,7 @@
+   const rows = orderedCases(sourceCases, options.filter)
+     .filter(item => options.region === "all" || recordedEmirate(item) === options.region)
+     .filter(item => options.mode === "recorded" || options.agent === "all" || recordedAgentStep(item, options.agent));
+-  const currentCases=currentCaseView(options.mode==='scenario'?sourceCases:options.launchCases||cases,{currentId:options.caseId,error:options.loadError,scenario:options.mode==='scenario',limit:6});
++  const currentCases=currentCaseView(options.mode==='scenario'?sourceCases:options.launchCases||cases,{currentId:options.caseId,error:options.loadError,scenario:options.mode==='scenario',compact:true});
+   const explicitRegions = Object.values(regions).reduce((sum, count) => sum + count, 0);
+   const focus = focusContent(sourceCases, agents, options);
+   const selectedCase = sourceCases.find(item => item.id === options.caseId);
+--- before/web/src/components/workspace-shell.js
++++ after/web/src/components/workspace-shell.js
+@@ -99,11 +99,11 @@
+   const fields={'workspace-eyebrow':heading.eyebrow,'workspace-title':heading.title,'workspace-description':heading.description};
+   for (const [id,text] of Object.entries(fields)) {const node=root.getElementById(id);if(node&&node.textContent!==text)node.textContent=text;}
+ }
+-export function currentCaseView(cases=[],{currentId=null,error=null,project=false,scenario=false,limit=Infinity}={}) {
+-  const markup=cases.slice(0,limit).map((item,index)=>{
++export function currentCaseView(cases=[],{currentId=null,error=null,project=false,scenario=false,compact=false}={}) {
++  const markup=cases.map((item,index)=>{
+     const work=workState(item),title=currentTitle(item),suppliers=item.supplier_count==null?'Suppliers not reported':`${item.supplier_count} suppliers`;
+-    const marker=Number.isFinite(limit)?`<span class="case-preview-number" aria-hidden="true">${String(index+1).padStart(2,'0')}</span>`:`<span class="status-dot ${e(work.tone)}"></span>`;
+-    const content=`${marker}<span><strong>${e(title)}</strong><small>${e(work.label)}${Number.isFinite(limit)?'':` · ${e(suppliers)}`}</small></span>`;
++    const marker=compact?`<span class="case-preview-number" aria-hidden="true">${String(index+1).padStart(2,'0')}</span>`:`<span class="status-dot ${e(work.tone)}"></span>`;
++    const content=`${marker}<span><strong>${e(title)}</strong><small>${e(work.label)}${compact?'':` · ${e(suppliers)}`}</small></span>`;
+     const attrs=`${scenario?'data-desk-case':'data-case'}="${e(item.id)}" title="${e(title+' · '+work.label+' · '+suppliers)}" aria-current="${currentId===item.id?'page':'false'}"`;
+     return project?`<a ${attrs} href="/?case=${encodeURIComponent(item.id)}&amp;view=desk">${content}</a>`:`<button type="button" class="command-list-row" ${attrs}>${content}</button>`;
+   }).join('') || `<p class="case-list-empty">${error?'Saved cases unavailable. Use Retry loading above.':'No saved cases yet.'}</p>`;
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -1665,8 +1665,8 @@
+ #workspace-content .command-case-rail .case-preview-number{flex:none;color:color-mix(in srgb,var(--saqr-logo-mark) 65%,var(--muted));font:400 11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;align-self:flex-start;margin-top:2px}
+ #workspace-content .command-case-rail .command-list-row[hidden]{display:none}
+ #workspace-content .command-case-rail .command-list-row:last-child{border-bottom:0}
+-#workspace-content .command-case-rail .command-list-row strong{white-space:normal;overflow-wrap:anywhere;font-size:calc(11.5px + var(--reading-step)*.3);font-weight:550;line-height:1.35}
+-#workspace-content .command-case-rail .command-list-row small{display:block;white-space:normal;font-size:calc(10px + var(--reading-step)*.3);line-height:1.5;color:var(--muted)}
++#workspace-content .command-case-rail .command-list-row strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(11.5px + var(--reading-step)*.3);font-weight:550;line-height:1.35}
++#workspace-content .command-case-rail .command-list-row small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(10px + var(--reading-step)*.3);line-height:1.5;color:var(--muted)}
+ #workspace-content .command-case-rail .case-list-empty{padding:16px 0;margin:0;color:var(--muted);font:400 11px/1.6 var(--workspace-heading-face)}
+ #workspace-content .command-case-rail :is(button,a):focus-visible{outline:2px solid var(--saqr-logo-mark);outline-offset:-2px}
+ #workspace-content .command-work>.command-activity-panel{grid-column:1 / -1}
+--- before/web/tests/case-ticker.test.js
++++ after/web/tests/case-ticker.test.js
+@@ -62,31 +62,31 @@
+ });
+ 
+ 
+-test('Command previews at most six cases while retaining the full count and All cases destination',()=>{
++test('Command supplies all saved cases to the height-fit preview with the full count and All cases destination',()=>{
+  for(const count of [0,1,2,3,10,30]){
+   const saved=records(count),before=JSON.stringify(saved),html=renderSourcingDesk(saved);
+   const list=html.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
+   const shown=[...list.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1]);
+-  assert.deepEqual(shown,saved.slice(0,6).map(c=>c.id));
++  assert.deepEqual(shown,saved.map(c=>c.id));
+   assert.match(html,new RegExp(`<span class="count">${count}<\/span>`));
+   assert.match(html,/data-action="all-cases"/);
+   if(count) assert.ok(html.includes(`View all ${count} cases`));
+   assert.equal(JSON.stringify(saved),before);
+  }
+  const scenario=renderSourcingDesk([],{mode:'scenario'}),list=scenario.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
+- assert.equal((list.match(/data-desk-case="scenario-/g)||[]).length,6);
++ assert.equal((list.match(/data-desk-case="scenario-/g)||[]).length,10);
+  assert.match(scenario,/View all 10 cases/);
+ });
+ 
+ test('compact rows preserve full contextual details but show only the current status',()=>{
+- const saved=records(2),view=currentCaseView(saved,{limit:3,currentId:'case-1'});
++ const saved=records(2),view=currentCaseView(saved,{compact:true,currentId:'case-1'});
+  assert.equal(view.count,2);
+  assert.deepEqual([...view.markup.matchAll(/class="case-preview-number" aria-hidden="true">(\d+)</g)].map(m=>m[1]),['01','02']);
+  assert.doesNotMatch(currentCaseView(saved).markup,/case-preview-number/);
+  assert.match(view.markup,/data-case="case-1"[^>]*aria-current="page"/);
+  for(const text of [...view.markup.matchAll(/<small>(.*?)<\/small>/g)]) assert.doesNotMatch(text[1],/suppliers/);
+  assert.match(view.markup,/title="[^"]*2 suppliers"/);
+- assert.match(currentCaseView([],{limit:3,error:'offline'}).markup,/Saved cases unavailable/);
++ assert.match(currentCaseView([],{compact:true,error:'offline'}).markup,/Saved cases unavailable/);
+ });
+ 
+ 
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -35,7 +35,7 @@
+ 
+ Evidence gaps return to research or controlled questions. Buyer ambiguity returns to the buyer. A changed source or authority stops affected work. Recovery rechecks current state; it does not replay uncertain effects blindly.
+ 
+-The Desk’s Your cases section uses the existing saved-case list across all regions, below Search when available. The preview considers up to six cases in saved order and shows only complete rows that fit, with compact numbering, wrapping titles and current status. Search and the list share a fine theme-colored frame, aligned to the fleet’s top and bottom card edges. The existing canvas resize lifecycle measures the frame and whole-row fit, keeping All cases anchored at the bottom; compact tabs and the expanded workspace supply the boundaries while open. The preview never scrolls internally, and the heading retains the full case count. All cases opens the recorded portfolio, or focuses the complete illustrative list in scenario mode. The map uses the workspace palette without an outer frame. Its default fitted drawing is 50% wider and taller, with saved resize offsets retained within the full landscape column; Recent activity remains below it. The stronger section rule sits closer to the specialist section while the landscape heading retains its position. The repeated onboarding card and bottom source/assignment section are removed from Command; existing case/workflow and map views retain native state. Sidebar workspace, runtime and session information and the development replay action remain behind a labelled, keyboard-accessible ! popover, shared with the document viewer. Its canvas grows through 150% zoom to keep the whole map visible; higher zoom retains panning. Compact and expanded views share the camera and use the saved agent portraits for recorded assignments, without implying that a specialist is currently executing.
++The Desk’s Your cases section uses the existing saved-case list across all regions, below Search when available. The preview considers all loaded cases in saved order and shows only complete rows that fit. Each numbered entry has one title line and one status line; long text uses an ellipsis while the full title and status remain in its accessible name and hover details. Search and the list share a fine theme-colored frame, aligned to the fleet’s top and bottom card edges. The existing canvas resize lifecycle measures the frame and whole-row fit, keeping All cases anchored at the bottom; compact tabs and the expanded workspace supply the boundaries while open. The preview never scrolls internally, and the heading retains the full case count. All cases opens the recorded portfolio, or focuses the complete illustrative list in scenario mode. The map uses the workspace palette without an outer frame. Its default fitted drawing is 50% wider and taller, with saved resize offsets retained within the full landscape column; Recent activity remains below it. The stronger section rule sits closer to the specialist section while the landscape heading retains its position. The repeated onboarding card and bottom source/assignment section are removed from Command; existing case/workflow and map views retain native state. Sidebar workspace, runtime and session information and the development replay action remain behind a labelled, keyboard-accessible ! popover, shared with the document viewer. Its canvas grows through 150% zoom to keep the whole map visible; higher zoom retains panning. Compact and expanded views share the camera and use the saved agent portraits for recorded assignments, without implying that a specialist is currently executing.
+ 
+ The 27 October browser-comment update keeps a compact direct-entry composer mounted in legacy specialist lobbies. The subsequent approved Sourcing Brief revamp supersedes that starter for goal-first entry, as described below. Start focuses that same field without unfolding or replacing it; typed drafts stay in place. The body is inset to 94% beneath the masthead. The sidebar uses “New sourcing case.” Portfolio dashboards place recorded metrics above one compact filter row, with full-value accessible labels and single-line records. Saved search retains its direct-child host and existing result-only mode. The supplier directory separately shows permitted total, needs-review, filtered and loaded counts; none is qualification.
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -1,6 +1,6 @@
+ # Saqr operating and recovery runbook
+ 
+-Command’s right column now lists saved cases beneath Search. The preview fits up to six numbered cases in saved order, showing fewer when needed to keep each row complete. Its subtle frame aligns to the fleet’s top and bottom, with All cases anchored at the bottom. It has no internal scrolling, and the heading keeps the total count. Map filters do not narrow this preview. Use **All cases** for the recorded portfolio; in scenario mode it clears the illustrative region/state/agent filters and opens the full illustrative list. The map starts with a 50% larger fitted drawing, keeps saved enlargement offsets, and has no outer frame. Home on **Map size** restores this new starting size. Workspace/runtime/session details and the existing development replay action are available from the sidebar **!** button; Enter opens it and Escape dismisses it. This changes presentation only and grants no new runtime or replay authority.
++Command’s right column now lists saved cases beneath Search. The preview fills the available height with complete numbered entries in saved order: one title line and one status line per case. Long text is abbreviated visually; full details remain available on hover and through the case itself. Remaining cases are available through All cases. Its subtle frame aligns to the fleet’s top and bottom, with All cases anchored at the bottom. It has no internal scrolling, and the heading keeps the total count. Map filters do not narrow this preview. Use **All cases** for the recorded portfolio; in scenario mode it clears the illustrative region/state/agent filters and opens the full illustrative list. The map starts with a 50% larger fitted drawing, keeps saved enlargement offsets, and has no outer frame. Home on **Map size** restores this new starting size. Workspace/runtime/session details and the existing development replay action are available from the sidebar **!** button; Enter opens it and Escape dismisses it. This changes presentation only and grants no new runtime or replay authority.
+ 
+ ## Four-role operation · 30 October
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,8 @@
+ # Saqr implementation status
++
++## Two-line case preview · 31 October 2026
++
++Each numbered entry now uses one title line and one status line. The existing whole-row fit fills the aligned frame using all loaded cases rather than a six-candidate cap; remaining cases stay available through All cases. Long text uses an ellipsis without changing the full accessible name or hover details. No internal scrolling, frame growth or case-data changes. This supersedes the candidate cap below. Preservation and checks: `docs/history/governance/two-line-case-preview-2026-10-31/`.
+ 
+ ## Aligned, denser case preview · 31 October 2026
+ 

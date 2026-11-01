@@ -59,7 +59,8 @@ def conditions(repository, case_id, state):
         for detail in intake.get('known_details',[]):
             if request_facts_enabled(state) and detail['role']!='supplier_requirement':continue
             items.append({'key':'detail:'+digest(detail)[:20],'text':detail['label']+': '+detail['value'],'buyer_passage':detail['passage']})
-    if len(items)>40:raise ValueError('Too many research conditions; narrow the goal before confirmation')
+    from saqr.contracts.research import MAX_RESEARCH_CONDITIONS
+    if len(items)>MAX_RESEARCH_CONDITIONS:raise ValueError('Research conditions exceed the bounded native brief envelope; saved requirements remain unchanged.')
     return items
 
 
@@ -193,10 +194,16 @@ def complete_supplier_questions(state, conditions):
                 label+=' ('+comparison+str(value)+(' '+condition['unit'] if condition.get('unit') else '')
                 if condition.get('tolerance') is not None:label+='; absolute tolerance '+str(condition['tolerance'])+(' '+condition['unit'] if condition.get('unit') else '')
                 label+=')'
-            questions.append({'question':f'Can you confirm this requirement for the requested event: {label}?',
+            question=f'Can you confirm this requirement for the requested event: {label}?'
+            if len(question)>600:
+                # Link the complete native condition rather than slicing away
+                # its constraints. It remains fully visible in the request.
+                question=f'Can you confirm the full condition "{condition["text"]}" ({key}) in the confirmed request, including every stated value, unit, qualifier, dependency and exclusion?'
+            questions.append({'question':question,
                 'reason':'Unconfirmed requirement; draft prepared from the confirmed buying request.',
                 'requirement_key':key})
-        if len(questions)>40 or any(len(q['question'])>600 for q in questions):
+        from saqr.contracts.research import MAX_RESEARCH_CONDITIONS
+        if len(questions)>MAX_RESEARCH_CONDITIONS or any(len(q['question'])>600 for q in questions):
             raise ValueError('The complete supplier question pack exceeds its bound; narrow the request without dropping questions')
 
 

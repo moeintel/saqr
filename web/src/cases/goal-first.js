@@ -1,7 +1,8 @@
 import {delegationReview,delegationPayload,delegationSummary} from './delegation.js';
-import {renderBriefChat,renderBriefDetails,renderBriefAiStep,completeBriefAiStep,updateRequirementReview,confirmationIsCurrent,briefReplyContextReady} from './brief-chat.js';
+import {renderBriefChat,renderBriefDetails,renderSharedRequirementReview,renderBriefAiStep,completeBriefAiStep,updateRequirementReview,confirmationIsCurrent,briefReplyContextReady} from './brief-chat.js';
 import {escapeHtml as e} from '../comparisons/table.js';
 import {authorityPayload} from './authority.js';
+import {renderDocumentCoverage,coverageDecisions} from './document-coverage.js';
 
 const key = () => crypto.randomUUID();
 const names = {edit_brief:'Edit brief',parse_attachment:'Read attachment',summarize_attachment:'Summarize attachment',lookup_records:'Check saved records',explore_records:'Explore saved records',check_availability:'Check availability',check_affordability:'Check affordability',qualify_supplier:'Check supplier fit',draft_outreach:'Prepare outreach',compare_offers:'Compare offers',save_candidates:'Save reviewed candidates'};
@@ -9,6 +10,13 @@ const shown = value => value === null ? 'Not decided' : typeof value === 'object
 const errorLine = '<p class="form-error" role="alert" hidden></p>';
 const patchFacts = g => g.facts.map(f => ({...f,state:f.state==='confirmed'?'proposed':f.state}));
 const patchQuestions = (g, facts) => g.questions.filter(q => ['open','deferred'].includes(q.status) && facts.some(f=>f.key===q.fact_key&&f.state==='unknown')).map(({id,fact_key,text,reason,kind,blocks,deferrable})=>({id,fact_key,text,reason,kind,blocks,deferrable}));
+
+export function sourceLocationLabel(source, documents=[]) {
+  if(source.kind!=='document')return '';
+  const document=(Array.isArray(documents)?documents:[]).find(item=>item.id===source.id);
+  const isPdf=document && (document.media_type==='application/pdf'||/\.pdf$/i.test(document.filename||''));
+  return isPdf&&source.page?` · page ${source.page}`:' · document text';
+}
 
 // Passive evaluation timestamps do not represent a changed case or remount editors.
 export const goalProjectionSignature = projection => JSON.stringify(projection,(key,value)=>key==='evaluated_at'?undefined:value);
@@ -95,7 +103,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     return true;
   }
 
-  let startKey=key(),savedId=null,entrySignature=null,uploadResults=[],activeFact=null,editorBasis=null;
+  let startKey=key(),savedId=null,entrySignature=null,uploadResults=[],activeFact=null,editorBasis=null,coverageDraft=null,documentSource=null;
   const fileKeys=new Map();
   const fail=(error,root)=>{const target=root.querySelector('.form-error');if(target){target.hidden=false;target.textContent=error.message+(error.status===409?' Your wording is kept. Review the latest saved state before applying it.':'');if(error.status===409&&root.tagName==='FORM'){const review=document.createElement('button');review.type='button';review.className='text-button';review.dataset.goalConflict='';review.textContent='Review latest saved state';target.append(document.createElement('br'),review);}}else onError(error);};
   const payload=(g,request_key=key())=>({request_key,expected_draft_version:g.draft_version});
@@ -121,7 +129,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     target.dataset.unsaved='true';target.dispatchEvent(new Event('input',{bubbles:true}));
     const area=target.querySelector('.form-error');area.hidden=false;area.textContent='Latest state loaded. Your wording is kept; review the updated question or constraint set before submitting again.';
   }
-  async function prepare(){const data=current(),g=data.goal_first;onWork('Preparing your working brief',data.id);const outcome=await api.prepareGoal(data.id,{...payload(g),expected_input_version:g.input_version});if(['failed','fallback','stale'].includes(outcome?.status))onWork('Saved result needs attention',data.id,true);await refresh();}
+  async function prepare(continueFrom=null){const data=current(),g=data.goal_first;onWork('Preparing your working brief',data.id);const outcome=await api.prepareGoal(data.id,{...payload(g),expected_input_version:g.input_version,...(continueFrom?{continue_from:continueFrom}:{})});if(['failed','fallback','stale'].includes(outcome?.status))onWork('Saved result needs attention',data.id,true);await refresh();}
   async function upload(files,id,stage=current()?.entry_capability||'brief'){
     if(files.length>8)throw new Error('Choose at most 8 files.');
     const results=[];
@@ -133,7 +141,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     }
     return results;
   }
-  async function start(goal,files=[],stage=null,intent='brief_only'){
+  async function start(goal,files=[],stage=null,intent='brief_only',source='entry'){
     if(files.length>8||[...files].some(file=>file.size>25*1024*1024))throw new Error('Choose up to 8 documents, no larger than 25 MB each.');
     const signature=JSON.stringify([goal,intent,stage,[...files].map(f=>[f.name,f.size,f.lastModified])]);
     if(entrySignature!==signature){if(savedId)throw new Error('The previous case is saved. Open it to finish its inputs before starting another.');startKey=key();entrySignature=signature;}
@@ -141,7 +149,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     const created=await api.createSourcing({goal,entry_capability:stage||'brief',entry_intent:stage&&stage!=='brief'?'specialist_task':intent,request_key:startKey,has_initial_attachments:files.length>0,initial_attachment_count:files.length});
     savedId=created.id;onWork('Case saved · opening your conversation',created.id);
     await openCase(created.id,stage?`agent-${stage}`:'agent-brief',false);
-    onCreated?.(created.id);
+    onCreated?.(created.id,{source,stage});
     savedId=null;entrySignature=null;startKey=key();
     if(files.length){
       uploadResults=await upload(files,created.id,stage||'brief');await refresh();
@@ -160,9 +168,9 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     savedId=null;entrySignature=null;startKey=key();uploadResults=[];
 
   }
-  function editFact(fact=null){
-    activeFact=fact;editorBasis=structuredClone(current());
-    editor.innerHTML=`<form id="goal-fact-form"><header><h2>${fact?'Edit brief detail':'Add to your brief'}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Cancel brief edit">×</button></header><input type="hidden" name="key" value="${e(fact?.key||'fact_'+key().replaceAll('-','').slice(0,16))}"><label>Detail name<input name="label" required maxlength="160" value="${e(fact?.label||'')}" placeholder="For example, guest count or dietary options"></label><label>Detail<input name="value" maxlength="2000" value="${e(fact?.value===null?'':shown(fact?.value??''))}" placeholder="What does the supplier need to provide?"></label><label>Use this as<select name="role">${[['supplier_requirement','Supplier requirement'],['buyer_fact','Buyer context'],['buyer_unknown','Unknown buyer context'],['research_instruction','Research instruction']].map(([v,l])=>`<option value="${v}" ${fact?.role===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="goal-check goal-fact-supplier" ${fact&&fact.role!=='supplier_requirement'?'hidden':''}><input type="checkbox" name="mandatory" ${fact?.requirement?.mandatory!==false?'checked':''}>Must-have supplier requirement</label><label class="goal-check"><input type="checkbox" name="unknown" ${fact?.state==='unknown'?'checked':''}>Not decided yet</label><section class="goal-fact-options"><h3>Detail options</h3><div class="goal-form-grid" data-goal-known><label>Value type<select name="value_type"><option value="text">Text</option><option value="number" ${typeof fact?.value==='number'?'selected':''}>Number</option><option value="boolean" ${typeof fact?.value==='boolean'?'selected':''}>True / false</option></select></label><label class="goal-fact-supplier-rule">Matching rule<select name="operator">${['equals','contains','lte','gte','true'].map(v=>`<option value="${v}" ${fact?.requirement?.operator===v?'selected':''}>${{equals:'Equals',contains:'Contains',lte:'At most',gte:'At least',true:'Required true'}[v]}</option>`).join('')}</select></label></div><label data-goal-unknown>Answer needed for<select name="blocks">${Object.entries(names).filter(([a])=>!['edit_brief','parse_attachment','summarize_attachment'].includes(a)).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>${fact?.requirement?[['Unit',fact.requirement.unit],['Weight',fact.requirement.weight],['Tolerance',fact.requirement.tolerance],['Valid until',fact.requirement.valid_until]].filter(([,v])=>v!=null).map(([label,value])=>`<p class="small-note">${e(label)}: ${e(value)} · retained with this edit</p>`).join(''):''}${fact?.requirement?.source_evidence_id||fact?.requirement?.source_note?`<label class="goal-fact-supplier-rule">Source for this edit<select name="source_choice"><option value="">Choose the supporting source</option><option value="recorded">Keep the recorded source — reviewed for this edit</option><option value="buyer">Use my new statement</option></select></label><p class="small-note">Recorded source: ${e(fact.requirement.source_evidence_id||fact.requirement.source_note)}. Earlier versions remain in the case history.</p>`:''}<label>Additional context<textarea name="statement" rows="2" maxlength="4000"></textarea></label></section><p class="small-note">Saved to the working brief. You confirm the purchasing requirements separately.</p><div class="goal-form-actions"><button class="button button-primary" type="submit">Save to brief</button><button class="text-button" type="button" data-goal-editor-close>Cancel edit</button>${fact?'<button class="text-button" type="button" data-goal-remove-fact>Remove detail</button>':''}</div>${errorLine}</form>`;
+  function editFact(fact=null,source=null){
+    activeFact=fact;documentSource=source;editorBasis=structuredClone(current());
+    editor.innerHTML=`<form id="goal-fact-form"><header><h2>${fact?'Edit brief detail':'Add to your brief'}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Cancel brief edit">×</button></header>${source?`<p class="small-note">Exact document passage</p><blockquote>${e(source.passage)}</blockquote>`:''}<input type="hidden" name="key" value="${e(fact?.key||'fact_'+key().replaceAll('-','').slice(0,16))}"><label>Detail name<input name="label" required maxlength="160" value="${e(fact?.label||'')}" placeholder="For example, guest count or dietary options"></label><label>Detail<input name="value" maxlength="2000" value="${e(fact?.value===null?'':shown(fact?.value??''))}" placeholder="What does the supplier need to provide?"></label><label>Use this as<select name="role">${[['supplier_requirement','Supplier requirement'],['buyer_fact','Buyer context'],['buyer_unknown','Unknown buyer context'],['research_instruction','Research instruction']].map(([v,l])=>`<option value="${v}" ${fact?.role===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="goal-check goal-fact-supplier" ${fact&&fact.role!=='supplier_requirement'?'hidden':''}><input type="checkbox" name="mandatory" ${fact?.requirement?.mandatory!==false?'checked':''}>Must-have supplier requirement</label><label class="goal-check"><input type="checkbox" name="unknown" ${fact?.state==='unknown'?'checked':''}>Not decided yet</label><section class="goal-fact-options"><h3>Detail options</h3><div class="goal-form-grid" data-goal-known><label>Value type<select name="value_type"><option value="text">Text</option><option value="number" ${typeof fact?.value==='number'?'selected':''}>Number</option><option value="boolean" ${typeof fact?.value==='boolean'?'selected':''}>True / false</option></select></label><label class="goal-fact-supplier-rule">Matching rule<select name="operator">${['equals','contains','lte','gte','true'].map(v=>`<option value="${v}" ${fact?.requirement?.operator===v?'selected':''}>${{equals:'Equals',contains:'Contains',lte:'At most',gte:'At least',true:'Required true'}[v]}</option>`).join('')}</select></label><label class="goal-fact-supplier-rule">Unit<input name="unit" maxlength="80" value="${e(fact?.requirement?.unit||'')}"></label></div><label data-goal-unknown>Answer needed for<select name="blocks">${Object.entries(names).filter(([a])=>!['edit_brief','parse_attachment','summarize_attachment'].includes(a)).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>${fact?.requirement?[['Unit',fact.requirement.unit],['Weight',fact.requirement.weight],['Tolerance',fact.requirement.tolerance],['Valid until',fact.requirement.valid_until]].filter(([,v])=>v!=null).map(([label,value])=>`<p class="small-note">${e(label)}: ${e(value)} · retained with this edit</p>`).join(''):''}${fact?.requirement?.source_evidence_id||fact?.requirement?.source_note?`<label class="goal-fact-supplier-rule">Source for this edit<select name="source_choice"><option value="">Choose the supporting source</option><option value="recorded">Keep the recorded source — reviewed for this edit</option><option value="buyer">Use my new statement</option></select></label><p class="small-note">Recorded source: ${e(fact.requirement.source_evidence_id||fact.requirement.source_note)}. Earlier versions remain in the case history.</p>`:''}<label>Additional context<textarea name="statement" rows="2" maxlength="4000"></textarea></label></section><p class="small-note">Saved to the working brief. You confirm the purchasing requirements separately.</p><div class="goal-form-actions"><button class="button button-primary" type="submit">Save to brief</button><button class="text-button" type="button" data-goal-editor-close>Cancel edit</button>${fact?'<button class="text-button" type="button" data-goal-remove-fact>Remove detail</button>':''}</div>${errorLine}</form>`;
     showEditor(true);updateFactFields();editor.scrollIntoView?.({block:'nearest'});editor.querySelector('input:not([type=hidden])').focus();
   }
   function clean(form){delete form.dataset.unsaved;onClean?.();}
@@ -176,6 +184,24 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
   editor.addEventListener('change',event=>{if(['role','unknown'].includes(event.target.name))updateFactFields();});
   editor.addEventListener('click',async event=>{
     event.stopPropagation();
+    if(event.target.closest('[data-coverage-save]')){
+      const form=event.target.closest('#goal-coverage-form');if(isBusy()||!form||!coverageDraft)return;
+      setBusy(true);
+      try{
+        if(current()?.id!==coverageDraft.caseId)throw new Error('The selected case changed; reopen this document review.');
+        const decisions=coverageDecisions(form,coverageDraft.data,{partial:true});
+        const saved=await api.saveDocumentCoverage(coverageDraft.caseId,{expected_basis:coverageDraft.data.basis,
+          expected_version:coverageDraft.data.draft_version,decisions});
+        coverageDraft.data.draft_version=saved.draft_version;coverageDraft.data.draft_decisions=decisions;
+        notice('Document review progress saved for this case.');
+      }catch(error){fail(error,editor);}finally{setBusy(false);}return;
+    }
+    if(event.target.closest('[data-coverage-add]')){
+      const block=event.target.closest('[data-coverage-segment]'),segment=coverageDraft?.data.segments.find(item=>item.id===block?.dataset.coverageSegment);
+      const quote=block?.querySelector('[name="source_quote"]')?.value;
+      if(!segment||!quote||!segment.text.includes(quote)){fail(new Error('Copy an exact passage from this section before adding the requirement.'),editor);return;}
+      editFact(null,{kind:'document',id:segment.document_id,page:segment.page,passage:quote});return;
+    }
     if(event.target.closest('[data-goal-conflict]')){try{await reviewConflict(event.target.closest('form'));}catch(error){fail(error,editor);}return;}
     if(event.target.closest('[data-goal-editor-close]')){closeEditor();return;}
     if(event.target.closest('button[data-goal-action],button[data-goal-view],button[data-goal-fact],button[data-goal-source]')){await click(event);return;}
@@ -187,10 +213,20 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
   editor.addEventListener('submit',async event=>{
     event.stopPropagation();
     event.preventDefault();
-    if(event.target.id==='goal-ai-editor-form'){await submit(event);return;}
+    if(['goal-ai-editor-form','goal-confirm-form'].includes(event.target.id)){await submit(event);return;}
     if(isBusy())return;setBusy(true);
     try {
     const form=event.target,data=editorBasis||current(),g=data.goal_first;
+    if(form.id==='goal-coverage-form'){
+      try{
+        if(!coverageDraft||current()?.id!==coverageDraft.caseId)throw new Error('The selected case changed; reopen this document review.');
+        const decisions=coverageDecisions(form,coverageDraft.data);
+        if(!form.querySelector('[name="original_documents_reviewed"]')?.checked)throw new Error('Confirm that you reviewed the original files, including information that was not extracted.');
+        await api.confirmDocumentCoverage(data.id,{request_key:requestKey(form),expected_basis:coverageDraft.data.basis,
+          expected_progress_version:coverageDraft.data.draft_version,decisions,original_documents_reviewed:true});
+        closeEditor();coverageDraft=null;await refresh();
+      }catch(error){fail(error,editor);}return;
+    }
     if(form.id==='goal-delegate-form'){
       try{await api.delegateGoal(data.id,delegationPayload(data,new FormData(form),requestKey(form)));closeEditor();await refresh();}catch(error){fail(error,form);}return;
     }
@@ -213,17 +249,17 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     if(!unknown&&(raw===''||value===undefined||(typeof value==='number'&&!Number.isFinite(value)))){fail(new Error('Enter a valid value or choose Not decided.'),form);return;}
     const label=String(values.get('label')).trim(),factKey=String(values.get('key')).trim(),selectedRole=String(values.get('role')),role=selectedRole==='buyer_unknown'&&!unknown?'buyer_fact':selectedRole;
     let requirement=null;
-    try {if(role==='supplier_requirement'&&!unknown)requirement=editedRequirement(activeFact?.requirement,{key:factKey,label,value,mandatory:values.has('mandatory'),operator:values.get('operator'),value_type:type},values.get('source_choice'));}
+    try {if(role==='supplier_requirement'&&!unknown)requirement=editedRequirement(activeFact?.requirement,{key:factKey,label,value,mandatory:values.has('mandatory'),operator:values.get('operator'),value_type:type,unit:String(values.get('unit')||'').trim()||null},values.get('source_choice'));}
     catch(error){fail(error,form);return;}
     const message=`${label}: ${unknown?'Not decided':raw}${values.get('statement')?'\n'+values.get('statement'):''}`;
     try{
-      const receipt=await api.goalStatement(data.id,{...payload(g,requestKey(form)+':statement'),message});
-      const fact={id:activeFact?.id||null,key:factKey,label,role,value,state:unknown?'unknown':'proposed',origin:'buyer_statement',sources:[{kind:'statement',id:receipt.statement_id,passage:unknown?`${label}: Not decided`:raw,page:null}],requirement};
+      const receipt=documentSource?{draft_version:g.draft_version}:await api.goalStatement(data.id,{...payload(g,requestKey(form)+':statement'),message});
+      const fact={id:activeFact?.id||null,key:factKey,label,role,value,state:unknown?'unknown':'proposed',origin:documentSource?'document_extraction':'buyer_statement',sources:documentSource?[documentSource]:[{kind:'statement',id:receipt.statement_id,passage:unknown?`${label}: Not decided`:raw,page:null}],requirement};
       const previous=patchFacts(g),facts=previous.some(f=>f.key===factKey)?previous.map(f=>f.key===factKey?fact:f):[...previous,fact];
       const questions=patchQuestions(g,facts).filter(q=>q.fact_key!==factKey);
       if(unknown)questions.push({fact_key:factKey,text:`What is ${label.toLowerCase()}?`,reason:`Needed to ${String(names[values.get('blocks')]).toLowerCase()}.`,blocks:[values.get('blocks')],deferrable:['check_affordability','check_availability'].includes(values.get('blocks'))});
       await api.patchGoal(data.id,{request_key:requestKey(form)+':patch',expected_draft_version:receipt.draft_version,facts,questions});
-      closeEditor();await refresh();
+      documentSource=null;closeEditor();await refresh();
     }catch(error){fail(error,form);}
     }finally{setBusy(false);}
   });
@@ -238,7 +274,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
         try{
           await completeBriefAiStep(api,data,{task:form.dataset.task,sourceDigest:form.dataset.sourceDigest,
             providerBinding:form.dataset.providerBinding,statementId:form.dataset.statement,
-            reason:String(values.get('reason')),terms:values.get('terms')==='on',requestKey:rk},()=>current()?.id===data.id,onWork,()=>{if(form.id==='goal-ai-editor-form'){closeEditor();preparingInChat=true;}});
+            reason:String(values.get('reason')),terms:values.get('terms')==='on',requestKey:rk,continueFrom:form.dataset.continueFrom},()=>current()?.id===data.id,onWork,()=>{if(form.id==='goal-ai-editor-form'){closeEditor();preparingInChat=true;}});
         }catch(error){
           const chat=preparingInChat&&current()?.id===data.id?document.querySelector('[data-goal-workspace] #goal-chat-form'):null;
           if(chat)fail(error,chat);
@@ -260,12 +296,16 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
         const message=String(values.get('message')).trim();
         onWork('Saving your message',data.id);
         const saved=await api.goalStatement(data.id,{...base,request_key:rk+':context',message});
+        // Show the durable outgoing bubble before awaiting the specialist.
+        // A failed save leaves the composer untouched; a failed reply keeps it
+        // in the conversation and never triggers another automatic request.
+        clean(form);form.reset?.();await refresh();
         onWork('Message saved · checking AI availability',data.id);
         const fresh=await api.getCase(data.id);
         if(fresh.ai_assistance?.can_send===true&&briefReplyContextReady(fresh)){onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{request_key:'context-reply:'+saved.statement_id,message});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);}
       }else if(form.id==='goal-inputs-form'){
         const files=[...form.elements.files.files];
-        const results=files.length?await upload(files,data.id):[];
+        const results=files.length?await upload(files,data.id,form.dataset.agent||'brief'):[];
         if(results.some(r=>r.error)){throw new Error('Some uploads failed. Their filenames must be explicitly recorded before continuing.');}
         const fresh=await api.getCase(data.id),fg=fresh.goal_first;
         await api.finalizeGoalInputs(data.id,{request_key:rk,expected_draft_version:fg.draft_version,expected_input_version:fg.input_version,document_ids:[...new Set([...values.getAll('document'),...results.map(r=>r.doc.id)])],skipped_document_ids:values.getAll('skip'),failed_uploads:String(values.get('failed_uploads')||'').split('\n').map(x=>x.trim()).filter(x=>x&&!results.some(r=>r.doc&&r.file.name===x)),continue_without_failed:values.has('continue_without_failed')});
@@ -282,8 +322,12 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;
     editorBasis=structuredClone(data);activeFact=null;editor.innerHTML=delegationReview(data);showEditor();return true;
   }
-  function reviewPreparation(data){
+  function reviewPreparation(data,continueFrom=null){
     editor.innerHTML='<header><h2>Review AI preparation</h2><button type="button" class="text-button" data-goal-editor-close>← Back to chat</button></header>'+renderBriefAiStep(data,'intake',null,'goal-ai-editor-form');
+    if(continueFrom){
+      editor.querySelector('header').insertAdjacentHTML('afterend','<p>Recheck saved packets and continue within the original preparation deadline. This adds no time or money.</p>');
+      editor.querySelectorAll('form,[data-goal-action="prepare"]').forEach(node=>{node.dataset.continueFrom=continueFrom;});
+    }
     showEditor();
   }
   async function click(event){
@@ -292,17 +336,26 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     const data=current(),g=data.goal_first;
     if(button.dataset.goalAction==='ai-status'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing AI status.');return true;}
     if(button.dataset.goalAction==='prepare'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before preparing this brief.');return true;}
-    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','delegate','recover','review-prepare'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','delegate','recover','review-prepare','review-continue','coverage'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
     if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
     if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
     if(button.dataset.goalReply){if(!briefReplyContextReady(data)){notice('Finish or review the current preparation before requesting a reply. Your saved message is retained.');return true;}const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);await refresh();});return true;}
     if(button.dataset.goalView){await openCase(data.id,button.dataset.goalView);return true;}
     if(button.dataset.goalFact){editFact(g.facts.find(f=>f.id===button.dataset.goalFact));return true;}
-    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document',requirement:'Existing confirmed requirement'})[s.kind]||s.kind)}${s.page?' · page '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
+    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document',requirement:'Existing confirmed requirement'})[s.kind]||s.kind)}${e(sourceLocationLabel(s,data.documents))}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
     if(button.dataset.goalProposal){const turn=data.agent_conversations.find(t=>t.id===button.dataset.goalProposal);editor.innerHTML=`<header><h2>Proposed brief changes</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close proposal">×</button></header><p>Review these proposed facts before applying. Confirmed requirements stay unchanged.</p><ul>${turn.model.proposed_patch.facts.map(f=>`<li>${e(f.label)}: ${e(shown(f.value))}</li>`).join('')}</ul><button type="button" class="button button-primary" id="goal-apply-proposal">Apply to working brief</button>${errorLine}`;showEditor();editor.querySelector('#goal-apply-proposal').onclick=async()=>{try{await api.patchGoal(data.id,{...turn.model.proposed_patch,request_key:'proposal:'+turn.id,expected_draft_version:turn.model.proposed_draft_version});closeEditor();await refresh();}catch(error){fail(error,editor);}};return true;}
+    if(button.dataset.goalAction==='requirements'){editor.innerHTML=renderSharedRequirementReview(data);showEditor(true);const back=editor.querySelector('header [data-goal-editor-close]');if(back){back.textContent='← Back to specialist';back.setAttribute('aria-label','Back to specialist');}return true;}
+    if(button.dataset.goalAction==='coverage'){
+      if(!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing document text.');return true;}
+      try{const review=await api.getDocumentCoverage(data.id);if(current()?.id!==data.id)return true;
+        coverageDraft={caseId:data.id,data:review};editorBasis=structuredClone(data);activeFact=null;
+        editor.innerHTML=renderDocumentCoverage(review);showEditor(true);
+        const back=editor.querySelector('header [data-goal-editor-close]');if(back){back.textContent='← Back to work';back.setAttribute('aria-label','Back to work');}
+      }catch(error){onError(error);}return true;
+    }
     if(button.dataset.goalAction==='add-fact'){editFact();return true;}
-    if(button.dataset.goalAction==='review-prepare'){
-      reviewPreparation(data);return true;
+    if(['review-prepare','review-continue'].includes(button.dataset.goalAction)){
+      reviewPreparation(data,button.dataset.goalAction==='review-continue'?g.preparations?.[0]?.id:null);return true;
     }
     if(button.dataset.goalAction==='delegate')return reviewDelegation();
     if(button.dataset.goalAction==='scope'){
@@ -316,7 +369,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     if(button.dataset.goalAction==='limits')return reviewLimits();
     await run(button,null,async()=>{
       if(button.dataset.goalAction==='prepare'){
-        if(data.brief_assistance?.can_send===true){closeEditor();await prepare();return;}
+        if(data.brief_assistance?.can_send===true){closeEditor();await prepare(button.dataset.continueFrom);return;}
         else {reviewPreparation(data);return;}
       }
       else if(button.dataset.goalAction==='refresh-ai'){await refresh();return;}

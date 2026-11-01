@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "backend/src/saqr/workflows/document_preparation.py",
+      "sha256": "759b6d03bfcb8abc8b07623684f04fe363d4ea52abc7288c9c03deafbf7e8818",
+      "predecessor": "before-v5/backend/src/saqr/workflows/document_preparation.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "b1b38fa784da3adaf6ecfc09b55e677799a3d2d109ab1a073686b37e45e068d4",
+      "predecessor": "before-v5/backend/src/saqr/model_service/service.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "ab3edc3c83ae301f3fa3a0ea32d586b1bf26578e5ce0835f5f9ea8a6f478feb8",
+      "predecessor": "before-v5/backend/src/saqr/model_service/providers/openai_compatible.py.gz"
+    },
+    {
+      "path": "tests/unit/test_document_passage_selection.py",
+      "sha256": "912ff7dcf87c839bf1c23b6679f61d82f9d46798017e9abe391d39fb75a8be2f",
+      "predecessor": "before-v5/tests/unit/test_document_passage_selection.py.gz"
+    }
+  ]
+}

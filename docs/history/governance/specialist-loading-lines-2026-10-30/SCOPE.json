@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-30",
+  "authority": [
+    "User approved the four proposed conversational specialist loading lines.",
+    "User additionally required a single row with no clipping."
+  ],
+  "approved_lines": {
+    "lead": "Let\u2019s turn your need into a plan.",
+    "supplier_intelligence": "Let\u2019s find you a supplier.",
+    "commercial_intelligence": "Let\u2019s find you the best value.",
+    "supplier_engagement": "Let\u2019s work toward a better deal."
+  },
+  "before_after": [
+    "Shared Opening specialist label \u2192 one approved line per canonical role, shared by visible and screen-reader feedback.",
+    "260px maximum-width label \u2192 unbroken intrinsic-width text, centred when space permits and clamped within both canvas edges.",
+    "Live canvas geometry supplies scaled left/right space for the clamp."
+  ],
+  "representations": [
+    "Loading copy, existing label styling/geometry and existing role/motion/geometry tests."
+  ],
+  "preserved": [
+    "Research and Qualification share the Explore role line.",
+    "Return wording, animation timing, selection, cases, drafts, controls and authority.",
+    "Active Outreach workspace and Dubai filter restored after checking all four roles."
+  ],
+  "files": [
+    {
+      "path": "web/src/app.js",
+      "before_sha256": "95b36a0f82457a67e4cd2bc338d31875a5882643c7e65ceeb6892610f6573e7e",
+      "after_sha256": "a7d46da8cdede933604ae28e01dd1576d3617ff9eddf8c3bf8cb98764acf01bc"
+    },
+    {
+      "path": "web/src/agents/orbit.js",
+      "before_sha256": "908b6e98664fda68d3976c0680311e9451f18df04f20a20eb600202f3546d22a",
+      "after_sha256": "cfd419e61b15ab530abb885e07d706d12c1f479602f3e91cdef92c0532e66441"
+    },
+    {
+      "path": "web/src/agents/orbit.css",
+      "before_sha256": "9a633a09925d307d78508845a4c7e687675d3d3e9a022aa59cf1d36a86c961ca",
+      "after_sha256": "f0910c8be28e64c218d4967896cf45c59ed5ce923546eff373cd852a5fd17c83"
+    },
+    {
+      "path": "web/tests/inline-agent-panel.test.js",
+      "before_sha256": "c1ca754913ca0a05f49a5c6fa1f484bd7c4d0cc29ea7b31c5451e9ab76161d2c",
+      "after_sha256": "fe2f742ee4b14186481da257726307b3b1c3d5c930ff62faf6e3fc72c7a328ec"
+    },
+    {
+      "path": "web/tests/agent-orbit.test.js",
+      "before_sha256": "0a68be33aa5ef6b26ca968a69bbd0dd97be1c045fd5507f43d05b82d76531ede",
+      "after_sha256": "19aef8492ecaa374e662c645e97e053cc9d406c1dd062d1c4abf6e0887dbe673"
+    }
+  ],
+  "predecessor": "Exact prior bytes in BEFORE.json.gz.",
+  "excluded": [
+    "Proposal, role contract, branding, backend, external actions, exports and runtime permissions."
+  ],
+  "delivery": "Local source and preview; no commit, push or merge."
+}

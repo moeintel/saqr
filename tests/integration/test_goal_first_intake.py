@@ -60,6 +60,43 @@ def test_meaningful_goal_saves_without_invented_facts_authority_or_model_call(cl
     assert len(client.app.state.database.fetch_all('SELECT * FROM cases')) == 1
 
 
+@pytest.mark.parametrize('capability', ['brief', 'research', 'qualification', 'comparison', 'outreach'])
+def test_direct_capabilities_create_one_neutral_case_with_no_implicit_work(client, capability):
+    enable(client)
+    payload = {'goal': 'Review the synthetic sourcing request', 'request_key': 'direct-' + capability,
+               'entry_intent': 'specialist_task', 'entry_capability': capability,
+               'has_initial_attachments': True, 'initial_attachment_count': 1}
+    response = client.post('/api/sourcing-tasks', json=payload)
+    assert response.status_code == 201, response.text
+    view = response.json(); case = view['id']; db = client.app.state.database
+    assert view['goal_first']['entry_intent'] == 'specialist_task'
+    assert view['goal_first']['input_state'] == 'awaiting_inputs'
+    assert view['agent_entries'][capability]['first']['kind'] == 'user_direct_new'
+    assert view['mandate']['allowed_actions'] == [] and not view['mandate']['purchase_authority']
+    assert view['completion'] == {} and view['run'] is None
+    assert not db.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (case,))
+    assert not db.fetch_all('SELECT * FROM actions WHERE case_id=?', (case,))
+    again = client.post('/api/sourcing-tasks', json=payload)
+    assert again.status_code == 201 and again.json()['id'] == case
+    assert len(db.fetch_all('SELECT * FROM cases')) == 1
+    from saqr.contracts.roles import OWNERS
+    upload = client.post(f'/api/cases/{case}/documents',
+        params={'agent': OWNERS[capability], 'capability': capability, 'request_key': 'input-' + capability},
+        files={'file': ('synthetic.txt', b'Synthetic sourcing context', 'text/plain')})
+    assert upload.status_code == 201, upload.text
+    refreshed = client.get(f'/api/cases/{case}/working-brief').json()
+    settlement = client.post(f'/api/cases/{case}/working-brief/inputs/finalize', json={
+        'request_key': 'settle-' + capability, 'expected_draft_version': refreshed['draft_version'],
+        'expected_input_version': refreshed['input_version'], 'document_ids': [upload.json()['id']]})
+    assert settlement.status_code == 200, settlement.text
+    after = client.get(f'/api/cases/{case}').json()
+    assert after['goal_first']['input_state'] == 'ready'
+    assert after['id'] == case and not after['goal_first'].get('coordination')
+    assert after['run']['status'] == 'needs_buyer'  # The native input check is not a delegated run.
+    assert not db.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (case,))
+    assert not db.fetch_all('SELECT * FROM actions WHERE case_id=?', (case,))
+
+
 @pytest.mark.parametrize('goal', ['', ' ', 'ab'])
 def test_empty_or_uninformative_goal_is_rejected(client, goal):
     enable(client)

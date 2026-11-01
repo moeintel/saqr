@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-30",
+  "authority": "User requested the Opening text be just Opening specialist.",
+  "before": "Opening <specialist name>\u2026",
+  "after": "Opening specialist",
+  "representations": [
+    "Visible loading label and shared screen-reader announcement.",
+    "Existing tests cover the identical wording for all five capabilities."
+  ],
+  "preserved": [
+    "Return-to-agents wording, all animations, selection, case behavior and runtime authority."
+  ],
+  "files": [
+    {
+      "path": "web/src/app.js",
+      "before_sha256": "2c70f25be687da43dee54472612bf78337ff82d5e3c20c117980540f646d123d",
+      "after_sha256": "95b36a0f82457a67e4cd2bc338d31875a5882643c7e65ceeb6892610f6573e7e"
+    },
+    {
+      "path": "web/tests/inline-agent-panel.test.js",
+      "before_sha256": "4472f03c470fa25f84b4858de9a6469c61c09ddf8f5be5511cc7236eb348187d",
+      "after_sha256": "c1ca754913ca0a05f49a5c6fa1f484bd7c4d0cc29ea7b31c5451e9ab76161d2c"
+    }
+  ],
+  "predecessor": "Exact source bytes in BEFORE.json.gz.",
+  "delivery": "Local source and preview; no commit, push or merge."
+}

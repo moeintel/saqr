@@ -29,7 +29,7 @@ test('one persistent header owns all global controls, with content actions retai
  assert.equal((shell.match(/data-workspace-theme/g)||[]).length,1);
  for(const content of [renderSourcingDesk([]),renderIntroduction(),renderUsageWorkspace({roles:['buyer']}),renderSettingsCenter({section:'appearance'}),...['cases','suppliers','quotations','knowledge'].map(p=>renderPortfolioWorkspace(p))])assert.doesNotMatch(content,/data-workspace-theme|data-workspace-profile|<h1/);
  for(const path of ['index.html','ai-project/index.html']){const html=read(path);assert.equal((html.match(/id="workspace-header"/g)||[]).length,1);assert.equal((html.match(/id="workspace-navigation"/g)||[]).length,1);assert.match(html,/workspace-shell.css/);}
- assert.match(renderSourcingDesk([]),/<h2>Sourcing overview<\/h2><button[^>]+data-action="new-request"/);
+ assert.match(renderSourcingDesk([]),/<h2 class="command-section-title" id="command-cases-heading">Your cases <span class="count">0<\/span><\/h2>/);
 });
 test('all settings and specialist headings use the same header contract',()=>{
  for(const [id,def] of Object.entries(settingsPages)){
@@ -79,5 +79,17 @@ test('project direct entry reads saved appearance without modifying independent 
   vm.runInNewContext(source.slice(start,end)+'this.readProfile=readWorkspaceProfile;',ctx);await ctx.readProfile();
   if(fail){assert.equal(ctx.verifiedProfile,null);assert.match(notices.at(-1),/Cached appearance is retained/);}else{assert.equal(ctx.verifiedProfile,saved);assert.equal(JSON.parse(cache['saqr.visualProfile']).style,'command');assert.equal(cache['saqr.textScale'],'larger');}
   assert.equal(cache['saqr.projectAppearance.v1'],'document-sentinel');
+ }
+});
+
+
+test('compact workspace information keeps native status and actions in a labelled popover',()=>{
+ for(const project of [false,true]){
+  const html=renderWorkspaceNavigation({project});
+  assert.match(html,/<button[^>]*popovertarget="workspace-info"[^>]*aria-label="Workspace details"[^>]*><span aria-hidden="true">!<\/span>/);
+  assert.match(html,/<section id="workspace-info"[^>]*popover aria-labelledby="workspace-info-heading"/);
+  for(const id of ['runtime-status','session-status','load-demo']) assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1);
+  assert.match(html,/Commercial authority stays with you/);
+  if(project) assert.match(html,/id="load-demo" hidden/);
  }
 });

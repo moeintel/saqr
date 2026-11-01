@@ -1,11 +1,16 @@
 import {escapeHtml as e} from '../comparisons/table.js';
 
-// A trail of application events. No simulated model reasoning or timed stages.
+// Actual application events; successful feedback is temporary, failures persist.
 export function createBriefWork({render,now=()=>Date.now(),schedule=fn=>setInterval(fn,1000),cancel=id=>clearInterval(id)}) {
   let work=null,timer=null;
-  const sync=()=>render(work?{...work,elapsed:Math.max(0,Math.floor(((work.ended??now())-work.started)/1000))}:null);
+  const stop=()=>{if(timer!==null)cancel(timer);timer=null;};
+  const sync=()=>{
+    if(work&&!work.active&&!work.failed&&now()-work.ended>=2000){work=null;stop();}
+    render(work?{...work,elapsed:Math.max(0,Math.floor(((work.ended??now())-work.started)/1000))}:null);
+  };
   function begin(caseId=null) {
     if(work?.active)return;
+    stop();
     work={caseId,active:true,started:now(),steps:[],failed:false};timer=schedule(sync);sync();
   }
   return {begin,sync,step(label,caseId=null){
@@ -15,12 +20,11 @@ export function createBriefWork({render,now=()=>Date.now(),schedule=fn=>setInter
     sync();
   },fail(){if(work?.active){work.failed=true;sync();}},finish(){
     if(!work?.active)return;
-    work.active=false;work.ended=now();cancel(timer);timer=null;sync();
+    work.active=false;work.ended=now();if(work.failed||!work.steps.length)stop();sync();
   }};
 }
 export function renderBriefWork(work) {
   if(!work?.steps.length)return '';
   const summary=work.active?work.steps.at(-1):work.failed?'Step needs attention':'Saved';
-  const steps=work.active?work.steps.slice(-3):work.steps;
-  return `<section class="brief-work-trail" aria-label="Application work"><div class="brief-work-status"><span class="brief-work-dot" ${work.active?'data-active="true"':''} aria-hidden="true"></span><span data-brief-work-label>${e(summary)}</span><time aria-label="Elapsed time">${work.elapsed}s</time></div><ol aria-label="Work steps">${steps.map((label,i)=>`<li ${work.active&&i===steps.length-1?'aria-current="step"':''}>${e(label)}</li>`).join('')}</ol></section>`;
+  return `<div class="brief-work-status${work.active?' is-active':work.failed?' is-attention':' is-saved'}">${work.active?'<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>':`<span aria-hidden="true">${work.failed?'!':'✓'}</span>`}<span data-brief-work-label>${e(summary)}</span></div>`;
 }

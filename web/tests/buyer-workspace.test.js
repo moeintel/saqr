@@ -221,7 +221,7 @@ test("regional command presents recorded cases and the next real action", () => 
     execution: { case_processing: false, confirmed_executing_role: null, state: "not_started" },
   });
   const html = renderSourcingDesk([item]);
-  assert.equal(sourcingDeskHeading([item]).title,'Your sourcing work, in focus.');
+  assert.equal(sourcingDeskHeading([item]).title,'Your sourcing command.');
   assert.match(html, /Current cases/);
   assert.doesNotMatch(html, /Needs your attention/);
   assert.match(html, /Your sourcing specialists/);
@@ -233,7 +233,7 @@ test("regional command presents recorded cases and the next real action", () => 
   assert.match(html, /UAE-wide · emirate not specified/);
   assert.match(html, /brief needs your judgment/i);
   assert.match(html, /Commercial authority remains with the buyer/);
-  assert.match(html, /does not invent location, progress, savings or confidence/i);
+  assert.doesNotMatch(html, /Source and assignment details/);
   assert.doesNotMatch(html, /data-(?:confidence|savings)-score/i);
 });
 
@@ -250,10 +250,9 @@ test("recorded command does not turn a processing case into a live specialist cl
     summary: { as_of: asOf, counts: { cases: 1, processing_cases: 1 }, roles: [{ assignments: 1 }] },
   });
   assert.match(html, /Case processing/);
-  assert.match(html, /executing specialist role is not confirmed/i);
+  assert.match(html, /Processing and role execution are shown only when confirmed/);
   assert.doesNotMatch(html, /Working now/);
-  assert.match(html, /Processing cases/);
-  assert.match(html, /1 assignment/);
+  assert.match(html, /Case processing/);
 });
 
 test("portfolio workspaces preserve source context and controlled empty states", () => {
@@ -349,7 +348,7 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.doesNotMatch(html, /Replay flight/);
   assert.doesNotMatch(html, /falcon-flight|al-hurr-flight\.png|replay-falcon/);
   assert.match(html, /class="regional-agent-route"/);
-  assert.match(html, /class="agent-role-icon"/);
+  assert.match(html, /class="regional-map-agent-object"/);
   assert.match(html, /data-agent-stage="brief"/);
   assert.match(html, /data-agent-stage="research"/);
   assert.doesNotMatch(html, /class="staff-badge" data-agent-stage="qualification"/);
@@ -369,8 +368,8 @@ test("recorded cases remain the truthful default, including a load failure", () 
   assert.match(html, /data-desk-mode="recorded" aria-pressed="true"/);
   assert.match(html, /Explore illustrative scenario/);
   assert.match(html, /Saved cases could not be loaded/);
-  assert.match(html, /RECORDED CASES UNAVAILABLE/);
-  assert.match(html, /<dt>Open cases<\/dt><dd>—<\/dd>/);
+  assert.match(html, /Saved cases unavailable/);
+  assert.match(html, /<span class="count">Unavailable<\/span>/);
   assert.doesNotMatch(html, /10 illustrative cases/);
 });
 
@@ -504,7 +503,44 @@ test("journey records only stages supported by saved case artifacts", () => {
   assert.match(html, /Define/);
   assert.match(html, /Explore/);
   assert.equal((html.match(/class="journey-stage complete/g) || []).length, 1);
-  assert.equal((html.match(/class="journey-stage current/g) || []).length, 1);
+  assert.doesNotMatch(html, /journey-stage current|aria-current="step"/);
+  for (const capability of ["brief","research","qualification","outreach","comparison"]) assert.match(html, new RegExp(`data-agent-stage="${capability}"[^>]*data-view="agent-${capability}"`));
+});
+
+test("goal-first work areas do not imply a mandatory sequence or confirm proposed facts", () => {
+  const item = caseRecord({requirements:{requirements:[]},current_requirements:[],run:null,goal_first:{facts:[{state:'proposed'}],confirmed_requirement_version:null}});
+  const journey = recordedJourney(item);
+  assert.equal(journey.recorded[0],true);
+  assert.equal(journey.completed[0],false);
+  const html=renderCaseJourney(item);
+  assert.match(html,/Case records · work areas can be used independently/);
+  assert.match(html,/Define: Case records available/);
+  assert.doesNotMatch(html,/journey-index|aria-current="step"/);
+  assert.equal((html.match(/data-agent-stage=/g)||[]).length,5);
+  for (const capability of ['brief','research','qualification','outreach','comparison'])
+    assert.match(html, new RegExp(`data-agent-stage="${capability}"[^>]*data-view="agent-${capability}"`));
+});
+
+test("goal-first shared records do not claim that a specialist performed the work", () => {
+  const item = caseRecord({goal_first:{facts:[],confirmed_requirement_version:null},run:null,
+    agent_activity:{},suppliers:[{id:'manual',name:'Buyer supplied'}],
+    quotations:[{supplier_id:'manual',revision:1}],messages:[],latest_decision_package:null});
+  const html=renderCaseJourney(item);
+  assert.match(html,/Explore: Case records available/);
+  assert.match(html,/Engage: Case records available/);
+  assert.doesNotMatch(html,/Explore: (?:Complete|Working)|Engage: (?:Complete|Working)/);
+});
+
+test("supplier simulation is clearly labelled and limited to constructed prototype cases", () => {
+ const item=caseRecord({data_label:'development_fixture',goal_first:{},suppliers:[{id:'supplier-1',name:'Synthetic supplier',data_label:'development_fixture'}],drafts:[{id:'draft-1',supplier_id:'supplier-1',surface:'rfq',status:'proposed',body:'A synthetic draft',source_ids:[],model:{},requirement_version:2}]});
+ const prototype=renderTab(item,'agent-outreach','supplier-1',{health:{prototype:{simulation_available:true}}});
+ assert.match(prototype,/data-simulate-draft="draft-1"/);
+ assert.match(prototype,/No message is sent and the reply needs your review/);
+ assert.doesNotMatch(prototype,/id="message-form"/);
+ const ordinary=renderTab({...item,data_label:'user_supplied'},'agent-outreach','supplier-1',{health:{prototype:{simulation_available:true}}});
+ assert.doesNotMatch(ordinary,/data-simulate-draft=/);
+ assert.doesNotMatch(renderTab(item,'agent-outreach','supplier-1',{health:{prototype:{}}}),/data-simulate-draft=/);
+ assert.doesNotMatch(renderTab(item,'agent-outreach','supplier-1',{health:{}}),/data-simulate-draft=/);
 });
 
 test("a current decision package activates the recorded Decide stage", () => {
@@ -516,7 +552,7 @@ test("a current decision package activates the recorded Decide stage", () => {
     },
   });
   assert.deepEqual(recordedJourney(item).recorded, [true, true, true, true, true]);
-  assert.match(renderCaseJourney(item), /aria-current="step"[^>]*><span class="journey-index">05/);
+  assert.match(renderCaseJourney(item), /Decide: Decision ready/);
 });
 
 test("a manually uploaded offer does not complete other agents", () => {

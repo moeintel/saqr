@@ -264,7 +264,7 @@ def create_app(
             case_id, suffix = match.group(1), match.group(2) or ""
             if suffix.startswith('provider-data') and method!='GET':
                 return 'data:approve',case_id
-            if suffix in {'working-brief/decisions', 'working-brief/confirm', 'working-brief/control', 'working-brief/research-scope', 'working-brief/recover-preparation'} and method != 'GET':
+            if suffix in {'working-brief/decisions', 'working-brief/confirm', 'working-brief/control', 'working-brief/research-scope', 'working-brief/recover-preparation', 'working-brief/document-coverage'} and method != 'GET':
                 return 'case:control',case_id
             if method == "GET":
                 return "case:view", case_id
@@ -460,16 +460,19 @@ def create_app(
 
     @app.get('/api/settings/runtime-control')
     def runtime_control():
-        return RuntimeControl(database).snapshot()
+        from saqr.model_service.readiness import execution_blocker
+        return {**RuntimeControl(database).snapshot(), 'execution_blocker': execution_blocker(flow.model)}
 
     @app.post('/api/settings/runtime-control/{action}')
     def change_runtime(action: str, payload: dict[str,Any], request: Request):
         runtime=RuntimeControl(database)
         common=dict(actor=request.state.principal.id,expected_version=payload.get('expected_version'),reason=payload.get('reason',''))
-        if action=='policy':return runtime.configure(payload.get('policy',{}),**common)
-        if action=='drain':return runtime.set_draining(**common)
-        if action=='resume':return runtime.resume(**common)
-        raise ValueError('Choose policy, drain or resume')
+        if action=='policy':result=runtime.configure(payload.get('policy',{}),**common)
+        elif action=='drain':result=runtime.set_draining(**common)
+        elif action=='resume':result=runtime.resume(**common)
+        else:raise ValueError('Choose policy, drain or resume')
+        from saqr.model_service.readiness import execution_blocker
+        return {**result, 'execution_blocker': execution_blocker(flow.model)}
 
     @app.post('/api/runtime-operations/{operation_id}/reconcile')
     def reconcile_runtime(operation_id: str,payload: dict[str,Any],request: Request):
@@ -655,16 +658,23 @@ def create_app(
 
     @app.get("/api/runtime-status")
     def runtime_status() -> dict[str, Any]:
+        from saqr.model_service.readiness import execution_blocker
         return {
             "status": "ok",
             "product": "Saqr",
             "database": "sqlite",
             "model": getattr(flow.model, "model_id", "not_configured"),
             "model_configured": flow.model.configured,
+            "execution_blocker": execution_blocker(flow.model),
             "mailbox": "sandbox",
             "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
             "external_actions": "disabled",
+            "document_coverage_available": True,
+            "document_coverage_version": 2,
             "goal_first_entry": settings.goal_first_enabled(),
+            **({'prototype': {**{k: v for k, v in app.state.prototype.snapshot().items() if k != 'attempts'},
+                               'simulation_available': bool(getattr(app.state, 'prototype_simulation_available', False))}}
+               if getattr(app.state, 'prototype', None) else {}),
             "research_categories": catalogue.names(),
             "validated_scope": {
                 "category": declared_scope["category"],

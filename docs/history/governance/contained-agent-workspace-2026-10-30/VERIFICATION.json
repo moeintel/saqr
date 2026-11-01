@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-30",
+  "scope": "SCOPE.json",
+  "checks": {
+    "focused_geometry": "14 passed; both views across five width/reading configurations",
+    "frontend_syntax": "passed",
+    "frontend_tests": "1025 passed, 0 failed",
+    "frontend_build": "passed",
+    "protected_bytes": "180 exact matches",
+    "temporary_files": "removed"
+  },
+  "browser": {
+    "beforeReturn": {
+      "column": 827.03125,
+      "left": 253.984375,
+      "searchX": 1105,
+      "searchY": 193.02734375
+    },
+    "roster": {
+      "column": 827.03125,
+      "left": 253.984375,
+      "motion": null,
+      "searchX": 1105,
+      "searchY": 193.02734375,
+      "view": "roster"
+    },
+    "reopened": {
+      "cards": 4,
+      "column": 827.03125,
+      "left": 253.984375,
+      "motion": null,
+      "overflow": false,
+      "panel": 827.03125,
+      "region": "Dubai",
+      "searchX": 1105,
+      "searchY": 193.02734375,
+      "view": "workspace"
+    },
+    "narrowPreview": {
+      "width": 500,
+      "cardRows": 2,
+      "connectionsWidth": 500,
+      "scrollWidth": 500
+    }
+  },
+  "observed": [
+    "Live expanded panel width equals original roster column width.",
+    "Left edge and Search bounds remain identical through return and reopening.",
+    "Four existing cards, Research/Qualification buttons and Dubai filter remain present.",
+    "Animation settles without console errors or page overflow.",
+    "Static 500px component preview uses two card rows, full-width Connections below header and no horizontal overflow."
+  ],
+  "limitations": [
+    "Narrow check is an isolated rendered-component preview, not a second live application session.",
+    "No task submitted, case created, user preference changed, provider invoked or live supplier action performed."
+  ]
+}

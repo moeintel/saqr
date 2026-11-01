@@ -1,0 +1,77 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr
+plugins: cov-7.1.0, anyio-4.15.1
+collected 705 items
+
+../tests/integration/test_action_readiness.py .......................... [  3%]
+...............                                                          [  5%]
+../tests/integration/test_agent_dashboard.py ...                         [  6%]
+../tests/integration/test_automatic_supplier_discovery.py .............. [  8%]
+.                                                                        [  8%]
+../tests/integration/test_brief_draft_commands.py ...................... [ 11%]
+...........                                                              [ 13%]
+../tests/integration/test_category_catalogue.py ......                   [ 13%]
+../tests/integration/test_complete_source_review.py ..............       [ 15%]
+../tests/integration/test_coordination_execution.py ..........           [ 17%]
+../tests/integration/test_derived_coverage.py ..........                 [ 18%]
+../tests/integration/test_draft_records_flow.py .                        [ 18%]
+../tests/integration/test_explicit_correction_updates.py ...             [ 19%]
+../tests/integration/test_goal_first_workflow.py .............           [ 21%]
+../tests/integration/test_ifm_answer_phase_flow.py ..                    [ 21%]
+../tests/integration/test_ifm_review_deadline.py ......                  [ 22%]
+../tests/integration/test_keyed_quote_candidates.py .................... [ 25%]
+....                                                                     [ 25%]
+../tests/integration/test_long_source_review.py ........................ [ 29%]
+........                                                                 [ 30%]
+../tests/integration/test_market_validation_repairs.py .........         [ 31%]
+../tests/integration/test_native_review_basis_flow.py .......            [ 32%]
+../tests/integration/test_owned_research_flow.py ......                  [ 33%]
+../tests/integration/test_prototype_allowance.py ..........              [ 34%]
+../tests/integration/test_report_consistency.py ......                   [ 35%]
+../tests/integration/test_requirement_screening.py ..................... [ 38%]
+..........................                                               [ 42%]
+../tests/integration/test_research_conversation.py .........             [ 43%]
+../tests/integration/test_research_methods.py .........                  [ 44%]
+../tests/integration/test_review_format_correction.py ................   [ 47%]
+../tests/integration/test_shared_budget.py ............................. [ 51%]
+....                                                                     [ 51%]
+../tests/integration/test_unsent_format_resume.py ........               [ 52%]
+../tests/recovery/test_production_replay.py .                            [ 53%]
+../tests/security/test_catalogue_access.py ..                            [ 53%]
+../tests/security/test_knowledge_reuse.py .                              [ 53%]
+../tests/security/test_local_research_activation.py .......              [ 54%]
+../tests/unit/test_bounded_research_transport.py .....                   [ 55%]
+../tests/unit/test_brief_chat_contract.py ..........................     [ 58%]
+../tests/unit/test_brief_preparation_bound.py .........                  [ 60%]
+../tests/unit/test_brief_records.py .................................... [ 65%]
+.                                                                        [ 65%]
+../tests/unit/test_commercial_ranking.py .....                           [ 66%]
+../tests/unit/test_conversation_bound.py ............................... [ 70%]
+........................                                                 [ 73%]
+../tests/unit/test_goal_first_ifm_transport.py ......................... [ 77%]
+......                                                                   [ 78%]
+../tests/unit/test_ifm_draft_records.py ................................ [ 82%]
+.............                                                            [ 84%]
+../tests/unit/test_ifm_review_completion.py ...................          [ 87%]
+../tests/unit/test_index_first_baseline.py ..                            [ 87%]
+../tests/unit/test_native_review_basis.py ......................         [ 90%]
+../tests/unit/test_reranking_contracts.py ...............                [ 92%]
+../tests/unit/test_research_intake_shallow.py .......................... [ 96%]
+..............                                                           [ 98%]
+../tests/unit/test_storage_hardening.py ..........                       [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/integration/test_automatic_supplier_discovery.py::test_received_oversized_item_does_not_abandon_other_admitted_archives
+  /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr/backend/.venv/lib/python3.14/site-packages/tld/utils.py:209: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    local_file = codecs_open(local_path, "r", encoding="utf8")
+
+tests/unit/test_bounded_research_transport.py::test_model_child_uses_requested_socket_deadline_without_hidden_five_second_cap
+  <frozen runpy>:128: RuntimeWarning: 'saqr.model_service.providers.transport' found in sys.modules after import of package 'saqr.model_service.providers', but prior to execution of 'saqr.model_service.providers.transport'; this may result in unpredictable behaviour
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 705 passed, 3 warnings in 586.72s (0:09:46) ==================

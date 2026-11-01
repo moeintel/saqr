@@ -48,7 +48,7 @@ test('all five project destinations are native panels with one selected tab on d
   assert.equal(downloads.length,2);
   for(const [,attributes,body] of downloads){
    assert.match(body,/<svg[^>]*class="project-download-artwork"[^>]*aria-hidden="true"/);
-   assert.match(body,/<span data-pdf-label>DOWNLOAD (?:PDF|PPT)<\/span>/);
+   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : ['nlp-proposal','appendix'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>v2\.9 PDF<\/span>/);
    assert.match(attributes,/data-pdf-filename="[^"<>]+\.(?:pdf|pptx)"/);
   }
   assert.match(header,/role="status" aria-live="polite" data-pdf-status/);
@@ -113,12 +113,12 @@ test('topic number navigation follows original order without wrapping or guessin
  assert.equal(courseTopicNavigation(ids,'unknown'),null);assert.equal(courseTopicNavigation([],ids[0]),null);
 });
 
-test('the project sidebar keeps its existing status readable without a disclosure',()=>{
+test('the project sidebar keeps its existing status accessible through the shared information popover',()=>{
  const project=renderWorkspaceNavigation({project:true});
  assert.doesNotMatch(project,/<details|<summary/);assert.match(project,/Runtime status is not checked/);
  assert.match(project,/Local workspace · sandbox mailbox/);assert.match(project,/id="load-demo" hidden/);
  assert.doesNotMatch(renderWorkspaceNavigation(),/<details|<summary/);
- assert.match(renderWorkspaceNavigation(),/data-record-section class="workspace-details"/);
+ assert.match(renderWorkspaceNavigation(),/id="workspace-info" class="workspace-details" popover/);
 });
 
 

@@ -1,0 +1,227 @@
+--- a/web/src/cases/delegation.js
++++ b/web/src/cases/delegation.js
+@@ -5,7 +5,8 @@
+ export function delegationSummary(data) {
+   const coordination=data.goal_first?.coordination;
+   if(!coordination)return '<p class="small-note">Brief and specialist work stay independent until you delegate a reviewed scope.</p>';
+-  const decisions=Object.values(coordination.decisions||{}),last=decisions.at(-1),status=coordination.effective_status||coordination.status;
++  // Saved JSON sorts opaque keys; the native admission slot owns chronology.
++  const decisions=Object.values(coordination.decisions||{}).sort((a,b)=>(a.slot||0)-(b.slot||0)),last=decisions.at(-1),status=coordination.effective_status||coordination.status;
+   return `<section class="delegation-summary" aria-label="Case delegation"><h3>${e(labels[status]||status)}</h3><p>${e(coordination.scope)}</p><dl class="goal-limits"><div><dt>Lead decisions</dt><dd>${coordination.decisions_used} / ${coordination.max_decisions}</dd></div><div><dt>Work items</dt><dd>${coordination.work_items_used} / ${coordination.max_work_items}</dd></div><div><dt>Original deadline</dt><dd>${e(new Date(coordination.deadline).toLocaleString('en-GB',{timeZone:'Asia/Dubai'}))} · UAE</dd></div></dl>${last?`<div role="status"><strong>${e(last.status)}</strong><p>${e(last.content?.reason||last.reason||'Decision awaiting review')}</p>${last.content?.buyer_question?`<p><strong>Needs your decision</strong> · ${e(last.content.buyer_question)}</p>`:''}${last.content?.claims?.length?`<ul>${last.content.claims.map(claim=>`<li><strong>${e(claim.kind)}</strong> · ${e(claim.text)}</li>`).join('')}</ul>`:''}</div>`:''}${coordination.close_reason?`<p>Closed: ${e(coordination.close_reason)}</p>`:''}<span class="context-help" tabindex="0" title="Pause preserves usage and the original deadline. Closing releases the case for independent work only after native work and accounting are settled. A new scope never replenishes prior usage.">About these limits ⓘ</span></section>`;
+ }
+ export function delegationReview(data) {
+--- a/web/tests/case-modes.test.js
++++ b/web/tests/case-modes.test.js
+@@ -27,3 +27,13 @@
+  const values=new FormData();values.append('action','qualify_supplier');values.set('scope','Review these exact requirements');values.set('deadline',new Date(Date.now()+60000).toISOString());values.set('max_decisions','2');values.set('max_work_items','1');
+  assert.equal(delegationPayload(expired,values,'replacement').replaces_run_id,'old-run');
+ });
++
++test('delegation shows the newest admitted decision even when saved keys sort in reverse time',()=>{
++ const coordination={status:'active',scope:'Review equipment',deadline:'2026-10-31T16:58:00Z',decisions_used:2,max_decisions:4,work_items_used:3,max_work_items:5,
++  decisions:{a_later:{slot:2,status:'reviewed',content:{reason:'Prepare the selected supplier request.'}},z_earlier:{slot:1,status:'reviewed',content:{reason:'Refresh stale qualification first.'}}}};
++ const before=JSON.stringify(coordination);
++ const html=delegationReview({...data,goal_first:{...data.goal_first,coordination}});
++ assert.match(html,/Prepare the selected supplier request/);
++ assert.doesNotMatch(html,/Refresh stale qualification first/);
++ assert.equal(JSON.stringify(coordination),before);
++});
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -6,15 +6,27 @@
+ 
+ The isolated [prototype runbook](prototype.md) describes the synthetic workspace and finite real-AI allowance. Its outcomes must be read from its retained validation record; implementation alone establishes no successful model run. The historical UI, trial and course-coverage entries below describe their own dates, not additional current controls. Current desktop layout preserves the falcon, prominent Lead, three specialist cards, aligned compact case rail and animated inline specialist workspace.
+ 
++## Verified bounded synthetic prototype · 31 October 2026
++
++The user-directed continuation completed a fresh isolated real-IFM run under **32 requests / AED 3 internal estimate / 20 minutes**, first limit wins. It used **16 requests**, **42,488 input + 53,651 output units**, and **AED 0.096139** in internal accounting estimates. Every request has settled reported usage; pending and uncertain counts are zero. Provider billing is not inferred from these positive internal rates. The saved application is now **inspection-only** at `http://127.0.0.1:4319/?view=desk`.
++
++Four independent advisory conversations, native Qualification, deterministic Comparison and an unsent supplier draft completed. The Lead passed two complete decision reviews and executed three native work items: qualification, comparison and an unsent quotation request. It then returned missing facts to the buyer (`needs_buyer`). This verifies bounded coordination and the buyer handoff, not autonomous purchase or acceptance.
++
++Unified Saved-only Research admitted the real records-v2 response, then correctly rejected one unsupported rationale among eleven reviewed items. Its existing single correction rewrote the rationale; **all eleven material items passed a complete fresh support review**. Native Research stopped at `diminishing_returns`, with one candidate and a **provisional Partial** result: supplier availability and delivery remain unconfirmed. Supported text is not supplier qualification or market coverage. No failure was replaced by authored output.
++
++The same investigation needed five explicitly allocated minutes from the unchanged overall window. Its deadline became **20:57:49 Dubai**, below the unchanged **20:58:07 Dubai** whole-run deadline; it finished at **20:48:30**. The native paused-unified time control now extends only explicitly added minutes, without restoring elapsed time or requests. New prototype investigations allocate at most fifteen whole minutes within the remaining whole-run window. The delegation UI now orders decisions by native admission slot, so opaque JSON keys cannot display an older decision as the latest. The rendered review exposed a narrow results column: specialist conversations and results now stack within a fleet column at most 960px wide; wider columns reserve at least 20rem for results. Fleet alignment, theme and motion remain.
++
++The original first-stage validation file, rejected review, prior thirteen requests and receipts remain exact. The first three workspaces also remain unchanged, including their historical unknown receipts. The simulated reply still requires buyer review; outbox count is zero. Current evidence, checks, source diff and preservation proofs are in the [verification audit](history/governance/prototype-verification-4-2026-10-31/REPORT.md). This is a synthetic functional result, not independent sourcing quality, production readiness, supplier authority, faculty acceptance or permission for further inference.
++
+ ## Structural prototype repair · 31 October 2026
+ 
+ The previous prototype unintentionally exercised a nonunified Research fixture path. New workspaces now use the current unified Saved-only workflow over one authored fixture page in the isolated owned index, with exact corpus approval and no live acquisition. Every new IFM draft/review stream requests terminal usage through a frozen admission marker. Earlier workspaces and their failed/unknown attempts remain unchanged.
+ 
+ Lead decision v5/support review v3 fix a prompt/validation mismatch: concise new reasons without claims now receive complete support review instead of being rejected before review. Review includes the selected native action, and commercial offers link to native assessments through the same opaque supplier reference when disclosure is permitted. Failed reviews preserve safe stage/item verdict diagnostics; schema failures preserve only safe contract structure, never rejected prose or source values.
+ 
+-The repair is checked through native workflows and authored offline HTTP responses, including the actual provider response parser. It does **not** establish that IFM now produces a valid Research answer or a supported final Lead decision. Earlier rejected bodies were not retained, so their exact offending field/claim remains unknown. The provider allowance has expired; no further real request ran. Software results, browser checks, unchanged-ledger proofs and scope are recorded in the [structural repair audit](history/governance/prototype-structural-repair-2026-10-31/REPORT.md).
+-
+-## Latest real-model verification · 31 October 2026
++At that checkpoint, the repair was checked through native workflows and authored offline HTTP responses, including the actual provider response parser. It did **not** establish that IFM now produces a valid Research answer or a supported final Lead decision. Earlier rejected bodies were not retained, so their exact offending field/claim remains unknown. The earlier provider allowance had expired; that repair phase made no further real request. The separately bounded verification above supersedes its acceptance status. Software results, browser checks, unchanged-ledger proofs and scope are recorded in the [structural repair audit](history/governance/prototype-structural-repair-2026-10-31/REPORT.md).
++
++## Earlier real-model verification · 31 October 2026
+ 
+ The owner confirmed free IFM service and explicitly approved an isolated repair-verification workspace capped at **32 additional requests, AED 3 internal accounting estimate and 20 minutes**, within the earlier overall deadline. It admitted **10 requests**, all with reported terminal usage: **28,209 input + 38,520 output units**, accounting estimate **AED 0.066729**, no new unsettled reservation and no outbox message. Its source results are retained at `http://127.0.0.1:4318/?view=desk`, reopened with model dispatch disabled. The positive AED 1/million input and output rates are conservative internal bounds, not observed provider prices or invoices.
+ 
+--- a/docs/prototype.md
++++ b/docs/prototype.md
+@@ -4,17 +4,17 @@
+ 
+ ## Open and inspect
+ 
+-Open **http://127.0.0.1:4318/?view=desk**. Its private runtime directory is `/Users/moe/.codex/prototypes/saqr-2026-10-31-v3-validation-3`, outside version control. `prototype.json` identifies the five constructed cases; `validation.json` retains each real workflow result and the finite allowance. Native case records, delegation history and Usage Analyst retain the detailed evidence and attempts.
++Open **http://127.0.0.1:4319/?view=desk**. Its private runtime directory is `/Users/moe/.codex/prototypes/saqr-2026-10-31-v3-validation-4`, outside version control. `prototype.json` identifies the five constructed cases; `validation.json` preserves the initial workflow results and allowance; `research-continuation.json` preserves the same investigation’s subsequent correction and complete re-review. Native case records, delegation history and Usage Analyst retain the detailed evidence and attempts.
+ 
+ 1. Choose a specialist and open its saved case, or use the compact case list on Command.
+ 2. In the Lead case, open **Review delegation** to inspect its actual decisions, scope and counters. Review the native qualification/comparison records separately from advisory conversation.
+ 3. In Engage, inspect the unsent draft and simulated reply awaiting buyer review. In Explore, inspect the saved-source investigation and any unresolved evidence.
+ 
+-The latest dated result is in [implementation status](implementation-status.md) and the [validation audit](history/governance/prototype-validation-2-2026-10-31/REPORT.md). A model reply is not successful merely because it arrived: schema, exact-source, complete-support and native publication checks remain mandatory. Partial research and required buyer decisions are not labelled autonomous completion.
++The latest dated result is in [implementation status](implementation-status.md) and the [validation audit](history/governance/prototype-verification-4-2026-10-31/REPORT.md). A model reply is not successful merely because it arrived: schema, exact-source, complete-support and native publication checks remain mandatory. Partial research and required buyer decisions are not labelled autonomous completion.
+ 
+ ## Exact operating allowance
+ 
+-After the first failed run, the account owner confirmed free IFM service and authorized a new isolated validation: AED 10 /60 requests /45 minutes, first limit wins. That second run admitted seven requests and retained an unresolved Research receipt. The owner then explicitly approved this verification workspace using **at most 32 additional requests, AED 3 internal accounting budget and 20 minutes**, within the original 20:13 Dubai deadline. Its actual deadline is **19:56:04 Dubai on 31 October 2026**. No allowance resets on restart.
++The latest user-directed continuation authorized one fresh isolated run capped at **32 requests, AED 3 internal accounting estimate and 20 minutes**, first limit wins. Its original whole-run deadline was **20:58:07 Dubai on 31 October 2026**. Research received five additional native minutes from that same window, moving its deadline to 20:57:49 without changing the whole-run allowance. Execution finished at 20:48:30 with **16 requests, AED 0.096139 estimated usage, and no pending or unsettled request**. The application was then reopened without a model connection. No allowance resets on restart.
+ 
+ The confirmed free account has no observed per-request billing receipt. Amounts are conservative internal accounting estimates at AED 1 per million input and output units, not provider charges or invoices. Unknown usage retains its reservation. Positive price bounds are mandatory before arming or dispatch; configured zero is never evidence of free service. The prototype header distinguishes pending work from uncertain usage and displays the actual request ceiling.
+ 
+@@ -25,12 +25,12 @@
+ From `backend/`:
+ 
+ ```sh
+-uv run python ../scripts/run_prototype.py --directory /Users/moe/.codex/prototypes/saqr-2026-10-31-v3-validation-3 --port 4318
++uv run python ../scripts/run_prototype.py --directory /Users/moe/.codex/prototypes/saqr-2026-10-31-v3-validation-4 --port 4319
+ ```
+ 
+ This reopens the saved application with model dispatch disabled. It does not reset or resume validation. Stop only the exact prototype process, leaving the separate 4310 workspace untouched.
+ 
+-The first two workspaces remain preserved at ports 4316 and 4317. Their unknown requests, native ledgers, receipts, frozen inputs and original allowances are unchanged. Do not retry, rearm or infer zero usage from their failures. Native reconciliation needs exact supporting evidence.
++The first three workspaces remain preserved separately (inspection addresses 4316, 4317 and 4318). Their unknown requests, native ledgers, receipts, frozen inputs and original allowances are unchanged. Do not retry, rearm or infer zero usage from their failures. Native reconciliation needs exact supporting evidence.
+ 
+ For a newly approved offline constructed workspace, a new directory with `--seed` needs no model connection. Real-AI execution additionally requires `--validate --model-env <private configuration>` and an explicit finite allowance. `--limit-aed`, `--max-requests` and `--minutes` can reduce the built-in 10/60/45 ceilings. The launcher imports only the five model connection/price fields, never the primary database/mailbox, and permits one process owner per directory.
+ 
+@@ -42,4 +42,4 @@
+ 
+ The builder uses native case evidence, the index-first checkpoint, explicit constructed buyer statements and exact requirement confirmation. Simulated inbound events are idempotent and cannot accept terms, send a message or exercise buyer authority. Software checks and synthetic functional outcomes establish neither independent sourcing quality nor real supplier availability, ACC benefit, production readiness, faculty acceptance or completed academic study runs. Earlier [repair evidence](history/governance/prototype-repair-2026-10-31/REPORT.md) remains preserved.
+ 
+-The [structural repair audit](history/governance/prototype-structural-repair-2026-10-31/REPORT.md) records source fixes and offline end-to-end checks after the live allowance expired. A reviewed Partial research result is distinguished from an execution failure. These offline responses are authored engineering controls and do not replace any rejected real-model result. Full current-model acceptance remains unverified.
++The [structural repair audit](history/governance/prototype-structural-repair-2026-10-31/REPORT.md) preserves the preceding offline repair checkpoint. The [latest bounded verification](history/governance/prototype-verification-4-2026-10-31/REPORT.md) adds real-model acceptance: two supported Lead decisions, three completed native work items and a buyer handoff; Research’s single correction passed a fresh eleven-item complete review. Research remains a provisional Partial candidate result because availability and delivery are unknown. The earlier failed reviews and unknown accounting records remain preserved rather than rewritten.
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -195,4 +195,11 @@
+ 
+ Lead failures retain the validation stage and, for a completed rejected review, the review attempt ID plus fixed item verdicts. Research schema diagnostics expose only safe contract field names and schema keywords. Use these to diagnose a failure; they do not authorize a retry or establish the cause of an older failure that lacks them. New prose without claims still requires full support review, and the exact selected action is included in that review.
+ 
+-The previous finite provider approvals have expired. This repair uses offline HTTP responses and native workflows, without a new provider call. Do not rearm prior workspaces, reset limits or replace failed results. Exact checks and remaining limits are in the [structural repair audit](history/governance/prototype-structural-repair-2026-10-31/REPORT.md).
++The structural repair checkpoint used offline HTTP responses and native workflows after earlier allowances expired. The separately bounded real-model continuation is recorded in [implementation status](implementation-status.md) and the [verification audit](history/governance/prototype-verification-4-2026-10-31/REPORT.md). Its saved application is reopened without model execution. Do not rearm prior workspaces, reset limits or replace failed results.
++
++
++## Paused unified Research time and decision display
++
++A separately authorized explicit minute increase applies to paused unified investigations as well as goal-first Research. Remaining time is first clipped to the actual old deadline. Added minutes extend `max(now, old deadline)` by exactly that amount; adding requests alone cannot revive an expired time window. Existing usage and the current investigation identity remain. Increasing the allowance does not resume work: the next native action is explicit. A delegated child cannot enlarge its parent envelope. The latest prototype’s five-minute allocation stayed below its unchanged whole-run deadline.
++
++Review delegation displays the decision with the greatest native admission slot, independent of the opaque keys’ serialization order. Its latest reviewed wording still does not override the visible native buyer stop or grant supplier authority.
+--- a/backend/src/saqr/workflows/market_research.py
++++ b/backend/src/saqr/workflows/market_research.py
+@@ -512,7 +512,7 @@
+                     limits['max_cost_aed'] = str(money)
+                 limits.update(max_requests=requests, max_model_units=requests * self.model_units_per_request, max_tool_credits=requests * 2)
+                 additional = payload.get('additional_minutes', 0) * 60
+-                if goal_mode:
++                if goal_mode or state.get('unified'):
+                     now = datetime.now(UTC)
+                     deadline = datetime.fromisoformat(state['deadline'])
+                     state['remaining_seconds'] = min(state['remaining_seconds'], max(0, (deadline - now).total_seconds()))
+--- a/backend/src/saqr/prototype_workspace.py
++++ b/backend/src/saqr/prototype_workspace.py
+@@ -1,5 +1,6 @@
+ """Authored synthetic inputs, executed by the existing Saqr workflows."""
+ import json
++from datetime import UTC, datetime
+ 
+ from saqr.controls.identity import AuthSettings
+ from saqr.controls.operations import acting_as
+@@ -217,10 +218,14 @@
+     case = cases['research']
+     def research():
+         from saqr.contracts.research import ResearchStart
++        envelope = app.state.prototype.snapshot()['limits']
++        minutes = 10 if not envelope else min(15, int((datetime.fromisoformat(envelope['deadline']) - datetime.now(UTC)).total_seconds() // 60))
++        if minutes < 1:
++            raise ValueError('The original prototype deadline leaves no Research window')
+         payload = ResearchStart(goal=repo.require_case(case)['description'],
+             location='Abu Dhabi',source_mode='saved' if manifest.get('research_protocol') == RESEARCH_PROTOCOL else 'case',automatic_public=False,
+             category_group='Marketing & Media',specific_purchase='Event photography',
+-            request_key='prototype-research',max_requests=12,minutes=10,max_cost_aed='3')
++            request_key='prototype-research',max_requests=12,minutes=minutes,max_cost_aed='3')
+         flow.research.start(case, payload.model_dump(mode='json'), actor)
+         return flow.research.drive(case)
+     step('Autonomous research on saved synthetic sources', case, research)
+--- a/tests/integration/test_prototype_unified.py
++++ b/tests/integration/test_prototype_unified.py
+@@ -124,3 +124,34 @@
+     assert repo.database.fetch_one("SELECT count(*) n FROM messages WHERE direction='inbound' AND status='needs_review'")['n']==1
+     assert app.state.prototype.snapshot()['requests']==len(sent)
+     assert app.state.prototype.snapshot()['unsettled_requests']==0
++
++
++import pytest
++from datetime import UTC, datetime, timedelta
++from saqr.storage.database import json_text, read_json
++
++@pytest.mark.parametrize('seconds,added', [(45,1),(-20,1),(-20,0)])
++def test_paused_unified_minutes_extend_only_the_explicit_window(tmp_path,monkeypatch,seconds,added):
++    app,manifest,sent=configured(tmp_path,monkeypatch,content=authored_research_wire)
++    repo=app.state.repository;case=manifest['cases']['research'];flow=app.state.flow.research
++    with acting_as(manifest['actor']):
++        flow.start(case,ResearchStart(goal=repo.require_case(case)['description'],source_mode='saved',
++            automatic_public=False,location='Abu Dhabi',category_group='Marketing & Media',
++            specific_purchase='Event photography',request_key='paused-window',max_requests=12,minutes=10).model_dump(mode='json'),manifest['actor'])
++        state=read_json(repo.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case,))['state_json'])
++        deadline=datetime.now(UTC)+timedelta(seconds=seconds)
++        state.update(deadline=deadline.isoformat(),remaining_seconds=120)
++        repo.database.execute("UPDATE market_research SET status='limit',state_json=? WHERE case_id=?",(json_text(state),case))
++        before=datetime.now(UTC)
++        result=flow.control(case,{'action':'increase','additional_minutes':added,'reason':'Explicit synthetic minutes within original whole-run cap'})
++        after=datetime.now(UTC);saved=result['state']
++    assert result['status']=='limit' and sent==[]
++    assert saved['limits']==state['limits'] and app.state.prototype.snapshot()['requests']==0
++    if not added:
++        assert saved['deadline']==state['deadline'] and saved['remaining_seconds']==0
++    elif seconds > 0:
++        assert datetime.fromisoformat(saved['deadline'])==deadline+timedelta(minutes=added)
++        assert 60 < saved['remaining_seconds'] <= 105
++    else:
++        assert before+timedelta(minutes=added) <= datetime.fromisoformat(saved['deadline']) <= after+timedelta(minutes=added)
++        assert saved['remaining_seconds']==60
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -184,4 +184,13 @@
+ 
+ New prototype manifests declare `unified-synthetic-v1`. The builder publishes one explicitly authored fixture page into the isolated owned index, freezes the exact source/profile corpus, and uses Saved-only unified Research with automatic collection disabled. It exercises the current records-v2 draft, exact review aliases, complete review and native Partial/readiness derivation. Current-case evidence stays local under the normal privacy boundary. Earlier manifests retain their original disabled-search path; no old investigation is upgraded or retried.
+ 
+-New IFM investigations freeze `response_usage_protocol=terminal-v1` at admission. Draft, correction, source-scan and complete-review requests declare `x-saqr-response-usage` before fingerprinting/reservation; the adapter requests terminal usage on each stream. Existing investigations without the marker retain their prior wire. Missing totals remain unknown. Schema failures retain only an allowlisted keyword, structural field path and missing contract fields, never model prose, source IDs or values. See the [structural repair record](history/governance/prototype-structural-repair-2026-10-31/REPORT.md) for verification and remaining real-model limits.
++New IFM investigations freeze `response_usage_protocol=terminal-v1` at admission. Draft, correction, source-scan and complete-review requests declare `x-saqr-response-usage` before fingerprinting/reservation; the adapter requests terminal usage on each stream. Existing investigations without the marker retain their prior wire. Missing totals remain unknown. Schema failures retain only an allowlisted keyword, structural field path and missing contract fields, never model prose, source IDs or values. See the [structural repair record](history/governance/prototype-structural-repair-2026-10-31/REPORT.md) for the offline checkpoint; [current verification](history/governance/prototype-verification-4-2026-10-31/REPORT.md) records the separately bounded real-model outcome.
++
++
++## Unified time controls and retained decision order
++
++Paused unified Research clips remaining time against its absolute deadline before any explicit allowance increase. Only newly approved minutes extend that deadline; request increases do not restore elapsed time. Delegated children cannot enlarge the parent bounds. Prototype Research starts with at most fifteen whole minutes and never more than remain in its original global execution window; the global guard independently checks every model dispatch.
++
++The case-delegation projection preserves native decision slots. The frontend selects the greatest slot for its latest-decision summary instead of relying on JSON object key order. Native workflow outcomes and buyer decisions remain separate from that reviewed explanation. The [dated verification record](history/governance/prototype-verification-4-2026-10-31/REPORT.md) owns measured outcomes.
++
++The contained specialist workspace uses its existing `specialist-area` container for result layout. Below 960px of available fleet-column width, findings follow the conversation at full width. Wider columns use a 3:2 split with at least 20rem for findings; this keeps source review readable without widening the fleet or adding nested vertical scrolling.
+--- a/web/src/app-consistency.css
++++ b/web/src/app-consistency.css
+@@ -57,7 +57,13 @@
+     height:auto!important;max-height:none;min-height:0;
+   }
+   #workspace #workspace-content #tab-content .agent-workspace { grid-template-rows:auto auto auto!important; }
+-  #workspace #workspace-content .agent-focus-layout { overflow:visible;align-items:start; }
++  #workspace #workspace-content .agent-focus-layout {
++    grid-template-columns:minmax(0,3fr) minmax(20rem,2fr);overflow:visible;align-items:start;
++  }
++  /* Reports need a readable measure inside the fleet column, not viewport width. */
++  @container specialist-area (max-width:960px) {
++    #workspace #workspace-content .agent-focus-layout { grid-template-columns:minmax(0,1fr); }
++  }
+   #workspace #workspace-content #tab-content .agent-workspace .specialist-conversation {
+     display:flex;flex-direction:column;height:auto!important;min-height:28rem;
+   }

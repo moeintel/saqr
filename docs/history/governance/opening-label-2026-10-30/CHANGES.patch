@@ -1,0 +1,40 @@
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -827,7 +827,7 @@
+   // Announce outside the inert canvas so assistive technology receives the status.
+   const announcement=$('agent-transition-announcement');
+   const destination=AGENTS.find(agent=>agent.stage===target);
+-  const opening=destination?`Opening ${destination.name.replace(/ Agent$/,'')}…`:'Returning to all agents…';
++  const opening=destination?'Opening specialist':'Returning to all agents…';
+   const animations=[];
+   const previousAgent=frame.dataset.agentView==='workspace'?(ownerOf(state.deskAgent)==='supplier_intelligence'?'research':state.deskAgent):null;
+   target=ownerOf(target)==='supplier_intelligence'?'research':target;
+--- before/web/tests/inline-agent-panel.test.js
++++ after/web/tests/inline-agent-panel.test.js
+@@ -206,7 +206,7 @@
+  Object.assign(ctx.h.state,{deskAgent:'brief',deskMode:'recorded'});
+  const transition=await ctx.h.foldAgentWorkspace({target:'research'});
+  assert.equal(frame.dataset.agentView,'roster');assert.equal(frame.dataset.agentMotion,'returning');assert.equal(frame.inert,true);assert.equal(panel.draft,draft);
+- assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening Supplier Intelligence…');assert.equal(announcement.textContent,label.textContent);
++ assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening specialist');assert.equal(announcement.textContent,label.textContent);
+  const outward=steps.filter(item=>item.name?.startsWith('badge-'));
+  assert.ok(steps.findIndex(item=>item.layout==='roster')<steps.indexOf(outward[0]),'destination layout is sized before card travel is measured');
+  assert.equal(outward.length,4);assert.equal(Math.max(...outward.map(item=>item.options.duration+item.options.delay)),900);
+@@ -278,7 +278,7 @@
+  assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');
+ });
+ 
+-test('all five opening labels and themes stay present through panel replacement and clear on completion or cancellation',async()=>{
++test('the shared opening label and all five capability themes stay present through panel replacement and clear on completion or cancellation',async()=>{
+  for(const destination of AGENTS){
+   const properties=new Map(),label={textContent:''},announcement={textContent:''},observed=[];
+   const animate=(frames,options)=>{
+@@ -291,7 +291,7 @@
+   const ctx=harness(nodes,{getComputedStyle:()=>({})});
+   Object.assign(ctx.h.state,{deskAgent:destination.stage==='brief'?'research':'brief',deskMode:'recorded'});
+   const transition=await ctx.h.foldAgentWorkspace({target:destination.stage});
+-  const expected=`Opening ${destination.name.replace(/ Agent$/,'')}…`;
++  const expected='Opening specialist';
+   assert.equal(label.textContent,expected);assert.equal(announcement.textContent,expected);
+   assert.equal(properties.get('--opening-color'),`var(--role-${destination.stage==='qualification'?'research':destination.stage})`);
+   // Rendering the destination replaces only its panel, keeping the feedback mounted.

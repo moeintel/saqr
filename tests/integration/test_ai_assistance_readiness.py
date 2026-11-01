@@ -39,6 +39,60 @@ def codes(status):
     return {b['code'] for b in status['blockers']}
 
 
+@pytest.mark.parametrize('code',['session_closed','validation_only','session_inputs_changed','session_busy'])
+def test_execution_scope_blocks_before_turn_permission_or_money(repository, setup, code):
+    case,actor,model,provider=setup
+    approve(repository,case,actor,model)
+    model.execution_blocker=lambda **kwargs:code
+    status=assistance_status(repository,model,case,actor=actor)
+    assert not status['can_send'] and code in codes(status)
+    with acting_as(actor),pytest.raises(AssistanceBlocked):
+        converse(repository,model,case,'brief',{'message':'Keep my saved greeting','request_key':'blocked-session'})
+    assert provider.calls==0
+    for table in ('agent_conversations','model_calls','budget_reservations'):
+        assert repository.database.fetch_all(f'SELECT * FROM {table}')==[]
+
+
+@pytest.mark.parametrize('bad',['private source sentinel',{'detail':'private source sentinel'}])
+def test_invalid_wrapper_status_fails_closed_without_exposing_content(repository, setup, bad):
+    case,actor,model,provider=setup
+    model.execution_blocker=lambda **kwargs:bad
+    status=assistance_status(repository,model,case,actor=actor)
+    assert 'checks_unavailable' in codes(status) and not status['can_send']
+    assert 'private source sentinel' not in str(status) and provider.calls==0
+
+
+def test_runtime_status_exposes_local_scope_without_calling_provider(client, monkeypatch):
+    model=client.app.state.flow.model
+    monkeypatch.setattr(model,'execution_blocker',lambda **kwargs:'session_closed')
+    health=client.get('/api/runtime-status').json()
+    runtime=client.get('/api/settings/runtime-control').json()
+    assert health['execution_blocker']['code']==runtime['execution_blocker']['code']=='session_closed'
+    assert not client.app.state.repository.database.fetch_all('SELECT * FROM model_calls')
+
+
+def test_real_validation_wrapper_reports_its_scope_and_exhausted_cap_before_another_turn(repository, setup):
+    from saqr.prototype import PrototypeAllowance, PrototypeModelService
+    case,actor,_,provider=setup
+    repository.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case,))
+    allowance=PrototypeAllowance(repository);model=PrototypeModelService(repository,provider,allowance)
+    assert 'session_closed' in codes(assistance_status(repository,model,case,actor=actor))
+    allowance.arm_once(limit_aed='1',max_requests=1,minutes=1)
+    assert 'validation_only' in codes(assistance_status(repository,model,case,actor=actor))
+    with allowance.validation_scope():
+        assert 'session_inputs_changed' in codes(assistance_status(repository,model,case,actor=actor))
+    allowance.approve_synthetic_inputs(case)
+    with allowance.validation_scope(),acting_as(actor):
+        assert assistance_status(repository,model,case,actor=actor)['can_send']
+        turn=converse(repository,model,case,'brief',{'message':'Explain the constructed case','request_key':'one-allowed-turn'})
+        assert turn['status']=='succeeded'
+        assert 'session_closed' in codes(assistance_status(repository,model,case,actor=actor))
+        with pytest.raises(AssistanceBlocked):
+            converse(repository,model,case,'brief',{'message':'Keep this second draft','request_key':'closed-next-turn'})
+    assert provider.calls==1
+    assert len(repository.database.fetch_all('SELECT * FROM agent_conversations'))==1
+
+
 def test_read_reports_all_setup_blocks_without_side_effects(repository, setup, monkeypatch):
     case, actor, model, provider = setup
     monkeypatch.delenv('SAQR_MODEL_INPUT_AED_PER_MILLION')

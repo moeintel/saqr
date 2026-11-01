@@ -1,0 +1,44 @@
+{
+  "authority": "User: better formatting; align the top and bottom with the fleet; number cases and add a subtle section border.",
+  "before": "Three unnumbered rows end above the fleet without a frame.",
+  "after": "Peer headings preserved. Search and case preview share a fine frame aligned to fleet card bounds, numbered case rows and a bottom-anchored All cases action. Whole-row fit and no internal scrolling retained.",
+  "representations": [
+    "web/src/cases/desk.js",
+    "web/src/components/workspace-shell.js",
+    "web/src/agents/orbit.js",
+    "web/src/workspace-appearance.css",
+    "web/tests/agent-orbit.test.js",
+    "web/tests/case-ticker.test.js",
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "docs/implementation-status.md"
+  ],
+  "exclusions": [
+    "Backend, saved cases, role contract and specialist motion",
+    "Proposal, brand sources, Settings and team guide (no concept or settings changes)",
+    "Model/supplier actions, commit, push, merge or deployment"
+  ],
+  "before_sha256": {
+    "web/src/cases/desk.js": "ff87d2b6649962d772510c6d8dce15e8ae749d89d493201ae6c006a0282a0454",
+    "web/src/components/workspace-shell.js": "1439c128ff12cfc00b750ea9ff1a14c25651fe27d03963d8a0e364e422257742",
+    "web/src/agents/orbit.js": "070acb11a2b2e37ec40a5e516117de7bde399c1e46db3795c77911414846991c",
+    "web/src/workspace-appearance.css": "d991a3eca80e298ad7b288f500a3805aac2cb54883790d8c5c75ce02f04d1650",
+    "web/tests/agent-orbit.test.js": "ba961d9d4ce327804a649abacf960a7011ffd0a65b02c96be18917bf780166bf",
+    "web/tests/case-ticker.test.js": "79483896f744174ed74358d9e124eca23de646b6aa317feb254ecd40c8728022",
+    "docs/architecture.md": "dab7d2ac567f5c314aab667ee36aba45ec36364b168dce7d978063490748bf3d",
+    "docs/runbook.md": "eed3785370e5131506cf1b143390390eed2f891941669c6262fbb6f99c917eaf",
+    "docs/implementation-status.md": "f8fac7f1565bf68de4aa3b44989b55cd633fc8d76c77cdebfab76bc30d3f8e7b"
+  },
+  "follow_up": "User additionally requested more cases: compact row spacing and up to six candidates, showing only the whole rows that fit in the aligned frame; no scrolling.",
+  "after_sha256": {
+    "web/src/cases/desk.js": "2736b84e12de7964fd3f277905d1827863700c7718acbd6cbea9a33d30a32ac3",
+    "web/src/components/workspace-shell.js": "8551caa57e536bf8be2b353d034b25f8d298c0250abdb7d736d5853ba6bd6d34",
+    "web/src/agents/orbit.js": "1818927d6351f98980c1acfb5033f64fabd5338102474289eb744716c7f90a75",
+    "web/src/workspace-appearance.css": "7c1f5038b41afab6c6bc67069206087eb701f9461d3ca144eb987780378e4825",
+    "web/tests/agent-orbit.test.js": "d0c059550ff6757f9809b0c06f7eaae867755755afe35877f88a23580c6baa4b",
+    "web/tests/case-ticker.test.js": "a5a3609ad6a0111229ee0ea18283c1a203d5e38c77a5f8bde449237b14b5dc48",
+    "docs/architecture.md": "534dcb83f363a175c9becc0b6fa7e824d0dfc11c7b129be7459789a53f13c39e",
+    "docs/runbook.md": "17d066f59cb37c8348604d596ef6ffe06435fd1b2032ee5d54dde20b8c888101",
+    "docs/implementation-status.md": "a24fdc3f40e6268b92f8341241ac4e7f4517def9afa7026eab1e99696a3b4f3a"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-30",
+  "scope": "SCOPE.json",
+  "checks": {
+    "frontend_syntax": "passed",
+    "frontend_tests": "1025 passed, 0 failed",
+    "frontend_build": "passed",
+    "diff_whitespace": "passed",
+    "protected_paths": "180 unchanged"
+  },
+  "browser": {
+    "lead": [
+      {
+        "selector": ".command-entry",
+        "width": 784,
+        "x": 254,
+        "y": 141
+      },
+      {
+        "selector": ".command-specialists",
+        "width": 784,
+        "x": 254,
+        "y": 305.171875
+      },
+      {
+        "selector": ".agent-orbit-viewport",
+        "width": 784,
+        "x": 254,
+        "y": 340.171875
+      },
+      {
+        "selector": ".agent-orbit-viewport>.agent-orbit",
+        "width": 784,
+        "x": 254,
+        "y": 350.171875
+      },
+      {
+        "selector": ".staff-grid",
+        "width": 784,
+        "x": 254,
+        "y": 358.171875
+      },
+      {
+        "selector": ".command-agent-panel",
+        "width": 784,
+        "x": 254,
+        "y": 429.171875
+      },
+      {
+        "selector": ".agent-lobby-head",
+        "width": 784,
+        "x": 254,
+        "y": 481.171875
+      },
+      {
+        "selector": ".agent-lobby-sheet",
+        "width": 784,
+        "x": 254,
+        "y": 613.046875
+      }
+    ],
+    "engagement": {
+      "geometry": [
+        {
+          "selector": ".staff-grid",
+          "width": 784,
+          "x": 254
+        },
+        {
+          "selector": ".command-agent-panel",
+          "width": 784,
+          "x": 254
+        },
+        {
+          "selector": ".agent-lobby-head",
+          "width": 784,
+          "x": 254
+        },
+        {
+          "selector": ".agent-lobby-sheet",
+          "width": 784,
+          "x": 254
+        }
+      ],
+      "heading": "Supplier Engagement & Negotiation",
+      "motion": null,
+      "region": "Dubai",
+      "scroll": 1068,
+      "viewport": 1068
+    }
+  },
+  "verified": [
+    "Tabs, panel, header and sheet have identical left and right edges.",
+    "Direct specialist switching settles with the same alignment.",
+    "Dubai map selection retained; no task submitted or preferences changed.",
+    "No horizontal page overflow; no console errors or warnings."
+  ],
+  "limits": [
+    "Browser geometry checked at the current desktop width; no additional appearance/viewport matrix performed.",
+    "CSS changes apply to all four specialist workspaces; browser check exercised Lead and Engagement."
+  ]
+}

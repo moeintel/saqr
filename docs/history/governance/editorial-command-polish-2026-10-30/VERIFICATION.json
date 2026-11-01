@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-30",
+  "syntax": "npm --prefix web run check \u2014 passed",
+  "tests": "npm --prefix web test \u2014 1025 passed, 0 failed",
+  "build": "npm --prefix web run build \u2014 passed",
+  "protected_bytes": {
+    "baseline": "../four-role-repair-2026-10-30/PROTECTED_BYTES.json",
+    "exact_matches": 180,
+    "changed": []
+  },
+  "browser": {
+    "url": "http://127.0.0.1:4310/?view=desk",
+    "viewport_width": 1182,
+    "document_scroll_width": 1182,
+    "search_top": 189.9375,
+    "lead_top": 189.9375,
+    "next_move_top": 380.03125,
+    "three_specialist_tops": [
+      380.03125,
+      380.03125,
+      380.03125
+    ],
+    "right_column_width": 199.546875,
+    "heading_colour": "rgb(116, 45, 62), selected theme accent",
+    "expanded_roles": [
+      "Sourcing Lead",
+      "Supplier Intelligence",
+      "Commercial Intelligence",
+      "Supplier Engagement & Negotiation"
+    ],
+    "expanded_frames": "All four: outer viewport, masthead and sheet have zero borders and transparent backgrounds. Inputs retain boundaries. Research and Qualification controls remain present.",
+    "navigation": "Each role opened, full board restored, final URL returned to Command",
+    "console_errors_or_warnings": 0,
+    "activity": "Navigation only; no request submitted and no preferences changed."
+  },
+  "limitations": [
+    "Existing empty local workspace visually checked; no private case created or changed.",
+    "No fresh matrix across appearance presets or desktop viewport widths; prior proportional layout is unchanged.",
+    "Software/UI checks establish no live-operation or research authority."
+  ],
+  "snapshot_sha256": "2fe3158414ffa4f2624e81be0a85f8081fdabd7a98c3cc62a169f2f082d1ab9a"
+}

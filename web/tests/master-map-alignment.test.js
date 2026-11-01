@@ -1,4 +1,4 @@
-import {snapshot as historicalSnapshot, beforeAiSetup, beforeFourRole} from './helpers/historical-files.js';
+import {snapshot as historicalSnapshot, beforeAiSetup, beforeFourRole, beforePrototype, beforeWordExtraction} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,lstatSync,readlinkSync} from 'node:fs';
@@ -21,7 +21,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 // The dated map retains its original source cutoff after navigation-only guide updates.
 const goalFirstBefore=['backend/src/saqr/workflows/case_flow.py','backend/src/saqr/controls/access.py','backend/src/saqr/storage/repository.py','backend/src/saqr/workflows/research_report.py'];
 const originalMapCutoffBytes=name=>['backend/src/saqr/storage/model_usage.py','backend/src/saqr/model_service/receipts.py'].includes(name)?read('docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/'+name):name==='backend/src/saqr/model_service/providers/openai_compatible.py'?read('docs/history/governance/implementation/brief-ai-setup-2026-10-27/before/'+name):goalFirstBefore.includes(name)?read('docs/history/governance/implementation/goal-first-2026-10-27/before/'+name):['web/src/comparisons/table.js','web/src/components/usage-analyst.js','backend/src/saqr/model_service/service.py','backend/src/saqr/controls/provider_data.py','backend/src/saqr/controls/operations.py','backend/src/saqr/api/app.py'].includes(name)?beforeAiSetup(name):read(['docs/architecture.md','docs/runbook.md'].includes(name)?'docs/history/reviews/2026-10-25-ai-project-integration/before/'+name:['AGENTS.md','docs/implementation-status.md'].includes(name)?'docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/'+name:name);
-const mapCutoffBytes=name=>["tests/integration/test_upgrade_workflow.py", "backend/src/saqr/language/extraction/commercial.py", "tests/integration/test_course_runtime_controls.py", "tests/integration/test_controller_study_runner.py", "backend/src/saqr/workflows/outbox.py", "backend/src/saqr/workflows/unified_research.py", "tests/integration/test_accounting_review_regressions.py"].includes(name)?beforeFourRole(name):originalMapCutoffBytes(name);
+const mapCutoffBytes=name=>name==='backend/src/saqr/integrations/documents/parser.py'?beforeWordExtraction():["tests/integration/test_upgrade_workflow.py", "backend/src/saqr/language/extraction/commercial.py", "tests/integration/test_course_runtime_controls.py", "tests/integration/test_controller_study_runner.py", "backend/src/saqr/workflows/outbox.py", "backend/src/saqr/workflows/unified_research.py", "tests/integration/test_accounting_review_regressions.py"].includes(name)?beforeFourRole(name):originalMapCutoffBytes(name);
 const gov='docs/governance/implementation/master-map-alignment-2026-10-24/';
 test('historical Master/map alignment retains exact approved successors and locked sources',()=>{
  const scope=json(gov+'SCOPE.json');
@@ -65,7 +65,7 @@ test('preserved Master v2.7 and course map use the approved names without implyi
 });
 
 test('current Master projections agree; map fingerprints retain their exact recorded cutoff',()=>{
- const lock=json('docs/governance/reference-v2.9/SOURCE_LOCK.json');
+ const lock=json('docs/governance/reference-v3.0/SOURCE_LOCK.json');
  const reader=json(lock.readerProjection.path);
  const idea=json('web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json');
  const full=idea.completeProposal;
@@ -107,7 +107,7 @@ test('dated physical cleanup preserves every moved byte, protected lookup and di
   const link=readlinkSync(new URL(item.to,root));assert.equal(link,item.link_text);assert.equal(hash(link),item.sha256);
  }
  for(const item of record.aliases){assert.ok(lstatSync(new URL(item.path,root)).isSymbolicLink());assert.equal(readlinkSync(new URL(item.path,root)),item.target);}
- for(const [name,entry] of Object.entries(record.changed_files))assert.equal(hash(beforeRecalculation(name)),entry.after,name+' bounded dated cleanup successor');
+ for(const [name,entry] of Object.entries(record.changed_files))assert.equal(hash(name==='.ignore'?beforePrototype(name):beforeRecalculation(name)),entry.after,name+' bounded dated cleanup successor');
  assert.equal(hash(read(record.checkpoint.path)),record.checkpoint.sha256);
 });
 
@@ -115,7 +115,7 @@ test('current Production package has one active proposal and eleven direct Maste
  assert.equal(existsSync(new URL('docs/assessments/ai_in_production/proposal-draft.md',root)),false);
  assert.ok(existsSync(new URL('docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md',root)));
  const guide=read('docs/assessments/ai_in_production/README.md').toString();
- assert.match(guide,/Single active proposal/);assert.match(guide,/Master v2\.9/);assert.match(guide,/faculty acceptance remain unconfirmed/);
+ assert.match(guide,/Single active proposal/);assert.match(guide,/Master v3\.0/);assert.match(guide,/faculty acceptance remain unconfirmed/);
  const checklist=read('docs/assessments/ai_in_production/requirements-checklist.md').toString();
  const rows=checklist.split('\n').filter(x=>/^\| \d/.test(x));assert.equal(rows.length,11);
  for(const row of rows){const cells=row.split('|');assert.equal(cells.length,5);assert.match(cells[2],/§/);}
@@ -138,14 +138,14 @@ test('current course states agree with the catalogue while preserving personal c
  const vmContext=vm.createContext({window:{}});vm.runInContext(read('web/src/ai-project/project-data.js').toString(),vmContext);
  const catalogue=JSON.parse(JSON.stringify(vmContext.window.MAAI_PROJECTS));
  const normalize=x=>JSON.parse(JSON.stringify(x).replaceAll('/src/ai-project/','/'));
- assert.equal(canonical.updated,'26 October 2026');assert.equal(catalogue.updated,canonical.updated);
+ assert.equal(canonical.updated,'31 October 2026');assert.equal(catalogue.updated,canonical.updated);
  assert.deepEqual(normalize(catalogue.workstreams),canonical.workstreams);
  assert.equal(canonical.selected,null);assert.equal(catalogue.selected,null);
  const prior=JSON.parse(atAlignment('web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json'));
  for(let i=0;i<3;i++)for(const key of ['id','deliverable','deadline','deadlineAt','milestones','ownership','requirementsSource'])assert.deepEqual(canonical.workstreams[i][key],prior.workstreams[i][key],key);
  const [nlp,production,capstone]=canonical.workstreams;
  assert.equal(nlp.owner,'Prof. Artem');assert.match(nlp.status,/Working proposal adopted/);
- assert.equal(production.owner,'Prof. Manzoor');assert.match(production.status,/Master v2\.9 active/);
+ assert.equal(production.owner,'Prof. Manzoor');assert.match(production.status,/Master v3\.0 active/);
  for(const stream of [nlp,production])assert.match(stream.status,/submission and faculty acceptance unconfirmed/);
  assert.match(capstone.status,/supervisor and committee unconfirmed/);
  for(const name of ['README.md','methods-and-results.md']){
@@ -163,7 +163,7 @@ test('current entry points resolve and ordinary search separates current work fr
   }
  }
  const listed=execFileSync('rg',['--files'],{cwd:root,encoding:'utf8'}).split('\n');
- assert.ok(listed.includes('docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md'));
+ assert.ok(listed.includes('docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md'));
  assert.ok(listed.includes('backend/src/saqr/api/app.py'));
  assert.ok(!listed.some(n=>n.startsWith('docs/history/')));
  assert.ok(!listed.includes('docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md'));
@@ -270,7 +270,7 @@ function currentProposalDownload(section, switching = false) {
 
 test('Master PDF uses the approved v2.9 export on initial load and tab switches',()=>{
  const filename='saqr-ai-in-production-master-v2.9-2026-10-26.pdf';
- const expected={url:'/src/ai-project/proposal-pdfs/reference-v2.9/'+filename,filename,label:'DOWNLOAD PDF'};
+ const expected={url:'/src/ai-project/proposal-pdfs/reference-v2.9/'+filename,filename,label:'v2.9 PDF'};
  for(const section of ['implementation','proposal','overview','blueprint'])
   assert.deepEqual(currentProposalDownload(section),expected,section);
  assert.deepEqual(currentProposalDownload('implementation',true),expected,'return to Master');

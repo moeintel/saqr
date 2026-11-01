@@ -1,0 +1,4136 @@
+{
+  "base": "51d1c5f1bd0132fd38740c0b0152270436087846",
+  "scope": "Cumulative unpublished tracked differences and nonignored new files, excluding this inventory and final verification to avoid self-reference.",
+  "files": [
+    {
+      "path": ".ignore",
+      "sha256": "35c79f01d1d502c3be4ea26896ea7872c3c73e0b59173e64c2f6d7fb9f752cad",
+      "bytes": 941
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "940605ad28caff499ed17213b85e0b66fc8eb2db6156a1fa55b3fa93d1c15118",
+      "bytes": 12179
+    },
+    {
+      "path": "README.md",
+      "sha256": "b1c544a9c8b48330b81fcf824452be8064f0b598effd0e12eb84acee6713ccb4",
+      "bytes": 3819
+    },
+    {
+      "path": "backend/migrations/036_document_coverage.sql",
+      "sha256": "65744059df76365ddf0fb298fa305f10c8493d48d6835bd2404ea95fe0e6bc52",
+      "bytes": 827
+    },
+    {
+      "path": "backend/migrations/037_preparation_batches.sql",
+      "sha256": "87e00280268269478c8f9adb9206fca7b3db967f4a6879e7d3a63d23a3abf468",
+      "bytes": 515
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "sha256": "b17049562e3c5239a9424b4717e8d2a46b3bb9b5fa1679924bf0b0ff58b82a4a",
+      "bytes": 9973
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "sha256": "9ec3aa7a075e8a523ed163c91f13ba35a208a5f251bb09f4e64b11403bb9cfe7",
+      "bytes": 84596
+    },
+    {
+      "path": "backend/src/saqr/api/documentation-files.json",
+      "sha256": "a50c9e12a388a2a02787644d0f9522cd4f3acf2af1a5ea9fa46468abc6e648b8",
+      "bytes": 26248
+    },
+    {
+      "path": "backend/src/saqr/api/goal_first.py",
+      "sha256": "8b57e23868aa78c56eb75b391b366b2c4d826cb781895b66fc94321a818a8e02",
+      "bytes": 8715
+    },
+    {
+      "path": "backend/src/saqr/contracts/document_coverage.py",
+      "sha256": "7046a592d995bb05bde40518051f15aa5f200fdba4982d1a82e2069913d11051",
+      "bytes": 1189
+    },
+    {
+      "path": "backend/src/saqr/contracts/goal_first.py",
+      "sha256": "c65c652e58f9dff4fcdb50a869f5e3202573236e87cb2c35132d2033888987b1",
+      "bytes": 10504
+    },
+    {
+      "path": "backend/src/saqr/contracts/lead.py",
+      "sha256": "a655a23d9f7dcf2ce0b3656808d02e4ac3d71f76e6d2eea6dc255956764e6d8c",
+      "bytes": 2923
+    },
+    {
+      "path": "backend/src/saqr/contracts/research.py",
+      "sha256": "430a33aa36c444a2abcb9f28a56040aafe5a9bace90ad2679f99938e879cb367",
+      "bytes": 16676
+    },
+    {
+      "path": "backend/src/saqr/integrations/documents/parser.py",
+      "sha256": "bf85395a52cae5b7c9f836c8ee3afa98378b644b611b0b2779305dbc2f8d6a67",
+      "bytes": 8981
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai.py",
+      "sha256": "0df09b99649f9835cc68c11c0cde33209278072df8911822ba8a0929366b0a2a",
+      "bytes": 6983
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "255d87a4130dedc2e7019279d8a39a81809678f422b650ae4c1a04f333fd25d8",
+      "bytes": 41904
+    },
+    {
+      "path": "backend/src/saqr/model_service/readiness.py",
+      "sha256": "c5c1014f93aa406914923127250db8452bce3d938b55dd7f6da538bcf807aa02",
+      "bytes": 8426
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "383bdf968d54108c4950a8cf1fd0d0b51ea50447ef47f06c72e41c9a1f3652e2",
+      "bytes": 33227
+    },
+    {
+      "path": "backend/src/saqr/model_service/validation.py",
+      "sha256": "decc08f023d7bb0d12b8c4290e5a146ed97df044a9594d2f8aa21f98cb174104",
+      "bytes": 1708
+    },
+    {
+      "path": "backend/src/saqr/prototype.py",
+      "sha256": "adbfd8f9d8b4d2846b731a9164fd42e7609dc256cb140a0cc29f106140c234e7",
+      "bytes": 11635
+    },
+    {
+      "path": "backend/src/saqr/prototype_simulation.py",
+      "sha256": "a0126db09d4384173b601d9a48833ea4f97ef896fb3ec03b0c7175c2affeadc6",
+      "bytes": 5335
+    },
+    {
+      "path": "backend/src/saqr/prototype_workspace.py",
+      "sha256": "7591cb434b890a0ad25cf366a423f468f9c7d50e3d429b14146e9f01922fcec7",
+      "bytes": 15683
+    },
+    {
+      "path": "backend/src/saqr/storage/document_coverage.py",
+      "sha256": "ac9fe9495fdd413d942c1cb3b9f8a6fd2147dafd6ddfa9f153d363eeded3bb48",
+      "bytes": 17703
+    },
+    {
+      "path": "backend/src/saqr/storage/goal_first.py",
+      "sha256": "2e0ea2a5574eff60f0d484f5cae1503c76d29a964a75a632efb77f0e2d83dfcf",
+      "bytes": 9925
+    },
+    {
+      "path": "backend/src/saqr/storage/model_usage.py",
+      "sha256": "f20b6557b45af4fa46b22a52fe2b7457c5679da656618bdf23093a8398099e61",
+      "bytes": 31607
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "sha256": "261b294769948bf0acf83f2276a30c922cebaabd15b8404688587d15d5f7ea42",
+      "bytes": 115616
+    },
+    {
+      "path": "backend/src/saqr/storage/working_brief.py",
+      "sha256": "a70ccf8c6a714e65159e61932f1b0f235f2503bd70a5aac996ed4baf84fb5762",
+      "bytes": 31854
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_conversation.py",
+      "sha256": "c8dab306d8cb7ed05f8ff6939de4c7d55cd9ce1a9267ad97d6cf92ded8dcb020",
+      "bytes": 19553
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "sha256": "eecb26bf9650d290a553da44bcaa04c60f744890239fff16098a31d97ec8b0c8",
+      "bytes": 53245
+    },
+    {
+      "path": "backend/src/saqr/workflows/document_preparation.py",
+      "sha256": "12c2e167b8cfefb38e90ad43aa42a87bf13f1a364bc63375f29c0597605424ab",
+      "bytes": 34542
+    },
+    {
+      "path": "backend/src/saqr/workflows/goal_first.py",
+      "sha256": "c68c678ced7d3a9d82472a07652a8f7740f100c41fe5ffbb425006d0f3e11e5d",
+      "bytes": 19379
+    },
+    {
+      "path": "backend/src/saqr/workflows/goal_runner.py",
+      "sha256": "1bb805af27677825863df5ac329ae1ca741b435e6fbaf5bd4bb3156b84d4ecd7",
+      "bytes": 49139
+    },
+    {
+      "path": "backend/src/saqr/workflows/lead_decision.py",
+      "sha256": "d8326868e3c9513a2c3d403aa1a7d862e31db3dd04bd07f302184e9576d0ad97",
+      "bytes": 19953
+    },
+    {
+      "path": "backend/src/saqr/workflows/lead_outcomes.py",
+      "sha256": "729d7e006dd18258d9665e79350e5260fbe89c49b9b1aa7f8556e49c99683a92",
+      "bytes": 1632
+    },
+    {
+      "path": "backend/src/saqr/workflows/lead_review.py",
+      "sha256": "a542185991c39783ae4d8f8e6cb11dcc464b66dd84c5b52f80d773268a1d6087",
+      "bytes": 6059
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "sha256": "4b681a7a71369c54f4d45bbf8ec74509c29b8b74c249e2e4775377eae8c2b27c",
+      "bytes": 211286
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_order.py",
+      "sha256": "3d6fe62e7bd700833065c88e308dc8b16aa671e06ad4b664f5c7543eccaf341d",
+      "bytes": 36057
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_requirements.py",
+      "sha256": "e3a06fa51e71e9a7feb4c8f6b20c39e3203c18d834e4cb763f1dc5dcd481f34a",
+      "bytes": 18119
+    },
+    {
+      "path": "docs/REPOSITORY_AUTHORITY.md",
+      "sha256": "503cc0f4e9f0d6e600108cd2215358f1c11a771266ac021084fc0be571ddfec3",
+      "bytes": 6443
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "2d872339724c81460ee0af83afdaa4633f5f25447bd163bc2df585ccdc49a0e3",
+      "bytes": 76063
+    },
+    {
+      "path": "docs/assessments/ai_in_production/README.md",
+      "sha256": "971ee30ce3658ce855c3d635b6ef68a9736dc2dea175861f71963c8a46879214",
+      "bytes": 1944
+    },
+    {
+      "path": "docs/assessments/ai_in_production/methods-and-results.md",
+      "sha256": "50d374eb712fe7243651af0ab67a74579a9ba2d1a7d938a780a1aee2cf024056",
+      "bytes": 4628
+    },
+    {
+      "path": "docs/assessments/ai_in_production/presentation-outline.md",
+      "sha256": "a74272015fb1c0d2981aaedd183feb21862269e1387acf06619bead9653d17c9",
+      "bytes": 527
+    },
+    {
+      "path": "docs/assessments/ai_in_production/requirements-checklist.md",
+      "sha256": "8d02490a0c72a81e3f4b9e0efc3a694a7cad48092d26daefe8fd5c3b46be82c4",
+      "bytes": 3701
+    },
+    {
+      "path": "docs/assessments/four-role-crosswalk.md",
+      "sha256": "f59aaede89fd6bc9350b185f52c3cadf35738b9cf43d13f7be150fb77be7ab78",
+      "bytes": 2087
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/BASELINE.json",
+      "sha256": "e02228cf4799277b8478f1f0f9cdf9acd6aa358ce683e2ae9ff62a56211155f5",
+      "bytes": 3197
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/CHANGE.patch",
+      "sha256": "797537d7ae39008661e7887c4f3f3b107fd64571c1657e011f5316e57a747de4",
+      "bytes": 207550
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/CHANGED_FILES.json",
+      "sha256": "8635d0b7030c6785b1d07308353229661c13f230f1a184d2be561bf8979e5541",
+      "bytes": 6524
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/INTERACTIVE_SCOPE.md",
+      "sha256": "5552457d7cd1b6ddfee680c83ff37c5c76225e79c12d32ae7d1e950fd1b4db97",
+      "bytes": 3192
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/REPORT.md",
+      "sha256": "4d261536fe6f2ca0e61ae5c6702f0d64aeb59b460b192da2b9494679c6452d3c",
+      "bytes": 8844
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/SCOPE.md",
+      "sha256": "b13e819fb90f88d9e40101ba7cafbfd87e23b3599cf42a74f9c9b57df62f21a4",
+      "bytes": 1386
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/TEST_INVENTORY.json",
+      "sha256": "087eec0aaab32ea4152ac978736eca98689b949b2df0070bd6b46c9a58e1064a",
+      "bytes": 441741
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/VERIFICATION.json",
+      "sha256": "82bc40df172af095971d32fb14cc96967c2b8def146e73597b6770651aa41205",
+      "bytes": 4062
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/backend/src/saqr/api/app.py.gz",
+      "sha256": "c9767dca9601cb4d0877b5c00440cceb4412fbe498c8b04a94d371714fa37371",
+      "bytes": 18465
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/backend/src/saqr/api/documentation-files.json.gz",
+      "sha256": "b37bee13ce65d50ec14e986ca0bf6897a3c63eeb3c9c98cf519dfa2066f9a266",
+      "bytes": 3299
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/backend/src/saqr/model_service/providers/openai.py.gz",
+      "sha256": "2f276f9c7c71e7c207d515783e8ccde63c005e8469b156ae4636ffe2767a9566",
+      "bytes": 2347
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/backend/src/saqr/model_service/readiness.py.gz",
+      "sha256": "30a009371016e7a1147d0ea14de31a4d411e3974f3cec44f14d6cfbd46365a07",
+      "bytes": 2457
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "b9af462c3f170a963bf4e3d4f1ff60ed325111c1fa4cf60de845afe16e5040d3",
+      "bytes": 7549
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/backend/src/saqr/prototype.py.gz",
+      "sha256": "3819f54dc2a9f2b363aadd6ce95b23457d8e20df706ca86fb80fe26f92dd7bd7",
+      "bytes": 3240
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/docs/architecture.md.gz",
+      "sha256": "8dcb8cf61fb64ffb1733ad5ef8732cd520da81636fc5b902948d6d20a398e0c6",
+      "bytes": 25848
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/docs/implementation-status.md.gz",
+      "sha256": "1ddf746393bcfb9cf60d3b0757a5fdf15bf22e381c8c1869af65033bde94196c",
+      "bytes": 30985
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/docs/runbook.md.gz",
+      "sha256": "ac21712b1d14a2b48fbd422bc8a27adcc27a40d6186772b9f4d51c355078a769",
+      "bytes": 22023
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/tests/integration/test_ai_assistance_readiness.py.gz",
+      "sha256": "957ab6dfd96d9829738cb9511cf56588508a00c6c5e495c35b8fbd6598282cab",
+      "bytes": 2773
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/tests/unit/test_openai_provider.py.gz",
+      "sha256": "e5a063eb9ba9dc4a0982ea91bf6bf36fb4a30210b82f61c85760b76e13b66f04",
+      "bytes": 2835
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/web/src/agents/guide-content.js.gz",
+      "sha256": "5d82356df09bcde92f2a25cf1b10b883d68ebb798faf30934fd53f5f6ac3a7ef",
+      "bytes": 12264
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/web/src/components/workspace-ai-switch.js.gz",
+      "sha256": "b25bce9507c118e10deef69f012efa187dc63fd0156ef729c488337a367ad3f4",
+      "bytes": 1197
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/before/web/tests/workspace-ai-switch.test.js.gz",
+      "sha256": "eb80d4fbcae60c60a1247a0b8399242a2e351f8e144066e3fca3f5b3cb41a011",
+      "bytes": 1971
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/capacity-predecessors/backend__src__saqr__contracts__goal_first.py.gz",
+      "sha256": "cd127530ff417a136247a8c3a1199e26386fdd0770c139140bbd1b37e9c43358",
+      "bytes": 3145
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/capacity-predecessors/backend__src__saqr__model_service__providers__openai.py.gz",
+      "sha256": "b1d8ae378bd71f4c4104b6771d45bb7fb85b823f71b2758912605d66fa42c543",
+      "bytes": 2409
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/capacity-predecessors/backend__src__saqr__workflows__document_preparation.py.gz",
+      "sha256": "4ee21eb18a00ac8c80fcd6ad04087b4958a075a06b136305c4b2775e704606be",
+      "bytes": 8813
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/capacity-predecessors/backend__src__saqr__workflows__market_research.py.gz",
+      "sha256": "d93609a32bc22ebc85083dbbed5900ec594016ea33264d3f5d81ba6564a7fc1a",
+      "bytes": 47320
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/capacity-predecessors/manifest.json",
+      "sha256": "4a81222991e5af3059ecf673dccf6b040b7e16ddadc6bf1b7343f8811b38a2b8",
+      "bytes": 483
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/closed-checkpoint-report.md.gz",
+      "sha256": "07353d22b896ac44405b617ffd99787b826d71ee9db40750d1c2318cde987c71",
+      "bytes": 1338
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/continuation-predecessors/backend__src__saqr__contracts__goal_first.py.gz",
+      "sha256": "47717ba8d9c3dc4bd29a7fa9e2f78d206d6e7ce4686e1f6626e052e30ea65821",
+      "bytes": 3138
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/continuation-predecessors/backend__src__saqr__storage__model_usage.py.gz",
+      "sha256": "ae6793334ca67cde5d71ad1a1e5f1558fbaaaf27a4ba2ac17a5aaca3020a6cf1",
+      "bytes": 7713
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/continuation-predecessors/backend__src__saqr__workflows__document_preparation.py.gz",
+      "sha256": "160b3e6e32b9480884d9f8a833bd02fd674193b5ce6ff21ce598b4152450fbdd",
+      "bytes": 8147
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/continuation-predecessors/backend__src__saqr__workflows__goal_first.py.gz",
+      "sha256": "7e54a91483322ae356c5ea2b2e7e71d74c95d532da681494b4426d386d45024c",
+      "bytes": 5960
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/continuation-predecessors/manifest.json",
+      "sha256": "fc821985fab07e9f46f3636f57e204b0c3427d213f7df31f123310776ab44608",
+      "bytes": 669
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/continuation-predecessors/web__src__cases__brief-chat.js.gz",
+      "sha256": "181dfc2145cb8d6496c88f7e4e9f1bca518f5d4db237a47f74c0d2210753eb60",
+      "bytes": 10296
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/continuation-predecessors/web__src__cases__goal-first.js.gz",
+      "sha256": "55d56363504c9471d79598f87c940a500778940a7171ccc08430f819c8a10997",
+      "bytes": 12065
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/v10-predecessors/backend__src__saqr__model_service__providers__openai.py.gz",
+      "sha256": "1cd1f0c7b4dc9408735018505380c145fa860377498c116d9ae89fe4056704d2",
+      "bytes": 2370
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/v10-predecessors/backend__src__saqr__model_service__providers__openai_compatible.py.gz",
+      "sha256": "0064fb92d23ebc6e2bcf5c3d407ade8aa5d1c1f91c5b7c730bd0b9f0f71dff6a",
+      "bytes": 9570
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/v10-predecessors/backend__src__saqr__model_service__service.py.gz",
+      "sha256": "032374c48461726f96f1c0dfb3750384767cda7c7e68bb07df2317c111aed100",
+      "bytes": 7681
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/v10-predecessors/backend__src__saqr__storage__working_brief.py.gz",
+      "sha256": "e0217a98fe291f1b5288688c268b75d609897f1e82131f8424ae057ca760a067",
+      "bytes": 7407
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/v10-predecessors/backend__src__saqr__workflows__document_preparation.py.gz",
+      "sha256": "f332d7610ff711a70936708910f1dd4e359cdb7f00cd9e3949ac2da58ad27666",
+      "bytes": 7920
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/v10-predecessors/manifest.json",
+      "sha256": "c448f900abdc999a621b02f674f6dd442e8d9b218ed27b58f96dd19ed271bdac",
+      "bytes": 859
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/v10-predecessors/tests__integration__test_document_preparation_batches.py.gz",
+      "sha256": "99a8e2c49cc208a7ea6c09bbc92a40359f48bf0b25aa37d1164512b474fa71d7",
+      "bytes": 5147
+    },
+    {
+      "path": "docs/history/governance/ai-session-readiness-2026-11-01/v10-predecessors/web__src__components__workspace-ai-switch.js.gz",
+      "sha256": "bbca37acae72fe07fa44051f315c51b5d829661d9edf2e1d17e99839b3708fd8",
+      "bytes": 1272
+    },
+    {
+      "path": "docs/history/governance/aligned-case-preview-2026-10-31/BEFORE.json.gz",
+      "sha256": "da6836a245791a3cb93c1dae65ce0567cf5385d10d52ad2351eae7c4b6d25332",
+      "bytes": 99169
+    },
+    {
+      "path": "docs/history/governance/aligned-case-preview-2026-10-31/BEFORE_DENSITY.json.gz",
+      "sha256": "2353359e7beb099c15e61a5a3eab911d72457f63aec34e17de73a7ce5c49ad13",
+      "bytes": 99803
+    },
+    {
+      "path": "docs/history/governance/aligned-case-preview-2026-10-31/CHANGES.patch",
+      "sha256": "c256ca24c42775522f4113ed0d830d39d3402ae2351e86d1f971e23ba3124801",
+      "bytes": 36886
+    },
+    {
+      "path": "docs/history/governance/aligned-case-preview-2026-10-31/SCOPE.json",
+      "sha256": "c4a9ba18204cce872613f562e3f7679c691e6f5f496572d87548647caa2cf2ea",
+      "bytes": 3067
+    },
+    {
+      "path": "docs/history/governance/aligned-case-preview-2026-10-31/VERIFICATION.json",
+      "sha256": "8e72c98d035fb7e39216e3d5bf4356489ec0d77ca9c895d4bad193fb81a3c219",
+      "bytes": 1207
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/ADDITIONAL_BASELINE.json",
+      "sha256": "fe8dd7392211232a24697bcecde629c6977155121f17f29e2eae2731189767a8",
+      "bytes": 1972
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/AUDIT.json",
+      "sha256": "53f4a9c80907f33faebdb11f10eb6625bc43965836719908b15c0d170388ca80",
+      "bytes": 4494
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/BASELINE.json",
+      "sha256": "95d965d451b1089b8be4d6430ea9054712499da0948802803160a76ec3c709c3",
+      "bytes": 6242
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/CHANGE.patch",
+      "sha256": "613fe32c7f978bfbff88de9c919c4cb84512d338969058be2001af56397e5224",
+      "bytes": 1318916
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/CHANGED_EXISTING.json",
+      "sha256": "dc08933f49d03961f6a74728888ea9ec9555ff4f5a3e87792909a52433efe9ba",
+      "bytes": 10216
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/CHECKS.json",
+      "sha256": "67bcd01b6d93c4b9dc3530e806356eea3e0e15c800060c6b84d6b9ab0a3cbeb2",
+      "bytes": 12197
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/PLAN.md",
+      "sha256": "de07e026dba2bb6c0fc357692199759b7b28744580725324e0d3725c11ad8a69",
+      "bytes": 3685
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/REPORT.md",
+      "sha256": "15a57802b4d717f235a6a36c026f5aa75fc17c8251cd5ae90fcad88bf4f8d2d1",
+      "bytes": 8284
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/SNAPSHOTS.json",
+      "sha256": "1b43da4d5f2493094805498b6fb11a8f8ba23ad93c8550cb2262d860d2e0e88b",
+      "bytes": 6985
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/TRIAL.json",
+      "sha256": "6fbe792a819d8fef066385a07277785bd001a09bf3124f130dc38e577797c334",
+      "bytes": 3695
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/.ignore.gz",
+      "sha256": "f7f7a4e8f4ecbd9cdfa15afa14da5112ac85bd0937068bf3b2aba54ab19a88ad",
+      "bytes": 321
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/AGENTS.md.gz",
+      "sha256": "93b735a62b4f5d7087c1d8e86f16dda96f78bf6bd74f029d53083458a0a2e8e6",
+      "bytes": 5287
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/README.md.gz",
+      "sha256": "740490d4810a6b54427b41614806270aa55fb0784f96d16c9d347d8f40480d26",
+      "bytes": 1836
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/backend/src/saqr/api/app.py.gz",
+      "sha256": "e97d0e17690acbf457a89ccf8729d389cb82d1ffbd74aa3c4717b55986de0207",
+      "bytes": 18341
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/backend/src/saqr/api/documentation-files.json.gz",
+      "sha256": "c4093c171d9797458fac09b7528536d392b9b6ae8f8177d415a53384286b7cd0",
+      "bytes": 3048
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/backend/src/saqr/contracts/lead.py.gz",
+      "sha256": "af8a11a313be28f58ec22f3378e253d2f1a065906a942b0513f20f91686db0ea",
+      "bytes": 1105
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "38e42b2b82115e3c06d4608119588189e9a089bc5d2f1298bf68e25d79ad2ec6",
+      "bytes": 9107
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/backend/src/saqr/storage/repository.py.gz",
+      "sha256": "c1d95654b14cfbc107522b5a44e8873ea3ebda8147155855b213659560e37a3a",
+      "bytes": 21835
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/backend/src/saqr/workflows/case_flow.py.gz",
+      "sha256": "5f16f7ff06c7ed8e170d1c473ebcfcf847c7296f2203c7db8bf1a0026ed89d19",
+      "bytes": 11380
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/backend/src/saqr/workflows/lead_decision.py.gz",
+      "sha256": "8586f6077552889b9977e67d284504854e8bfd2a23b7b7a95094f56c6d7fa807",
+      "bytes": 5747
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/docs/REPOSITORY_AUTHORITY.md.gz",
+      "sha256": "84d3d595ffbe20c2aad4c527be1da5eacf1ddd84870ba58555b267403c7a229c",
+      "bytes": 2806
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "d84a141493dd25286919fcb8dc2562c4ba18a9a4c07de447fe8162193f147ea9",
+      "bytes": 19913
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/docs/assessments/ai_in_production/README.md.gz",
+      "sha256": "e33fa7bfd44044e2dca13ca60b44e5530467ad14be6beef82b2569b4d04bcdc3",
+      "bytes": 1050
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/docs/assessments/ai_in_production/demo-script.md.gz",
+      "sha256": "004779a2d9a06d320461a319319cce7478061cce24debf34c112245051031a71",
+      "bytes": 644
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/docs/assessments/ai_in_production/methods-and-results.md.gz",
+      "sha256": "290c743d0817c03eee729fef2770cb92cdd9db6e950f6fab7832f1faf1dfdfa6",
+      "bytes": 2242
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/docs/assessments/ai_in_production/presentation-outline.md.gz",
+      "sha256": "5dadb134ce7e0c4d9729a088b6a54a0331f3d11bfda8011dbf912a13165c830d",
+      "bytes": 336
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/docs/assessments/ai_in_production/requirements-checklist.md.gz",
+      "sha256": "cf1e6e4302e858161fcf00febaef7c4f476a7cc86679c824e91193205b1b9986",
+      "bytes": 1900
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "9ebf62e031d08931182d4d629915de5c690b66c8e740c37e75b81ce7f8afa38b",
+      "bytes": 21867
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "bcbd88849f027bec2573a6afa3f51bb7e353a03b1ebdf6881fbc40e0e2f60b72",
+      "bytes": 16870
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/tests/integration/test_documentation_navigation.py.gz",
+      "sha256": "0ae4d204c100dc1ccc3e5f8b3c9e02588fbd2b3d3d0e1458bc8db1b3124a795e",
+      "bytes": 4548
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/tests/integration/test_narrative_role_alignment.py.gz",
+      "sha256": "d85c8950249f29e06306a3e2f1a2a65787881702b3dd78bcfddd6c8ee021dc1c",
+      "bytes": 894
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/agents/badges.js.gz",
+      "sha256": "a0343330fdf489aff10bdbf6d4309a5cc01eb54221c3b1bb3e3652e36f15a74a",
+      "bytes": 9059
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/agents/guide-architecture.js.gz",
+      "sha256": "cd32de70386b2c03e98143eaf4bc9f1d50349ace6fbff6cadc17a9f8d530f5a6",
+      "bytes": 903
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/agents/guide-content.js.gz",
+      "sha256": "57ecfe1532e88ea6191a17f05d5a1ebbf309fe093f0776c9318ed7bea67fb974",
+      "bytes": 10786
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/agents/guide-view.js.gz",
+      "sha256": "41a87e798ad3d710a1f70754898feffd006825940a4f867dc7b0f2c9b720d8fd",
+      "bytes": 3078
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/agents/orbit.css.gz",
+      "sha256": "c85465e2ba081670d04040a4037b654412dc863ff554928d843b908c9b22a75f",
+      "bytes": 9360
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/agents/orbit.js.gz",
+      "sha256": "c13da331059059f90846124262a94777c13094314e03450a211cd5ca0f7d65c9",
+      "bytes": 5022
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/agents/workspace.css.gz",
+      "sha256": "81939222f379c343720245af1e1e69ac02e5dd4e97d20a8ede750eb177f5a5d3",
+      "bytes": 14873
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/agents/workspace.js.gz",
+      "sha256": "6703f7ba65d9d8ba5cadaa458565bc9a731c1110ee86c1c57bfe1aaef49c05fa",
+      "bytes": 14580
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md.gz",
+      "sha256": "2f4e70db910cd65e74b7d874768ea6cc6be33ea528d3030dd9834cd2b6f575e9",
+      "bytes": 44169
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json.gz",
+      "sha256": "890294bab09657d23eb028542b83c5fb3ab57ccd0a0dbad44e6816bac1188db4",
+      "bytes": 100256
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json.gz",
+      "sha256": "76e02e7f1f58f9b7de80be62ec7e26dee356b586ef34857f4abeafddc511b168",
+      "bytes": 10686
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/ai-project/README.md.gz",
+      "sha256": "7e1b0755de491ac382fd006579953307cfc4f6f1aac17af7adeac0bdac28f214",
+      "bytes": 3192
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/ai-project/course-map-view.js.gz",
+      "sha256": "d18fa9b4816ebc4030b268e33245a75690f10978f2cb6aba82f7ba0d3489fca8",
+      "bytes": 6783
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/ai-project/index.html.gz",
+      "sha256": "4f319faaefe5f19b3199eabb49739e65e6be87d37c07586aa784906b85d4729a",
+      "bytes": 1142
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/ai-project/project-data.js.gz",
+      "sha256": "27691092d41d1f49ad04c946c63ecf89699a44a6344e3b2f4d7a69778de99db6",
+      "bytes": 396308
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/ai-project/project-presentation.js.gz",
+      "sha256": "840ca1711f0ac61b4eab6308c6138275ca1f763bf70c9be710b04269d1240a8d",
+      "bytes": 10442
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/ai-project/project-workspace.js.gz",
+      "sha256": "a29da6cc2ffb4ba3df55d62ecdc421af62b05c9e0339c4ddd145174ab407d726",
+      "bytes": 27374
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/app-consistency.css.gz",
+      "sha256": "baebdff59ba888fe8adce84be3ee9e3da360de292ac3dec6a450d000738947ab",
+      "bytes": 2168
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/app.js.gz",
+      "sha256": "409fbaa43061db7eafb9e1865f0a83e1fdcca4a78295434fb8c2773678389809",
+      "bytes": 57745
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/cases/desk.js.gz",
+      "sha256": "d0107624c1fd097241eec68bc1e28398ce15dbf0ea664e2d07ca74eba86355f6",
+      "bytes": 11482
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/cases/map-experience.js.gz",
+      "sha256": "9ca5af69b3a12274709413a83cf1fbd7f1d554dde2ba90b1b6c8edfc9c5494f2",
+      "bytes": 4159
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/components/workspace-controls.css.gz",
+      "sha256": "747587a8898d643507da53f76e611298c651a04f9447728b83895552de0d78ff",
+      "bytes": 1057
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/components/workspace-shell.css.gz",
+      "sha256": "4d9dcc85e8dc3ade376838e2bb48c6c5e566518524f6e1a8543925c60956d01c",
+      "bytes": 3199
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/components/workspace-shell.js.gz",
+      "sha256": "29c3288ff870a01be083bbfbb286958bc6cec776627a9592ad4002cd708b3c58",
+      "bytes": 4001
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/portfolio.js.gz",
+      "sha256": "2386928bfcac4c96ad647f13203df5748cf5e6f6deac12bc543ae0caec1e9212",
+      "bytes": 5336
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/src/workspace-appearance.css.gz",
+      "sha256": "27220a9f685bc908dbaa325ece58543ed9a588f8b1de3f88d66672a2c72f4dc5",
+      "bytes": 15733
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/agent-badges.test.js.gz",
+      "sha256": "938d20a39052d34685e90b414ad9ccbbe5c6d40ce557ea2976caf5965e0efe3d",
+      "bytes": 7792
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/agent-guide.test.js.gz",
+      "sha256": "94cf5ef807912cb895238b22d44aaab69b00cba3fea8c551a8842ae3a1517b0d",
+      "bytes": 2984
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/agent-orbit.test.js.gz",
+      "sha256": "bcd4103199647d66b22475233db7489a10b3cf91d52b3e8ec3ec331135eb8aef",
+      "bytes": 7620
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/buyer-workspace.test.js.gz",
+      "sha256": "d84362f592b2d12274c25ce5b8fc68ab9648d228f1e709d72ffe7f25f744cf93",
+      "bytes": 7566
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/case-ticker.test.js.gz",
+      "sha256": "41f585216b5ece1962b50db873fdf4cf83434923739360e73fdc2c915dcd4252",
+      "bytes": 3002
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/command-refinement.test.js.gz",
+      "sha256": "64b83c24c46496d4991617ef39a87294809f6f52b042e0077dd97120f00b14a2",
+      "bytes": 4912
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/command-search.test.js.gz",
+      "sha256": "32563f6eb78f7121881ac671ebbec98d48df850905553fe3024fa295bf9ce172",
+      "bytes": 5412
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/helpers/historical-files.js.gz",
+      "sha256": "eba3a319836692175ce7e138011b8948f7c80f594caf37d5d96dfe7d342d7dda",
+      "bytes": 6534
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/inline-agent-panel.test.js.gz",
+      "sha256": "15a01a75b28ada1856f6460ada1902ce7922fe54bf194aea67c438ac44cc006d",
+      "bytes": 9699
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/map-experience.test.js.gz",
+      "sha256": "78eab511f33bf83e8bc4723cb96770105f69045070fa92ae90cf8f4f7eb06794",
+      "bytes": 4439
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/master-editorial-publication.test.js.gz",
+      "sha256": "376c1a352050db0e998e8e1a2dbe6ac372c735a5b18f1ef386f7f28372eb0e68",
+      "bytes": 2544
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/master-map-alignment.test.js.gz",
+      "sha256": "3efac470a6d0c85d7409cb8dbf90962e899d2a3a1bb039607134ad67b55cf86f",
+      "bytes": 6645
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/master-v29-publication.test.js.gz",
+      "sha256": "da85958a70c56e4a7cc99fd4d274164396722f3654baf69a953394c01336b4ee",
+      "bytes": 2499
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/portfolio-row-cues.test.js.gz",
+      "sha256": "55c4e39f44d98b1853cee5b0ec683136f33cff99afe9212623768e905a0cec9e",
+      "bytes": 1120
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/project-reference-views.test.js.gz",
+      "sha256": "454fb1480d5141d47b9192b5ac53d550a2aea066aa9182ebbf135fa4c2b3b7a1",
+      "bytes": 5613
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/workspace-controls.test.js.gz",
+      "sha256": "7aa20841b3afd5919a4a253d179fcd0efb5b6a310050bc14fc3d42a33563c98b",
+      "bytes": 3503
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/before/web/tests/workspace-shell.test.js.gz",
+      "sha256": "b22a312ca2aeaf133798654685e195358c1d57cb1e0f26a18b0044cefef19170",
+      "bytes": 3712
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/command.png",
+      "sha256": "fbb142f9cd5e87e298b47119455a8386e658c13b69da524088fe6459d18a01d1",
+      "bytes": 77147
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/proposal.png",
+      "sha256": "7bcbc8a4de37a60f3472f2e24cb8e3d856f6a5b5ed78c013f32302525944804b",
+      "bytes": 75036
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/qualification.png",
+      "sha256": "eb15adbdd2e72dd85c8cb3bf3c3e2dbbbb3896046318591f9f636d42ea1cc708",
+      "bytes": 84863
+    },
+    {
+      "path": "docs/history/governance/autonomous-prototype-2026-10-31/usage.png",
+      "sha256": "539515686a6d65a8974c25f5d0183daaca3a7611cda7384d7f747cae47a52535",
+      "bytes": 77627
+    },
+    {
+      "path": "docs/history/governance/brief-document-capacity-2026-10-31/BASELINE.json",
+      "sha256": "747470cf8c55bd53106dd65ef044b43ba6d84a639bf10910da82bc151af5bb50",
+      "bytes": 675
+    },
+    {
+      "path": "docs/history/governance/brief-document-capacity-2026-10-31/CHANGE.patch",
+      "sha256": "e40f50a9fb2eabe53c40e07e38f0b3429fa46f0182119211e76068d2bc505f6d",
+      "bytes": 6292
+    },
+    {
+      "path": "docs/history/governance/brief-document-capacity-2026-10-31/CHANGED_FILES.json",
+      "sha256": "09d013f5579be9611c11aeeba683de2b39ea384c625c6c8f50f0ecdd647a1280",
+      "bytes": 1080
+    },
+    {
+      "path": "docs/history/governance/brief-document-capacity-2026-10-31/REPORT.md",
+      "sha256": "8578b147bfa467dd88c0044c1255ba1a3a1b743402caa01940a238088d129cc8",
+      "bytes": 2748
+    },
+    {
+      "path": "docs/history/governance/brief-document-capacity-2026-10-31/before/backend/src/saqr/workflows/goal_first.py.gz",
+      "sha256": "4b42e1d575ff973ac3446679d5eef813e10c6c659d8caee54655a7fc6f89bd06",
+      "bytes": 5288
+    },
+    {
+      "path": "docs/history/governance/brief-document-capacity-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "f06f64d5fbbe9f94b4427d44bb66a5dd8b0e540ec28899252fc513da83721b2f",
+      "bytes": 21859
+    },
+    {
+      "path": "docs/history/governance/brief-document-capacity-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "ada28357f808f152970847ea1e8ede24c2990098046dfd00eb89fb5a6b3cee84",
+      "bytes": 26371
+    },
+    {
+      "path": "docs/history/governance/brief-document-capacity-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "70034b19713aee76491843da7ef5c74964cbf5aaad2a09ef94e0525bcd17d157",
+      "bytes": 18728
+    },
+    {
+      "path": "docs/history/governance/brief-document-capacity-2026-10-31/before/tests/unit/test_brief_chat_contract.py.gz",
+      "sha256": "13f259d329d405bad0aa257c7657efb5cf8857787160d8e0d144e4cb3764deac",
+      "bytes": 4049
+    },
+    {
+      "path": "docs/history/governance/cases-peer-section-2026-10-30/BEFORE.json.gz",
+      "sha256": "65aea559bd6155d43942ccbbcb7d95def2b3642927f4efffc21f50cc7b2b0873",
+      "bytes": 158053
+    },
+    {
+      "path": "docs/history/governance/cases-peer-section-2026-10-30/CHANGES.patch",
+      "sha256": "82ed31602f5ddd8707b23fea2111cb1502fffe057907c001ec8ae1d2e193b5d7",
+      "bytes": 32050
+    },
+    {
+      "path": "docs/history/governance/cases-peer-section-2026-10-30/SCOPE.json",
+      "sha256": "3761144547c8fd5c38ad86cdd890d36f83cbe58b4ad010be9d1e4854688c44ff",
+      "bytes": 3274
+    },
+    {
+      "path": "docs/history/governance/cases-peer-section-2026-10-30/VERIFICATION.json",
+      "sha256": "8f4c8c7fd6f60ff77560e3426d9a3f75f2d9da34a1e219608501e5bbd7d14188",
+      "bytes": 717
+    },
+    {
+      "path": "docs/history/governance/command-case-map-polish-2026-10-31/BEFORE.json.gz",
+      "sha256": "e63799c1a50c76d50e51a6f950d548dba6689e73b9d85a2ff810757697995cf6",
+      "bytes": 178735
+    },
+    {
+      "path": "docs/history/governance/command-case-map-polish-2026-10-31/CHANGES.patch",
+      "sha256": "83402df44ec4857b48398f59f3daa3b40b41ac372ce0cbc679b6a3ad41e09463",
+      "bytes": 37826
+    },
+    {
+      "path": "docs/history/governance/command-case-map-polish-2026-10-31/SCOPE.json",
+      "sha256": "732b60f72a75db16b08cebabe72a02911b64f318615442107563766c7b1eefa9",
+      "bytes": 4994
+    },
+    {
+      "path": "docs/history/governance/command-case-map-polish-2026-10-31/VERIFICATION.json",
+      "sha256": "78a3474dc96a36e46aea248958c2dad84a09ae00de431ca978ad824b6f279822",
+      "bytes": 1890
+    },
+    {
+      "path": "docs/history/governance/command-case-rail-2026-10-30/BEFORE.json.gz",
+      "sha256": "60389743a3e3fbb4b8467cf1c9f744ecb6774b6d82427dfa5a6f1db8b5368c27",
+      "bytes": 226188
+    },
+    {
+      "path": "docs/history/governance/command-case-rail-2026-10-30/CHANGES.patch",
+      "sha256": "3cb14573bf7a8289fce10688db58667abb89e9153a86cb11ff9c0d8ea78c2067",
+      "bytes": 75111
+    },
+    {
+      "path": "docs/history/governance/command-case-rail-2026-10-30/SCOPE.json",
+      "sha256": "ecc8b98d0d23a658b5383fbadbff51940700adf13a01047700b06406f6d35317",
+      "bytes": 6662
+    },
+    {
+      "path": "docs/history/governance/command-case-rail-2026-10-30/VERIFICATION.json",
+      "sha256": "8500ef56b538a554512dc382681f49c2070c4f712d4f83fcd41ce01512a78a19",
+      "bytes": 1328
+    },
+    {
+      "path": "docs/history/governance/command-case-rail-2026-10-30/command-search-before.test.js",
+      "sha256": "06f681aebdf356e1cac5b8512248eec9a490dd7da93286eb1b910b05d1c60e2b",
+      "bytes": 18810
+    },
+    {
+      "path": "docs/history/governance/command-case-rail-2026-10-30/workspace-controls-before.css",
+      "sha256": "c62adb55f8f745a4d6586586299db33445ae80685c50373ef20a204fb9be5d75",
+      "bytes": 3422
+    },
+    {
+      "path": "docs/history/governance/compact-case-preview-2026-10-30/BEFORE.json.gz",
+      "sha256": "4d6550657e0082f447e4332069099981b02d5fec5db0d1c59ade2665bef60a59",
+      "bytes": 234587
+    },
+    {
+      "path": "docs/history/governance/compact-case-preview-2026-10-30/CHANGES.patch",
+      "sha256": "6774ce2f8507c89c96ac37998c5823b864564e2a6edae7d18faf849589b4a4b0",
+      "bytes": 29550
+    },
+    {
+      "path": "docs/history/governance/compact-case-preview-2026-10-30/SCOPE.json",
+      "sha256": "870ba06bffebc8f0b901b0465fdec48c34b722dd45dab60d0b4a609c8a7936f0",
+      "bytes": 3708
+    },
+    {
+      "path": "docs/history/governance/compact-case-preview-2026-10-30/VERIFICATION.json",
+      "sha256": "51dc66ea4b6eaee26d0c8ba1ef3a5ad48be3532d454c065ec66efeabcc5e4cbe",
+      "bytes": 1349
+    },
+    {
+      "path": "docs/history/governance/contained-agent-workspace-2026-10-30/BEFORE.json.gz",
+      "sha256": "0e957d68ceaa7543a3635ab112afd7a07194c50905c5d627667f46f9877e8253",
+      "bytes": 131455
+    },
+    {
+      "path": "docs/history/governance/contained-agent-workspace-2026-10-30/CHANGES.patch",
+      "sha256": "03c4fc510051dce7e7f2b12faea23eb311501580f7bc262eb2b961d9fc59953e",
+      "bytes": 22397
+    },
+    {
+      "path": "docs/history/governance/contained-agent-workspace-2026-10-30/SCOPE.json",
+      "sha256": "05d5ae16a47d74cceb059e043988e8857a3c47ccbdaefeb9dce352bebbd67b04",
+      "bytes": 3630
+    },
+    {
+      "path": "docs/history/governance/contained-agent-workspace-2026-10-30/VERIFICATION.json",
+      "sha256": "2aca3671287c71a56eafd36bc8c613091602147b058e7e6300547d80f2bac1af",
+      "bytes": 1774
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/BASELINE.json",
+      "sha256": "4328b6ba47abc4e4cfa447c1659c0475c7a409b68cfbd57ec62b0c5dfe338595",
+      "bytes": 3070
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/CHANGE.patch",
+      "sha256": "ab339d04c6618b4525401c081df35da4ff5ddd3772c30ae263ab0e7f03489595",
+      "bytes": 101068
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/CHANGED_FILES.json",
+      "sha256": "35ce8dee15d7684cc86764f5af6da0183d6221c9b476a3b1eab22d6c1b284a8f",
+      "bytes": 5328
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/REPORT.md",
+      "sha256": "e09e185b7232fa7cbe3b11b2159aa355cf6cbf7ddbe369904ca36b67eba2a5f8",
+      "bytes": 6588
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/backend/src/saqr/api/app.py.gz",
+      "sha256": "1b14c903c2637f2dbf13051a6ae97b550c0f1f3aa98fc92fda36068b1901a268",
+      "bytes": 18412
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/backend/src/saqr/prototype_workspace.py.gz",
+      "sha256": "2f8b5861d1c92e3771d346720c762bb7e45c372c91c559b440176fa98ef956e5",
+      "bytes": 5273
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/backend/src/saqr/workflows/case_flow.py.gz",
+      "sha256": "6f94ceb5293b5ae35621fc10ff955bd24ba7ac642a4f21e0dbedd2b727985eb6",
+      "bytes": 11392
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "55a016841d7b45221d33d77a5ce5ff261e3efb2a18b59d4fa538927a1cea9750",
+      "bytes": 22342
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "104d831294e4fa867da94feadead2f4df38b1f831c961361489849e50f011ebb",
+      "bytes": 27155
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/docs/prototype.md.gz",
+      "sha256": "12b88b18ffc245a12db605dced935a2a56afd74102a63afc9813b68381944ae1",
+      "bytes": 3033
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "198b53045eb4a3b9d3ac3cd2c7d3396dca4adbb28e9d1a133ea82590e7df5f26",
+      "bytes": 19125
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/agents/conversation.js.gz",
+      "sha256": "6316fcfa38b23e4224aaa9e78afd72b51d94479496cefc6c81b6d2b8bc6f39f8",
+      "bytes": 6660
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/agents/guide-content.js.gz",
+      "sha256": "bbe7eda39a9e38c46a0a6b01b14a10225c0ad81e0534c306ce67b02f6f5b8280",
+      "bytes": 11108
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/agents/research.js.gz",
+      "sha256": "5193ebada3dfed502ff40b5e497a10d891dd3508bfd9540bfdae349179fcc1a2",
+      "bytes": 10416
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/agents/working-sheet.js.gz",
+      "sha256": "9132a9dd6f787e1b29d7fbe12c32c935118d6d389b29cf41a444fc3ee5ec9ad0",
+      "bytes": 4798
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/agents/workspace.css.gz",
+      "sha256": "cd9b1f42bff5a5bb1bc4b3e7fffb56a71ff4fce1e3f0dcfa74128a72a3404d21",
+      "bytes": 14968
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/agents/workspace.js.gz",
+      "sha256": "ba5ed188ffcb4dd9d5a430c2127904f95cd9de2bfcbfba95cf30782056b1fd4e",
+      "bytes": 14814
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/api.js.gz",
+      "sha256": "452af521775275aeec11c4fca6d295b2e81e37663ebb5cc77712c6bdd3bd3d7c",
+      "bytes": 3304
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/app.js.gz",
+      "sha256": "dca63d067e76a40036cd2ce1b19c43d076d9e962674e9889375229d7fbeb4b0e",
+      "bytes": 58440
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/cases/brief-chat.js.gz",
+      "sha256": "ab29b4da613f3d2ba6842c3ecf9eea7180ebd0b12a40fb718a10b4c4bf4d1a6c",
+      "bytes": 9123
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/cases/goal-first.js.gz",
+      "sha256": "8e29b06076266c396dde5829bfda92094c8f1582d0e64e0fa79d4cd541a432d1",
+      "bytes": 11118
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/cases/workspace.js.gz",
+      "sha256": "40c81a2acae1d3410be252c72032df2c5800f5a4a283bb39e64b769b628b72c1",
+      "bytes": 14330
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/src/components/workflow-view.js.gz",
+      "sha256": "51c89b1c8c4a2828bf537f3d346cc0e10d2824c6df2e69c559e9782352a61052",
+      "bytes": 4425
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/tests/agent-navigation.test.js.gz",
+      "sha256": "ca6eef35cc9bfe2943dbac382de7ac5adad0560dc63a00c66bc3f1fd09e2e224",
+      "bytes": 4396
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/tests/brief-entry.test.js.gz",
+      "sha256": "b00a9eb35d75bc6f788384d65b4f21af3b3a3a0adcebe4ccc05a393b9e159f90",
+      "bytes": 2719
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/tests/buyer-workspace.test.js.gz",
+      "sha256": "d6ceb04f5468f2f8b53d7cc28edc8e83140dc8f7efffbf7a65e89c5dadbfee99",
+      "bytes": 7936
+    },
+    {
+      "path": "docs/history/governance/core-workflow-completion-2026-10-31/before/web/tests/working-sheet.test.js.gz",
+      "sha256": "111831786ddade170f7bc375aae41e69d9ebe370496c20c44cbbbc28ae0e0b3a",
+      "bytes": 3647
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/BASELINE.json",
+      "sha256": "f69f840e045d378444edb7844efbfc8f8d1b7fcab30a6c0afeb2bdec53bad874",
+      "bytes": 2882
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/CHANGE.patch",
+      "sha256": "9d7d5b116fb274d863070cef5210070950855006d8d813fe55c6bfebf95d1d8d",
+      "bytes": 148256
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/CHANGED_FILES.json",
+      "sha256": "df6a8a4ac8997e20a977e33de913507bf509f52e4d0e3023867fc40420e4de02",
+      "bytes": 5908
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/REPORT.md",
+      "sha256": "5c0991a7e94849dc7cd91bfbed149422e5de184af55fb8ea6fd8e3163e7564d9",
+      "bytes": 5214
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/agents/commercial_comparison.py.gz",
+      "sha256": "8a14089b66c12800ad43fac919262f61e021f32179b7e6dd8f83e684d7315c05",
+      "bytes": 2812
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/api/app.py.gz",
+      "sha256": "e60c16302c8fc218b4cf00048b80e53c5813d38935755f5339d07ef96dc539e8",
+      "bytes": 18443
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/api/goal_first.py.gz",
+      "sha256": "11721964c8251214f4ddf3a6b6da488173510408290d5b083e454be5d4de0c83",
+      "bytes": 2001
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/contracts/goal_first.py.gz",
+      "sha256": "9e7c63c3accb667e697c7f6192cb6231b35c075025dab1da661b87b31c696098",
+      "bytes": 3124
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/storage/goal_first.py.gz",
+      "sha256": "ca5a57d73e5286b4b72a50b5d8cfe0fa35204344135f987e095b9d58aac538f3",
+      "bytes": 2850
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/storage/repository.py.gz",
+      "sha256": "7301450e50fa5cf628468fef1aced12a71577d051df186a641c74040b6f0c7b1",
+      "bytes": 21976
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/storage/working_brief.py.gz",
+      "sha256": "f1a8ff4a3383385de06d4aefc2baeceff18dd905871cdbe228c67ebd58f6e969",
+      "bytes": 7115
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/workflows/case_flow.py.gz",
+      "sha256": "8d60d64f0ce2a4350bfdde91c851b538f3df907cb292eaca69558907c65d24d8",
+      "bytes": 11425
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/workflows/goal_first.py.gz",
+      "sha256": "004490220905170c94b4de0035e60e1ab015f52ef4134d87799f44f9d1ff0b5d",
+      "bytes": 5343
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/workflows/goal_runner.py.gz",
+      "sha256": "f3de82027eea70fb30d2ea7ded23a645130c11e78501f2c6ee6441e6c007ba2d",
+      "bytes": 11313
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/backend/src/saqr/workflows/market_research.py.gz",
+      "sha256": "b4934d80486eb624a937bdacd6a00d63640f035dceabb1ea9733289925c4de15",
+      "bytes": 47084
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "22754ebf1ac0ffe9692b8eea4ae951c00f67f6ff489602d82029d9923d5d70f9",
+      "bytes": 22707
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "211f6430580cfc0cf1ee0857d644b961c94ce4abfc8637aa2a3a6e73ec9bad11",
+      "bytes": 27607
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/docs/prototype.md.gz",
+      "sha256": "4c62247263d0dde929f09df872b41dbae42b0a25949291f6b71fe20c1e9c78bc",
+      "bytes": 3307
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "32648558f6d9681e82c76db8d16751d038a5e0e751882b5a9a9b9509f5f56352",
+      "bytes": 19276
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/web/src/agents/guide-content.js.gz",
+      "sha256": "422f6d163ea3c44da853f74aacc527970d85baf6b54b990234040f9f77b9853a",
+      "bytes": 11165
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/web/src/api.js.gz",
+      "sha256": "4adf9750b3faab105869335b06b771be093d4072ee1575a8a838e2ef43d4f2f2",
+      "bytes": 3349
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/web/src/app.js.gz",
+      "sha256": "7e68a953164290089f91e7a84a5acba0f9cb940e01b73bdf2b77f7feb76091d4",
+      "bytes": 58574
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/web/src/cases/brief-chat.js.gz",
+      "sha256": "84787bf13fe80726c5f7980470ea810cc5a4f2bcc01c4f67e4d89c04d26d1918",
+      "bytes": 9459
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/web/src/cases/goal-first.css.gz",
+      "sha256": "4338169b1c9b6bdab2a41af1a26adba73410c8e98cbc06a9dd6cb77209f8a5e4",
+      "bytes": 4210
+    },
+    {
+      "path": "docs/history/governance/document-coverage-workflow-2026-10-31/before/web/src/cases/goal-first.js.gz",
+      "sha256": "f8d8b2ac29e0cc1bc74200594528f443d7624776f24f0354e769d3ceafc4c4e9",
+      "bytes": 11198
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/BASELINE.json",
+      "sha256": "dcd2877df2698bc55fc23327ff743ceddc5c7650d7017c5f6ddde686e1d79256",
+      "bytes": 2109
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/CHANGE.patch",
+      "sha256": "2515e5a4fd2337f8b6f4013ebdfb6c587b26926998fbf5d7de1217fc933de813",
+      "bytes": 51768
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/CHANGED_FILES.json",
+      "sha256": "6a867ffe9c94698f5951014c9bd08924e7d63c9290d97ea1fcf8f933277244ba",
+      "bytes": 1652
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/FINDINGS.json",
+      "sha256": "82bfbd950eab14560016d68c27a49193462e461c92007708b620a08dcaca83b5",
+      "bytes": 479
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/REPORT.md",
+      "sha256": "fdf0a055eb78d83cfe750fa3b013cdca781a0fe8f25146f9de985da5340afeb5",
+      "bytes": 5967
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/SCOPE.md",
+      "sha256": "2c88f29338fa620a3e749d3fe1743731770e417ef9b8d19955844890ed22419d",
+      "bytes": 2191
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/VERIFICATION.json",
+      "sha256": "2732740efc4c0279f90f200aaa6bdd03dad543d91b14e5403ca6f903ca66926a",
+      "bytes": 3062
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/before/backend/src/saqr/api/documentation-files.json.gz",
+      "sha256": "ff17afd2ea7bde3c80bf20caf6fa31bdc9c5304375c55b6246c1ebdbd7271d8c",
+      "bytes": 3208
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/before/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "cee9a0d31be118974ae1ffd24a521ac78a858306b82aff9c2cb2390553ca261f",
+      "bytes": 9426
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/before/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "3b58a7adc25594ff632b8e915cb55e9186d4a362f43aa14920aa6fcc1610629a",
+      "bytes": 7372
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/before/backend/src/saqr/workflows/document_preparation.py.gz",
+      "sha256": "31d5b538ae55f41501d6e4828559e2c871ffe618a9966bda9412e0159349bfc8",
+      "bytes": 4646
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/before/docs/architecture.md.gz",
+      "sha256": "70f5a7b07cea4c0c1e17a7a6212bb4df123f154a58541b6dc6da8818979e3cc4",
+      "bytes": 23808
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/before/docs/implementation-status.md.gz",
+      "sha256": "7bd48b7ae22f7278debe539a4f9ca0b08ca19557edf94c78426e9bee2a910ab1",
+      "bytes": 28760
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/before/docs/runbook.md.gz",
+      "sha256": "20eb1a3ed63aff017cdee087b82ca0b9f5ade349048e7883ceb757f5f8acc858",
+      "bytes": 19928
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/before/tests/integration/test_document_preparation_batches.py.gz",
+      "sha256": "9bd7228aad97fc7ef2bf4210a276ff90d563d49cd8e64e21462932600960af40",
+      "bytes": 4344
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/before/web/src/agents/guide-content.js.gz",
+      "sha256": "f991707b467776647da0f69a685e8a5339e15402708773986a0fe7ec764b617b",
+      "bytes": 11685
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/packet-v2-observation/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "384005037f0cafa41464ec0b9f7123634f43986e5c1716cefe90bdeb97abc465",
+      "bytes": 9512
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/packet-v2-observation/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "5f5fc6069c54d83dc8ee910a48e6e70fa178492857d7b1e3a57a364087d12e5f",
+      "bytes": 7528
+    },
+    {
+      "path": "docs/history/governance/document-timeout-repair-2026-11-01/packet-v2-observation/backend/src/saqr/workflows/document_preparation.py.gz",
+      "sha256": "d3d8be881739dc916ee2c88d015a508a08fda32d974ef229ece5b7653fbc95cd",
+      "bytes": 4670
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/ANALYSIS_UI_BASELINE.json",
+      "sha256": "9b429fe160558e2950cc1930036e6398f83aec8a41bc544545469c61aebe43b3",
+      "bytes": 270
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/BASELINE.json",
+      "sha256": "29ca79bcde2d4faf3b3a9572585543a175f3d2f12766aa3c44d1ad8aba4d1d45",
+      "bytes": 527
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/CHANGE.patch",
+      "sha256": "cdb9e426b666fd047815940a654142b2e118a4fc02cc7646485e6933c5eeb300",
+      "bytes": 7866
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/CHANGED_FILES.json",
+      "sha256": "86a5dd92b120ad94a1e044f415d325279762202ffaff4fc478dc8261bd85bd7c",
+      "bytes": 851
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/REPORT.md",
+      "sha256": "907a40e4b03f7e42bc7ec2cb8374548c6a817638f40c325e09b9c7ab960dc033",
+      "bytes": 1525
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/analysis-before/web/src/cases/brief-chat.js.gz",
+      "sha256": "24c15709e859385a44449b836f47446998dbea6aa7471a100c5b8a91fcc603b5",
+      "bytes": 9081
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/analysis-before/web/tests/brief-chat.test.js.gz",
+      "sha256": "aae04a4ced1f7f98899d0c81ba1e65c1b7c63612c78d687f40a74dd87beaf7a9",
+      "bytes": 12801
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "a02bc7f0a8188ea79bda10d0b0f1a3186b8b0044b5f758fb354b8538fcf862fd",
+      "bytes": 26207
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "af4de788852f3d17a48fb164f59f3970f711679ea722b759a6dc152acd2488ba",
+      "bytes": 18594
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/before/web/src/cases/brief-chat.js.gz",
+      "sha256": "575372f96b3c0699efb1b39d02a7389b7f410326310d3b2fc68eaa31fa7023c1",
+      "bytes": 8909
+    },
+    {
+      "path": "docs/history/governance/document-upload-feedback-2026-10-31/before/web/tests/brief-usage.test.js.gz",
+      "sha256": "7f6e81a73a116cbf774932a7676c78c96ed95ae8d38d4b60f65ec8ab1c2c41c7",
+      "bytes": 2363
+    },
+    {
+      "path": "docs/history/governance/editorial-command-polish-2026-10-30/BEFORE.json.gz",
+      "sha256": "2fe3158414ffa4f2624e81be0a85f8081fdabd7a98c3cc62a169f2f082d1ab9a",
+      "bytes": 203123
+    },
+    {
+      "path": "docs/history/governance/editorial-command-polish-2026-10-30/CHANGES.patch",
+      "sha256": "4a3829aa9c2dc88f0576c25df207479941c690833fe8b13087c0a6ebbee2a494",
+      "bytes": 33265
+    },
+    {
+      "path": "docs/history/governance/editorial-command-polish-2026-10-30/SCOPE.json",
+      "sha256": "771918c23afd7c27b7c27f00d4ea76648ab753605605b8308a9466964af0844b",
+      "bytes": 5331
+    },
+    {
+      "path": "docs/history/governance/editorial-command-polish-2026-10-30/VERIFICATION.json",
+      "sha256": "645012704170e86e6d968b8932022691c8356115d62bf29c78771a8f4ac08e0b",
+      "bytes": 1718
+    },
+    {
+      "path": "docs/history/governance/expanded-column-alignment-2026-10-30/BEFORE.json.gz",
+      "sha256": "debdb1f485995d18844d0e602227fd8e2860d30bb9e047e372d022b8b696b0a1",
+      "bytes": 88865
+    },
+    {
+      "path": "docs/history/governance/expanded-column-alignment-2026-10-30/CHANGES.patch",
+      "sha256": "1a5f1b9a076c94fc56d459e3c75136c77a27b4882a6d15d23b4493663fae2a18",
+      "bytes": 14310
+    },
+    {
+      "path": "docs/history/governance/expanded-column-alignment-2026-10-30/SCOPE.json",
+      "sha256": "ead93da4242e6946f911e83b39a4fd3d2cf1ef4bbceb70c8fc207fbfc64a5bae",
+      "bytes": 2094
+    },
+    {
+      "path": "docs/history/governance/expanded-column-alignment-2026-10-30/VERIFICATION.json",
+      "sha256": "4501061e85343b700251b44b9f5ff9793664462f4459bd18536ba7c4b5bd0360",
+      "bytes": 2454
+    },
+    {
+      "path": "docs/history/governance/faster-falcon-2026-10-30/BEFORE.json.gz",
+      "sha256": "ace782884beeb3f4a5719508fdd726b5d8270878bb3d5a5daa54e1cebd7df18c",
+      "bytes": 194682
+    },
+    {
+      "path": "docs/history/governance/faster-falcon-2026-10-30/CHANGES.patch",
+      "sha256": "9714b48ebed65c3004f8f00878d9d35aab06001d10bbbb16fc77887f209e7a11",
+      "bytes": 23354
+    },
+    {
+      "path": "docs/history/governance/faster-falcon-2026-10-30/SCOPE.json",
+      "sha256": "5165643e8104ad8eada4dce70997829433c7525cc2ff64c32051a088ed437df9",
+      "bytes": 2444
+    },
+    {
+      "path": "docs/history/governance/faster-falcon-2026-10-30/VERIFICATION.json",
+      "sha256": "3caead4ce52a6ae1f9962d47ac8795e3fb787e526a8b87219c1ba585fbaf5f06",
+      "bytes": 1473
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/BASELINE.json",
+      "sha256": "e812a458fbf287ada8cf2ace32202dd1a9634c7e07c98424931fd7e4622e6eb3",
+      "bytes": 3589
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/CHANGE.patch",
+      "sha256": "4eec31b8819711cddd2f49293f77a2409115d77dc25c53526b140aad8a01149c",
+      "bytes": 109150
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/CHANGED_FILES.json",
+      "sha256": "b0f6c9ead12788dab4f2055fefabf4a3a893d6254ee800ff474a79d6c5a363b1",
+      "bytes": 6363
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/FOCUSED_VERIFICATION.json",
+      "sha256": "ec067a86fd64be832fa70aabdbeee57ca287a971c7d96ebcb621196360f0d8c8",
+      "bytes": 2125
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/REPORT.md",
+      "sha256": "c3e5cc823f40825d170f5c2c410e846766bd690df1d3eb33d06a0c81b0f13d8d",
+      "bytes": 7881
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/SCOPE.md",
+      "sha256": "990c6b48c77829595c429cb5f601f3eb8c256ccde0d3f6a7d7396bd558fbcc86",
+      "bytes": 1890
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/VERIFICATION.json",
+      "sha256": "a9349632d8d8e58ebadc5ce2eeb5964bea4189dd4fad591b24751ad1a9d9a985",
+      "bytes": 1920
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/api/documentation-files.json.gz",
+      "sha256": "015a80b64a56ac9a9de7f94d8a9813f997f5cf4375e12d875e7d8a608bf3f013",
+      "bytes": 3148
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/contracts/research.py.gz",
+      "sha256": "bb4e9565fdecc70b0ba85d68ac8c2b1f49b9e71c7434e280933049b73ba96b46",
+      "bytes": 3288
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "a1c9c0fd3d1bd18e56c5a4d1f412cb21c07372e5611c50abd0014a5e39680df6",
+      "bytes": 9387
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "f7f9d4cd40ae8b6271cb678eba891860f37aee1d59adc180f793288de3faf8fd",
+      "bytes": 7249
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/storage/goal_first.py.gz",
+      "sha256": "824004c1a1b51be62613f18400e212bbfcab86de27f91a53e1cc3f0e7a5d36c3",
+      "bytes": 2882
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/storage/model_usage.py.gz",
+      "sha256": "35be0d0febee66224539e9a34cc7319cc2ebd1e33bcb70ad2fcc8934dd406f51",
+      "bytes": 7364
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/storage/working_brief.py.gz",
+      "sha256": "1d55d36b08002254c6116175a6235c6c1fa1103254e56ca8bb44bccd3af29c23",
+      "bytes": 7179
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/workflows/agent_conversation.py.gz",
+      "sha256": "61e2182520f45d6e2b4fca0402e997ad13e474bb4a3c7db5be4cbfe4b6ace822",
+      "bytes": 6004
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/workflows/case_flow.py.gz",
+      "sha256": "8db9618d50933d17158abf2cdff183252063b31498f963a5645a08ba1491fb2a",
+      "bytes": 11623
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/workflows/goal_first.py.gz",
+      "sha256": "f44510b1f551c0e1b50438ae62008c4b59fec9990963c692bef4a60f5e1cf424",
+      "bytes": 5739
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/workflows/goal_runner.py.gz",
+      "sha256": "8c0d4eeed0ddf9da3a7ac06a0025239508fa8587f0761af2a55a3f27b818aa13",
+      "bytes": 11298
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/workflows/market_research.py.gz",
+      "sha256": "2ae6870823d9f53ac448995a253bfc31c71daa08b9222cb260a251a59b782245",
+      "bytes": 47256
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/workflows/research_order.py.gz",
+      "sha256": "73529fe70720cd55a37dcb0e77fbc34423a4e893e2c51699e7f0009b2afbb095",
+      "bytes": 9879
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/backend/src/saqr/workflows/research_requirements.py.gz",
+      "sha256": "f848f324788213a5f58991bd43cd22f2c79935a5b89f2e16941e4d4be9988dbf",
+      "bytes": 5320
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/docs/architecture.md.gz",
+      "sha256": "93be1be7206a80fa97a9b1c573751fc23118c296489871d9e07cb0fc39a706f0",
+      "bytes": 23377
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/docs/implementation-status.md.gz",
+      "sha256": "c5a704d90fde8b4197f70add13b030170d99851869c8fa7c860c32ea0ec3c862",
+      "bytes": 28351
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/docs/prototype.md.gz",
+      "sha256": "743a97cf3d4ffc0acfab147532d295649dcd5a18af7039797776c9833b558d2a",
+      "bytes": 3572
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/docs/runbook.md.gz",
+      "sha256": "fd964caf2f117208fe97da8ad96676d67604698bda84b69e9799298e5c575ff5",
+      "bytes": 19712
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/tests/integration/test_document_coverage.py.gz",
+      "sha256": "cf17a25e5e385612c2420f88676e49f35d3a00d3bb67cadfb188168502c0717a",
+      "bytes": 4598
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/tests/integration/test_report_issues.py.gz",
+      "sha256": "709e98b06b37f86ef2a730e60faa394479891f2ee18441b7cdd61aa90823a61c",
+      "bytes": 5278
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/tests/unit/test_brief_chat_contract.py.gz",
+      "sha256": "b3429ae5c380291fe79ceb7a8a9986af344174aee46a9cf40eee8c56608dd415",
+      "bytes": 4296
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/web/src/agents/guide-content.js.gz",
+      "sha256": "bc9bf1ac792cc1bec8babce3041144b22d4a4936835a5e389c9c550fce6f4450",
+      "bytes": 11505
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/web/src/cases/brief-chat.js.gz",
+      "sha256": "aaf978e660520063ffa7db033c1831140840305d01e97f63e60217447c403e69",
+      "bytes": 10059
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/web/tests/brief-usage.test.js.gz",
+      "sha256": "f35d0f6360cd542199293c5b1c3ad4b7af8e9f92d7baa80d883cbe7657be0207",
+      "bytes": 2687
+    },
+    {
+      "path": "docs/history/governance/full-document-workflow-2026-11-01/before/web/tests/helpers/historical-files.js.gz",
+      "sha256": "a271def44a4e2ba5d3e8bc403d85d3f1b285506dc425da5f1d21bb5673c58bd1",
+      "bytes": 6888
+    },
+    {
+      "path": "docs/history/governance/gliding-tiles-2026-10-30/BEFORE.json.gz",
+      "sha256": "7412bb42885ca42ca4b73af7f6c56855764397168015bea37afbb184f87dedeb",
+      "bytes": 240131
+    },
+    {
+      "path": "docs/history/governance/gliding-tiles-2026-10-30/CHANGES.patch",
+      "sha256": "f491709b43b6928ead27be679f3d5b7071563d265119b17253e05dbf6b953abe",
+      "bytes": 30624
+    },
+    {
+      "path": "docs/history/governance/gliding-tiles-2026-10-30/SCOPE.json",
+      "sha256": "8b13a29a2334e0a2d73e0efd9ce1553f2fbc383668143447c5b2469579c3bb63",
+      "bytes": 3482
+    },
+    {
+      "path": "docs/history/governance/gliding-tiles-2026-10-30/VERIFICATION.json",
+      "sha256": "469aee046dc26d242e371496bdf11dd80892d59ad20b5926803b145c59229bf9",
+      "bytes": 2923
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/BASELINE.json",
+      "sha256": "84308e0593764dcf9f8adc919303ec12b7e688ce5ae2c7aa692167f3062a1282",
+      "bytes": 923
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/CHANGE.patch",
+      "sha256": "4ba90b4a4954c85d37327b04baafad23afa562766ffbb3035513cde94c2f27b2",
+      "bytes": 39148
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/CHANGED_FILES.json",
+      "sha256": "ae4de22aac1607d1077d931832b0171cdf66a11ea1090d04379641c6867a02ae",
+      "bytes": 1588
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/REPORT.md",
+      "sha256": "cd1955f439831f20ec93a8310d5eee8dba0aa2c1befb0b89cbeceb400a44a76c",
+      "bytes": 2746
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/SCOPE.md",
+      "sha256": "fdddae75804cf2fd3f15b1ffe3642a8ed84db0efed864e6e0a8eb63a14166efb",
+      "bytes": 1281
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/before/docs/architecture.md.gz",
+      "sha256": "a5dd6015cc72341cb0f033381d77802dbbe59037f9a7ac1f619beb13056cb0f4",
+      "bytes": 23255
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/before/docs/implementation-status.md.gz",
+      "sha256": "1d870824e071d17c23398848fb4aa5664de45597bcc670b6ea17402011274f90",
+      "bytes": 28235
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/before/docs/runbook.md.gz",
+      "sha256": "606d6204516771e63e83bb19395347841dcca254f69ea1c81588cca59c5639c2",
+      "bytes": 19586
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/before/web/src/agents/guide-content.js.gz",
+      "sha256": "f4618d3b995a5471798a4855c97617bfd097734b474b6c942d1e092e2d25696c",
+      "bytes": 11393
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/before/web/src/cases/brief-chat.js.gz",
+      "sha256": "907c26d72def39947ebff8fe343a076ecb3eccc68d21e2eb24ab3b894ebf7f72",
+      "bytes": 9652
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/before/web/src/cases/goal-first.css.gz",
+      "sha256": "65e56d9cf98a46f5f62ca121efc10c016827b5068b32c803b99925c04a43741e",
+      "bytes": 4259
+    },
+    {
+      "path": "docs/history/governance/large-requirement-review-2026-11-01/before/web/tests/brief-chat.test.js.gz",
+      "sha256": "7892212e604fbebcd365eeb90a9da7d6f793d85a25ee0136c7e2e6cb5f1caea0",
+      "bytes": 12801
+    },
+    {
+      "path": "docs/history/governance/lead-connector-spacing-2026-10-30/BEFORE.json.gz",
+      "sha256": "bbb10398feeca73a551c0ef5fa44a08ccef9acbf8cb684771c9802d5cb77c090",
+      "bytes": 100895
+    },
+    {
+      "path": "docs/history/governance/lead-connector-spacing-2026-10-30/CHANGES.patch",
+      "sha256": "acf5bb25ea04a78e812af0f8ee6a2e1a7727601c71e3739bb078b632ff809897",
+      "bytes": 20330
+    },
+    {
+      "path": "docs/history/governance/lead-connector-spacing-2026-10-30/SCOPE.json",
+      "sha256": "1a8d3622d256a3951bae29c6e42f68ca5189d4c232d4e91b108c594b74ab9789",
+      "bytes": 2519
+    },
+    {
+      "path": "docs/history/governance/lead-connector-spacing-2026-10-30/VERIFICATION.json",
+      "sha256": "6ba3d06467079366b20dbe51d9cb31ac29442a9501c6063d6e5dd53ff4278a14",
+      "bytes": 4002
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/BASELINE.json",
+      "sha256": "16afb966a4faed983b9418d0f36d927583faac21b32a47d5bb6babbc11608c4c",
+      "bytes": 1840
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/CHANGE.patch",
+      "sha256": "0c1dc745ed067a13e32b6bb0e765f81b2c72b9e7c7f7f16900a2bb85609377ff",
+      "bytes": 83535
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/CHANGED_FILES.json",
+      "sha256": "e52a5a8486c1c749cdf505c80ece413c69606dd56872af08b09ad979042ba02b",
+      "bytes": 2320
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/LUNA_BASELINE.json",
+      "sha256": "cacf843df04f1fd48a940e99cc1d2c82e5dc75b11566bc0595980edece9bdb25",
+      "bytes": 2148
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/PASSAGE_BASELINE.json",
+      "sha256": "b522807efe6c31d95e4862238fe0fff6e28624bb65674384bb9ab64546ffc277",
+      "bytes": 278
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/REPORT.md",
+      "sha256": "8e520c45018481e05f346a29e41c0060ab87d8a2bffbed238def361a048c22c6",
+      "bytes": 8587
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/SCOPE.md",
+      "sha256": "ca5c5d0a69e0bc4020e81a19fb193757d2bb77e7f0172a742e6f568df1a5119c",
+      "bytes": 2232
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/TEST_INVENTORY.json",
+      "sha256": "e84ae6ba52e700ed5bd433f6ebe33415e502bbc784b8fdeec130fe28e53bd44f",
+      "bytes": 10139
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/V4_BASELINE.json",
+      "sha256": "856675e01b474f49f78343381f4baa19843ffcf379241131e594cc80f9dabf32",
+      "bytes": 1022
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/V5_BASELINE.json",
+      "sha256": "8211b7f177ca79f6ba313fe6ccc8df6b030a32283e454c91f62c3074d2408bf4",
+      "bytes": 1274
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/V6_BASELINE.json",
+      "sha256": "caa31df1d410aa40f61d1f23b85212d12b219bd552a01ed6e701f3010f98f6e3",
+      "bytes": 1274
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/V7_BASELINE.json",
+      "sha256": "cb9de5fa909f3e76d9a3fafc06a200cda46592081c263a95a33e1c20dbc797fb",
+      "bytes": 780
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/V8_BASELINE.json",
+      "sha256": "d3b8f91ed29893980247de44af8b09ead13b4d54c1f38d0fefe1e41ccc72cd38",
+      "bytes": 1744
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/VERIFICATION.json",
+      "sha256": "0b89e34c39d70a5df97d7ba6ad312446e45dae514ce6a83cfa6ee69907906d19",
+      "bytes": 9156
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-luna/backend/src/saqr/model_service/providers/openai.py.gz",
+      "sha256": "6debffdeb57800f1b03af6e8ce55744939331a893741d52ac7050957e9275390",
+      "bytes": 1800
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-luna/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "f5780ca96639c93ad5204eecda2ff225689d303bc038f763cd0ecd8b69d87429",
+      "bytes": 9546
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-luna/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "dedbc480203a40735c4a18c736ff2c665ab624fe377f338e7925e78731365517",
+      "bytes": 7447
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-luna/docs/architecture.md.gz",
+      "sha256": "e465824d09689978176d4ceb64bf195affc7154d61384e9046abb467f6a7f90f",
+      "bytes": 25184
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-luna/docs/implementation-status.md.gz",
+      "sha256": "f37633a7895abde4e094decb67910ef9b569337c1197b0f5b802487881487088",
+      "bytes": 30508
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-luna/docs/runbook.md.gz",
+      "sha256": "32ee0e4e31dee44b5167379ae7c27a5f864ee574b093f98658323eaebf415ccb",
+      "bytes": 21282
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-luna/tests/integration/test_openai_document_workflow.py.gz",
+      "sha256": "cc1bc3680ac6b12df94a73461c145d5c6543335a29e02976b53d47d1028c12a1",
+      "bytes": 2329
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-luna/tests/unit/test_openai_provider.py.gz",
+      "sha256": "9ec7049244d19f2067f90c605f9d234752eb1d99bbdd427b1854fde0d38778b0",
+      "bytes": 2385
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-luna/web/src/agents/guide-content.js.gz",
+      "sha256": "29da90b38896cbdb314e8bce333a1290f9b9959e701b96d049e875dff25fc222",
+      "bytes": 11946
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-passages/backend/src/saqr/workflows/document_preparation.py.gz",
+      "sha256": "0500557bf3e20ea189158e5fdcbe6187a8f58ac1f9cbbedbce48b04c2fa05e8f",
+      "bytes": 4854
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v5/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "421ea4d25010ea991825d826e53062ad699826455f97671773548ca466301cb6",
+      "bytes": 9549
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v5/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "f19878f05d5ec36dd965f72947fdbef1c0075f100e25ceda39cae360d03be5bb",
+      "bytes": 7529
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v5/backend/src/saqr/workflows/document_preparation.py.gz",
+      "sha256": "ee2174a2b327a8cd7bd49526903c2d34b87db512e1ddaa4150ea1b8891f0b5f8",
+      "bytes": 5612
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v5/tests/unit/test_document_passage_selection.py.gz",
+      "sha256": "b55c38174cd7e1489835472d6a7884d165309957eac45063b0ac1bfa33552684",
+      "bytes": 841
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v6/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "fab45b578593c1af01d6857c8dca15935bd7693e3b034d3305b68dcd3638c9a8",
+      "bytes": 9554
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v6/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "7ce6963e9dddc7bc68bf7099c2b8fa7acc05bb0fe7ada4d5ecc4255235492d59",
+      "bytes": 7533
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v6/backend/src/saqr/workflows/document_preparation.py.gz",
+      "sha256": "aa938fdb1562dec084a24f4bc02815b607b7bbde3f8af25ef610faab9e8a96b5",
+      "bytes": 6034
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v6/tests/integration/test_openai_document_workflow.py.gz",
+      "sha256": "f9fbb6fb9af8911a68b00f310100cdc3dba95902c8af914e17e6e6b679a6dadb",
+      "bytes": 2393
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v6/tests/unit/test_document_passage_selection.py.gz",
+      "sha256": "1d459bd2babdb3b3e719aa980be911a849075f882e46b85ec6b46b7c8b6f1743",
+      "bytes": 1232
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v7/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "4648ad8060b38ad737832ff0fee11edac9f0eeb411cb16252773cae40bad4c82",
+      "bytes": 9557
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v7/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "fe5010714ea5ef6a96f4d3931eb67cc8d5143d84018baacb0f59368fd4684938",
+      "bytes": 7536
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v7/backend/src/saqr/workflows/document_preparation.py.gz",
+      "sha256": "08b8f79923be75dc29cbb6cc1d8bb4e3803f25fd3bc4ede56fc9c47ed0cc4c10",
+      "bytes": 7528
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v7/tests/integration/test_openai_document_workflow.py.gz",
+      "sha256": "3ae79bb1669c91728077c6a11ddc75061db85257b8a343ab565cbed4fa3901f2",
+      "bytes": 2297
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v7/tests/unit/test_document_passage_selection.py.gz",
+      "sha256": "1f18d43491c99e5bd2ac3527771c76ab612414850dd6e35bec39c8bdc9ec54dd",
+      "bytes": 1900
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v8/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "2baa1f81c6b02e9b3dff046ead5d90c33cc2904e4b9758747266468c7a93503a",
+      "bytes": 9564
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v8/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "574c2550b0facf55c66045d965cdc3986e6fae5b5b5857fd0b5a145df3d40f61",
+      "bytes": 7540
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v8/backend/src/saqr/workflows/document_preparation.py.gz",
+      "sha256": "111acdf7f24b0c3ed79101c551a22c133a753d12fe0e76fc9fdfb289b909a72a",
+      "bytes": 7553
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v9/backend/src/saqr/model_service/providers/openai.py.gz",
+      "sha256": "58b266ec63af412103443846de0b79ae64f922e6d7ff066b46204926b3c9a69e",
+      "bytes": 1823
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v9/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "e520351ea259567adb056afc77cd1f42091e177472f15fe1ccd65b10407956a5",
+      "bytes": 9567
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v9/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "81ee6e4646080bd85748bbc8f36c2a712b38cfa0235eab58e3a3889caa226d52",
+      "bytes": 7544
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v9/backend/src/saqr/model_service/validation.py.gz",
+      "sha256": "be4d1504fe80c13e44492ea4cd22d9d00b3641a6065b6b7d3272ddcbb9134821",
+      "bytes": 786
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v9/backend/src/saqr/workflows/document_preparation.py.gz",
+      "sha256": "393a3bea154b19869eda6d0c52a3768d7b4d9b8fa41fca3232fc7f631f812296",
+      "bytes": 7717
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v9/tests/integration/test_openai_document_workflow.py.gz",
+      "sha256": "ba029a17863641135252a3fa37e94550dc35e47086555bbd00da2573cc3f0e15",
+      "bytes": 2289
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before-v9/tests/unit/test_openai_provider.py.gz",
+      "sha256": "ff1244e142468ea199b3d6418e1427318a5f8d7c208c8cd6c0f978035dd93bbd",
+      "bytes": 2406
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before/backend/src/saqr/api/documentation-files.json.gz",
+      "sha256": "c31eccb6457997ebaef94f17f8c0eb4a625bbccb4a7693eebcc55a40a1b5f242",
+      "bytes": 3255
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "54ce41c219a2ed1816cb8e5e0a438aab2811abc4f17ffbb6f254a3417c44cfc8",
+      "bytes": 9499
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "f2699b1720701aabb979cc805d9410f3dfd0fa975a7f60408a83a3b73cec92a2",
+      "bytes": 7396
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before/docs/architecture.md.gz",
+      "sha256": "e6ee9a24f75ae8624c82ecf2ee0cca4f5a4aa8ec729eb6f43ecafeeb259afcd2",
+      "bytes": 24517
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before/docs/implementation-status.md.gz",
+      "sha256": "6edbeca30caa81238b9c674991db2bbc1d66000d8310ced77f80a6635aff1e8a",
+      "bytes": 29904
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before/docs/runbook.md.gz",
+      "sha256": "c4fd43dc06883ab5c0851f5bc0d4a2a7996eeb385ee491e0730b36c515250a93",
+      "bytes": 20600
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before/tests/unit/test_document_packet_transport.py.gz",
+      "sha256": "5d37a3a1f369514db48d6117da98eecea1511a4c364dec0a8f14f49643df71aa",
+      "bytes": 1659
+    },
+    {
+      "path": "docs/history/governance/openai-prototype-switch-2026-11-01/before/web/src/agents/guide-content.js.gz",
+      "sha256": "a2d6358773b99bcfb9c38637a27f84f4291f49f5be1b7ea5728ebe9df4db6d29",
+      "bytes": 11840
+    },
+    {
+      "path": "docs/history/governance/opening-label-2026-10-30/BEFORE.json.gz",
+      "sha256": "4dfafe3d6ff871fd0bbda382febe5c8b84aa84b61969f6ee41a088813864dbe7",
+      "bytes": 107408
+    },
+    {
+      "path": "docs/history/governance/opening-label-2026-10-30/CHANGES.patch",
+      "sha256": "fd8357c1a1e44e1a36545b5d28a888be497122e2e66212e53979cc7b47927d2b",
+      "bytes": 3190
+    },
+    {
+      "path": "docs/history/governance/opening-label-2026-10-30/SCOPE.json",
+      "sha256": "dab802d232c4fa9bb2263ac236a3cf67c8c2cd9e97a8ec9359f0c7c71808a4f6",
+      "bytes": 1091
+    },
+    {
+      "path": "docs/history/governance/opening-label-2026-10-30/VERIFICATION.json",
+      "sha256": "ee0f569f155ad004ce70ec97fb5fae8f6fedba799fac1280c9f9c9a0cb18beed",
+      "bytes": 299
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/ACCOUNTING.json",
+      "sha256": "192a8fc32c8d23463c9d2fbd62b66b2b520450e3851edf6e5931d3b2387e1310",
+      "bytes": 1422
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/AUDIT.json",
+      "sha256": "edd138cc8604f97119252368752f5d400f1ae3874eacc7f5a648d6b7f26068ce",
+      "bytes": 4415
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/BASELINE.json",
+      "sha256": "1b9f9b9e4dbb129edc6a9c98140c4da23ff42a2b1bfd2f562a0eafa6ce20d693",
+      "bytes": 6497
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/CHANGE.patch",
+      "sha256": "31944024357d49c80797f4c904071b663cf3f0073fb7233dad1fd79d26452d89",
+      "bytes": 62498
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/CHANGED_FILES.json",
+      "sha256": "4e047182a717bc26d207cda479e61d58155ac105a92a80f24d4cdbd033cd9ba8",
+      "bytes": 3946
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/CHECKS.json",
+      "sha256": "ed03d213b226ab63cdcb2b45511a75eb4f435cfe39ecc86cf404d83285df3009",
+      "bytes": 2385
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/REPORT.md",
+      "sha256": "7843066e1fd013639465163f823efd4481b745a09cf71510f385d1ce43c9556a",
+      "bytes": 8679
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/backend/src/saqr/prototype.py.gz",
+      "sha256": "8b495f1599a17f9ac60b2c69797f89240886ec5d7fc3906d3c11da1f5c826312",
+      "bytes": 2127
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/backend/src/saqr/prototype_workspace.py.gz",
+      "sha256": "f833762a6e6c845360bf6d9ef1c7d3ebf4f8e1841d64721213a63684b8c75494",
+      "bytes": 3511
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/backend/src/saqr/workflows/goal_runner.py.gz",
+      "sha256": "ae7240f0e56ef7c34316151a6a5aeffa8d21ef6dea851df2908cfc863cd7fbc2",
+      "bytes": 11299
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/backend/src/saqr/workflows/lead_decision.py.gz",
+      "sha256": "5c267f9c3dd7ba52ae69f9d8b23c22fce89d5ecef5e77445583ded96d47668f0",
+      "bytes": 5838
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/backend/src/saqr/workflows/lead_outcomes.py.gz",
+      "sha256": "d3816f7b76273927dcba85b2cede22d3fb84603a4afba9d7a365333ce98ab48e",
+      "bytes": 687
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "883894d187026c6740aa1d657f98815b3f762aa9b10a72888d0df17be38dc534",
+      "bytes": 20414
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "b68e51ec628d1eb0b477d4f3745ef7c87baeefa722d394192447dd38d43f33c8",
+      "bytes": 23204
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/docs/prototype.md.gz",
+      "sha256": "1b99785361db114d2ef72188551b2a5385c89e51b1050ffff013638e013f72be",
+      "bytes": 1821
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "c182690d0f41f531d76569a8535a593a70aadecb10e089b533eafbef2b2808f1",
+      "bytes": 17429
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/scripts/run_prototype.py.gz",
+      "sha256": "b53ffbc80dfd7ff741bdee75eb4342bba44dbadbaefa8b072ecc09558af89846",
+      "bytes": 1240
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/tests/integration/test_lead_outcomes.py.gz",
+      "sha256": "18e979b71f3b64d0e3b40cfe5723c9610d02fbc656c6884d5004a259873e8373",
+      "bytes": 879
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/tests/integration/test_prototype_allowance.py.gz",
+      "sha256": "60d1795d3a0e86a78cb44a9a2432b36462d7c3e2a19d69e0d3a655a5ba67a487",
+      "bytes": 1182
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/tests/integration/test_prototype_workspace.py.gz",
+      "sha256": "9e4d7f9596c64614923d0ef77e32d8d1275933a5d89b9911bbf143654ee1ee83",
+      "bytes": 705
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/web/src/agents/guide-content.js.gz",
+      "sha256": "bfba5983509d5ecb40222eabf12b27d288a32844273324f75558fd41617fd683",
+      "bytes": 10970
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/web/tests/documentation-navigation.test.js.gz",
+      "sha256": "25d6fdb773491531c3fa10af9348804abd22e1678e5f4847232697f85206e8a3",
+      "bytes": 1548
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/before/web/tests/project-reference-views.test.js.gz",
+      "sha256": "454fb1480d5141d47b9192b5ac53d550a2aea066aa9182ebbf135fa4c2b3b7a1",
+      "bytes": 5613
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/command.png",
+      "sha256": "8c795841a2c1e6335d98f4c6e99299f7a624b6de5d5dbe1b49c3dfa37ad74542",
+      "bytes": 77018
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/lead-guide.png",
+      "sha256": "0a061f7bdde33a5f978b79516753107929f1d9e382645a8a3263c95d571204d8",
+      "bytes": 86833
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/logs/backend-0.log",
+      "sha256": "d8b0df0bd51085f448d8ecd4561c36279bd20b429e695390e90e20050b430f39",
+      "bytes": 5801
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/logs/backend-1.log",
+      "sha256": "aa5e50102b1b1c2d934fd43afa520f56a85a166885fd45134f769e443573f135",
+      "bytes": 5469
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/logs/backend-2.log",
+      "sha256": "6c2507ad744b042c6ace2d29b65c52afd16586cb50c01f0eb657d11b2480f953",
+      "bytes": 6119
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/logs/backend-3.log",
+      "sha256": "a79d312596fb535332f58fb062839c7baabb5d0945274823e54b442bdc974928",
+      "bytes": 5720
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/logs/focused-final.log",
+      "sha256": "d37169aba23649a91c5dfd4a20c046e0ed5b902cb2edd4f955cccd18be7bb7bb",
+      "bytes": 1185
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/logs/frontend-build.log",
+      "sha256": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285",
+      "bytes": 141
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/logs/frontend-check.log",
+      "sha256": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+      "bytes": 2062
+    },
+    {
+      "path": "docs/history/governance/prototype-repair-2026-10-31/logs/frontend-tests.log",
+      "sha256": "a51db0890bcf474ddac6661ecab8b530eedc4be6eda15ed1e5b65a021340c44a",
+      "bytes": 249481
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/AUDIT.json",
+      "sha256": "dd1a1d41be95f9ad5b58213efcbacb0ab5e6d012d7a67415f2692dcdfd65cb2e",
+      "bytes": 2517
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/BASELINE.json",
+      "sha256": "65de5cc1adb04fcabc36fd183cfb6425bcd6bf4b107b8cbc9185ba7743e38db4",
+      "bytes": 2981
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/CHANGE.patch",
+      "sha256": "fd87ba581fa3ed65e53c17398caa678abadadc23c48a04e03812b4be4e5b5a1b",
+      "bytes": 62023
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/CHANGED_FILES.json",
+      "sha256": "436351c223340f0fc833261aafaabe31cf6dbab6ab4bdaeeff2c572bc6189a0a",
+      "bytes": 3834
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/CHECKS.json",
+      "sha256": "330f9eee875cfbb48a8c2f00ee88b352b41aa2ad18c06f682a169f60733d0dd1",
+      "bytes": 2209
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/PRESERVATION.json",
+      "sha256": "ee442c18bf71d7a9081d5ce079197397ae89642982889156bf29f779b5b3f5b7",
+      "bytes": 1023
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/PROTECTED.json",
+      "sha256": "aa1c83969fb101edfdbb3192a392c010a750b880e70656151f48226155667cbc",
+      "bytes": 719
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/REPORT.md",
+      "sha256": "acdc384ef7bfbe434f89cb3defe04bb2fc1a6c909e33e17092859015fed82095",
+      "bytes": 6100
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/SCOPE.json",
+      "sha256": "bf776a12d4d34b38aeeb63e91b80224582694e62cb9c12ec9f9c88a20dc28142",
+      "bytes": 540
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/contracts/lead.py.gz",
+      "sha256": "2cf54b6ef61504bdf5aba15ed541148143c0efbdae3899382689da604fe1c758",
+      "bytes": 1105
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "fbfe2c9a51b24c7cda6a6121a1b4b3d4e50645004db8552a3356fd3645d37e3c",
+      "bytes": 9262
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "f7f9d4cd40ae8b6271cb678eba891860f37aee1d59adc180f793288de3faf8fd",
+      "bytes": 7249
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/prototype.py.gz",
+      "sha256": "92a2ece7984ae9edbebf4dd42b30183b17894bbfe3c2e34a31846d77cff2c09e",
+      "bytes": 3056
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/prototype_workspace.py.gz",
+      "sha256": "c2e37c30b260d6f763d1adaef6954e2ba5d19c4fa7c394d6dbf32547f97bdd0b",
+      "bytes": 4512
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/storage/model_usage.py.gz",
+      "sha256": "35be0d0febee66224539e9a34cc7319cc2ebd1e33bcb70ad2fcc8934dd406f51",
+      "bytes": 7364
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/workflows/lead_decision.py.gz",
+      "sha256": "e22146ec18a24691923e392eb976a26982e03c567a8f6fe22b42508c4990bf30",
+      "bytes": 5889
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/workflows/lead_outcomes.py.gz",
+      "sha256": "fa3bd34c844fae53238d93f68002fb873fd01bd5d815daa59057afe22afc6044",
+      "bytes": 703
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/workflows/lead_review.py.gz",
+      "sha256": "ffc351ed1e8704bc3a784b234fd2e8eb1896b0473e288e9606867fc54ec15cdb",
+      "bytes": 1826
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/backend/src/saqr/workflows/market_research.py.gz",
+      "sha256": "e950ba13f65080643cf05dc61313a3e18d9a25a99e5c0f45496884ab9063ebca",
+      "bytes": 46967
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "28d087149a1f3c93843c49d22a34a06ca00a577512a383d257c45172ee439966",
+      "bytes": 20813
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "e001ddadc23183c4858ee4ea48e3feffa2bd89e2355d28a36dc80e73d15d9c29",
+      "bytes": 24697
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/docs/prototype.md.gz",
+      "sha256": "bb568884929b6ba70a4e1fa1c04b8197802a42b79bf09796cefad666d18c1ae1",
+      "bytes": 2615
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "62a00950e6a6c1d563048d901ea049a2faf2c6a83291233a6f49d4c8049a05cb",
+      "bytes": 17806
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/scripts/run_prototype.py.gz",
+      "sha256": "7318b773869fac0a74f55ea5966ddb61bc745f344df8a4307bcf40629676618a",
+      "bytes": 1351
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/tests/integration/test_lead_decisions.py.gz",
+      "sha256": "0724d257b0dd40798008270c9c85c7155b8627fb18f50d424edf69eea8a78ce2",
+      "bytes": 4598
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/tests/integration/test_lead_outcomes.py.gz",
+      "sha256": "b51245e59237b94f93b79584c1167c66c7d8bdbaba922fe2731363e589ac3d8f",
+      "bytes": 1286
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/tests/integration/test_prototype_transport.py.gz",
+      "sha256": "57076ca61ebd915959a0ea19ee8af9ea7d891318769422454e65cbd8061eff8d",
+      "bytes": 3046
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/tests/integration/test_prototype_workspace.py.gz",
+      "sha256": "911efd2ab80d441cb61143d40032d7d65c54b961726252c7bbbcfdd1b210055c",
+      "bytes": 3443
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/tests/unit/test_lead_contract.py.gz",
+      "sha256": "c2ec879abd4782d784d71d6d484d5a4093e6140e1e9c36393c4ab6aa2db8d961",
+      "bytes": 2335
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/before/web/src/agents/guide-content.js.gz",
+      "sha256": "bee64a057b377192af7c3ba4afbd10654a9fc137f01995896031fe4e475207ef",
+      "bytes": 10999
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/logs/backend-0.log",
+      "sha256": "c997ae7cf9442d08cead7616c01dd5eb1993213c19cf539194ee1b71a884ce4b",
+      "bytes": 1806
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/logs/backend-1.log",
+      "sha256": "3483e7d662a3fdd0092a00e2a7067be3225e73a59772f39a8b2d079c46b63612",
+      "bytes": 1740
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/logs/backend-2.log",
+      "sha256": "ea21a5290f16ac3fd2e495fd38468408c94dc149f9bd65e53e28bba766af9133",
+      "bytes": 1665
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/logs/backend-3.log",
+      "sha256": "6992d11304e42bf29c7f4a38f94d095ac2678a77c97ab4817eabbf3352061147",
+      "bytes": 2214
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/logs/backend-exits.json",
+      "sha256": "c0f682f0ecc4265795aae080ac6146d80ea3e53292d6cf5f17800cdbd7eeeca0",
+      "bytes": 263
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/logs/backend-files.json",
+      "sha256": "be50364de810cde5985306bdec7d40a08beff2ad57fe5f9de48c57da5a5170e4",
+      "bytes": 8795
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/logs/frontend-build.log",
+      "sha256": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285",
+      "bytes": 141
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/logs/frontend-check.log",
+      "sha256": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+      "bytes": 2062
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/logs/frontend-tests.log",
+      "sha256": "ed76c567b17b8fa8853343ef49c9493f52f15e56adb5e1c1adf0a87afe9d1c42",
+      "bytes": 249506
+    },
+    {
+      "path": "docs/history/governance/prototype-structural-repair-2026-10-31/screenshots/dashboard.png",
+      "sha256": "be23a2855d01eb370fa30a3524b1819ec121c6b2ce018fe047b3b01121ab8708",
+      "bytes": 75010
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/APPROVAL.json",
+      "sha256": "21e6148965eca441cfb0410a408474d38db231c95df5a97c5899cd431de3ab4e",
+      "bytes": 817
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/AUDIT.json",
+      "sha256": "481c6e60dee7894a940b78b04bd2feb8b75a4c61b457c6c8e8eb9e1858fdd8eb",
+      "bytes": 3839
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/BASELINE.json",
+      "sha256": "df750ce832ee9b44fb8b94b5e0b4faedd80d10b0afd3b3eefc0c991d3c90d9b2",
+      "bytes": 2183
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/CHANGE.patch",
+      "sha256": "9776b0dab72453bc21579647e0abfa10afbe50d11343ec154a4fe9679a932c6f",
+      "bytes": 56367
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/CHANGED_FILES.json",
+      "sha256": "e01da4a9ed1489ca45177ccec245df66023afc851b717e081f8ab8627213d1c6",
+      "bytes": 3553
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/CHECKS.json",
+      "sha256": "bcdda00a1f1efd958c0297753c966a0fd7969182fd221a1c54c2aec8cd293ba7",
+      "bytes": 2138
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/PRESERVATION.json",
+      "sha256": "05023b41019f4829c22d8db04c478907b322a2985e0bc071591512f7d7b900d7",
+      "bytes": 1032
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/PROTECTED.json",
+      "sha256": "7b11df99e6edfd7fae041dc4f9df14b2ed04a14bc3546e2cbdad5c0379b230ba",
+      "bytes": 719
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/REPAIR_APPROVAL.json",
+      "sha256": "456bf23a436fbc220c1eb0a75ee9cdd3ee94a7df540f0bca84b535f07cc4795e",
+      "bytes": 753
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/REPORT.md",
+      "sha256": "bcc2dcff2f1956bb7d1253f0069e6e5190411c7c8e94f7d49b878c5d56165183",
+      "bytes": 8107
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/RUN2.json",
+      "sha256": "8b26de3438ba2f89eb30f6191da8d841c93e80d30a0b700e92d8c1522202a967",
+      "bytes": 5763
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/RUN3.json",
+      "sha256": "6fb8dda3d27a40a61787c82487b094dbf7ee654cdd4fb135e2e97cd2ab87762e",
+      "bytes": 7744
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/backend/src/saqr/contracts/lead.py.gz",
+      "sha256": "49592dbbff76ab1640f0aa62674a7b45154f965215b13e36e01ec41cd6cf7501",
+      "bytes": 1105
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/backend/src/saqr/model_service/providers/openai_compatible.py.gz",
+      "sha256": "0f56ec9357d2c0a719738ff5b38449be96cb8d2bd2619f764cbde2396b5f6ea5",
+      "bytes": 9163
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/backend/src/saqr/model_service/service.py.gz",
+      "sha256": "5c03d5db142b593b5309519e97425a440308b6604cff0cfe80b482b5ac7c30ff",
+      "bytes": 7131
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/backend/src/saqr/prototype.py.gz",
+      "sha256": "81c4cda51b8594e6a609ea7967166b49640a93791f6b8d3594ed52934be99345",
+      "bytes": 2886
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/backend/src/saqr/prototype_workspace.py.gz",
+      "sha256": "c2e37c30b260d6f763d1adaef6954e2ba5d19c4fa7c394d6dbf32547f97bdd0b",
+      "bytes": 4512
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/backend/src/saqr/workflows/goal_runner.py.gz",
+      "sha256": "8c0d4eeed0ddf9da3a7ac06a0025239508fa8587f0761af2a55a3f27b818aa13",
+      "bytes": 11298
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/backend/src/saqr/workflows/lead_decision.py.gz",
+      "sha256": "ee9d078427fe0296779ef1930268f2e8cde7c6a6049ac71df49bb1007cbbf80e",
+      "bytes": 5901
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/backend/src/saqr/workflows/lead_review.py.gz",
+      "sha256": "dab7afe62db476fd6ba5bd6f5b651d303c7bbceec4c7369058b2f79bdb019558",
+      "bytes": 1836
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/backend/src/saqr/workflows/market_research.py.gz",
+      "sha256": "1406204e17af7fb60cc03450398cd9790f5e7adeea5f3493d5b208eda070ddbe",
+      "bytes": 46902
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "60b2a1dde197899537f5689f6a2e801745385da3ca879bb4cc6676a08e76ec7e",
+      "bytes": 20479
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "f8e985695c86ec64c36183cd7109e4f97d36ddf551462ba6fcbd6d7ea73b61cb",
+      "bytes": 23834
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/docs/prototype.md.gz",
+      "sha256": "a39a5423e8655b4512135cd802a65cca770851899db679b355ec78c42e4c936b",
+      "bytes": 2603
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "a8c13f9929fea015c41180f69cd592fe4c5f9224bd69a59444462b3064e85786",
+      "bytes": 17539
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/scripts/run_prototype.py.gz",
+      "sha256": "5c08cfd6a6f6b33403d5dafc16a5977d8a7b6b56e0995a97369691e72c1c16a4",
+      "bytes": 1284
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/tests/integration/test_lead_decisions.py.gz",
+      "sha256": "2be7757bc1ba6d28747aa1d7c98a63ac00dc0210879b2637a99abaf735d4af09",
+      "bytes": 4376
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/tests/integration/test_prototype_allowance.py.gz",
+      "sha256": "580ea3f818d674f079e34892767350461fb8e0d7bf692f5d6681db5acc3db0d7",
+      "bytes": 1422
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/tests/integration/test_prototype_transport.py.gz",
+      "sha256": "4ca0404c71d054515f2d8a36c857b06d5bdc470cc289d02d520bc2686d34d7bc",
+      "bytes": 2119
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/tests/integration/test_prototype_workspace.py.gz",
+      "sha256": "911efd2ab80d441cb61143d40032d7d65c54b961726252c7bbbcfdd1b210055c",
+      "bytes": 3443
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/tests/unit/test_lead_contract.py.gz",
+      "sha256": "b3f8def1d4063d6628fc65b3fbe6c9b98ee8df254e6eb169ce77c728736ab9ed",
+      "bytes": 2119
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/before/web/src/app.js.gz",
+      "sha256": "14e8df60bc0a0bbd16a75d59f6c79e30763a4c8950aab1e50a3a09de4bff1196",
+      "bytes": 58035
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/backend-0.log",
+      "sha256": "c7766029af0479aa83b566becdd05cd135c9157e224b6c0a046528d42e4f0f02",
+      "bytes": 5801
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/backend-1.log",
+      "sha256": "5b5fbb876047a3153b998a8c57c11b36cd2f16843bc08487cb5673938c666e27",
+      "bytes": 5469
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/backend-2.log",
+      "sha256": "b62e9761f4c527e7cee4dbcb308bc1aabc234c13d95417d6ce5e5579931c02a3",
+      "bytes": 6119
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/backend-3.log",
+      "sha256": "bb09abf8749e88fd82e558ffc63120b62458f0d1f23803119a605296e7b05043",
+      "bytes": 5720
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/backend-exits.json",
+      "sha256": "174da9866eb5f3f3fadc865b819e8ade2511df82427f435b1edc4dd99016560a",
+      "bytes": 263
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/focused-lead.log",
+      "sha256": "01923a8a089a2b38e29f87c56051745caf9d657294800e027ac6b1d0323fe8cf",
+      "bytes": 1185
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/focused-research.log",
+      "sha256": "c17e4d4954ce5c6ced99db989bed347f8bdf5940fd0064c28dff68784c5afab1",
+      "bytes": 972
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/frontend-build.log",
+      "sha256": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285",
+      "bytes": 141
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/frontend-check.log",
+      "sha256": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+      "bytes": 2062
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/logs/frontend-tests.log",
+      "sha256": "1794745ca7d9060f210794e42a33065342ceddd0451fa502024203d23fabd88a",
+      "bytes": 249531
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/screenshots/command-inspection.png",
+      "sha256": "213ad6e85cb3b4e4e19776ac2655549f064e8db379042f2167706955aac0306f",
+      "bytes": 74992
+    },
+    {
+      "path": "docs/history/governance/prototype-validation-2-2026-10-31/screenshots/lead-delegation.png",
+      "sha256": "0417c4a1a58339bef0c89b2b5e107e1089fcb572245b43797c1846e955063b81",
+      "bytes": 96500
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/AUTHORIZATION.json",
+      "sha256": "daaf4a4f561bd73cb39a4219a0682fe27a62dab10e799e79099d4d210b54265a",
+      "bytes": 956
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/BASELINE.json",
+      "sha256": "e749c458368b1632070fe0e9030f991e4abc9ae5f8c38bfff245ffd924a1142f",
+      "bytes": 1353
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/BEFORE_CONTINUATION.json",
+      "sha256": "ba6efccdd3aefa920268d340e54352eb07df4cc16ee84311b2eba77fe85e5dfd",
+      "bytes": 2203
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/BROWSER.json",
+      "sha256": "89d477f6ec2d816854a013025a49065cba54017b3f449640034f1eb8838b5dc7",
+      "bytes": 1561
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/CHANGE.patch",
+      "sha256": "dbd141ec2b79810190890653dd52f4c3d04c250d778a1f2151034597d82de713",
+      "bytes": 28305
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/CHANGED_FILES.json",
+      "sha256": "d481292568a8b89de8a7687054a2b73d73e4977e27ee066598c56451b55ac392",
+      "bytes": 2303
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/CHECKS.json",
+      "sha256": "b30e43621ad28dd830bb8bd9b7e16e67db02d320d8cea25c5c936939c3a00db3",
+      "bytes": 1812
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/INSPECTION.json",
+      "sha256": "29e734511b3b487fc0741007e1db10a4a00bec041c61a67f17c3ebd587e6223f",
+      "bytes": 835
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/PRESERVATION.json",
+      "sha256": "400319b4c9bfc5b0db97a39a1c203133ef261d8147b4e1ed7debdd425d34ce09",
+      "bytes": 976
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/PROTECTED.json",
+      "sha256": "aa1c83969fb101edfdbb3192a392c010a750b880e70656151f48226155667cbc",
+      "bytes": 719
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/REPORT.md",
+      "sha256": "ff6729585f654fbf394998d367f50078f35d01a6d7ae178a6e7e4f9198f6e376",
+      "bytes": 7455
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/RUN4.json",
+      "sha256": "c561dd7fe061d160f89f0ee6a316ca16735f3e3014c85249356a4e7bc541c466",
+      "bytes": 12610
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/SOURCE.json",
+      "sha256": "b6ac98e1a3a904b52672acc1154ce35563f9dad4fafa7c633f4e69f42993e3b0",
+      "bytes": 80382
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/SOURCE_AFTER.json",
+      "sha256": "2e10d23eebedec8c29a0f66345d6820ebb16e4fe73e52828cfd9db048303e112",
+      "bytes": 80498
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/backend/src/saqr/prototype_workspace.py.gz",
+      "sha256": "184fc16516d6bc7b881dbac5b321388f6a293149eed9bddc064efcbd42bd5010",
+      "bytes": 5141
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/backend/src/saqr/workflows/market_research.py.gz",
+      "sha256": "84a87b05ad38e8bf5b8e614ff9e81cbe71afc164ccf5360880f9b092dccc18a7",
+      "bytes": 47062
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "5425f5ec3eb11bee8e45e682975034db56eda2911a8204ab8beb0f53b0e16b7e",
+      "bytes": 21405
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "5be72074511894905ead3b6d6d22e854577be48e8c14a89342ca8dac44778297",
+      "bytes": 25220
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/docs/prototype.md.gz",
+      "sha256": "3aebc147981ea49474eab70436d1fd9ab08eb1e2d5ebe416dfd3d879c7b6af9f",
+      "bytes": 2879
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "b0d8255bdf722d195092c10f8e34b2d471d27fc46b015a2cdeacd20950d8f5d8",
+      "bytes": 18262
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/tests/integration/test_prototype_unified.py.gz",
+      "sha256": "bf7a4d039ecfecfb08ee4b8763f5e4cfedbb6e9097e40b05efc5f4950cfd46cb",
+      "bytes": 3110
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/web/src/app-consistency.css.gz",
+      "sha256": "baebdff59ba888fe8adce84be3ee9e3da360de292ac3dec6a450d000738947ab",
+      "bytes": 2168
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/web/src/cases/delegation.js.gz",
+      "sha256": "ea7898cf6fdf561bcc4d47278480fbad7e9a19b29e7f2d82fed9afaaba918461",
+      "bytes": 3035
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/before/web/tests/case-modes.test.js.gz",
+      "sha256": "9bba3cf67385bc62db73c14d9330344bcb58b5edd7e7debdcf820143c281fd38",
+      "bytes": 1216
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/backend-0.log",
+      "sha256": "baaa98d94d570fe5ab33958d504bcc126161d805881fd2a173a35e96052eae12",
+      "bytes": 1806
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/backend-1.log",
+      "sha256": "b2ee7fe303e2d052049ab432bbaa4334bee930d7205b9487c4e06a3e6ced611d",
+      "bytes": 1740
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/backend-2.log",
+      "sha256": "3c81d6b8767c4f72e459c8f93fafc7a2849b61dc813a2ba85fa4c7aaa6fe4944",
+      "bytes": 1665
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/backend-3.log",
+      "sha256": "c9b9c318cca203360916cc5bf5ccfe99c1300597e243759bbb9a3b2702475825",
+      "bytes": 2214
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/backend-exits.json",
+      "sha256": "c0f682f0ecc4265795aae080ac6146d80ea3e53292d6cf5f17800cdbd7eeeca0",
+      "bytes": 263
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/backend-files.json",
+      "sha256": "c70501b68ba4f55435e6ef5a1cfce8e734cc0dbe29592cee09c01c563032562a",
+      "bytes": 18998
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/final-documentation-tests.log",
+      "sha256": "d310eb4d6f7e5c36cc2564b4066dbfd69fe5a65468e38b58b9d32b338670d20c",
+      "bytes": 5556
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/frontend-build.log",
+      "sha256": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285",
+      "bytes": 141
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/frontend-check.log",
+      "sha256": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+      "bytes": 2062
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/logs/frontend-tests.log",
+      "sha256": "8d4227b478399186d20769aeeb12a8452d7e6eb4d52e3baaa5de72039ef6e1a0",
+      "bytes": 250178
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/screenshots/lead-delegation.png",
+      "sha256": "ba59c2dfa0295d5b7cb3220cd62690a4f3c15a858e1beefe10cb9c354d19a08f",
+      "bytes": 89503
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/screenshots/research-review-full-width.png",
+      "sha256": "9c910a7d748ffbfc694b54ca331215ed9b98062429bc8a3361430d0e689ca3e2",
+      "bytes": 67218
+    },
+    {
+      "path": "docs/history/governance/prototype-verification-4-2026-10-31/screenshots/research-review.png",
+      "sha256": "1f03ac1aef04f21bd36209efe2633914d5909d617630dd6851784d2d6ab67bf1",
+      "bytes": 72151
+    },
+    {
+      "path": "docs/history/governance/reference-v3.0/APPROVAL.json",
+      "sha256": "6e4ea182b7524727da1f5d79e09ab3a28d74ddf6d1a9d20d2deb67dac74f49b0",
+      "bytes": 1015
+    },
+    {
+      "path": "docs/history/governance/reference-v3.0/SOURCE_LOCK.json",
+      "sha256": "7d7947b64754ba809335e96c3d5937bd5d372866d9e4f25fe4632978e78b0bcf",
+      "bytes": 1698
+    },
+    {
+      "path": "docs/history/governance/release-checkpoint-2026-11-01/BASELINE.json",
+      "sha256": "4801986bc773a635a49c7e61c323deed8a69ce5b0299da5019b25802e74db084",
+      "bytes": 1088
+    },
+    {
+      "path": "docs/history/governance/release-checkpoint-2026-11-01/REPORT.md",
+      "sha256": "6b57b1340217afbf8c77a08f72566049b993f4db64242733044d1271c23fe3a3",
+      "bytes": 16631
+    },
+    {
+      "path": "docs/history/governance/release-checkpoint-2026-11-01/docs__architecture.md.gz",
+      "sha256": "d729210a8b1ea188dd0b0da800615089f4647be4874494a4f914317679ae8f59",
+      "bytes": 26759
+    },
+    {
+      "path": "docs/history/governance/release-checkpoint-2026-11-01/docs__implementation-status.md.gz",
+      "sha256": "b62c6dff0dd2675e579eea23f1a94f742633535b011780df7e4955d13985e894",
+      "bytes": 32172
+    },
+    {
+      "path": "docs/history/governance/release-checkpoint-2026-11-01/docs__runbook.md.gz",
+      "sha256": "93bdc7bf5be1046ce63501019588f2799f551dd89cff9dc35ae67a3dd8b5cb92",
+      "bytes": 22953
+    },
+    {
+      "path": "docs/history/governance/release-checkpoint-2026-11-01/web__src__agents__conversation.js.gz",
+      "sha256": "6316fcfa38b23e4224aaa9e78afd72b51d94479496cefc6c81b6d2b8bc6f39f8",
+      "bytes": 6660
+    },
+    {
+      "path": "docs/history/governance/release-checkpoint-2026-11-01/web__src__agents__guide-content.js.gz",
+      "sha256": "d2528eb03ed82343ba0fa6a3009c1501922e0eb19d3dd8a4ffe0f01f88cd1a3e",
+      "bytes": 12568
+    },
+    {
+      "path": "docs/history/governance/release-checkpoint-2026-11-01/web__tests__agent-workspaces.test.js.gz",
+      "sha256": "5f788033b0f69f7a3b4c87ce5ffbe76980bd36155567324a699c032ec5af8410",
+      "bytes": 6122
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/BASELINE.json",
+      "sha256": "44600b31239068217b25e6fa6171c75fb1da705af90132dc9e968d52372cf67d",
+      "bytes": 2826
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/CHANGE.patch",
+      "sha256": "ab273e63c4e68041ac47d7999cea98dfa22f24f3ae8b287a7f3919199f8adac0",
+      "bytes": 43886
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/CHANGED_FILES.json",
+      "sha256": "46659bb6735593ac3200f2f9b0adbd1c54e83cdaab937eddc890fedcb0f0fce3",
+      "bytes": 2325
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/REPORT.md",
+      "sha256": "019a1dc72a5b11201e9b208cbe5745cf37b4e8f0f06d80946c7bb4fd212a3cf1",
+      "bytes": 2372
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/SCOPE.md",
+      "sha256": "f3c8c52fd0c7566456be56a59b8ab45144dcb21388dc3b8c89678b8af41fc57e",
+      "bytes": 1216
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/VERIFICATION.json",
+      "sha256": "272da342d87f6eab3f490b8e686d3f2834f3d4a52ec63a227db0bc78e93ac099",
+      "bytes": 1819
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/backend/src/saqr/api/documentation-files.json.gz",
+      "sha256": "a4cba6a83ee348704582d3c68ae8380b6e4855da7f715919bcb85ff46ddbdee6",
+      "bytes": 3279
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/docs/architecture.md.gz",
+      "sha256": "707cf20484532601901ed00211da561fd1713246b5ab74e5820bf3e5dacfa5f0",
+      "bytes": 25533
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/docs/implementation-status.md.gz",
+      "sha256": "f04fc0ef933032ca1086c8ab06d4e0b8705abb590cacf90c95a3f3f6ea45ea46",
+      "bytes": 30748
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/docs/runbook.md.gz",
+      "sha256": "16ce332d9e65435042840e3e20e7b30ae2fec71743d4910b2b3ded46970b9624",
+      "bytes": 21636
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/web/package.json.gz",
+      "sha256": "688cf63ff7eea9f915ef9afabf1304ea77089b2320d1cab98e16680c379e3c93",
+      "bytes": 545
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/web/src/agents/guide-content.js.gz",
+      "sha256": "175b464029a7916bedce12b36a471f1e9d5a562f4ecfcb3e5ff852b63d5fec06",
+      "bytes": 12174
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/web/src/ai-project/boot.js.gz",
+      "sha256": "3eb7e4f52e78e497d567d7a4338147239704d02d6d4d3d1378435787f7b5e5c4",
+      "bytes": 3080
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/web/src/api.js.gz",
+      "sha256": "95b805931777f5606ea9d3a837f9f3f87dbd49b83c1f7d9ffe810f8e33b7b503",
+      "bytes": 3386
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/web/src/app.js.gz",
+      "sha256": "eb7cb36b42b8b494d0a0174e99d31ca6d5d4b204897826aadf0e1fd17f999298",
+      "bytes": 58548
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/web/src/components/workspace-shell.css.gz",
+      "sha256": "0f7eeecc42a92e6edb6136a9d541df3ffce77178e5de4009cae3f90509e470ed",
+      "bytes": 3272
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/web/src/components/workspace-shell.js.gz",
+      "sha256": "29c3288ff870a01be083bbfbb286958bc6cec776627a9592ad4002cd708b3c58",
+      "bytes": 4001
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/web/tests/icon-application.test.js.gz",
+      "sha256": "ca3fa262a4dbc55b45b284707c60fbe4e08e8798761b2311d72992dd5da18b13",
+      "bytes": 1983
+    },
+    {
+      "path": "docs/history/governance/sidebar-ai-switch-2026-11-01/before/web/tests/portfolio-navigation.test.js.gz",
+      "sha256": "fb816de54d52cf45790dacea0803fc674945840909ddfc824b66b853e22f58fe",
+      "bytes": 3058
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/BASELINE.json",
+      "sha256": "1efb5bbb424fcdad8c02b5fc95bb0af3ae7bea8dbb0a83c639e018e7aa4e0ad8",
+      "bytes": 1200
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/CHANGE.patch",
+      "sha256": "bf422b02edb4e72d90966a4f0b872078c887e72383434b305e5ab22203c4679d",
+      "bytes": 14425
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/CHANGED_FILES.json",
+      "sha256": "a19e309d424c0260b3daa28520c6517666fbb4415d8acf778efe84f3f823857d",
+      "bytes": 1929
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/REPORT.md",
+      "sha256": "9a3ddc3cb50d284b54561294b531939e5b2ac51ffd9ff8fbb99c05467c2ebce1",
+      "bytes": 1574
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "8f404f2dc3ba90c4238577270fd3c6ad6dfd95a6a96e354ee4c768ad82f44a32",
+      "bytes": 21969
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "f4a64be1acf2a8d1bb2f002a7cb3d91cfb8ead4d39046ab4a18aad50976a6a2c",
+      "bytes": 26692
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "5f5cf3472933d84a25994267901bb73f3d3ad3a5c4280f4fe70ab635cb1d2110",
+      "bytes": 18822
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/before/web/src/agents/orbit.js.gz",
+      "sha256": "c13da331059059f90846124262a94777c13094314e03450a211cd5ca0f7d65c9",
+      "bytes": 5022
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/before/web/src/app-consistency.css.gz",
+      "sha256": "d8ece67f1769ddb6c56afbc19f1a265abbe49ee31bcc289353270ae31f98f447",
+      "bytes": 2233
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/before/web/src/components/workflow-view.js.gz",
+      "sha256": "d2f2f3a6d212beb8f41706d5c7274c36e9eb4ea47cd4296d243142f7cdf53aa6",
+      "bytes": 4191
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/before/web/src/workspace-appearance.css.gz",
+      "sha256": "27220a9f685bc908dbaa325ece58543ed9a588f8b1de3f88d66672a2c72f4dc5",
+      "bytes": 15733
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/before/web/tests/agent-orbit.test.js.gz",
+      "sha256": "bcd4103199647d66b22475233db7489a10b3cf91d52b3e8ec3ec331135eb8aef",
+      "bytes": 7620
+    },
+    {
+      "path": "docs/history/governance/specialist-layout-clarity-2026-10-31/before/web/tests/buyer-workspace.test.js.gz",
+      "sha256": "d84362f592b2d12274c25ce5b8fc68ab9648d228f1e709d72ffe7f25f744cf93",
+      "bytes": 7566
+    },
+    {
+      "path": "docs/history/governance/specialist-loading-lines-2026-10-30/BEFORE.json.gz",
+      "sha256": "636e31dfb45a88b6a278259e5179e2c4813e21a73f62f6c32106c57032da46d6",
+      "bytes": 139327
+    },
+    {
+      "path": "docs/history/governance/specialist-loading-lines-2026-10-30/CHANGES.patch",
+      "sha256": "d76eac3770acb813519060926102be9ac28be261744e958814f6011e2fe78e35",
+      "bytes": 8722
+    },
+    {
+      "path": "docs/history/governance/specialist-loading-lines-2026-10-30/SCOPE.json",
+      "sha256": "72cb41666393a7cdbe6eebfff1d3cf3729933c66c57da1d86510347e1c4c2cbf",
+      "bytes": 2673
+    },
+    {
+      "path": "docs/history/governance/specialist-loading-lines-2026-10-30/VERIFICATION.json",
+      "sha256": "1c1078fd9449063ec89e644cc01f7388e3b6019bfdcdf42b22bf92c098020d57",
+      "bytes": 2518
+    },
+    {
+      "path": "docs/history/governance/specialist-routing-audit-2026-10-31/BASELINE.json",
+      "sha256": "d70d018926f98d731e75e9514ed90c90cf4eeba48aea73964cb1771484b27a9e",
+      "bytes": 665
+    },
+    {
+      "path": "docs/history/governance/specialist-routing-audit-2026-10-31/CHANGE.patch",
+      "sha256": "0a073a56bbdb365a4a3a071c53104c9af638fbd389c103395ea1f58d06d51d28",
+      "bytes": 22326
+    },
+    {
+      "path": "docs/history/governance/specialist-routing-audit-2026-10-31/CHANGED_FILES.json",
+      "sha256": "8ed3070102de9ba6b97d6ccbb8772024e97682c18f50648f9c1c3197cf543cc8",
+      "bytes": 1140
+    },
+    {
+      "path": "docs/history/governance/specialist-routing-audit-2026-10-31/REPORT.md",
+      "sha256": "48141ba69593b2904ca5eaabeb6d8878d9575cf60e200cfd7b6d613949a66d73",
+      "bytes": 7878
+    },
+    {
+      "path": "docs/history/governance/specialist-routing-audit-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "11a2be793175119a8ec987e434b01d3824f9c44a02845a08be8eeaf647e2e1e8",
+      "bytes": 22132
+    },
+    {
+      "path": "docs/history/governance/specialist-routing-audit-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "1d27450fad72546ef48001e6c06c8ed438de80df778dbca98711630f3a421386",
+      "bytes": 26919
+    },
+    {
+      "path": "docs/history/governance/specialist-routing-audit-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "1d822f97a22470e5ea0de0e955e202b838c9101620b325a621974517f108e58a",
+      "bytes": 18949
+    },
+    {
+      "path": "docs/history/governance/specialist-routing-audit-2026-10-31/before/web/src/components/workflow-view.js.gz",
+      "sha256": "c1ec8000e5192cbe4569f3b5bcfe714471676ddc1ecffa7c6b18511d6711a9f9",
+      "bytes": 4354
+    },
+    {
+      "path": "docs/history/governance/specialist-routing-audit-2026-10-31/before/web/tests/buyer-workspace.test.js.gz",
+      "sha256": "459706193d86e18b03a54e841f9168ec817ba7e46e87756cd692d164d1edc128",
+      "bytes": 7750
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/BASELINE.json",
+      "sha256": "ba452d7ae9999e345446c6cf8cb5573b1a1caeb4ee4c7a2b7dacd0da42cc726e",
+      "bytes": 1288
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/CHANGE.patch",
+      "sha256": "60dbce92423eac7b561dd0db5e8841156d52098c3eb673716524775c28b926d3",
+      "bytes": 20089
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/CHANGED_FILES.json",
+      "sha256": "ace60f508cfc6d8c995fcc99194b2c694f6805f407bd6498722e6cf48192eb80",
+      "bytes": 948
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/REPORT.md",
+      "sha256": "08edb691d80af7b499f294d3830b0178a8fb82eb6ddc7869024373b54e78eec5",
+      "bytes": 2060
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/SCOPE.md",
+      "sha256": "80cbb0c48cf934fc6da742fa2b6fbca2681957f73fdc9360a611f753d0d086fc",
+      "bytes": 1562
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/VERIFICATION.json",
+      "sha256": "089508a5131789706afdb46b4c99909f7acc1b50095770d6f41fc1b7fd36ea67",
+      "bytes": 1154
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/before/web/src/agents/workspace.css.gz",
+      "sha256": "2737de1bb3ba3e63a6639d976b5c38ac2152d8ebf6ba1ab2c04cd1ef65ded2ad",
+      "bytes": 14993
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/before/web/src/app-consistency.css.gz",
+      "sha256": "6f4accd4b30dfb8624c1585862137d9f77ec5372d80dfdae4576f3b0b0ec0c90",
+      "bytes": 2287
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/before/web/src/app.js.gz",
+      "sha256": "bdb6c88304f07441c71b97dddb0469ace4588b1d67bcd4a63ff15a151475a884",
+      "bytes": 58615
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/before/web/src/cases/delegation.js.gz",
+      "sha256": "5a2c6ee750ba41ff760e81fe65f89d99b9baddbc7b25d8bd981555a9382d2d3c",
+      "bytes": 3123
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/before/web/src/cases/goal-first.css.gz",
+      "sha256": "b7b35ee83004d387f8da8a3ecc1fa49734e15d839836923263a9be07ff062620",
+      "bytes": 4301
+    },
+    {
+      "path": "docs/history/governance/specialist-ui-simplification-2026-11-01/before/web/src/components/workflow-view.js.gz",
+      "sha256": "4923ccf5499119aa2c0a4488526fbfc767dd0c5af6a0ee2239ad14ea9ad9a19c",
+      "bytes": 4294
+    },
+    {
+      "path": "docs/history/governance/subtle-border-2026-10-30/BEFORE.json.gz",
+      "sha256": "855f76f6acded59637d90fd673874eabb14e45c45854051a89ba24a7ba75c2f2",
+      "bytes": 96956
+    },
+    {
+      "path": "docs/history/governance/subtle-border-2026-10-30/CHANGES.patch",
+      "sha256": "8f8b678b221dbaeb2e308de6131a8f26c29d3d00e2a64dc302350e80a4f0669c",
+      "bytes": 17032
+    },
+    {
+      "path": "docs/history/governance/subtle-border-2026-10-30/SCOPE.json",
+      "sha256": "d96524bc805b5dfd69660468012c945c6fbdd4b6a998d9529c7b125f02968211",
+      "bytes": 1786
+    },
+    {
+      "path": "docs/history/governance/subtle-border-2026-10-30/VERIFICATION.json",
+      "sha256": "8469b5ca1dca81589bc42c089f73e0b40a23c41ccc88721da8b9f97e920e1dbd",
+      "bytes": 1611
+    },
+    {
+      "path": "docs/history/governance/synchronized-tile-border-2026-10-30/BEFORE.json.gz",
+      "sha256": "123ba13412eff050cfe0bf9182a1b43f669abb810f617dada7230b237f41fcb1",
+      "bytes": 203668
+    },
+    {
+      "path": "docs/history/governance/synchronized-tile-border-2026-10-30/CHANGES.patch",
+      "sha256": "5129832fa9450705093a4a835d3ed853eda37a36d74e4a1fd09796ddb1bb3903",
+      "bytes": 25246
+    },
+    {
+      "path": "docs/history/governance/synchronized-tile-border-2026-10-30/SCOPE.json",
+      "sha256": "c4f30377cb24ed52b5b81843674eae534f39f361307fecc105bd1648cf9ab241",
+      "bytes": 2547
+    },
+    {
+      "path": "docs/history/governance/synchronized-tile-border-2026-10-30/VERIFICATION.json",
+      "sha256": "2c4d61a4362ed4ffcf647d169bbc62fe1859ec5005764a9c1bc9ba0ac20dd742",
+      "bytes": 2280
+    },
+    {
+      "path": "docs/history/governance/synthetic-simulation-audit-2026-11-01/BASELINE.json",
+      "sha256": "bf26a050a2465f6481125cd40722c804f1a167798203bdb9b084b80e1faa53ef",
+      "bytes": 451
+    },
+    {
+      "path": "docs/history/governance/synthetic-simulation-audit-2026-11-01/CHANGE.patch",
+      "sha256": "02b1dfa28f7ef655b72b4d274e8b2646d29afa77735706aa72795fd1a5456b2d",
+      "bytes": 6550
+    },
+    {
+      "path": "docs/history/governance/synthetic-simulation-audit-2026-11-01/CHANGED_FILES.json",
+      "sha256": "fb46d8954fa6ba7f0287a6e32270a696e04969b5d34a42a43ad85aaa99afc101",
+      "bytes": 736
+    },
+    {
+      "path": "docs/history/governance/synthetic-simulation-audit-2026-11-01/REPORT.md",
+      "sha256": "9b6ef79f812b60c9185fad0be33260b35d3011accad135d1f8dd2677533952f5",
+      "bytes": 2197
+    },
+    {
+      "path": "docs/history/governance/synthetic-simulation-audit-2026-11-01/before/backend/src/saqr/prototype_simulation.py.gz",
+      "sha256": "562f3ac52f86c4aa72ee3b45ec8b048c4e96f7b3bd9f849e40df20a37355084d",
+      "bytes": 1637
+    },
+    {
+      "path": "docs/history/governance/synthetic-simulation-audit-2026-11-01/before/backend/src/saqr/workflows/research_order.py.gz",
+      "sha256": "f68db36cebb0f6a681ed76bc09d09f5e96de2cf6aa344ede271ecef48381d429",
+      "bytes": 9825
+    },
+    {
+      "path": "docs/history/governance/synthetic-simulation-audit-2026-11-01/before/tests/integration/test_prototype_simulation.py.gz",
+      "sha256": "b1a2d3c9ec93444316a2d1d1062d8f5fe81fad65c41ec694e0527002c37557a7",
+      "bytes": 3094
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/BASELINE.json",
+      "sha256": "a6725e185c4c9fda6b23a4038b49e85af454b680a974aa50fca8a573157dea8a",
+      "bytes": 2470
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/CHANGE.patch",
+      "sha256": "69b7b9ff924bc5fab613a38a144f51d647cfa9ede97612b9ed1c64954475562d",
+      "bytes": 40094
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/CHANGED_FILES.json",
+      "sha256": "694640e6845390d07b4d636b6afd30dc647a6c53f4ff41448f5e461f6cb66956",
+      "bytes": 2769
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/REPORT.md",
+      "sha256": "6b895d19822dba15d0a1881fe8558b296d0dfabcf6589d0bca656bf5fc35004b",
+      "bytes": 2406
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/SCOPE.md",
+      "sha256": "9567d7d40cacb7a611c8a3fe82160e40e45eb035f8e9702adacb236653ca5ec0",
+      "bytes": 1312
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/VERIFICATION.json",
+      "sha256": "899bcd28b08afe4249e8eb31431594caa3813561eb3a255a0ca76b245cbf1fc5",
+      "bytes": 1232
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/docs__architecture.md.gz",
+      "sha256": "dde565ee6d9c78f5ef7386b973ea17bd921664e7ee1a6722ddde2ae2d42a1717",
+      "bytes": 26602
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/docs__implementation-status.md.gz",
+      "sha256": "415d4877c8a17af84fd6274040f2f4393b9cd7fd168ab34d665147843d4541d1",
+      "bytes": 31997
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/docs__runbook.md.gz",
+      "sha256": "88be15cc8fbca8ec525a6c42591539841830424eb196a5258a13195b519ba9fe",
+      "bytes": 22811
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__src__agents__guide-content.js.gz",
+      "sha256": "9298f7111037aff97d953b6d6d41d42b9ded07c431386a20dc79301e63a4e8d1",
+      "bytes": 12501
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__src__agents__workspace.js.gz",
+      "sha256": "47984a8a57ca7afece4bb6d9d68d75fe7ef425cb254a23551774849df8c5a590",
+      "bytes": 14895
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__src__app.js.gz",
+      "sha256": "558882dfd745960c07d55dee2631dcf1ee43c11c180b35a8c96122555e6f872e",
+      "bytes": 58771
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__src__cases__brief-chat.js.gz",
+      "sha256": "5bc1dc82bbd5b04564f8983efe3d1e0b924c5562e3423da5dbcaa887f511e21a",
+      "bytes": 10411
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__src__cases__brief-work.js.gz",
+      "sha256": "d17ad27862965180d18149fddef15edce1fb24e8a6efd26a7db6ff77154dd29a",
+      "bytes": 784
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__src__cases__goal-first.css.gz",
+      "sha256": "ad142f2a056dd5b4a66158068be065229d7512171a5711266944176e281e24f0",
+      "bytes": 4259
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__src__cases__goal-first.js.gz",
+      "sha256": "f994705e5bdbd41d8be77469f8592da6865b109545523f7a907ddccd66ee76d1",
+      "bytes": 12281
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__tests__agent-workspaces.test.js.gz",
+      "sha256": "6d5dd0c534a4b16fbc92aead4abcb7ee94835588632e6d73fed6c167606447aa",
+      "bytes": 5975
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__tests__brief-chat.test.js.gz",
+      "sha256": "0acd515c90e7b29794f59f3348ce7b13abf49c1cb8bb827d411d81d9239f5e52",
+      "bytes": 13943
+    },
+    {
+      "path": "docs/history/governance/texting-chat-2026-11-01/before/web__tests__brief-work.test.js.gz",
+      "sha256": "6b755465f5660e2ae8b12eb3514bea6823bc656504d532d24aa75f64e75c1fe3",
+      "bytes": 1283
+    },
+    {
+      "path": "docs/history/governance/tile-docking-outline-2026-10-30/BEFORE.json.gz",
+      "sha256": "a140e95ce8dc3e61a6a54b3f967e1d161a466a7a14c4850bb4559bfd7c4f49a3",
+      "bytes": 236541
+    },
+    {
+      "path": "docs/history/governance/tile-docking-outline-2026-10-30/CHANGES.patch",
+      "sha256": "06f2676c9bb78c3234c67f8f2bf901871b2221d3fa7be48b7185e41a0c235b5f",
+      "bytes": 31345
+    },
+    {
+      "path": "docs/history/governance/tile-docking-outline-2026-10-30/SCOPE.json",
+      "sha256": "e56a2f68909a6024769993145f1ae6b3641a9efed8ef97dbf2506e82d54aff22",
+      "bytes": 3647
+    },
+    {
+      "path": "docs/history/governance/tile-docking-outline-2026-10-30/VERIFICATION.json",
+      "sha256": "a17de6d25d1d8fb8606fcb04b06d5434721438867cb906497b8b6d95c0b2f229",
+      "bytes": 2177
+    },
+    {
+      "path": "docs/history/governance/two-line-case-preview-2026-10-31/BEFORE.json.gz",
+      "sha256": "9d12aeb2a56fbc699afa81d80bf9090611a4c78fdc665652abf53b5431910e8d",
+      "bytes": 88403
+    },
+    {
+      "path": "docs/history/governance/two-line-case-preview-2026-10-31/CHANGES.patch",
+      "sha256": "8c049d592f9889419a3af3e7dba4cca55964277baa494d6f7870f5709ad56348",
+      "bytes": 14360
+    },
+    {
+      "path": "docs/history/governance/two-line-case-preview-2026-10-31/SCOPE.json",
+      "sha256": "5903e7190affeb32ea0481186515e80562b29eb1b758bf571bce05c78d4d0808",
+      "bytes": 2377
+    },
+    {
+      "path": "docs/history/governance/two-line-case-preview-2026-10-31/VERIFICATION.json",
+      "sha256": "347c89ae1b0e963b26c4f3cf274ffde54d8cf7eadc8004cd425eb33d19106cd7",
+      "bytes": 908
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/BASELINE.json",
+      "sha256": "16e72766570db145f6bcc372f037fb0cb8a0a8ea93b2ac0b0e243af4f2681363",
+      "bytes": 2431
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/CHANGE.patch",
+      "sha256": "587a0c15befbefbd5415590c0349fac76598a5d76af7ce30321cb6f5f98ac16f",
+      "bytes": 83860
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/CHANGED_FILES.json",
+      "sha256": "f67529a088594e37171b8c3165356e0518a0439a2e7056cdcbce4fa0c6ce9384",
+      "bytes": 4141
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/REPORT.md",
+      "sha256": "4a09c8bfe1ed96c9fd60da24d1c4d432994197a52f43e7aa968ffbea3a9ac199",
+      "bytes": 4306
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/docs/architecture.md.gz",
+      "sha256": "cff248311131a61bf947f6f6e0fd835757e08b92013e25fd5e221520c101c56c",
+      "bytes": 22173
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/docs/implementation-status.md.gz",
+      "sha256": "40fefb4721368dcc37b04ca711351fd4f1f5676f2321e27848a4934965b730ed",
+      "bytes": 27122
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/docs/runbook.md.gz",
+      "sha256": "5c20418abee220bf39a9b808ab21d83fd8378f834cbe3584af860e666eb96c1b",
+      "bytes": 18978
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/tests/integration/test_goal_first_intake.py.gz",
+      "sha256": "37a060f6fa692326a546d12a7d1a47e32ca03f8abb8af74786ec6d437d49a28a",
+      "bytes": 4235
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/src/agents/guide-content.js.gz",
+      "sha256": "bee64a057b377192af7c3ba4afbd10654a9fc137f01995896031fe4e475207ef",
+      "bytes": 10999
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/src/agents/workspace.css.gz",
+      "sha256": "81939222f379c343720245af1e1e69ac02e5dd4e97d20a8ede750eb177f5a5d3",
+      "bytes": 14873
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/src/agents/workspace.js.gz",
+      "sha256": "6703f7ba65d9d8ba5cadaa458565bc9a731c1110ee86c1c57bfe1aaef49c05fa",
+      "bytes": 14580
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/src/app.js.gz",
+      "sha256": "9e7b282e40bdc67d59c1dcb10e9815bb976c335e891ee6bc3b95fa96673cab89",
+      "bytes": 58130
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/src/cases/brief-chat.js.gz",
+      "sha256": "e3fef11e20c4dc59229fdca81ff0c81da60167422c8200953485cf25b53ca519",
+      "bytes": 9083
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/src/cases/delegation.js.gz",
+      "sha256": "43ca48e24b4ae8e6cc04290d397cd57989966c231df2df0dfc4cb5fce9dba4ba",
+      "bytes": 3107
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/src/cases/goal-first.js.gz",
+      "sha256": "80a7b2fe61e23e2a5de2dd27b8a22fb43abf4fbbba23511a0e301b4c49c8a3bd",
+      "bytes": 11098
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/src/components/workflow-view.js.gz",
+      "sha256": "5af1b46ba2fb07c7611bbc6af888114199255a8991b13518ac12124833790068",
+      "bytes": 4360
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/tests/agent-navigation.test.js.gz",
+      "sha256": "6aa65ee8c1307abf636447554ce3563ff9546f9963f74fbe2444e474e0c8da72",
+      "bytes": 4127
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/tests/brief-entry.test.js.gz",
+      "sha256": "b48bdc7932937510c2c901efff5a4d9c898ba06892a34aef66d5145e26450bae",
+      "bytes": 2398
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/tests/buyer-workspace.test.js.gz",
+      "sha256": "7a58b19f38e52ec07e86637055d29d0814501b99b20d2c3a2de4b4084025c819",
+      "bytes": 7808
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/tests/case-modes.test.js.gz",
+      "sha256": "bdd55cf1079f61b087376ac307c11fec08fee187cfa91d2e04ec91f2f6b15b47",
+      "bytes": 1455
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/tests/inline-agent-panel.test.js.gz",
+      "sha256": "15a01a75b28ada1856f6460ada1902ce7922fe54bf194aea67c438ac44cc006d",
+      "bytes": 9699
+    },
+    {
+      "path": "docs/history/governance/unified-specialist-entry-2026-10-31/before/web/tests/integration-repairs.test.js.gz",
+      "sha256": "2dcb3779d76f9e1fff87a1f7b575bea3ad0d53d2059bb7f015bd69adede3c7c0",
+      "bytes": 1646
+    },
+    {
+      "path": "docs/history/governance/wider-specialist-chart-2026-10-30/BEFORE.json.gz",
+      "sha256": "b684ad132398d61f2d4a9c4cd394df30e3dc055a3159b578435d0c3f9c9d337c",
+      "bytes": 66290
+    },
+    {
+      "path": "docs/history/governance/wider-specialist-chart-2026-10-30/BROWSER.json",
+      "sha256": "3c9785914d5b1796305508ab134efbfc1372c9cbb4b42ecbcb70b9e46121e8b3",
+      "bytes": 1648
+    },
+    {
+      "path": "docs/history/governance/wider-specialist-chart-2026-10-30/CHANGE.diff",
+      "sha256": "0488926cafd73d95fe85bb1cc27648f2da0c32314fedb973c4f52ca785808a84",
+      "bytes": 9040
+    },
+    {
+      "path": "docs/history/governance/wider-specialist-chart-2026-10-30/CHANGES.json",
+      "sha256": "34f67bac91e77c551597dd0c50a847850a3f260443e9f031e7a9471ff36a0632",
+      "bytes": 682
+    },
+    {
+      "path": "docs/history/governance/wider-specialist-chart-2026-10-30/SCOPE.json",
+      "sha256": "3bbde2d6601c1b24b4a275fe092fec9965d957739bff04f9d1604b00507402a8",
+      "bytes": 1008
+    },
+    {
+      "path": "docs/history/governance/wider-specialist-chart-2026-10-30/VERIFICATION.json",
+      "sha256": "45d1667db49fe7d5708895229c5bca99bbfdd94061645006d09e7e610a08e15b",
+      "bytes": 1270
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/BASELINE.json",
+      "sha256": "b5d95419ea701494924b7aaf8269ba7f9297c1caddb4def74b9c5a726d0cf1b0",
+      "bytes": 1529
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/CHANGE.patch",
+      "sha256": "972ec9f348e2123818765cec594df06ecc8c48d213e9f4518e78f7b652b315e5",
+      "bytes": 43861
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/CHANGED_FILES.json",
+      "sha256": "640d2ad13e8ef379f6aaae95f1424016cd97125162b84fb66c0b91268ac659e2",
+      "bytes": 2756
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/REPORT.md",
+      "sha256": "ce16c775ad5952bc707109ef8db77916ff0e83292d4ed4a3b99092fdb4b00fdc",
+      "bytes": 2059
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/backend/src/saqr/integrations/documents/parser.py.gz",
+      "sha256": "5747e8d8d3793ed9a4db5c1a6297dd9168c912168dd911aa23dd7a4dc860c40a",
+      "bytes": 2354
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/backend/src/saqr/storage/document_coverage.py.gz",
+      "sha256": "bcb9cbab0eaca14d4abf0ceae99f5781e8d50fb17ed08553121e9410513bc68f",
+      "bytes": 4137
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/docs/architecture.md.gz",
+      "sha256": "1083b780f23a9111491450c552987e83fbe3ebafd23b66242268a4498e8473c1",
+      "bytes": 23092
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/docs/implementation-status.md.gz",
+      "sha256": "5a9efe332db7f974d01fe60b717157a336f615625a71b1dcf3738b0f9f96f886",
+      "bytes": 28104
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/docs/runbook.md.gz",
+      "sha256": "082859d66e9b36f852a69d52a681f02a81fdcd0ec9eafe1ee5bf8738c9bd04e7",
+      "bytes": 19490
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/web/src/agents/guide-content.js.gz",
+      "sha256": "32d510c9e64e800a99ae587d7b207ee293e9826df0e7be9b66b7e4edb1bd67db",
+      "bytes": 11293
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/web/src/cases/document-coverage.js.gz",
+      "sha256": "1bb1a8ac3fe3cd7ad9bcabb331eeafc97eb1b98430140d1af399a887760ba940",
+      "bytes": 1764
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/web/src/cases/goal-first.js.gz",
+      "sha256": "bb36b6313715cce33b49bb44acae97fdeaa02435c9e20b91a92acafc98eeda16",
+      "bytes": 11910
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/web/tests/document-coverage.test.js.gz",
+      "sha256": "409cce4bab6a64b0db6ad91b590c802175ad2ca0abcdafbfb3b1b7234de5f516",
+      "bytes": 690
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/web/tests/helpers/historical-files.js.gz",
+      "sha256": "fec3bfcae5f2a3e070722b5ba70936ecaf7713d8f8af35b8f706c760423d50f4",
+      "bytes": 6705
+    },
+    {
+      "path": "docs/history/governance/word-extraction-2026-11-01/before/web/tests/master-map-alignment.test.js.gz",
+      "sha256": "93203e028d4fe1493fa501992a7787ad68c35bbf824a6651ae192c57dfa7c0e8",
+      "bytes": 6685
+    },
+    {
+      "path": "docs/history/governance/wordmark-section-headings-2026-10-30/CHANGE.diff",
+      "sha256": "7d84a27d581d2bc2ebaf9b990ca2b57569bd569195231d3941435dc6845fe444",
+      "bytes": 1362
+    },
+    {
+      "path": "docs/history/governance/wordmark-section-headings-2026-10-30/SCOPE.json",
+      "sha256": "4897c7b441cd4920964ddccce80951ba9be2a3409d6a08e101e160cfc2e183e7",
+      "bytes": 896
+    },
+    {
+      "path": "docs/history/governance/wordmark-section-headings-2026-10-30/VERIFICATION.json",
+      "sha256": "db51dc1c9fc329535aaf6b0544db8f377cbfd1f3ba10be2e31f801e5212fa981",
+      "bytes": 1077
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "sha256": "d43fbff7220823a41cd02aa5ef39a83ab2c17fa186bafa2b0cdaec98043156dd",
+      "bytes": 100477
+    },
+    {
+      "path": "docs/prototype.md",
+      "sha256": "a11c8a704d92b9603d517780eb95f84242973f320bd364717178747dbc28ea37",
+      "bytes": 8444
+    },
+    {
+      "path": "docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md",
+      "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+      "bytes": 105023
+    },
+    {
+      "path": "docs/runbook.md",
+      "sha256": "04717aec48959bae31a60fdcfdca711c6eeb6624af009845d9cfffdc72f65cad",
+      "bytes": 64573
+    },
+    {
+      "path": "scripts/run_prototype.py",
+      "sha256": "336d97ab5a8ada97eca3b1c60d93672e7934f3db7a9f3674a479e17945e3c242",
+      "bytes": 3267
+    },
+    {
+      "path": "tests/integration/test_ai_assistance_readiness.py",
+      "sha256": "8907b9360061ea1ecd332c07e51afadebfc0617cdceae690002a791f29c797a7",
+      "bytes": 14415
+    },
+    {
+      "path": "tests/integration/test_comparison_activity_projection.py",
+      "sha256": "56d5a8cab4c27aec1acbda799e266e37d46d5ed60c093c073fc597312121e408",
+      "bytes": 1251
+    },
+    {
+      "path": "tests/integration/test_document_coverage.py",
+      "sha256": "9a7975b98f4c66501624666d1f161a464e884567fb6853343a03391a2a0ced2a",
+      "bytes": 18306
+    },
+    {
+      "path": "tests/integration/test_document_coverage_research.py",
+      "sha256": "44cff089aa4da8e811f7db44d791cef2dd4e5ed465fbfed499680e581f20fa0a",
+      "bytes": 7973
+    },
+    {
+      "path": "tests/integration/test_document_preparation_batches.py",
+      "sha256": "e3313ee0a2809544aac15598a7ae840fad5e54a74be1ad650a27d08b2809faa6",
+      "bytes": 17429
+    },
+    {
+      "path": "tests/integration/test_documentation_navigation.py",
+      "sha256": "39e2ae143aaf228765750f09b56e26ade764c79dcba29676e4e9051369d70e4e",
+      "bytes": 18471
+    },
+    {
+      "path": "tests/integration/test_goal_first_intake.py",
+      "sha256": "15c20888fbb381871f46ef7163e030cd0a4e672b2e9bbbae3304009037187edb",
+      "bytes": 20468
+    },
+    {
+      "path": "tests/integration/test_lead_decisions.py",
+      "sha256": "edfcea7933747366f9ef60d77a14c0b426421c89b943f1632b06c86d23d73d57",
+      "bytes": 22079
+    },
+    {
+      "path": "tests/integration/test_lead_outcomes.py",
+      "sha256": "48f1d89b9744aded67c104d5ba26e1e904eca12b4f79c3d11bca4c39db8cc755",
+      "bytes": 4441
+    },
+    {
+      "path": "tests/integration/test_narrative_role_alignment.py",
+      "sha256": "ae93e758483916b7c3d233a9ce1be12eedd07ae35a072b78508ae09961e463b8",
+      "bytes": 1977
+    },
+    {
+      "path": "tests/integration/test_openai_document_workflow.py",
+      "sha256": "934e4eee4898c75ac7a3c5ff8959602427e81ec1fbf1d67b0a8265e00c7a02db",
+      "bytes": 11604
+    },
+    {
+      "path": "tests/integration/test_prototype_allowance.py",
+      "sha256": "de61ef7fbfb73ec91c784af4a52125e58d515ce082abcd36c474e1578f201a96",
+      "bytes": 5586
+    },
+    {
+      "path": "tests/integration/test_prototype_simulation.py",
+      "sha256": "6435d5f3ba9ae783daeb0c30b26a95774d624664e55dd8f339a03080e4b9878c",
+      "bytes": 16445
+    },
+    {
+      "path": "tests/integration/test_prototype_transport.py",
+      "sha256": "176abd0fd2c947657732c1e6df25a6af0b647dc25aa0ac5bb9e2a8f608184692",
+      "bytes": 9951
+    },
+    {
+      "path": "tests/integration/test_prototype_unified.py",
+      "sha256": "298afba21f213327c599e2754aaf9c8e34a37b3e6b9589f11668c67c6535bfff",
+      "bytes": 10803
+    },
+    {
+      "path": "tests/integration/test_prototype_workspace.py",
+      "sha256": "f92363c7698586e47cf4712a53efb2ee13d972ca18327328f898a959fc05d7c0",
+      "bytes": 11079
+    },
+    {
+      "path": "tests/integration/test_report_issues.py",
+      "sha256": "ee2c3ffc8dfa4de1883f249607e5986096dc2c9ee5c2ed88537bca4e1c205be7",
+      "bytes": 17256
+    },
+    {
+      "path": "tests/unit/test_brief_chat_contract.py",
+      "sha256": "caf9980ee2326892c0f40c8b1b1fc6908ca8d76f4fad82b510681fe2cabc1827",
+      "bytes": 16789
+    },
+    {
+      "path": "tests/unit/test_document_packet_transport.py",
+      "sha256": "6772af0dc6332a16495dea3d6e297b843732d2883fa24a8042f02e7d381762d3",
+      "bytes": 4986
+    },
+    {
+      "path": "tests/unit/test_document_passage_selection.py",
+      "sha256": "93f1fb3bf178e3ab4791f2abb95992edcac0ac48e3190ad72d4e0a9f1a883cb9",
+      "bytes": 8616
+    },
+    {
+      "path": "tests/unit/test_lead_contract.py",
+      "sha256": "f40d72f5772b9dae410ad3084252ba2a21de663383083ef5072506aca0c929aa",
+      "bytes": 7123
+    },
+    {
+      "path": "tests/unit/test_narrative_json_transport.py",
+      "sha256": "70b4aebc1b7b2e7413cda1cbcce652b70b89605bbfa640808bd893fa032458db",
+      "bytes": 1540
+    },
+    {
+      "path": "tests/unit/test_openai_provider.py",
+      "sha256": "deb633a4c160bd13792c8f5e03a856ffc1568f7a65648b065d6476913b06400b",
+      "bytes": 12624
+    },
+    {
+      "path": "tests/unit/test_schema_diagnostics.py",
+      "sha256": "4fcd9d1c826245f1fce177c62ae8333c539d628fb6ae38a0d21bb364bb62575c",
+      "bytes": 1038
+    },
+    {
+      "path": "tests/unit/test_word_document_extraction.py",
+      "sha256": "0062c5be948fb278297d479f3348eb4be3049889acebd8928a2bf3b7b6281f00",
+      "bytes": 2468
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "a87e48c293ba0b6a697063fb92f41db42ed0d3ee43e4c3862ab53999cd8379bf",
+      "bytes": 2292
+    },
+    {
+      "path": "web/src/agents/badges.js",
+      "sha256": "c3998c955e6ee1eeafeab056c560ca10039d9aeba5151a6168ea7398fa676b19",
+      "bytes": 27901
+    },
+    {
+      "path": "web/src/agents/conversation.js",
+      "sha256": "e3219221125373c4772078c9828e4f09aa53ccad3d711ddd148c00f2c4a76903",
+      "bytes": 17969
+    },
+    {
+      "path": "web/src/agents/guide-architecture.js",
+      "sha256": "12a33d682ada38686e650304784c18f432bdd7aa32fc54887b1824f8b8ceebc1",
+      "bytes": 1828
+    },
+    {
+      "path": "web/src/agents/guide-content.js",
+      "sha256": "d86417dbc99959d9a721b0938a3fe1437982f90a5eee507a4b0d78cc23fed552",
+      "bytes": 38044
+    },
+    {
+      "path": "web/src/agents/guide-view.js",
+      "sha256": "b682912eb2ee4c1b6579ea0d272fab8cf10149d863b84f1903f1baf91b04c402",
+      "bytes": 9587
+    },
+    {
+      "path": "web/src/agents/orbit.css",
+      "sha256": "142ae15f846bc051c1f942698d1bab78356344f9b2b607ae42b912d9217869a5",
+      "bytes": 55180
+    },
+    {
+      "path": "web/src/agents/orbit.js",
+      "sha256": "2393baeb3322d8bb43ae926130bd27842555311fcb3a3c70ed96f09fd065c2d6",
+      "bytes": 15004
+    },
+    {
+      "path": "web/src/agents/research.js",
+      "sha256": "fa66aba61d5e0b3afbfb0a5789f3c2b2a038e542f191f5e1bb80f89f2d3965a9",
+      "bytes": 35200
+    },
+    {
+      "path": "web/src/agents/working-sheet.js",
+      "sha256": "045e7bc0f0db0ef1ce8810ab0a99f3880cf3a99f267482e106bda5426bd186b9",
+      "bytes": 13133
+    },
+    {
+      "path": "web/src/agents/workspace.css",
+      "sha256": "c43fd2a72c651f8e21f509a66aa4a91eb3e4651c513a31840cd3ad18d7f6973b",
+      "bytes": 89562
+    },
+    {
+      "path": "web/src/agents/workspace.js",
+      "sha256": "afaa51b58aeff6824b7603845b7decb07698a97b0c585df18aee19e9cd88d5c6",
+      "bytes": 51679
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+      "sha256": "b08f4b95b21937ccf51a3341d2c23fc2bb11e79dce8dcf791a1630936d2179ed",
+      "bytes": 138521
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "sha256": "8f12fd67f0d12f220074887b833e6b8daec855816b3147b43f9d435b8fdfbeb0",
+      "bytes": 405729
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.json",
+      "sha256": "752f22ad1773abdd2731fb91060b3e8ff5e140542eb50da74925cca1f9f0d777",
+      "bytes": 115776
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md",
+      "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+      "bytes": 105023
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "sha256": "e4422effa4b94ccf8cf66c8623b335fe767ec0a1e18819adbbd02c2551d756d2",
+      "bytes": 34587
+    },
+    {
+      "path": "web/src/ai-project/README.md",
+      "sha256": "b90346d77bf5a2a2c8710d5791b1b4d9511a0ae455e4d1bf1b35b8a863f1fd14",
+      "bytes": 7262
+    },
+    {
+      "path": "web/src/ai-project/assets/proposal-artwork/reference-v3.0/architecture.svg",
+      "sha256": "124f6b8c7d4299c2c4a0b99c1ea8052e7cb53be88d78c477ee0cb6880c5f60a7",
+      "bytes": 5588
+    },
+    {
+      "path": "web/src/ai-project/assets/proposal-artwork/reference-v3.0/nlproles.svg",
+      "sha256": "a5bbc1c0cba0fa7ff58b0568364bda932a6bafdd3203c38f452e42fd9d474528",
+      "bytes": 3178
+    },
+    {
+      "path": "web/src/ai-project/assets/proposal-artwork/reference-v3.0/phases.svg",
+      "sha256": "d7fa8602d1610e1ff4a0a072aba0dfb34fe61e5088b7e91dceac768a4f6ae802",
+      "bytes": 4487
+    },
+    {
+      "path": "web/src/ai-project/assets/proposal-artwork/reference-v3.0/workflow.svg",
+      "sha256": "430d7bc40890563d5a8ee14c4361373d549cd804f394aaf637cbc632cee24663",
+      "bytes": 4043
+    },
+    {
+      "path": "web/src/ai-project/boot.js",
+      "sha256": "54ab634a14cfd71da4ac40af5bfbddfb2360c80b6cffcff57d568753a6ade976",
+      "bytes": 10489
+    },
+    {
+      "path": "web/src/ai-project/course-map-view.js",
+      "sha256": "779333d0b9be3a218d9b540b171452cedcd0e2e3829a7f619fa2b12947951eb0",
+      "bytes": 21712
+    },
+    {
+      "path": "web/src/ai-project/index.html",
+      "sha256": "abcd8b763731fb6f5fb28b69ab1a703e2fc55d17ff1478ba57746f6b667d39ce",
+      "bytes": 3494
+    },
+    {
+      "path": "web/src/ai-project/project-data.js",
+      "sha256": "e314d10b20b44e5b720ec4ff631e0a97e880075bf498b1f72526dc84f555c399",
+      "bytes": 2167705
+    },
+    {
+      "path": "web/src/ai-project/project-presentation.js",
+      "sha256": "d3dcf0994ea8a15dd7ab89c020ee8f7a900e4a2359b4bfb04ef0b7bea7543242",
+      "bytes": 35254
+    },
+    {
+      "path": "web/src/ai-project/project-workspace.js",
+      "sha256": "61135ed6d9d6fa1eada6e2cb10149d2c8b266c65afce3c5f20401295c3d04064",
+      "bytes": 99897
+    },
+    {
+      "path": "web/src/api.js",
+      "sha256": "552e500427bfd8729293c075b90806a8895098f7d74b7c82c63ddcd381dcaf41",
+      "bytes": 12519
+    },
+    {
+      "path": "web/src/app-consistency.css",
+      "sha256": "5c6e53633dff6b1b116bbc54589d71feed49c72ec948f4ab60f6e7e9567acbff",
+      "bytes": 8912
+    },
+    {
+      "path": "web/src/app.js",
+      "sha256": "b2ce106a3101bd84b989226eb09f60afc96e1ca8281d75f2b78bd463c90194c5",
+      "bytes": 235103
+    },
+    {
+      "path": "web/src/cases/brief-chat.js",
+      "sha256": "22d9df9fbba26e5470463e1365d34f48ecbc34638d1e4b1bb35a21a79ee429bf",
+      "bytes": 35293
+    },
+    {
+      "path": "web/src/cases/brief-work.js",
+      "sha256": "5cc1bb135e7d182ac6ba9a15ab8efe2802cfe05abc9a1ac0a222c99013e0037c",
+      "bytes": 1598
+    },
+    {
+      "path": "web/src/cases/delegation.js",
+      "sha256": "488762689118d733a1e11f58c69b3d409c9e84e150884d57b0323aa48df63111",
+      "bytes": 8472
+    },
+    {
+      "path": "web/src/cases/desk.js",
+      "sha256": "d37907be9bfe6e11102476d9f005019eb6c107231435f40025e373a269b15bbf",
+      "bytes": 39126
+    },
+    {
+      "path": "web/src/cases/document-coverage.js",
+      "sha256": "5dc3c4b2e831f3f1e16df85707e8fbdf18f7f97227424e26b752c5678106c140",
+      "bytes": 4316
+    },
+    {
+      "path": "web/src/cases/goal-first.css",
+      "sha256": "aa9e1db1b1183fe48f2b8b5663e0703f3911f3e6b93781e81d7867f223819ec1",
+      "bytes": 20750
+    },
+    {
+      "path": "web/src/cases/goal-first.js",
+      "sha256": "a8451aa99ccdf7168342f0c76d453601702d81cab3b04387a2bead8f5978815c",
+      "bytes": 43689
+    },
+    {
+      "path": "web/src/cases/map-experience.js",
+      "sha256": "54e6bf7df550f3b93a9214f84550a2ef52687407bf82f1a0acb8308d73ec4912",
+      "bytes": 14468
+    },
+    {
+      "path": "web/src/cases/workspace.js",
+      "sha256": "3d9f8494945f351d0576d6190dd31a55ea53a21fd264920da9f87747375bcaab",
+      "bytes": 56166
+    },
+    {
+      "path": "web/src/components/workflow-view.js",
+      "sha256": "b9fbee307be277cd3fa6722f8fd332381eec004a4340dd9b2a343bf83da0a4cb",
+      "bytes": 13931
+    },
+    {
+      "path": "web/src/components/workspace-ai-switch.js",
+      "sha256": "e21ebe69e1d919563507c8eabf81e2a873f69cea16542e120ac3691870d70419",
+      "bytes": 3891
+    },
+    {
+      "path": "web/src/components/workspace-controls.css",
+      "sha256": "c9ac28c7565b26d43abc46af565d8ca9af1cf4a69a65b09a6d7fe7c5f52f8ff2",
+      "bytes": 3111
+    },
+    {
+      "path": "web/src/components/workspace-shell.css",
+      "sha256": "cd7b19f8faf13f776414ffd44189e99d994fc960f228e68de0fb836f92fd8583",
+      "bytes": 16062
+    },
+    {
+      "path": "web/src/components/workspace-shell.js",
+      "sha256": "1f51db9dccc4dd23e32b825fc6dd989a284e621aef17c6eed6bee208687a2277",
+      "bytes": 13145
+    },
+    {
+      "path": "web/src/portfolio.js",
+      "sha256": "ecc343c57693e257678d51e391e371daf751f9c348e5d711e5c3b04fd427ee34",
+      "bytes": 16703
+    },
+    {
+      "path": "web/src/workspace-appearance.css",
+      "sha256": "e1fde6fa7eb01c8fd443a0bee496fa7bd7a65f66c4b87bcb61c0e13e9c8ab049",
+      "bytes": 97006
+    },
+    {
+      "path": "web/tests/agent-badges.test.js",
+      "sha256": "a72a111715a6b6d4edb3d70e5bfdc368902626fd226ffb87050a3e34137daeae",
+      "bytes": 29713
+    },
+    {
+      "path": "web/tests/agent-guide.test.js",
+      "sha256": "12bd0df618994503319ae3356683712a618b3020ac51fbb45c09de16b4e7a83f",
+      "bytes": 7590
+    },
+    {
+      "path": "web/tests/agent-navigation.test.js",
+      "sha256": "7842c92cefb1d672f7a57a1d1697ea1ff494bd9b331ecd722887d8d306b7a1aa",
+      "bytes": 14833
+    },
+    {
+      "path": "web/tests/agent-orbit.test.js",
+      "sha256": "aab105ca9f249589c086f6691353c80cde94f268c2a17dcd5d476fabc8b40577",
+      "bytes": 26087
+    },
+    {
+      "path": "web/tests/agent-workspaces.test.js",
+      "sha256": "2a44da276242e947a4d66ce3f9503ba766ba2f69ddb7db67424a30266b2bf4ec",
+      "bytes": 19822
+    },
+    {
+      "path": "web/tests/brief-chat.test.js",
+      "sha256": "59a1b63ee6efaba42ac869746d7ab07563351272263691403214666d1bb0665b",
+      "bytes": 60316
+    },
+    {
+      "path": "web/tests/brief-entry.test.js",
+      "sha256": "d66fe28116044c8b036e364ac10d5671d814bfe84cbfc2a3bdb0992351f92c0e",
+      "bytes": 7841
+    },
+    {
+      "path": "web/tests/brief-usage.test.js",
+      "sha256": "0710de6cef02285c229d81b0d340a124253ed4f1b219d981a9779abb1d555a8c",
+      "bytes": 9343
+    },
+    {
+      "path": "web/tests/brief-work.test.js",
+      "sha256": "245a01119aa26fbb40bc70df86cb5d376b4967614983d5d91aa20867ed7b7bc8",
+      "bytes": 3923
+    },
+    {
+      "path": "web/tests/buyer-workspace.test.js",
+      "sha256": "54b5329c7f18f575b4c504e36296eaa8efb480c6af53da10df9bf48d5434418e",
+      "bytes": 32202
+    },
+    {
+      "path": "web/tests/case-modes.test.js",
+      "sha256": "9f7237179a9fb6f6f0fe1b72326fcaf0b5813791246e6399f4ac784636eea8cb",
+      "bytes": 4020
+    },
+    {
+      "path": "web/tests/case-ticker.test.js",
+      "sha256": "f435fe48a0a825ca5887cacbcfcde9ac1f75240a2e238a102e4bcf6f47fc6d65",
+      "bytes": 8534
+    },
+    {
+      "path": "web/tests/command-refinement.test.js",
+      "sha256": "825fa1d2bccc8a747619d0f13c0393110350ddbc8ae1324776dd24973a2c8e17",
+      "bytes": 17345
+    },
+    {
+      "path": "web/tests/command-search.test.js",
+      "sha256": "ed94f76bc520d4d1f2e0f5aeb7c7596b5efbae323a2259ed97246f427437a0a3",
+      "bytes": 18875
+    },
+    {
+      "path": "web/tests/core-workflow.test.js",
+      "sha256": "fa1e344e93f5612c6248f2939028c24601df3efb4463c552f1d4081bd8f33b73",
+      "bytes": 4113
+    },
+    {
+      "path": "web/tests/document-coverage.test.js",
+      "sha256": "8c85273333e0b34e553d47cbfe236c86110eb59a28e7c60b115cdc763b5d1703",
+      "bytes": 2326
+    },
+    {
+      "path": "web/tests/documentation-navigation.test.js",
+      "sha256": "133fc493a8847c193912cf931620079fdcec15168848837a6b23b606110a936a",
+      "bytes": 4176
+    },
+    {
+      "path": "web/tests/helpers/historical-files.js",
+      "sha256": "47155322fd9ff01c8ae1cb592f4828d754475bd088bbb88a8643f0cba48dbf03",
+      "bytes": 23857
+    },
+    {
+      "path": "web/tests/icon-application.test.js",
+      "sha256": "8e026e2c7bef48eb9f53ac2cbae607c34d4f96f5d79c48ec7b1b3515339b0be3",
+      "bytes": 4943
+    },
+    {
+      "path": "web/tests/inline-agent-panel.test.js",
+      "sha256": "3dd2e077b3e49f783517fe886e2c78e0ce7ebeecb5d21aa3e7ddab059d2238a5",
+      "bytes": 41760
+    },
+    {
+      "path": "web/tests/map-experience.test.js",
+      "sha256": "5f0005c6273fd663fd64bcfc671aab2cac2a677c9c46b59110e33f829f9230d7",
+      "bytes": 17279
+    },
+    {
+      "path": "web/tests/master-editorial-publication.test.js",
+      "sha256": "07ccaef2b4addfa55a344b719a68cbf9290500c2b86e8e44c0e9917571de4a60",
+      "bytes": 6880
+    },
+    {
+      "path": "web/tests/master-map-alignment.test.js",
+      "sha256": "41923d47a2b3b20e0814fe9271b598a5db99bf3a922a3a9f1ea76fbea41658ec",
+      "bytes": 22634
+    },
+    {
+      "path": "web/tests/master-v29-publication.test.js",
+      "sha256": "c88bccf495d526567e4b6f24fe50fa35aa2ef6bfd3f9dba803f9f4e660261ecf",
+      "bytes": 6986
+    },
+    {
+      "path": "web/tests/portfolio-navigation.test.js",
+      "sha256": "e4ac9f258fd84be3db755e68f35a7da29f7fac50dd655bab0d24a1b3e27ead0f",
+      "bytes": 10421
+    },
+    {
+      "path": "web/tests/portfolio-row-cues.test.js",
+      "sha256": "b086ab992f317613cc4838f0ac41d89ea09803e02a65880a53a5565dd0f9ba36",
+      "bytes": 3717
+    },
+    {
+      "path": "web/tests/project-reference-views.test.js",
+      "sha256": "e4b7622f3340ef062141cc9ccfd5bdc3beb9abb52da53c0fdf9384bd339b2d79",
+      "bytes": 18469
+    },
+    {
+      "path": "web/tests/specialist-case-navigation.test.js",
+      "sha256": "6d425f96755661e3807402e73357cbedd68e3cd9ce6cdd36eb580b01e8c86362",
+      "bytes": 3538
+    },
+    {
+      "path": "web/tests/working-sheet.test.js",
+      "sha256": "9cfcd2e95fac63ecca9074b1122cdc11508d3c579e8d3c7c024d55422b74b0fc",
+      "bytes": 11362
+    },
+    {
+      "path": "web/tests/workspace-ai-switch.test.js",
+      "sha256": "35390968481247094f651a84d9db56b9c93fe7f44934dbca73e7a600a17a511a",
+      "bytes": 7831
+    },
+    {
+      "path": "web/tests/workspace-controls.test.js",
+      "sha256": "ea9dc0597c5adbe79d6cef892378aaaea4c35ec32fc67851b3fed09688f92f3f",
+      "bytes": 11070
+    },
+    {
+      "path": "web/tests/workspace-shell.test.js",
+      "sha256": "e3e576cfe3c1a99d559f91ecab60d9627f9bee13b3e3f761348dfab17513dc66",
+      "bytes": 10048
+    }
+  ]
+}

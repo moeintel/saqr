@@ -121,7 +121,7 @@ class CaseFlow:
                 "Case inputs changed while preparing the draft. Retry with the current case."
             )
         prompt_context = json_text({"current_context": context, "existing_wording": payload.get("input_text", "")})
-        if len(prompt_context.encode("utf-8")) + 2000 > NARRATIVE_MAX_INPUT_BYTES:
+        if len(prompt_context.encode("utf-8")) + 2000 > self.model.narrative_input_bytes:
             raise ValueError("There is too much source material for one writing request. Choose one supplier or shorten the wording to review; your saved case is unchanged.")
         parent = self.repository.accepted_draft(case_id, surface, supplier_id)
         draft_id, now = new_id("draft"), utc_now()
@@ -172,11 +172,13 @@ class CaseFlow:
             agent=OWNERS[TASK_CAPABILITIES[surface]], capability=TASK_CAPABILITIES[surface],
             retry_of=payload.get('retry_of'),
             case_id=case_id,
-            prompt_version="sourcing-narrative-v3-rfq-role" if surface == "rfq" else "sourcing-narrative-v2-bounded",
+            prompt_version="sourcing-narrative-v4-json",
+            **self.model.conversation_profile,
             prompt=instruction + prompt_context,
             response_schema={
                 "type": "object",
                 "required": ["text", "source_ids"],
+                "additionalProperties": False,
                 "properties": {
                     "text": {"type": "string"},
                     "source_ids": {"type": "array", "items": {"type": "string"}},
@@ -426,7 +428,7 @@ class CaseFlow:
         )
 
     def process_event(
-        self, case_id: str, *, event_id: str, event_type: str, payload: dict[str, Any]
+        self, case_id: str, *, event_id: str, event_type: str, payload: dict[str, Any], _precondition=None
     ) -> dict[str, Any]:
         """Receipt, message, supplied quotation and resume marker commit together."""
         from saqr.contracts.schemas import QuotationInput
@@ -454,6 +456,8 @@ class CaseFlow:
                 quotation['currency'] = offer.currency
         now = utc_now()
         with self.repository.database.transaction() as connection:
+            if _precondition is not None:
+                _precondition(connection)
             prior = connection.execute(
                 "SELECT case_id,outcome FROM events WHERE event_id=?", (event_id,)
             ).fetchone()
@@ -603,6 +607,17 @@ class CaseFlow:
         quotes = self.repository.latest_quotations(case_id)
         rows = [qualification_row(requirements, supplier, view["evidence"],
             next((q for q in quotes if q["supplier_id"] == supplier["id"]), None)) for supplier in view["suppliers"]]
+        from saqr.storage.document_coverage import status as coverage_status
+        with self.repository.database.read_snapshot() as connection:
+            coverage = coverage_status(connection, case_id)
+        if not coverage['complete']:
+            for row in rows:
+                row['gates'].append({'key':'document:coverage','label':'Selected extracted text review',
+                    'status':'unknown','expected':'All selected extracted text reviewed','actual':None,
+                    'explanation':'Review selected document text and confirm its linked requirements before relying on supplier fit.',
+                    'evidence_id':None})
+                if row['qualification_status'] == 'qualified':
+                    row['qualification_status'] = 'unknown'
         self.repository.record_qualification(case_id, rows, view["context_fingerprint"], _guard=_guard)
         return {"role": ROLE_GUIDANCE_LABELS['qualification'], "assessments": rows, "context_fingerprint": view["context_fingerprint"]}
 
@@ -618,9 +633,13 @@ class CaseFlow:
         if not requirement_record or not requirement_record["requirements"]:
             raise ValueError("Confirm purchasing requirements before checking supplier fit")
         latest_quotes = self.repository.latest_quotations(case_id)
+        from saqr.storage.document_coverage import status as coverage_status
+        with self.repository.database.read_snapshot() as connection:
+            coverage = coverage_status(connection, case_id)
         result = compare(
             requirements=requirement_record["requirements"],
             completion=view["completion"],
+            document_review_incomplete=not coverage['complete'],
             suppliers=view["suppliers"],
             quotations=latest_quotes,
             source_pages_by_document={

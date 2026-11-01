@@ -1,0 +1,15 @@
+--- before/web/src/agents/orbit.css
++++ after/web/src/agents/orbit.css
+@@ -263,10 +263,10 @@
+ 
+ /* Keep the section heading close to the final aligned specialist board. */
+ .command-specialists>.command-panel-head{max-width:1100px;margin-inline:auto;margin-bottom:6px;padding-bottom:4px;align-items:center;gap:16px}
+-/* Shared section edges; section type follows the main heading with a gentle slant. */
++/* Shared section edges and the existing SAQR wordmark lettering. */
+ .editorial-v2 .command-specialists{padding-inline:0}
+ .command-home>.command-dashboard{width:100%;max-width:1100px;margin-inline:auto}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-home .command-section-title{margin:0;color:var(--ink);font:italic 400 calc(var(--frame-title-size) - 4px + var(--frame-step))/1.25 var(--frame-title-face);letter-spacing:-.02em;text-transform:none}
++html[data-visual-style][data-appearance] .editorial-v2 .command-home .command-section-title{margin:0;color:var(--ink);font:500 calc(var(--frame-title-size) - 4px + var(--frame-step))/1.25 SaqrWordmark,Georgia,serif;letter-spacing:-.02em;text-transform:none}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-home>.command-map-title{width:100%;max-width:1100px;margin:24px auto 14px}
+ 
+ /* The working-limit dots give shape-only feedback without changing their position. */

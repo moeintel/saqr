@@ -20,8 +20,8 @@
   #workspace #workspace-header .workspace-controls :is(button,a) { font-family:var(--saqr-ui-font); }
   #workspace #workspace-content .settings-redesign { --settings-font:var(--saqr-ui-font); }
 
-  /* The specialist header and everything beneath it share one centered width. */
-  #workspace #workspace-content #command-agent-panel { width:100%;max-width:56rem;margin-inline:auto; }
+  /* Tabs, specialist header and content share the parent column edges. */
+  #workspace #workspace-content #command-agent-panel { width:100%;max-width:none;margin-inline:0; }
   #workspace #workspace-content #command-agent-panel .agent-lobby-masthead { position:static;top:auto;z-index:auto; }
   #workspace #workspace-content .agent-conversation-lobby {
     --agent-portrait-width:80px;--agent-portrait-height:94px;
@@ -37,17 +37,33 @@
   #workspace #workspace-content .agent-lobby-metrics { margin:0;gap:10px; }
   #workspace #workspace-content .agent-lobby-actions { margin:0; }
 
+  /* Let the agent area reflow by its own width, independent of the page sidebar. */
+  @container specialist-area (max-width:720px) {
+    #workspace #workspace-content .agent-lobby-head { --agent-portrait-shift:0px;grid-template-columns:minmax(0,1fr) minmax(48px,var(--agent-portrait-width)) minmax(120px,27%); }
+    #workspace #workspace-content .agent-lobby-head>.agent-desk-connections {
+      grid-column:3;grid-row:1;padding:0 0 0 10px;border-left:1px solid var(--line);border-top:0;
+    }
+  }
+
   /* Long conversations and results belong to the page, not nested vertical panes. */
   #workspace #workspace-content .agent-open-case-slot,
   #workspace #workspace-content .agent-open-case-slot #case-workspace,
   #workspace #workspace-content .agent-open-case-slot #case-workspace .case-layout,
   #workspace #workspace-content .agent-open-case-slot #tab-content,
   #workspace #workspace-content #tab-content .agent-workspace,
-  #workspace #workspace-content #tab-content:has(>.goal-case-return)>.agent-workspace {
+  #workspace #workspace-content #tab-content.goal-specialist-case>.agent-workspace {
     height:auto!important;max-height:none;min-height:0;
   }
   #workspace #workspace-content #tab-content .agent-workspace { grid-template-rows:auto auto auto!important; }
-  #workspace #workspace-content .agent-focus-layout { overflow:visible;align-items:start; }
+  #workspace #workspace-content .agent-focus-layout {
+    grid-template-columns:minmax(0,3fr) minmax(20rem,2fr);overflow:visible;align-items:start;
+  }
+  #workspace #workspace-content .case-work-areas-caption { margin:8px 0 0; color:var(--muted); font:500 11px/1.4 var(--saqr-ui-font); }
+  #workspace #workspace-content .independent-areas .journey-stage::after { display:none; }
+  /* Reports need a readable measure inside the fleet column, not viewport width. */
+  @container specialist-area (max-width:960px) {
+    #workspace #workspace-content .agent-focus-layout { grid-template-columns:minmax(0,1fr); }
+  }
   #workspace #workspace-content #tab-content .agent-workspace .specialist-conversation {
     display:flex;flex-direction:column;height:auto!important;min-height:28rem;
   }
@@ -63,7 +79,7 @@
   #workspace #workspace-content :is(.goal-main,#sourcing-entry-workspace) { height:auto!important;max-height:none; }
   #workspace #workspace-content #sourcing-entry-workspace { min-height:28rem; }
   #workspace #workspace-content .goal-inline-editor { flex:none;height:auto;min-height:0;max-height:none;overflow:visible!important; }
-  #workspace #workspace-content :is(.agent-workspace pre,.agent-source pre,.command-case-panel .command-current-list) { height:auto;max-height:none;overflow:visible; }
+  #workspace #workspace-content :is(.agent-workspace pre,.agent-source pre) { height:auto;max-height:none;overflow:visible; }
   #workspace #workspace-content :is(.supplier-table-scroll,.internal-directory pre) { max-height:none;overflow-x:auto;overflow-y:visible; }
 
   /* Manual facts are quiet chat cards. Required controls stay visible. */

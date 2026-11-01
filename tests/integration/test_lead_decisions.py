@@ -60,6 +60,25 @@ def test_incomplete_review_withholds_all_prose_without_retry(client):
     assert len(model.requests) == 2
 
 
+def test_native_decision_and_support_review_use_provider_envelope(client, monkeypatch):
+    from saqr.model_service.service import AccountedModelService
+    from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+    provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id='IFM/K2-Horizon-375B-A23B')
+    monkeypatch.setattr(AccountedModelService, 'lead_profile', property(lambda self: dict(provider.lead_profile)))
+    model = StrategyReplay(); client.app.state.flow.model = model
+    repo, view, actor, _, _ = setup(client); runner = GoalRunner(client.app.state.flow); case = view['id']
+    packet = runner._lead_packet(case, actor)
+    result = decide(runner.flow, case, packet, current_packet=lambda: runner._lead_packet(case, actor))
+    assert result['status'] == 'reviewed'
+    assert [r.task for r in model.requests] == ['lead_decision', 'lead_review']
+    for request in model.requests:
+        assert request.max_output_tokens == 32768 and request.reasoning_effort == 'high'
+        assert 0 < request.timeout_seconds <= 120
+        assert provider.request_body(request)['max_tokens'] == 32768
+    assert decide(runner.flow, case, packet, current_packet=lambda: runner._lead_packet(case, actor)) == result
+    assert len(model.requests) == 2
+
+
 def test_source_change_during_support_review_withholds_decision(client):
     model = StrategyReplay(); client.app.state.flow.model = model
     repo, view, actor, _, _ = setup(client); case=view['id']; runner=GoalRunner(client.app.state.flow)
@@ -103,6 +122,9 @@ class LeadReplay(ReplayModelService):
     def complete(self, request):
         self.requests.append(request)
         context = json.loads(request.prompt.rsplit('\n', 1)[1])
+        if request.task == 'lead_review':
+            return ModelResponse({key:{'text_support':'unsupported', 'reason':'Authored unsupported premise.'}
+                for key in context['items']}, 'development_replay','fixture','1',1)
         assert request.task == 'lead_decision'
         content = {'kind': 'hold', 'basis': request.response_schema['properties']['basis']['const'],
                    'option_id': None, 'claims': [], 'buyer_question': None,
@@ -139,7 +161,8 @@ def test_unsupported_reason_is_withheld_and_never_retried(client):
     assert first['status'] == 'withheld'
     assert 'qualified' not in json.dumps(parent(repo, view['id']))
     assert decide(runner.flow, view['id'], prepared, current_packet=lambda: runner._lead_packet(view['id'], actor)) == first
-    assert len(model.requests) == 1
+    assert len(model.requests) == 2
+    assert first['validation']['code'] == 'unsupported_material'
     assert repo.database.fetch_one('SELECT status FROM model_calls')['status'] == 'failed'
 
 
@@ -158,7 +181,8 @@ def test_pause_resume_does_not_retry_a_withheld_decision_without_changed_inputs(
     assert fresh['basis'] != prepared['basis']
     assert fresh['attempt_basis'] == prepared['attempt_basis']
     assert decide(runner.flow, case, fresh, current_packet=lambda: runner._lead_packet(case, actor)) == first
-    assert len(model.requests) == parent(repo, case)['decisions_used'] == 1
+    assert len(model.requests) == 2
+    assert parent(repo, case)['decisions_used'] == 1
     brief = WorkingBrief(repo).projection(case)
     WorkingBrief(repo).statement(case, dict(request_key='new-input', expected_draft_version=brief['draft_version'],
         message='Prioritize delivery certainty over price.'), actor)
@@ -287,3 +311,43 @@ def test_confirmed_private_evidence_does_not_become_lead_disclosure_permission(c
     assert packet['context']['confirmed_buyer_constraints'] == []
     assert packet['context']['constraints_retained_locally'] == 1
     assert 'Private sentinel' not in json.dumps(packet['context'])
+
+
+def test_concise_reason_without_claims_still_receives_complete_review(client):
+    class Concise(StrategyReplay):
+        def complete(self, request):
+            response = super().complete(request)
+            if request.task == 'lead_decision':
+                response.content['claims'] = []
+            return response
+    model=Concise();client.app.state.flow.model=model
+    repo,view,actor,_,_=setup(client);runner=GoalRunner(client.app.state.flow)
+    packet=runner._lead_packet(view['id'],actor)
+    result=decide(runner.flow,view['id'],packet,current_packet=lambda:runner._lead_packet(view['id'],actor))
+    assert result['status']=='reviewed' and result['review']=='complete_text_support'
+    assert result['review_receipt']['item_ids']==['reason']
+    assert [r.task for r in model.requests]==['lead_decision','lead_review']
+
+
+def test_selected_option_is_in_complete_review_and_rejection_keeps_only_safe_verdicts(client):
+    class Selected(StrategyReplay):
+        def complete(self,request):
+            response=super().complete(request)
+            if request.task=='lead_decision':
+                option=json.loads(request.prompt.rsplit('\n',1)[1])['options'][0]
+                response.content.update(kind='execute', option_id=option['option_id'])
+            else:
+                context=json.loads(request.prompt.rsplit('\n',1)[1])
+                assert context['selected_option']['option_id'] == context['context']['options'][0]['option_id']
+                response.content['reason']={'text_support':'unsupported','reason':'REJECTED-PROSE-SENTINEL'}
+            return response
+    model=Selected();client.app.state.flow.model=model
+    repo,view,actor,_,_=setup(client);runner=GoalRunner(client.app.state.flow)
+    from test_coordination_execution import confirm_quantity
+    confirm_quantity(repo,view,actor)
+    packet=runner._lead_packet(view['id'],actor)
+    result=decide(runner.flow,view['id'],packet,current_packet=lambda:runner._lead_packet(view['id'],actor))
+    assert result['status']=='withheld' and 'content' not in result
+    assert result['validation']['verdicts']['reason']=='unsupported'
+    assert result['validation']['review_attempt_id']
+    assert 'REJECTED-PROSE-SENTINEL' not in json.dumps(parent(repo,view['id']))

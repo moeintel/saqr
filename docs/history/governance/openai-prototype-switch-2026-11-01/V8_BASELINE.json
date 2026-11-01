@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "path": "backend/src/saqr/workflows/document_preparation.py",
+      "sha256": "4b8272173c0efc75e5030fdcc622b54329e74c3795699cdb7ff8ecce1c4298d1",
+      "predecessor": "before-v9/backend/src/saqr/workflows/document_preparation.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "a81393fe35746a477bf2fcbbc38dd334c8077463567628d25f90646f80a642f4",
+      "predecessor": "before-v9/backend/src/saqr/model_service/service.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "8a94a7b76d77ca77abbc1743c7d89c483f11ca5bde31961402a56e28761fa76a",
+      "predecessor": "before-v9/backend/src/saqr/model_service/providers/openai_compatible.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai.py",
+      "sha256": "d3e8d92d40b7d3f3ad3bb7b25c68d5d731b7818eadad19845e7dc3b295493388",
+      "predecessor": "before-v9/backend/src/saqr/model_service/providers/openai.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/validation.py",
+      "sha256": "f234f731299f4faf3be680fd9857618d2aaa6037195801a96929bbcee63435c9",
+      "predecessor": "before-v9/backend/src/saqr/model_service/validation.py.gz"
+    },
+    {
+      "path": "tests/integration/test_openai_document_workflow.py",
+      "sha256": "b500c0f97fda8f6206b8f9c9667937fbdb492bbc1d55a5b24a181d4817189570",
+      "predecessor": "before-v9/tests/integration/test_openai_document_workflow.py.gz"
+    },
+    {
+      "path": "tests/unit/test_openai_provider.py",
+      "sha256": "03bff618b2b7c9b36bf2215fb1f61f62f4c860b128d8a43dda78c87b20fc3915",
+      "predecessor": "before-v9/tests/unit/test_openai_provider.py.gz"
+    }
+  ]
+}

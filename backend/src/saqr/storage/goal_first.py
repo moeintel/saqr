@@ -91,6 +91,9 @@ class SourcingEntry:
             return None
         case = self.repository.require_case(case_id)
         state['input_manifest'] = read_json(state.pop('input_manifest_json'))
+        from saqr.storage.document_coverage import status as coverage_status
+        with self.database.read_snapshot() as con:
+            state['document_coverage'] = coverage_status(con, case_id)
         state['authority_state'] = 'configured' if case['active_authority_version'] > 1 else 'unconfigured'
         state['category'] = case['category'] or None
         state['jurisdiction'] = case['jurisdiction'] or None
@@ -118,4 +121,13 @@ class SourcingEntry:
                 if model.pop('dispatch_state') == 'not_sent':
                     model['not_sent'] = True
                 item['model'] = token_count_strings(model)
+            if self.database.fetch_one("SELECT 1 FROM sqlite_master WHERE name='sourcing_preparation_batches'"):
+                item['batches'] = self.database.fetch_all('SELECT ordinal,status,error FROM sourcing_preparation_batches WHERE preparation_id=? ORDER BY ordinal', (item['id'],))
+                if item['batches']:
+                    item['model_attempts'] = [token_count_strings(row) for row in self.database.fetch_all('''
+                        SELECT m.id attempt_id,m.model_id,m.prompt_version,m.status,m.dispatch_state,m.usage_state,
+                        m.input_units,m.output_units,m.latency_ms,m.created_at FROM model_calls m
+                        JOIN sourcing_preparation_batches b ON b.id=m.operation_key
+                        WHERE b.preparation_id=? AND m.case_id=? AND m.scope_key=? AND m.origin='case_assistance'
+                        ORDER BY b.ordinal''', (item['id'], case_id, case_id))]
         return state

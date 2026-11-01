@@ -1,0 +1,262 @@
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -595,7 +595,7 @@
+   const rows = orderedCases(sourceCases, options.filter)
+     .filter(item => options.region === "all" || recordedEmirate(item) === options.region)
+     .filter(item => options.mode === "recorded" || options.agent === "all" || recordedAgentStep(item, options.agent));
+-  const currentCases=currentCaseView(options.mode==='scenario'?sourceCases:options.launchCases||cases,{currentId:options.caseId,error:options.loadError,scenario:options.mode==='scenario',limit:3});
++  const currentCases=currentCaseView(options.mode==='scenario'?sourceCases:options.launchCases||cases,{currentId:options.caseId,error:options.loadError,scenario:options.mode==='scenario',limit:6});
+   const explicitRegions = Object.values(regions).reduce((sum, count) => sum + count, 0);
+   const focus = focusContent(sourceCases, agents, options);
+   const selectedCase = sourceCases.find(item => item.id === options.caseId);
+@@ -622,10 +622,10 @@
+     <div class="command-entry">
+     <aside class="command-topbar" aria-labelledby="command-cases-heading">
+       <header class="command-cases-heading"><h2 class="command-section-title" id="command-cases-heading">Your cases <span class="count">${currentCases.count}</span></h2></header>
+-      ${savedSearch}<section class="command-case-panel command-case-rail" aria-label="Current cases">
++      <div class="command-case-body">${savedSearch}<section class="command-case-panel command-case-rail" aria-label="Current cases">
+       <nav class="command-current-list" id="command-current-cases" aria-label="Saved sourcing cases">${currentCases.markup}</nav>
+       <footer><button class="text-button" data-action="all-cases" type="button" aria-label="View all cases">${typeof currentCases.count === "number" && currentCases.count > 0 ? `View all ${currentCases.count} cases` : "All cases"} <span aria-hidden="true">↗</span></button></footer>
+-    </section></aside>
++    </section></div></aside>
+     <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Four sourcing agents"><header class="command-panel-head"><div><h2 class="command-section-title" id="agent-roster-heading" tabindex="-1">Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: ownerOf(options.agent) === agent.role && options.mode === "recorded" && !options.agentRoster, unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])), {panel:specialistPanel,expanded:options.mode === "recorded" && agents.some(agent=>agent.role===ownerOf(options.agent)) && !options.agentRoster})}</section>
+     </div>
+     <h2 class="command-section-title command-map-title">Your sourcing landscape</h2>
+--- before/web/src/components/workspace-shell.js
++++ after/web/src/components/workspace-shell.js
+@@ -100,9 +100,10 @@
+   for (const [id,text] of Object.entries(fields)) {const node=root.getElementById(id);if(node&&node.textContent!==text)node.textContent=text;}
+ }
+ export function currentCaseView(cases=[],{currentId=null,error=null,project=false,scenario=false,limit=Infinity}={}) {
+-  const markup=cases.slice(0,limit).map(item=>{
++  const markup=cases.slice(0,limit).map((item,index)=>{
+     const work=workState(item),title=currentTitle(item),suppliers=item.supplier_count==null?'Suppliers not reported':`${item.supplier_count} suppliers`;
+-    const content=`<span class="status-dot ${e(work.tone)}"></span><span><strong>${e(title)}</strong><small>${e(work.label)}${Number.isFinite(limit)?'':` · ${e(suppliers)}`}</small></span>`;
++    const marker=Number.isFinite(limit)?`<span class="case-preview-number" aria-hidden="true">${String(index+1).padStart(2,'0')}</span>`:`<span class="status-dot ${e(work.tone)}"></span>`;
++    const content=`${marker}<span><strong>${e(title)}</strong><small>${e(work.label)}${Number.isFinite(limit)?'':` · ${e(suppliers)}`}</small></span>`;
+     const attrs=`${scenario?'data-desk-case':'data-case'}="${e(item.id)}" title="${e(title+' · '+work.label+' · '+suppliers)}" aria-current="${currentId===item.id?'page':'false'}"`;
+     return project?`<a ${attrs} href="/?case=${encodeURIComponent(item.id)}&amp;view=desk">${content}</a>`:`<button type="button" class="command-list-row" ${attrs}>${content}</button>`;
+   }).join('') || `<p class="case-list-empty">${error?'Saved cases unavailable. Use Retry loading above.':'No saved cases yet.'}</p>`;
+--- before/web/src/agents/orbit.js
++++ after/web/src/agents/orbit.js
+@@ -99,22 +99,26 @@
+  const participants=[viewport.dataset?.transferSource,viewport.dataset?.transferDestination].map(canonicalStage);
+  for(const badge of board.querySelectorAll('.staff-badge'))badge.classList.toggle('is-transfer-active',Boolean(viewport.dataset?.agentMotion)&&participants.includes(badge.dataset.agentStage));
+ }
+-// Fit whole preview rows above the fleet's lower edge, with no internal scrolling.
++// Align the case frame to the fleet and fit whole rows without internal scrolling.
+ export function fitCommandCasePreview(viewport){
+- const entry=viewport.closest?.('.command-entry'),rail=entry?.querySelector?.('.command-case-rail');
+- if(!rail)return;
++ const entry=viewport.closest?.('.command-entry'),rail=entry?.querySelector?.('.command-case-rail'),body=entry?.querySelector?.('.command-case-body');
++ if(!rail||!body||entry.closest?.('.command-home')?.dataset.searchActive==='true')return;
+  const list=rail.querySelector('.command-current-list'),footer=rail.querySelector('footer');
+  if(!list||!footer)return;
+- const anchors=viewport.dataset.agentView==='workspace'
+-  ? [viewport.querySelector('.command-agent-panel')].filter(Boolean)
+-  : [...viewport.querySelectorAll('.staff-badge')];
+- if(!anchors.length)return;
+- const bottom=Math.max(...anchors.map(node=>node.getBoundingClientRect().bottom));
++ const anchors=[...viewport.querySelectorAll('.staff-badge')];
++ if(viewport.dataset.agentView==='workspace')anchors.push(viewport.querySelector('.command-agent-panel'));
++ const bounds=anchors.filter(Boolean).map(node=>node.getBoundingClientRect());
++ if(!bounds.length)return;
++ const top=Math.min(...bounds.map(rect=>rect.top)),bottom=Math.max(...bounds.map(rect=>rect.bottom));
++ const naturalTop=body.getBoundingClientRect().top-(Number.parseFloat(body.style.getPropertyValue('--case-frame-offset'))||0);
++ body.style.setProperty('--case-frame-offset',`${top-naturalTop}px`);
++ body.style.setProperty('--case-frame-height',`${bottom-top}px`);
+  const rows=[...list.querySelectorAll('.command-list-row')];
++ list.style.flex='0 0 auto';
+  rows.forEach(row=>{row.hidden=false;});
+  const heights=rows.map(row=>row.getBoundingClientRect().height);
+  let cursor=list.getBoundingClientRect().top;
+- const available=bottom-footer.getBoundingClientRect().height-8;
++ const available=rail.getBoundingClientRect().bottom-footer.getBoundingClientRect().height;
+  let full=false;
+  rows.forEach((row,index)=>{
+   full=full||cursor+heights[index]>available;
+@@ -122,6 +126,7 @@
+   row.hidden=full;
+   if(!full)cursor+=heights[index];
+  });
++ list.style.flex='';
+ }
+ export function layoutAgentOrbit(viewport){
+  const board=viewport?.querySelector('.agent-orbit');
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -1099,7 +1099,7 @@
+   html[data-visual-style] .portfolio-workspace {
+     padding:26px 28px 40px;
+   }
+-  #workspace-content .command-home .command-topbar>.command-saved-search {
++  #workspace-content .command-home .command-topbar .command-saved-search {
+     min-height:0;padding:0;margin:0;background:transparent;
+   }
+   html[data-visual-style] :is(.portfolio-list,.portfolio-search-results) h2 {
+@@ -1503,8 +1503,8 @@
+ #workspace-content .command-home[data-search-active="true"]:has(.agent-orbit-viewport[data-agent-view=roster]) > :not(.command-entry),
+ #workspace-content .command-home[data-search-active="true"]:has(.agent-orbit-viewport[data-agent-view=roster]) .command-entry > .command-specialists,
+ #workspace-content .portfolio-workspace[data-search-active="true"] > :not(.saved-search-root) { display: none !important; }
+-#workspace-content .command-home .command-topbar > #command-saved-search { display: block; }
+-#workspace-content .command-home .command-topbar > #command-saved-search[hidden] { display: none; }
++#workspace-content .command-home .command-topbar #command-saved-search { display: block; }
++#workspace-content .command-home .command-topbar #command-saved-search[hidden] { display: none; }
+ #workspace-content .saved-search-root { min-width: 0; }
+ #workspace-content .saved-search-root [hidden] { display:none !important; }
+ #workspace-content .saved-search-root .portfolio-search small { color: var(--muted, #485b61); }
+@@ -1533,7 +1533,7 @@
+ #workspace-content .command-entry>.command-specialists{min-width:0;container-type:inline-size;container-name:specialist-area}
+ #workspace-content .command-entry:has(.agent-orbit-viewport){display:grid;grid-template-columns:minmax(0,1fr) calc(var(--team-tools-width) * var(--team-tools-scale));column-gap:calc(24px * var(--team-tools-scale));align-items:start}
+ #workspace-content .command-entry:has(.agent-orbit-viewport)>.command-specialists{grid-column:1;grid-row:1}
+-#workspace-content .command-entry:has(.agent-orbit-viewport)>.command-topbar{grid-column:2;grid-row:1;width:100%;grid-template-columns:minmax(0,1fr);gap:18px;margin:0;padding:0}
++#workspace-content .command-entry:has(.agent-orbit-viewport)>.command-topbar{grid-column:2;grid-row:1;width:100%;grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0}
+ #workspace-content .command-topbar{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start;width:100%;margin:0 0 20px}
+ #workspace-content .command-topbar .saved-search-label>label{margin:0;color:var(--muted);font:500 calc(11px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face);letter-spacing:.01em;text-transform:none}
+ #workspace-content .command-home[data-search-active="true"] :is(.command-case-rail,.command-cases-heading){display:none}
+@@ -1651,19 +1651,22 @@
+ #workspace-content :is(.agent-work-list-head,.agent-work-case-list,.portfolio-table-head,.portfolio-record){margin-inline:var(--data-table-inset)}
+ 
+ /* Saved cases beside the specialists: one list, quiet rules, readable titles. */
+-#workspace-content .command-case-rail{min-width:0;padding:0;border:0;background:transparent;color:var(--ink)}
+-#workspace-content .command-cases-heading{padding:0 0 12px}
++#workspace-content .command-case-body{box-sizing:border-box;display:flex;flex-direction:column;gap:14px;min-width:0;height:var(--case-frame-height,auto);margin-top:var(--case-frame-offset,0px);padding:14px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:6px;background:color-mix(in srgb,var(--white) 18%,transparent)}
++#workspace-content .command-case-body>#command-saved-search{flex:none}
++#workspace-content .command-case-rail{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;padding:0;border:0;background:transparent;color:var(--ink)}
++#workspace-content .command-home[data-search-active="true"] .command-case-body{height:auto;margin:0;padding:0;border:0;background:transparent}
++#workspace-content .command-cases-heading{padding:0}
+ #workspace-content .command-cases-heading h2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+ #workspace-content .command-cases-heading .count{padding:0;background:none;color:var(--muted);font:400 11px/1.4 var(--workspace-heading-face);font-variant-numeric:tabular-nums}
+-#workspace-content .command-case-rail>footer{display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--line)}
++#workspace-content .command-case-rail>footer{display:flex;flex:none;justify-content:flex-end;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+ #workspace-content .command-case-rail>footer .text-button{padding:3px 0;border:0;background:transparent;color:var(--muted);font:500 10px/1.4 var(--workspace-heading-face)}
+-#workspace-content .command-case-rail .command-current-list{max-height:none;overflow:visible;gap:0}
+-#workspace-content .command-case-rail .command-list-row{align-items:flex-start;padding:12px 0;min-height:0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:0}
+-#workspace-content .command-case-rail .command-list-row .status-dot{display:none}
++#workspace-content .command-case-rail .command-current-list{display:flex;flex:1;flex-direction:column;max-height:none;overflow:visible;gap:0}
++#workspace-content .command-case-rail .command-list-row{display:grid;grid-template-columns:16px minmax(0,1fr);flex:1 0 auto;align-items:start;align-content:center;gap:8px;padding:8px 0;min-height:0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:0}
++#workspace-content .command-case-rail .case-preview-number{flex:none;color:color-mix(in srgb,var(--saqr-logo-mark) 65%,var(--muted));font:400 11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;align-self:flex-start;margin-top:2px}
+ #workspace-content .command-case-rail .command-list-row[hidden]{display:none}
+ #workspace-content .command-case-rail .command-list-row:last-child{border-bottom:0}
+-#workspace-content .command-case-rail .command-list-row strong{white-space:normal;overflow-wrap:anywhere;font-size:12px;font-weight:550;line-height:1.45}
+-#workspace-content .command-case-rail .command-list-row small{display:block;white-space:normal;font-size:10px;line-height:1.5;color:var(--muted)}
++#workspace-content .command-case-rail .command-list-row strong{white-space:normal;overflow-wrap:anywhere;font-size:calc(11.5px + var(--reading-step)*.3);font-weight:550;line-height:1.35}
++#workspace-content .command-case-rail .command-list-row small{display:block;white-space:normal;font-size:calc(10px + var(--reading-step)*.3);line-height:1.5;color:var(--muted)}
+ #workspace-content .command-case-rail .case-list-empty{padding:16px 0;margin:0;color:var(--muted);font:400 11px/1.6 var(--workspace-heading-face)}
+ #workspace-content .command-case-rail :is(button,a):focus-visible{outline:2px solid var(--saqr-logo-mark);outline-offset:-2px}
+ #workspace-content .command-work>.command-activity-panel{grid-column:1 / -1}
+--- before/web/tests/agent-orbit.test.js
++++ after/web/tests/agent-orbit.test.js
+@@ -300,18 +300,24 @@
+ });
+ 
+ 
+-test('case preview fits whole rows to the fleet, restores them after resize and redirects hidden focus',()=>{
+- let fleetBottom=400,listTop=100,focused=false;
+- const rows=Array.from({length:3},()=>({hidden:false,getBoundingClientRect:()=>({height:70}),contains(node){return node===this;}}));
+- const list={querySelectorAll:()=>rows,getBoundingClientRect:()=>({top:listTop})};
++test('case frame aligns both fleet edges, fits whole rows and restores them after resize',()=>{
++ let fleetTop=80,fleetBottom=400,listTop=100,focused=false;
++ const properties={},body={style:{getPropertyValue:key=>properties[key],setProperty:(key,value)=>{properties[key]=value;}},getBoundingClientRect:()=>({top:50+(Number.parseFloat(properties['--case-frame-offset'])||0)})};
++ const rows=Array.from({length:6},()=>({hidden:false,getBoundingClientRect:()=>({height:70}),contains(node){return node===this;}}));
++ const list={style:{},querySelectorAll:()=>rows,getBoundingClientRect:()=>({top:listTop})};
+  const footer={getBoundingClientRect:()=>({height:32}),querySelector:()=>({focus(){focused=true;}})};
+- const rail={querySelector:s=>s==='footer'?footer:list};
+- const entry={querySelector:()=>rail,ownerDocument:{activeElement:null}};
+- const frame={dataset:{agentView:'roster'},closest:()=>entry,querySelectorAll:()=>[{getBoundingClientRect:()=>({bottom:fleetBottom})}],querySelector:()=>({getBoundingClientRect:()=>({bottom:700})})};
+- fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false]);
+- fleetBottom=300;entry.ownerDocument.activeElement=rows[2];fitCommandCasePreview(frame);
+- assert.deepEqual(rows.map(r=>r.hidden),[false,false,true]);assert.equal(focused,true);
+- listTop=200;fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[true,true,true]);
+- frame.dataset.agentView='workspace';fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false]);
+- frame.dataset.agentView='roster';listTop=100;fleetBottom=400;fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false]);
+-});
++ const rail={querySelector:s=>s==='footer'?footer:list,getBoundingClientRect:()=>({bottom:frame.dataset.agentView==='workspace'?685:fleetBottom-15})};
++ const entry={querySelector:s=>s==='.command-case-body'?body:rail,ownerDocument:{activeElement:null}};
++ const frame={dataset:{agentView:'roster'},closest:()=>entry,querySelectorAll:()=>[{getBoundingClientRect:()=>({top:fleetTop,bottom:fleetBottom})}],querySelector:()=>({getBoundingClientRect:()=>({top:140,bottom:700})})};
++ fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,true,true,true]);
++ assert.equal(properties['--case-frame-offset'],'30px');assert.equal(properties['--case-frame-height'],'320px');
++ fitCommandCasePreview(frame);assert.equal(properties['--case-frame-offset'],'30px','repeat layout does not drift');
++ fleetTop=90;fleetBottom=300;entry.ownerDocument.activeElement=rows[2];fitCommandCasePreview(frame);
++ assert.deepEqual(rows.map(r=>r.hidden),[false,false,true,true,true,true]);assert.equal(focused,true);
++ assert.equal(properties['--case-frame-offset'],'40px');assert.equal(properties['--case-frame-height'],'210px');
++ listTop=200;fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[true,true,true,true,true,true]);
++ frame.dataset.agentView='workspace';fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,false,false,false]);
++ assert.equal(properties['--case-frame-height'],'610px','expanded panel bottom and compact tile top share the frame');
++ frame.dataset.agentView='roster';listTop=100;fleetBottom=400;fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,true,true,true]);
++ assert.equal(list.style.flex,'','natural-size measurement is cleared');
++});
+--- before/web/tests/case-ticker.test.js
++++ after/web/tests/case-ticker.test.js
+@@ -62,25 +62,27 @@
+ });
+ 
+ 
+-test('Command previews at most three cases while retaining the full count and All cases destination',()=>{
++test('Command previews at most six cases while retaining the full count and All cases destination',()=>{
+  for(const count of [0,1,2,3,10,30]){
+   const saved=records(count),before=JSON.stringify(saved),html=renderSourcingDesk(saved);
+   const list=html.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
+   const shown=[...list.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1]);
+-  assert.deepEqual(shown,saved.slice(0,3).map(c=>c.id));
++  assert.deepEqual(shown,saved.slice(0,6).map(c=>c.id));
+   assert.match(html,new RegExp(`<span class="count">${count}<\/span>`));
+   assert.match(html,/data-action="all-cases"/);
+   if(count) assert.ok(html.includes(`View all ${count} cases`));
+   assert.equal(JSON.stringify(saved),before);
+  }
+  const scenario=renderSourcingDesk([],{mode:'scenario'}),list=scenario.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
+- assert.equal((list.match(/data-desk-case="scenario-/g)||[]).length,3);
++ assert.equal((list.match(/data-desk-case="scenario-/g)||[]).length,6);
+  assert.match(scenario,/View all 10 cases/);
+ });
+ 
+ test('compact rows preserve full contextual details but show only the current status',()=>{
+  const saved=records(2),view=currentCaseView(saved,{limit:3,currentId:'case-1'});
+  assert.equal(view.count,2);
++ assert.deepEqual([...view.markup.matchAll(/class="case-preview-number" aria-hidden="true">(\d+)</g)].map(m=>m[1]),['01','02']);
++ assert.doesNotMatch(currentCaseView(saved).markup,/case-preview-number/);
+  assert.match(view.markup,/data-case="case-1"[^>]*aria-current="page"/);
+  for(const text of [...view.markup.matchAll(/<small>(.*?)<\/small>/g)]) assert.doesNotMatch(text[1],/suppliers/);
+  assert.match(view.markup,/title="[^"]*2 suppliers"/);
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -11,7 +11,7 @@
+ | Commercial Intelligence | Offer analysis and deterministic comparison |
+ | Supplier Engagement & Negotiation | Controlled supplier questions and negotiation drafts |
+ 
+-The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. The falcon circle and mark are enlarged by 50%, with connector starts and transition feedback using the same circle size. The Lead adds Brief · Strategy · Coordination detail plus Start a case and Review work shortcuts to the existing entry and saved-case picker; these shortcuts grant no execution or delegation. They hide in the compact workspace tabs. The roster Lead is 324 design units wide (10% narrower than its previous 360), keeping the right edge fixed and leaving more connector space beside the falcon. Straight connectors share one rail centered between the Lead bottom and the lower top ports, with equal drops to all three specialists. The full board is left aligned, with Your cases as a peer section in a compact column of up to 200px on the right. Below 900px of available content width, the right column and gap scale proportionally with the specialist area; row offsets are adjusted for that scale so wrapping cannot push the next-move panel away from its matching row. Its heading shares the specialist heading’s top edge, wordmark typography and color. Recorded-mode Search and the saved-case list sit beneath it; scenario mode keeps the same alignment without Search. The right column no longer uses Lead/row vertical offsets. Muted headings, transparent inputs and quiet actions keep the tools secondary and follow the selected theme. The Command header is “Your sourcing command.”; its empty next-move panel explains Lead coordination and focused independent specialist work. Existing case counts and error states remain visible when applicable. Wordmark section headings use the selected theme accent, with fine dividers between the team, landscape and work sections. Open specialist workspaces stay inside the same left team column while saved-record Search and Your cases retain their right column throughout opening, switching and return. The existing four live cards lift, glide along orthogonal legs and settle into compact tabs with staggered arrivals and a small rebound; return travel uses the same legs in reverse. The incoming workspace slides in as the tiles dock. Temporary elevation clears when travel ends. The falcon handoff uses 880ms per connector leg and a 192ms centre pulse (20% shorter than the previous sequence); its ring and color transitions scale by the same factor. The tile arrival times also drive the workspace outline. Narrower specialist areas wrap these tabs into two columns and place Connections below the identity header. The selected tile has a role-colored edge, tint and check mark. As the workspace appears halfway through the one-second tile transition, two equal role-colored strokes draw its perimeter from the top centre in opposite directions. Each tile arrival completes the next quarter of both paths; the last tile and both strokes finish together. This 500ms drawing phase shares the tile animation lifecycle and settles into a fine one-pixel outline with restrained glow. Direct loads and reduced motion show the finished outline immediately. The existing canvas resize lifecycle recalculates both paths when the workspace dimensions change. Inner surfaces remain open and input boundaries remain defined. Tabs, header and sheet follow that specialist column’s width and left edge; destination geometry is recalculated before animated travel, and deferred resizing settles when motion ends. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
++The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. The falcon circle and mark are enlarged by 50%, with connector starts and transition feedback using the same circle size. The Lead adds Brief · Strategy · Coordination detail plus Start a case and Review work shortcuts to the existing entry and saved-case picker; these shortcuts grant no execution or delegation. They hide in the compact workspace tabs. The roster Lead is 324 design units wide (10% narrower than its previous 360), keeping the right edge fixed and leaving more connector space beside the falcon. Straight connectors share one rail centered between the Lead bottom and the lower top ports, with equal drops to all three specialists. The full board is left aligned, with Your cases as a peer section in a compact column of up to 200px on the right. Below 900px of available content width, the right column and gap scale proportionally with the specialist area. Its heading shares the specialist heading’s top edge, wordmark typography and color. Recorded-mode Search and the saved-case list sit beneath it; scenario mode keeps the same alignment without Search. The case frame is measured against the fleet’s top and bottom card edges on resize. Muted headings, transparent inputs and quiet actions keep the tools secondary and follow the selected theme. The Command header is “Your sourcing command.”. Existing case counts and error states remain visible when applicable. Wordmark section headings use the selected theme accent, with fine dividers between the team, landscape and work sections. Open specialist workspaces stay inside the same left team column while saved-record Search and Your cases retain their right column throughout opening, switching and return. The existing four live cards lift, glide along orthogonal legs and settle into compact tabs with staggered arrivals and a small rebound; return travel uses the same legs in reverse. The incoming workspace slides in as the tiles dock. Temporary elevation clears when travel ends. The falcon handoff uses 880ms per connector leg and a 192ms centre pulse (20% shorter than the previous sequence); its ring and color transitions scale by the same factor. The tile arrival times also drive the workspace outline. Narrower specialist areas wrap these tabs into two columns and place Connections below the identity header. The selected tile has a role-colored edge, tint and check mark. As the workspace appears halfway through the one-second tile transition, two equal role-colored strokes draw its perimeter from the top centre in opposite directions. Each tile arrival completes the next quarter of both paths; the last tile and both strokes finish together. This 500ms drawing phase shares the tile animation lifecycle and settles into a fine one-pixel outline with restrained glow. Direct loads and reduced motion show the finished outline immediately. The existing canvas resize lifecycle recalculates both paths when the workspace dimensions change. Inner surfaces remain open and input boundaries remain defined. Tabs, header and sheet follow that specialist column’s width and left edge; destination geometry is recalculated before animated travel, and deferred resizing settles when motion ends. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
+ 
+ `contracts/agent_roles.json` supplies backend ownership, task mappings and generated frontend labels. New model calls, documents, analyses and conversation rows use role contract v2 plus capability. Migration 035 retains old rows and rowids as v1; readers project their original identity without rewriting it. Unknown historical attribution stays unknown. Conversation identity and the 20-turn ceiling normalize by capability across both versions. Existing exact prompt-version/provider selectors remain capability based.
+ 
+@@ -35,7 +35,7 @@
+ 
+ Evidence gaps return to research or controlled questions. Buyer ambiguity returns to the buyer. A changed source or authority stops affected work. Recovery rechecks current state; it does not replay uncertain effects blindly.
+ 
+-The Desk’s Your cases section uses the existing saved-case list across all regions, below Search when available. The preview keeps at most three cases in saved order, with wrapping titles and current status. The existing canvas resize lifecycle removes whole preview rows when necessary to keep its footer above the fleet’s bottom edge; an expanded workspace supplies that boundary while open. The preview never scrolls internally, and the heading retains the full case count. All cases opens the recorded portfolio, or focuses the complete illustrative list in scenario mode. The map uses the workspace palette without an outer frame. Its default fitted drawing is 50% wider and taller, with saved resize offsets retained within the full landscape column; Recent activity remains below it. The stronger section rule sits closer to the specialist section while the landscape heading retains its position. The repeated onboarding card and bottom source/assignment section are removed from Command; existing case/workflow and map views retain native state. Sidebar workspace, runtime and session information and the development replay action remain behind a labelled, keyboard-accessible ! popover, shared with the document viewer. Its canvas grows through 150% zoom to keep the whole map visible; higher zoom retains panning. Compact and expanded views share the camera and use the saved agent portraits for recorded assignments, without implying that a specialist is currently executing.
++The Desk’s Your cases section uses the existing saved-case list across all regions, below Search when available. The preview considers up to six cases in saved order and shows only complete rows that fit, with compact numbering, wrapping titles and current status. Search and the list share a fine theme-colored frame, aligned to the fleet’s top and bottom card edges. The existing canvas resize lifecycle measures the frame and whole-row fit, keeping All cases anchored at the bottom; compact tabs and the expanded workspace supply the boundaries while open. The preview never scrolls internally, and the heading retains the full case count. All cases opens the recorded portfolio, or focuses the complete illustrative list in scenario mode. The map uses the workspace palette without an outer frame. Its default fitted drawing is 50% wider and taller, with saved resize offsets retained within the full landscape column; Recent activity remains below it. The stronger section rule sits closer to the specialist section while the landscape heading retains its position. The repeated onboarding card and bottom source/assignment section are removed from Command; existing case/workflow and map views retain native state. Sidebar workspace, runtime and session information and the development replay action remain behind a labelled, keyboard-accessible ! popover, shared with the document viewer. Its canvas grows through 150% zoom to keep the whole map visible; higher zoom retains panning. Compact and expanded views share the camera and use the saved agent portraits for recorded assignments, without implying that a specialist is currently executing.
+ 
+ The 27 October browser-comment update keeps a compact direct-entry composer mounted in legacy specialist lobbies. The subsequent approved Sourcing Brief revamp supersedes that starter for goal-first entry, as described below. Start focuses that same field without unfolding or replacing it; typed drafts stay in place. The body is inset to 94% beneath the masthead. The sidebar uses “New sourcing case.” Portfolio dashboards place recorded metrics above one compact filter row, with full-value accessible labels and single-line records. Saved search retains its direct-child host and existing result-only mode. The supplier directory separately shows permitted total, needs-review, filtered and loaded counts; none is qualification.
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -1,6 +1,6 @@
+ # Saqr operating and recovery runbook
+ 
+-Command’s right column now lists saved cases beneath Search. The preview shows up to three cases in saved order and fewer when the fleet height cannot accommodate them. It has no internal scrolling, and the heading keeps the total count. Map filters do not narrow this preview. Use **All cases** for the recorded portfolio; in scenario mode it clears the illustrative region/state/agent filters and opens the full illustrative list. The map starts with a 50% larger fitted drawing, keeps saved enlargement offsets, and has no outer frame. Home on **Map size** restores this new starting size. Workspace/runtime/session details and the existing development replay action are available from the sidebar **!** button; Enter opens it and Escape dismisses it. This changes presentation only and grants no new runtime or replay authority.
++Command’s right column now lists saved cases beneath Search. The preview fits up to six numbered cases in saved order, showing fewer when needed to keep each row complete. Its subtle frame aligns to the fleet’s top and bottom, with All cases anchored at the bottom. It has no internal scrolling, and the heading keeps the total count. Map filters do not narrow this preview. Use **All cases** for the recorded portfolio; in scenario mode it clears the illustrative region/state/agent filters and opens the full illustrative list. The map starts with a 50% larger fitted drawing, keeps saved enlargement offsets, and has no outer frame. Home on **Map size** restores this new starting size. Workspace/runtime/session details and the existing development replay action are available from the sidebar **!** button; Enter opens it and Escape dismisses it. This changes presentation only and grants no new runtime or replay authority.
+ 
+ ## Four-role operation · 30 October
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,8 @@
+ # Saqr implementation status
++
++## Aligned, denser case preview · 31 October 2026
++
++The approved refinement keeps the peer headings aligned and puts Search and the case list in a fine theme-colored frame. Its top follows the first fleet card and its bottom follows the last card, or the expanded specialist workspace. Numbered rows use tighter spacing; up to six candidates are rendered, and the existing resize pass displays only complete rows that fit. All cases stays at the bottom without internal scrolling. This supersedes the three-case cap below. Source preservation, scope and checks: `docs/history/governance/aligned-case-preview-2026-10-31/`. No saved data, backend, specialist motion or runtime authority changes.
+ 
+ ## Compact case preview · 30 October 2026
+ 

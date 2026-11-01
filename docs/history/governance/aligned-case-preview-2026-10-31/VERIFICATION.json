@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-31",
+  "checks": {
+    "syntax": "passed",
+    "frontend_tests": "1031 passed, 0 failed",
+    "build": "passed",
+    "git_diff_check": "passed",
+    "protected_entries_unchanged": 180
+  },
+  "browser": {
+    "current_width": {
+      "visible_cases": 4,
+      "top_delta_px": 0,
+      "bottom_delta_px": 0,
+      "list_client_height": 284,
+      "list_scroll_height": 284
+    },
+    "1064px": {
+      "visible_cases": 3,
+      "top_delta_px": 0,
+      "bottom_delta_px": 0,
+      "no_horizontal_overflow": true
+    },
+    "1525px": {
+      "visible_cases": 4,
+      "top_delta_px": 0,
+      "bottom_delta_px": 0
+    },
+    "recorded_mode": "Zero top/bottom deltas with Search and empty state",
+    "expanded_specialist": "Zero top/bottom deltas, 689.375px frame",
+    "search": "Existing saved-record search returned its empty result; no external discovery",
+    "console_errors": [],
+    "temporary_qa_tab": "closed",
+    "viewport_override": "reset"
+  },
+  "scope_review": "Final diff is limited to the requested case framing, numbering, density, layout synchronization and related tests/docs. Case ordering, identity, status and navigation retained; no backend or live operations."
+}

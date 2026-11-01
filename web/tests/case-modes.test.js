@@ -11,6 +11,7 @@ test('entry requires a deliberate mode and preserves five independently selectab
 test('the mode reflects native delegation rather than which role is open',()=>{
  assert.match(renderCaseMode(data),/Lead preparation · scope not delegated/);
  assert.match(renderCaseMode({...data,goal_first:{...data.goal_first,entry_intent:'specialist_task'}}),/Independent specialists/);
+ assert.match(renderCaseMode({...data,goal_first:{...data.goal_first,entry_intent:'brief_only'}}),/Brief only · scope not delegated/);
  assert.match(renderCaseMode({...data,goal_first:{...data.goal_first,coordination:{status:'active',effective_status:'expired'}}}),/Delegation expired/);
  assert.doesNotMatch(renderCaseMode(data,{enabled:false}),/data-case-mode/);
 });
@@ -26,4 +27,14 @@ test('active delegation exposes close while an expired one offers an explicit re
  assert.match(delegationReview(expired),/goal-delegate-form/);assert.match(delegationReview(expired),/history, native Research limits and accounting remain/);
  const values=new FormData();values.append('action','qualify_supplier');values.set('scope','Review these exact requirements');values.set('deadline',new Date(Date.now()+60000).toISOString());values.set('max_decisions','2');values.set('max_work_items','1');
  assert.equal(delegationPayload(expired,values,'replacement').replaces_run_id,'old-run');
+});
+
+test('delegation shows the newest admitted decision even when saved keys sort in reverse time',()=>{
+ const coordination={status:'active',scope:'Review equipment',deadline:'2026-10-31T16:58:00Z',decisions_used:2,max_decisions:4,work_items_used:3,max_work_items:5,
+  decisions:{a_later:{slot:2,status:'reviewed',content:{reason:'Prepare the selected supplier request.'}},z_earlier:{slot:1,status:'reviewed',content:{reason:'Refresh stale qualification first.'}}}};
+ const before=JSON.stringify(coordination);
+ const html=delegationReview({...data,goal_first:{...data.goal_first,coordination}});
+ assert.match(html,/Prepare the selected supplier request/);
+ assert.doesNotMatch(html,/Refresh stale qualification first/);
+ assert.equal(JSON.stringify(coordination),before);
 });

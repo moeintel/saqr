@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-30",
+  "authority": "User: the expanding should be aligned left like the panel and same overall column.",
+  "before_after": [
+    "Centered 80% tab strip with 18px horizontal padding \u2192 100% parent width with no horizontal inset.",
+    "Separately centered panel capped at 56rem \u2192 same parent width and left edge."
+  ],
+  "affected_representations": [
+    "Shared expanded specialist CSS",
+    "Current architecture, implementation status and runbook"
+  ],
+  "preserved": [
+    "Closed roster and 10% narrower Lead",
+    "Search placement, map selection, navigation, actions, theme, portraits and motion",
+    "Backend, private state, locked proposal/branding/history and exports"
+  ],
+  "prior_version": "BEFORE.json.gz preserves exact predecessor bytes for all changed sources.",
+  "files": [
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "6d197016cfc7d8b314efc9b9a7b67f70f4e0868fbd37787dc2dc3d8d67904663",
+      "after_sha256": "3c7e69da7fc77d46dd3e66cb3ac1b5b987e60a3ecfeefd050b024f4bbcf9a9d2"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before_sha256": "acb4805036509d1d2266054fc5c9cb635e6e0084151b7675a07b57a40ed938ab",
+      "after_sha256": "71eba334ababc499b1d16777d9d667398a45b0f6eac125273e9b6a08ecf64f7b"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before_sha256": "5a9f791631420f396a3e190e2a8e16eda92442a56f2da01d38f754375af51dd4",
+      "after_sha256": "81f5a565823ea4a6e7a96c3b892ad3e013bd7041caf82ec553fbee3f4c81ae42"
+    },
+    {
+      "path": "web/src/agents/orbit.css",
+      "before_sha256": "15d9562bf591999313cb2eeb426ade81f1009b5f4434402b346bed04fb90804b",
+      "after_sha256": "2e7a657ceeba2bc85fc68f8c272dc15b194a90b3c4cf6ede9a5bc03b6eb402ff"
+    },
+    {
+      "path": "web/src/app-consistency.css",
+      "before_sha256": "34eda650c6bde094f62334897a2004299a1301404d92f306b99a8ea873f29c6e",
+      "after_sha256": "441f6a96c5973d814d314a54fefac96309c525d633dcff262c4c03ce743b736d"
+    }
+  ],
+  "delivery": "Local source and preview only; no commit, push, merge or runtime activation."
+}

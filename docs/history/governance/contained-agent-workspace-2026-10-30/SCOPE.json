@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-30",
+  "authority": "User clarified that expansion was stretching beyond the sourcing specialist area and requested the actual agents rearrange dynamically within the selected agent area.",
+  "before_after": [
+    "Expanded view switched to a full-width stack with Search above \u2192 roster and expanded work share the same left column, with tools staying right.",
+    "Cards used a fixed four-column compact row \u2192 same live cards wrap to two columns when the specialist area is at most 560px wide.",
+    "Narrow header squeezed identity, portrait and Connections together \u2192 Connections spans a row below at 720px or less; portrait overhang removed at that width.",
+    "Tool scale and anchors were computed only for roster \u2192 both states calculate the same anchors for direct loads and resizing."
+  ],
+  "preserved": [
+    "Existing FLIP card/connector animations and four live badges; no cloned team",
+    "Independent specialists, Research/Qualification tools, case identities, drafts and all actions",
+    "Closed roster, narrow Lead, falcon, selected Dubai map filter, theme and reading preferences",
+    "No backend, runtime permissions, locked proposal/branding/history or export changes"
+  ],
+  "representations": [
+    "Four current source files, one existing geometry test, architecture/status/runbook"
+  ],
+  "predecessor": "BEFORE.json.gz stores exact source bytes; expanded-column-alignment-2026-10-30 remains dated history.",
+  "temporary_review": "Static narrow preview used existing empty rendered markup and styles. Its source/build files and temporary browser tab were removed.",
+  "files": [
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "3c7e69da7fc77d46dd3e66cb3ac1b5b987e60a3ecfeefd050b024f4bbcf9a9d2",
+      "after_sha256": "7320d7398fc7ca5ab182c7e16d9c2cd352d6b5aef9aacb443ab11fbec3eab2ad"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before_sha256": "71eba334ababc499b1d16777d9d667398a45b0f6eac125273e9b6a08ecf64f7b",
+      "after_sha256": "bbf6ac3cb49ff54c0bd6b11437e023e2c740ac122dd65d7e92b517fb42c4a251"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before_sha256": "81f5a565823ea4a6e7a96c3b892ad3e013bd7041caf82ec553fbee3f4c81ae42",
+      "after_sha256": "ca5a1d3dede2f1baef70f80fb830ff191336041583835d1da442720cc2771b95"
+    },
+    {
+      "path": "web/src/agents/orbit.css",
+      "before_sha256": "2e7a657ceeba2bc85fc68f8c272dc15b194a90b3c4cf6ede9a5bc03b6eb402ff",
+      "after_sha256": "f0e744031952be80468c229d6065cbe020b3ba78fc7eb2b12b282a8c3b8449b2"
+    },
+    {
+      "path": "web/src/agents/orbit.js",
+      "before_sha256": "d8e507de077d47c57a39b5c4c60b211e9bb8da39b4619d946d88ac47d837b1fc",
+      "after_sha256": "164c896cce60e5f08d1182890def00f1ccc8ebd4d968ac45bffd0902273f7d46"
+    },
+    {
+      "path": "web/src/app-consistency.css",
+      "before_sha256": "441f6a96c5973d814d314a54fefac96309c525d633dcff262c4c03ce743b736d",
+      "after_sha256": "e7caf9d28bcbbb4e60e77a6b8ed962ffc791125111239a2a1a81ef2d6cecfb0b"
+    },
+    {
+      "path": "web/src/workspace-appearance.css",
+      "before_sha256": "c1998ea53c5f7d20f17c4581addf9d17f5ca963c05c36126cc4c42b607e361f6",
+      "after_sha256": "dc7e324980f49557153b32653004e391d7cdf7434089ce3ce4374329496d5983"
+    },
+    {
+      "path": "web/tests/agent-orbit.test.js",
+      "before_sha256": "5fd3ae52e62632f357f6fb9e1562497200db9c2e953849e464c4977c88bda3e4",
+      "after_sha256": "501580e60bcb2f3ba81a474a7fc73cfa9eb793284b66fb9bcaaae614bb03bd68"
+    }
+  ],
+  "delivery": "Local preview and source only; no commit, push, merge or external action."
+}

@@ -1,0 +1,400 @@
+--- a/web/src/components/workspace-shell.js
++++ b/web/src/components/workspace-shell.js
+@@ -43,6 +43,13 @@
+           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing case</span>
+         </button>
+         <nav class="utility-nav" aria-label="Saqr tools">
++          <div id="workspace-ai-control" class="workspace-ai-control" hidden>
++            <button id="workspace-ai-toggle" class="workspace-ai-toggle" type="button" aria-label="Check AI work status" aria-describedby="workspace-ai-help">
++              <span class="nav-icon" data-saqr-icon="connections" aria-hidden="true"></span><span class="nav-copy">AI work</span><span id="workspace-ai-state" class="workspace-ai-state">Checking…</span><span class="workspace-ai-track" aria-hidden="true"></span>
++            </button>
++            <span id="workspace-ai-help" class="workspace-ai-help" role="tooltip">Pause or resume new AI and automated work for this workspace. Existing work can finish. Case approvals and spending limits still apply; finished test allowances stay closed. Turning on sends no message.</span>
++            <p id="workspace-ai-feedback" class="workspace-ai-feedback" role="status" hidden></p>
++          </div>
+           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
+           <button id="usage-analyst-nav" type="button" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="nav-copy">Usage Analyst<small>Tokens · calls · coverage</small></span></button>
+           <button id="introduction-nav" type="button" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="nav-copy">About</span></button>
+--- a/web/src/components/workspace-shell.css
++++ b/web/src/components/workspace-shell.css
+@@ -105,3 +105,21 @@
+ @media print{#workspace-header,#workspace-navigation,.project-contextbar{display:none!important}#app.workspace-frame{display:block}#workspace-content{padding:0} .project-frame #workspace-content{--header-h:0px}}
+ #workspace-header:has(>.prototype-status){row-gap:10px}
+ #workspace-header>.prototype-status{grid-column:1/-1;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:6px;margin:0;max-width:none;text-align:left}
++
++@media screen {
++  #workspace-navigation .workspace-ai-control{position:relative;min-width:0}
++  #workspace-navigation .workspace-ai-toggle{gap:8px}
++  #workspace-navigation .workspace-ai-state{margin-left:auto;font:500 10px/1.2 ui-monospace,monospace;color:var(--muted)}
++  #workspace-navigation .workspace-ai-track{position:relative;flex:0 0 26px;width:26px;height:15px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--muted) 18%,var(--paper));transition:background .16s,border-color .16s}
++  #workspace-navigation .workspace-ai-track::after{content:"";position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:50%;background:var(--muted);transition:transform .16s,background .16s}
++  #workspace-navigation .workspace-ai-toggle[aria-checked=true] .workspace-ai-track{border-color:var(--workspace-brand-accent,#742d3e);background:var(--workspace-brand-accent,#742d3e)}
++  #workspace-navigation .workspace-ai-toggle[aria-checked=true] .workspace-ai-track::after{transform:translateX(11px);background:#fbf9f4}
++  #workspace-navigation .workspace-ai-toggle:disabled{opacity:.6;cursor:wait}
++  #workspace-navigation .workspace-ai-help{position:absolute;bottom:calc(100% + 6px);left:0;z-index:280;box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--body);font:400 11px/1.5 Inter,Arial,sans-serif;visibility:hidden;opacity:0;pointer-events:none}
++  #workspace-navigation .workspace-ai-control:is(:hover,:focus-within) .workspace-ai-help{visibility:visible;opacity:1}
++  #workspace-navigation .workspace-ai-feedback{margin:4px 10px 8px;font:400 11px/1.5 Inter,Arial,sans-serif;color:var(--gold,#89651f);overflow-wrap:anywhere}
++  html[data-sidebar-mode=icons] #workspace-navigation .workspace-ai-state,
++  html[data-sidebar-mode=icons] #workspace-navigation .workspace-ai-toggle .nav-icon{display:none}
++  html[data-sidebar-mode=icons] #workspace-navigation .workspace-ai-help{width:180px;left:0}
++}
++@media (prefers-reduced-motion:reduce){#workspace-navigation .workspace-ai-track,#workspace-navigation .workspace-ai-track::after{transition:none}}
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -1,6 +1,7 @@
+ import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js';
+ import {createBriefWork,renderBriefWork} from './cases/brief-work.js';
+ import {bindAiSetup} from './agents/ai-setup.js';
++import {bindWorkspaceAiSwitch} from './components/workspace-ai-switch.js';
+ import {bindGoalFirst,renderGoalWorkspace,goalStatus,goalProjectionSignature,goalResearchSignature} from './cases/goal-first.js';
+ import {renderGoalEntry} from './cases/sourcing-entry.js';
+ import {renderGoalInputSettlement} from './cases/brief-chat.js';
+@@ -151,13 +152,14 @@
+ let pollTimer;
+ let authenticationEnded=false;
+ let aiSetup;
++let workspaceAi;
+ function clearAuthenticatedScreen() {
+   parkSourcingEntry();
+   goalFirst?.clear();
+   if($('sourcing-entry-workspace'))$('sourcing-entry-workspace').replaceChildren();
+   if(authenticationEnded)return;
+   authenticationEnded=true;invalidateAuthentication();clearInterval(pollTimer);clearTimeout(deskLeaseTimer);clearTimeout(toastTimer);
+-  aiSetup?.destroy();removePrivateOverlays(document);conversationPresentation={key:null,messages:null};
++  aiSetup?.destroy();workspaceAi?.destroy();removePrivateOverlays(document);conversationPresentation={key:null,messages:null};
+   sourceReturnFocus=null;badgeControlCase=null;badgeControlCaseId='';
+   const epoch=state.openEpoch+1;
+   unmountAgentOrbit();badgeFigureSnapshots.clear();badgeStateSnapshots.clear();
+@@ -646,6 +648,7 @@
+     }
+     state.healthRecoveryPending=false;
+     $('runtime-status').textContent=health.model_configured?`Model configured: ${health.model}`:'Model not configured';
++    await workspaceAi?.refresh();
+     return true;
+   } catch(error) {
+     if (request !== badgeStatusRequest || !state.session?.authenticated) return false;
+@@ -2024,7 +2027,7 @@
+     reviewSettingsChange({title:step==='drain'?'Close new work and drain':'Reopen reviewed dispatch',
+       detail:step==='drain'?'New dispatch closes across the API and workers. Existing receipts, queued work and uncertain outcomes stay saved. This does not confirm remote cancellation.':'The server rechecks the state version and refuses reopening while active or uncertain work or writer leases remain.',
+       rows:[['Dispatch',current.state,step==='drain'?'draining':'accepting']],confirm:step==='drain'?'Drain work':'Reopen dispatch',
+-      operation:()=>api.controlRuntime(step,{expected_version:current.version,reason:'Release Owner reviewed shared dispatch '+step+' in Operations'})});return;
++      operation:async()=>{const result=await api.controlRuntime(step,{expected_version:current.version,reason:'Release Owner reviewed shared dispatch '+step+' in Operations'});await workspaceAi?.refresh();return result;}});return;
+   }
+   if(action==='run-step') {
+     const step=control.dataset.step;
+@@ -3237,6 +3240,7 @@
+   if (Date.now() < state.nextPollAt) return;
+   pollInFlight = true;
+   try {
++    await workspaceAi?.refresh({force:false});
+     if(state.healthRecoveryPending||state.health?.prototype)await refreshRuntimeHealth();
+     if(!state.session?.authenticated)return;
+     if (PORTFOLIO_PAGES.has(state.page)) {
+@@ -3289,6 +3293,11 @@
+   $("workspace-header").innerHTML=renderWorkspaceHeader({principal:state.session.principal,appearance:document.documentElement.dataset.appearance});
+   observeWorkspaceHeader();
+   bindEvents();
++  workspaceAi=bindWorkspaceAiSwitch({api,canControl:state.session.principal.roles.includes('release_owner'),
++    onChanged:async runtime=>{
++      if(state.current)await refreshAiSetup();
++      toast(runtime.state==='accepting'?'AI work is on. Case approvals and spending limits still apply.':'AI work is off. Saved work is kept; existing work can finish.');
++    }});
+   applySidebarMode();
+   await hydratePreferences();
+   workspaceAppearance = createWorkspaceAppearance({
+--- a/web/src/api.js
++++ b/web/src/api.js
+@@ -92,6 +92,7 @@
+   validateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/validate`, {}),
+   activateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/activate`, {}),
+   controlRuntime: (action,payload) => send(`/api/settings/runtime-control/${encodeURIComponent(action)}`,payload),
++  runtimeControl: () => request('/api/settings/runtime-control'),
+   academicRegistry: () => request("/api/settings/academic"),
+   requestAcademicDataset: (body) => send("/api/settings/academic/datasets", body),
+   decideAcademicDataset: (id, body) =>
+--- a/web/src/ai-project/boot.js
++++ b/web/src/ai-project/boot.js
+@@ -5,6 +5,7 @@
+ import {api} from '../api.js';
+ import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261017-command-final';
+ import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
++import {bindWorkspaceAiSwitch} from '../components/workspace-ai-switch.js';
+ 
+ const host = document.getElementById('main-content');
+ const workspace = window.MAAI_PROJECT_WORKSPACE;
+@@ -22,6 +23,7 @@
+ let documentAppearance;
+ let verifiedProfile = null;
+ let references;
++let workspaceAi;
+ const controlsHost = document.getElementById('workspace-header-controls');
+ function controlsNotice(message) {
+   const notice = document.getElementById('project-controls-notice');
+@@ -96,7 +98,7 @@
+   root:document,onTheme:toggleShellAppearance,
+   onAppearance:()=>location.assign('/?view=settings&workspace=personal&section=appearance'),
+   onDocumentAppearance:()=>documentAppearance?.open(),
+-  onLogout:async()=>{await api.logout();location.assign('/?view=desk');},
++  onLogout:async()=>{workspaceAi?.destroy();await api.logout();location.assign('/?view=desk');},
+   onError:()=>controlsNotice('The requested action could not finish. Your saved work is retained.'),
+ });
+ function mountDocumentAppearance() {
+@@ -121,6 +123,9 @@
+   mountDocumentAppearance();
+   document.getElementById('session-status').textContent = session.authenticated ? `Signed in as ${session.principal?.display_name || session.principal?.email || 'your account'}` : 'Not signed in';
+   if (!session.authenticated) return;
++  workspaceAi=bindWorkspaceAiSwitch({api,canControl:session.principal.roles.includes('release_owner'),
++    onChanged:runtime=>controlsNotice(runtime.state==='accepting'?'AI work is on. Case approvals and spending limits still apply.':'AI work is off. Saved work is kept; existing work can finish.')});
++  await workspaceAi.refresh();
+   await readWorkspaceProfile();
+ }).catch(()=>{controlsNotice('Your session could not be verified.');mountDocumentAppearance();});
+ 
+--- a/web/src/agents/guide-content.js
++++ b/web/src/agents/guide-content.js
+@@ -9,7 +9,7 @@
+     method: [[roleLabel('brief'), 'Clarifies the brief and commercial strategy. With explicit delegation, selects bounded eligible work.'], [roleLabel('research'), 'Research finds candidates; the separate Qualification tool checks each confirmed condition.'], [roleLabel('comparison'), 'Checks offer terms and calculates supported commercial comparisons.'], [roleLabel('outreach'), 'Prepares controlled supplier questions and negotiations for buyer review.']],
+     returns: [['Unclear need', 'Return to you before changing a material requirement.'], ['Missing supplier fact', 'Save a specific question for Outreach; use the recorded answer when work continues.'], ['Changed offer or evidence', 'Repeat the affected checks before relying on an earlier result.']],
+     boundary: 'You approve material requirement changes, exceptions and commercial commitments. Saqr cannot award, sign, pay or purchase on your behalf.',
+-    built: 'The Lead uses one bounded decision per material case state, with a separate complete support review for new strategy prose. Both calls are accounted and share the original deadline. Pause/resume cannot retry a failed decision without changed sourcing inputs. Private-derived questions and answers remain local through their provenance. The existing case executor runs eligible native work; deterministic continuations and polling do not request another Lead decision. Research has one parent work-item charge and retains all native counters, review and permissions. Pause, failure and recovery retain original limits. Existing specialist cases can enter the Lead review without duplication. Closing a settled delegation returns control to independent specialists; an explicitly reviewed replacement archives the previous scope and counters. The four roles share saved cases, evidence, permissions and usage records. They are responsibilities within one system; the diagram does not mean four model services run at once. Context control uses transparent rules at defined workflow boundaries; an ordinary chat reply is not evidence of an ACC intervention or measured controller benefit. Qualification, Outreach, Commercial Intelligence and legacy Brief advisory use generic v7. Before native readiness and reservation, Model Service selects the finite IFM/K2 conversation profile: up to 32,768 output tokens / 120 seconds / high reasoning, with canonical JSON syntax and terminal usage. An explicitly selected GPT-6 Luna or Sol adapter uses its bounded 32,768 /120/low conversation profile; generic providers/replay retain 1,024 /35 and their existing reasoning behavior. Complete substantive schema and exact citation checks remain; requested display titles keep their native fallback. Goal-first Brief preparation v15 asks IFM/K2 for one bounded complete canonical JSON response. Only a completed stop response is accepted; unexpected tools are rejected. A small validated format example supplies no case evidence. It returns data for buyer review and requests or executes no tool, sourcing action or follow-up model turn. High effort and the existing 32,768-output-token /120-second bound are selected before permission, fingerprint and reservation. The explicitly selected GPT-6 Luna or Sol adapter uses 32,768 /120/low, canonical JSON and terminal streamed usage. Current source OpenAI packet v9 uses strict structured output and exact native source ranges. Native code copies literal values and quotations, owns identities and question controls, and rechecks scalar provenance. All packets must succeed before one proposal applies. Historical packets stay supported without automatic replay. Full source review and buyer confirmation remain separate. Generic providers/replay retain canonical Brief 4,096 /120/low. Advisory v8 keeps the shared finite conversation profile. Complete native schema, exact source and buyer-confirmation checks remain; malformed or incomplete output is rejected without repair. The earlier v9 success and rejected v10–v12 candidates remain in Implementation status, which owns actual activation, latency and limitations. Source checks alone prove no native success, general speed, independent quality or deployment readiness. Billing reconciliation needs the exact reviewed AED amount; structured assertions bind the native reservation and any supplied case/operation/model identities. Completion evidence alone cannot settle money, and missing per-attempt usage cannot be replaced by dashboard aggregates. No chat can apply a sourcing action, and unreported usage stays unknown.',
++    built: 'The Lead uses one bounded decision per material case state, with a separate complete support review for new strategy prose. Both calls are accounted and share the original deadline. Pause/resume cannot retry a failed decision without changed sourcing inputs. Private-derived questions and answers remain local through their provenance. The existing case executor runs eligible native work; deterministic continuations and polling do not request another Lead decision. Research has one parent work-item charge and retains all native counters, review and permissions. Pause, failure and recovery retain original limits. Existing specialist cases can enter the Lead review without duplication. Closing a settled delegation returns control to independent specialists; an explicitly reviewed replacement archives the previous scope and counters. The four roles share saved cases, evidence, permissions and usage records. The sidebar AI work switch above Settings pauses or resumes new shared automated work for a Release Owner. It uses native server state and never sends a message, approves case data, resets a finished test allowance or changes buyer authority. They are responsibilities within one system; the diagram does not mean four model services run at once. Context control uses transparent rules at defined workflow boundaries; an ordinary chat reply is not evidence of an ACC intervention or measured controller benefit. Qualification, Outreach, Commercial Intelligence and legacy Brief advisory use generic v7. Before native readiness and reservation, Model Service selects the finite IFM/K2 conversation profile: up to 32,768 output tokens / 120 seconds / high reasoning, with canonical JSON syntax and terminal usage. An explicitly selected GPT-6 Luna or Sol adapter uses its bounded 32,768 /120/low conversation profile; generic providers/replay retain 1,024 /35 and their existing reasoning behavior. Complete substantive schema and exact citation checks remain; requested display titles keep their native fallback. Goal-first Brief preparation v15 asks IFM/K2 for one bounded complete canonical JSON response. Only a completed stop response is accepted; unexpected tools are rejected. A small validated format example supplies no case evidence. It returns data for buyer review and requests or executes no tool, sourcing action or follow-up model turn. High effort and the existing 32,768-output-token /120-second bound are selected before permission, fingerprint and reservation. The explicitly selected GPT-6 Luna or Sol adapter uses 32,768 /120/low, canonical JSON and terminal streamed usage. Current source OpenAI packet v9 uses strict structured output and exact native source ranges. Native code copies literal values and quotations, owns identities and question controls, and rechecks scalar provenance. All packets must succeed before one proposal applies. Historical packets stay supported without automatic replay. Full source review and buyer confirmation remain separate. Generic providers/replay retain canonical Brief 4,096 /120/low. Advisory v8 keeps the shared finite conversation profile. Complete native schema, exact source and buyer-confirmation checks remain; malformed or incomplete output is rejected without repair. The earlier v9 success and rejected v10–v12 candidates remain in Implementation status, which owns actual activation, latency and limitations. Source checks alone prove no native success, general speed, independent quality or deployment readiness. Billing reconciliation needs the exact reviewed AED amount; structured assertions bind the native reservation and any supplied case/operation/model identities. Completion evidence alone cannot settle money, and missing per-attempt usage cannot be replaced by dashboard aggregates. No chat can apply a sourcing action, and unreported usage stays unknown.',
+     pending: 'The temporary OpenAI adapter requires current exact source/terms permission, a finite run allowance, sufficient account credit and compatible model rate limits; a saved key grants no execution authority. Luna connectivity is verified, but the SOW trials stopped before a complete brief applied. The local connected v5 process is paused after its expired allowance; source v9 has offline verification only. Implementation status owns the exact results. Independent quality testing, measured large-document model reliability, real supplier confirmations and checks on the machine chosen for deployment remain outstanding. Live Outlook correspondence is planned work. Specialists can review shared requirements and selected document text without delegating to the Lead.',
+     start: ['Your purchasing goal', 'One saved case. Proposed facts, confirmed requirements and operating authority stay distinct.'],
+     steps: [
+--- a/web/package.json
++++ b/web/package.json
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "build": "node scripts/build.mjs",
+-    "check": "node --check src/app.js && node --check src/auth.js && node --check src/components/usage-analyst.js && node --check src/about-view.js && node --check src/cases/delegation.js && node --check src/agents/role-contract.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/orbit.js && node --check src/agents/roles.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/agents/ai-setup.js && node --check src/api.js && node --check src/directory.js && node --check src/portfolio.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/saved-search.js && node --check src/agents/guide-view.js && node --check src/agents/guide-content.js && node --check src/agents/guide-architecture.js && node --check src/cases/goal-first.js && node --check src/cases/sourcing-entry.js && node --check src/cases/brief-chat.js && node --check src/cases/brief-work.js",
++    "check": "node --check src/app.js && node --check src/auth.js && node --check src/components/usage-analyst.js && node --check src/about-view.js && node --check src/cases/delegation.js && node --check src/agents/role-contract.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/orbit.js && node --check src/agents/roles.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/agents/ai-setup.js && node --check src/api.js && node --check src/directory.js && node --check src/portfolio.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/workspace-ai-switch.js && node --check src/components/saved-search.js && node --check src/agents/guide-view.js && node --check src/agents/guide-content.js && node --check src/agents/guide-architecture.js && node --check src/cases/goal-first.js && node --check src/cases/sourcing-entry.js && node --check src/cases/brief-chat.js && node --check src/cases/brief-work.js",
+     "test": "node --test tests/*.test.js"
+   }
+ }
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -228,3 +228,7 @@
+ Original packet traversal, source inventory, adjacent context, governing fixed/optional headings, whole-source limits and the original ten-minute preparation deadline remain. Every packet must succeed before one version-bound proposal applies; failure applies no staged facts. Traversal is not semantic coverage, original-file review or buyer confirmation. Historical v1–v8 transports and IFM/generic v3 remain supported without replay. One durable case, four roles and five independently accessible capabilities remain; finite Lead delegation is a separate explicit action.
+ 
+ [Implementation status](implementation-status.md) owns actual trials and local activation. The source v9 candidate has offline verification only; the connected local v5 process is paused after its expired bounded run and is not evidence of current v9 deployment or a completed SOW workflow. [Audit and release gate](history/governance/openai-prototype-switch-2026-11-01/REPORT.md).
++
++## Sidebar AI work switch · 1 November 2026
++
++The shared Saqr sidebar places an AI work On/Off switch immediately above Settings for the current Release Owner. Main app and AI project use one controller and the existing authenticated runtime-control routes. Status comes from the server, not browser storage. On reopens new shared automated dispatch; Off drains new dispatch while existing work can finish. The native version check, Release Owner authorization, active/uncertain-operation and writer-lease guards remain unchanged. It does not send a message, approve case data or reopen a stopped finite allowance. Missing or malformed status remains Unavailable; failed writes are never retried automatically. Status refresh is bounded and late results after sign-out are ignored. Case readiness refresh keeps saved drafts and independent specialist use intact. [Bounded scope and verification](history/governance/sidebar-ai-switch-2026-11-01/REPORT.md).
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -233,3 +233,9 @@
+ The connected local Luna v5 process is deliberately draining after the last finite approval expired at 02:59:50 Dubai on 1 November. It retains the closed hard allowance as well as the native pause. `model_configured=true` means a model is configured; `AI work paused` correctly means dispatch is closed. Resuming native dispatch alone does not reopen that allowance. The source v9 candidate has not been dispatched to OpenAI. Preserve stopped runs, original deadlines, private response records and every known/unknown reservation; do not rerun a launcher to reset them.
+ 
+ A later controlled verification needs current bounded authority and exact current source permission; it must preserve prior failed runs and use a separate reviewed workspace. Independent specialists remain available without Lead delegation, subject to their own ordinary readiness and buyer controls. Full text preparation, original-file review, requirement confirmation, provisional Research, complete Qualification, controlled simulated Engagement, deterministic Comparison and buyer decision must each retain their actual state. [Implementation status](implementation-status.md) and the [audit](history/governance/openai-prototype-switch-2026-11-01/REPORT.md) own results and unresolved work. No model success grants real collection, supplier sends, purchases, deployment, push or merge.
++
++## Sidebar AI work switch · 1 November 2026
++
++Use AI work immediately above Settings to pause or resume new automated dispatch as the current Release Owner. The switch reads native shared dispatch: On means accepting; Off means draining. It is not a provider reachability test, remote cancellation or case-data approval. Hover or focus exposes the exact scope. Existing operations can finish after Off; original receipts and uncertain holds remain. On uses the latest displayed state version and the same native reopening guards as Operations. A stale state or failed change refreshes status without retrying the mutation; Unavailable means status is unknown, and clicking it only checks again.
++
++Turning On sends no saved message and grants no new run budget, source permission, supplier send or purchase. Finished trial allowances remain closed. Review any current case approval or allowance blocker separately before an explicitly requested AI task. Main app and project reader share this control; accounts without Release Owner permission do not receive it. The backend remains authoritative even if an account's role changes while the page is open. [Audit](history/governance/sidebar-ai-switch-2026-11-01/REPORT.md).
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -1,4 +1,8 @@
+ # Saqr implementation status
++
++## Sidebar AI work switch · 1 November 2026
++
++A theme-aligned On/Off switch sits immediately above Settings for the current Release Owner, in both the main app and AI project frame. It reuses the native versioned shared dispatch control, preserves active/uncertain-work and lease guards, and sends no message or model request. Case approval, remaining budgets and stopped trial allowances are separate. Focused state/race/failure checks and native empty-workspace browser verification are recorded in the [switch audit](history/governance/sidebar-ai-switch-2026-11-01/REPORT.md). The real document run remains closed; this interface change is not new model execution authority or end-to-end workflow evidence.
+ 
+ ## OpenAI prototype adapter · 1 November 2026
+ 
+--- a/backend/src/saqr/api/documentation-files.json
++++ b/backend/src/saqr/api/documentation-files.json
+@@ -188,5 +188,7 @@
+   "docs/history/governance/specialist-ui-simplification-2026-11-01/SCOPE.md": "docs/history/governance/specialist-ui-simplification-2026-11-01/SCOPE.md",
+   "docs/history/governance/specialist-ui-simplification-2026-11-01/REPORT.md": "docs/history/governance/specialist-ui-simplification-2026-11-01/REPORT.md",
+   "docs/history/governance/openai-prototype-switch-2026-11-01/SCOPE.md": "docs/history/governance/openai-prototype-switch-2026-11-01/SCOPE.md",
+-  "docs/history/governance/openai-prototype-switch-2026-11-01/REPORT.md": "docs/history/governance/openai-prototype-switch-2026-11-01/REPORT.md"
++  "docs/history/governance/openai-prototype-switch-2026-11-01/REPORT.md": "docs/history/governance/openai-prototype-switch-2026-11-01/REPORT.md",
++  "docs/history/governance/sidebar-ai-switch-2026-11-01/SCOPE.md": "docs/history/governance/sidebar-ai-switch-2026-11-01/SCOPE.md",
++  "docs/history/governance/sidebar-ai-switch-2026-11-01/REPORT.md": "docs/history/governance/sidebar-ai-switch-2026-11-01/REPORT.md"
+ }
+--- a/web/tests/icon-application.test.js
++++ b/web/tests/icon-application.test.js
+@@ -12,7 +12,7 @@
+  for(const project of [false,true]) {
+   const html=renderWorkspaceNavigation({project});
+   const names=[...html.matchAll(/data-saqr-icon="([^"]+)"/g)].map(m=>m[1]);
+-  assert.deepEqual(names,['command','cases','suppliers','quotations','evidence','settings','working','method','sources']);
++  assert.deepEqual(names,['command','cases','suppliers','quotations','evidence','connections','settings','working','method','sources']);
+   assert.match(html,/aria-label="Command"/);assert.match(html,/aria-label="Settings"/);
+  }
+  const slots=['command','cases','suppliers'].map(name=>({dataset:{saqrIcon:name},innerHTML:''}));
+--- a/web/tests/portfolio-navigation.test.js
++++ b/web/tests/portfolio-navigation.test.js
+@@ -27,7 +27,7 @@
+     normalizeSearchQuery:value=>String(value||'').trim(),getSavedSearch:()=>search,
+     sharedSearchVisible:()=>context.PORTFOLIO_PAGES.has(state.page)&&!(state.page==='suppliers'&&state.supplierView!=='cases'),
+     searchScope:()=>({data_class:state.portfolioDataClass,region:state.portfolioRegion,stage:state.portfolioStage,state:state.portfolioState}),
+-    restoreSearch:query=>search.state.query=query,directoryDefaults:()=>({dataClass:'recorded'}),document:{hidden:false},pollInFlight:false,portfolioRequests:0,refreshCurrent:async()=>{},
++    restoreSearch:query=>search.state.query=query,directoryDefaults:()=>({dataClass:'recorded'}),document:{hidden:false},workspaceAi:null,pollInFlight:false,portfolioRequests:0,refreshCurrent:async()=>{},
+     api:{categories:async()=>[],getCase:async id=>{reads.push(id);return getCase(id);}},
+     refreshPortfolio:async options=>{pages.push(options);if(load)await load(state,options);else state.portfolioData={items:[item()],next_cursor:null};}};
+   vm.runInNewContext(functions+'this.h={updateUrl,expandPortfolioRecord,restorePortfolioRecord,refreshSavedState,openPortfolio,poll};',context);
+--- /dev/null
++++ b/web/src/components/workspace-ai-switch.js
+@@ -0,0 +1,66 @@
++// A direct view of the existing shared dispatch control. No local on/off flag.
++export function bindWorkspaceAiSwitch({root=document,api,canControl=false,onChanged=()=>{}}) {
++  const host=root.getElementById('workspace-ai-control');
++  const button=root.getElementById('workspace-ai-toggle');
++  const label=root.getElementById('workspace-ai-state');
++  const feedback=root.getElementById('workspace-ai-feedback');
++  let current=null,busy=false,disposed=false,epoch=0,lastChecked=0;
++  host.hidden=!canControl;
++  const message=text=>{feedback.textContent=text;feedback.hidden=!text;};
++  function paint() {
++    if(disposed)return;
++    button.disabled=busy;
++    button.setAttribute('aria-busy',String(busy));
++    if(current) {
++      const enabled=current.state==='accepting';
++      button.setAttribute('role','switch');
++      button.setAttribute('aria-checked',String(enabled));
++      button.setAttribute('aria-label','AI work');
++      label.textContent=enabled?'On':'Off';
++    } else {
++      button.setAttribute('role','button');button.removeAttribute('aria-checked');
++      button.setAttribute('aria-label','Check AI work status');
++      label.textContent=busy?'Checking…':'Unavailable';
++    }
++  }
++  function accept(value) {
++    if(!['accepting','draining'].includes(value?.state)||!Number.isInteger(value.version)||value.version<1)
++      throw new Error('AI work status could not be verified.');
++    current=value;
++  }
++  async function refresh({force=true}={}) {
++    if(disposed||!canControl||busy||!force&&Date.now()-lastChecked<15000)return;
++    const request=++epoch;busy=true;paint();
++    try {
++      const value=await api.runtimeControl();
++      if(disposed||request!==epoch)return;
++      accept(value);message('');
++    } catch(error) {
++      if(disposed||request!==epoch)return;
++      current=null;message(error.message);
++    } finally {if(!disposed&&request===epoch){lastChecked=Date.now();busy=false;paint();}}
++  }
++  async function toggle() {
++    if(disposed||!canControl||busy)return;
++    if(!current){await refresh();return;}
++    const action=current.state==='accepting'?'drain':'resume',version=current.version;
++    const request=++epoch;busy=true;message('');paint();
++    try {
++      const value=await api.controlRuntime(action,{expected_version:version,
++        reason:`Release Owner selected AI work ${action==='drain'?'off':'on'} using the sidebar switch`});
++      if(disposed||request!==epoch)return;
++      accept(value);paint();
++      // Updating the case only refreshes readiness; never resend a saved draft.
++      try {await onChanged(current);} catch {if(!disposed)message('AI work changed. Refresh the case to check its approval and limits.');}
++    } catch(error) {
++      if(disposed||request!==epoch)return;
++      current=null;
++      try {accept(await api.runtimeControl());} catch { /* Keep status unknown. */ }
++      if(!disposed&&request===epoch)message(error.message);
++    } finally {if(!disposed&&request===epoch){lastChecked=Date.now();busy=false;paint();}}
++  }
++  const focus=()=>refresh();
++  if(canControl){button.addEventListener('click',toggle);root.defaultView?.addEventListener('focus',focus);}
++  paint();
++  return {refresh,destroy(){disposed=true;epoch++;button.removeEventListener('click',toggle);root.defaultView?.removeEventListener('focus',focus);host.hidden=true;message('');}};
++}
+--- /dev/null
++++ b/web/tests/workspace-ai-switch.test.js
+@@ -0,0 +1,90 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {bindWorkspaceAiSwitch} from '../src/components/workspace-ai-switch.js';
++import {renderWorkspaceNavigation} from '../src/components/workspace-shell.js';
++
++function fixture(api,options={}) {
++  const nodes=Object.fromEntries(['control','toggle','state','feedback'].map(name=>['workspace-ai-'+name,{
++    hidden:false,textContent:'',disabled:false,attrs:new Map(),listeners:new Map(),
++    setAttribute(k,v){this.attrs.set(k,v);},removeAttribute(k){this.attrs.delete(k);},
++    addEventListener(k,v){this.listeners.set(k,v);},removeEventListener(k){this.listeners.delete(k);},
++    async click(){await this.listeners.get('click')?.();},
++  }]));
++  const focus=new Map();
++  const root={getElementById:id=>nodes[id],defaultView:{addEventListener:(k,v)=>focus.set(k,v),removeEventListener:k=>focus.delete(k)}};
++  const changed=[];const control=bindWorkspaceAiSwitch({root,api,canControl:true,onChanged:v=>changed.push(v),...options});
++  return {control,nodes,changed,focus,button:nodes['workspace-ai-toggle'],label:nodes['workspace-ai-state'],feedback:nodes['workspace-ai-feedback']};
++}
++const read=path=>readFileSync(new URL('../src/'+path,import.meta.url),'utf8');
++
++test('shared main and document sidebars put one AI control immediately above Settings',()=>{
++  for(const project of [false,true]) {
++    const html=renderWorkspaceNavigation({project});
++    assert.equal((html.match(/id="workspace-ai-toggle"/g)||[]).length,1);
++    assert(html.indexOf('id="workspace-ai-control"')<html.indexOf('id="settings-nav"'));
++    assert.match(html,/<button id="workspace-ai-toggle"[^>]*aria-describedby="workspace-ai-help"/);
++    assert.match(html,/Turning on sends no message/);assert.match(html,/finished test allowances stay closed/);
++  }
++  assert.match(read('components/workspace-shell.css'),/workspace-ai-control:is\(:hover,:focus-within\)/);
++  assert.match(read('components/workspace-shell.css'),/prefers-reduced-motion:reduce/);
++});
++
++test('On and Off persist through exact native versions, with no model or approval call',async()=>{
++  let runtime={state:'draining',version:4};const calls=[];
++  const f=fixture({runtimeControl:async()=>runtime,controlRuntime:async(action,payload)=>{
++    calls.push({action,payload});assert.equal(f.button.disabled,true);assert.equal(payload.expected_version,runtime.version);
++    runtime={state:action==='resume'?'accepting':'draining',version:runtime.version+1};return runtime;
++  }});
++  await f.control.refresh();assert.equal(f.label.textContent,'Off');assert.equal(f.button.attrs.get('aria-checked'),'false');
++  await f.button.click();assert.equal(f.label.textContent,'On');assert.equal(f.button.attrs.get('aria-checked'),'true');
++  await f.button.click();assert.equal(f.label.textContent,'Off');
++  assert.deepEqual(calls.map(c=>[c.action,c.payload.expected_version]),[['resume',4],['drain',5]]);
++  assert.deepEqual(f.changed.map(v=>v.state),['accepting','draining']);assert(calls.every(c=>c.payload.reason.length>=10));
++  await f.control.refresh();assert.equal(f.label.textContent,'Off');assert.equal(calls.length,2);
++});
++
++test('stale-state rejection refreshes truth without automatically repeating the change',async()=>{
++  let reads=0,writes=0;
++  const f=fixture({runtimeControl:async()=>++reads===1?{state:'draining',version:1}:{state:'accepting',version:2},
++    controlRuntime:async()=>{writes++;throw Error('Runtime state changed');}});
++  await f.control.refresh();await f.button.click();
++  assert.equal(writes,1);assert.equal(reads,2);assert.equal(f.label.textContent,'On');
++  assert.equal(f.feedback.textContent,'Runtime state changed');assert.equal(f.feedback.hidden,false);assert.equal(f.changed.length,0);
++});
++
++test('unknown status stays unknown and a retry click only reads state',async()=>{
++  let reads=0;
++  const f=fixture({runtimeControl:async()=>{if(++reads===1)throw Error('Server unavailable');return {state:'draining',version:1};},
++    controlRuntime:async()=>assert.fail('Never change an unknown state')});
++  await f.control.refresh();assert.equal(f.label.textContent,'Unavailable');assert.equal(f.button.attrs.has('aria-checked'),false);
++  assert.equal(f.button.attrs.get('role'),'button');await f.button.click();assert.equal(reads,2);
++  assert.equal(f.label.textContent,'Off');assert.equal(f.feedback.hidden,true);
++});
++
++test('duplicate clicks cannot mutate twice and sign-out ignores late results',async()=>{
++  let finish,writes=0;
++  const f=fixture({runtimeControl:async()=>({state:'draining',version:1}),controlRuntime:()=>{
++    writes++;return new Promise(resolve=>finish=resolve);
++  }});
++  await f.control.refresh();const first=f.button.click();await f.button.click();assert.equal(writes,1);
++  f.control.destroy();finish({state:'accepting',version:2});await first;
++  assert.equal(f.changed.length,0);assert.equal(f.nodes['workspace-ai-control'].hidden,true);assert.equal(f.focus.size,0);
++});
++
++test('accounts without runtime authority have no control or privileged status reads',async()=>{
++  const f=fixture({runtimeControl:async()=>assert.fail('No privileged read'),controlRuntime:async()=>assert.fail('No mutation')},{canControl:false});
++  await f.control.refresh();await f.button.click();assert.equal(f.nodes['workspace-ai-control'].hidden,true);
++});
++
++test('malformed status cannot masquerade as On or Off, and polling is bounded',async()=>{
++  let reads=0;const f=fixture({runtimeControl:async()=>{reads++;return {state:'accepting',version:'1'};}});
++  await f.control.refresh();assert.equal(f.label.textContent,'Unavailable');assert.match(f.feedback.textContent,/could not be verified/);
++  await f.control.refresh({force:false});assert.equal(reads,1);
++});
++
++test('case refresh failure does not undo a successful native toggle',async()=>{
++  const f=fixture({runtimeControl:async()=>({state:'draining',version:1}),controlRuntime:async()=>({state:'accepting',version:2})},
++    {onChanged:async()=>{throw Error('Case refresh unavailable');}});
++  await f.control.refresh();await f.button.click();assert.equal(f.label.textContent,'On');assert.match(f.feedback.textContent,/Refresh the case/);
++});

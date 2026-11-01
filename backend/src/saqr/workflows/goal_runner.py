@@ -213,6 +213,10 @@ class GoalRunner:
                 raise BriefConflict('The exact prior execution owner must have proven exit before recovery')
             if con.execute("SELECT id FROM model_calls WHERE case_id=? AND operation_key=? AND status IN ('running','returned')", (case_id, row['id'])).fetchone():
                 raise BriefConflict('The native model outcome still requires recovery')
+            if con.execute("SELECT 1 FROM sqlite_master WHERE name='sourcing_preparation_batches'").fetchone():
+                if con.execute("SELECT m.id FROM model_calls m JOIN sourcing_preparation_batches b ON b.id=m.operation_key WHERE b.preparation_id=? AND m.status IN ('running','returned')", (row['id'],)).fetchone():
+                    raise BriefConflict('A packet model outcome still requires native recovery')
+                con.execute("UPDATE sourcing_preparation_batches SET status='failed',error='Owner exit proven; packet was not replayed',updated_at=? WHERE preparation_id=? AND status IN ('planned','running')", (utc_now(), row['id']))
             con.execute("UPDATE sourcing_preparations SET status='stale',error='Owner exit proven; unavailable output was not replayed. Original usage remains.',updated_at=? WHERE id=?", (utc_now(), row['id']))
             return {'preparation_id': row['id'], 'status': 'stale', 'replayed': False}
         return self.brief._command(case_id, actor, 'recover_preparation', payload, apply, control=True)
@@ -236,7 +240,10 @@ class GoalRunner:
             try: exited = bool(row and owner_has_exited(self.database.path, row['owner_id']))
             except (OSError, RuntimeError): exited = False
             g['pending_preparation'] = {'id': pending['id'], 'owner_exited': exited,
-                                        'can_recover': bool(exited and g['controls']['recover_preparation'])}
+                                        'can_recover': bool(exited and g['controls']['recover_preparation']),
+                                        'active_here': bool(not exited and row and row['owner_id'] == self.flow.model.execution_owner_id),
+                                        'packet_count': (pending.get('result') or {}).get('packet_count'),
+                                        'accepted_packets': (pending.get('result') or {}).get('accepted_packets', 0)}
         relevant = {'lookup_records', 'explore_records', 'save_candidates'}
         if state['supplier_available']: relevant |= {'qualify_supplier', 'draft_outreach'}
         if state['quotations_available']: relevant |= {'compare_offers', 'check_affordability'}
@@ -254,7 +261,7 @@ class GoalRunner:
         elif any(f['role'] == 'supplier_requirement' and f['state'] == 'proposed' for f in g['facts']):
             status, label, detail = 'needs_confirmation', 'Requirements need review', 'Review the exact proposed constraints; confirmed requirements remain authoritative.'
         elif view.get('latest_decision_package') and not view['latest_decision_package']['is_stale']:
-            ready = view['latest_decision_package']['status'] == 'ready'
+            ready = view['latest_decision_package']['status'] == 'decision_ready'
             status, label, detail = ('ready', 'Ready for buyer review', 'Review the deterministic comparison and its limitations.') if ready else ('partial', 'Partial comparison', 'The saved comparison retains its missing evidence and conditions.')
         elif not state['research_scope_confirmed']:
             status, label, detail = 'needs_confirmation', 'Confirm a research scope', 'Choose the exact saved-record scope and finite limits. Purchase budget and date can remain unknown.'

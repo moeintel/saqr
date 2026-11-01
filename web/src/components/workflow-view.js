@@ -1,4 +1,5 @@
 import {ROLE_ROSTER,roleLabel} from '../agents/roles.js';
+import {renderCaseMode} from '../cases/delegation.js';
 import {agentAvatar} from "../agents/personas.js?v=20261017-command-final";
 import {badgeWork} from "../agents/badges.js?v=20261011-icon-placement";
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
@@ -13,11 +14,11 @@ import {
 } from "../cases/presentation.js?v=20261009-buyer-context-2";
 
 const STAGES = [
-  ["define", "Define", "Brief", "requirements"],
-  ["explore", "Explore", "Market", "suppliers"],
-  ["qualify", "Qualify", "Conditions", "suppliers"],
-  ["engage", "Engage", "Terms", "suppliers"],
-  ["decide", "Decide", "Package", "decision"],
+  ["define", "Define", "Brief"],
+  ["explore", "Explore", "Market"],
+  ["qualify", "Qualify", "Conditions"],
+  ["engage", "Engage", "Terms"],
+  ["decide", "Decide", "Package"],
 ];
 
 const ROLES = [
@@ -41,7 +42,7 @@ export function recordedJourney(caseData) {
     return !["no-quote", "incomplete"].includes(focus.key);
   });
   const recorded = [
-    Boolean((caseData.requirements?.requirements || caseData.current_requirements || []).length || completedSteps.has("brief")),
+    Boolean((caseData.requirements?.requirements || caseData.current_requirements || []).length || caseData.goal_first?.facts?.length || completedSteps.has("brief")),
     Boolean((caseData.suppliers || []).length || activity.research || completedSteps.has("research")),
     Boolean(hasQualification || activity.qualification || completedSteps.has("qualification")),
     Boolean((caseData.messages || []).length || (caseData.quotations || []).length || completedSteps.has("outreach")),
@@ -54,7 +55,7 @@ export function recordedJourney(caseData) {
     && checkRows.every((row) => !row.is_stale && row.gates?.length > 0
       && row.gates.every((gate) => ["pass", "fail"].includes(gate.status)));
   const completed = [
-    recorded[0] && !buyerQuestions,
+    caseData.goal_first ? Boolean(caseData.goal_first.confirmed_requirement_version != null && caseData.goal_first.confirmed_requirement_version === caseData.active_requirement_version && !buyerQuestions) : recorded[0] && !buyerQuestions,
     completedSteps.has("research") || activity.research?.status === "ready_for_qualification",
     Boolean(currentChecks),
     Boolean((caseData.messages || []).some((message) =>
@@ -77,16 +78,19 @@ export function caseRoleIsWorking(caseData, key) {
 
 export function renderCaseJourney(caseData, motion = {}, preferences = {}) {
   const journey = recordedJourney(caseData);
-  return `<nav class="case-journey-rail" aria-label="Sourcing journey">${STAGES.map(([key, name, output, view], index) => {
-    const state = index === journey.current ? "current"
-      : journey.completed[index] ? "complete"
-      : journey.recorded[index] ? "recorded" : "not-recorded";
-    const status = journey.completed[index] ? "Complete"
-      : journey.recorded[index] ? "Recorded · incomplete" : "Not recorded";
+  const outcomes = ["Requirements confirmed", "Search completed", "Checks complete", "Communication recorded", "Decision ready"];
+  return `<p class="case-work-areas-caption">Case records · work areas can be used independently</p><nav class="case-journey-rail independent-areas" aria-label="Case work areas">${STAGES.map(([key, name, output], index) => {
+    const state = journey.completed[index] ? "complete" : journey.recorded[index] ? "recorded" : "not-recorded";
+    const status = journey.completed[index] ? outcomes[index] : journey.recorded[index] ? "Case records available" : "No records yet";
     const observed = motion.stage === key || motion.stage === ROLES[index]?.[0];
     const live = caseRoleIsWorking(caseData, ROLES[index][0]);
-    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""} ${live ? "is-live" : ""}" data-agent-stage="${ROLES[index][0]}" title="${ROLES[index][1]}" data-view="${view}" aria-label="${name}: ${live ? "Working · incomplete" : status}" aria-current="${state === "current" ? "step" : "false"}"><span class="journey-index">0${index + 1}</span>${agentAvatar(ROLES[index][0],preferences,"case-journey-photo")}<span><strong>${name}</strong><small>${live ? "Working · incomplete" : `${output} · ${status}`}</small></span><i aria-hidden="true">${live ? '<span class="case-live-dots"><b></b><b></b><b></b></span>' : journey.completed[index] ? "✓" : journey.recorded[index] ? "•" : "—"}</i></button>`;
+    return `<button type="button" class="journey-stage ${state} ${observed ? "observed-change" : ""} ${live ? "is-live" : ""}" data-agent-stage="${ROLES[index][0]}" title="${ROLES[index][1]}" data-view="agent-${ROLES[index][0]}" aria-label="${name}: ${live ? "Working · incomplete" : status}">${agentAvatar(ROLES[index][0],preferences,"case-journey-photo")}<span><strong>${name}</strong><small>${live ? "Working · incomplete" : `${output} · ${status}`}</small></span><i aria-hidden="true">${live ? '<span class="case-live-dots"><b></b><b></b><b></b></span>' : journey.completed[index] ? "✓" : journey.recorded[index] ? "•" : "—"}</i></button>`;
   }).join("")}</nav>`;
+}
+
+export function renderCaseNavigation(caseData, {specialist=false,enabled=true,motion={},preferences={}}={}) {
+  return renderCaseMode(caseData,{enabled,compact:specialist})
+    +(specialist?'':renderCaseJourney(caseData,motion,preferences));
 }
 
 export function renderWorkflow(caseData, { motion = {} } = {}) {

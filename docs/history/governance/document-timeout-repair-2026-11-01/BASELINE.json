@@ -1,0 +1,50 @@
+{
+  "commit": "a2087ae55adeca7a2725522655277f41bde9237a",
+  "files": [
+    {
+      "path": "backend/src/saqr/workflows/document_preparation.py",
+      "sha256": "cc020d857c4d4abdc927cf34502a001de14adfa8199914c000f1fea402ebe33d",
+      "predecessor": "before/backend/src/saqr/workflows/document_preparation.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "4128376ab1f4d37ac9089df553dc4abd14398a6a890ae8c318ebec0f12c13572",
+      "predecessor": "before/backend/src/saqr/model_service/providers/openai_compatible.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "3a7956882067fe4cbfc877eea11c418a1149d174e1937464635ca1c0d9a0b923",
+      "predecessor": "before/backend/src/saqr/model_service/service.py.gz"
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "ccda8ef914d09c53835c551814e25ccb4c1d5d5a787fcdfc7209c1c01d303c4e",
+      "predecessor": "before/docs/architecture.md.gz"
+    },
+    {
+      "path": "docs/runbook.md",
+      "sha256": "9b658edb91c3b94bb6d4772e063db1a0e0dc4ca710b66141f0c5bf22012ee2e4",
+      "predecessor": "before/docs/runbook.md.gz"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "sha256": "d847ddd020ba084f700355b28ef5a2b60bbb810dcbe97fba933ee6b79469236d",
+      "predecessor": "before/docs/implementation-status.md.gz"
+    },
+    {
+      "path": "web/src/agents/guide-content.js",
+      "sha256": "de5f809ff2e904278d4b6ff4d1600464cef2e1c1d56bfd430ea1394fe431d0da",
+      "predecessor": "before/web/src/agents/guide-content.js.gz"
+    },
+    {
+      "path": "backend/src/saqr/api/documentation-files.json",
+      "sha256": "566a90614e81fd7b8593fc0a754149f08af833402d87f920af24578394c988a4",
+      "predecessor": "before/backend/src/saqr/api/documentation-files.json.gz"
+    },
+    {
+      "path": "tests/integration/test_document_preparation_batches.py",
+      "sha256": "0909ffb2f723bb4fcf8d4d34e9ed63bc66b7dfb8c506c007143e12e4dea3ce33",
+      "predecessor": "before/tests/integration/test_document_preparation_batches.py.gz"
+    }
+  ]
+}

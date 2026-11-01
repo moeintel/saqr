@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-30",
+  "scope": "SCOPE.json",
+  "checks": {
+    "focused_geometry": "14 passed",
+    "frontend_syntax": "passed",
+    "frontend_tests": "1025 passed, 0 failed",
+    "frontend_build": "passed",
+    "diff_whitespace": "passed",
+    "protected_bytes": "180 exact matches against four-role-repair-2026-10-30/PROTECTED_BYTES.json"
+  },
+  "browser": {
+    "before": {
+      "circle": {
+        "height": 85.53718566894531,
+        "width": 85.53720092773438,
+        "x": 305.4745178222656,
+        "y": 207.0647735595703
+      },
+      "nextMoveTop": 349.796875,
+      "paths": [
+        "M137.01790633608817 73.8397965670693 L137.01790633608817 73.8397965670693 L154.20183367768595 73.828125 L154.20183367768595 73.828125",
+        "M94.24931129476585 116.60839160839161 L94.24931129476585 156.58971710108077 L94.2421875 156.58971710108077 L94.2421875 170.84245867768595",
+        "M94.24931129476585 116.60839160839161 L94.24931129476585 156.58971710108077 L287.4921875 156.58971710108077 L287.4921875 170.84245867768595",
+        "M94.24931129476585 116.60839160839161 L94.24931129476585 156.58971710108077 L480.7421875 156.58971710108077 L480.7421875 170.84245867768595"
+      ],
+      "roles": [
+        {
+          "height": 123.90625,
+          "width": 413.0625,
+          "x": 411.171875,
+          "y": 187.875
+        },
+        {
+          "height": 123.90625,
+          "width": 178.984375,
+          "x": 258.75,
+          "y": 349.8125
+        },
+        {
+          "height": 123.90625,
+          "width": 178.984375,
+          "x": 452,
+          "y": 349.8125
+        },
+        {
+          "height": 123.90625,
+          "width": 178.984375,
+          "x": 645.25,
+          "y": 349.8125
+        }
+      ],
+      "searchTop": 187.875,
+      "viewport": 1049
+    },
+    "after": {
+      "metrics": {
+        "client": 72,
+        "scroll": 72,
+        "width": 82.578125,
+        "x": 716.375
+      },
+      "nextMoveTop": 349.796875,
+      "paths": [
+        "M137.01790633608817 73.8397965670693 L137.01790633608817 73.8397965670693 L195.51433367768595 73.828125 L195.51433367768595 73.828125",
+        "M94.24931129476585 116.60839160839161 L94.24931129476585 153.3226716465353 L94.2421875 153.3226716465353 L94.2421875 170.84245867768595",
+        "M94.24931129476585 116.60839160839161 L94.24931129476585 153.3226716465353 L287.4921875 153.3226716465353 L287.4921875 170.84245867768595",
+        "M94.24931129476585 116.60839160839161 L94.24931129476585 153.3226716465353 L480.7421875 153.3226716465353 L480.7421875 170.84245867768595"
+      ],
+      "roles": [
+        {
+          "height": 123.90625,
+          "width": 371.75,
+          "x": 452.484375,
+          "y": 187.875
+        },
+        {
+          "height": 123.90625,
+          "width": 178.984375,
+          "x": 258.75,
+          "y": 349.8125
+        },
+        {
+          "height": 123.90625,
+          "width": 178.984375,
+          "x": 452,
+          "y": 349.8125
+        },
+        {
+          "height": 123.90625,
+          "width": 178.984375,
+          "x": 645.25,
+          "y": 349.8125
+        }
+      ],
+      "searchTop": 187.875,
+      "viewport": 1049
+    },
+    "returned": {
+      "leadWidth": 371.75,
+      "motion": null,
+      "scroll": 1049,
+      "view": "roster",
+      "viewport": 1049
+    }
+  },
+  "observations": [
+    "Lead is 10% narrower within subpixel rounding, with its right edge fixed.",
+    "All three lower card rectangles are identical before/after.",
+    "Search and next-move vertical positions are identical before/after.",
+    "The Lead metric control has no content overflow.",
+    "Lead workspace opened and returned to full roster; animation state settled and the new width persisted.",
+    "No horizontal page overflow or console errors/warnings."
+  ],
+  "limits": [
+    "Browser inspection at the current 1049px content viewport; focused tests cover multiple reading scales.",
+    "No task submitted, preference changed, or case modified."
+  ]
+}

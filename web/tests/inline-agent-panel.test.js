@@ -66,7 +66,7 @@ test('search updates the mounted Command host while a saved agent conversation i
 test('collapse respects navigation guards, preserves an unsent start draft and focuses the full board heading',async()=>{
   let focused,rendered=0;
   const field={name:'description',value:'Unsent purchasing request',form:{id:'agent-direct-form'}};
-  const scope={querySelectorAll:()=>[field]};
+  const scope={querySelectorAll:()=>[field],querySelector:()=>null};
   const launcher={querySelector:s=>s==='form'?{dataset:{agent:'research'}}:null,closest:()=>scope};
   const desk={querySelector:s=>s==='.agent-launcher'?launcher:s==='.command-specialists'?{scrollIntoView(){}}:s.startsWith('.badge-launch')?{focus:()=>focused=s}:null};
   const ctx=harness({'desk-workspace':desk,'agent-roster-heading':{focus:()=>focused='heading'}},{rendered:()=>rendered++});
@@ -96,7 +96,7 @@ test('the current specialist badge and navigation preserve the open form, scroll
 test('the simplified start form restores its unsent request for each specialist',()=>{
   for(const {stage} of AGENTS){
     const field={name:'description',value:`Unsent ${stage} request`,form:{id:'agent-direct-form'}};
-    const original=field.value,scope={querySelectorAll:()=>[field]};
+    const original=field.value,scope={querySelectorAll:()=>[field],querySelector:()=>null};
     const launcher={querySelector:selector=>selector==='form'?{dataset:{agent:stage}}:null,closest:()=>scope};
     const desk={querySelector:selector=>selector==='.agent-launcher'?launcher:selector==='#agent-direct-form [name="description"]'?field:null};
     const ctx=harness({'desk-workspace':desk},{CSS:{escape:value=>value}});
@@ -107,6 +107,18 @@ test('the simplified start form restores its unsent request for each specialist'
     assert.equal(field.value,original);
     assert.equal(ctx.h.state.agentStartDrafts[stage].fields.length,1);
   }
+});
+
+test('selected attachment survives a specialist panel replacement without reading or copying the file',()=>{
+  const file={name:'scope.txt'},original={files:[file],closest:()=>({querySelector:()=>null})};
+  const field={name:'description',value:'Preserve this request',form:{id:'agent-direct-form'}};
+  const scope={querySelectorAll:()=>[field],querySelector:()=>original};
+  const launcher={querySelector:s=>s==='form'?{dataset:{agent:'research'}}:null,closest:()=>scope};
+  let restored=null;const fresh={replaceWith:node=>{restored=node;}};
+  const desk={querySelector:selector=>selector==='.agent-launcher'?launcher:selector==='#agent-direct-form input[type=file]'?fresh:selector==='#agent-direct-form [name="description"]'?field:null};
+  const ctx=harness({'desk-workspace':desk},{CSS:{escape:value=>value}});ctx.h.state.deskAgent='research';
+  vm.runInContext('saveAgentStartDraft();restoreAgentStartDraft();',ctx);
+  assert.equal(restored,original);assert.equal(restored.files[0],file);
 });
 
 test('existing-case selection replaces Brief entry through its guarded stable view route',async()=>{
@@ -200,16 +212,18 @@ test('live badges travel through the original board before the incoming workspac
  const layer={style:{left:'',top:''},animate:animate('layer')},board={querySelector:selector=>selector==='.orbit-layer'?layer:selector==='.hub-transition-ring'?ring:selector.includes('data-role=\"1\"')?{querySelectorAll:()=>[oldPaths[0]],querySelector:()=>({animate:animate('old-port')})}:selector.includes('data-role=\"2\"')?{querySelectorAll:()=>[newPaths[0]],querySelector:()=>({animate:animate('new-port')})}:null,getBoundingClientRect:()=>({left:100,top:100})};
  const nodes=Array.from({length:4},(_,i)=>({parentElement:{},animate:animate(`badge-${i}`),getBoundingClientRect:()=>frame.dataset.agentView==='roster'?{left:100+i*200,top:200,width:220,height:150}:{left:200+i*150,top:100,width:140,height:104}}));
  const frame={dataset:{agentView:'workspace'},style:{overflow:'visible'},inert:false,querySelector:s=>s==='.agent-orbit'?board:feedback,querySelectorAll:()=>nodes,getBoundingClientRect:()=>({height:frame.dataset.agentView==='workspace'?900:460,left:0,top:100}),animate:animate('frame')};
- const panel={animate:animate('panel'),draft},desk={querySelector:()=>frame,querySelectorAll:()=>[]};
+ const outlines=['border-left','border-right'].map(name=>({animate:animate(name)}));
+ const panel={animate:animate('panel'),draft,querySelectorAll:()=>outlines},desk={querySelector:()=>frame,querySelectorAll:()=>[]};
  const ctx=harness({'desk-workspace':desk,'command-agent-panel':panel,'agent-transition-announcement':announcement},{layoutAgentOrbit:()=>steps.push({layout:frame.dataset.agentView}),getComputedStyle:()=>({zoom:'1',paddingTop:'0',paddingBottom:'0',borderTopWidth:'1',borderBottomWidth:'1'})});
  Object.assign(ctx.h.state,{deskAgent:'brief',deskMode:'recorded'});
  const transition=await ctx.h.foldAgentWorkspace({target:'research'});
  assert.equal(frame.dataset.agentView,'roster');assert.equal(frame.dataset.agentMotion,'returning');assert.equal(frame.inert,true);assert.equal(panel.draft,draft);
- assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening Supplier Intelligence…');assert.equal(announcement.textContent,label.textContent);
+ assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Let’s find you a supplier.');assert.equal(announcement.textContent,label.textContent);
  const outward=steps.filter(item=>item.name?.startsWith('badge-'));
  assert.ok(steps.findIndex(item=>item.layout==='roster')<steps.indexOf(outward[0]),'destination layout is sized before card travel is measured');
- assert.equal(outward.length,4);assert.ok(outward.every(item=>item.options.duration+item.options.delay===760&&item.frames[0].transform.includes('translate(')));
- assert.equal(outward[0].options.delay,160);assert.ok(outward.slice(1).every(item=>item.options.delay===0&&item.frames.length===3&&item.frames[1].transform.includes('px,0)')));
+ assert.equal(outward.length,4);assert.equal(Math.max(...outward.map(item=>item.options.duration+item.options.delay)),900);
+ assert.deepEqual(outward.map(item=>item.options.delay),[180,0,60,120]);
+ assert.ok(outward.every(item=>item.frames.length===6&&item.frames[2].transform.includes('px,-8px)')&&item.frames[3].transform==='translate(0,-8px) scale(1,1)'),'returning tiles clear the rail before gliding into their roster slots');
  assert.equal(steps.find(item=>item.name==='panel').options.duration,360);
  const leaving=steps.find(item=>item.name==='old-light'),entering=steps.find(item=>item.name==='new-light');
  assert.equal(leaving.frames[0].strokeDashoffset,0);assert.equal(leaving.frames.at(-1).strokeDashoffset,240);
@@ -218,29 +232,42 @@ test('live badges travel through the original board before the incoming workspac
  assert.ok(entering.frames.every((frame,i,frames)=>i===0||frame.strokeDashoffset<frames[i-1].strokeDashoffset));
  assert.equal(entering.frames[1].opacity,1);assert.ok(entering.frames.some(frame=>frame.strokeWidth>2.4));
  assert.equal(leaving.options.easing,'linear');assert.equal(entering.options.easing,'linear');
- assert.equal(leaving.options.duration,1100);assert.equal(entering.options.duration,1100);
+ assert.equal(leaving.options.duration,880);assert.equal(entering.options.duration,880);
  assert.equal(leaving.phase,'inward');assert.equal(entering.phase,'outward');
- const center=steps.find(item=>item.name==='ring');assert.equal(center.phase,'center');assert.equal(center.options.duration,240);
+ const center=steps.find(item=>item.name==='ring');assert.equal(center.phase,'center');assert.equal(center.options.duration,192);
  assert.ok(steps.findIndex(item=>item.finished==='frame')<steps.indexOf(leaving),'the full board settles before inward travel');
  assert.ok(steps.findIndex(item=>item.finished==='old-light')<steps.indexOf(center));
  assert.ok(steps.findIndex(item=>item.finished==='ring')<steps.indexOf(entering));
  assert.equal(steps.some(item=>item.name?.includes('glow')),false,'connector color travels without a glow overlay');
  const arrival=steps.find(item=>item.name==='new-port');
- assert.equal(arrival.options.delay,820);assert.equal(arrival.options.delay+arrival.options.duration,entering.options.duration);
+ assert.equal(arrival.options.delay,656);assert.equal(arrival.options.delay+arrival.options.duration,entering.options.duration);
  assert.ok(arrival.frames[1].strokeWidth>arrival.frames[0].strokeWidth);assert.equal(arrival.frames.at(-1).fill,'var(--route-color)');
  assert.equal(frame.dataset.transferDestination,'research');assert.equal(frame.dataset.transferSource,'brief');
  assert.equal(frame.dataset.transferAgent,'research');
  frame.dataset.agentView='workspace';await transition.open();
  const inward=steps.filter(item=>item.name?.startsWith('badge-')).slice(4);
- assert.equal(inward.length,4);assert.ok(inward.slice(1).every(item=>item.options.duration+item.options.delay===840&&item.options.delay===160));
- assert.equal(steps.filter(item=>item.name==='panel').at(-1).options.delay,380);
- const finishing=steps.find(item=>item.name==='feedback');assert.equal(finishing.options.delay+finishing.options.duration,840,'feedback lasts until the reveal ends');
+ assert.equal(inward.length,4);assert.deepEqual(inward.map(item=>item.options.delay),[0,90,180,270]);
+ assert.equal(Math.max(...inward.map(item=>item.options.duration+item.options.delay)),1000);
+ assert.equal(new Set(inward.map(item=>item.options.duration+item.options.delay)).size,4,'each tile docks at a distinct time');
+ assert.ok(inward.every(item=>item.frames.length===6&&item.frames[1].transform.endsWith('scale(1,1)')&&item.frames[3].transform==='translate(0,-4px) scale(1,1)'),'tiles resize before gliding and settle within four pixels of the slot');
+ assert.ok([...outward,...inward].every(item=>item.frames[1].filter.startsWith('drop-shadow(')&&item.frames.at(-1).filter==='none'&&item.frames.at(-1).transform==='none'),'temporary lift clears completely when tiles settle');
+ assert.equal(steps.filter(item=>item.name==='panel').at(-1).options.delay,500);
+ const borders=steps.filter(item=>item.name?.startsWith('border-'));
+ assert.equal(borders.length,2,'both perimeter halves use the tile animation lifecycle');
+ for(const border of borders){
+  assert.equal(border.options.delay,500,'drawing starts with the workspace reveal');
+  assert.deepEqual(Array.from(border.frames).slice(1).map(f=>f.strokeDashoffset),[.75,.5,.25,0]);
+  assert.deepEqual(Array.from(border.frames).slice(1).map(f=>border.options.delay+f.offset*border.options.duration),inward.map(tile=>tile.options.delay+tile.options.duration),'each quarter completes when its tile docks');
+  assert.equal(border.frames.at(-1).filter,'none');
+ }
+ assert.deepEqual(borders[0].frames,borders[1].frames,'both sides draw in the same rhythm');
+ const finishing=steps.find(item=>item.name==='feedback');assert.equal(finishing.options.delay+finishing.options.duration,1000,'feedback lasts until the reveal ends');
  assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');
  assert.equal(frame.dataset.agentView,'workspace');assert.equal(frame.inert,false);assert.equal(frame.style.overflow,'visible');assert.equal(frame.dataset.agentMotion,undefined);assert.equal(frame.dataset.agentTransfer,undefined);assert.equal(frame.dataset.transferDestination,undefined);assert.equal(frame.dataset.transferSource,undefined);assert.equal(panel.draft,draft);
  steps.length=0;frame.dataset.agentView='roster';ctx.h.state.deskAgent='all';
  const firstOpen=await ctx.h.foldAgentWorkspace({target:'research'});
  assert.equal(steps.filter(item=>item.name==='panel').length,0,'first open starts from the existing board');
- assert.equal(steps.find(item=>item.name==='new-light').options.duration,1100);
+ assert.equal(steps.find(item=>item.name==='new-light').options.duration,880);
  frame.dataset.agentView='workspace';ctx.h.state.deskAgent='research';await firstOpen.open();
  steps.length=0;const fullView=await ctx.h.foldAgentWorkspace();
  assert.equal(label.textContent,'Returning to all agents…');assert.equal(feedback.hidden,false);
@@ -263,7 +290,8 @@ test('an interrupted fold restores the live canvas and still opens the requested
  assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');
 });
 
-test('all five opening labels and themes stay present through panel replacement and clear on completion or cancellation',async()=>{
+test('approved role loading lines and all five capability themes stay present through panel replacement and clear on completion or cancellation',async()=>{
+ const lines={lead:'Let’s turn your need into a plan.',supplier_intelligence:'Let’s find you a supplier.',commercial_intelligence:'Let’s find you the best value.',supplier_engagement:'Let’s work toward a better deal.'};
  for(const destination of AGENTS){
   const properties=new Map(),label={textContent:''},announcement={textContent:''},observed=[];
   const animate=(frames,options)=>{
@@ -276,7 +304,7 @@ test('all five opening labels and themes stay present through panel replacement 
   const ctx=harness(nodes,{getComputedStyle:()=>({})});
   Object.assign(ctx.h.state,{deskAgent:destination.stage==='brief'?'research':'brief',deskMode:'recorded'});
   const transition=await ctx.h.foldAgentWorkspace({target:destination.stage});
-  const expected=`Opening ${destination.name.replace(/ Agent$/,'')}…`;
+  const expected=lines[ownerOf(destination.stage)];
   assert.equal(label.textContent,expected);assert.equal(announcement.textContent,expected);
   assert.equal(properties.get('--opening-color'),`var(--role-${destination.stage==='qualification'?'research':destination.stage})`);
   // Rendering the destination replaces only its panel, keeping the feedback mounted.

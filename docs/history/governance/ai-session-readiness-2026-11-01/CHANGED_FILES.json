@@ -1,0 +1,191 @@
+{
+  "basis": "7190b9803d96f9bd482fef59808a71eaa402b8dd",
+  "files": [
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "sha256": "9ec3aa7a075e8a523ed163c91f13ba35a208a5f251bb09f4e64b11403bb9cfe7",
+      "bytes": 84596
+    },
+    {
+      "path": "backend/src/saqr/api/documentation-files.json",
+      "sha256": "c923f93cb864e4d57ca6f65bb178042ef9cda8bc7c76ce1ded5ec85e7f3bfd05",
+      "bytes": 25960
+    },
+    {
+      "path": "backend/src/saqr/contracts/goal_first.py",
+      "sha256": "c65c652e58f9dff4fcdb50a869f5e3202573236e87cb2c35132d2033888987b1",
+      "bytes": 10504
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai.py",
+      "sha256": "0df09b99649f9835cc68c11c0cde33209278072df8911822ba8a0929366b0a2a",
+      "bytes": 6983
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "255d87a4130dedc2e7019279d8a39a81809678f422b650ae4c1a04f333fd25d8",
+      "bytes": 41904
+    },
+    {
+      "path": "backend/src/saqr/model_service/readiness.py",
+      "sha256": "c5c1014f93aa406914923127250db8452bce3d938b55dd7f6da538bcf807aa02",
+      "bytes": 8426
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "383bdf968d54108c4950a8cf1fd0d0b51ea50447ef47f06c72e41c9a1f3652e2",
+      "bytes": 33227
+    },
+    {
+      "path": "backend/src/saqr/model_service/validation.py",
+      "sha256": "decc08f023d7bb0d12b8c4290e5a146ed97df044a9594d2f8aa21f98cb174104",
+      "bytes": 1708
+    },
+    {
+      "path": "backend/src/saqr/prototype.py",
+      "sha256": "adbfd8f9d8b4d2846b731a9164fd42e7609dc256cb140a0cc29f106140c234e7",
+      "bytes": 11635
+    },
+    {
+      "path": "backend/src/saqr/storage/model_usage.py",
+      "sha256": "f20b6557b45af4fa46b22a52fe2b7457c5679da656618bdf23093a8398099e61",
+      "bytes": 31607
+    },
+    {
+      "path": "backend/src/saqr/storage/working_brief.py",
+      "sha256": "a70ccf8c6a714e65159e61932f1b0f235f2503bd70a5aac996ed4baf84fb5762",
+      "bytes": 31854
+    },
+    {
+      "path": "backend/src/saqr/workflows/document_preparation.py",
+      "sha256": "12c2e167b8cfefb38e90ad43aa42a87bf13f1a364bc63375f29c0597605424ab",
+      "bytes": 34542
+    },
+    {
+      "path": "backend/src/saqr/workflows/goal_first.py",
+      "sha256": "c68c678ced7d3a9d82472a07652a8f7740f100c41fe5ffbb425006d0f3e11e5d",
+      "bytes": 19379
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "sha256": "4b681a7a71369c54f4d45bbf8ec74509c29b8b74c249e2e4775377eae8c2b27c",
+      "bytes": 211286
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "fc825e7ada5504062337508e9ef13ab78af9377ef7e5a11e6c934726fa74ffb0",
+      "bytes": 75619
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "sha256": "41deba36ff1fff8e31035063fb40cd6aa0c8cf1f0e199a3a5b0fa4e7068e8f72",
+      "bytes": 98955
+    },
+    {
+      "path": "docs/runbook.md",
+      "sha256": "76b3e525908e5186d3d1a393c4d224abd082fb10015c107ed5715e9b2536ffde",
+      "bytes": 64063
+    },
+    {
+      "path": "tests/integration/test_ai_assistance_readiness.py",
+      "sha256": "8907b9360061ea1ecd332c07e51afadebfc0617cdceae690002a791f29c797a7",
+      "bytes": 14415
+    },
+    {
+      "path": "tests/integration/test_document_preparation_batches.py",
+      "sha256": "e3313ee0a2809544aac15598a7ae840fad5e54a74be1ad650a27d08b2809faa6",
+      "bytes": 17429
+    },
+    {
+      "path": "tests/integration/test_openai_document_workflow.py",
+      "sha256": "934e4eee4898c75ac7a3c5ff8959602427e81ec1fbf1d67b0a8265e00c7a02db",
+      "bytes": 11604
+    },
+    {
+      "path": "tests/unit/test_document_packet_transport.py",
+      "sha256": "6772af0dc6332a16495dea3d6e297b843732d2883fa24a8042f02e7d381762d3",
+      "bytes": 4986
+    },
+    {
+      "path": "tests/unit/test_document_passage_selection.py",
+      "sha256": "93f1fb3bf178e3ab4791f2abb95992edcac0ac48e3190ad72d4e0a9f1a883cb9",
+      "bytes": 8616
+    },
+    {
+      "path": "tests/unit/test_openai_provider.py",
+      "sha256": "deb633a4c160bd13792c8f5e03a856ffc1568f7a65648b065d6476913b06400b",
+      "bytes": 12624
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "a87e48c293ba0b6a697063fb92f41db42ed0d3ee43e4c3862ab53999cd8379bf",
+      "bytes": 2292
+    },
+    {
+      "path": "web/src/agents/guide-content.js",
+      "sha256": "83b2ad2ff3bffc545e3951e613451e3e611fcc80d48608d0402111a6144206b2",
+      "bytes": 37729
+    },
+    {
+      "path": "web/src/ai-project/boot.js",
+      "sha256": "54ab634a14cfd71da4ac40af5bfbddfb2360c80b6cffcff57d568753a6ade976",
+      "bytes": 10489
+    },
+    {
+      "path": "web/src/api.js",
+      "sha256": "552e500427bfd8729293c075b90806a8895098f7d74b7c82c63ddcd381dcaf41",
+      "bytes": 12519
+    },
+    {
+      "path": "web/src/app.js",
+      "sha256": "8691d92ed9d6eba7b2722ce76d526f02ae637bf790332d2843ec7f3acbcc4ab8",
+      "bytes": 234758
+    },
+    {
+      "path": "web/src/cases/brief-chat.js",
+      "sha256": "d5ec3392e0c756d8a58c09341eee97083d9b3bcc91c5a6e9ce81021bd5927de3",
+      "bytes": 35164
+    },
+    {
+      "path": "web/src/cases/goal-first.js",
+      "sha256": "e40a6f90f545b649f81bfc606c40fe1e794d5b194b02ad1ff2d62db2ad055686",
+      "bytes": 43404
+    },
+    {
+      "path": "web/src/components/workspace-ai-switch.js",
+      "sha256": "e21ebe69e1d919563507c8eabf81e2a873f69cea16542e120ac3691870d70419",
+      "bytes": 3891
+    },
+    {
+      "path": "web/src/components/workspace-shell.css",
+      "sha256": "cd7b19f8faf13f776414ffd44189e99d994fc960f228e68de0fb836f92fd8583",
+      "bytes": 16062
+    },
+    {
+      "path": "web/src/components/workspace-shell.js",
+      "sha256": "1f51db9dccc4dd23e32b825fc6dd989a284e621aef17c6eed6bee208687a2277",
+      "bytes": 13145
+    },
+    {
+      "path": "web/tests/brief-chat.test.js",
+      "sha256": "090531c5458f9d74d3bee7d9c00a9ff7d8290852d7e0ad59c71ef9002a2b10ab",
+      "bytes": 56249
+    },
+    {
+      "path": "web/tests/icon-application.test.js",
+      "sha256": "8e026e2c7bef48eb9f53ac2cbae607c34d4f96f5d79c48ec7b1b3515339b0be3",
+      "bytes": 4943
+    },
+    {
+      "path": "web/tests/portfolio-navigation.test.js",
+      "sha256": "e4ac9f258fd84be3db755e68f35a7da29f7fac50dd655bab0d24a1b3e27ead0f",
+      "bytes": 10421
+    },
+    {
+      "path": "web/tests/workspace-ai-switch.test.js",
+      "sha256": "35390968481247094f651a84d9db56b9c93fe7f44934dbca73e7a600a17a511a",
+      "bytes": 7831
+    }
+  ],
+  "publishing": "withheld; original SOW final-revision verification incomplete"
+}

@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-30",
+  "authority": "User requested border drawing and Lego tile stepping follow the same rhythm.",
+  "before_after": [
+    "Separate 650ms CSS outline after tile travel \u2192 paired strokes on the tile animation timeline.",
+    "Each actual tile arrival completes another quarter of both paths; final tile and border finish together.",
+    "Drawing starts with the workspace reveal at 500ms and finishes at 1000ms. Direct loads show the finished outline immediately."
+  ],
+  "preserved": [
+    "Tile stagger, geometry, glide, subtle stroke/glow and two-sided drawing.",
+    "20% shorter falcon handoff, reduced motion and cancellation cleanup.",
+    "Independent capabilities, case actions, drafts, layout and right-side tools."
+  ],
+  "representations": [
+    "App motion, workspace stylesheet, existing motion tests and architecture/status/runbook."
+  ],
+  "files": [
+    {
+      "path": "web/src/app.js",
+      "before_sha256": "f660f54e773a1c5aae11d1cbc4386ecb884bd576dbc1d4e65198da4a8a3c5122",
+      "after_sha256": "2c70f25be687da43dee54472612bf78337ff82d5e3c20c117980540f646d123d"
+    },
+    {
+      "path": "web/src/agents/workspace.css",
+      "before_sha256": "2ba44be4bf40b198ac3b459145866573032d10e63a0386498bc39660f4c8ca38",
+      "after_sha256": "81dfea242ac646de21cd21ddf17836ef8fc6945e377b6c0e54df4dc928dd263b"
+    },
+    {
+      "path": "web/tests/inline-agent-panel.test.js",
+      "before_sha256": "cbbacca9290d73ac7676c427559348305fe1404b9150acac3d166ffe139ce667",
+      "after_sha256": "4472f03c470fa25f84b4858de9a6469c61c09ddf8f5be5511cc7236eb348187d"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "b98b9a6c321770c7c3b475fe1817c7f0282652cdf2ab8751b3de644d25afcbf5",
+      "after_sha256": "df4bdd5fdd3ee01fc32145fc01c9291f3a1e090228938ecba7207c11f868b933"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before_sha256": "d63058938d1eed02c5e9271b2242690baa8a188752714de52ebb14acd9a7e400",
+      "after_sha256": "eccd11f20cd4c5ff5d366fd15e4db88683639154f203a576568964a588b9d39a"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before_sha256": "a55945ce923d1caf8f51e585784170068e11310c2e6e99ff1d6266366e9b0989",
+      "after_sha256": "94d2580118335c34e0d9f41ed2e19d8154c807aff9fc137fc7a9f95431912521"
+    }
+  ],
+  "predecessor": "Exact bytes in BEFORE.json.gz.",
+  "excluded": [
+    "Backend, provider/supplier actions, permissions, locked sources, exports and service restart."
+  ],
+  "delivery": "Local source and preview; no commit, push or merge."
+}

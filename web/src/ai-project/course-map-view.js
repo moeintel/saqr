@@ -49,6 +49,9 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
 @media(max-width:600px){.course-topic-navigation{flex-wrap:wrap}.course-topic-navigation select{flex-basis:70%}}`;
   const surface=document.createElement('div');surface.id='course-surface';
   surface.append(...[...original.body.childNodes].map(node=>document.importNode(node,true)));
+  const alignment=document.createElement('p');alignment.className='small';
+  alignment.innerHTML='Current architecture: four roles, five independent capabilities. The 98 topics and coverage evidence below retain their 24 October cutoff. <a href="/docs/assessments/four-role-crosswalk.md">Read the 31 October crosswalk</a>.';
+  surface.prepend(alignment);
   // The native reader owns navigation and column sizing; source scripts stay inert.
   surface.querySelectorAll('script').forEach(node=>node.remove());
   for(const concept of surface.querySelectorAll('.concept-body')){

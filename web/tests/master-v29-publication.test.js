@@ -1,3 +1,4 @@
+import {beforePrototype} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -26,7 +27,7 @@ test('v2.9 preserves all older sources, locks, exports, course choices and NLP p
  assert.equal(topics.size,26);for(const id of topics)assert.ok(map.rows.some(r=>r.id===id),id);
 });
 test('native v2.9 uses the frozen 50-page edition, including all diagrams and internal destinations',()=>{
- const context={window:{},URL};for(const n of ['project-data.js','project-presentation.js'])vm.runInNewContext(read('web/src/ai-project/'+n),context);
+ const context={window:{},URL};for(const n of ['project-data.js','project-presentation.js'])vm.runInNewContext(n==='project-data.js'?beforePrototype('web/src/ai-project/'+n).toString():read('web/src/ai-project/'+n),context);
  const idea=context.window.MAAI_PROJECTS.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');
  assert.deepEqual(JSON.parse(JSON.stringify(idea.completeProposal.pages)),reader.pages);
  assert.equal(reader.pages.length,50);assert.equal(reader.sections.length,10);assert.equal(reader.technicalNotes.length,10);
@@ -48,7 +49,7 @@ test('v2.9 export matches the locked source, A4 geometry and every reviewed page
  assert.equal(publisher[alias],record.pdf);assert.equal(hash(alias),record.pdf_sha256);
 });
 test('editable v2.9 UI preserves every page body while refining cover and running headers',()=>{
- const context={window:{},URL};for(const n of ['project-data.js','project-presentation.js'])vm.runInNewContext(read('web/src/ai-project/'+n),context);
+ const context={window:{},URL};for(const n of ['project-data.js','project-presentation.js'])vm.runInNewContext(n==='project-data.js'?beforePrototype('web/src/ai-project/'+n).toString():read('web/src/ai-project/'+n),context);
  const idea=context.window.MAAI_PROJECTS.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');
  const before=JSON.stringify(idea.completeProposal);
  const html=context.window.MAAI_PROJECT_PRESENTATION.completeProposal(idea,{inlineDocument:true});

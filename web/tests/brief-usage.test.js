@@ -13,6 +13,41 @@ function data(preparations=[]){return {id:'case-brief',title:'Office chairs',des
     authority_state:'unconfigured',control_state:'active',input_state:'ready',facts:[],questions:[],statements:[],preparations}};}
 const render=record=>renderBriefChat(record,{status:'needs_review',label:'Review the brief',detail:'Your request is saved.'});
 
+test('packet preparation keeps each exact attempt and incomplete original review visible',()=>{
+  const record=data([preparation({batches:[{ordinal:1,status:'accepted'},{ordinal:2,status:'failed'},{ordinal:3,status:'planned'}],
+    model:null,model_attempts:[model(),model({input_units:null,output_units:null,created_at:'2026-10-28T06:35:00Z'})]})]);
+  const html=render(record);
+  assert.match(html,/1\/3 text packets processed · original-file review required/);
+  assert.match(html,/1,508 in · 1,443 out/);
+  assert.match(html,/Usage not reported/);
+  assert.match(html,/datetime="2026-10-28T06:35:00Z"/);
+  assert.doesNotMatch(html,/No provider request|3\/3 text packets/);
+});
+
+test('a packet preparation owned by this process shows progress without a recovery action',()=>{
+  const record=data([preparation({status:'pending'})]);
+  record.goal_first.pending_preparation={active_here:true,packet_count:15,accepted_packets:3,can_recover:false};
+  const html=render(record);
+  assert.match(html,/Preparing your document/);
+  assert.match(html,/3 of 15 text packets processed/);
+  assert.doesNotMatch(html,/Preparation needs recovery|data-goal-action="recover"/);
+});
+
+test('saved documents and a blocked preparation are shown as separate states',()=>{
+  const record=data();
+  record.documents=[{id:'d1',filename:'<Event>.docx',extraction_status:'extracted'},{id:'d2',filename:'notes.pdf',extraction_status:'unreadable'}];
+  record.goal_first.input_manifest={documents:[{id:'d1',included:true},{id:'d2',included:false}]};
+  record.brief_assistance={can_send:false,blockers:[{code:'model',title:'AI needs setup',detail:'The model connection is not ready.'}]};
+  const html=render(record);
+  assert.match(html,/&lt;Event&gt;\.docx · Text extracted/);
+  assert.match(html,/notes\.pdf · Text needs attention · Not selected for brief preparation/);
+  assert.match(html,/Documents are saved to this case\. AI preparation is a separate step/);
+  assert.match(html,/Brief preparation has not started/);
+  assert.match(html,/AI needs setup/);
+  record.goal_first.input_state='awaiting_inputs';
+  assert.doesNotMatch(render(record),/aria-label="Saved documents"/);
+});
+
 test('the failed Brief preparation shows exact native reported usage by its result',()=>{
   const record=data([preparation()]),before=JSON.stringify(record),html=render(record);
   assert.match(html,/brief-preparation-error[\s\S]*1,508 in · 1,443 out/);

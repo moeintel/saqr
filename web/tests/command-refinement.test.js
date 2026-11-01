@@ -11,13 +11,13 @@ const item = overrides => ({id:'case-next',title:'Event suppliers',description:'
   jurisdiction:'UAE',status:'active',data_label:'user_supplied',suppliers:[],questions:[],quotations:[],
   requirements:{requirements:[]},execution:{case_processing:false},...overrides});
 
-test('first visit explains the case and five direct agents without invented work',()=>{
+test('first visit keeps four direct agents and one empty case rail without repeated onboarding',()=>{
   const html=renderSourcingDesk([]);
-  assert.match(sourcingDeskHeading([]).title,/Start with what you need/);
-  assert.match(html,/Describe what you need/);
+  assert.equal(sourcingDeskHeading([]).title,'Your sourcing command.');
+  assert.match(html,/No saved cases yet/);
   assert.equal((html.match(/class="staff-badge"/g)||[]).length,4);
   assert.doesNotMatch(html,/class="command-metrics"|class="command-work-row"/);
-  assert.match(html,/Create your first case/);
+  assert.doesNotMatch(html,/Create your first case|command-onboarding|Source and assignment details/);
 });
 
 test('current cases replace attention rows, preserve saved order and escape case names',()=>{
@@ -26,15 +26,19 @@ test('current cases replace attention rows, preserve saved order and escape case
  assert.match(list,/data-case="first"/);assert.ok(list.indexOf('data-case="first"')<list.indexOf('data-case="second"'));
  assert.match(list,/Event &lt;script&gt; &amp; dinner/);assert.doesNotMatch(list,/<script>/);
  assert.doesNotMatch(html,/Needs your attention|command-work-row/);
- assert.ok(html.indexOf('Recent activity')<html.indexOf('Current cases'));
+ assert.ok(html.indexOf('Current cases')<html.indexOf('Recent activity'));
 });
 
-test('both map views retain all seven region choices and use distinct accessible IDs',()=>{
+test('compact map uses direct region controls while the full map retains the selector and unique IDs',()=>{
   const html=renderSourcingDesk([item()],{region:'Sharjah'});
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(new Set(ids).size,ids.length);
   const selects=[...html.matchAll(/<select[^>]+data-command-region>[\s\S]*?<\/select>/g)].map(match=>match[0]);
-  assert.equal(selects.length,2);
+  assert.equal(selects.length,1);
+  assert.doesNotMatch(html,/command-region-compact|class="command-map-controls"|UAE regional view|replay-map-falcon/);
+  const heading=html.match(/<header class="command-map-heading">[\s\S]*?<\/header>/)[0];
+  assert.match(heading,/Your sourcing landscape/);
+  for(const action of ['data-map-zoom="in"','data-map-zoom="out"','data-map-zoom="fit"','data-action="expand-map"'])assert.ok(heading.includes(action));
   for(const select of selects){
     assert.equal((select.match(/<option /g)||[]).length,8);
     assert.match(select,/<option value="Sharjah" selected>/);
@@ -61,7 +65,7 @@ test('failed loading cannot masquerade as a successful first visit',()=>{
   const html=renderSourcingDesk([],{},'Connection unavailable');
   assert.doesNotMatch(html,/Start with what you need|Create your first case/);
   assert.match(html,/data-action="retry-cases"/);
-  assert.match(html,/<dt>Open cases<\/dt><dd>—<\/dd>/);
+  assert.match(html,/<span class="count">Unavailable<\/span>/);
   assert.match(html,/Region counts are unavailable until case records load/);
   assert.match(html,/Abu Dhabi · case records unavailable/);
   assert.doesNotMatch(html,/No recorded work/);
@@ -120,26 +124,27 @@ test('map flight is explicit, bounded and suppressed by reduced motion',()=>{
   assert.equal((entry.match(/class="regional-falcon-frame /g)||[]).length,38);
   assert.match(entry,/regional-falcon-presence"/);
   assert.doesNotMatch(entry,/regional-falcon-still/);
-  assert.match(entry,/aria-label="Replay map animation"/);
+  assert.doesNotMatch(entry,/Replay map animation/);
   assert.match(entry,/data-map-resize aria-label="Map size"/);
   for(const options of [{},{playFalcon:true,reducedMotion:true}]){
     const still=renderSourcingDesk([],options);
     if(options.reducedMotion) assert.match(still,/class="regional-falcon-still"/);
     else assert.doesNotMatch(still,/regional-falcon-still/);
     assert.doesNotMatch(still,/regional-falcon-frame |regional-falcon-presence/);
-    if(options.reducedMotion) assert.match(still,/aria-label="Replay map animation" disabled/);
+    assert.doesNotMatch(still,/Replay map animation/);
   }
 });
 
 test('expanded map keeps complete details and plays flight frames only in the active map',()=>{
   const html=renderSourcingDesk([item({jurisdiction:'Abu Dhabi, UAE'})],{playFalcon:true,expandedMap:true});
-  const compact=html.split('<div class="command-map-canvas')[1].split('<div class="command-map-controls">')[0];
+  const compact=html.split('<div class="command-map-canvas')[1].split('<button type="button" id="command-map-resize"')[0];
   const expanded=html.split('<dialog id="command-map-dialog"')[1];
   assert.equal((html.match(/class="regional-falcon-frame /g)||[]).length,38);
   assert.doesNotMatch(compact,/regional-falcon-frame |regional-falcon-presence/);
   assert.match(expanded,/command-map-expanded-canvas is-entering/);
   assert.match(expanded,/regional-falcon-presence"/);
-  assert.match(expanded,/Replay map animation/);
+  assert.doesNotMatch(expanded,/Replay map animation/);
+  assert.match(expanded,/Reset map zoom/);
   assert.match(expanded,/Connections show saved agent assignments/);
   assert.equal((expanded.match(/data-desk-region=/g)||[]).length,7);
   assert.match(expanded,/class="regional-map-count"[^>]*>1<\/text>/);
@@ -152,7 +157,7 @@ test('map details show known single-case counts and saved assignments without cl
   const html=renderSourcingDesk([record]);
   assert.match(html,/class="regional-map-count"[^>]*>1<\/text>/);
   assert.match(html,/aria-label="Open Supplier Intelligence · Case processing · Abu Dhabi · Event suppliers"/);
-  assert.match(html,/Case counts · saved agent assignments/);
+  assert.match(html,/Connections show saved agent assignments/);
   assert.doesNotMatch(html,/Working now/);
   const unlocated=renderSourcingDesk([item({run:record.run})]);
   assert.doesNotMatch(unlocated,/class="regional-map-count"|class="regional-map-agent-object"/);
@@ -172,7 +177,7 @@ test('scanner overlays geography without blocking input and retains its original
 
 test('halo stagger survives the important animation override in both map views',()=>{
   const html=renderSourcingDesk([],{mode:'scenario'});
-  const compact=html.split('<div class="command-map-canvas')[1].split('<div class="command-map-controls">')[0];
+  const compact=html.split('<div class="command-map-canvas')[1].split('<button type="button" id="command-map-resize"')[0];
   const expanded=html.split('<dialog id="command-map-dialog"')[1];
   for(const view of [compact,expanded]) {
     const delays=[...view.matchAll(/class="regional-map-halo"[^>]*style="--halo-delay:(\d+)ms"/g)].map(match=>Number(match[1]));
@@ -197,24 +202,22 @@ test('map label alignment honors the existing end anchor at tall desktop sizes',
   assert.match(css,/\.command-home \.regional-map-region text\[text-anchor="end"\]\s*\{\s*text-anchor:end;/);
 });
 
-test('overview replaces the duplicate strip and keeps portfolio counts when the region changes',()=>{
+test('case rail retains the complete portfolio when the map region changes',()=>{
   const cases=[item({id:'needs',jurisdiction:'Dubai, UAE',open_question_count:1}),
-    item({id:'processing',jurisdiction:'Abu Dhabi, UAE',execution:{case_processing:true,lease_until:new Date(Date.now()+60_000).toISOString()},run:{status:'running',stage:'research'}}),
+    item({id:'processing',jurisdiction:'Abu Dhabi, UAE',execution:{case_processing:true,lease_until:new Date(Date.now()+60_000).toISOString()}}),
     item({id:'stopped',status:'stopped'})];
   for(const region of ['all','Dubai','Fujairah']){
     const html=renderSourcingDesk(cases,{region});
-    const overview=html.match(/<section class="command-overview-hero"[\s\S]*?<\/section>/)[0];
-    assert.match(overview,/<dt>Needs you<\/dt><dd>1<\/dd>/);
-    assert.match(overview,/<dt>Open cases<\/dt><dd>2<\/dd>/);
-    assert.match(overview,/<dt>Processing cases<\/dt><dd>1<\/dd>/);
-    assert.match(overview,/All saved cases · across all regions/);
-    assert.doesNotMatch(html,/class="command-metrics"/);
-    assert.ok(html.indexOf(overview)<html.indexOf('class="command-panel command-case-panel"'));
+    const rail=html.match(/<section class="command-case-panel command-case-rail"[\s\S]*?<\/section>/)[0];
+    assert.match(html,/<h2[^>]+id="command-cases-heading">Your cases <span class="count">3<\/span>/);
+    for(const item of cases) assert.ok(rail.includes(`data-case="${item.id}"`));
+    assert.ok(html.indexOf(rail)<html.indexOf('Your sourcing landscape'));
+    assert.equal((html.match(/id="command-current-cases"/g)||[]).length,1);
+    assert.doesNotMatch(html,/command-overview-hero|Your next move|command-onboarding|Source and assignment details/);
   }
   const unavailable=renderSourcingDesk([],{},'Unavailable');
-  const overview=unavailable.match(/<dl class="overview-metrics">[\s\S]*?<\/dl>/)[0];
-  assert.equal((overview.match(/<dd>—<\/dd>/g)||[]).length,3);
-  assert.doesNotMatch(renderSourcingDesk([]),/class="overview-metrics"/);
+  assert.match(unavailable,/Saved cases unavailable/);
+  assert.match(unavailable,/<span class="count">Unavailable<\/span>/);
 });
 
 test('38 real flight poses preserve original art and use one unchanged flight duration',()=>{

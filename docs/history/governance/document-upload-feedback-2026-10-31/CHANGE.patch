@@ -1,0 +1,63 @@
+--- a/web/src/cases/brief-chat.js
++++ b/web/src/cases/brief-chat.js
+@@ -37,7 +37,7 @@
+         <div class="brief-inline-choices"><button type="submit" class="button button-primary">${prepare?'Allow and prepare brief':'Allow and reply'}</button>${prepare?'<button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button>':''}</div><small class="brief-inline-help">Only this ${prepare?'preparation':'reply'}. No supplier contact or purchase.</small>${errorLine}
+       </form></section>`;
+   }
+-  return `<section class="brief-ai-review brief-ai-blocked" role="status"><h3>${prepare?'Your request is saved':'Your message is saved'}</h3>${blockers.length?blockers.map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join(''):'<p>AI setup could not be checked. Your wording is retained.</p>'}${onlyPermission&&!review?.can_approve?'<p>A Data Owner with access to this case must review this use.</p>':''}<button type="button" class="text-button" data-goal-action="refresh-ai">Check again</button></section>`;
++  return `<section class="brief-ai-review brief-ai-blocked" role="status"><h3>${prepare?'Your request is saved':'Your message is saved'}</h3>${prepare?'<p>Brief preparation has not started.</p>':''}${blockers.length?blockers.map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join(''):'<p>AI setup could not be checked. Your wording is retained.</p>'}${onlyPermission&&!review?.can_approve?'<p>A Data Owner with access to this case must review this use.</p>':''}<button type="button" class="text-button" data-goal-action="refresh-ai">Check again</button></section>`;
+ }
+ 
+ function reviewedOutcome(outcome,onWork,caseId) {
+@@ -177,6 +177,7 @@
+   const q=Object.hasOwn(g,'next_question_id')?g.questions.find(q=>q.id===g.next_question_id):g.questions.find(q=>q.status==='open');
+   return `<div class="content-limit agent-workspace agent-brief goal-workspace brief-chat-workspace" data-goal-workspace data-case-id="${e(data.id)}">${renderAgentHeader(data,'brief',preferences,health,{inlineBrief:true})}<section class="goal-main specialist-conversation" aria-label="Sourcing conversation and work"><div id="goal-thread-scroll" class="goal-chat-thread" role="log" aria-label="Brief conversation"><div class="goal-intro"><h2 id="goal-workspace-heading" class="sr-only">Sourcing Lead conversation</h2>${stopped||paused||['partial','blocked','needs_review'].includes(status.status)?`<div class="goal-progress" role="status"><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div>`:''}</div>
+     ${message(chatText(g.original_goal),{buyer:true,key:'goal:'+data.id})}
++    ${g.input_state==='ready'&&(data.documents||[]).length?`<section class="brief-review-data" aria-label="Saved documents"><h3>Saved documents</h3><ul>${data.documents.map(d=>{const selection=g.input_manifest?.documents?.find(item=>item.id===d.id);const state=d.extraction_status==='extracted'?'Text extracted':'Text needs attention';return `<li>${e(d.filename)} · ${state}${selection?.included===false?' · Not selected for brief preparation':''}</li>`;}).join('')}</ul><p>Documents are saved to this case. AI preparation is a separate step.</p></section>`:''}
+     ${priorPreparations.map(p=>`<p class="chat-caption" data-preparation-id="${e(p.id)}"><span>Earlier preparation · ${e(preparationLabels[p.status]||p.status)}</span>${preparationMetadata(p)}</p>`).join('')}
+     ${prepared||facts.length?message(briefSummary(g,facts,review),{key:'brief:'+g.draft_version,metadata:preparationMatchesSummary?`<span>Preparation · Proposal saved</span>${preparationMetadata(preparation)}`:''}):''}
+     ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></section>`:''}
+--- a/web/tests/brief-usage.test.js
++++ b/web/tests/brief-usage.test.js
+@@ -12,6 +12,21 @@
+   goal_first:{original_goal:'Source twelve office chairs',draft_version:2,input_version:1,confirmed_requirement_version:null,
+     authority_state:'unconfigured',control_state:'active',input_state:'ready',facts:[],questions:[],statements:[],preparations}};}
+ const render=record=>renderBriefChat(record,{status:'needs_review',label:'Review the brief',detail:'Your request is saved.'});
++
++test('saved documents and a blocked preparation are shown as separate states',()=>{
++  const record=data();
++  record.documents=[{id:'d1',filename:'<Event>.docx',extraction_status:'extracted'},{id:'d2',filename:'notes.pdf',extraction_status:'unreadable'}];
++  record.goal_first.input_manifest={documents:[{id:'d1',included:true},{id:'d2',included:false}]};
++  record.brief_assistance={can_send:false,blockers:[{code:'model',title:'AI needs setup',detail:'The model connection is not ready.'}]};
++  const html=render(record);
++  assert.match(html,/&lt;Event&gt;\.docx · Text extracted/);
++  assert.match(html,/notes\.pdf · Text needs attention · Not selected for brief preparation/);
++  assert.match(html,/Documents are saved to this case\. AI preparation is a separate step/);
++  assert.match(html,/Brief preparation has not started/);
++  assert.match(html,/AI needs setup/);
++  record.goal_first.input_state='awaiting_inputs';
++  assert.doesNotMatch(render(record),/aria-label="Saved documents"/);
++});
+ 
+ test('the failed Brief preparation shows exact native reported usage by its result',()=>{
+   const record=data([preparation()]),before=JSON.stringify(record),html=render(record);
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -1,4 +1,8 @@
+ # Saqr implementation status
++
++## Document upload feedback · 31 October 2026
++
++The Brief conversation distinguishes a saved document and its text-extraction status from AI preparation. After inputs are settled, saved filenames and extraction status remain visible, including when a document was explicitly excluded. If AI setup or permission blocks the first preparation, the screen says preparation has not started. This presentation does not enable model dispatch or change source permissions. The [bounded change record](history/governance/document-upload-feedback-2026-10-31/REPORT.md) records the inspection-only prototype finding and checks.
+ 
+ ## Current four-role contract · 31 October 2026
+ 
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -203,3 +203,6 @@
+ A separately authorized explicit minute increase applies to paused unified investigations as well as goal-first Research. Remaining time is first clipped to the actual old deadline. Added minutes extend `max(now, old deadline)` by exactly that amount; adding requests alone cannot revive an expired time window. Existing usage and the current investigation identity remain. Increasing the allowance does not resume work: the next native action is explicit. A delegated child cannot enlarge its parent envelope. The latest prototype’s five-minute allocation stayed below its unchanged whole-run deadline.
+ 
+ Review delegation displays the decision with the greatest native admission slot, independent of the opaque keys’ serialization order. Its latest reviewed wording still does not override the visible native buyer stop or grant supplier authority.
++
++
++After settling initial uploads, the Brief conversation lists saved documents and their extraction state. “Brief preparation has not started” means no AI preparation has run; use the displayed setup or permission review to determine the blocker. A saved or extracted file is not itself an approved provider-data disclosure. Inspection-only prototype sessions do not enable model dispatch.

@@ -1,0 +1,11 @@
+# Sidebar AI work switch audit · 1 November 2026
+
+The user requested a simple AI switch above Settings. This bounded change adds it to the shared main-app and AI-project sidebar and reuses the existing native shared dispatch controls. It does not modify the backend's authority, data-permission, accounting, recovery or allowance rules.
+
+The current Release Owner can switch new AI and automated dispatch On/Off. Ordinary accounts do not receive this control. Native state/version is the source of truth; browser storage is not used. Off drains new work while existing work may finish. On is subject to current roles, optimistic state version, active/uncertain work and writer-lease guards. Neither action sends a saved message, approves private case data, changes commercial authority or reopens a stopped trial allowance. A failure never retries the write automatically. Unknown status stays Unavailable; a click then performs only a read. Duplicate clicks and late results after sign-out are handled explicitly. Hover/keyboard help and reduced motion follow the current theme.
+
+Main-app case refresh retains drafts and independent specialist entry. The document frame uses the same controller and endpoints. Sidebar status is checked on entry/window focus and, in the app, through a bounded fifteen-second read cadence. Changed case approvals remain separate and native.
+
+All **1,067 web tests**, syntax and build pass. All **52 targeted backend control/security/documentation tests** pass. Native browser verification in a fresh empty workspace exercised On → Off → reload → On → keyboard Off, with server versions 1–4, zero model calls, the collapsed sidebar and the shared AI-project control. The updated real Saqr tab visibly shows Off above Settings; its existing tab and unsent text were left untouched. VERIFICATION.json records the exact checks, initial failures and corrections. Verification sends no model request. The real document trial stays closed with its existing receipts and holds; its incomplete end-to-end result is not promoted by this UI change. No push or merge.
+
+BASELINE.json preserves the exact pre-switch sources, including the separate uncommitted OpenAI candidate. CHANGED_FILES.json and CHANGE.patch describe only this bounded switch delta. The canonical proposal, role contract, brand/style locks and exports remain unchanged.

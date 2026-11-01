@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-30",
+  "authority": "User requested 20% shorter duration for falcon loading.",
+  "before_after": [
+    "Connector legs 1100 \u2192 880ms; centre pulse 240 \u2192 192ms.",
+    "Port pulse 280 \u2192 224ms and delay 820 \u2192 656ms, preserving connector alignment.",
+    "Ring cycle 1.6 \u2192 1.28s; falcon color/opacity transition durations multiplied by 0.8."
+  ],
+  "preserved": [
+    "Tile travel, panel reveal and 650ms border timing.",
+    "Independent specialists, case actions, draft preservation, interruption recovery and reduced motion.",
+    "Current Commercial Intelligence workspace and Dubai filter."
+  ],
+  "representations": [
+    "Two frontend source files, existing inline motion test and architecture/status/runbook."
+  ],
+  "files": [
+    {
+      "path": "web/src/app.js",
+      "before_sha256": "0c2999a499afd51a090e61d930bf4bf880779a676ff9cd1fd6616e80b828bd5a",
+      "after_sha256": "f660f54e773a1c5aae11d1cbc4386ecb884bd576dbc1d4e65198da4a8a3c5122"
+    },
+    {
+      "path": "web/src/agents/orbit.css",
+      "before_sha256": "55260f6a785f41535c1cd864a9b72a34a20700f04e43d901286cd89bf226f386",
+      "after_sha256": "9a633a09925d307d78508845a4c7e687675d3d3e9a022aa59cf1d36a86c961ca"
+    },
+    {
+      "path": "web/tests/inline-agent-panel.test.js",
+      "before_sha256": "f5ed7bbcef8b0024f2831c5607d3331d76bfa95d73e156b05c639b69e8e3a8e0",
+      "after_sha256": "cbbacca9290d73ac7676c427559348305fe1404b9150acac3d166ffe139ce667"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before_sha256": "83bafa7c8dc346e9f2f68887ab97c469b46853e6441dcf11b668a198d5718f1b",
+      "after_sha256": "b98b9a6c321770c7c3b475fe1817c7f0282652cdf2ab8751b3de644d25afcbf5"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before_sha256": "0c0b5dfbaab2561afa23799e416615f8e3bb8b9db26fa3ad8f3b2b90050c3c4e",
+      "after_sha256": "d63058938d1eed02c5e9271b2242690baa8a188752714de52ebb14acd9a7e400"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before_sha256": "dc0ac503975d589a9676593c1ee9a94263fe673d1543429db65883574f4acc3a",
+      "after_sha256": "a55945ce923d1caf8f51e585784170068e11310c2e6e99ff1d6266366e9b0989"
+    }
+  ],
+  "predecessor": "Exact prior bytes in BEFORE.json.gz.",
+  "excluded": [
+    "Backend, provider permissions, live actions, locked proposal/brand/history, exports and service restart."
+  ],
+  "delivery": "Local source and preview; no commit, push or merge."
+}

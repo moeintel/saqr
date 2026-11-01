@@ -1,7 +1,7 @@
 import {ROLE_ROSTER,ownerOf} from './roles.js';
 // Compact Signature: one wide Lead beside the seal, three equal specialists below.
 // Reserve 8px at either edge and two 24px gaps before limiting card growth.
-const width=968,scale=1.4,hubSize=144,maxCardScale=(width-16-48)/(3*156);
+const width=968,scale=1.4,hubSize=144,portGap=5,maxCardScale=(width-16-48)/(3*156);
 const stages=ROLE_ROSTER.map(role=>role.stage);
 const canonicalStage=stage=>ROLE_ROSTER.find(role=>role.role===ownerOf(stage))?.stage;
 const colors=stages.map(stage=>`var(--role-${stage})`);
@@ -9,13 +9,15 @@ const colors=stages.map(stage=>`var(--role-${stage})`);
 const readingOrder=stages.map((_,index)=>index);
 export function orbitGeometry(cardScale=scale){
  cardScale=Math.min(cardScale,maxCardScale);
- const w=156*cardScale,h=108*cardScale,leadWidth=360*cardScale;
+ const w=156*cardScale,h=108*cardScale,leadWidth=324*cardScale;
  // Spread the row only when larger reading sizes need its minimum 24px gaps.
  const step=Math.max(260,w+24),centers=[0,1,2].map(i=>8+w/2+i*step);
  const leadY=20,rowY=leadY+h+64,centerX=centers[0],centerY=leadY+h/2;
  const rects=[{x:centers[2]+w/2-leadWidth,y:leadY,w:leadWidth,h},...centers.map(cx=>({x:cx-w/2,y:rowY,w,h}))];
  const nodes=rects.map((node,i)=>({...node,i,cx:node.x+node.w/2,cy:node.y+node.h/2}));
- return{nodes,hubSize,centerX,centerY,height:rowY+h+24,cardScale};
+ // Balance the rail between the Lead bottom and the three equal top ports.
+ const railY=(leadY+h+rowY-portGap)/2;
+ return{nodes,hubSize,centerX,centerY,railY,height:rowY+h+24,cardScale};
 }
 function cardPort(rect,index,padding){
  return index===0?{x:rect.x-padding,y:rect.y+rect.h/2}:{x:rect.x+rect.w/2,y:rect.y-padding};
@@ -27,9 +29,9 @@ function sealStarts(center,radius){
 const routePoints=(p,q,index,railY)=>index===0?[p,p,q,q]:[p,{x:p.x,y:railY},{x:q.x,y:railY},q];
 const routePath=points=>points.map((p,i)=>`${i?'L':'M'}${p.x} ${p.y}`).join(' ');
 function renderLayer(){
- const {nodes,height,centerX,centerY,hubSize}=orbitGeometry(),center={x:centerX,y:centerY};
+ const {nodes,height,centerX,centerY,hubSize,railY}=orbitGeometry(),center={x:centerX,y:centerY};
  const starts=sealStarts(center,hubSize/2),drawing=nodes.map(n=>{
-  const p=starts[n.i],q=cardPort(n,n.i,5),path=routePath(routePoints(p,q,n.i,nodes[1].y-29));
+  const p=starts[n.i],q=cardPort(n,n.i,portGap),path=routePath(routePoints(p,q,n.i,railY));
   const route=`data-role="${n.i+1}" style="--route-color:${colors[n.i]}"`;
   const border=kind=>`<rect class="badge-border ${kind}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${10*scale}"/>`;
   return `<g class="orbit-route" ${route}><path class="connection" d="${path}"/><path class="connection-glow" d="${path}"/><path class="connection-light" d="${path}"/>${['connection','connection-glow','connection-light'].map(border).join('')}<rect class="port" x="${q.x-1.8}" y="${q.y-1.8}" width="3.6" height="3.6" transform="rotate(45 ${q.x} ${q.y})"/></g>`;
@@ -66,16 +68,20 @@ export function syncAgentNetwork(viewport,motion=null) {
  const geometry=geometryFor(viewport);
  const roster=mix(from.view==='roster'?1:0,to.view==='roster'?1:0),zoom=viewport.clientWidth/width;
  const feedback=viewport.querySelector('.hub-transition-feedback');
- if(feedback){feedback.style.left=`${geometry.centerX*zoom}px`;feedback.style.top=`${geometry.centerY*zoom}px`;feedback.style.transform=`translate(-50%,-50%) scale(${zoom})`;}
+ if(feedback){
+  feedback.style.left=`${geometry.centerX*zoom}px`;feedback.style.top=`${geometry.centerY*zoom}px`;feedback.style.transform=`translate(-50%,-50%) scale(${zoom})`;
+  feedback.style.setProperty('--opening-space-left',`${geometry.centerX}px`);
+  feedback.style.setProperty('--opening-space-right',`${width-geometry.centerX}px`);
+ }
  for(const route of svg.querySelectorAll('.orbit-route')) {
   const i=Number(route.dataset.role)-1,badge=board.querySelector(`.staff-badge[data-agent-stage="${stages[i]}"]`);
   if(!badge)continue;
   const rect=badge.getBoundingClientRect(),p=point(from.starts[i],to.starts[i]);
   const compact={x:rect.left+rect.width/2-ox,y:rect.bottom-oy+3};
-  const full=cardPort({x:rect.left-ox,y:rect.top-oy,w:rect.width,h:rect.height},i,5*zoom);
+  const full=cardPort({x:rect.left-ox,y:rect.top-oy,w:rect.width,h:rect.height},i,portGap*zoom);
   const q={x:compact.x+(full.x-compact.x)*roster,y:compact.y+(full.y-compact.y)*roster};
   // Flatten the two elbows as the board folds into the existing workspace rail.
-  const points=routePoints(p,q,i,(geometry.nodes[1].y-29)*zoom).map((bend,j)=>{
+  const points=routePoints(p,q,i,geometry.railY*zoom).map((bend,j)=>{
    const straight={x:p.x+(q.x-p.x)*j/3,y:p.y+(q.y-p.y)*j/3};
    return{x:straight.x+(bend.x-straight.x)*roster,y:straight.y+(bend.y-straight.y)*roster};
   });
@@ -93,12 +99,52 @@ export function focusAgentNetwork(viewport,stage) {
  const participants=[viewport.dataset?.transferSource,viewport.dataset?.transferDestination].map(canonicalStage);
  for(const badge of board.querySelectorAll('.staff-badge'))badge.classList.toggle('is-transfer-active',Boolean(viewport.dataset?.agentMotion)&&participants.includes(badge.dataset.agentStage));
 }
+// Align the case frame to the fleet and fit whole rows without internal scrolling.
+export function fitCommandCasePreview(viewport){
+ const entry=viewport.closest?.('.command-entry'),rail=entry?.querySelector?.('.command-case-rail'),body=entry?.querySelector?.('.command-case-body');
+ if(!rail||!body||entry.closest?.('.command-home')?.dataset.searchActive==='true')return;
+ const list=rail.querySelector('.command-current-list'),footer=rail.querySelector('footer');
+ if(!list||!footer)return;
+ const anchors=[...viewport.querySelectorAll('.staff-badge')];
+ if(viewport.dataset.agentView==='workspace')anchors.push(viewport.querySelector('.command-agent-panel'));
+ const bounds=anchors.filter(Boolean).map(node=>node.getBoundingClientRect());
+ if(!bounds.length)return;
+ const top=Math.min(...bounds.map(rect=>rect.top)),bottom=Math.max(...bounds.map(rect=>rect.bottom));
+ const naturalTop=body.getBoundingClientRect().top-(Number.parseFloat(body.style.getPropertyValue('--case-frame-offset'))||0);
+ body.style.setProperty('--case-frame-offset',`${top-naturalTop}px`);
+ // An open conversation can grow indefinitely; the case rail stays compact.
+ body.style.setProperty('--case-frame-height',`${viewport.dataset.agentView==='workspace'?360:bottom-top}px`);
+ const rows=[...list.querySelectorAll('.command-list-row')];
+ list.style.flex='0 0 auto';
+ rows.forEach(row=>{row.hidden=false;});
+ const heights=rows.map(row=>row.getBoundingClientRect().height);
+ let cursor=list.getBoundingClientRect().top;
+ const available=rail.getBoundingClientRect().bottom-footer.getBoundingClientRect().height;
+ let full=false;
+ rows.forEach((row,index)=>{
+  full=full||cursor+heights[index]>available;
+  if(full&&row.contains(entry.ownerDocument?.activeElement))footer.querySelector('button')?.focus({preventScroll:true});
+  row.hidden=full;
+  if(!full)cursor+=heights[index];
+ });
+ list.style.flex='';
+}
 export function layoutAgentOrbit(viewport){
  const board=viewport?.querySelector('.agent-orbit');
  if(!board||!viewport.clientWidth)return;
+ // Equal half-perimeters start together at the top centre and meet at the bottom.
+ // Reuse the canvas resize lifecycle so the outline follows growing workspace content.
+ const panel=viewport.querySelector('.command-agent-panel');
+ if(panel?.clientWidth>14&&panel.clientHeight>14){
+  const mid=panel.clientWidth/2,bottom=panel.clientHeight-1;
+  for(const path of panel.querySelectorAll('.agent-panel-outline-light')){
+   const left=path.dataset.outlineSide==='left',edge=left?1:panel.clientWidth-1,corner=edge+(left?6:-6);
+   path.setAttribute('d',`M${mid} 1 H${corner} Q${edge} 1 ${edge} 7 V${bottom-6} Q${edge} ${bottom} ${corner} ${bottom} H${mid}`);
+  }
+ }
  const entry=viewport.closest?.('.command-entry');
  // Below the desktop fit, both columns and their gap contract together.
- if(entry?.clientWidth&&viewport.dataset.agentView==='roster')entry.style.setProperty('--team-tools-scale',String(Math.min(1,entry.clientWidth/900)));
+ if(entry?.clientWidth)entry.style.setProperty('--team-tools-scale',String(Math.min(1,entry.clientWidth/900)));
  const zoom=viewport.clientWidth/width;
  const reading=typeof document==='undefined'?0:Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-step'))||0;
  // Keep badge text readable at smaller desktop widths and honor saved reading size.
@@ -111,13 +157,8 @@ export function layoutAgentOrbit(viewport){
   node.style?.setProperty('--node-width',`${point.w}px`);
  }
  const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;}
- if(entry&&viewport.dataset.agentView==='roster'){
-  // The quiet tools follow the actual card rows without moving the specialist board.
-  const top=viewport.getBoundingClientRect().top-entry.getBoundingClientRect().top;
-  entry.style.setProperty('--team-lead-top',`${top+geometry.nodes[0].y*zoom}px`);
-  entry.style.setProperty('--team-row-gap',`${(geometry.nodes[1].y-geometry.nodes[0].y)*zoom}px`);
- }
  syncAgentNetwork(viewport);
+ fitCommandCasePreview(viewport);
 }
 export function mountAgentOrbit(scope){
  const viewport=scope.querySelector('.agent-orbit-viewport');
@@ -130,6 +171,8 @@ export function mountAgentOrbit(scope){
  // A resize deferred during motion must still settle after the handoff.
  layoutObserver?.observe(viewport,{attributes:true,attributeFilter:['data-agent-motion']});
  observer.observe(viewport);
+ const caseRail=viewport.closest?.('.command-entry')?.querySelector?.('.command-case-rail');
+ if(caseRail)observer.observe(caseRail);
  const focusRole=stage=>{
   const forced=viewport.dataset?.agentMotion?viewport.dataset.transferAgent:null;
   focusAgentNetwork(viewport,forced==='none'?null:forced||stage);

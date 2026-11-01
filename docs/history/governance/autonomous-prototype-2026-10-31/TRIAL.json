@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-31",
+  "kind": "Constructed-data functional validation; not independent research evidence",
+  "approval": {
+    "aed": 10,
+    "requests": 60,
+    "minutes": 45,
+    "first_limit_wins": true
+  },
+  "provider_model": "IFM/K2-Horizon-375B-A23B",
+  "steps": [
+    {
+      "step": "brief independent AI",
+      "status": "completed",
+      "native_status": "succeeded",
+      "reason": null,
+      "input_units": 2926,
+      "output_units": 6220,
+      "latency_ms": 9239,
+      "http_status": null
+    },
+    {
+      "step": "qualification independent AI",
+      "status": "completed",
+      "native_status": "succeeded",
+      "reason": null,
+      "input_units": 2842,
+      "output_units": 3989,
+      "latency_ms": 32765,
+      "http_status": null
+    },
+    {
+      "step": "comparison independent AI",
+      "status": "completed",
+      "native_status": "succeeded",
+      "reason": null,
+      "input_units": 2943,
+      "output_units": 1193,
+      "latency_ms": 2862,
+      "http_status": null
+    },
+    {
+      "step": "outreach independent AI",
+      "status": "completed",
+      "native_status": "succeeded",
+      "reason": null,
+      "input_units": 2882,
+      "output_units": 3666,
+      "latency_ms": 6991,
+      "http_status": null
+    },
+    {
+      "step": "Native qualification",
+      "status": "completed",
+      "native_status": null,
+      "reason": null,
+      "input_units": null,
+      "output_units": null,
+      "latency_ms": null,
+      "http_status": null
+    },
+    {
+      "step": "Native commercial comparison",
+      "status": "completed",
+      "native_status": "decision_ready",
+      "reason": null,
+      "input_units": null,
+      "output_units": null,
+      "latency_ms": null,
+      "http_status": null
+    },
+    {
+      "step": "Unsent supplier draft",
+      "status": "blocked",
+      "native_status": "failed",
+      "reason": "Configured model request failed: HTTP error",
+      "input_units": null,
+      "output_units": null,
+      "latency_ms": 835,
+      "http_status": 400
+    },
+    {
+      "step": "Lead autonomous native coordination",
+      "status": "blocked",
+      "native_status": null,
+      "reason": null,
+      "input_units": null,
+      "output_units": null,
+      "latency_ms": null,
+      "http_status": null
+    },
+    {
+      "step": "Autonomous research on injected synthetic sources",
+      "status": "blocked",
+      "native_status": null,
+      "reason": "'depth'",
+      "input_units": null,
+      "output_units": null,
+      "latency_ms": null,
+      "http_status": null
+    }
+  ],
+  "actual_requests": 5,
+  "successful_conversations": 4,
+  "reported_input_units": 11593,
+  "reported_output_units": 15068,
+  "recorded_aed": "0",
+  "unsettled_requests": 1,
+  "price_basis": "Existing configured AED rates; no independent billing confirmation. One request has no usage receipt.",
+  "model_dispatch": "Disabled after the attempted run. Original attempt, reservation and deadline retained.",
+  "external_supplier_sends": 0,
+  "live_collection": 0,
+  "private_case_processing": 0,
+  "remaining": [
+    "Real-AI RFQ transport needs a fresh bounded validation after usage reconciliation.",
+    "Delegated Lead execution and source-linked Research were not established by this run.",
+    "Independent research quality, target deployment and live supplier authority remain outside this functional prototype."
+  ],
+  "offline_repairs": [
+    "Narrative v4 uses provider-supported JSON transport with full local schema and native citation validation.",
+    "Research inputs use the native ResearchStart model and its defaults.",
+    "Prototype report separates incomplete/held states from completed work."
+  ]
+}

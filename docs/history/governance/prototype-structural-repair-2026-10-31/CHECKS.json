@@ -1,0 +1,73 @@
+{
+  "completed_at": "2026-10-31T16:36:14.042879+00:00",
+  "status": "passed",
+  "backend": {
+    "command": "uv run pytest <disjoint partition of tests/**/test_*.py> -q",
+    "partitioning": "179 test files, four disjoint partitions; full inventory retained in logs/backend-files.json",
+    "passed": 2889,
+    "skipped": 2,
+    "partitions": [
+      {
+        "partition": 0,
+        "files": 45,
+        "exit_code": 0,
+        "passed": 783,
+        "skipped": 0
+      },
+      {
+        "partition": 1,
+        "files": 45,
+        "exit_code": 0,
+        "passed": 717,
+        "skipped": 2
+      },
+      {
+        "partition": 2,
+        "files": 45,
+        "exit_code": 0,
+        "passed": 626,
+        "skipped": 0
+      },
+      {
+        "partition": 3,
+        "files": 44,
+        "exit_code": 0,
+        "passed": 763,
+        "skipped": 0
+      }
+    ]
+  },
+  "frontend": {
+    "check": {
+      "command": "npm run check",
+      "exit_code": 0
+    },
+    "tests": {
+      "command": "npm test",
+      "exit_code": 0,
+      "passed": 1033,
+      "failed": 0,
+      "skipped": 0
+    },
+    "build": {
+      "command": "npm run build",
+      "exit_code": 0
+    }
+  },
+  "diff_check": {
+    "command": "git diff --check",
+    "exit_code": 0
+  },
+  "logs": {
+    "backend-0.log": "c997ae7cf9442d08cead7616c01dd5eb1993213c19cf539194ee1b71a884ce4b",
+    "backend-1.log": "3483e7d662a3fdd0092a00e2a7067be3225e73a59772f39a8b2d079c46b63612",
+    "backend-2.log": "ea21a5290f16ac3fd2e495fd38468408c94dc149f9bd65e53e28bba766af9133",
+    "backend-3.log": "6992d11304e42bf29c7f4a38f94d095ac2678a77c97ab4817eabbf3352061147",
+    "backend-exits.json": "c0f682f0ecc4265795aae080ac6146d80ea3e53292d6cf5f17800cdbd7eeeca0",
+    "backend-files.json": "be50364de810cde5985306bdec7d40a08beff2ad57fe5f9de48c57da5a5170e4",
+    "frontend-build.log": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285",
+    "frontend-check.log": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439",
+    "frontend-tests.log": "ed76c567b17b8fa8853343ef49c9493f52f15e56adb5e1c1adf0a87afe9d1c42"
+  },
+  "limits": "Offline software checks, not independent quality evidence or current real-model validation."
+}

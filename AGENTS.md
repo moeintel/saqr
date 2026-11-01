@@ -6,7 +6,7 @@ This repository is the active source for **Saqr — Autonomous Sourcing Intellig
 
 Use the five main documents linked from [README](README.md):
 
-1. [Master v2.9](docs/reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md): approved scope and single active AI in Production proposal; submission and faculty acceptance unconfirmed.
+1. [Master v3.0](docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md): approved scope and single active AI in Production proposal; submission and faculty acceptance unconfirmed.
 2. [Implementation status](docs/implementation-status.md): built, measured and missing work.
 3. [Architecture](docs/architecture.md): current implementation, explained against code/configuration.
 4. [Runbook](docs/runbook.md): controlled operation, stopping, recovery and upgrade.
@@ -20,7 +20,7 @@ Search `backend/src`, `web/src`, active configuration and current architecture f
 
 Use **Abu Jafar**, **Prof. Manzoor** and **Prof. Artem** in current and future writing. Preserve locked sources, dated approvals and historical quotations exactly. Naming does not imply faculty approval.
 
-The active Master lock is `docs/governance/reference-v2.9/SOURCE_LOCK.json`. Brand authority is `brand/BRAND_LOCK.json`. Original sources, older proposals, protocols, exports and locks remain exact. Preserve an approved source and its lock rather than rewriting history; a proposal revision needs separate approval.
+The active Master lock is `docs/governance/reference-v3.0/SOURCE_LOCK.json`. Brand authority is `brand/BRAND_LOCK.json`. Original sources, older proposals, protocols, exports and locks remain exact. Preserve an approved source and its lock rather than rewriting history; a proposal revision needs separate approval.
 
 All movable old records live in [History](docs/history/README.md). Five directory aliases preserve original governance/review/archive lookup paths without duplicate bodies. Protected originals and app-bound reader assets retain required paths. Current guides may cite a specific immutable plan or execution edition in History without making the whole archive current.
 
@@ -38,7 +38,7 @@ Read-only inspection and separate review artifacts may proceed. Existing explici
 
 ## Product and coding boundaries
 
-Preserve one durable sourcing case, evidence and current state, four specialist roles with five independent capabilities, shared Model Service, ACC interventions when needed, deterministic commercial controls, controlled actions and buyer authority. The current roles are Sourcing Lead (Brief and coordination), Supplier Intelligence (separate Research and Qualification tools), Commercial Intelligence, and Supplier Engagement & Negotiation. `backend/src/saqr/contracts/agent_roles.json` is the single role contract. Master v2.9 retains its original five-role proposal until a separately approved proposal revision. Explicit finite case delegation is separate from independent specialist use.
+Preserve one durable sourcing case, evidence and current state, four specialist roles with five independent capabilities, shared Model Service, ACC interventions when needed, deterministic commercial controls, controlled actions and buyer authority. The current roles are Sourcing Lead (Brief and coordination), Supplier Intelligence (separate Research and Qualification tools), Commercial Intelligence, and Supplier Engagement & Negotiation. `backend/src/saqr/contracts/agent_roles.json` is the single role contract. Master v3.0 adopts this four-role design; original Master v2.9 and its exports remain exact historical authority. Explicit finite case delegation is separate from independent specialist use.
 
 1. Inspect relevant files and state what exists and the smallest planned change before coding. Reuse existing code; keep it lean, explicit and boring. Avoid unnecessary layers, future features, unrelated refactors and naive hardcoding.
 2. Keep business logic deterministic where possible; use models for language/reasoning. Keep K2 and provider-specific logic behind replaceable `model_service`. One validated runtime model is the initial implementation; more routing needs measured justification.

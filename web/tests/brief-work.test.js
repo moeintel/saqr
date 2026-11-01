@@ -3,22 +3,34 @@ import assert from 'node:assert/strict';
 import {createBriefWork,renderBriefWork} from '../src/cases/brief-work.js';
 import {completeBriefAiStep} from '../src/cases/brief-chat.js';
 
-test('elapsed time never invents stages; finish stops the clock and preserves the observed trail',()=>{
+test('successful feedback is small, keeps only the observed current step and expires',()=>{
   let now=0,tick,cancelled=0,last;const work=createBriefWork({now:()=>now,schedule:fn=>(tick=fn,7),cancel:id=>{assert.equal(id,7);cancelled++;},render:value=>{last=value;}});
   work.begin('case-a');work.step('Saving approval');now=23000;tick();
   assert.equal(last.elapsed,23);assert.deepEqual(last.steps,['Saving approval']);assert.equal(last.caseId,'case-a');
   work.step('Checking current case');work.step('Checking current case');assert.equal(last.steps.length,2);
-  work.finish();assert.equal(cancelled,1);assert.equal(last.active,false);now=90000;work.sync();assert.equal(last.elapsed,23);
-  assert.match(renderBriefWork(last),/>Saved</);assert.doesNotMatch(renderBriefWork(last),/ open|aria-current="step"/);
+  work.finish();assert.equal(cancelled,0);assert.equal(last.active,false);
+  assert.match(renderBriefWork(last),/>Saved</);assert.doesNotMatch(renderBriefWork(last),/<ol|<section|<time/);
+  now=24999;tick();assert.equal(last.active,false);assert.equal(last.elapsed,23);
+  now=25000;tick();assert.equal(last,null);assert.equal(cancelled,1);
 });
 test('failed work remains an attention state and a new operation gets a fresh clock and case',()=>{
   let last;const work=createBriefWork({now:()=>100,schedule:()=>1,cancel:()=>{},render:value=>{last=value;}});
   work.begin('a');work.step('Preparing a reply');work.fail();work.finish();assert.match(renderBriefWork(last),/Step needs attention/);
   work.begin('b');assert.equal(last.failed,false);assert.equal(last.caseId,'b');assert.deepEqual(last.steps,[]);work.finish();
 });
-test('work labels remain escaped and active work has an accessible current stage',()=>{
+test('current work remains escaped without a persistent checklist or elapsed counter',()=>{
   const html=renderBriefWork({active:true,elapsed:9,steps:['Saved','Checking <img src=x onerror=x>']});
-  assert.match(html,/aria-current="step"/);assert.match(html,/aria-label="Elapsed time"/);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img|<details|<summary/);assert.match(html,/class="brief-work-status"/);
+  assert.match(html,/data-brief-work-label/);assert.match(html,/typing-dots/);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img|<details|<summary|<ol|<time/);assert.match(html,/brief-work-status is-active/);
+});
+
+test('a new message cancels the old receipt expiry and failures never fade',()=>{
+  let now=0,tick,last,cancelled=0;
+  const work=createBriefWork({now:()=>now,schedule:fn=>(tick=fn,1),cancel:()=>cancelled++,render:value=>last=value});
+  work.step('First message saved','a');work.finish();
+  now=1900;work.begin('b');assert.equal(cancelled,1);work.step('Preparing a reply');
+  now=5000;tick();assert.equal(last.active,true);assert.equal(last.caseId,'b');
+  work.fail();work.finish();now=90000;work.sync();assert.equal(last.failed,true);assert.equal(last.active,false);
+  assert.match(renderBriefWork(last),/Step needs attention/);assert.equal(cancelled,2);
 });
 test('real approval, fresh-state check and one dispatch advance only at their awaited boundaries',async()=>{
   const digest='a'.repeat(64),binding='b'.repeat(64),steps=[];let approve,read,reply;

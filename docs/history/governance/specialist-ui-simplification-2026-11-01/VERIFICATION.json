@@ -1,0 +1,35 @@
+{
+  "focused_web": {
+    "passed": 65,
+    "failed": 0,
+    "log": "/tmp/saqr-specialist-ui-focused.log"
+  },
+  "syntax_check": {
+    "passed": true,
+    "log": "/tmp/saqr-specialist-ui-check.log"
+  },
+  "full_web": {
+    "passed": 1059,
+    "failed": 0,
+    "log": "/tmp/saqr-specialist-ui-full-web.log"
+  },
+  "build": {
+    "passed": true,
+    "log": "/tmp/saqr-specialist-ui-build.log"
+  },
+  "source_whitespace_check": true,
+  "browser_verification": "Parent verified4352 Research: redundant section absent; fleet/tabs/Connections/review controls intact.",
+  "model_requests": 0,
+  "private_state_changes": 0,
+  "restart_push_merge": false,
+  "spacing_followup": {
+    "scope": "14px inline margin only between adjacent requirement and coverage review actions; editor container is not flex",
+    "focused_passed": 65,
+    "syntax": true,
+    "build": true,
+    "focused_log": "/tmp/saqr-specialist-ui-spacing-focused.log",
+    "check_log": "/tmp/saqr-specialist-ui-spacing-check.log",
+    "build_log": "/tmp/saqr-specialist-ui-spacing-build.log",
+    "final_full_web": "Parent will run after this follow-up; prior complete1059 pass retained."
+  }
+}

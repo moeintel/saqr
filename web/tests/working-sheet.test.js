@@ -33,10 +33,10 @@ test('Qualification asks for confirmation only when the native brief is unconfir
  const requirements=[{key:'seat',label:'Seat height',mandatory:true,value:44}],record={...data,requirements:{requirements}};
  assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Review supplier evidence against your confirmed requirements/);
  assert.match(renderWorkingSheet({...record,goal_first:{confirmed_requirement_version:2}},'qualification'),/class="sheet-summary">Review supplier evidence against your confirmed requirements/);
- assert.doesNotMatch(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Confirm the brief/);
- assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:null}},'qualification').summary,/Confirm the brief/);
+ assert.doesNotMatch(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Confirm the case requirements/);
+ assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:null}},'qualification').summary,/Confirm the case requirements/);
  assert.match(sheetModel(record,'qualification').summary,/Review supplier evidence against your confirmed requirements/);
- assert.match(sheetModel(data,'qualification').summary,/Confirm the brief/);
+ assert.match(sheetModel(data,'qualification').summary,/Confirm the case requirements/);
 });
 test('empty Outreach is not saved work and actual messages or selected saved wording retain their state',()=>{
  assert.equal(sheetModel(data,'outreach').status,'Not started');

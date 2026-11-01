@@ -1,0 +1,75 @@
+{
+  "basis": "Existing uncommitted OpenAI candidate and sidebar switch; this audit is a later bounded delta.",
+  "files": [
+    {
+      "path": "backend/src/saqr/model_service/readiness.py",
+      "sha256": "a89b293bdbd22e7e4d0cf1759600fc06aa61b5ccb453eb587daabdace2d2b43a",
+      "predecessor": "before/backend/src/saqr/model_service/readiness.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "aa7108991bdf5634fcb0e25e6eef259572a74dce206f13c19fde034e6142dd74",
+      "predecessor": "before/backend/src/saqr/model_service/service.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "sha256": "04cfacb6aedb0b00a4a1e9a10a631de7bb46e856fd4da77359ed7c949ba898a5",
+      "predecessor": "before/backend/src/saqr/api/app.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/prototype.py",
+      "sha256": "afe4e6624f1363fd25710a00ce0931dff0a660c51c72308c93f35cd5ebf370b0",
+      "predecessor": "before/backend/src/saqr/prototype.py.gz"
+    },
+    {
+      "path": "backend/src/saqr/api/documentation-files.json",
+      "sha256": "ff3cf0c5f853d5434b93166ca5035855266455ac24da2bd2d610cc07f6ff5a27",
+      "predecessor": "before/backend/src/saqr/api/documentation-files.json.gz"
+    },
+    {
+      "path": "web/src/components/workspace-ai-switch.js",
+      "sha256": "9e11cad674a3b53ef577b8f4d499ea12efe28f562302d80fb1c6e2ad2aeada11",
+      "predecessor": "before/web/src/components/workspace-ai-switch.js.gz"
+    },
+    {
+      "path": "web/tests/workspace-ai-switch.test.js",
+      "sha256": "8a9212585b684152daef02804dd330875acefc52861e17e3338c97afc97bf215",
+      "predecessor": "before/web/tests/workspace-ai-switch.test.js.gz"
+    },
+    {
+      "path": "tests/integration/test_ai_assistance_readiness.py",
+      "sha256": "43017166822373f0f32f47aee68b96c6386bc08608f4dba7c4d10d77e9806c8a",
+      "predecessor": "before/tests/integration/test_ai_assistance_readiness.py.gz"
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "431da14dce344d725c92386914deabf4269721b946ec84253a746c2fdcdef105",
+      "predecessor": "before/docs/architecture.md.gz"
+    },
+    {
+      "path": "docs/runbook.md",
+      "sha256": "170af90a6c9c9122d78c55eb3491d4aebe352c3c38886e3f2922da92494f7037",
+      "predecessor": "before/docs/runbook.md.gz"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "sha256": "972b6e68d083afd3118fec440a5b66bf23a9783b790569980f4b396f7f0175e5",
+      "predecessor": "before/docs/implementation-status.md.gz"
+    },
+    {
+      "path": "web/src/agents/guide-content.js",
+      "sha256": "e579453d5d0b4a5ece57de09d9ec93d46d4e3f7bc8a7267f7a0e25c5315b48a3",
+      "predecessor": "before/web/src/agents/guide-content.js.gz"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai.py",
+      "sha256": "fd82921e57ca711e50d476a00ee2aeb8e06b807993c4232045739e9f6e4bdd99",
+      "predecessor": "before/backend/src/saqr/model_service/providers/openai.py.gz"
+    },
+    {
+      "path": "tests/unit/test_openai_provider.py",
+      "sha256": "024823d7f3087e91f865843cfa0085ef42c2ceaa87b3ed6c08dd1e3d2cd1d4a9",
+      "predecessor": "before/tests/unit/test_openai_provider.py.gz"
+    }
+  ]
+}

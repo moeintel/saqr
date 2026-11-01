@@ -1,0 +1,37 @@
+{
+  "authority": "User: each case two rows, fill to the fleet margin, rest in View all.",
+  "before": "Wrapping titles produce variable-height rows; preview candidates capped at six.",
+  "after": "One title line and one status line per case; fit as many complete rows as the measured fleet frame allows. Remaining cases are reachable through the existing View all action. Full text preserved in accessible names and hover details.",
+  "representations": [
+    "web/src/cases/desk.js",
+    "web/src/components/workspace-shell.js",
+    "web/src/workspace-appearance.css",
+    "web/tests/case-ticker.test.js",
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "docs/implementation-status.md"
+  ],
+  "excluded": [
+    "Specialist geometry and motion",
+    "Case data, ordering, permissions, backend and live operations",
+    "Locked proposals, branding, exports, push, merge and deployment"
+  ],
+  "before_sha256": {
+    "web/src/cases/desk.js": "2736b84e12de7964fd3f277905d1827863700c7718acbd6cbea9a33d30a32ac3",
+    "web/src/components/workspace-shell.js": "8551caa57e536bf8be2b353d034b25f8d298c0250abdb7d736d5853ba6bd6d34",
+    "web/src/workspace-appearance.css": "7c1f5038b41afab6c6bc67069206087eb701f9461d3ca144eb987780378e4825",
+    "web/tests/case-ticker.test.js": "a5a3609ad6a0111229ee0ea18283c1a203d5e38c77a5f8bde449237b14b5dc48",
+    "docs/architecture.md": "534dcb83f363a175c9becc0b6fa7e824d0dfc11c7b129be7459789a53f13c39e",
+    "docs/runbook.md": "17d066f59cb37c8348604d596ef6ffe06435fd1b2032ee5d54dde20b8c888101",
+    "docs/implementation-status.md": "a24fdc3f40e6268b92f8341241ac4e7f4517def9afa7026eab1e99696a3b4f3a"
+  },
+  "after_sha256": {
+    "web/src/cases/desk.js": "083225219d825018518210a694a0014826ad978155f02fb3c14368f1d9cee13f",
+    "web/src/components/workspace-shell.js": "63e7fa5cc783d55beb31c1ec18c9d87d0bfe6b9e6182b0185cfaca8d486d19dc",
+    "web/src/workspace-appearance.css": "51bf74ee7c408f8af1843e10c6b13d9b897469c2facbd096ad974162487607fc",
+    "web/tests/case-ticker.test.js": "3702321be1a147d7cccab84638356960138de618d0e65ea1ebffed4db0932b0e",
+    "docs/architecture.md": "a09ecc65b5e60f8f005e334806bdf32d20acd9b9b6a89400d02c185888ec7bca",
+    "docs/runbook.md": "e85b033f3ff9d8a5158302bcfa4a973235442fd1dc0c1084118af4a53ad76721",
+    "docs/implementation-status.md": "364b44726493a7664fcbc039e4cd94e3b79d8e5f9c74c764480971cdd9bd48cf"
+  }
+}

@@ -1,0 +1,9 @@
+# Approved scope · 1 November 2026
+
+The user requested the remaining full-document and end-to-end workflow repairs, preservation of independent specialist use, complete verification before push/merge, and feature/agent performance reporting. The separate real-provider run approval is finite: this supplied document with existing IFM, AED 3 internal accounting estimate, 32 requests and 20 minutes, synthetic supplier evidence/replies only.
+
+Before: one Lead response accepted at most 40 facts/64 KB; large saved scopes could not prepare through AI. Research schemas/screening rejected more than 40 conditions. Preparation usage assumed one model attempt. After: immutable finite text packets stage outputs, preserve existing facts/questions, and apply one native proposal only on complete success. Each packet has an accounted native attempt; failures and interrupted work never replay. The research condition envelope matches the 256-fact native brief while retaining all existing prompt/source/output/runtime bounds. Original-file coverage review and buyer confirmation remain independent gates. Shared guides and native metadata are synchronized.
+
+Required representations: Lead workflow and additive migration; shared Model Service completion proof/recovery; native preparation projection and whole-numeral source checks; Research schema/order/screening and complete condition-linked question packs; declared Model Service writing bounds; Brief metadata/progress; current architecture/status/runbook/prototype/team guide; focused current tests and exact predecessor references for dated tests.
+
+Exclusions: canonical proposal, original locks/exports, commercial scoring rules, external sends, live supplier collection, purchases, primary checkout/runtime activation, deployments, new model routing or training. No private case/database/document/credential is copied into this review.

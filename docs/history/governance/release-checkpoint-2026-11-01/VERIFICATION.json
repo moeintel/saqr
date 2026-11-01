@@ -1,0 +1,113 @@
+{
+  "status": "Software checkpoint verified; original SOW and production acceptance remain open",
+  "backend": {
+    "unique_verified_passed": 3089,
+    "skipped": 2,
+    "collected": 3091,
+    "files": 188,
+    "command": "cd backend && uv run pytest -c pyproject.toml -o addopts= -q <six disjoint file groups covering every collected test file>",
+    "initial_full_run": {
+      "groups": [
+        {
+          "group": 0,
+          "exit_code": 0,
+          "collected": 516
+        },
+        {
+          "group": 1,
+          "exit_code": 0,
+          "collected": 515
+        },
+        {
+          "group": 2,
+          "exit_code": 0,
+          "collected": 515
+        },
+        {
+          "group": 3,
+          "exit_code": 0,
+          "collected": 515
+        },
+        {
+          "group": 4,
+          "exit_code": 1,
+          "collected": 515
+        },
+        {
+          "group": 5,
+          "exit_code": 0,
+          "collected": 515
+        }
+      ],
+      "files": 188,
+      "collected": 3091,
+      "frozen_source_unchanged": true,
+      "changed_during_run": []
+    },
+    "initial_counts": {
+      "passed": 3088,
+      "skipped": 2,
+      "failed": 1
+    },
+    "failure": "Exact-file navigation returned 404 for the new verification JSON registered before creation; artifact now exists.",
+    "followup": {
+      "command": "cd backend && uv run pytest -c pyproject.toml -o addopts= -q ../tests/integration/test_documentation_navigation.py",
+      "passed": 25,
+      "failed": 0
+    },
+    "backend_and_python_test_sources_unchanged_after_full_run": true,
+    "post_run_source_change": [
+      "web/src/agents/conversation.js"
+    ]
+  },
+  "web": {
+    "passed": 1077,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "scope": "Complete suite repeated after the final Active Master v3.0 method label and its existing assertion were corrected."
+  },
+  "integrity": {
+    "reference_and_style": {
+      "reference_and_style_hashes_checked": 10,
+      "failures": [],
+      "canonical_reader_markdown_exact": true,
+      "role_contract_unchanged_from_main": true,
+      "preserved_brand_style_exports_v29_unchanged_from_main": true
+    },
+    "brand": {
+      "files_checked": 59,
+      "missing": [],
+      "failures": []
+    },
+    "predecessors_checked": 50,
+    "predecessor_failures": [],
+    "source_inventory": "SOURCE_INVENTORY.json"
+  },
+  "hygiene": {
+    "cumulative_paths_scanned": 828,
+    "secret_like_tokens_or_private_file_paths": [],
+    "original_long_document_paragraphs_checked": 172,
+    "original_long_document_paragraph_hits": [],
+    "scope": "Pattern/path and exact long-paragraph checks, including decompressed predecessor files; not a claim of exhaustive sensitive-content detection.",
+    "whitespace_check": {
+      "active_and_non_patch_artifacts": "passed",
+      "preserved_patch_artifacts": "Four exact unified patches retain blank context-line spaces; all parse with git apply --numstat. No code whitespace exception.",
+      "final_published_artifact_test": "1 passed after final report/verification files existed"
+    }
+  },
+  "model_requests_this_audit": 0,
+  "original_sow_final_revision_complete": false,
+  "runtime": {
+    "stopped": true,
+    "attempt_count": 57,
+    "native_deadline_utc": "2026-11-01T00:37:30.208070+00:00",
+    "restarted_this_audit": false
+  },
+  "browser": "Real case opened; four specialist cards, saved document/failures, Working v5 unconfirmed, AI session ended and case-data approval blockers visible; no message sent.",
+  "publication": {
+    "authorized": "Latest explicit user instruction to push and merge the verified engineering checkpoint",
+    "not_authorized": "New model allowance, private source sharing, real supplier contact, purchase or deployment",
+    "actual_merge_record": "Use Git history and the attached pull request for the final publication SHA and time."
+  }
+}

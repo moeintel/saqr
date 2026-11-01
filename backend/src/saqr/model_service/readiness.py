@@ -16,6 +16,26 @@ class AssistanceBlocked(ValueError):
         self.status = status
 
 
+def execution_blocker(model, *, case_id=None, task=None):
+    """Only application-owned codes may leave a local execution wrapper."""
+    messages = {
+        'session_closed': ('AI session ended', 'The approved AI session has ended. Your message is saved. The on/off switch cannot renew a finished allowance.'),
+        'validation_only': ('Test workspace', 'This workspace only permits its scripted AI test. Ordinary chat needs a separately approved interactive session; your message is saved.'),
+        'session_inputs_changed': ('AI session needs review', 'The case data is outside this AI session’s approved scope. Your message is saved; no request was sent.'),
+        'session_busy': ('AI session busy', 'An earlier request or its usage needs to settle before another request can start.'),
+    }
+    try:
+        check = getattr(model, 'execution_blocker', None)
+        code = check(case_id=case_id, task=task) if callable(check) else None
+        if code is None:
+            return None
+        title, detail = messages[code]
+    except Exception:
+        return dict(code='checks_unavailable', title='AI checks unavailable',
+                    detail='The AI session could not be verified. Your saved message is kept; check again before sending.', action='review')
+    return dict(code=code, title=title, detail=detail, action='review')
+
+
 def assistance_status(repository, model, case_id, *, actor=None, task='agent_conversation', request=None):
     # A failed setup inspection must not make the saved case unreadable or permit sending.
     try:
@@ -48,9 +68,12 @@ def _assistance_status(repository, model, case_id, *, actor=None, task='agent_co
             actor = actor_for(repository, case_id, actor)
         except (ValueError, KeyError, PermissionError):
             block('case_access', 'Read-only access', 'Your account cannot start AI work in this case.')
+    restriction = execution_blocker(model, case_id=case_id, task=task)
+    if restriction:
+        blocks.append(restriction)
     control = repository.database.fetch_one('SELECT state,policy_json FROM runtime_control WHERE id=1')
     if control and control['state'] != 'accepting':
-        block('dispatch_paused', 'AI work paused', 'New AI work is paused for this workspace. A Release Owner can review it in Operations.', 'operations')
+        block('dispatch_paused', 'AI work paused', 'New AI work is off. A workspace owner can use AI work above Settings to turn it on; case approvals and valid allowances still apply.', 'operations')
     if model.accounting_blocked:
         block('accounting', 'Usage needs review', 'Saved AI usage needs recovery before another request can run.', 'operations')
     if model.kind not in {'live', 'replay'}:

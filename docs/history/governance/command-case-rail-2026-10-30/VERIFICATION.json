@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-30",
+  "checks": {
+    "npm_run_check": "passed",
+    "npm_test": {
+      "passed": 1027,
+      "failed": 0
+    },
+    "npm_run_build": "passed",
+    "git_diff_check": "passed",
+    "protected_records": {
+      "matched": 180,
+      "changed": 0
+    }
+  },
+  "browser": {
+    "live": "Existing localhost Command with empty saved portfolio; All cases opens Cases; labelled ! opens with Enter and closes with Escape.",
+    "synthetic": "Isolated 1064px application layout with 12 synthetic cases; every case remains available; long title wraps; rail/panel horizontal scrollWidth equals clientWidth. Light appearance and dark compact sidebar inspected. Preview files and tab removed, no case/API mutations.",
+    "map_before": {
+      "svg_width": 696.8516845703125,
+      "svg_height": 368.0037231445313,
+      "canvas_height": 415.99810791015625
+    },
+    "map_after": {
+      "svg_width": 1045.2774658203125,
+      "svg_height": 552.0055541992188,
+      "canvas_height": 600
+    },
+    "heading_top_before_and_after": 884.0484619140625,
+    "map_panel_header_canvas_controls_border_width": "0px"
+  },
+  "limitations": [
+    "Synthetic populated layout does not establish backend case quality or production readiness. No live collection, models, supplier sends, purchases or private-data operations."
+  ]
+}

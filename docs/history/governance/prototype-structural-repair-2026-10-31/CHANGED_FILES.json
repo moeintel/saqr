@@ -1,0 +1,92 @@
+[
+  {
+    "path": "backend/src/saqr/prototype_workspace.py",
+    "before": "b9a1f68c7838ee1c1096c67d649fbd80d1ae78c8acac4033b6aa14ec186a6e87",
+    "after": "80be272a6627776ab571512b022ce8263b76f081a9fbcda392aba083fde54616"
+  },
+  {
+    "path": "scripts/run_prototype.py",
+    "before": "f92ff251ce15735ae98a3403102dbd8a03e3ddee8ccfe51343f8e010f543a35f",
+    "after": "336d97ab5a8ada97eca3b1c60d93672e7934f3db7a9f3674a479e17945e3c242"
+  },
+  {
+    "path": "backend/src/saqr/workflows/lead_decision.py",
+    "before": "682021d46fd60ebbe606fb39079239615421d18683cf319bb8ba1eabc8262c7f",
+    "after": "d8326868e3c9513a2c3d403aa1a7d862e31db3dd04bd07f302184e9576d0ad97"
+  },
+  {
+    "path": "backend/src/saqr/workflows/lead_review.py",
+    "before": "ca60da4b9cf968866ceadbd909be3b5f37ba01b3b70259a63ff92c15dfa0627a",
+    "after": "a542185991c39783ae4d8f8e6cb11dcc464b66dd84c5b52f80d773268a1d6087"
+  },
+  {
+    "path": "backend/src/saqr/contracts/lead.py",
+    "before": "514e86bd86f4aa08464e9f129fe7f311f005cff179c03a9d0d80c9ab7988819e",
+    "after": "a655a23d9f7dcf2ce0b3656808d02e4ac3d71f76e6d2eea6dc255956764e6d8c"
+  },
+  {
+    "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "before": "f4b941aeb2e34fd27cdc99f9379b827bd0c31106616dc253c57879bfe2967bd5",
+    "after": "0367b35d005cda74fe8cea71d5ba454c1e5b5878d56db60d38affbfc696e67c7"
+  },
+  {
+    "path": "backend/src/saqr/workflows/market_research.py",
+    "before": "e1939967a7bd33183c7a119610f329140107ff01966b4ed176d9334e2150e15c",
+    "after": "a0b04fcf3d3cb324197c9a4528f94044176337dfc04b0bb27891f5462d649732"
+  },
+  {
+    "path": "tests/integration/test_prototype_workspace.py",
+    "before": "e7ed7fe7cd5552cf8ddf85b9128c7b0a96c26aa34971783d29dd28ac90f7ca8e",
+    "after": "f92363c7698586e47cf4712a53efb2ee13d972ca18327328f898a959fc05d7c0"
+  },
+  {
+    "path": "tests/integration/test_prototype_transport.py",
+    "before": "cb37199de719d125785bf480e507d23321d43a07ad4e816c298c99e7f81fa700",
+    "after": "176abd0fd2c947657732c1e6df25a6af0b647dc25aa0ac5bb9e2a8f608184692"
+  },
+  {
+    "path": "tests/integration/test_lead_decisions.py",
+    "before": "dffc1a77dd6eb708c60643aef2867871297cfc78e1d0c22abd11f8cb4da18f3c",
+    "after": "edfcea7933747366f9ef60d77a14c0b426421c89b943f1632b06c86d23d73d57"
+  },
+  {
+    "path": "docs/architecture.md",
+    "before": "505d009398a7061965dbf30dca10932a5b4f50e49d37b8941f6beeb00f5e5cb7",
+    "after": "cb06a6185a6f628e2745839f96dd84cd26ff10cb29688ccecf7c38a9591346d8"
+  },
+  {
+    "path": "docs/implementation-status.md",
+    "before": "7388e591986a3b53ed161df3ecf59dceadbe13b835474d40064b2b190ffee5b2",
+    "after": "06e1160988386871f7b277f3aaaf7b4dfbdbed23137faf75c860dc81e40b7bef"
+  },
+  {
+    "path": "docs/runbook.md",
+    "before": "77063a8b1ff57cdb85da276926e74c4f91d237f4dad4dbaa63c939e108eff600",
+    "after": "e3f483d4af88e5b44bd5905ded5bbf00f746d0d4bc97c571af3837f9c6692848"
+  },
+  {
+    "path": "docs/prototype.md",
+    "before": "9fa2074d2230ea4fef2e6b579c2f7e86d0747438aea39c91ba7d4abf9719d5c2",
+    "after": "fafceb0ef225ade5ff89c82b2c50a9bd82522fcbdc6a2f860a5f5d31dae714ac"
+  },
+  {
+    "path": "backend/src/saqr/prototype.py",
+    "before": "21debf07c031ba18e9d4eebcf08c50a888079514195c483a357cc3f19f6dfbd4",
+    "after": "afe4e6624f1363fd25710a00ce0931dff0a660c51c72308c93f35cd5ebf370b0"
+  },
+  {
+    "path": "backend/src/saqr/model_service/validation.py",
+    "before": null,
+    "after": "f234f731299f4faf3be680fd9857618d2aaa6037195801a96929bbcee63435c9"
+  },
+  {
+    "path": "tests/unit/test_schema_diagnostics.py",
+    "before": null,
+    "after": "4fcd9d1c826245f1fce177c62ae8333c539d628fb6ae38a0d21bb364bb62575c"
+  },
+  {
+    "path": "tests/integration/test_prototype_unified.py",
+    "before": null,
+    "after": "de02e44ef9d7f8901646e73379c68ff0934a9926197b8056bfd72b12f7fd26dc"
+  }
+]

@@ -21,6 +21,37 @@ def _check_archive_budget(archive: zipfile.ZipFile) -> None:
         raise UnsupportedDocument("Office document expands beyond the 25 MB read limit")
 
 
+def _word_text(xml_bytes: bytes) -> str:
+    """Join Word runs within paragraphs and retain paragraph and cell boundaries.
+
+    Run boundaries are formatting details, not word or sentence boundaries.
+    Walk the XML once, including text in nested drawing paragraphs; never
+    silently drop a text run when processing a table or text box.
+    """
+    namespace = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    tag = lambda name: f"{{{namespace}}}{name}"
+    parts: list[str] = []
+    stack = [(ElementTree.fromstring(xml_bytes), False)]
+    while stack:
+        node, closing = stack.pop()
+        if closing:
+            if node.tag in {tag('p'), tag('tr')}:
+                parts.append('\n')
+            elif node.tag == tag('tc'):
+                parts.append('\t')
+            continue
+        if node.tag == tag('t'):
+            parts.append(node.text or '')
+        elif node.tag == tag('tab'):
+            parts.append('\t')
+        elif node.tag in {tag('br'), tag('cr')}:
+            parts.append('\n')
+        else:
+            stack.append((node, True))
+            stack.extend((child, False) for child in reversed(node))
+    return ''.join(parts).strip('\n\t')
+
+
 def extract_text(path: str | Path, media_type: str) -> str:
     file_path = Path(path)
     suffix = file_path.suffix.lower()
@@ -37,8 +68,16 @@ def extract_text(path: str | Path, media_type: str) -> str:
     if suffix == ".docx" or media_type == "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
         with zipfile.ZipFile(file_path) as archive:
             _check_archive_budget(archive)
-            root = ElementTree.fromstring(archive.read("word/document.xml"))
-        return "\n".join(node.text or "" for node in root.iter() if node.tag.endswith("}t"))
+            body = _word_text(archive.read("word/document.xml"))
+            extras = []
+            # Word stores these text-bearing parts outside document.xml. Label
+            # each separately; their presence is not proof of page placement.
+            for member in sorted(archive.namelist()):
+                if (member.startswith(('word/header', 'word/footer')) or member in {'word/footnotes.xml', 'word/endnotes.xml'}) and member.endswith('.xml'):
+                    text = _word_text(archive.read(member))
+                    if text.strip():
+                        extras.append(f"[Word {Path(member).stem}]\n{text}")
+        return '\n\n'.join([body, *extras])
     raise UnsupportedDocument(f"Unsupported document type: {media_type or suffix}")
 
 

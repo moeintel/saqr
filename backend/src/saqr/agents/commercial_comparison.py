@@ -7,7 +7,7 @@ from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-from saqr.domain.models import GateStatus, QuoteValue, SupplierComparison
+from saqr.domain.models import GateResult, GateStatus, QuoteValue, SupplierComparison
 from saqr.agents.qualification import evidence_gates, expired
 from saqr.contracts.commercial import CommercialOffer
 from saqr.agents.commercial_analysis import analyse_offer
@@ -40,6 +40,7 @@ def compare(
     buyer_questions: list[str] | None = None,
     source_pages_by_document: dict[str, list[dict]] | None = None,
     completion: dict | None = None,
+    document_review_incomplete: bool = False,
 ) -> dict[str, Any]:
     rows: list[SupplierComparison] = []
     commercial_results: dict[str, dict] = {}
@@ -51,6 +52,10 @@ def compare(
         )
         quote_source = next((item for item in evidence if quote and item["id"] == quote.get("source_evidence_id")), None)
         gates, current_quote_source = evidence_gates(requirements, supplier["id"], evidence, quote)
+        if document_review_incomplete:
+            gates.append(GateResult('document:coverage', 'Selected extracted text review', GateStatus.UNKNOWN,
+                'All selected extracted text reviewed', None,
+                'Review all selected document text and confirm its linked requirements before relying on this comparison.', None))
 
         unknowns: list[str] = []
         preferences, preference_unknowns = preference_scores(requirements, supplier["id"], evidence, quote)

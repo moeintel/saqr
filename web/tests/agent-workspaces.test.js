@@ -11,7 +11,7 @@ const data = {id:'case',title:'Photography',description:'Photograph a two-day co
 test('every specialist method names the active proposal and keeps quality claims bounded',()=>{
   for(const {stage} of AGENTS){
     const html=renderAgentMethod(stage);
-    assert.match(html,/Active Master v2\.9/);assert.match(html,/Local checks do not establish live quality/);
+    assert.match(html,/Active Master v3\.0/);assert.match(html,/Local checks do not establish live quality/);
     assert.doesNotMatch(html,/Master Proposal v1\.7|Market Research core v1\.2/);
   }
 });
@@ -234,4 +234,13 @@ test('the purchasing requirement summary preserves minimum, maximum and inclusio
  {key:'scope',label:'Scope',value:'Edited images',operator:'contains',mandatory:false}
  ]}},'agent-brief');
  assert.match(html,/<dd>At least 2<\/dd>/);assert.match(html,/<dd>At most 7 days<\/dd>/);assert.match(html,/<dd>Includes Edited images<\/dd>/);assert.match(html,/Must-have/);assert.match(html,/Preference/);
+});
+
+test('routine saved headers stay quiet while work and attention remain visible',()=>{
+  for(const stage of ['brief','qualification','comparison','outreach']){
+    const idle=renderAgentHeader({...data,agent_conversations:[]},stage);
+    assert.match(idle,/<span class="agent-heading-state" hidden data-work-state="saved"/);
+    const failed=renderAgentHeader({...data,agent_conversations:[{agent:stage,status:'failed'}]},stage);
+    assert.match(failed,/<span class="agent-heading-state"  data-work-state="attention"/);
+  }
 });

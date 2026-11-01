@@ -115,35 +115,35 @@ test("completion fallback and expired refresh remove transient layers", async ()
   assert.equal(next.removed, true);
 });
 
-test("resize rejects corrupt storage and uses the approved shorter starting height", () => {
+test("resize rejects corrupt storage and uses the 50% larger fitted drawing", () => {
   for (const raw of [null, "bad", "null", '{"width":-99,"height":"400"}', '{"width":1e999}']) {
     assert.deepEqual(readMapSize(raw), { width: 0, height: 0 });
   }
   const base = mapGeometry(1100, { width: -900, height: NaN });
-  assert.equal(base.width, (1100 - 16) * 9 / 14);
-  assert.equal(base.height, 416);
-  assert.equal(base.minimumHeight, 416);
+  assert.equal(base.width, (1100 - 16) * 9 / 14 * 1.5);
+  assert.equal(base.height, 600);
+  assert.equal(base.minimumHeight, 600);
 });
 
-test("the shorter map keeps its width and restores saved enlargement above the new starting height", () => {
+test("the larger map restores saved enlargement within its full-width bounds", () => {
   const minimum = mapGeometry(400);
-  assert.equal(minimum.height, 272);
-  assert.equal(minimum.width, 384 * 9 / 14);
+  assert.equal(minimum.height, 384);
+  assert.equal(minimum.width, 384 * 9 / 14 * 1.5);
   const baseline = mapGeometry(1100);
   const saved = readMapSize('{"width":48,"height":48}');
   const restored = mapGeometry(1100, saved);
-  assert.equal(restored.width, baseline.width + 48);
-  assert.equal(restored.height, 464);
+  assert.equal(restored.width, baseline.maximumWidth);
+  assert.equal(restored.height, 648);
   assert.deepEqual(saved, { width: 48, height: 48 });
 });
 
-test("maximum map preserves usable work width and has no empty added height", () => {
+test("maximum map stays within the full landscape column", () => {
   for (const gridWidth of [850, 1100, 1500]) {
     const enlarged = mapGeometry(gridWidth, { width: 9000, height: 9000 });
-    assert.equal(gridWidth - 16 - enlarged.width, 280);
+    assert.equal(gridWidth - 16 - enlarged.width, 0);
     assert.equal(enlarged.height, enlarged.maximumHeight);
-    assert.ok(enlarged.height >= 340 && enlarged.height <= 760);
-    assert.ok(enlarged.height <= Math.max(340, (enlarged.width - 26) * .788 + 4));
+    assert.ok(enlarged.height >= 384 && enlarged.height <= 1140);
+    assert.ok(enlarged.height <= Math.max(enlarged.minimumHeight, (enlarged.width - 26) * .788 + 48));
   }
 });
 
@@ -175,10 +175,10 @@ test("pointer resize captures drag, clamps minima and maxima, and saves on cance
     const event = { button: 0, pointerId: 1, clientX: 0, clientY: 0, preventDefault() {} };
     events.pointerdown(event);
     events.pointermove({ ...event, clientX: -900, clientY: -900 });
-    assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14);
-    assert.equal(styles.get("--command-map-height"), "416px");
+    assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14 * 1.5);
+    assert.equal(styles.get("--command-map-height"), "600px");
     events.pointermove({ ...event, clientX: 9000, clientY: 9000 });
-    assert.equal(styles.get("--command-map-width"), "804px");
+    assert.equal(styles.get("--command-map-width"), "1084px");
     events.pointercancel(event);
     assert.equal(saved.length, 1);
     assert.equal(classes.has("is-resizing"), false);
@@ -186,7 +186,7 @@ test("pointer resize captures drag, clamps minima and maxima, and saves on cance
   } finally { globalThis.ResizeObserver = previous; }
 });
 
-test("keyboard resize persists through rebuild; Home restores the shorter starting size", () => {
+test("keyboard resize persists through rebuild; Home restores the enlarged starting size", () => {
   const previous = globalThis.ResizeObserver;
   globalThis.ResizeObserver = class { observe() {} disconnect() {} };
   try {
@@ -195,14 +195,14 @@ test("keyboard resize persists through rebuild; Home restores the shorter starti
     const press = key => events.keydown({ key, preventDefault() {} });
     press("ArrowRight"); press("ArrowDown");
     const width = styles.get("--command-map-width");
-    assert.equal(styles.get("--command-map-height"), "440px");
+    assert.equal(styles.get("--command-map-height"), "624px");
     experience.connect(root);
     assert.equal(styles.get("--command-map-width"), width);
     press("End");
-    assert.equal(styles.get("--command-map-width"), "804px");
+    assert.equal(styles.get("--command-map-width"), "1084px");
     press("Home"); press("ArrowLeft"); press("ArrowUp");
-    assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14);
-    assert.equal(styles.get("--command-map-height"), "416px");
+    assert.equal(parseFloat(styles.get("--command-map-width")), 1084 * 9 / 14 * 1.5);
+    assert.equal(styles.get("--command-map-height"), "600px");
     assert.deepEqual(saved.at(-1), { width: 0, height: 0 });
     experience.stop();
     assert.equal(Object.keys(events).length, 0);

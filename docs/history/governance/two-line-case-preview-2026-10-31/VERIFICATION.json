@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-31",
+  "syntax": "passed",
+  "frontend_tests": "1031 passed, 0 failed",
+  "build": "passed",
+  "diff_check": "passed",
+  "protected_entries_unchanged": 180,
+  "browser": {
+    "current_width": {
+      "visible_cases": 5,
+      "title_line_height": 15.5234375,
+      "status_line_height": 15,
+      "top_delta": 0,
+      "bottom_delta": 0,
+      "list_client_height": 284,
+      "list_scroll_height": 284
+    },
+    "1064px": {
+      "visible_cases": 4,
+      "top_delta": 0,
+      "bottom_delta": 0,
+      "list_client_height": 223,
+      "list_scroll_height": 223
+    },
+    "full_names": "Preserved in accessible button names and title details",
+    "console_errors": [],
+    "viewport": "restored"
+  },
+  "scope_review": "Only compact case rendering, two-line formatting, candidate cap removal and related tests/docs changed; existing fit lifecycle and All cases routing retained."
+}

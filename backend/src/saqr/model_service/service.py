@@ -103,8 +103,9 @@ def incomplete_brief_tool_attempt(call):
     """Observed tool-response counts are not final without terminal completion."""
     from saqr.contracts.roles import capability_of
     return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
-        and call['model_id'].casefold().startswith('ifm/k2-horizon') and capability_of(call)=='brief'
-        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15'}
+        and (call['model_id'].casefold().startswith('ifm/k2-horizon') or call['model_id'] in {'gpt-6.1-sol','gpt-6-luna'}) and capability_of(call)=='brief'
+        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15',
+                                                               'document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11'}
         and call['provider_outcome']!='response')
 
 
@@ -161,10 +162,23 @@ class AccountedModelService:
         except OSError:
             return True
 
+    def execution_blocker(self, *, case_id=None, task=None):
+        """Optional local execution restriction; ordinary case controls stay native.
+
+        Bounded validation wrappers override this without contacting a provider.
+        The final complete() guard must still enforce its original scope.
+        """
+        return None
+
     @property
     def research_protocol(self):
         """Measured provider protocol; workflows never inspect model-family IDs."""
         return dict(getattr(self._provider,'research_protocol',{})) if self.kind=='live' else {}
+
+    @property
+    def brief_preparation_passage_selection(self):
+        """Provider opt-in to exact native passage selection; no guessed citations."""
+        return self.kind == 'live' and getattr(self._provider, 'brief_preparation_passage_selection', False) is True
 
     @property
     def brief_preparation_output_tokens(self):
@@ -177,9 +191,25 @@ class AccountedModelService:
         return getattr(self._provider, 'brief_preparation_reasoning_effort', 'low') if self.kind == 'live' else 'low'
 
     @property
+    def narrative_input_bytes(self):
+        """Finite case-writing context; request pricing/admission still use actual bytes."""
+        limit = getattr(self._provider, 'narrative_input_bytes', 48000) if self.kind == 'live' else 48000
+        if type(limit) is not int or limit not in {48000, 128000}:
+            raise ValueError('The declared narrative input bound is invalid')
+        return limit
+
+    @property
     def conversation_profile(self):
         """Finite language-help envelope; workflows do not inspect model families."""
         return dict(getattr(self._provider, 'conversation_profile', {})) if self.kind == 'live' else {}
+
+    @property
+    def lead_profile(self):
+        """Finite decision/review envelope, priced before native admission."""
+        from saqr.contracts.lead import MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
+        defaults = {'max_output_tokens': MAX_OUTPUT_TOKENS,
+                    'timeout_seconds': MAX_TIMEOUT_SECONDS, 'reasoning_effort': 'low'}
+        return {**defaults, **(getattr(self._provider, 'lead_profile', {}) if self.kind == 'live' else {})}
 
     def record_outcome(self, case_id, data, status, error=None):
         """Retain a local accounting fault even if its durable marker cannot be saved."""
@@ -315,7 +345,7 @@ class AccountedModelService:
             actual=data['input_units']+data['output_units'] if known else 0 if data.get('not_sent') else None
             completed=response is not None or data.get('finish_reason') in {'stop','length'}
             from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
-            tool_request=isinstance(self._provider,OpenAICompatibleProvider) and (self._provider._brief_preparation_tool_request(request) or self._provider._buffered_brief_preparation_request(request))
+            tool_request=isinstance(self._provider,OpenAICompatibleProvider) and (self._provider._brief_preparation_tool_request(request) or self._provider._observed_brief_preparation_request(request))
             if tool_request and not data.get('not_sent'):
                 if response is not None:data['provider_outcome']='response'
                 # A usage fragment does not prove a finished tool stream.
@@ -507,7 +537,7 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
             with repository.database.transaction() as connection:
                 observed=(attribution.get('input_units'),attribution.get('output_units'))
                 actual=0 if attribution.get('not_sent') else model_cost_aed(prices[0],prices[1],*observed) if all(valid_usage_count(n) for n in observed) else None
-                if (isinstance(model._provider,OpenAICompatibleProvider) and (model._provider._brief_preparation_tool_request(request) or model._provider._buffered_brief_preparation_request(request)) and not attribution.get('not_sent')
+                if (isinstance(model._provider,OpenAICompatibleProvider) and (model._provider._brief_preparation_tool_request(request) or model._provider._observed_brief_preparation_request(request)) and not attribution.get('not_sent')
                         and attribution.get('provider_outcome')!='response'):
                     actual=None
                 settle(connection, reservation, actual)
@@ -535,6 +565,9 @@ def configured_model(repository) -> AccountedModelService:
     )
     if not all((base_url, api_key, model_id)):
         return AccountedModelService(repository, UnavailableModelService())
+    if model_id in {'gpt-6.1-sol','gpt-6-luna'}:
+        from saqr.model_service.providers.openai import OpenAIProvider
+        return AccountedModelService(repository, OpenAIProvider(base_url=base_url,api_key=api_key,model_id=model_id))
     return AccountedModelService(repository, OpenAICompatibleProvider(
         base_url=base_url, api_key=api_key, model_id=model_id
     ))

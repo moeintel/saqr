@@ -47,9 +47,9 @@ test('internal guide routes reject unrecognized groups and modes without allowin
 test('research architecture preserves both search methods, actual ordering, optional disabled collection and privacy',()=>{
   const html=renderAgentGuide({group:'research',mode:'architecture'});
   assert.equal((html.match(/class="agent-guide-branch agent-guide-branch-/g)||[]).length,2);
-  const ordered=['1. Confirm and screen','2A. Word search · BM25','3. Combine results · RRF','4. TinyBERT evidence ranking','5. Further public collection','6. Explain and review'];
+  const ordered=['1. Confirm and screen','2A. Word search · BM25','3. Combine results · RRF','4. Optional evidence ranking','5. Further public collection','6. Explain and review'];
   for(let i=1;i<ordered.length;i++)assert.ok(html.indexOf(ordered[i])>html.indexOf(ordered[i-1]));
-  assert.match(html,/Skip this stage/);assert.match(html,/Live collection disabled/);
+  assert.match(html,/BM25\/off is the checked-in baseline/);assert.match(html,/Skip this stage/);assert.match(html,/Live collection disabled/);
   assert.match(html,/explicitly repeat the search/);assert.match(html,/Private supplier text and derived private names stay local/);
   assert.equal((html.match(/agent-guide-stage-check/g)||[]).length,1);assert.equal((html.match(/agent-guide-stage-optional/g)||[]).length,1);
   assert.match(html,/their placement does not imply simultaneous execution/);

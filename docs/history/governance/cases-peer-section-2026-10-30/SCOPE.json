@@ -1,0 +1,74 @@
+{
+  "authority": "User annotated Your cases: should be side section to Your sourcing specialists.",
+  "before": "Small case heading beneath Lead-aligned Search with right-column vertical offsets.",
+  "after": "Peer side section with matching wordmark heading at the same top edge; Search and case list beneath, All cases at the foot. Remove obsolete Lead/row offsets. Keep divider clear of the side-section footer.",
+  "representations": [
+    "Command markup/styles and related orbit offset cleanup",
+    "Affected frontend checks",
+    "Architecture, runbook, implementation status"
+  ],
+  "exclusions": [
+    "Case data and actions",
+    "Specialist geometry and motion",
+    "Backend or runtime permissions",
+    "Proposal and locked sources",
+    "Push, merge, deployment"
+  ],
+  "files": [
+    {
+      "path": "web/src/cases/desk.js",
+      "before": "65cb47a9bd642031266fe4a7da728490fe7a5b0184e836779dcbb9fbda19f646",
+      "after": "854d6f9eebeb2a421889499ec4ddab15d0854babac5281d05295d703faaede51"
+    },
+    {
+      "path": "web/src/workspace-appearance.css",
+      "before": "89075f9ee366bc88b535e76f2a181d540161b12014beb43869d6218514263cb7",
+      "after": "6481d9984b451bee28bf2ef877d28d488361384e41a1d7e51ba295b9ad942489"
+    },
+    {
+      "path": "web/src/agents/orbit.js",
+      "before": "cfd419e61b15ab530abb885e07d706d12c1f479602f3e91cdef92c0532e66441",
+      "after": "0a7612bc29fa5f13186b11b323cf6da9fb777da6497fe2bee8aa515fe613776a"
+    },
+    {
+      "path": "web/tests/agent-orbit.test.js",
+      "before": "19aef8492ecaa374e662c645e97e053cc9d406c1dd062d1c4abf6e0887dbe673",
+      "after": "92291b7627e06ee2e5132c5c7369ef186ea3842337182c70d4cc2b5f46e1b211"
+    },
+    {
+      "path": "web/tests/workspace-controls.test.js",
+      "before": "0b1ca03075e87a788a0fe609943d527bd55e716cb52314d747193e6d6dab2760",
+      "after": "ea9dc0597c5adbe79d6cef892378aaaea4c35ec32fc67851b3fed09688f92f3f"
+    },
+    {
+      "path": "web/tests/workspace-shell.test.js",
+      "before": "7d974d25af04e789e8ad9a809080f1daf5a27c393a7b0b1b19fcdf5611898aa4",
+      "after": "e3e576cfe3c1a99d559f91ecab60d9627f9bee13b3e3f761348dfab17513dc66"
+    },
+    {
+      "path": "web/tests/command-refinement.test.js",
+      "before": "35ac50324ae28d4c7f86c8d4e08a21221ac27fa78500eb6b0dbabec331c3cf4b",
+      "after": "3fb44cf48fa65a3cd9d1b7f9827b013b7544495cf3334bc1c7a5aa6453e35032"
+    },
+    {
+      "path": "web/tests/command-search.test.js",
+      "before": "b0d6d5e1da05ef82d518da2c19606eccad3b06e71ef095a00344c54083db45f6",
+      "after": "ed94f76bc520d4d1f2e0f5aeb7c7596b5efbae323a2259ed97246f427437a0a3"
+    },
+    {
+      "path": "docs/architecture.md",
+      "before": "57fd0f1d813d132aa82b60faca56033ede31c32864963027d06dfeba65f82a81",
+      "after": "1041a38700b855fe1839cc651e508a910b810a618d608742d51c6eb53f3efd6a"
+    },
+    {
+      "path": "docs/runbook.md",
+      "before": "2828b6aa5fa269f80485c5943eac32cf698d77bb5f0921fabfca6a75e085c997",
+      "after": "75f739f0410e954afb8dcdb10d6b6a6b6350ada7f250dbbcb1ee639989f8637f"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "before": "61c82b21bc49b26f1db0f8b12adcfb8c557709e639a66348de7c8562065e60ee",
+      "after": "fd380b0fe0655a5df9fabca2c5310c6ec6a276d6a4f357dcf084226776c060d6"
+    }
+  ]
+}

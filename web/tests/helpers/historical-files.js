@@ -25,8 +25,21 @@ const readBeforeFourRole=(path,key,options)=>{
 };
 // End four-role predecessors.
 const containers=new Map(),payloads=new Map();
+// Dated source cutoffs retain the exact parser that preceded Word run repair.
+export function beforeWordExtraction(){
+ const file='docs/history/governance/word-extraction-2026-11-01/before/backend/src/saqr/integrations/documents/parser.py.gz';
+ const bytes=gunzipSync(readFileSync(new URL(file,root)));
+ assert.equal(hash(bytes),'705087151f789e7604107986e3a0e5988ad7b8de28cc27ca5f77c4ffa301eea1','exact historical document parser');
+ return bytes;
+}
 // These formerly unchanged inputs now have a navigation successor.
 const retainedInputs={
+  'web/src/agents/guide-architecture.js': {file:'docs/history/reviews/2026-10-24-native-five-agent-guide/proposed-files/web/src/agents/guide-architecture.js',sha256:'796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c'},
+  'web/tests/command-search.test.js': {file:'docs/history/governance/command-case-rail-2026-10-30/command-search-before.test.js',sha256:'06f681aebdf356e1cac5b8512248eec9a490dd7da93286eb1b910b05d1c60e2b'},
+  // The case rail retires overview-only CSS; dated audits keep the exact controller stylesheet.
+  'web/src/components/workspace-controls.css': {file:'docs/history/governance/command-case-rail-2026-10-30/workspace-controls-before.css',sha256:'c62adb55f8f745a4d6586586299db33445ae80685c50373ef20a204fb9be5d75'},
+  // Command copy has an approved successor; dated audits retain the exact test input.
+  'web/tests/workspace-controls.test.js': {file: 'docs/history/governance/implementation/master-v2.2-clarifications-2026-10-20/before/web/tests/workspace-controls.test.js', sha256: 'eca285613fa4bff486639b035153cd2834aefef64adb5b8b54dff5aff231bf73'},
   // The data-only preparation transport has a successor; dated approvals keep exact prior bytes.
   'backend/src/saqr/model_service/providers/transport.py': {file: 'docs/history/governance/implementation/brief-completion-2026-10-28/phase-preparation-tool/before/backend/src/saqr/model_service/providers/transport.py', sha256: '9cdbba42049d2369059a6c7b7668292468b9ac6ff0a7e620ee66940943db6873'},
   // Known-failure accounting has a tested successor; dated audits keep the exact old expectation.
@@ -229,6 +242,19 @@ export function snapshot(name){
     const key=relative(fileURLToPath(root),fileURLToPath(url)).split('\\').join('/');
     if(Object.hasOwn(data.rejected[name]||{},key))throw new Error(data.rejected[name][key]);
     if(!Object.hasOwn(data.views[name],key)){
+      if(key==='backend/src/saqr/integrations/documents/parser.py'){
+        const bytes=beforeWordExtraction();const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
+        return encoding?bytes.toString(encoding):bytes;
+      }
+      const documentWorkflowPredecessors={
+        'backend/src/saqr/contracts/research.py':'bc36e6051c89a77f501c393f81179abddb78dae1d51fdb852f0a0b7f504dd73c',
+        'tests/integration/test_report_issues.py':'7448a7fe10f9c69a82828368e1e30d1ec43ee2bbc8d638308215ed873a0529fa',
+      };
+      if(Object.hasOwn(documentWorkflowPredecessors,key)){
+        const bytes=gunzipSync(readFileSync(new URL('docs/history/governance/full-document-workflow-2026-11-01/before/'+key+'.gz',root)));
+        assert.equal(hash(bytes),documentWorkflowPredecessors[key],key+' exact historical predecessor');
+        const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
+      }
       const retained=retainedInputs[key];
       if(!retained){
         if(!Object.hasOwn(setupPredecessors,key))return readBeforeFourRole(path,key,options);
@@ -253,3 +279,11 @@ export function beforeAiSetup(name) {
 }
 
 export function beforeFourRole(name){return readBeforeFourRole(new URL(name,root),name,[]);}
+
+export function beforePrototype(name) {
+ const base='docs/history/governance/autonomous-prototype-2026-10-31/';
+ const manifest=JSON.parse(readFileSync(new URL(base+'BASELINE.json',root)));
+ const bytes=gunzipSync(readFileSync(new URL(base+'before/'+name+'.gz',root)));
+ assert.equal(hash(bytes),manifest.files[name],name+' exact pre-v3.0 input');
+ return bytes;
+}
