@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "normal",
+    "as_of": "2026-11-01T12:00:00+00:00",
+    "http": 200,
+    "status": "decision_ready",
+    "eligibility": true,
+    "gates": [
+      "pass"
+    ],
+    "validity": {
+      "status": "unspecified",
+      "reason": "No validity term is stated",
+      "effective_valid_until": null,
+      "sources": []
+    },
+    "total": "400.00",
+    "model_calls": 0
+  },
+  {
+    "clause": "missing unit",
+    "status": "rejected_before_record",
+    "reason": "The unit must match its quantity or duration field in the retained source",
+    "model_calls": 0
+  },
+  {
+    "clause": "fixed-rate collapse",
+    "status": "rejected_before_record",
+    "reason": "Retain the explicit quantity, duration, rate and total from the source",
+    "model_calls": 0
+  },
+  {
+    "clause": "negation omitted from pipe-delimited terms",
+    "status": "rejected_before_record",
+    "reason": "Retain every explicit supplier validity clause before recording",
+    "model_calls": 0
+  }
+]

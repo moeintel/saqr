@@ -9,7 +9,11 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 ISO_DATE = re.compile(r'\b\d{4}-\d{2}-\d{2}[^\s,;()]*(?: +\d{2}:\d{2}[^\s,;()]*)?')
 ISO_EXPIRY = re.compile(r'\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?')
 EXPIRY_RELATION = re.compile(r'\b(?:valid(?:ity)?\s+(?:until|through)|(?:offer|quotation)\s+expires|expiry(?:\s+date)?)\b', re.I)
-VALIDITY_CLAUSE = re.compile(r'\b(?:valid\s+(?:until|through|for|from)|validity|(?:offer|quotation)\s+expires|expiry(?:\s+date)?)\b[^\n]*?(?:\.(?=\s|$)|$)', re.I | re.M)
+VALIDITY_CLAUSE = re.compile(r'(?:^|(?<=[.!?]))[ \t]*[^\n.!?]*\b(?:valid\s+(?:until|through|for|from)|validity|(?:offer|quotation)\s+expires|expiry(?:\s+date)?)\b[^\n]*?(?:\.(?=\s|$)|$)', re.I | re.M)
+EXPIRY_PREFIX = re.compile(r'\s*(?:[-*•]\s*)?(?:(?:this|the)\s+)?(?:(?:offer|quotation|quote)\s+(?:is\s+)?)?', re.I)
+ZONE_TOKEN = r'(?:UTC|GMT)(?:\s*[+-]\d{2}:\d{2})?|[A-Z][A-Za-z_]+/[A-Za-z0-9_+-]+(?:/[A-Za-z0-9_+-]+)?'
+ZONE_LABEL = rf'(?:{ZONE_TOKEN}|\((?:{ZONE_TOKEN})\))'
+EXPIRY_SUFFIX = re.compile(rf'\s*(?:{ZONE_LABEL}(?:\s+(?:and\s+)?{ZONE_LABEL})*)?\s*\.?\s*', re.I)
 
 
 def clock():
@@ -61,6 +65,9 @@ def clause_expiry(text, *, reviewed_timezone=None):
     if len(dates) != 1:
         raise ValueError('Validity needs one explicit expiry date; relative or ambiguous dates need clarification')
     date = dates[0]
+    if (not EXPIRY_PREFIX.fullmatch(text[:relation.start()])
+            or not EXPIRY_SUFFIX.fullmatch(text[date.end():])):
+        raise ValueError('The complete validity clause needs clarification; negation, conditions and unparsed terms cannot be discarded')
     if date.start() < relation.end() or not re.fullmatch(r'\s*(?:(?:on|at)\b)?\s*:?\s*', text[relation.end():date.start()], re.I):
         raise ValueError('The source date must state the expiry, not an issue date or relative-date basis')
     raw = date.group().rstrip('.')

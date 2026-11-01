@@ -274,6 +274,7 @@ def test_reviewed_interpretation_updates_saved_assessment_and_keeps_original(tmp
     assert saved['body']['offer']['lines'][0]['rate_basis'] == 'quantity'
     assert saved['body']['assessment']['known_subtotal'] == '81600.00'
     assert any(f['code'] == 'arithmetic_mismatch' for f in saved['body']['assessment']['flags'])
+    assert saved['body']['assessment']['commercial_action'] == 'HOLD'
 
 def test_recording_offer_without_confirmed_requirements_succeeds(tmp_path):
     client = make_client(tmp_path); base, payload = prepare(client)
@@ -391,6 +392,9 @@ def test_model_failure_and_table_fallback_have_separate_ledger_records(tmp_path)
     base, payload = prepare(client)
     response = client.post(base+'/agents/comparison/analyses',json=payload)
     assert response.status_code == 201, response.text
+    assert response.json()['body']['offer']['lines'] == []
+    assert response.json()['body']['offer']['unresolved']
+    assert response.json()['body']['assessment']['commercial_action'] == 'HOLD'
     calls = client.app.state.database.fetch_all('SELECT * FROM model_calls WHERE case_id=? ORDER BY rowid',(base.split('/')[-1],))
     assert [(c['status'],c['model_id']) for c in calls] == [('failed','configured-model'),('fallback','not_configured')]
     assert (calls[0]['model_version'],calls[0]['latency_ms'],calls[0]['input_units'],calls[0]['output_units']) == ('resolved-model',57,20,3)

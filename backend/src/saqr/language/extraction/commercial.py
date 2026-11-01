@@ -34,7 +34,7 @@ def source_terms(pages: list[dict]):
         for block in blocks:
             if not block.lstrip().startswith('-') and re.search(r'\b(?:subtotal|grand total|total before tax)\b', block, re.I) and not re.search(r'\d+(?:\.\d+)?\s*%', block):
                 continue
-            if not block.lstrip().startswith('-') and not ('|' not in block and (material.search(block) or VALIDITY_CLAUSE.search(block))):
+            if not block.lstrip().startswith('-') and not (VALIDITY_CLAUSE.search(block) or '|' not in block and material.search(block)):
                 continue
             clause = footer.split(block, maxsplit=1)[0].strip()
             if not clause or compact(clause) in seen:
@@ -59,10 +59,27 @@ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
         check(line.source, (line.quantity, line.duration, line.unit_rate, line.quoted_total), line.description)
         if not table.lines:
             from saqr.language.matching.facts import line_units, unit_name
-            if line.unit and line.rate_basis in {'quantity', 'quantity_duration'}:
+            if line.rate_basis in {'quantity', 'quantity_duration'}:
                 field = 'duration' if line.rate_basis == 'quantity_duration' else 'quantity'
-                if unit_name(line.unit) != line_units(line).get(field):
+                if not line.unit or unit_name(line.unit) != line_units(line).get(field):
                     raise ValueError('The unit must match its quantity or duration field in the retained source')
+            # Preserve every explicit price field. A buyer may review the
+            # charging basis, but cannot erase the source quantity or total.
+            fields = re.fullmatch(
+                rf'[^\d\n]*?(?P<quantity>{NUMBER_PATTERN})\s+[A-Za-z]+\s+'
+                rf'(?:(?P<duration>{NUMBER_PATTERN})\s+[A-Za-z]+\s+)?'
+                rf'(?:at\s+)?(?:[A-Z]{{3}}\s+)?(?P<unit_rate>{NUMBER_PATTERN})\s+(?:rate|each)\s*,?\s*'
+                rf'(?:(?P<quoted_total>{NUMBER_PATTERN})\s+total|total\s+(?P<total_after>{NUMBER_PATTERN}))\s*\.?\s*',
+                line.source.excerpt, re.I)
+            if fields:
+                fields = fields.groupdict()
+                fields['quoted_total'] = fields['quoted_total'] or fields['total_after']
+                if any(
+                    (Decimal(fields[name].replace(',', '')) if fields[name] is not None else None)
+                    != (Decimal(getattr(line, name)) if getattr(line, name) is not None else None)
+                    for name in ('quantity', 'duration', 'unit_rate', 'quoted_total')
+                ):
+                    raise ValueError('Retain the explicit quantity, duration, rate and total from the source')
             # In a plain price passage preserve the field order, rather than a
             # bag of numbers. A fixed price may be stated just once.
             ordered = [Decimal(n.replace(',', '')) for n in re.findall(NUMBER_PATTERN, line.source.excerpt)]
@@ -91,6 +108,13 @@ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
         basis_text = (offer.total_source.excerpt if offer.total_source else '') + '\n' + '\n'.join(c.source.excerpt for c in offer.charges if c.kind == 'tax')
         if stated_total_basis(basis_text) != offer.quoted_total_basis:
             raise ValueError('The quoted total tax basis must be explicit in the retained source')
+    if not table.lines and offer.lines:
+        for name, label in (('quoted_subtotal', r'subtotal'), ('quoted_grand_total', r'grand\s+total')):
+            stated = {Decimal(match[1].replace(',', '')) for page in pages for match in re.finditer(
+                rf'\b{label}\s*:?\s*(?:[A-Z]{{3}}\s+)?({NUMBER_PATTERN})', page['text'], re.I)}
+            recorded = getattr(offer, name)
+            if stated and (recorded is None or stated != {Decimal(recorded)}):
+                raise ValueError('Retain every explicitly labelled subtotal and grand total; conflicting totals need review')
     if offer.currency:
         check(offer.currency_source)
         if not re.search(rf"\b{re.escape(offer.currency)}\b", offer.currency_source.excerpt, re.I):

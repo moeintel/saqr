@@ -1,0 +1,42 @@
+{
+  "user_request": "double check again against the full plan and master core, including the running app. make sure nothing is missed",
+  "continuing_authorization": [
+    "approved all 5 recommendations. go ahead and implement the full remediation plan, then test everything and check it against the master core",
+    "go ahead and upgrade the private instance with these fixes, then verify the running app against the master core",
+    "Latest private SOW app \u2014 port 4363 (Recommended)"
+  ],
+  "scope": "Complete the existing F04/D3 and F06/D1 source-grounding repair, plus dependent F05 freshness; no new policy",
+  "before": "Partial validity sentences could lose negation/conditions; an explicit 4 units \u00d7 100 = 400 price could be retained as fixed 100 by dropping fields. Original failing probes are preserved.",
+  "after": "Require whole unconditional expiry statements; hold unparsed terms. Retain explicit price fields and totals; require matched units. Preserve buyer review and incomplete fallback with HOLD. Revision r4 makes earlier verdicts historical.",
+  "affected_representations": [
+    "backend/src/saqr/domain/validity.py",
+    "backend/src/saqr/language/extraction/commercial.py",
+    "backend/src/saqr/storage/repository.py",
+    "tests/unit/test_commercial_controls.py",
+    "tests/integration/test_commercial_intelligence.py",
+    "tests/integration/test_integrity_whole_terms.py",
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "docs/implementation-status.md",
+    "web/src/agents/guide-content.js",
+    "this evidence checkpoint",
+    "immutable private release and local 4363 instance"
+  ],
+  "exclusions": [
+    "No Master/protocol/role/brand/artwork/export revision",
+    "No model, collection, messages, purchase, new allowance or worker",
+    "No migration, private data rewrite, scope expansion, push or merge"
+  ],
+  "predecessor_commit": "296fe28bae8e9fc529245ee75d185161f17449e1",
+  "predecessor_hashes": {
+    "backend/src/saqr/domain/validity.py": "2a20506c7818eb7c66d5b7cff79f98f299dc9e9bdfe64d09921b6db71d8f9f3f",
+    "backend/src/saqr/language/extraction/commercial.py": "c9798aef33b15074a484b4208ac0c05850d9c06bb4f209905113b1b56d9911ef",
+    "backend/src/saqr/storage/repository.py": "db293bd798476edb21a8ef46b426e73e43077d2f7b1cf8b6d71f923b5f2ddf8b",
+    "tests/unit/test_commercial_controls.py": "75619690a05cbe5d8517cfa3f2b43b608a6b1a0400f3aa2c52005a70efc5948e",
+    "tests/integration/test_commercial_intelligence.py": "dd19a0c3afc7d0b1671fca89a74cc34c92b3ede5df6c022adaa975f7969d0357",
+    "docs/architecture.md": "0ab70e9ffac0d9895f946a01d510fac79decb85aa32d0669232f5e1fdf120c6c",
+    "docs/runbook.md": "0ee05835ea562a9ff9fa66b250b4793f6bd6f8829550541317c60d887bb8e5cf",
+    "docs/implementation-status.md": "c5e95677caa730f45ba88ae010fe770bda9136dd5988dfa9319214e5be12fa5b",
+    "web/src/agents/guide-content.js": "4121f484a963f14e017dc80bf0b43db577be35a357f445d948fe0714d789dc1c"
+  }
+}

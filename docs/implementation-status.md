@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Complete plan and running-app recheck · 1 November 2026
+
+The next full-plan audit reproduced three missed failure modes inside the approved source-grounding repair: conditional/negated validity interpreted as expiry; a validity excerpt omitting preceding negation; and explicit price fields omitted or reassigned to create a false comparable amount. The candidate retains whole validity sentences, holds unparsed conditions, requires explicit units and price fields/totals, and uses controls revision r4 to keep prior verdicts historical. Original source bytes, buyer review and incomplete extraction remain inspectable. The [complete recheck record](history/governance/integrity-complete-core-recheck-2026-11-01/REPORT.md) owns final verification and activation evidence. Full checks and the private upgrade are in progress; no new inference or operating allowance follows.
+
 ## Final full-plan validity recheck · 1 November 2026
 
 The full plan recheck found two more missed date defects within the approved validity policy: start/issue dates could be mistaken for expiry, and a basic timestamp offset could be dropped before a conflicting timezone was applied. Both are corrected. Complete explicit expiry terms are required; unresolved relative/start terms remain blocked and complete timestamp offsets retain their meaning. Controls revision r3 keeps previous verdicts historical. The [full-plan recheck](history/governance/integrity-final-plan-recheck-2026-11-01/REPORT.md) maps all ten findings, five approved decisions and five work packages, with original failed API probes and corrected results preserved.

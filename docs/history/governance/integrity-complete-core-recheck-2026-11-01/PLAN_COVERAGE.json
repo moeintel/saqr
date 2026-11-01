@@ -1,0 +1,148 @@
+{
+  "plan_path": "docs/history/governance/integrity-remediation-2026-11-01/approved-plan.json",
+  "findings": [
+    {
+      "finding": "F01",
+      "approved_scenario": "Amend 80\u2192160 at a deterministic capture/publication barrier; inject a condition-write failure.",
+      "acceptance": "No current qualified result can retain the old expected value. Mismatch produces the existing compatible conflict/error path; no new package-only or supplier-only success state persists.",
+      "method": "Integration + concurrency; inspect rows and returned fingerprint.",
+      "recheck": "source reinspection, regression and relevant native read-only check",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    },
+    {
+      "finding": "F02",
+      "approved_scenario": "Normal structured-only four-unit recording; flat four/structured one; multi-line ambiguity.",
+      "acceptance": "Normal unambiguous four passes quantity. New contradiction is rejected; historical contradiction/ambiguity cannot produce ready. Amounts stay tied to the actual offer.",
+      "method": "Source validation + API recording + comparison + UI.",
+      "recheck": "source reinspection, regression and relevant native read-only check",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    },
+    {
+      "finding": "F03",
+      "approved_scenario": "Aggregate/per-item mismatch; 20/80 active conflict; equivalent facts; explicit supersession; private source.",
+      "acceptance": "Wrong scope never passes. Conflict is visible and unresolved under D2. Valid supersession resolves it without losing history. No private source is newly exposed.",
+      "method": "Unit + integration + preferences/TCO + Lead privacy.",
+      "recheck": "source reinspection, regression and relevant native read-only check",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    },
+    {
+      "finding": "F04",
+      "approved_scenario": "Expired clause with no flat date; future term; contradictory dates; omitted clause; relative date without basis.",
+      "acceptance": "Expired or unresolved material validity blocks eligibility and quote-dependent claims. A flag alone cannot permit ready. Missing term and missing interpretation remain distinct.",
+      "method": "Extraction completeness + commercial analysis + API.",
+      "recheck": "whole-clause/price field repair and regression",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    },
+    {
+      "finding": "F05",
+      "approved_scenario": "Advance controlled time across requirement/offer/source expiry without writes; cross expiry during commit; browser wake.",
+      "acceptance": "Stored current-use projections become stale and fresh evaluation agrees. Publication across expiry fails. Existing UI refresh/wake reflects the current server state while preserving edits.",
+      "method": "Clock-bound unit/integration + native UI + Lead.",
+      "recheck": "whole-clause/price field repair and regression",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    },
+    {
+      "finding": "F06",
+      "approved_scenario": "Plain passage containing person/months with output unit Day; correct months; table/number-order controls.",
+      "acceptance": "Unsupported unit/rate basis is rejected or unresolved. Correct source-grounded examples still pass; no inferred conversion or new model call.",
+      "method": "Extraction unit + commercial integration.",
+      "recheck": "whole-clause/price field repair and regression",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    },
+    {
+      "finding": "F07",
+      "approved_scenario": "Minima 2/1, 1/2, 2/2; missing offer for qualified supplier; duplicate quotation revisions.",
+      "acceptance": "Both counts are independently correct. 2-qualified/1-comparable meets 2/1 count gates; each unmet gate names its own shortfall. Missing price alone does not erase qualification.",
+      "method": "Backend completion + package + Lead + UI.",
+      "recheck": "source reinspection, regression and relevant native read-only check",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    },
+    {
+      "finding": "F10",
+      "approved_scenario": "Revoke case grant, role or active identity before publication; legacy/goal-first/direct/coordinated variants.",
+      "acceptance": "Denial and no new result mutation when revocation commits first. Authorized controls pass. A prior legitimate committed result is not retrospectively deleted.",
+      "method": "Security + concurrency + response filtering.",
+      "recheck": "source reinspection, regression and relevant native read-only check",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    },
+    {
+      "finding": "F11",
+      "approved_scenario": "Open current Master and supporting academic view; inspect Command/About and old exports.",
+      "acceptance": "Badge matches loaded v3.0 source. Supporting edition and role prose agree with D5. Four roles remain; historical five-role editions and old export identities are preserved.",
+      "method": "Native browser + metadata/source tests + protected hashes.",
+      "recheck": "source reinspection, regression and relevant native read-only check",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    },
+    {
+      "finding": "F12",
+      "approved_scenario": "Open all five illustrated academic sections under the native server and supported build output.",
+      "acceptance": "Five requests return 200 images and render; no missing backgrounds, clipping or mount changes. Original image bytes unchanged.",
+      "method": "HTTP/browser + CSS/build verification.",
+      "recheck": "source reinspection, regression and relevant native read-only check",
+      "evidence": "REPORT.md and final test XML; new source counterexamples retained separately"
+    }
+  ],
+  "baseline_regressions": [
+    "F08 Lead readiness wording",
+    "F09 active Master search visibility"
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "Offer quantity and applicability",
+      "policy": "approved recommendation preserved"
+    },
+    {
+      "id": "D2",
+      "topic": "Conflicting evidence and legacy facts",
+      "policy": "approved recommendation preserved"
+    },
+    {
+      "id": "D3",
+      "topic": "Validity dates and temporal boundaries",
+      "policy": "approved recommendation preserved"
+    },
+    {
+      "id": "D4",
+      "topic": "Separate completion minima",
+      "policy": "approved recommendation preserved"
+    },
+    {
+      "id": "D5",
+      "topic": "Supporting academic reader edition",
+      "policy": "approved recommendation preserved"
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "WP1",
+      "title": "Consistent inputs and authorized atomic publication",
+      "findings": "F01, F10; foundation for F05",
+      "acceptance": "No result can claim a fingerprint for different inputs; revoked/stopped work cannot publish; result and projections are atomic; normal direct, legacy, goal-first and coordinated workflows pass."
+    },
+    {
+      "id": "WP2",
+      "title": "Source-bound commercial and qualification facts",
+      "findings": "F02, F03, F06",
+      "acceptance": "No readiness can be created from the wrong quantity, unit or discarded conflict. Every current gate has an explainable permitted source basis. Existing research screening, qualification without full commercial pricing and exact offer calculations retain intended behavior."
+    },
+    {
+      "id": "WP3",
+      "title": "Validity, currentness and distinct completion controls",
+      "findings": "F04, F05, F07",
+      "acceptance": "Stored and fresh currentness agree after time passes; no expired or unresolved material validity creates an eligible offer; independent count controls are visible and consistent in all consumers."
+    },
+    {
+      "id": "WP4",
+      "title": "Reader authority labels and artwork paths",
+      "findings": "F11, F12",
+      "acceptance": "Current labels match their actual sources, the supporting view is internally faithful to its declared edition, all five images render, and protected originals remain exact."
+    },
+    {
+      "id": "WP5",
+      "title": "Integrated acceptance, documentation and release review",
+      "findings": "Closure of F01\u2013F07 and F10\u2013F12; regression protection for F08/F09",
+      "acceptance": "All acceptance rows have dated evidence, required checks pass, documentation matches actual implementation and scope matches approval. Report fixture/skip limitations explicitly. Engineering closure remains separate from SOW, research and operational release acceptance."
+    }
+  ]
+}

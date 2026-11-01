@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R4-1",
+    "severity": "P1",
+    "title": "Negation and conditional validity discarded",
+    "parent_scope": "F04/D3",
+    "confidence": "Confirmed through source-backed native API/recording probes",
+    "path": "backend/src/saqr/domain/validity.py",
+    "line": 60,
+    "regression": "tests/integration/test_integrity_whole_terms.py"
+  },
+  {
+    "id": "R4-2",
+    "severity": "P1",
+    "title": "Validity excerpt omits preceding negation",
+    "parent_scope": "F04 completeness",
+    "confidence": "Confirmed through source-backed native API/recording probes",
+    "path": "backend/src/saqr/language/extraction/commercial.py",
+    "line": 124,
+    "regression": "tests/integration/test_integrity_whole_terms.py"
+  },
+  {
+    "id": "R4-3",
+    "severity": "P1",
+    "title": "Explicit price fields omitted or reassigned",
+    "parent_scope": "F06/WP2/D1",
+    "confidence": "Confirmed through source-backed native API/recording probes",
+    "path": "backend/src/saqr/language/extraction/commercial.py",
+    "line": 68,
+    "regression": "tests/integration/test_integrity_whole_terms.py"
+  }
+]

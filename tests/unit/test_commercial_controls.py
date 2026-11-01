@@ -16,8 +16,10 @@ def reviewed_terms(quotations, evidence):
         passage = f'{line} Tax AED 0. Grand total AED {amount} including tax. Payment due on delivery. Valid until 2999-12-31T00:00:00+00:00.'
         quote['commercial'] = {
             'currency': 'AED', 'currency_source': {'page': 1, 'excerpt': f'AED {price}'},
+            'quoted_grand_total': amount, 'quoted_total_basis': 'including_tax',
+            'total_source': {'page': 1, 'excerpt': f'Grand total AED {amount} including tax.'},
             'lines': [{'id': 'goods', 'category': 'Goods', 'description': 'Goods',
-                       'quantity': str(quantity), 'unit_rate': price, 'quoted_total': amount,
+                       'quantity': str(quantity), 'unit': 'units', 'unit_rate': price, 'quoted_total': amount,
                        'rate_basis': 'quantity', 'source': {'page': 1, 'excerpt': line}}],
             'charges': [{'description': 'Explicit zero tax', 'kind': 'tax', 'amount': '0',
                          'source': {'page': 1, 'excerpt': 'Tax AED 0.'}}],

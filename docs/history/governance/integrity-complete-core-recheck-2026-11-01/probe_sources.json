@@ -1,0 +1,79 @@
+[
+  {
+    "clause": "normal",
+    "as_of": "2026-11-01T12:00:00+00:00",
+    "http": 200,
+    "status": "decision_ready",
+    "eligibility": true,
+    "gates": [
+      "pass"
+    ],
+    "validity": {
+      "status": "unspecified",
+      "reason": "No validity term is stated",
+      "effective_valid_until": null,
+      "sources": []
+    },
+    "total": "400.00",
+    "model_calls": 0
+  },
+  {
+    "clause": "missing unit",
+    "as_of": "2026-11-01T12:00:00+00:00",
+    "http": 200,
+    "status": "decision_ready",
+    "eligibility": true,
+    "gates": [
+      "pass"
+    ],
+    "validity": {
+      "status": "unspecified",
+      "reason": "No validity term is stated",
+      "effective_valid_until": null,
+      "sources": []
+    },
+    "total": "400.00",
+    "model_calls": 0
+  },
+  {
+    "clause": "fixed-rate collapse",
+    "as_of": "2026-11-01T12:00:00+00:00",
+    "http": 200,
+    "status": "decision_ready",
+    "eligibility": true,
+    "gates": [
+      "pass"
+    ],
+    "validity": {
+      "status": "unspecified",
+      "reason": "No validity term is stated",
+      "effective_valid_until": null,
+      "sources": []
+    },
+    "total": "100.00",
+    "model_calls": 0
+  },
+  {
+    "clause": "negation omitted from pipe-delimited terms",
+    "as_of": "2026-11-01T12:00:00+00:00",
+    "http": 200,
+    "status": "decision_ready",
+    "eligibility": true,
+    "gates": [
+      "pass"
+    ],
+    "validity": {
+      "status": "valid",
+      "reason": "Current explicit quotation validity",
+      "effective_valid_until": "2026-12-02T00:00:00+00:00",
+      "sources": [
+        {
+          "excerpt": "valid until 2026-12-01 UTC.",
+          "page": 1
+        }
+      ]
+    },
+    "total": "400.00",
+    "model_calls": 0
+  }
+]
