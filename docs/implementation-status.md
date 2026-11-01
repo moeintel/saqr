@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Final full-plan validity recheck · 1 November 2026
+
+The full plan recheck found two more missed date defects within the approved validity policy: start/issue dates could be mistaken for expiry, and a basic timestamp offset could be dropped before a conflicting timezone was applied. Both are corrected. Complete explicit expiry terms are required; unresolved relative/start terms remain blocked and complete timestamp offsets retain their meaning. Controls revision r3 keeps previous verdicts historical. The [full-plan recheck](history/governance/integrity-final-plan-recheck-2026-11-01/REPORT.md) maps all ten findings, five approved decisions and five work packages, with original failed API probes and corrected results preserved.
+
+Fresh verification passed **3,200 backend tests with two existing skips**, all **1,082 frontend tests**, syntax and build, plus 111 focused checks including 26 new cases. All 89 protected hashes match. The corrected source passed an isolated private-restore preflight. The separately authorized controlled activation on port 4363 is pending at this source checkpoint; its final operational record will be added after native verification. Independent SOW, quality, full-cost, production and faculty acceptance remain unproven.
+
 ## Private SOW instance upgrade · 1 November 2026
 
 After explicit upgrade approval, the user selected the latest private SOW workspace on **127.0.0.1:4363**, excluding the original personal workspace on 4310. It now runs the exact reviewed `f32b1035f1cf24b7f41db569cf3f30c5947ff991` release, including both integrity remediation passes. Its existing schema already had all 37 migrations. Native dispatch was closed before startup; the original and shared interactive allowances remain stopped. The preserved session wrapper reports **AI session ended**. The prior credential/source directory is absent, so this inspection process has no configured provider and made no inference request.

@@ -1,0 +1,218 @@
+{
+  "date": "1 November 2026 \u00b7 Asia/Dubai",
+  "verdict": "Not fully closed against the approved plan",
+  "reviewed_release": "f32b1035f1cf24b7f41db569cf3f30c5947ff991",
+  "plan_baseline": "8d02a8940ffa1bb5ad0ad3761cb70001d11dc384",
+  "review_scope": {
+    "decisions": 5,
+    "work_packages": 5,
+    "findings": 10,
+    "already_fixed_regressions": [
+      "F08",
+      "F09"
+    ]
+  },
+  "confirmed_misses": [
+    {
+      "id": "RC1",
+      "severity": "P1",
+      "plan": "D3 / F04; downstream F05 / WP3",
+      "source": "backend/src/saqr/domain/validity.py:52",
+      "root_cause": "Any single recognized date in a validity condition is treated as an expiry; the function never establishes whether it is a start, issue or expiry date.",
+      "counterexample": "At 1 November, Valid for 30 days from 2026-12-01 UTC returns decision_ready and eligible=true through the API. Offer valid from 2026-12-01 UTC also does so.",
+      "expected": "The future start must not grant current validity. Unsupported relative interpretation must remain unresolved, with no guessed expiry.",
+      "repair": "Require an explicit expiry relationship for the bounded expiry parser; reject or retain unresolved start/relative forms unless a separately supported, deterministic interpretation exists. Preserve original wording and references."
+    },
+    {
+      "id": "RC2",
+      "severity": "P1",
+      "plan": "D3 / F04 / F05; second-pass R3 incomplete",
+      "source": "backend/src/saqr/domain/validity.py:7",
+      "root_cause": "The timestamp regex can end before an unrecognized +0400 suffix. The remaining naive timestamp then adopts a separate UTC label, so the native timezone-conflict check never sees the original offset.",
+      "counterexample": "At 18:00 UTC on 1 November, Valid until 2026-11-01T20:00:00+0400 UTC returns decision_ready. The equivalent colon-offset +04:00 UTC correctly returns incomplete/unresolved.",
+      "expected": "Conflicting explicit timezone information must remain unresolved; never accept a partial timestamp or silently discard its suffix.",
+      "repair": "Consume and validate the complete date/time token. Either support the whole offset explicitly or reject the whole unsupported form; compare all stated offsets without prefix fallback."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "Offer quantity and applicability",
+      "status": "No new deviation found"
+    },
+    {
+      "id": "D2",
+      "topic": "Conflicting evidence and legacy facts",
+      "status": "No new deviation found"
+    },
+    {
+      "id": "D3",
+      "topic": "Validity dates and temporal boundaries",
+      "status": "Incomplete: RC1 and RC2"
+    },
+    {
+      "id": "D4",
+      "topic": "Separate completion minima",
+      "status": "No new deviation found"
+    },
+    {
+      "id": "D5",
+      "topic": "Supporting academic reader edition",
+      "status": "No new deviation found"
+    }
+  ],
+  "packages": [
+    {
+      "id": "WP1",
+      "title": "Consistent inputs and authorized atomic publication",
+      "status": "No new deviation found"
+    },
+    {
+      "id": "WP2",
+      "title": "Source-bound commercial and qualification facts",
+      "status": "No new deviation found"
+    },
+    {
+      "id": "WP3",
+      "title": "Validity, currentness and distinct completion controls",
+      "status": "Incomplete: validity interpretation"
+    },
+    {
+      "id": "WP4",
+      "title": "Reader authority labels and artwork paths",
+      "status": "No new deviation found"
+    },
+    {
+      "id": "WP5",
+      "title": "Integrated acceptance, documentation and release review",
+      "status": "Acceptance remains open until RC1/RC2 and their regression checks close"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "Snapshot and atomic publication",
+      "status": "Closed",
+      "result": "Requirements, evidence, source pages and their fingerprint share one snapshot/time. Current write-bound guards reject changes. Package, conditions and supplier status roll back together.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_input_amendment_cannot_certify_an_old_requirement; test_package_and_condition_failure_roll_back_together; test_writer_binding_sees_fresh_inputs_and_does_not_own_transaction",
+      "recheck_status": "No new deviation found",
+      "recheck_evidence": "test_input_amendment_cannot_certify_an_old_requirement; test_package_and_condition_failure_roll_back_together; test_writer_binding_sees_fresh_inputs_and_does_not_own_transaction"
+    },
+    {
+      "id": "F02",
+      "title": "Offer quantity authority",
+      "status": "Closed",
+      "result": "One unambiguous source-backed priced quantity drives the gate. New contradictions are rejected; old contradictions and bundles remain Unknown. Structured-only upload/record succeeds.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_structured_quantity_is_used_and_conflicting_flat_quantity_is_rejected; test_structured_upload_record_path_does_not_need_duplicate_flat_quantity; test_legacy_contradictory_quantity_is_retained_but_cannot_qualify",
+      "recheck_status": "No new deviation found",
+      "recheck_evidence": "test_structured_quantity_is_used_and_conflicting_flat_quantity_is_rejected; test_structured_upload_record_path_does_not_need_duplicate_flat_quantity; test_legacy_contradictory_quantity_is_retained_but_cannot_qualify"
+    },
+    {
+      "id": "F03",
+      "title": "Applicability and conflicting facts",
+      "status": "Closed",
+      "result": "Exact subject/context and units are checked. All active conflicts remain Unknown, with every source; explicit supersession resolves them. Preferences and TCO share this policy.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_scope_conflict_equivalence_and_explicit_supersession; test_current_offer_fact_cannot_overrule_source_quantity; tests/unit/test_integrity_semantics.py::test_tco_conflict_is_not_silently_selected",
+      "recheck_status": "No new deviation found",
+      "recheck_evidence": "test_scope_conflict_equivalence_and_explicit_supersession; test_current_offer_fact_cannot_overrule_source_quantity; tests/unit/test_integrity_semantics.py::test_tco_conflict_is_not_silently_selected"
+    },
+    {
+      "id": "F04",
+      "title": "Source-stated validity",
+      "status": "Closed",
+      "result": "Expired or unresolved supplier validity blocks comparability; dropping an explicit source clause fails validation. Missing validity retains the unspecified policy.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_expired_or_ambiguous_source_validity_cannot_create_ready; test_omitting_explicit_validity_clause_fails_source_validation",
+      "recheck_status": "Reopened",
+      "recheck_evidence": "probe_validity.json; probe_offset.json; exact source validity.py:7 and :52"
+    },
+    {
+      "id": "F05",
+      "title": "Time-only freshness and open edits",
+      "status": "Closed",
+      "result": "Requirements, source evidence and offer validity affect currentness. Expiry across publication is rejected; stale UI status propagates without replacing forms or original verdicts.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_requirement_expiry_invalidates_stored_results_without_writes; test_material_change_after_capture_cannot_publish; web/tests/integrity-remediation.test.js; native polling screenshots",
+      "recheck_status": "Partial; depends on F04 correction",
+      "recheck_evidence": "probe_validity.json; probe_offset.json; exact source validity.py:7 and :52"
+    },
+    {
+      "id": "F06",
+      "title": "Plain-text units",
+      "status": "Closed",
+      "result": "Quantity and duration units are grounded in retained numeric fields. An unrelated table cannot bypass validation. Day/week and unit/kg mismatches stay Unknown.",
+      "test_file": "tests/unit/test_integrity_semantics.py",
+      "tests": "test_plain_text_duration_unit_is_grounded; test_multi_line_quantity_is_not_summed_and_duration_unit_is_not_quantity_unit; test_native_flat_units_cannot_satisfy_a_different_measure",
+      "recheck_status": "No new deviation found",
+      "recheck_evidence": "test_plain_text_duration_unit_is_grounded; test_multi_line_quantity_is_not_summed_and_duration_unit_is_not_quantity_unit; test_native_flat_units_cannot_satisfy_a_different_measure"
+    },
+    {
+      "id": "F07",
+      "title": "Independent completion minima",
+      "status": "Closed",
+      "result": "Unique qualified suppliers and comparable current offers have separate counts and shortfalls; defaults are 2/2. Other mandatory gates remain.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_independent_completion_minima; tests/unit/test_integrity_semantics.py::test_omitted_qualified_minimum_keeps_two_supplier_default; tests/integration/test_comparison_activity_projection.py",
+      "recheck_status": "No new deviation found",
+      "recheck_evidence": "test_independent_completion_minima; tests/unit/test_integrity_semantics.py::test_omitted_qualified_minimum_keeps_two_supplier_default; tests/integration/test_comparison_activity_projection.py"
+    },
+    {
+      "id": "F10",
+      "title": "Late identity and access revocation",
+      "status": "Closed",
+      "result": "Legacy, goal-first and coordinated publication recheck native authority. Revocation before commit prevents changes; revocation after commit withholds protected response content.",
+      "test_file": "tests/security/test_integrity_publication.py",
+      "tests": "test_late_revocation_blocks_legacy_result; test_goal_first_result_rechecks_current_authority; test_coordinated_late_revocation_cannot_publish; test_revocation_after_commit_withholds_response_content",
+      "recheck_status": "No new deviation found",
+      "recheck_evidence": "test_late_revocation_blocks_legacy_result; test_goal_first_result_rechecks_current_authority; test_coordinated_late_revocation_cannot_publish; test_revocation_after_commit_withholds_response_content"
+    },
+    {
+      "id": "F11",
+      "title": "Reader authority and role wording",
+      "status": "Closed",
+      "result": "The badge derives from loaded Master v3.0 metadata. The current supporting overview is dated 1 November and uses four roles; locked source and old exports remain exact.",
+      "test_file": "web/tests/integrity-remediation.test.js",
+      "tests": "current reader metadata follows the loaded Master and supporting roles are consistent; supporting-reader.jpg",
+      "recheck_status": "No new deviation found",
+      "recheck_evidence": "current reader metadata follows the loaded Master and supporting roles are consistent; supporting-reader.jpg"
+    },
+    {
+      "id": "F12",
+      "title": "Academic artwork routes",
+      "status": "Closed",
+      "result": "All five existing background images use the native mount and return 200 with original image bytes. Source and packaged-reader route checks pass.",
+      "test_file": "web/tests/integrity-remediation.test.js",
+      "tests": "all five academic background URLs address the existing native source mount; native-artwork-http.json; documentation navigation integration tests",
+      "recheck_status": "No new deviation found",
+      "recheck_evidence": "all five academic background URLs address the existing native source mount; native-artwork-http.json; documentation navigation integration tests"
+    }
+  ],
+  "full_backend": {
+    "passed": 3174,
+    "skipped": 2,
+    "failed": 0,
+    "phase": "Pre-fix source; superseded by final/software-verification.json"
+  },
+  "frontend": {
+    "tests": 1082,
+    "passed": 1082,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "new_probe_scope": "Eight isolated source-backed API scenarios, zero provider calls. Three false decision-ready results and one incorrectly early expiry demonstrate two root causes; remaining controls behave as recorded.",
+  "protected_hashes": 89,
+  "native_operating_state": "Healthy storage/accounting/identity/ownership, drained dispatch, session_closed, no configured provider. Saved business records and 14 other databases unchanged.",
+  "unchanged": [
+    "No application code or repository documentation edited",
+    "No private database replacement, permission grant, allowance reset, service restart or supplier message",
+    "No inference, live collection, purchase or external sharing",
+    "No locked Master/export/brand/style byte changes"
+  ],
+  "master_boundary": "Master v3.0 is unchanged. Four roles remain; Qualification is inside Supplier Intelligence. Incorrect temporal eligibility conflicts with source-backed commercial meaning and current-evidence controls. Independent SOW/quality/production/faculty acceptance still unproven.",
+  "recommended_next_step": "Repair only these two existing D3/F04 scope gaps, add failing/positive API and time-only currentness tests, bump the controls revision so old verdicts stay historical, rerun relevant regressions, then repeat the controlled private release verification. Do not reopen AI allowances.",
+  "phase": "Initial pre-fix read-only review; retained as evidence, superseded by the final verification and REPORT.md"
+}

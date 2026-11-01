@@ -1,0 +1,90 @@
+[
+  {
+    "clause": "Valid for 30 days from 2026-12-01 UTC.",
+    "as_of": "2026-11-01T12:00:00+00:00",
+    "http": 200,
+    "status": "decision_ready",
+    "eligibility": true,
+    "gates": [
+      "pass"
+    ],
+    "validity": {
+      "status": "valid",
+      "reason": "Current explicit quotation validity",
+      "effective_valid_until": "2026-12-02T00:00:00+00:00",
+      "sources": [
+        {
+          "excerpt": "Valid for 30 days from 2026-12-01 UTC.",
+          "page": 1
+        }
+      ]
+    },
+    "model_calls": 0
+  },
+  {
+    "clause": "Offer valid from 2026-12-01 UTC.",
+    "as_of": "2026-11-01T12:00:00+00:00",
+    "http": 200,
+    "status": "decision_ready",
+    "eligibility": true,
+    "gates": [
+      "pass"
+    ],
+    "validity": {
+      "status": "valid",
+      "reason": "Current explicit quotation validity",
+      "effective_valid_until": "2026-12-02T00:00:00+00:00",
+      "sources": [
+        {
+          "excerpt": "Offer valid from 2026-12-01 UTC.",
+          "page": 1
+        }
+      ]
+    },
+    "model_calls": 0
+  },
+  {
+    "clause": "Valid for 30 days from 2026-10-15 UTC.",
+    "as_of": "2026-11-01T12:00:00+00:00",
+    "http": 200,
+    "status": "incomplete",
+    "eligibility": false,
+    "gates": [
+      "unknown"
+    ],
+    "validity": {
+      "status": "expired",
+      "reason": "Quotation validity has expired; request current terms",
+      "effective_valid_until": "2026-10-16T00:00:00+00:00",
+      "sources": [
+        {
+          "excerpt": "Valid for 30 days from 2026-10-15 UTC.",
+          "page": 1
+        }
+      ]
+    },
+    "model_calls": 0
+  },
+  {
+    "clause": "Valid until 2026-12-01 UTC.",
+    "as_of": "2026-11-01T12:00:00+00:00",
+    "http": 200,
+    "status": "decision_ready",
+    "eligibility": true,
+    "gates": [
+      "pass"
+    ],
+    "validity": {
+      "status": "valid",
+      "reason": "Current explicit quotation validity",
+      "effective_valid_until": "2026-12-02T00:00:00+00:00",
+      "sources": [
+        {
+          "excerpt": "Valid until 2026-12-01 UTC.",
+          "page": 1
+        }
+      ]
+    },
+    "model_calls": 0
+  }
+]

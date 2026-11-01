@@ -1,0 +1,90 @@
+[
+  {
+    "clause": "Valid until 2026-11-01T20:00:00+0400 UTC.",
+    "as_of": "2026-11-01T18:00:00+00:00",
+    "http": 200,
+    "status": "decision_ready",
+    "eligibility": true,
+    "gates": [
+      "pass"
+    ],
+    "validity": {
+      "status": "valid",
+      "reason": "Current explicit quotation validity",
+      "effective_valid_until": "2026-11-01T20:00:00+00:00",
+      "sources": [
+        {
+          "excerpt": "Valid until 2026-11-01T20:00:00+0400 UTC.",
+          "page": 1
+        }
+      ]
+    },
+    "model_calls": 0
+  },
+  {
+    "clause": "Valid until 2026-11-01T20:00:00+04:00 UTC.",
+    "as_of": "2026-11-01T18:00:00+00:00",
+    "http": 200,
+    "status": "incomplete",
+    "eligibility": false,
+    "gates": [
+      "unknown"
+    ],
+    "validity": {
+      "status": "unresolved",
+      "reason": "Supplier validity timestamp and timezone conflict",
+      "effective_valid_until": null,
+      "sources": [
+        {
+          "excerpt": "Valid until 2026-11-01T20:00:00+04:00 UTC.",
+          "page": 1
+        }
+      ]
+    },
+    "model_calls": 0
+  },
+  {
+    "clause": "Valid until 2026-11-01T20:00:00+0400 Asia/Dubai.",
+    "as_of": "2026-11-01T18:00:00+00:00",
+    "http": 200,
+    "status": "incomplete",
+    "eligibility": false,
+    "gates": [
+      "unknown"
+    ],
+    "validity": {
+      "status": "expired",
+      "reason": "Quotation validity has expired; request current terms",
+      "effective_valid_until": "2026-11-01T16:00:00+00:00",
+      "sources": [
+        {
+          "excerpt": "Valid until 2026-11-01T20:00:00+0400 Asia/Dubai.",
+          "page": 1
+        }
+      ]
+    },
+    "model_calls": 0
+  },
+  {
+    "clause": "Valid until 2026-11-01T20:00:00+0400.",
+    "as_of": "2026-11-01T18:00:00+00:00",
+    "http": 200,
+    "status": "incomplete",
+    "eligibility": false,
+    "gates": [
+      "unknown"
+    ],
+    "validity": {
+      "status": "unresolved",
+      "reason": "Confirm the timezone for the supplier validity term",
+      "effective_valid_until": null,
+      "sources": [
+        {
+          "excerpt": "Valid until 2026-11-01T20:00:00+0400.",
+          "page": 1
+        }
+      ]
+    },
+    "model_calls": 0
+  }
+]

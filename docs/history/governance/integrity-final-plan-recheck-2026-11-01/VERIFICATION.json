@@ -1,0 +1,34 @@
+{
+  "backend": {
+    "tests": 3202,
+    "passed": 3200,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0,
+    "unique_ids": 3202,
+    "collected_files": 193,
+    "complete_collection_matches": true
+  },
+  "web": {
+    "tests": 1082,
+    "passed": 1082,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "focused_passed": 111,
+  "new_backend_cases": 26,
+  "protected_hashes": 89,
+  "source_frozen_during_full_run": true,
+  "eight_api_probes_corrected": true,
+  "provider_calls": 0,
+  "skip_reason": "Two existing preparation/display-title combinations are inapplicable.",
+  "phase": "Corrected-source full regression complete; controlled private deployment recorded separately after activation",
+  "master_version": "3.0",
+  "master_sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "controls_revision": "2026-11-01-source-bound-current-results-r3",
+  "findings": 10,
+  "decisions": 5,
+  "work_packages": 5,
+  "historical_findings_F08_F09": "Remain corrected; no new deviation found"
+}

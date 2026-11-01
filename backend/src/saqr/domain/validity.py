@@ -4,8 +4,12 @@ import re
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
-ISO_DATE = re.compile(r'\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?\b')
-VALIDITY_CLAUSE = re.compile(r'\b(?:valid\s+(?:until|through|for)|validity|(?:offer|quotation)\s+expires|expiry(?:\s+date)?)\b[^\n]*?(?:\.(?=\s|$)|$)', re.I | re.M)
+# Capture the entire date/time token before validating its supported grammar.
+# A prefix match must not discard an offset or reinterpret a broken timestamp.
+ISO_DATE = re.compile(r'\b\d{4}-\d{2}-\d{2}[^\s,;()]*(?: +\d{2}:\d{2}[^\s,;()]*)?')
+ISO_EXPIRY = re.compile(r'\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?')
+EXPIRY_RELATION = re.compile(r'\b(?:valid(?:ity)?\s+(?:until|through)|(?:offer|quotation)\s+expires|expiry(?:\s+date)?)\b', re.I)
+VALIDITY_CLAUSE = re.compile(r'\b(?:valid\s+(?:until|through|for|from)|validity|(?:offer|quotation)\s+expires|expiry(?:\s+date)?)\b[^\n]*?(?:\.(?=\s|$)|$)', re.I | re.M)
 
 
 def clock():
@@ -50,10 +54,18 @@ def stated_timezone(text, reviewed=None, *, local):
 
 
 def clause_expiry(text, *, reviewed_timezone=None):
-    dates = ISO_DATE.findall(text)
+    relation = EXPIRY_RELATION.search(text)
+    if not relation or re.search(r'\bvalid(?:ity)?\s+(?:from|for)\b', text, re.I):
+        raise ValueError('Validity needs an explicit expiry; start dates and relative terms need clarification')
+    dates = list(ISO_DATE.finditer(text))
     if len(dates) != 1:
         raise ValueError('Validity needs one explicit expiry date; relative or ambiguous dates need clarification')
-    raw = dates[0]
+    date = dates[0]
+    if date.start() < relation.end() or not re.fullmatch(r'\s*(?:(?:on|at)\b)?\s*:?\s*', text[relation.end():date.start()], re.I):
+        raise ValueError('The source date must state the expiry, not an issue date or relative-date basis')
+    raw = date.group().rstrip('.')
+    if not ISO_EXPIRY.fullmatch(raw):
+        raise ValueError('Validity needs a complete supported timestamp; no date or offset prefix is used')
     value = datetime.fromisoformat(raw)
     date_only = len(raw) == 10
     declared = stated_timezone(text, reviewed_timezone, local=value + timedelta(days=1) if date_only else value)

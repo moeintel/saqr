@@ -1,0 +1,37 @@
+{
+  "user_request": "double check full aghaint plan 1 more",
+  "continuing_authorization": [
+    "approved all 5 recommendations. go ahead and implement the full remediation plan, then test everything and check it against the master core",
+    "go ahead and upgrade the private instance with these fixes, then verify the running app against the master core",
+    "Latest private SOW app — port 4363 (Recommended)"
+  ],
+  "scope": "Two missed D3/F04 temporal-interpretation defects and dependent F05 currentness; no new business policy or scope",
+  "before": "A start/issue date could become expiry; a basic timestamp offset could be truncated and a conflicting timezone accepted. Three authored API probes produced false decision-ready results.",
+  "after": "Only explicit, directly bound expiry dates may establish expiry; unsupported start/relative terms remain unresolved. Validate complete timestamp tokens, recognize equivalent basic/extended offsets, and preserve conflicts. Controls revision r3 keeps older verdicts historical.",
+  "affected_representations": [
+    "backend/src/saqr/domain/validity.py",
+    "backend/src/saqr/storage/repository.py",
+    "tests/integration/test_integrity_validity_final.py",
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "docs/implementation-status.md",
+    "web/src/agents/guide-content.js",
+    "this dated evidence checkpoint",
+    "separately verified private instance release on 4363"
+  ],
+  "exclusions": [
+    "No SQL migration, evidence or financial rewrite",
+    "No new model/provider permission, allowance, live action, source collection or worker",
+    "No Master, brand, style, original export, architecture role or buyer-authority change",
+    "No broad refactor, push or merge"
+  ],
+  "predecessor_commit": "cb485fec",
+  "predecessors": {
+    "backend/src/saqr/domain/validity.py": "813731824e1527519793beaf402676f512751dec2f01c403df19463a6ce2e1b5",
+    "backend/src/saqr/storage/repository.py": "9417819cb13927bf1b108df28ec223b8352bd29516c57bd2f4aa478cc08fe5e0",
+    "web/src/agents/guide-content.js": "6cf29335f0a10aa140e704f65bcd9da712342c16ace084286dc5032660766eee",
+    "docs/architecture.md": "c949c98fcdb0a76a93afff43fcbafeb9186c4c7fd8d204776e7cd0ce2c4001e7",
+    "docs/runbook.md": "60eaacdb8c9635d58c88eb36e72ab074658b4dab774a5ec73c986348481cd376",
+    "docs/implementation-status.md": "03b6fba4045802cbf479b64a75ea38c257fee2ec153db2ddf7056751f1dbd7a5"
+  }
+}
