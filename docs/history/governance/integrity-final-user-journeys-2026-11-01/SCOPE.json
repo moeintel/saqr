@@ -1,0 +1,48 @@
+{
+  "request": "double check one last time against the full plan and master core, including complete user journeys in the running app, and fix anything still missed",
+  "continuing_approval": "Full remediation and upgrade of selected private SOW app on 4363; existing closed operating authority preserved",
+  "predecessor": "2762b2e3",
+  "before_after": [
+    {
+      "id": "R6-1",
+      "before": "Historical row total and revision came from its saved package, but price, quantity and service structure came from the newest quote.",
+      "after": "Each row resolves its exact supplier/quotation revision; unavailable old records remain unknown. Current source summary stays current."
+    },
+    {
+      "id": "R6-2",
+      "before": "Shared drafting controls asserted K2 despite actual provider/model metadata.",
+      "after": "Controls say AI; exact recorded provider/model remains visible."
+    },
+    {
+      "id": "R6-3",
+      "before": "Six historical byte-preservation checks used the changed r5 native-actor test setup as if it were their dated predecessor. The prior web pass did not establish the final combined source tree.",
+      "after": "Dated tests read a hash-verified exact predecessor. Current native-actor tests continue reading live source; no old hash is replaced."
+    }
+  ],
+  "affected_representations": [
+    "web/src/comparisons/table.js",
+    "web/src/components/k2-action.js",
+    "web/tests/helpers/historical-files.js",
+    "web/tests/integrity-remediation.test.js",
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "docs/implementation-status.md",
+    "this separate evidence checkpoint",
+    "immutable local release and private 4363 app"
+  ],
+  "predecessor_hashes": {
+    "web/src/comparisons/table.js": "b7a2b44bc6e610a343b87883c51908eddb1ac78e43abdde8276d11298419c218",
+    "web/src/components/k2-action.js": "29e6368de15fce8da36b2cb3486306a0e2af147b4204d8d0375ba31668827ddc",
+    "web/tests/helpers/historical-files.js": "b884e5dac3d54d702a2c6f5e850761ee42366d44d5a35eb74ac416ad08c7dfe9",
+    "web/tests/integrity-remediation.test.js": "9b6bb6b480c42eb75f58c44d25952b91c89d36aa606c5bce58c411920deaa3be",
+    "docs/architecture.md": "5847923d8d013970091f7913d4e919d5e12b0e517a8a0ad4b05354c19bb00c59",
+    "docs/runbook.md": "f4a8e7518276941a24bb18b5e595135ca29cf7a1d4eddecfbc33ea37ac4a3b76",
+    "docs/implementation-status.md": "92086c2bf083fdb53e05187c8062e14041e6975d1906ec7606b09fc41c48572a"
+  },
+  "exclusions": [
+    "Backend behavior/schema, original/private case content, model selection and provider calls",
+    "Master/protocol/brand/style locks and original exports",
+    "AI allowances, live collection, messages, purchases, workers",
+    "Push, merge or wider deployment"
+  ]
+}

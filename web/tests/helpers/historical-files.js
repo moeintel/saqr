@@ -38,6 +38,8 @@ export function beforeWordExtraction(){
 }
 // These formerly unchanged inputs now have a navigation successor.
 const retainedInputs={
+  // The r5 actor-bound setup has a successor; dated approvals read its exact predecessor.
+  'tests/integration/test_saved_search.py': {file:'docs/history/governance/integrity-final-user-journeys-2026-11-01/before/tests/integration/test_saved_search.py.gz',sha256:'f07edbccfbe4214cd0f4951e3e41675ef22535fa8118025029d9ce34302243c9',gzip:true},
   'web/src/agents/guide-architecture.js': {file:'docs/history/reviews/2026-10-24-native-five-agent-guide/proposed-files/web/src/agents/guide-architecture.js',sha256:'796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c'},
   'web/tests/command-search.test.js': {file:'docs/history/governance/command-case-rail-2026-10-30/command-search-before.test.js',sha256:'06f681aebdf356e1cac5b8512248eec9a490dd7da93286eb1b910b05d1c60e2b'},
   // The case rail retires overview-only CSS; dated audits keep the exact controller stylesheet.
@@ -266,7 +268,8 @@ export function snapshot(name){
         const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
         return encoding?bytes.toString(encoding):bytes;
       }
-      const bytes=readFileSync(new URL(retained.file,root));
+      const retainedBytes=readFileSync(new URL(retained.file,root));
+      const bytes=retained.gzip?gunzipSync(retainedBytes):retainedBytes;
       assert.equal(hash(bytes),retained.sha256,key+' exact historical input');
       const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
       return encoding?bytes.toString(encoding):Buffer.from(bytes);

@@ -6,6 +6,7 @@ import {renderComparison,markResultsStale} from '../src/comparisons/table.js';
 import {renderCaseJourney} from '../src/components/workflow-view.js';
 import {decisionState} from '../src/cases/presentation.js';
 import {renderCaseFacts} from '../src/cases/workspace.js';
+import {renderK2Field} from '../src/components/k2-action.js';
 
 const root=new URL('../../',import.meta.url);
 const read=path=>readFileSync(new URL(path,root),'utf8');
@@ -93,4 +94,33 @@ test('material refresh can invalidate results without replacing edited case fiel
   assert.doesNotMatch(html,/Decision-ready recommendation/);
   assert.match(html,/Historical recommendation/);
   assert.doesNotMatch(html,/>Current recommendation</);
+});
+
+
+test('historical comparison uses its exact offer revision instead of later terms',()=>{
+  const view=caseView();
+  view.latest_decision_package.is_stale=true;
+  view.latest_decision_package.comparison[0].quote_revision=2;
+  view.quotations=[{supplier_id:'one',revision:3,quantity:2,unit_price:'100',currency:'AED'},
+    {supplier_id:'one',revision:2,quantity:200,unit_price:'410',currency:'AED'}];
+  view.requirements.requirements=[{key:'quantity',value:900}];
+  const html=renderComparison(view);
+  assert.match(html,/AED 410 \/ unit/);
+  assert.match(html,/Quotation v2 · 200 units/);
+  assert.doesNotMatch(html,/AED 100 \/ unit|for 2 units|900 units/);
+  view.quotations=view.quotations.slice(0,1);
+  const unavailable=renderComparison(view);
+  assert.doesNotMatch(unavailable,/AED 100 \/ unit|for 2 units|900 units/);
+  assert.match(unavailable,/Quotation v2/);
+});
+
+test('shared writing control does not claim a different model produced its draft',()=>{
+  const view=caseView();
+  view.drafts=[{surface:'decision',supplier_id:null,status:'proposed',id:'d',body:'Review the saved offer.',
+    source_ids:[],requirement_version:1,context_fingerprint:view.context_fingerprint,parent_id:null,
+    model:{provider:'development_replay',model_id:'fixture',label:'Development replay',latency_ms:1}}];
+  const html=renderK2Field(view,{surface:'decision',title:'Decision explanation'});
+  assert.doesNotMatch(html,/>K2<|with K2|K2 draft/);
+  assert.match(html,/AI draft/);
+  assert.match(html,/Provider: development_replay · Model: fixture/);
 });

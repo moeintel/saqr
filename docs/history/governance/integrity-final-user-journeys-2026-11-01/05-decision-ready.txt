@@ -1,0 +1,488 @@
+- link "Skip to sourcing workspace":
+  - /url: "#workspace"
+- complementary "Saqr navigation":
+  - link "Saqr home":
+    - /url: /?view=desk
+    - strong: Saqr
+    - generic: Sourcing team
+  - button "Collapse sidebar" [expanded]:
+  - button "Command":
+    - strong: Command
+  - navigation "Portfolio workspaces":
+    - button "Cases":
+      - strong: Cases
+    - button "Suppliers":
+      - strong: Suppliers
+    - button "Quotations":
+      - strong: Quotations
+    - button "Evidence & knowledge":
+      - strong: Evidence & knowledge
+  - button "New sourcing case":
+    - generic: New sourcing case
+  - navigation "Saqr tools":
+    - switch "AI work" [checked]:
+      - generic: AI work
+      - generic: "On"
+    - button "Settings":
+      - generic: Settings
+    - button "Usage Analyst":
+      - generic: Usage Analyst
+    - button "About":
+      - generic: About
+    - button "AI project":
+      - generic: AI project
+  - button "Workspace details":
+    - generic: "!"
+- main:
+  - generic "Workspace header":
+    - generic: Saqr / Cases
+    - heading "Sourcing workspace" [active] [level=1]
+    - paragraph: One saved goal · working brief · buyer decisions.
+    - generic "Workspace controls":
+      - button "Use dark appearance":
+      - button "Appearance"
+      - 'button "Profile and preferences: Development owner"':
+        - generic: Profile
+        - generic: ⌄
+    - paragraph: Synthetic prototype · Not armed · AED 0 accounting estimate · 0/— AI requests
+  - text: ✓
+  - region "Working mode":
+    - generic: Lead · synthetic chair sourcing
+    - strong: Independent specialists
+    - generic: Use a specialist, or review the work you want the Lead to coordinate.
+    - button "Let the Lead coordinate →"
+  - paragraph: Case records · work areas can be used independently
+  - navigation "Case work areas":
+    - 'button "Define: Requirements confirmed"':
+      - strong: Define
+      - generic: Brief · Requirements confirmed
+      - generic: ✓
+    - 'button "Explore: Case records available"':
+      - strong: Explore
+      - generic: Market · Case records available
+      - generic: •
+    - 'button "Qualify: Case records available"':
+      - strong: Qualify
+      - generic: Conditions · Case records available
+      - generic: •
+    - 'button "Engage: Case records available"':
+      - strong: Engage
+      - generic: Terms · Case records available
+      - generic: •
+    - 'button "Decide: Decision ready"':
+      - strong: Decide
+      - generic: Package · Decision ready
+      - generic: ✓
+  - tablist "Case views":
+    - tab "Sourcing Lead"
+    - tab "Suppliers"
+    - tab "Evidence"
+    - tab "Decision" [selected]
+  - tabpanel "Decision":
+    - generic: COMMERCIAL DECISION
+    - heading "Commercial Intelligence" [level=2]
+    - paragraph: Mandatory gates are applied before price or preference.
+    - generic: Requirement v2
+    - button "Refresh comparison"
+    - generic "Commercial decision summary":
+      - strong: "3"
+      - text: suppliers assessed
+      - strong: "1"
+      - text: currently comparable
+      - strong: "2"
+      - text: requiring review
+      - strong: v2
+      - text: requirement basis
+    - paragraph:
+      - strong: 2 / 1
+      - text: qualified suppliers ·
+      - strong: 1 / 1
+      - text: comparable offers
+    - region "Saqr recommendation":
+      - text: SAQR ASSESSMENT
+      - heading "Decision-ready recommendation" [level=3]
+      - generic: Current recommendation
+      - strong: Fixture Supplier B
+      - paragraph: Lowest supported comparable total among suppliers that pass every mandatory gate.
+      - generic: Buyer authority
+      - strong: Buyer approval is still required. This is not an award or purchase.
+    - region "Commercial comparison; scroll horizontally on small screens":
+      - table:
+        - rowgroup:
+          - row "Supplier and offer Mandatory conditions Open issues Commercial total Decision state":
+            - columnheader "Supplier and offer"
+            - columnheader "Mandatory conditions"
+            - columnheader "Open issues"
+            - columnheader "Commercial total"
+            - columnheader "Decision state"
+        - rowgroup:
+          - row "Fixture Supplier A ↗ AED 380 / unit Quotation v2 · 200 units Requested quantity pass Inspect source 1 for Requested quantity Maximum delivery time unknown Inspect source 1 for Maximum delivery time No supported value is available Product standard pass Inspect source 1 for Product standard Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete Lead time is unknown Minimum order of 500 exceeds requested quantity 200 Maximum delivery time Not comparable Quoted amount AED 76,800.00 for 200 units Not comparable":
+            - cell "Fixture Supplier A ↗ AED 380 / unit Quotation v2 · 200 units":
+              - button "Fixture Supplier A ↗"
+              - generic: AED 380 / unit
+              - generic: Quotation v2 · 200 units
+            - cell "Requested quantity pass Inspect source 1 for Requested quantity Maximum delivery time unknown Inspect source 1 for Maximum delivery time No supported value is available Product standard pass Inspect source 1 for Product standard":
+              - generic "Actual value 200 meets gte 200":
+                - generic: ✓
+                - generic: Requested quantity
+                - generic: pass
+                - button "Inspect source 1 for Requested quantity": ↗
+              - generic "No supported value is available":
+                - generic: "?"
+                - generic: Maximum delivery time
+                - generic: unknown
+                - button "Inspect source 1 for Maximum delivery time": ↗
+                - generic: No supported value is available
+              - generic "Actual value 'EN 1335' meets equals 'EN 1335'":
+                - generic: ✓
+                - generic: Product standard
+                - generic: pass
+                - button "Inspect source 1 for Product standard": ↗
+            - cell "Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete Lead time is unknown Minimum order of 500 exceeds requested quantity 200 Maximum delivery time":
+              - list:
+                - listitem: Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete
+                - listitem: Lead time is unknown
+                - listitem: Minimum order of 500 exceeds requested quantity 200
+                - listitem: Maximum delivery time
+            - cell "Not comparable Quoted amount AED 76,800.00 for 200 units":
+              - strong: Not comparable
+              - generic: Quoted amount AED 76,800.00 for 200 units
+            - cell "Not comparable":
+              - generic: Not comparable
+          - row "Fixture Supplier B ↗ 2 priced service lines Quotation v2 · 200 units Requested quantity pass Inspect source 1 for Requested quantity Maximum delivery time pass Inspect source 1 for Maximum delivery time Product standard pass Inspect source 1 for Product standard No unresolved commercial field AED 83,200.00 Complete service offer Comparable":
+            - cell "Fixture Supplier B ↗ 2 priced service lines Quotation v2 · 200 units":
+              - button "Fixture Supplier B ↗"
+              - generic: 2 priced service lines
+              - generic: Quotation v2 · 200 units
+            - cell "Requested quantity pass Inspect source 1 for Requested quantity Maximum delivery time pass Inspect source 1 for Maximum delivery time Product standard pass Inspect source 1 for Product standard":
+              - generic "Actual value '200' meets gte 200":
+                - generic: ✓
+                - generic: Requested quantity
+                - generic: pass
+                - button "Inspect source 1 for Requested quantity": ↗
+              - generic "Actual value 8 meets lte 10":
+                - generic: ✓
+                - generic: Maximum delivery time
+                - generic: pass
+                - button "Inspect source 1 for Maximum delivery time": ↗
+              - generic "Actual value 'EN 1335' meets equals 'EN 1335'":
+                - generic: ✓
+                - generic: Product standard
+                - generic: pass
+                - button "Inspect source 1 for Product standard": ↗
+            - cell "No unresolved commercial field"
+            - cell "AED 83,200.00 Complete service offer":
+              - strong: AED 83,200.00
+              - generic: Complete service offer
+            - cell "Comparable":
+              - generic: Comparable
+          - row "Weighted score 1.0000 Offer total · weight 1 · utility 1 · contribution 1.0000 Lowest comparable cost / this cost; zero cost scores 1":
+            - cell "Weighted score 1.0000 Offer total · weight 1 · utility 1 · contribution 1.0000 Lowest comparable cost / this cost; zero cost scores 1":
+              - heading "Weighted score 1.0000" [level=3]
+              - paragraph:
+                - strong: Offer total
+                - text: · weight 1 · utility 1 · contribution 1.0000
+                - generic: Lowest comparable cost / this cost; zero cost scores 1
+          - row "Fixture Supplier C ↗ AED 360 / unit Quotation v1 · 200 units Requested quantity pass Inspect source 1 for Requested quantity Maximum delivery time pass Inspect source 1 for Maximum delivery time Product standard pass Inspect source 1 for Product standard Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete Delivery charge is unknown Not comparable No supported total Not comparable":
+            - cell "Fixture Supplier C ↗ AED 360 / unit Quotation v1 · 200 units":
+              - button "Fixture Supplier C ↗"
+              - generic: AED 360 / unit
+              - generic: Quotation v1 · 200 units
+            - cell "Requested quantity pass Inspect source 1 for Requested quantity Maximum delivery time pass Inspect source 1 for Maximum delivery time Product standard pass Inspect source 1 for Product standard":
+              - generic "Actual value 200 meets gte 200":
+                - generic: ✓
+                - generic: Requested quantity
+                - generic: pass
+                - button "Inspect source 1 for Requested quantity": ↗
+              - generic "Actual value 9 meets lte 10":
+                - generic: ✓
+                - generic: Maximum delivery time
+                - generic: pass
+                - button "Inspect source 1 for Maximum delivery time": ↗
+              - generic "Actual value 'EN 1335' meets equals 'EN 1335'":
+                - generic: ✓
+                - generic: Product standard
+                - generic: pass
+                - button "Inspect source 1 for Product standard": ↗
+            - cell "Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete Delivery charge is unknown":
+              - list:
+                - listitem: Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete
+                - listitem: Delivery charge is unknown
+            - cell "Not comparable No supported total":
+              - strong: Not comparable
+              - generic: No supported total
+            - cell "Not comparable":
+              - generic: Not comparable
+    - button "Upload and review commercial offers →"
+    - heading "Current offers, conditions & exact sources" [level=3]
+    - paragraph: Rebuilt from current permitted records. Exact source excerpts and recorded interpretations stay separate. Missing values remain unknown; no qualification, readiness or buyer decision is granted.
+    - article:
+      - heading "Fixture Supplier A · offer v2" [level=3]
+      - paragraph: Recorded interpretation; check the exact source. Supplier-stated is not independently verified.
+      - paragraph: Field-level source references are not recorded for this manual/legacy offer; review the original quotation
+      - button "Inspect offer source ↗"
+      - heading "Every recorded term and unknown" [level=3]
+      - term: currency
+      - definition: AED
+      - term: unit price
+      - definition: "380"
+      - term: quantity
+      - definition: "200"
+      - term: delivery charge
+      - definition: "800"
+      - term: lead time days
+      - definition: Unknown
+      - term: minimum order quantity
+      - definition: "500"
+      - term: valid until
+      - definition: Unknown
+      - term: terms
+      - definition:
+        - term: clarification
+        - definition: Ten-day delivery applies only from 500 units.
+      - term: commercial
+      - definition: Unknown
+      - paragraph: "Unknown: lead time days, valid until, commercial"
+    - article:
+      - heading "Fixture Supplier B · offer v2" [level=3]
+      - paragraph: Recorded interpretation; check the exact source. Supplier-stated is not independently verified.
+      - button "Inspect offer source ↗"
+      - heading "Every recorded term and unknown" [level=3]
+      - term: currency
+      - definition: AED
+      - term: unit price
+      - definition: "410"
+      - term: quantity
+      - definition: "200"
+      - term: delivery charge
+      - definition: "1200"
+      - term: lead time days
+      - definition: "8"
+      - term: minimum order quantity
+      - definition: "100"
+      - term: valid until
+      - definition: 2999-12-31T00:00:00+00:00
+      - term: terms
+      - definition:
+        - term: revision reason
+        - definition: Supplier confirmed improved lead time and price.
+      - term: commercial
+      - definition:
+        - term: buyer assumptions
+        - definition: Unknown
+        - term: charges
+        - definition:
+          - list:
+            - term: amount
+            - definition: "0"
+            - term: base
+            - definition: unknown
+            - term: base status
+            - definition: unknown
+            - term: description
+            - definition: Explicit fixture tax
+            - term: kind
+            - definition: tax
+            - term: percent
+            - definition: Unknown
+            - term: source
+            - definition:
+              - term: excerpt
+              - definition: Tax AED 0.
+              - term: page
+              - definition: "1"
+        - term: conditions
+        - definition:
+          - list:
+            - term: kind
+            - definition: other
+            - term: percent
+            - definition: Unknown
+            - term: source
+            - definition:
+              - term: excerpt
+              - definition: Payment due on delivery.
+              - term: page
+              - definition: "1"
+            - term: text
+            - definition: Payment due on delivery.
+            - term: trigger
+            - definition: Unknown
+            - term: kind
+            - definition: validity
+            - term: percent
+            - definition: Unknown
+            - term: source
+            - definition:
+              - term: excerpt
+              - definition: Valid until 2999-12-31T00:00:00+00:00.
+              - term: page
+              - definition: "1"
+            - term: text
+            - definition: Valid until 2999-12-31T00:00:00+00:00.
+            - term: trigger
+            - definition: Unknown
+        - term: currency
+        - definition: AED
+        - term: currency source
+        - definition:
+          - term: excerpt
+          - definition: AED 410
+          - term: page
+          - definition: "1"
+        - term: lines
+        - definition:
+          - list:
+            - term: allowance
+            - definition: "false"
+            - term: category
+            - definition: Goods
+            - term: description
+            - definition: Task chairs
+            - term: duration
+            - definition: Unknown
+            - term: id
+            - definition: chairs
+            - term: parent id
+            - definition: Unknown
+            - term: quantity
+            - definition: "200"
+            - term: quoted total
+            - definition: "82000"
+            - term: rate basis
+            - definition: quantity
+            - term: source
+            - definition:
+              - term: excerpt
+              - definition: 200 units at AED 410 each, total 82000.
+              - term: page
+              - definition: "1"
+            - term: unit
+            - definition: units
+            - term: unit rate
+            - definition: "410"
+            - term: allowance
+            - definition: "false"
+            - term: category
+            - definition: Delivery
+            - term: description
+            - definition: Delivery
+            - term: duration
+            - definition: Unknown
+            - term: id
+            - definition: delivery
+            - term: parent id
+            - definition: Unknown
+            - term: quantity
+            - definition: Unknown
+            - term: quoted total
+            - definition: Unknown
+            - term: rate basis
+            - definition: fixed
+            - term: source
+            - definition:
+              - term: excerpt
+              - definition: Delivery AED 1200.
+              - term: page
+              - definition: "1"
+            - term: unit
+            - definition: Unknown
+            - term: unit rate
+            - definition: "1200"
+        - term: observations
+        - definition:
+          - list
+        - term: quoted grand total
+        - definition: "83200"
+        - term: quoted subtotal
+        - definition: "83200"
+        - term: quoted total basis
+        - definition: including_tax
+        - term: supplier name
+        - definition: Unknown
+        - term: total source
+        - definition:
+          - term: excerpt
+          - definition: Grand total AED 83200 including tax.
+          - term: page
+          - definition: "1"
+        - term: unresolved
+        - definition:
+          - list
+    - article:
+      - heading "Fixture Supplier C · offer v1" [level=3]
+      - paragraph: Recorded interpretation; check the exact source. Supplier-stated is not independently verified.
+      - paragraph: Field-level source references are not recorded for this manual/legacy offer; review the original quotation
+      - button "Inspect offer source ↗"
+      - heading "Every recorded term and unknown" [level=3]
+      - term: currency
+      - definition: AED
+      - term: unit price
+      - definition: "360"
+      - term: quantity
+      - definition: "200"
+      - term: delivery charge
+      - definition: Unknown
+      - term: lead time days
+      - definition: "9"
+      - term: minimum order quantity
+      - definition: "100"
+      - term: valid until
+      - definition: Unknown
+      - term: terms
+      - definition
+      - term: commercial
+      - definition: Unknown
+      - paragraph: "Unknown: delivery charge, valid until, commercial"
+    - heading "Exact current evidence excerpts (6)" [level=3]
+    - article:
+      - button "Development fixture quotation C ↗"
+      - paragraph: supplier_stated · observed Unknown · page Unknown
+      - blockquote: Delivery in 9 days; delivery charge omitted.
+    - article:
+      - button "Development fixture quotation B revision 2 ↗"
+      - paragraph: supplier_stated · observed Unknown · page Unknown
+      - blockquote: "Revised lead time: 8 calendar days for 200 units."
+    - article:
+      - button "Development fixture supplier clarification A ↗"
+      - paragraph: unresolved · observed Unknown · page Unknown
+      - blockquote: The quoted ten-day delivery is available only for a minimum order of 500 units; lead time for 200 units is not confirmed.
+    - article:
+      - button "Development fixture quotation C ↗"
+      - paragraph: supplier_stated · observed Unknown · page Unknown
+      - blockquote: Quoted chair model states compliance with EN 1335.
+    - article:
+      - button "Development fixture quotation B ↗"
+      - paragraph: supplier_stated · observed Unknown · page Unknown
+      - blockquote: Quoted chair model states compliance with EN 1335. 200 units at AED 410 each, total 82000. Delivery AED 1200. Tax AED 0. Payment due on delivery. Valid until 2999-12-31T00:00:00+00:00. Grand total AED 83200 including tax.
+    - article:
+      - button "Development fixture quotation A ↗"
+      - paragraph: supplier_stated · observed Unknown · page Unknown
+      - blockquote: Quoted chair model states compliance with EN 1335.
+    - paragraph: Only current, supported and comparable amounts can lead the decision. Historical or conditional amounts remain visible as context.
+    - text: CONTROLLED WRITING ASSISTANCE
+    - heading "Decision explanation" [level=3]
+    - button "K2 Regenerate with K2 Decision explanation":
+      - generic: K2
+      - text: Regenerate with K2
+      - generic: Decision explanation
+    - paragraph: Explain the current deterministic comparison. This wording cannot change its gates, amounts or ranking.
+    - generic: Decision explanation — accepted text
+    - textbox "Decision explanation — accepted text": Lowest supported comparable total among suppliers that pass every mandatory gate.
+    - generic "Writing state":
+      - generic: ✓ Current case context
+      - generic: ○ K2 draft
+      - generic: ○ Buyer applied
+    - generic: Current record · no generated wording applied
+    - generic: Shared Model Service
+    - img "Mira, Saqr companion appearance"
+    - text: SAQR TEAM · Decision context
+    - heading "Mira" [level=2]
+    - generic: Commercial companion
+    - paragraph: A bounded current-state check is queued.
+    - group "Companion appearance":
+      - button "Mira" [pressed]
+      - button "Rami"
+    - generic: AI assistance connected
+    - text: "Model: fixture"
+    - generic: Shared Model Service · commercial facts remain controlled

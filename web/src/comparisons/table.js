@@ -38,15 +38,10 @@ export function renderComparison(caseData, options = {}) {
     decision.status === "decision_ready" && !stale
       ? "Buyer authority"
       : "Buyer next action";
-  const latestQuotes = new Map();
-  for (const quote of caseData.quotations || []) {
-    const current = latestQuotes.get(quote.supplier_id);
-    if (!current || Number(quote.revision) > Number(current.revision))
-      latestQuotes.set(quote.supplier_id, quote);
-  }
-  const requestedQuantity = caseData.requirements?.requirements?.find(
-    (item) => item.key === "quantity",
-  )?.value;
+  // A stored comparison row keeps the quotation revision used to calculate it.
+  const quotesByRevision = new Map((caseData.quotations || []).map(
+    quote => [`${quote.supplier_id}:${quote.revision}`, quote],
+  ));
   const comparableCount = stale
     ? 0
     : decision.comparison.filter((row) => row.eligible).length;
@@ -57,14 +52,14 @@ export function renderComparison(caseData, options = {}) {
   const rows = decision.comparison
     .map(
       (row) => {
-        const quote = latestQuotes.get(row.supplier_id);
+        const quote = quotesByRevision.get(`${row.supplier_id}:${row.quote_revision}`);
         const comparable = row.eligible && !stale;
         return `
     <tr>
       <td><button type="button" class="supplier-link" data-open-supplier="${row.supplier_id}">${escapeHtml(row.supplier_name)} ↗</button><span class="offer-inline">${quote?.commercial?.lines ? `${quote.commercial.lines.filter((line) => line.rate_basis !== "component").length} priced service lines` : quote?.unit_price == null ? "Unit price unknown" : `${escapeHtml(quote.currency)} ${escapeHtml(quote.unit_price)} / unit`}</span><small>Quotation v${row.quote_revision ?? "—"}${quote?.quantity ? ` · ${escapeHtml(quote.quantity)} units` : ""}</small></td>
       <td><div class="decision-gates">${row.gates.map((gate) => `<span class="gate ${gate.status}" title="${escapeHtml(gate.explanation)}"><i aria-hidden="true">${gate.status === "pass" ? "✓" : gate.status === "fail" ? "×" : "?"}</i><b>${escapeHtml(gate.label)}</b><small>${escapeHtml(gate.status)}</small>${gateSources(gate)}${gate.status==='unknown'&&gate.resolution_reason?`<small class="gate-resolution">${escapeHtml(gate.resolution_reason)}</small>`:''}</span>`).join("")}</div></td>
       <td>${row.unknowns.length ? `<ul class="unknown-list">${row.unknowns.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : '<span class="resolved-state">No unresolved commercial field</span>'}${factIssues(row)}</td>
-      <td class="number">${comparable ? `<strong>${money(row.total, row.currency)}</strong><small>${quote?.commercial?.lines ? "Complete service offer" : `For ${escapeHtml(quote?.quantity ?? requestedQuantity ?? "recorded")} units`}</small>` : `<strong>Not comparable</strong><small>${row.total == null ? "No supported total" : `Quoted amount ${money(row.total, row.currency)}${quote?.commercial?.lines ? " · conditional service total" : ` for ${escapeHtml(quote?.quantity ?? "recorded")} units`}`}</small>`}${buyerPlanningText(quote) ? `<small>${escapeHtml(buyerPlanningText(quote))}</small>` : ""}</td>
+      <td class="number">${comparable ? `<strong>${money(row.total, row.currency)}</strong><small>${quote?.commercial?.lines ? "Complete service offer" : `For ${escapeHtml(quote?.quantity ?? "recorded")} units`}</small>` : `<strong>Not comparable</strong><small>${row.total == null ? "No supported total" : `Quoted amount ${money(row.total, row.currency)}${quote?.commercial?.lines ? " · conditional service total" : ` for ${escapeHtml(quote?.quantity ?? "recorded")} units`}`}</small>`}${buyerPlanningText(quote) ? `<small>${escapeHtml(buyerPlanningText(quote))}</small>` : ""}</td>
       <td>${comparable ? '<span class="decision-outcome eligible">Comparable</span>'  : `<span class="decision-outcome ${stale ? "historical" : "blocked"}">${stale ? "Historical" : "Not comparable"}</span>`}</td>
     </tr>
     ${row.ranking && !stale ? `<tr class="comparison-ranking"><td colspan="5"><section data-record-section class="ranking-breakdown"><h3 class="record-section-heading">Weighted score ${escapeHtml(Number(row.ranking.score).toFixed(4))}</h3><div class="ranking-details">${row.ranking.criteria.map(c=>`<p><strong>${escapeHtml(c.label)}</strong> · weight ${escapeHtml(c.weight)} · utility ${escapeHtml(c.utility)} · contribution ${escapeHtml(Number(c.contribution).toFixed(4))}${gateSources(c)}<small>${escapeHtml(c.method)}</small></p>`).join('')}${row.tco ? `<p>Lifecycle cost: ${money(row.tco.total,row.currency)} over ${escapeHtml(row.tco.years)} years. ${escapeHtml(row.tco.method)}</p>${row.tco.components.map(c=>`<p>${escapeHtml(c.label)}: ${money(c.amount,row.currency)} × ${escapeHtml(c.multiplier)}${c.included_in_offer?' · already included':' · additional'} ${gateSources(c)}</p>`).join('')}`:''}</div></section></td></tr>` : ''}`;

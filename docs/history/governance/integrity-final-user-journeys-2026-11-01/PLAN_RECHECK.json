@@ -1,0 +1,44 @@
+{
+  "approved_plan": "../integrity-remediation-2026-11-01/approved-plan.json",
+  "approved_plan_sha256": "d73bf93a2d70d455899e34c317f4981974f5340ec154e6de566fdbe1544d6d6b",
+  "acceptance_map": "../integrity-e2e-contract-audit-2026-11-01/PLAN_COVERAGE.json",
+  "acceptance_map_sha256": "511e63e25ae37dc5fb5e92c86d7b1141216c34a8e082510ef68a8e627b88082a",
+  "findings": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F10",
+    "F11",
+    "F12"
+  ],
+  "decisions": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5"
+  ],
+  "work_packages": [
+    "WP1",
+    "WP2",
+    "WP3",
+    "WP4",
+    "WP5"
+  ],
+  "mapped_regression_references_verified": 477,
+  "master": "docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md",
+  "master_sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "master_coverage": "../integrity-e2e-contract-audit-2026-11-01/MASTER_CORE_COVERAGE.json",
+  "backend_test_collection_unchanged": true,
+  "runtime_test_config_files": 999,
+  "changed_tested_files": [
+    "web/src/comparisons/table.js",
+    "web/src/components/k2-action.js",
+    "web/tests/integrity-remediation.test.js",
+    "web/tests/helpers/historical-files.js"
+  ]
+}

@@ -1,0 +1,294 @@
+- link "Skip to sourcing workspace":
+  - /url: "#workspace"
+- complementary "Saqr navigation":
+  - link "Saqr home":
+    - /url: /?view=desk
+    - strong: Saqr
+    - generic: Sourcing team
+  - button "Collapse sidebar" [expanded]:
+  - button "Command":
+    - strong: Command
+  - navigation "Portfolio workspaces":
+    - button "Cases":
+      - strong: Cases
+    - button "Suppliers":
+      - strong: Suppliers
+    - button "Quotations":
+      - strong: Quotations
+    - button "Evidence & knowledge":
+      - strong: Evidence & knowledge
+  - button "New sourcing case":
+    - generic: New sourcing case
+  - navigation "Saqr tools":
+    - switch "AI work" [checked]:
+      - generic: AI work
+      - generic: "On"
+    - button "Settings":
+      - generic: Settings
+    - button "Usage Analyst":
+      - generic: Usage Analyst
+    - button "About":
+      - generic: About
+    - button "AI project":
+      - generic: AI project
+  - button "Workspace details":
+    - generic: "!"
+- main:
+  - generic "Workspace header":
+    - generic: Saqr / Command
+    - heading "Your sourcing command." [level=1]
+    - paragraph: Work with a specialist, or let the Lead coordinate your case.
+    - generic "Workspace controls":
+      - button "Use dark appearance":
+      - button "Appearance"
+      - 'button "Profile and preferences: Development owner"':
+        - generic: Profile
+        - generic: ⌄
+    - paragraph: Synthetic prototype · Not armed · AED 0 accounting estimate · 0/— AI requests
+  - region "Sourcing command":
+    - complementary "Your cases 6":
+      - heading "Your cases 6" [level=2]:
+        - text: Your cases
+        - generic: "6"
+      - region "Search saved sourcing records":
+        - region "Search saved sourcing records":
+          - search "Search saved sourcing records":
+            - generic: Search saved sourcing records
+            - button "About saved-record search": i
+            - searchbox "Search saved sourcing records"
+            - button "Search"
+            - button "Clear"
+      - region "Current cases":
+        - navigation "Saved sourcing cases":
+          - button "PR-001 · Lead · synthetic chair sourcing · Buyer input needed · 3 suppliers":
+            - generic: PR-001
+            - strong: Lead · synthetic chair sourcing
+          - button "PR-006 · Source event photography in Abu Dhabi. This is an authored offline audit · Buyer input needed · 0 suppliers":
+            - generic: PR-006
+            - strong: Source event photography in Abu Dhabi. This is an authored offline audit
+          - button "PR-004 · Engage · synthetic quotation clarification · No run recorded · 3 suppliers":
+            - generic: PR-004
+            - strong: Engage · synthetic quotation clarification
+          - button "PR-003 · Compare · synthetic chair offers · No run recorded · 3 suppliers":
+            - generic: PR-003
+            - strong: Compare · synthetic chair offers
+          - button "PR-005 · Explore · synthetic university photography · Research · diminishing returns · 0 suppliers":
+            - generic: PR-005
+            - strong: Explore · synthetic university photography
+          - button "PR-002 · Qualification · synthetic supplier checks · No run recorded · 3 suppliers":
+            - generic: PR-002
+            - strong: Qualification · synthetic supplier checks
+        - button "View all cases": View all 6 cases ↗
+    - region "Four sourcing agents":
+      - heading "Your sourcing specialists" [level=2]
+      - article:
+        - generic "Specialist 1":
+          - generic: "01"
+        - heading "Lead" [level=2]
+        - generic: Needs you
+        - button "Current Sourcing Lead workspace": ✓
+      - article:
+        - generic "Specialist 2":
+          - generic: "02"
+        - heading "Explore" [level=2]
+        - generic: Saved
+        - button "Open Supplier Intelligence workspace"
+      - article:
+        - generic "Specialist 3":
+          - generic: "03"
+        - heading "Compare" [level=2]
+        - generic: Needs you
+        - button "Open Commercial Intelligence workspace"
+      - article:
+        - generic "Specialist 4":
+          - generic: "04"
+        - heading "Engage" [level=2]
+        - generic: Needs you
+        - button "Open Supplier Engagement & Negotiation workspace"
+      - region "Agent workspace":
+        - region "Sourcing Lead dashboard":
+          - generic: Specialist workspace
+          - button "Show full four-role board":
+            - text: Full agents view
+          - button "← Your work"
+          - button "Return to Command":
+            - generic: Command
+          - generic: "01"
+          - text: Sourcing specialist · Define
+          - heading "Sourcing Lead" [level=2]
+          - button "About Sourcing Lead": i
+          - term: case
+          - definition: "1"
+          - term: need you
+          - definition: "0"
+          - term: working
+          - definition: "0"
+          - button "+ New sourcing case"
+          - button "Use an existing case"
+          - button "Change Sourcing Lead avatar":
+          - complementary "Connections for this agent":
+            - heading "Connections" [level=3]
+            - button "About agent connections": i
+            - button "Inspect agent connections":
+            - list:
+              - strong: AI assistance
+              - generic: Development replay
+              - strong: Case documents
+              - strong: Saved case & evidence
+          - tabpanel "Sourcing Lead conversation":
+            - heading "Source event photography in Abu Dhabi. This is an authored offline audit" [level=2]
+            - generic: Working v4 · requirements v2
+            - button "Case details"
+            - region "Sourcing conversation and work":
+              - log "Brief conversation":
+                - heading "Sourcing Lead conversation" [level=2]
+                - article:
+                  - generic: You
+                  - paragraph: Source event photography in Abu Dhabi. This is an authored offline audit request.
+                - article:
+                  - generic: Sourcing Lead
+                  - heading "Your sourcing brief" [level=3]
+                  - region "Confirmed requirements":
+                    - heading "Confirmed requirements" [level=4]
+                    - term: Service
+                    - definition: photography
+                  - paragraph: ✓ Requirements confirmed · v2
+                - status:
+                  - strong: The last preparation did not produce a usable brief.
+                  - paragraph: Your request and attempt history are saved. No AI proposal was applied and no retry starts automatically.
+                  - heading "Preparation details" [level=4]
+                  - paragraph: The proposal omitted saved facts and was not applied
+                  - generic: 100 in · 50 out
+                  - time: 1 Nov, 22:35
+                  - generic "fixture": ·fixture
+                - button "Review another attempt"
+                - button "Shape it myself"
+                - status:
+                  - generic: "!"
+                  - generic: Step needs attention
+              - generic: Message Sourcing Lead
+              - textbox "Message Sourcing Lead":
+                - /placeholder: Message Sourcing Lead…
+              - button "Send message":
+              - generic: Enter to send · Shift+Enter for a new line
+      - status
+    - heading "Your sourcing landscape" [level=2]
+    - generic "Map zoom":
+      - button "Zoom out" [disabled]: −
+      - button "Reset map zoom":
+        - status "Map zoom level": 100%
+      - button "Zoom in": +
+      - button "Full map ↗"
+    - complementary:
+      - region "Emirate coverage":
+        - group "United Arab Emirates sourcing field Choose an emirate or specialist to inspect recorded case assignments. UAE-wide recorded cases are not assigned to a region.":
+          - button "Abu Dhabi · 1 recorded case":
+            - generic: "1"
+            - generic: Abu Dhabi
+          - button "Dubai · 0 recorded cases":
+            - generic: Dubai
+          - button "Sharjah · 0 recorded cases":
+            - generic: Sharjah
+          - button "Ajman · 0 recorded cases":
+            - generic: Ajman
+          - button "Umm Al Quwain · 0 recorded cases":
+            - generic: Umm Al Quwain
+          - button "Ras Al Khaimah · 0 recorded cases":
+            - generic: Ras Al Khaimah
+          - button "Fujairah · 0 recorded cases":
+            - generic: Fujairah
+        - button "Map size":
+    - region "Recent recorded activity":
+      - heading "Recent activity" [level=2]
+      - generic: UAE time
+      - button "Research action saved · Explore · synthetic university photography · 2026-11-01T18:34:36+00:00":
+        - strong: Research action saved
+        - generic: Explore · synthetic university photography
+        - time: 1 Nov · 22:34
+      - button "Research action saved · Explore · synthetic university photography · 2026-11-01T18:34:36+00:00":
+        - strong: Research action saved
+        - generic: Explore · synthetic university photography
+        - time: 1 Nov · 22:34
+      - button "Research started · Explore · synthetic university photography · 2026-11-01T18:34:35+00:00":
+        - strong: Research started
+        - generic: Explore · synthetic university photography
+        - time: 1 Nov · 22:34
+    - heading "Browse 5 recorded cases" [level=3]
+    - navigation "Case state filters":
+      - button "All" [pressed]
+      - button "Needs you"
+      - button "In progress"
+      - button "Ready"
+      - button "Waiting"
+    - button "01 UAE-wide · emirate not specified · repeat-purchase-goods Lead · synthetic chair sourcing Buyer input needed Buyer input needed":
+      - generic: "01"
+      - generic: UAE-wide · emirate not specified · repeat-purchase-goods
+      - strong: Lead · synthetic chair sourcing
+      - generic: Buyer input needed
+      - generic: Buyer input needed
+      - generic: →
+    - button "02 UAE-wide · emirate not specified · repeat-purchase-goods Qualification · synthetic supplier checks Current inputs changed. Earlier offers need a fresh check. No run recorded":
+      - generic: "02"
+      - generic: UAE-wide · emirate not specified · repeat-purchase-goods
+      - strong: Qualification · synthetic supplier checks
+      - generic: Current inputs changed. Earlier offers need a fresh check.
+      - generic: No run recorded
+      - generic: →
+    - button "03 Abu Dhabi · event photography Explore · synthetic university photography Move the sourcing case forward. Research · diminishing returns":
+      - generic: "03"
+      - generic: Abu Dhabi · event photography
+      - strong: Explore · synthetic university photography
+      - generic: Move the sourcing case forward.
+      - generic: Research · diminishing returns
+      - generic: →
+    - button "04 UAE-wide · emirate not specified · repeat-purchase-goods Compare · synthetic chair offers Current inputs changed. Earlier offers need a fresh check. No run recorded":
+      - generic: "04"
+      - generic: UAE-wide · emirate not specified · repeat-purchase-goods
+      - strong: Compare · synthetic chair offers
+      - generic: Current inputs changed. Earlier offers need a fresh check.
+      - generic: No run recorded
+      - generic: →
+    - button "05 UAE-wide · emirate not specified · repeat-purchase-goods Engage · synthetic quotation clarification Current inputs changed. Earlier offers need a fresh check. No run recorded":
+      - generic: "05"
+      - generic: UAE-wide · emirate not specified · repeat-purchase-goods
+      - strong: Engage · synthetic quotation clarification
+      - generic: Current inputs changed. Earlier offers need a fresh check.
+      - generic: No run recorded
+      - generic: →
+    - heading "Inspect workflow and case state" [level=3]
+    - generic: Sourcing Lead
+    - generic: needs buyer
+    - generic: Supplier Intelligence
+    - generic: Standby
+    - generic: Commercial Intelligence
+    - generic: incomplete
+    - generic: Supplier Engagement & Negotiation
+    - generic: changed
+    - button "— UAE-wide · Sourcing Lead Lead · synthetic chair sourcing Review the current constraints before admitting another work item.":
+      - time: —
+      - generic: UAE-wide · Sourcing Lead
+      - strong: Lead · synthetic chair sourcing
+      - emphasis: Review the current constraints before admitting another work item.
+      - generic: →
+    - button "— UAE-wide · Case Qualification · synthetic supplier checks Current inputs changed. Earlier offers need a fresh check.":
+      - time: —
+      - generic: UAE-wide · Case
+      - strong: Qualification · synthetic supplier checks
+      - emphasis: Current inputs changed. Earlier offers need a fresh check.
+      - generic: →
+    - button "— Abu Dhabi · Case Explore · synthetic university photography Move the sourcing case forward.":
+      - time: —
+      - generic: Abu Dhabi · Case
+      - strong: Explore · synthetic university photography
+      - emphasis: Move the sourcing case forward.
+      - generic: →
+    - button "— UAE-wide · Case Compare · synthetic chair offers Current inputs changed. Earlier offers need a fresh check.":
+      - time: —
+      - generic: UAE-wide · Case
+      - strong: Compare · synthetic chair offers
+      - emphasis: Current inputs changed. Earlier offers need a fresh check.
+      - generic: →
+    - generic: Evidence stays with its case. Commercial authority remains with the buyer.
+    - generic "Command data mode":
+      - button "Recorded cases" [pressed]
+      - button "Explore illustrative scenario"
