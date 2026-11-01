@@ -18,8 +18,12 @@ const setupPredecessors=JSON.parse(gunzipSync(setupPacked));
 const fourRolePacked=readFileSync(new URL('docs/history/governance/four-role-refactor/PREDECESSORS.json.gz',root));
 assert.equal(hash(fourRolePacked),'b4f7839051754a25c5f3fd448d60542b36754db6766df10db9e964e029e13fec','four-role baseline archive');
 const fourRoleBefore=JSON.parse(gunzipSync(fourRolePacked)).files;
+// The approved integrity repair changes live behavior, never dated test inputs.
+const integrityPacked=readFileSync(new URL('docs/history/governance/integrity-remediation-2026-11-01/PREDECESSORS.json.gz',root));
+assert.equal(hash(integrityPacked),'b10c049eeab7cdf2907f21f37550554b1a541d57a514cea183841dbc6df9fc03','exact pre-remediation archive');
+const integrityBefore=JSON.parse(gunzipSync(integrityPacked)).files;
 const readBeforeFourRole=(path,key,options)=>{
- const entry=fourRoleBefore[key];if(!entry)return readFileSync(path,...options);
+ const entry=fourRoleBefore[key]||integrityBefore[key];if(!entry)return readFileSync(path,...options);
  const bytes=Buffer.from(entry.base64,'base64');assert.equal(hash(bytes),entry.sha256,key+' exact four-role predecessor');
  const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
 };

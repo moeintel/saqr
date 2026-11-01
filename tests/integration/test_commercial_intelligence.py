@@ -264,6 +264,7 @@ def test_reviewed_interpretation_updates_saved_assessment_and_keeps_original(tmp
     reviewed = deepcopy(analysis['body']['offer'])
     # Both numbers occur in the source; the buyer changes the charging interpretation.
     reviewed['lines'][0]['rate_basis'] = 'quantity'
+    reviewed['lines'][0]['unit'] = 'person'  # The source explicitly says "170 people".
     response = client.post(base+f"/agent-analyses/{analysis['id']}/record", json={
         'offer': reviewed, 'review_note': 'One charge per person; duration does not multiply this line',
     })

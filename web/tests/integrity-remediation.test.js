@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync,existsSync} from 'node:fs';
+import {renderComparison,markResultsStale} from '../src/comparisons/table.js';
+import {renderCaseJourney} from '../src/components/workflow-view.js';
+import {decisionState} from '../src/cases/presentation.js';
+
+const root=new URL('../../',import.meta.url);
+const read=path=>readFileSync(new URL(path,root),'utf8');
+
+function currentWorkspace(){
+  const context=vm.createContext({window:{},URL,URLSearchParams,location:{href:'http://saqr.local/src/ai-project/index.html',pathname:'/src/ai-project/index.html',search:''}});
+  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])
+    vm.runInContext(read('web/src/ai-project/'+name),context);
+  return {workspace:context.window.MAAI_PROJECT_WORKSPACE,catalog:context.window.MAAI_PROJECTS};
+}
+
+test('current reader metadata follows the loaded Master and supporting roles are consistent',()=>{
+  const {workspace,catalog}=currentWorkspace();
+  const idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
+  assert.equal(idea.completeProposal.referenceVersion,'3.0');
+  assert.match(workspace.currentEditionLabel(),/^Master v3.0 · 31 October 2026/);
+  assert.match(workspace.currentEditionLabel(),/acceptance unconfirmed/);
+  const html=workspace.render({section:'academic'});
+  assert.match(html,/Current supporting academic overview/);
+  assert.match(html,/1 November 2026/);
+  assert.match(html,/Supplier Intelligence \(research and qualification\)/);
+  assert.doesNotMatch(html,/Five bounded specialist agents|five specialist roles/);
+  idea.completeProposal.referenceVersion='test-edition';
+  assert.match(workspace.currentEditionLabel(),/Master vtest-edition/);
+  assert.doesNotMatch(read('web/src/ai-project/index.html'),/Reference 2.8/);
+});
+
+test('all five academic background URLs address the existing native source mount',()=>{
+  const css=read('web/src/ai-project/project-workspace.css');
+  const urls=[...css.matchAll(/background-image:url\('([^']*academic-plan-[^']*)'\)/g)].map(m=>m[1]);
+  assert.equal(urls.length,5);
+  for(const url of urls){
+    assert.ok(url.startsWith('/src/ai-project/assets/proposal-artwork/'),url);
+    assert.ok(existsSync(new URL('web'+url,root)),url);
+  }
+});
+
+function caseView(){
+  return {id:'case',status:'decision_ready',requirements:{requirements:[]},quotations:[],
+    suppliers:[{id:'one',qualification_checked_at:'2026-11-01',qualification_status:'qualified'}],
+    latest_decision_package:{id:'package',status:'decision_ready',is_stale:false,requirement_version:1,
+      recommendation:{supplier_name:'One',reason:'Checked sources',buyer_authority:'Buyer decides',completion:{qualified_supplier_count:2,minimum_qualified_suppliers:2,comparable_offer_count:1,minimum_comparable_quotes:1}},
+      comparison:[{supplier_id:'one',supplier_name:'One',eligible:false,total:'100',currency:'AED',unknowns:['Conflicting capacity'],gates:[{key:'capacity',label:'Capacity',status:'unknown',explanation:'Current evidence conflicts',evidence_id:'low',evidence_ids:['low','high']}]}]}};
+}
+
+test('comparison displays independent counts and every conflict source',()=>{
+  const view=caseView();
+  view.latest_decision_package.comparison[0].preferences=[{label:'Warranty',status:'unknown',resolution_reason:'Conflicting warranty claims',evidence_ids:['warranty-a','warranty-b']}];
+  view.latest_decision_package.comparison[0].tco={unresolved_components:[{label:'Maintenance',reason:'Current costs conflict',evidence_ids:['cost-a','cost-b']}]};
+  const html=renderComparison(view);
+  assert.match(html,/>2 \/ 2<\/strong> qualified suppliers/);
+  assert.match(html,/>1 \/ 1<\/strong> comparable offers/);
+  assert.match(html,/data-evidence="low"/);
+  assert.match(html,/data-evidence="high"/);
+  for(const id of ['warranty-a','warranty-b','cost-a','cost-b'])assert.ok(html.includes(`data-evidence="${id}"`));
+  assert.match(html,/Conflicting warranty claims/);
+  assert.match(html,/Current costs conflict/);
+});
+
+test('material refresh can invalidate results without replacing edited case fields',()=>{
+  const before=caseView();before.requirements={requirements:[{key:'draft',value:'Unsaved input'}]};
+  before.qualifications=[{supplier_id:'one',is_stale:false,gates:[{status:'pass'}]}];
+  const stale=markResultsStale(before);
+  assert.equal(stale.requirements,before.requirements);
+  assert.equal(before.latest_decision_package.is_stale,false);
+  assert.equal(stale.latest_decision_package.is_stale,true);
+  assert.equal(stale.suppliers[0].qualification_status,'needs_check');
+  assert.equal(stale.qualifications[0].is_stale,true);
+  assert.equal(before.qualifications[0].is_stale,false);
+  assert.equal(decisionState(stale).label,'Historical comparison');
+  assert.doesNotMatch(renderCaseJourney(stale),/Decide: Decision ready|Qualify: Checks complete/);
+  const html=renderComparison(stale);
+  assert.match(html,/Historical counts — recheck required/);
+  assert.match(html,/evidence, terms or validity/);
+  assert.doesNotMatch(html,/Decision-ready recommendation/);
+  assert.match(html,/Historical recommendation/);
+  assert.doesNotMatch(html,/>Current recommendation</);
+});

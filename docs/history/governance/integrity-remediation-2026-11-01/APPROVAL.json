@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-01",
+  "base_commit": "8d02a8940ffa1bb5ad0ad3761cb70001d11dc384",
+  "user_instruction": "approved all 5 recommendations. go ahead and implement the full remediation plan, then test everything and check it against the master core",
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "Offer quantity and applicability",
+      "recommendation": "Automatically resolve only an unambiguous source-bound quantity for the relevant purchase subject. Mixed or multi-line ambiguity remains Unknown; do not sum by default. Reuse explicit reviewed offer-bound evidence where it carries the exact native context.",
+      "alternative": "A buyer-defined aggregation/mapping model could support bundles, people\u00d7duration or multiple purchase parts, but requires its own contract and UI design. It is not silently included here.",
+      "impact": "F02/F06; new contradictory flat+structured input is rejected, old ambiguity needs review. No automatic rescaling of price or quantities."
+    },
+    {
+      "id": "D2",
+      "topic": "Conflicting evidence and legacy facts",
+      "recommendation": "Unresolved incompatible active facts produce Unknown with all conflict references. Only explicit authorized correction/supersession resolves them. Reuse current native review permissions; do not add new reviewer powers. Unbound legacy facts remain readable but cannot satisfy a context they do not establish.",
+      "alternative": "A claim-specific authority precedence policy is possible if the owner supplies and approves it. 'Newest always wins' should not be retained merely to preserve a passing test.",
+      "impact": "F03 and preference/TCO consumers. Some historical reevaluations change from Pass or Fail to Unknown. The newest-failed-evidence test must reflect the approved policy, not dictate it."
+    },
+    {
+      "id": "D3",
+      "topic": "Validity dates and temporal boundaries",
+      "recommendation": "Honor explicit source-backed timestamps and offsets. For date-only terms, use end of the stated day only when the timezone/basis is explicitly confirmed; otherwise block on unresolved material validity. Relative expiry requires a supported issue/effective date. Preserve current explicit-timestamp equality semantics unless a separate change is approved.",
+      "alternative": "A fixed UTC or Asia/Dubai date-only convention is simpler but changes the meaning of some supplier terms and must be approved and disclosed. Do not infer timezone from an address or silently use the browser timezone.",
+      "impact": "F04/F05. The 2000 validity example must be non-eligible even if normalization needs clarification. Unknown/missing interpretation never creates readiness; a wholly absent validity term retains existing unspecified policy."
+    },
+    {
+      "id": "D4",
+      "topic": "Separate completion minima",
+      "recommendation": "Keep the two named controls independent. Count unique currently qualified suppliers separately from current comparable offers, preserving defaults 2/2 and existing ranges.",
+      "alternative": "If the intended policy is a minimum number of qualified suppliers each with an eligible offer, explicitly replace/relabel the controls and assess existing buyer settings. That is a broader product change.",
+      "impact": "F07. A 2-qualified/1-offer case with minima 2/1 may become ready if every other gate passes. This does not change frozen study acceptance criteria."
+    },
+    {
+      "id": "D5",
+      "topic": "Supporting academic reader edition",
+      "recommendation": "Treat the editable supporting overview as a clearly dated current projection, preserve its historical predecessor, and align only the role references to Master v3.0. Keep original academic proposals, approved Master and historical exports exact.",
+      "alternative": "Display a faithful immutable historical supporting edition with its original five-role wording and a clear historical label. Do not leave a hybrid half-updated document presented as one edition.",
+      "impact": "F11. Approve the exact badge, supporting-view label/date and three affected role passages. F12's five URL fixes do not require a new design."
+    }
+  ],
+  "scope": [
+    "WP1: Consistent inputs and authorized atomic publication",
+    "WP2: Source-bound commercial and qualification facts",
+    "WP3: Validity, currentness and distinct completion controls",
+    "WP4: Reader authority labels and artwork paths",
+    "WP5: Integrated acceptance, documentation and release review"
+  ],
+  "exclusions": [
+    "No private-instance upgrade or restart",
+    "No live actions or paid/provider trials",
+    "No locked Master/brand/style/export changes",
+    "No broad refactor or SQL migration"
+  ]
+}

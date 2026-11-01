@@ -29,4 +29,9 @@ def native_outcomes(repository, case_id, permitted_requirement_keys, *, constrai
         'status': package['status'] if not package['is_stale'] else 'needs_recheck',
         'buyer_decision_required': True,
     }
+    if comparison and not package['is_stale'] and package['recommendation'].get('completion'):
+        counts = package['recommendation']['completion']
+        comparison['completion'] = {key: counts[key] for key in (
+            'qualified_supplier_count', 'comparable_offer_count',
+            'minimum_qualified_suppliers', 'minimum_comparable_quotes')}
     return {'visibility': 'native_status_only', 'qualifications': qualifications, 'comparison': comparison}

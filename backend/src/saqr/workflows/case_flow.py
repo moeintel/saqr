@@ -8,11 +8,13 @@ from typing import Any
 from datetime import UTC, datetime
 import hashlib
 import re
+from contextlib import nullcontext
 
 from saqr.contracts.roles import OWNERS, TASK_CAPABILITIES
 from saqr.agents.commercial_comparison import compare
 from saqr.agents.sourcing_brief import prepare_brief
 from saqr.agents.qualification import qualification_row
+from saqr.domain.validity import clock
 from saqr.integrations.search.owned_index import configured_discovery
 from saqr.workflows.market_research import ResearchFlow
 from saqr.model_service.service import (
@@ -597,19 +599,29 @@ class CaseFlow:
             "intervention_id": intervention_id,
         }
 
+    def _evaluation_inputs(self, case_id: str):
+        """Every input and its fingerprint must belong to the same snapshot."""
+        from saqr.storage.document_coverage import status as coverage_status
+        as_of = clock()
+        with self.repository.database.read_snapshot(fresh=True) as connection:
+            view = self.repository.get_case_view(case_id, as_of=as_of)
+            quotes = self.repository.latest_quotations(case_id)
+            coverage = coverage_status(connection, case_id)
+            pages = {doc['id']: read_json(doc['pages_json'], []) for doc in
+                     connection.execute('SELECT id,pages_json FROM documents WHERE case_id=?', (case_id,))}
+        return view, quotes, coverage, pages, as_of
+
     def qualify_case(self, case_id: str, *, _guard=None) -> dict[str, Any]:
-        view = self.repository.get_case_view(case_id)
+        view, quotes, coverage, _pages, as_of = self._evaluation_inputs(case_id)
         if view["status"] == "stopped":
             raise ValueError("Stopped cases cannot be assessed")
         requirements = (view.get("requirements") or {}).get("requirements", [])
         if not requirements or not view["suppliers"]:
             raise ValueError("Confirm requirements and add a supplier before checking supplier fit")
-        quotes = self.repository.latest_quotations(case_id)
         rows = [qualification_row(requirements, supplier, view["evidence"],
-            next((q for q in quotes if q["supplier_id"] == supplier["id"]), None)) for supplier in view["suppliers"]]
-        from saqr.storage.document_coverage import status as coverage_status
-        with self.repository.database.read_snapshot() as connection:
-            coverage = coverage_status(connection, case_id)
+            next((q for q in quotes if q["supplier_id"] == supplier["id"]), None),
+            case_id=case_id, requirement_version=view['active_requirement_version'],
+            source_pages_by_document=_pages, as_of=as_of) for supplier in view["suppliers"]]
         if not coverage['complete']:
             for row in rows:
                 row['gates'].append({'key':'document:coverage','label':'Selected extracted text review',
@@ -619,11 +631,12 @@ class CaseFlow:
                 if row['qualification_status'] == 'qualified':
                     row['qualification_status'] = 'unknown'
         self.repository.record_qualification(case_id, rows, view["context_fingerprint"], _guard=_guard)
+        self.repository.require_result_read(case_id)
         return {"role": ROLE_GUIDANCE_LABELS['qualification'], "assessments": rows, "context_fingerprint": view["context_fingerprint"]}
 
     def compare_case(self, case_id: str, *, _guard=None) -> dict[str, Any]:
-        fingerprint = self.repository.context_fingerprint(case_id)
-        view = self.repository.get_case_view(case_id)
+        view, latest_quotes, coverage, source_pages, as_of = self._evaluation_inputs(case_id)
+        fingerprint = view['context_fingerprint']
         if view["status"] == "stopped":
             raise ValueError("Stopped cases cannot be compared")
         authority = validate_action(action_type="compare_offers", mandate=view["mandate"])
@@ -632,20 +645,16 @@ class CaseFlow:
         requirement_record = view["requirements"]
         if not requirement_record or not requirement_record["requirements"]:
             raise ValueError("Confirm purchasing requirements before checking supplier fit")
-        latest_quotes = self.repository.latest_quotations(case_id)
-        from saqr.storage.document_coverage import status as coverage_status
-        with self.repository.database.read_snapshot() as connection:
-            coverage = coverage_status(connection, case_id)
         result = compare(
             requirements=requirement_record["requirements"],
+            case_id=case_id,
+            requirement_version=view['active_requirement_version'],
+            as_of=as_of,
             completion=view["completion"],
             document_review_incomplete=not coverage['complete'],
             suppliers=view["suppliers"],
             quotations=latest_quotes,
-            source_pages_by_document={
-                doc['id']:read_json(doc['pages_json'], [])
-                for doc in self.repository.database.fetch_all('SELECT id,pages_json FROM documents WHERE case_id=?', (case_id,))
-            },
+            source_pages_by_document=source_pages,
             evidence=view["evidence"],
             unreviewed_supplier_ids={
                 message["supplier_id"] for message in view["messages"]
@@ -655,10 +664,8 @@ class CaseFlow:
                 question["question"] for question in view["questions"]
                 if question["status"] == "open" and not question["supplier_id"]
             ],
-            minimum_comparable_quotes=max(
-                int(view["completion"].get("minimum_comparable_quotes", 2)),
-                int(view["completion"].get("minimum_qualified_suppliers", 1)),
-            ),
+            minimum_comparable_quotes=int(view['completion'].get('minimum_comparable_quotes', 2)),
+            minimum_qualified_suppliers=int(view['completion'].get('minimum_qualified_suppliers', 2)),
         )
         evidence_version = max(
             (int(item["version"]) for item in view["evidence"]), default=0
@@ -671,18 +678,22 @@ class CaseFlow:
             evidence_version=evidence_version,
             expected_fingerprint=fingerprint,
             _guard=_guard,
+            _publish_conditions=lambda connection: self._persist_conditions(
+                case_id, result['comparison'], fingerprint, connection=connection),
         )
-        self._persist_conditions(case_id, result["comparison"], fingerprint, _guard=_guard)
+        self.repository.require_result_read(case_id)
         return {
             **result,
             "package_id": package_id,
             "context_fingerprint": fingerprint,
         }
 
-    def _persist_conditions(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str, *, _guard=None) -> None:
+    def _persist_conditions(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str, *, _guard=None, connection=None) -> None:
         now = utc_now()
-        with self.repository.database.transaction() as connection:
+        transaction = self.repository.database.transaction() if connection is None else nullcontext(connection)
+        with transaction as connection, self.repository.database.bind_reads(connection):
             if _guard: _guard(connection)
+            self.repository.require_result_publication(case_id, connection)
             if self.repository.context_fingerprint(case_id) != fingerprint:
                 raise ValueError("Case changed while saving supplier conditions. Check again.")
             connection.execute(
@@ -825,6 +836,10 @@ class CaseFlow:
 
     def create_development_scenario(self) -> str:
         """Create the documented illustrative case as labelled replay data."""
+        from saqr.controls.operations import ACTOR, actor_for
+        creator = ACTOR.get()
+        if creator:
+            actor_for(self.repository)  # The creator must currently be allowed to create cases.
         requirements = [
             {
                 "key": "quantity",
@@ -881,6 +896,10 @@ class CaseFlow:
             unresolved=[],
             data_label="development_fixture",
         )
+        if creator:
+            from saqr.controls.access import AccessService
+            AccessService(self.repository.database).grant_case(
+                creator, case_id, 'owner', granted_by='development_fixture')
         supplier_a = self.repository.add_supplier(
             case_id,
             name="Fixture Supplier A",
@@ -904,7 +923,7 @@ class CaseFlow:
         reviewed_b_passage = (
             "Quoted chair model states compliance with EN 1335. "
             "200 units at AED 410 each, total 82000. Delivery AED 1200. "
-            "Tax AED 0. Payment due on delivery. Valid until 2999-12-31. "
+            "Tax AED 0. Payment due on delivery. Valid until 2999-12-31T00:00:00+00:00. "
             "Grand total AED 83200 including tax."
         )
         for supplier_id, label in (
@@ -922,7 +941,7 @@ class CaseFlow:
                     "evidence_status": "supplier_stated",
                     "source_label": f"Development fixture quotation {label}",
                     "passage": reviewed_b_passage if label == "B" else "Quoted chair model states compliance with EN 1335.",
-                    "scope": "quoted_model",
+                    "scope": "case",
                     "version": 1,
                     "confidentiality": "case",
                 },
@@ -1045,7 +1064,7 @@ class CaseFlow:
                                  "source": {"page": 1, "excerpt": "Tax AED 0."}}],
                     "conditions": [
                         {"kind": "other", "text": "Payment due on delivery.", "source": {"page": 1, "excerpt": "Payment due on delivery."}},
-                        {"kind": "validity", "text": "Valid until 2999-12-31.", "source": {"page": 1, "excerpt": "Valid until 2999-12-31."}},
+                        {"kind": "validity", "text": "Valid until 2999-12-31T00:00:00+00:00.", "source": {"page": 1, "excerpt": "Valid until 2999-12-31T00:00:00+00:00."}},
                     ],
                 },
                 "terms": {

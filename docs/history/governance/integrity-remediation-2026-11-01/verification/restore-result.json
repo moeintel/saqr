@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "fixture_only": true,
+  "tables_verified": 107,
+  "rows_verified": 178,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "schema_migration_added": false,
+  "every_original_row_preserved": true,
+  "old_and_later_uncertain_reservations_preserved": true,
+  "held_aed_exact": "4.0000",
+  "source_database_never_replaced": true,
+  "historical_results_stale_after_restore": true,
+  "drain_blocks_qualification_and_comparison": true,
+  "external_calls": 0,
+  "owner_proof_scope": "Single synchronous disposable process; no service owner or in-flight worker. No target-host claim.",
+  "rollback_scope": "Older source remains retained for diagnosis; it was not reopened for operational verdicts.",
+  "table_inventory_sha256": "9b2f9705dbe808ee0361018db91d050ad2a2e8d7d137d02afda63667cdc39884"
+}

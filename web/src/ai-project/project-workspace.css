@@ -1096,11 +1096,11 @@ html:has(.sourcing-workspace.is-reading){scroll-padding-top:calc(var(--header-h,
     mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 100%);
     pointer-events:none;
   }
-  .sourcing-workspace [data-academic-document] h2[data-academic-section="2"]::after { background-image:url('/assets/proposal-artwork/academic-plan-applied-nlp-personal-v1-2026-10-05.png'); }
-  .sourcing-workspace [data-academic-document] h2[data-academic-section="3"]::after { background-image:url('/assets/proposal-artwork/academic-plan-ai-production-personal-v1-2026-10-05.png'); }
-  .sourcing-workspace [data-academic-document] h2[data-academic-section="4"]::after { background-image:url('/assets/proposal-artwork/academic-plan-capstone-kc-personal-v1-2026-10-05.png'); }
-  .sourcing-workspace [data-academic-document] h2[data-academic-section="5"]::after { background-image:url('/assets/proposal-artwork/academic-plan-project-system-v1-2026-10-05.png'); }
-  .sourcing-workspace [data-academic-document] h2[data-academic-section="6"]::after { background-image:url('/assets/proposal-artwork/academic-plan-access-gate-v1-2026-10-05.png'); }
+  .sourcing-workspace [data-academic-document] h2[data-academic-section="2"]::after { background-image:url('/src/ai-project/assets/proposal-artwork/academic-plan-applied-nlp-personal-v1-2026-10-05.png'); }
+  .sourcing-workspace [data-academic-document] h2[data-academic-section="3"]::after { background-image:url('/src/ai-project/assets/proposal-artwork/academic-plan-ai-production-personal-v1-2026-10-05.png'); }
+  .sourcing-workspace [data-academic-document] h2[data-academic-section="4"]::after { background-image:url('/src/ai-project/assets/proposal-artwork/academic-plan-capstone-kc-personal-v1-2026-10-05.png'); }
+  .sourcing-workspace [data-academic-document] h2[data-academic-section="5"]::after { background-image:url('/src/ai-project/assets/proposal-artwork/academic-plan-project-system-v1-2026-10-05.png'); }
+  .sourcing-workspace [data-academic-document] h2[data-academic-section="6"]::after { background-image:url('/src/ai-project/assets/proposal-artwork/academic-plan-access-gate-v1-2026-10-05.png'); }
 }
 @media(max-width:680px) {
   .sourcing-workspace [data-academic-document] .academic-journey-heading { align-items:start; }

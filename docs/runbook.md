@@ -1,5 +1,15 @@
 # Saqr operating and recovery runbook
 
+## Integrity remediation operation · 1 November 2026
+
+This source includes the [approved qualification/comparison repair](history/governance/integrity-remediation-2026-11-01/APPROVAL.json). It introduces no database migration and performs no private-instance upgrade. Deployment still follows the controlled cutover below with separate current operational approval.
+
+1. Review current requirements and every conflicting source. Unknown means the condition is unproved; a newer claim alone does not replace another active claim. Record an explicit reviewed supersession with its source, keeping the original history. Confirm exact quantity, unit and subject; ambiguous package or multi-line quantities need clarification.
+2. Review source validity. Supply an explicit timestamp or confirm the timezone for a date-only source term. Relative, conflicting or ambiguous validity blocks the offer. Compare the qualified-supplier and comparable-offer counts with their separate buyer-configured minima. A qualified supplier may still have incomplete commercial terms.
+3. Refresh Qualification/Comparison after a changed input or expiry. Older saved results become historical under the new controls revision. If an offer was saved but comparison could not refresh, keep that saved offer and run a fresh comparison; do not upload it again. A revoked account receives no protected result content. Polling preserves unsaved edits while marking earlier results stale.
+4. For a future rollout, drain all writers, verify owner exit, preserve restricted consistent database/document/receipt backups and rehearse restore in an isolated target with external effects disabled. Confirm unchanged old records, current access, stop/drain, source/requirement/offer expiry, legacy and goal-first cases, and interrupted accounting. This change adds no SQL migration and does not settle usage or resume cases.
+5. Prefer correction forward. If reverting code, retain newer evidence, receipts and usage, and keep recommendation/publication operation stopped: an older binary can reintroduce the audited defects. Never lower the controls revision to make an old ready package current or restore a backup over newer accounting. Historical artifacts and exports remain preserved.
+
 ## Current four-role contract · 31 October 2026
 
 Master v3.0 now owns the current proposal. Four roles preserve Brief, Research, Qualification, Comparison and Outreach as independently usable capabilities. Supplier Intelligence groups Research and Qualification without merging their tools or evidence gates. The Lead adds explicitly bounded coordination; it selects opaque eligible native options and receives typed, freshness-aware native qualification/comparison results. Private-source-derived outcomes remain local. ACC, native checks, complete support review, original limits and buyer authority still govern continuation.

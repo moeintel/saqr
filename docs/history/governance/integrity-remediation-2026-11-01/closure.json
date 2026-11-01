@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-01",
+  "baseline": "8d02a8940ffa1bb5ad0ad3761cb70001d11dc384",
+  "findings": [
+    {
+      "id": "F01",
+      "title": "Snapshot and atomic publication",
+      "status": "Closed",
+      "result": "Requirements, evidence, source pages and their fingerprint share one snapshot/time. Current write-bound guards reject changes. Package, conditions and supplier status roll back together.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_input_amendment_cannot_certify_an_old_requirement; test_package_and_condition_failure_roll_back_together; test_writer_binding_sees_fresh_inputs_and_does_not_own_transaction"
+    },
+    {
+      "id": "F02",
+      "title": "Offer quantity authority",
+      "status": "Closed",
+      "result": "One unambiguous source-backed priced quantity drives the gate. New contradictions are rejected; old contradictions and bundles remain Unknown. Structured-only upload/record succeeds.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_structured_quantity_is_used_and_conflicting_flat_quantity_is_rejected; test_structured_upload_record_path_does_not_need_duplicate_flat_quantity; test_legacy_contradictory_quantity_is_retained_but_cannot_qualify"
+    },
+    {
+      "id": "F03",
+      "title": "Applicability and conflicting facts",
+      "status": "Closed",
+      "result": "Exact subject/context and units are checked. All active conflicts remain Unknown, with every source; explicit supersession resolves them. Preferences and TCO share this policy.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_scope_conflict_equivalence_and_explicit_supersession; test_current_offer_fact_cannot_overrule_source_quantity; tests/unit/test_integrity_semantics.py::test_tco_conflict_is_not_silently_selected"
+    },
+    {
+      "id": "F04",
+      "title": "Source-stated validity",
+      "status": "Closed",
+      "result": "Expired or unresolved supplier validity blocks comparability; dropping an explicit source clause fails validation. Missing validity retains the unspecified policy.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_expired_or_ambiguous_source_validity_cannot_create_ready; test_omitting_explicit_validity_clause_fails_source_validation"
+    },
+    {
+      "id": "F05",
+      "title": "Time-only freshness and open edits",
+      "status": "Closed",
+      "result": "Requirements, source evidence and offer validity affect currentness. Expiry across publication is rejected; stale UI status propagates without replacing forms or original verdicts.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_requirement_expiry_invalidates_stored_results_without_writes; test_material_change_after_capture_cannot_publish; web/tests/integrity-remediation.test.js; native polling screenshots"
+    },
+    {
+      "id": "F06",
+      "title": "Plain-text units",
+      "status": "Closed",
+      "result": "Quantity and duration units are grounded in retained numeric fields. An unrelated table cannot bypass validation. Day/week and unit/kg mismatches stay Unknown.",
+      "test_file": "tests/unit/test_integrity_semantics.py",
+      "tests": "test_plain_text_duration_unit_is_grounded; test_multi_line_quantity_is_not_summed_and_duration_unit_is_not_quantity_unit; test_native_flat_units_cannot_satisfy_a_different_measure"
+    },
+    {
+      "id": "F07",
+      "title": "Independent completion minima",
+      "status": "Closed",
+      "result": "Unique qualified suppliers and comparable current offers have separate counts and shortfalls; defaults are 2/2. Other mandatory gates remain.",
+      "test_file": "tests/integration/test_integrity_remediation.py",
+      "tests": "test_independent_completion_minima; tests/unit/test_integrity_semantics.py::test_omitted_qualified_minimum_keeps_two_supplier_default; tests/integration/test_comparison_activity_projection.py"
+    },
+    {
+      "id": "F10",
+      "title": "Late identity and access revocation",
+      "status": "Closed",
+      "result": "Legacy, goal-first and coordinated publication recheck native authority. Revocation before commit prevents changes; revocation after commit withholds protected response content.",
+      "test_file": "tests/security/test_integrity_publication.py",
+      "tests": "test_late_revocation_blocks_legacy_result; test_goal_first_result_rechecks_current_authority; test_coordinated_late_revocation_cannot_publish; test_revocation_after_commit_withholds_response_content"
+    },
+    {
+      "id": "F11",
+      "title": "Reader authority and role wording",
+      "status": "Closed",
+      "result": "The badge derives from loaded Master v3.0 metadata. The current supporting overview is dated 1 November and uses four roles; locked source and old exports remain exact.",
+      "test_file": "web/tests/integrity-remediation.test.js",
+      "tests": "current reader metadata follows the loaded Master and supporting roles are consistent; supporting-reader.jpg"
+    },
+    {
+      "id": "F12",
+      "title": "Academic artwork routes",
+      "status": "Closed",
+      "result": "All five existing background images use the native mount and return 200 with original image bytes. Source and packaged-reader route checks pass.",
+      "test_file": "web/tests/integrity-remediation.test.js",
+      "tests": "all five academic background URLs address the existing native source mount; native-artwork-http.json; documentation navigation integration tests"
+    }
+  ],
+  "already_fixed": [
+    "F08",
+    "F09"
+  ],
+  "boundary": "Engineering closure of the approved ten findings; not full Master acceptance."
+}

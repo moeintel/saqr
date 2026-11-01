@@ -55,6 +55,12 @@
     return esc(part);
   }).join('');
   const project = () => P.ideas.find(i => i.slug === P.projectFocus.id && i.collection === 'current');
+  function currentEditionLabel() {
+    const full=project()?.completeProposal;
+    if(!full?.referenceVersion)return 'Approved Master reference unavailable';
+    const date=full.sourceMarkdown?.match(/^Project proposal · Master v[^·]+ · (.+)$/m)?.[1];
+    return `Master v${full.referenceVersion}${date?' · '+date:''} · Submission and faculty acceptance unconfirmed`;
+  }
   const names = {nlp: 'Applied NLP', production: 'AI in Production', capstone: 'Individual capstone'};
   const supportingAppendixPdf={href:'/src/ai-project/supporting-appendix-business-methods-and-nlp-foundations.pdf',filename:'supporting-appendix-business-methods-and-nlp-foundations.pdf'};
   function download(i, track, label) {
@@ -113,7 +119,7 @@
     paragraph(`**Proposed course title:** ${e.assessmentTitles.nlp}`);
     paragraph(`**Research question:** ${nlp.question}`);
     heading(3,'2.2 Proposed artifact and role in the system');
-    paragraph('The project will deliver a permitted, labelled set of requests, supplier records, quotations and linked correspondence, together with an evidence-grounded extraction and matching pipeline. Within the complete sourcing system, this pipeline supplies language understanding to five specialist roles: sourcing-brief development, market research, supplier qualification, supplier outreach and bounded negotiation, and commercial comparison. This assessment evaluates retrieval, extraction and evidence support; workflow reliability and procurement scoring remain separate.');
+    paragraph('The project will deliver a permitted, labelled set of requests, supplier records, quotations and linked correspondence, together with an evidence-grounded extraction and matching pipeline. Within the complete sourcing system, this pipeline supplies language understanding to four specialist roles: Sourcing Lead (brief and coordination), Supplier Intelligence (research and qualification), Commercial Intelligence, and Supplier Engagement & Negotiation. This assessment evaluates retrieval, extraction and evidence support; workflow reliability and procurement scoring remain separate.');
     heading(3,'2.3 Method and evidence');
     paragraph('Development data will be used for prompt and schema adaptation before evidence-grounded extraction is tested. Lexical search will be compared with semantic or hybrid retrieval. A small relation classifier or reranker will be trained only if the available labels are sufficient. Arithmetic, unit normalization and explicit mandatory-condition checks remain deterministic.');
     paragraph('The evidence base will use permitted authentic requests, quotations and correspondence, together with public supplier and catalog material and relevant official sources. Labels will identify requirements, commercial conditions, supporting passages and the final case state. Replayed messages and sandbox mailboxes will represent delays, revisions and interruptions. Simulation can test the method but cannot establish live sourcing value.');
@@ -130,7 +136,7 @@
     heading(3,'3.2 Proposed system artifact');
     paragraph('Deploy and operate the four-role sourcing service for full-case delegation, direct specialist work and inspectable outcomes. Use one durable case, buyer mandate, shared Model Service, explicit role handoffs and deterministic action/commercial gates. NLP/retrieval construct state; assessment emits signals; ACC selects a bounded response before workflow validation. Controlled structured-event replays with a fixed language component isolate runtime faults; real model calls measure model-facing quality, latency, structured-output failures and full cost. Evaluate ACC separately under matched conditions.');
     heading(3,'3.3 Method and evidence');
-    paragraph('Five bounded specialist agents cover the brief, market research, qualification, outreach and negotiation, and commercial intelligence. Buyers can delegate a case or enter through a specialist while retaining shared requirements, evidence and authority. Routine supplier exchanges are autonomous inside a confirmed mandate. Buyers control material requirement changes, exceptions and commercial decisions. Outlook/Microsoft 365 and the complete live communications workspace remain planned integration work; buyer-approved award/rejection notices remain a separate planned extension beyond quotation readiness.');
+    paragraph('Four specialist roles cover brief and coordination, supplier research and qualification, commercial intelligence, and supplier engagement and bounded negotiation. Buyers can delegate a case or enter through a specialist while retaining shared requirements, evidence and authority. Routine supplier exchanges are autonomous inside a confirmed mandate. Buyers control material requirement changes, exceptions and commercial decisions. Outlook/Microsoft 365 and the complete live communications workspace remain planned integration work; buyer-approved award/rejection notices remain a separate planned extension beyond quotation readiness.');
     paragraph('BPMN will describe process steps, messages, waits and exceptions; DMN will define eligibility and escalation rules; W3C PROV will record evidence lineage; MCDA and rated-criteria guidance will support offer comparison; and NIST AI RMF will guide risk identification, testing and monitoring. The current authoritative links remain attached to these methods.');
     if(i.proposal.specialists)paragraph(i.proposal.specialists.references.map(([label,href])=>`[${label}](${href})`).join(' · '),'sources');
     paragraph('A proposed same-image API and case worker share persistent case records, source files, outbox and accounting receipts on one host. A separate finite public-collection worker remains isolated from private cases and mailbox access. One validated runtime model is accessed through Model Service; K2 is the preferred candidate family, not a validated endpoint. Buyer, operator, data/model owner and release-owner responsibilities govern access, incidents and release. Record outbound intents, reconcile uncertain sends and recheck current authority before execution. Evaluate workload, failures, monitoring and backup/rollback in separate development, replay and permitted pilot environments; simulation alone cannot establish live sourcing value.');
@@ -142,7 +148,7 @@
     const capstone=i.courses.capstone;
     heading(2,'4. Full individual capstone');
     heading(3,'4.1 Academic purpose and individual contribution');paragraph(leads.capstone);
-    paragraph('The capstone will deliver the integrated system and a reviewed sourcing-decision dataset. Any inherited Fall work must be attributed and reused only under applicable faculty conditions. New individual integration and fresh system and model evaluation across the five specialist roles must demonstrate the capstone contribution.');
+    paragraph('The capstone will deliver the integrated system and a reviewed sourcing-decision dataset. Any inherited Fall work must be attributed and reused only under applicable faculty conditions. New individual integration and fresh system and model evaluation across the four specialist roles must demonstrate the capstone contribution.');
     heading(3,'4.2 Model-specialization question');
     paragraph(`**Working model-specialization study title:** ${capstone.workingStudyTitle}`);
     paragraph(`**Focused model-training question:** ${capstone.question}`);
@@ -217,7 +223,7 @@
     html=html.replace(new RegExp(`<p[^>]*data-proposal-block="${journeyIndex}"[^>]*>ACADEMIC_JOURNEY_MAP</p>`),academicJourney(full.journey,journeyIndex));
     html=html.replace(new RegExp(`<p[^>]*data-proposal-block="${learningIndex}"[^>]*>ACADEMIC_LEARNING_MAP</p>`),academicLearningTable(full.learningMap,learningIndex));
     for(const track of tracks)html=html.replace(new RegExp(`<p[^>]*>ACADEMIC_DOWNLOAD_${track}</p>`),'');
-    return '<p class="small-note" data-course-revision-note>Academic plan updated 19 October 2026 to match the revised Production draft. Applied NLP and capstone contributions remain distinct. PDF/PPT downloads retain their previous approved versions.</p>'+html;
+    return '<p class="small-note" data-course-revision-note>Current supporting academic overview · role terminology aligned 1 November 2026 with Master v3.0. The 19 October plan and this view’s prior edition remain preserved in History. Applied NLP and capstone contributions remain distinct. PDF/PPT downloads retain their previous approved versions.</p>'+html;
   }
   function projectProposalCover(i) {
     const framing=i.appliedFraming,full=i.completeProposal;
@@ -769,6 +775,8 @@
   }
   function navigate(root, section, {focus = true, scroll = true} = {}) {
     if (!root) return;
+    const edition=root.ownerDocument?.querySelector('.ai-project-edition');
+    if(edition)edition.textContent=currentEditionLabel();
     const selected = sectionId(section), panel = panelId(selected);
     root.querySelectorAll('[data-sourcing-panel]').forEach(el=>el.hidden=el.dataset.sourcingPanel!==panel);
     root.querySelectorAll('[data-sourcing-tab]').forEach(el=>{const active=el.dataset.sourcingTab===primaryPanel(panel);el.setAttribute('aria-selected',String(active));el.tabIndex=active?0:-1;if(el.dataset.sourcingTab==='appendix')el.setAttribute('aria-controls','sourcing-panel-'+(active?panel:'appendix'));});
@@ -939,5 +947,5 @@
       finally {clearTimeout(timeout);button.disabled=false;}
     });
   }
-  window.MAAI_PROJECT_WORKSPACE={render,mount,navigate,sections,sectionId,academicPlan,pdfDownloadNames};
+  window.MAAI_PROJECT_WORKSPACE={render,mount,navigate,sections,sectionId,academicPlan,pdfDownloadNames,currentEditionLabel};
 })();

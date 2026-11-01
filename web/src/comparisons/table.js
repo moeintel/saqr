@@ -7,6 +7,24 @@ const money = (value, currency) =>
         maximumFractionDigits: 2,
       }).format(Number(value));
 
+export function markResultsStale(caseData) {
+  return {...caseData,
+    latest_decision_package: caseData.latest_decision_package ? {...caseData.latest_decision_package,is_stale:true} : null,
+    suppliers:(caseData.suppliers||[]).map(s=>s.qualification_checked_at ? {...s,qualification_is_stale:true,qualification_status:'needs_check'} : s),
+    qualifications:(caseData.qualifications||[]).map(row=>({...row,is_stale:true})),
+  };
+}
+
+function factIssues(row) {
+  const facts=[...(row.preferences||[]).filter(p=>p.status==='unknown'),...(row.tco?.unresolved_components||[])];
+  return facts.map(f=>`<p>${escapeHtml(f.label)}: ${escapeHtml(f.resolution_reason||f.reason||'Review the current evidence')} ${gateSources(f)}</p>`).join('');
+}
+
+export function gateSources(gate) {
+  const ids=[...new Set([...(gate.evidence_ids||[]),...(gate.evidence_id?[gate.evidence_id]:[])])];
+  return ids.length?`<span class="gate-sources">${ids.map((id,index)=>`<button type="button" data-evidence="${escapeHtml(id)}" aria-label="Inspect source ${index+1} for ${escapeHtml(gate.label)}">${ids.length>1?`Source ${index+1}`:'↗'}</button>`).join('')}</span>`:'';
+}
+
 export function renderComparison(caseData, options = {}) {
   const decision = caseData.latest_decision_package;
   if (!decision) {
@@ -14,6 +32,8 @@ export function renderComparison(caseData, options = {}) {
   }
   const stale = decisionIsStale(caseData, decision);
   const recommendation = decision.recommendation;
+  const completion = recommendation.completion;
+  const completionSummary = completion ? `<p class="completion-counts">${stale?'Historical counts — recheck required: ':''}<strong>${escapeHtml(completion.qualified_supplier_count)} / ${escapeHtml(completion.minimum_qualified_suppliers)}</strong> qualified suppliers · <strong>${escapeHtml(completion.comparable_offer_count)} / ${escapeHtml(completion.minimum_comparable_quotes)}</strong> comparable offers</p>` : '';
   const buyerControlLabel =
     decision.status === "decision_ready" && !stale
       ? "Buyer authority"
@@ -42,21 +62,21 @@ export function renderComparison(caseData, options = {}) {
         return `
     <tr>
       <td><button type="button" class="supplier-link" data-open-supplier="${row.supplier_id}">${escapeHtml(row.supplier_name)} ↗</button><span class="offer-inline">${quote?.commercial?.lines ? `${quote.commercial.lines.filter((line) => line.rate_basis !== "component").length} priced service lines` : quote?.unit_price == null ? "Unit price unknown" : `${escapeHtml(quote.currency)} ${escapeHtml(quote.unit_price)} / unit`}</span><small>Quotation v${row.quote_revision ?? "—"}${quote?.quantity ? ` · ${escapeHtml(quote.quantity)} units` : ""}</small></td>
-      <td><div class="decision-gates">${row.gates.map((gate) => `<span class="gate ${gate.status}" title="${escapeHtml(gate.explanation)}"><i aria-hidden="true">${gate.status === "pass" ? "✓" : gate.status === "fail" ? "×" : "?"}</i><b>${escapeHtml(gate.label)}</b><small>${escapeHtml(gate.status)}</small>${gate.evidence_id ? `<button type="button" data-evidence="${gate.evidence_id}" aria-label="Inspect source for ${escapeHtml(gate.label)}">↗</button>` : ""}</span>`).join("")}</div></td>
-      <td>${row.unknowns.length ? `<ul class="unknown-list">${row.unknowns.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : '<span class="resolved-state">No unresolved commercial field</span>'}</td>
+      <td><div class="decision-gates">${row.gates.map((gate) => `<span class="gate ${gate.status}" title="${escapeHtml(gate.explanation)}"><i aria-hidden="true">${gate.status === "pass" ? "✓" : gate.status === "fail" ? "×" : "?"}</i><b>${escapeHtml(gate.label)}</b><small>${escapeHtml(gate.status)}</small>${gateSources(gate)}${gate.status==='unknown'&&gate.resolution_reason?`<small class="gate-resolution">${escapeHtml(gate.resolution_reason)}</small>`:''}</span>`).join("")}</div></td>
+      <td>${row.unknowns.length ? `<ul class="unknown-list">${row.unknowns.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : '<span class="resolved-state">No unresolved commercial field</span>'}${factIssues(row)}</td>
       <td class="number">${comparable ? `<strong>${money(row.total, row.currency)}</strong><small>${quote?.commercial?.lines ? "Complete service offer" : `For ${escapeHtml(quote?.quantity ?? requestedQuantity ?? "recorded")} units`}</small>` : `<strong>Not comparable</strong><small>${row.total == null ? "No supported total" : `Quoted amount ${money(row.total, row.currency)}${quote?.commercial?.lines ? " · conditional service total" : ` for ${escapeHtml(quote?.quantity ?? "recorded")} units`}`}</small>`}${buyerPlanningText(quote) ? `<small>${escapeHtml(buyerPlanningText(quote))}</small>` : ""}</td>
       <td>${comparable ? '<span class="decision-outcome eligible">Comparable</span>'  : `<span class="decision-outcome ${stale ? "historical" : "blocked"}">${stale ? "Historical" : "Not comparable"}</span>`}</td>
     </tr>
-    ${row.ranking && !stale ? `<tr class="comparison-ranking"><td colspan="5"><section data-record-section class="ranking-breakdown"><h3 class="record-section-heading">Weighted score ${escapeHtml(Number(row.ranking.score).toFixed(4))}</h3><div class="ranking-details">${row.ranking.criteria.map(c=>`<p><strong>${escapeHtml(c.label)}</strong> · weight ${escapeHtml(c.weight)} · utility ${escapeHtml(c.utility)} · contribution ${escapeHtml(Number(c.contribution).toFixed(4))}${c.evidence_id?` <button type="button" data-evidence="${escapeHtml(c.evidence_id)}">Source ↗</button>`:''}<small>${escapeHtml(c.method)}</small></p>`).join('')}${row.tco ? `<p>Lifecycle cost: ${money(row.tco.total,row.currency)} over ${escapeHtml(row.tco.years)} years. ${escapeHtml(row.tco.method)}</p>${row.tco.components.map(c=>`<p>${escapeHtml(c.label)}: ${money(c.amount,row.currency)} × ${escapeHtml(c.multiplier)}${c.included_in_offer?' · already included':' · additional'} <button type="button" data-evidence="${escapeHtml(c.evidence_id)}">Source ↗</button></p>`).join('')}`:''}</div></section></td></tr>` : ''}`;
+    ${row.ranking && !stale ? `<tr class="comparison-ranking"><td colspan="5"><section data-record-section class="ranking-breakdown"><h3 class="record-section-heading">Weighted score ${escapeHtml(Number(row.ranking.score).toFixed(4))}</h3><div class="ranking-details">${row.ranking.criteria.map(c=>`<p><strong>${escapeHtml(c.label)}</strong> · weight ${escapeHtml(c.weight)} · utility ${escapeHtml(c.utility)} · contribution ${escapeHtml(Number(c.contribution).toFixed(4))}${gateSources(c)}<small>${escapeHtml(c.method)}</small></p>`).join('')}${row.tco ? `<p>Lifecycle cost: ${money(row.tco.total,row.currency)} over ${escapeHtml(row.tco.years)} years. ${escapeHtml(row.tco.method)}</p>${row.tco.components.map(c=>`<p>${escapeHtml(c.label)}: ${money(c.amount,row.currency)} × ${escapeHtml(c.multiplier)}${c.included_in_offer?' · already included':' · additional'} ${gateSources(c)}</p>`).join('')}`:''}</div></section></td></tr>` : ''}`;
       },
     )
     .join("");
   return `
     <div class="content-limit decision-workspace ${options.motion?.comparison ? "observed-panel" : ""}">
       <div class="section-heading"><div><span class="eyebrow">COMMERCIAL DECISION</span><h2>Commercial Intelligence</h2><p>Mandatory gates are applied before price or preference.</p></div><div class="comparison-actions"><span class="small-badge">Requirement v${decision.requirement_version}</span><button class="button button-secondary" type="button" data-action="compare" ${caseData.status === "stopped" ? "disabled" : ""}>Refresh comparison</button></div></div>
-      ${stale ? `<div class="stale-warning"><strong>Refresh required.</strong> This package predates the current requirements or quotation revisions. Keep it for history, but do not rely on it for a commercial decision.</div>` : ""}
+      ${stale ? `<div class="stale-warning"><strong>Refresh required.</strong> This package no longer matches current requirements, evidence, terms or validity. Keep it for history, but do not rely on it for a commercial decision.</div>` : ""}
       <div class="decision-summary" aria-label="Commercial decision summary"><span><strong>${decision.comparison.length}</strong> suppliers assessed</span><span><strong>${comparableCount}</strong> currently comparable</span><span><strong>${reviewCount}</strong> requiring review</span><span><strong>v${decision.requirement_version}</strong> requirement basis</span></div>
-      <section class="recommendation ${decision.status === "incomplete" || stale ? "incomplete" : ""}" aria-label="Saqr recommendation"><div><span class="eyebrow">${stale ? "HISTORICAL SAQR ASSESSMENT" : "SAQR ASSESSMENT"}</span><h3>${stale ? "Refresh before deciding" : decision.status === "decision_ready" ? "Decision-ready recommendation" : "Commercial position remains incomplete"}</h3></div><div class="recommendation-supplier"><span>Current recommendation</span><strong>${recommendation.supplier_name ? escapeHtml(recommendation.supplier_name) : "No supplier recommended"}</strong></div><p>${escapeHtml(recommendation.reason)}</p><div class="buyer-authority"><span>${buyerControlLabel}</span><strong>${escapeHtml(recommendation.buyer_authority)}</strong></div></section>
+      ${completionSummary}<section class="recommendation ${decision.status === "incomplete" || stale ? "incomplete" : ""}" aria-label="Saqr recommendation"><div><span class="eyebrow">${stale ? "HISTORICAL SAQR ASSESSMENT" : "SAQR ASSESSMENT"}</span><h3>${stale ? "Refresh before deciding" : decision.status === "decision_ready" ? "Decision-ready recommendation" : "Commercial position remains incomplete"}</h3></div><div class="recommendation-supplier"><span>${stale?'Historical recommendation':'Current recommendation'}</span><strong>${recommendation.supplier_name ? escapeHtml(recommendation.supplier_name) : "No supplier recommended"}</strong></div><p>${escapeHtml(recommendation.reason)}</p><div class="buyer-authority"><span>${buyerControlLabel}</span><strong>${escapeHtml(recommendation.buyer_authority)}</strong></div></section>
       <div class="table-wrap comparison-wrap" tabindex="0" role="region" aria-label="Commercial comparison; scroll horizontally on small screens"><table class="record-table comparison-table"><colgroup><col class="comparison-supplier"><col class="comparison-gates"><col class="comparison-issues"><col class="comparison-total"><col class="comparison-state"></colgroup><thead><tr><th>Supplier and offer</th><th>Mandatory conditions</th><th>Open issues</th><th class="number">Commercial total</th><th>Decision state</th></tr></thead><tbody>${rows}</tbody></table></div>
       <button class="text-button" type="button" data-view="agent-comparison">Upload and review commercial offers →</button>
       ${renderSourceSummary(caseData.source_summary)}

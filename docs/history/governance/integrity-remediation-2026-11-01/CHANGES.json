@@ -1,0 +1,251 @@
+{
+  "base_commit": "8d02a8940ffa1bb5ad0ad3761cb70001d11dc384",
+  "branch": "codex/integrity-remediation",
+  "files": {
+    "backend/src/saqr/agents/commercial_analysis.py": {
+      "sha256": "4feeb97b22fd045df553f0cb20474c6de44a711dab2c798ba3a924b51e075958",
+      "status": "modified",
+      "baseline_sha256": "f6dab76ce068ab7c49288d1e8566fff12b56e683d6cdb2242b5e1aa443a052f0"
+    },
+    "backend/src/saqr/agents/commercial_comparison.py": {
+      "sha256": "98ac7d73a758e42a1950ebd475144c016ef9472046256a851d99f8d1f1f8fb1d",
+      "status": "modified",
+      "baseline_sha256": "b17049562e3c5239a9424b4717e8d2a46b3bb9b5fa1679924bf0b0ff58b82a4a"
+    },
+    "backend/src/saqr/agents/commercial_ranking.py": {
+      "sha256": "8037def12458bb10f99abfac63c27cc18f62c567405e43148bee87362d671200",
+      "status": "modified",
+      "baseline_sha256": "fa2dc144da33d98ce5a0813932883d25d6ac52818a1584ff3577d12a3905c1f9"
+    },
+    "backend/src/saqr/agents/qualification.py": {
+      "sha256": "93c673d5832325e4e10a68f9e2680c2ca2240d819a13886c4bf87da127528e60",
+      "status": "modified",
+      "baseline_sha256": "7cc8df1acc08cd105677d348c47241e9152f66f1106060a10b08708266317d77"
+    },
+    "backend/src/saqr/api/app.py": {
+      "sha256": "d5f0cfdcc5875eb9c4b99da45ae817de6fb285b42df4abb784f40ccdf962d200",
+      "status": "modified",
+      "baseline_sha256": "9ec3aa7a075e8a523ed163c91f13ba35a208a5f251bb09f4e64b11403bb9cfe7"
+    },
+    "backend/src/saqr/domain/models.py": {
+      "sha256": "8efd37d5386ca05e6b9cdf5035952b93e22a247c11f7f093a7fb9e9caf80d618",
+      "status": "modified",
+      "baseline_sha256": "e0426a27e230cfdf2e358bc9268bd26a30a82496dfcdd30ec272c69f432b29a8"
+    },
+    "backend/src/saqr/domain/validity.py": {
+      "sha256": "b4e30a3c9c7c0994e660ea324aace0e4a55c6ce329e1daed2527ede593f0ad1a",
+      "status": "added",
+      "baseline_sha256": null
+    },
+    "backend/src/saqr/language/extraction/commercial.py": {
+      "sha256": "c9798aef33b15074a484b4208ac0c05850d9c06bb4f209905113b1b56d9911ef",
+      "status": "modified",
+      "baseline_sha256": "55d882d24f02ca68aea397f9f19e68db9e12741fd80751234573187ef1072718"
+    },
+    "backend/src/saqr/language/matching/facts.py": {
+      "sha256": "8c903164347cefea0e4fa6912c2ffc5cd8c3e88384ce55d9d2acc39cf69753a4",
+      "status": "added",
+      "baseline_sha256": null
+    },
+    "backend/src/saqr/language/matching/gates.py": {
+      "sha256": "091416ce7056b3ec8911c2c6e7c641ead04dbefb74f7e9719b60331091bc1960",
+      "status": "modified",
+      "baseline_sha256": "fc48a533a2d42589a7bbf5b7867b8704740f2fb926bba219657e7f2f48906c84"
+    },
+    "backend/src/saqr/storage/database.py": {
+      "sha256": "9d0fb1c34af8361b9f3e0ca9426924326164a3418aaad34923ebf96bb6f1d4dc",
+      "status": "modified",
+      "baseline_sha256": "7a4489d6dc0492841912f0be2e2730a1e796c16bb5cd1be9a0b52be139c62055"
+    },
+    "backend/src/saqr/storage/repository.py": {
+      "sha256": "42eefc6253cd2922a0d9a62a5069ad952cf2ab1d0281162ffaac65a5739dd2da",
+      "status": "modified",
+      "baseline_sha256": "261b294769948bf0acf83f2276a30c922cebaabd15b8404688587d15d5f7ea42"
+    },
+    "backend/src/saqr/workflows/case_flow.py": {
+      "sha256": "dea915f018077ce706122ad4f17cfcfc991efd61f8a76339eb791a88d0c8e81b",
+      "status": "modified",
+      "baseline_sha256": "eecb26bf9650d290a553da44bcaa04c60f744890239fff16098a31d97ec8b0c8"
+    },
+    "backend/src/saqr/workflows/lead_outcomes.py": {
+      "sha256": "a1f7393192e7a183e48c63abfc23fe1a0b9283168b46d5748e507ff79cfd1407",
+      "status": "modified",
+      "baseline_sha256": "729d7e006dd18258d9665e79350e5260fbe89c49b9b1aa7f8556e49c99683a92"
+    },
+    "docs/architecture.md": {
+      "sha256": "96ae09f8ccb0aa5afdabc55fe156bf883fc043b59fa421fd02145bf6e88b72af",
+      "status": "modified",
+      "baseline_sha256": "2d872339724c81460ee0af83afdaa4633f5f25447bd163bc2df585ccdc49a0e3"
+    },
+    "docs/implementation-status.md": {
+      "sha256": "4fbb20d4c49da3b6d1fb1dcdbf5c4cbb87f1f4d15d33371c59650d62b03a97b8",
+      "status": "modified",
+      "baseline_sha256": "d43fbff7220823a41cd02aa5ef39a83ab2c17fa186bafa2b0cdaec98043156dd"
+    },
+    "docs/runbook.md": {
+      "sha256": "ab5539a68808e0b6356484b071532ebc3b25554bd1cf8e4c1e3d7c1f9cf6209b",
+      "status": "modified",
+      "baseline_sha256": "04717aec48959bae31a60fdcfdca711c6eeb6624af009845d9cfffdc72f65cad"
+    },
+    "tests/integration/test_commercial_intelligence.py": {
+      "sha256": "dd19a0c3afc7d0b1671fca89a74cc34c92b3ede5df6c022adaa975f7969d0357",
+      "status": "modified",
+      "baseline_sha256": "1fe70dc4a4b656b6394d19fefc06eacf1fb03240b0b49e650a3c02187ad2b2fe"
+    },
+    "tests/integration/test_comparison_activity_projection.py": {
+      "sha256": "9ec772ae89782a6f9a5e3cf6231b753d73fbd9e43b5efd7cd81944fa381b163d",
+      "status": "modified",
+      "baseline_sha256": "56d5a8cab4c27aec1acbda799e266e37d46d5ed60c093c073fc597312121e408"
+    },
+    "tests/integration/test_decision_hardening.py": {
+      "sha256": "9a087d0b109afaaf94b2ce9b286d12f5ac1ae1e52666e1fe649ae130f26e860b",
+      "status": "modified",
+      "baseline_sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+    },
+    "tests/integration/test_integration_repairs.py": {
+      "sha256": "0f3129a0b18404671ca8d7dd4fbf9a91851dd6b18786d91f9cbc870342d3f1a7",
+      "status": "modified",
+      "baseline_sha256": "1a01afb1aee083babb3c4c7c64fbbe9a01e3215572905d290fc4ff90dcb5e1f5"
+    },
+    "tests/integration/test_integrity_remediation.py": {
+      "sha256": "4a1222580e5c3877b71df5ea7a5bece03c77f674954791f0b070f9902e2c2ec4",
+      "status": "added",
+      "baseline_sha256": null
+    },
+    "tests/security/test_integrity_publication.py": {
+      "sha256": "fa357b6043fcb5cde2145339584bb973108cb92ada37897482ad5d06a6c41f21",
+      "status": "added",
+      "baseline_sha256": null
+    },
+    "tests/unit/test_commercial_controls.py": {
+      "sha256": "75619690a05cbe5d8517cfa3f2b43b608a6b1a0400f3aa2c52005a70efc5948e",
+      "status": "modified",
+      "baseline_sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+    },
+    "tests/unit/test_integrity_semantics.py": {
+      "sha256": "0dfc55a344e6971f2ba1d07754ce57f97701cd02ae2383a3d63f8b97b0df5bb5",
+      "status": "added",
+      "baseline_sha256": null
+    },
+    "web/src/agents/guide-content.js": {
+      "sha256": "1d26f9f92e928c37864534720709bad791bb0a26503e32e007af795d7d9eb163",
+      "status": "modified",
+      "baseline_sha256": "d86417dbc99959d9a721b0938a3fe1437982f90a5eee507a4b0d78cc23fed552"
+    },
+    "web/src/ai-project/index.html": {
+      "sha256": "49014a16776918ebdb2821cf6d4e3290485508b82e516846deeae0cd456e541a",
+      "status": "modified",
+      "baseline_sha256": "abcd8b763731fb6f5fb28b69ab1a703e2fc55d17ff1478ba57746f6b667d39ce"
+    },
+    "web/src/ai-project/project-workspace.css": {
+      "sha256": "f44da5a69cb2f3cf447ca9268acd005b5f22f9cfdfe22eccec36a538bcfc0061",
+      "status": "modified",
+      "baseline_sha256": "5ae98f30e08f8a67dd2ad47c3e6996fe717682bb4ac650586ac63a60144c9d92"
+    },
+    "web/src/ai-project/project-workspace.js": {
+      "sha256": "c7715a20a7080c2acd0c79b49161b5f98c93daf1093e628abda1d1e7115841cc",
+      "status": "modified",
+      "baseline_sha256": "61135ed6d9d6fa1eada6e2cb10149d2c8b266c65afce3c5f20401295c3d04064"
+    },
+    "web/src/app.js": {
+      "sha256": "1ca916b9dbc0fcf6b2910f500eb53091c9f8f76fe14c7978da08be06a6fba2ef",
+      "status": "modified",
+      "baseline_sha256": "b2ce106a3101bd84b989226eb09f60afc96e1ca8281d75f2b78bd463c90194c5"
+    },
+    "web/src/cases/workspace.js": {
+      "sha256": "4590ef2021105a8046a86a6d9e3084df42b1e1087ed387fe485faf8fdc0bd19c",
+      "status": "modified",
+      "baseline_sha256": "3d9f8494945f351d0576d6190dd31a55ea53a21fd264920da9f87747375bcaab"
+    },
+    "web/src/comparisons/table.js": {
+      "sha256": "b7a2b44bc6e610a343b87883c51908eddb1ac78e43abdde8276d11298419c218",
+      "status": "modified",
+      "baseline_sha256": "6d73246ea17979fbb86e7d0f2bef553553ff2fabcaabee6ea80f4785800d3830"
+    },
+    "web/src/styles.css": {
+      "sha256": "2530a56e9ca9085d7c79b8b0b276a6db5b467e0881e5ad5a1727795d3185bc92",
+      "status": "modified",
+      "baseline_sha256": "cb4fba30bd8ab45b1fc1a8abd41b61b5453a47c013240af225d41a39a2b03448"
+    },
+    "web/tests/helpers/historical-files.js": {
+      "sha256": "b884e5dac3d54d702a2c6f5e850761ee42366d44d5a35eb74ac416ad08c7dfe9",
+      "status": "modified",
+      "baseline_sha256": "47155322fd9ff01c8ae1cb592f4828d754475bd088bbb88a8643f0cba48dbf03"
+    },
+    "web/tests/integrity-remediation.test.js": {
+      "sha256": "3f431efbf63b79d23bdbecbf157e961f478ed393a87046c64f971918568360cc",
+      "status": "added",
+      "baseline_sha256": null
+    },
+    "web/tests/master-map-alignment.test.js": {
+      "sha256": "4e7fb84015731313c9f9ccb0233dccdb68ee43dd91a705c6942b6ce2885cf9f0",
+      "status": "modified",
+      "baseline_sha256": "41923d47a2b3b20e0814fe9271b598a5db99bf3a922a3a9f1ea76fbea41658ec"
+    }
+  },
+  "predecessors_verified": [
+    "backend/src/saqr/agents/commercial_analysis.py",
+    "backend/src/saqr/agents/commercial_comparison.py",
+    "backend/src/saqr/agents/commercial_ranking.py",
+    "backend/src/saqr/agents/qualification.py",
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/domain/models.py",
+    "backend/src/saqr/language/extraction/commercial.py",
+    "backend/src/saqr/language/matching/gates.py",
+    "backend/src/saqr/storage/database.py",
+    "backend/src/saqr/storage/repository.py",
+    "backend/src/saqr/workflows/case_flow.py",
+    "backend/src/saqr/workflows/lead_outcomes.py",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "tests/integration/test_commercial_intelligence.py",
+    "tests/integration/test_comparison_activity_projection.py",
+    "tests/integration/test_decision_hardening.py",
+    "tests/integration/test_integration_repairs.py",
+    "tests/unit/test_commercial_controls.py",
+    "web/src/agents/guide-content.js",
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/project-workspace.css",
+    "web/src/ai-project/project-workspace.js",
+    "web/src/app.js",
+    "web/src/cases/workspace.js",
+    "web/src/comparisons/table.js",
+    "web/src/styles.css",
+    "web/tests/helpers/historical-files.js",
+    "web/tests/master-map-alignment.test.js"
+  ],
+  "required_synchronization": [
+    "backend snapshot/resolution/publication and projections",
+    "native comparison/qualification/supplier/source displays",
+    "dirty-edit currentness displays",
+    "shared About/Settings/team guide",
+    "reader metadata/current supporting text/artwork routes",
+    "architecture/status/runbook",
+    "focused behavior and historical-preservation tests"
+  ],
+  "necessary_companions": [
+    "Demo creator authority is granted before the initial guarded comparison",
+    "Evidence entry uses explicit native case scope",
+    "Conflict explanations and source buttons wrap readably",
+    "Read-only result/header displays are refreshed while preserving form nodes"
+  ],
+  "optional_work_implemented": [],
+  "exclusions": [
+    "No SQL migration or bulk backfill",
+    "No locked Master, exports, brand, style, protocols or course choices changed",
+    "No new models, permissions, runtime limits, study execution, live actions or private upgrade",
+    "No push or merge"
+  ],
+  "unchanged_authorities_checked": [
+    "backend/migrations",
+    "backend/src/saqr/contracts/agent_roles.json",
+    "backend/src/saqr/model_service",
+    "backend/src/saqr/controls",
+    "evaluations",
+    "docs/reference",
+    "brand",
+    "course-map.html",
+    "docs/assessments/applied_nlp"
+  ]
+}

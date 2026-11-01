@@ -8,7 +8,9 @@ def test_native_comparison_is_visible_and_goes_stale_without_promoting_buyer_aut
     with acting_as(actor): result=client.app.state.flow.compare_case(case['id'])
     assert result['status']=='decision_ready'
     outcomes=native_outcomes(repo,case['id'],{'quantity','lead_time_days','standard'})
-    assert outcomes['comparison']=={'current':True,'status':'decision_ready','buyer_decision_required':True}
+    assert outcomes['comparison']=={'current':True,'status':'decision_ready','buyer_decision_required':True,
+        'completion':{'qualified_supplier_count':2,'comparable_offer_count':1,
+                      'minimum_qualified_suppliers':1,'minimum_comparable_quotes':1}}
     saved=repo.get_case_view(case['id'])
     assert saved['agent_activity']['comparison']['status']=='complete'
     assert 'buyer decision required' in saved['agent_activity']['comparison']['detail']

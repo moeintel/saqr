@@ -1,0 +1,23 @@
+{
+  "fixture_only": true,
+  "checks": {
+    "separate_counts": true,
+    "conflict_blocks_comparison": true,
+    "all_three_conflict_sources_visible": true,
+    "source_drawer_shows_exact_conflicting_passage": true,
+    "evidence_form_native_scope_case": true,
+    "saved_claim_has_native_history": true,
+    "unsaved_draft_preserved_during_material_refresh": true,
+    "header_and_result_become_historical": true,
+    "current_supporting_edition_rendered": true,
+    "five_artwork_routes_200_original_bytes": true,
+    "independent_qualification_shares_conflict_and_all_sources": true,
+    "qualification_workspace_owned_by_supplier_intelligence": true
+  },
+  "notes": [
+    "Initial browser session lost input responsiveness; reset restored control. Final native interaction checks passed.",
+    "No private/runtime source or provider call was used."
+  ],
+  "model_calls": 0,
+  "outbound_messages": 0
+}

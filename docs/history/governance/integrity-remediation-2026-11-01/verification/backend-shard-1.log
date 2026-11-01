@@ -1,0 +1,34 @@
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 43%]
+........................................................................ [ 51%]
+........................................................................ [ 60%]
+........................................................................ [ 69%]
+........................................................................ [ 77%]
+........................................................................ [ 86%]
+........................ss.............................................. [ 95%]
+.........................................                                [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-integrity-remediation/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+::test_explicit_job_domain_and_page_caps_override_recipe
+  /Users/moe/.codex/worktrees/saqr-integrity-remediation/backend/.venv/lib/python3.14/site-packages/tld/utils.py:209: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    local_file = codecs_open(local_path, "r", encoding="utf8")
+
+::test_model_child_uses_requested_socket_deadline_without_hidden_five_second_cap
+  <frozen runpy>:128: RuntimeWarning: 'saqr.model_service.providers.transport' found in sys.modules after import of package 'saqr.model_service.providers', but prior to execution of 'saqr.model_service.providers.transport'; this may result in unpredictable behaviour
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+15.27s call     ::test_corrupt_cache_recovers_and_lowered_quota_evicts_only_derived_data
+5.30s call     ::test_native_lead_executes_eligible_work_and_returns_unresolved_conditions
+4.84s call     ::test_known_rate_limit_is_receipted_and_only_explicitly_retried
+3.52s call     ::test_explicit_job_domain_and_page_caps_override_recipe
+3.39s call     ::test_native_flow_fixes_all_four_without_network_or_record_writes
+=========================== short test summary info ============================
+SKIPPED [2] ../tests/unit/test_provider_effort.py:67: Preparation has no display-title derivative
+831 passed, 2 skipped, 3 warnings in 237.71s (0:03:57)

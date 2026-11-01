@@ -1,4 +1,5 @@
 import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js';
+import {markResultsStale} from './comparisons/table.js';
 import {createBriefWork,renderBriefWork} from './cases/brief-work.js';
 import {bindAiSetup} from './agents/ai-setup.js';
 import {bindWorkspaceAiSwitch} from './components/workspace-ai-switch.js';
@@ -1195,6 +1196,26 @@ function renderHeader() {
     $('case-decision-status').textContent=g.confirmed_requirement_version?`Requirements v${g.confirmed_requirement_version}`:'Requirements not confirmed';
   }
 }
+function refreshStaleResultViews() {
+  renderHeader();
+  const navigation=document.createElement('template');
+  navigation.innerHTML=renderCaseNavigation(state.current,{specialist:state.tab.startsWith('agent-'),enabled:state.health?.goal_first_entry,preferences:state.preferences?.values});
+  const rail=$('case-journey').querySelector('.case-journey-rail');
+  if(rail)rail.replaceWith(navigation.content.querySelector('.case-journey-rail'));
+  if(state.current.goal_first&&['desk','agent-brief'].includes(state.tab))return;
+  const preview=document.createElement('template');
+  preview.innerHTML=renderTab(state.current,state.tab,state.supplier,{person:state.person,preferences:state.preferences?.values,health:state.health});
+  // Replace only result displays. Keep every mounted editor and its draft intact.
+  for(const selector of ['.decision-workspace','.case-next > h2','.case-next > p','.case-next-action',
+    '.case-decision-line','.supplier-position-wrap','#case-workflow','.supplier-command-head',
+    '.supplier-focus','.supplier-gates','.supplier-list','.qualification-results']){
+    const current=$('tab-content').querySelector(selector),replacement=preview.content.querySelector(selector);
+    if(current&&!current.querySelector('form,input,textarea,select,[contenteditable="true"]')){
+      if(replacement)current.replaceWith(replacement);else current.remove();
+    }
+  }
+}
+
 function renderCase() {
   const previousThread=$('goal-thread-scroll');
   const previousGoal=previousThread?{caseId:previousThread.closest('[data-case-id]').dataset.caseId,top:previousThread.scrollTop,atEnd:previousThread.scrollHeight-previousThread.scrollTop-previousThread.clientHeight<30}:null;
@@ -2677,6 +2698,7 @@ async function contentSubmit(event) {
     ? reviewedOffer(form, state.current.agent_analyses.find((item) => item.id === form.dataset.analysis)) : null;
   const authorityReview = form.id === "authority-form" ? authorityPayload(form, state.current) : null;
   await mutation(event.submitter, form, async () => {
+    let savedNotice = 'Saved to the sourcing case. Versions and history are retained.';
     if(form.id==='agent-conversation-form') {
       const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
       await api.converse(id,form.dataset.agent,{message:data.get('message').trim(),supplier_id:form.dataset.supplier||null,request_key:requestKey});
@@ -2746,7 +2768,8 @@ async function contentSubmit(event) {
       state.supplier = supplierId;
     } else if (form.classList.contains("record-offer-form")) {
       const analysis = state.current.agent_analyses.find((item) => item.id === form.dataset.analysis);
-      await api.recordOffer(id, analysis.id, { offer: offerReview, review_note: data.get("review_note") });
+      const recorded = await api.recordOffer(id, analysis.id, { offer: offerReview, review_note: data.get("review_note") });
+      if(recorded.comparison_refresh?.status==='needs_refresh')savedNotice='Offer saved once. Comparison needs refresh: '+recorded.comparison_refresh.reason;
     } else if (form.id === "requirements-form") {
       const requirements = [...form.querySelectorAll(".requirement-row")].map((row) => {
         const get = (key) => row.querySelector(`[data-field="${key}"]`);
@@ -2787,7 +2810,7 @@ async function contentSubmit(event) {
           : null,
       });
     }
-    state.dirty = false; await refreshCurrent(); toast("Saved to the sourcing case. Versions and history are retained.");
+    state.dirty = false; await refreshCurrent(); toast(savedNotice);
   });
 }
 
@@ -3268,7 +3291,16 @@ async function poll() {
     state.nextPollAt = 0;
     const changed = goalProjectionSignature(fresh.goal_first)!==goalProjectionSignature(state.current.goal_first) || JSON.stringify(fresh.ai_assistance)!==JSON.stringify(state.current.ai_assistance) || JSON.stringify(fresh.research_assistance)!==JSON.stringify(state.current.research_assistance) || JSON.stringify(fresh.agent_conversations) !== JSON.stringify(state.current.agent_conversations) || (state.current.goal_first?goalResearchSignature(fresh.research)!==goalResearchSignature(state.current.research):JSON.stringify(fresh.research)!==JSON.stringify(state.current.research)) || fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
     if (!changed) return;
-    if (state.dirty || $("agent-ai-setup-view")?.hidden === false || (state.current.goal_first && $("goal-case-editor")?.hidden === false)) { const notice=$("refresh-notice"),copy=notice.querySelector?.('span');if(copy)copy.textContent='The saved case changed. Your current view is preserved.';notice.hidden = false; return; }
+    if (state.dirty || $("agent-ai-setup-view")?.hidden === false || (state.current.goal_first && $("goal-case-editor")?.hidden === false)) {
+      const materialChange=fresh.context_fingerprint!==state.current.context_fingerprint;
+      if(materialChange){
+        state.current=markResultsStale(state.current);
+        refreshStaleResultViews();
+      }
+      const notice=$("refresh-notice"),copy=notice.querySelector?.('span');
+      if(copy)copy.textContent=materialChange?'Saved evidence, terms or validity changed. Previous results need a fresh check; your edits are preserved.':'The saved case changed. Your current view is preserved.';
+      notice.hidden = false; return;
+    }
     const view = captureView(); state.motion = observedMotion(state.current, fresh);
     state.current = { ...fresh, reusable_knowledge: state.current.reusable_knowledge };
     renderCase(); restoreView(view); await refreshCases({ silent: true }); setTimeout(() => (state.motion = {}), 1800);

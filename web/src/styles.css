@@ -3161,6 +3161,12 @@ input:focus-visible {
 }
 .decision-gates .gate i { font-style: normal; }
 .decision-gates .gate b { font-weight: 600; }
+.decision-gates .gate .gate-sources { display: flex; gap: 3px; flex-wrap: wrap; }
+.decision-gates .gate .gate-resolution {
+  grid-column: 1 / -1;
+  white-space: normal;
+  text-transform: none;
+}
 .decision-gates .gate small {
   margin: 0;
   text-transform: capitalize;

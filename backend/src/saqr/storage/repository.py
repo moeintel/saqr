@@ -15,6 +15,7 @@ from typing import Any
 from uuid import uuid4
 
 from saqr.storage.database import json_digest, Database, json_text, read_json, utc_now
+from saqr.domain.validity import clock, expired, quotation_validity
 from saqr.contracts.roles import CAPABILITY_SQL, ROLE_GUIDANCE_LABELS, OWNERS, capability_of, project as project_role, entry_capability as resolve_entry
 from saqr.contracts.search import SearchError, SearchResponse, SearchScope, match_text, normalize_query
 
@@ -1088,7 +1089,11 @@ class CaseRepository:
             raise KeyError(f"Case {case_id} was not found")
         return case
 
-    def get_case_view(self, case_id: str) -> dict[str, Any]:
+    def get_case_view(self, case_id: str, *, as_of=None) -> dict[str, Any]:
+        with self.database.read_snapshot():
+            return self._case_view(case_id, as_of=as_of or clock())
+
+    def _case_view(self, case_id: str, *, as_of) -> dict[str, Any]:
         case = self.require_case(case_id)
         from saqr.controls.budget import budget_view
         with self.database.read_snapshot() as connection:
@@ -1101,7 +1106,7 @@ class CaseRepository:
         case["suppliers"] = self.suppliers(case_id)
         for supplier in case["suppliers"]:
             supplier["context_fingerprint"] = self.context_fingerprint(
-                case_id, supplier["id"]
+                case_id, supplier["id"], as_of=as_of
             )
         case["evidence"] = self.evidence(case_id)
         case["quotations"] = self.quotations(case_id)
@@ -1141,7 +1146,7 @@ class CaseRepository:
         case["latest_decision_package"] = (
             case["decision_packages"][0] if case["decision_packages"] else None
         )
-        case["context_fingerprint"] = self.context_fingerprint(case_id)
+        case["context_fingerprint"] = self.context_fingerprint(case_id, as_of=as_of)
         case["suppliers"] = [self.current_qualification(s, case["context_fingerprint"]) for s in case["suppliers"]]
         case["qualifications"] = [
             {"supplier_id": s["id"], "supplier_name": s["name"], "gates": s["qualification_gates"],
@@ -1491,10 +1496,9 @@ class CaseRepository:
 
     def record_qualification(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str, *, _guard=None) -> None:
         now = utc_now()
-        with self.database.transaction() as connection:
-            from saqr.storage.working_brief import require_goal_open
+        with self.database.transaction() as connection, self.database.bind_reads(connection):
             if _guard: _guard(connection)
-            require_goal_open(self, case_id, connection)
+            self.require_result_publication(case_id, connection)
             from saqr.storage.document_coverage import status as coverage_status
             if any(row['qualification_status'] == 'qualified' for row in rows) and not coverage_status(connection, case_id)['complete']:
                 raise ValueError('Review selected document text before recording a qualified supplier')
@@ -1507,6 +1511,36 @@ class CaseRepository:
                     (row["qualification_status"], fingerprint, json_text(row["gates"]), now, now, row["supplier_id"], case_id))
             self._audit(connection, case_id, ROLE_GUIDANCE_LABELS['qualification'], "suppliers_qualified",
                         {"context_fingerprint": fingerprint, "assessments": rows})
+
+    def require_result_publication(self, case_id: str, connection) -> None:
+        """Final native authority applies to legacy and goal-first results alike."""
+        from saqr.controls.operations import actor_for, AdmissionDenied, RuntimeControl
+        from saqr.storage.working_brief import require_goal_open
+        if self.require_case(case_id)['status'] == 'stopped':
+            raise ValueError('The buyer stopped this case')
+        try:
+            actor_for(self, case_id)
+        except (AdmissionDenied, KeyError) as exc:
+            raise PermissionError('Current account or case permission no longer permits this work') from exc
+        RuntimeControl(self.database).require_accepting(connection)
+        require_goal_open(self, case_id, connection)
+
+    def require_result_read(self, case_id: str) -> None:
+        """A committed result does not grant permission to return its content."""
+        from saqr.controls.operations import ACTOR
+        from saqr.controls.access import AccessService
+        with self.database.read_snapshot(fresh=True):
+            actor = ACTOR.get()
+            case = self.require_case(case_id)
+            if case['data_label'] == 'development_fixture' and actor in (None, 'fixture:' + case_id):
+                return
+            try:
+                access = AccessService(self.database)
+                allowed = access.permits(access.get_principal(actor), 'case:view', case_id)[0]
+            except KeyError:
+                allowed = False
+            if not allowed:
+                raise PermissionError('Current account or case permission no longer permits this result')
 
     @staticmethod
     def current_qualification(supplier: dict[str, Any], fingerprint: str) -> dict[str, Any]:
@@ -1682,6 +1716,15 @@ class CaseRepository:
                 pages = read_json(document['pages_json'],[]) if document else [{'page':1,'text':source['passage']}]
                 offer = CommercialOffer.model_validate(record['commercial'])
                 validate_sources(offer,pages)
+                if record.get('quantity') is not None:
+                    from decimal import Decimal
+                    from saqr.language.matching.facts import structured_quantity
+                    try:
+                        quantity, _unit, _line_id = structured_quantity(offer)
+                    except ValueError:
+                        quantity = None  # Ambiguous historical flat terms cannot grant readiness.
+                    if quantity is not None and Decimal(str(record['quantity'])) != Decimal(quantity):
+                        raise ValueError('Flat and source-backed structured quantities conflict')
                 currency = offer.currency or (offer.buyer_assumptions.currency if offer.buyer_assumptions else None)
                 if record.get('currency') and record['currency'] != currency:
                     raise ValueError('Quotation currency must match the source-linked commercial offer')
@@ -1911,15 +1954,15 @@ class CaseRepository:
         evidence_version: int,
         expected_fingerprint: str | None = None,
         _guard=None,
+        _publish_conditions=None,
     ) -> str:
-        case = self.require_case(case_id)
         package_id = new_id("decision")
         now = utc_now()
-        fingerprint = self.context_fingerprint(case_id)
-        with self.database.transaction() as connection:
-            from saqr.storage.working_brief import require_goal_open
+        with self.database.transaction() as connection, self.database.bind_reads(connection):
             if _guard: _guard(connection)
-            require_goal_open(self, case_id, connection)
+            self.require_result_publication(case_id, connection)
+            case = self.require_case(case_id)
+            fingerprint = self.context_fingerprint(case_id)
             from saqr.storage.document_coverage import status as coverage_status
             if status == 'decision_ready' and not coverage_status(connection, case_id)['complete']:
                 raise ValueError('Review selected document text before recording a decision-ready package')
@@ -1932,7 +1975,7 @@ class CaseRepository:
                 raise ValueError("The buyer stopped this case")
             if (
                 expected_fingerprint
-                and self.context_fingerprint(case_id) != expected_fingerprint
+                and fingerprint != expected_fingerprint
             ):
                 raise ValueError(
                     "Case inputs changed during comparison. Refresh it again."
@@ -1962,6 +2005,8 @@ class CaseRepository:
                     case_id,
                 ),
             )
+            if _publish_conditions:
+                _publish_conditions(connection)
             self._audit(
                 connection,
                 case_id,
@@ -1971,7 +2016,11 @@ class CaseRepository:
             )
         return package_id
 
-    def context_fingerprint(self, case_id: str, supplier_id: str | None = None) -> str:
+    def context_fingerprint(self, case_id: str, supplier_id: str | None = None, *, as_of=None) -> str:
+        with self.database.read_snapshot():
+            return self._context_fingerprint(case_id, supplier_id, as_of=as_of or clock())
+
+    def _context_fingerprint(self, case_id: str, supplier_id: str | None, *, as_of) -> str:
         """Compare material inputs, not progress timestamps or model prose."""
         case = self.require_case(case_id)
         evidence = [
@@ -1979,25 +2028,18 @@ class CaseRepository:
             for record in self.evidence(case_id)
             if not supplier_id or record["supplier_id"] in (None, supplier_id)
         ]
-        now = datetime.now(UTC)
-
-        def expired(value):
-            if not value:
-                return False
-            try:
-                date = datetime.fromisoformat(value)
-                return date.replace(tzinfo=date.tzinfo or UTC) < now
-            except ValueError:
-                return True
-
         quotes = [
             row
             for row in self.latest_quotations(case_id)
             if not supplier_id or row["supplier_id"] == supplier_id
         ]
         inputs = {
-            "commercial_controls_revision": "2026-10-12-case-budget-and-weighted-ranking",
+            "commercial_controls_revision": "2026-11-01-source-bound-current-results",
             "version": case["active_requirement_version"],
+            "requirement_expiry": sorted((r['key'], expired(r.get('valid_until'), as_of=as_of))
+                for version in self.requirement_versions(case_id)
+                if version['version'] == case['active_requirement_version']
+                for r in version['requirements']),
             "stopped": case["stopped_at"],
             "mandate": case["mandate"],
             "completion": case["completion"],
@@ -2007,10 +2049,10 @@ class CaseRepository:
                 if not supplier_id or s["id"] == supplier_id
             ],
             "evidence": sorted(
-                (e["id"], e["evidence_status"], expired(e["valid_until"]))
+                (e["id"], e["evidence_status"], expired(e["valid_until"], as_of=as_of))
                 for e in evidence
             ),
-            "quotes": sorted((q["id"], expired(q["valid_until"])) for q in quotes),
+            "quotes": sorted((q["id"], quotation_validity(q, as_of=as_of)['status']) for q in quotes),
             "questions": self.database.fetch_all(
                 "SELECT id,status,answer,answered_requirement_version FROM unresolved_questions WHERE case_id=? ORDER BY id",
                 (case_id,),

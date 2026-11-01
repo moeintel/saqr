@@ -5,9 +5,9 @@ from saqr.agents.qualification import evidence_gates, expired
 from saqr.controls.budget import amount
 
 
-def preference_scores(requirements, supplier_id, evidence, quote):
+def preference_scores(requirements, supplier_id, evidence, quote, **context):
     preferences = [r for r in requirements if r.get('mandatory') is False]
-    gates, _ = evidence_gates([{**r, 'mandatory':True} for r in preferences], supplier_id, evidence, quote)
+    gates, _ = evidence_gates([{**r, 'mandatory':True} for r in preferences], supplier_id, evidence, quote, **context)
     scores, unknowns = [], []
     for requirement, gate in zip(preferences, gates):
         if requirement.get('weight') is None:
@@ -17,25 +17,37 @@ def preference_scores(requirements, supplier_id, evidence, quote):
             unknowns.append('Preference needs current evidence: ' + requirement['label'])
         scores.append({'key':gate.key, 'label':gate.label, 'actual':gate.actual, 'target':gate.expected,
                        'status':gate.status.value, 'evidence_id':gate.evidence_id,
+                       'evidence_ids':gate.evidence_ids, 'resolution_reason':gate.resolution_reason,
                        'method':'Target met = 1; target not met = 0',
                        'utility':'1' if gate.status.value == 'pass' else '0', 'weight':str(requirement['weight'])})
     return scores, unknowns
 
 
-def lifecycle_cost(scope, supplier_id, evidence, total, currency):
+def lifecycle_cost(scope, supplier_id, evidence, total, currency, *, as_of=None):
     if not scope:
         return None, []
-    current = {}
-    for row in reversed(evidence):
-        if row.get('supplier_id') == supplier_id and row['evidence_status'] != 'superseded':
-            current[row['claim_key']] = row
-    components, unknowns, addition = [], [], Decimal(0)
+    from saqr.language.matching.facts import value_signature
+    components, unknowns, unresolved, addition = [], [], [], Decimal(0)
     for component in scope['components']:
-        source = current.get(component['key'])
+        candidates = [row for row in evidence if row.get('supplier_id') == supplier_id
+                      and row['claim_key'] == component['key'] and row['evidence_status'] != 'superseded'
+                      and not expired(row.get('valid_until'), as_of=as_of)]
+        source = candidates[0] if candidates else None
         value = source.get('value') if source else None
         try:
-            if not source or source['evidence_status'] not in {'supported','supplier_stated'} or expired(source.get('valid_until')):
+            if not candidates or any(row['evidence_status'] not in {'supported','supplier_stated'} for row in candidates):
                 raise ValueError('current source required')
+            if any(row.get('scope', 'case') not in {'case', 'company'} for row in candidates):
+                raise ValueError('explicit applicable cost scope required')
+            signatures = set()
+            for row in candidates:
+                fact = row.get('value')
+                if not isinstance(fact, dict):
+                    raise ValueError('a structured cost fact is required')
+                normalized = {**fact, 'amount': str(amount(fact.get('amount')).normalize())}
+                signatures.add(value_signature(normalized))
+            if len(signatures) != 1:
+                raise ValueError('current cost evidence conflicts; review or explicitly supersede it')
             if not isinstance(value, dict) or value.get('currency') != currency or value.get('period') != component['period'] or not isinstance(value.get('included_in_offer'), bool):
                 raise ValueError('currency, period and inclusion must be explicit')
             cost = amount(value.get('amount'))
@@ -43,12 +55,15 @@ def lifecycle_cost(scope, supplier_id, evidence, total, currency):
             increment = Decimal(0) if value['included_in_offer'] else cost * multiplier
             addition += increment
             components.append({**component, 'amount':str(cost), 'multiplier':str(multiplier),
-                               'included_in_offer':value['included_in_offer'], 'addition':str(increment), 'evidence_id':source['id']})
+                               'included_in_offer':value['included_in_offer'], 'addition':str(increment), 'evidence_id':source['id'],
+                               'evidence_ids':[row['id'] for row in candidates]})
         except ValueError as exc:
             unknowns.append(f"TCO component {component['label']} needs reviewed evidence ({exc})")
+            unresolved.append({**component, 'evidence_ids':[row['id'] for row in candidates], 'reason':str(exc)})
     return {'years':scope['years'], 'method':'Undiscounted; no inflation or discount rate assumed',
             'currency':currency, 'offer_total':str(total) if total is not None else None,
-            'components':components, 'total':str(total + addition) if total is not None and not unknowns else None}, unknowns
+            'components':components, 'unresolved_components':unresolved,
+            'total':str(total + addition) if total is not None and not unknowns else None}, unknowns
 
 
 def rank(rows, metrics, price_weight):

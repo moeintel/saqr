@@ -7,15 +7,16 @@ from decimal import Decimal, InvalidOperation
 from datetime import UTC, datetime
 
 from saqr.domain.models import GateResult, GateStatus
+from saqr.domain.validity import clock
 
 
-def evaluate_gate(requirement: dict[str, Any], actual: Any, evidence_id: str | None = None) -> GateResult:
+def evaluate_gate(requirement: dict[str, Any], actual: Any, evidence_id: str | None = None, *, as_of=None) -> GateResult:
     expected = requirement.get("value")
     label = requirement.get("label", requirement["key"])
     if requirement.get('valid_until'):
         try:
             valid_until = datetime.fromisoformat(requirement['valid_until'])
-            if valid_until.replace(tzinfo=valid_until.tzinfo or UTC) < datetime.now(UTC):
+            if valid_until.replace(tzinfo=valid_until.tzinfo or UTC) < (as_of or clock()):
                 return GateResult(requirement['key'],label,GateStatus.UNKNOWN,expected,actual,'The buyer requirement has expired; review its current applicability',evidence_id)
         except (ValueError,TypeError):
             return GateResult(requirement['key'],label,GateStatus.UNKNOWN,expected,actual,'The requirement validity date needs review',evidence_id)

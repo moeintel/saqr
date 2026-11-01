@@ -1,0 +1,812 @@
+{
+  "title": "Saqr remediation plan",
+  "date": "1 November 2026",
+  "commit": "8d02a8940ffa1bb5ad0ad3761cb70001d11dc384",
+  "status": "PROPOSED \u00b7 PLANNING ONLY \u00b7 IMPLEMENTATION NOT AUTHORIZED",
+  "sections": [
+    {
+      "id": "A",
+      "title": "Executive assessment and objectives",
+      "html": "\n<p><strong>All ten findings remain valid in the inspected current source.</strong> The plan addresses six P1, two P2 and two P3 findings. The major defects concern which evidence a verdict means, when that verdict is current, and who may publish it. They do not justify changing Saqr\u2019s purpose or rebuilding the application.</p>\n<p>The baseline is current <code>main</code>, commit <code>8d02a8940ffa1bb5ad0ad3761cb70001d11dc384</code>, rechecked against the remote during this planning pass. The Desktop checkout remains at the older <code>d8aa46b</code> revision; it is not the implementation baseline. Master v3.0 and the current role contract establish <strong>Sourcing Lead; Supplier Intelligence; Commercial Intelligence; Supplier Engagement &amp; Negotiation</strong>. Qualification is a capability of Supplier Intelligence. The former standalone Qualification Agent is not to be restored.</p>\n<p>Success means one coherent input snapshot, current authorization at publication, source-bound facts with preserved applicability, consistent time-based invalidation, separately enforced completion controls, and an accurate reader. Existing records, supplier claims and approved artifacts remain preserved.</p>\n<p><strong>Evidence boundary:</strong> current source and contracts were reinspected read-only. The reproductions and browser evidence cited below come from the completed audit; they were not rerun during planning. That audit recorded 3,089 backend passes and two skips across 3,091 collected tests, 1,077 web passes, passing web checks/build and 89 protected hash matches. These are baseline results, not remediation results. No application tests, migrations or runtime actions were executed in this planning pass.</p>\n<p>F08 and F09 were already corrected in current main and are excluded from repair scope; retain regression protection. The previously documented original-SOW acceptance gaps remain open. This plan grants no implementation, deployment, inference, collection, messaging, purchase or spending authority.</p>"
+    },
+    {
+      "id": "B",
+      "title": "Validated findings and root causes",
+      "html": "\n<p>The table below links each defect to its impact on the approved Master core. \u201cConfirmed\u201d means the relevant defective path is still present at the pinned commit and the prior audit provides a corresponding reproduction or browser trace. It does not mean a new trial ran today.</p>\n<div id=\"findings-table\"></div>\n<p><strong>Related observations, not additional numbered findings:</strong> comparison writes its package and supplier-condition projection in separate transactions; this is directly visible in <code>compare_case</code>. Preference scoring calls the same evidence gate resolver, and lifecycle-cost selection repeats the newest-claim pattern. These paths belong in the relevant repair packages because otherwise the repaired result could disagree with its projections. No new race or lifecycle-cost counterexample was executed during this pass.</p>\n<p>The exact intended policy for multi-line offer quantities, conflicting evidence, ambiguous expiry dates and distinct minima is not established by code alone. Section G identifies the decisions. Missing independent research evidence and target-host readiness are pre-existing acceptance limitations, not newly invented defects.</p>"
+    },
+    {
+      "id": "C",
+      "title": "Shared causes and architectural implications",
+      "html": "\n<table><thead><tr><th>Shared cause</th><th>Findings / dependencies</th><th>Required correction</th></tr></thead><tbody>\n<tr><td>Inputs, fingerprint and authority are read at different moments.</td><td>F01, F10; publication support for F05</td><td>One read snapshot and evaluation time; one short, guarded publication transaction using fresh native state.</td></tr>\n<tr><td>Scalar reduction discards meaning; flat and structured offers compete as authorities.</td><td>F02, F03, F06; preferences and TCO</td><td>A source-bound fact resolver before deterministic comparison. Preserve subject, unit, provenance and conflicts.</td></tr>\n<tr><td>Material time is a display hint or an omitted dependency.</td><td>F04, F05</td><td>Shared effective-validity evaluation and time-bound freshness in stored and live projections.</td></tr>\n<tr><td>Distinct business concepts are collapsed.</td><td>F07</td><td>Independent qualified-supplier and comparable-offer counts; neither count substitutes for the other.</td></tr>\n<tr><td>Reader projections duplicate metadata and asset roots.</td><td>F11, F12</td><td>Use the current source metadata and the existing native asset route; preserve historical editions.</td></tr>\n</tbody></table>\n<div class=\"flow\" aria-label=\"Proposed evaluation and publication flow\">\n<div><b>1 \u00b7 Capture</b><p>Read all evaluation inputs and their fingerprint in one SQLite snapshot, at one explicit UTC time.</p></div><span aria-hidden=\"true\">\u2193</span>\n<div><b>2 \u00b7 Resolve and evaluate</b><p>Check native rights and source applicability; retain conflicts and unknowns. Calculate deterministically outside the writer lock.</p></div><span aria-hidden=\"true\">\u2193</span>\n<div><b>3 \u00b7 Revalidate</b><p>Enter the existing immediate write transaction. Read current authorization, inputs and expiry on that same connection. A mismatch stops publication; refresh requires a fresh evaluation.</p></div><span aria-hidden=\"true\">\u2193</span>\n<div><b>4 \u00b7 Publish together</b><p>Commit the result, relevant condition projection, supplier status and success audit record as one outcome. Failure rolls them back together.</p></div><span aria-hidden=\"true\">\u2193</span>\n<div><b>5 \u00b7 Present current status</b><p>Return only currently permitted data. Later expiry or amendments mark historical results stale; they never silently rewrite the original verdict.</p></div>\n</div>\n<p class=\"note\">Proposed internal flow only. It creates no new agent, server, model, background job or external action.</p>\n<p><strong>Transaction detail:</strong> <code>Database.read_snapshot</code> binds repository reads through a context variable, but <code>transaction</code> opens another connection without binding those reads. Merely wrapping <code>get_case_view</code>, or checking a fingerprint inside a write block while reading through an older snapshot, is insufficient. Introduce a narrowly scoped borrowed-connection read binding for publication guards; it must neither begin nor commit nor close the writer connection. End the evaluation snapshot before opening the write transaction. Explicit connection parameters are a viable alternative, but they require more plumbing through existing access helpers.</p>\n<p><strong>Proposed internal contracts:</strong></p>\n<table><thead><tr><th>Contract</th><th>Minimum content and ownership</th><th>Persistence / compatibility</th></tr></thead><tbody>\n<tr><td>Evaluation snapshot</td><td>Case, active requirement/authority versions, suppliers, evidence, latest quotes, source pages, coverage, questions/replies, completion controls, fingerprint and one <code>as_of</code>.</td><td>Transient; reuse existing repository records. No new store.</td></tr>\n<tr><td>Resolved fact</td><td>Requirement key, scalar value, unit, exact subject/context, source/evidence and quote-line references, resolution reason, and applicable/conflicting/unresolved state.</td><td>Transient. Extend stored gate JSON additively with provenance and reason; preserve the existing primary <code>evidence_id</code> for old consumers.</td></tr>\n<tr><td>Effective validity</td><td>Valid, expired, unresolved or unspecified; effective expiry; source clause references; one evaluation time.</td><td>Computed from retained terms and existing dates. Do not replace original supplier wording or overwrite a contradictory historical flat field.</td></tr>\n<tr><td>Completion result</td><td>Actual qualified suppliers and comparable offers, each minimum, separate shortfalls, plus existing mandatory/readiness blockers.</td><td>Additive result/package fields. Existing status enum and old historical package rendering remain supported.</td></tr>\n</tbody></table>\n<p>Use existing evidence <code>value_json</code>, requirement revisions and quote/source identities. The research screening path already recognizes a narrow structured value containing <code>value</code>, <code>unit</code>, <code>subject_kind</code>, <code>subject_ref</code>, <code>case_id</code> and <code>requirement_version</code>. Reuse that vocabulary and its finite-type/unit validation where applicable. Do not treat a research screening receipt as a qualification verdict; screening and qualification retain distinct authority and aggregation rules.</p>\n<p><strong>Necessary cleanup:</strong> remove the competing quantity decision path, share evaluation-time/expiry logic for these consumers, replace last-write selection in affected decision consumers, and remove the duplicate reader edition string. A small pure fact-validation helper is justified if it prevents copying research comparator rules. Preserve research screening behavior with characterization tests.</p>\n<p><strong>Optional and excluded:</strong> split large repository/API files, rename historic module paths such as <code>qualification.py</code>, rebuild the role architecture, migrate every historical value into a new universal fact model, create a policy engine, redo branding/navigation, or redesign the commercial editor. None is required to close these findings.</p>"
+    },
+    {
+      "id": "D",
+      "title": "Recommended design for each finding",
+      "html": "<p>Each design below is proposed. \u201cFiles\u201d identifies the bounded change and verification surface, not authorization to edit every listed file. Existing behaviors remain binding except where a numbered decision explicitly approves a change.</p><div id=\"finding-designs\"></div>"
+    },
+    {
+      "id": "E",
+      "title": "Dependency-aware remediation roadmap",
+      "html": "\n<p><strong>Recommended order:</strong> approve the bounded plan and policy decisions; build WP1; build WP2; complete WP3; finish WP4; close with WP5. WP4 is technically independent and may be scheduled earlier after its own approval. This sequence is a proposed implementation plan, not work started here.</p>\n<table><thead><tr><th>Stage</th><th>Purpose / dependencies</th><th>Exit gate</th></tr></thead><tbody>\n<tr><td>0 \u00b7 Scope and baseline</td><td>Resolve D1\u2013D5; pin the then-current main; preserve predecessors; enumerate approved diff surfaces. If main moved, review only intervening changes affecting this plan.</td><td>Recorded approval, exact before/after contracts and copy, frozen fixture expectations and no unresolved policy required by the chosen package.</td></tr>\n<tr><td>1 \u00b7 WP1</td><td>Snapshot, actor and atomic publication foundation: F01/F10.</td><td>Concurrency, revocation, atomicity and recovery tests pass across both case modes.</td></tr>\n<tr><td>2 \u00b7 WP2</td><td>Source/subject/unit resolution: F02/F03/F06. Depends on WP1 integration boundary and D1/D2.</td><td>One interpretation feeds qualification, preferences and comparison; supported old workflows remain usable.</td></tr>\n<tr><td>3 \u00b7 WP3</td><td>Validity, freshness and independent completion: F04/F05/F07. Depends on WP1/WP2 and D3/D4.</td><td>Time-only invalidation and all threshold combinations agree across stored package, API, UI and Lead.</td></tr>\n<tr><td>4 \u00b7 WP4, then WP5</td><td>Reader repairs F11/F12 after D5; then combined acceptance, documentation and recovery proof.</td><td>Every finding meets Section I; final diff matches approval; operational release still has its own authority gate.</td></tr>\n</tbody></table>\n<p>Do not deploy a half-converted quantity or evidence contract: producer, validation, resolver, serializers and current projections must travel together. A separately approved WP1 security/concurrency release can precede the semantic packages, but its status must still list the remaining open findings. Avoid a new feature-flag framework or hidden compatibility fallback that restores unsafe readiness.</p>"
+    },
+    {
+      "id": "F",
+      "title": "Detailed work packages",
+      "html": "<p>Existing test files below are extension points, not claims that they already cover the defects. Add focused regression cases for the observable behaviors; avoid tests that simply mirror new helper implementation. Where a listed module only consumes metadata or provides a mount, verify it before deciding whether an edit is required.</p><div id=\"work-packages\"></div>"
+    },
+    {
+      "id": "G",
+      "title": "Business decisions requiring approval",
+      "html": "\n<p><strong>All five decisions remain unresolved.</strong> Recommendations below are proposed defaults for review, not assumptions already adopted. They must be recorded before implementation of their dependent behavior.</p><div id=\"owner-decisions\"></div>\n<p>Engineering choices can be reviewed in the same bounded approval: short snapshot/commit design, borrowed-connection binding, additive gate/result fields and the five URL corrections. The four-role architecture is already approved and is not a new decision. Pre-goal-first support remains in scope unless separately retired. Any private-instance upgrade or new paid trial requires its own concrete approval after implementation and verification.</p>"
+    },
+    {
+      "id": "H",
+      "title": "Risks, compatibility and rollback",
+      "html": "\n<table><thead><tr><th>Risk</th><th>Required control</th></tr></thead><tbody>\n<tr><td>Previously ready results become stale or unresolved.</td><td>Version the decision semantics using the existing control revision. Keep original result/evidence rows readable, explain why a fresh check is required, and never manufacture a replacement result or auto-run a model.</td></tr>\n<tr><td>A schema-compatible old binary restores unsafe behavior.</td><td>SQL compatibility is insufficient. Record the minimum safe application/control revision. Do not reopen operational verdict use on an older binary; use a drained diagnostic restore or forward correction.</td></tr>\n<tr><td>Partial writes or race-induced mixed projections.</td><td>One coherent capture and one guarded result publication. Force failures between writes and verify persisted state. Keep quotation recording and its subsequent comparison as explicitly distinct outcomes.</td></tr>\n<tr><td>Stricter grounding blocks valid inputs.</td><td>Positive and negative neighbor fixtures, exact evidence explanations and existing revision/clarification workflow. Do not bypass uncertainty or silently change numbers to recover compatibility.</td></tr>\n<tr><td>New provenance leaks private evidence.</td><td>Native case/source rights before reads and publication, final response permission check, and existing private-derived Lead/model filtering. New IDs/reasons do not authorize external processing.</td></tr>\n<tr><td>Reader repair rewrites history or approvals.</td><td>Preserve predecessors and protected hashes; change only approved current projection/copy. Do not regenerate locked JSON/Markdown projections, PDF/PPT, brand assets or course protocols.</td></tr>\n</tbody></table>\n<p><strong>Migration position:</strong> the recommended bounded plan needs no new SQL migration. Existing JSON evidence, quotations, package/gate projections and native revision history can carry the proposed interpretations and additive result metadata. No bulk backfill, evidence rewrite or resetting of IDs is proposed. If implementation discovers that the approved contract cannot fit those stores safely, stop that package and present a separate schema diff, upgrade/restore design and scope decision before adding DDL.</p>\n<p><strong>Recovery sequence for a later separately approved upgrade:</strong> inspect current native state; drain all writers and verify actual owner exit; preserve the database, usage receipts, original sources and configuration together; validate in an isolated restored clone; keep dispatch closed until native permissions and compatible code are verified. Never overwrite later accounting with an older backup, erase uncertain usage, replay an uncertain dispatch or widen an allowance.</p>\n<p>For ordinary code regression, prefer reverting the bounded source diff in a stopped test environment or making a forward fix. A rollback is successful only when preserved data and accounting remain intact and no old ready verdict is exposed as current. UI-only WP4 rollback can be independent. A stopped private instance is not to be restarted by this plan.</p>"
+    },
+    {
+      "id": "I",
+      "title": "Verification and acceptance matrix",
+      "html": "\n<p>These are future pass/fail gates. No row is marked passed by this planning exercise.</p><div id=\"acceptance-matrix\"></div>\n<p><strong>Integrated workflow:</strong> a buyer confirms a brief; Supplier Intelligence researches and qualifies; Commercial Intelligence records a source-backed structured offer and compares; a material brief change, source revocation or expiry then invalidates current use. Repeat through direct entry and Lead coordination, across restart, for legacy and goal-first cases. Keep supplier engagement in sandbox/replay and verify buyer authority, unsent drafts, no duplicate actions and unchanged budgets. No external model, mailbox or collection call is necessary to reproduce these repairs.</p>\n<p><strong>Compatibility corpus:</strong> retain pre-goal-first cases, current goal-first cases, valid scalar company facts, ambiguous historical facts, flat offers, structured single-line and component offers, old packages, explicit supersession chains and prior authority versions. Test permission denial and failure/recovery separately from an empty result. Validate both accepted and correctly incomplete outcomes.</p>\n<p><strong>Full verification:</strong> extend focused tests, then run the required backend suite and web syntax/tests/build in the candidate checkout. Capture revision, runtime versions, collection counts, pass/fail/skip totals and import roots. Repeat or broaden only for changed code, failures or a remaining concern. Verify protected Master v3.0, v2.9, brand/style and export locks; historical byte-preservation assertions must remain meaningful.</p>\n<p><strong>Original-SOW limitations:</strong> closing these ten software findings does not establish independent sourcing quality, faculty acceptance, complete-document semantic correctness, ACC benefit or target-host readiness. The Master retains 40 episodes (12 development, eight validation, 20 held out), 240 planned comparative runs, independent rubric/label custody and matched controls. Proposed quality targets remain \u226580% usable packages, \u226590% critical-condition accuracy and \u226595% material-claim support. A correctly incomplete result remains useful but scores zero for completed-package acceptance.</p>\n<p>Separate evidence is still required for the approved buyer-effort study, target-host latency/throughput, full variable cost, recovery, zero unauthorized effects and the two-hour health rehearsal. Preserve the original deadlines, cost ceilings, held-out restrictions and every attempted-run denominator. This remediation adds no authority to execute those studies, collect data, spend money or operate live. Do not relabel authored fixtures or passing tests as independent research results.</p>"
+    },
+    {
+      "id": "J",
+      "title": "Implementation-readiness checklist",
+      "html": "\n<p><strong>Status: detailed engineering plan prepared; implementation is not authorized.</strong></p>\n<ol>\n<li><strong>Approval and policy:</strong> record D1\u2013D5 and approve the bounded file/behavior/copy diff. Reject any implementation that silently invents a missing policy.</li>\n<li><strong>Baseline and preservation:</strong> pin then-current main; inspect intervening changes; preserve predecessors and protected hashes; verify no private runtime material enters checkpoints.</li>\n<li><strong>Contracts and tests:</strong> freeze snapshot/publication interfaces, gate provenance compatibility, validity semantics and the two count definitions. Add the Section I failing/positive fixtures in a separate implementation session.</li>\n<li><strong>Execution and review:</strong> complete the dependent packages; run focused and required full checks; verify docs and final diff against approval. Reassess any newly discovered scope before bundling it.</li>\n<li><strong>Release boundary:</strong> prepare recovery proof and a concrete candidate. Keep private-instance upgrade, paid experiments and operational reopening pending their own native permissions and explicit approval.</li>\n</ol>\n<p>Planning completion is not implementation readiness until the first two gates are satisfied. Engineering closure is not production or research acceptance until the separate Section I evidence exists.</p>"
+    },
+    {
+      "id": "K",
+      "title": "What must remain unchanged",
+      "html": "\n<ol>\n<li><strong>Product and roles:</strong> one durable buyer-controlled sourcing case; approved Master v3.0 purpose and scope; four roles and five independent capabilities; qualification within Supplier Intelligence; one shared replaceable Model Service; deterministic commercial controls and bounded ACC. No standalone Qualification Agent is reintroduced.</li>\n<li><strong>Authority and privacy:</strong> final buyer control; current native actor/case/source/record rights; private/public separation; external-data permission; source-policy, finite allowances, leases, drain/owner proof, usage accounting and recovery invariants. No live collection, supplier messages, purchases, provider processing, GPU study or deployment is enabled.</li>\n<li><strong>Evidence and history:</strong> exact supplier wording/pages, source identities, unknown dates, decimal amounts, requirement/authority revisions, supersession chains, original failures/usage, locked Master versions/projections, historical approvals, brand/style locks and exports. No guessed backfill, hidden truncation, imported verdict or history rewrite.</li>\n<li><strong>Research and courses:</strong> original SOW acceptance definitions, frozen splits/labels and denominators, Applied NLP proposal/protocol, course boundaries, 98-topic map and saved choices, the separate Dubai pilot, and later SFT/DPO/LoRA/learned-ACC scope. No claim of faculty acceptance or measured benefit is added.</li>\n<li><strong>Supported experience:</strong> direct specialist and Lead entry, legacy and goal-first cases, source review, price-independent qualification, current arithmetic/ranking policy, unsaved-edit protection and existing desktop navigation. No broad UI rewrite, directory-contract rewrite, new model, new PDF/PPT or unrelated refactor.</li>\n</ol>\n<p class=\"decision-end\"><strong>Unresolved at handoff:</strong> D1 offer mapping, D2 evidence adjudication, D3 validity interpretation, D4 independent minima and D5 supporting-reader edition, plus explicit approval of the bounded implementation. No remediation has begun.</p>"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "P1",
+      "category": "Consistency / stale-result publication",
+      "title": "Qualification can save old requirements under a new fingerprint",
+      "refs": [
+        [
+          "backend/src/saqr/storage/repository.py",
+          1091
+        ],
+        [
+          "backend/src/saqr/storage/repository.py",
+          1144
+        ],
+        [
+          "backend/src/saqr/workflows/case_flow.py",
+          600
+        ],
+        [
+          "backend/src/saqr/storage/repository.py",
+          1492
+        ]
+      ],
+      "evidence": "A controlled interleaving changed mandatory capacity from 80 to 160 after requirement rows were read but before the case fingerprint was computed. POST /qualify returned 200. The stored gate expected 80, the current requirement was 160, and the supplier was qualified with qualification_is_stale=false. Probe: F01_snapshot.",
+      "expected": "Qualification inputs and their fingerprint must describe one coherent version; publication must reject changed inputs.",
+      "actual": "get_case_view performs independent reads and computes the fingerprint later. record_qualification validates that later fingerprint, certifying results derived from earlier requirements.",
+      "root": "The fingerprint is not bound to a consistent input snapshot. A final equality check cannot detect a mismatch already incorporated during view construction.",
+      "impact": "A changed mandatory condition can be reported satisfied without being evaluated. The independent qualification path is reproduced; not every delegated interleaving was tested.",
+      "confidence": "Confirmed \u00b7 high \u00b7 deterministic interleaving through the HTTP workflow.",
+      "resolution": "Read all inputs and their fingerprint in one database snapshot, then publish with a transaction-bound current version/fingerprint check. Add concurrent-amendment regression coverage using the existing snapshot/guard mechanisms."
+    },
+    {
+      "id": "F02",
+      "severity": "P1",
+      "category": "Commercial contract / source of truth",
+      "title": "Structured and flat offer quantities disagree",
+      "refs": [
+        [
+          "backend/src/saqr/agents/qualification.py",
+          28
+        ],
+        [
+          "backend/src/saqr/agents/commercial_comparison.py",
+          70
+        ],
+        [
+          "backend/src/saqr/api/app.py",
+          1470
+        ]
+      ],
+      "evidence": "Two directions reproduced. A source-linked structured offer for 1 unit at AED 100, paired with flat quantity=4, satisfied a requirement for 4 and returned decision_ready at AED 100. Conversely, normal upload \u2192 replay extraction \u2192 buyer record saved structured quantity=4 and flat quantity=null, causing the gate to return unknown. Probes: F02_conflicting_quantity, F02_normal_record.",
+      "expected": "Calculations and mandatory gates must use the same source-backed quantity and scope; contradictory representations must block readiness.",
+      "actual": "Mandatory gates read top-level quantity/lead_time_days/minimum_order_quantity; commercial analysis reads nested lines. The normal structured-record route does not populate flat quantity.",
+      "root": "Two authoritative representations coexist without a validated semantic bridge. Structured comparison bypasses the flat branch\u2019s quantity mismatch check.",
+      "impact": "Both false readiness and unnecessary blockage occur in the core offer-review workflow. A one-unit price can appear to satisfy a four-unit request.",
+      "confidence": "Confirmed \u00b7 high \u00b7 both acceptance and normal-record paths reproduced.",
+      "resolution": "Define one reviewed applicability contract shared by calculations and gates. Reject conflicting inputs and explicitly map requirements to applicable offer lines. Do not sum unrelated line quantities; multi-line/per-person/per-hour mapping needs owner judgment."
+    },
+    {
+      "id": "F03",
+      "severity": "P1",
+      "category": "Evidence meaning / qualification",
+      "title": "Scope and conflicting active evidence disappear before qualification",
+      "refs": [
+        [
+          "backend/src/saqr/agents/qualification.py",
+          22
+        ],
+        [
+          "backend/src/saqr/language/matching/gates.py",
+          12
+        ]
+      ],
+      "evidence": "An exact passage stating 80 kg across four desks, 20 kg per desk, qualified against 80 kg per desk when its scalar value was 80 and its scope explicitly described the combined lot. Separately, two active supported claims of 20 and 80 kg per desk produced qualified from the selected 80; neither was superseded. Probes: F03_scope, F03_conflict.",
+      "expected": "Only applicable evidence may satisfy a condition. Unresolved contradictions must remain visible rather than become an unconditional pass.",
+      "actual": "evidence_gates reduces records to one item per claim_key and sends only its scalar value to evaluate_gate. Scope, unit applicability and competing active claims do not reach the gate.",
+      "root": "Lossy reduction of rich evidence before business validation; record order substitutes for explicit supersession or conflict resolution.",
+      "impact": "Supported provenance is mistaken for supported suitability. The same helper supplies commercial comparison.",
+      "confidence": "Confirmed \u00b7 high \u00b7 two source-backed counterexamples.",
+      "resolution": "Resolve scope, units and explicit supersession before choosing a value. Keep competing active claims unresolved until a recorded adjudication or legitimate supersession exists; retain all relevant evidence IDs and reasons."
+    },
+    {
+      "id": "F04",
+      "severity": "P1",
+      "category": "Offer validity / readiness",
+      "title": "An explicitly expired supplier clause does not block readiness",
+      "refs": [
+        [
+          "backend/src/saqr/agents/commercial_analysis.py",
+          124
+        ],
+        [
+          "backend/src/saqr/agents/commercial_comparison.py",
+          79
+        ]
+      ],
+      "evidence": "A source-validated condition said \u201cValid until 2000-01-01.\u201d With the separate flat valid_until field absent, comparison returned decision_ready, eligible=true and unknowns=[]. It displayed a validity flag and NEGOTIATE action but still treated the offer as eligible. Probe: F04_offer_expiry.",
+      "expected": "Expired or unresolved material validity cannot support a current eligible offer.",
+      "actual": "Validity becomes a flag/question; only selected condition types block eligibility. Expiry enforcement reads the optional flat date instead of the retained clause.",
+      "root": "Clause review and eligibility use different representations and blocking rules.",
+      "impact": "A ready recommendation can rely on explicitly expired terms, despite a warning elsewhere in the result.",
+      "confidence": "Confirmed \u00b7 high \u00b7 no ambiguous relative-date parsing involved.",
+      "resolution": "Use explicit reviewed source-backed validity for eligibility and freshness. Block expired terms and retain ambiguous validity as unresolved. Cover clause-only, flat-only and conflicting-date cases."
+    },
+    {
+      "id": "F05",
+      "severity": "P1",
+      "category": "Time-based freshness",
+      "title": "Requirement expiry leaves stored results falsely current",
+      "refs": [
+        [
+          "backend/src/saqr/storage/repository.py",
+          1974
+        ],
+        [
+          "backend/src/saqr/storage/repository.py",
+          2000
+        ],
+        [
+          "backend/src/saqr/language/matching/gates.py",
+          15
+        ]
+      ],
+      "evidence": "A requirement valid for another minute initially produced decision_ready. Advancing the relevant clocks past expiry left the stored package decision_ready with is_stale=false and qualification_is_stale=false. A fresh comparison returned incomplete. Probe: F05_requirement_expiry.",
+      "expected": "Cached and freshly evaluated projections must agree after material time boundaries without requiring a user edit.",
+      "actual": "The fingerprint includes evidence/quotation expiry and requirement version, but omits individual requirement expiry state.",
+      "root": "Time-sensitive inputs used by evaluate_gate are incompletely represented in currentness checks.",
+      "impact": "An old result can remain visibly current after a buyer condition expires, and orchestration may reuse it.",
+      "confidence": "Confirmed \u00b7 high \u00b7 controlled time advance with cached-versus-fresh comparison.",
+      "resolution": "Include requirement validity state or the next material expiry boundary in shared currentness checks; invalidate and reassess dependent results. Use one clock contract in focused tests."
+    },
+    {
+      "id": "F06",
+      "severity": "P2",
+      "category": "Extraction / units",
+      "title": "Plain-text source validation accepts a unit absent from the source",
+      "refs": [
+        [
+          "backend/src/saqr/language/extraction/commercial.py",
+          45
+        ],
+        [
+          "backend/src/saqr/language/extraction/commercial.py",
+          98
+        ]
+      ],
+      "evidence": "The retained passage was \u201cManager 1 person 2 months 25000 rate 50000 total\u201d. Replacing the line unit with Day still passed validate_sources. Probe: F06_unit.",
+      "expected": "Source validation must include unit/rate meaning or explicitly leave it unresolved.",
+      "actual": "Plain-text validation checks citations and numeric presence/order. Strict unit equality is enforced only when explicit table extraction yields lines.",
+      "root": "Table and plain-text paths apply different semantic grounding strength.",
+      "impact": "Arithmetic can reconcile while the displayed staffing/time unit is wrong. This proves validator acceptance, not the measured frequency of model mistakes.",
+      "confidence": "Confirmed \u00b7 high \u00b7 direct validator counterexample.",
+      "resolution": "Validate unit and rate attribution with an explicit supported normalization vocabulary; retain unknowns for ambiguous text. Test equivalent table/plain-text cases."
+    },
+    {
+      "id": "F07",
+      "severity": "P2",
+      "category": "Completion semantics",
+      "title": "Qualified-supplier minimum becomes a comparable-offer minimum",
+      "refs": [
+        [
+          "backend/src/saqr/workflows/case_flow.py",
+          658
+        ],
+        [
+          "backend/src/saqr/contracts/schemas.py",
+          178
+        ],
+        [
+          "web/src/cases/authority.js",
+          59
+        ]
+      ],
+      "evidence": "With minimum_qualified_suppliers=2 and minimum_comparable_quotes=1, two suppliers qualified and one offer was eligible. The result nevertheless said \u201cOnly 1 fully comparable eligible offer(s); 2 required.\u201d Probe: F07_thresholds.",
+      "expected": "Separately named buyer controls should retain separate meanings unless a stronger combined policy is explicitly approved and shown.",
+      "actual": "compare_case passes max(the two minima) as the required comparable-offer count.",
+      "root": "Two domain counts are collapsed into one threshold.",
+      "impact": "A buyer cannot express the distinction offered by the UI; a case can remain incomplete despite satisfying both displayed minima.",
+      "confidence": "Confirmed \u00b7 high for the mismatch; long-term policy needs owner judgment.",
+      "resolution": "Confirm the count policy, then evaluate the two counts independently or explicitly revise controls and wording to the approved combined rule. Preserve existing saved buyer intent."
+    },
+    {
+      "id": "F10",
+      "severity": "P1",
+      "category": "Authorization / late publication",
+      "title": "In-flight legacy qualification publishes after access revocation",
+      "refs": [
+        [
+          "backend/src/saqr/api/app.py",
+          1599
+        ],
+        [
+          "backend/src/saqr/storage/repository.py",
+          1492
+        ],
+        [
+          "backend/src/saqr/storage/working_brief.py",
+          94
+        ]
+      ],
+      "evidence": "An authenticated buyer\u2019s case grant was revoked immediately after the case view was read. The in-flight POST /qualify returned 200 and saved qualified; the next GET correctly returned 403. Probe: F10_late_revocation.",
+      "expected": "Current operate permission must be rechecked immediately before durable publication, including supported pre-goal-first cases.",
+      "actual": "Admission checks access, but the independent qualify route supplies no execution guard. require_goal_open invokes actor_for only when a working brief exists.",
+      "root": "Publication-time authorization depends on case mode; newer goal/delegation paths have stronger guards than the retained legacy path.",
+      "impact": "A revoked actor can finish an already admitted qualification write and receive its result. This is a late-revocation race, not evidence that fresh unauthorized requests bypass admission.",
+      "confidence": "Confirmed \u00b7 high \u00b7 auth middleware with controlled revocation interleaving.",
+      "resolution": "Check current actor/case permission at transaction-bound publication for every supported mode. Preserve distinct system-owner recovery authority; test independent and delegated late revocation."
+    },
+    {
+      "id": "F11",
+      "severity": "P3",
+      "category": "Documentation / visible edition and role drift",
+      "title": "The reader mixes old labels with current proposal content",
+      "refs": [
+        [
+          "web/src/ai-project/index.html",
+          38
+        ],
+        [
+          "web/src/ai-project/project-workspace.js",
+          131
+        ],
+        [
+          "web/src/ai-project/project-workspace.js",
+          133
+        ],
+        [
+          "docs/REPOSITORY_AUTHORITY.md",
+          21
+        ]
+      ],
+      "evidence": "The current isolated app visibly shows \u201cReference 2.8 \u00b7 Updated 25 October 2026\u201d above the active Master v3.0 reader. Its supporting Academic plan shows four roles in \u00a73.2 and \u201cFive bounded specialist agents\u201d in \u00a73.3. Command correctly shows four roles and Qualification under Supplier Intelligence.",
+      "expected": "Current navigation labels must identify the active source. Supporting historical views should be clearly dated and internally faithful to their declared edition.",
+      "actual": "A hardcoded shell badge was not synchronized. Supporting prose was partially updated for four roles while other paragraphs retained five-agent wording.",
+      "root": "Some reader metadata and prose remain handwritten projections outside the canonical role/edition contract.",
+      "impact": "The reader can recreate the confusion that triggered this audit. This does not mean a separate Qualification Agent still exists.",
+      "confidence": "Confirmed \u00b7 high \u00b7 source inspection and browser observation.",
+      "resolution": "Derive the current badge from proposal metadata. After bounded approval, make the supporting plan an internally consistent current projection or preserve a clearly dated edition. Keep locked originals and v2.9 PDF exact; no export regeneration is required."
+    },
+    {
+      "id": "F12",
+      "severity": "P3",
+      "category": "Reader assets / broken resource URLs",
+      "title": "Academic section artwork requests use the wrong asset root",
+      "refs": [
+        [
+          "web/src/ai-project/project-workspace.css",
+          1099
+        ],
+        [
+          "backend/src/saqr/api/app.py",
+          1638
+        ]
+      ],
+      "evidence": "Opening the supporting Academic plan caused five CSS background-image requests under /assets/proposal-artwork/ to return 404. An isolated HTTP probe confirmed the Applied NLP image returns 404 there and 200 at /src/ai-project/assets/proposal-artwork/. The files exist in the latter directory.",
+      "expected": "The section artwork\u2019s declared URLs should resolve in the native application.",
+      "actual": "Heading pseudo-elements in the academic stylesheet reference /assets/proposal-artwork/, but the API\u2019s /assets mount serves web/src/assets; these illustrations live under web/src/ai-project/assets.",
+      "root": "Hardcoded CSS paths refer to the wrong static mount.",
+      "impact": "Academic section decorations are missing. Core document text and the primary sourcing workflow remain usable; this is a minor presentation defect.",
+      "confidence": "Confirmed \u00b7 high \u00b7 browser HTTP responses, existing files and isolated 404-versus-200 probe.",
+      "resolution": "Correct the current stylesheet\u2019s asset paths after bounded approval and verify those five resources in the native reader. Preserve original artwork and historical exports; no redesign or PDF generation is needed."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "Offer quantity and applicability",
+      "recommendation": "Automatically resolve only an unambiguous source-bound quantity for the relevant purchase subject. Mixed or multi-line ambiguity remains Unknown; do not sum by default. Reuse explicit reviewed offer-bound evidence where it carries the exact native context.",
+      "alternative": "A buyer-defined aggregation/mapping model could support bundles, people\u00d7duration or multiple purchase parts, but requires its own contract and UI design. It is not silently included here.",
+      "impact": "F02/F06; new contradictory flat+structured input is rejected, old ambiguity needs review. No automatic rescaling of price or quantities."
+    },
+    {
+      "id": "D2",
+      "topic": "Conflicting evidence and legacy facts",
+      "recommendation": "Unresolved incompatible active facts produce Unknown with all conflict references. Only explicit authorized correction/supersession resolves them. Reuse current native review permissions; do not add new reviewer powers. Unbound legacy facts remain readable but cannot satisfy a context they do not establish.",
+      "alternative": "A claim-specific authority precedence policy is possible if the owner supplies and approves it. 'Newest always wins' should not be retained merely to preserve a passing test.",
+      "impact": "F03 and preference/TCO consumers. Some historical reevaluations change from Pass or Fail to Unknown. The newest-failed-evidence test must reflect the approved policy, not dictate it."
+    },
+    {
+      "id": "D3",
+      "topic": "Validity dates and temporal boundaries",
+      "recommendation": "Honor explicit source-backed timestamps and offsets. For date-only terms, use end of the stated day only when the timezone/basis is explicitly confirmed; otherwise block on unresolved material validity. Relative expiry requires a supported issue/effective date. Preserve current explicit-timestamp equality semantics unless a separate change is approved.",
+      "alternative": "A fixed UTC or Asia/Dubai date-only convention is simpler but changes the meaning of some supplier terms and must be approved and disclosed. Do not infer timezone from an address or silently use the browser timezone.",
+      "impact": "F04/F05. The 2000 validity example must be non-eligible even if normalization needs clarification. Unknown/missing interpretation never creates readiness; a wholly absent validity term retains existing unspecified policy."
+    },
+    {
+      "id": "D4",
+      "topic": "Separate completion minima",
+      "recommendation": "Keep the two named controls independent. Count unique currently qualified suppliers separately from current comparable offers, preserving defaults 2/2 and existing ranges.",
+      "alternative": "If the intended policy is a minimum number of qualified suppliers each with an eligible offer, explicitly replace/relabel the controls and assess existing buyer settings. That is a broader product change.",
+      "impact": "F07. A 2-qualified/1-offer case with minima 2/1 may become ready if every other gate passes. This does not change frozen study acceptance criteria."
+    },
+    {
+      "id": "D5",
+      "topic": "Supporting academic reader edition",
+      "recommendation": "Treat the editable supporting overview as a clearly dated current projection, preserve its historical predecessor, and align only the role references to Master v3.0. Keep original academic proposals, approved Master and historical exports exact.",
+      "alternative": "Display a faithful immutable historical supporting edition with its original five-role wording and a clear historical label. Do not leave a hybrid half-updated document presented as one edition.",
+      "impact": "F11. Approve the exact badge, supporting-view label/date and three affected role passages. F12's five URL fixes do not require a new design."
+    }
+  ],
+  "packages": [
+    {
+      "id": "WP1",
+      "title": "Consistent inputs and authorized atomic publication",
+      "findings": "F01, F10; foundation for F05",
+      "scope": "Repair both direct and coordinated qualification/comparison without changing their business meanings. Include the confirmed split-transaction comparison projection in this bounded scope.",
+      "prerequisites": "Approved engineering diff; current-main pin; characterize legacy and goal-first permission behavior, source rights and the exact fixture exception.",
+      "sequence": [
+        "Add the narrow connection-binding mechanism and explicit evaluation time; prove borrowed connections are not committed or closed by it.",
+        "Capture one complete input snapshot in qualify_case and compare_case. Remove the comparison fingerprint/read split.",
+        "Create guarded publication helpers using the active write connection; combine comparison package, conditions and supplier status into one commit.",
+        "Route direct API, goal runner, case runner and prototype callers through the same boundary while retaining existing execution guards and native actor identity.",
+        "Make partial operation outcomes explicit: a saved quotation with a blocked auto-comparison remains saved once and requires a fresh comparison."
+      ],
+      "files": [
+        "backend/src/saqr/storage/database.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/storage/working_brief.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/controls/operations.py",
+        "backend/src/saqr/controls/access.py",
+        "backend/src/saqr/api/app.py",
+        "backend/src/saqr/workflows/goal_runner.py",
+        "backend/src/saqr/prototype_workspace.py"
+      ],
+      "tests": [
+        "tests/integration/test_decision_hardening.py",
+        "tests/integration/test_authority_evidence.py",
+        "tests/integration/test_coordination_execution.py",
+        "tests/integration/test_comparison_activity_projection.py",
+        "tests/security/test_identity_access.py",
+        "tests/recovery/test_restart_and_outbox.py"
+      ],
+      "verification": "Use deterministic barriers with independent database connections, not timing sleeps. Exercise changed requirements, evidence, source support, case grant, active role, stop/drain and expiry between capture and commit. Inject exceptions before every dependent write. Verify both the HTTP result and persisted rows, not only a mocked guard call.",
+      "done": "No result can claim a fingerprint for different inputs; revoked/stopped work cannot publish; result and projections are atomic; normal direct, legacy, goal-first and coordinated workflows pass.",
+      "rollback": "No DDL expected. Preserve old binary/source and database snapshot under the runbook. A publication repair rollback cannot be served as safe operation; hold the runtime drained and use forward correction if earlier defects would reappear."
+    },
+    {
+      "id": "WP2",
+      "title": "Source-bound commercial and qualification facts",
+      "findings": "F02, F03, F06",
+      "scope": "Align quantity, unit, context and conflict handling across qualification, structured comparison, preferences and the affected TCO selector. No general ontology, aggregation engine or editor redesign.",
+      "prerequisites": "WP1; D1/D2; approved before/after examples including the existing newest-failed-evidence test and legacy scalar compatibility.",
+      "sequence": [
+        "Extract only the reusable finite-type/unit comparison checks into a pure matching helper if needed; freeze research-screening behavior.",
+        "Implement exact-context candidate resolution with complete conflict provenance, explicit supersession and conservative legacy handling.",
+        "Use one structured-offer quantity resolver; reject contradictory new flat/structured inputs, hold old contradictions and ambiguous multi-line offers.",
+        "Ground plain-text units and rate basis at source validation. Preserve table parsing, numeric ordering, component hierarchy and exact arithmetic.",
+        "Update gate serialization, preference/TCO consumers and buyer explanations together; preserve private-source filtering and existing recording identity."
+      ],
+      "files": [
+        "backend/src/saqr/agents/qualification.py",
+        "backend/src/saqr/language/matching/gates.py",
+        "backend/src/saqr/workflows/research_requirements.py",
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/agents/commercial_comparison.py",
+        "backend/src/saqr/agents/commercial_analysis.py",
+        "backend/src/saqr/agents/commercial_ranking.py",
+        "backend/src/saqr/contracts/commercial.py",
+        "backend/src/saqr/contracts/schemas.py",
+        "backend/src/saqr/domain/models.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/api/app.py",
+        "backend/src/saqr/workflows/lead_outcomes.py",
+        "web/src/comparisons/table.js",
+        "web/src/agents/working-sheet.js"
+      ],
+      "tests": [
+        "tests/integration/test_decision_hardening.py",
+        "tests/integration/test_commercial_intelligence.py",
+        "tests/integration/test_requirement_screening.py",
+        "tests/integration/test_lead_outcomes.py",
+        "tests/unit/test_commercial_controls.py",
+        "tests/unit/test_commercial_ranking.py",
+        "web/tests/commercial-controls.test.js",
+        "web/tests/advisory-source-outcomes.test.js"
+      ],
+      "verification": "Test each existing reproduced semantic counterexample, correct neighbors and ambiguous neighbors. Include unknown unit, mismatched scope, expired/contradicted/superseded evidence, duplicate equivalent claims, two conflicting active claims, repeated numbers, source denial, old flat offers and valid structured-only recording.",
+      "done": "No readiness can be created from the wrong quantity, unit or discarded conflict. Every current gate has an explainable permitted source basis. Existing research screening, qualification without full commercial pricing and exact offer calculations retain intended behavior.",
+      "rollback": "No SQL migration is proposed. Preserve old source records; version new result semantics. Older code must not run against newly typed evidence to issue current verdicts. Roll back only with operation held, or roll forward; never remove evidence to make an old binary accept it."
+    },
+    {
+      "id": "WP3",
+      "title": "Validity, currentness and distinct completion controls",
+      "findings": "F04, F05, F07",
+      "scope": "Integrate source-backed validity into gating/freshness and enforce both existing completion minima independently.",
+      "prerequisites": "WP1/WP2; D3/D4; approved date-boundary and completion examples; documented fields that depend on an offer versus independent supplier facts.",
+      "sequence": [
+        "Add bounded effective-validity evaluation and explicit-clause completeness checks; retain unknown dates and original terms.",
+        "Thread one evaluation clock through gates, quotation validity and fingerprints; add requirement expiry and control-revision invalidation.",
+        "Recheck time-sensitive material inputs at publication and derive current status on every relevant read.",
+        "Calculate independent unique-supplier and comparable-offer counts, retaining all non-count readiness blockers and existing defaults.",
+        "Synchronize saved package, Lead projection, comparison view and existing UI polling/wake handling without discarding unsaved edits."
+      ],
+      "files": [
+        "backend/src/saqr/agents/commercial_analysis.py",
+        "backend/src/saqr/agents/commercial_comparison.py",
+        "backend/src/saqr/agents/qualification.py",
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/language/matching/gates.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/lead_outcomes.py",
+        "backend/src/saqr/contracts/schemas.py",
+        "backend/src/saqr/domain/models.py",
+        "web/src/cases/authority.js",
+        "web/src/comparisons/table.js",
+        "web/src/app.js"
+      ],
+      "tests": [
+        "tests/integration/test_decision_hardening.py",
+        "tests/integration/test_authority_evidence.py",
+        "tests/integration/test_commercial_intelligence.py",
+        "tests/integration/test_goal_first_workflow.py",
+        "tests/integration/test_document_coverage.py",
+        "tests/integration/test_lead_outcomes.py",
+        "web/tests/commercial-controls.test.js",
+        "web/tests/goal-first-sourcing.test.js"
+      ],
+      "verification": "Use a controlled clock with no DB writes between before/after reads. Test exact timestamp boundaries, offsets, date-only ambiguity, source/quote/requirement expiry and expiry during publication. Exercise thresholds 2/1, 1/2, 2/2, unmet qualification, duplicate revisions and a qualified supplier with incomplete price.",
+      "done": "Stored and fresh currentness agree after time passes; no expired or unresolved material validity creates an eligible offer; independent count controls are visible and consistent in all consumers.",
+      "rollback": "Keep result history and the new control revision boundary. Do not revert the revision constant to make old ready packages current. Prefer forward correction; if binary rollback is necessary, keep recommendation/publication use stopped until compatible semantics are restored."
+    },
+    {
+      "id": "WP4",
+      "title": "Reader authority labels and artwork paths",
+      "findings": "F11, F12",
+      "scope": "Correct current edition metadata, the declared edition of the supporting academic view, its role terminology under D5, and five CSS URLs.",
+      "prerequisites": "D5 and exact copy approval. Preserve pre-change supporting content and verify locked Master, brand, style and export hashes.",
+      "sequence": [
+        "Use loaded canonical metadata for the current reader badge; retain truthful submission/faculty status.",
+        "Apply the approved current-versus-historical policy to the supporting view; align only the affected role references if the current-projection option is approved.",
+        "Correct the five existing CSS image URLs without copying assets or changing API mounts.",
+        "Check native reader, direct supporting navigation, source links and existing historical PDF/PPT labels; preserve saved course choices.",
+        "Capture rendered evidence and source/hash checks; generate no PDF."
+      ],
+      "files": [
+        "web/src/ai-project/index.html",
+        "web/src/ai-project/project-workspace.js",
+        "web/src/ai-project/project-workspace.css",
+        "web/src/ai-project/project-data.js",
+        "web/src/ai-project/project-presentation.js",
+        "backend/src/saqr/api/app.py"
+      ],
+      "tests": [
+        "web/tests/ai-project-copy.test.js",
+        "web/tests/ai-project-map-links.test.js",
+        "web/tests/project-consolidation.test.js",
+        "web/tests/project-body-text-preservation.test.js",
+        "web/tests/project-reference-views.test.js",
+        "web/tests/source-authority-current.test.js",
+        "tests/integration/test_role_contract.py"
+      ],
+      "verification": "Browser requests for all five backgrounds must return actual images; inspect headings for clipping. Assert the displayed edition against loaded metadata. Compare protected hashes, old export labels and the four-role/qualification placement. Do not update historical preservation fixtures to bless unintended rewrites.",
+      "done": "Current labels match their actual sources, the supporting view is internally faithful to its declared edition, all five images render, and protected originals remain exact.",
+      "rollback": "Revert only the approved reader files, restoring the preserved previous editable view if necessary. No database or runtime-control rollback is involved. Keep historical exports untouched."
+    },
+    {
+      "id": "WP5",
+      "title": "Integrated acceptance, documentation and release review",
+      "findings": "Closure of F01\u2013F07 and F10\u2013F12; regression protection for F08/F09",
+      "scope": "Prove the combined behavior, synchronize affected current explanations and prepare a concrete reviewable release record. This package does not authorize applying it to a private instance.",
+      "prerequisites": "WP1\u2013WP4 complete; Section I passing; no unapproved policy substitutions.",
+      "sequence": [
+        "Run end-to-end synthetic cases through direct specialists and Lead coordination, covering legacy and goal-first modes plus restart/recovery.",
+        "Run the repository's required backend and web checks in a clean, pinned test environment with provider calls and live actions disabled.",
+        "Update affected architecture/status/runbook, Settings and shared role/research guide explanations; describe limitations and link dated evidence rather than duplicating claims.",
+        "Verify exact changed-file scope, protected hashes, predecessor preservation, privacy filtering and no model/source/accounting authority expansion.",
+        "Prepare the final before/after diff, test evidence, compatibility note, rollback rehearsal and explicit unresolved release gates for owner review."
+      ],
+      "files": [
+        "docs/architecture.md",
+        "docs/implementation-status.md",
+        "docs/runbook.md",
+        "web/src/settings-center.js",
+        "web/src/settings-definition.js",
+        "web/src/agents/guide-content.js",
+        "web/src/agents/guide-architecture.js",
+        "web/src/agents/research-methods.js"
+      ],
+      "tests": [
+        "tests/integration/test_role_contract.py",
+        "tests/integration/test_goal_first_workflow.py",
+        "tests/integration/test_goal_first_migration.py",
+        "tests/integration/test_coordination_execution.py",
+        "tests/integration/test_lead_outcomes.py",
+        "tests/integration/test_document_coverage.py",
+        "tests/recovery/test_restart_and_outbox.py",
+        "tests/recovery/test_course_runtime_shutdown.py",
+        "tests/recovery/test_production_replay.py",
+        "web/tests/source-truth-reconciliation.test.js",
+        "web/tests/source-authority-current.test.js",
+        "web/tests/source-editor-custody.test.js"
+      ],
+      "verification": "Backend: cd backend && uv run pytest. Web: npm run check, npm test and npm run build. Run focused tests first, then the full required suite once the final implementation stabilizes. Assert imports and subprocess PYTHONPATH resolve to the intended checkout; the prior audit exposed old editable-install contamination. Future tests must use disposable fixtures, never private runtime stores.",
+      "done": "All acceptance rows have dated evidence, required checks pass, documentation matches actual implementation and scope matches approval. Report fixture/skip limitations explicitly. Engineering closure remains separate from SOW, research and operational release acceptance.",
+      "rollback": "Follow the existing runbook: drain writers, verify owner exit, preserve DB and usage/accounting records, and rehearse restore in an isolated clone. Never restore an older backup over new usage or erase uncertain reservations. If unplanned DDL becomes necessary, stop and request a separate migration design/approval."
+    }
+  ],
+  "verification": [
+    [
+      "F01",
+      "Amend 80\u2192160 at a deterministic capture/publication barrier; inject a condition-write failure.",
+      "No current qualified result can retain the old expected value. Mismatch produces the existing compatible conflict/error path; no new package-only or supplier-only success state persists.",
+      "Integration + concurrency; inspect rows and returned fingerprint."
+    ],
+    [
+      "F02",
+      "Normal structured-only four-unit recording; flat four/structured one; multi-line ambiguity.",
+      "Normal unambiguous four passes quantity. New contradiction is rejected; historical contradiction/ambiguity cannot produce ready. Amounts stay tied to the actual offer.",
+      "Source validation + API recording + comparison + UI."
+    ],
+    [
+      "F03",
+      "Aggregate/per-item mismatch; 20/80 active conflict; equivalent facts; explicit supersession; private source.",
+      "Wrong scope never passes. Conflict is visible and unresolved under D2. Valid supersession resolves it without losing history. No private source is newly exposed.",
+      "Unit + integration + preferences/TCO + Lead privacy."
+    ],
+    [
+      "F04",
+      "Expired clause with no flat date; future term; contradictory dates; omitted clause; relative date without basis.",
+      "Expired or unresolved material validity blocks eligibility and quote-dependent claims. A flag alone cannot permit ready. Missing term and missing interpretation remain distinct.",
+      "Extraction completeness + commercial analysis + API."
+    ],
+    [
+      "F05",
+      "Advance controlled time across requirement/offer/source expiry without writes; cross expiry during commit; browser wake.",
+      "Stored current-use projections become stale and fresh evaluation agrees. Publication across expiry fails. Existing UI refresh/wake reflects the current server state while preserving edits.",
+      "Clock-bound unit/integration + native UI + Lead."
+    ],
+    [
+      "F06",
+      "Plain passage containing person/months with output unit Day; correct months; table/number-order controls.",
+      "Unsupported unit/rate basis is rejected or unresolved. Correct source-grounded examples still pass; no inferred conversion or new model call.",
+      "Extraction unit + commercial integration."
+    ],
+    [
+      "F07",
+      "Minima 2/1, 1/2, 2/2; missing offer for qualified supplier; duplicate quotation revisions.",
+      "Both counts are independently correct. 2-qualified/1-comparable meets 2/1 count gates; each unmet gate names its own shortfall. Missing price alone does not erase qualification.",
+      "Backend completion + package + Lead + UI."
+    ],
+    [
+      "F10",
+      "Revoke case grant, role or active identity before publication; legacy/goal-first/direct/coordinated variants.",
+      "Denial and no new result mutation when revocation commits first. Authorized controls pass. A prior legitimate committed result is not retrospectively deleted.",
+      "Security + concurrency + response filtering."
+    ],
+    [
+      "F11",
+      "Open current Master and supporting academic view; inspect Command/About and old exports.",
+      "Badge matches loaded v3.0 source. Supporting edition and role prose agree with D5. Four roles remain; historical five-role editions and old export identities are preserved.",
+      "Native browser + metadata/source tests + protected hashes."
+    ],
+    [
+      "F12",
+      "Open all five illustrated academic sections under the native server and supported build output.",
+      "Five requests return 200 images and render; no missing backgrounds, clipping or mount changes. Original image bytes unchanged.",
+      "HTTP/browser + CSS/build verification."
+    ]
+  ],
+  "designs": [
+    {
+      "id": "F01",
+      "solution": "Capture qualification and comparison inputs, their context fingerprint and evaluation time inside one read_snapshot. Include latest quotations, document pages and coverage in that snapshot; they are currently fetched separately. Evaluate outside the writer lock, then bind fresh guard reads to the BEGIN IMMEDIATE connection. Check actor, stopped state, native authority, source rights, coverage and the expected fingerprint before writing. Publish comparison package and its supplier/condition projection atomically.",
+      "rationale": "The fingerprint must certify the inputs actually evaluated. Checking a later fingerprint cannot repair an earlier mixed read. A long transaction around all evaluation is simpler but unnecessarily holds the sole SQLite writer; use short publication with an explicit conflict response instead.",
+      "files": [
+        "backend/src/saqr/storage/database.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/storage/working_brief.py",
+        "backend/src/saqr/storage/document_coverage.py"
+      ],
+      "contracts": "Add a transient evaluation-snapshot object and an internal publish operation accepting expected fingerprint and the evaluated result. Refactor condition persistence to accept the active write connection rather than start a second transaction. Keep existing guarded callers and execution leases intact; do not silently drop _guard.",
+      "compatibility": "No SQL migration is required. Preserve previous result rows and audit events. A quote recorded successfully before an automatic comparison conflict remains recorded; return an explicit 'quote saved; comparison needs refresh' outcome and do not retry quote insertion. Existing recorded-analysis identity must prevent duplicate recording.",
+      "risks": "Ambient old snapshots, nested transactions, overly broad locking and a package committed without its projection. Never perform model calls, document parsing or network work under the write lock. A source or authority mismatch aborts all success-state writes.",
+      "acceptance": "Barrier-controlled amendments between requirement reads and fingerprint capture can never store expected=80 under the current 160 requirement with stale=false. Inject failure between package and condition writes: neither new outcome is committed. Concurrent normal writers still finish without lost updates or implicit retries.",
+      "dependencies": "Foundation for F10 and time-correct publication in F05. Atomic comparison projection is a required companion, not a separately reproduced F13.",
+      "approval": "Engineering design requires bounded implementation approval; it does not require redefining supplier qualification."
+    },
+    {
+      "id": "F02",
+      "solution": "Resolve mandatory quantity from the same source-backed structured offer used for pricing. Derive quantity automatically only for an unambiguous relevant priced leaf whose quantity meaning is grounded. Do not sum people, months, allowance lines, parent/component totals or unrelated items. Where several lines or an unclear purchase subject prevent an exact mapping, return Unknown and request source-backed clarification. Existing typed offer-bound evidence may supply an explicit reviewed fact only when case, requirement version, quotation identity and source all match.",
+      "rationale": "Copying the first line into the flat field fixes one example while creating false whole-offer quantities. Universal summation changes purchasing meaning. Prefer a bounded single-subject resolver now; buyer-approved multi-line aggregation is a separate extension if required.",
+      "files": [
+        "backend/src/saqr/agents/qualification.py",
+        "backend/src/saqr/agents/commercial_comparison.py",
+        "backend/src/saqr/contracts/commercial.py",
+        "backend/src/saqr/contracts/schemas.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/api/app.py"
+      ],
+      "contracts": "Structured offers become the authority for their price-bearing quantities. If a flat quantity is supplied alongside an unambiguous structured quantity, validate equality at admission; never override silently. Ambiguous structured input cannot fall back to an unrelated flat scalar. Return source/line references and a resolution reason with the gate. Preserve flat-only historical inputs and their existing incomplete-offer restriction. Review lead_time_days and minimum_order_quantity in the same quote-fact resolver without inventing values absent from sources.",
+      "compatibility": "Keep both stored representations unchanged in old quotations. Contradictory existing records become unresolved on a fresh evaluation and need a new reviewed revision; do not backfill a guessed quantity. Normal structured-only recording must work without requiring a manually duplicated flat quantity. No SQL migration or universal unit conversion is proposed.",
+      "risks": "Wrong unit interpretation, parent/component double counting, partial purchase scope, and promoting an incomplete quote. Existing quantity_duration unit denotes the rate/duration unit in supported examples; it must not be relabeled as a quantity unit.",
+      "acceptance": "One source-backed line for four units passes the four-unit gate when other requirements are satisfied. Flat four plus structured one is rejected for new contradictory input and cannot produce ready from history. Multi-line or mixed-scope ambiguity yields an explained non-ready result. Totals, taxes and charges stay exact.",
+      "dependencies": "Implement with F03 applicability and F06 unit grounding. F07 consumes the resulting gates.",
+      "approval": "D1: approve the narrow automatic mapping and Unknown behavior for ambiguous multi-line cases. Universal aggregation is not included."
+    },
+    {
+      "id": "F03",
+      "solution": "Replace the claim-key dictionary overwrite with selection of all current, permitted, non-superseded candidates for the exact supplier and requirement context. Validate subject, case/requirement binding, source, evidence status, unit and type before scalar comparison. Combine equivalent admissible values with retained provenance. Incompatible active values remain Unknown/conflicting until explicit adjudication or supersession. A clear applicable failing fact remains Fail.",
+      "rationale": "Insertion order is not evidentiary authority. Automatically taking the newest or highest number is unsafe; choosing a single source hierarchy also needs claim-specific policy. Reuse pure type/unit validation from research screening, while retaining qualification\u2019s own authority and completion rules.",
+      "files": [
+        "backend/src/saqr/agents/qualification.py",
+        "backend/src/saqr/language/matching/gates.py",
+        "backend/src/saqr/workflows/research_requirements.py",
+        "backend/src/saqr/agents/commercial_ranking.py",
+        "backend/src/saqr/domain/models.py",
+        "backend/src/saqr/contracts/schemas.py",
+        "backend/src/saqr/storage/repository.py"
+      ],
+      "contracts": "Use existing structured evidence values and scope fields. A legacy scalar is usable only when its explicit native context is sufficient and no required unit, subject or aggregation meaning is missing; do not infer that from a label or matching key. If per-item semantics cannot be represented by the confirmed unit/context, require a versioned clarification instead of parsing prose into authority. Add resolution_reason and complete supporting/conflicting evidence references to gate JSON and both qualification/comparison serializers. Preserve the primary evidence_id compatibility field; never hide conflicting references by truncation.",
+      "compatibility": "Existing evidence bytes and supersession chains remain intact. Ambiguous old facts may become Unknown after reevaluation; that is a visible behavior change requiring D2. Adapt preferences to the same resolver. Apply equivalent current-source/conflict selection to TCO while retaining its distinct amount/currency/period/included_in_offer payload and unchanged arithmetic. Do not force TCO into a scalar gate schema.",
+      "risks": "The existing test_new_failed_evidence_wins_even_in_the_same_second deliberately expects newest-wins Fail. A conflicting True/False pair would become Unknown under the proposal, though it still cannot qualify. This test must change only after policy approval. New provenance must remain filtered in Lead/model projections; private evidence must not become newly exportable.",
+      "acceptance": "An aggregate 80 kg across four desks never satisfies an 80 kg-per-desk requirement. Active applicable 20 and 80 claims cannot yield unconditional Pass. Explicit valid supersession resolves the conflict; identical equivalent claims may corroborate without discarding their IDs. Preferences and TCO cannot silently choose one conflicting source. Research screening behavior remains unchanged.",
+      "dependencies": "Shared with F02 and F06; publication uses WP1. A small new language/matching/facts.py pure helper is allowed only for the extracted common validation, not a new evidence framework.",
+      "approval": "D2: approve unresolved-conflict policy, legacy ambiguity handling and who may adjudicate. Preserve current authorized evidence-review permissions unless explicitly changed."
+    },
+    {
+      "id": "F04",
+      "solution": "Compute effective quotation validity from retained source-linked validity clauses and any existing explicit date. Make expired or unresolved material validity block commercial eligibility and quote-dependent gates. A NEGOTIATE flag is advice, not an eligibility override. Preserve the complete supplier wording and all supporting source locations.",
+      "rationale": "Adding a UI warning does not repair a ready verdict. Relying on flat valid_until misses structured-only recording. A broad language-model date parser would add unapproved inference and nondeterminism. Use bounded deterministic recognition of explicit dates and reviewed native dates; ambiguous relative dates or conflicting interpretations require clarification.",
+      "files": [
+        "backend/src/saqr/agents/commercial_analysis.py",
+        "backend/src/saqr/agents/commercial_comparison.py",
+        "backend/src/saqr/agents/qualification.py",
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/contracts/commercial.py",
+        "backend/src/saqr/storage/repository.py"
+      ],
+      "contracts": "Introduce a transient effective-validity decision with status, effective expiry and exact clause references. Keep the supplier CommercialOffer payload intact unless an additional reviewed field is explicitly approved. Known contradictory dates cannot be repaired by choosing a convenient later date. Any unequivocally expired binding term blocks eligibility; unresolved conflicts also block. An absent validity clause/date remains 'unspecified' under existing policy, not automatically expired.",
+      "compatibility": "No mutation of old quotations and no SQL migration. Fresh evaluation of old structured offers can now hold them. Extend deterministic material-clause completeness checking narrowly for explicit validity wording so dropping the clause cannot bypass the repair; this is a required F04 companion, not a claim of general natural-language completeness.",
+      "risks": "Date-only boundaries, timezone assumptions, relative '30 days' without a reliable issue date, and confusing offer validity with supplier credentials. Independent company qualification does not expire merely because an unrelated offer expired; only quote-bound facts are invalidated.",
+      "acceptance": "The source clause 'Valid until 2000-01-01' cannot produce an eligible/decision-ready offer when flat valid_until is empty. Test explicit future dates, equal/conflicting flat dates, omitted validity text, relative dates and missing dates separately. Unknown validity is visible and cannot be converted to zero or readiness.",
+      "dependencies": "F05 must use this same effective validity; F02/F03 determine which facts depend on the offer.",
+      "approval": "D3: settle date-only timezone and end-of-day policy before implementing that interpretation. Preserve existing explicit timestamp semantics unless separately approved."
+    },
+    {
+      "id": "F05",
+      "solution": "Pass one explicit as_of through each evaluation and fingerprint calculation. Include each active requirement's expiry state and the effective quotation-validity state in the material fingerprint. Recompute those states at publication and on current GET projections; do not hash the raw current clock, which would stale everything continuously. Bump the existing commercial-controls revision so old semantics cannot appear current.",
+      "rationale": "Version-only invalidation misses time passing. A periodic database rewrite or a cron invalidation job is unnecessary. Currentness can be derived read-only from immutable dates and the current time. Stored historical verdicts retain their original status while their current-use projection becomes stale.",
+      "files": [
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/agents/qualification.py",
+        "backend/src/saqr/language/matching/gates.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/lead_outcomes.py",
+        "web/src/comparisons/table.js",
+        "web/src/app.js"
+      ],
+      "contracts": "Add optional explicit evaluation-time parameters to the relevant internal helpers and preserve default behavior for unaffected callers. Fingerprint stable requirement-key/expiry-state tuples plus effective quote validity; include control revision. Current qualification, decision package and Lead outcome must agree on freshness. UI trusts the server's currentness, not a competing browser date interpretation.",
+      "compatibility": "Old rows remain readable but stale under the new control revision until explicitly reevaluated. No automatic model reruns, supplier actions or historical backfill. Use the existing three-second polling and visibility-change refresh; preserve unsaved edits. If polling is paused for editing, show that currentness changed and prevent relying on the old ready state without discarding inputs.",
+      "risks": "Different helpers using different clocks, exact-boundary disagreement, restoring authority reviving old work, and an old client displaying a stale ready badge. Preserve explicit timestamp comparison behavior until D3; test equality and just-before/after boundaries. Failed refresh must not silently certify currentness.",
+      "acceptance": "Without any write, advancing beyond requirement expiry makes stored qualification/package projections stale and a fresh comparison incomplete. Crossing expiry between calculation and publication rejects the old snapshot. Open UI, wake-from-background and Lead projection agree after refresh; expiry never triggers an external action.",
+      "dependencies": "WP1 fresh publication reads; F04 validity; all repaired semantic controls share the revision bump.",
+      "approval": "Engineering freshness repair; D3 only for any newly defined date-only interpretation. Readiness display changes must be included in the approved UI diff."
+    },
+    {
+      "id": "F06",
+      "solution": "Validate plain-text units and rate basis against the cited source field, not merely numeric membership and ordering. Preserve quantity versus duration versus price-rate roles. Permit a small explicit lexical normalization such as month/months where the source role is unambiguous; do not convert units or infer missing units. Missing or conflicting support must reject the proposed extraction or leave the affected line unresolved before readiness.",
+      "rationale": "A bag of numbers can be correct while the commercial meaning is wrong. The structured-table path already verifies units; broadening that same principle to plain text is necessary. Replacing deterministic validation with another model call is neither required nor authorized.",
+      "files": [
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/contracts/commercial.py",
+        "backend/src/saqr/agents/commercial_analysis.py",
+        "backend/src/saqr/agents/commercial_comparison.py"
+      ],
+      "contracts": "Keep current CommercialOffer field meanings and source-location schema. If a supporting table header or nearby phrase is needed, use a real retained source span rather than invent a stitched quotation. An ambiguous rate basis remains unknown. No automatic retry or new provider call; existing accounting and received-validation failure handling remain in force.",
+      "compatibility": "Some previously accepted unsupported extractions will fail revalidation. Preserve their raw responses and old offer records for review. Existing correctly grounded fixed, quantity and quantity_duration lines must still calculate identically. No prompt/schema version bump is needed for validation-only work; any later output-schema extension requires separate synchronized fixtures and protocol versioning.",
+      "risks": "Overly strict token matching can reject valid plurals; overly loose matching can associate the wrong unit with a number. Test both, including repeated numbers, multiple units and non-English/unsupported forms as explicit uncertainty rather than guessed normalization.",
+      "acceptance": "'Manager 1 person 2 months 25000 rate 50000 total' cannot validate unit=Day. A source-grounded months duration unit can validate with the same numeric values. Table validation, component exclusion, currency, tax and exact Decimal calculations remain intact.",
+      "dependencies": "Required for F02's safe quantity/rate interpretation and F03's unit applicability.",
+      "approval": "D1/D2 cover any newly allowed inference; this plan proposes no semantic conversions."
+    },
+    {
+      "id": "F07",
+      "solution": "Evaluate minimum_qualified_suppliers and minimum_comparable_quotes independently. Count unique suppliers whose current mandatory gates pass, including suppliers without a complete priced offer. Count comparable offers from the current eligible, source-backed latest offers under existing comparison rules. Readiness requires both minima plus all existing blockers.",
+      "rationale": "Replacing max() with only the quote minimum would ignore qualification entirely. Equating qualified with eligible would preserve the same semantic defect. A supplier may qualify while delivery price remains unknown; an existing regression test explicitly protects that distinction.",
+      "files": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/agents/commercial_comparison.py",
+        "backend/src/saqr/contracts/schemas.py",
+        "backend/src/saqr/domain/models.py",
+        "web/src/cases/authority.js",
+        "web/src/comparisons/table.js",
+        "backend/src/saqr/workflows/lead_outcomes.py"
+      ],
+      "contracts": "Pass both minima explicitly. Return qualified_supplier_count, comparable_offer_count and separate shortfalls with their required values. Use one fresh gate result per supplier for counting and publication; no persisted stale qualification cache as authority. Preserve existing defaults and ranges, unique identities, mandatory gates and all document/source/review blockers.",
+      "compatibility": "Existing saved buyer values remain unchanged. No migration or retroactive completion. Some fresh results previously blocked by max() will become ready; this intended behavior needs D4 approval. If the owner instead intends 'two offers from qualified suppliers', the controls must be explicitly redefined and relabeled as a separate scope decision.",
+      "risks": "Double-counting quote revisions or suppliers, counting candidates as qualified, and losing price-independent qualification. Lead, UI and saved package must report the same two numbers.",
+      "acceptance": "Two qualified suppliers and one comparable offer with minima 2/1 meet the count gates. One qualified supplier with the same minima remains incomplete. With minima 1/2, one comparable offer remains incomplete. An unknown delivery price does not alone fail independent mandatory qualification.",
+      "dependencies": "F01/F03/F05 establish current, consistent gates. F02/F04/F06 establish eligibility.",
+      "approval": "D4: approve independent minima semantics and updated explanations; preserve defaults and approved study thresholds."
+    },
+    {
+      "id": "F10",
+      "solution": "Enforce the current native actor's operate permission inside every qualification/comparison publication transaction, including pre-goal-first cases and direct API calls. Keep stronger working-brief authority and existing execution guards as additional checks. Revalidate active principal, current roles, case grant and relevant source rights on the writer-bound connection.",
+      "rationale": "Checking only at HTTP admission leaves a time-of-check/time-of-use gap. Checking only when a working brief exists excludes supported legacy cases. Removing legacy routes would be a product change and is not a security fix.",
+      "files": [
+        "backend/src/saqr/controls/operations.py",
+        "backend/src/saqr/controls/access.py",
+        "backend/src/saqr/storage/working_brief.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/api/app.py",
+        "backend/src/saqr/workflows/goal_runner.py"
+      ],
+      "contracts": "Use the existing native ACTOR/actor_for mechanism; do not replace authorization with caller labels. Check identity and permissions afresh, not a cached Principal object. Preserve the exact development_fixture exception and require native identity for recorded data. Recheck read permission before returning protected response content; never invent permission from a successful prior write.",
+      "compatibility": "Keep pre-goal-first workflows supported. No schema migration and no automatic grants. Existing revocation behavior (403) remains authoritative; admitted work that loses permission cannot publish a new result. No automatic retry after denial.",
+      "risks": "Define the concurrency order precisely: revocation committed before publication admission wins; a publication committed before revocation is a legitimate earlier operation, not something to delete retroactively. A response recheck reduces disclosure but cannot make network delivery atomic with revocation. Preserve this distinction in tests and documentation.",
+      "acceptance": "Revoke grant, deactivate actor or remove operate permission while qualification is paused before publication: return denial and preserve the prior result/status. Repeat for legacy, goal-first, direct specialist and coordinated paths. Authorized controls and fixture tests still work; stopped/drained cases cannot publish.",
+      "dependencies": "WP1 writer-bound fresh reads and atomic result publication.",
+      "approval": "Engineering repair. Retiring legacy case support is excluded and would require a separate owner decision."
+    },
+    {
+      "id": "F11",
+      "solution": "Derive the shell edition label from the already loaded approved Master metadata. Proposed current wording: 'Master v3.0 \u00b7 Approved role alignment 31 October 2026 \u00b7 Submission and faculty acceptance unconfirmed.' Resolve the supporting academic plan's mixed edition explicitly rather than performing a repository-wide replacement of 'five'.",
+      "rationale": "The current badge identifies the wrong authority. Historical five-role material is legitimate. A partly updated supporting plan must either be a faithful historical edition or be clearly labeled as a current supporting projection; dates and role wording must tell the same story.",
+      "files": [
+        "web/src/ai-project/index.html",
+        "web/src/ai-project/project-workspace.js",
+        "web/src/ai-project/project-data.js",
+        "web/src/ai-project/project-presentation.js"
+      ],
+      "contracts": "Reuse completeProposal/source metadata; no new competing edition registry. Recommended D5 choice: label the editable supporting overview with its actual revision date and preserved origin, and align only its role references. Exact replacement role sentence: 'Four specialist roles cover brief and coordination, supplier research and qualification, commercial intelligence, and supplier engagement and bounded negotiation.' Use the approved role labels in detailed lists.",
+      "compatibility": "Preserve the pre-change supporting projection, original 19 October record, adopted Applied NLP proposal/protocol and locked Master bytes. Keep old PDFs explicitly labeled by their true edition; no new v3.0 PDF/PPT. Treat project-data.js and project-presentation.js as metadata consumers to verify, not an instruction to regenerate locked projections.",
+      "risks": "Accidentally rewriting a dated approval, suggesting faculty acceptance, changing course scope, or restoring a standalone Qualification Agent. Do not globally rename historical files, capability IDs or five independent capabilities.",
+      "acceptance": "Native reader badge identifies the actual loaded Master. The supporting view is internally consistent with its declared edition. Command and About still show four roles with Qualification inside Supplier Intelligence. Historical exports retain original labels and content.",
+      "dependencies": "Independent of semantic packages; must preserve F08/F09 regression protections.",
+      "approval": "D5: current supporting projection versus faithful historical display. Exact copy and affected representations need bounded approval."
+    },
+    {
+      "id": "F12",
+      "solution": "Change only the five academic heading pseudo-element URLs to the existing /src/ai-project/assets/proposal-artwork/ route, preserving filenames, images and layout. If a deployment base helper is already used in the build, use it consistently without expanding static mounts.",
+      "rationale": "The images exist; the CSS points to the wrong root. Copying images or making /assets expose another tree would create duplicate authority or unnecessarily broaden serving behavior. This is not the previously suspected JavaScript assetUrl issue.",
+      "files": [
+        "web/src/ai-project/project-workspace.css",
+        "backend/src/saqr/api/app.py"
+      ],
+      "contracts": "Five CSS URL corrections. The API mount is a verification target, not a proposed server change. Preserve native /assets and /src contracts.",
+      "compatibility": "No data/schema migration. Historical exports and image bytes unchanged. Test the native served page, not only a file:// preview.",
+      "risks": "A static unit assertion can pass while a browser still requests the wrong path or build output rebases it. Check actual requests and rendered backgrounds in both native and built contexts that are supported.",
+      "acceptance": "All five background-image requests return 200 with an image content type and render at the intended headings, with no new 404s or clipping. Image hashes and unrelated reader sections remain unchanged.",
+      "dependencies": "Can ship alongside F11 after approval; does not depend on backend semantic repairs.",
+      "approval": "Bounded reader-fix approval only; no navigation or branding redesign."
+    }
+  ]
+}

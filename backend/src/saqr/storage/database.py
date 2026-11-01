@@ -76,6 +76,15 @@ class Database:
             connection.close()
 
     @contextmanager
+    def bind_reads(self, connection: sqlite3.Connection) -> Iterator[sqlite3.Connection]:
+        """Borrow a caller-owned transaction for native reads, without owning it."""
+        token = self._read_connection.set(connection)
+        try:
+            yield connection
+        finally:
+            self._read_connection.reset(token)
+
+    @contextmanager
     def read_snapshot(self, *, fresh: bool = False, timeout: float = 10) -> Iterator[sqlite3.Connection]:
         """Keep one consistent SQLite snapshot across a portfolio response."""
         existing = self._read_connection.get()

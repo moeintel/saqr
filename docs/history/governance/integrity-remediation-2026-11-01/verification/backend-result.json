@@ -1,0 +1,45 @@
+{
+  "tests": 3139,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 2,
+  "passed": 3137,
+  "unique_test_ids": 3139,
+  "full_collection_matches": true,
+  "test_files": 191,
+  "shards": [
+    {
+      "file": "backend-shard-1.xml",
+      "tests": 833,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "seconds": 237.696
+    },
+    {
+      "file": "backend-shard-2.xml",
+      "tests": 722,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 392.849
+    },
+    {
+      "file": "backend-shard-3.xml",
+      "tests": 748,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 290.348
+    },
+    {
+      "file": "backend-shard-4.xml",
+      "tests": 836,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 223.964
+    }
+  ],
+  "skip_reason": "Preparation has no display-title derivative (2 existing parameter cases; tests/unit/test_provider_effort.py:67)"
+}

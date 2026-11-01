@@ -66,7 +66,10 @@ def test_qualification_is_independent_and_portfolio_invalidates_changed_brief(cl
     repo = client.app.state.repository
     case = create_case(repo)
     supplier = repo.add_supplier(case, name="Five-day supplier", website=None)
-    evidence(repo, case, supplier)
+    source_id = repo.add_evidence(case, dict(supplier_id=supplier, claim_key='lead_time_days', claim_type='capability',
+        value={'value':5, 'unit':'days', 'subject_kind':'case', 'subject_ref':supplier,
+               'case_id':case, 'requirement_version':1}, scope='case', evidence_status='supported',
+        source_label='Synthetic fixture', passage='Delivery in 5 days'))
     base = f"/api/cases/{case}"
     response = client.post(base + "/qualify")
     assert response.status_code == 200, response.text
@@ -79,6 +82,11 @@ def test_qualification_is_independent_and_portfolio_invalidates_changed_brief(cl
     listed = repo.portfolio_suppliers(data_class="fixture", case_id=case)["items"][0]
     assert supplier_view["qualification_status"] == listed["qualification_status"] == "needs_check"
     assert listed["qualification_is_stale"] is True
+    assert client.post(base + "/qualify").json()["assessments"][0]["qualification_status"] == "unknown"
+    repo.add_evidence(case, dict(supplier_id=supplier, claim_key='lead_time_days', claim_type='capability',
+        value={'value':5, 'unit':'days', 'subject_kind':'case', 'subject_ref':supplier,
+               'case_id':case, 'requirement_version':2}, scope='case', evidence_status='supported',
+        source_label='Reviewed synthetic fixture', passage='Delivery in 5 days', supersedes_id=source_id))
     assert client.post(base + "/qualify").json()["assessments"][0]["qualification_status"] == "failed"
 
 

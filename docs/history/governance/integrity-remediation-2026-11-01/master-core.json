@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-01",
+  "master": "v3.0",
+  "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "areas": [
+    {
+      "area": "Purpose and scope",
+      "master": "Master §§1–4; Appendix A",
+      "status": "Preserved",
+      "assessment": "One durable buyer-controlled sourcing case; sourcing intelligence and quotation readiness. No award, purchase or payment authority added.",
+      "evidence": "backend/src/saqr/contracts/agent_roles.json; tests/unit/test_commercial_controls.py"
+    },
+    {
+      "area": "Four roles / five capabilities",
+      "master": "Master §§3,5; Appendix A.1",
+      "status": "Preserved",
+      "assessment": "Sourcing Lead; Supplier Intelligence (Research + Qualification); Commercial Intelligence; Supplier Engagement & Negotiation. Qualification remains a tool, not a restored standalone role.",
+      "evidence": "backend/src/saqr/contracts/agent_roles.json; docs/architecture.md; shared guide"
+    },
+    {
+      "area": "Current evidence and commercial meaning",
+      "master": "Master §§3.2,6; Appendices A.2,B,F",
+      "status": "Repaired",
+      "assessment": "F01–F06 close the confirmed snapshot, quantity, context, conflict, validity and unit deviations. Exact quotations, unknowns, source identities and history remain.",
+      "evidence": "closure.json; tests/integration/test_integrity_remediation.py"
+    },
+    {
+      "area": "Deterministic decisions and buyer controls",
+      "master": "Master §§3,5; Appendix A",
+      "status": "Repaired",
+      "assessment": "Separate supplier/offer minima, exact arithmetic, mandatory-before-preference gates and visible shortfalls. Counts never waive remaining blockers.",
+      "evidence": "backend/src/saqr/agents/commercial_comparison.py; tests/unit/test_commercial_controls.py"
+    },
+    {
+      "area": "Shared Model Service and ACC",
+      "master": "Master §5; Appendices B,C",
+      "status": "Preserved",
+      "assessment": "No new model, provider, agent service, concurrency promise or controller policy. Current control/permission boundaries still gate every action.",
+      "evidence": "Unchanged model_service, controller and coordination code; full regression suite"
+    },
+    {
+      "area": "Privacy and native authority",
+      "master": "Master §9; Appendix F",
+      "status": "Strengthened",
+      "assessment": "F10 adds final publication/read checks across supported case modes. Private-derived Lead outcomes remain withheld; new provenance grants no external-processing permission.",
+      "evidence": "tests/security/test_integrity_publication.py; tests/integration/test_comparison_activity_projection.py"
+    },
+    {
+      "area": "History, accounting and recovery",
+      "master": "Master §7.2; Appendices C,F,I",
+      "status": "Preserved; local restore verified",
+      "assessment": "No DDL, backfill or allowance reset. Restore preserves 178 authored rows across 107 tables and both old/new uncertain reservations; stale results and drain hold remain.",
+      "evidence": "restore-result.json; tests/recovery; unchanged migrations and accounting modules"
+    },
+    {
+      "area": "Research design and independent quality",
+      "master": "Master §8; Appendix D",
+      "status": "Preserved; evidence outstanding",
+      "assessment": "40 episodes (12/8/20), four variants, 240 planned runs; independent labels/reviewer custody and ≥80/90/95% targets unchanged. Authored tests do not establish those outcomes.",
+      "evidence": "Unchanged evaluations and locked Master; docs/implementation-status.md"
+    },
+    {
+      "area": "Applied NLP and course boundaries",
+      "master": "Master §6.3; Appendices E,J",
+      "status": "Preserved",
+      "assessment": "Separate adopted NLP study/protocol, 50 judged families (20 development/30 held out), 98-topic map and saved choices remain unchanged. Faculty acceptance unconfirmed.",
+      "evidence": "evaluations/nlp/protocol.json; docs/assessments/applied_nlp/proposal-draft.md; course-map.html"
+    },
+    {
+      "area": "Budget, serving and deployment",
+      "master": "Master §§7,10; Appendices C,G,I",
+      "status": "Preserved; evidence outstanding",
+      "assessment": "USD 400 total / USD 200 model ceilings and full-cost accounting remain. No paid inference, target deployment, GPU study or two-hour health rehearsal was executed.",
+      "evidence": "Unchanged configuration/locks; no private runtime upgrade"
+    },
+    {
+      "area": "Phase 2 and locked representations",
+      "master": "Master §10; Appendices H,I,J",
+      "status": "Preserved",
+      "assessment": "SFT/DPO/LoRA, learned ACC and live engagement remain separately gated. Master v3.0/v2.9, brand/style and exports pass 89 hash checks; no PDF/PPT regeneration.",
+      "evidence": "protected-locks.json"
+    }
+  ]
+}

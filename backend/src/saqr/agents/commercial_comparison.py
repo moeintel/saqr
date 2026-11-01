@@ -13,6 +13,7 @@ from saqr.contracts.commercial import CommercialOffer
 from saqr.agents.commercial_analysis import analyse_offer
 from saqr.agents.commercial_ranking import preference_scores, lifecycle_cost, rank
 from saqr.language.extraction.commercial import validate_sources
+from saqr.domain.validity import clock, quotation_validity
 
 
 ROLE = ROLE_GUIDANCE_LABELS['comparison']
@@ -36,13 +37,18 @@ def compare(
     quotations: list[dict[str, Any]],
     evidence: list[dict[str, Any]],
     minimum_comparable_quotes: int,
+    minimum_qualified_suppliers: int | None = None,
     unreviewed_supplier_ids: set[str] | None = None,
     buyer_questions: list[str] | None = None,
     source_pages_by_document: dict[str, list[dict]] | None = None,
     completion: dict | None = None,
     document_review_incomplete: bool = False,
+    case_id: str | None = None,
+    requirement_version: int | None = None,
+    as_of=None,
 ) -> dict[str, Any]:
     rows: list[SupplierComparison] = []
+    as_of = as_of or clock()
     commercial_results: dict[str, dict] = {}
     metrics = {}
     completion = completion or {}
@@ -51,14 +57,16 @@ def compare(
             (item for item in quotations if item["supplier_id"] == supplier["id"]), None
         )
         quote_source = next((item for item in evidence if quote and item["id"] == quote.get("source_evidence_id")), None)
-        gates, current_quote_source = evidence_gates(requirements, supplier["id"], evidence, quote)
+        fact_context = dict(case_id=case_id, requirement_version=requirement_version,
+                            source_pages_by_document=source_pages_by_document, as_of=as_of)
+        gates, current_quote_source = evidence_gates(requirements, supplier["id"], evidence, quote, **fact_context)
         if document_review_incomplete:
             gates.append(GateResult('document:coverage', 'Selected extracted text review', GateStatus.UNKNOWN,
                 'All selected extracted text reviewed', None,
                 'Review all selected document text and confirm its linked requirements before relying on this comparison.', None))
 
         unknowns: list[str] = []
-        preferences, preference_unknowns = preference_scores(requirements, supplier["id"], evidence, quote)
+        preferences, preference_unknowns = preference_scores(requirements, supplier["id"], evidence, quote, **fact_context)
         unknowns.extend(preference_unknowns)
         if supplier["id"] in (unreviewed_supplier_ids or set()):
             unknowns.append("A supplier reply needs buyer review before relying on the recorded quotation")
@@ -76,11 +84,11 @@ def compare(
                 validate_sources(offer, pages)
             except (ValueError, TypeError):
                 unknowns.append('Quotation facts do not match the retained source fields or clauses; review the original document')
-            analysis = analyse_offer(offer, evidence)
+            analysis = analyse_offer(offer, evidence, as_of=as_of, validity=quotation_validity(quote, as_of=as_of))
             commercial_results[supplier["id"]] = analysis
             unknowns.extend(analysis["unknowns"])
             quote_value = QuoteValue(analysis["currency"], _decimal(analysis["conditional_total"]), 1, Decimal(0))
-            if expired(quote.get("valid_until")):
+            if expired(quote.get("valid_until"), as_of=as_of):
                 unknowns.append("Quotation validity has expired; request current terms")
         elif quote:
             unknowns.append("Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete")
@@ -112,7 +120,7 @@ def compare(
                     unknowns.append(
                         f"Minimum order of {minimum} exceeds requested quantity {requested}"
                     )
-            if expired(quote.get("valid_until")):
+            if expired(quote.get("valid_until"), as_of=as_of):
                 unknowns.append("Quotation validity has expired; request current terms")
             if quote_value.unit_price is None:
                 unknowns.append("A valid non-negative unit price is required")
@@ -128,7 +136,7 @@ def compare(
         unknowns.extend(
             gate.label for gate in gates if gate.status is GateStatus.UNKNOWN
         )
-        tco, tco_unknowns = lifecycle_cost(completion.get("tco"), supplier["id"], evidence, quote_value.total if quote_value else None, quote_value.currency if quote_value else None)
+        tco, tco_unknowns = lifecycle_cost(completion.get("tco"), supplier["id"], evidence, quote_value.total if quote_value else None, quote_value.currency if quote_value else None, as_of=as_of)
         unknowns.extend(tco_unknowns)
         metrics[supplier["id"]] = {"preferences":preferences, "tco":tco, "cost":Decimal(tco["total"]) if tco and tco["total"] is not None else quote_value.total if quote_value else None}
         eligible = (
@@ -151,8 +159,21 @@ def compare(
         )
 
     eligible_rows = rank(rows, metrics, completion.get("price_weight", 1))
+    minimum_qualified_suppliers = (int(completion.get('minimum_qualified_suppliers', 2))
+                                   if minimum_qualified_suppliers is None else minimum_qualified_suppliers)
+    qualified_count = len({row.supplier_id for row in rows if row.gates
+                           and all(gate.status is GateStatus.PASS for gate in row.gates)})
+    comparable_count = len({row.supplier_id for row in eligible_rows})
+    shortfalls = []
+    if qualified_count < minimum_qualified_suppliers:
+        shortfalls.append(f'Only {qualified_count} currently qualified supplier(s); {minimum_qualified_suppliers} required.')
+    if comparable_count < minimum_comparable_quotes:
+        shortfalls.append(f'Only {comparable_count} fully comparable eligible offer(s); {minimum_comparable_quotes} required.')
+    counts = {'qualified_supplier_count': qualified_count, 'comparable_offer_count': comparable_count,
+              'minimum_qualified_suppliers': minimum_qualified_suppliers,
+              'minimum_comparable_quotes': minimum_comparable_quotes, 'shortfalls': shortfalls}
     mixed_currencies = len({row.currency for row in eligible_rows}) > 1
-    if len(eligible_rows) >= minimum_comparable_quotes and not mixed_currencies:
+    if not shortfalls and eligible_rows and not mixed_currencies:
         selected = eligible_rows[0]
         status = "decision_ready"
         recommendation = {
@@ -168,7 +189,7 @@ def compare(
             "supplier_name": None,
             "reason": "Eligible offers use different currencies. Obtain comparable terms before ranking their totals."
             if mixed_currencies
-            else f"Only {len(eligible_rows)} fully comparable eligible offer(s); {minimum_comparable_quotes} required.",
+            else ' '.join(shortfalls) or 'No currently eligible offer is available.',
             "buyer_authority": "Resolve the listed unknowns or change completion criteria explicitly.",
         }
     result_rows = [row.to_dict() for row in rows]
@@ -185,10 +206,12 @@ def compare(
         next(row["commercial_action"] for row in result_rows if row["supplier_id"] == recommendation["supplier_id"])
         if recommendation["supplier_id"] else "HOLD"
     )
+    recommendation['completion'] = counts
     return {
         "role": ROLE,
         "status": status,
         "comparison": result_rows,
         "recommendation": recommendation,
         "authority": AUTHORITY,
+        "completion": counts,
     }

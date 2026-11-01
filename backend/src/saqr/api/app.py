@@ -1263,12 +1263,6 @@ def create_app(
         request: Request, workflow: Flow, repository: Repo
     ) -> dict[str, Any]:
         case_id = workflow.create_development_scenario()
-        access.grant_case(
-            request.state.principal.id,
-            case_id,
-            "owner",
-            granted_by="development_fixture",
-        )
         return app.state.repository.get_case_view(case_id)
 
     @app.get("/api/cases/{case_id}")
@@ -1474,9 +1468,16 @@ def create_app(
             raise ValueError('Only a Commercial Intelligence offer analysis can record a quotation')
         quote_id,revision = repository.add_quotation(case_id,{'supplier_id':analysis['supplier_id'],'currency':payload.offer.currency,'commercial':payload.offer.model_dump()},analysis_id=analysis_id,review_note=payload.review_note)
         view = repository.get_case_view(case_id)
+        comparison = {'status': 'not_requested'}
         if view['requirements'] and view['requirements']['requirements'] and validate_action(action_type='compare_offers', mandate=view['mandate']).allowed:
-            workflow.compare_case(case_id)
-        return {'id':quote_id,'revision':revision,'case':repository.get_case_view(case_id)}
+            try:
+                workflow.compare_case(case_id)
+                comparison = {'status': 'refreshed'}
+            except ValueError as exc:
+                # Recording is already committed and idempotent by analysis ID.
+                comparison = {'status': 'needs_refresh', 'reason': str(exc)}
+        repository.require_result_read(case_id)
+        return {'id':quote_id,'revision':revision,'case':repository.get_case_view(case_id), 'comparison_refresh':comparison}
 
     @app.post("/api/cases/{case_id}/suppliers", status_code=201)
     def add_supplier(

@@ -63,6 +63,9 @@ class GateResult:
     actual: Any
     explanation: str
     evidence_id: str | None = None
+    evidence_ids: list[str] = field(default_factory=list)
+    resolution_reason: str | None = None
+    source_line_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -94,6 +97,9 @@ class SupplierComparison:
                     "actual": gate.actual,
                     "explanation": gate.explanation,
                     "evidence_id": gate.evidence_id,
+                    "evidence_ids": gate.evidence_ids,
+                    "resolution_reason": gate.resolution_reason,
+                    "source_line_ids": gate.source_line_ids,
                 }
                 for gate in self.gates
             ],

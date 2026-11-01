@@ -13,7 +13,7 @@ def reviewed_terms(quotations, evidence):
         price, quantity = quote['unit_price'], quote['quantity']
         amount = str(Decimal(price) * quantity)
         line = f'{quantity} units at AED {price} each, total {amount}.'
-        passage = f'{line} Tax AED 0. Grand total AED {amount} including tax. Payment due on delivery. Valid until 2999-12-31.'
+        passage = f'{line} Tax AED 0. Grand total AED {amount} including tax. Payment due on delivery. Valid until 2999-12-31T00:00:00+00:00.'
         quote['commercial'] = {
             'currency': 'AED', 'currency_source': {'page': 1, 'excerpt': f'AED {price}'},
             'lines': [{'id': 'goods', 'category': 'Goods', 'description': 'Goods',
@@ -22,7 +22,7 @@ def reviewed_terms(quotations, evidence):
             'charges': [{'description': 'Explicit zero tax', 'kind': 'tax', 'amount': '0',
                          'source': {'page': 1, 'excerpt': 'Tax AED 0.'}}],
             'conditions': [{'kind': 'other', 'text': 'Payment due on delivery.', 'source': {'page': 1, 'excerpt': 'Payment due on delivery.'}},
-                           {'kind': 'validity', 'text': 'Valid until 2999-12-31.', 'source': {'page': 1, 'excerpt': 'Valid until 2999-12-31.'}}],
+                           {'kind': 'validity', 'text': 'Valid until 2999-12-31T00:00:00+00:00.', 'source': {'page': 1, 'excerpt': 'Valid until 2999-12-31T00:00:00+00:00.'}}],
         }
         next(row for row in evidence if row['id'] == quote['source_evidence_id'])['passage'] = passage
     return quotations, evidence
@@ -47,7 +47,7 @@ def test_cheapest_supplier_cannot_bypass_mandatory_gate() -> None:
         ],
         suppliers=[{"id": "cheap", "name": "Cheap"}, {"id": "eligible", "name": "Eligible"}],
         quotations=quotations, evidence=evidence,
-        minimum_comparable_quotes=1,
+        minimum_comparable_quotes=1, minimum_qualified_suppliers=1,
     )
 
     assert result["recommendation"]["supplier_id"] == "eligible"
@@ -91,11 +91,11 @@ def test_zero_total_is_cheapest_and_unconfirmed_licence_blocks_selection() -> No
         for supplier in suppliers
     )
     reviewed_terms(quotes, evidence)
-    result = compare(requirements=requirements, suppliers=suppliers, quotations=quotes, evidence=evidence, minimum_comparable_quotes=1)
+    result = compare(requirements=requirements, suppliers=suppliers, quotations=quotes, evidence=evidence, minimum_comparable_quotes=1, minimum_qualified_suppliers=1)
     assert result["recommendation"]["supplier_id"] == "free"
     for answer, expected_status in [("false", "fail"), ("unconfirmed", "unknown")]:
         evidence[0]["value"] = answer
-        result = compare(requirements=requirements, suppliers=suppliers, quotations=quotes, evidence=evidence, minimum_comparable_quotes=1)
+        result = compare(requirements=requirements, suppliers=suppliers, quotations=quotes, evidence=evidence, minimum_comparable_quotes=1, minimum_qualified_suppliers=1)
         assert result["recommendation"]["supplier_id"] == "paid"
         blocked = next(row for row in result["comparison"] if row["supplier_id"] == "free")
         assert blocked["eligible"] is False
@@ -134,7 +134,7 @@ def test_unevaluated_preference_blocks_even_a_reviewed_comparable_offer():
           'delivery_charge': '0', 'lead_time_days': 1, 'source_evidence_id': 'source'}],
         [{'id': 'source', 'supplier_id': 'one', 'claim_key': 'available', 'value': True, 'evidence_status': 'supported'}],
     )
-    inputs = dict(suppliers=[{'id': 'one', 'name': 'Supplier'}], quotations=quotes, evidence=evidence, minimum_comparable_quotes=1)
+    inputs = dict(suppliers=[{'id': 'one', 'name': 'Supplier'}], quotations=quotes, evidence=evidence, minimum_comparable_quotes=1, minimum_qualified_suppliers=1)
     mandatory = {'key': 'available', 'label': 'Availability', 'value': True, 'mandatory': True, 'operator': 'true'}
     assert compare(requirements=[mandatory], **inputs)['status'] == 'decision_ready'
     preference = {'key': 'quality', 'label': 'Premium quality', 'value': 'premium', 'mandatory': False, 'operator': 'equals'}

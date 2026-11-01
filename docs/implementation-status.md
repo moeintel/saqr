@@ -1,5 +1,13 @@
 # Saqr implementation status
 
+## Approved integrity remediation · 1 November 2026
+
+The user approved all five policy recommendations and the complete bounded repair plan. Ten confirmed findings are repaired in the `codex/integrity-remediation` candidate based on current-main `8d02a8940ffa1bb5ad0ad3761cb70001d11dc384`: consistent inputs and atomic authorized publication; source-bound quantities, units, applicability and conflicts; supplier validity and time-only freshness; separate qualification/offer minima; and current reader labels/artwork. F08/F09 were already fixed in the baseline and retain their regression protection. The [closure report](history/governance/integrity-remediation-2026-11-01/REPORT.md) maps every repair and remaining acceptance limitation to Master v3.0.
+
+**Software verification:** 3,137 backend tests passed and two existing parameter cases skipped, covering all 3,139 collected tests exactly once across four isolated groups; all 1,081 web tests, syntax and build passed. All 89 protected Master/export/brand/style hash checks match. The disposable local restore preserved 178 rows across 107 tables, including old and newer uncertain reservations, and kept historical results stale and dispatch drained. Native browser checks cover conflicting sources, separate counts, source inspection, reader artwork and stale-result updates without losing unsaved edits. Exact scope, test artifacts, preservation hashes and recovery limits are retained beside the report.
+
+This is an engineering candidate, not an activated private-instance upgrade, independent quality result, target-host acceptance or faculty approval. Four roles and five independent capabilities remain; Qualification belongs to Supplier Intelligence. Canonical proposals, assessment protocols, course choices, old exports, source history, accounting and buyer authority remain unchanged. No live acquisition, supplier message, purchase, provider inference, GPU study or deployment was performed for this remediation.
+
 ## Engineering publication checkpoint · 1 November 2026
 
 The latest user request authorizes pushing and merging the checked engineering checkpoint. This is not original-SOW acceptance or deployment approval. The [complete core/feature audit and remaining work report](history/governance/release-checkpoint-2026-11-01/REPORT.md) separates the implemented repairs, actual agent performance, unresolved document journey, accounting/quality, production and assessment gates. Final checks and source integrity are recorded beside that report. Earlier dated no-publication decisions remain historical; their unresolved evidence is not erased.

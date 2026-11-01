@@ -4,7 +4,7 @@ import io
 import zipfile
 
 
-def test_new_failed_evidence_wins_even_in_the_same_second(client):
+def test_conflicting_active_evidence_stays_unknown_even_in_the_same_second(client):
     case = client.post('/api/demo').json()
     base = f"/api/cases/{case['id']}"
     supplier = case['suppliers'][1]['id']
@@ -25,7 +25,9 @@ def test_new_failed_evidence_wins_even_in_the_same_second(client):
     evidence = [r for r in client.get(base).json()['evidence'] if r['claim_key'] == 'licence']
     assert [r['value'] for r in evidence] == [False, True]
     row = next(r for r in client.post(base + '/compare').json()['comparison'] if r['supplier_id'] == supplier)
-    assert row['gates'][-1]['status'] == 'fail'
+    assert row['gates'][-1]['status'] == 'unknown'
+    assert 'conflict' in row['gates'][-1]['explanation']
+    assert len(row['gates'][-1]['evidence_ids']) == 2
     assert not row['eligible']
 
 

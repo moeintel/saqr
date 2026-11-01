@@ -8,6 +8,7 @@ from typing import Any
 
 from saqr.contracts.commercial import CommercialOffer, stated_total_basis, CommercialReview, CommercialObservation
 from saqr.model_service.service import ModelRequest, ModelUnavailable, model_attribution, accounted_model
+from saqr.domain.validity import VALIDITY_CLAUSE
 
 NUMBER_PATTERN = r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?!\w|\.\d)"
 
@@ -33,7 +34,7 @@ def source_terms(pages: list[dict]):
         for block in blocks:
             if not block.lstrip().startswith('-') and re.search(r'\b(?:subtotal|grand total|total before tax)\b', block, re.I) and not re.search(r'\d+(?:\.\d+)?\s*%', block):
                 continue
-            if not block.lstrip().startswith('-') and not ('|' not in block and material.search(block)):
+            if not block.lstrip().startswith('-') and not ('|' not in block and (material.search(block) or VALIDITY_CLAUSE.search(block))):
                 continue
             clause = footer.split(block, maxsplit=1)[0].strip()
             if not clause or compact(clause) in seen:
@@ -44,6 +45,7 @@ def source_terms(pages: list[dict]):
 
 def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
     lookup = {p["page"]: p["text"] for p in pages}
+    table = extract_table_offer(pages)
 
     def check(source, values=(), context='commercial fact'):
         if source is None or source.page not in lookup or compact(source.excerpt) not in compact(lookup[source.page]):
@@ -55,7 +57,12 @@ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
 
     for line in offer.lines:
         check(line.source, (line.quantity, line.duration, line.unit_rate, line.quoted_total), line.description)
-        if not any(p.get('rows') for p in pages):
+        if not table.lines:
+            from saqr.language.matching.facts import line_units, unit_name
+            if line.unit and line.rate_basis in {'quantity', 'quantity_duration'}:
+                field = 'duration' if line.rate_basis == 'quantity_duration' else 'quantity'
+                if unit_name(line.unit) != line_units(line).get(field):
+                    raise ValueError('The unit must match its quantity or duration field in the retained source')
             # In a plain price passage preserve the field order, rather than a
             # bag of numbers. A fixed price may be stated just once.
             ordered = [Decimal(n.replace(',', '')) for n in re.findall(NUMBER_PATTERN, line.source.excerpt)]
@@ -89,13 +96,16 @@ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
         if not re.search(rf"\b{re.escape(offer.currency)}\b", offer.currency_source.excerpt, re.I):
             raise ValueError("Currency must be explicitly stated in the cited passage")
     retained = {compact(condition.text) for condition in offer.conditions}
+    for page in pages:
+        for clause in VALIDITY_CLAUSE.finditer(page['text']):
+            if not any(compact(clause.group()) in text for text in retained):
+                raise ValueError('Retain every explicit supplier validity clause before recording')
     for clause in source_terms(pages):
         if re.search(r'(?:\d+(?:\.\d+)?\s*%\s*(?:VAT|tax)|(?:VAT|tax)\s*\d+(?:\.\d+)?\s*%)', clause['excerpt'], re.I):
             if not any(charge.kind == 'tax' and compact(clause['excerpt']) == compact(charge.source.excerpt) for charge in offer.charges):
                 raise ValueError('Retain every explicit tax clause from the document')
         elif compact(clause['excerpt']) not in retained:
             raise ValueError('Retain every supplier condition from the document before recording')
-    table = extract_table_offer(pages)
     if table.lines:
         def amount(value):
             return Decimal(value) if value is not None else None
@@ -288,6 +298,7 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
             elif "rental" in lower or "capex" in lower or "dismantled" in lower: kind = "ownership"
             elif "availability" in lower: kind = "availability"
             elif "commence" in lower: kind = "start"
+            elif VALIDITY_CLAUSE.search(block): kind = "validity"
             percent = re.search(r"(\d+(?:\.\d+)?)\s*%",block)
             conditions.append({"kind":kind,"text":block,"percent":percent[1] if percent else None,"source":source})
     lines = []

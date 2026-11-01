@@ -7,14 +7,18 @@ from decimal import Decimal, ROUND_HALF_UP
 import re
 
 from saqr.contracts.commercial import CommercialOffer
+from saqr.domain.validity import quotation_validity
 
 
 def money(value):
     return str(value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) if value is not None else None
 
 
-def analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None) -> dict:
+def analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None, *, as_of=None, validity=None) -> dict:
     unknowns = list(offer.unresolved)
+    validity = validity or quotation_validity({'commercial': offer.model_dump()}, as_of=as_of)
+    if validity['status'] in {'expired', 'unresolved'}:
+        unknowns.append(validity['reason'])
     flags = []
     lines = []
     categories = defaultdict(lambda: Decimal(0))
@@ -172,4 +176,4 @@ def analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None) 
         multiplier = Decimal(1) if line.rate_basis == 'fixed' else Decimal(line.quantity or '1')*(Decimal(line.duration or '1') if line.rate_basis == 'quantity_duration' else 1)
         benchmark_results.append({'line_id':line.id,'evidence_id':observation['id'],'observed_at':value['observed_at'],'observation_type':value['observation_type'],'comparison_basis':value['comparison_basis'],'benchmark_rate':str(rate),'quoted_rate':str(quoted),'difference_percent':str(difference/rate*100),'conditional_opportunity':money(max(difference,Decimal(0))*multiplier),'outcome':'Historical comparable observation; not a supplier commitment or realized saving'})
     payable = before_tax+tax_total if before_tax is not None and tax_complete else None
-    return {'lines':lines,'category_totals':{k:money(v) for k,v in categories.items()},'known_subtotal':money(subtotal),'quoted_total_basis':offer.quoted_total_basis,'quoted_subtotal':offer.quoted_subtotal,'subtotal_complete':complete,'charges':charge_results,'before_tax':money(before_tax),'tax':money(tax_total) if taxes and tax_complete else None,'conditional_total':money(payable),'currency':currency,'supplier_currency':offer.currency,'buyer_assumptions':assumptions.model_dump() if assumptions else None,'unknowns':list(dict.fromkeys(unknowns)),'flags':flags,'questions':list(dict.fromkeys([f['question'] for f in flags if f.get('question')]+unknowns)),'benchmarks':benchmark_results,'benchmark_status':'Supported comparable observations available' if benchmark_results else 'No verified comparable benchmark available','commercial_action':'HOLD' if unknowns else 'NEGOTIATE' if flags else 'APPROVE','buyer_authority':'APPROVE recommends buyer approval; no award, purchase or supplier message is executed.'}
+    return {'validity':validity,'lines':lines,'category_totals':{k:money(v) for k,v in categories.items()},'known_subtotal':money(subtotal),'quoted_total_basis':offer.quoted_total_basis,'quoted_subtotal':offer.quoted_subtotal,'subtotal_complete':complete,'charges':charge_results,'before_tax':money(before_tax),'tax':money(tax_total) if taxes and tax_complete else None,'conditional_total':money(payable),'currency':currency,'supplier_currency':offer.currency,'buyer_assumptions':assumptions.model_dump() if assumptions else None,'unknowns':list(dict.fromkeys(unknowns)),'flags':flags,'questions':list(dict.fromkeys([f['question'] for f in flags if f.get('question')]+unknowns)),'benchmarks':benchmark_results,'benchmark_status':'Supported comparable observations available' if benchmark_results else 'No verified comparable benchmark available','commercial_action':'HOLD' if unknowns else 'NEGOTIATE' if flags else 'APPROVE','buyer_authority':'APPROVE recommends buyer approval; no award, purchase or supplier message is executed.'}

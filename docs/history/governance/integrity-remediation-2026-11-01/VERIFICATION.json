@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-01",
+  "base_commit": "8d02a8940ffa1bb5ad0ad3761cb70001d11dc384",
+  "branch": "codex/integrity-remediation",
+  "backend": {
+    "tests": 3139,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "passed": 3137,
+    "unique_test_ids": 3139,
+    "full_collection_matches": true,
+    "test_files": 191,
+    "shards": [
+      {
+        "file": "backend-shard-1.xml",
+        "tests": 833,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2,
+        "seconds": 237.696
+      },
+      {
+        "file": "backend-shard-2.xml",
+        "tests": 722,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 392.849
+      },
+      {
+        "file": "backend-shard-3.xml",
+        "tests": 748,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 290.348
+      },
+      {
+        "file": "backend-shard-4.xml",
+        "tests": 836,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 223.964
+      }
+    ],
+    "skip_reason": "Preparation has no display-title derivative (2 existing parameter cases; tests/unit/test_provider_effort.py:67)"
+  },
+  "web": {
+    "passed": 1081,
+    "failed": 0,
+    "skipped": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "final_logs": [
+      "verification/web-check-final-3.log",
+      "verification/web-final-3.log",
+      "verification/web-build-final-3.log"
+    ]
+  },
+  "protected_hashes": {
+    "checked": 89,
+    "matched": 89
+  },
+  "restore": {
+    "status": "passed",
+    "fixture_only": true,
+    "tables_verified": 107,
+    "rows_verified": 178,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "schema_migration_added": false,
+    "every_original_row_preserved": true,
+    "old_and_later_uncertain_reservations_preserved": true,
+    "held_aed_exact": "4.0000",
+    "source_database_never_replaced": true,
+    "historical_results_stale_after_restore": true,
+    "drain_blocks_qualification_and_comparison": true,
+    "external_calls": 0,
+    "owner_proof_scope": "Single synchronous disposable process; no service owner or in-flight worker. No target-host claim.",
+    "rollback_scope": "Older source remains retained for diagnosis; it was not reopened for operational verdicts.",
+    "table_inventory_sha256": "9b2f9705dbe808ee0361018db91d050ad2a2e8d7d137d02afda63667cdc39884"
+  },
+  "native_ui": {
+    "fixture_only": true,
+    "checks": {
+      "separate_counts": true,
+      "conflict_blocks_comparison": true,
+      "all_three_conflict_sources_visible": true,
+      "source_drawer_shows_exact_conflicting_passage": true,
+      "evidence_form_native_scope_case": true,
+      "saved_claim_has_native_history": true,
+      "unsaved_draft_preserved_during_material_refresh": true,
+      "header_and_result_become_historical": true,
+      "current_supporting_edition_rendered": true,
+      "five_artwork_routes_200_original_bytes": true,
+      "independent_qualification_shares_conflict_and_all_sources": true,
+      "qualification_workspace_owned_by_supplier_intelligence": true
+    },
+    "notes": [
+      "Initial browser session lost input responsiveness; reset restored control. Final native interaction checks passed.",
+      "No private/runtime source or provider call was used."
+    ],
+    "model_calls": 0,
+    "outbound_messages": 0
+  },
+  "artifacts": {
+    "verification/backend-collection.log": "f45b3793558f71959bd610d12acf42646f92061cb8769f355d1056fb9a4f76d3",
+    "verification/backend-exits.json": "3aa57daa28e035a2491b638cf239f8764af7c73d723f3574fda809410ca00fcb",
+    "verification/backend-result.json": "7794225dd75b10b5fa90932a0b4093554deb6fc48e54026feb32b396832d074a",
+    "verification/backend-shard-1.log": "0d98c0b69071c01c25438985dc39006374d116c02eceb3f70fa785c56bde7be7",
+    "verification/backend-shard-1.xml": "d62ea4bd00af1a2e51fb5030ee2ba3f9cb5d804bd0ae096884b8a77b5f4217c5",
+    "verification/backend-shard-2.log": "3b6168775a29d35c951e711ff7eb6567265f03389c0da5d93554ced3f51b863f",
+    "verification/backend-shard-2.xml": "eefe35ff390727be46991620e39a0686710d616956fc798c532bd4b74a991a5c",
+    "verification/backend-shard-3.log": "a81e7293c4eaaaff353ed8d002b93a16fd6b38e6d6dae694f468b073b23ecc8f",
+    "verification/backend-shard-3.xml": "186e94277ce66435026cebcde58ff75e2afb7c1a79374be55ca45e864f2e59ef",
+    "verification/backend-shard-4.log": "7612a529bf34e0c3b779af0b6ab394fa9e81b2af0d5a8d69cad33de9375328ba",
+    "verification/backend-shard-4.xml": "aa3de0b75be9e1b4543f0998c7212189a342106ae506c71807c1e0dbcc15c2ac",
+    "verification/backend-shards.json": "103f9017cd132a2cfdf9b4eccdfc17e9c3da1333fd119f1f163dcda696018c57",
+    "verification/native-artwork-http.json": "66e00aeb86e7d89ce62fa62b0cd030712aa35951d6a05d06725afe7cbd924485",
+    "verification/native-ui.json": "ebe2d9a5fbea29d95685c7939d84de10c3d85fa19af47c5cb7e8b9ddf9802917",
+    "verification/navigation-final.log": "4108fda360e42c6f4296edcb10a1bc311f76b9f383be84f45c573d0b0e375a9d",
+    "verification/restore-result.json": "82d58b9dd1fcaa05a05a0f8076f912ae05bc46266a7c973b9abc8d65f664a78d",
+    "verification/restore_rehearsal.py": "46907dd3db582f506f1e1df8ffb6afafd755482e1fd533ae625caa1af5fb7322",
+    "verification/run_full_backend.py": "e09cb83ba6b6c0b872be0bd9a336293672a966859b282cb3f38412c995555fca",
+    "verification/web-build-final-2.log": "3f53c5893811dd15c40f20c54852b8ef9d56d3402d10c28cff4c836677d206e3",
+    "verification/web-build-final-3.log": "3f53c5893811dd15c40f20c54852b8ef9d56d3402d10c28cff4c836677d206e3",
+    "verification/web-check-final-2.log": "893ae1c06804c3976bc73d9a787628a87ac9c6c4d73bf95ae9ef66b4a5a2268d",
+    "verification/web-check-final-3.log": "893ae1c06804c3976bc73d9a787628a87ac9c6c4d73bf95ae9ef66b4a5a2268d",
+    "verification/web-final-2.log": "75e8669a4f8ad7c59c77e713b7eeb2d7a733ecf491c3dd5dfe36a3fbf723cd50",
+    "verification/web-final-3.log": "c20dcea0f049076efaee378a163701be1d1d53687592737fb5f1c388676b304a"
+  },
+  "validation_directory": "/Users/moe/.codex/visualizations/2026/11/01/01a196b2-6f20-7f03-8766-75e612ef937d/saqr-remediation-validation",
+  "runtime": {
+    "python": "3.14.3",
+    "pytest": "9.1.1",
+    "import_root": "/Users/moe/.codex/worktrees/saqr-integrity-remediation/backend/src",
+    "dependency_install": "uv sync --frozen --extra dev --extra retrieval",
+    "network": "Existing test fixture denies outbound connections; synthetic browser host is loopback only"
+  },
+  "packaged_navigation": {
+    "passed": 25,
+    "failed": 0,
+    "log": "verification/navigation-final.log"
+  }
+}
