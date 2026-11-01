@@ -1,6 +1,6 @@
 # End-to-end integrity audit · 1 November 2026
 
-The three confirmed defects are repaired. Complete software verification and disposable browser journeys passed; the authorized private cutover is pending a separate operation record. The predecessor remains exact at commit e35c1f1b.
+The three confirmed defects are repaired and the authorized private instance on **127.0.0.1:4363** runs verified release **0d661e671ac3f47466268bf2c48599c268a0d93d**. The full approved plan and Master v3.0 have been checked through source, complete regression tests, authored native journeys and the running browser. The predecessor remains exact at commit e35c1f1b. Remaining research and acceptance gates are explicit below.
 
 ## Why earlier checks missed these bugs
 
@@ -67,8 +67,18 @@ No new product-owner decision is required within the five approved recommendatio
 
 ## Verification and private operation
 
+[VERIFICATION.json](VERIFICATION.json) is the final cross-check of approved scope, complete test coverage, immutable release identity and running-instance evidence.
+
 [software-verification.json](software-verification.json) confirms **3,265 backend passes and two existing inapplicable skips**, covering all 3,267 collected node IDs across all 196 test files exactly once. All **1,083 web tests**, syntax and build passed. The two skips are preparation variants with no display-title derivative. Thirty-nine new backend cases and one new web case cover the repaired boundaries. The final complete suite ran after every runtime/test change; initial fixture failures and superseded runs are identified in [validation-successors.json](validation-successors.json).
 
 All 999 runtime/test/configuration/evaluation file hashes match the exact tested source; all 89 protected Master/export/style/brand hashes match. [PLAN_COVERAGE.json](PLAN_COVERAGE.json) and [MASTER_CORE_COVERAGE.json](MASTER_CORE_COVERAGE.json) retain the full approved plan and remaining Master gates. [browser-verification.json](browser-verification.json) distinguishes actual UI actions from API-seeded inputs. These checks used zero external provider requests.
 
-Private activation remains pending. OPERATION.json will record the immutable release, quiet backup, actual-host restore, native owner transition and verification of the running 4363 instance. No cutover is claimed by this pre-activation source checkpoint.
+[OPERATION.json](OPERATION.json) records the completed authorized upgrade to immutable **0d661e671ac3f47466268bf2c48599c268a0d93d**. The release independently passed **83 packaging/navigation/role/new-journey tests**, web syntax/build and all 89 protected hashes. Its 640 runtime/configuration files and all 999 tested source/configuration/evaluation/test files match the tested worktree. No in-place release edits were made.
+
+The previous process exited through its native shutdown handler, with owner-exit and quiet-file proof. Consistent pre-upgrade and post-drain backups cover **15 databases**. An actual-host isolated restore passed eight read routes and preserved **110 tables and 490 original rows**. Native control moved from version 22 to 23 during shutdown, then to 24 for the explicit maintenance drain. Both finite allowances remain stopped; all 37 historical operations remain completed and all four writer-lease counts are zero.
+
+Running verification passed **13 native read routes**, seven exact served-application assets, five academic artwork routes, the served Master source/JSON/four current figures and all 89 protected hashes. Every business table and all **14 companion/archived databases** remain exact. Original documents, mailbox files, receipts, permissions, usage, reservations and allowances are preserved. Permitted metadata changes are the native drain plus its immutable history row, existing development-principal timestamp, normal Settings navigation preference and append-only inspection audit. There were **zero new model calls, messages, permissions, allowance attempts or schema changes**.
+
+[Running browser verification](running-browser-verification.json) covers Command, About, the corrected Commercial guide, current Master reader, dated academic overview and final Settings citation. Fourteen Master-reader images loaded. Browser warnings/errors and server-log errors are zero. The private SOW has no supplier verdicts, so the audit does not manufacture a ready result in those records. The two synthetic decision screenshots and the [running Master Settings screenshot](running-settings-master.png) preserve separate evidence of fixture behavior and actual deployment.
+
+The previous r4 release and all backups remain available. Original historical-source binary rollback is still unproven because that source directory is absent; no older database was restored over newer accounting. The final documentation checkpoint follows the immutable runtime commit and does not silently change deployed code. No push/merge, wider deployment, new inference allowance or claim of full SOW completion follows from these checks.

@@ -1,0 +1,258 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-01T18:11:21.421720+00:00",
+  "commit": "0d661e671ac3f47466268bf2c48599c268a0d93d",
+  "port": 4363,
+  "private_audit_path": "/Users/moe/.codex/private-saqr/upgrades/integrity-r5-2026-11-01",
+  "backup": {
+    "consistent_databases": 15,
+    "pre_upgrade": true,
+    "post_drain": true,
+    "quiet_owner_exit_verified": true,
+    "original_backups_preserved": true
+  },
+  "restore": {
+    "status": "passed",
+    "actual_host": true,
+    "isolated_copy": true,
+    "original_tables_verified": 110,
+    "original_rows_verified": 490,
+    "schema_changed": false,
+    "changed_tables": [
+      "principals",
+      "runtime_control",
+      "runtime_control_versions"
+    ],
+    "identity_change": "Existing development principal updated_at only",
+    "control_change": "Native drain plus one immutable version-history row",
+    "shared_allowance_unchanged": true,
+    "original_documents_mailbox_receipts_unchanged": true,
+    "model_requests": 0,
+    "external_actions": 0,
+    "read_routes_passed": 8,
+    "readiness": {
+      "ready": false,
+      "store": true,
+      "accounting": true,
+      "identity": true,
+      "dispatch": false,
+      "state": "draining",
+      "ownership": true,
+      "provider": "not_probed",
+      "remote_readiness": "unknown"
+    }
+  },
+  "runtime": {
+    "verified_at": "2026-11-01T18:10:45.483931+00:00",
+    "status": "passed",
+    "url": "http://127.0.0.1:4363",
+    "commit": "0d661e671ac3f47466268bf2c48599c268a0d93d",
+    "pid": 31168,
+    "alive_native_owner": true,
+    "api_routes_passed": 13,
+    "readiness": {
+      "ready": false,
+      "store": true,
+      "accounting": true,
+      "identity": true,
+      "dispatch": false,
+      "state": "draining",
+      "ownership": true,
+      "provider": "not_probed",
+      "remote_readiness": "unknown"
+    },
+    "runtime_execution_blocker": "session_closed",
+    "master": {
+      "version": "3.0",
+      "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+      "served_settings_citation": true
+    },
+    "roles": {
+      "lead": [
+        "brief",
+        "coordination"
+      ],
+      "supplier_intelligence": [
+        "research",
+        "qualification"
+      ],
+      "commercial_intelligence": [
+        "comparison"
+      ],
+      "supplier_engagement": [
+        "outreach"
+      ]
+    },
+    "served_assets_matched": {
+      "index.html": "20483c5a29f4d4a299edadeb437b6b315115ffc8b4e91d5752584f6080b01da1",
+      "settings-definition.js": "510379e492a509b34e3786d1694d6c06151ed19bf4b3f0c3bc459cccdbb6acba",
+      "agents/role-contract.js": "b583251318d608ca49a90ff4d73e1284bb48c1f7753e758d968bbb2f2d479205",
+      "agents/roles.js": "c48185c2f294c9011c99a146a94b0067d4e90d4335404d233812ce8ea142b304",
+      "agents/guide-content.js": "5c4679b29f8c505cfe658652551d60c53c7fa6dff7376e4eea13a5b8de520103",
+      "agents/conversation.js": "e3219221125373c4772078c9828e4f09aa53ccad3d711ddd148c00f2c4a76903",
+      "cases/workspace.js": "0a4245d9b40da75f06686c9fba5e092dad26985a12f53a29182a0b6351a684cf"
+    },
+    "original_tables_verified": 110,
+    "original_rows_verified": 490,
+    "changed_tables": [
+      "access_audit",
+      "personal_preferences",
+      "principals",
+      "runtime_control",
+      "runtime_control_versions"
+    ],
+    "allowed_changes": [
+      "native maintenance drain after verified old-owner shutdown",
+      "one immutable drain-history row",
+      "existing development identity updated_at",
+      "normal navigation to Settings; all other saved preferences identical",
+      "append-only audit for preference navigation and native operation inspection"
+    ],
+    "all_other_tables_identical": true,
+    "shared_allowance_identical": true,
+    "original_file_checks": {
+      "instance": {
+        "original_files_verified": 74,
+        "allowed_added_files": [
+          "model-usage-receipts/owners/exec_3f24924383c045f9b4cfd85e3e34b02e.lock",
+          "model-usage-receipts/owners/exec_9bb9daacdd1042d1b993ed867a09ad33.lock"
+        ]
+      },
+      "shared-session": {
+        "original_files_verified": 126,
+        "allowed_added_files": [
+          "control/allowance.db-shm",
+          "control/allowance.db-wal"
+        ]
+      }
+    },
+    "new_model_calls": 0,
+    "new_allowance_attempts": 0,
+    "new_messages": 0,
+    "new_permissions": 0,
+    "schema_changes": 0,
+    "current_supplier_verdicts_present": 0,
+    "browser": {
+      "master_citation": "v3.0 with exact SHA-256",
+      "roles": "four; Research and Qualification separate tools within Supplier Intelligence",
+      "buyer_authority": "cannot award, sign, pay or purchase",
+      "live_correspondence": "disabled",
+      "screenshot": "running-settings-master.png"
+    },
+    "limitations": [
+      "Closed inspection deployment; no inference or end-to-end SOW rerun",
+      "Provider not configured; historical credential path absent",
+      "Original-source binary rollback not proven because historical source directory is absent",
+      "Independent quality, original-SOW acceptance, two-hour health and production target-capacity gates remain outstanding"
+    ]
+  },
+  "additional": {
+    "status": "passed",
+    "other_databases_identical": 14,
+    "protected_hashes_matched": 89,
+    "native_artwork_routes": {
+      "/src/ai-project/assets/proposal-artwork/academic-plan-applied-nlp-personal-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "d8bef726decd7573959eec86e8d3bc1e503b8a6badecc23435ed2733a16a9133",
+        "mime": "image/png",
+        "matches": true
+      },
+      "/src/ai-project/assets/proposal-artwork/academic-plan-ai-production-personal-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "f4e2886f742cc96199371ebacdbdc8d69e81a470eb1ad1cd25f6b12c1881dacb",
+        "mime": "image/png",
+        "matches": true
+      },
+      "/src/ai-project/assets/proposal-artwork/academic-plan-capstone-kc-personal-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "3077175026f8046438817a82b4e3cc0fd66a88ed1e50dd9c8929ae053c7fbbac",
+        "mime": "image/png",
+        "matches": true
+      },
+      "/src/ai-project/assets/proposal-artwork/academic-plan-project-system-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "f73f085034fb209ab92fbcee79f09a686a065e591b1335cde7cbbedaed89f7ce",
+        "mime": "image/png",
+        "matches": true
+      },
+      "/src/ai-project/assets/proposal-artwork/academic-plan-access-gate-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "d2db4fb875861496db3bfa7c845be3d4f120c51ba5825f185ce40daa5585f6fc",
+        "mime": "image/png",
+        "matches": true
+      }
+    },
+    "served_master_source_and_figures": {
+      "/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.json": "752f22ad1773abdd2731fb91060b3e8ff5e140542eb50da74925cca1f9f0d777",
+      "/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+      "/src/ai-project/assets/proposal-artwork/reference-v3.0/architecture.svg": "124f6b8c7d4299c2c4a0b99c1ea8052e7cb53be88d78c477ee0cb6880c5f60a7",
+      "/src/ai-project/assets/proposal-artwork/reference-v3.0/phases.svg": "d7fa8602d1610e1ff4a0a072aba0dfb34fe61e5088b7e91dceac768a4f6ae802",
+      "/src/ai-project/assets/proposal-artwork/reference-v3.0/workflow.svg": "430d7bc40890563d5a8ee14c4361373d549cd804f394aaf637cbc632cee24663",
+      "/src/ai-project/assets/proposal-artwork/reference-v3.0/nlproles.svg": "a5bbc1c0cba0fa7ff58b0568364bda932a6bafdd3203c38f452e42fd9d474528"
+    },
+    "operations": [
+      [
+        "completed",
+        37
+      ]
+    ],
+    "writer_leases": {
+      "case_runs": 0,
+      "market_research": 0,
+      "index_jobs": 0,
+      "embedding_builds": 0
+    },
+    "controls_revision": "2026-11-01-source-bound-current-results-r5",
+    "server_log_errors": 0
+  },
+  "packaging": {
+    "status": "passed",
+    "release_commit": "0d661e671ac3f47466268bf2c48599c268a0d93d",
+    "release_tests_passed": 83,
+    "web_syntax": "passed",
+    "web_build": "passed",
+    "source_test_config_evaluation_files_matched": 999,
+    "runtime_config_files_matched": 640,
+    "protected_hashes_matched": 89
+  },
+  "browser": {
+    "status": "passed",
+    "running_url": "http://127.0.0.1:4363/",
+    "method": "Actual in-app browser; read-only native navigation after controlled upgrade",
+    "checks": [
+      "Settings displays locked Master v3.0 and exact SHA-256",
+      "Command has four roles; no separate Qualification Agent",
+      "About assigns independent Research and Qualification tools to Supplier Intelligence",
+      "Commercial guide contains complete price/charge/condition and current-permission controls",
+      "Buyer authority and disabled live correspondence remain explicit",
+      "Master reader loads current v3.0; all 14 proposal images render",
+      "Academic plan is dated 1 November; historical sources and old exports labelled",
+      "Final page is Settings Reference library; AI session ended remains visible"
+    ],
+    "console_warnings_errors": 0,
+    "private_case_mutations": 0,
+    "screenshot": "running-settings-master.png",
+    "private_snapshot_location": "/Users/moe/.codex/private-saqr/upgrades/integrity-r5-2026-11-01",
+    "limits": "Commercial actions exercised on authored disposable cases; actual private SOW has no supplier verdicts and was not rerun."
+  },
+  "native_transition": {
+    "old_process_shutdown": {
+      "old_pid": 14827,
+      "verified_command": "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/moe/.codex/private-saqr/upgrades/integrity-r4-2026-11-01/serve_upgraded.py",
+      "verified_loopback_listener": true,
+      "before_control_version": 22,
+      "before_in_flight": 0,
+      "old_owner_exited": true,
+      "port_closed": true,
+      "native_shutdown": "SIGTERM through preserved bounded shutdown handler"
+    },
+    "maintenance_state": "draining",
+    "maintenance_version": 24
+  },
+  "exclusions": [
+    "No new provider request, allowance, permission, collection, supplier message, purchase or worker",
+    "No schema migration; no private database or mailbox content in Git",
+    "No push, merge, wider deployment, locked-source change or export regeneration",
+    "Original SOW outcome, independent quality, full costs, production capacity/health and faculty acceptance remain unproven"
+  ]
+}

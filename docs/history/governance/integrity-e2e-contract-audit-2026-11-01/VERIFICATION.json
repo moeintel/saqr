@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-01T18:11:49.267074+00:00",
+  "source_commit": "0d661e671ac3f47466268bf2c48599c268a0d93d",
+  "predecessor": "e35c1f1b25b20dad2e4eb4f68a99d0bca86ec147",
+  "approval_scope_matches_final_diff": true,
+  "all_tested_files_match_source_and_immutable_release": 999,
+  "full_backend": {
+    "tests": 3267,
+    "passed": 3265,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0,
+    "collected_files": 196,
+    "unique_collected_ids": 3267,
+    "complete_collection_matches_each_file_group_and_test_name": true,
+    "skips": [
+      {
+        "test": "test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-v6-intake-brief-json_object]",
+        "reason": "Preparation has no display-title derivative"
+      },
+      {
+        "test": "test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-v7-intake-brief-json_object]",
+        "reason": "Preparation has no display-title derivative"
+      }
+    ]
+  },
+  "full_web": {
+    "tests": 1083,
+    "passed": 1083,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "approved_plan_findings": 10,
+  "approved_decisions": 5,
+  "work_packages": 5,
+  "master_core_areas": 11,
+  "protected_hashes": 89,
+  "packaging_checks": 83,
+  "running_native_read_routes": 13,
+  "private_preservation": "passed; 110 tables/490 original rows and 14 companion databases; documented maintenance/navigation metadata only",
+  "disposable_fixture_stopped": true,
+  "private_4363_running": true,
+  "new_provider_calls": 0,
+  "new_external_actions": 0,
+  "schema_changes": 0,
+  "private_database_and_mail_contents_in_git": false,
+  "locked_source_and_protocol_changes": false,
+  "push_or_merge": false,
+  "remaining_master_gates": "Independent quality, original-SOW completion, full costs, production capacity/health, historical-source binary rollback and faculty acceptance remain unproven."
+}
