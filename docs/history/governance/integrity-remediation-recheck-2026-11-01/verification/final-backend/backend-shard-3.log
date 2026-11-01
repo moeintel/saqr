@@ -1,0 +1,26 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+........................................................................ [ 70%]
+........................................................................ [ 80%]
+........................................................................ [ 90%]
+.....................................................................    [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-integrity-remediation/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+::test_model_child_uses_requested_socket_deadline_without_hidden_five_second_cap
+  <frozen runpy>:128: RuntimeWarning: 'saqr.model_service.providers.transport' found in sys.modules after import of package 'saqr.model_service.providers', but prior to execution of 'saqr.model_service.providers.transport'; this may result in unpredictable behaviour
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+5.57s call     ::test_production_replay_completes_and_preserves_published_results
+4.87s call     ::test_full_correction_updates_exact_suppliers_preserves_website_and_reviews_complete_successor
+3.58s call     ::test_complete_record_draft_format_correction_substantive_correction_and_full_rereview
+2.48s call     ::test_complete_current_plan_is_schema_pinned_and_rationale_is_reviewed
+2.39s call     ::test_follow_up_limit_and_stop_override_recovery
+717 passed, 2 warnings in 245.81s (0:04:05)

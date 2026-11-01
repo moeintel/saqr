@@ -57,6 +57,8 @@ def bound_value(row, *, case_id, requirement_version, quote=None):
     allowed = {'value', 'unit', 'subject_kind', 'subject_ref', 'case_id', 'requirement_version'}
     if set(raw) - allowed or not {'value', 'subject_kind', 'subject_ref'} <= raw.keys():
         raise ValueError('Evidence needs a supported scalar fact and exact context')
+    if raw.get('unit') is not None and not isinstance(raw['unit'], str):
+        raise ValueError('Evidence unit must be text or absent; review the original fact')
     kind, ref = raw['subject_kind'], raw['subject_ref']
     if kind == 'company':
         valid = scope == 'company' and ref == row.get('supplier_id')

@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/moe/.codex/worktrees/saqr-integrity-remediation
+plugins: cov-7.1.0, anyio-4.15.1
+collected 82 items
+
+../tests/integration/test_integrity_recheck.py ......................... [ 30%]
+.........                                                                [ 41%]
+../tests/integration/test_integrity_remediation.py ..................... [ 67%]
+......                                                                   [ 74%]
+../tests/security/test_integrity_publication.py ............             [ 89%]
+../tests/unit/test_integrity_semantics.py .........                      [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-integrity-remediation/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/moe/.codex/worktrees/saqr-integrity-remediation/docs/history/governance/integrity-remediation-recheck-2026-11-01/verification/focused-final.xml -
+======================== 82 passed, 1 warning in 9.37s =========================

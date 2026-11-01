@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Integrity remediation recheck · 1 November 2026
+
+The requested second pass found and repaired four missed issues: offer-bound facts outliving their quotation, malformed units, incomplete/conflicting timezone interpretation, and a Settings source card still citing Master v2.9. Settings now derives its role metadata from the single current role contract. Controls revision r2 makes earlier verdicts historical without changing stored evidence. The first closure was too broad; its original record remains preserved. The [second-pass report](history/governance/integrity-remediation-recheck-2026-11-01/REPORT.md) records counterexamples, corrections, final checks and the unchanged Master acceptance gaps. Qualification remains inside Supplier Intelligence; no private runtime upgrade is included.
+
 ## Approved integrity remediation · 1 November 2026
 
 The user approved all five policy recommendations and the complete bounded repair plan. Ten confirmed findings are repaired in the `codex/integrity-remediation` candidate based on current-main `8d02a8940ffa1bb5ad0ad3761cb70001d11dc384`: consistent inputs and atomic authorized publication; source-bound quantities, units, applicability and conflicts; supplier validity and time-only freshness; separate qualification/offer minima; and current reader labels/artwork. F08/F09 were already fixed in the baseline and retain their regression protection. The [closure report](history/governance/integrity-remediation-2026-11-01/REPORT.md) maps every repair and remaining acceptance limitation to Master v3.0.

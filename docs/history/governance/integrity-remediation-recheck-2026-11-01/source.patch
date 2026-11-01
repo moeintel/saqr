@@ -1,0 +1,383 @@
+diff --git a/backend/src/saqr/agents/qualification.py b/backend/src/saqr/agents/qualification.py
+index 1a4cc0c7..65fa1929 100644
+--- a/backend/src/saqr/agents/qualification.py
++++ b/backend/src/saqr/agents/qualification.py
+@@ -45,6 +45,11 @@ def evidence_gates(requirements, supplier_id, evidence, quote=None, *, case_id=N
+             value, unit, reason = None, None, None
+             try:
+                 value, unit = bound_value(item, case_id=case_id, requirement_version=requirement_version, quote=quote)
++                if isinstance(item.get('value'), dict) and item['value'].get('subject_kind') == 'offer':
++                    if not current_quote:
++                        raise ValueError('Quotation source or validity is no longer current for this offer-bound fact')
++                    if offer_error:
++                        raise ValueError(offer_error)
+                 if item['evidence_status'] not in {'supported', 'supplier_stated'}:
+                     raise ValueError('Current evidence is contradicted or unresolved')
+             except ValueError as exc:
+diff --git a/backend/src/saqr/domain/validity.py b/backend/src/saqr/domain/validity.py
+index 12f5865a..d05c8781 100644
+--- a/backend/src/saqr/domain/validity.py
++++ b/backend/src/saqr/domain/validity.py
+@@ -22,23 +22,31 @@ def expired(value, *, as_of=None):
+         return True
+ 
+ 
+-def stated_timezone(text, reviewed=None):
+-    utc = re.search(r'\b(?:UTC|GMT)([+-]\d{2}:\d{2})?\b', text)
+-    if utc:
+-        offset = utc.group(1)
++def stated_timezone(text, reviewed=None, *, local):
++    zones = []
++    # Match the whole declared offset. UTC+4 must never degrade to plain UTC.
++    for match in re.finditer(r'(?<![\w/])(?:UTC|GMT)\b(\s*[+-][^\s,;.)]*)?', text, re.I):
++        offset = (match.group(1) or '').strip()
+         if not offset:
+-            return UTC
++            zones.append(UTC)
++            continue
++        if not re.fullmatch(r'[+-]\d{2}:\d{2}', offset):
++            raise ValueError('Validity timezone offset needs explicit +HH:MM or -HH:MM')
+         hours, minutes = int(offset[1:3]), int(offset[4:6])
+         if hours > 14 or minutes > 59 or hours == 14 and minutes:
+             raise ValueError('Validity timezone offset needs clarification')
+-        return timezone((1 if offset[0] == '+' else -1) * timedelta(hours=hours, minutes=minutes))
+-    region = re.search(r'\b[A-Z][A-Za-z_]+/[A-Za-z_]+(?:/[A-Za-z_]+)?\b', text)
+-    if region or reviewed:
++        zones.append(timezone((1 if offset[0] == '+' else -1) * timedelta(hours=hours, minutes=minutes)))
++    regions = re.findall(r'\b[A-Z][A-Za-z_]+/[A-Za-z0-9_+-]+(?:/[A-Za-z0-9_+-]+)?\b', text)
++    for region in regions or ([reviewed] if reviewed and not zones else []):
+         try:
+-            return ZoneInfo(region.group() if region else reviewed)
++            zones.append(ZoneInfo(region))
+         except (ZoneInfoNotFoundError, ValueError, TypeError) as exc:
+             raise ValueError('Validity timezone needs clarification') from exc
+-    return None
++    offsets = {local.astimezone(zone).utcoffset() if local.tzinfo
++               else local.replace(tzinfo=zone).utcoffset() for zone in zones}
++    if len(offsets) > 1:
++        raise ValueError('Supplier validity timezone declarations conflict')
++    return zones[0] if zones else None
+ 
+ 
+ def clause_expiry(text, *, reviewed_timezone=None):
+@@ -47,11 +55,19 @@ def clause_expiry(text, *, reviewed_timezone=None):
+         raise ValueError('Validity needs one explicit expiry date; relative or ambiguous dates need clarification')
+     raw = dates[0]
+     value = datetime.fromisoformat(raw)
+-    zone = value.tzinfo or stated_timezone(text, reviewed_timezone)
++    date_only = len(raw) == 10
++    declared = stated_timezone(text, reviewed_timezone, local=value + timedelta(days=1) if date_only else value)
++    if value.tzinfo and declared and value.astimezone(declared).utcoffset() != value.utcoffset():
++        raise ValueError('Supplier validity timestamp and timezone conflict')
++    zone = value.tzinfo or declared
+     if zone is None:
+         raise ValueError('Confirm the timezone for the supplier validity term')
++    if not value.tzinfo and not date_only:
++        local = value.replace(tzinfo=zone)
++        if (local.utcoffset() != local.replace(fold=1).utcoffset()
++                or local.astimezone(UTC).astimezone(zone).replace(tzinfo=None) != value):
++            raise ValueError('Supplier validity local time needs an explicit offset at the daylight-saving boundary')
+     value = value.replace(tzinfo=zone)
+-    date_only = len(raw) == 10
+     # A date-only term covers that calendar day, including DST transitions.
+     return (value + timedelta(days=1) if date_only else value).astimezone(UTC), date_only
+ 
+diff --git a/backend/src/saqr/language/matching/facts.py b/backend/src/saqr/language/matching/facts.py
+index 22c17989..c6459be6 100644
+--- a/backend/src/saqr/language/matching/facts.py
++++ b/backend/src/saqr/language/matching/facts.py
+@@ -57,6 +57,8 @@ def bound_value(row, *, case_id, requirement_version, quote=None):
+     allowed = {'value', 'unit', 'subject_kind', 'subject_ref', 'case_id', 'requirement_version'}
+     if set(raw) - allowed or not {'value', 'subject_kind', 'subject_ref'} <= raw.keys():
+         raise ValueError('Evidence needs a supported scalar fact and exact context')
++    if raw.get('unit') is not None and not isinstance(raw['unit'], str):
++        raise ValueError('Evidence unit must be text or absent; review the original fact')
+     kind, ref = raw['subject_kind'], raw['subject_ref']
+     if kind == 'company':
+         valid = scope == 'company' and ref == row.get('supplier_id')
+diff --git a/backend/src/saqr/storage/repository.py b/backend/src/saqr/storage/repository.py
+index 783bc114..d13ab5fe 100644
+--- a/backend/src/saqr/storage/repository.py
++++ b/backend/src/saqr/storage/repository.py
+@@ -2034,7 +2034,7 @@ class CaseRepository:
+             if not supplier_id or row["supplier_id"] == supplier_id
+         ]
+         inputs = {
+-            "commercial_controls_revision": "2026-11-01-source-bound-current-results",
++            "commercial_controls_revision": "2026-11-01-source-bound-current-results-r2",
+             "version": case["active_requirement_version"],
+             "requirement_expiry": sorted((r['key'], expired(r.get('valid_until'), as_of=as_of))
+                 for version in self.requirement_versions(case_id)
+diff --git a/docs/architecture.md b/docs/architecture.md
+index c3aaec79..4c108679 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -4,11 +4,11 @@
+ 
+ The [approved integrity remediation](history/governance/integrity-remediation-2026-11-01/APPROVAL.json) preserves Master v3.0, four roles and five independently usable capabilities. Qualification stays inside Supplier Intelligence. Each qualification/comparison captures requirements, evidence, offers, selected-document review, source pages and one evaluation time in a single read snapshot. Publication binds reads to the active write transaction, rechecks current identity, case rights, stop/drain and goal controls, and rejects changed or expired inputs. Comparison packages, supplier assessments and condition projections commit together. Returning protected results requires a final current read-permission check. Direct, legacy and coordinated callers share this boundary.
+ 
+-Mandatory conditions and preferences retain all current applicable claims. Unsupported subject bindings, missing required units and active conflicts remain Unknown; only explicit reviewed supersession retires a conflicting claim. Legacy scalar facts remain usable in their native case/company scope when no additional unit binding is required. Typed facts name the exact supplier/case or offer and requirement version. Structured purchase quantity comes from one unambiguous quantified priced line; packages, allowances and multiple quantities are never universally summed. New flat/structured contradictions are rejected, while old contradictory records remain preserved and ineligible. Plain-text quantity/duration units must match the retained source fields; table hierarchy and exact decimal arithmetic remain intact. Lifecycle-cost evidence must agree in its declared scope, currency, period and inclusion basis.
++Mandatory conditions and preferences retain all current applicable claims. Unsupported subject bindings, missing required units and active conflicts remain Unknown; only explicit reviewed supersession retires a conflicting claim. Legacy scalar facts remain usable in their native case/company scope when no additional unit binding is required. Typed facts name the exact supplier/case or offer and requirement version. Malformed units stay Unknown instead of failing evaluation. Offer-bound facts also require current quotation validity and supported source fields, including when used as preferences. Structured purchase quantity comes from one unambiguous quantified priced line; packages, allowances and multiple quantities are never universally summed. New flat/structured contradictions are rejected, while old contradictory records remain preserved and ineligible. Plain-text quantity/duration units must match the retained source fields; table hierarchy and exact decimal arithmetic remain intact. Lifecycle-cost evidence must agree in its declared scope, currency, period and inclusion basis.
+ 
+-Effective quotation validity combines retained explicit source clauses and recorded expiry. Conflicting, relative or timezone-ambiguous material terms block comparability. A date-only source term covers its whole day only with a stated or explicitly reviewed timezone; browser and buyer location supply no default. Existing native timestamp normalization remains compatible. Independent supplier facts are not invalidated merely because an offer expires. Requirement, evidence and offer expiry feed currentness, including time passing without database writes. The new commercial-controls revision invalidates older saved verdicts without rewriting them.
++Effective quotation validity combines retained explicit source clauses and recorded expiry. Conflicting, relative or timezone-ambiguous material terms block comparability. A date-only source term covers its whole day only with a stated or explicitly reviewed timezone; browser and buyer location supply no default. Existing native timestamp normalization remains compatible. Partial timezone matches are rejected; conflicting declarations and ambiguous or nonexistent local times require clarification. Independent supplier facts are not invalidated merely because an offer expires. The [second-pass audit](history/governance/integrity-remediation-recheck-2026-11-01/REPORT.md) records these edge-case corrections; controls revision r2 makes prior verdicts historical. Requirement, evidence and offer expiry feed currentness, including time passing without database writes. The new commercial-controls revision invalidates older saved verdicts without rewriting them.
+ 
+-Completion counts unique qualified suppliers and unique suppliers with comparable current offers separately against the existing buyer-configured minima (defaults remain two and two). All other evidence, review, currency, price and buyer-question gates remain. Saved packages, the permitted Lead projection and the comparison view use these counts. Polling marks old results stale while retaining unsaved wording. A successfully recorded offer remains recorded if automatic comparison is blocked; the response and interface request a fresh comparison. Shared About/Settings/AI Project help uses the same explanation. The reader derives its Master edition from loaded metadata; its supporting academic overview is dated 1 November, while canonical proposals, old exports, course choices, brand and style locks remain exact.
++Completion counts unique qualified suppliers and unique suppliers with comparable current offers separately against the existing buyer-configured minima (defaults remain two and two). All other evidence, review, currency, price and buyer-question gates remain. Saved packages, the permitted Lead projection and the comparison view use these counts. Polling marks old results stale while retaining unsaved wording. A successfully recorded offer remains recorded if automatic comparison is blocked; the response and interface request a fresh comparison. Shared About/Settings/AI Project help uses the same explanation. Settings Reference library cites the exact active Master v3.0 path and hash; its role metadata derives from the single role contract. The reader derives its Master edition from loaded metadata; its supporting academic overview is dated 1 November, while canonical proposals, old exports, course choices, brand and style locks remain exact.
+ 
+ ## Current four-role contract · 31 October 2026
+ 
+diff --git a/docs/implementation-status.md b/docs/implementation-status.md
+index a637779c..43c028b3 100644
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -1,5 +1,9 @@
+ # Saqr implementation status
+ 
++## Integrity remediation recheck · 1 November 2026
++
++The requested second pass found and repaired four missed issues: offer-bound facts outliving their quotation, malformed units, incomplete/conflicting timezone interpretation, and a Settings source card still citing Master v2.9. Settings now derives its role metadata from the single current role contract. Controls revision r2 makes earlier verdicts historical without changing stored evidence. The first closure was too broad; its original record remains preserved. The [second-pass report](history/governance/integrity-remediation-recheck-2026-11-01/REPORT.md) records counterexamples, corrections, final checks and the unchanged Master acceptance gaps. Qualification remains inside Supplier Intelligence; no private runtime upgrade is included.
++
+ ## Approved integrity remediation · 1 November 2026
+ 
+ The user approved all five policy recommendations and the complete bounded repair plan. Ten confirmed findings are repaired in the `codex/integrity-remediation` candidate based on current-main `8d02a8940ffa1bb5ad0ad3761cb70001d11dc384`: consistent inputs and atomic authorized publication; source-bound quantities, units, applicability and conflicts; supplier validity and time-only freshness; separate qualification/offer minima; and current reader labels/artwork. F08/F09 were already fixed in the baseline and retain their regression protection. The [closure report](history/governance/integrity-remediation-2026-11-01/REPORT.md) maps every repair and remaining acceptance limitation to Master v3.0.
+diff --git a/docs/runbook.md b/docs/runbook.md
+index d73ba450..217bda70 100644
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -5,7 +5,7 @@
+ This source includes the [approved qualification/comparison repair](history/governance/integrity-remediation-2026-11-01/APPROVAL.json). It introduces no database migration and performs no private-instance upgrade. Deployment still follows the controlled cutover below with separate current operational approval.
+ 
+ 1. Review current requirements and every conflicting source. Unknown means the condition is unproved; a newer claim alone does not replace another active claim. Record an explicit reviewed supersession with its source, keeping the original history. Confirm exact quantity, unit and subject; ambiguous package or multi-line quantities need clarification.
+-2. Review source validity. Supply an explicit timestamp or confirm the timezone for a date-only source term. Relative, conflicting or ambiguous validity blocks the offer. Compare the qualified-supplier and comparable-offer counts with their separate buyer-configured minima. A qualified supplier may still have incomplete commercial terms.
++2. Review source validity. Supply an explicit timestamp or confirm the timezone for a date-only source term. Relative, conflicting or ambiguous validity blocks the offer and its offer-bound facts. Use a complete UTC offset such as UTC+04:00; ambiguous daylight-saving times need an explicit timestamp offset. Independent company facts retain their own validity. Compare the qualified-supplier and comparable-offer counts with their separate buyer-configured minima. A qualified supplier may still have incomplete commercial terms.
+ 3. Refresh Qualification/Comparison after a changed input or expiry. Older saved results become historical under the new controls revision. If an offer was saved but comparison could not refresh, keep that saved offer and run a fresh comparison; do not upload it again. A revoked account receives no protected result content. Polling preserves unsaved edits while marking earlier results stale.
+ 4. For a future rollout, drain all writers, verify owner exit, preserve restricted consistent database/document/receipt backups and rehearse restore in an isolated target with external effects disabled. Confirm unchanged old records, current access, stop/drain, source/requirement/offer expiry, legacy and goal-first cases, and interrupted accounting. This change adds no SQL migration and does not settle usage or resume cases.
+ 5. Prefer correction forward. If reverting code, retain newer evidence, receipts and usage, and keep recommendation/publication operation stopped: an older binary can reintroduce the audited defects. Never lower the controls revision to make an old ready package current or restore a backup over newer accounting. Historical artifacts and exports remain preserved.
+diff --git a/web/src/agents/guide-content.js b/web/src/agents/guide-content.js
+index 02a46971..2a8c70e6 100644
+--- a/web/src/agents/guide-content.js
++++ b/web/src/agents/guide-content.js
+@@ -76,7 +76,7 @@ export const agentGuide = {
+     method: [['Read confirmed requirements', 'Use the current saved version and the supplier being checked.'], ['Match relevant evidence', 'Check identity, source suitability, dates and permissions.'], ['Apply the rules', 'Use explicit comparisons. Missing or conflicting support stays unknown.'], ['Save the assessment', 'Keep the results with the case and expose the conditions that block progress.']],
+     returns: [['Evidence is missing or unsuitable', 'Return to Research or prepare a supplier question through Outreach.'], ['A requirement or source changes', 'Repeat the affected assessment; an earlier pass is not permanent.']],
+     boundary: 'A model suggestion cannot approve a supplier or waive a buyer requirement. The buyer owns exceptions and commercial decisions.',
+-    built: 'Rule-based requirement checks use one current snapshot. Each fact must fit its supplier, case or offer, requirement version and required unit. Active conflicts stay Unknown with all sources; an explicitly reviewed supersession preserves the older claim as history. Publication rechecks current access, case controls and expiry. The result is limited to the conditions and sources actually checked.',
++    built: 'Rule-based requirement checks use one current snapshot. Each fact must fit its supplier, case or offer, requirement version and required unit. Malformed units stay Unknown. Offer-specific facts require current quotation validity and source support; independent company evidence keeps its own validity. Active conflicts stay Unknown with all sources; an explicitly reviewed supersession preserves the older claim as history. Publication rechecks current access, case controls and expiry. The result is limited to the conditions and sources actually checked.',
+     pending: 'Real supplier confirmations and independently measured condition accuracy remain outstanding.',
+     start: ['A supplier and the current requirements', 'Use the same saved case, identity and source evidence.'],
+     steps: [
+@@ -120,7 +120,7 @@ export const agentGuide = {
+     method: [['Read the offers', 'Keep original documents, exact terms and later revisions.'], ['Check the figures', 'Calculate supported quantities, rates, fees, discounts and tax with explicit arithmetic.'], ['Check comparability', 'Apply mandatory conditions before price and preferences. Keep unknown currency or charging bases unresolved.'], ['Explain the choice', 'Show the result and its limitations using current evidence.']],
+     returns: [['A price basis or term is missing', 'Prepare a specific clarification through Outreach.'], ['An offer or requirement changes', 'Recalculate and repeat the affected comparison.']],
+     boundary: 'The buyer chooses the supplier and owns every commercial commitment. A recommendation cannot award, purchase, sign or pay.',
+-    built: 'Offer extraction, source checks, exact decimal calculations and same-currency comparisons are implemented. Quantity comes from an unambiguous source-backed purchase line; package and mixed-line quantities are not automatically summed. Ambiguous or expired validity blocks the offer; date-only terms need a confirmed timezone. Qualified suppliers and comparable offers have separate minimum counts. Results and condition checks save together; changed inputs or elapsed validity require a fresh comparison. A saved offer stays saved if automatic comparison cannot refresh. Supported historical price information can provide context; it does not prove a current market price.',
++    built: 'Offer extraction, source checks, exact decimal calculations and same-currency comparisons are implemented. Quantity comes from an unambiguous source-backed purchase line; package and mixed-line quantities are not automatically summed. Ambiguous or expired validity blocks the offer and its offer-specific facts; date-only terms need a confirmed timezone. Incomplete offsets, conflicting zones and ambiguous local times need clarification. Qualified suppliers and comparable offers have separate minimum counts. Results and condition checks save together; changed inputs or elapsed validity require a fresh comparison. A saved offer stays saved if automatic comparison cannot refresh. Supported historical price information can provide context; it does not prove a current market price.',
+     pending: 'Independent decision-package quality and measured buyer benefit remain outstanding. No automatic external pricing benchmark is established.',
+     start: ['Current offers and confirmed requirements', 'Include source documents, revisions and the buyer’s preferences.'],
+     steps: [
+diff --git a/web/src/settings-definition.js b/web/src/settings-definition.js
+index 57b794f5..0f2083c0 100644
+--- a/web/src/settings-definition.js
++++ b/web/src/settings-definition.js
+@@ -1,4 +1,5 @@
+ // Approved Settings route and source definition. No runtime authority is granted here.
++import {ROLE_CONTRACT} from './agents/role-contract.js';
+ export const settingsGroups=[
+  {id:'personal',name:'Personal',aliases:'My workspace',accent:'var(--role-brief)',pages:['appearance','branding','comfort','profile']},
+  {id:'administration',name:'Workspace',aliases:'Administration',accent:'var(--workspace-brand-accent)',pages:['overview','categories','people','scope','integrations','operations','usage','release']},
+@@ -99,16 +100,12 @@ export function academicRunPayload(values, allowedJobs = []) {
+   };
+ }
+ export const architecture = {
+-  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md',
+-  sha256: 'e8af8da38c13348d5bc8970e06dd4ec694cc04ff8e39c9d0027693b531e6b9c0',
++  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md',
++  sha256: '06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98',
+   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
+-  roles: [
+-    ['Sourcing Brief Agent', 'Turn the internal request into a buyer-facing sourcing brief and the content for a supplier-facing request package.'],
+-    ['Market Research Agent', 'Search beyond familiar suppliers and verify relevant claims.'],
+-    ['Qualification Agent', 'Check eligibility, suitability and relevant risks.'],
+-    ['Outreach & Negotiation Agent', 'Use the confirmed request package; coordinate authorized outreach, correspondence, clarification, follow-ups and bounded negotiation of revised offers.'],
+-    ['Commercial Intelligence Agent', 'Read and structure offers, check costs and conditions, question unsupported scope or overlaps, use comparable price evidence when available, and prepare the commercial recommendation.'],
+-  ],
++  roles: Object.entries(ROLE_CONTRACT.roles).map(([role, capabilities]) => [
++    ROLE_CONTRACT.labels[role], capabilities.map(capability => ROLE_CONTRACT.capability_labels[capability]).join('; '),
++  ]),
+   responses:['continue','retrieve or re-ground','reconstruct context','revise the action','clarify','escalate','stop'],
+   variants:['Strong fixed workflow','General tool-using agent with strong state and retrieval','Full context refresh','Same general agent with ACC'],
+ };
+diff --git a/web/tests/integration-repairs.test.js b/web/tests/integration-repairs.test.js
+index f4a320c2..27877523 100644
+--- a/web/tests/integration-repairs.test.js
++++ b/web/tests/integration-repairs.test.js
+@@ -58,8 +58,8 @@ test('Settings reports running scope rather than silently substituting recorded
+ 
+ test('source title and metadata identify the same current authority',()=>{
+   const html=renderSettingsCenter({section:'sources',roles:['researcher'],personal,academic:{artifacts:{}}});
+-  assert.match(html,/Locked Master Proposal v2\.9/);
+-  assert.match(html,/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26/);
++  assert.match(html,/Locked Master Proposal v3\.0/);
++  assert.match(html,/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31/);
+   assert.doesNotMatch(html,/Locked Master Proposal v1\.1(?!\d)/);
+ });
+ 
+diff --git a/web/tests/settings-experience.test.js b/web/tests/settings-experience.test.js
+index 7156706f..7234b223 100644
+--- a/web/tests/settings-experience.test.js
++++ b/web/tests/settings-experience.test.js
+@@ -97,7 +97,7 @@ test('source definition matches protected Master bytes, responsibilities, exact
+   assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
+   const text=master.toString();
+   assert.ok(text.includes(architecture.question));
+-  assert.equal(architecture.roles.length,5);assert.equal(architecture.responses.length,7);
++  assert.equal(architecture.roles.length,4);assert.equal(architecture.responses.length,7);
+   for(const [name,responsibility] of architecture.roles){assert.ok(text.includes(name));assert.ok(responsibility.length>0);}
+   const protocol=JSON.parse(readFileSync(new URL('../../evaluations/acc/variants.json',import.meta.url)));
+   assert.deepEqual(architecture.variants,protocol.variants.map(v=>v.label));
+diff --git a/tests/integration/test_integrity_recheck.py b/tests/integration/test_integrity_recheck.py
+new file mode 100644
+index 00000000..ef9b94d2
+--- /dev/null
++++ b/tests/integration/test_integrity_recheck.py
+@@ -0,0 +1,112 @@
++"""Second-pass counterexamples; authored fixtures, not research evidence."""
++from datetime import UTC, datetime, timedelta
++
++import pytest
++
++from saqr.agents.commercial_ranking import preference_scores
++from saqr.agents.qualification import evidence_gates
++from saqr.domain.validity import quotation_validity
++from test_integrity_remediation import fact, record_offer, requirement, sourcing_case, structured_offer
++
++
++@pytest.mark.parametrize('expiry', ['expired', 'ambiguous', 'source', 'current'])
++def test_offer_bound_noncommercial_facts_share_offer_currentness(client, expiry):
++    repo, cid, base, sid = sourcing_case(client)
++    raw, text = structured_offer(clause='Valid for 30 days.' if expiry == 'ambiguous' else None)
++    qid, _ = record_offer(repo, cid, sid, raw, text,
++        valid_until='2000-01-01T00:00:00+00:00' if expiry == 'expired' else None)
++    eid = fact(repo, cid, sid, dict(value=80, subject_kind='offer', subject_ref=qid,
++        case_id=cid, requirement_version=1), scope='offer:' + qid)
++    if expiry == 'source':
++        source = repo.latest_quotations(cid)[0]['source_evidence_id']
++        with repo.database.transaction() as connection:
++            connection.execute("UPDATE evidence SET valid_until='2000-01-01T00:00:00+00:00' WHERE id=?", (source,))
++    assessed = client.post(base + '/qualify')
++    assert assessed.status_code == 200, assessed.text
++    gate = assessed.json()['assessments'][0]['gates'][0]
++    expected = 'pass' if expiry == 'current' else 'unknown'
++    assert gate['status'] == expected
++    assert gate['evidence_ids'] == [eid]
++    preferences, _ = preference_scores([requirement() | {'mandatory': False, 'weight': '1'}],
++        sid, repo.evidence(cid), repo.latest_quotations(cid)[0], case_id=cid, requirement_version=1)
++    assert preferences[0]['status'] == expected
++
++
++def test_offer_bound_fact_expires_without_writes_but_company_fact_survives(client, monkeypatch):
++    from saqr.domain import validity
++    end = validity.clock() + timedelta(minutes=1)
++    repo, cid, base, sid = sourcing_case(client)
++    raw, text = structured_offer()
++    qid, _ = record_offer(repo, cid, sid, raw, text, valid_until=end.isoformat())
++    eid = fact(repo, cid, sid, dict(value=80, subject_kind='offer', subject_ref=qid,
++        case_id=cid, requirement_version=1), scope='offer:' + qid)
++    assert client.post(base + '/qualify').json()['assessments'][0]['qualification_status'] == 'qualified'
++    class Future(datetime):
++        @classmethod
++        def now(cls, tz=None):
++            return (end + timedelta(seconds=1)).astimezone(tz or UTC)
++    monkeypatch.setattr(validity, 'datetime', Future)
++    assert client.get(base).json()['suppliers'][0]['qualification_is_stale']
++    assert client.post(base + '/qualify').json()['assessments'][0]['qualification_status'] == 'unknown'
++    fact(repo, cid, sid, dict(value=80, subject_kind='company', subject_ref=sid),
++         scope='company', supersedes_id=eid)
++    assert client.post(base + '/qualify').json()['assessments'][0]['qualification_status'] == 'qualified'
++
++
++@pytest.mark.parametrize('unit', [42, False, [], {}])
++@pytest.mark.parametrize('action', ['qualify', 'compare'])
++@pytest.mark.parametrize('required_unit', ['kg', None])
++def test_malformed_fact_unit_remains_readable_unknown(client, unit, action, required_unit):
++    repo, cid, base, sid = sourcing_case(client, [requirement(unit=required_unit)])
++    eid = fact(repo, cid, sid, dict(value=80, unit=unit, subject_kind='case',
++        subject_ref=sid, case_id=cid, requirement_version=1))
++    raw, text = structured_offer()
++    record_offer(repo, cid, sid, raw, text)
++    response = client.post(base + '/' + action)
++    assert response.status_code == 200, response.text
++    row = response.json()['assessments' if action == 'qualify' else 'comparison'][0]
++    assert row['gates'][0]['status'] == 'unknown'
++    assert row['gates'][0]['evidence_ids'] == [eid]
++    assert 'unit' in row['gates'][0]['resolution_reason'].lower()
++    assert next(row for row in repo.evidence(cid) if row['id'] == eid)['value']['unit'] == unit
++
++
++@pytest.mark.parametrize('term', [
++    '2026-11-01 UTC+4', '2026-11-01 UTC+0400', '2026-11-01 UTC+04:99',
++    '2026-11-01 UTC and Asia/Dubai', '2026-11-01T20:00:00+00:00 Asia/Dubai',
++    '2026-11-01T01:30:00 America/New_York', '2026-03-08T02:30:00 America/New_York',
++    '2026-03-08 America/Phoenix and America/Denver',
++])
++def test_ambiguous_or_conflicting_timezone_cannot_become_valid(term):
++    quote = {'commercial': {'conditions': [{'kind': 'validity', 'text': 'Valid until ' + term + '.'}]}}
++    assert quotation_validity(quote, as_of=datetime(2026, 1, 1, tzinfo=UTC))['status'] == 'unresolved'
++
++
++@pytest.mark.parametrize('term, boundary', [
++    ('2026-11-01 UTC+04:00', '2026-11-01T20:00:00+00:00'),
++    ('2026-11-01 Etc/GMT+4', '2026-11-02T04:00:00+00:00'),
++    ('2026-11-01 America/New_York', '2026-11-02T05:00:00+00:00'),
++    ('2026-11-01 America/Havana', '2026-11-02T05:00:00+00:00'),
++    ('2026-11-01T01:30:00-05:00 America/New_York', '2026-11-01T06:30:00+00:00'),
++    ('2026-11-01T01:30:00-05:00 UTC-05:00 America/New_York', '2026-11-01T06:30:00+00:00'),
++    ('2026-11-01T20:00:00+00:00 UTC', '2026-11-01T20:00:00+00:00'),
++])
++def test_explicit_timezone_neighbors_keep_exact_boundaries(term, boundary):
++    quote = {'commercial': {'conditions': [{'kind': 'validity', 'text': 'Valid until ' + term + '.'}]}}
++    instant = datetime.fromisoformat(boundary)
++    assert quotation_validity(quote, as_of=instant - timedelta(seconds=1))['status'] == 'valid'
++    result = quotation_validity(quote, as_of=instant)
++    assert result['effective_valid_until'] == boundary
++    assert result['status'] == ('valid' if 'T' in term.split()[0] else 'expired')
++
++
++def test_offer_bound_fact_cannot_bypass_invalid_structured_source():
++    rule = requirement()
++    raw, _ = structured_offer()
++    quote = dict(id='quote', supplier_id='supplier', source_evidence_id='source', commercial=raw)
++    source = dict(id='source', supplier_id='supplier', claim_key='quotation', evidence_status='supported', passage='Unrelated source')
++    row = dict(id='fact', supplier_id='supplier', claim_key='capacity', evidence_status='supported',
++        scope='offer:quote', value=dict(value=80, subject_kind='offer', subject_ref='quote', case_id='case', requirement_version=1))
++    gates, _ = evidence_gates([rule], 'supplier', [source, row], quote, case_id='case', requirement_version=1)
++    assert gates[0].status.value == 'unknown'
++    assert 'source review' in gates[0].resolution_reason.lower()
+diff --git a/web/tests/integrity-recheck.test.js b/web/tests/integrity-recheck.test.js
+new file mode 100644
+index 00000000..6bfad3a9
+--- /dev/null
++++ b/web/tests/integrity-recheck.test.js
+@@ -0,0 +1,21 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {createHash} from 'node:crypto';
++import {architecture} from '../src/settings-definition.js';
++import {renderSettingsCenter} from '../src/settings-center.js';
++
++test('Settings Sources cites the active Master lock and its exact canonical bytes',()=>{
++  const root=new URL('../../',import.meta.url);
++  const lock=JSON.parse(readFileSync(new URL('docs/governance/reference-v3.0/SOURCE_LOCK.json',root),'utf8'));
++  assert.equal(architecture.source,lock.canonicalPath);
++  assert.equal(architecture.sha256,lock.canonicalSha256);
++  assert.equal(createHash('sha256').update(readFileSync(new URL(architecture.source,root))).digest('hex'),lock.canonicalSha256);
++  const html=renderSettingsCenter({section:'sources',roles:['researcher'],academic:{}});
++  assert.ok(html.includes('Locked Master Proposal v'+lock.referenceVersion));
++  assert.ok(html.includes(lock.canonicalPath));
++  assert.ok(html.includes(lock.canonicalSha256));
++  assert.doesNotMatch(html,/Locked Master Proposal v2\.9|V2_9/);
++  const contract=JSON.parse(readFileSync(new URL('backend/src/saqr/contracts/agent_roles.json',root),'utf8'));
++  assert.deepEqual(architecture.roles.map(([name])=>name),Object.values(contract.labels));
++});

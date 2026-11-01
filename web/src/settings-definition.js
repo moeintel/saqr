@@ -1,4 +1,5 @@
 // Approved Settings route and source definition. No runtime authority is granted here.
+import {ROLE_CONTRACT} from './agents/role-contract.js';
 export const settingsGroups=[
  {id:'personal',name:'Personal',aliases:'My workspace',accent:'var(--role-brief)',pages:['appearance','branding','comfort','profile']},
  {id:'administration',name:'Workspace',aliases:'Administration',accent:'var(--workspace-brand-accent)',pages:['overview','categories','people','scope','integrations','operations','usage','release']},
@@ -99,16 +100,12 @@ export function academicRunPayload(values, allowedJobs = []) {
   };
 }
 export const architecture = {
-  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md',
-  sha256: 'e8af8da38c13348d5bc8970e06dd4ec694cc04ff8e39c9d0027693b531e6b9c0',
+  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md',
+  sha256: '06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98',
   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
-  roles: [
-    ['Sourcing Brief Agent', 'Turn the internal request into a buyer-facing sourcing brief and the content for a supplier-facing request package.'],
-    ['Market Research Agent', 'Search beyond familiar suppliers and verify relevant claims.'],
-    ['Qualification Agent', 'Check eligibility, suitability and relevant risks.'],
-    ['Outreach & Negotiation Agent', 'Use the confirmed request package; coordinate authorized outreach, correspondence, clarification, follow-ups and bounded negotiation of revised offers.'],
-    ['Commercial Intelligence Agent', 'Read and structure offers, check costs and conditions, question unsupported scope or overlaps, use comparable price evidence when available, and prepare the commercial recommendation.'],
-  ],
+  roles: Object.entries(ROLE_CONTRACT.roles).map(([role, capabilities]) => [
+    ROLE_CONTRACT.labels[role], capabilities.map(capability => ROLE_CONTRACT.capability_labels[capability]).join('; '),
+  ]),
   responses:['continue','retrieve or re-ground','reconstruct context','revise the action','clarify','escalate','stop'],
   variants:['Strong fixed workflow','General tool-using agent with strong state and retrieval','Full context refresh','Same general agent with ACC'],
 };

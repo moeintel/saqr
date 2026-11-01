@@ -97,7 +97,7 @@ test('source definition matches protected Master bytes, responsibilities, exact 
   assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
   const text=master.toString();
   assert.ok(text.includes(architecture.question));
-  assert.equal(architecture.roles.length,5);assert.equal(architecture.responses.length,7);
+  assert.equal(architecture.roles.length,4);assert.equal(architecture.responses.length,7);
   for(const [name,responsibility] of architecture.roles){assert.ok(text.includes(name));assert.ok(responsibility.length>0);}
   const protocol=JSON.parse(readFileSync(new URL('../../evaluations/acc/variants.json',import.meta.url)));
   assert.deepEqual(architecture.variants,protocol.variants.map(v=>v.label));

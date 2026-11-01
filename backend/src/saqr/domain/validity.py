@@ -22,23 +22,31 @@ def expired(value, *, as_of=None):
         return True
 
 
-def stated_timezone(text, reviewed=None):
-    utc = re.search(r'\b(?:UTC|GMT)([+-]\d{2}:\d{2})?\b', text)
-    if utc:
-        offset = utc.group(1)
+def stated_timezone(text, reviewed=None, *, local):
+    zones = []
+    # Match the whole declared offset. UTC+4 must never degrade to plain UTC.
+    for match in re.finditer(r'(?<![\w/])(?:UTC|GMT)\b(\s*[+-][^\s,;.)]*)?', text, re.I):
+        offset = (match.group(1) or '').strip()
         if not offset:
-            return UTC
+            zones.append(UTC)
+            continue
+        if not re.fullmatch(r'[+-]\d{2}:\d{2}', offset):
+            raise ValueError('Validity timezone offset needs explicit +HH:MM or -HH:MM')
         hours, minutes = int(offset[1:3]), int(offset[4:6])
         if hours > 14 or minutes > 59 or hours == 14 and minutes:
             raise ValueError('Validity timezone offset needs clarification')
-        return timezone((1 if offset[0] == '+' else -1) * timedelta(hours=hours, minutes=minutes))
-    region = re.search(r'\b[A-Z][A-Za-z_]+/[A-Za-z_]+(?:/[A-Za-z_]+)?\b', text)
-    if region or reviewed:
+        zones.append(timezone((1 if offset[0] == '+' else -1) * timedelta(hours=hours, minutes=minutes)))
+    regions = re.findall(r'\b[A-Z][A-Za-z_]+/[A-Za-z0-9_+-]+(?:/[A-Za-z0-9_+-]+)?\b', text)
+    for region in regions or ([reviewed] if reviewed and not zones else []):
         try:
-            return ZoneInfo(region.group() if region else reviewed)
+            zones.append(ZoneInfo(region))
         except (ZoneInfoNotFoundError, ValueError, TypeError) as exc:
             raise ValueError('Validity timezone needs clarification') from exc
-    return None
+    offsets = {local.astimezone(zone).utcoffset() if local.tzinfo
+               else local.replace(tzinfo=zone).utcoffset() for zone in zones}
+    if len(offsets) > 1:
+        raise ValueError('Supplier validity timezone declarations conflict')
+    return zones[0] if zones else None
 
 
 def clause_expiry(text, *, reviewed_timezone=None):
@@ -47,11 +55,19 @@ def clause_expiry(text, *, reviewed_timezone=None):
         raise ValueError('Validity needs one explicit expiry date; relative or ambiguous dates need clarification')
     raw = dates[0]
     value = datetime.fromisoformat(raw)
-    zone = value.tzinfo or stated_timezone(text, reviewed_timezone)
+    date_only = len(raw) == 10
+    declared = stated_timezone(text, reviewed_timezone, local=value + timedelta(days=1) if date_only else value)
+    if value.tzinfo and declared and value.astimezone(declared).utcoffset() != value.utcoffset():
+        raise ValueError('Supplier validity timestamp and timezone conflict')
+    zone = value.tzinfo or declared
     if zone is None:
         raise ValueError('Confirm the timezone for the supplier validity term')
+    if not value.tzinfo and not date_only:
+        local = value.replace(tzinfo=zone)
+        if (local.utcoffset() != local.replace(fold=1).utcoffset()
+                or local.astimezone(UTC).astimezone(zone).replace(tzinfo=None) != value):
+            raise ValueError('Supplier validity local time needs an explicit offset at the daylight-saving boundary')
     value = value.replace(tzinfo=zone)
-    date_only = len(raw) == 10
     # A date-only term covers that calendar day, including DST transitions.
     return (value + timedelta(days=1) if date_only else value).astimezone(UTC), date_only
 

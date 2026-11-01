@@ -1,0 +1,30 @@
+........................................................................ [  8%]
+...............................................F........................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+........................................................................ [ 44%]
+...............................................
+=================================== FAILURES ===================================
+_ test_current_guide_is_served_without_rewriting_its_historical_original[dist] _
+../tests/integration/test_documentation_navigation.py:325: in test_current_guide_is_served_without_rewriting_its_historical_original
+    assert response.content==current.read_bytes()
+E   assert b"import {rol...,\n  },\n};\n" == b"import {rol...,\n  },\n};\n"
+E     
+E     At index 30309 diff: b'A' != b'M'
+E     Use -v to get more diff
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-integrity-remediation/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+8.76s call     ::test_all_native_prototype_journeys_use_one_accounted_run_without_external_actions
+2.86s call     ::test_prototype_runs_current_wire_and_complete_review_with_native_partial
+2.83s call     ::test_same_false_readiness_scenario_becomes_reviewed_partial_with_local_questions
+2.21s call     ::test_current_schema_has_one_flat_array_no_model_outcome_and_no_repeated_questions
+2.14s call     ::test_failed_consistency_review_repairs_once_then_keeps_report_provisional
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py:364: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+1 failed, 406 passed, 1 warning in 155.07s (0:02:35)

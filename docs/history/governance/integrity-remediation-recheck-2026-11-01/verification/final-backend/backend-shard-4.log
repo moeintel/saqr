@@ -1,0 +1,29 @@
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 42%]
+........................................................................ [ 51%]
+........................................................................ [ 60%]
+........................................................................ [ 68%]
+........................................................................ [ 77%]
+........................................................................ [ 85%]
+........................................................................ [ 94%]
+................................................                         [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-integrity-remediation/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+::test_idn_normalization_and_company_caps_use_offline_suffix_data
+  /Users/moe/.codex/worktrees/saqr-integrity-remediation/backend/.venv/lib/python3.14/site-packages/tld/utils.py:209: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    local_file = codecs_open(local_path, "r", encoding="utf8")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+10.67s call     ::test_all_native_prototype_journeys_use_one_accounted_run_without_external_actions
+4.11s call     ::test_four_way_native_roundtrip_freezes_both_models_and_no_promotion
+3.67s call     ::test_current_correction_preserves_saved_questions_and_reviews_every_updated_item
+2.96s call     ::test_prototype_runs_current_wire_and_complete_review_with_native_partial
+2.86s call     ::test_same_false_readiness_scenario_becomes_reviewed_partial_with_local_questions
+840 passed, 2 warnings in 246.53s (0:04:06)

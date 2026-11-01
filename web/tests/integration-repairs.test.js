@@ -58,8 +58,8 @@ test('Settings reports running scope rather than silently substituting recorded 
 
 test('source title and metadata identify the same current authority',()=>{
   const html=renderSettingsCenter({section:'sources',roles:['researcher'],personal,academic:{artifacts:{}}});
-  assert.match(html,/Locked Master Proposal v2\.9/);
-  assert.match(html,/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26/);
+  assert.match(html,/Locked Master Proposal v3\.0/);
+  assert.match(html,/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31/);
   assert.doesNotMatch(html,/Locked Master Proposal v1\.1(?!\d)/);
 });
 

@@ -1,0 +1,82 @@
+{
+  "backend": {
+    "tests": 3176,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "passed": 3174
+  },
+  "backend_shards": [
+    {
+      "file": "final-backend/backend-shard-1.xml",
+      "tests": 835,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    {
+      "file": "final-backend/backend-shard-2.xml",
+      "tests": 784,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "final-backend/backend-shard-3.xml",
+      "tests": 717,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "final-backend/backend-shard-4.xml",
+      "tests": 840,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "unique_backend_ids": 3176,
+  "test_files": 192,
+  "complete_collection_matches": true,
+  "web": {
+    "tests": 1082,
+    "pass": 1082,
+    "fail": 0,
+    "skipped": 0
+  },
+  "web_syntax": "passed",
+  "web_build": "passed",
+  "protected_hashes": 89,
+  "restore": {
+    "status": "passed",
+    "fixture_only": true,
+    "tables_verified": 107,
+    "rows_verified": 178,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "schema_migration_added": false,
+    "every_original_row_preserved": true,
+    "old_and_later_uncertain_reservations_preserved": true,
+    "held_aed_exact": "4.0000",
+    "source_database_never_replaced": true,
+    "historical_results_stale_after_restore": true,
+    "drain_blocks_qualification_and_comparison": true,
+    "external_calls": 0,
+    "owner_proof_scope": "Single synchronous disposable process; no service owner or in-flight worker. No target-host claim.",
+    "rollback_scope": "Older source remains retained for diagnosis; it was not reopened for operational verdicts.",
+    "table_inventory_sha256": "3b44152516085b37824a639f4fb9dfd82340580950489d5a4f3d7e90502391b8"
+  },
+  "native_ui": {
+    "fixture_only": true,
+    "master_visible": "3.0",
+    "canonical_path": "docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md",
+    "sha256_visible": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+    "model_calls": 0,
+    "outbound_messages": 0,
+    "screenshot": "settings-master.jpg"
+  },
+  "original_source_manifest_verified": 36,
+  "original_verification_artifacts_verified": 24,
+  "backend_unchanged_during_final_run": true
+}

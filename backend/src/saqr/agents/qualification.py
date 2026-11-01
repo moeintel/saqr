@@ -45,6 +45,11 @@ def evidence_gates(requirements, supplier_id, evidence, quote=None, *, case_id=N
             value, unit, reason = None, None, None
             try:
                 value, unit = bound_value(item, case_id=case_id, requirement_version=requirement_version, quote=quote)
+                if isinstance(item.get('value'), dict) and item['value'].get('subject_kind') == 'offer':
+                    if not current_quote:
+                        raise ValueError('Quotation source or validity is no longer current for this offer-bound fact')
+                    if offer_error:
+                        raise ValueError(offer_error)
                 if item['evidence_status'] not in {'supported', 'supplier_stated'}:
                     raise ValueError('Current evidence is contradicted or unresolved')
             except ValueError as exc:

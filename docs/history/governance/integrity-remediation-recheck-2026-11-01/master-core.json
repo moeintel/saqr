@@ -1,0 +1,30 @@
+{
+  "master": "v3.0",
+  "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "baseline_matrix": "../integrity-remediation-2026-11-01/master-core.json",
+  "corrections": {
+    "R1": "Offer-bound currentness in qualification and preferences",
+    "R2": "Malformed units remain Unknown",
+    "R3": "Exact timezone parsing and temporal boundaries",
+    "R4": "Settings cites active v3.0; role metadata derives from the existing contract"
+  },
+  "role_contract_unchanged": true,
+  "proposal_and_acceptance_criteria_unchanged": true,
+  "protected_hashes_matched": 89,
+  "acceptance_limitations_preserved": [
+    {
+      "area": "Research design and independent quality",
+      "master": "Master \u00a78; Appendix D",
+      "status": "Preserved; evidence outstanding",
+      "assessment": "40 episodes (12/8/20), four variants, 240 planned runs; independent labels/reviewer custody and \u226580/90/95% targets unchanged. Authored tests do not establish those outcomes.",
+      "evidence": "Unchanged evaluations and locked Master; docs/implementation-status.md"
+    },
+    {
+      "area": "Budget, serving and deployment",
+      "master": "Master \u00a7\u00a77,10; Appendices C,G,I",
+      "status": "Preserved; evidence outstanding",
+      "assessment": "USD 400 total / USD 200 model ceilings and full-cost accounting remain. No paid inference, target deployment, GPU study or two-hour health rehearsal was executed.",
+      "evidence": "Unchanged configuration/locks; no private runtime upgrade"
+    }
+  ]
+}

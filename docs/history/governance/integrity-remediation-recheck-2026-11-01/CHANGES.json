@@ -1,0 +1,83 @@
+{
+  "base_commit": "e8fcbfd481b44db1dcd2984debbdb10ae9ffb652",
+  "branch": "codex/integrity-remediation",
+  "files": {
+    "backend/src/saqr/agents/qualification.py": {
+      "sha256": "1d4f425d91359e170d25b7fab757eb2c442b964d92b62ba146c392c47b3646ce",
+      "status": "modified",
+      "baseline_sha256": "93c673d5832325e4e10a68f9e2680c2ca2240d819a13886c4bf87da127528e60"
+    },
+    "backend/src/saqr/domain/validity.py": {
+      "sha256": "813731824e1527519793beaf402676f512751dec2f01c403df19463a6ce2e1b5",
+      "status": "modified",
+      "baseline_sha256": "b4e30a3c9c7c0994e660ea324aace0e4a55c6ce329e1daed2527ede593f0ad1a"
+    },
+    "backend/src/saqr/language/matching/facts.py": {
+      "sha256": "55d4b6f1547a4d4152bd30dcadb70a1c774923d497e411b71a40ddc94e832dbf",
+      "status": "modified",
+      "baseline_sha256": "8c903164347cefea0e4fa6912c2ffc5cd8c3e88384ce55d9d2acc39cf69753a4"
+    },
+    "backend/src/saqr/storage/repository.py": {
+      "sha256": "9417819cb13927bf1b108df28ec223b8352bd29516c57bd2f4aa478cc08fe5e0",
+      "status": "modified",
+      "baseline_sha256": "42eefc6253cd2922a0d9a62a5069ad952cf2ab1d0281162ffaac65a5739dd2da"
+    },
+    "docs/architecture.md": {
+      "sha256": "c949c98fcdb0a76a93afff43fcbafeb9186c4c7fd8d204776e7cd0ce2c4001e7",
+      "status": "modified",
+      "baseline_sha256": "96ae09f8ccb0aa5afdabc55fe156bf883fc043b59fa421fd02145bf6e88b72af"
+    },
+    "docs/implementation-status.md": {
+      "sha256": "1a233b11f1b26b6bd096c8a02be655cdaf63850a26fba34e73a75cab8406716a",
+      "status": "modified",
+      "baseline_sha256": "4fbb20d4c49da3b6d1fb1dcdbf5c4cbb87f1f4d15d33371c59650d62b03a97b8"
+    },
+    "docs/runbook.md": {
+      "sha256": "1b9f044bb605168dca6502b645315995df8d61d98bdcb306e27f5ceda802a43d",
+      "status": "modified",
+      "baseline_sha256": "ab5539a68808e0b6356484b071532ebc3b25554bd1cf8e4c1e3d7c1f9cf6209b"
+    },
+    "tests/integration/test_integrity_recheck.py": {
+      "sha256": "82bf310b93255379d097a022f656310ce7933a19510abc588f9ccb5c06c0bd9a",
+      "status": "new"
+    },
+    "web/src/agents/guide-content.js": {
+      "sha256": "6cf29335f0a10aa140e704f65bcd9da712342c16ace084286dc5032660766eee",
+      "status": "modified",
+      "baseline_sha256": "1d26f9f92e928c37864534720709bad791bb0a26503e32e007af795d7d9eb163"
+    },
+    "web/src/settings-definition.js": {
+      "sha256": "510379e492a509b34e3786d1694d6c06151ed19bf4b3f0c3bc459cccdbb6acba",
+      "status": "modified",
+      "baseline_sha256": "ee0cced7eb99ad38d2eb9c912833d421c270afa16650cf9b5410e249042fb0e5"
+    },
+    "web/tests/integration-repairs.test.js": {
+      "sha256": "36967c8908943edae6b02dbe100e8b2013559f66e6a3fe34674867065e5bd1d8",
+      "status": "modified",
+      "baseline_sha256": "5ee35531e1d9c250f9e0e9d868e2304745dc645a5046135ec33e78af4fbc2e0f"
+    },
+    "web/tests/integrity-recheck.test.js": {
+      "sha256": "dd37c643fbdc5244bcc5ad75596d5f087b1b91283d0996d98f1a4b7c71d9318f",
+      "status": "new"
+    },
+    "web/tests/settings-experience.test.js": {
+      "sha256": "a227e03cbbede93829c0e931e2bc175c71e1b74444a69dc83560a9094dfb283b",
+      "status": "modified",
+      "baseline_sha256": "baff512364dba2449c22d8f761ef6bc72e22f5acb37460c4fda53f5a3331dcc8"
+    }
+  },
+  "predecessor_archive_sha256": "7fd852f4bf56a783dfb35f084bdabc322ea1ee685d4726787187a7a0ea463e6b",
+  "scope": [
+    "D2/D3: offer-bound fact currentness",
+    "D1/D2: malformed units remain Unknown",
+    "D3: exact timezone boundaries",
+    "D5/F11: active Settings source citation and shared role contract",
+    "Required synchronization and regression checks"
+  ],
+  "exclusions": [
+    "No locked Master or original export changed",
+    "No migration, bulk correction or accounting change",
+    "No model/service/private-instance upgrade",
+    "No live collection, inference, messaging, purchase, deployment, push or merge"
+  ]
+}

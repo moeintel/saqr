@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: Settings Sources cites the active Master lock and its exact canonical bytes
+not ok 1 - Settings Sources cites the active Master lock and its exact canonical bytes
+  ---
+  duration_ms: 4.214708
+  type: 'test'
+  location: '/Users/moe/.codex/worktrees/saqr-integrity-remediation/web/tests/integrity-recheck.test.js:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(html.includes('Locked Master Proposal v'+lock.referenceVersion))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/moe/.codex/worktrees/saqr-integrity-remediation/web/tests/integrity-recheck.test.js:15:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# (node:75822) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/moe/.codex/worktrees/saqr-integrity-remediation/docs/history/reviews/2026-10-24-native-five-agent-guide/proposed-files/web/src/agents/guide.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /Users/moe/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: all 18 pages resolve uniquely; legacy URLs and anchors retain their destination
+ok 2 - all 18 pages resolve uniquely; legacy URLs and anchors retain their destination
+  ---
+  duration_ms: 1.184791
+  type: 'test'
+  ...
+# Subtest: Settings reads respect independent responsibilities; admin has no trace/research authority
+ok 3 - Settings reads respect independent responsibilities; admin has no trace/research authority
+  ---
+  duration_ms: 1.043833
+  type: 'test'
+  ...
+# Subtest: configuration payload changes only approved editable fields and preserves external gates
+ok 4 - configuration payload changes only approved editable fields and preserves external gates
+  ---
+  duration_ms: 0.125083
+  type: 'test'
+  ...
+# Subtest: run payload uses server allowlist, seed zero and optional exact IDs
+ok 5 - run payload uses server allowlist, seed zero and optional exact IDs
+  ---
+  duration_ms: 0.182833
+  type: 'test'
+  ...
+# Subtest: task pages show saved preferences, complete evidence and no simulated connection controls
+ok 6 - task pages show saved preferences, complete evidence and no simulated connection controls
+  ---
+  duration_ms: 2.689041
+  type: 'test'
+  ...
+# Subtest: each page renders separately without long hidden forms; dialogs perform one reviewed operation
+ok 7 - each page renders separately without long hidden forms; dialogs perform one reviewed operation
+  ---
+  duration_ms: 3.462834
+  type: 'test'
+  ...
+# Subtest: trace retains recorded zeros, missing measurements and protected recovery role
+ok 8 - trace retains recorded zeros, missing measurements and protected recovery role
+  ---
+  duration_ms: 0.348
+  type: 'test'
+  ...
+# Subtest: academic denial omits approval and execution controls; error text is escaped
+ok 9 - academic denial omits approval and execution controls; error text is escaped
+  ---
+  duration_ms: 0.475375
+  type: 'test'
+  ...
+# Subtest: source definition matches protected Master bytes, responsibilities, exact question and protocol
+not ok 10 - source definition matches protected Master bytes, responsibilities, exact question and protocol
+  ---
+  duration_ms: 2.81325
+  type: 'test'
+  location: '/Users/moe/.codex/worktrees/saqr-integrity-remediation/web/tests/settings-experience.test.js:95:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(text.includes(name))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///Users/moe/.codex/worktrees/saqr-integrity-remediation/web/tests/settings-experience.test.js:101:65)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Settings uses the shared native guide while retaining its research access boundary
+ok 11 - Settings uses the shared native guide while retaining its research access boundary
+  ---
+  duration_ms: 0.761
+  type: 'test'
+  ...
+# Subtest: current guide links preserve unsaved Settings and case state when leaving is declined
+ok 12 - current guide links preserve unsaved Settings and case state when leaving is declined
+  ---
+  duration_ms: 3.460208
+  type: 'test'
+  ...
+# Subtest: standalone research explains the locked design with reviewed location and conversation-led entry
+ok 13 - standalone research explains the locked design with reviewed location and conversation-led entry
+  ---
+  duration_ms: 5.41775
+  type: 'test'
+  ...
+# Subtest: Branding is available as a personal page and preserves the selected concept with a portable HTML copy
+ok 14 - Branding is available as a personal page and preserves the selected concept with a portable HTML copy
+  ---
+  duration_ms: 28.79025
+  type: 'test'
+  ...
+# Subtest: owned supplier controls show usage and review increases without resetting allowance
+ok 15 - owned supplier controls show usage and review increases without resetting allowance
+  ---
+  duration_ms: 0.445333
+  type: 'test'
+  ...
+# Subtest: invalid source configuration JSON stays in the form with a visible error and no write
+ok 16 - invalid source configuration JSON stays in the form with a visible error and no write
+  ---
+  duration_ms: 3.011292
+  type: 'test'
+  ...
+# Subtest: goal-first entry uses the existing versioned configuration without implicit activation
+ok 17 - goal-first entry uses the existing versioned configuration without implicit activation
+  ---
+  duration_ms: 0.058167
+  type: 'test'
+  ...
+# Subtest: the new configuration field stays hidden against a pre-upgrade backend
+ok 18 - the new configuration field stays hidden against a pre-upgrade backend
+  ---
+  duration_ms: 0.066917
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 16
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.151
