@@ -1,0 +1,180 @@
+{
+  "commit": "d91eaf6ffdfc0405542649e03badb87469a078be",
+  "port": 4363,
+  "private_audit_path": "/Users/moe/.codex/private-saqr/upgrades/integrity-r4-2026-11-01",
+  "backup": {
+    "consistent_databases": 15,
+    "old_owner_exit_verified": true,
+    "fresh_pre_upgrade_and_post_drain_snapshots": true,
+    "original_owner_files_retained": true
+  },
+  "restore": {
+    "status": "passed",
+    "actual_host": true,
+    "isolated_copy": true,
+    "original_tables_verified": 110,
+    "original_rows_verified": 486,
+    "schema_changed": false,
+    "changed_tables": [
+      "principals",
+      "runtime_control",
+      "runtime_control_versions"
+    ],
+    "identity_change": "Existing development principal updated_at only",
+    "control_change": "Native drain plus one immutable version-history row",
+    "shared_allowance_unchanged": true,
+    "original_documents_mailbox_receipts_unchanged": true,
+    "model_requests": 0,
+    "external_actions": 0,
+    "read_routes_passed": 8,
+    "readiness": {
+      "ready": false,
+      "store": true,
+      "accounting": true,
+      "identity": true,
+      "dispatch": false,
+      "state": "draining",
+      "ownership": true,
+      "provider": "not_probed",
+      "remote_readiness": "unknown"
+    }
+  },
+  "runtime": {
+    "api_routes_passed": 13,
+    "readiness": {
+      "ready": false,
+      "store": true,
+      "accounting": true,
+      "identity": true,
+      "dispatch": false,
+      "state": "draining",
+      "ownership": true,
+      "provider": "not_probed",
+      "remote_readiness": "unknown"
+    },
+    "runtime_execution_blocker": "session_closed",
+    "master": {
+      "version": "3.0",
+      "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+      "served_settings_citation": true
+    },
+    "roles": {
+      "lead": [
+        "brief",
+        "coordination"
+      ],
+      "supplier_intelligence": [
+        "research",
+        "qualification"
+      ],
+      "commercial_intelligence": [
+        "comparison"
+      ],
+      "supplier_engagement": [
+        "outreach"
+      ]
+    },
+    "original_tables_verified": 110,
+    "original_rows_verified": 486,
+    "changed_tables": [
+      "access_audit",
+      "principals",
+      "runtime_control",
+      "runtime_control_versions"
+    ],
+    "allowed_changes": [
+      "native maintenance drain after verified old-owner shutdown",
+      "one immutable drain-history row",
+      "existing development identity updated_at",
+      "normal navigation to Settings; all other saved preferences identical",
+      "append-only audit for preference navigation and native operation inspection"
+    ],
+    "all_other_tables_identical": true,
+    "shared_allowance_identical": true,
+    "new_model_calls": 0,
+    "new_allowance_attempts": 0,
+    "new_messages": 0,
+    "new_permissions": 0,
+    "schema_changes": 0,
+    "current_supplier_verdicts_present": 0,
+    "limitations": [
+      "Closed inspection deployment; no inference or end-to-end SOW rerun",
+      "Provider not configured; historical credential path absent",
+      "Original-source binary rollback not proven because historical source directory is absent",
+      "Independent quality, original-SOW acceptance, two-hour health and production target-capacity gates remain outstanding"
+    ]
+  },
+  "additional": {
+    "status": "passed",
+    "other_databases_identical": 14,
+    "protected_hashes_matched": 89,
+    "native_artwork_routes": {
+      "/src/ai-project/assets/proposal-artwork/academic-plan-applied-nlp-personal-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "d8bef726decd7573959eec86e8d3bc1e503b8a6badecc23435ed2733a16a9133",
+        "mime": "image/png",
+        "matches": true
+      },
+      "/src/ai-project/assets/proposal-artwork/academic-plan-ai-production-personal-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "f4e2886f742cc96199371ebacdbdc8d69e81a470eb1ad1cd25f6b12c1881dacb",
+        "mime": "image/png",
+        "matches": true
+      },
+      "/src/ai-project/assets/proposal-artwork/academic-plan-capstone-kc-personal-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "3077175026f8046438817a82b4e3cc0fd66a88ed1e50dd9c8929ae053c7fbbac",
+        "mime": "image/png",
+        "matches": true
+      },
+      "/src/ai-project/assets/proposal-artwork/academic-plan-project-system-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "f73f085034fb209ab92fbcee79f09a686a065e591b1335cde7cbbedaed89f7ce",
+        "mime": "image/png",
+        "matches": true
+      },
+      "/src/ai-project/assets/proposal-artwork/academic-plan-access-gate-v1-2026-10-05.png": {
+        "status": 200,
+        "sha256": "d2db4fb875861496db3bfa7c845be3d4f120c51ba5825f185ce40daa5585f6fc",
+        "mime": "image/png",
+        "matches": true
+      }
+    },
+    "served_master_source_and_figures": {
+      "/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.json": "752f22ad1773abdd2731fb91060b3e8ff5e140542eb50da74925cca1f9f0d777",
+      "/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+      "/src/ai-project/assets/proposal-artwork/reference-v3.0/architecture.svg": "124f6b8c7d4299c2c4a0b99c1ea8052e7cb53be88d78c477ee0cb6880c5f60a7",
+      "/src/ai-project/assets/proposal-artwork/reference-v3.0/phases.svg": "d7fa8602d1610e1ff4a0a072aba0dfb34fe61e5088b7e91dceac768a4f6ae802",
+      "/src/ai-project/assets/proposal-artwork/reference-v3.0/workflow.svg": "430d7bc40890563d5a8ee14c4361373d549cd804f394aaf637cbc632cee24663",
+      "/src/ai-project/assets/proposal-artwork/reference-v3.0/nlproles.svg": "a5bbc1c0cba0fa7ff58b0568364bda932a6bafdd3203c38f452e42fd9d474528"
+    },
+    "operations": [
+      [
+        "completed",
+        37
+      ]
+    ],
+    "writer_leases": {
+      "case_runs": 0,
+      "market_research": 0,
+      "index_jobs": 0,
+      "embedding_builds": 0
+    },
+    "controls_revision": "2026-11-01-source-bound-current-results-r4",
+    "server_log_errors": 0
+  },
+  "packaging": {
+    "release_tests_passed": 51,
+    "syntax": "passed",
+    "build": "passed",
+    "exact_runtime_files": 640,
+    "exact_source_test_files": 997
+  },
+  "browser": {
+    "settings_master": "3.0, exact canonical SHA-256",
+    "role_guide": "four roles; separate Research and Qualification tools inside Supplier Intelligence",
+    "commercial_guide": "whole validity sentence and explicit price fields displayed",
+    "reader": "Master v3.0; supporting academic overview dated 1 November; historical exports labelled",
+    "screenshot": "running-settings-master.png"
+  }
+}

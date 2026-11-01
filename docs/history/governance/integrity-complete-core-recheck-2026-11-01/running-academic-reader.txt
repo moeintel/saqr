@@ -1,0 +1,588 @@
+Browser tab: 13, Title: "Your AI project · Saqr", URL: "http://127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#view=projects&project=academic".
+1 AXWebArea Your AI project · Saqr, URL: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#view=projects&project=academic
+	2 link Description: Skip to project documents, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#main-content
+	3 container app
+		4 container Description: Saqr navigation, ID: workspace-navigation
+			5 link Description: Saqr home, Help: Go to Saqr home, Value: 127.0.0.1:4363/?view=desk
+			6 button (expanded) Description: Collapse sidebar, Secondary Actions: Collapse
+			7 link Description: Command, Value: 127.0.0.1:4363/?view=desk, ID: sourcing-desk
+			8 container Portfolio workspaces
+				9 link Description: Cases, Value: 127.0.0.1:4363/?view=cases, ID: cases-nav
+				10 link Description: Suppliers, Value: 127.0.0.1:4363/?view=suppliers, ID: suppliers-nav
+				11 link Description: Quotations, Value: 127.0.0.1:4363/?view=quotations, ID: quotations-nav
+				12 link Description: Evidence & knowledge, Value: 127.0.0.1:4363/?view=knowledge, ID: knowledge-nav
+			13 link Description: New sourcing case, Value: 127.0.0.1:4363/?view=desk&request=new, ID: new-request
+			14 container Saqr tools
+				401 container workspace-ai-control
+					402 button Description: AI session ended, ID: workspace-ai-toggle
+						403 text AI work
+						404 text Blocked
+					405 text The approved AI session has ended. Your message is saved. The on/off switch cannot renew a finished allowance.
+				18 link Description: Settings, Value: 127.0.0.1:4363/?view=settings&workspace=personal&section=appearance, ID: settings-nav
+				19 link Description: Usage Analyst, Value: 127.0.0.1:4363/?view=usage, ID: usage-analyst-nav
+				20 link Description: About, Value: 127.0.0.1:4363/?view=about, ID: introduction-nav
+				21 link Description: AI project, Value: 127.0.0.1:4363/src/ai-project/index.html, ID: ai-project-nav
+			22 button (collapsed) Description: Workspace details, Secondary Actions: Expand
+		23 container workspace
+			24 container Description: Workspace header, ID: workspace-header
+				25 heading Your AI project, Value: 1, ID: workspace-title
+					26 text Your AI project
+				27 container Workspace controls
+					28 checkbox Description: Use dark appearance, Value: 0
+					29 button Appearance
+					30 pop up button (collapsed) Description: Profile and preferences: Development owner, Secondary Actions: Expand
+			31 container Description: AI project workspace, ID: main-content
+				32 container Saqr
+					33 container
+						34 heading Saqr, Value: 1, ID: projects-title
+							35 text Saqr
+						36 text AI that researches markets, engages suppliers autonomously within the buyer’s mandate, and compares commercial offers. It builds reusable supplier and pricing knowledge to help reduce costs, shorten purchasing cycles and strengthen commercial decisions.
+						410 text Status:
+						411 text  Academic plan · Supporting material
+						39 container
+							40 text STUDENT :
+						41 text Mohammad Abu Jafar
+						42 container
+							43 text SEMESTER :
+						44 text Fall 2026
+						45 link Description: MAAI7601 Applied Natural Language Processing syllabus, Value: 127.0.0.1:4363/src/ai-project/COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf
+						46 text Professor Artem Shelmanov
+						47 link Description: MAAI7501 Artificial Intelligence in Production syllabus, Value: 127.0.0.1:4363/src/ai-project/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf
+						48 text Professor Manzoor Khan
+						49 container Project controls
+							50 tab group Project sections
+								51 tab (selectable, settable, boolean) 01 Project Proposal, ID: sourcing-tab-implementation, Value: 0
+01
+Project Proposal
+								52 tab (selectable, settable, boolean) 02 Applied NLP, ID: sourcing-tab-nlp-proposal, Value: 0
+02
+Applied NLP
+								53 tab (selected, settable, boolean) 03 Supporting, Value: 1, ID: sourcing-tab-appendix
+									408 text 03
+									409 text Supporting
+								54 tab (selectable, settable, boolean) 04 SAQR's Agents, ID: sourcing-tab-agents, Value: 0
+04
+SAQR's Agents
+								55 tab (selectable, settable, boolean) 05 Course map, ID: sourcing-tab-course-map, Value: 0
+05
+Course map
+							56 container
+								57 button DOWNLOAD PDF, Help: Previous approved export of the supporting Academic plan.
+								58 button Description: Download archived presentation (PPT), Help: Download the archived presentation (PPT)
+					412 container
+						413 text EXPLORE THE ACADEMIC PLAN
+						414 container Academic plan sections
+							415 link Description: 01 How the academic work fits together, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-1
+							416 link Description: 02 Applied NLP, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-2
+							417 link Description: 03 AI in Production, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-3
+							418 link Description: 04 Full individual capstone, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-4
+							419 link Description: 05 What I will learn and apply, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-5
+							420 link Description: 06 First implementation and access, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-6
+					421 container Description: 03 Supporting, ID: sourcing-panel-academic
+						422 container
+							423 text Supporting documents:
+							424 link Description: Supporting Appendix, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#view=projects&project=appendix
+							425 text  · 
+							426 link Description: Academic plan, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#view=projects&project=academic
+							427 text  · 
+							428 link Description: Historical AI in Production course companion, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#view=projects&project=production-proposal
+						429 text Current supporting academic overview · role terminology aligned 1 November 2026 with Master v3.0. The 19 October plan and this view’s prior edition remain preserved in History. Applied NLP and capstone contributions remain distinct. PDF/PPT downloads retain their previous approved versions.
+						430 container
+							431 heading 1. How the academic work fits together, Value: 2, ID: academic-section-1
+								432 text 1.
+								433 text How the academic work fits together
+							434 container One project, two Fall studies, one later capstone
+								435 container
+									436 text ACADEMIC PLAN AT A GLANCE
+									437 heading One project, two Fall studies, one later capstone, Value: 3, ID: academic-journey-title
+										438 text One project, two Fall studies, one later capstone
+									439 text Internal journey only
+								440 container
+									441 text ACADEMIC ANCHOR · ONE COMPLETE PROJECT Autonomous Supply Market Research and Commercial Sourcing One applied sourcing project supports three distinct academic contributions.
+									442 image Global market, supplier nodes and an evidence-backed sourcing record
+								443 container
+									444 image A verified sourcing case passing through an access gate
+									445 text STARTING GATE · BEFORE EVALUATION Confirm one credible case and the access needed to run it Inspect one authentic, shareable request and its quotations or correspondence; choose one category, confirm source/mailbox access and reproduce a complete sandbox workflow before assessing adaptive control.
+									446 link Description: Read full Section 6, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-6
+								447 text FALL 2026 · CONCURRENT AND INDEPENDENTLY EVALUABLE
+								448 container
+									449 image The student studies sourcing requests, supplier evidence and quotations through an evidence-grounded Applied NLP workflow
+									450 text SECTION 2 · LANGUAGE AND EVIDENCE
+									451 heading Applied NLP, Value: 4
+										452 text Applied NLP
+									453 text Studies whether requests, supplier evidence and quotations can be interpreted without losing conditions or making unsupported conclusions.
+									454 content list
+										455 text Build: labelled corpus and grounded extraction/retrieval pipeline
+										456 text Evaluate: fixed documents and replayed messages
+										457 text Boundary: does not require live mailbox deployment
+									458 link Description: Read full Section 2, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-2
+									459 image The student builds and monitors a durable sourcing workflow with persistent state and recovery controls
+									460 text SECTION 3 · RUNTIME AND RELIABILITY
+									461 heading AI in Production, Value: 4
+										462 text AI in Production
+									463 text Studies reliable deployment and operation of the four-role sourcing service under workload, changed requirements, delayed replies and failures.
+									464 content list
+										465 text Build: shared four-role workflow with five independent capabilities, buyer controls and Model Service
+										466 text Evaluate: controlled runtime replay plus real-model quality, latency and cost
+										467 text Boundary: independent of NLP results; buyer retains commercial authority
+									468 link Description: Read full Section 3, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-3
+							469 container Reading page 01 of 15
+								470 text ACADEMIC PLAN PAGE 
+								471 text 01
+								472 text  /  15
+							473 container One project, two Fall studies, one later capstone
+								474 container
+									475 image The student walks toward the MBZUAI Knowledge Center for the later individual capstone
+									476 text SECTION 4 · LATER FINAL SEMESTER · INDIVIDUAL Full project integration and model specialization Integrates the complete system, adds new individual work and tests SFT/DPO model specialization on fresh cases while keeping the ACC fixed.
+									477 link Description: Read full Section 4, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#academic-section-4
+								478 container
+									479 image Context-quality checks feeding the Adaptive Context Controller and workflow validation
+									480 text TECHNICAL THREAD INSIDE THE COMPLETE SOURCING PROJECT Keep the contribution boundaries visible
+									481 content list
+										482 text NLP + retrieval construct state
+										483 text Assessment finds missing, stale or conflicting context
+										484 text ACC selects an inference-time response
+										485 text Workflow validates and executes
+							486 container 1.1 One project, three academic contributions
+								487 heading 1.1 One project, three academic contributions, Value: 3, ID: academic-subsection-2
+									488 text 1.1 One project, three academic contributions
+								489 text The Academic Plan separates one complete sourcing project into three assessed contributions. Applied NLP studies whether requests, quotations and supplier evidence can be interpreted without losing conditions or making unsupported conclusions. AI in Production studies whether the four-role sourcing service can be deployed and operated reliably under workload, delayed replies, changed requirements and failures while preserving buyer authority and operating limits. The later individual capstone integrates the complete system, adds model specialization and evaluates new individual work on fresh cases.
+								490 text The two Fall projects run concurrently and remain independently evaluable. Applied NLP uses fixed documents and replayed messages. AI in Production isolates runtime faults with structured updates and a fixed language component, and uses real model calls to measure serving quality, latency and cost. Neither assessment depends on successful results from the other.
+								491 text Any Fall work reused in the capstone must be attributed and permitted by applicable faculty rules. The capstone must add new individual integration and fresh system and model evaluation. Faculty approval, supervision, data access and compute remain unconfirmed.
+							492 container Reading page 02 of 15
+								493 text ACADEMIC PLAN PAGE 
+								494 text 02
+								495 text  /  15
+							496 container 1.2 How context control fits inside the project
+								497 heading 1.2 How context control fits inside the project, Value: 3, ID: academic-subsection-6
+									498 text 1.2 How context control fits inside the project
+								499 text As requests, quotations and conversations change over time, the system must keep the current decision state accurate. NLP and retrieval interpret the evidence and construct that state. Context assessment flags missing, conflicting, stale, ambiguous or unsupported information. The Adaptive Context Controller then chooses a bounded response before the workflow validates and executes it. The ACC remains separate from NLP, the inference engine and the agent runtime. Later SFT and DPO work tests model specialization while the ACC stays fixed.
+								500 text Working ACC/controller study title:
+								501 text Adaptive Executive Control for LLM Agents Under Context Interference
+								502 text Working research question:
+								503 text Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?
+							504 container Reading page 03 of 15
+								505 text ACADEMIC PLAN PAGE 
+								506 text 03
+								507 text  /  15
+							508 heading 2. Applied NLP, Value: 2, ID: academic-section-2
+								509 text 2.
+								510 text Applied NLP
+							511 container 2.1 Academic purpose and research question
+								512 heading 2.1 Academic purpose and research question, Value: 3, ID: academic-subsection-11
+									513 text 2.1 Academic purpose and research question
+								514 text This contribution studies the language-understanding component of the sourcing service. It tests whether requests, supplier evidence and quotations can be interpreted without losing important conditions or making conclusions that the documents do not support.
+								515 text Proposed course title:
+								516 text Evidence-Grounded Supplier Discovery and Quotation Understanding
+								517 text Research question:
+								518 text Can evidence-grounded extraction and retrieval preserve requirements and quotation conditions better than direct extraction and lexical matching?
+							519 container 2.2 Proposed artifact and role in the system
+								520 heading 2.2 Proposed artifact and role in the system, Value: 3, ID: academic-subsection-15
+									521 text 2.2 Proposed artifact and role in the system
+								522 text The project will deliver a permitted, labelled set of requests, supplier records, quotations and linked correspondence, together with an evidence-grounded extraction and matching pipeline. Within the complete sourcing system, this pipeline supplies language understanding to four specialist roles: Sourcing Lead (brief and coordination), Supplier Intelligence (research and qualification), Commercial Intelligence, and Supplier Engagement & Negotiation. This assessment evaluates retrieval, extraction and evidence support; workflow reliability and procurement scoring remain separate.
+							523 container 2.3 Method and evidence
+								524 heading 2.3 Method and evidence, Value: 3, ID: academic-subsection-17
+									525 text 2.3 Method and evidence
+								526 text Development data will be used for prompt and schema adaptation before evidence-grounded extraction is tested. Lexical search will be compared with semantic or hybrid retrieval. A small relation classifier or reranker will be trained only if the available labels are sufficient. Arithmetic, unit normalization and explicit mandatory-condition checks remain deterministic.
+								527 text The evidence base will use permitted authentic requests, quotations and correspondence, together with public supplier and catalog material and relevant official sources. Labels will identify requirements, commercial conditions, supporting passages and the final case state. Replayed messages and sandbox mailboxes will represent delays, revisions and interruptions. Simulation can test the method but cannot establish live sourcing value.
+							528 container Reading page 04 of 15
+								529 text ACADEMIC PLAN PAGE 
+								530 text 04
+								531 text  /  15
+							532 container 2.4 Evaluation design
+								533 heading 2.4 Evaluation design, Value: 3, ID: academic-subsection-20
+									534 text 2.4 Evaluation design
+								535 text The study will compare lexical with semantic or hybrid retrieval, direct with evidence-constrained extraction, and prompted relation labels with a small supervised classifier or reranker where feasible. It will measure critical-condition precision and recall, quotation-field accuracy, retrieval quality, source support and unsupported suitability conclusions.
+								536 text Source-span constraints and relation or condition features will be removed separately to test their contribution. Documents, model access and development budgets will be matched across comparisons. The simpler baseline will be retained unless added grounding or adaptation improves held-out condition accuracy and source support enough to justify its cost. Fixed documents and replayed messages keep this evaluation independent of mailbox deployment. Preliminary results are not required for the proposal.
+							537 container 2.5 Course requirements and sources
+								538 heading 2.5 Course requirements and sources, Value: 3, ID: academic-subsection-23
+									539 text 2.5 Course requirements and sources
+								540 text Applied Natural Language Processing · Prof. Artem
+								541 table
+									542 row
+										543 cell
+											544 text Item
+										545 cell
+											546 text Recorded requirement
+									547 container
+										548 row
+											549 cell
+												550 text Timing
+											551 cell
+												552 text 30 September 2026 · 15:59 LMS time
+										553 row
+											554 cell
+												555 text Submission
+											556 cell
+												557 text One PDF: 1–2 main proposal pages in Times New Roman with justified body text, plus an optional references page; use the five required sections in the stated order.
+										558 row
+											559 cell
+												560 text Ownership
+											561 cell
+												562 text Group project; team size and members not recorded
+								563 container
+									564 link Description: Official brief, Value: 127.0.0.1:4363/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md
+									565 text  · 
+									566 link Description: Syllabus, Value: 127.0.0.1:4363/src/ai-project/COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf
+									567 text  · 
+									568 link Description: Course plan, Value: 127.0.0.1:4363/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md
+							569 container Reading page 05 of 15
+								570 text ACADEMIC PLAN PAGE 
+								571 text 05
+								572 text  /  15
+							573 heading 3. AI in Production, Value: 2, ID: academic-section-3
+								574 text 3.
+								575 text AI in Production
+							576 container 3.1 Academic purpose and research question
+								577 heading 3.1 Academic purpose and research question, Value: 3, ID: academic-subsection-29
+									578 text 3.1 Academic purpose and research question
+								579 text This contribution studies deployment and operation of the four-role sourcing service for full-case delegation, direct specialist work and inspectable outcomes. It tests reliability under increasing workload, delayed replies, changing requirements and process failures while preserving buyer authority and declared quality, latency, throughput and total-cost limits.
+								580 text Proposed course title:
+								581 text Reliable Autonomous Sourcing with Persistent Agent State
+								582 text Research question:
+								583 text Can Saqr’s four-role sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?
+							584 container 3.2 Proposed system artifact
+								585 heading 3.2 Proposed system artifact, Value: 3, ID: academic-subsection-33
+									586 text 3.2 Proposed system artifact
+								587 text Deploy and operate the four-role sourcing service for full-case delegation, direct specialist work and inspectable outcomes. Use one durable case, buyer mandate, shared Model Service, explicit role handoffs and deterministic action/commercial gates. NLP/retrieval construct state; assessment emits signals; ACC selects a bounded response before workflow validation. Controlled structured-event replays with a fixed language component isolate runtime faults; real model calls measure model-facing quality, latency, structured-output failures and full cost. Evaluate ACC separately under matched conditions.
+							588 container Reading page 06 of 15
+								589 text ACADEMIC PLAN PAGE 
+								590 text 06
+								591 text  /  15
+							592 container 3.3 Method and evidence
+								593 heading 3.3 Method and evidence, Value: 3, ID: academic-subsection-35
+									594 text 3.3 Method and evidence
+								595 text Four specialist roles cover brief and coordination, supplier research and qualification, commercial intelligence, and supplier engagement and bounded negotiation. Buyers can delegate a case or enter through a specialist while retaining shared requirements, evidence and authority. Routine supplier exchanges are autonomous inside a confirmed mandate. Buyers control material requirement changes, exceptions and commercial decisions. Outlook/Microsoft 365 and the complete live communications workspace remain planned integration work; buyer-approved award/rejection notices remain a separate planned extension beyond quotation readiness.
+								596 text BPMN will describe process steps, messages, waits and exceptions; DMN will define eligibility and escalation rules; W3C PROV will record evidence lineage; MCDA and rated-criteria guidance will support offer comparison; and NIST AI RMF will guide risk identification, testing and monitoring. The current authoritative links remain attached to these methods.
+								597 container
+									598 link Description: BPMN: process modelling, Value: omg.org/spec/BPMN/2.0.2/
+									599 text  · 
+									600 link Description: DMN: decision rules, Value: omg.org/spec/DMN/1.5/
+									601 text  · 
+									602 link Description: W3C PROV: evidence provenance, Value: w3.org/TR/prov-primer/
+									603 text  · 
+									604 link Description: World Bank: rated criteria and lifecycle costs, Value: worldbank.org/en/about/rated-criteria
+									605 text  · 
+									606 link Description: Government Analysis Function: MCDA, Value: analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/
+									607 text  · 
+									608 link Description: NIST: AI risk management, Value: nist.gov/itl/ai-risk-management-framework
+								609 text A proposed same-image API and case worker share persistent case records, source files, outbox and accounting receipts on one host. A separate finite public-collection worker remains isolated from private cases and mailbox access. One validated runtime model is accessed through Model Service; K2 is the preferred candidate family, not a validated endpoint. Buyer, operator, data/model owner and release-owner responsibilities govern access, incidents and release. Record outbound intents, reconcile uncertain sends and recheck current authority before execution. Evaluate workload, failures, monitoring and backup/rollback in separate development, replay and permitted pilot environments; simulation alone cannot establish live sourcing value.
+							610 container Reading page 07 of 15
+								611 text ACADEMIC PLAN PAGE 
+								612 text 07
+								613 text  /  15
+							614 container 3.4 Evaluation design
+								615 heading 3.4 Evaluation design, Value: 3, ID: academic-subsection-40
+									616 text 3.4 Evaluation design
+								617 text The study will measure usable packages, mandatory-condition coverage, buyer work and corrections where observed, direct-task continuation, duplicate or unauthorized effects, recovery, stale actions, serving quality, latency, throughput and full cost including failed/incomplete work. The unchanged controller study compares four systems: a fixed sourcing workflow; a general agent with case isolation, versioning and retrieval; full context refresh; and the same agent with ACC. Match model, tools, evidence and total operating budget. Preserve 40 episodes: 12 development, 8 validation and 20 held-out cases; 20 cases × 4 variants × 3 repeats gives 240 main runs.
+								618 text Compare adaptive and fixed interventions and full refresh using the same agent and evidence store. Count missed errors, unnecessary interventions and all recovery cost; budget ablations separately from the 240 main runs. Retain the stronger simpler baseline unless adaptation justifies its quality and full cost. Structured-event tests isolate runtime behavior independently of NLP progress; real-model calls establish model-facing serving measurements. Freeze acceptance limits, labels and resources before held-out execution. Reduced buyer effort and any advantage over SAP remain hypotheses, not reported results.
+							619 container 3.5 Course requirements and sources
+								620 heading 3.5 Course requirements and sources, Value: 3, ID: academic-subsection-43
+									621 text 3.5 Course requirements and sources
+								622 text Artificial Intelligence in Production · Prof. Manzoor
+								623 table
+									624 row
+										625 cell
+											626 text Item
+										627 cell
+											628 text Recorded requirement
+									629 container
+										630 row
+											631 cell
+												632 text Timing
+											633 cell
+												634 text 30 September 2026 · 00:00 (LMS display; timezone unspecified)
+										635 row
+											636 cell
+												637 text Submission
+											638 cell
+												639 text Proposal with 11 sections and a published rubric. File format, page limit and team size are not stated.
+										640 row
+											641 cell
+												642 text Ownership
+											643 cell
+												644 text Project team size not stated in the proposal brief
+								645 container
+									646 link Description: Official brief, Value: 127.0.0.1:4363/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md
+									647 text  · 
+									648 link Description: Syllabus, Value: 127.0.0.1:4363/src/ai-project/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf
+									649 text  · 
+									650 link Description: Course plan, Value: 127.0.0.1:4363/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md
+							651 container Reading page 08 of 15
+								652 text ACADEMIC PLAN PAGE 
+								653 text 08
+								654 text  /  15
+							655 heading 4. Full individual capstone, Value: 2, ID: academic-section-4
+								656 text 4.
+								657 text Full individual capstone
+							658 container 4.1 Academic purpose and individual contribution
+								659 heading 4.1 Academic purpose and individual contribution, Value: 3, ID: academic-subsection-49
+									660 text 4.1 Academic purpose and individual contribution
+								661 text The later individual capstone is the complete sourcing project, including the model. It integrates market research, autonomous routine supplier communication, offer comparison, accumulated supplier and pricing knowledge, and the inference-time Adaptive Context Controller. A separate SFT and DPO study tests model specialization while holding the ACC fixed.
+								662 text The capstone will deliver the integrated system and a reviewed sourcing-decision dataset. Any inherited Fall work must be attributed and reused only under applicable faculty conditions. New individual integration and fresh system and model evaluation across the four specialist roles must demonstrate the capstone contribution.
+							663 container 4.2 Model-specialization question
+								664 heading 4.2 Model-specialization question, Value: 3, ID: academic-subsection-52
+									665 text 4.2 Model-specialization question
+								666 text Working model-specialization study title:
+								667 text Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing
+								668 text Focused model-training question:
+								669 text Does preference-based adaptation of K2 improve evidence-grounded sourcing decisions beyond supervised fine-tuning, particularly when supplier terms are conditional, revised, conflicting, or incomplete?
+								670 text Hypothesis:
+								671 text Preference-based adaptation will reduce unsupported conclusions and mandatory-condition errors while improving appropriate clarification and escalation behavior.
+							672 container Reading page 09 of 15
+								673 text ACADEMIC PLAN PAGE 
+								674 text 09
+								675 text  /  15
+							676 container 4.3 Method and evidence
+								677 heading 4.3 Method and evidence, Value: 3, ID: academic-subsection-56
+									678 text 4.3 Method and evidence
+								679 text Select one feasible K2 starting checkpoint after checking its licence, sourcing-task quality, response and tool format, training resources and serving requirements. Base K2 means that selected version before this project’s sourcing-specific training; it may already include general instruction or reasoning training. Use a strong prompt, then create one SFT checkpoint from reviewed sourcing demonstrations. From that same SFT checkpoint, create two alternatives: SFT plus DPO, and further SFT on the preferred answers without DPO. Keep the ACC policy, tools, response format, assessment thresholds and any model used for assessment fixed. Evaluation will use fresh cases, with a separately budgeted transfer test where feasible. If no K2 candidate passes the gate, revise the model-family decision explicitly.
+								680 text The dataset will use permitted sourcing cases, correct demonstrations and preferred and rejected alternatives with decision-time evidence and reviewer judgments. Fresh capstone cases will remain separate from both Fall studies, and related requests, suppliers and revision chains will be grouped to prevent leakage. The author will lead domain review; a second reviewer, data permissions, review capacity and compute remain unconfirmed.
+							681 container 4.4 Evaluation design
+								682 heading 4.4 Evaluation design, Value: 3, ID: academic-subsection-59
+									683 text 4.4 Evaluation design
+								684 text The complete system will be evaluated on usable sourcing packages, mandatory-condition coverage, buyer intervention, recovery and full operating cost using fresh cases. Individual decision tests give every model the same request, decision-time evidence and permitted actions. Complete workflow tests share starting records, permitted sources, replayed event schedules, communication opportunities and operating limits; later evidence may differ because model choices can lead to different searches or follow-ups.
+								685 text Compare four versions built from one selected K2 starting checkpoint: strong-prompt base; the same base after SFT; the same SFT checkpoint plus DPO; and the same SFT checkpoint trained further on the preferred answers without DPO. Score unsupported conclusions, mandatory-condition errors, appropriate, missed and unnecessary clarification or escalation, ordinary-case regressions, sourcing-package quality and full cost. The fourth alternative tests benefit beyond more preferred-answer SFT, but DPO also uses rejected answers and preference relationships, so it cannot isolate every training-information difference. Accumulated knowledge will be evaluated separately so it cannot be mistaken for a training benefit.
+								686 text The prompted or supervised baseline will be retained if DPO fails to improve held-out decision quality enough to justify its full cost, causes unacceptable regressions or lacks credible independent evaluation. Negative and inconclusive outcomes will be reported. Final scope and supervision remain unconfirmed.
+							687 container Reading page 10 of 15
+								688 text ACADEMIC PLAN PAGE 
+								689 text 10
+								690 text  /  15
+							691 container 4.5 Course requirements and sources
+								692 heading 4.5 Course requirements and sources, Value: 3, ID: academic-subsection-63
+									693 text 4.5 Course requirements and sources
+								694 text Individual Capstone & Supervision · Prof. Manzoor · prospective supervisor
+								695 table
+									696 row
+										697 cell
+											698 text Item
+										699 cell
+											700 text Recorded requirement
+									701 container
+										702 row
+											703 cell
+												704 text Timing
+											705 cell
+												706 text Act soon · exact date not supplied
+										707 row
+											708 cell
+												709 text Suggested preparation
+											710 cell
+												711 text Suggested preparation (internal plan): develop the complete integrated sourcing project, including model specialization, for discussion, covering the business problem, individual technical contribution, implementation and deployment path, fresh evaluation and measurable impact.
+										712 row
+											713 cell
+												714 text Ownership
+											715 cell
+												716 text Individual project; supervisor and committee not confirmed
+								717 container
+									718 link Description: Supervision message, Value: 127.0.0.1:4363/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/manzoor-final-project-supervision-message.md
+									719 text  · 
+									720 link Description: Programme rules, Value: 127.0.0.1:4363/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx
+									721 text  · 
+									722 link Description: Course plan, Value: 127.0.0.1:4363/src/ai-project/PROJECTS/COURSES/FINAL_CAPSTONE.md
+							723 container Reading page 11 of 15
+								724 text ACADEMIC PLAN PAGE 
+								725 text 11
+								726 text  /  15
+							727 heading 5. What I will learn and apply, Value: 2, ID: academic-section-5
+								728 text 5.
+								729 text What I will learn and apply
+							730 container Master project-to-knowledge map
+								731 heading Master project-to-knowledge map, Value: 3, ID: academic-subsection-69
+									732 text Master project-to-knowledge map
+								733 text This master map connects the project work to the AI knowledge you will learn or apply and the evidence that will show it. The academic-home labels organize the map inside this plan; they do not replace the official syllabi or promise that every item is taught only in one course.
+								734 table
+									735 row
+										736 cell
+											737 text MAIN ACADEMIC HOME
+										738 cell
+											739 text PROJECT COMPONENT
+										740 cell
+											741 text AI KNOWLEDGE I WILL LEARN OR APPLY
+										742 cell
+											743 text EVIDENCE I WILL PRODUCE
+									744 container
+										745 row
+											746 cell
+												747 text Phase 1 · Build and evaluate the sourcing system
+										748 row
+											749 cell
+												750 text Applied NLP
+											751 cell
+												752 text 1.1 Understand requests and replies
+											753 cell
+												754 text Text processing and extraction; classification and generation; LLM prompting and structured outputs; conditional supervised classification.
+											755 cell
+												756 text Requirements and offer records with numbers, units, conditions, source passages and unresolved questions.
+										757 row
+											758 cell
+												759 text Applied NLP
+											760 cell
+												761 text 1.2 Discover suppliers and verify claims
+											762 cell
+												763 text Keyword, embedding and hybrid search; ranking; retrieval-augmented generation (RAG); entity matching; conditional supervised reranking.
+											764 cell
+												765 text Evidence-backed shortlist with explicit unknowns and measured retrieval/extraction errors.
+										766 row
+											767 cell
+												768 text AI in Production
+											769 cell
+												770 text 1.3 Run sourcing and communication
+											771 cell
+												772 text Agentic AI, reasoning and tool use; workflow reliability and persistence; rule-based reasoning and numerical validation.
+											773 cell
+												774 text Traceable conversations and recommendation or explained incomplete result, with retry and duplicate-send tests.
+										775 row
+											776 cell
+												777 text AI in Production
+											778 cell
+												779 text 1.4 Keep decisions current
+											780 cell
+												781 text Context and executive control: NLP/retrieval construct state, assessment produces signals, ACC selects a bounded response, runtime validates and executes.
+											782 cell
+												783 text Intervention records tying changed evidence to rechecked decisions.
+										784 row
+											785 cell
+												786 text AI in Production
+											787 cell
+												788 text 1.5 Deploy and protect
+											789 cell
+												790 text System architecture and containers; model/mailbox/storage APIs; security, privacy and governance; human–AI interaction.
+											791 cell
+												792 text Working service with case access, tool limits, buyer clarification and inspectable evidence.
+										793 row
+											794 cell
+												795 text AI in Production
+											796 cell
+												797 text 1.6 Monitor and maintain
+											798 cell
+												799 text Monitoring and observability; MLOps/LLMOps version, release, reproduction and rollback controls.
+											800 cell
+												801 text Actionable alerts, experiment records and tested releases with recovery.
+							802 container Reading page 12 of 15
+								803 text ACADEMIC PLAN PAGE 
+								804 text 12
+								805 text  /  15
+							806 container Master project-to-knowledge map
+								807 table
+									808 row
+										809 cell
+											810 text MAIN ACADEMIC HOME
+										811 cell
+											812 text PROJECT COMPONENT
+										813 cell
+											814 text AI KNOWLEDGE I WILL LEARN OR APPLY
+										815 cell
+											816 text EVIDENCE I WILL PRODUCE
+									817 row
+										818 cell
+											819 text AI in Production
+										820 cell
+											821 text 1.7 Test quality, capacity and cost
+										822 cell
+											823 text Evaluation and robustness; hallucination/unsupported-claim checks; scaling and inference economics; controlled experiments.
+										824 cell
+											825 text Matched baseline results for accuracy, completion, recovery, response time, token use and full cost.
+									826 container
+										827 row
+											828 cell
+												829 text Phase 2 · Build reusable knowledge and reviewed experience
+										830 row
+											831 cell
+												832 text Shared foundation
+											833 cell
+												834 text 2.1 Maintain supplier and pricing knowledge
+											835 cell
+												836 text Data engineering, source-linked knowledge stores, memory retrieval and freshness checks.
+											837 cell
+												838 text Reusable supplier and price history with dates, versions, access limits and original sources.
+										839 row
+											840 cell
+												841 text Shared foundation
+											842 cell
+												843 text 2.2 Prepare reviewed examples
+											844 cell
+												845 text Dataset design and annotation; human feedback and preference data; reviewer agreement and basic bias checks.
+											846 cell
+												847 text Permitted demonstrations and preference pairs with reasons, corrections, alternatives and reviewer judgments.
+										848 row
+											849 cell
+												850 text Shared foundation
+											851 cell
+												852 text 2.3 Keep evaluation independent
+											853 cell
+												854 text Grouped train/development/test splits, time cutoffs and leakage prevention.
+											855 cell
+												856 text Reserved cases with documented separation and overlap checks.
+										857 row
+											858 cell
+												859 text Later capstone
+											860 cell
+												861 text 2.4 Test accumulated knowledge — conditional
+											862 cell
+												863 text Chronological knowledge-growth evaluation with fixed model/controller and collection/freshness cost.
+											864 cell
+												865 text Evidence of whether prior verified records improve later requests.
+									866 container
+										867 row
+											868 cell
+												869 text Phase 3 · Later post-training model specialization and evaluation
+										870 row
+											871 cell
+												872 text Later capstone
+											873 cell
+												874 text 3.1 Train candidate models
+											875 cell
+												876 text Transfer learning and SFT; DPO; conditional LoRA; reproducible training experiments and compute measurement.
+											877 cell
+												878 text Versioned base, supervised and preference-trained candidates/adapters with settings, checkpoints, memory, time and cost.
+										879 row
+											880 cell
+												881 text Later capstone
+											882 cell
+												883 text 3.2 Evaluate learned decisions
+											884 cell
+												885 text Controlled base/SFT/DPO comparison; same-example control; uncertainty; performance in new settings and gains from additional training data, where feasible.
+											886 cell
+												887 text Held-out gains or regressions, plus separately feasible transfer and data-growth results.
+										888 row
+											889 cell
+												890 text Later capstone
+											891 cell
+												892 text 3.3 Release a tested model
+											893 cell
+												894 text Model serving, privacy/regression gates, limited pilot and rollback.
+											895 cell
+												896 text Versioned service or a documented decision to retain the baseline.
+							897 container Reading page 13 of 15
+								898 text ACADEMIC PLAN PAGE 
+								899 text 13
+								900 text  /  15
+							901 container Master project-to-knowledge map
+								902 text Sources retained with the table: Applied NLP syllabus, AI in Production syllabus and the AI Brain concept map. Conditional items still depend on data, compute and separately funded evaluation.
+							903 container Reading page 14 of 15
+								904 text ACADEMIC PLAN PAGE 
+								905 text 14
+								906 text  /  15
+							907 heading 6. First implementation and access, Value: 2, ID: academic-section-6
+								908 text 6.
+								909 text First implementation and access
+							910 container The starting scope
+								911 heading The starting scope, Value: 3, ID: academic-subsection-74
+									912 text The starting scope
+								913 text The full workflow is preserved, with one category, one jurisdiction, one mailbox and one primary document language as the first implementation. Real requests/quotes, permitted source access, test contacts, annotation capacity and API funding remain unconfirmed.
+							914 container First milestone
+								915 heading First milestone, Value: 3, ID: academic-subsection-76
+									916 text First milestone
+								917 text Inspect one authentic, shareable request and its quotations or correspondence; choose one category, confirm source/mailbox access and reproduce a complete sandbox workflow before assessing adaptive control.
+							918 link Description: Back to project title ↑, Value: 127.0.0.1:4363/src/ai-project/index.html?return=%2F%3Fview%3Dabout%26section%3Dagents%26agent%3Dcommercial%26mode%3Dexplanation#projects-title
+							919 container Reading page 15 of 15
+								920 text ACADEMIC PLAN PAGE 
+								921 text 15
+								922 text  /  15
+					397 container Project record
+						398 heading Project record, Value: 2, ID: project-record-title
+							399 text Project record
+						400 text Active Master v3.0 · v2.9, v2.8, v2.7, v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Checked-in retrieval remains BM25/off; any separately approved local trial retains its own exact scope. Independent quality promotion remains pending. Live communication retains separate release gates. The preserved approved Master v2.9 PDF follows the 50-page A4 design. PPT retains its earlier edition. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.
+
+The focused UI element is 53 tab (selected, settable, boolean) 03 Supporting, Value: 1, ID: sourcing-tab-appendix

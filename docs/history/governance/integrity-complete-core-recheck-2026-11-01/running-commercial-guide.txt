@@ -1,0 +1,87 @@
+Browser tab: 13, Title: "Saqr · Autonomous Sourcing Intelligence", URL: "http://127.0.0.1:4363/?view=about&section=agents&agent=commercial&mode=explanation".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 95-112, 146-171
+~1 AXWebArea Saqr · Autonomous Sourcing Intelligence, URL: 127.0.0.1:4363/?view=about&section=agents&agent=commercial&mode=explanation
+~	2 link Description: Skip to sourcing workspace, Value: 127.0.0.1:4363/?view=about&section=agents&agent=commercial&mode=explanation#workspace
+~				43 container Commercial Intelligence
+~						54 text SPECIALIST RESPONSIBILITY
+~						55 heading Commercial Intelligence, Value: 2, ID: agent-guide-title
+~							56 text Commercial Intelligence
+~						57 text Checks offer details, compares supported costs and explains the available decision.
+~						61 text Keeps quantities, coverage, exclusions, validity and price conditions visible. It compares offers against the same confirmed purchasing need.
+~								68 text Structured offer terms linked to source passages.
+~								71 text Checked calculations and an explained comparison.
+~								74 text A recommendation with missing terms, assumptions and buyer decisions visible.
+~						78 text The buyer chooses the supplier and owns every commercial commitment. A recommendation cannot award, purchase, sign or pay.
+~						82 text Missing terms return to Outreach. A revised offer returns to source checks and calculations. Changed requirements repeat the affected supplier and offer checks.
+~					83 container From quotations to an explained comparison
+~							85 heading From quotations to an explained comparison, Value: 3, ID: agent-guide-map-title
+~								86 text From quotations to an explained comparison
+~						88 container From quotations to an explained comparison
+~							89 heading Current offers and confirmed requirements, Value: 4
+~								90 text Current offers and confirmed requirements
+~							91 text Include source documents, revisions and the buyer’s preferences.
+~									94 heading 1. Keep each term with its source, Value: 4
++										95 text 1. Keep each term with its source
++									96 text Separate quoted facts, interpretations, exclusions and unanswered questions.
++								97 container
++									98 heading 2. Check the supported arithmetic, Value: 4
++										99 text 2. Check the supported arithmetic
++									100 text Use explicit quantities, rates and charging bases. Do not invent a missing currency or tax basis.
++								101 container
++									102 heading 3. Check what can be compared, Value: 4
++										103 text 3. Check what can be compared
++									104 text Apply mandatory conditions first. Incomplete or outdated support remains visible.
++								105 container
++									106 heading 4. Compare equivalent terms, Value: 4
++										107 text 4. Compare equivalent terms
++									108 text Use supported same-currency totals and the buyer’s stated preferences.
++								109 container
++									110 heading 5. Explain the available choice, Value: 4
++										111 text 5. Explain the available choice
++									112 text Show the basis, limitations and any clarification needed before a decision.
+~								114 heading An explained commercial decision package, Value: 4
+~									115 text An explained commercial decision package
+~								116 text The buyer can decide, request clarification or stop.
+~							124 container Read the offers
+~								125 text Read the offers
+~							126 text Keep original documents, exact terms and later revisions.
+~							127 container Check the figures
+~								128 text Check the figures
+~							129 text Calculate supported quantities, rates, fees, discounts and tax with explicit arithmetic.
+~							130 container Check comparability
+~								131 text Check comparability
+~							132 text Apply mandatory conditions before price and preferences. Keep unknown currency or charging bases unresolved.
+~							133 container Explain the choice
+~								134 text Explain the choice
+~							135 text Show the result and its limitations using current evidence.
+~							140 container A price basis or term is missing
+~								141 text A price basis or term is missing
+~							142 text Prepare a specific clarification through Outreach.
+~							143 container An offer or requirement changes
+~								144 text An offer or requirement changes
+~							145 text Recalculate and repeat the affected comparison.
++					146 container Example
++						147 heading Example, Value: 3, ID: agent-guide-example
++							148 text Example
++						149 text Two photography offers quote different coverage hours. The comparison shows that difference and any missing extra-hour rate. It cannot call the lower headline price the better offer without checking equivalent coverage.
++					150 container What is built and what remains
++						151 heading What is built and what remains, Value: 3, ID: agent-guide-status
++							152 text What is built and what remains
++						153 container
++							154 text Built:  Offer extraction, source checks, exact decimal calculations and same-currency comparisons are implemented. Quantity comes from an unambiguous source-backed purchase line; explicit quantities, durations, units, rates and totals must remain attached to their source; package and mixed-line quantities are not automatically summed. Ambiguous or expired validity blocks the offer and its offer-specific facts; date-only terms need a confirmed timezone. Retain the whole validity sentence, including any negation or condition. Unparsed or conditional terms need clarification. A start or issue date does not establish expiry. Relative terms need clarification. Complete timestamp offsets are checked without dropping a suffix; conflicting zones and ambiguous local times need clarification. Qualified suppliers and comparable offers have separate minimum counts. Results and condition checks save together; changed inputs or elapsed validity require a fresh comparison. A saved offer stays saved if automatic comparison cannot refresh. Supported historical price information can provide context; it does not prove a current market price.
++						155 container
++							156 text Still to establish:  Independent decision-package quality and measured buyer benefit remain outstanding. No automatic external pricing benchmark is established.
++					157 container
++						158 heading Shared support and technical terms, Value: 3
++							159 text Shared support and technical terms
++						160 heading The same case throughout, Value: 3
++							161 text The same case throughout
++						162 text Requirements, evidence, supplier questions, offers and earlier versions stay together. Current access, source dates and buyer instructions are checked before affected work continues.
++						163 heading One shared Model Service, Value: 3
++							164 text One shared Model Service
++						165 text Language interpretation and permitted reasoning use the shared Model Service. Sending case data to an external provider requires current approval for that data, task and receiving service. Code checks permission, limits, calculations and allowed actions.
++						166 heading Context checks, Value: 3
++							167 text Context checks
++						168 text Where connected, the Adaptive Context Controller (ACC) checks whether the working information needs attention. It can continue, retrieve relevant evidence, rebuild the working context, revise the proposed action, ask for clarification, refer a decision to a person or stop. The workflow still checks whether an action is allowed. Not every current path calls this controller. This guide explains the current build. It starts no collection, model request, message or purchase.
+The focused UI element is 30 container workspace

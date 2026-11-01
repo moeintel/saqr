@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "software": {
+    "backend": {
+      "tests": 3228,
+      "passed": 3226,
+      "skipped": 2,
+      "failed": 0,
+      "errors": 0,
+      "collected_files": 194,
+      "unique_collected_ids": 3228,
+      "complete_collection_matches_by_file_group_and_test_name": true,
+      "skips": [
+        {
+          "test": "test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-v6-intake-brief-json_object]",
+          "reason": "Preparation has no display-title derivative"
+        },
+        {
+          "test": "test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-v7-intake-brief-json_object]",
+          "reason": "Preparation has no display-title derivative"
+        }
+      ]
+    },
+    "web": {
+      "tests": 1082,
+      "passed": 1082,
+      "failed": 0,
+      "syntax": "passed",
+      "build": "passed"
+    },
+    "new_backend_cases": 26,
+    "focused_passed": 148,
+    "protected_hashes": 89,
+    "source_test_hashes_preserved": 997,
+    "source_backed_api_scenarios": 16,
+    "provider_calls": 0,
+    "intermediate_failures": "Preserved outside Git; resolved whole-paragraph overcapture, buyer charging-review compatibility, empty-line fallback and report-link creation order. No suppressed regression or altered business threshold."
+  },
+  "operation": "OPERATION.json",
+  "plan": "PLAN_COVERAGE.json",
+  "new_findings": "NEW_FINDINGS.json",
+  "runtime_commit": "d91eaf6ffdfc0405542649e03badb87469a078be",
+  "source_predecessor": "296fe28bae8e9fc529245ee75d185161f17449e1",
+  "private_predecessor": "bdefb48958e4f76d35855df4b1ddb795c66940be",
+  "independent_acceptance": "not established; see Master coverage table",
+  "final_documentation_checks_passed": 16,
+  "external_raw_test_artifacts": "/Users/moe/.codex/visualizations/2026/11/01/01a196b2-6f20-7f03-8766-75e612ef937d/saqr-complete-core-recheck-2026-11-01"
+}

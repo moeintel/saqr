@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: historical Master/map alignment retains exact approved successors and locked sources
+ok 1 - historical Master/map alignment retains exact approved successors and locked sources
+  ---
+  duration_ms: 308.0555
+  type: 'test'
+  ...
+# Subtest: historical alignment preserves all 98 original identities, choices, relationships and percentages
+ok 2 - historical alignment preserves all 98 original identities, choices, relationships and percentages
+  ---
+  duration_ms: 9.565917
+  type: 'test'
+  ...
+# Subtest: preserved Master v2.7 and course map use the approved names without implying faculty approval
+ok 3 - preserved Master v2.7 and course map use the approved names without implying faculty approval
+  ---
+  duration_ms: 2.432
+  type: 'test'
+  ...
+# Subtest: current Master projections agree; map fingerprints retain their exact recorded cutoff
+ok 4 - current Master projections agree; map fingerprints retain their exact recorded cutoff
+  ---
+  duration_ms: 29.435209
+  type: 'test'
+  ...
+# Subtest: dated physical cleanup preserves every moved byte, protected lookup and directory alias
+ok 5 - dated physical cleanup preserves every moved byte, protected lookup and directory alias
+  ---
+  duration_ms: 1765.908333
+  type: 'test'
+  ...
+# Subtest: current Production package has one active proposal and eleven direct Master requirement mappings
+ok 6 - current Production package has one active proposal and eleven direct Master requirement mappings
+  ---
+  duration_ms: 2.709709
+  type: 'test'
+  ...
+# Subtest: current course states agree with the catalogue while preserving personal choices and supplied dates
+ok 7 - current course states agree with the catalogue while preserving personal choices and supplied dates
+  ---
+  duration_ms: 15.790209
+  type: 'test'
+  ...
+# Subtest: current entry points resolve and ordinary search separates current work from preserved history
+ok 8 - current entry points resolve and ordinary search separates current work from preserved history
+  ---
+  duration_ms: 87.421417
+  type: 'test'
+  ...
+# Subtest: current support links retain the ten official sources and two assessment-boundary references
+ok 9 - current support links retain the ten official sources and two assessment-boundary references
+  ---
+  duration_ms: 0.672333
+  type: 'test'
+  ...
+# Subtest: current component audit credits only five supported parts and preserves all 98 fixed rubrics
+ok 10 - current component audit credits only five supported parts and preserves all 98 fixed rubrics
+  ---
+  duration_ms: 37.959667
+  type: 'test'
+  ...
+# Subtest: dated component evidence, compact predecessor and original source cutoffs stay exact
+ok 11 - dated component evidence, compact predecessor and original source cutoffs stay exact
+  ---
+  duration_ms: 27.215375
+  type: 'test'
+  ...
+# Subtest: Master PDF uses the approved v2.9 export on initial load and tab switches
+ok 12 - Master PDF uses the approved v2.9 export on initial load and tab switches
+  ---
+  duration_ms: 25.914208
+  type: 'test'
+  ...
+# Subtest: the Master PDF update preserves other proposal and historical download targets
+ok 13 - the Master PDF update preserves other proposal and historical download targets
+  ---
+  duration_ms: 33.699583
+  type: 'test'
+  ...
+# Subtest: current entry points link one maintained capability and evidence account
+ok 14 - current entry points link one maintained capability and evidence account
+  ---
+  duration_ms: 2.780542
+  type: 'test'
+  ...
+# Subtest: current local-upgrade and privacy statements cite the measured snapshot without granting new authority
+ok 15 - current local-upgrade and privacy statements cite the measured snapshot without granting new authority
+  ---
+  duration_ms: 1.581167
+  type: 'test'
+  ...
+# Subtest: historical summary publication preserves locked authorities, approved guide code and every predecessor
+ok 16 - historical summary publication preserves locked authorities, approved guide code and every predecessor
+  ---
+  duration_ms: 7.300125
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2425.887709
