@@ -12,6 +12,8 @@
 | Runbook | [docs/runbook.md](docs/runbook.md) | Operate, stop, recover and upgrade within authority. |
 | Course map | [course-map.html](course-map.html) | Daily course reading; links to the same approved plan and execution record. |
 
+[Technical journey mind map](docs/journey-map/index.html) is the professor-facing implementation explainer: four roles, Research and Qualification inside Supplier Intelligence, technical contracts and a source-pinned Master crosswalk. [Editable sources and rebuild instructions](docs/journey-map/README.md). It is derived guidance; the five main documents above retain their authority.
+
 [Repository authority](docs/REPOSITORY_AUTHORITY.md) explains precedence and maintenance. [History](docs/history/README.md) holds earlier drafts, dated reviews, approvals and evidence. Historical material is excluded from ordinary current-document searches and grants no new execution authority.
 
 ## Current status

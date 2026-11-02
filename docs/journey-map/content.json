@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "title": "Saqr — technical sourcing journey",
+  "date": "2026-11-02",
+  "audience": "Faculty and technical reviewers",
+  "role_flow": [
+    "lead",
+    "supplier_intelligence",
+    "supplier_engagement",
+    "commercial_intelligence"
+  ],
+  "capabilities": [
+    "brief",
+    "research",
+    "qualification",
+    "outreach",
+    "comparison"
+  ],
+  "nodes": {
+    "lead": {
+      "heading": "Sourcing Lead",
+      "owner": "lead",
+      "purpose": "Prepare the buying brief or coordinate an explicitly delegated case. Independent specialist use remains available.",
+      "features": [
+        [
+          "Brief and versioned requirements",
+          "Persist the original goal, selected documents, source-linked proposed facts, buyer context and unknowns. The buyer confirms supplier conditions through version-bound commands."
+        ],
+        [
+          "Finite coordination",
+          "An explicit envelope binds actor, scope, permitted actions, decision/work-item ceilings and absolute deadline. The Lead selects opaque eligible native options; it does not invent executable arguments."
+        ],
+        [
+          "Current support and continuation",
+          "Substantive new strategy prose receives a separate complete support review. Native continuation can progress compatible work without another model decision. Failed review, missing evidence or exhausted limits produces a visible hold."
+        ]
+      ],
+      "boundary": "Advisory chat cannot confirm requirements, delegate a case, establish supplier capability or grant action authority.",
+      "sources": [
+        "backend/src/saqr/storage/working_brief.py",
+        "backend/src/saqr/workflows/goal_runner.py",
+        "backend/src/saqr/workflows/coordination.py",
+        "backend/src/saqr/workflows/lead_decision.py"
+      ]
+    },
+    "supplier_intelligence": {
+      "heading": "Supplier Intelligence",
+      "owner": "supplier_intelligence",
+      "purpose": "One specialist role contains two independently usable tools: Research and Qualification. The internal handoff retains case, versions, source authority, evidence and gaps.",
+      "features": [
+        [
+          "Research",
+          "Index-first discovery, optional permitted retrieval/reranking, separately authorized collection, complete source/claim review and reviewed candidate handoff."
+        ],
+        [
+          "Qualification",
+          "Deterministic condition-by-condition pass, fail or unknown using current supplier evidence and confirmed requirements."
+        ],
+        [
+          "Independent entry",
+          "A buyer can use Research or Qualification directly. A Research relevance score or candidate handoff never becomes a supplier pass automatically."
+        ]
+      ],
+      "boundary": "Qualification is inside Supplier Intelligence. It is neither a fifth role nor another model server.",
+      "sources": [
+        "backend/src/saqr/contracts/agent_roles.json",
+        "backend/src/saqr/workflows/market_research.py",
+        "backend/src/saqr/agents/qualification.py"
+      ]
+    },
+    "research": {
+      "heading": "Research — inside Supplier Intelligence",
+      "owner": "supplier_intelligence",
+      "purpose": "Find current source-linked candidates through permitted saved records and reviewed public information. Relevance and textual support remain distinct from qualification.",
+      "features": [
+        [
+          "Mandatory index-first checkpoint",
+          "Confirm scope and inspect saved-case, private-directory and permitted public-index pools. Bind a durable receipt. Results/zero, denied, disabled, failed and out-of-scope states remain distinct."
+        ],
+        [
+          "Retrieval and optional ranking",
+          "BM25 provides lexical retrieval. Optional reviewed local embeddings support hybrid retrieval/RRF; optional TinyBERT reorders candidates behind Model Service. Resolve permissions before caches, text, vectors, ranking and delivery limits."
+        ],
+        [
+          "RAG and complete review",
+          "Pass permitted exact passages and citations to the model. A fresh call to the same model reviews every final material statement in bounded batches. Native validation checks exact records, sources, requirement coverage and current review identity."
+        ],
+        [
+          "Explicit collection branch",
+          "Only a current public coverage gap plus reviewed recipe/source permissions and finite limits can authorize a separate collection job. Trusted hubs and sampled Common Crawl catalogue/archive observations lead to admitted current-site checks. Collection opens no model, private case or mailbox."
+        ],
+        [
+          "Refresh and handoff",
+          "Publish admitted source records to the index; explicitly refresh/re-query research. Every admitted collection item needs inspection. Changed findings invalidate review. Partial findings and supplier-only questions remain visible; reviewed publication rechecks current rights and versions atomically."
+        ]
+      ],
+      "boundary": "A new index timestamp is not a source observation date. Local ranking, source counts and a successful review do not prove supplier truth or independent quality. Unknown buyer details block dependent claims, not all saved-record exploration.",
+      "sources": [
+        "backend/src/saqr/workflows/research_order.py",
+        "backend/src/saqr/workflows/research_methods.py",
+        "backend/src/saqr/workflows/hybrid_retrieval.py",
+        "backend/src/saqr/workflows/reranking.py",
+        "backend/src/saqr/workflows/supplier_collection.py",
+        "backend/src/saqr/storage/supplier_index.py"
+      ]
+    },
+    "qualification": {
+      "heading": "Qualification — inside Supplier Intelligence",
+      "owner": "supplier_intelligence",
+      "purpose": "Check each supplier against the current buyer-confirmed requirements. Research and Qualification are separate tools within the same role.",
+      "features": [
+        [
+          "Mandatory conditions first",
+          "Native code checks every applicable mandatory requirement before preferences or price ranking. The outcome for an unsupported condition remains unknown."
+        ],
+        [
+          "Exact provenance and meaning",
+          "Retain requirement keys, supplier identity, source/evidence references, full conditions, quantity, unit, scope and applicable validity. Buyer requirements do not establish supplier capability."
+        ],
+        [
+          "Current publication",
+          "Bind the result to captured requirement/evidence state and evaluation time; recheck current rights and versions at publication. Changes or expiry invalidate dependent outcomes."
+        ],
+        [
+          "Controlled gaps",
+          "Supplier-only evidence questions can pass to Engagement; buyer decisions return to the buyer. Recorded replies and revisions trigger affected checks again."
+        ]
+      ],
+      "boundary": "Similarity, supplier counts, suffix/location hints and model assertions cannot waive a mandatory condition. No standalone Qualification Agent exists in the current role contract.",
+      "sources": [
+        "backend/src/saqr/contracts/agent_roles.json",
+        "backend/src/saqr/agents/qualification.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/storage/document_coverage.py"
+      ]
+    },
+    "supplier_engagement": {
+      "heading": "Supplier Engagement & Negotiation",
+      "owner": "supplier_engagement",
+      "purpose": "Prepare supplier-specific RFQs, clarification and negotiation drafts; retain permitted exchanges and offer revisions in the same case.",
+      "features": [
+        [
+          "Controlled drafts",
+          "Use current confirmed requirements and supplier-only gaps. Check recipients, allowed actions, concession limits, rounds, deadlines and exact current source/mandate versions."
+        ],
+        [
+          "Phase 1 exchange boundary",
+          "Use sandbox exchanges and separately reviewed raw/manual replies where permitted. Goal-first supplier sending remains disabled. Drafting and recording confer no permission to deliver."
+        ],
+        [
+          "Versioned event loop",
+          "Save the original reply and proposed interpretation separately. Source-linked evidence and offer revisions return to Supplier Intelligence/Qualification and Commercial Intelligence for reassessment."
+        ]
+      ],
+      "boundary": "Live Outlook observation, automated live interpretation/negotiation and approved final notices remain Phase 2 work with separate implementation, permission and release gates. Award, signing, purchasing and payment are excluded.",
+      "sources": [
+        "backend/src/saqr/workflows/outbox.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/integrations/mailbox/sandbox.py",
+        "backend/src/saqr/language/extraction/commercial.py"
+      ]
+    },
+    "commercial_intelligence": {
+      "heading": "Commercial Intelligence",
+      "owner": "commercial_intelligence",
+      "purpose": "Extract supported offer terms, check eligibility and calculate comparable commercial options using native arithmetic and buyer criteria.",
+      "features": [
+        [
+          "Source-bound offer extraction",
+          "Retain full text and revisions. Validate quantities, units, scope, currencies, charges, conditions and validity/expiry. Conflicts require explicit review/supersession; no fuzzy numeric repair or implicit currency conversion."
+        ],
+        [
+          "Deterministic comparison",
+          "Use exact decimal arithmetic for supported quantities, rates, applicable charges and stated tax. Missing costs stay unknown. Mandatory gates precede preferences and commercial ranking."
+        ],
+        [
+          "Independent completion minima",
+          "Count currently qualified suppliers and fully comparable eligible offers separately against their configured minima; retain each shortfall and other readiness blockers."
+        ],
+        [
+          "Fresh recommendation basis",
+          "Bind results to current requirements, evidence, permissions and evaluation time. Changed sources, replies, requirements, rights or time-only expiry invalidate dependent packages. Quoted, accepted and paid prices remain distinct."
+        ]
+      ],
+      "boundary": "Return a supported comparison or an explained incomplete/HOLD outcome. A cheap offer, advisory reply or saved package cannot authorize an award or prove realized savings.",
+      "sources": [
+        "backend/src/saqr/agents/commercial_comparison.py",
+        "backend/src/saqr/agents/commercial_ranking.py",
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/workflows/case_flow.py"
+      ]
+    },
+    "buyer": {
+      "heading": "Buyer decision and return paths",
+      "owner": null,
+      "purpose": "Inspect mandatory-condition findings, supported comparable amounts, criteria/weights, trade-offs and unresolved costs. The human buyer owns requirements, exceptions and commitments.",
+      "features": [
+        [
+          "Outcome",
+          "A supported current decision package or a correctly explained Partial/Blocked/Needs-buyer result. A correct incomplete outcome is useful but is not a completed study package."
+        ],
+        [
+          "Requirement change",
+          "Return to buyer confirmation, retain a new requirement version, invalidate affected dependent work and repeat the required checks."
+        ],
+        [
+          "Supplier change",
+          "Record new evidence or revised offers, then repeat affected Qualification and Commercial checks. Missing supplier facts return to controlled questions; public evidence gaps return to Research."
+        ],
+        [
+          "Final authority",
+          "The buyer can request clarification, approve a permitted next step or stop. Saqr cannot autonomously award, sign, purchase or pay."
+        ]
+      ],
+      "boundary": "Buyer decision is a human boundary, not a fifth specialist role. Direct specialist entry and finite delegation remain separate choices.",
+      "sources": [
+        "backend/src/saqr/controls/mandate.py",
+        "backend/src/saqr/workflows/action_readiness.py",
+        "backend/src/saqr/storage/repository.py"
+      ]
+    }
+  },
+  "contracts": [
+    {
+      "title": "One durable case and event history",
+      "body": "The private directory retains 157 fields across eight contracts, with native case/directory rights and controlled imports; broad ERP integration is outside the initial scope. SQLite and protected source files retain identities, documents, exact passages/source dates, evidence, requirement/authority versions, messages/outbox, offer revisions, decisions and usage. Material changes invalidate dependent work; original and superseded records remain inspectable.",
+      "sources": [
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/storage/database.py"
+      ]
+    },
+    {
+      "title": "One shared Model Service",
+      "body": "AccountedModelService separates language interpretation/drafting/review from deterministic controls. Reserve before transport; validate typed output and exact source identities. Metadata-only durable receipts preserve known/unknown usage. One configured runtime model is the initial design; optional local encoders/scorers share replaceable boundaries. The local reference IFM/K2-Horizon-375B-A23B configuration does not prove served revision, licence, suitability or capacity.",
+      "sources": [
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/reranking.py",
+        "backend/src/saqr/controls/provider_data.py"
+      ]
+    },
+    {
+      "title": "ACC and action admission",
+      "body": "Construct permitted current context → assess → continue / retrieve or re-ground / reconstruct / revise action / clarify / escalate / stop → native workflow validation. The initial ACC is transparent rule-based code; it cannot invent evidence, grant authority or inspect hidden reasoning. It operates at defined boundaries, not on every chat reply. Lead delegation stays bounded by scope, eligible native options, original deadline and separate decision/work-item ceilings.",
+      "sources": [
+        "backend/src/saqr/context/controller.py",
+        "backend/src/saqr/workflows/coordination_acc.py",
+        "backend/src/saqr/workflows/lead_decision.py"
+      ]
+    },
+    {
+      "title": "Access, source authority and publication",
+      "body": "Check native actor/case/record/source and destination-viewer scope before reads, limits, vectors, scoring and publication. Exact current Data Owner approval binds case-source digest, receiving model/service, task and finite expiry before external processing. Research keeps its narrower private-context boundary. Recheck late output and time-only expiry; case access and provider reachability grant no external-processing authority.",
+      "sources": [
+        "backend/src/saqr/controls/provider_data.py",
+        "backend/src/saqr/workflows/research_methods.py",
+        "backend/src/saqr/workflows/research_order.py"
+      ]
+    },
+    {
+      "title": "Baseline retrieval envelope",
+      "body": "Master §B.3 preserves 20 candidates/channel, RRF60, eight records/pool, six tool sources, five default model passages and a 25 KiB prompt limit. These count records, not suppliers; separate task-specific Brief/advisory envelopes do not remove retrieval/source gates. Public/private caches are separate. Optional unavailable, stale, partial or corrupt vector/scorer paths fall back per pool with visible reasons; permission changes stop work. No startup/query downloads or hidden hosted vector service.",
+      "sources": [
+        "backend/src/saqr/workflows/hybrid_retrieval.py",
+        "backend/src/saqr/workflows/reranking.py",
+        "backend/src/saqr/storage/vector_index.py"
+      ]
+    },
+    {
+      "title": "Workers, accounting and recovery",
+      "body": "The API and case worker share persistent state. Explicit research, finite collection and retrieval modes have separate ownership; collection/retrieval branch before constructing case/model/mailbox services. Preserve original deadlines, leases, usage and failed/uncertain attempts. Drain every relevant writer and prove owner exit before a consistent application backup; rehearse restoration on an isolated copy. Reconciliation never implies automatic resend, allowance reset or rollback over newer accounting.",
+      "sources": [
+        "backend/src/saqr/worker.py",
+        "backend/src/saqr/controls/shutdown.py",
+        "backend/src/saqr/model_service/service.py"
+      ]
+    }
+  ],
+  "evidence": [
+    [
+      "Implemented/local engineering evidence",
+      "Phase 1 is a desktop service, initially focused on Marketing & Media with bounded event-photography rehearsals; menu availability does not validate fourteen markets. Persistent cases, controlled specialist capabilities, source/authority/accounting guards, deterministic commercial controls, sandbox/manual exchange paths and executable study adapters have local engineering evidence. Exact dated results are owned by Implementation status."
+    ],
+    [
+      "Optional and gated",
+      "Hybrid retrieval and TinyBERT are implemented, with separately scoped local trial evidence. Checked-in examples remain BM25 with reranking off. Collection requires a current source/recipe/job approval. Configuration and old trials grant no new operation."
+    ],
+    [
+      "Pending independent evaluation",
+      "40 episodes (12 development /8 validation /20 held out), four policies and 240 planned main runs. A second reviewer checks 20 held-out rubrics and second-scores 80 existing outputs. Quality targets remain ≥80% usable packages, ≥90% critical-condition accuracy and ≥95% material-claim support. No diagram or test count establishes these results."
+    ],
+    [
+      "Pending operational acceptance",
+      "Target-host deployment, exact served-model attestation, arrival loads 1/2/4/8, full cost and a two-hour health rehearsal remain gated. The Master targets are acceptance criteria, not achieved guarantees. USD 400 total /USD 200 model ceilings remain intact."
+    ],
+    [
+      "Separate assessments and later work",
+      "Applied NLP retains its own adopted proposal/protocol, data/label custody and independent evaluation. The 98-topic course map is preserved. Live Outlook engagement and approved notices, tested knowledge reuse and separately resourced specialization/training are Phase 2. GPU serving experiments need their own approved finite resources. Submission and faculty acceptance are unconfirmed."
+    ]
+  ],
+  "crosswalk": [
+    {
+      "topic": "Four roles; five independent capabilities; direct entry",
+      "sections": [
+        "3.1 One case from request to decision",
+        "4.1 Phase 1 and its boundary",
+        "A.1 Duties and buyer control"
+      ],
+      "nodes": [
+        "lead",
+        "supplier_intelligence",
+        "research",
+        "qualification",
+        "supplier_engagement",
+        "commercial_intelligence"
+      ],
+      "sources": [
+        "backend/src/saqr/contracts/agent_roles.json"
+      ]
+    },
+    {
+      "topic": "Brief, buyer confirmation, source review and versions",
+      "sections": [
+        "5.1 Shared execution, controlled effects",
+        "B.2 Event flow and evidence records"
+      ],
+      "nodes": [
+        "lead"
+      ],
+      "sources": [
+        "backend/src/saqr/storage/working_brief.py",
+        "backend/src/saqr/storage/document_coverage.py"
+      ]
+    },
+    {
+      "topic": "Index-first scope/receipt and three source pools",
+      "sections": [
+        "B.3 Categories and bounded retrieval"
+      ],
+      "nodes": [
+        "research"
+      ],
+      "sources": [
+        "backend/src/saqr/workflows/research_order.py",
+        "backend/src/saqr/storage/supplier_index.py"
+      ]
+    },
+    {
+      "topic": "Separate approved finite collection, current sites and explicit re-search",
+      "sections": [
+        "B.3 Categories and bounded retrieval",
+        "C.1 Target arrangement and operating ownership"
+      ],
+      "nodes": [
+        "research"
+      ],
+      "sources": [
+        "backend/src/saqr/workflows/supplier_collection.py",
+        "backend/src/saqr/worker.py"
+      ]
+    },
+    {
+      "topic": "Optional hybrid/RRF/TinyBERT; permissions, caps and fallback",
+      "sections": [
+        "6.2 Retrieval and conditional quotation reading",
+        "B.3 Categories and bounded retrieval"
+      ],
+      "nodes": [
+        "research"
+      ],
+      "sources": [
+        "backend/src/saqr/workflows/hybrid_retrieval.py",
+        "backend/src/saqr/workflows/reranking.py"
+      ]
+    },
+    {
+      "topic": "Exact citations, complete review, currentness and atomic handoff",
+      "sections": [
+        "B.2 Event flow and evidence records",
+        "B.3 Categories and bounded retrieval"
+      ],
+      "nodes": [
+        "research",
+        "qualification"
+      ],
+      "sources": [
+        "backend/src/saqr/workflows/research_methods.py",
+        "backend/src/saqr/workflows/case_flow.py"
+      ]
+    },
+    {
+      "topic": "Deterministic mandatory conditions and pass/fail/unknown",
+      "sections": [
+        "A.1 Duties and buyer control",
+        "B.1 Harness and handoffs"
+      ],
+      "nodes": [
+        "qualification"
+      ],
+      "sources": [
+        "backend/src/saqr/agents/qualification.py"
+      ]
+    },
+    {
+      "topic": "Bounded Lead options, complete support review and ACC",
+      "sections": [
+        "5. System Architecture",
+        "5.2 Adaptive context control",
+        "B.1 Harness and handoffs"
+      ],
+      "nodes": [
+        "lead"
+      ],
+      "sources": [
+        "backend/src/saqr/workflows/lead_decision.py",
+        "backend/src/saqr/workflows/coordination_acc.py",
+        "backend/src/saqr/context/controller.py"
+      ]
+    },
+    {
+      "topic": "Sandbox/manual replies; deferred live mailbox and negotiation loop",
+      "sections": [
+        "4.1 Phase 1 and its boundary",
+        "A.1 Duties and buyer control",
+        "B.2 Event flow and evidence records"
+      ],
+      "nodes": [
+        "supplier_engagement"
+      ],
+      "sources": [
+        "backend/src/saqr/workflows/outbox.py",
+        "backend/src/saqr/integrations/mailbox/sandbox.py"
+      ]
+    },
+    {
+      "topic": "Source-bound quantities/currencies/conditions, exact costs and independent minima",
+      "sections": [
+        "3.2 What the buyer receives",
+        "A.2 Responsibility boundaries and record contracts"
+      ],
+      "nodes": [
+        "commercial_intelligence"
+      ],
+      "sources": [
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/agents/commercial_comparison.py"
+      ]
+    },
+    {
+      "topic": "Human commitments and explicit incomplete outcome",
+      "sections": [
+        "3.2 What the buyer receives",
+        "A.1 Duties and buyer control"
+      ],
+      "nodes": [
+        "buyer"
+      ],
+      "sources": [
+        "backend/src/saqr/controls/mandate.py",
+        "backend/src/saqr/workflows/action_readiness.py"
+      ]
+    },
+    {
+      "topic": "Shared Model Service, source/privacy approval and native execution checks",
+      "sections": [
+        "5.1 Shared execution, controlled effects",
+        "9. Security, Privacy and Responsible AI",
+        "B.1 Harness and handoffs"
+      ],
+      "nodes": [
+        "lead",
+        "research",
+        "supplier_engagement",
+        "commercial_intelligence"
+      ],
+      "sources": [
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/controls/provider_data.py"
+      ]
+    },
+    {
+      "topic": "Durable state, receipts, original limits and ownership-safe recovery",
+      "sections": [
+        "7.2 Release, observe and recover",
+        "C.3 Model interface, accounting and restoration"
+      ],
+      "nodes": [
+        "lead",
+        "buyer"
+      ],
+      "sources": [
+        "backend/src/saqr/storage/database.py",
+        "backend/src/saqr/controls/shutdown.py"
+      ]
+    },
+    {
+      "topic": "Frozen study, reviewer custody and unproven quality/benefit",
+      "sections": [
+        "8.1 Design and contrasts",
+        "8.2 Outcomes and acceptance",
+        "8.3 Independent assessment and present evidence"
+      ],
+      "nodes": [
+        "buyer"
+      ],
+      "sources": [
+        "docs/implementation-status.md"
+      ]
+    },
+    {
+      "topic": "Target deployment, cost/health and later serving/training gates",
+      "sections": [
+        "7.1 Deployment and serving choices",
+        "10.1 Resources and feasibility gates",
+        "10.2 Phase 1 delivery and Phase 2 outlook"
+      ],
+      "nodes": [
+        "buyer"
+      ],
+      "sources": [
+        "docs/runbook.md",
+        "docs/implementation-status.md"
+      ]
+    },
+    {
+      "topic": "Separate Applied NLP, course boundaries and faculty acceptance",
+      "sections": [
+        "6.3 Independent study within the same product",
+        "10.2 Phase 1 delivery and Phase 2 outlook"
+      ],
+      "nodes": [
+        "buyer"
+      ],
+      "sources": [
+        "docs/assessments/applied_nlp/proposal-draft.md",
+        "evaluations/nlp/protocol.json",
+        "course-map.html"
+      ]
+    }
+  ]
+}

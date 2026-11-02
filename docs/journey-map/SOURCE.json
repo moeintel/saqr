@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "date": "2026-11-02",
+  "purpose": "Public professor-facing derived implementation journey; no private case snapshot",
+  "master": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md",
+    "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+    "sections": "16 checked crosswalk topics"
+  },
+  "role_contract": {
+    "path": "backend/src/saqr/contracts/agent_roles.json",
+    "version": 2,
+    "roles": {
+      "lead": [
+        "brief",
+        "coordination"
+      ],
+      "supplier_intelligence": [
+        "research",
+        "qualification"
+      ],
+      "commercial_intelligence": [
+        "comparison"
+      ],
+      "supplier_engagement": [
+        "outreach"
+      ]
+    }
+  },
+  "qualification_parent": "supplier_intelligence",
+  "crosswalk_topics": 16,
+  "files": {
+    "backend/src/saqr/agents/commercial_comparison.py": "b373df96c082929430ef1acd8bf2abe25a90f49844ad4e0567363fc6a6d003a0",
+    "backend/src/saqr/agents/commercial_ranking.py": "8037def12458bb10f99abfac63c27cc18f62c567405e43148bee87362d671200",
+    "backend/src/saqr/agents/qualification.py": "1d4f425d91359e170d25b7fab757eb2c442b964d92b62ba146c392c47b3646ce",
+    "backend/src/saqr/context/controller.py": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
+    "backend/src/saqr/contracts/agent_roles.json": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
+    "backend/src/saqr/controls/mandate.py": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
+    "backend/src/saqr/controls/provider_data.py": "5c1e8735a2bebc845519323c5c6f6599fe827c7b342fb4d8f49f0fef3aef0717",
+    "backend/src/saqr/controls/shutdown.py": "7c3e889b1529cf3ba3906a74b797de45c673af33fce9c5ba0bcf6b3974e51d6a",
+    "backend/src/saqr/integrations/mailbox/sandbox.py": "e502ac3b296a9e1da28eb83e89d191d63af3d18e359a51889c06c35894da9070",
+    "backend/src/saqr/language/extraction/commercial.py": "4488e0f00fd0de04823a56c0e260a711e8dfa95e681785006336406ae5b1621c",
+    "backend/src/saqr/model_service/reranking.py": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+    "backend/src/saqr/model_service/service.py": "383bdf968d54108c4950a8cf1fd0d0b51ea50447ef47f06c72e41c9a1f3652e2",
+    "backend/src/saqr/storage/database.py": "9d0fb1c34af8361b9f3e0ca9426924326164a3418aaad34923ebf96bb6f1d4dc",
+    "backend/src/saqr/storage/document_coverage.py": "ac9fe9495fdd413d942c1cb3b9f8a6fd2147dafd6ddfa9f153d363eeded3bb48",
+    "backend/src/saqr/storage/repository.py": "5d66f2729b0e9c72972eb48c1c29d55d26113c6453ff195c6e6831048e29997f",
+    "backend/src/saqr/storage/supplier_index.py": "e8d8d9f48768a7340143d9826da4245eb1ae3aeb9ef39bac2ea3adc2f1fdafa7",
+    "backend/src/saqr/storage/vector_index.py": "042bbd00759c1f48d3e0ba5ea23d5f33f58b5539cd689ac10ea27b902c1e42a2",
+    "backend/src/saqr/storage/working_brief.py": "a70ccf8c6a714e65159e61932f1b0f235f2503bd70a5aac996ed4baf84fb5762",
+    "backend/src/saqr/worker.py": "ca681fd4dc1e968f30e21ff323ffcd4edc23f65c742ce40b57433f4cc60541f7",
+    "backend/src/saqr/workflows/action_readiness.py": "ccc312225b3189823fe7dfd66019e5df37754cdb642d48c4e78651c49d3aff53",
+    "backend/src/saqr/workflows/case_flow.py": "dea915f018077ce706122ad4f17cfcfc991efd61f8a76339eb791a88d0c8e81b",
+    "backend/src/saqr/workflows/coordination.py": "ee7dbc4cd0f098e355b341c4c457327e645582ad92fc3fc7eb02d36d4cdc5b68",
+    "backend/src/saqr/workflows/coordination_acc.py": "76f11c8158b4a97c8728c2b3ed1e26485084ed4e507925f4a80ca7121839253e",
+    "backend/src/saqr/workflows/goal_runner.py": "1bb805af27677825863df5ac329ae1ca741b435e6fbaf5bd4bb3156b84d4ecd7",
+    "backend/src/saqr/workflows/hybrid_retrieval.py": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296",
+    "backend/src/saqr/workflows/lead_decision.py": "d8326868e3c9513a2c3d403aa1a7d862e31db3dd04bd07f302184e9576d0ad97",
+    "backend/src/saqr/workflows/market_research.py": "4b681a7a71369c54f4d45bbf8ec74509c29b8b74c249e2e4775377eae8c2b27c",
+    "backend/src/saqr/workflows/outbox.py": "63fb5ded7385eca8faf5c1f58fd5be3b1a664ccb84579f21b358310682e11f59",
+    "backend/src/saqr/workflows/reranking.py": "9721d0e4ed88aa70f9bb3615dcdf63a7026fb8d718d28793628197fae7a4cba9",
+    "backend/src/saqr/workflows/research_methods.py": "ec3e0f7c42054f4157cd241f32c639e2d337893f76a1a802fe6434bae91302b3",
+    "backend/src/saqr/workflows/research_order.py": "3d6fe62e7bd700833065c88e308dc8b16aa671e06ad4b664f5c7543eccaf341d",
+    "backend/src/saqr/workflows/supplier_collection.py": "2f867f400ef6789ad63b204166710c20db6238d5b0e515cd3f7a2d9c5b57e643",
+    "course-map.html": "2192fc0f7e58928e5e57e2ef4cb81c5f6b4cf4ebdf69544cbc0c4df1d5607267",
+    "docs/architecture.md": "762f49d1177f7ef4deb5e5fdccf19680e4633889ae78fc19a1b3a8cf0e53822b",
+    "docs/assessments/applied_nlp/proposal-draft.md": "7167e695af9ebad6281a3a6ed43e211d074a61fc23682e315c26118202e8af70",
+    "docs/design/architecture-style/STYLE_LOCK.json": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae",
+    "docs/governance/reference-v3.0/SOURCE_LOCK.json": "7d7947b64754ba809335e96c3d5937bd5d372866d9e4f25fe4632978e78b0bcf",
+    "docs/implementation-status.md": "f8836ceb173bd7aaceed93cf0f69303f4435383cdd9a8df2616764af9b81683a",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+    "docs/runbook.md": "5b20727b968bbd9f466fa5024aaa92490450ec1587e7ef3204025e62d8036b02",
+    "evaluations/nlp/protocol.json": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973"
+  },
+  "authoring": {
+    "content.json": "5244ebc867b16160798efb84a92f08edec3661b83e967d5794c43bd7c03f255b",
+    "build.py": "2fe192b56690bbba68de0693dceb9b48c4715a2963db1479584136269a0933da",
+    "styles.css": "575d6921112adad69f6579a57cf5e38475a0a5f7c1b07248fccf2fd71088401f",
+    "journey.js": "1f278a1c14e8025b4a765e084438fd0154c603ec926b4f2e5efdbd3bf89e5330",
+    "README.md": "8fa35ec4fd7bea8ddbde908d49e5669293bbb14d96e19d7a36afd032fda99343"
+  }
+}
