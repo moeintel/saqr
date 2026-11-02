@@ -2172,8 +2172,13 @@ async function openCaseLocation(params) {
     if(PORTFOLIO_PAGES.has(params.get('portfolio'))){await openPortfolio(params.get('portfolio'),false,{supplierView:'cases',recordId:params.get('record')||'',categoryId:params.get('category_id')||'',query:params.get('q')||'',dataClass:params.get('data_class'),region:params.get('region'),stage:params.get('stage'),state:params.get('state'),mapRegion:params.get('map_region')});state.portfolioContext=state.portfolioExpanded?.caseData?.id===params.get('case')?{page:params.get('portfolio')}:null;requestedUrl=location.href;}
     else state.portfolioContext=null;
     applyDeskParams(params);
-    const target = recordTargetFromParams(params);
-    const request = openCase(params.get("case"), params.get("view") || params.get("tab") || "desk", false, params.get("supplier"), target);
+    const requested = params.get("view") || params.get("tab") || "desk";
+    const record = recordTargetFromParams(params);
+    const tab = aliases[requested] || requested;
+    // Keep supplier context in an explicit case view; record links retain their destination.
+    const explicitView = params.has('view') || params.has('tab');
+    const target = record?.kind === 'supplier' && explicitView && TABS.includes(tab) && tab !== 'suppliers' ? null : record;
+    const request = openCase(params.get("case"), requested, false, params.get("supplier"), target);
     epoch = state.openEpoch;
     await request;
     if (epoch === state.openEpoch && editEpoch !== state.editEpoch && location.href === requestedUrl) updateUrl("replace");

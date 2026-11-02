@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Case-view continuity repair · 3 November 2026
+
+The private-upgrade journey check reproduced supplier context overriding explicit specialist and case views during reload/history. The shared URL restoration now preserves the requested valid view while still validating supplier membership and exact record targets. The [repair record](history/governance/private-main-upgrade-2026-11-03/REPAIR.json) retains 22 failures against the predecessor, 46 focused passes after repair and all **1,113 web tests**, syntax and build passing. Twenty-eight new regressions cover all five capability views, other case destinations and aliases, bare supplier links, and missing/explicit record targets. The unchanged backend also passed 207 targeted release/journey checks; the complete 3,312-pass/two-skip baseline remains in the main-merge record. Final private activation and preservation are recorded separately after cutover. No Master, protocol, permission, allowance or external-action scope changed.
+
 ## Approved main merge and Master v3.0 verification · 2 November 2026
 
 The approved four-role implementation, integrity repairs, retained private-SOW audit evidence and professor-facing [journey mind map](journey-map/index.html) are now integrated into `main`. Fresh verification passed **3,312 backend tests with two existing skips and zero failures/errors**, all **1,085 web tests**, syntax and build. All 3,314 collected backend identities across 198 files executed exactly once in the final four-part run; every one of the 477 mapped plan references / 228 unique identities passed. The initial serial attempt was deliberately interrupted to switch to that split and is excluded from the totals. The [merge verification record](history/governance/main-merge-verification-2026-11-02/VERIFICATION.json) retains the source commit, test evidence, eleven-area Master review, sixteen-topic journey crosswalk and remaining gates.

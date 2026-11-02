@@ -2,6 +2,8 @@
 
 For the professor-facing technical journey, use the [editable journey mind map](journey-map/index.html) and its [Master/source crosswalk](journey-map/index.html#alignment). Its four outer role containers keep Research and Qualification inside Supplier Intelligence. It explains this implementation without revising the approved Master, runtime configuration or evidence gates.
 
+Explicit case URLs retain their selected specialist, Decision, Evidence or other valid case view on reload and browser history. A supplier parameter supplies validated case context in those views. Bare supplier links and explicit quotation, reply or evidence targets retain their own record destination and native availability checks.
+
 
 Conversation context shares only exact repeated requirement fields and source metadata through explicit references/defaults. Differing rules and source qualifiers stay complete; UTF-8 text is preserved. Native source data is unchanged. Existing prompt bounds, current permissions, accounting, output validation and buyer authority still apply. A native not-sent rejection with no charge, usage, receipt or provider identifier does not create uncertain spend; attempted or contradictory historical records retain their hold.
 ## Qualification and commercial integrity · 1 November 2026

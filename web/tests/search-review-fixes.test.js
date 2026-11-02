@@ -8,6 +8,7 @@ import {workspaceHeading,syncWorkspaceHeader} from '../src/components/workspace-
 import {escapeHtml} from '../src/comparisons/table.js';
 import {date} from '../src/cases/presentation.js';
 import {renderTab} from '../src/cases/workspace.js';
+import {AGENTS} from '../src/agents/workspace.js';
 import {renderSourcingDesk} from '../src/cases/desk.js';
 import {renderPortfolioWorkspace} from '../src/portfolio.js';
 
@@ -25,8 +26,8 @@ function navigationHarness(read=async()=>loaded){
   const location={href:'http://localhost/?case=c2&supplier=s2&quotation=missing&view=suppliers'};
   const history={state:{},replaceState(_s,_t,url){location.href=new URL(url,location.href).href;},pushState(_s,_t,url){location.href=new URL(url,location.href).href;}};
   const document={getElementById:node,documentElement:{dataset:{}}};
-  const context=vm.createContext({document,window:{matchMedia:()=>({matches:false}),scrollTo(){}},history,location,localStorage:{getItem:()=>null},AGENTS:[],URL,URLSearchParams,createSavedSearchController,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams,setTimeout,clearTimeout,escape:escapeHtml,workspaceHeading,syncWorkspaceHeader,sourcingDeskHeading:()=>({}),api:{getCase:read,getKnowledge:async()=>({candidates:[]}),listCases:()=>{throw Error('Polling must not replace the unavailable destination');}}});
-  vm.runInContext(source+'\nrenderNavigation=()=>{};renderCase=()=>{};refreshCases=async()=>true;toast=()=>{};this.h={state,openCaseLocation,poll};',context);
+  const context=vm.createContext({document,window:{matchMedia:()=>({matches:false}),scrollTo(){}},history,location,localStorage:{getItem:()=>null},AGENTS,URL,URLSearchParams,createSavedSearchController,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams,setTimeout,clearTimeout,escape:escapeHtml,workspaceHeading,syncWorkspaceHeader,sourcingDeskHeading:()=>({}),api:{getCase:read,getKnowledge:async()=>({candidates:[]}),listCases:()=>{throw Error('Polling must not replace the unavailable destination');}}});
+  vm.runInContext(source+'\nrenderNavigation=()=>{};renderCase=()=>{};renderDesk=()=>{};renderDeskAgent=()=>{};refreshCases=async()=>true;focusAgentWorkspace=()=>{};toast=()=>{};this.h={state,openCaseLocation,poll};',context);
   const h=context.h;h.state.page='case';h.state.current={id:'c1',title:'Previously open case'};
   return {...h,node,location,focus:()=>focused,open:()=>h.openCaseLocation(new URL(location.href).searchParams)};
 }
@@ -43,6 +44,56 @@ for(const target of ['supplier=missing','supplier=s2&quotation=missing','supplie
     assert.equal(h.node('workspace-title').textContent,'Record unavailable');
     assert.ok(h.location.href.includes('case=c2'),'Failed URL remains explicit and reloadable');
     await h.poll();
+  });
+}
+
+for(const capability of ['brief','research','qualification','comparison','outreach']) {
+  for(const parameter of ['view','tab']) {
+    test(`specialist reload/history keeps ${capability} with a selected supplier via ${parameter}`,async()=>{
+      const h=navigationHarness();h.location.href=`http://localhost/?case=c2&${parameter}=agent-${capability}&supplier=s2`;
+      await h.open();
+      assert.equal(h.state.page,'case',h.node('secondary-workspace').innerHTML);
+      assert.equal(h.state.tab,`agent-${capability}`);
+      assert.equal(h.state.supplier,'s2');
+      assert.equal(h.state.recordTarget,null);
+      assert.equal(h.state.current.id,'c2');
+      assert.equal(new URL(h.location.href).searchParams.get('view'),`agent-${capability}`);
+    });
+  }
+}
+
+for(const [view,tab] of [['desk','desk'],['decision','decision'],['evidence','evidence'],['comparison','decision'],['knowledge','evidence'],['requirements','desk']]) {
+  for(const parameter of ['view','tab']) {
+    test(`explicit case view ${view} survives reload/history with supplier context via ${parameter}`,async()=>{
+      const h=navigationHarness();h.location.href=`http://localhost/?case=c2&${parameter}=${view}&supplier=s2`;
+      await h.open();
+      assert.equal(h.state.page,'case',h.node('secondary-workspace').innerHTML);
+      assert.equal(h.state.tab,tab);assert.equal(h.state.supplier,'s2');
+      assert.equal(h.state.recordTarget,null);
+    });
+  }
+}
+
+for(const view of [null,'suppliers','conversations']) {
+  test('supplier record links keep their destination: '+view,async()=>{
+    const h=navigationHarness();h.location.href='http://localhost/?case=c2&supplier=s2'+(view?'&view='+view:'');
+    await h.open();
+    assert.equal(h.state.page,'case');assert.equal(h.state.tab,'suppliers');
+    assert.equal(h.state.supplier,'s2');assert.equal(h.state.recordTarget.kind,'supplier');
+  });
+}
+
+test('a specialist URL still rejects a supplier outside the current case',async()=>{
+  const h=navigationHarness();h.location.href='http://localhost/?case=c2&view=agent-qualification&supplier=missing';
+  await h.open();
+  assert.equal(h.state.page,'unavailable');assert.equal(h.state.current,null);
+});
+
+for(const target of ['quotation=missing','message=missing']) {
+  test('an explicit record target remains validated beside a specialist URL: '+target,async()=>{
+    const h=navigationHarness();h.location.href='http://localhost/?case=c2&view=agent-comparison&supplier=s2&'+target;
+    await h.open();
+    assert.equal(h.state.page,'unavailable');assert.equal(h.state.current,null);
   });
 }
 

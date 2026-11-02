@@ -71,6 +71,8 @@ The CLI's explicit-job and queue flags determine admission; review `worker.py` b
 
 ## Interface and guide navigation · 28 October
 
+When returning to a case through reload, Back/Forward or a saved link, the explicit valid case view takes priority over supplier context. Bare supplier links still open the supplier record; explicit quotation, reply and evidence links still validate their exact target. A missing or inaccessible supplier or record remains unavailable rather than being silently replaced.
+
 The sidebar action is **New sourcing case**. Each specialist keeps its own task composer in the shared agent canvas; its New task action focuses that field without expanding another panel. Submitting still uses the existing direct-entry case and current AI-setup checks. Opening/focusing a field sends nothing. Cases, case-linked suppliers, quotations and evidence share compact dashboards and one-line records; full values remain available through accessible labels, hover text and the selected record. Saved search retains its separate result-only mode. The private supplier directory retains its current access, review, source and pagination controls.
 
 About, Settings and AI Project render the same combined specialist explanation and complete architecture. They remain read-only. The desktop target supports compact panels from 900 CSS pixels; dense tables and document readers retain their own overflow. Phone/tablet work remains deferred.

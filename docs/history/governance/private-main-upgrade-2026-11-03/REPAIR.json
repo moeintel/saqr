@@ -1,0 +1,51 @@
+{
+  "status": "software checks passed; final private activation recorded separately",
+  "date": "2026-11-03",
+  "approved_request": "Upgrade the private SOW app on port 4363 from main, check running app and complete user journeys against Master v3.0, fix anything that fails.",
+  "predecessor": "bf59c7c6ab08bb45eb2970b232f808927651c8ef",
+  "finding": "A selected supplier was interpreted as a record destination during reload/history, overriding an explicitly requested specialist, Decision, Evidence or other case view.",
+  "before": "Opening Qualification or Decision with supplier context worked initially, but reloading returned to supplier records.",
+  "after": "A valid explicit case view retains the selected supplier as validated context. Bare supplier links, explicit record IDs and failed/missing/access-denied destinations retain native validation and unavailable states.",
+  "files": [
+    "web/src/app.js",
+    "web/tests/search-review-fixes.test.js",
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "docs/implementation-status.md",
+    "docs/journey-map/SOURCE.json",
+    "docs/history/governance/private-main-upgrade-2026-11-03/"
+  ],
+  "software": {
+    "focused_before": {
+      "tests": 46,
+      "passed": 24,
+      "failed": 22
+    },
+    "focused_after": {
+      "tests": 46,
+      "passed": 46,
+      "failed": 0
+    },
+    "new_regressions": 28,
+    "web_passed": 1113,
+    "web_failed": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "exact_unchanged_backend_release_checks": 207,
+    "backend_changed": false,
+    "full_backend_baseline": {
+      "source_commit": "36136a17",
+      "passed": 3312,
+      "skipped": 2,
+      "record": "docs/history/governance/main-merge-verification-2026-11-02/VERIFICATION.json"
+    }
+  },
+  "boundaries": [
+    "Master v3.0, protocols, brand/style and exports unchanged.",
+    "No new route, permission, native record identity or wider publication. Settings and native role-guide explanations remain accurate.",
+    "Private data, keys, database files, mailbox contents and raw private screenshots stay outside Git.",
+    "Closed original AI allowances are neither reset nor resumed. No external model call, acquisition, supplier contact or purchase."
+  ],
+  "source_before_sha256": "1ca916b9dbc0fcf6b2910f500eb53091c9f8f76fe14c7978da08be06a6fba2ef",
+  "source_after_sha256": "557e861f9cc3fb8758e5b00371076f307827ee8e4ecaa3a3ba6157f35dc56384"
+}
