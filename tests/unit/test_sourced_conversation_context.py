@@ -85,3 +85,24 @@ def test_shared_rule_metadata_retains_every_difference_and_type():
     assert [{**common,**row} for row in rows]==before
     assert rules==before
     assert shared_requirement_fields([])==({},[])
+
+
+def test_local_size_rejection_does_not_create_unknown_spending(client, monkeypatch):
+    from saqr.controls.budget import budget_view
+    case, repo, actor, model, sent, document = large_brief(client, monkeypatch)
+    model._provider.narrative_input_bytes = 100
+    with acting_as(actor):
+        failed = converse(repo, model, case, 'brief', {'message': 'Review the complete sourced brief.', 'request_key': 'local-size-hold'})
+    assert failed['status'] == 'failed' and failed['model']['not_sent'] is True
+    assert sent == []
+    with repo.database.read_snapshot() as connection:
+        assert budget_view(connection, case)['legacy_usage_unknown'] is False
+    model._provider.narrative_input_bytes = 128000
+    with acting_as(actor):
+        result = converse(repo, model, case, 'brief', {'message': 'Review the complete sourced brief.', 'request_key': 'deliberate-corrected-context'})
+    assert result['status'] == 'succeeded', result['error']
+    assert len(sent) == 1
+    # An attempted legacy request remains unknown; the local exemption cannot erase it.
+    repo.database.execute("UPDATE model_calls SET dispatch_state='attempted' WHERE case_id=? AND dispatch_state='not_sent'", (case,))
+    with repo.database.read_snapshot() as connection:
+        assert budget_view(connection, case)['legacy_usage_unknown'] is True

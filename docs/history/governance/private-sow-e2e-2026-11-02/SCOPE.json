@@ -7,7 +7,8 @@
     "docs/architecture.md",
     "docs/runbook.md",
     "docs/implementation-status.md",
-    "web/src/agents/guide-content.js"
+    "web/src/agents/guide-content.js",
+    "backend/src/saqr/controls/budget.py"
   ],
   "excluded": [
     "Master/proposal/locks/protocols/exports",
@@ -15,5 +16,6 @@
     "supplier contact or live acquisition",
     "allowance reset or deadline extension",
     "independent quality or production acceptance claims"
-  ]
+  ],
+  "additional_failure": "A locally rejected conversation had native not_sent, no usage, no receipt and no provider identifiers, but was misclassified as unknown legacy spend. Exclude only that exact unsubmitted record shape; contradictory charges/usage and attempted/unknown dispatch retain holds. Preserve original rows."
 }

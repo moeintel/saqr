@@ -26,7 +26,7 @@ def budget_view(connection, case_id):
     rows = [dict(r) for r in connection.execute('SELECT * FROM budget_reservations WHERE case_id=? ORDER BY rowid', (case_id,))]
     charged = sum((amount(r['charged_aed']) for r in rows), Decimal(0))
     # Old usage cannot silently disappear when this ledger is introduced.
-    legacy_models = connection.execute("SELECT id FROM model_calls WHERE case_id=? AND budget_reservation_id IS NULL AND provider NOT IN ('development_replay','deterministic_table_extraction','UnavailableModelService') AND (cost IS NULL OR cost!='0')", (case_id,)).fetchall()
+    legacy_models = connection.execute("SELECT id FROM model_calls WHERE case_id=? AND budget_reservation_id IS NULL AND provider NOT IN ('development_replay','deterministic_table_extraction','UnavailableModelService') AND (cost IS NULL OR cost!='0') AND NOT (COALESCE(dispatch_state,'')='not_sent' AND cost IS NULL AND input_units IS NULL AND output_units IS NULL AND provider_request_id IS NULL AND provider_response_id IS NULL AND usage_receipt_sha256 IS NULL)", (case_id,)).fetchall()
     legacy_research = connection.execute('SELECT cost_aed FROM research_actions WHERE case_id=? AND budget_reservation_id IS NULL', (case_id,)).fetchall()
     unknown = bool(legacy_models) or any(r['cost_aed'] is None for r in legacy_research)
     legacy = sum((amount(r['cost_aed']) for r in legacy_research if r['cost_aed'] is not None), Decimal(0))
@@ -131,7 +131,7 @@ def reconcile_legacy(repository, case_id, actual_aed, evidence_id, note):
         if not source:
             raise ValueError('Attach reviewed billing evidence from this case before reconciling')
         _reviewed_charge(connection, source, case_id, actual)
-        models = connection.execute("SELECT id FROM model_calls WHERE case_id=? AND budget_reservation_id IS NULL AND provider NOT IN ('development_replay','deterministic_table_extraction','UnavailableModelService') AND (cost IS NULL OR cost!='0')", (case_id,)).fetchall()
+        models = connection.execute("SELECT id FROM model_calls WHERE case_id=? AND budget_reservation_id IS NULL AND provider NOT IN ('development_replay','deterministic_table_extraction','UnavailableModelService') AND (cost IS NULL OR cost!='0') AND NOT (COALESCE(dispatch_state,'')='not_sent' AND cost IS NULL AND input_units IS NULL AND output_units IS NULL AND provider_request_id IS NULL AND provider_response_id IS NULL AND usage_receipt_sha256 IS NULL)", (case_id,)).fetchall()
         research = connection.execute('SELECT id FROM research_actions WHERE case_id=? AND budget_reservation_id IS NULL', (case_id,)).fetchall()
         if not models and not research:
             raise ValueError('Historical usage is already reconciled or absent')

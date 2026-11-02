@@ -1,7 +1,7 @@
 # Saqr operating and recovery runbook
 
 
-Conversation context shares only exact repeated requirement fields and source metadata through explicit references/defaults. Differing rules and source qualifiers stay complete; UTF-8 text is preserved. Native source data is unchanged. Existing prompt bounds, current permissions, accounting, output validation and buyer authority still apply.
+Conversation context shares only exact repeated requirement fields and source metadata through explicit references/defaults. Differing rules and source qualifiers stay complete; UTF-8 text is preserved. Native source data is unchanged. Existing prompt bounds, current permissions, accounting, output validation and buyer authority still apply. A native not-sent rejection with no charge, usage, receipt or provider identifier does not create uncertain spend; attempted or contradictory historical records retain their hold.
 ## Integrity remediation operation · 1 November 2026
 
 This source includes the [approved qualification/comparison repair](history/governance/integrity-remediation-2026-11-01/APPROVAL.json). The source repair introduces no database migration. The [latest private activation](implementation-status.md#deployed-contract-audit--2-november-2026) records the separately approved closed local upgrade. Future deployment still follows the controlled cutover below with current operational approval.
