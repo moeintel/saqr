@@ -1,5 +1,7 @@
 # Saqr architecture
 
+
+Conversation context shares only exact repeated requirement fields and source metadata through explicit references/defaults. Differing rules and source qualifiers stay complete; UTF-8 text is preserved. Native source data is unchanged. Existing prompt bounds, current permissions, accounting, output validation and buyer authority still apply.
 ## Qualification and commercial integrity · 1 November 2026
 
 The [approved integrity remediation](history/governance/integrity-remediation-2026-11-01/APPROVAL.json) preserves Master v3.0, four roles and five independently usable capabilities. Qualification stays inside Supplier Intelligence. Each qualification/comparison captures requirements, evidence, offers, selected-document review, source pages and one evaluation time in a single read snapshot. Publication binds reads to the active write transaction, rechecks current identity, case rights, stop/drain and goal controls, and rejects changed or expired inputs. Comparison packages, supplier assessments and condition projections commit together. Returning protected results requires a final current read-permission check. Direct, legacy and coordinated callers share this boundary.
