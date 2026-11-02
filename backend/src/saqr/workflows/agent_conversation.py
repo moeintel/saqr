@@ -63,10 +63,10 @@ def shared_brief_facts(facts, requirements):
     packed = []
     for fact in facts:
         item = {**fact, 'sources': [dict(source) for source in fact['sources']]}
-        if fact['key'] in rules and fact.get('requirement') == rules[fact['key']]:
+        if fact['key'] in rules and json_text(fact.get('requirement')) == json_text(rules[fact['key']]):
             item.pop('requirement')
             item['requirement_ref'] = fact['key']
-            if fact['value'] == rules[fact['key']]['value']:
+            if json_text(fact['value']) == json_text(rules[fact['key']]['value']):
                 item.pop('value')
                 item['value_ref'] = 'requirement.value'
             if fact['label'] == rules[fact['key']]['label']:

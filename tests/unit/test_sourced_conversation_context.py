@@ -106,3 +106,13 @@ def test_local_size_rejection_does_not_create_unknown_spending(client, monkeypat
     repo.database.execute("UPDATE model_calls SET dispatch_state='attempted' WHERE case_id=? AND dispatch_state='not_sent'", (case,))
     with repo.database.read_snapshot() as connection:
         assert budget_view(connection, case)['legacy_usage_unknown'] is True
+
+
+def test_exact_reference_never_substitutes_a_different_json_numeric_type():
+    from saqr.workflows.agent_conversation import shared_brief_facts
+    from saqr.storage.database import json_text
+    native = {'key': 'quantity', 'label': 'Quantity', 'value': 1, 'mandatory': True}
+    fact = {'key': 'quantity', 'label': 'Quantity', 'value': 1.0,
+            'requirement': {**native, 'value': 1.0},
+            'sources': [{'kind': 'document', 'id': 'authored', 'page': '1', 'passage': '1.0 item'}]}
+    assert json_text(shared_brief_facts([fact], [native])) == json_text([fact])
