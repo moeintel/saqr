@@ -1,0 +1,44 @@
+{
+  "status": "approved closed upgrade and bounded repair verified",
+  "runtime_commit": "08222ff9efc6ca59a46dac6c9404774dcb7775aa",
+  "master_version": "3.0",
+  "master_sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "master_contract_areas": 11,
+  "journey_crosswalk_topics": 16,
+  "protected_hashes_matched": 89,
+  "software": {
+    "backend_baseline_passed": 3312,
+    "backend_baseline_skipped": 2,
+    "fresh_unchanged_backend_release_and_journey_passes": 207,
+    "immutable_web_passed": 1113,
+    "web_failed": 0,
+    "new_navigation_regressions": 28,
+    "focused_navigation_passed": 46,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "operation": "OPERATION.json",
+  "journeys": "JOURNEYS.json",
+  "repair": "REPAIR.json",
+  "no_new_private_ai_or_external_action": true,
+  "limits": [
+    "Actual private SOW incomplete; no private supplier evidence or comparable offers were manufactured.",
+    "No new external model trial, live collection, supplier correspondence or purchase. Closed allowances and prior uncertainty remain preserved.",
+    "Independent sourcing/NLP quality, 240 controller runs, buyer effort, full costs, target capacity/health and faculty acceptance remain unproven."
+  ],
+  "artifact_sha256": {
+    "web-build.log.gz": "d3f23aeba629cb710ce23b456bba40c541ee5e11c85c1934a43db78e4e8dc5c2",
+    "navigation-after.log.gz": "c5dc84a30b34c198d575dc546c2d14b7f6ce7ef6ad98dd646b55bcb43ad31caa",
+    "JOURNEYS.json": "10c8d45591e370a11df7701ff8778322b344e888bc6dea08c1bf12f4e4781896",
+    "navigation-before.log.gz": "d4efcda0f61daabe1d251bc8871acd77d657d4c76f95dcac3874f66740204b37",
+    "web-check.log.gz": "e2cb2ddc84620c3b54993b06099eeb4ed071bdc6c7c70af3cdde7684d8459c2b",
+    "REPAIR.json": "c3370aada3cf2b2a8e35e32eb1bdc55cd4ab8473f3283a87d780771ce6a96828",
+    "web-tests.log.gz": "dd253eb3414185c513ca57a20d7e10f3202e48709352a64122fb3495fad8d808",
+    "release-tests.log.gz": "413c8d59211279c20448ccd658aeef8f12d66bfdc21ef4579b15001ca526df1d",
+    "additional-journeys.log.gz": "6af503f064673956f44eb1a7b838ca4b90daaf7541297f0948b662854d1ca356",
+    "immutable-web-tests.log.gz": "08c6f87f48a1f23749198d810ebd0cea94de76ad9cca1c5079407a130f7340da",
+    "OPERATION.json": "60f9deaadeab41ca565d62bdb90a0c6ab26a8772fac321a47b5c986c297573ca",
+    "immutable-web-build.log.gz": "b0c017731a4e2adf5cc2f503afe7a58897b7d045ac317e10468b1a1ea70f2026",
+    "immutable-web-check.log.gz": "e2cb2ddc84620c3b54993b06099eeb4ed071bdc6c7c70af3cdde7684d8459c2b"
+  }
+}

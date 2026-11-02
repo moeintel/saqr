@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "runtime_commit": "08222ff9efc6ca59a46dac6c9404774dcb7775aa",
+  "api_routes": 13,
+  "source_files_matched": 13699,
+  "symlinks_matched": 40,
+  "served_assets_matched": 10,
+  "artwork_routes_matched": 5,
+  "master_sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "tables_preserved": 110,
+  "original_rows_verified": 745,
+  "changed_metadata_tables": [
+    "access_audit",
+    "personal_preferences",
+    "principals",
+    "runtime_control",
+    "runtime_control_versions"
+  ],
+  "all_other_tables_exact": true,
+  "companion_databases_exact": 14,
+  "fresh_closed_allowance_exact": true,
+  "original_documents_mail_receipts_exact": true,
+  "writer_leases": {
+    "case_runs": 0,
+    "market_research": 0,
+    "index_jobs": 0,
+    "embedding_builds": 0
+  },
+  "native_state": "draining",
+  "execution_blocker": "session_closed",
+  "new_model_calls": 0,
+  "new_supplier_messages": 0,
+  "new_permissions": 0,
+  "schema_changes": 0,
+  "completed_at": "2026-11-02T20:27:38.390218+00:00",
+  "url": "http://127.0.0.1:4363/",
+  "activation": {
+    "status": "passed",
+    "pid": 28053,
+    "commit": "08222ff9efc6ca59a46dac6c9404774dcb7775aa",
+    "key_loaded": false,
+    "workers_started": 0,
+    "prior_owner_exited": true,
+    "native_dispatch": "draining"
+  },
+  "backup_databases": 16,
+  "restore": {
+    "status": "passed",
+    "tables": 110,
+    "original_rows": 745,
+    "changed_read_metadata_tables": [
+      "principals"
+    ],
+    "all_sourcing_and_accounting_tables_exact": true,
+    "fresh_allowance_exact": true,
+    "model_calls_added": 0
+  },
+  "protected_hashes_matched": 89,
+  "browser": {
+    "master_v3_exact_hash": true,
+    "all_five_capability_views_read_only": true,
+    "qualification_inside_supplier_intelligence": true,
+    "original_case_no_suppliers_or_offers": true,
+    "ai_session_ended_blocked": true,
+    "console_errors_warnings": 0
+  },
+  "private_data_copied_into_git": false,
+  "workers_started": 0,
+  "fixture_stopped": true,
+  "initial_harness_error": {
+    "stage": "first isolated restore, before app construction",
+    "cause": "Upgrade helper bound the retained approval path to the new audit directory.",
+    "resolution": "Corrected the helper binding; repeated restore and both subsequent cutovers passed. Original data was untouched."
+  },
+  "remaining": [
+    "Actual private SOW incomplete; no private supplier evidence or comparable offers were manufactured.",
+    "No new external model trial, live collection, supplier correspondence or purchase. Closed allowances and prior uncertainty remain preserved.",
+    "Independent sourcing/NLP quality, 240 controller runs, buyer effort, full costs, target capacity/health and faculty acceptance remain unproven."
+  ]
+}
