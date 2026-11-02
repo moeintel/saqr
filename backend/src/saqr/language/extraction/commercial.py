@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from functools import lru_cache
 from decimal import Decimal
 from typing import Any
 
@@ -27,9 +28,42 @@ def source_blocks(text):
     return [part.strip() for part in re.split(r'\n|(?<=[.!?])\s+', text) if part.strip()]
 
 
+@lru_cache(maxsize=1)
+def currency_codes():
+    from babel.numbers import list_currencies
+    return frozenset(list_currencies()) - {'XXX', 'XTS'}
+
+
+@lru_cache(maxsize=1)
+def currency_pattern():
+    return '|'.join(sorted(currency_codes()))
+
+
+def stated_currencies(text):
+    """Explicit currency codes at amounts or in a declared currency field."""
+    from unicodedata import category
+    codes = currency_codes()
+    glyphs = ''.join({ch for ch in text if category(ch) == 'Sc'})
+    symbol = rf'(?:[{re.escape(glyphs)}]\s*)?' if glyphs else ''
+    number = r'-?\d[\d,]*(?:\.\d+)?'
+    found = set()
+    for pattern, group in ((rf'\b([A-Za-z]{{3}})\s*{symbol}({number})', 1),
+                           (rf'({number})\s*{symbol}([A-Za-z]{{3}})\b', 2)):
+        for match in re.finditer(pattern, text):
+            if match[group].upper() in codes:
+                found.add(match[group].upper())
+    found.update(match[1].upper() for match in re.finditer(
+        r'\bcurrency\s*[:|=]?\s*([A-Za-z]{3})\b', text, re.I))
+    standalone = text.strip(' \t\r\n-*•.')
+    if standalone.upper() in codes:
+        found.add(standalone.upper())
+    return found
+
+
 def fixed_charge_amounts(text):
+    code = currency_pattern()
     return {Decimal(match.replace(',', '')) for match in re.findall(
-        rf'(?:\b(?:VAT|tax|fees?|charges?|surcharges?|discounts?|amount|AED|USD|EUR|GBP|SAR)\b[\s:|]*)(?:AED\s+|USD\s+|EUR\s+|GBP\s+|SAR\s+)?({NUMBER_PATTERN})(?!\s*%)', text, re.I)}
+        rf'(?:\b(?:VAT|tax|fees?|charges?|surcharges?|discounts?|amount|{code})\b[\s:|]*)(?:(?:{code})\s+)?({NUMBER_PATTERN})(?!\s*%)', text, re.I)}
 
 
 def source_terms(pages: list[dict]):
@@ -78,14 +112,16 @@ def validate_plain_prices(offer, pages):
             recorded = stated
         if recorded != stated:
             raise ValueError('Retain every source price field in its original quantity, duration, rate and total order')
+    from unicodedata import category
     expected = Counter()
     for page in pages:
         for row in source_blocks(page['text']):
-            if not numbers(row) or re.search(r'\b(?:subtotal|grand total|total before tax)\b', row, re.I):
+            monetary = bool(re.search(r'\d', row)) and (bool(stated_currencies(row)) or any(category(ch) == 'Sc' for ch in row))
+            if not (numbers(row) or monetary) or re.search(r'\b(?:subtotal|grand total|total before tax)\b', row, re.I):
                 continue
             if stated_charge_kind(row):
                 continue
-            if re.search(r'\b(?:price|rate|total|each|package|allowance|AED|USD|EUR|GBP|SAR)\b', row, re.I):
+            if monetary or re.search(r'\b(?:price|rate|total|each|package|allowance)\b', row, re.I):
                 expected[page['page'], compact(row)] += 1
     if any(retained[key] != count for key, count in expected.items()):
         raise ValueError('Retain every source price occurrence; missing or duplicated priced rows need review')
@@ -97,7 +133,7 @@ def validate_charge(charge):
         raise ValueError('The fee, discount or tax kind must match the retained source')
     percentages = {Decimal(match) for match in re.findall(r'(\d+(?:\.\d+)?)\s*%', text)}
     fixed = fixed_charge_amounts(text)
-    labelled = re.findall(rf'\b(VAT|tax|fees?|charges?|surcharges?|discounts?)\b\s*(?:amount|charge)?[\s:|]*(?:AED\s+|USD\s+|EUR\s+|GBP\s+|SAR\s+)?{NUMBER_PATTERN}', text, re.I)
+    labelled = re.findall(rf'\b(VAT|tax|fees?|charges?|surcharges?|discounts?)\b\s*(?:amount|charge)?[\s:|]*(?:(?:{currency_pattern()})\s+)?{NUMBER_PATTERN}', text, re.I)
     if len(labelled) > 1 or percentages and fixed or len(fixed) > 1:
         raise ValueError('Combined charge amounts, percentages or kinds need explicit source reconciliation')
     if charge.percent is not None and percentages != {Decimal(charge.percent)}:
@@ -113,7 +149,38 @@ def validate_charge(charge):
             raise ValueError('A stated percentage base must match the retained source; otherwise keep it unresolved')
 
 
+def validate_currency(offer, pages):
+    """A single-currency record cannot reinterpret source amounts or symbols."""
+    from babel.numbers import get_currency_symbol
+    from unicodedata import category
+    codes = currency_codes()
+    if offer.currency and offer.currency not in codes:
+        raise ValueError('Confirm a supported source currency code before recording')
+
+    financial = [item.source.excerpt for item in [*offer.lines, *offer.charges]]
+    financial += [source.excerpt for source in [offer.currency_source, offer.total_source] if source]
+    declared = set().union(*(stated_currencies(text) for text in financial))
+    # Inspect all source monetary occurrences, including ones an extraction omitted.
+    for page in pages:
+        for row in source_blocks(page['text']):
+            declared.update(stated_currencies(row))
+    financial += [page['text'] for page in pages]
+    if offer.currency and declared - {offer.currency}:
+        raise ValueError('Source currencies conflict with the single offer currency; clarify before recording')
+    if offer.currency:
+        symbols = {ch for ch in get_currency_symbol(offer.currency, locale='en_US') if category(ch) == 'Sc'}
+        if any(category(ch) == 'Sc' and ch not in symbols for text in financial for ch in text):
+            raise ValueError('Source currency symbols need reconciliation with the recorded currency')
+        expected = get_currency_symbol(offer.currency, locale='en_US')
+        for text in financial:
+            for match in re.finditer(r'[A-Za-z]+[^\w\s]', text):
+                token = match[0]
+                if category(token[-1]) == 'Sc' and token != expected and token[:-1].upper() != offer.currency:
+                    raise ValueError('Source currency symbol prefix needs explicit reconciliation')
+
+
 def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
+    validate_currency(offer, pages)
     lookup = {p["page"]: p["text"] for p in pages}
     table = extract_table_offer(pages)
 

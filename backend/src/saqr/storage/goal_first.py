@@ -65,7 +65,8 @@ class SourcingEntry:
                 raise ValueError('Select each native document once and skip only a selected document')
             if len(body['failed_uploads']) != len(set(body['failed_uploads'])):
                 raise ValueError('Record each failed upload once')
-            if not read_json(state['input_manifest_json']) and len(ids) + len(body['failed_uploads']) != state['initial_attachment_count']:
+            if (state['initial_attachment_count'] > 0 and not read_json(state['input_manifest_json'])
+                    and len(ids) + len(body['failed_uploads']) != state['initial_attachment_count']):
                 raise ValueError('Wait for every initially selected file or explicitly record its failed upload')
             if (skipped or body['failed_uploads']) and not body['continue_without_failed']:
                 raise ValueError('Explicitly choose to continue without failed or skipped inputs')

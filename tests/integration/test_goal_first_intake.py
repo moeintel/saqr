@@ -327,3 +327,25 @@ def test_long_goal_offline_fallback_retains_exact_original_without_hidden_trunca
     state=client.get(f'/api/cases/{ident}/working-brief').json()
     assert state['original_goal']==goal.strip()
     assert state['facts']==[]  # Exact goal stays native; never duplicate a silently shortened fact.
+
+
+def test_first_document_added_after_goal_without_attachments_can_be_settled(client):
+    """The original zero-file selection must not prevent a later explicit selection."""
+    enable(client)
+    case = create(client)['id']
+    upload = client.post(f'/api/cases/{case}/documents',
+        files={'file': ('later-offer.txt', b'USD\n4 units 100 rate 400 total', 'text/plain')})
+    assert upload.status_code == 201, upload.text
+    state = client.get(f'/api/cases/{case}/working-brief').json()
+    assert state['input_state'] == 'awaiting_inputs'
+    assert client.post(f'/api/cases/{case}/qualify').status_code == 409
+    payload = {'request_key': 'settle-later-offer', 'expected_draft_version': state['draft_version'],
+               'expected_input_version': state['input_version'], 'document_ids': [upload.json()['id']]}
+    path = f'/api/cases/{case}/working-brief/inputs/finalize'
+    settled = client.post(path, json=payload)
+    assert settled.status_code == 200, settled.text
+    assert client.post(path, json=payload).json() == settled.json()
+    after = client.get(f'/api/cases/{case}/working-brief').json()
+    assert after['input_state'] == 'ready'
+    assert after['input_manifest']['documents'][0]['id'] == upload.json()['id']
+    assert not client.app.state.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (case,))

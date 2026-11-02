@@ -80,11 +80,16 @@ def compare(
             pages = (source_pages_by_document or {}).get((quote_source or {}).get('document_id'))
             if pages is None:
                 pages = [{'page':1, 'text':(quote_source or {}).get('passage','')}]
+            source_error = None
             try:
                 validate_sources(offer, pages)
-            except (ValueError, TypeError):
-                unknowns.append('Quotation facts do not match the retained source fields or clauses; review the original document')
+            except (ValueError, TypeError) as exc:
+                source_error = 'Quotation facts do not match the retained source fields or clauses; review the original document: ' + str(exc)
+                unknowns.append(source_error)
             analysis = analyse_offer(offer, evidence, as_of=as_of, validity=quotation_validity(quote, as_of=as_of))
+            if source_error:
+                analysis = {**analysis, 'conditional_total': None, 'commercial_action': 'HOLD',
+                            'unknowns': [source_error, *analysis['unknowns']]}
             commercial_results[supplier["id"]] = analysis
             unknowns.extend(analysis["unknowns"])
             quote_value = QuoteValue(analysis["currency"], _decimal(analysis["conditional_total"]), 1, Decimal(0))

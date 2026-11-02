@@ -38,6 +38,9 @@ export function beforeWordExtraction(){
 }
 // These formerly unchanged inputs now have a navigation successor.
 const retainedInputs={
+  // Currency validation declares an existing dependency; dated audits retain the exact old configuration.
+  'backend/pyproject.toml': {file:'docs/history/governance/deployed-contract-audit-2026-11-02/before/backend/pyproject.toml.gz',sha256:'b6508ae6b0f1c0491e8bba2f8decd565efbea3d7c46bcb4a53729bcc61c76b7d',gzip:true},
+  'backend/uv.lock': {file:'docs/history/governance/deployed-contract-audit-2026-11-02/before/backend/uv.lock.gz',sha256:'c64ba323ab80582c6d88d5ea5affb8a48224f44ea1e4a8c8f74480e77347718a',gzip:true},
   // The r5 actor-bound setup has a successor; dated approvals read its exact predecessor.
   'tests/integration/test_saved_search.py': {file:'docs/history/governance/integrity-final-user-journeys-2026-11-01/before/tests/integration/test_saved_search.py.gz',sha256:'f07edbccfbe4214cd0f4951e3e41675ef22535fa8118025029d9ce34302243c9',gzip:true},
   'web/src/agents/guide-architecture.js': {file:'docs/history/reviews/2026-10-24-native-five-agent-guide/proposed-files/web/src/agents/guide-architecture.js',sha256:'796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c'},

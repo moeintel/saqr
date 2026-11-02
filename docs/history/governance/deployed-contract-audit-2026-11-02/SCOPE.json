@@ -1,0 +1,76 @@
+{
+  "request": "why do we keep finding more issues? check the full plan and master core again, including complete user journeys on the deployed app, and fix anything still missed before calling it done",
+  "continuing_authorization": "Full approved remediation and selected private SOW upgrade on port4363; no new inference/allowance/live-action authority",
+  "predecessor": "0812035e",
+  "deployed_predecessor": "867f7c2f8d4253ee3949ff1e61cc419b90e451c0",
+  "finding": {
+    "id": "R7-1",
+    "severity": "High",
+    "before": "The deployed code admitted an AED offer with a USD price line, fixed tax or grand total, then recorded decision_ready at AED400. It checked number presence/order but never reconciled source currencies. Earlier tests did not vary within-offer currency context.",
+    "after": "One source-currency validation across declarations, monetary occurrences, symbols, retained fields and table/plain paths. Conflicts, placeholders, unsupported prefixes and omitted priced occurrences reject recording; historical failures hold and expose no usable converted total. r7 makes older verdicts historical. Consistent currencies and their zero/fixed/percent charges retain supported arithmetic.",
+    "approved_plan": [
+      "F02",
+      "F06",
+      "WP2"
+    ],
+    "master": [
+      "A.2",
+      "6.2",
+      "9",
+      "F"
+    ]
+  },
+  "affected_representations": [
+    "backend/pyproject.toml",
+    "backend/uv.lock",
+    "backend/src/saqr/language/extraction/commercial.py",
+    "backend/src/saqr/agents/commercial_comparison.py",
+    "backend/src/saqr/storage/repository.py",
+    "tests/integration/test_offer_currency_journeys.py",
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "docs/implementation-status.md",
+    "web/src/agents/guide-content.js",
+    "this evidence checkpoint",
+    "immutable private release and running4363 app",
+    "web/tests/helpers/historical-files.js",
+    "web/tests/master-map-alignment.test.js",
+    "backend/src/saqr/storage/goal_first.py",
+    "tests/integration/test_goal_first_intake.py"
+  ],
+  "predecessor_hashes": {
+    "backend/pyproject.toml": "b6508ae6b0f1c0491e8bba2f8decd565efbea3d7c46bcb4a53729bcc61c76b7d",
+    "backend/uv.lock": "c64ba323ab80582c6d88d5ea5affb8a48224f44ea1e4a8c8f74480e77347718a",
+    "backend/src/saqr/language/extraction/commercial.py": "97e758b6a64802a06d40c5d867332e84384ba9c6df6f8d0508bda4c9b0721b6f",
+    "backend/src/saqr/agents/commercial_comparison.py": "98ac7d73a758e42a1950ebd475144c016ef9472046256a851d99f8d1f1f8fb1d",
+    "backend/src/saqr/storage/repository.py": "9fa4821386442d83a1265fa6485f22518549ee6a09782ed5398a401cfa8b905d",
+    "docs/architecture.md": "6871eb3a9e5bd6a67ab8e499c91a75389ffef6f51e92ef79cb88ff6ea9d7b567",
+    "docs/runbook.md": "d99ef5173cc6eac67ad524db6a5d521471c413274b4508419ad4047fc3c227ec",
+    "docs/implementation-status.md": "fc120f388712c6da101e1839fbf555beb7ee2fd137e6bfa655a921381cf337bd",
+    "web/src/agents/guide-content.js": "5c4679b29f8c505cfe658652551d60c53c7fa6dff7376e4eea13a5b8de520103",
+    "web/tests/helpers/historical-files.js": "e3ba3b39fa7147f502780053ea0773a17d571584b58245fc2f06e7ee4de658df",
+    "web/tests/master-map-alignment.test.js": "4e7fb84015731313c9f9ccb0233dccdb68ee43dd91a705c6942b6ce2885cf9f0",
+    "backend/src/saqr/storage/goal_first.py": "2e0ea2a5574eff60f0d484f5cae1503c76d29a964a75a632efb77f0e2d83dfcf",
+    "tests/integration/test_goal_first_intake.py": "15c20888fbb381871f46ef7163e030cd0a4e672b2e9bbbae3304009037187edb"
+  },
+  "dependency": "Declare the already locked/installed Babel2.18 data dependency directly; no new package or network download",
+  "exclusions": [
+    "No currency conversion, FX feed, changed minima, new role or source rewriting",
+    "Master/protocols/brand/style/exports retain exact bytes",
+    "No provider request, spending allowance, collection, supplier send, purchase, study or worker",
+    "No private DB/mail data in Git; no push/merge or wider deployment"
+  ],
+  "historical_inputs": "Exact prior pyproject/lock bytes retained for dated audits; old protected expected hashes unchanged.",
+  "additional_finding": {
+    "id": "R7-2",
+    "severity": "High",
+    "before": "A goal created with zero initial attachments could not settle its first later uploaded document: 409 compared one selected document against original zero. Browser offer review correctly blocked but recovery was impossible.",
+    "after": "Apply original-file count barrier only when initial_attachment_count is positive; retain explicit version-bound source selection, native IDs, unreadable-file and confirmation guards.",
+    "approved_plan": [
+      "F01",
+      "F07",
+      "WP1",
+      "WP5"
+    ]
+  }
+}

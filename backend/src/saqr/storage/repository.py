@@ -2035,7 +2035,7 @@ class CaseRepository:
             if not supplier_id or row["supplier_id"] == supplier_id
         ]
         inputs = {
-            "commercial_controls_revision": "2026-11-01-source-bound-current-results-r5",
+            "commercial_controls_revision": "2026-11-02-source-bound-current-results-r7",
             "version": case["active_requirement_version"],
             "requirement_expiry": sorted((r['key'], expired(r.get('valid_until'), as_of=as_of))
                 for version in self.requirement_versions(case_id)
