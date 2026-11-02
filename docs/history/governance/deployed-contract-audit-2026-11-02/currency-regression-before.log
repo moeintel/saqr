@@ -1,0 +1,275 @@
+FFFFFFFFFFFF.....FF...FF                                                 [100%]
+=================================== FAILURES ===================================
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[USD-line] _
+
+client = <starlette.testclient.TestClient object at 0x10b55c980>, field = 'line'
+code = 'USD'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_96da50b9f2cd4c66","case_id":"case_be5b532533fc47e3","agent":"commercial_intelligence","supplier_id":"supplier_16f1f3759b664264","document_id":"document_1d47377c051947b1","request_key":"source-journey","context_fingerprint":"087e6622788360210a8aab7b29f726ae3df74cd6ee733b042723df3c1b6628b5","status":"proposed","created_at":"2026-11-02T06:53:37+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units USD 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units USD 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_f5e0062a38504c47","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[USD-charge] _
+
+client = <starlette.testclient.TestClient object at 0x10b7e1090>
+field = 'charge', code = 'USD'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_abc7e59676ff46e3","case_id":"case_7bbd45a2eceb4c0b","agent":"commercial_intelligence","supplier_id":"supplier_e0ebd2d2b6f34c93","document_id":"document_b68c69ee6cc448bb","request_key":"source-journey","context_fingerprint":"9ce6c83fcf8301372298cd8db92fce5f87fc9b4987bdf78af4bd0f47f5abcb1d","status":"proposed","created_at":"2026-11-02T06:53:38+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":"0","base":"unknown","base_status":"unknown","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":null,"source":{"excerpt":"Tax USD 0","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":"0","base":"unknown","base_status":"unknown","description":"Tax","kind":"tax","percent":null,"source":{"excerpt":"Tax USD 0","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_c63d0b6544c84d3b","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[USD-total] _
+
+client = <starlette.testclient.TestClient object at 0x10b98f4d0>
+field = 'total', code = 'USD'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_813293887f754186","case_id":"case_c017785885ad45d9","agent":"commercial_intelligence","supplier_id":"supplier_6a7cdc75784d4a14","document_id":"document_353f1cc7704a4eb7","request_key":"source-journey","context_fingerprint":"78a7476755d6210b4513a116bf0596d20cb15957aeb108fbe9d2fa7270bfbd0a","status":"proposed","created_at":"2026-11-02T06:53:38+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 USD including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_939b74f724e44af3","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[USD-header] _
+
+client = <starlette.testclient.TestClient object at 0x10b8516e0>
+field = 'header', code = 'USD'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_eaf110f639044e0b","case_id":"case_d2c7aea1895d4eb4","agent":"commercial_intelligence","supplier_id":"supplier_785a9537ca1142d3","document_id":"document_6852c6de851849dc","request_key":"source-journey","context_fingerprint":"8089e2274b1c6f17ba3d19921b4ae1ce0c02af184b9e785d474641136ba4654d","status":"proposed","created_at":"2026-11-02T06:53:38+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_be213a684344460f","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[JPY-line] _
+
+client = <starlette.testclient.TestClient object at 0x10b853ce0>, field = 'line'
+code = 'JPY'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_bc13580705a5476b","case_id":"case_4bfdb9fd5703457c","agent":"commercial_intelligence","supplier_id":"supplier_9ec5ef4c585248c7","document_id":"document_c0b3f250f8234cbd","request_key":"source-journey","context_fingerprint":"ec93223a1fd4ccd6e12e21bacd780994b499f7125deb08dabe60648bbc771522","status":"proposed","created_at":"2026-11-02T06:53:39+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units JPY 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units JPY 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_4fcd7d5e4cd94870","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[JPY-charge] _
+
+client = <starlette.testclient.TestClient object at 0x10be783b0>
+field = 'charge', code = 'JPY'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+        assert result.status_code==409,result.text
+>       assert 'currenc' in result.text.lower()
+E       assert 'currenc' in '{"detail":"a fixed charge must be stated as an amount, not copied from a percentage"}'
+E        +  where '{"detail":"a fixed charge must be stated as an amount, not copied from a percentage"}' = <built-in method lower of str object at 0x10c042030>()
+E        +    where <built-in method lower of str object at 0x10c042030> = '{"detail":"A fixed charge must be stated as an amount, not copied from a percentage"}'.lower
+E        +      where '{"detail":"A fixed charge must be stated as an amount, not copied from a percentage"}' = <Response [409 Conflict]>.text
+
+../tests/integration/test_offer_currency_journeys.py:32: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[JPY-total] _
+
+client = <starlette.testclient.TestClient object at 0x10c2079b0>
+field = 'total', code = 'JPY'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_a6e0e5b402604f82","case_id":"case_79c222b8487e4625","agent":"commercial_intelligence","supplier_id":"supplier_e05ca1ddc290490a","document_id":"document_4fadc00d389f4d7e","request_key":"source-journey","context_fingerprint":"14b45b55177d28b15408da629bc5ee425f2480b02a140957a5b60c0433f3c27b","status":"proposed","created_at":"2026-11-02T06:53:39+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 JPY including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_ea72c28a73c24540","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[JPY-header] _
+
+client = <starlette.testclient.TestClient object at 0x10c413020>
+field = 'header', code = 'JPY'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_e96f7056162247ea","case_id":"case_e0973570fb074bfe","agent":"commercial_intelligence","supplier_id":"supplier_96bd19ffc6fd4eb9","document_id":"document_636350c9d49948b8","request_key":"source-journey","context_fingerprint":"81b2378fb009038c5de68f6fa37be9124734b3a71f68ff14365641e746718708","status":"proposed","created_at":"2026-11-02T06:53:39+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_f9d728a022a94ca5","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[INR-line] _
+
+client = <starlette.testclient.TestClient object at 0x10c6499d0>, field = 'line'
+code = 'INR'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_b1e98236cd694480","case_id":"case_06bc3bf94d0940a3","agent":"commercial_intelligence","supplier_id":"supplier_fb557933dfbd4e06","document_id":"document_af3976d1ac854638","request_key":"source-journey","context_fingerprint":"a984884489186326ca807c9d922dd49d35e8ea013e8de909a4b903637424f4f5","status":"proposed","created_at":"2026-11-02T06:53:39+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units INR 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units INR 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_d6c0c6bb51534fec","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[INR-charge] _
+
+client = <starlette.testclient.TestClient object at 0x10c7ba8b0>
+field = 'charge', code = 'INR'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+        assert result.status_code==409,result.text
+>       assert 'currenc' in result.text.lower()
+E       assert 'currenc' in '{"detail":"a fixed charge must be stated as an amount, not copied from a percentage"}'
+E        +  where '{"detail":"a fixed charge must be stated as an amount, not copied from a percentage"}' = <built-in method lower of str object at 0x10ba03e30>()
+E        +    where <built-in method lower of str object at 0x10ba03e30> = '{"detail":"A fixed charge must be stated as an amount, not copied from a percentage"}'.lower
+E        +      where '{"detail":"A fixed charge must be stated as an amount, not copied from a percentage"}' = <Response [409 Conflict]>.text
+
+../tests/integration/test_offer_currency_journeys.py:32: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[INR-total] _
+
+client = <starlette.testclient.TestClient object at 0x10c9547c0>
+field = 'total', code = 'INR'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_1697c3f4858d4d9d","case_id":"case_2e184ef563424eba","agent":"commercial_intelligence","supplier_id":"supplier_bb83bbdba7c54c7e","document_id":"document_7b7edb2a36c94d89","request_key":"source-journey","context_fingerprint":"8b8b66ca7eff2f1ba3e0938b6c7565dca5ed7f65bf9795a34d79373643ed2457","status":"proposed","created_at":"2026-11-02T06:53:40+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 INR including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_3f5098a157d94de0","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+_ test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[INR-header] _
+
+client = <starlette.testclient.TestClient object at 0x10cb26250>
+field = 'header', code = 'INR'
+
+    @pytest.mark.parametrize('field',['line','charge','total','header'])
+    @pytest.mark.parametrize('code',['USD','JPY','INR'])
+    def test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency(client,field,code):
+        raw,text=different_currency(field,code)
+        repo,cid,base,result=analyse(client,raw,text)
+>       assert result.status_code==409,result.text
+E       AssertionError: {"id":"analysis_8ad7268707d7469f","case_id":"case_bd1f05b8bbe04c4d","agent":"commercial_intelligence","supplier_id":"supplier_1882e731644842d1","document_id":"document_64fdde541e16425a","request_key":"source-journey","context_fingerprint":"d801ac474300b5f5a36ab4190de90f2e02392c6ba40299385d1f4664800b5e72","status":"proposed","created_at":"2026-11-02T06:53:40+00:00","recorded_at":null,"quotation_id":null,"role_contract_version":2,"capability":"comparison","body":{"assessment":{"before_tax":"400.00","benchmark_status":"No verified comparable benchmark available","benchmarks":[],"buyer_assumptions":null,"buyer_authority":"APPROVE recommends buyer approval; no award, purchase or supplier message is executed.","category_totals":{"Goods":"400.00"},"charges":[{"amount":null,"base":"subtotal","base_status":"stated","calculated_amount":"0.00","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"commercial_action":"APPROVE","conditional_total":"400.00","currency":"AED","flags":[],"known_subtotal":"400.00","lines":[{"allowance":false,"calculated_total":"400.00","category":"Goods","description":"Authored units","duration":null,"formula":"4 × 100","id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"state":"Calculated","unit":"Unit","unit_rate":"100"}],"questions":[],"quoted_subtotal":null,"quoted_total_basis":"including_tax","subtotal_complete":true,"supplier_currency":"AED","tax":"0.00","unknowns":[],"validity":{"effective_valid_until":null,"reason":"No validity term is stated","sources":[],"status":"unspecified"}},"offer":{"buyer_assumptions":null,"charges":[{"amount":null,"base":"subtotal","base_status":"stated","description":"Tax","kind":"tax","percent":"0","source":{"excerpt":"Tax 0% on subtotal","page":1}}],"conditions":[],"currency":"AED","currency_source":{"excerpt":"AED","page":1},"lines":[{"allowance":false,"category":"Goods","description":"Authored units","duration":null,"id":"item","parent_id":null,"quantity":"4","quoted_total":"400","rate_basis":"quantity","source":{"excerpt":"4 units 100 rate 400 total","page":1},"unit":"Unit","unit_rate":"100"}],"observations":[],"quoted_grand_total":"400","quoted_subtotal":null,"quoted_total_basis":"including_tax","supplier_name":null,"total_source":{"excerpt":"Grand total 400 including tax","page":1},"unresolved":[]}},"model":{"attempt_id":"model_4dbd8d160200461f","budget_reservation_id":null,"cached_input_units":null,"cost":null,"cost_aed":null,"fact_method":"model_extraction","finish_reason":null,"input_units":null,"label":"Development replay","latency_ms":1,"model_id":"fixture","model_version":"1","output_units":null,"prompt_version":"commercial-extraction-v1","provider":"development_replay","provider_total_units":null,"reasoning_accounting_anomaly":false,"reasoning_units":null},"is_stale":false,"owner_role":"commercial_intelligence","effective_capability":"comparison"}
+E       assert 201 == 409
+E        +  where 201 = <Response [201 Created]>.status_code
+
+../tests/integration/test_offer_currency_journeys.py:31: AssertionError
+__________ test_price_symbols_need_the_recorded_currency[$-AED-False] __________
+
+symbol = '$', currency = 'AED', valid = False
+
+    @pytest.mark.parametrize('symbol,currency,valid',[('$','AED',False),('€','USD',False),('$','USD',True),('€','EUR',True),('₹','INR',True)])
+    def test_price_symbols_need_the_recorded_currency(symbol,currency,valid):
+        raw,text=structured_offer();raw['currency']=currency;raw['currency_source']['excerpt']=currency;text=text.replace('AED',currency)
+        before=raw['lines'][0]['source']['excerpt'];after=before.replace('100 rate',symbol+'100 rate');text=text.replace(before,after);raw['lines'][0]['source']['excerpt']=after
+        if valid:validate_sources(CommercialOffer.model_validate(raw),[{'page':1,'text':text}])
+        else:
+>           with pytest.raises(ValueError,match='currenc'):validate_sources(CommercialOffer.model_validate(raw),[{'page':1,'text':text}])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+../tests/integration/test_offer_currency_journeys.py:61: Failed
+_______ test_price_symbols_need_the_recorded_currency[\u20ac-USD-False] ________
+
+symbol = '€', currency = 'USD', valid = False
+
+    @pytest.mark.parametrize('symbol,currency,valid',[('$','AED',False),('€','USD',False),('$','USD',True),('€','EUR',True),('₹','INR',True)])
+    def test_price_symbols_need_the_recorded_currency(symbol,currency,valid):
+        raw,text=structured_offer();raw['currency']=currency;raw['currency_source']['excerpt']=currency;text=text.replace('AED',currency)
+        before=raw['lines'][0]['source']['excerpt'];after=before.replace('100 rate',symbol+'100 rate');text=text.replace(before,after);raw['lines'][0]['source']['excerpt']=after
+        if valid:validate_sources(CommercialOffer.model_validate(raw),[{'page':1,'text':text}])
+        else:
+>           with pytest.raises(ValueError,match='currenc'):validate_sources(CommercialOffer.model_validate(raw),[{'page':1,'text':text}])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE ValueError
+
+../tests/integration/test_offer_currency_journeys.py:61: Failed
+_________ test_explicit_table_cannot_copy_its_own_conflicting_currency _________
+
+    def test_explicit_table_cannot_copy_its_own_conflicting_currency():
+        from test_commercial_intelligence import table_pages
+        pages=table_pages();pages[0]['text']='AED\n'+pages[0]['text']+'\nCurrency: USD'
+        raw=extract_table_offer(pages)
+>       with pytest.raises(ValueError,match='currenc'):validate_sources(raw,pages)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+../tests/integration/test_offer_currency_journeys.py:68: Failed
+________ test_native_writer_and_historical_reuse_share_currency_checks _________
+
+client = <starlette.testclient.TestClient object at 0x10d6d6ad0>
+
+    def test_native_writer_and_historical_reuse_share_currency_checks(client):
+        repo,cid,base,sid=sourcing_case(client);fact(repo,cid,sid)
+        raw,text=different_currency('line','USD')
+>       with pytest.raises(ValueError,match='currenc'):record_offer(repo,cid,sid,raw,text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+../tests/integration/test_offer_currency_journeys.py:74: Failed
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[USD-line]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[USD-charge]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[USD-total]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[USD-header]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[JPY-line]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[JPY-charge]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[JPY-total]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[JPY-header]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[INR-line]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[INR-charge]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[INR-total]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_conflicting_source_currency_cannot_be_recorded_as_a_single_currency[INR-header]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_price_symbols_need_the_recorded_currency[$-AED-False]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_price_symbols_need_the_recorded_currency[\u20ac-USD-False]
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_explicit_table_cannot_copy_its_own_conflicting_currency
+FAILED ../tests/integration/test_offer_currency_journeys.py::test_native_writer_and_historical_reuse_share_currency_checks
+16 failed, 8 passed, 1 warning in 5.47s

@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "predecessor": "0812035e",
+  "runtime_commit": "ac3c88b44d0cd6b01622421eb2e4e2c20a9e6ad2",
+  "changed_files": [
+    "backend/pyproject.toml",
+    "backend/src/saqr/agents/commercial_comparison.py",
+    "backend/src/saqr/language/extraction/commercial.py",
+    "backend/src/saqr/storage/goal_first.py",
+    "backend/src/saqr/storage/repository.py",
+    "backend/uv.lock",
+    "docs/architecture.md",
+    "docs/history/governance/deployed-contract-audit-2026-11-02/PLAN_RECHECK.json",
+    "docs/history/governance/deployed-contract-audit-2026-11-02/REPORT.md",
+    "docs/history/governance/deployed-contract-audit-2026-11-02/SCOPE.json",
+    "docs/history/governance/deployed-contract-audit-2026-11-02/before/backend/pyproject.toml.gz",
+    "docs/history/governance/deployed-contract-audit-2026-11-02/before/backend/uv.lock.gz",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "tests/integration/test_goal_first_intake.py",
+    "tests/integration/test_offer_currency_journeys.py",
+    "web/src/agents/guide-content.js",
+    "web/tests/helpers/historical-files.js",
+    "web/tests/master-map-alignment.test.js"
+  ],
+  "unrecorded_changes": [],
+  "protected_originals_rewritten": false,
+  "optional_refactoring": false,
+  "canonical_proposal_changed": false
+}

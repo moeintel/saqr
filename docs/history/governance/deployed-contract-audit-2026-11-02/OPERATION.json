@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "at": "2026-11-02T07:34:23.681594+00:00",
+  "runtime_commit": "ac3c88b44d0cd6b01622421eb2e4e2c20a9e6ad2",
+  "url": "http://127.0.0.1:4363/",
+  "pid": 67153,
+  "immutable_release": "/Users/moe/.codex/private-saqr/releases/integrity-ac3c88b4",
+  "selected_target": "Latest private SOW app, port4363",
+  "owner_exit": true,
+  "control_versions": [
+    26,
+    27,
+    28
+  ],
+  "current_control": "draining",
+  "model_configured": false,
+  "execution_blocker": "session_closed",
+  "workers_started": 0,
+  "consistent_backup_databases": 15,
+  "actual_host_isolated_restore": {
+    "status": "passed",
+    "original_tables_verified": 110,
+    "original_rows_verified": 501,
+    "original_documents_mailbox_receipts_unchanged": true,
+    "shared_allowance_unchanged": true,
+    "model_requests": 0
+  },
+  "running_read_routes": 13,
+  "served_app_assets": 9,
+  "served_artwork_routes": 5,
+  "served_master_sources_and_figures": 6,
+  "source_test_config_evaluation_matches": 1000,
+  "runtime_config_dependency_matches": 640,
+  "original_private_tables": 110,
+  "original_private_rows": 501,
+  "companion_databases_identical": 14,
+  "private_business_records_preserved": true,
+  "allowed_metadata_changes": [
+    "native maintenance drain after verified old-owner shutdown",
+    "one immutable drain-history row",
+    "existing development identity updated_at",
+    "normal navigation to Settings; all other saved preferences identical",
+    "append-only audit for preference navigation and native operation inspection"
+  ],
+  "new_model_calls": 0,
+  "new_allowance_attempts": 0,
+  "new_supplier_messages": 0,
+  "new_permissions": 0,
+  "schema_changes": 0,
+  "operations_completed": 37,
+  "writer_leases": {
+    "case_runs": 0,
+    "market_research": 0,
+    "index_jobs": 0,
+    "embedding_builds": 0
+  },
+  "protected_hashes": 89,
+  "server_log_errors": 0,
+  "fixture_closed": true,
+  "private_evidence_location": "/Users/moe/.codex/private-saqr/upgrades/integrity-r7-2026-11-02",
+  "private_data_copied_into_git": false,
+  "remaining": "Original SOW/model completion and independent research/production acceptance remain unproven. Original historical binary rollback remains unproven; the actual-host coordinated data restore passed."
+}

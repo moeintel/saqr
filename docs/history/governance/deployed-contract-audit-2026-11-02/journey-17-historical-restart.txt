@@ -1,0 +1,213 @@
+- link "Skip to sourcing workspace":
+  - /url: "#workspace"
+- complementary "Saqr navigation":
+  - link "Saqr home":
+    - /url: /?view=desk
+    - strong: Saqr
+    - generic: Sourcing team
+  - button "Collapse sidebar" [expanded]:
+  - button "Command":
+    - strong: Command
+  - navigation "Portfolio workspaces":
+    - button "Cases":
+      - strong: Cases
+    - button "Suppliers":
+      - strong: Suppliers
+    - button "Quotations":
+      - strong: Quotations
+    - button "Evidence & knowledge":
+      - strong: Evidence & knowledge
+  - button "New sourcing case":
+    - generic: New sourcing case
+  - navigation "Saqr tools":
+    - switch "AI work" [checked]:
+      - generic: AI work
+      - generic: "On"
+    - button "Settings":
+      - generic: Settings
+    - button "Usage Analyst":
+      - generic: Usage Analyst
+    - button "About":
+      - generic: About
+    - button "AI project":
+      - generic: AI project
+  - button "Workspace details":
+    - generic: "!"
+- main:
+  - generic "Workspace header":
+    - generic: Saqr / Cases
+    - heading "Sourcing workspace" [active] [level=1]
+    - paragraph: One saved goal · working brief · buyer decisions.
+    - generic "Workspace controls":
+      - button "Use dark appearance":
+      - button "Appearance"
+      - 'button "Profile and preferences: Development owner"':
+        - generic: Profile
+        - generic: ⌄
+    - paragraph: Synthetic prototype · Not armed · AED 0 accounting estimate · 0/— AI requests
+  - region "Working mode":
+    - generic: Buy 4 units in Abu Dhabi. Authored offline audit.
+    - strong: Lead preparation · scope not delegated
+    - generic: Use a specialist, or review the work you want the Lead to coordinate.
+    - button "Let the Lead coordinate →" [disabled]
+  - paragraph: Case records · work areas can be used independently
+  - navigation "Case work areas":
+    - 'button "Define: Requirements confirmed"':
+      - strong: Define
+      - generic: Brief · Requirements confirmed
+      - generic: ✓
+    - 'button "Explore: Case records available"':
+      - strong: Explore
+      - generic: Market · Case records available
+      - generic: •
+    - 'button "Qualify: Case records available"':
+      - strong: Qualify
+      - generic: Conditions · Case records available
+      - generic: •
+    - 'button "Engage: Communication recorded"':
+      - strong: Engage
+      - generic: Terms · Communication recorded
+      - generic: ✓
+    - 'button "Decide: No records yet"':
+      - strong: Decide
+      - generic: Package · No records yet
+      - generic: —
+  - tablist "Case views":
+    - tab "Sourcing Lead"
+    - tab "Suppliers"
+    - tab "Evidence"
+    - tab "Decision" [selected]
+  - tabpanel "Decision":
+    - generic: COMMERCIAL DECISION
+    - heading "Commercial Intelligence" [level=2]
+    - paragraph: Mandatory gates are applied before price or preference.
+    - generic: Requirement v2
+    - button "Refresh comparison" [disabled]
+    - strong: Refresh required.
+    - text: This package no longer matches current requirements, evidence, terms or validity. Keep it for history, but do not rely on it for a commercial decision.
+    - generic "Commercial decision summary":
+      - strong: "1"
+      - text: suppliers assessed
+      - strong: "0"
+      - text: currently comparable
+      - strong: "1"
+      - text: requiring review
+      - strong: v2
+      - text: requirement basis
+    - paragraph:
+      - text: "Historical counts — recheck required:"
+      - strong: 0 / 1
+      - text: qualified suppliers ·
+      - strong: 0 / 1
+      - text: comparable offers
+    - region "Saqr recommendation":
+      - text: HISTORICAL SAQR ASSESSMENT
+      - heading "Refresh before deciding" [level=3]
+      - generic: Historical recommendation
+      - strong: No supplier recommended
+      - paragraph: Only 0 currently qualified supplier(s); 1 required. Only 0 fully comparable eligible offer(s); 1 required.
+      - generic: Buyer next action
+      - strong: Resolve the listed unknowns or change completion criteria explicitly.
+    - region "Commercial comparison; scroll horizontally on small screens":
+      - table:
+        - rowgroup:
+          - row "Supplier and offer Mandatory conditions Open issues Commercial total Decision state":
+            - columnheader "Supplier and offer"
+            - columnheader "Mandatory conditions"
+            - columnheader "Open issues"
+            - columnheader "Commercial total"
+            - columnheader "Decision state"
+        - rowgroup:
+          - row "Authored audit supplier ↗ AED 100 / unit Quotation v2 · 2 units Requested units fail Inspect source 1 for Requested units Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete Delivery charge is unknown Quotation quantity does not match the current requested quantity Minimum order quantity is unknown Not comparable No supported total Historical":
+            - cell "Authored audit supplier ↗ AED 100 / unit Quotation v2 · 2 units":
+              - button "Authored audit supplier ↗"
+              - generic: AED 100 / unit
+              - generic: Quotation v2 · 2 units
+            - cell "Requested units fail Inspect source 1 for Requested units":
+              - generic "Actual value 2 does not meet gte 4":
+                - generic: ×
+                - generic: Requested units
+                - generic: fail
+                - button "Inspect source 1 for Requested units": ↗
+            - cell "Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete Delivery charge is unknown Quotation quantity does not match the current requested quantity Minimum order quantity is unknown":
+              - list:
+                - listitem: Review material commercial terms in a source-linked structured offer before treating this flat quotation as complete
+                - listitem: Delivery charge is unknown
+                - listitem: Quotation quantity does not match the current requested quantity
+                - listitem: Minimum order quantity is unknown
+            - cell "Not comparable No supported total":
+              - strong: Not comparable
+              - generic: No supported total
+            - cell "Historical":
+              - generic: Historical
+    - button "Upload and review commercial offers →"
+    - heading "Current offers, conditions & exact sources" [level=3]
+    - paragraph: Rebuilt from current permitted records. Exact source excerpts and recorded interpretations stay separate. Missing values remain unknown; no qualification, readiness or buyer decision is granted.
+    - paragraph: Buyer stopped this case. These records grant no further action.
+    - article:
+      - heading "Authored audit supplier · offer v2" [level=3]
+      - paragraph: Recorded interpretation; check the exact source. Supplier-stated is not independently verified.
+      - paragraph: Field-level source references are not recorded for this manual/legacy offer; review the original quotation
+      - button "Inspect offer source ↗"
+      - heading "Every recorded term and unknown" [level=3]
+      - term: currency
+      - definition: AED
+      - term: unit price
+      - definition: "100"
+      - term: quantity
+      - definition: "2"
+      - term: delivery charge
+      - definition: Unknown
+      - term: lead time days
+      - definition: "5"
+      - term: minimum order quantity
+      - definition: Unknown
+      - term: valid until
+      - definition: Unknown
+      - term: terms
+      - definition
+      - term: commercial
+      - definition: Unknown
+      - paragraph: "Unknown: delivery charge, minimum order quantity, valid until, commercial"
+    - heading "Received messages (1) · review status retained" [level=3]
+    - article:
+      - heading "Supplier reply" [level=3]
+      - paragraph: reviewed · 2026-11-02T07:22:15+00:00
+      - blockquote: "Authored audit reply: We can supply quantity 2 units at unit price AED 100. Delivery in 5 days. No other charges, validity or availability terms have been confirmed."
+    - heading "Exact current evidence excerpts (2)" [level=3]
+    - article:
+      - button "Supplier reply ↗"
+      - paragraph: supplier_stated · observed 2026-11-02T07:22:15+00:00 · page Unknown
+      - blockquote: "Authored audit reply: We can supply quantity 2 units at unit price AED 100. Delivery in 5 days. No other charges, validity or availability terms have been confirmed."
+    - article:
+      - button "corrected-usd.txt ↗"
+      - paragraph: supplier_stated · observed 2026-11-02T07:20:58+00:00 · page Unknown
+      - blockquote: USD 4 units 100 rate 400 total Tax 0% on subtotal Grand total 400 including tax
+    - paragraph: Only current, supported and comparable amounts can lead the decision. Historical or conditional amounts remain visible as context.
+    - text: CONTROLLED WRITING ASSISTANCE
+    - heading "Decision explanation" [level=3]
+    - button "AI Regenerate with AI Decision explanation" [disabled]:
+      - generic: AI
+      - text: Regenerate with AI
+      - generic: Decision explanation
+    - paragraph: Refresh the decision package before generating its explanation.
+    - paragraph: Explain the current deterministic comparison. This wording cannot change its gates, amounts or ranking.
+    - generic: Decision explanation — accepted text
+    - textbox "Decision explanation — accepted text": Only 0 currently qualified supplier(s); 1 required. Only 0 fully comparable eligible offer(s); 1 required.
+    - generic "Writing state":
+      - generic: ✓ Current case context
+      - generic: ○ AI draft
+      - generic: ○ Buyer applied
+    - generic: Current record · no generated wording applied
+    - generic: Shared Model Service
+    - img "Mira, Saqr companion appearance"
+    - text: SAQR TEAM · Decision context
+    - heading "Mira" [level=2]
+    - generic: Commercial companion
+    - paragraph: Buyer stopped this sourcing case
+    - group "Companion appearance":
+      - button "Mira" [pressed]
+      - button "Rami"
+    - generic: AI assistance connected
+    - text: Recorded generation · fixture
+    - generic: Shared Model Service · commercial facts remain controlled

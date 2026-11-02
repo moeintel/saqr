@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "method": "Actual in-app browser using native UI; offline ReplayModelService in isolated native app on4369; actual closed private app checked separately after activation",
+  "same_case": "case_afede45ddf2e4603",
+  "journeys": [
+    "Exact r6 bad mixed-currency ready result reproduced; r7 renders it historical, refresh blocks all usable totals",
+    "Goal-first creation; quantity proposal; explicit confirmation and buyer limits; no-evidence Qualification remains unknown",
+    "First later document hits original zero-count defect; same saved upload recovers after repair; retained analysis attempt is retried",
+    "Full source and document coverage review; consistent USD400 becomes ready only after all review gates",
+    "Unsent authored wording; original manual supplier reply reviewed as AED100 \u00d72 units; previous USD quotation preserved; current result incomplete",
+    "Quantity4\u21928 through native edit and explicit requirementsv3 confirmation; source review and old package become stale",
+    "Independent this-case-only saved research12 requests/5min retains Partial, unknowns and blocked handover; optional local vector build unavailable for unclassified scope, keyword records remain available",
+    "Pause/resume retain original deadline/usage; terminal stop and actual server restart retain saved history and historical verdict"
+  ],
+  "artifacts": [
+    "currency-browser-before.txt",
+    "currency-historical-after.txt",
+    "currency-blocked-after.txt",
+    "journey-05-settlement-recovered.txt",
+    "journey-09-decision-ready.txt",
+    "journey-11-revised-incomplete.txt",
+    "journey-12-requirements-v3.txt",
+    "journey-13-research-partial.txt",
+    "journey-14-paused.txt",
+    "journey-16-restart-stopped.txt",
+    "journey-17-historical-restart.txt"
+  ],
+  "fixture_restart": {
+    "status": "passed",
+    "tables": 110,
+    "rows": 402,
+    "changed_business_tables": [],
+    "principal_timestamp_excluded": true,
+    "no_replayed_model_calls": true,
+    "native_integrity_and_foreign_keys": "passed"
+  },
+  "offline_replay_calls": 3,
+  "external_provider_calls": 0,
+  "outgoing_actions": 0,
+  "inbound_authored_replies": 1,
+  "console_warnings_errors": 0,
+  "preconditions": "Authored supplier/document/reply data only. Fixture0 initial goal flag matches deployment. No private data copied or authority weakened. Harness grant setup failures and first restart setup error retained.",
+  "prior_extended_journeys": "Prior r6 browser coordination/complete brief review and cross-screen source snapshots retained; their related native regressions run again in final suite.",
+  "limitation": "Software behavior only; neither arbitrary language quality nor actual private SOW completion or production/research acceptance is proven."
+}

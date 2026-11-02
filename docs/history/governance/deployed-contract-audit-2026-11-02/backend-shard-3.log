@@ -1,0 +1,27 @@
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 66%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 95%]
+..................................                                       [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+::test_model_child_uses_requested_socket_deadline_without_hidden_five_second_cap
+  <frozen runpy>:128: RuntimeWarning: 'saqr.model_service.providers.transport' found in sys.modules after import of package 'saqr.model_service.providers', but prior to execution of 'saqr.model_service.providers.transport'; this may result in unpredictable behaviour
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+5.73s call     ::test_native_lead_executes_eligible_work_and_returns_unresolved_conditions
+5.05s call     ::test_full_correction_updates_exact_suppliers_preserves_website_and_reviews_complete_successor
+3.51s call     ::test_every_authorized_match_is_reachable_in_each_group
+3.08s call     ::test_follow_up_limit_and_stop_override_recovery
+2.82s call     ::test_complete_current_plan_is_schema_pinned_and_rationale_is_reviewed
+754 passed, 2 warnings in 213.55s (0:03:33)

@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "backend": {
+    "tests": 3309,
+    "passed": 3307,
+    "skipped": 2,
+    "failed": 0,
+    "errors": 0
+  },
+  "backend_files": 197,
+  "exact_collection_ids": 3309,
+  "web_passed": 1085,
+  "web_syntax": "passed",
+  "web_build": "passed",
+  "protected_hashes": 89,
+  "tested_files_match_candidate_and_release": 1000,
+  "release_targeted_tests_passed": 171,
+  "new_regressions": 42,
+  "external_provider_calls": 0,
+  "initial_failures": "Currency probes and16 regressions failed before repair. New later-upload regression failed409 before repair. Initial complete run saw stale dist while build ran; superseded run predated later-upload repair. Final build completed before this sealed complete run. Exact historical configuration inputs were retained to repair dated hash audits without rewriting their expectations. An initial release command used a nonexistent unit-role test path; corrected integration path ran171 tests. All original logs retained.",
+  "boundaries": "Authored offline language output, closed private inspection, no new SOW inference or independent quality evidence."
+}

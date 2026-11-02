@@ -1,0 +1,308 @@
+- link "Skip to sourcing workspace":
+  - /url: "#workspace"
+- complementary "Saqr navigation":
+  - link "Saqr home":
+    - /url: /?view=desk
+    - strong: Saqr
+    - generic: Sourcing team
+  - button "Collapse sidebar" [expanded]:
+  - button "Command":
+    - strong: Command
+  - navigation "Portfolio workspaces":
+    - button "Cases":
+      - strong: Cases
+    - button "Suppliers":
+      - strong: Suppliers
+    - button "Quotations":
+      - strong: Quotations
+    - button "Evidence & knowledge":
+      - strong: Evidence & knowledge
+  - button "New sourcing case":
+    - generic: New sourcing case
+  - navigation "Saqr tools":
+    - switch "AI work" [checked]:
+      - generic: AI work
+      - generic: "On"
+    - button "Settings":
+      - generic: Settings
+    - button "Usage Analyst":
+      - generic: Usage Analyst
+    - button "About":
+      - generic: About
+    - button "AI project":
+      - generic: AI project
+  - button "Workspace details":
+    - generic: "!"
+- main:
+  - generic "Workspace header":
+    - generic: Saqr / Cases
+    - heading "Currency audit — line currency" [active] [level=1]
+    - paragraph: Saved case · existing evidence, current state and buyer authority.
+    - generic "Workspace controls":
+      - button "Use dark appearance":
+      - button "Appearance"
+      - 'button "Profile and preferences: Development owner"':
+        - generic: Profile
+        - generic: ⌄
+    - paragraph: Synthetic prototype · Not armed · AED 0 accounting estimate · 0/— AI requests
+  - button "Command"
+  - text: / PR-002
+  - generic: test · UAE · Brief v1 · ILLUSTRATIVE DATA
+  - button "Reduce motion"
+  - button "More case actions": •••
+  - generic: No run recorded
+  - generic: 0 comparable · 1 required
+  - button "1 suppliers 1 currently qualified":
+    - strong: "1"
+    - text: suppliers
+    - generic: 1 currently qualified
+  - button "1 offers Latest per supplier":
+    - strong: "1"
+    - text: offers
+    - generic: Latest per supplier
+  - button "2 sources Attached evidence":
+    - strong: "2"
+    - text: sources
+    - generic: Attached evidence
+  - generic: ✓
+  - text: You choose the supplier.
+  - generic: Purchases and commitments stay with you.
+  - region "Working mode":
+    - generic: Currency audit — line currency
+    - strong: Independent specialists
+    - generic: Continue with a specialist, or bring this existing case to the Lead.
+    - button "Let the Lead coordinate →"
+  - paragraph: Case records · work areas can be used independently
+  - navigation "Case work areas":
+    - 'button "Define: Requirements confirmed"':
+      - strong: Define
+      - generic: Brief · Requirements confirmed
+      - generic: ✓
+    - 'button "Explore: Case records available"':
+      - strong: Explore
+      - generic: Market · Case records available
+      - generic: •
+    - 'button "Qualify: Checks complete"':
+      - strong: Qualify
+      - generic: Conditions · Checks complete
+      - generic: ✓
+    - 'button "Engage: Case records available"':
+      - strong: Engage
+      - generic: Terms · Case records available
+      - generic: •
+    - 'button "Decide: Case records available"':
+      - strong: Decide
+      - generic: Package · Case records available
+      - generic: •
+  - tablist "Case views":
+    - tab "Case desk"
+    - tab "Agents"
+    - tab "Suppliers"
+    - tab "Evidence"
+    - tab "Decision" [selected]
+  - tabpanel "Decision":
+    - generic: COMMERCIAL DECISION
+    - heading "Commercial Intelligence" [level=2]
+    - paragraph: Mandatory gates are applied before price or preference.
+    - generic: Requirement v1
+    - button "Refresh comparison"
+    - generic "Commercial decision summary":
+      - strong: "1"
+      - text: suppliers assessed
+      - strong: "0"
+      - text: currently comparable
+      - strong: "1"
+      - text: requiring review
+      - strong: v1
+      - text: requirement basis
+    - paragraph:
+      - strong: 1 / 1
+      - text: qualified suppliers ·
+      - strong: 0 / 1
+      - text: comparable offers
+    - region "Saqr recommendation":
+      - text: SAQR ASSESSMENT
+      - heading "Commercial position remains incomplete" [level=3]
+      - generic: Current recommendation
+      - strong: No supplier recommended
+      - paragraph: Only 0 fully comparable eligible offer(s); 1 required.
+      - generic: Buyer next action
+      - strong: Resolve the listed unknowns or change completion criteria explicitly.
+    - region "Commercial comparison; scroll horizontally on small screens":
+      - table:
+        - rowgroup:
+          - row "Supplier and offer Mandatory conditions Open issues Commercial total Decision state":
+            - columnheader "Supplier and offer"
+            - columnheader "Mandatory conditions"
+            - columnheader "Open issues"
+            - columnheader "Commercial total"
+            - columnheader "Decision state"
+        - rowgroup:
+          - 'row "Authored supplier ↗ 1 priced service lines Quotation v1 Capacity pass Inspect source 1 for Capacity Quotation facts do not match the retained source fields or clauses; review the original document: Source currencies conflict with the single offer currency; clarify before recording Not comparable No supported total Not comparable"':
+            - cell "Authored supplier ↗ 1 priced service lines Quotation v1":
+              - button "Authored supplier ↗"
+              - generic: 1 priced service lines
+              - generic: Quotation v1
+            - cell "Capacity pass Inspect source 1 for Capacity":
+              - generic "Actual value 80 meets gte 80":
+                - generic: ✓
+                - generic: Capacity
+                - generic: pass
+                - button "Inspect source 1 for Capacity": ↗
+            - 'cell "Quotation facts do not match the retained source fields or clauses; review the original document: Source currencies conflict with the single offer currency; clarify before recording"':
+              - list:
+                - listitem: "Quotation facts do not match the retained source fields or clauses; review the original document: Source currencies conflict with the single offer currency; clarify before recording"
+            - cell "Not comparable No supported total":
+              - strong: Not comparable
+              - generic: No supported total
+            - cell "Not comparable":
+              - generic: Not comparable
+    - button "Upload and review commercial offers →"
+    - heading "Current offers, conditions & exact sources" [level=3]
+    - paragraph: Rebuilt from current permitted records. Exact source excerpts and recorded interpretations stay separate. Missing values remain unknown; no qualification, readiness or buyer decision is granted.
+    - article:
+      - heading "Authored supplier · offer v1" [level=3]
+      - paragraph: Recorded interpretation; check the exact source. Supplier-stated is not independently verified.
+      - paragraph: Recorded offer excerpts no longer match complete current source pages; review before use
+      - button "Inspect offer source ↗"
+      - heading "Every recorded term and unknown" [level=3]
+      - term: currency
+      - definition: AED
+      - term: unit price
+      - definition: Unknown
+      - term: quantity
+      - definition: Unknown
+      - term: delivery charge
+      - definition: Unknown
+      - term: lead time days
+      - definition: Unknown
+      - term: minimum order quantity
+      - definition: Unknown
+      - term: valid until
+      - definition: Unknown
+      - term: terms
+      - definition
+      - term: commercial
+      - definition:
+        - term: buyer assumptions
+        - definition: Unknown
+        - term: charges
+        - definition:
+          - list:
+            - term: amount
+            - definition: Unknown
+            - term: base
+            - definition: subtotal
+            - term: base status
+            - definition: stated
+            - term: description
+            - definition: Tax
+            - term: kind
+            - definition: tax
+            - term: percent
+            - definition: "0"
+            - term: source
+            - definition:
+              - term: excerpt
+              - definition: Tax 0% on subtotal
+              - term: page
+              - definition: "1"
+        - term: conditions
+        - definition:
+          - list
+        - term: currency
+        - definition: AED
+        - term: currency source
+        - definition:
+          - term: excerpt
+          - definition: AED
+          - term: page
+          - definition: "1"
+        - term: lines
+        - definition:
+          - list:
+            - term: allowance
+            - definition: "false"
+            - term: category
+            - definition: Goods
+            - term: description
+            - definition: Authored units
+            - term: duration
+            - definition: Unknown
+            - term: id
+            - definition: item
+            - term: parent id
+            - definition: Unknown
+            - term: quantity
+            - definition: "4"
+            - term: quoted total
+            - definition: "400"
+            - term: rate basis
+            - definition: quantity
+            - term: source
+            - definition:
+              - term: excerpt
+              - definition: 4 units USD 100 rate 400 total
+              - term: page
+              - definition: "1"
+            - term: unit
+            - definition: Unit
+            - term: unit rate
+            - definition: "100"
+        - term: observations
+        - definition:
+          - list
+        - term: quoted grand total
+        - definition: "400"
+        - term: quoted subtotal
+        - definition: Unknown
+        - term: quoted total basis
+        - definition: including_tax
+        - term: supplier name
+        - definition: Unknown
+        - term: total source
+        - definition:
+          - term: excerpt
+          - definition: Grand total 400 including tax
+          - term: page
+          - definition: "1"
+        - term: unresolved
+        - definition:
+          - list
+      - paragraph: "Unknown: unit price, quantity, delivery charge, lead time days, minimum order quantity, valid until"
+    - heading "Exact current evidence excerpts (2)" [level=3]
+    - article:
+      - button "line currency.txt ↗"
+      - paragraph: supplier_stated · observed 2026-11-02T06:50:20+00:00 · page Unknown
+      - blockquote: AED 4 units USD 100 rate 400 total Tax 0% on subtotal Grand total 400 including tax
+    - article:
+      - button "Authored source ↗"
+      - paragraph: supported · observed Unknown · page Unknown
+      - blockquote: Capacity 80
+    - paragraph: Only current, supported and comparable amounts can lead the decision. Historical or conditional amounts remain visible as context.
+    - text: CONTROLLED WRITING ASSISTANCE
+    - heading "Decision explanation" [level=3]
+    - button "AI Regenerate with AI Decision explanation":
+      - generic: AI
+      - text: Regenerate with AI
+      - generic: Decision explanation
+    - paragraph: Explain the current deterministic comparison. This wording cannot change its gates, amounts or ranking.
+    - generic: Decision explanation — accepted text
+    - textbox "Decision explanation — accepted text": Only 0 fully comparable eligible offer(s); 1 required.
+    - generic "Writing state":
+      - generic: ✓ Current case context
+      - generic: ○ AI draft
+      - generic: ○ Buyer applied
+    - generic: Current record · no generated wording applied
+    - generic: Shared Model Service
+    - img "Mira, Saqr companion appearance"
+    - text: SAQR TEAM · Decision context
+    - heading "Mira" [level=2]
+    - generic: Commercial companion
+    - paragraph: I am beside the decision context. I can help draft wording from the current case; I cannot change commercial facts or approve a supplier.
+    - group "Companion appearance":
+      - button "Mira" [pressed]
+      - button "Rami"
+    - generic: AI assistance connected
+    - text: "Model: fixture"
+    - generic: Shared Model Service · commercial facts remain controlled

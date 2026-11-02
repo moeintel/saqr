@@ -67,10 +67,9 @@
     "before": "A goal created with zero initial attachments could not settle its first later uploaded document: 409 compared one selected document against original zero. Browser offer review correctly blocked but recovery was impossible.",
     "after": "Apply original-file count barrier only when initial_attachment_count is positive; retain explicit version-bound source selection, native IDs, unreadable-file and confirmation guards.",
     "approved_plan": [
-      "F01",
-      "F07",
-      "WP1",
+      "F02",
       "WP5"
-    ]
+    ],
+    "relationship": "Additional workflow defect discovered during complete journey verification; not the original F07 minima defect."
   }
 }
