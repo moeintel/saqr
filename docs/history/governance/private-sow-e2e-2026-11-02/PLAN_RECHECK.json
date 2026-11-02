@@ -1,0 +1,123 @@
+{
+  "status": "software regression contracts passed; actual SOW incomplete",
+  "plan": "docs/history/governance/integrity-remediation-2026-11-01/approved-plan.json",
+  "plan_sha256": "d73bf93a2d70d455899e34c317f4981974f5340ec154e6de566fdbe1544d6d6b",
+  "prior_mapping": "docs/history/governance/integrity-e2e-contract-audit-2026-11-01/PLAN_COVERAGE.json",
+  "prior_mapping_sha256": "511e63e25ae37dc5fb5e92c86d7b1141216c34a8e082510ef68a8e627b88082a",
+  "findings": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F10",
+    "F11",
+    "F12"
+  ],
+  "all_regression_references_present": 477,
+  "unique_references": 228,
+  "missing": [],
+  "decisions": [
+    "D1 quantity semantics",
+    "D2 conflicts and explicit supersession",
+    "D3 explicit date/timezone",
+    "D4 independent minima",
+    "D5 dated current reader"
+  ],
+  "work_packages": [
+    "WP1 atomic publication",
+    "WP2 facts and source meaning",
+    "WP3 freshness and minima",
+    "WP4 readers and artwork",
+    "WP5 verification and recovery"
+  ],
+  "master_sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "master_areas": [
+    {
+      "area": "Purpose and durable case",
+      "master_sections": "\u00a7\u00a71\u20134, A",
+      "current_contract": "Buyer-controlled, evidence-backed request \u2192 supplier checks \u2192 offer comparison in one saved case",
+      "evidence": "test_case_api.py; test_goal_first_workflow.py; test_commercial_source_journeys.py",
+      "remaining": "Actual private SOW remains incomplete: unresolved buyer decisions, incomplete native document review and no supplier evidence/offers. Four actual specialist advisory replies are functional evidence only."
+    },
+    {
+      "area": "Roles and responsibility",
+      "master_sections": "\u00a7\u00a73,5, A",
+      "current_contract": "Four roles; Supplier Intelligence owns distinct Research and Qualification capabilities; five work areas are not five roles",
+      "evidence": "test_role_contract.py; test_narrative_role_alignment.py; native Command/About/Settings",
+      "remaining": "No standalone Qualification Agent is restored. Old five-role artwork and exports remain dated history."
+    },
+    {
+      "area": "Evidence, source meaning and complete review",
+      "master_sections": "\u00a76, A,B",
+      "current_contract": "Whole retained clauses, price occurrences and charges; source and review identity; complete material-item review",
+      "evidence": "test_commercial_source_journeys.py; test_complete_source_review.py; test_document_coverage.py; test_owned_research_flow.py",
+      "remaining": "Deterministic checks cover supported forms. They do not certify arbitrary prose, image extraction or independent factual truth."
+    },
+    {
+      "area": "Commercial policy and buyer authority",
+      "master_sections": "\u00a7\u00a73,5, A,D",
+      "current_contract": "Exact decimal arithmetic; no invented units/quantity sums; mandatory gates before preferences/TCO; independent minima; no commitment",
+      "evidence": "test_integrity_remediation.py; test_integrity_semantics.py; test_authority_evidence.py; new Master photography journey",
+      "remaining": "Authored arithmetic/review is engineering evidence, not supplier qualification or a completed original-SOW acceptance."
+    },
+    {
+      "area": "Research and retrieval",
+      "master_sections": "\u00a76, B,E",
+      "current_contract": "Index-first, access before retrieval, original finite sources/windows, atomic reviewed handoff; source withdrawal stops reuse",
+      "evidence": "test_owned_research_flow.py; test_research_atomic_handoff.py; test_hybrid_retrieval.py; test_reranking.py; security retrieval tests",
+      "remaining": "Checked-in BM25/off remains distinct from separately approved local exceptions. No fresh acquisition or promotion."
+    },
+    {
+      "area": "Model Service and ACC",
+      "master_sections": "\u00a75, B,C",
+      "current_contract": "Shared replaceable interface; bounded coordination; eligible native choices; all seven intervention paths and known/uncertain accounting",
+      "evidence": "test_accounted_model_service.py; test_coordination_execution.py; test_lead_decisions.py; test_lead_outcomes.py",
+      "remaining": "One finite OpenAI Luna functional run completed14 settled requests; this does not validate K2, model quality generally, learned ACC or measured benefit."
+    },
+    {
+      "area": "Privacy and effects",
+      "master_sections": "\u00a79, F",
+      "current_contract": "Current actor/case/source/data-processing authority; writer-bound publication; final response guard; private Lead filtering; disabled external effects",
+      "evidence": "test_integrity_publication.py; test_commercial_publication.py; test_identity_access.py; test_case_isolation.py; test_course_controls_access.py",
+      "remaining": "Shared OIDC/HTTPS, actual provider terms/region/retention and tested deletion remain separately gated."
+    },
+    {
+      "area": "Recovery and operation",
+      "master_sections": "\u00a77, C",
+      "current_contract": "Native drain and owner proof; exact quiet backup/restore; preserved ledgers, idempotent recording and no uncertain replay",
+      "evidence": "tests/recovery/; test_usage_attribution_recovery.py; test_goal_first_workflow.py; private OPERATION.json after activation",
+      "remaining": "Two-hour target rehearsal and original historical-binary rollback remain unproven. Never replace newer accounting with an older backup."
+    },
+    {
+      "area": "Production evaluation",
+      "master_sections": "\u00a78, D",
+      "current_contract": "Preserve 40 episodes (12 development/8 validation/20 held out), four policies, 240 planned runs, denominators and reviewer custody",
+      "evidence": "test_controller_study_runner.py; locked Master/protocol checks",
+      "remaining": "240 main runs, second reviewer/80 outputs, \u226580/90/95 quality targets, ACC contrast and two-buyer/three-case effort evidence remain outstanding."
+    },
+    {
+      "area": "Applied NLP and courses",
+      "master_sections": "\u00a76.3, E,J",
+      "current_contract": "Separate adopted language/data assessment, preserved study protocol and 98-topic course map",
+      "evidence": "test_nlp_condition_study.py; documentation and course-runtime regressions",
+      "remaining": "Independent historical files/labels and faculty conditions remain outstanding; submission/acceptance unconfirmed."
+    },
+    {
+      "area": "Serving, costs and later work",
+      "master_sections": "\u00a7\u00a77,10, C,G,H,I",
+      "current_contract": "Local closed instance only; no expansion of USD400 total/USD200 model ceilings; later specialization and GPU work remain gated",
+      "evidence": "test_operating_budget_guards.py; test_shared_budget.py; private preservation checks; protected locks",
+      "remaining": "Full variable costs, 1/2/4/8-case host capacity, latency/throughput, two-hour health, training and actual GPU access are not established."
+    }
+  ],
+  "new_contract_cases": [
+    "Lossless 187-fact/98-rule advisory context under the unchanged bound",
+    "Differing clauses/metadata and exact Unicode passages retained",
+    "Verified unsubmitted local rejection does not hold spending; attempted legacy outcomes still do"
+  ],
+  "fresh_collection_count": 3314,
+  "actual_run_boundary": "One approved finite Luna case run; no supplier contact/acquisition/purchases; automatic preparation failed twice, manual source review saved, native outcome incomplete."
+}

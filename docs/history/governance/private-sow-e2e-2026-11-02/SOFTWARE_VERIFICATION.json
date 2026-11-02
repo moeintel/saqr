@@ -1,0 +1,64 @@
+{
+  "backend": {
+    "collected": 3314,
+    "passed": 3312,
+    "existing_skips": 2,
+    "failures": 0,
+    "errors": 0,
+    "files": 198,
+    "shards": [
+      {
+        "tests": 913,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "tests": 776,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "tests": 788,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2
+      },
+      {
+        "tests": 837,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "source_commit": "13d7a10cde0f9e0a055c19b6a1ca7682eaeed796",
+    "after_suite_changes": "Documentation/guidance copy and verification records only. Backend code and all test files unchanged after final suite started."
+  },
+  "web": {
+    "passed": 1085,
+    "syntax": "passed",
+    "build": "passed",
+    "final_copy_check": "passed"
+  },
+  "protected": {
+    "hashes_matched": 89,
+    "master_sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98"
+  },
+  "focused_real_source_roundtrip": {
+    "fact_round_trip_exact": true,
+    "rule_round_trip_exact": true,
+    "fact_count": 187,
+    "rule_count": 98,
+    "prompt_bytes": 121068,
+    "existing_bound": 128000,
+    "private_content_written": false
+  },
+  "plan_references": {
+    "all": 477,
+    "unique": 228,
+    "missing": []
+  },
+  "focused_regressions": 5,
+  "immutable_release_checks": "pending final package"
+}
