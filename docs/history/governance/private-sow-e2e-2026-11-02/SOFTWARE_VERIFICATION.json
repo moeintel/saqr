@@ -33,7 +33,7 @@
       }
     ],
     "source_commit": "13d7a10cde0f9e0a055c19b6a1ca7682eaeed796",
-    "after_suite_changes": "Documentation/guidance copy and verification records only. Backend code and all test files unchanged after final suite started."
+    "after_suite_changes": "Implementation-status and guide pending-state copy plus verification records only. Backend and test files unchanged after the final3314-item suite began."
   },
   "web": {
     "passed": 1085,
@@ -60,5 +60,12 @@
     "missing": []
   },
   "focused_regressions": 5,
-  "immutable_release_checks": "pending final package"
+  "immutable_release_checks": {
+    "passed": 127,
+    "failed": 0,
+    "errors": 0,
+    "skips": 0,
+    "commit": "9c29b6f60678e078a7a2f9cee03be9d7da7b812d",
+    "dependency_install": "frozen offline dev extra; initial missing-pytest setup failure retained"
+  }
 }

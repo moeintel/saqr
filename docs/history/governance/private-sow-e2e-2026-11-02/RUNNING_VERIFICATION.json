@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "runtime_commit": "9c29b6f60678e078a7a2f9cee03be9d7da7b812d",
+  "api_routes": 8,
+  "source_test_config_files_matched": 878,
+  "served_app_assets": {
+    "/": "20483c5a29f4d4a299edadeb437b6b315115ffc8b4e91d5752584f6080b01da1",
+    "/src/agents/guide-content.js": "0945ca5dc783910a43298a3a83eaa6b056d5d6f1e09b52528745234629b01e17",
+    "/src/cases/brief-chat.js": "22d9df9fbba26e5470463e1365d34f48ecbc34638d1e4b1bb35a21a79ee429bf",
+    "/src/agents/role-contract.js": "b583251318d608ca49a90ff4d73e1284bb48c1f7753e758d968bbb2f2d479205",
+    "/src/agents/conversation.js": "e3219221125373c4772078c9828e4f09aa53ccad3d711ddd148c00f2c4a76903",
+    "/src/settings-definition.js": "510379e492a509b34e3786d1694d6c06151ed19bf4b3f0c3bc459cccdbb6acba"
+  },
+  "artwork_routes_matched": 5,
+  "master_sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "roles": {
+    "lead": [
+      "brief",
+      "coordination"
+    ],
+    "supplier_intelligence": [
+      "research",
+      "qualification"
+    ],
+    "commercial_intelligence": [
+      "comparison"
+    ],
+    "supplier_engagement": [
+      "outreach"
+    ]
+  },
+  "native_dispatch": "draining",
+  "provider_configured": false,
+  "execution_blocker": "session_closed",
+  "fresh_requests": 14,
+  "fresh_charge_aed": "0.08550975550",
+  "new_model_rows": 15,
+  "unsubmitted_local_rejection_rows": 1,
+  "new_external_messages": 0,
+  "old_model_rows_exact": 34,
+  "other_databases_unchanged": 14,
+  "original_documents_and_mail_exact": true,
+  "old_allowances_unchanged": true,
+  "writer_leases": {
+    "case_runs": 0,
+    "market_research": 0,
+    "index_jobs": 0,
+    "embedding_builds": 0
+  },
+  "suppliers": 0,
+  "offers": 0,
+  "confirmed_requirements": 98,
+  "working_facts": 187,
+  "buyer_questions_open": 8,
+  "final_native_outcome": "incomplete / HOLD",
+  "run_provider_approvals_all_revoked": true,
+  "credential_ignored_and_restricted": true,
+  "whole_package": {
+    "status": "passed",
+    "commit": "9c29b6f60678e078a7a2f9cee03be9d7da7b812d",
+    "tracked_files_matched": 13654,
+    "symlinks_matched": 40,
+    "manifest_sha256": "4bc30eebd9da6f5e72092b5ba6f2051603b6376503678cc6a057743bda86a4e6",
+    "extra_runtime_private_files_packaged": false
+  },
+  "restore": {
+    "status": "passed",
+    "tables": 110,
+    "rows": 729,
+    "only_read_identity_tables_changed": [
+      "principals"
+    ],
+    "all_sourcing_and_accounting_rows_exact": true,
+    "original_target_untouched": true,
+    "fresh_closed_allowance_exact": true,
+    "facts": 187,
+    "confirmed_rules": 98,
+    "model_calls_added": 0,
+    "provider_available": false
+  },
+  "activation": {
+    "at": "2026-11-02T15:56:57.337356+00:00",
+    "status": "passed",
+    "release": "/Users/moe/.codex/private-saqr/releases/sow-final-9c29b6f6",
+    "commit": "9c29b6f60678e078a7a2f9cee03be9d7da7b812d",
+    "pid": 54102,
+    "prior_owner_exited": true,
+    "native_dispatch": "draining",
+    "fresh_allowance_exact": true,
+    "provider_available": false,
+    "key_loaded": false,
+    "workers_started": 0,
+    "requests": 14,
+    "new_model_calls": 0
+  },
+  "finite_run": {
+    "closed_at": "2026-11-02T15:34:22.464874+00:00",
+    "original_deadline": "2026-11-02T15:35:56.994520+00:00",
+    "stopped": true,
+    "revoked_run_approvals": 4,
+    "execution_owner_exited": true,
+    "native_drain": true,
+    "uncertain_requests": 0,
+    "supplier_contact": false,
+    "live_collection": false,
+    "purchase": false
+  },
+  "browser": {
+    "verified": true,
+    "views": [
+      "Master v3.0 reference and exact hash",
+      "working v9/confirmed requirements v2;187 facts,98 rules,eight unknowns",
+      "saved failed and successful Lead turns",
+      "separate Research/Qualification tools and Partial/limit",
+      "Qualification missing evidence",
+      "Commercial absent offers and no supported recommendation",
+      "unsent Engagement checklist",
+      "AI session ended"
+    ],
+    "normal_browser_warnings_errors": 0,
+    "private_screenshots_outside_git": true,
+    "partial_api_run_recording_explained_in_report": true
+  },
+  "overall_outcome": "Software remediation verified; actual private SOW incomplete; paid run closed"
+}
