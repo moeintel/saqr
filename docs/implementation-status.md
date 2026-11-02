@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Approved main merge and Master v3.0 verification · 2 November 2026
+
+The approved four-role implementation, integrity repairs, retained private-SOW audit evidence and professor-facing [journey mind map](journey-map/index.html) are now integrated into `main`. Fresh verification passed **3,312 backend tests with two existing skips and zero failures/errors**, all **1,085 web tests**, syntax and build. All 3,314 collected backend identities across 198 files executed exactly once in the final four-part run; every one of the 477 mapped plan references / 228 unique identities passed. The initial serial attempt was deliberately interrupted to switch to that split and is excluded from the totals. The [merge verification record](history/governance/main-merge-verification-2026-11-02/VERIFICATION.json) retains the source commit, test evidence, eleven-area Master review, sixteen-topic journey crosswalk and remaining gates.
+
+All 89 protected hashes match. Master v3.0 and its exact Markdown projection agree; Master v2.9, protocols, course map, brand and historical exports remain unchanged. Qualification remains a separate tool inside Supplier Intelligence. Read-only inspection confirmed the running app's exact v3.0 citation, four-role guide and closed AI session. No runtime upgrade or new private workflow ran. The actual SOW, independent quality/studies, full cost, target-host acceptance and faculty acceptance remain incomplete or unconfirmed; this merge supplies software evidence only.
+
 ## Actual private SOW · 2 November 2026
 
 **The actual private SOW remains incomplete.** The [real-run record](history/governance/private-sow-e2e-2026-11-02/REPORT.md) records two automatic preparation failures, a manually source-reviewed187-fact brief with98 confirmed requirements,45 saved text-segment review decisions and eight open buyer questions. Native final document coverage remains blocked. Four cited specialist advisory replies succeeded through the separately approved OpenAI GPT-6 Luna run. Qualification rejected a case without suppliers; comparison returned incomplete/HOLD,0 qualified suppliers and0 comparable offers. A separate saved-case Research window reached its admitted limit without a model call, findings or handoff. No supplier, offer, message or award was invented.

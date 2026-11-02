@@ -1,0 +1,160 @@
+{
+  "date": "2026-11-02",
+  "scope": "User-approved merge into main of the approved four-role, integrity-remediation and private-SOW software changes, retained audit evidence and professor-facing journey map; fresh full software and Master v3.0 alignment verification.",
+  "approval": "go ahead and merge the approved changes into main, including the journey mind map, then check everything against master v3.0",
+  "merged_source": {
+    "before_local_main": "d8aa46be20121ee4bb60ad4e795f6abf37bac728",
+    "merged_source_commit": "36136a177ad64c943f0630386592be36ce9562e7",
+    "merged_source_tree": "b88527ba2b5ab4808dcd6e0ca2af7a720f57bab6",
+    "before_remote_main": "8d02a8940ffa1bb5ad0ad3761cb70001d11dc384",
+    "method": "fast-forward",
+    "local_commits_integrated": 26,
+    "changed_paths": 1504,
+    "rollback_reference": "codex/main-before-approved-merge-2026-11-02",
+    "runtime": "Existing private instance inspected read-only; no restart, worker, allowance renewal, model dispatch, collection, supplier message or purchase."
+  },
+  "master": {
+    "version": "3.0",
+    "canonical_path": "docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md",
+    "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+    "protected_hashes_matched": 89,
+    "markdown_projection_equals_canonical": true,
+    "area_review": "master-core.json",
+    "areas_checked": 11,
+    "original_v2_9_protocols_course_map_brand_exports_unchanged": true
+  },
+  "plan": {
+    "findings": 10,
+    "decisions": 5,
+    "work_packages": 5,
+    "mapping": "docs/history/governance/integrity-e2e-contract-audit-2026-11-01/PLAN_COVERAGE.json",
+    "mapping_sha256": "511e63e25ae37dc5fb5e92c86d7b1141216c34a8e082510ef68a8e627b88082a",
+    "mapped_regression_references_passed": 477,
+    "unique_mapped_identities_passed": 228,
+    "missing": []
+  },
+  "software": {
+    "backend": {
+      "passed": 3312,
+      "skipped": 2,
+      "failed": 0,
+      "errors": 0,
+      "collected": 3314,
+      "files": 198,
+      "all_collected_ids_executed_once": true,
+      "method": "uv run pytest --collect-only -q -o addopts=; four disjoint file groups using the existing 198-file allocation with main paths, backend/.venv/bin/python -m pytest -c backend/pyproject.toml --junitxml=<artifact> <explicit files>. Ordered JUnit case names were matched to every collected identity in command-file order.",
+      "shards": [
+        {
+          "shard": 1,
+          "files": 49,
+          "tests": 913,
+          "ordered_names_match_collection": true,
+          "counts": {
+            "passed": 913
+          }
+        },
+        {
+          "shard": 2,
+          "files": 49,
+          "tests": 776,
+          "ordered_names_match_collection": true,
+          "counts": {
+            "passed": 776
+          }
+        },
+        {
+          "shard": 3,
+          "files": 50,
+          "tests": 788,
+          "ordered_names_match_collection": true,
+          "counts": {
+            "passed": 786,
+            "skipped": 2
+          }
+        },
+        {
+          "shard": 4,
+          "files": 50,
+          "tests": 837,
+          "ordered_names_match_collection": true,
+          "counts": {
+            "passed": 837
+          }
+        }
+      ],
+      "earlier_serial_attempt": "349 passed before deliberate interrupt to switch to four shards; excluded from final full-suite totals and retained as backend.log.gz.",
+      "results": "backend-results.json.gz"
+    },
+    "web": {
+      "syntax": "passed",
+      "passed": 1085,
+      "failed": 0,
+      "skipped": 0,
+      "build": "passed",
+      "commands": [
+        "npm run check",
+        "npm test",
+        "npm run build"
+      ]
+    }
+  },
+  "journey": {
+    "path": "docs/journey-map/index.html",
+    "master_crosswalk_topics": 16,
+    "source_files_bound": 41,
+    "role_containers": 4,
+    "independent_specialist_capabilities": 5,
+    "research_and_qualification_owner": "supplier_intelligence",
+    "generator_check": "passed",
+    "javascript_syntax": "passed",
+    "relative_links_resolve": 93,
+    "source_links_resolve": 90,
+    "preview_files_equal_merged_main": 6,
+    "separate_finite_collection_and_buyer_controls_preserved": true
+  },
+  "running_app_read_only": {
+    "settings_source": "Exact Master v3.0 path and SHA-256 observed",
+    "native_guide": "Four roles; Research and Qualification independently usable within Supplier Intelligence",
+    "dispatch": "AI session ended / Blocked observed",
+    "boundary": "No fresh private user journey, model call, restart, migration, worker, allowance renewal, collection, supplier send or purchase. This merge does not constitute app deployment or new acceptance."
+  },
+  "repository": {
+    "target": "main",
+    "remote": "private github.com/moeintel/saqr",
+    "no_force_push": true,
+    "no_automatic_deployment_workflow_present": true,
+    "changed_runtime_code_beyond_approved_branch": false,
+    "added_verification_representation": "Dated verification artifacts, a current status entry and refreshed journey source hashes only."
+  },
+  "remaining": [
+    "Actual private SOW is incomplete; source/document-review gaps and supplier/offer evidence remain unresolved.",
+    "Independent sourcing/NLP quality, 240 controller runs, reviewer custody and buyer-effort results remain pending.",
+    "Target-host load/health, exact served-model attestation, full cost, tested deletion/shared-use release and faculty acceptance remain separate gates.",
+    "Live engagement/notices, wider deployment, GPU study and training remain separately gated."
+  ],
+  "claim_limit": "Fresh authored software checks and Master alignment do not establish complete sourcing, independent research quality, production readiness or faculty acceptance.",
+  "retained_artifacts_sha256": {
+    "backend-shard-4.log.gz": "83c0871399142df71e76da24a7797fe966939338952ee804bce0b8804138e91e",
+    "backend-shard-2.xml.gz": "87ebc37d484b37a245510a29b79437c07507e1e238f27288d0c1d3e7a0ccab16",
+    "web-build.log.gz": "d3f23aeba629cb710ce23b456bba40c541ee5e11c85c1934a43db78e4e8dc5c2",
+    "web-test.log.gz": "93cbfcbdf6a2c5e0ff00f6733ba0ec0164abe027de7e65408ca7fae4293addf0",
+    "collection.log.gz": "375dbfbf40bffd25459c832d15f4862c2af948b760812a6011af6527db3b287f",
+    "web-check.log.gz": "e2cb2ddc84620c3b54993b06099eeb4ed071bdc6c7c70af3cdde7684d8459c2b",
+    "backend-results.json.gz": "34932ac19e2928574601a95468eddb1ff331a8cf1a7861800555057807e78937",
+    "backend-shard-4.xml.gz": "1898539de6217366bb928e2c46683373a6368a63bdab715071d5549e9774ae78",
+    "backend-shard-2.log.gz": "385bebdc9064f688d84f00d8234a928ed38b99613130923f0bcf2ea25b03bef9",
+    "docs__implementation-status.md.before.gz": "6d96616d11292b77fafca8366ae4aa0d1c38c0c3b4461ffaacde19aacfecd794",
+    "plan-reference-check.json": "879d5dc1b095d8afddd151924a2a43bd28a518e9fbc816afbe35c7e6a379645c",
+    "master-core.json": "887bb3470a078b6fb7a0e03894a9000837eedcdfcb3e160049f5f9d65cd747ad",
+    "protected-hashes.json": "8cf4ae0dd8640f1f0fa4b89a5ab18b3d10a2663c970d01f4030f6c017b6ebb4b",
+    "file-boundary-check.json": "b27a71a02621abbdd95c7379f555a185e64161265963bc2f6d6b3767aec3cda0",
+    "backend-shard-3.xml.gz": "ed350eb3d4c95add56ea44f2deda147d37ce5a8862a55abba1637a6c6e47c989",
+    "backend-shard-1.xml.gz": "c4f0ec5855a5fad3c63543a1d65eae48305cdd278fc3da039f4c96d97d1c314c",
+    "backend-shards.json": "fd65cd5de48bdab75acffd9ebacf429ba8a9ec1acf3ee367c1c20a41021d489c",
+    "backend-shard-3.log.gz": "d142aefbbd276720ec7531a1361d63ccd1c4e6ba79c28dd2234f2fbcae33e47c",
+    "backend.log.gz": "8ca5ae0bbaad033491e4b1460eb180efc7cad83f15727f4a4fc76d13efa6083f",
+    "backend-exits.json": "4cdbeafb534a085d788f1c8bb416618cefac268d90cfb7fe6b731366e380abb7",
+    "merge.json": "21aba90ddaee3960f2d0c81299eaf994b2755c1056961ed401030dc52869d736",
+    "backend-shard-1.log.gz": "35191e95b798c1b9df20601411ffbccb30a1e6dc92f00d608dcddd50c1fddc85"
+  }
+}

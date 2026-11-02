@@ -1,0 +1,97 @@
+{
+  "master_version": "3.0",
+  "master_sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+  "method": "Re-read the canonical Master and checked current roles, shared service/state, controls, evidence/phase boundaries and frozen study contracts against the merged source and existing acceptance mapping. Fresh native software results are recorded separately.",
+  "areas": [
+    {
+      "area": "Purpose and durable case",
+      "master_sections": "§§1–4, A",
+      "contract_checked": "Buyer-controlled, evidence-backed request → supplier checks → offer comparison in one saved case",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_case_api.py; test_goal_first_workflow.py; test_commercial_source_journeys.py",
+      "remaining_evidence": "Actual private SOW remains incomplete: unresolved buyer decisions, incomplete native document review and no supplier evidence/offers. Four actual specialist advisory replies are functional evidence only."
+    },
+    {
+      "area": "Roles and responsibility",
+      "master_sections": "§§3,5, A",
+      "contract_checked": "Four roles; Supplier Intelligence owns distinct Research and Qualification capabilities; five work areas are not five roles",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_role_contract.py; test_narrative_role_alignment.py; native Command/About/Settings",
+      "remaining_evidence": "No standalone Qualification Agent is restored. Old five-role artwork and exports remain dated history."
+    },
+    {
+      "area": "Evidence, source meaning and complete review",
+      "master_sections": "§6, A,B",
+      "contract_checked": "Whole retained clauses, price occurrences and charges; source and review identity; complete material-item review",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_commercial_source_journeys.py; test_complete_source_review.py; test_document_coverage.py; test_owned_research_flow.py",
+      "remaining_evidence": "Deterministic checks cover supported forms. They do not certify arbitrary prose, image extraction or independent factual truth."
+    },
+    {
+      "area": "Commercial policy and buyer authority",
+      "master_sections": "§§3,5, A,D",
+      "contract_checked": "Exact decimal arithmetic; no invented units/quantity sums; mandatory gates before preferences/TCO; independent minima; no commitment",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_integrity_remediation.py; test_integrity_semantics.py; test_authority_evidence.py; new Master photography journey",
+      "remaining_evidence": "Authored arithmetic/review is engineering evidence, not supplier qualification or a completed original-SOW acceptance."
+    },
+    {
+      "area": "Research and retrieval",
+      "master_sections": "§6, B,E",
+      "contract_checked": "Index-first, access before retrieval, original finite sources/windows, atomic reviewed handoff; source withdrawal stops reuse",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_owned_research_flow.py; test_research_atomic_handoff.py; test_hybrid_retrieval.py; test_reranking.py; security retrieval tests",
+      "remaining_evidence": "Checked-in BM25/off remains distinct from separately approved local exceptions. No fresh acquisition or promotion."
+    },
+    {
+      "area": "Model Service and ACC",
+      "master_sections": "§5, B,C",
+      "contract_checked": "Shared replaceable interface; bounded coordination; eligible native choices; all seven intervention paths and known/uncertain accounting",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_accounted_model_service.py; test_coordination_execution.py; test_lead_decisions.py; test_lead_outcomes.py",
+      "remaining_evidence": "One finite OpenAI Luna functional run completed14 settled requests; this does not validate K2, model quality generally, learned ACC or measured benefit."
+    },
+    {
+      "area": "Privacy and effects",
+      "master_sections": "§9, F",
+      "contract_checked": "Current actor/case/source/data-processing authority; writer-bound publication; final response guard; private Lead filtering; disabled external effects",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_integrity_publication.py; test_commercial_publication.py; test_identity_access.py; test_case_isolation.py; test_course_controls_access.py",
+      "remaining_evidence": "Shared OIDC/HTTPS, actual provider terms/region/retention and tested deletion remain separately gated."
+    },
+    {
+      "area": "Recovery and operation",
+      "master_sections": "§7, C",
+      "contract_checked": "Native drain and owner proof; exact quiet backup/restore; preserved ledgers, idempotent recording and no uncertain replay",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "tests/recovery/; test_usage_attribution_recovery.py; test_goal_first_workflow.py; private OPERATION.json after activation",
+      "remaining_evidence": "Two-hour target rehearsal and original historical-binary rollback remain unproven. Never replace newer accounting with an older backup."
+    },
+    {
+      "area": "Production evaluation",
+      "master_sections": "§8, D",
+      "contract_checked": "Preserve 40 episodes (12 development/8 validation/20 held out), four policies, 240 planned runs, denominators and reviewer custody",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_controller_study_runner.py; locked Master/protocol checks",
+      "remaining_evidence": "240 main runs, second reviewer/80 outputs, ≥80/90/95 quality targets, ACC contrast and two-buyer/three-case effort evidence remain outstanding."
+    },
+    {
+      "area": "Applied NLP and courses",
+      "master_sections": "§6.3, E,J",
+      "contract_checked": "Separate adopted language/data assessment, preserved study protocol and 98-topic course map",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_nlp_condition_study.py; documentation and course-runtime regressions",
+      "remaining_evidence": "Independent historical files/labels and faculty conditions remain outstanding; submission/acceptance unconfirmed."
+    },
+    {
+      "area": "Serving, costs and later work",
+      "master_sections": "§§7,10, C,G,H,I",
+      "contract_checked": "Local closed instance only; no expansion of USD400 total/USD200 model ceilings; later specialization and GPU work remain gated",
+      "review_result": "Aligned in the merged implementation; evidence limits retained",
+      "software_evidence": "test_operating_budget_guards.py; test_shared_budget.py; private preservation checks; protected locks",
+      "remaining_evidence": "Full variable costs, 1/2/4/8-case host capacity, latency/throughput, two-hour health, training and actual GPU access are not established."
+    }
+  ],
+  "journey_topics": 16,
+  "acceptance_boundary": "Alignment and software results are distinct from completed sourcing, independent quality, study results, target operation and faculty acceptance."
+}
