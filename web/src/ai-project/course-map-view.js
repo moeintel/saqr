@@ -111,6 +111,13 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
     const boundary=Math.max(head.getBoundingClientRect().bottom,nav.getBoundingClientRect().bottom+head.getBoundingClientRect().height)+24;
     const visibleGroups=groups.filter(group=>!group.hidden),visibleNotes=notes.filter(note=>!note.hidden);
     if(!visibleGroups.length)return;
+    // A direct topic choice stays selected while its row is visible below the
+    // sticky controls. Scroll tracking must not replace it with the preceding row.
+    const requested=root.querySelector('.topic-row[data-current-anchor]');
+    if(requested){
+      const box=requested.getBoundingClientRect();
+      if(box.top>=boundary&&box.top<window.innerHeight){showTopic(requested.dataset.concept);return;}
+    }
     let current=visibleGroups[0];for(const group of visibleGroups){if(group.getBoundingClientRect().top<=boundary)current=group;else break;}
     if(visibleNotes[0]?.getBoundingClientRect().top<=boundary){let note=visibleNotes[0];for(const item of visibleNotes){if(item.getBoundingClientRect().top<=boundary)note=item;else break;}current=groups.find(group=>group.id===note.dataset.weekGroup)||current;showTopic(note.dataset.noteFor);}
     else{const weekRows=[...current.querySelectorAll('.topic-row')];let row=weekRows[0];for(const item of weekRows){if(item.getBoundingClientRect().top<=boundary)row=item;else break;}showTopic(row.dataset.concept);}

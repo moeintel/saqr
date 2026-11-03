@@ -1,5 +1,5 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
-import {mountProjectReferenceViews} from './project-reference-views.js?v=20261026-combined-agents';
+import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-shared-explore';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
