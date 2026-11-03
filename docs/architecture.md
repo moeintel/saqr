@@ -221,6 +221,8 @@ New IFM investigations freeze `response_usage_protocol=terminal-v1` at admission
 
 Paused unified Research clips remaining time against its absolute deadline before any explicit allowance increase. Only newly approved minutes extend that deadline; request increases do not restore elapsed time. Delegated children cannot enlarge the parent bounds. Prototype Research starts with at most fifteen whole minutes and never more than remain in its original global execution window; the global guard independently checks every model dispatch.
 
+The five-part Research report projects the current reviewed request limits and deadline. Its initial authorization and hash remain immutable in native history; projecting a reviewed increase neither resets usage nor changes source or collection authority.
+
 The case-delegation projection preserves native decision slots. The frontend selects the greatest slot for its latest-decision summary instead of relying on JSON object key order. Native workflow outcomes and buyer decisions remain separate from that reviewed explanation. The [dated verification record](history/governance/prototype-verification-4-2026-10-31/REPORT.md) owns measured outcomes.
 
 The contained specialist workspace uses its existing `specialist-area` container for result layout. Below 960px of available fleet-column width, findings follow the conversation at full width. Wider columns use a 3:2 split with at least 20rem for findings; this keeps source review readable without widening the fleet or adding nested vertical scrolling.

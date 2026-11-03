@@ -142,9 +142,14 @@ def assemble(row,database=None):
     reasons.append(f'{unresolved} tracked requirement(s) remain unresolved or unreviewed. Prepared questions are unsent.')
     if row['status'] in {'needs_review','failed','changed','unavailable','limit','needs_detail','paused','stopped'}:
         reasons.append(row['reason'])
+    allowance=deepcopy(u['authorization'])
+    for key in ('limits','deadline'):
+        if key in state:
+            allowance[key]=deepcopy(state[key])
     return {'version':3,'status':status,'review':{'status':review_state,'reason':review_message,**review_progress},'request':{'goal':state['goal'],'service':state.get('specific_purchase'),
         'area':state['location'],'target':target,'source_mode':state['source_mode'],'brief_version':row['requirement_version'],
-        'case_id':row['case_id'],'as_of':utc_now(),'allowance':u['authorization'],
+        'case_id':row['case_id'],'as_of':utc_now(),
+        'allowance':allowance,
         'public_collection':public_collection(row,database),'unknowns':(state.get('intake') or {}).get('unknowns',[]),
         **({'confirmed_facts':state.get('confirmed_request_facts',[])} if state.get('request_facts_policy')=='request-candidate-v1' else {})},
         'suppliers':suppliers,'requirements':requirements,

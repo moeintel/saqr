@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import {renderResearchReport} from '../src/agents/research-report.js';
 import {readFileSync} from 'node:fs';
 const report={status:'Partial',request:{goal:'Event photography',area:'Dubai',target:5,source_mode:'private',brief_version:1,as_of:null,allowance:{limits:{max_requests:16},http_attempts:0},unknowns:[]},suppliers:[{reference:'0042',name:'<script>private</script>',origin:'private',reason:'Saved name clue',service_evidence:'Exact saved words',area:'Unknown',status:'Possible lead — needs review',gaps:['Confirm current service'],ranking:'Not qualification',source_id:'s'}],requirements:[{requirement:'Dubai coverage',status:'unknown',reason:'Not recorded',sources:[],owner:'supplier'}],coverage:{checkpoint:{pools:{internal_directory:{status:'results',records_returned:1,actual_method:'hybrid'},public_index:{status:'disabled',records_returned:0}}},activities:[],limitations:['Office city is not service coverage.']},recommendation:{next_step:'Review the unknowns',reason:'No current service-area evidence',handover_available:false}};
+test('report shows the current reviewed allowance without claiming the initial deadline still applies',()=>{
+ const current={...report,request:{...report.request,allowance:{...report.request.allowance,limits:{max_requests:24}}}};
+ const html=renderResearchReport(current);
+ assert.match(html,/24 research actions under the reviewed deadline/);
+ assert.match(html,/Earlier usage stays counted/);
+ assert.doesNotMatch(html,/16 research actions|within the original deadline/);
+});
 test('report keeps five sections, original supplier reference, unknown coverage and blocked handover',()=>{
  const html=renderResearchReport(report);
  for(const section of ['1. Request understood','2. Supplier comparison','3. Requirement coverage','4. Evidence and search coverage','5. Recommendation and handover'])assert.ok(html.includes(section));

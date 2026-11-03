@@ -1,0 +1,18 @@
+{
+  "authority": "Current comprehensive main/runtime audit and repair request, quoted in APPROVAL.json.",
+  "finding": "The earlier Assignment-only merge intentionally excluded older private case-status repairs. The broader audit found their visible-state discrepancies still in main.",
+  "synchronized": [
+    "f9e02635: deepcopy the report allowance and project current reviewed limits/deadline, preserving frozen admission/hash and usage",
+    "fac9d7cc: count saved RFQ/clarification drafts as recorded Engage work without completing communication"
+  ],
+  "representations": [
+    "backend/src/saqr/workflows/research_report.py",
+    "web/src/agents/research-report.js",
+    "web/src/agents/guide-content.js",
+    "web/src/components/workflow-view.js",
+    "three parameterized backend checks and seven web regressions",
+    "architecture/runbook/status/journey source hashes"
+  ],
+  "private_runtime": "These exact repairs already exist in the closed private release; no additional runtime change is required.",
+  "excluded": "Optional tender backend remains on its existing private branch; no permission, deadline, budget or case data is changed by this synchronization."
+}

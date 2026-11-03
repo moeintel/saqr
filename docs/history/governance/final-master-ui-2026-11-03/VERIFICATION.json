@@ -1,9 +1,9 @@
 {
-  "phase": "main source verified; controlled private activation and final live checks pending",
+  "phase": "Complete: main source and closed private runtime verified.",
   "main_backend": {
-    "collected": 3314,
-    "executed_exactly_once": 3314,
-    "passed": 3312,
+    "collected": 3317,
+    "executed_exactly_once": 3317,
+    "passed": 3315,
     "skipped": 2,
     "failures": 0,
     "errors": 0,
@@ -26,13 +26,57 @@
       }
     ]
   },
-  "main_web_tests": 1134,
+  "main_web_tests": 1141,
   "main_syntax_build": "passed",
-  "focused_regressions": 7,
-  "pdf": "Original approved bytes unchanged; existing export verification passed",
-  "browser_controls": "CONTROLS.json",
+  "new_regression_cases": 17,
+  "private_release": {
+    "commit": "e7d50151448d2fd3f8d291df5e358165e2b07003",
+    "web_tests": 1152,
+    "native_documentation_tests": 25,
+    "extra_backend_tests": 69,
+    "baseline_files_exact": 434,
+    "baseline_backend_passed": 3381,
+    "baseline_backend_skipped": 2,
+    "operating_state": "AI session_closed; dispatch draining; no new model or supplier action"
+  },
+  "pdf": {
+    "pages": 14,
+    "diagrams": 6,
+    "sha256": "b1197a4015b1c2d841a125c00a033a1fe760334faa55ce0787b10fb8a3bc5d4e",
+    "approved_bytes_unchanged": true,
+    "fresh_download_exact": true,
+    "existing_export_verification": "passed",
+    "retained_page_readability_evidence": "../assignment-pdf-controls-2026-11-03/VERIFICATION.json"
+  },
+  "main_runtime_UI_assets_equal": 21,
+  "protected_hashes_exact_each": 89,
+  "browser_controls": "CONTROLS.json and FINAL_BROWSER.json",
   "Master_review": "MASTER_REVIEW.json",
-  "runner_setup": "Excluded setup attempts used an unsuitable pytest collection root and picked historical tests. Final explicit active-tests collection executed all3314 identities exactly once with no failures/errors.",
-  "scope": "APPROVAL.json",
-  "hidden_load": "HIDDEN_LOAD_SCOPE.json"
+  "full_plan": "477 mapped references /228 unique checks remain in the final executed suite; ten findings, five decisions and five work packages retain their existing bindings.",
+  "runtime_case": "Incomplete/HOLD; seven unconfirmed facts remain null; no qualified suppliers, comparable offers or actual tender assessments; no new model call/message.",
+  "scope": [
+    "APPROVAL.json",
+    "HIDDEN_LOAD_SCOPE.json",
+    "MAIN_STATUS_PARITY_SCOPE.json"
+  ],
+  "evidence": [
+    "final-main/",
+    "private-release/",
+    "FINAL_GUARDS.json",
+    "HIDDEN_LOAD_BEFORE.json",
+    "HIDDEN_LOAD_AFTER.json"
+  ],
+  "runner_setup": "Unsuitable collection-root setup attempts are excluded. The final explicit active-tests collection executed every3317 identity exactly once with zero failures/errors.",
+  "limits": "Software/control verification does not establish independent sourcing quality, completed SOW, target-host release, GPU/model study results or faculty acceptance.",
+  "final_documentation_recheck": 25,
+  "journey_source_manifest": "rebuilt and checked after final status synchronization",
+  "pdf_read_only_verifier": {
+    "passed": true,
+    "pages": 14,
+    "figures": 6,
+    "text_blocks": 265,
+    "tagged": true,
+    "embedded_fonts": true,
+    "embedded_bundle_exact": true
+  }
 }
