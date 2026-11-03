@@ -1,0 +1,90 @@
+{
+  "status": "passed: approved reader integration and tender-preserving closed private activation",
+  "runtime_commit": "32bf45306c57d6cb42ed940522fd0f6658d2b715",
+  "web_passed": 1134,
+  "full_backend_passed_unchanged": 3381,
+  "backend_existing_skips": 2,
+  "frozen_backend_test_configuration_files_exact": 434,
+  "immutable_native_release_checks": 91,
+  "source": {
+    "commit": "32bf45306c57d6cb42ed940522fd0f6658d2b715",
+    "tracked_files": 13815,
+    "symlinks": 40,
+    "all_git_blob_matches": true,
+    "full_backend_frozen_matches": 434
+  },
+  "operation": {
+    "status": "passed",
+    "commit": "32bf45306c57d6cb42ed940522fd0f6658d2b715",
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1505,
+    "protected_tables_exact": 25,
+    "changed_live_tables": [
+      "principals"
+    ],
+    "case_policy_and_all_facts_exact": true,
+    "authority_version": 4,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "running_private_case": {
+    "read_routes": 13,
+    "served_assets": 13,
+    "master_source_exact": true,
+    "protected_hashes": 89,
+    "companion_databases_exact": 14,
+    "original_source_mailbox_and_core_records_exact": true,
+    "original_model_rows": 71,
+    "new_model_calls": 0,
+    "unknown_facts_still_null": 7,
+    "existing_sow_requirements": 98,
+    "matrix_criteria": 6,
+    "all_actual_supplier_scores_pending": 4,
+    "native_assessment_rows": 0,
+    "new_supplier_messages": 0,
+    "decision": "incomplete/HOLD",
+    "qualified_suppliers": 0,
+    "comparable_offers": 0,
+    "control": "draining",
+    "AI": "session_closed",
+    "served_commit": "32bf45306c57d6cb42ed940522fd0f6658d2b715"
+  },
+  "reader_routes": {
+    "status": "passed",
+    "reader_routes": 12,
+    "all_approved_asset_hashes_match": true,
+    "served_commit": "32bf45306c57d6cb42ed940522fd0f6658d2b715",
+    "model_calls_added": 0,
+    "private_case_state_unchanged": true
+  },
+  "browser": {
+    "port": 4363,
+    "assignment_2_selected_and_rendered": true,
+    "assignment_1_nlp_selected_and_visible": true,
+    "assignment_2_pages": 14,
+    "preserved_body_blocks": 144,
+    "svg_figures": 6,
+    "contents_to_annex": "passed; correct tile retained, heading visible at100px",
+    "matrix_after_reload": "six SOW criteria, four actual Pending supplier scorecards, incomplete/HOLD",
+    "console_errors_or_warnings": 0,
+    "isolated_rehearsal": {
+      "page_overflow": 0,
+      "missing_blocks": 0,
+      "clipped_svg_labels": 0
+    },
+    "screenshots": "Retained privately; excluded from this source checkpoint"
+  },
+  "master_v3_0_and_protected_bytes_unchanged": true,
+  "private_facts_and_authority_unchanged": true,
+  "new_model_calls": 0,
+  "new_supplier_messages": 0,
+  "new_pdf": false,
+  "main_merge_or_push": false
+}

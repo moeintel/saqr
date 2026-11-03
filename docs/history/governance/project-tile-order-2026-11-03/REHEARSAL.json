@@ -1,0 +1,14 @@
+{
+  "status": "passed on isolated app copy",
+  "automated_web_passed": 1141,
+  "new_unit_tests": 7,
+  "syntax_and_build": "passed",
+  "native_drag": "Actual mouse drag moved AIP6 to slot1; DOM/grid changed, selected document retained.",
+  "reload": "Custom order persisted.",
+  "keyboard": "Alt+Right/Up/Down reorder; ordinary Right follows the new DOM order and opens its correct document.",
+  "cancel": "Drop outside grid retained order/selected page and cleared drag visuals.",
+  "inactive_drag": "Moved inactive AIP while Course map stayed open.",
+  "reset": "Restored six original identities in default order; retained Course map and survived reload.",
+  "storage_failures": "Blocked/corrupt/undefined storage covered by unit tests; unknown/duplicate IDs cannot hide tiles.",
+  "scope": "No backend, case, permissions, model, source, supplier or document changes."
+}

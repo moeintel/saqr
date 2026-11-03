@@ -1,0 +1,25 @@
+{
+  "predecessor": "60545185ca21a8c8e105ef5007d78d181483ab27",
+  "runtime_commit": "515b3de299f1ae1bea3e6cbeb76d49be9c5dcba5",
+  "affected": [
+    "docs/architecture.md",
+    "docs/history/governance/project-tile-order-2026-11-03/APPROVAL.json",
+    "docs/history/governance/project-tile-order-2026-11-03/REHEARSAL.json",
+    "docs/journey-map/SOURCE.json",
+    "docs/runbook.md",
+    "web/package.json",
+    "web/src/ai-project/README.md",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/project-workspace.js",
+    "web/src/ai-project/tile-order.css",
+    "web/src/ai-project/tile-order.js",
+    "web/tests/project-tile-order.test.js"
+  ],
+  "required_sync": [
+    "docs/implementation-status.md",
+    "docs/journey-map/SOURCE.json",
+    "This final audit and package test logs"
+  ],
+  "boundary": "Existing six-slot grid; browser-local visual order and matching keyboard order only. IDs/labels/destinations/document content and native authority remain fixed."
+}

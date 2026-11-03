@@ -1,0 +1,27 @@
+{
+  "predecessor_commit": "e6df48f0290416d5a995d09557be10140118d4f1",
+  "runtime_commit": "315b77fbc48d9fd08fc45058f06dd7ad9e14110a",
+  "affected": [
+    "docs/architecture.md",
+    "docs/history/governance/assignment-navigation-integration-2026-11-03/APPROVAL.json",
+    "docs/history/governance/assignment-navigation-integration-2026-11-03/CANDIDATE.json",
+    "docs/history/governance/assignment-navigation-integration-2026-11-03/REHEARSAL.json",
+    "docs/journey-map/SOURCE.json",
+    "docs/runbook.md",
+    "web/src/ai-project/README.md",
+    "web/src/ai-project/assets/assignment-2/compact.css",
+    "web/src/ai-project/assignment-2.css",
+    "web/src/ai-project/assignment-view.js",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/project-workspace.js"
+  ],
+  "additional_synchronization": [
+    "docs/implementation-status.md",
+    "docs/journey-map/SOURCE.json",
+    "This final audit and test evidence"
+  ],
+  "scope": "The seven-file approved frontend patch; current guide/status/source-pin synchronization. No additional application behavior.",
+  "previous_versions": "Exact predecessor commit and originating seven-file before hashes retained.",
+  "publication": "Isolated branch; no main merge or push."
+}

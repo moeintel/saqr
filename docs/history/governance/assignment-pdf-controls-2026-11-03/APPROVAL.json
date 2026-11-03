@@ -1,0 +1,24 @@
+{
+  "approved_question": "Approve the current 14-page AIP Assignment #2 layout—with Prof. Manzoor, the six diagrams and technical annex—for PDF export, a dedicated download button and the matching Explore background?",
+  "answer": "Approve PDF export and matching controls",
+  "date": "2026-11-03",
+  "predecessor_commit": "d842a0737e70fb6aaee4153599fdbb9eb76f7a4a",
+  "before": "Assignment controls and artwork hidden; generic control bound to historical Master; no PDF of the current14-page layout.",
+  "after": "Export the approved14-page layout with embedded successor evidence bundle; show its specific PDF control and shared Explore artwork, including tab switches. Keep original exports exact.",
+  "required": [
+    "assignment PDF and successor evidence ZIP",
+    "reproducible export source and verification",
+    "native direct-entry/tab-switch PDF binding",
+    "shared Explore artwork",
+    "source metadata, focused regressions and documentation",
+    "closed private4363 activation and read-only verification"
+  ],
+  "exclusions": [
+    "Master/proposal/method/protocol/body/diagram changes",
+    "regeneration of historical exports",
+    "AI/source/supplier actions or new permission/allowance",
+    "private runtime data in Git",
+    "main merge or push"
+  ],
+  "permission": "Existing private-app upgrade authorization continues for this approved local correction."
+}

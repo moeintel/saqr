@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-03",
+  "phase": "scoped integration verified; main merge and final browser confirmation follow",
+  "approval": "APPROVAL.json",
+  "web": {
+    "tests": 1127,
+    "failures": 0,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "native_documentation_checks": 25,
+  "backend_change": false,
+  "backend_baseline": "Existing main baseline retained; no full backend rerun for this frontend/export merge",
+  "PDF": "Approved original14-page PDF and successor ZIP copied byte-for-byte; export verification passed, no regeneration",
+  "running_assets": {
+    "status": "passed",
+    "served_code_commit": "520a526870e8b329462388c0007afbd055295777",
+    "pid_unchanged": 41849,
+    "same_main_ui_assets": 17,
+    "protected_hashes": 89,
+    "backend_and_case_changes": 0,
+    "original_working_folder_exact": true,
+    "assets": [
+      {
+        "path": "index.html",
+        "sha256": "0be93217cd65de39a0ab842f64c54516abe47d29aec2b8f2cb9920e8eac1624a"
+      },
+      {
+        "path": "project-workspace.js",
+        "sha256": "8735299fc37e48dae9d6e3ebbb021dff8a3069a8667ec7820116c979cc48c88d"
+      },
+      {
+        "path": "assignment-2.css",
+        "sha256": "7ffd5cd204b57a7d90381d30cb8b4bb500b6525f5410d60f3bfd7ce3f17f92a0"
+      },
+      {
+        "path": "boot.js",
+        "sha256": "ab8de926086ecdddcd52e74dce76bc9a93878c17f662ff9ea1080804409aa0b8"
+      },
+      {
+        "path": "tile-order.js",
+        "sha256": "f02ba43456af8a7df2f6e41f125a9c29b02eb1420be11d44f863685acef55b9a"
+      },
+      {
+        "path": "tile-order.css",
+        "sha256": "f13e3e2a99eeeec4e9abf9437e9b828f761d3504a90fd138c7bde58775c2f449"
+      },
+      {
+        "path": "assignment-view.js",
+        "sha256": "0a2c25df8ffcfd7889965fcf7f304a4c14a0c43b9d192d8b6be7800a5ee1acb3"
+      },
+      {
+        "path": "assets/assignment-2/index.html",
+        "sha256": "a29dd64d2593e85d9d739b40c8acd1844331b7b4ede669bfb45bdd4f35400079"
+      },
+      {
+        "path": "assets/assignment-2/compact.css",
+        "sha256": "af50d17bc40499bb8249f924a1737598de06ae1647a07841a6526b187957a7c3"
+      },
+      {
+        "path": "assets/assignment-2/paginate.js",
+        "sha256": "e836764965917c11e555c1d19965fcfa4bf3f4dfd179ce70df072682716ba308"
+      },
+      {
+        "path": "assets/assignment-2/SOURCE.json",
+        "sha256": "a1096847da0e4d05f3f52c9b531c158c274caeeef307b3d35deca9fedb7b2109"
+      },
+      {
+        "path": "assets/assignment-2/saqr-aip-assignment-2-2026-11-03.pdf",
+        "sha256": "b1197a4015b1c2d841a125c00a033a1fe760334faa55ce0787b10fb8a3bc5d4e"
+      },
+      {
+        "path": "assets/assignment-2/saqr-assignment-2-submission-v10.zip",
+        "sha256": "5d4eaf1ea19ddf9023207bcc536fd119a3f5199a041ac755dc4890803b4e53d2"
+      },
+      {
+        "path": "assets/assignment-2/saqr-assignment-2-submission.zip",
+        "sha256": "97b5521fbc6a57202605d3319a2964690c35c7a210e38dbf5f14c1f1713ed1bd"
+      },
+      {
+        "path": "assets/assignment-2/fonts/Inter-Regular.ttf",
+        "sha256": "9e4223ce0f9a60c245aba0fd015627a5561d5cf7ef78acd3b637e0d2b8b98e2e"
+      },
+      {
+        "path": "assets/assignment-2/fonts/Cinzel-Variable.ttf",
+        "sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34"
+      },
+      {
+        "path": "assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png",
+        "sha256": "f48b6b184a3072dea5a8f5f4dc6f4f2326835450e9481910038d4baa576c1240"
+      }
+    ]
+  },
+  "original_working_folder_preserved": true,
+  "scope": "Approved Assignment reader/PDF, shared Explore/artwork, Prof. Manzoor and browser-local tile order; no tender backend/case changes",
+  "runtime": "Existing520a5268 private release on4363 already serves identical scoped files; no restart/migration or permission/allowance change"
+}

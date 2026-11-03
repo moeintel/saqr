@@ -289,3 +289,9 @@ test('the Master PDF update preserves other proposal and historical download tar
   assert.equal(actual.url,url,section);assert.equal(actual.label,label,section);
  }
 });
+
+ test('Assignment PDF has its own current document binding on entry and switching',()=>{
+  const name='saqr-aip-assignment-2-2026-11-03.pdf';
+  const expected={url:'/src/ai-project/assets/assignment-2/'+name,filename:name,label:'DOWNLOAD PDF'};
+  for(const switching of [false,true])assert.deepEqual(currentProposalDownload('assignment-2',switching),expected);
+ });
