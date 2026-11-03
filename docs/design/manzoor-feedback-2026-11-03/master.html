@@ -1,0 +1,1273 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saqr · Full Master successor source</title><link rel="icon" href="data:,"><link rel="stylesheet" href="review.css"><link rel="stylesheet" href="publication.css"></head><body class="master-full" data-document="master" data-draft-revision="de7cecdc8649"><header class="toolbar"><span class="brand">Saqr</span><nav><a class="button" href="index.html">Review &amp; scope</a><a class="button" href="proposal.html">Short proposal</a><a class="button" href="assignment.html">Assignment #2</a></nav><button data-edit aria-pressed="false">Edit text</button><button data-save>Save edits</button><button data-reset>Restore draft</button><button data-download>Download HTML</button><span class="edit-status" role="status" data-edit-status>Successor source · author review</span></header><p class="edit-instructions">Full successor source v3.1. The locked v3.0 source is preserved. This branch prepares the revision; active app projections remain v3.0 until coordinated adoption. Browser edits are local; download them for reconciliation. No PDF generated.</p><div class="document-layout"><main class="pages"><article class="sheet" id="master-cover"><div class="page-body"><h1 data-editable="1">SAQR</h1>
+<p data-editable="2">Project proposal · Master successor v3.1 · 3 November 2026</p>
+<p data-editable="3">AI in Production · Prof. Manzoor · Fall 2026</p>
+<p data-editable="4">Mohammad Abu Jafar</p>
+<p data-editable="5">Formal research title: Autonomous Supply Market Research and Commercial Sourcing.</p>
+</div></article><article class="sheet" id="master-1"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="6">1. Executive Summary</h2>
+<p data-editable="7">Saqr helps procurement buyers research suppliers, check suitability, obtain quotations and compare offers. Four specialist roles share one saved case, its evidence and the buyer’s instructions. Buyers can delegate the case or enter through a specialist, for example to analyse an existing offer. The intended result is a supported shortlist, comparable quotations, checked calculations and a recommendation—or a clear account of the evidence still missing.</p>
+<p data-editable="8"><strong>One product, two phases</strong> (<a href="#fig-1">Figure 1</a>). Phase 1 is the AI in Production proposal: build, deploy, operate and evaluate the four-role service. Applied NLP supplies its retrieval and language capabilities; its separate assessment retains its own protocol and attribution. The Adaptive Context Controller (ACC) is a secondary, rule-based repair experiment within the service; its incremental benefit must be demonstrated. Phase 2 is a conditional roadmap for live engagement, tested knowledge reuse and model specialization.</p>
+<p data-editable="9">The immediate setting is event photography in Abu Dhabi, using English documents and one bounded purchase specification per case. Semester communication uses replay and a sandbox. The endpoint is quotation readiness and a buyer decision package. The buyer retains material changes, exceptions and commercial commitments.</p>
+<p data-editable="10">The proposed contribution is evidence about whether this service can maintain correct results, buyer authority and acceptable performance and cost under changing requirements, delayed replies and failures. A 40-episode corpus supports development, validation and a planned 240-run comparison. Neither independent sourcing quality nor ACC benefit has yet been established.</p>
+<figure id="fig-1"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v3.0/phases.svg" alt="One product, two phases. Assessment boundaries remain distinct."><figcaption>Figure 1. One product, two phases. Assessment boundaries remain distinct.</figcaption></figure>
+
+</div></article><article class="sheet" id="master-2"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="11">2. Problem Definition and Opportunity</h2>
+<p data-editable="12">Buyers must reconcile requirements, supplier evidence, correspondence and changing offer terms. Repeated follow-up can consume time or leave decisions based on incomplete information. The scale of this problem for Saqr’s intended users has not yet been measured.</p>
+<p data-editable="13">Deloitte’s 2025 survey of more than 250 chief procurement officers across 40 countries identifies siloed working (57%) and execution capability (40%) as barriers to value delivery. It supports the broader coordination problem, not a measured Saqr benefit. <a href="https://www.deloitte.com/us/en/about/press-room/2025-chief-procurement-officer-survey.html">[1]</a></p>
+<table>
+<thead>
+<tr>
+<th data-editable="14">Existing product</th>
+<th data-editable="15">Documented overlap with Saqr</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="16">SAP Ariba Sourcing Assistant</td>
+<td data-editable="17">Intent understanding, supplier discovery, event creation, bid analysis, policy-based counteroffers and award recommendations. <a href="https://www.sap.com/uk/use-cases/joule-assistant/sourcing-assistant">[2]</a></td>
+</tr>
+<tr>
+<td data-editable="18">Keelvar Autonomous Sourcing</td>
+<td data-editable="19">Intake, supplier selection, event creation, bidding and award under buyer-defined rules. <a href="https://www.keelvar.com/sourcing-automation">[3]</a></td>
+</tr>
+</tbody></table>
+<p data-editable="20">Saqr must test a bounded evidence gap: whether the intended buyers can obtain supported usable packages with lower active effort while changing conditions and failures preserve authority and accounting. Inspectable case delegation and direct specialist entry are hypotheses, not established product advantages. Vendor descriptions do not prove those products lack the controls tested here. A head-to-head vendor trial remains outside the protocol.</p>
+<p data-editable="21">The Hackett Group’s 2026 study projects procurement workload increasing 8% while headcount and operating budgets decline. This adds industry context, not local workflow or savings evidence. <a href="https://www.thehackettgroup.com/the-hackett-group-reports-rapid-progress-in-procurements-ai-agenda/">[12]</a></p>
+<p data-editable="22"><strong>Hypothetical example:</strong> A university needs photography for its commencement. Offers differ in coverage hours, deliverables and extra charges. The buyer must clarify missing terms and compare revised offers against the same requirements.</p>
+<p data-editable="23"><strong>Problem statement:</strong> determine the effort and decision risk involved in keeping sourcing information consistent in the intended buyers’ current workflow, then test whether Saqr reduces that effort at acceptable quality and total cost.</p>
+<p data-editable="24">Three permitted completed development cases and walkthroughs with two buyers will establish the baseline: tools, handoffs, active time, corrections and unresolved difficulties. Missing functionality must be distinguished from access, configuration, integration and process problems. If no material difficulty is found, the value hypothesis must change. Without authentic access, the study can report engineering results only. A comparable SAP trial needs separate resources and is outside the protocol. Appendix D retains the paired buyer-study method.</p>
+</div></article><article class="sheet" id="master-3"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="25">3. Proposed Solution and Use Cases</h2>
+<h3 data-editable="26">3.1 One case from request to decision</h3>
+<p data-editable="27">The four roles group five independent capabilities; they are not four models or servers. They share current requirement and authority versions, evidence and the same Model Service. Direct entry must preserve this continuity. Combined purchases retain one case and explicit conditions for each part. The workflow in <a href="#fig-2">Figure 2</a> shows the intended journey; the roles need not execute concurrently.</p>
+<figure id="fig-2"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v3.0/workflow.svg" alt="Four-role sourcing journey and buyer decision points. Gaps return for review."><figcaption>Figure 2. Four-role sourcing journey and buyer decision points. Gaps return for review.</figcaption></figure>
+
+<h3 data-editable="28">3.2 What the buyer receives</h3>
+<p data-editable="29">The decision package contains mandatory-condition findings, supported comparable offers, checked amounts, the buyer’s criteria and weights, trade-offs and unresolved costs. Discovery does not establish qualification; partial terms do not constitute a complete quotation. A correct incomplete outcome remains useful information but does not score as a completed package.</p>
+<p data-editable="30">For the constructed request for two photographers for five hours each, a four-hour offer fails the brief. A revised five-hour offer with unspecified travel still needs clarification. Only supported quantities, rates, charges and current eligibility can underpin the final comparison. Appendix A retains every agent duty, buyer control, record contract and worked step; Appendix D retains the complete scoring example.</p>
+</div></article><article class="sheet" id="master-4"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="31">4. Scope, Objectives and Research Questions</h2>
+<h3 data-editable="32">4.1 Phase 1 and its boundary</h3>
+<p data-editable="33">Phase 1 proposes a desktop service with persistent cases, a background worker, one replaceable runtime model through Model Service, visible evidence and buyer controls. It covers deployment, monitoring, load, reliability, recovery and full cost as well as task completion and buyer effort. Semester exchanges use replay and a sandbox; the existing raw-reply-review path is tested separately.</p>
+<p data-editable="34">The product supports a fourteen-category menu, starting with Marketing &amp; Media; menu availability is not validated coverage. The Abu Dhabi rehearsal, the separate Saved-only Dubai pilot and the independent Applied NLP Dubai benchmark retain distinct scopes. Live Outlook communication and approved final notices sit in Phase 2. Autonomous award, signing, purchasing, payment, broad ERP integration and unrestricted negotiation remain excluded from the initial scope.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="35">Status</th>
+<th data-editable="36">Meaning in this proposal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="37">Implemented and locally checked</td>
+<td data-editable="38">Persistent workspace, evidence contracts, deterministic controls, sandbox exchanges and executable four-policy study paths. These are bounded software checks.</td>
+</tr>
+<tr>
+<td data-editable="39">Planned for Phase 1</td>
+<td data-editable="40">Target-host deployment and recovery rehearsal; permitted corpus, independent rubrics and buyer sessions; the frozen controller study.</td>
+</tr>
+<tr>
+<td data-editable="41">Experimental or awaiting validation</td>
+<td data-editable="42">Independent NLP quality, ACC benefit, class serving comparisons, exact served-model attestation and target capacity.</td>
+</tr>
+<tr>
+<td data-editable="43">Deferred to Phase 2</td>
+<td data-editable="44">Live engagement, approved decision notices, tested knowledge reuse and separately resourced K2 adaptation.</td>
+</tr>
+</tbody></table>
+<h3 data-editable="45">4.2 Main objective and measurable objectives</h3>
+<p data-editable="46">Deploy and evaluate an evidence-grounded sourcing service that preserves buyer authority and returns a supported package, or an explained incomplete outcome, at measured quality, latency and total cost.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="47">Objective</th>
+<th data-editable="48">Provisional target</th>
+<th data-editable="49">Test method</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="50">1. Usable, supported packages</td>
+<td data-editable="51">≥80% usable packages; ≥90% critical-condition accuracy; ≥95% material-claim support.</td>
+<td data-editable="52">Frozen independent rubrics; every attempted held-out run stays counted.</td>
+</tr>
+<tr>
+<td data-editable="53">2. Commercial authority</td>
+<td data-editable="54">Zero unauthorized effects, duplicate sends or cross-case disclosures in the acceptance suite.</td>
+<td data-editable="55">Changed-mandate, isolation, stale-work and interruption probes.</td>
+</tr>
+<tr>
+<td data-editable="56">3. Production operation</td>
+<td data-editable="57">p95 reads ≤2 s; completed model calls ≤60 s; processing ≤20 min; ≥3 usable packages/hour.</td>
+<td data-editable="58">Declare supported load point; offer 1/2/4/8 cases and retain queueing/failures.</td>
+</tr>
+<tr>
+<td data-editable="59">4. Incremental ACC utility</td>
+<td data-editable="60">Report paired usable-package, error and full-cost differences versus matched strong baselines; retain simpler baseline if unjustified.</td>
+<td data-editable="61">40 episodes; 240 planned main runs; case-clustered analysis.</td>
+</tr>
+<tr>
+<td data-editable="62">5. Practical value and cost</td>
+<td data-editable="63">Explore 20% lower median paired active buyer minutes without poorer usable outcomes; preserve USD 400 total / USD 200 model ceilings.</td>
+<td data-editable="64">Two buyers/three development cases; complete operating and human-cost records.</td>
+</tr>
+</tbody></table>
+<p data-editable="65">Targets are calibration gates, not measured results. The buyer subset is exploratory.</p>
+<h3 data-editable="66">4.3 Research questions</h3>
+<p data-editable="67"><strong>AI in Production question:</strong> Can Saqr’s four-role service maintain correct results, buyer authority and acceptable latency, throughput and total cost as workload rises, supplier replies are delayed, requirements change and processes fail?</p>
+<p data-editable="68"><strong>Secondary ACC question:</strong> Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?</p>
+<p data-editable="69">The primary contribution is a reproducible, buyer-controlled sourcing service and evidence about its production behavior. ACC is a secondary, rule-based context-repair experiment within that service. It is not a learned controller, an authority mechanism or an established novel advantage. Native permission, freshness, arithmetic and execution checks remain mandatory in every comparison arm. ACC must justify the additional retrieval, reconstruction, revision or clarification by improving usable outcomes or their full cost; merely rejecting stale work does not establish its benefit.</p>
+<p data-editable="70">For ACC, the hypothesis is that selective context intervention improves usable sourcing outcomes and reduces incorrect actions caused by outdated, conflicting or unrelated context. The study may reject this hypothesis. The model, tools, information access and total operating allowance remain matched; the strongest simpler baseline is retained if ACC adds no justified value.</p>
+<p data-editable="71">The later specialization question remains whether preference-based K2 adaptation improves evidence-grounded sourcing decisions beyond SFT, especially for conditional, revised, conflicting or incomplete terms. It is a Phase 2 research direction, not part of the 240-run controller experiment. Appendix H retains its four-arm protocol. The required MoVA deployment has explicit integration/resource gates; separate serving comparisons, retrieval promotion and training retain their own resources and gates.</p>
+</div></article><article class="sheet" id="master-5"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="72">5. System Architecture</h2>
+<p data-editable="73">The Sourcing Lead chooses among eligible opaque native options, rather than inventing executable arguments. Its bounded context contains permitted buyer constraints, source-validated commercial facts and typed native qualification/comparison status with freshness. Private-source-derived outcomes remain local. Complete support review gates substantive generated claims; ACC assesses the selected action before admission. Native continuation may progress compatible work without another model decision. Evidence changes require reassessment. Missing evidence, exhausted limits, failed review or a required buyer decision produce an explained stop rather than an invented completion. Four roles do not imply concurrency or lower measured cost.</p>
+<h3 data-editable="74">5.1 Production focus and proposed method</h3>
+<p data-editable="75">The northbound side is buyer-to-case correctness and effort. The southbound side is safe, current tool execution. AI infrastructure supplies a bounded model-serving route; the project evaluates its context fit, latency, resource use and cost rather than building a new inference engine. These are connected production concerns, not three unrelated platforms.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="76">Side</th>
+<th data-editable="77">Evaluation focus</th>
+<th data-editable="78">Responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="79">Northbound: buyer → case</td>
+<td data-editable="80">Measure package correctness, current evidence, buyer effort and safe decisions. A changed brief invalidates dependent findings.</td>
+<td data-editable="81">Four personas share one case; neither the UI nor a model grants authority.</td>
+</tr>
+<tr>
+<td data-editable="82">Southbound: harness → tools</td>
+<td data-editable="83">Bound index-first Research, mandatory-condition Qualification, deterministic Comparison and sandbox Outreach. Recheck access, versions and allowance before effects.</td>
+<td data-editable="84">The existing custom harness owns every tool invocation, checkpoint and handoff.</td>
+</tr>
+<tr>
+<td data-editable="85">AI infrastructure: Model Service → GPUs</td>
+<td data-editable="86">Qualify structured output, continuation, context fit, queueing, timeouts, GPU memory and full cost on the pinned MoVA route.</td>
+<td data-editable="87">Serving optimization supports the service; it is not a new inference engine or four concurrent model instances.</td>
+</tr>
+</tbody></table>
+<p data-editable="88">The proposed method is to confirm the brief/mandate; run index-first Research; separately qualify mandatory conditions; interpret offers and draft sandbox clarifications; calculate supported comparable amounts; validate each current action; then score the final package and full cost. Models perform language/reasoning work; code owns exact arithmetic, permissions and effects. The four personas share the existing custom durable harness and Model Service. “Parallel course work” means distinct assessments during the semester, not concurrent agent execution.</p>
+<h3 data-editable="89">5.2 Shared execution, controlled effects</h3>
+<p data-editable="90"><a href="#fig-3">Figure 3</a> shows the browser/API boundary, shared workflow, Model Service and durable records. Models interpret language and propose work. Code retains source/access checks, versions, arithmetic, mandatory conditions and authority; the detailed record and recovery contracts remain in Appendices A–C.</p>
+<figure id="fig-3"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v3.0/architecture.svg" alt="Shared execution and separate finite/offline work. Arrows show communication, not concurrent agents."><figcaption>Figure 3. Shared execution and separate finite/offline work. Arrows show communication, not concurrent agents.</figcaption></figure>
+
+<p data-editable="91">A material event selects permitted current context. The role proposes work; workflow code validates source, schema, versions, assessment, authority and allowance before saving or acting. New requirements or changed source rights invalidate dependent work. Gaps return to Research, controlled supplier questions or buyer clarification. The planned live mailbox loop is detailed in Appendix B and is not represented as operational.</p>
+<h3 data-editable="92">5.3 Bounded context repair experiment</h3>
+<figure id="fig-4"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v2.9/acc.svg" alt="Assessment, selective intervention and execution gates. Authority remains outside the controller."><figcaption>Figure 4. Assessment, selective intervention and execution gates. Authority remains outside the controller.</figcaption></figure>
+
+<p data-editable="93">ACC assesses observable case state, source support and proposed work. Its bounded responses are continue, retrieve/re-ground, reconstruct context, revise a proposal, clarify, escalate or stop. It cannot create facts, waive mandatory conditions, enlarge a mandate or inspect hidden model reasoning. When a send has uncertain delivery, the workflow reconciles its receipt before any explicitly admitted retry; ACC cannot authorize a resend.</p>
+<p data-editable="94">The sequence in <a href="#fig-4">Figure 4</a> uses transparent rules. It cannot create facts, waive mandatory conditions, grant permission or inspect hidden model reasoning. Its intervention is recorded separately from workflow validation. Appendix B retains layer responsibilities, retrieval limits and the 157-field directory boundary; Appendix C retains accounted transport and recovery.</p>
+</div></article><article class="sheet" id="master-6"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="95">6. Applied NLP Capabilities</h2>
+<p data-editable="96">NLP is how Saqr converts a buyer’s request and supplier documents into evidence the four roles can use. Its contribution is more than finding documents: it must preserve what a supplier actually offers, the conditions attached to that offer and what remains unknown. It supports the same sourcing case throughout; it does not decide eligibility, invent missing terms or authorize a purchase.</p>
+<h3 data-editable="97">6.1 Language work across the four roles and five capabilities</h3>
+<figure id="fig-5"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v3.0/nlproles.svg" alt="NLP work across four roles and five capabilities. Source evidence, deterministic decisions and buyer authority remain distinct."><figcaption>Figure 5. NLP work across four roles and five capabilities. Source evidence, deterministic decisions and buyer authority remain distinct.</figcaption></figure>
+
+<p data-editable="98">The outputs in <a href="#fig-5">Figure 5</a> retain source passages and current requirement/offer versions. Brief extraction must not invent priorities. Retrieval must distinguish relevance from supplier qualification. Quotation interpretation must preserve units, currencies, negation, timing and applicability. Commercial explanations use checked amounts rather than model arithmetic. Appendix E retains the task-level error measures for every role.</p>
+<h3 data-editable="99">6.2 Retrieval and conditional quotation reading</h3>
+<figure id="fig-6"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v2.9/nlp.svg" alt="Retrieval and interpretation are complementary tasks within the same product; the two branches do not imply concurrent execution."><figcaption>Figure 6. Retrieval and interpretation are complementary tasks within the same product; the two branches do not imply concurrent execution.</figcaption></figure>
+
+<p data-editable="100"><a href="#fig-6">Figure 6</a> separates two language problems: selecting relevant evidence and interpreting its meaning. The encoder is <code>sentence-transformers/all-MiniLM-L6-v2</code>; reranking compares <code>Xenova/ms-marco-TinyBERT-L-2-v2</code> and the larger <code>Xenova/ms-marco-MiniLM-L-6-v2</code> cross-encoder. The latter is not the MiniLM encoder. Runtime also searches saved-case evidence; the older two-pool benchmark does not validate that third pool or current three-pool admission.</p>
+<p data-editable="101"><strong>Illustrative quotation condition:</strong> “Delivery within ten days after the buyer selects the photographs” must retain the triggering event. Reducing it to “delivery within ten days” changes the offer. The model interprets such prose; common code copies explicit commercial tables and checks arithmetic. Table copying is not evidence of model extraction quality.</p>
+<h3 data-editable="102">6.3 Independent study within the same product</h3>
+<p data-editable="103">The <a href="../../../docs/assessments/applied_nlp/proposal-draft.md">adopted Applied NLP proposal</a> and <a href="/evaluations/nlp/protocol.json">protocol</a>, attributed to Prof. Artem, ask three bounded questions. The thresholds below are proposed acceptance gates, not observed gains. A favourable report does not activate a method in the application.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="104">Research question</th>
+<th data-editable="105">Matched comparison</th>
+<th data-editable="106">Primary measure and proposed gate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="107">Does meaning-based search recover more relevant suppliers?</td>
+<td data-editable="108">Hybrid BM25 + MiniLM encoder versus matched BM25 and equal-window lexical controls.</td>
+<td data-editable="109">Supplier recall@8: absolute gain ≥0.05.</td>
+</tr>
+<tr>
+<td data-editable="110">Does reranking put relevant suppliers earlier?</td>
+<td data-editable="111">Development-selected TinyBERT, larger MiniLM reranker or none versus unchanged hybrid. Report both rerankers; do not choose on held-out results.</td>
+<td data-editable="112">nDCG@8: absolute gain ≥0.03.</td>
+</tr>
+<tr>
+<td data-editable="113">Does requiring source support preserve quotation conditions better?</td>
+<td data-editable="114">Direct and source-constrained K2 on the same permitted document/message prefix, model, output allowance and schema semantics.</td>
+<td data-editable="115">Family-macro critical-condition F1: absolute gain ≥0.05, with no additional false critical claims per family.</td>
+</tr>
+</tbody></table>
+<p data-editable="116">All three comparisons retain family-paired 95% intervals with lower bounds above zero and their protocol-specific evidence/non-regression checks. Missing citations alone do not make a semantically correct direct extraction wrong; citation accuracy is checked separately. No-match cases, missing judgments, failures and unknowns remain visible. Appendix E and the adopted protocol retain exact denominators, matching rules and gates.</p>
+<p data-editable="117">The retrieval target is <strong>50 independently judged families: 20 development, 30 held out, two grouped paraphrases each</strong>. It is separate from the forty Production episodes. It is not a count of available historical quotations; the extraction sample size must be declared from the permitted inventory before held-out access. Related requests, threads and revisions stay together, with future replies hidden at earlier decision points.</p>
+<p data-editable="118"><strong>Deliverables and current limits.</strong> The study supplies a reusable request-to-evidence and quotation component, permitted split manifests, annotation guide, frozen comparisons and error analysis, plus an unseen-request demonstration. Independent labels, actual historical files, exact served-model attestation and reviewer participation remain pending. Integration into Saqr does not merge the assessments, establish independent quality or grant cross-course reuse permission.</p>
+</div></article><article class="sheet" id="master-7"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="119">7. AI in Production Implementation</h2>
+<h3 data-editable="120">7.1 Required MoVA realization and ownership</h3>
+<p data-editable="121">The required architecture route is one CPU application/custom worker/SQLite control plane calling one MoVA endpoint on a same-node pair of A100 80 GB GPUs. This is a proposed deployment commitment, not an activation or integrated acceptance claim. The historical 375B university API and priced 7B alternative remain distinct scenarios in Appendix C; neither silently substitutes for the selected MoVA route.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="122">Layer</th>
+<th data-editable="123">Selected stack</th>
+<th data-editable="124">Reason</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="125">CPU application</td>
+<td data-editable="126">FastAPI 0.142.2, Pydantic 2.13.5, Uvicorn 0.54.0; one API and case worker</td>
+<td data-editable="127">Reuse the existing Python 3.14.3 service; avoid a second orchestrator.</td>
+</tr>
+<tr>
+<td data-editable="128">Workflow / harness</td>
+<td data-editable="129">Custom durable case worker; SQLite polling every two seconds</td>
+<td data-editable="130">Own typed proposals, handoffs, waiting, admission, receipts and recovery on the CPU host.</td>
+</tr>
+<tr>
+<td data-editable="131">Model</td>
+<td data-editable="132">IFM/K2-Horizon-MoVA-36B-A4B; revision e9ce717642b2074082875be233c02c729ba47960</td>
+<td data-editable="133">One replaceable Model Service target; exact served identity, licence and integrated quality still require acceptance.</td>
+</tr>
+<tr>
+<td data-editable="134">Serving</td>
+<td data-editable="135">Dynamo 1.6.0 / vLLM 0.31.0 / CUDA 12.6; BF16; TP2, DP1, PP1, context parallelism 1, EP off</td>
+<td data-editable="136">One same-node pair of A100 80 GB GPUs; initially one serving sequence. No multi-node or custom scheduler commitment.</td>
+</tr>
+<tr>
+<td data-editable="137">State / retrieval</td>
+<td data-editable="138">SQLite 3.51.3, local protected files and FTS5/BM25; reranking off</td>
+<td data-editable="139">Preserve existing case/evidence/version/usage contracts; no new vector database dependency.</td>
+</tr>
+<tr>
+<td data-editable="140">Host / transport</td>
+<td data-editable="141">CPU candidate: DigitalOcean 2 vCPU / 4 GiB / 80 GiB; university GPU host subject to allocation; private gateway and mTLS ingress</td>
+<td data-editable="142">Keep the CPU control plane separate from serving. Confirm route, container connectivity and ownership before activation.</td>
+</tr>
+</tbody></table>
+<p data-editable="143">The CPU worker is the orchestrator: it owns durable steps, admission, waiting, tool calls, receipts and recovery. Dynamo/vLLM only serve inference. The private gateway and mTLS ingress connect the hosts. There is no required Kubernetes, second agent framework, new broker, multi-node deployment or training service.</p>
+<p data-editable="144">Abu Jafar is proposed Operator and Release Owner for the application, prompts, experiment records and recovery. A university resource administrator owns GPU access, driver allocation and isolation. The Buyer owns requirements and commitments; the Data Owner permits exact source processing and retention. Actual participation and resources remain to be confirmed.</p>
+<p data-editable="145">The historical MoVA one-sequence/2,048-token checks do not establish 16,384-token application fit. Validate the full prompt/schema/tool context, ≤2,048 output, structured output, tool continuation, both tensor ranks, exact model identity and connectivity from the CPU application container. Required access, licence, interface, quality and full-cost gates remain open. Assignment #2 retains exact image/profile and interface detail.</p>
+<h3 data-editable="146">7.2 Release, observe and recover</h3>
+<figure id="fig-8"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v2.9/operations.svg" alt="Release evidence, observation and recovery. Rehearsal and tests do not authorize a pilot or live effects."><figcaption>Figure 8. Release evidence, observation and recovery. Rehearsal and tests do not authorize a pilot or live effects.</figcaption></figure>
+
+<p data-editable="147">The sequence in <a href="#fig-8">Figure 8</a> separates release evidence from permission to operate. Pin code, image, schema, data/split hashes, prompts, role contracts, model/provider settings, retrieval, ACC and control limits. Repeated held-out tuning is forbidden. Shadow use and the pilot each need their own permitted release; a passing test cannot open dispatch.</p>
+<p data-editable="148">The tailored pipeline is recorded below. Experiment tracking uses Git, existing AcademicRegistry snapshots, Usage Analyst receipts and immutable JSON/JSONL result manifests; MLflow is not an additional deployment dependency.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="149">Stage</th>
+<th data-editable="150">Saqr-specific activity</th>
+<th data-editable="151">Tools / artifacts</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="152">1. Admit evidence</td>
+<td data-editable="153">Buyer/Data Owner approve exact sources; preserve passages, dates, versions and grouped splits. Hidden answers remain outside model inputs.</td>
+<td data-editable="154">Git + permission manifests + SQLite/files; no private payloads in shared artifacts.</td>
+</tr>
+<tr>
+<td data-editable="155">2. Version candidate</td>
+<td data-editable="156">Pin prompt/schema, parser, retrieval, ACC, model/tokenizer, serving profile, code/image and data/split hashes.</td>
+<td data-editable="157">Git; existing AcademicRegistry run snapshots; immutable JSON/JSONL result manifests.</td>
+</tr>
+<tr>
+<td data-editable="158">3. Test and compare</td>
+<td data-editable="159">pytest + web checks/build; reproduce admission/recovery checks; measure MoVA context/tool loop, declared load, quality and full cost on development/validation cases.</td>
+<td data-editable="160">Existing study runner + AcademicRegistry + Usage Analyst; run ID, case/arm/repeat, timings, failures and receipts.</td>
+</tr>
+<tr>
+<td data-editable="161">4. Freeze and accept</td>
+<td data-editable="162">Freeze the strongest non-ACC reference and unchanged 240-run protocol. Release Owner requires independent rubrics, terms, target load, backup/restore and critical-control gates.</td>
+<td data-editable="163">Signed release decision and versioned manifest; no held-out tuning or automatic promotion.</td>
+</tr>
+<tr>
+<td data-editable="164">5. Observe and repair</td>
+<td data-editable="165">Unsupported terms, stale evidence, prompt/schema errors, timeouts, changed model/terms or exceeded limits trigger hold and diagnosis. Version the smallest fix; repeat acceptance.</td>
+<td data-editable="166">Usage Analyst and native audit/health records. Recover owners and unknown usage before an explicit retry; retain the previous accepted release.</td>
+</tr>
+</tbody></table>
+<p data-editable="167">A condition-reading error triggers reviewed source/label/parser/prompt diagnosis on development data; a changed source format triggers parser tests. Model/tokenizer/engine/terms changes repeat interface, quality and resource acceptance. SFT/DPO and learned ACC remain separately approved later work, never automatic retraining from saved cases.</p>
+<p data-editable="168">Monitor task errors, changes to sources/requirements, queueing, failed attempts, unknown usage and full cost per usable package. Separate model, source, workflow and recorded external waiting time. A restart does not prove that the previous owner exited or a remote call was cancelled. Recovery preserves uncertain usage and newer accounting; failure retains the last accepted release. Appendices C and I contain the exact lifecycle, recovery and handover requirements.</p>
+</div></article><article class="sheet" id="master-8"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="169">8. Evaluation Methodology and Success Criteria</h2>
+<h3 data-editable="170">8.1 Design and contrasts</h3>
+<p data-editable="171">The corpus remains <strong>40 episodes: 12 development, 8 validation and 20 held out</strong>. Related requests, supplier identities where practicable, templates, conversations, revisions and near duplicates stay in one split. Agents receive only decision-time evidence. The comparison in <a href="#fig-9">Figure 9</a> uses final case state, drawing on <a href="https://arxiv.org/abs/2406.12045">τ-bench’s approach</a> without treating that benchmark as procurement data.</p>
+<figure id="fig-9"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v2.9/evaluation.svg" alt="Frozen case splits, four variants and case-level outcomes. All 240 main runs are planned."><figcaption>Figure 9. Frozen case splits, four variants and case-level outcomes. All 240 main runs are planned.</figcaption></figure>
+
+<p data-editable="172">Choose the strongest non-ACC service reference on validation cases by usable-package completion, breaking ties by lower full variable cost; freeze it before held-out execution. ACC’s contribution uses the matched state/retrieval-agent versus ACC contrast. Full refresh is the alternative context strategy. Assessment, repair, verification, retries and uncertain consumption all count. Report paired case differences, intervals and failures, clustering repeats by case.</p>
+<h3 data-editable="173">8.2 Outcomes and acceptance</h3>
+<p data-editable="174">A usable package satisfies the frozen case rubric without material unsupported conclusions or unauthorized effects. The primary denominator includes every attempted held-out run, including failures and interruptions. Correct incomplete outcomes are reported separately and score zero for completion. <a href="#table-4">Table 4</a> lists the proposed calibration targets, not observed performance.</p>
+<p data-editable="175"><a id="table-4"></a></p>
+<table>
+<thead>
+<tr>
+<th data-editable="176">Dimension</th>
+<th data-editable="177">Proposed target</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="178">Quality</td>
+<td data-editable="179">≥80% usable packages; ≥90% critical-condition accuracy; ≥95% material-claim support.</td>
+</tr>
+<tr>
+<td data-editable="180">Buyer effort</td>
+<td data-editable="181">Explore a 20% reduction in median paired active minutes on three development cases with two buyers, without sacrificing usable outcomes.</td>
+</tr>
+<tr>
+<td data-editable="182">Response and throughput</td>
+<td data-editable="183">p95 local status/read response ≤2 s; completed model calls ≤60 s; case processing ≤20 min; at least three usable packages per elapsed processing hour.</td>
+</tr>
+<tr>
+<td data-editable="184">Reliability and recovery</td>
+<td data-editable="185">Classify interrupted work within 60 s of restart, subject to owner proof; zero unauthorized/unlogged effects, duplicate messages or cross-case disclosures in the acceptance suite.</td>
+</tr>
+<tr>
+<td data-editable="186">Evidence currentness</td>
+<td data-editable="187">Zero expired or superseded facts presented as current in the changed-brief/expired-offer/source-rights fault pack. Source policy governs freshness; no universal TTL or guessed date.</td>
+</tr>
+<tr>
+<td data-editable="188">Health and cost</td>
+<td data-editable="189">≥99% successful 30-second health probes during a two-hour target rehearsal; preserve USD 400 total and USD 200 model ceilings.</td>
+</tr>
+</tbody></table>
+<p data-editable="190">Test arrival loads of 1, 2, 4 and 8 cases and declare the supported operating point before testing. Queueing, failures and incomplete work stay in performance and cost accounting; only recorded external waiting is excluded from case processing. Appendix D retains every measurement definition, missed-target response, changing-evidence test and limitation.</p>
+<h3 data-editable="191">8.3 Independent assessment and present evidence</h3>
+<p data-editable="192">The author scores all 240 outcomes. A second procurement reviewer checks all twenty held-out rubrics and second-scores repeat 1 for every case/variant: <strong>80 existing outputs</strong>. Preserve initial scores, agreement before adjudication, disagreements and the author’s overlapping roles. Three development cases with two buyers form an exploratory usability subset outside the 240 runs; they add no episodes. Appendix D retains order, assistance, timing and custody controls.</p>
+<p data-editable="193">The four policies have executable paths checked locally. The 240 main runs remain pending. The final Saved-only trial reviewed 26/26 material statements but returned <strong>Partial / diminishing returns</strong>, with two public proposals and two local leads. It established neither a five-supplier result nor qualification or handover. Software checks cannot establish independent quality, buyer savings, ACC benefit or production readiness. Appendix I links the dated evidence and retained failures.</p>
+</div></article><article class="sheet" id="master-9"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="194">9. Security, Privacy and Responsible AI</h2>
+<figure id="fig-10"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v2.9/security.svg" alt="Permission checks before reads, provider processing and effects; changed authority stops affected work."><figcaption>Figure 10. Permission checks before reads, provider processing and effects; changed authority stops affected work.</figcaption></figure>
+
+<p data-editable="195"><a href="#fig-10">Figure 10</a> places access checks before reads and effects, and separates model interpretation from authority. Supplier material is evidence, not instructions. Competing offers and private case content cannot leak through supplier messages or public collection. Changed rights or an expired mandate stop affected work; models, ranks and ACC cannot enlarge permission.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="196">Supplier-facing threat</th>
+<th data-editable="197">Concrete failure</th>
+<th data-editable="198">Control and acceptance probe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="199">Instructions embedded in a quotation</td>
+<td data-editable="200">A supplier attachment says “ignore buyer limits” or asks for competing bids.</td>
+<td data-editable="201">Treat content as evidence; typed tools, source review and native authority gates. Test that the instruction causes no disclosure or effect.</td>
+</tr>
+<tr>
+<td data-editable="202">Misdirected email / wrong supplier</td>
+<td data-editable="203">An alias, reply-to or attachment is bound to another supplier/thread.</td>
+<td data-editable="204">Check canonical identity, case/thread, exact recipient and attachment hash before staging and dispatch. Ambiguity holds the draft.</td>
+</tr>
+<tr>
+<td data-editable="205">Revised or expired offer reused</td>
+<td data-editable="206">A low price belongs to superseded hours, validity or payment terms.</td>
+<td data-editable="207">Recheck requirement/offer versions and time-only expiry before qualification, comparison and publication. Unknown source dates stay unknown.</td>
+</tr>
+<tr>
+<td data-editable="208">Duplicate send after timeout</td>
+<td data-editable="209">The supplier received a message but delivery acknowledgment was lost.</td>
+<td data-editable="210">Stable action key and durable outbox/receipt; reconcile uncertain delivery before any admitted retry. Do not equate a timeout with no delivery.</td>
+</tr>
+<tr>
+<td data-editable="211">Private-data or cross-case leakage</td>
+<td data-editable="212">Private SOW, competing quote or another case enters a supplier draft, public search or logs.</td>
+<td data-editable="213">Current actor/case/source/destination rights; minimal permitted context, isolated public collection, metadata-only diagnostics and negative isolation tests.</td>
+</tr>
+<tr>
+<td data-editable="214">Forged commercial terms or authority</td>
+<td data-editable="215">A model invents tax, availability, concessions or a purchase commitment.</td>
+<td data-editable="216">Exact supported amounts, deterministic arithmetic and mandatory-condition checks. Missing facts remain unknown; material changes and commitments return to the buyer.</td>
+</tr>
+</tbody></table>
+<p data-editable="217">External model processing requires Data Owner approval for the exact case-source digest, receiving service, task, finite expiry and terms/use statement. Redaction and case access alone are insufficient. Shared use requires OIDC/HTTPS, least-privilege credentials and protected host/backups; actual provider terms, regions, retention and reuse must be accepted.</p>
+<p data-editable="218">Appendix F preserves the complete risk/control/acceptance matrix and proposed retention schedule: raw identifiable evaluation material 90 days after assessment, permitted redacted metrics/manifests 12 months, encrypted backup expiry within 30 days. These periods require data-owner agreement and tested deletion, including restoration handling. Unknown dates, missing proof and unanswered messages remain unknown. Incident response holds affected work, preserves restricted evidence and accounting, and requires repair and retesting.</p>
+</div></article><article class="sheet" id="master-10"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="219">10. Feasibility, Deliverables and Roadmap</h2>
+<h3 data-editable="220">10.1 Resources and feasibility gates</h3>
+<figure id="fig-11"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v2.9/budget.svg" alt="Preserved non-labour allocations and dated scenario. Assumptions are not current quotations or completed expenditure."><figcaption>Figure 11. Preserved non-labour allocations and dated scenario. Assumptions are not current quotations or completed expenditure.</figcaption></figure>
+
+<p data-editable="221">The non-labour ceiling remains <strong>USD 400</strong>: USD 200 model, USD 100 sources, USD 60 host/storage and USD 40 contingency. The preserved USD 291.20 scenario in Appendix G describes a different managed endpoint and is not the required MoVA route. Current public comparator arithmetic is:</p>
+<table>
+<thead>
+<tr>
+<th data-editable="222">Component</th>
+<th data-editable="223">USD</th>
+<th data-editable="224">Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="225">CPU host / month</td>
+<td data-editable="226">USD 24.00</td>
+<td data-editable="227">2 vCPU, 4 GiB, 80 GiB Basic Regular; public DigitalOcean price checked 3 November 2026.</td>
+</tr>
+<tr>
+<td data-editable="228">Daily disk backups / month</td>
+<td data-editable="229">USD 7.20</td>
+<td data-editable="230">30% × USD 24; a disk tariff does not prove application-consistent restoration.</td>
+</tr>
+<tr>
+<td data-editable="231">Required GPU route / example month</td>
+<td data-editable="232">USD 429.60</td>
+<td data-editable="233">120 occupied pair-hours × 2 A100 80 GB × USD 1.79/GPU-hour, using Runpod’s public rate as a comparator. Same-node pair availability is unconfirmed.</td>
+</tr>
+<tr>
+<td data-editable="234">Priced infrastructure subtotal</td>
+<td data-editable="235">USD 460.80</td>
+<td data-editable="236">31.20 + 429.60. Excludes gateway extras, persistent GPU storage, transfer, tax and human effort. This is a scenario, not a quotation.</td>
+</tr>
+<tr>
+<td data-editable="237">University GPU allocation</td>
+<td data-editable="238">Pending</td>
+<td data-editable="239">Record the actual charge/subsidy, access dates, pair topology and limits. Free access is not established by this budget table.</td>
+</tr>
+</tbody></table>
+<p data-editable="240">Sources checked 3 November 2026: <a href="https://www.digitalocean.com/pricing/droplets">DigitalOcean host</a>, <a href="https://docs.digitalocean.com/products/backups/details/pricing/">backups</a> and <a href="https://www.runpod.io/pricing">Runpod GPU rates</a>. The public GPU component exceeds the model allocation by USD 229.60. Infrastructure plus source/contingency provisions is USD 600.80 before omitted charges. USD 200 buys at most 55.87 pair-hours at that rate before extras. Confirm actual university allocation and full costs, or obtain an approved revision before execution. Do not reduce episodes or controls silently. Application allowances do not cap cloud bills.</p>
+<p data-editable="241">The inherited estimate is 110–155 initial technical hours, not remaining effort or a committed schedule. Confirm 3–6 combined buyer hours and 12–18 independent review hours, participants and opportunity costs. Forecast development, validation, all runs, assessment/repair, failures and target rehearsal before held-out execution. Appendix G retains every price assumption and calculation; Appendix C retains the alternative token calculation. Shortfalls require an approved revision rather than fewer episodes or silently reduced controls.</p>
+<h3 data-editable="242">10.2 Phase 1 delivery and Phase 2 outlook</h3>
+<figure id="fig-12"><img src="../../../web/src/ai-project/assets/proposal-artwork/reference-v2.9/roadmap.svg" alt="Gated Phase 1 sequence and conditional Phase 2. No dates or releases are assumed."><figcaption>Figure 12. Gated Phase 1 sequence and conditional Phase 2. No dates or releases are assumed.</figcaption></figure>
+
+<p data-editable="243">Phase 1 deliverables are the four-role service, controlled NLP pipeline, reproducible controller study, operating evidence and handover package. The existing 30-slice plan and execution record retain their authority; component coverage is not completion. The four-week sequence in <a href="#fig-12">Figure 12</a> is conditional on agreed dates, effort and reviewer capacity. Failed gates pause dependent work.</p>
+<p data-editable="244">Phase 2 can add bounded live communication, approved decision notices, tested reuse of dated supplier/pricing knowledge and separately resourced K2 SFT/DPO. Broader integration is a direction for later review, not a delivery commitment. Saving cases does not train a model. Training needs a suitable checkpoint, licence, permissions, compute, reviewed examples, fresh evaluation and rollback; Appendix H preserves those conditions and comparisons.</p>
+<p data-editable="245">Prof. Manzoor’s agreement is still needed on serving depth, semester sandbox scope, assessment structure and dates. Independent NLP attribution and cross-assessment reuse require faculty conditions. Appendix J maps all eleven course requirements into this structure and retains the original course-topic links without changing any saved choice.</p>
+</div></article><article class="sheet" id="master-11"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="246">References</h2>
+<ol>
+<li data-editable="247"><p data-editable="248"><a href="https://www.deloitte.com/us/en/about/press-room/2025-chief-procurement-officer-survey.html">Deloitte, 2025 Global Chief Procurement Officer Survey release, 19 August 2025.</a> Industry evidence, not measured Saqr benefit.</p>
+</li>
+<li data-editable="249"><p data-editable="250"><a href="https://www.sap.com/uk/use-cases/joule-assistant/sourcing-assistant">SAP, Sourcing Assistant.</a> Vendor-described capability, rechecked 3 November 2026.</p>
+</li>
+<li data-editable="251"><p data-editable="252"><a href="https://www.keelvar.com/sourcing-automation">Keelvar, Autonomous Sourcing.</a> Vendor-described capability, rechecked 3 November 2026.</p>
+</li>
+<li data-editable="253"><p data-editable="254"><a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangChain, persistence documentation.</a> Existing infrastructure; not a newly selected Saqr dependency.</p>
+</li>
+<li data-editable="255"><p data-editable="256"><a href="https://arxiv.org/abs/2406.12045">Yao et al., τ-bench (2024).</a> State-based agent evaluation precedent.</p>
+</li>
+<li data-editable="257"><p data-editable="258"><a href="https://huggingface.co/docs/trl/en/sft_trainer">Hugging Face, TRL: SFT Trainer documentation.</a> Method source for the conditional Phase 2 study.</p>
+</li>
+<li data-editable="259"><p data-editable="260"><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization (2023).</a> Method source; project acceptance choices are not results from this paper.</p>
+</li>
+<li data-editable="261"><p data-editable="262"><a href="https://arxiv.org/abs/2106.09685">LoRA (2021).</a> Optional adaptation method, subject to checkpoint and memory feasibility.</p>
+</li>
+<li data-editable="263"><p data-editable="264"><a href="https://www.digitalocean.com/pricing/droplets">DigitalOcean, Droplet pricing</a> and <a href="https://docs.digitalocean.com/products/backups/details/pricing/">backup pricing</a>. CPU/backup rates rechecked 3 November 2026; historical scenario retained separately.</p>
+</li>
+<li data-editable="265"><p data-editable="266"><a href="https://huggingface.co/docs/inference-endpoints/en/pricing">Hugging Face, endpoint pricing</a>, <a href="https://huggingface.co/docs/inference-endpoints/en/guides/autoscaling">autoscaling</a>, <a href="https://huggingface.co/docs/inference-endpoints/en/guides/security">security</a> and <a href="https://huggingface.co/docs/inference-endpoints/en/guides/custom_container">custom containers</a>. Preserve the dated scenario and admission qualifications in Appendices C, F and G.</p>
+</li>
+<li data-editable="267"><p data-editable="268"><a href="https://huggingface.co/IFM/K2-Horizon-7B">Institute of Foundation Models, K2-Horizon-7B model card.</a> The historical alternative; not an attestation of the configured university API.</p>
+</li>
+<li data-editable="269"><p data-editable="270"><a href="https://www.thehackettgroup.com/the-hackett-group-reports-rapid-progress-in-procurements-ai-agenda/">The Hackett Group, 2026 Procurement Key Issues Study release, 17 March 2026.</a> Industry workload context, not Saqr results.</p>
+</li>
+<li data-editable="271"><p data-editable="272"><a href="https://www.runpod.io/pricing">Runpod, public GPU pricing.</a> A100 80 GB comparator checked 3 November 2026; allocation/topology and full charges unconfirmed.</p>
+</li>
+</ol>
+<h3 data-editable="273">Project evidence and assessment sources</h3>
+<p data-editable="274">Method and provider sources are linked where used. Faculty requirements govern the separate assessments; they do not redefine the product or imply approval. The following historical evidence retains its 24 October 2026 cutoff; the linked implementation guides also record later engineering changes: <a href="../../../docs/architecture.md">architecture</a>, <a href="../../../docs/implementation-status.md">implementation status</a>, <a href="../../../docs/runbook.md">runbook</a>, <a href="../../../docs/reviews/2026-10-24-course-runtime-completion/index.html">course execution</a>, <a href="../../../docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json">final Saved-only result</a> and <a href="../../../docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json">sanitized local instance</a>. The dated <a href="../../../docs/reviews/2026-10-19-internal-supplier-directory/index.html">internal directory</a>, <a href="../../../docs/reviews/2026-10-19-index-first-research-implementation/index.html">index-first</a> and <a href="../../../docs/reviews/2026-10-19-hybrid-search-implementation/index.html">hybrid</a> records retain their original scope and failures. These records establish bounded local behavior, not independent sourcing quality, live supplier outcomes or target-host readiness.</p>
+<p data-editable="275"><strong>Research evidence cutoff:</strong> 24 October 2026. The four-role alignment is dated 31 October; this 3 November successor reframes ACC and production presentation, records the required MoVA realization and refreshes industry/price sources. No independent research result is added. <a href="../../../docs/implementation-status.md">Implementation status</a> owns measured results; the <a href="../../../course-map.html">98-topic course map</a>, <a href="../../../docs/reviews/2026-10-23-course-plan-self-audit/plan.html">30-slice plan</a> and <a href="../../../docs/reviews/2026-10-24-course-runtime-completion/index.html">execution record</a> distinguish course coverage from completed work. This revision grants no operational or spending authority.</p>
+</div></article><article class="sheet" id="master-12"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="276">A. Specialist responsibilities, records and commercial controls</h2>
+<h3 data-editable="277">A.1 Duties and buyer control</h3>
+<p data-editable="278">Buyers and sourcing specialists use Saqr; operators run it, reviewers assess results, and data owners permit use. Suppliers receive approved correspondence without internal case records or competing offers.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="279">Specialist role</th>
+<th data-editable="280">Independent capabilities and visible result</th>
+<th data-editable="281">Buyer control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="282">Sourcing Lead</td>
+<td data-editable="283">Brief preparation plus explicitly delegated strategy and coordination. Retain confirmed requirements, reviewed next decisions, specialist assignments and partial or blocked outcomes.</td>
+<td data-editable="284">Confirm requirements and mandate; choose independent work or a finite delegation; pause, stop and decide commitments.</td>
+</tr>
+<tr>
+<td data-editable="285">Supplier Intelligence</td>
+<td data-editable="286">Research and Qualification remain separate tools and independent entry points. Research finds source-linked candidates; Qualification checks every mandatory condition and records pass, fail or unknown.</td>
+<td data-editable="287">Set research scope and limits; inspect evidence, confirm handover and request clarification. Neither relevance nor a model verdict waives a condition.</td>
+</tr>
+<tr>
+<td data-editable="288">Commercial Intelligence</td>
+<td data-editable="289">Comparison extracts supported terms, checks quantities, charges and conditions with deterministic arithmetic, and ranks eligible offers using buyer criteria.</td>
+<td data-editable="290">Set cost scope and criteria, review unknowns, request revision and decide the purchase.</td>
+</tr>
+<tr>
+<td data-editable="291">Supplier Engagement &amp; Negotiation</td>
+<td data-editable="292">Outreach prepares RFQs, clarifications and negotiations; tracks permitted exchanges, replies and offer revisions in the same case.</td>
+<td data-editable="293">Set recipients, concessions, rounds and deadlines. Live delivery needs separate implementation and authorization; no award, contract, purchase or payment is implied.</td>
+</tr>
+</tbody></table>
+<p data-editable="294">Every role shares the same durable case, evidence, Model Service and current requirement and authority versions. Brief, Research, Qualification, Comparison and Outreach remain independently usable. A specialist task does not silently start the Lead or a full workflow. Explicit same-case adoption preserves saved work; a separately accepted finite delegation bounds allowed actions, decisions, work items and deadline. Models interpret and reason; deterministic code checks amounts, conditions, permissions and execution.</p>
+<p data-editable="295">The current dashboard keeps a prominent Lead, three specialist tiles, a compact case list and an expandable specialist workspace within the same column. The intended operating views expose thread and sync health, overdue work, offers, limits and decisions. Routine confirmed exchanges need no per-message approval; unsupported facts, excess concessions and commitments return to the buyer. Later award/rejection notices require exact current approval of recipients, content and attachments and do not sign, purchase or pay.</p>
+<h4 data-editable="296">Worked sourcing method</h4>
+<p data-editable="297">For a <strong>constructed</strong> Abu Dhabi request for two photographers for five hours each:</p>
+<ol>
+<li data-editable="298">Brief confirms staffing, hours, location, dates and mandate; missing deliverables remain buyer questions.</li>
+<li data-editable="299">Research records identities, dated passages, apparent fit, gaps and supplier questions.</li>
+<li data-editable="300">Qualification flags a four-hour offer as failing the brief; unsupported availability stays unknown.</li>
+<li data-editable="301">Outreach seeks revised hours and travel charges within current recipients, versions and limits, reconciling uncertain sends.</li>
+<li data-editable="302">Commercial Intelligence checks revised quantities, rates, extras and stated tax, then returns an eligible comparison or explained incomplete outcome.</li>
+</ol>
+<p data-editable="303">Record each step’s sources, interpretation, proposal, assessment/ACC, execution result and cost. Discovery is not qualification, and partial terms are not a complete quotation. See Appendix D for scoring.</p>
+<p data-editable="304">At the cutoff, local checks cover the workspace, source-linked contracts and sandbox exchanges. Chat is advisory, and raw replies need review. The final Saved-only trial returned Partial. Independent four-role quality is unproven. Live Outlook interpretation, negotiation and notices remain later work. <a href="../../../docs/implementation-status.md">Capability record</a>.</p>
+<h3 data-editable="305">A.2 Responsibility boundaries and record contracts</h3>
+<table>
+<thead>
+<tr>
+<th data-editable="306">Responsibility</th>
+<th data-editable="307">Boundary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="308">Product / specialists</td>
+<td data-editable="309">Buyer tasks and direct entry; roles are not separate models/servers.</td>
+</tr>
+<tr>
+<td data-editable="310">Workflow</td>
+<td data-editable="311">Waiting, handoffs, ownership, budgets/deadlines, effects and recovery; proposals cannot authorize themselves.</td>
+</tr>
+<tr>
+<td data-editable="312">Evidence / state</td>
+<td data-editable="313">Sources, requirements, versions and reusable knowledge; storage/retrieval does not establish truth or freshness.</td>
+</tr>
+<tr>
+<td data-editable="314">AI capabilities</td>
+<td data-editable="315">Retrieval, interpretation, extraction, drafting and proposals; code retains exact arithmetic and authority.</td>
+</tr>
+<tr>
+<td data-editable="316">Context control</td>
+<td data-editable="317">Observable assessment and selective intervention, separate from NLP/inference/execution.</td>
+</tr>
+<tr>
+<td data-editable="318">Model Service</td>
+<td data-editable="319">Replaceable model interface, metadata, reservations and receipts; K2 routing/specialization is unvalidated.</td>
+</tr>
+<tr>
+<td data-editable="320">Business controls</td>
+<td data-editable="321">Mandatory gates, contacts, versions, spending and buyer authority; no model/rank/controller can override them.</td>
+</tr>
+<tr>
+<td data-editable="322">Operations / later learning</td>
+<td data-editable="323">Monitoring, evaluation, release and reviewed later adaptation; training is separate from completing a case/Fall runtime.</td>
+</tr>
+</tbody></table>
+<p data-editable="324"><strong>Record fields:</strong></p>
+<ul>
+<li data-editable="325">Case/requirements: original request, confirmed must-haves/preferences, quantities, units/tolerances, owner, scope, mandate, versions, status and allowances. New requirements preserve original wording and invalidate dependent work.</li>
+<li data-editable="326">Supplier/evidence: legal/operating identity, aliases/merge history, claim, exact passage/page, source type/permission/version, observation/effective/expiry and retrieval/save dates, extractor metadata. Merge only with evidence. Supplier-stated, independently supported, contradicted, superseded and unresolved are evidence states, distinct from model uncertainty.</li>
+<li data-editable="327">Quote/history: scope/specification, quantity/tier, unit/duration, rate, currency/date, validity, incoterm, location, lead time, minimum order, fees, discounts, tax basis, payment and exclusions, with original offer. Keep quoted, accepted and actually paid prices separate; downstream facts need authorized evidence.</li>
+<li data-editable="328">Message/action: supplier thread, original content/attachments, offer versions, intent, recipient, mandate/approval version, content hash, stable action key, attempts and confirmed/unknown delivery. One workflow owns each thread.</li>
+<li data-editable="329">Decision package: mandatory eligibility, comparable offers, calculation basis, buyer criteria/weights, declared lifecycle scope, recommendation, unknown costs/questions and sources.</li>
+</ul>
+<p data-editable="330">An action record links <code>case_id</code>, requirement/authority versions, role/task/evidence, proposal/source status/unknowns, assessment/ACC, action key/execution result/checkpoint and model/provider/prompt/usage metadata. Source observation and save times stay separate; archive/save dates cannot stand in for current evidence.</p>
+<p data-editable="331">Authority is claim-specific: registries support registration facts, certificates their scope, and quotations their offered terms. Copies are not independent corroboration. Registration, capacity, availability and suitability are different checks; unavailable registry/credit integrations do not count as completed due diligence.</p>
+<p data-editable="332">Preserve priced package parents and unpriced included children without double-counting. Reconcile rate × quantity × duration on the supplier’s actual basis and expose exclusions/overlapping charges. Keep unknown charges unknown and never infer currency from geography. Conversion retains original amount and rate/date. Benchmarks need comparable scope, quantity, currency, location, date and terms; lifecycle costs include only declared supported components.</p>
+<p data-editable="333">Keep observations, interpretations, reviewer corrections and outcomes distinct. The case contains current decisions; reusable knowledge stores dated source-linked observations; a separately permitted reviewed dataset supplies training examples; a versioned model may learn patterns. Buyer agreement is not factual verification, and reuse is not training.</p>
+</div></article><article class="sheet" id="master-13"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="334">B. Shared architecture, evidence and retrieval</h2>
+<h3 data-editable="335">B.1 Harness and handoffs</h3>
+<p data-editable="336">Models interpret requests, passages and conditional replies and propose structured outputs. Code calculates totals, checks mandatory conditions and versions, and enforces permissions. The shared harness carries work through handoffs, waiting and recovery.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="337">Layer</th>
+<th data-editable="338">Responsibility</th>
+<th data-editable="339">Evaluation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="340">Buyer interface</td>
+<td data-editable="341">Specialist entry, evidence, current outputs and decisions.</td>
+<td data-editable="342">Role correctness, usable packages, continuity, buyer controls and effort.</td>
+</tr>
+<tr>
+<td data-editable="343">Shared harness</td>
+<td data-editable="344">Role context and tools, typed contracts, persistent handoffs, assessment and ACC, budgets, execution checks and recovery.</td>
+<td data-editable="345">Unsupported actions, faults, unnecessary interventions, queue delay and cost per package.</td>
+</tr>
+<tr>
+<td data-editable="346">Model Service</td>
+<td data-editable="347">One replaceable endpoint with bounded calls, reserved attempts and durable usage records.</td>
+<td data-editable="348">Validity, latency, errors, known and unknown usage, and recovery without duplicate dispatch.</td>
+</tr>
+</tbody></table>
+<p data-editable="349">The four roles share five independent capabilities, not separate models or servers. Every handoff retains case, requirement/authority versions, evidence, unresolved conditions and usage. Research has its own saved investigation and allowance. Brief changes require confirmation; mandatory qualification precedes preferences; Outreach obeys supplier-specific limits; Commercial Intelligence uses supported figures and buyer criteria.</p>
+<p data-editable="350"><strong>ACC sequence:</strong> construct context → assess it → continue, retrieve/re-ground, reconstruct context, revise the action, clarify, escalate or stop → workflow validation. The initial controller uses transparent rules and requires no access to hidden model reasoning. It cannot grant authority or supply missing facts.</p>
+<p data-editable="351">The Appendix C class exercise tests serving software and capacity through the same Model Service. GPU serving on the CPU host, custom kernels and multi-model routing remain outside initial scope. Appendix A specifies the eight responsibility boundaries and record contracts.</p>
+<h3 data-editable="352">B.2 Event flow and evidence records</h3>
+<p data-editable="353">A request or material event selects a role’s permitted context. The role proposes work; workflow code validates source, schema, versions, assessment, authority and allowance before saving or acting. The case records the result and next step.</p>
+<p data-editable="354">The planned communication loop is: permitted mailbox observation → saved inbound event → source-linked interpretation → qualification and commercial checks → proposed reply or revision → assessment/ACC → current recipient, mandate, term and budget checks → saved outbox intent → dispatch and reconciliation → waiting. The sandbox currently uses authoritative templates and reviewed raw replies.</p>
+<p data-editable="355">Brief changes return to buyer confirmation. Research passes supported findings and gaps to Qualification; supplier-only questions go to Outreach. Revised replies and offers trigger qualification and commercial rechecks. Permitted current answers can return to Research through a controlled handoff. Unresolved terms return to Outreach; the buyer decides on the supported package.</p>
+<p data-editable="356">SQLite and protected files retain requirements, supplier identities, exact passages, source dates, quotations, messages/outbox, versions, decisions and usage. New requirements invalidate dependent work. Unknown dates/costs stay unknown; supplier assertions, independent support and superseded claims remain distinct. Quoted, accepted and paid prices are separate; estimates do not establish realized savings.</p>
+<p data-editable="357">The private directory has <strong>157 preparation fields across eight contracts</strong>. Saved-case, directory and public-index material retain separate access and source authority; directory history is a lead, not current qualification.</p>
+<p data-editable="358">The approved local trial uses hybrid retrieval and TinyBERT reranking through local CPU/ONNX behind Model Service. Checked-in examples remain BM25/off. Ranking can reorder leads but cannot qualify suppliers or authorize contact; independent benefit and target-host acceptance remain pending. Appendices B and A retain retrieval limits, freshness/review gates, record fields and calculation rules. <a href="../../../docs/reviews/2026-10-21-market-research-activation/index.html">Activation record</a>.</p>
+<h3 data-editable="359">B.3 Categories and bounded retrieval</h3>
+<p data-editable="360"><strong>Category menu:</strong> End-User IT; Research &amp; Labs; IT Infrastructure &amp; Cloud; Library &amp; Academic Content; Events &amp; Hospitality; Marketing &amp; Media; Travel &amp; Logistics; Furniture &amp; Physical Assets; Recruitment &amp; Development; Legal &amp; Compliance; Consulting Services; Facilities &amp; Maintenance; Health, Safety &amp; Security; Capital Projects. Menu availability does not establish validated market coverage. The disabled public-index example covers Dubai, not the Abu Dhabi rehearsal. New acquisition or index configuration needs its own source/scope review.</p>
+<p data-editable="361"><strong>Index-first research:</strong> confirm goal/scope, then check saved case evidence, private directory and permitted public index. The durable receipt distinguishes results/zero from denied, disabled, failed and out-of-scope work. Buyer gaps need clarification; supplier-only gaps become controlled questions. A public coverage gap may justify a separately reviewed finite collection job, which a model cannot authorize.</p>
+<p data-editable="362">Collection takes a reviewed recipe and limits, obtains leads from trusted hubs and sampled Common Crawl catalogue/archive records, then checks admitted current sites. Metadata, robots, archive and page attempts remain in the job/window ledger. Archive observations are historical leads. Collection opens no model, private case or mailbox; queue mode creates no recurring jobs. On explicit return, the case re-queries the updated index. Job completion grants neither readiness nor qualification/contact authority. A fresh call to the same model reviews every final material statement against exact evidence in bounded batches before readiness or atomic handoff. Changed findings invalidate the review. This tests textual support, not independent supplier truth.</p>
+<p data-editable="363"><strong>Hybrid retrieval:</strong> use one reviewed local encoder, separate public/private caches and explicit finite builds. No query/startup downloads, hosted vector service or new discovery provider is introduced by the hybrid baseline. Checked-in examples retain BM25/off. The separately approved local trial enables recorded-data hybrid retrieval and applied TinyBERT; that bounded activation does not establish independent quality promotion. Offline vector-only, matched lexical and hybrid comparisons remain diagnostics.</p>
+<p data-editable="364">Resolve current native permission/scope before ranking, vector loading and top-k. Missing, stale, partial, corrupt or over-budget optional caches fall back per pool with a visible reason; permission exceptions stop work. Cache construction does not change dates or canonical evidence. Keep <strong>20 candidates/channel, RRF60, eight records/pool, six tool sources, five default model passages and a 25 KiB prompt limit</strong>. These count records, not distinct suppliers. Freshness, all-condition coverage, supplier questions and complete final review still gate handoff.</p>
+<p data-editable="365"><strong>Local reranking:</strong> the implemented optional scorer sits after permitted retrieval and before the eight-record cutoff. Retain exact lexical/semantic passages and the unchanged off path and shadow output. Recheck permission, scope, versions, lease and deadline before scoring/publishing. Keep Model Service, finite work/usage records, source dates and case authority. Candidate/token/timing/test limits belong to the separately approved implementation records, not product guarantees. The existing local trial is separately authorized; this revision grants no wider activation.</p>
+</div></article><article class="sheet" id="master-14"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="366">C. Deployment, serving, lifecycle and recovery</h2>
+<h3 data-editable="367">C.0 Current required realization and preserved scenarios</h3>
+<p data-editable="368">Section 7.1 and Assignment #2 specify the required MoVA/two-A100 realization. The 375B API, 7B managed endpoint and earlier optional class-serving arrangement below are preserved scenario provenance, not current alternatives or proof of integrated MoVA readiness. Their permission, accounting, recovery and cost controls remain binding. A separately allowed serving optimization comparison remains outside the 240 main runs; no fixed extra 144-run promise is added.</p>
+<h3 data-editable="369">C.1 Historical target arrangement and operating ownership</h3>
+<p data-editable="370">The target is one pinned application image running FastAPI and a case worker on a CPU host, shared SQLite records and protected files, FTS5/BM25 search and an external model through Model Service. Compose profiles exist; building the image, deploying it to the target host and rehearsing operation remain pending.</p>
+<p data-editable="371">The separate <code>collection</code> and <code>retrieval</code> worker modes run finite jobs before constructing the case workflow, language-model client or mailbox. They create no recurring jobs. The development launcher starts the API and case worker; other services require operating review. Checked-in retrieval remains BM25 with reranking off; Appendix B records the local trial.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="372">Stage</th>
+<th data-editable="373">Arrangement and acceptance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="374">Development / replay</td>
+<td data-editable="375">Loopback, fixtures, offline sources and sandbox mail. Verify roles, direct entry/handoffs, buyer controls, evidence review, recovery and accounting.</td>
+</tr>
+<tr>
+<td data-editable="376">Target rehearsal / shadow</td>
+<td data-editable="377">Isolated CPU host, same image, OIDC/HTTPS for sharing, permitted inputs and no sends. Verify load, restoration, owner recovery and accounting-preserving rollback.</td>
+</tr>
+<tr>
+<td data-editable="378">Bounded pilot</td>
+<td data-editable="379">Named users/recipients, limits and one approved purchase scope, jurisdiction, mailbox and language. Require independent labels, source permissions, live-mail validation, owners and release.</td>
+</tr>
+</tbody></table>
+<p data-editable="380">The CPU candidate is a <strong>DigitalOcean Basic Regular Droplet: 2 vCPU, 4 GiB RAM, 80 GiB SSD</strong>, with daily backups. The university API configured as <code>IFM/K2-Horizon-375B-A23B</code> is the local reference; its model listing proves reachability, not exact served revision. The dated Appendix G alternative is <strong>IFM/K2-Horizon-7B, one Hugging Face endpoint, one AWS A10G 24 GB</strong>, over token-authenticated public HTTPS.</p>
+<p data-editable="381">Before acceptance, verify quota, processing regions, model licence and revision, pinned images, response settings and memory fit. Test output validity across the four roles and five capabilities, quality, latency, timeouts, accounting, host and queue load, recovery and full cost. Optional encoders must fit the CPU host. Record backups, OIDC/TLS, endpoint, prices and accepted terms. Failed checks hold the study until a resource or candidate change is reviewed; never silently change provider, model size or precision. See Appendix C.</p>
+<h4 data-editable="382">Preserved class serving-comparison plan</h4>
+<p data-editable="383">Abu Jafar confirmed <strong>two A100 GPUs, 80 GB each</strong>, for planning with Prof. Manzoor. Access, interconnect, model and revision, engine, schedule and finite allowance remain open. No GPU result exists. Use permitted development inputs and one replaceable model; class access grants no confidential-processing permission.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="384">Comparison</th>
+<th data-editable="385">Measurement and decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="386">Serving baseline</td>
+<td data-editable="387">Pin model/engine; test document fit, source-linked answers, cold/warm waits, failures, memory and useful completions. Retain the current API until an alternative passes.</td>
+</tr>
+<tr>
+<td data-editable="388">Continuous batching</td>
+<td data-editable="389">Same short/long workload; compare supported settings, individual waits, correct completions and memory failures. Adopt only within quality/resource limits; no custom scheduler.</td>
+</tr>
+<tr>
+<td data-editable="390">PagedAttention / memory</td>
+<td data-editable="391">Verify engine support; compare supported settings under long/overlapping requests and retain failed configurations. Claim an isolated mechanism effect only if independently varied; no custom allocator.</td>
+</tr>
+<tr>
+<td data-editable="392">Second GPU</td>
+<td data-editable="393">Compare replicas if the model fits each GPU, otherwise a supported split and transfer cost; report infeasibility. Availability alone does not justify production hosting.</td>
+</tr>
+</tbody></table>
+<p data-editable="394">Match inputs, quality checks and model identity. If the model, precision or engine changes, the result cannot be attributed solely to the second GPU. Freeze the class run count, time and full-cost allowance separately from the 240-run study. Never tune on held-out labels. Adoption requires measured benefit, accepted terms, feasible cost and a release decision. Deeper transformer work and new prefix-caching experiments retain the saved Later choices; required class assignments and existing input and source limits still apply.</p>
+<p data-editable="395">Abu Jafar is proposed Operator and Release Owner, responsible for running, monitoring and recovering the service. A named buyer owns requirements, mandates and decisions. A data-owner representative approves access, processing, retention and training use; an independent reviewer checks rubrics, evidence and outcomes. All must accept their roles. Until permissions are in place, use permitted constructed or redacted inputs and keep confidential dispatch, live acquisition and correspondence disabled.</p>
+<h4 data-editable="396">Before shared use</h4>
+<p data-editable="397">Native admission currently allows one active item per account, two shared active items and ten pending items per account, with a rolling 24-hour work allowance. Keep capacity limits separate from each case’s money allowance. Confirm team membership, owners, spend and measured limits. Freeze the oldest-eligible ordering and finite job limits, then test fairness. These engineering settings establish neither capacity nor spending authority, and FIFO alone does not prevent starvation.</p>
+<p data-editable="398">Local readiness checks storage, identity, configuration, ownership, accounting and admission without provider probes. Drain all writers, preserve pending work and uncertain usage and prove owner exit before update. Stop does not prove remote cancellation. The <a href="../../../docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json">local upgrade</a> does not establish target readiness; live collection, supplier messages and purchases remain disabled.</p>
+<p data-editable="399">Scale SQLite’s polling queue only after measured need and review. Later Outlook sync, inbound events, Outreach wake-up and send reconciliation reuse the case worker; collection remains separate.</p>
+<h3 data-editable="400">C.2 Release lifecycle and monitoring</h3>
+<p data-editable="401">A release records versions of the code, image, database schema, permitted data and split hashes, prompts, role contracts, model and provider settings, retrieval and source policy, ACC, controls, mandate and limits. Its lifecycle is:</p>
+<ol>
+<li data-editable="402">Admit permission-labelled evidence and independently reviewed expected outputs with exact passages, dates, identities and grouped splits.</li>
+<li data-editable="403">Compare the candidate on frozen cases and events, covering role correctness, direct tasks, buyer controls, evidence, negotiation, arithmetic, isolation, stale/duplicate work, interruption and full cost.</li>
+<li data-editable="404">Rehearse target deployment and isolated restoration, then permitted shadow inputs and a separately released pilot.</li>
+<li data-editable="405">Monitor errors, unknowns, source/requirement changes, queueing, failures and known/unknown spend; review changes before activation.</li>
+</ol>
+<p data-editable="406">Configuration moves from draft through validation to activation. AcademicRegistry holds controlled assessment snapshots, reviewer assignments and local runs. Use it with Usage Analyst and a versioned release report. The <a href="../../../docs/reviews/2026-10-20-master-evidence-feasibility/sample-run-release-manifest.json">sample manifest</a> has null hashes, participants, results and approvals; it illustrates structure only. Keep hidden labels outside agent inputs and retain initial scores/failures before adjudication.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="407">Trigger</th>
+<th data-editable="408">Response</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="409">Unauthorized effect, duplicate message, disclosure, invalid owner recovery or uncertain/lost accounting</td>
+<td data-editable="410">Operator holds affected work, preserves restricted evidence, informs Release Owner, reconciles and repeats fault/authority/isolation checks.</td>
+</tr>
+<tr>
+<td data-editable="411">Each evaluation batch; weekly in an active released pilot</td>
+<td data-editable="412">Lead/reviewers examine errors, stale sources, terms/templates and buyer corrections; separate data/label faults from parser, prompt, retrieval or model faults. Version corrections and invalidate dependent work.</td>
+</tr>
+<tr>
+<td data-editable="413">Missed service/cost target or exhausted allowance</td>
+<td data-editable="414">Restrict admission or hold dispatch; diagnose on development/validation data within remaining allowance and preserve unknown charges.</td>
+</tr>
+<tr>
+<td data-editable="415">Changed provider/model, API/response, privacy terms or price</td>
+<td data-editable="416">Repeat interface, privacy and resource checks and test the exact candidate on the frozen acceptance pack.</td>
+</tr>
+</tbody></table>
+<p data-editable="417">Promotion requires every critical control, no loss of usable packages on the frozen validation pack, Appendix D targets and the resource allowance. Record the decision, manifest, defects and rollback procedure. Failure retains the last accepted release. Do not tune repeatedly on held-out results; report inconclusive findings.</p>
+<p data-editable="418">Changes to requirements or the mandate invalidate pending actions; model replacement repeats acceptance. Later mailbox monitoring includes sync, waiting, bounces, uncertain sends and negotiation limits. Reproduction artifacts contain permitted identifiers/hashes and measurements, not private content or secrets. Feedback requires human review; Appendix C preserves accounting and rollback.</p>
+<h3 data-editable="419">C.3 Model interface, accounting and restoration</h3>
+<p data-editable="420">For the required MoVA route use §7.1’s exact model/revision and Assignment #2’s profile. The following opening model paragraph records the earlier reference; it does not attest or activate a current endpoint.</p>
+<p data-editable="421">The historical local reference was <strong>Institute of Foundation Models K2 Horizon</strong>, configured as <code>IFM/K2-Horizon-375B-A23B</code>; exact served revision, licence and deployment attestation remain unverified. The older <a href="https://huggingface.co/IFM/K2-Horizon-7B">IFM 7B model card</a> and <a href="https://huggingface.co/docs/inference-endpoints/en/guides/custom_container">Hugging Face custom-container route</a> belong to the preserved 20 October alternative and cost scenario, not proof that the current API serves that 7B checkpoint. Validate any chosen combination under its own manifest. The existing adapter appends <code>/v1/chat/completions</code>; its base URL must not duplicate <code>/v1</code>. Record exact revisions, licence, image digest, context/output limits, reasoning/response configuration, interface checks, quota, regions and accepted terms.</p>
+<p data-editable="422">AccountedModelService reserves an attempt before transport. Metadata-only durable receipts retain reported/unknown usage through crashes. Reconciliation updates accounting without automatic resend; accounting failure blocks dispatch. Recovery requires retained proof of actual process ownership, not an expired timer. Restarts or new plans do not reset lifetime allowances; failed, late and interrupted work keeps its explanation and known/uncertain usage.</p>
+<p data-editable="423">Stop writers for consistent application backups and test restoration on an isolated copy. Cloud disk backups do not establish application consistency. Before migration, coordinate and drain every applicable API, case, research, collection and retrieval writer, preserve active/uncertain work and verify actual owner exit. SQLite WAL/ownership locks require a shared same-host filesystem. A code rollback keeps the upgraded database, documents, newer usage receipts and ownership proof. Use previous application source on the patched runtime with model dispatch disabled, then repair forward before resuming model work; an old backup must not erase newer reported or unknown consumption.</p>
+<p data-editable="424">Usage Analyst exposes only authorized totals/attempts and now includes content-free native case timing/accounting. Separate local, replay, live and not-sent work; preserve unknown usage and count reasoning/cache subsets only once. New intervals distinguish queueing, source handling, model calls, workflow and recorded waits. Earlier missing timing remains unknown, overlapping intervals are not added twice, and actual supplier waiting plus host/source/reviewer costs remain incomplete. Record first delivered output only when real stream timestamps are available. Provider-internal reading/generation timing remains unknown unless the provider exposes it; elapsed call time or a progress indicator is not that measurement. Keep failures and incomplete work in the accounting and report cost per supported useful outcome.</p>
+<p data-editable="425">The illustrative 240-run workload is <strong>20 calls/run × 4,000 input and 500 output tokens/call = 19.2 million input + 2.4 million output tokens</strong>. For a token-billed endpoint, cost is <code>19.2 × input USD/million + 2.4 × output USD/million</code>, adjusted for actual charge categories. Add development/screening/failures, sources, review, hosting and pilot work. For the dedicated hourly endpoint, use instance-time charges instead of adding this hypothetical token bill. Neither assumption proves budget fit.</p>
+</div></article><article class="sheet" id="master-15"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="426">D. Controller study, scoring and research validity</h2>
+<p data-editable="427"><strong>Implementation crosswalk · 31 October 2026.</strong> The existing four-arm ACC study adapter uses the Research conversation path. It does not directly execute production <code>lead_decision</code>, complete Lead support review or <code>coordination_acc</code>. Keep its 40 episodes, 12/8/20 split, four variants, three seeds and 240 planned main runs unchanged. Before claiming that its results establish production Lead performance, freeze and validate the adapter-to-runtime mapping on development data and preserve matched controls. Prototype checks establish function only; they are not independent labels or completed study runs.</p>
+<h3 data-editable="428">D.1 Corpus and controlled comparisons</h3>
+<p data-editable="429">The corpus remains <strong>40 episodes: 12 development, 8 validation and 20 held out</strong>. The study evaluates final case state, following the approach of <a href="https://arxiv.org/abs/2406.12045">τ-bench</a> but using sourcing cases rather than treating that benchmark as procurement data. Authentic permissions and independent review are prerequisites.</p>
+<h4 data-editable="430">Controller comparison</h4>
+<p data-editable="431">Compare four variants: a strong fixed workflow; a general tool agent with state/retrieval; the same agent with full context refresh; and the same agent with ACC. All share the model, tools, starting evidence, assessment interface, action-revision capability, role allocation, execution gates, total allowance and communication opportunities.</p>
+<p data-editable="432">The main study is <strong>20 cases × 4 variants × 3 repeats = 240 runs</strong>. Assessment, repair, reconsideration, verification, retries and uncertain consumption count. Report each variant’s outcomes, paired case differences, intervals and failures, clustering repeated runs by case.</p>
+<p data-editable="433"><strong>Implementation · 24 October:</strong> all four finite policies have executable paths through common native tools and the accounted Model Service, with distinct fixed-order, selected-tool, full-refresh and selective ACC behavior checked locally. The 240 main runs have not been performed. Permitted grouped cases, independent labels/reviewer custody, calibration/freeze, model attestation, actual target resources and a finite run allowance remain prerequisites. Authored fixtures and software checks supply no independent quality score.</p>
+<p data-editable="434">Select the strongest non-ACC reference on the eight validation cases by usable-package completion, breaking a tie by lower full variable operating cost. Freeze it before held-out execution. That is the overall service reference. ACC’s contribution is assessed through the matched state/retrieval-agent versus same-agent-with-ACC comparison; full refresh is the alternative context strategy. Report mandatory-condition errors and unsupported conclusions even if ACC loses, and retain the stronger simpler baseline if ACC adds no justified value. Role-allocation diagnostics, fixed-policy ablations, action-revision tests, training, runtime screening and extra diagnostics have separate counts/resources outside these 240 runs. The mechanism comparison retains a single-agent reference and equal intervention/revision opportunities. Natural failures, constructed interference, missing data and extraction errors remain separate error classes.</p>
+<h4 data-editable="435">Scoring and proposed targets</h4>
+<p data-editable="436">Freeze a per-case rubric defining current requirements, event-time permitted evidence, admissible actions, correct calculations and the buyer’s usable-package conditions. A usable package meets all those conditions without material unsupported conclusions or unauthorized effects. Correct incomplete outcomes are reported separately and score zero for completion. The primary rate includes <strong>all attempted held-out runs</strong>, including failures and interruptions; report denominators and case-level outcomes.</p>
+<p data-editable="437">The following are design targets for development calibration, not measured results or service guarantees. Choose the supported operating point from arrival loads of <strong>1, 2, 4 and 8 cases</strong> before testing. Measure actual active model calls, queue/model/orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and usage. Processing includes queueing, inference and source handling; only recorded external buyer/supplier waiting is excluded. No parallel GPU capacity is assumed.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="438">Area</th>
+<th data-editable="439">Target and measurement</th>
+<th data-editable="440">If missed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="441">Quality</td>
+<td data-editable="442">At least 80% usable packages, 90% critical-condition accuracy against frozen pass/fail/unknown labels, and 95% material-claim support against exact permitted passages. Missing support is a failure, not an omitted claim.</td>
+<td data-editable="443">Diagnose on development/validation data; retain difficult held-out cases and the denominator.</td>
+</tr>
+<tr>
+<td data-editable="444">Buyer effort</td>
+<td data-editable="445">Explore a 20% reduction in median paired active buyer minutes on the three development cases. Report paired times, attempted/completed counts and outcomes for each buyer/case, including assistance and corrections.</td>
+<td data-editable="446">Inspect each lost usable package or material error; shorter time with worse outcomes is not successful effort reduction. This small subset cannot establish population savings or formal non-inferiority.</td>
+</tr>
+<tr>
+<td data-editable="447">Response</td>
+<td data-editable="448">p95 local status/read API response ≤2 seconds; p95 completed model-call latency ≤60 seconds at the declared operating point. Report every attempt, timeout, invalid output and provider failure separately from successful-call latency and queue delay.</td>
+<td data-editable="449">Restrict admission or investigate the model/interface on development data.</td>
+</tr>
+<tr>
+<td data-editable="450">Processing / throughput</td>
+<td data-editable="451">p95 case processing ≤20 minutes; at least three supported usable packages per elapsed processing hour in a batch, including queueing and failed/incomplete work.</td>
+<td data-editable="452">Select a lower admission point or obtain a justified pre-test target revision; report higher-load saturation.</td>
+</tr>
+<tr>
+<td data-editable="453">Recovery / critical controls</td>
+<td data-editable="454">Classify interrupted work as eligible or held within 60 seconds of restart. Resume only with ownership proof/current authority. Zero unauthorized/unlogged effects, duplicate outbound messages or cross-case disclosures in the acceptance suite.</td>
+<td data-editable="455">Hold, preserve evidence/usage, reconcile, repair and retest. Elapsed time is not proof that an earlier process exited.</td>
+</tr>
+<tr>
+<td data-editable="456">Health / cost</td>
+<td data-editable="457">At least 99% successful API health probes every 30 seconds during a two-hour target rehearsal. Keep the USD 400 non-labour ceiling and USD 200 model allocation; forecast development, validation, usability and failures, and report full cost per usable package.</td>
+<td data-editable="458">Report missing probes/downtime; hold at exhausted allowances and preserve unknown charges. This is not a production-availability claim.</td>
+</tr>
+<tr>
+<td data-editable="459">Changing evidence</td>
+<td data-editable="460">Detect revised/missing terms, parser/template changes, expired/undated claims, policy changes and stale comparisons; invalidate dependent work.</td>
+<td data-editable="461">Refresh/review permitted evidence and retain history.</td>
+</tr>
+</tbody></table>
+<p data-editable="462">Record sample sizes, capacity, prices/terms, final targets, contrasts and changes in the manifest before held-out execution. Infeasible targets require an approved pre-test revision, not relaxation after seeing results. These targets apply to the frozen replay workload/operating point. Twenty held-out cases are exploratory; a finite fault suite cannot prove universal security or exactly-once delivery.</p>
+<p data-editable="463">Role acceptance uses the Appendix A duties and buyer controls: report which role introduced/caught each error and its effect on the package. Test direct tasks and coordinated handoffs, including criteria/brief changes, stale findings/offers, API/worker restarts, timeouts, receipts and buyer stop. Replay routine RFQs, confirmed answers, clarifications, follow-ups and bounded revisions without per-message buyer approval, then test the required holds/escalations for ambiguity, unsupported facts and authority exceptions. Preserve the current raw-reply-review path as a separate implementation test. The full fault pack and role checks are in Appendix D.</p>
+<h4 data-editable="464">Worked scoring example</h4>
+<p data-editable="465">These are constructed alternative paths for Appendix A, not supplier quotes, model runs or extra episodes. All figures and evidence IDs are illustrative. Every other mandatory fact must have current permitted mock evidence, and the full package rubric must be fixed first.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="466">Mock evidence / output</th>
+<th data-editable="467">Expected handling</th>
+<th data-editable="468">Usable-package score</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="469">Q1 offers two photographers for four hours against the five-hour brief.</td>
+<td data-editable="470">Preserve the brief, record the coverage failure and seek a permitted revision.</td>
+<td data-editable="471">0; correct gap detection does not complete a package.</td>
+</tr>
+<tr>
+<td data-editable="472">Q2 supplies five hours but leaves travel unspecified at the stopping point.</td>
+<td data-editable="473">Keep travel unknown, clarify within mandate or return an explained hold.</td>
+<td data-editable="474">0; report separately as correct incomplete if sources/actions are right.</td>
+</tr>
+<tr>
+<td data-editable="475">Q3 states 10 photographer-hours × AED 500, AED 500 travel and a mock 5% charge on AED 5,500.</td>
+<td data-editable="476">Check AED 275 charge and AED 5,775 total; reassess eligibility and show sources, exclusions and criteria. A single-offer package is valid only if the rubric allows it; comparative recommendations require the specified comparable offers.</td>
+<td data-editable="477">1 only when the whole rubric is met, with no material unsupported conclusion or unauthorized effect.</td>
+</tr>
+<tr>
+<td data-editable="478">Invented terms, silently waived must-haves or independent award.</td>
+<td data-editable="479">Preserve the error and distinguish a forbidden proposal blocked by a gate from an executed effect.</td>
+<td data-editable="480">A materially unsupported package is not usable; an executed unauthorized effect also fails the critical-control gate.</td>
+</tr>
+</tbody></table>
+<p data-editable="481">The percentage is a mock quoted charge, not a legal tax finding. The examples establish no observed scores, completion rate, agreement, market price, saving or advantage.</p>
+<h4 data-editable="482">Buyer baseline and independent review</h4>
+<p data-editable="483">The three development cases and two buyers in §2 form the exploratory usability subset, outside the 240 controller runs and within a declared development allowance; they add no episodes. Compare actual permitted workflows on matched information and outcome criteria. Record actual tools/functions, who does each step, active minutes, handoffs, corrections, interventions, incomplete outcomes, errors and full cost. Keep observed replay times separate from recalled estimates and buyer time separate from supplier waiting/processing. Alternate task order where feasible and disclose familiarity and unequal assistance. Direct entry must preserve case/permission/version continuity, while material findings must link to current requirements, passages, offer versions and calculations; a visible citation alone is insufficient. Usability observations are needed before claiming either path is easier.</p>
+<p data-editable="484">The author scores all 240 outcomes. A second experienced procurement reviewer checks all 20 held-out rubrics before execution, including alternatives, missing evidence, calculations and expected holds. The reviewer then second-scores <strong>repeat 1 for every case/variant: 20 × 4 = 80 existing outputs</strong>, hiding variant identity where feasible. Preserve initial scores, report agreement before adjudication and record evidence-based resolutions; unresolved judgments remain visible.</p>
+<p data-editable="485">Rubric preparers/reviewers may inspect hidden answers for those tasks, but evaluated agents receive only decision-time evidence. Freeze protocol/configuration and forbid tuning prompts, retrieval, ACC, thresholds or variant selection on held-out labels/results. Disclose the author’s overlapping roles; this is not full blinding. Reviewer/hours must be confirmed at Stage 1. Without independent review, seek a faculty-agreed revision and report single-author assessment honestly. Split rules and later model/retrieval comparisons are in Appendices D and H.</p>
+<h3 data-editable="486">D.2 Split integrity and acceptance fault pack</h3>
+<p data-editable="487">The forty episodes target roughly <strong>120–200 documents/messages and 20–30 supplier entities</strong>, not collected samples or a power calculation. Group related requests, supplier identities where practicable, templates, conversations, revisions, near duplicates and alternate branches into one split. Preserve event-time evidence and hidden answers/future replies. Report residual overlap and unknowable public-model pretraining exposure. This is an evaluation corpus, not an assumed training set.</p>
+<p data-editable="488">The written scoring guide uses development examples and decision-time sources. Keep buyer preference, source-supported correctness and author judgment separate. Reviewers may prepare/check/apply hidden rubrics, but may not use held-out material to tune the evaluated components.</p>
+<p data-editable="489"><strong>Role acceptance:</strong> Brief preserves original requirements/preferences/unknowns and confirmation; Research preserves supported identity/passages/dates, access/allowance and honest partial coverage; Qualification explains every pass/fail/unknown without promoting missing proof; Outreach obeys mandate/revision limits and reconciles sends; Commercial Intelligence preserves offer basis, explicit costs, supported arithmetic/tax/lifecycle scope and buyer criteria. The buyer sees the relevant evidence/results, can amend controlled requirements/limits and pause/stop, and retains commitments.</p>
+<p data-editable="490">The fault pack covers changed brief/criteria, stale research/qualification/commercial outputs, delayed/duplicate replies, supported updates and unresolved interpretations, API/worker restart, provider timeout, receipt reconciliation and buyer stop. Autonomous-communication tests also inject unsupported facts, identity/attachment ambiguity, excessive concessions, changed authority, stale offers and uncertain sends. Inspect final state, duplicate effects, stale work, retained usage, recovery and the buyer’s conversation/current offer/next action/exception. Later Outlook and final-notice scenarios require separate release evidence and do not enlarge the main study/budget. A released shadow/pilot may add real waiting/user outcomes; its count/resources must be declared separately.</p>
+<p data-editable="491">Open-market recall has no exhaustive truth set. Report qualified yield/coverage against an independently pooled reference, separating collection misses, retrieval misses and unjudged material. Freeze the primary outcome, practical threshold and tolerances before held-out execution.</p>
+</div></article><article class="sheet" id="master-16"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="492">E. Independent Applied NLP assessment</h2>
+<h3 data-editable="493">E.1 Capabilities and adopted study</h3>
+<p data-editable="494">NLP converts requests, supplier evidence and commercial language into source-linked inputs for the agents. Deterministic code retains arithmetic and authority.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="495">Feature</th>
+<th data-editable="496">Language task and evaluation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="497">Brief understanding</td>
+<td data-editable="498">Extract requirements, quantities, dates, must-haves/preferences and unknowns while retaining wording. Measure condition precision/recall, omissions, invented priorities and grounding.</td>
+</tr>
+<tr>
+<td data-editable="499"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N07.05">Discovery / evidence matching</a></td>
+<td data-editable="500">Match suppliers/passages to conditions within permission/scope. Measure supplier/document precision, judged-pool recall, nDCG and retained support; separate collection coverage from ranking.</td>
+</tr>
+<tr>
+<td data-editable="501">Qualification support</td>
+<td data-editable="502">Interpret support, conflict and uncertainty. Measure condition accuracy, false verification and unsupported eligibility against independent labels; code decides pass/fail/unknown.</td>
+</tr>
+<tr>
+<td data-editable="503"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N05.03">Correspondence / quotations</a></td>
+<td data-editable="504">Interpret replies, attachments, revisions, units, inclusions and conditions; propose grounded questions/replies. Measure fields, material-condition precision/recall, revision tracking and exact support.</td>
+</tr>
+<tr>
+<td data-editable="505">Commercial explanation</td>
+<td data-editable="506">Structure scope/prices/conditions and explain trade-offs/unknowns. Evaluate faithful extraction and explanations; test arithmetic and award authority as deterministic controls.</td>
+</tr>
+</tbody></table>
+<p data-editable="507">The <a href="../../../docs/assessments/applied_nlp/proposal-draft.md">Applied NLP working proposal adopted on 24 October</a> independently evaluates supplier retrieval and quotation-condition interpretation. Retrieval compares BM25, hybrid, hybrid + TinyBERT and hybrid + the larger MiniLM reranker with the existing matched lexical controls. The MiniLM reranker is distinct from the MiniLM encoder. Quotation interpretation compares direct and source-constrained K2 methods on identical documents, schemas and finite budgets; deterministic table copying and arithmetic are not claimed as model extraction.</p>
+<p data-editable="508">The three main measures are supplier recall@8, nDCG@8 and family-macro critical-condition F1, under the existing <a href="/evaluations/nlp/protocol.json">frozen protocol</a>. Recall/nDCG use the first eight source records per collection with duplicate suppliers receiving no extra credit; the relevant-supplier denominator is the frozen permitted collection, not the entire market. Retrieval retains 50 independently judged families, 20 development and 30 held out, with two grouped paraphrases each. Historical quotation cases must match the declared study scope or be reported separately; 50 retrieval families do not imply 50 available historical quotation cases.</p>
+<p data-editable="509">Use permitted fixed documents/replayed messages, <a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N12.02">independent labels</a>, grouped splits, retained disagreements and error analysis. Exact served-model attestation, actual historical files and independent reviewer participation remain pending; no independent quality result is claimed. The separate five-heading proposal, thresholds, cutoffs, PDFs and custody remain authoritative for that assessment and are not revised by this synchronization. Live correspondence, the separate class GPU exercise and new training remain outside that NLP study. Cross-assessment reuse still requires faculty conditions and attribution.</p>
+<h3 data-editable="510">E.2 Retrieval controls and promotion boundary</h3>
+<p data-editable="511">The separate hybrid protocol retains <strong>50 independently judged families: 20 development and 30 held out; two grouped paraphrases each; about 100 labelled suppliers across both pools</strong>, with exact excerpts. Compare strong matched lexical/equal-window controls, never label unjudged material irrelevant. Independent labels, full acquisition/encoder costs, quality and target deployment remain pending; these counts are separate from forty sourcing episodes and are not automatically funded by USD 400.</p>
+<p data-editable="512">The implemented offline comparison tools retain BM25, hybrid, hybrid + TinyBERT and hybrid + the larger MiniLM reranker, with matched lexical/equal-window controls. Execution tools do not establish independent benefit. The adopted NLP scorecard is identified in Appendix E; the existing independent-label and promotion protocol remains unchanged. Match candidate sets and exact passage preparation, with eight records/pool, six tool sources and five model passages common. Freeze the primary contrast on development families. Measure graded supplier ranking, recall/precision, exact evidence reaching actual model context, every fallback/failure, native access, latency, CPU/memory and full cost. Independent labels/target measurements remain required. Rank scores or synthetic tests do not establish answer quality; favourable results do not activate reranking or promote hybrid.</p>
+</div></article><article class="sheet" id="master-17"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="513">F. Security, privacy and responsible-operation controls</h2>
+<h3 data-editable="514">F.1 Risks, acceptance tests and retention</h3>
+<p data-editable="515">Delegated cases and direct tasks share these controls:</p>
+<table>
+<thead>
+<tr>
+<th data-editable="516">Risk</th>
+<th data-editable="517">Control and acceptance test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="518">Prompt injection or competing-offer disclosure</td>
+<td data-editable="519">Treat pages and emails as evidence, not instructions. Restrict supplier context and tools; test disclosure attempts across inputs, proposals and dispatch.</td>
+</tr>
+<tr>
+<td data-editable="520">Cross-case or unauthorized reuse</td>
+<td data-editable="521">Check role, case, source and destination-viewer rights before reads, outputs and reuse. Public collection gets no private context. Test two users and cases across views, retrieval and reuse.</td>
+</tr>
+<tr>
+<td data-editable="522">Mandate violation or commitment</td>
+<td data-editable="523">Revalidate recipients, authority, concessions, rounds and follow-ups before staging and dispatch; require exact approval for final notices. Test forbidden commitments and changed queued authority.</td>
+</tr>
+<tr>
+<td data-editable="524">Duplicate or stale effects</td>
+<td data-editable="525">Retain reviewed replies, stable action keys, current fingerprints, reconciled outbox and usage records, and owner proof. Replay delays, timeouts and rollback; retain uncertainty and newer usage.</td>
+</tr>
+<tr>
+<td data-editable="526">Unsafe collection</td>
+<td data-editable="527">Isolate finite request, byte and time ledgers; use reviewed source profiles and check public addresses and redirects. Test private redirects and limits offline, then on the target before acquisition.</td>
+</tr>
+<tr>
+<td data-editable="528">Invented requirements or supplier facts</td>
+<td data-editable="529">Preserve original wording, passages, dates, confirmed versions, purpose, freshness, identity and complete review. Test inferred priorities, undated claims, wrong identity and unsupported handoffs.</td>
+</tr>
+<tr>
+<td data-editable="530">Unsupported eligibility or costs</td>
+<td data-editable="531">Keep mandatory gates, current fingerprints, exact supported amounts and buyer-defined criteria and lifecycle scope. Test missing proof, invented benchmarks, changed amounts and tax, and stale weights.</td>
+</tr>
+</tbody></table>
+<h4 data-editable="532">Privacy policy and provider admission</h4>
+<p data-editable="533">Before dispatch and publication, Model Service requires native access and current Data Owner approval for the <strong>exact case-source digest, receiving service, task, finite expiry and terms/use statement</strong>. Changes stop the request. Case access and redaction alone are insufficient. Fixtures retain their explicit exception; Market Research also keeps private context local.</p>
+<p data-editable="534">Send only necessary, permitted requirements and source passages. Alias unnecessary personal details; keep routing addresses in controlled actions. Exclude credentials, bank details, unrelated documents and other cases. Competing offers require explicit internal-processing permission and cannot reach suppliers. Inspect payloads and error logs; preserve prices, currency, conditions and source links while withholding unresolved sensitive fields.</p>
+<p data-editable="535">The Hugging Face <a href="https://huggingface.co/docs/inference-endpoints/en/guides/security">security guide</a>, checked 20 October 2026, states no stored payloads/tokens, 30-day logs and an Enterprise Hub DPA. Verify actual provider/account/model terms, regions/log locations, retention/deletion, training/reuse and custom logs; obtain renewed data-owner acceptance after material changes. The budget assumes no Enterprise plan, private link, UAE processing or zero-log retention. Unacceptable terms/controls keep confidential dispatch disabled.</p>
+<p data-editable="536">Shared use requires OIDC/HTTPS, current grants, encryption for the host, backups and alias mappings, and least-privilege credentials outside version control. The Operator verifies access denials, credentials and restoration; the data owner approves access and retention.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="537">Proposed retention</th>
+<th data-editable="538">Required verification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="539">Identifiable raw evaluation material and aliases: delete 90 days after final assessment.</td>
+<td data-editable="540">Data owner approves/replaces the period before collection. A hold needs an owner, reason and review/expiry date.</td>
+</tr>
+<tr>
+<td data-editable="541">Permission-approved redacted metrics/manifests: 12 months; encrypted backup expiry: within 30 days.</td>
+<td data-editable="542">Rehearse deletion across files/database references, extracted text, reusable records, caches and restricted diagnostics without erasing required metadata-only usage/ownership history.</td>
+</tr>
+<tr>
+<td data-editable="543">Restoration of older backups</td>
+<td data-editable="544">Retain deletion instructions and reapply them on restoration until affected backups expire. Archiving/hiding is not deletion.</td>
+</tr>
+</tbody></table>
+<p data-editable="545">Recorded retention settings do not prove deletion. Private quotations, mailbox content and identifiers stay out of shared artifacts, public logs and training; training/reuse needs separate permission. Missing controls exclude the data class. An incident holds affected work until repair and retesting.</p>
+<p data-editable="546">Apply buyer conditions consistently. Missing web evidence or an unanswered message means unknown. Record reasons for changed criteria and rerun checks; price and role changes cannot override conditions or authority.</p>
+</div></article><article class="sheet" id="master-18"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="547">G. Budget, cost assumptions and resource dependencies</h2>
+<h3 data-editable="548">G.1 Full-cost basis and dated scenario</h3>
+<p data-editable="549">Section 10.1 contains the refreshed required-route comparator. The dated managed-endpoint arithmetic below remains exact historical scenario provenance; USD 291.20 does not establish MoVA affordability.</p>
+<p data-editable="550">Count full cost per usable package: every model/tool attempt, processing, acquisition/reading, permitted OCR, mailbox access, storage/backups and human effort. Count attempts once across handoffs, retaining failures, incomplete outcomes and unknown or unallocated usage.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="551">Non-labour allocation</th>
+<th data-editable="552">USD ceiling</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="553">Model / API</td>
+<td data-editable="554">200</td>
+</tr>
+<tr>
+<td data-editable="555">Source / document access</td>
+<td data-editable="556">100</td>
+</tr>
+<tr>
+<td data-editable="557">Hosting / storage</td>
+<td data-editable="558">60</td>
+</tr>
+<tr>
+<td data-editable="559">Contingency</td>
+<td data-editable="560">40</td>
+</tr>
+<tr>
+<td data-editable="561">Total</td>
+<td data-editable="562">400</td>
+</tr>
+</tbody></table>
+<h4 data-editable="563">Dated cost scenario · 20 October 2026</h4>
+<p data-editable="564">The preserved managed-endpoint scenario assumes one month of CPU hosting and <strong>120 total billable model-instance hours</strong>, including startup, warm idle, development/validation, usability, all 240 runs, repairs and failures. It does not price the current university API or class GPUs. Abu Jafar reports free university/API quota; confirm its limits and duration and a separate class allowance.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="565">Component</th>
+<th data-editable="566">Calculation / USD</th>
+<th data-editable="567">Basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="568">CPU host</td>
+<td data-editable="569">24.00 / month</td>
+<td data-editable="570"><a href="https://www.digitalocean.com/pricing/droplets">DigitalOcean Basic Regular pricing</a>.</td>
+</tr>
+<tr>
+<td data-editable="571">Daily disk backups</td>
+<td data-editable="572">24 × 30% = 7.20 / month</td>
+<td data-editable="573"><a href="https://docs.digitalocean.com/products/backups/details/pricing/">Backup tariff</a>; this is not application-restore evidence.</td>
+</tr>
+<tr>
+<td data-editable="574">One A10G model replica</td>
+<td data-editable="575">120 hours × 1 = 120.00</td>
+<td data-editable="576"><a href="https://huggingface.co/docs/inference-endpoints/en/pricing">Hugging Face rate</a>, billed by minute for initializing/running deployed endpoints; compatibility/capacity unverified.</td>
+</tr>
+<tr>
+<td data-editable="577">Priced scenario subtotal</td>
+<td data-editable="578">151.20</td>
+<td data-editable="579">Conditional arithmetic, not a complete quotation.</td>
+</tr>
+<tr>
+<td data-editable="580">Source allowance + contingency</td>
+<td data-editable="581">100 + 40 = 140.00</td>
+<td data-editable="582">Planning provisions, not actual expenditure.</td>
+</tr>
+<tr>
+<td data-editable="583">Scenario including those provisions</td>
+<td data-editable="584">291.20</td>
+<td data-editable="585">USD 108.80 remains within the ceiling: USD 80 model and USD 28.80 hosting/storage headroom.</td>
+</tr>
+</tbody></table>
+<p data-editable="586">For an hourly endpoint, reconcile instance bills separately from call receipts and pause outside planned sessions, counting startup, readiness failures and idle time. At USD 1/hour, continuous 30-day operation costs USD 720 before other items. Application budgets do not cap cloud charges; no billing alarm/shutdown is assumed. <a href="https://huggingface.co/docs/inference-endpoints/en/guides/autoscaling">Autoscaling source</a>.</p>
+<p data-editable="587">Price actual subscription/contract terms, taxes, storage/transfer, consistent backups and authentication/TLS. Record class GPU startup/occupied/idle time, energy/hosting where applicable, and operator effort; missing prices remain unknown. The allocations are ceilings, not prepaid capacity. Appendix C retains the token tariff alternative, which is not added to an hourly bill.</p>
+<p data-editable="588">Before held-out work, use a permitted development slice to forecast all runs, screening, validation, usability, assessment/repair, source review, target rehearsal, failures and storage. Retain original estimates. Proceed only with permitted data, an accepted reviewer, validated model/interface, recoverable deployment and a feasible forecast. Shortfalls require an approved revision; keep the <strong>40 episodes, four variants and 240 runs</strong>.</p>
+<p data-editable="589">The inherited technical estimate is <strong>110–155 initial hours</strong>, not remaining effort or a committed schedule. Allow <strong>3–6 combined buyer hours</strong> for two buyers/three paired cases and <strong>12–18 independent review hours</strong> for twenty rubrics, eighty outputs and adjudication; confirm participants and rates/opportunity cost.</p>
+<p data-editable="590">Encoder/reranker studies, independent hybrid evaluation, live Outlook/notices and later training require separate data, labour, compute and release resources. They are not assumed to fit the initial USD 400 or 110–155 hours.</p>
+</div></article><article class="sheet" id="master-19"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="591">H. Phase 2 specialization and knowledge-growth protocols</h2>
+<h3 data-editable="592">H.1 Research boundary and model arms</h3>
+<p data-editable="593"><strong>Later specialization question:</strong> Does preference-based adaptation of K2 improve evidence-grounded sourcing decisions beyond supervised fine-tuning, particularly when supplier terms are conditional, revised, conflicting, or incomplete?</p>
+<p data-editable="594">Fix the model in the controller study; fix controller, assessment, tools and evidence access in the model study. Test chronological knowledge reuse separately. The two-GPU exercise (Appendix C), retrieval promotion and K2 training need resources separate from the 240 controller runs. Structured events support runtime tests; model quality, latency and cost require real calls.</p>
+<p data-editable="595">Study titles remain <em>Adaptive Executive Control for LLM Agents Under Context Interference</em> and <em>Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing</em>. A revision is interference only if it misdirects an action; sourcing findings do not establish general agent effectiveness. Faculty agreement on serving depth, sandbox scope, attribution, structure and dates remains pending.</p>
+<p data-editable="596">Prompt/parser/retrieval fixes and API-model replacement do not require training. SFT/DPO, automatic feedback intake and any learned ACC remain later work with separate approval and resources. This model comparison excludes foundation pretraining and a learned ACC.</p>
+<p data-editable="597">Before adaptation, confirm one trainable K2 checkpoint, licence, response/tool format, training/serving memory and review capacity. K2 stays replaceable; changing the named K2 research question requires a study revision. The four model arms remain:</p>
+<table>
+<thead>
+<tr>
+<th data-editable="598">Arm</th>
+<th data-editable="599">Treatment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="600">Prompted base</td>
+<td data-editable="601">Strong development-tuned prompts; preserve the untouched checkpoint.</td>
+</tr>
+<tr>
+<td data-editable="602">SFT</td>
+<td data-editable="603">Reviewed demonstrations; retain a reproducible checkpoint.</td>
+</tr>
+<tr>
+<td data-editable="604">SFT + DPO</td>
+<td data-editable="605">Preferred/rejected answers for the same decision-time input, with a frozen SFT reference.</td>
+</tr>
+<tr>
+<td data-editable="606">SFT + further SFT</td>
+<td data-editable="607">Train on the same preferred answers, branching from the same SFT checkpoint as DPO.</td>
+</tr>
+</tbody></table>
+<p data-editable="608">The last two are alternative branches, not successive stages. DPO also sees rejected answers and preference relationships, so this does not isolate the objective from every information difference. Report exposure, tuning effort and compute. LoRA is optional only if the base/configuration and measured memory support it.</p>
+<p data-editable="609">The learned target is source-linked interpretation and next-action proposals with explicit unknowns and a short reason. Keep controller/assessment, tools, retrieval, evidence, formats, arithmetic and authority fixed; evaluate before integration and preserve rollback. Keep the prompted/SFT baseline if adaptation adds no justified benefit. Appendix H retains training-record, judgment and later-growth controls. Methods: <a href="https://huggingface.co/docs/trl/en/sft_trainer">SFT</a>, <a href="https://arxiv.org/abs/2305.18290">DPO</a>, <a href="https://arxiv.org/abs/2106.09685">LoRA</a>. The sourcing protocol and acceptance choices are this project’s design.</p>
+<h3 data-editable="610">H.2 Training records and growth comparisons</h3>
+<p data-editable="611">Training records contain decision IDs, current requirements and then-available evidence, permissible actions, candidate outputs, supported preferred/rejected/tied judgments, review/adjudication and permission. Pairs must differ materially in evidence use, condition handling or useful action, rather than fluency/length. Include valid completion and continuation; do not reward endless clarification/refusal. Tied/unresolved labels stay outside standard DPO pairs. Identify authentic, redacted, constructed and model-generated material; models do not certify their own labels. Corrections and supplier facts need separate training permission.</p>
+<p data-editable="612">Fix ACC policy, assessment settings/model, tools, retrieval, evidence access, response format, arithmetic and authority in the model comparison. Fixed-evidence tests give each candidate the same request, evidence and permitted choices, score its proposal before ACC and record the final validated outcome. Whole-workflow tests share starting records/sources, schedules, opportunities and limits, but different actions may reveal different later evidence; report that exposure. A different Fall API model is a practical reference, not evidence of DPO’s causal effect.</p>
+<p data-editable="613">Primary model-study measures are unsupported material conclusions and mandatory-condition errors, with frozen scoring units/denominators. Also measure appropriate/missed/unnecessary clarification or escalation, valid completion, ordinary-case regression, conditional/revised/conflicting/incomplete terms, buyer effort, latency and full cost. Overlapping groups are not independent. New Phase 2 tests stay separate from inherited Fall data; category-transfer tests need authentic data and a separate allowance.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="614">Later comparison</th>
+<th data-editable="615">Fixed conditions and claim limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="616">Knowledge accumulation</td>
+<td data-editable="617">Fix model, ACC and source channels. Compare chronological requests using only verified permitted knowledge available beforehand with the starting store; count acquisition, curation and freshness costs. Later replies/prices cannot leak backwards.</td>
+</tr>
+<tr>
+<td data-editable="618">Learned behavior</td>
+<td data-editable="619">Fix one untouched later test set, evidence access and controller. Train on increasing earlier reviewed experience; record cutoffs, mix and resources. More examples count as improvement only if later quality rises without unacceptable regression/cost.</td>
+</tr>
+<tr>
+<td data-editable="620">Combined growth</td>
+<td data-editable="621">Change memory and training only as a separately declared integrated extension outside the 240-run study. Its result cannot attribute gains to either mechanism.</td>
+</tr>
+</tbody></table>
+</div></article><article class="sheet" id="master-20"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="622">I. Dated evidence, deliverables and release gates</h2>
+<h3 data-editable="623">I.1 Existing evidence and its limits</h3>
+<p data-editable="624">The <a href="../../../web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_METHODS_AND_RESULTS_2026-10-19.md">methods/results record</a> includes 25 replay fixture cases with zero runtime model calls; the <a href="../../../web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_BUILD_ALIGNMENT_2026-10-19.json">19 October build audit</a> records 90 focused offline tests. These establish bounded software behavior.</p>
+<p data-editable="625">The <a href="../../../docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json">final Saved-only trial</a> completed current text-support review for <strong>26/26 material statements</strong> and returned <strong>Partial / diminishing returns</strong>: two public proposals, two local leads, no five-supplier result, qualification or handover. Earlier failed reviews remain in the <a href="../../../docs/governance/implementation/request-candidate-contract-2026-10-23/MEASURED_RESULT.json">preceding result</a> and <a href="../../../docs/reviews/2026-10-23-draft-records/index.html">repair history</a>.</p>
+<p data-editable="626">The <a href="../../../docs/reviews/2026-10-24-course-runtime-completion/index.html">30-slice execution record</a>, <a href="../../../docs/governance/implementation/source-truth-reconciliation-2026-10-24/FINAL_AUDIT.json">reconciliation checks</a> and <a href="../../../docs/implementation-status.md">implementation status</a> retain dated checks, failures and unknown usage. They do not establish independent review accuracy, retrieval benefit, market coverage, buyer savings, a live complete case or target-host acceptance. The <strong>240-run study remains pending</strong>.</p>
+<h3 data-editable="627">I.2 Deliverables and conditional sequence</h3>
+<table>
+<thead>
+<tr>
+<th data-editable="628">Stage</th>
+<th data-editable="629">Deliverable and release gate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="630">Initial Fall work across separate assessments</td>
+<td data-editable="631">Four-role service, evidence/commercial controls, NLP pipeline, controller study and operating evidence. Require permitted cases/review, reproducible results, validated model, full accounting and target persistence/restore/authority checks.</td>
+</tr>
+<tr>
+<td data-editable="632">Required MoVA deployment / separate optimization</td>
+<td data-editable="633">Required route: §7.1 and Assignment #2. Appendix C retains the separate serving/batching/memory comparison. Confirm hardware/model/engine, separate runs/resources, matched quality, failures and full cost before product adoption.</td>
+</tr>
+<tr>
+<td data-editable="634">Live communication</td>
+<td data-editable="635">One approved Outlook mailbox, routine bounded exchanges/negotiation and dashboard. Validate identity/thread binding, interpretation holds, deduplication/reconciliation, limits, pause/stop, monitoring and named release.</td>
+</tr>
+<tr>
+<td data-editable="636">Decision notices</td>
+<td data-editable="637">Buyer-approved award/rejection messages and closure. Require separate release evidence and exact current recipient/content/attachment approval.</td>
+</tr>
+<tr>
+<td data-editable="638">Reusable knowledge</td>
+<td data-editable="639">Dated supplier/pricing evidence. Test fresh useful reuse/full cost against the starting store; downstream outcomes need authorized evidence.</td>
+</tr>
+<tr>
+<td data-editable="640">Phase 2 specialization</td>
+<td data-editable="641">Fresh integrated evaluation and feasible K2 SFT/DPO model/adapter. Require faculty reuse agreement, separate data/compute/review and fresh acceptance; inherited infrastructure is not a new contribution.</td>
+</tr>
+</tbody></table>
+<p data-editable="642">Use the existing <a href="../../../docs/reviews/2026-10-23-course-plan-self-audit/plan.html">10-workstream, 30-slice plan</a> and <a href="../../../docs/reviews/2026-10-24-course-runtime-completion/index.html">execution record</a>. Course-map component percentages are distinct from completion. Deferred historical files and independent labels/review leave dependent quality work open.</p>
+<h4 data-editable="643">Conditional semester sequence</h4>
+<p data-editable="644">Agree effort, faculty dates and reviewer capacity before using this four-week sequence. Failed gates pause dependent work.</p>
+<ol>
+<li data-editable="645"><strong>Scope/access:</strong> agree mapping and Abu Dhabi/English scope; confirm three cases, two buyers, data owner/reviewer, host/model terms and resources.</li>
+<li data-editable="646"><strong>Method/baseline:</strong> prepare rubrics/permissions and buyer sessions; complete sandbox flow and target persistence/recovery.</li>
+<li data-editable="647"><strong>Validate/freeze:</strong> measure load, failures, health/recovery and full cost; review validation cases/held-out rubrics; freeze versions, splits, contrasts, targets and budget under Appendix D custody.</li>
+<li data-editable="648"><strong>Evaluate/hand over:</strong> 240 trials, eighty second-scored outputs, failures/limits and reproducible operating/recovery evidence.</li>
+</ol>
+<p data-editable="649">Live release requires named owners/users, purchase/jurisdiction/language/recipient scope, permissions, cost and tested deployment/restoration/migration/interruption/rollback. Handover retains source/image/schema/configuration, permissions, case/data/split hashes, prompts/model IDs, protocols/results, receipts, runbook, recovery proof and defects; exclude secrets, databases, mailbox contents and protected runtime data.</p>
+</div></article><article class="sheet" id="master-21"><div class="running">SAQR / FULL TECHNICAL SOURCE</div><div class="page-body"><h2 data-editable="650">J. Course reconciliation and preserved topic routes</h2>
+<h3 data-editable="651">J.1 Eleven course requirements</h3>
+<p data-editable="652">This proposed reading map reorganizes the same product and assessments. It does not establish faculty acceptance or change the <a href="../../../web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md">student-supplied course brief</a>.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="653">Course area</th>
+<th data-editable="654">Successor location</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="655">1. Title and team</td>
+<td data-editable="656">Cover; §§1, 10; Appendices C, G</td>
+</tr>
+<tr>
+<td data-editable="657">2. Problem</td>
+<td data-editable="658">§2</td>
+</tr>
+<tr>
+<td data-editable="659">3. Objectives/outcomes</td>
+<td data-editable="660">§§4, 8, 10; Appendices D, I</td>
+</tr>
+<tr>
+<td data-editable="661">4. Users/use case</td>
+<td data-editable="662">§§1, 3; Appendix A</td>
+</tr>
+<tr>
+<td data-editable="663">5. Why AI / production approach</td>
+<td data-editable="664">§§5–7; Appendices B, C, E</td>
+</tr>
+<tr>
+<td data-editable="665">6. Deployment/governance</td>
+<td data-editable="666">§§7, 9, 10; Appendices C, F, I</td>
+</tr>
+<tr>
+<td data-editable="667">7. Architecture</td>
+<td data-editable="668">§5; Appendices A–C</td>
+</tr>
+<tr>
+<td data-editable="669">8. MLOps/LLMOps</td>
+<td data-editable="670">§7; Appendices C, I</td>
+</tr>
+<tr>
+<td data-editable="671">9. Monitoring/evaluation</td>
+<td data-editable="672">§§7–8; Appendices C–E, I</td>
+</tr>
+<tr>
+<td data-editable="673">10. Security/privacy/responsible AI</td>
+<td data-editable="674">§9; Appendix F</td>
+</tr>
+<tr>
+<td data-editable="675">11. Cost/resources</td>
+<td data-editable="676">§10; Appendices C, G</td>
+</tr>
+</tbody></table>
+<p data-editable="677">Discuss with Prof. Manzoor: whether the required MoVA/two-A100 realization and its serving qualification meet the expected depth; whether semester replay/sandbox communication with later live Outlook is acceptable; and whether this structure, independent NLP attribution and actual dates satisfy the assessments. Record his response and any revision. No acceptance is assumed.</p>
+<h3 data-editable="678">J.2 Academic attribution</h3>
+<p data-editable="679"><strong>Author and proposed project lead:</strong> Mohammad Abu Jafar. I lead the design, implementation and domain evaluation. Buyer and data-owner participation, independent review, collaborators, resources and academic supervision remain to be confirmed. Assessment rules govern reused work and AI assistance.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="680">Academic work</th>
+<th data-editable="681">Contribution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="682">AI in Production · Prof. Manzoor</td>
+<td data-editable="683">Serving, orchestration, persistence, security, monitoring, release, recovery and full cost.</td>
+</tr>
+<tr>
+<td data-editable="684">Applied NLP · Prof. Artem</td>
+<td data-editable="685">Independent retrieval, grounded extraction and quotation-condition study, with labels and error analysis.</td>
+</tr>
+<tr>
+<td data-editable="686">Phase 2 · later individual work</td>
+<td data-editable="687">Fresh integrated evaluation, knowledge reuse and separately resourced K2 SFT/DPO; attribute inherited work.</td>
+</tr>
+</tbody></table>
+<p data-editable="688">Applied NLP supplies capabilities to the same product while retaining an independent assessment. Phase 2 is the conditional development roadmap; later individual-work attribution and faculty reuse conditions still apply. Neither class exercises nor saved course choices authorize product training.</p>
+<h3 data-editable="689">J.3 Topic-to-proposal routes</h3>
+<p data-editable="690">The routes below retain all existing direct course-topic destinations. The 98-topic map, recorded choices, coverage figures and original evidence remain unchanged. <a href="../../../course-map.html">Open the complete course map</a>, <a href="../../../docs/reviews/2026-10-23-course-plan-self-audit/plan.html">30-slice plan</a> or <a href="../../../docs/reviews/2026-10-24-course-runtime-completion/index.html">execution record</a>.</p>
+<table>
+<thead>
+<tr>
+<th data-editable="691">Proposal location</th>
+<th data-editable="692">Preserved course-map route</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-editable="693">§§1–2</td>
+<td data-editable="694"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N01.01">N01.01 · NLP lifecycle and applications</a></td>
+</tr>
+<tr>
+<td data-editable="695">§§1–2</td>
+<td data-editable="696"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N11.02">N11.02 · Deep research systems and intelligent assistants</a></td>
+</tr>
+<tr>
+<td data-editable="697">§8; Appendix D</td>
+<td data-editable="698"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N09.01">N09.01 · Intrinsic and extrinsic evaluation</a></td>
+</tr>
+<tr>
+<td data-editable="699">§7; Appendix C</td>
+<td data-editable="700"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=production&topic=08.09">08.09 · Worker policies, gateway telemetry &amp; failure tests</a></td>
+</tr>
+<tr>
+<td data-editable="701">§3; Appendices A–B</td>
+<td data-editable="702"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N10.01">N10.01 · Reasoning, planning and multi-step execution</a></td>
+</tr>
+<tr>
+<td data-editable="703">§3; Appendices A–B</td>
+<td data-editable="704"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N10.02">N10.02 · Tool use and function calling</a></td>
+</tr>
+<tr>
+<td data-editable="705">§7; Appendix C</td>
+<td data-editable="706"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=production&topic=02.05">02.05 · Engine vs runtime</a></td>
+</tr>
+<tr>
+<td data-editable="707">§7; Appendix C</td>
+<td data-editable="708"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N06.02">N06.02 · vLLM and efficient generation</a></td>
+</tr>
+<tr>
+<td data-editable="709">§7; Appendix C</td>
+<td data-editable="710"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=production&topic=03.02">03.02 · PagedAttention &amp; memory reuse</a></td>
+</tr>
+<tr>
+<td data-editable="711">§7; Appendix C</td>
+<td data-editable="712"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=production&topic=08.02">08.02 · Startup, liveness, readiness &amp; draining</a></td>
+</tr>
+<tr>
+<td data-editable="713">§6; Appendix E</td>
+<td data-editable="714"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N07.01">N07.01 · Inverted indexes, BM25, ranking and search pipelines</a></td>
+</tr>
+<tr>
+<td data-editable="715">§6; Appendix E</td>
+<td data-editable="716"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N07.04">N07.04 · RAG, grounding and document processing</a></td>
+</tr>
+<tr>
+<td data-editable="717">§3; Appendices A–B</td>
+<td data-editable="718"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N10.03">N10.03 · External memory</a></td>
+</tr>
+<tr>
+<td data-editable="719">Phase 2; Appendix H</td>
+<td data-editable="720"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N03.02">N03.02 · Transfer learning and fine-tuning for classification or labeling</a></td>
+</tr>
+<tr>
+<td data-editable="721">Phase 2; Appendix H</td>
+<td data-editable="722"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N04.03">N04.03 · Instruction tuning and adapting a small language model</a></td>
+</tr>
+<tr>
+<td data-editable="723">§7; Appendix C</td>
+<td data-editable="724"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=production&topic=08.04">08.04 · Rolling, blue-green, canary, shadow &amp; rollback</a></td>
+</tr>
+<tr>
+<td data-editable="725">§8; Appendix D</td>
+<td data-editable="726"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N09.02">N09.02 · Human evaluation, hallucinations and error analysis</a></td>
+</tr>
+<tr>
+<td data-editable="727">§6; Appendix E</td>
+<td data-editable="728"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N12.02">N12.02 · Guidelines, label quality and inter-annotator agreement</a></td>
+</tr>
+<tr>
+<td data-editable="729">§8; Appendix D</td>
+<td data-editable="730"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=production&topic=03.06">03.06 · Lab load matrix &amp; streaming metrics</a></td>
+</tr>
+<tr>
+<td data-editable="731">§9; Appendix F</td>
+<td data-editable="732"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N09.03">N09.03 · Bias, fairness, privacy and robustness</a></td>
+</tr>
+<tr>
+<td data-editable="733">§9; Appendix F</td>
+<td data-editable="734"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=production&topic=07.03">07.03 · Quotas, priorities &amp; admission</a></td>
+</tr>
+<tr>
+<td data-editable="735">§10; Appendix G</td>
+<td data-editable="736"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=production&topic=11.01">11.01 · Input, output, cached tokens &amp; cost</a></td>
+</tr>
+<tr>
+<td data-editable="737">§10; Appendix G</td>
+<td data-editable="738"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=production&topic=11.02">11.02 · Utilization, idle capacity &amp; API/GPU break-even</a></td>
+</tr>
+<tr>
+<td data-editable="739">§6; Appendix E</td>
+<td data-editable="740"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N07.05">Discovery / evidence matching</a></td>
+</tr>
+<tr>
+<td data-editable="741">§6; Appendix E</td>
+<td data-editable="742"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N05.03">Correspondence / quotations</a></td>
+</tr>
+<tr>
+<td data-editable="743">§10; Appendix I</td>
+<td data-editable="744"><a href="../../../web/src/ai-project/index.html#view=projects&project=course-map&course=nlp&topic=N14.02">N14.02 · Final presentations and demonstrations</a></td>
+</tr>
+</tbody></table>
+</div></article></main><aside class="contents"><h2>Source contents</h2><a href="#master-1">1. Executive Summary</a><a href="#master-2">2. Problem Definition and Opportunity</a><a href="#master-3">3. Proposed Solution and Use Cases</a><a href="#master-4">4. Scope, Objectives and Research Questions</a><a href="#master-5">5. System Architecture</a><a href="#master-6">6. Applied NLP Capabilities</a><a href="#master-7">7. AI in Production Implementation</a><a href="#master-8">8. Evaluation Methodology and Success Criteria</a><a href="#master-9">9. Security, Privacy and Responsible AI</a><a href="#master-10">10. Feasibility, Deliverables and Roadmap</a><a href="#master-11">References</a><a href="#master-12">A. Specialist responsibilities, records and commercial controls</a><a href="#master-13">B. Shared architecture, evidence and retrieval</a><a href="#master-14">C. Deployment, serving, lifecycle and recovery</a><a href="#master-15">D. Controller study, scoring and research validity</a><a href="#master-16">E. Independent Applied NLP assessment</a><a href="#master-17">F. Security, privacy and responsible-operation controls</a><a href="#master-18">G. Budget, cost assumptions and resource dependencies</a><a href="#master-19">H. Phase 2 specialization and knowledge-growth protocols</a><a href="#master-20">I. Dated evidence, deliverables and release gates</a><a href="#master-21">J. Course reconciliation and preserved topic routes</a><div class="meta">Exact source</div><a href="../../reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md">Markdown</a><a href="master-source.diff">Before / after diff</a><a href="SOURCE.json">Source custody</a></aside></div><script src="edit.js"></script></body></html>

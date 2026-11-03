@@ -1,0 +1,56 @@
+{
+  "status": "passed for prepared source and editable previews",
+  "date": "2026-11-03",
+  "scope": "Documentation/source successor and review UI only; no runtime/business code changes",
+  "source_adopted": false,
+  "design_approved_for_PDF": false,
+  "source_version": "3.1 prepared successor; locked v3.0 remains active",
+  "static": "STATIC_CHECKS.json",
+  "browser": "BROWSER_CHECKS.json",
+  "diagrams": "DIAGRAM_CHECKS.json",
+  "approval_and_exclusions": "APPROVAL.json",
+  "checks": {
+    "reading_sheets": 32,
+    "assignment_diagrams_exact": 6,
+    "SVG_text_boundaries": "all inside viewBox",
+    "all_contents_navigation": 32,
+    "current_sheet_A18_after_final_edit": "passed",
+    "local_edit_save_reload_revert_and_HTML_download": "passed",
+    "core_appendices_exact": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "F"
+    ],
+    "original_working_folder_exact": {
+      "head": true,
+      "tracked_diff": true,
+      "status": true
+    },
+    "protected_prior_preview_files": 46,
+    "local_links": 322
+  },
+  "not_established": [
+    "Integrated MoVA context and ordinary tool continuation",
+    "Current same-node GPU allocation and accepted actual costs",
+    "Independent sourcing quality, ACC benefit or buyer savings",
+    "Target-host/shared-use readiness",
+    "Faculty acceptance or submission"
+  ],
+  "new_model_or_GPU_calls": 0,
+  "new_PDFs": 0,
+  "runtime_actions": 0,
+  "reused_software_experiments": "Six prior tests at 0f317736, retained with original logs and dates; not new model/GPU results",
+  "artifacts": {
+    "proposal-content.html": "237d6cd9632be6c97f569c5b85ce72ef44765ab73131f4f32ef5e3f4e23865ef",
+    "proposal.html": "b5cd1be3d063990940bbf20813f2d5d01819065bacf2d373cf428c781c698d01",
+    "assignment-content.html": "836fda675c39b107e47ff1ea46f7f7abdd3df2bcc98b9e23e7a5c3e4c0ada588",
+    "assignment.html": "abd03dfeac7dd80e27440d205f0b2ae1c57f5e12588a5a0d4399337c68e446f6",
+    "publication.css": "1d58cb04bff242924a2046483ee7a873938524a259799445bdf63f2c479f501a",
+    "master-source.json": "3c6966e9a331712ffbc312591472f78a0dcfde10b4f83fc057165795127da426",
+    "master-source.diff": "e2750e0ae4851471379fad1bee5628e39a61158181aa665af1f5f44e096e1f37"
+  },
+  "support_assets": "Exact rubrics/contracts/evidence reused from predecessor preview; no duplicated evidence claims",
+  "new_source_or_review_files": 34
+}

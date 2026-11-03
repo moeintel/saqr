@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-03",
+  "authorization": {
+    "ACC_source_positioning": "User explicitly requested fixing ACC in the Master proposal source as well. Implemented as a successor; v3.0 locked bytes preserved.",
+    "prior_drafts": "User approved the previous shorter proposal and Assignment #2, then requested revisions against Prof. Manzoor feedback and Master formatting.",
+    "required_architecture": "Keep MoVA/two-GPU deployment as the required route",
+    "current_design": "New editable revision for review; not yet approved for PDF export"
+  },
+  "source_revision_status": "Implemented in isolated review branch; not adopted into active app projections",
+  "before_after": "index.html#changes and master-source.diff",
+  "affected_representations": "README.md adoption synchronization list; current work changes only new successor and review artifacts",
+  "exclusions": [
+    "Master v3.0/lock/history rewrites",
+    "Study/protocol changes",
+    "Active runtime/code/navigation changes",
+    "Private SOW processing",
+    "Model/GPU execution",
+    "Supplier/faculty messages",
+    "Purchases",
+    "New spending",
+    "Main merge/push",
+    "PDF export"
+  ],
+  "original_working_folder_exact": {
+    "head": true,
+    "tracked_diff": true,
+    "status": true
+  }
+}

@@ -1,0 +1,39 @@
+/* Master publication language, reused by both papers. Review controls stay outside the paper. */
+@font-face{font-family:ProposalTitle;src:url('../../../web/src/assets/fonts/Cinzel-Variable.ttf');font-weight:400 900;font-display:block}
+@font-face{font-family:ProposalSans;src:url('../../../web/src/assets/fonts/Inter-Regular.ttf');font-weight:400;font-display:block}
+@font-face{font-family:ProposalSans;src:url('../../../web/src/assets/fonts/Inter-SemiBold.ttf');font-weight:600 700;font-display:block}
+@font-face{font-family:ProposalItalic;src:url('../../../web/src/ai-project/assets/proposal-fonts/SourceSerif4-It.ttf');font-style:italic;font-display:block}
+:root{--copper:#a53e18}
+.document-layout{grid-template-columns:minmax(0,794px) 230px;max-width:1088px}
+.sheet{padding:34px 64px 28px;min-height:1123px;border-radius:0;font:400 14px/1.55 ProposalSans,Arial,sans-serif;color:var(--ink)}
+.sheet .running{font:600 9px/1.4 ProposalSans,Arial,sans-serif;letter-spacing:.12em;color:var(--navy);padding-bottom:11px;margin-bottom:24px}
+.sheet h1{font:500 48px/1.12 ProposalTitle,Georgia,serif;color:var(--navy);letter-spacing:0}
+.sheet h2{font:500 25px/1.28 ProposalTitle,Georgia,serif;letter-spacing:-.015em;border-top:1px solid var(--copper);border-bottom:1px solid var(--rule);padding:10px 0 12px;margin:0 0 18px;color:var(--navy)}
+.sheet h3{font:500 18px/1.35 ProposalTitle,Georgia,serif;margin:19px 0 8px}
+.sheet h4{font:600 13px/1.45 ProposalTitle,Georgia,serif;color:var(--copper)}
+.sheet p{margin:0 0 12px}.sheet strong{font-weight:600;color:var(--navy)}
+.sheet .eyebrow{font:600 9px/1.5 ProposalSans,Arial,sans-serif;letter-spacing:.12em;margin-bottom:13px}
+.sheet .lead{font-size:18px;line-height:1.5}.sheet .small{font-size:11.5px;line-height:1.5}
+.sheet table{font:400 12px/1.5 ProposalSans,Arial,sans-serif;border-top:1px solid var(--copper);border-bottom:1px solid var(--navy);width:100%;margin:16px 0 18px;font-variant-numeric:tabular-nums}
+.sheet th{background:#eeece7;color:var(--navy);font:600 11px/1.5 ProposalTitle,Georgia,serif;text-transform:none;letter-spacing:0;border-top:none;border-bottom:1px solid var(--navy)}
+.sheet td,.sheet th{padding:10px 12px;overflow-wrap:anywhere;vertical-align:top}
+.sheet td{border-bottom:1px solid var(--rule)}.sheet td:first-child{font-weight:600;color:var(--navy)}
+.sheet .compact{font-size:11.5px;line-height:1.48}.sheet .compact td{padding-top:8px;padding-bottom:8px}
+.sheet .three th:first-child,.sheet .three td:first-child{width:23%}.sheet .three th:nth-child(2),.sheet .three td:nth-child(2){width:39%}
+.sheet .two th:first-child,.sheet .two td:first-child{width:29%}
+.sheet .note,.sheet .boundary,.sheet .question{border-left:1px solid var(--copper);padding:9px 0 9px 18px;margin:15px 0;background:transparent}
+.sheet .question{font:italic 15px/1.5 ProposalItalic,Georgia,serif;color:var(--navy)}
+.sheet .note{font-size:13px}.sheet .boundary{border-left:0;border-block:1px solid var(--copper);padding:12px 0;color:var(--navy)}
+.sheet li::marker{color:var(--copper);font-weight:600}.sheet li{margin:5px 0}
+.sheet a{color:var(--navy);text-decoration-color:#a53e1866}
+.sheet .folio{font:400 9px/1.5 ProposalSans,Arial,sans-serif;letter-spacing:.08em;color:var(--navy);position:relative;margin-top:20px}
+.sheet .folio::before{content:'';position:absolute;top:-1px;left:0;width:30%;height:1px;background:var(--copper)}
+.sheet figcaption{font:400 11px/1.5 ProposalSans,Arial,sans-serif;color:var(--muted)}
+.cover-title{margin-top:34px}.cover-title h1{font-size:64px;margin-bottom:12px}.cover-subtitle{font:500 23px/1.4 ProposalTitle,Georgia,serif;color:var(--navy)}
+.cover-rule{background:var(--copper);height:1px;width:100%;margin:22px 0}.sheet .abstract{font-size:15px;margin:22px 0}
+.sheet .cover-grid{margin:20px 0;padding-top:0;border-top:0}.sheet .cover-grid h3{font:600 10px/1.5 ProposalSans,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin:0 0 6px}
+.sheet figure.full img{max-height:850px}.sheet pre{font-size:10.5px}
+.master-full .sheet{min-height:0}.master-full figure img{max-height:650px;max-width:100%}.master-full .sheet h2:not(:first-child){margin-top:25px}
+@media(max-width:1050px){.document-layout{grid-template-columns:minmax(0,1fr);max-width:830px}.sheet{min-height:1123px}}
+@media(max-width:700px){.sheet{padding:26px 22px;min-height:0}.sheet h2{font-size:22px}.cover-title h1{font-size:47px}.sheet .three{font-size:11px}.sheet th,.sheet td{padding:8px}.sheet .running{font-size:8px}}
+@media print{.sheet{padding:17mm;min-height:267mm;height:auto;overflow:visible}.sheet h2,.sheet h3{break-after:avoid}.sheet tr,figure{break-inside:avoid}}

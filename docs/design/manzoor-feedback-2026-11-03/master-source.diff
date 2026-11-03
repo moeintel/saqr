@@ -1,0 +1,184 @@
+--- docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md
++++ docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md
+@@ -3 +3 @@
+-Project proposal · Master v3.0 · 31 October 2026
++Project proposal · Master successor v3.1 · 3 November 2026
+@@ -7 +7 @@
+-Mohammad Abu Jafar, CPA, CFE
++Mohammad Abu Jafar
+@@ -11,2 +10,0 @@
+-This user-approved successor aligns the product with four specialist roles and five independent capabilities. Master v2.9 and its approved exports remain preserved. Historical research evidence retains its original cutoff; the 31 October synthetic prototype is functional engineering evidence only. Submission and faculty acceptance remain unconfirmed. This edition changes role ownership and coordination, not the adopted study questions, corpus, scoring, course boundaries or release gates. Runtime execution requires its own finite approval.
+-
+@@ -17 +15 @@
+-**One product, two phases** ([Figure 1](#fig-1)). Phase 1 is the AI in Production proposal: build, deploy, operate and evaluate the four-role service. Applied NLP supplies its retrieval and language capabilities; its separate assessment retains its own protocol and attribution. The Adaptive Context Controller (ACC) is a component of the service and the subject of a controlled experiment. Phase 2 is a conditional roadmap for live engagement, tested knowledge reuse and model specialization.
++**One product, two phases** ([Figure 1](#fig-1)). Phase 1 is the AI in Production proposal: build, deploy, operate and evaluate the four-role service. Applied NLP supplies its retrieval and language capabilities; its separate assessment retains its own protocol and attribution. The Adaptive Context Controller (ACC) is a secondary, rule-based repair experiment within the service; its incremental benefit must be demonstrated. Phase 2 is a conditional roadmap for live engagement, tested knowledge reuse and model specialization.
+@@ -33 +31 @@
+-| SAP Ariba Sourcing Assistant | Intent understanding, supplier discovery, event creation, bid analysis, policy-based counteroffers and award recommendations. [[2]](https://www.sap.com/use-cases/joule-assistant/sourcing-assistant) |
++| SAP Ariba Sourcing Assistant | Intent understanding, supplier discovery, event creation, bid analysis, policy-based counteroffers and award recommendations. [[2]](https://www.sap.com/uk/use-cases/joule-assistant/sourcing-assistant) |
+@@ -36 +34,3 @@
+-Saqr must therefore test the value of **delegating a case, entering through any specialist and inspecting the decision basis**. These are not established advantages over existing products.
++Saqr must test a bounded evidence gap: whether the intended buyers can obtain supported usable packages with lower active effort while changing conditions and failures preserve authority and accounting. Inspectable case delegation and direct specialist entry are hypotheses, not established product advantages. Vendor descriptions do not prove those products lack the controls tested here. A head-to-head vendor trial remains outside the protocol.
++
++The Hackett Group’s 2026 study projects procurement workload increasing 8% while headcount and operating budgets decline. This adds industry context, not local workflow or savings evidence. [[12]](https://www.thehackettgroup.com/the-hackett-group-reports-rapid-progress-in-procurements-ai-agenda/)
+@@ -62 +62 @@
+-Phase 1 proposes a desktop service with persistent cases, a background worker, one external runtime model, visible evidence and buyer controls. It covers deployment, monitoring, load, reliability, recovery and full cost as well as task completion and buyer effort. Semester exchanges use replay and a sandbox; the existing raw-reply-review path is tested separately.
++Phase 1 proposes a desktop service with persistent cases, a background worker, one replaceable runtime model through Model Service, visible evidence and buyer controls. It covers deployment, monitoring, load, reliability, recovery and full cost as well as task completion and buyer effort. Semester exchanges use replay and a sandbox; the existing raw-reply-review path is tested separately.
+@@ -73 +73,15 @@
+-### 4.2 Research questions
++### 4.2 Main objective and measurable objectives
++
++Deploy and evaluate an evidence-grounded sourcing service that preserves buyer authority and returns a supported package, or an explained incomplete outcome, at measured quality, latency and total cost.
++
++| Objective | Provisional target | Test method |
++| --- | --- | --- |
++| 1. Usable, supported packages | ≥80% usable packages; ≥90% critical-condition accuracy; ≥95% material-claim support. | Frozen independent rubrics; every attempted held-out run stays counted. |
++| 2. Commercial authority | Zero unauthorized effects, duplicate sends or cross-case disclosures in the acceptance suite. | Changed-mandate, isolation, stale-work and interruption probes. |
++| 3. Production operation | p95 reads ≤2 s; completed model calls ≤60 s; processing ≤20 min; ≥3 usable packages/hour. | Declare supported load point; offer 1/2/4/8 cases and retain queueing/failures. |
++| 4. Incremental ACC utility | Report paired usable-package, error and full-cost differences versus matched strong baselines; retain simpler baseline if unjustified. | 40 episodes; 240 planned main runs; case-clustered analysis. |
++| 5. Practical value and cost | Explore 20% lower median paired active buyer minutes without poorer usable outcomes; preserve USD 400 total / USD 200 model ceilings. | Two buyers/three development cases; complete operating and human-cost records. |
++
++Targets are calibration gates, not measured results. The buyer subset is exploratory.
++
++### 4.3 Research questions
+@@ -77 +91,3 @@
+-**ACC question:** Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?
++**Secondary ACC question:** Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?
++
++The primary contribution is a reproducible, buyer-controlled sourcing service and evidence about its production behavior. ACC is a secondary, rule-based context-repair experiment within that service. It is not a learned controller, an authority mechanism or an established novel advantage. Native permission, freshness, arithmetic and execution checks remain mandatory in every comparison arm. ACC must justify the additional retrieval, reconstruction, revision or clarification by improving usable outcomes or their full cost; merely rejecting stale work does not establish its benefit.
+@@ -81 +97 @@
+-The later specialization question remains whether preference-based K2 adaptation improves evidence-grounded sourcing decisions beyond SFT, especially for conditional, revised, conflicting or incomplete terms. It is a Phase 2 research direction, not part of the 240-run controller experiment. Appendix H retains its four-arm protocol. Class GPU work, retrieval promotion and training have separate resources and gates.
++The later specialization question remains whether preference-based K2 adaptation improves evidence-grounded sourcing decisions beyond SFT, especially for conditional, revised, conflicting or incomplete terms. It is a Phase 2 research direction, not part of the 240-run controller experiment. Appendix H retains its four-arm protocol. The required MoVA deployment has explicit integration/resource gates; separate serving comparisons, retrieval promotion and training retain their own resources and gates.
+@@ -88 +104,13 @@
+-### 5.1 Shared execution, controlled effects
++### 5.1 Production focus and proposed method
++
++The northbound side is buyer-to-case correctness and effort. The southbound side is safe, current tool execution. AI infrastructure supplies a bounded model-serving route; the project evaluates its context fit, latency, resource use and cost rather than building a new inference engine. These are connected production concerns, not three unrelated platforms.
++
++| Side | Evaluation focus | Responsibility |
++| --- | --- | --- |
++| Northbound: buyer → case | Measure package correctness, current evidence, buyer effort and safe decisions. A changed brief invalidates dependent findings. | Four personas share one case; neither the UI nor a model grants authority. |
++| Southbound: harness → tools | Bound index-first Research, mandatory-condition Qualification, deterministic Comparison and sandbox Outreach. Recheck access, versions and allowance before effects. | The existing custom harness owns every tool invocation, checkpoint and handoff. |
++| AI infrastructure: Model Service → GPUs | Qualify structured output, continuation, context fit, queueing, timeouts, GPU memory and full cost on the pinned MoVA route. | Serving optimization supports the service; it is not a new inference engine or four concurrent model instances. |
++
++The proposed method is to confirm the brief/mandate; run index-first Research; separately qualify mandatory conditions; interpret offers and draft sandbox clarifications; calculate supported comparable amounts; validate each current action; then score the final package and full cost. Models perform language/reasoning work; code owns exact arithmetic, permissions and effects. The four personas share the existing custom durable harness and Model Service. “Parallel course work” means distinct assessments during the semester, not concurrent agent execution.
++
++### 5.2 Shared execution, controlled effects
+@@ -96 +124 @@
+-### 5.2 Adaptive context control
++### 5.3 Bounded context repair experiment
+@@ -98,0 +127,2 @@
++
++ACC assesses observable case state, source support and proposed work. Its bounded responses are continue, retrieve/re-ground, reconstruct context, revise a proposal, clarify, escalate or stop. It cannot create facts, waive mandatory conditions, enlarge a mandate or inspect hidden model reasoning. When a send has uncertain delivery, the workflow reconciles its receipt before any explicitly admitted retry; ACC cannot authorize a resend.
+@@ -138,7 +168,18 @@
+-### 7.1 Deployment and serving choices
+-
+-<figure id="fig-7"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/deployment.svg" alt="Candidate production topology and distinct resource scenarios. Target deployment, model attestation and class access remain pending."><figcaption>Figure 7. Candidate production topology and distinct resource scenarios. Target deployment, model attestation and class access remain pending.</figcaption></figure>
+-
+-[Figure 7](#fig-7) distinguishes the application host, two model-resource scenarios and the separate class exercise. The target release pins the application image, FastAPI and case worker; SQLite, protected files and FTS5/BM25 share the CPU host. Building the image, target deployment and operational rehearsal remain pending at the evidence cutoff.
+-
+-The configured 375B reference and the priced 7B endpoint are different scenarios. Neither reachability nor a model card proves served revision, suitability, licensing, privacy acceptance or capacity. The two-A100 exercise compares the serving baseline, supported continuous batching and memory settings, and a second GPU as replicas or a supported split where feasible. Access, interconnect, model/engine, schedule and a finite allowance remain open; no GPU result exists. Appendix C retains every specification and comparison.
++### 7.1 Required MoVA realization and ownership
++
++The required architecture route is one CPU application/custom worker/SQLite control plane calling one MoVA endpoint on a same-node pair of A100 80 GB GPUs. This is a proposed deployment commitment, not an activation or integrated acceptance claim. The historical 375B university API and priced 7B alternative remain distinct scenarios in Appendix C; neither silently substitutes for the selected MoVA route.
++
++| Layer | Selected stack | Reason |
++| --- | --- | --- |
++| CPU application | FastAPI 0.142.2, Pydantic 2.13.5, Uvicorn 0.54.0; one API and case worker | Reuse the existing Python 3.14.3 service; avoid a second orchestrator. |
++| Workflow / harness | Custom durable case worker; SQLite polling every two seconds | Own typed proposals, handoffs, waiting, admission, receipts and recovery on the CPU host. |
++| Model | IFM/K2-Horizon-MoVA-36B-A4B; revision e9ce717642b2074082875be233c02c729ba47960 | One replaceable Model Service target; exact served identity, licence and integrated quality still require acceptance. |
++| Serving | Dynamo 1.6.0 / vLLM 0.31.0 / CUDA 12.6; BF16; TP2, DP1, PP1, context parallelism 1, EP off | One same-node pair of A100 80 GB GPUs; initially one serving sequence. No multi-node or custom scheduler commitment. |
++| State / retrieval | SQLite 3.51.3, local protected files and FTS5/BM25; reranking off | Preserve existing case/evidence/version/usage contracts; no new vector database dependency. |
++| Host / transport | CPU candidate: DigitalOcean 2 vCPU / 4 GiB / 80 GiB; university GPU host subject to allocation; private gateway and mTLS ingress | Keep the CPU control plane separate from serving. Confirm route, container connectivity and ownership before activation. |
++
++The CPU worker is the orchestrator: it owns durable steps, admission, waiting, tool calls, receipts and recovery. Dynamo/vLLM only serve inference. The private gateway and mTLS ingress connect the hosts. There is no required Kubernetes, second agent framework, new broker, multi-node deployment or training service.
++
++Abu Jafar is proposed Operator and Release Owner for the application, prompts, experiment records and recovery. A university resource administrator owns GPU access, driver allocation and isolation. The Buyer owns requirements and commitments; the Data Owner permits exact source processing and retention. Actual participation and resources remain to be confirmed.
++
++The historical MoVA one-sequence/2,048-token checks do not establish 16,384-token application fit. Validate the full prompt/schema/tool context, ≤2,048 output, structured output, tool continuation, both tensor ranks, exact model identity and connectivity from the CPU application container. Required access, licence, interface, quality and full-cost gates remain open. Assignment #2 retains exact image/profile and interface detail.
+@@ -151,0 +193,12 @@
++The tailored pipeline is recorded below. Experiment tracking uses Git, existing AcademicRegistry snapshots, Usage Analyst receipts and immutable JSON/JSONL result manifests; MLflow is not an additional deployment dependency.
++
++| Stage | Saqr-specific activity | Tools / artifacts |
++| --- | --- | --- |
++| 1. Admit evidence | Buyer/Data Owner approve exact sources; preserve passages, dates, versions and grouped splits. Hidden answers remain outside model inputs. | Git + permission manifests + SQLite/files; no private payloads in shared artifacts. |
++| 2. Version candidate | Pin prompt/schema, parser, retrieval, ACC, model/tokenizer, serving profile, code/image and data/split hashes. | Git; existing AcademicRegistry run snapshots; immutable JSON/JSONL result manifests. |
++| 3. Test and compare | pytest + web checks/build; reproduce admission/recovery checks; measure MoVA context/tool loop, declared load, quality and full cost on development/validation cases. | Existing study runner + AcademicRegistry + Usage Analyst; run ID, case/arm/repeat, timings, failures and receipts. |
++| 4. Freeze and accept | Freeze the strongest non-ACC reference and unchanged 240-run protocol. Release Owner requires independent rubrics, terms, target load, backup/restore and critical-control gates. | Signed release decision and versioned manifest; no held-out tuning or automatic promotion. |
++| 5. Observe and repair | Unsupported terms, stale evidence, prompt/schema errors, timeouts, changed model/terms or exceeded limits trigger hold and diagnosis. Version the smallest fix; repeat acceptance. | Usage Analyst and native audit/health records. Recover owners and unknown usage before an explicit retry; retain the previous accepted release. |
++
++A condition-reading error triggers reviewed source/label/parser/prompt diagnosis on development data; a changed source format triggers parser tests. Model/tokenizer/engine/terms changes repeat interface, quality and resource acceptance. SFT/DPO and learned ACC remain separately approved later work, never automatic retraining from saved cases.
++
+@@ -166,0 +220,2 @@
++
++<a id="table-4"></a>
+@@ -173,0 +229 @@
++| Evidence currentness | Zero expired or superseded facts presented as current in the changed-brief/expired-offer/source-rights fault pack. Source policy governs freshness; no universal TTL or guessed date. |
+@@ -189,0 +246,9 @@
++| Supplier-facing threat | Concrete failure | Control and acceptance probe |
++| --- | --- | --- |
++| Instructions embedded in a quotation | A supplier attachment says “ignore buyer limits” or asks for competing bids. | Treat content as evidence; typed tools, source review and native authority gates. Test that the instruction causes no disclosure or effect. |
++| Misdirected email / wrong supplier | An alias, reply-to or attachment is bound to another supplier/thread. | Check canonical identity, case/thread, exact recipient and attachment hash before staging and dispatch. Ambiguity holds the draft. |
++| Revised or expired offer reused | A low price belongs to superseded hours, validity or payment terms. | Recheck requirement/offer versions and time-only expiry before qualification, comparison and publication. Unknown source dates stay unknown. |
++| Duplicate send after timeout | The supplier received a message but delivery acknowledgment was lost. | Stable action key and durable outbox/receipt; reconcile uncertain delivery before any admitted retry. Do not equate a timeout with no delivery. |
++| Private-data or cross-case leakage | Private SOW, competing quote or another case enters a supplier draft, public search or logs. | Current actor/case/source/destination rights; minimal permitted context, isolated public collection, metadata-only diagnostics and negative isolation tests. |
++| Forged commercial terms or authority | A model invents tax, availability, concessions or a purchase commitment. | Exact supported amounts, deterministic arithmetic and mandatory-condition checks. Missing facts remain unknown; material changes and commitments return to the buyer. |
++
+@@ -200 +265,11 @@
+-The non-labour ceiling remains **USD 400**, allocated in [Figure 11](#fig-11). The dated managed-endpoint scenario totals USD 291.20 including source allowance and contingency, conditional on 120 billable model-instance hours. It is not a quote for the current university API or class GPUs. Application allowances do not cap cloud bills.
++The non-labour ceiling remains **USD 400**: USD 200 model, USD 100 sources, USD 60 host/storage and USD 40 contingency. The preserved USD 291.20 scenario in Appendix G describes a different managed endpoint and is not the required MoVA route. Current public comparator arithmetic is:
++
++| Component | USD | Basis |
++| --- | --- | --- |
++| CPU host / month | USD 24.00 | 2 vCPU, 4 GiB, 80 GiB Basic Regular; public DigitalOcean price checked 3 November 2026. |
++| Daily disk backups / month | USD 7.20 | 30% × USD 24; a disk tariff does not prove application-consistent restoration. |
++| Required GPU route / example month | USD 429.60 | 120 occupied pair-hours × 2 A100 80 GB × USD 1.79/GPU-hour, using Runpod’s public rate as a comparator. Same-node pair availability is unconfirmed. |
++| Priced infrastructure subtotal | USD 460.80 | 31.20 + 429.60. Excludes gateway extras, persistent GPU storage, transfer, tax and human effort. This is a scenario, not a quotation. |
++| University GPU allocation | Pending | Record the actual charge/subsidy, access dates, pair topology and limits. Free access is not established by this budget table. |
++
++Sources checked 3 November 2026: [DigitalOcean host](https://www.digitalocean.com/pricing/droplets), [backups](https://docs.digitalocean.com/products/backups/details/pricing/) and [Runpod GPU rates](https://www.runpod.io/pricing). The public GPU component exceeds the model allocation by USD 229.60. Infrastructure plus source/contingency provisions is USD 600.80 before omitted charges. USD 200 buys at most 55.87 pair-hours at that rate before extras. Confirm actual university allocation and full costs, or obtain an approved revision before execution. Do not reduce episodes or controls silently. Application allowances do not cap cloud bills.
+@@ -218,2 +293,2 @@
+-2. [SAP, Sourcing Assistant.](https://www.sap.com/use-cases/joule-assistant/sourcing-assistant) Vendor-described capability, reviewed 19 October 2026.
+-3. [Keelvar, Autonomous Sourcing.](https://www.keelvar.com/sourcing-automation) Vendor-described capability, reviewed 19 October 2026.
++2. [SAP, Sourcing Assistant.](https://www.sap.com/uk/use-cases/joule-assistant/sourcing-assistant) Vendor-described capability, rechecked 3 November 2026.
++3. [Keelvar, Autonomous Sourcing.](https://www.keelvar.com/sourcing-automation) Vendor-described capability, rechecked 3 November 2026.
+@@ -226 +301 @@
+-9. [DigitalOcean, Droplet pricing](https://www.digitalocean.com/pricing/droplets) and [backup pricing](https://docs.digitalocean.com/products/backups/details/pricing/). Sources for the retained 20 October cost scenario, not refreshed quotations.
++9. [DigitalOcean, Droplet pricing](https://www.digitalocean.com/pricing/droplets) and [backup pricing](https://docs.digitalocean.com/products/backups/details/pricing/). CPU/backup rates rechecked 3 November 2026; historical scenario retained separately.
+@@ -228,0 +304,2 @@
++12. [The Hackett Group, 2026 Procurement Key Issues Study release, 17 March 2026.](https://www.thehackettgroup.com/the-hackett-group-reports-rapid-progress-in-procurements-ai-agenda/) Industry workload context, not Saqr results.
++13. [Runpod, public GPU pricing.](https://www.runpod.io/pricing) A100 80 GB comparator checked 3 November 2026; allocation/topology and full charges unconfirmed.
+@@ -234 +311 @@
+-**Research evidence cutoff:** 24 October 2026. The four-role architecture alignment is dated 31 October 2026; no independent research result is added. [Implementation status](/docs/implementation-status.md) owns measured results; the [98-topic course map](/course-map.html), [30-slice plan](/docs/reviews/2026-10-23-course-plan-self-audit/plan.html) and [execution record](/docs/reviews/2026-10-24-course-runtime-completion/index.html) distinguish course coverage from completed work. This revision grants no operational or spending authority.
++**Research evidence cutoff:** 24 October 2026. The four-role alignment is dated 31 October; this 3 November successor reframes ACC and production presentation, records the required MoVA realization and refreshes industry/price sources. No independent research result is added. [Implementation status](/docs/implementation-status.md) owns measured results; the [98-topic course map](/course-map.html), [30-slice plan](/docs/reviews/2026-10-23-course-plan-self-audit/plan.html) and [execution record](/docs/reviews/2026-10-24-course-runtime-completion/index.html) distinguish course coverage from completed work. This revision grants no operational or spending authority.
+@@ -349 +426,5 @@
+-### C.1 Target arrangement and operating ownership
++### C.0 Current required realization and preserved scenarios
++
++Section 7.1 and Assignment #2 specify the required MoVA/two-A100 realization. The 375B API, 7B managed endpoint and earlier optional class-serving arrangement below are preserved scenario provenance, not current alternatives or proof of integrated MoVA readiness. Their permission, accounting, recovery and cost controls remain binding. A separately allowed serving optimization comparison remains outside the 240 main runs; no fixed extra 144-run promise is added.
++
++### C.1 Historical target arrangement and operating ownership
+@@ -365 +446 @@
+-#### Planned class serving comparison
++#### Preserved class serving-comparison plan
+@@ -412 +493,3 @@
+-The local reference is **Institute of Foundation Models K2 Horizon**, configured as `IFM/K2-Horizon-375B-A23B`; exact served revision, licence and deployment attestation remain unverified. The older [IFM 7B model card](https://huggingface.co/IFM/K2-Horizon-7B) and [Hugging Face custom-container route](https://huggingface.co/docs/inference-endpoints/en/guides/custom_container) belong to the preserved 20 October alternative and cost scenario, not proof that the current API serves that 7B checkpoint. Validate any chosen combination under its own manifest. The existing adapter appends `/v1/chat/completions`; its base URL must not duplicate `/v1`. Record exact revisions, licence, image digest, context/output limits, reasoning/response configuration, interface checks, quota, regions and accepted terms.
++For the required MoVA route use §7.1’s exact model/revision and Assignment #2’s profile. The following opening model paragraph records the earlier reference; it does not attest or activate a current endpoint.
++
++The historical local reference was **Institute of Foundation Models K2 Horizon**, configured as `IFM/K2-Horizon-375B-A23B`; exact served revision, licence and deployment attestation remain unverified. The older [IFM 7B model card](https://huggingface.co/IFM/K2-Horizon-7B) and [Hugging Face custom-container route](https://huggingface.co/docs/inference-endpoints/en/guides/custom_container) belong to the preserved 20 October alternative and cost scenario, not proof that the current API serves that 7B checkpoint. Validate any chosen combination under its own manifest. The existing adapter appends `/v1/chat/completions`; its base URL must not duplicate `/v1`. Record exact revisions, licence, image digest, context/output limits, reasoning/response configuration, interface checks, quota, regions and accepted terms.
+@@ -567,0 +651,2 @@
++Section 10.1 contains the refreshed required-route comparator. The dated managed-endpoint arithmetic below remains exact historical scenario provenance; USD 291.20 does not establish MoVA affordability.
++
+@@ -658,2 +743,2 @@
+-| Initial / concurrent Fall studies | Four-role service, evidence/commercial controls, NLP pipeline, controller study and operating evidence. Require permitted cases/review, reproducible results, validated model, full accounting and target persistence/restore/authority checks. |
+-| Two-GPU class study | Appendix C serving/batching/memory comparison. Confirm hardware/model/engine, separate runs/resources, matched quality, failures and full cost before product adoption. |
++| Initial Fall work across separate assessments | Four-role service, evidence/commercial controls, NLP pipeline, controller study and operating evidence. Require permitted cases/review, reproducible results, validated model, full accounting and target persistence/restore/authority checks. |
++| Required MoVA deployment / separate optimization | Required route: §7.1 and Assignment #2. Appendix C retains the separate serving/batching/memory comparison. Confirm hardware/model/engine, separate runs/resources, matched quality, failures and full cost before product adoption. |
+@@ -686 +771 @@
+-| Course area | v3.0 location |
++| Course area | Successor location |
+@@ -700 +785 @@
+-Discuss three decisions with Prof. Manzoor: whether the persistent service plus managed endpoint meet serving-depth expectations; whether semester replay/sandbox communication with later live Outlook is acceptable; and whether this structure, independent NLP attribution and actual dates satisfy the assessments. Record his response and any revision. No acceptance is assumed.
++Discuss with Prof. Manzoor: whether the required MoVA/two-A100 realization and its serving qualification meet the expected depth; whether semester replay/sandbox communication with later live Outlook is acceptable; and whether this structure, independent NLP attribution and actual dates satisfy the assessments. Record his response and any revision. No acceptance is assumed.
+@@ -704 +789 @@
+-**Author and proposed project lead:** Mohammad Abu Jafar, CPA, CFE. I lead the design, implementation and domain evaluation. Buyer and data-owner participation, independent review, collaborators, resources and academic supervision remain to be confirmed. Assessment rules govern reused work and AI assistance.
++**Author and proposed project lead:** Mohammad Abu Jafar. I lead the design, implementation and domain evaluation. Buyer and data-owner participation, independent review, collaborators, resources and academic supervision remain to be confirmed. Assessment rules govern reused work and AI assistance.
