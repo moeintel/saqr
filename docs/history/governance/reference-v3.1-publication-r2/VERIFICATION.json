@@ -1,5 +1,5 @@
 {
-  "status": "software and publication checks passed; main/private activation pending",
+  "status": "passed: approved publication, main integration and closed private release verified",
   "date": "2026-11-04",
   "approved": "APPROVAL.json",
   "canonical_master": "3.1 unchanged",
@@ -32,5 +32,17 @@
   "browser_checks": "checks/LAYOUT.json and STAGING_TABS.json",
   "exclusions": "No core/behavior/study change, live model or GPU study, fact confirmation, supplier contact, new allowance or faculty acceptance.",
   "native_cold_load_and_history": "checks/NATIVE_IMAGE_REGRESSION.json",
-  "native_corrections": "Actual image nodes are imported into the active document and decoded before measurement; proposal activation now runs on hashchange/popstate, preserving all approved page bodies and source bytes."
+  "native_corrections": "Actual image nodes are imported into the active document and decoded before measurement; proposal activation now runs on hashchange/popstate, preserving all approved page bodies and source bytes.",
+  "private_web": {
+    "passed": 1159,
+    "check": true,
+    "build": true
+  },
+  "private_runtime_source": "9472e5ef8c1a33b21475b7a3e55701edd02ccf95",
+  "main_runtime_source": "e6c3d8f8",
+  "deployed_browser": "checks/LIVE_BROWSER.json",
+  "download_hashes": "checks/DOWNLOAD_CHECKS.json",
+  "private_upgrade": "checks/CLOSED_UPGRADE.json",
+  "remaining_gates": "Independent study/quality, actual target-host MoVA acceptance, resource/cost/source approvals, named ownership and faculty acceptance remain pending. They are not completed by software or publication checks.",
+  "final_PDF_visual_custody": "checks/FINAL_PDF_VISUAL_CUSTODY.json"
 }
