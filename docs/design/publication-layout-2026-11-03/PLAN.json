@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "task": "Audit current main, deployed readers/PDFs, original cover, feedback and rubrics",
+      "status": "complete"
+    },
+    {
+      "step": 2,
+      "task": "Restore exact cover composition; improve pagination and section references in isolated editable previews",
+      "status": "complete"
+    },
+    {
+      "step": 3,
+      "task": "Test semantic custody, all pages, six SVGs, controls, visual fit and core/protocol hashes",
+      "status": "complete"
+    },
+    {
+      "step": 4,
+      "task": "After settled-layout approval, regenerate PDFs and synchronize main/private app with closed cutover",
+      "status": "in_progress"
+    }
+  ],
+  "QA_inventory": [
+    "Original illustrated proposal cover exact; Assignment uses same cover with document label only.",
+    "Both bodies share original Inter/Cinzel/serif, table/rule/margin/folio styling.",
+    "No orphan headings, one-line continuation sheets, split table rows, clipped figures/captions or inaccurate page references.",
+    "Full approved substance, questions, roles/capabilities, authority and study protocols retained; editorial notes and old page references reviewed separately.",
+    "All 18 proposal workbook criteria, 11 earlier requirements, eight earlier weighted categories, 12 Assignment criteria and 12 feedback points mapped.",
+    "Standalone/native reader/direct-entry/tab-switch/reload/contents/download states and six original SVGs inspected.",
+    "Off-happy paths: delayed hidden tab activation, very tall text/table/figure and compact desktop fit.",
+    "No new PDF before layout approval; existing PDFs audited, historical sources/export bytes and runtime data preserved."
+  ]
+}

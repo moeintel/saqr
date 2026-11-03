@@ -1,0 +1,34 @@
+{
+  "status": "software and publication checks passed; main/private activation pending",
+  "date": "2026-11-04",
+  "approved": "APPROVAL.json",
+  "canonical_master": "3.1 unchanged",
+  "publication_revision": "r2",
+  "papers": {
+    "proposal": 17,
+    "assignment": 20
+  },
+  "backend": {
+    "passed": 3315,
+    "skipped": 2,
+    "groups": [
+      "916 passed, 2 warnings in 418.71s (0:06:58)",
+      "776 passed, 3 warnings in 344.65s (0:05:44)",
+      "786 passed, 2 skipped, 2 warnings in 266.92s (0:04:26)",
+      "837 passed, 1 warning in 261.30s (0:04:21)"
+    ],
+    "source_pins": "checks/BACKEND_SOURCE.json"
+  },
+  "main_web": {
+    "passed": 1148,
+    "check": true,
+    "build": true
+  },
+  "focused_native_documentation": 25,
+  "source_custody": "212 core/protocol files, 12 locked predecessors and 2 approved source files exact",
+  "visual": "All 37 final PDF pages inspected; six diagram pages inspected at full size. Original serif wordmark, falcon, illustration, metadata and capability symbols present on both covers. No clipped body text, table rows or diagrams.",
+  "PDF_checks": "docs/exports/reference-v3.1-r2/CHECKS.json",
+  "rubrics_and_feedback": "docs/design/publication-layout-2026-11-03/RUBRIC_AUDIT.json",
+  "browser_checks": "checks/LAYOUT.json and STAGING_TABS.json",
+  "exclusions": "No core/behavior/study change, live model or GPU study, fact confirmation, supplier contact, new allowance or faculty acceptance."
+}

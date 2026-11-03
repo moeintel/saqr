@@ -1,0 +1,417 @@
+{
+  "date": "2026-11-04",
+  "reviewed_against": "Master v3.1 exact source; both supplied rubrics and earlier proposal brief; twelve supplied feedback points",
+  "rubrics": {
+    "proposal_workbook": [
+      [
+        "Problem clarity /4",
+        "P2 \u00b7 defined sourcing consistency problem",
+        "Specific scenario and concise problem statement; authentic buyer burden still to be measured."
+      ],
+      [
+        "Context/stakeholders /3",
+        "P2, P4, P12",
+        "Buyer, requester, finance, supplier, operator, data owner and independent reviewer duties; participants unconfirmed."
+      ],
+      [
+        "Measurability /3",
+        "P3, P11",
+        "Five measurable objectives; denominators, load point and proposed acceptance thresholds."
+      ],
+      [
+        "Value articulation /7",
+        "P1\u20132, P4",
+        "Decision continuity, supported comparisons and lower effort are hypotheses to test."
+      ],
+      [
+        "Quantification/evidence /7",
+        "P2, P10\u201311, P13",
+        "Dated industry evidence, planned samples/targets and complete cost assumptions; no invented local saving."
+      ],
+      [
+        "Consequences/impact /6",
+        "P2, P11",
+        "Inconsistent decisions, corrections and waiting recovery; local size/consequences require observation."
+      ],
+      [
+        "State-of-art comparison /6",
+        "P2 and P14: SAP/Keelvar primary descriptions, with the local evidence gap distinguished.",
+        "Current SAP/Keelvar capabilities and the local evidence gap; vendor descriptions are not a comparative trial."
+      ],
+      [
+        "Gap identification /6",
+        "P2, P5",
+        "Test consistent evidence/action handling under change; access/configuration/process problems separated."
+      ],
+      [
+        "Technical awareness /3",
+        "P5\u20139",
+        "Language tasks versus native authority/arithmetic; topology, data, retrieval, release and recovery."
+      ],
+      [
+        "Originality /7",
+        "P5, P10",
+        "Inspectable sourcing harness and matched, domain-specific repair experiment. New algorithmic novelty and ACC benefit are not claimed."
+      ],
+      [
+        "Technical depth /7",
+        "P5\u201310; linked full Master",
+        "Intervention choices, four arms, exact boundaries and production lifecycle remain in the main narrative."
+      ],
+      [
+        "Differentiation /6",
+        "P5, P10",
+        "Inspectable control and matched outcomes; the evidence has not established hard-to-replicate advantage."
+      ],
+      [
+        "Feasibility/insight /5",
+        "P8\u20139, P13",
+        "Required MoVA topology, actual public cost comparator, ownership, bounded operating point and explicit integration/budget gates."
+      ],
+      [
+        "Milestones/deliverables /8",
+        "P13",
+        "Four conditional stages with artifacts and exit gates; dates and reviewer capacity unconfirmed."
+      ],
+      [
+        "Validation/metrics /7",
+        "P10\u201311",
+        "40 episodes, four variants, 240 runs, eighty second-scored outputs and exploratory buyer subset unchanged."
+      ],
+      [
+        "Risk awareness /5",
+        "P9, P12\u201313",
+        "Disclosure, stale effects, recovery, cost and quality risks with holds and acceptance tests."
+      ],
+      [
+        "Architecture/tools /6",
+        "P7\u20139",
+        "Shared harness/Model Service/SQLite, versioned release and resource choices."
+      ],
+      [
+        "Plan/timeline /4",
+        "P13",
+        "Existing 30-slice authority and conditional four-week sequence retained; no invented deadline."
+      ]
+    ],
+    "earlier_proposal": [
+      [
+        "Problem/significance /10",
+        "P2"
+      ],
+      [
+        "Objectives/use case /10",
+        "P3\u20134"
+      ],
+      [
+        "AI approach/justification /10",
+        "P5\u20136"
+      ],
+      [
+        "Production strategy /20",
+        "P7\u20138,12"
+      ],
+      [
+        "LLMOps/MLOps /20",
+        "P9"
+      ],
+      [
+        "Monitoring/evaluation /10",
+        "P9\u201311"
+      ],
+      [
+        "Security/privacy/responsible AI /10",
+        "P12"
+      ],
+      [
+        "Cost/resource planning /10",
+        "P8,13"
+      ]
+    ],
+    "assignment": [
+      [
+        "Requirements/ADRs/traceability /5",
+        "A1, A18: measurable requirements, four ADRs, Master crosswalk.",
+        "Master v3.1 is adopted; measured target-host acceptance remains pending."
+      ],
+      [
+        "System/components /10",
+        "A2\u20133: context/container/placement diagram and complete component contract table.",
+        "Actual target-host fit/acceptance."
+      ],
+      [
+        "Interfaces/integration /10",
+        "A4\u20135, A12, A17: contracts, errors/replay, schemas, payload and sequence.",
+        "Selected model/container connection remains unvalidated."
+      ],
+      [
+        "Model/execution /10",
+        "A6\u20137, A13: model/revision/runtime, token/context, RAG, validation/fallback.",
+        "16K fit, full tool continuation and independent quality."
+      ],
+      [
+        "Parallelism/distributed /10",
+        "A9, Figure 1: DP/TP/PP/EP/context matrix, MoE routing, memory/collectives/placement.",
+        "Current allocation, P2P, peak memory and matched measurements."
+      ],
+      [
+        "Harness/orchestration /10",
+        "A7\u20138: workflow/state diagrams, roles, tools, permissions, context, checkpoints and termination.",
+        "Research study adapter attribution mapping before Lead-performance claims."
+      ],
+      [
+        "Deployment/optimization /15",
+        "A10, A13: workload, batching/cache/precision/scheduling decisions, topology/resources/startup.",
+        "Separately permitted context/batching experiment and feasible actual rates."
+      ],
+      [
+        "Data/persistence /5",
+        "A11\u201312: flows, keys/lineage, transaction/version/retention contracts.",
+        "Data-owner retention agreement and target deletion/restore checks."
+      ],
+      [
+        "DevOps/lifecycle /10",
+        "A14: lifecycle figure, CI/build/tracking, gates and accounting-preserving rollback.",
+        "Immutable target image and integrated acceptance."
+      ],
+      [
+        "Security/reliability/observability /5",
+        "A15: threats/failures, collection points, thresholds and owner actions.",
+        "Target-host health/recovery and full finite fault pack."
+      ],
+      [
+        "Validation/feasibility /5",
+        "A16\u201317: two retained 3 November three-test experiments at source 0f317736, questions/procedures/environment/results/decisions/limits.",
+        "These are software experiments; no GPU or independent sourcing inference."
+      ],
+      [
+        "Documentation/consistency /5",
+        "A18, this review and source pins; six exact SVGs.",
+        "Layout review, original cover, section links and all-six-diagram checks; faculty acceptance remains unconfirmed."
+      ]
+    ]
+  },
+  "feedback": [
+    {
+      "id": "F01",
+      "request": "Evidence the problem still exists; show current tools and remaining gap.",
+      "answer": "Deloitte and Hackett industry evidence plus current SAP/Keelvar comparison. The remaining local evidence gap and planned buyer baseline are explicit; no vendor inferiority or measured savings claim.",
+      "proposal": [
+        "p02",
+        "p14"
+      ],
+      "assignment": [
+        "a01",
+        "a18"
+      ],
+      "master": "\u00a72"
+    },
+    {
+      "id": "F02",
+      "request": "Connect the research question to AI in Production and clarify the proposed method.",
+      "answer": "One service question; five measurable objectives; buyer-to-case, harness-to-tool and serving concerns; a five-step sourcing/evaluation method.",
+      "proposal": [
+        "p01",
+        "p03",
+        "p07"
+      ],
+      "assignment": [
+        "a01",
+        "a06",
+        "a07"
+      ],
+      "master": "\u00a7\u00a74\u20135"
+    },
+    {
+      "id": "F03",
+      "request": "Explain the confusing \u201cConcurrent\u201d item.",
+      "answer": "Use separate assessments progressing during the semester. Four personas are not simultaneous model instances. Initial serving has one sequence.",
+      "proposal": [
+        "p04",
+        "p07",
+        "p08"
+      ],
+      "assignment": [
+        "a01",
+        "a09"
+      ],
+      "master": "\u00a75.1; Appendix I"
+    },
+    {
+      "id": "F04",
+      "request": "Specify northbound, southbound, infrastructure, personas and harnesses in Section 5.",
+      "answer": "A three-row focus table names the buyer boundary, controlled tools and MoVA serving. One existing custom durable CPU harness coordinates four roles/five capabilities.",
+      "proposal": [
+        "p04",
+        "p07",
+        "p08"
+      ],
+      "assignment": [
+        "a02",
+        "a03",
+        "a07",
+        "a08"
+      ],
+      "master": "\u00a75.1"
+    },
+    {
+      "id": "F05",
+      "request": "One main objective and 3\u20135 measurable objectives, including ACC and cost.",
+      "answer": "One main objective plus five objectives with targets/test methods. Exact 40-episode/240-run study and full-cost denominators retained.",
+      "proposal": [
+        "p02",
+        "p03",
+        "p10",
+        "p11"
+      ],
+      "assignment": [
+        "a01",
+        "a10",
+        "a18"
+      ],
+      "master": "\u00a74.2; \u00a78"
+    },
+    {
+      "id": "F06",
+      "request": "Deployment must name orchestrator, location, owners and actual stack.",
+      "answer": "CPU custom worker orchestrates; private gateway/mTLS connects to Dynamo/vLLM and one MoVA model on a same-node A100 pair. Named operating responsibilities and unaccepted assignments are explicit.",
+      "proposal": [
+        "p08"
+      ],
+      "assignment": [
+        "a01",
+        "a02",
+        "a03",
+        "a13"
+      ],
+      "master": "\u00a77.1"
+    },
+    {
+      "id": "F07",
+      "request": "Tailor LLMOps/MLOps with tools, experiment tracking and update/retraining triggers.",
+      "answer": "Git + AcademicRegistry + Usage Analyst + immutable manifests, pytest/web checks and study runner. Source/parser/prompt/model/serving triggers lead to reviewed fixes and repeat acceptance. No new MLflow service or training obligation.",
+      "proposal": [
+        "p09"
+      ],
+      "assignment": [
+        "a14",
+        "a16",
+        "a17"
+      ],
+      "master": "\u00a77.2; Appendix C"
+    },
+    {
+      "id": "F08",
+      "request": "Set provisional quality, latency, availability and stale-evidence targets.",
+      "answer": "Inherited quality/time/health targets retained. Zero expired/superseded facts presented as current in the declared fault pack; no invented universal TTL. Targets remain unmeasured.",
+      "proposal": [
+        "p03",
+        "p11"
+      ],
+      "assignment": [
+        "a01",
+        "a15"
+      ],
+      "master": "\u00a78.2"
+    },
+    {
+      "id": "F09",
+      "request": "Use real current prices for a monthly estimate.",
+      "answer": "Current CPU and daily backup rates; public A100 comparator with 120 pair-hours. The budget shortfall and unpriced university allocation, storage, gateway, tax and effort are visible.",
+      "proposal": [
+        "p13",
+        "p14"
+      ],
+      "assignment": [
+        "a10"
+      ],
+      "master": "\u00a710.1; Appendix G"
+    },
+    {
+      "id": "F10",
+      "request": "Add threats specific to supplier-facing agents.",
+      "answer": "Injected quotation, misdirected recipient, stale offer, duplicate uncertain send, private/cross-case leakage and forged terms each have a concrete control/test.",
+      "proposal": [
+        "p12"
+      ],
+      "assignment": [
+        "a15"
+      ],
+      "master": "\u00a79; Appendix F"
+    },
+    {
+      "id": "F11",
+      "request": "Preserve bounded ACC recovery, uncertain-send reconciliation and the authority principle.",
+      "answer": "ACC becomes a secondary rule-based repair experiment. All arms retain native controls; incremental outcomes/full cost determine value. No model or ACC can set authority or resend uncertain work.",
+      "proposal": [
+        "p05",
+        "p10",
+        "p12"
+      ],
+      "assignment": [
+        "a07",
+        "a08",
+        "a15"
+      ],
+      "master": "\u00a7\u00a74.3,5.3"
+    },
+    {
+      "id": "F12",
+      "request": "Remove working notes before submission; discuss Section 5/lifecycle with professor.",
+      "answer": "Review status, editorial crosswalks and source/adoption notes sit outside paper pages. A faculty discussion remains explicitly pending. No message was sent or faculty acceptance inferred.",
+      "proposal": [
+        "p01",
+        "p14"
+      ],
+      "assignment": [
+        "a18"
+      ],
+      "master": "Clean title block; \u00a710"
+    }
+  ],
+  "primary_sources_rechecked": [
+    {
+      "name": "Deloitte 2025 CPO survey",
+      "url": "https://www.deloitte.com/us/en/about/press-room/2025-chief-procurement-officer-survey.html",
+      "check": "Primary release supports 57% silo barriers and 40% execution-capability barriers; this is industry context, not a Saqr user measurement."
+    },
+    {
+      "name": "SAP Sourcing Assistant",
+      "url": "https://www.sap.com/uk/use-cases/joule-assistant/sourcing-assistant",
+      "check": "Vendor describes discovery, events, bid analysis, policy-led negotiations and explainable recommendations. The proposal acknowledges these existing capabilities."
+    },
+    {
+      "name": "Keelvar Autonomous Sourcing",
+      "url": "https://www.keelvar.com/sourcing-automation",
+      "check": "Vendor describes intake, supplier selection, event creation, bidding and award under buyer rules; no unsupported claim that this workflow is absent from the market."
+    },
+    {
+      "name": "Hackett March 2026 release",
+      "url": "https://www.thehackettgroup.com/the-hackett-group-reports-rapid-progress-in-procurements-ai-agenda/",
+      "check": "Linked release projects 8% workload growth and declining headcount/budgets. Current proposal and Master already match. The earlier apparent 9%/6% discrepancy was an image-reading error, not a document defect."
+    },
+    {
+      "name": "DigitalOcean pricing",
+      "url": "https://www.digitalocean.com/pricing/droplets",
+      "check": "Current regular CPU comparator: two vCPUs, 4 GiB and 80 GiB at USD 24/month."
+    },
+    {
+      "name": "DigitalOcean backup tariff",
+      "url": "https://docs.digitalocean.com/products/backups/details/pricing/",
+      "check": "Daily basic backup adds 30%, or USD 7.20 on the selected CPU comparator."
+    },
+    {
+      "name": "Runpod GPU pricing",
+      "url": "https://www.runpod.io/pricing",
+      "check": "Current public A100 80 GB PCIe/SXM comparator is USD 1.79/GPU-hour; 120 pair-hours cost USD 429.60 before extras. Same-node university allocation, connectivity and actual price remain unconfirmed."
+    }
+  ],
+  "verdict": "Publication requirements are mapped, with layout/reference/editorial repairs prepared. No independent research result, originality advantage, integrated MoVA acceptance or faculty acceptance is established.",
+  "remaining_gates": [
+    "Current layout approval before any new PDF or publication cutover.",
+    "Independent frozen rubrics/reviewer and the unchanged main study; authentic buyer burden and comparison evidence.",
+    "Actual MoVA adapter/context/tool continuation, GPU allocation/P2P/resources and feasible finite costs.",
+    "Target operating evidence and named duties; professor discussion and faculty/submission acceptance remain pending."
+  ],
+  "preserved": "Master/locks, questions, core, protocols, original six SVGs, prior PDFs and live private case/allowance remain exact."
+}

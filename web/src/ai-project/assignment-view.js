@@ -1,4 +1,4 @@
-import {mountPublication} from './assets/publication-v3.1/paginate.js';
+import {mountPublication} from './assets/publication-v3.1-r2/paginate.js';
 
 // Same-origin static documents; no case or runtime API calls.
 export function mountAssignmentView(root,{proposal=false}={}) {
@@ -55,7 +55,7 @@ export function mountAssignmentView(root,{proposal=false}={}) {
     pending=true;
     try {
       if(!prepared){
-        const url=new URL(`./assets/publication-v3.1/${proposal?'proposal':'assignment'}.html`,import.meta.url);
+        const url=new URL(`./assets/publication-v3.1-r2/${proposal?'proposal':'assignment'}.html`,import.meta.url);
         const response=await fetch(url);
         if(!response.ok)throw new Error('Document unavailable');
         const source=new DOMParser().parseFromString(await response.text(),'text/html');
