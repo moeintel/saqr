@@ -514,8 +514,8 @@ The historical [five-role acceptance matrix](reviews/2026-10-23-whole-system-aud
 
 ## Authority and scope
 
-- Master: **v3.0**. It is the intended AI in Production submission, not a faculty-approved submission.
-- Production: Master v3.0 is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
+- Master: **v3.1**, adopted on 3 November 2026. It is the intended AI in Production submission; submission and faculty acceptance remain unconfirmed.
+- Production: Master v3.1 is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
 - Academic/default scope: event photography in Abu Dhabi, English. The separate local research pilot serves Dubai; this does not silently alter the academic study.
 - Local retrieval: hybrid and TinyBERT were enabled by separate trial approval. Checked-in examples remain BM25/off. Independent promotion is pending.
 - The 616 private Needs review suppliers and 2,414 imported records/grants were unchanged in the last trial. No new crawling, messages, purchases or executed handover occurred in it.
