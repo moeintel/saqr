@@ -6,7 +6,7 @@ This repository is the active source for Saqr code, configuration, tests, curren
 
 | Question | Authority |
 |---|---|
-| What is the approved product/research proposal? | [Master v3.0](reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md), [exact source lock](governance/reference-v3.0/SOURCE_LOCK.json) |
+| What is the approved product/research proposal? | [Master v3.1](reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md), [exact source lock](governance/reference-v3.1/SOURCE_LOCK.json) |
 | What does the current implementation do? | `backend/src/`, `web/src/`, migrations and active configuration; [architecture](architecture.md) explains them |
 | What has actually been measured? | [Implementation status](implementation-status.md), linked immutable/datable result records and test logs |
 | How do the courses map to Saqr, and what remains? | [Course map](../course-map.html) is the main 98-topic entry; the [audited plan](reviews/2026-10-23-course-plan-self-audit/plan.html) defines the work and the [latest execution record](reviews/2026-10-24-course-runtime-completion/index.html) reports progress. Saved choices remain preserved. |
@@ -14,11 +14,11 @@ This repository is the active source for Saqr code, configuration, tests, curren
 
 ## Proposal and AI Project copies
 
-Master v3.0 is the main intended AI in Production submission. The AI Project reader uses its exact JSON/Markdown projections. The eleven-section Production companion is frozen [historical material](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [requirements checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP has a separate assessed language/data question. Supporting academic and appendix material retain their dated purpose.
+Master v3.1 is the main intended AI in Production submission. The AI Project reader uses its exact JSON/Markdown projections. The eleven-section Production companion is frozen [historical material](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [requirements checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP has a separate assessed language/data question. Supporting academic and appendix material retain their dated purpose.
 
 The active Master bytes, source lock, prior versions, brand and architecture-style locks stay preserved. A later implementation result does not rewrite an approved proposal silently. State the dated result beside it or prepare an exact new revision for approval. Current measured results belong in the status and methods/results pages.
 
-The active editable proposal is Master v3.0, approved for this role-alignment revision on 31 October 2026. Master v2.9 and its [source lock](governance/reference-v2.9/SOURCE_LOCK.json) remain exact. The approved PDF is still the historical v2.9 edition: its [export record](exports/reference-v2.9/EXPORT.json) verifies that 50-page design. No v3.0 PDF or PPT has been generated. Existing v2.8, v2.7 and older exports remain preserved; adopted Applied NLP exports retain their separate authority. Design approval is still required before a new export. No edition implies submission, faculty acceptance or live release.
+The active editable proposal is Master v3.1, approved for this source and presentation revision on 3 November 2026. Master v2.9 and its [source lock](governance/reference-v2.9/SOURCE_LOCK.json) remain exact. The historical v2.9 PDF remains preserved: its [export record](exports/reference-v2.9/EXPORT.json) verifies that 50-page design. The current shorter proposal and Assignment PDFs are bound by [v3.1 export record](exports/reference-v3.1/EXPORT.json); the full Master source and historical exports remain separately available. Existing v2.8, v2.7 and older exports remain preserved; adopted Applied NLP exports retain their separate authority. Design approval is still required before a new export. No edition implies submission, faculty acceptance or live release.
 
 ## Runtime authority
 

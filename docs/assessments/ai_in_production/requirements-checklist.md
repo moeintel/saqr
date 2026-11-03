@@ -1,8 +1,8 @@
-> **Reference alignment · 24 October 2026:** Master v3.0 remains the intended main AI in Production submission. This checklist traces its ten main sections and ten appendices to the eleven supplied course requirements directly, without a second active proposal. Faculty acceptance and submission remain pending.
+> **Reference alignment · 24 October 2026:** Master v3.1 remains the intended main AI in Production submission. This checklist traces its ten main sections and ten appendices to the eleven supplied course requirements directly, without a second active proposal. Faculty acceptance and submission remain pending.
 
 # AI in Production requirements and acceptance evidence
 
-| Official requirement | Master v3.0 | Evidence or remaining gate |
+| Official requirement | Master v3.1 | Evidence or remaining gate |
 |---|---|---|
 | 1 Title and team | §§1,10; Appendices C,G | Mohammad is proposed lead/operator; buyer, data owner and independent reviewer must accept their roles. |
 | 2 Problem definition | §2 | Preserve documented competitor overlap; observe three development cases with two buyers before a buyer-benefit claim. |

@@ -100,8 +100,8 @@ export function academicRunPayload(values, allowedJobs = []) {
   };
 }
 export const architecture = {
-  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md',
-  sha256: '06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98',
+  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md',
+  sha256: '81a89058dd5b6afdd2ad7554f8d3232bb62ab8426dcc6bd8b4136f4320343e26',
   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
   roles: Object.entries(ROLE_CONTRACT.roles).map(([role, capabilities]) => [
     ROLE_CONTRACT.labels[role], capabilities.map(capability => ROLE_CONTRACT.capability_labels[capability]).join('; '),

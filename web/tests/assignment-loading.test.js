@@ -10,8 +10,8 @@ function loadingAssignment(){
   let finish,mounts=0,cleared=0;
   const panel={hidden:false},first=new Promise(resolve=>{finish=resolve;});
   const host={dataset:{pageCount:'1'},shadowRoot:{querySelector:()=>({replaceChildren(){cleared++;}})},closest:()=>panel,replaceChildren(){}};
-  const context=vm.createContext({prepared:true,loaded:false,pending:false,host,
-    mountAssignment:()=>++mounts===1?first:Promise.resolve(),renderContents(){},fitPages(){}});
+  const context=vm.createContext({prepared:true,loaded:false,pending:false,host,sectionId:'assignment-2',proposal:false,
+    mountPublication:()=>++mounts===1?first:Promise.resolve(),renderContents(){},fitPages(){}});
   vm.runInContext(source.slice(start,end).replaceAll('import.meta.url',"'http://saqr.local/assignment-view.js'"),context);
   return {panel,host,activate:()=>vm.runInContext("activate('assignment-2')",context),finish:()=>finish(),mounts:()=>mounts,cleared:()=>cleared};
 }

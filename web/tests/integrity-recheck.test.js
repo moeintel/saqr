@@ -7,7 +7,7 @@ import {renderSettingsCenter} from '../src/settings-center.js';
 
 test('Settings Sources cites the active Master lock and its exact canonical bytes',()=>{
   const root=new URL('../../',import.meta.url);
-  const lock=JSON.parse(readFileSync(new URL('docs/governance/reference-v3.0/SOURCE_LOCK.json',root),'utf8'));
+  const lock=JSON.parse(readFileSync(new URL('docs/governance/reference-v3.1/SOURCE_LOCK.json',root),'utf8'));
   assert.equal(architecture.source,lock.canonicalPath);
   assert.equal(architecture.sha256,lock.canonicalSha256);
   assert.equal(createHash('sha256').update(readFileSync(new URL(architecture.source,root))).digest('hex'),lock.canonicalSha256);

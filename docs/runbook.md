@@ -1,5 +1,10 @@
 # Saqr operating and recovery runbook
 
+## Master v3.1 adoption · 3 November 2026
+
+The user adopted [Master v3.1](reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md) and the revised proposal/Assignment. The approved short proposal is the main reader; full canonical source and technical detail remain accessible. ACC is a secondary rule-based repair experiment. The required deployment target is MoVA on one same-node pair of A100 80 GB GPUs; it is not a claim that the closed private app has switched model or passed GPU integration. The custom harness, four roles/five capabilities, case/evidence controls, independent protocols and all original study counts stay unchanged. Native permissions, finite allowances and buyer authority govern operation. [Adoption scope](governance/reference-v3.1/APPROVAL.json).
+
+
 
 Conversation context shares only exact repeated requirement fields and source metadata through explicit references/defaults. Differing rules and source qualifiers stay complete; UTF-8 text is preserved. Native source data is unchanged. Existing prompt bounds, current permissions, accounting, output validation and buyer authority still apply. A native not-sent rejection with no charge, usage, receipt or provider identifier does not create uncertain spend; attempted or contradictory historical records retain their hold.
 ## Integrity remediation operation · 1 November 2026

@@ -21,8 +21,8 @@ function currentWorkspace(){
 test('current reader metadata follows the loaded Master and supporting roles are consistent',()=>{
   const {workspace,catalog}=currentWorkspace();
   const idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
-  assert.equal(idea.completeProposal.referenceVersion,'3.0');
-  assert.match(workspace.currentEditionLabel(),/^Master v3.0 · 31 October 2026/);
+  assert.equal(idea.completeProposal.referenceVersion,'3.1');
+  assert.match(workspace.currentEditionLabel(),/^Master v3.1 · 3 November 2026/);
   assert.match(workspace.currentEditionLabel(),/acceptance unconfirmed/);
   const html=workspace.render({section:'academic'});
   assert.match(html,/Current supporting academic overview/);

@@ -1,0 +1,29 @@
+{
+  "version": "3.1",
+  "approval": "docs/governance/reference-v3.1/APPROVAL.json",
+  "engine": "WeasyPrint 66.0",
+  "bundle": {
+    "path": "web/src/ai-project/assets/publication-v3.1/saqr-submission-v3.1.zip",
+    "sha256": "5ecdef20880d7748f5aa0ce0ac81b5fabcc991c64e049b2d58b8e1cb55692463"
+  },
+  "papers": {
+    "proposal": {
+      "pages": 17,
+      "pdf": {
+        "path": "web/src/ai-project/assets/publication-v3.1/proposal.pdf",
+        "sha256": "49c493b026ef4e445554c7dbc4aebad61ba24f6967ab6169f731dbe74e91b658"
+      },
+      "frozen_pages_sha256": "e19d8527a22e00590d4add16b77936bfa81213dc26c6c5ea889235d54ef4bdd1",
+      "PDF_text_and_image_bounds": "inside page body"
+    },
+    "assignment": {
+      "pages": 25,
+      "pdf": {
+        "path": "web/src/ai-project/assets/publication-v3.1/assignment.pdf",
+        "sha256": "dfb80d2f5800cc86a1153aae1cd7c3b55dd70c313ab76e794ee8d39fc4ddacd5"
+      },
+      "frozen_pages_sha256": "63785e128367d9df3bbafab9e568b4018cd52df8155cd41b27846eda643f8090",
+      "PDF_text_and_image_bounds": "inside page body"
+    }
+  }
+}

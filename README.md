@@ -1,12 +1,12 @@
 # Saqr
 
-**A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Four specialist roles preserve five independent capabilities in one durable case and one Model Service. Master v3.0 aligns the approved proposal with the implementation; v2.9 remains preserved.
+**A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Four specialist roles preserve five independent capabilities in one durable case and one Model Service. Master v3.1 aligns the approved proposal with the implementation; v3.0 and v2.9 remain preserved.
 
 ## Start here
 
 | Main document | Source | Use |
 |---|---|---|
-| Main proposal | [docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md](docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md) | Approved Saqr scope and intended AI in Production submission. |
+| Main proposal | [docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md](docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md) | Approved Saqr scope and intended AI in Production submission. |
 | Implementation status | [docs/implementation-status.md](docs/implementation-status.md) | What is built, measured and still missing. |
 | Architecture | [docs/architecture.md](docs/architecture.md) | How the current implementation works. |
 | Runbook | [docs/runbook.md](docs/runbook.md) | Operate, stop, recover and upgrade within authority. |

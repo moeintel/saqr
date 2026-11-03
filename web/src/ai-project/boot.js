@@ -154,10 +154,12 @@ try {
   }, {capture:true});
   references=mountProjectReferenceViews(root,{preferences:()=>verifiedProfile||{}});
   const assignment=mountAssignmentView(root);
-  workspace.mount(root, {onNavigate:section=>{recordSection(section);references.activate(section);assignment.activate(section);}});
+  const proposal=mountAssignmentView(root,{proposal:true});
+  workspace.mount(root, {onNavigate:section=>{recordSection(section);references.activate(section);assignment.activate(section);proposal.activate(section);}});
   mountProjectTileOrder(root);
   references.activate(currentSection());
   assignment.activate(currentSection());
+  proposal.activate(currentSection());
   window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());assignment.activate(currentSection());});
   window.addEventListener('hashchange', () => {
     const params = new URLSearchParams(location.hash.slice(1));

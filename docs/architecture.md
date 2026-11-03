@@ -1,5 +1,10 @@
 # Saqr architecture
 
+## Master v3.1 adoption · 3 November 2026
+
+The user adopted [Master v3.1](reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md) and the revised proposal/Assignment. The approved short proposal is the main reader; full canonical source and technical detail remain accessible. ACC is a secondary rule-based repair experiment. The required deployment target is MoVA on one same-node pair of A100 80 GB GPUs; it is not a claim that the closed private app has switched model or passed GPU integration. The custom harness, four roles/five capabilities, case/evidence controls, independent protocols and all original study counts stay unchanged. Native permissions, finite allowances and buyer authority govern operation. [Adoption scope](governance/reference-v3.1/APPROVAL.json).
+
+
 For the professor-facing technical journey, use the [editable journey mind map](journey-map/index.html) and its [Master/source crosswalk](journey-map/index.html#alignment). Its four outer role containers keep Research and Qualification inside Supplier Intelligence. It explains this implementation without revising the approved Master, runtime configuration or evidence gates.
 
 Explicit case URLs retain their selected specialist, Decision, Evidence or other valid case view on reload and browser history. A supplier parameter supplies validated case context in those views. Bare supplier links and explicit quotation, reply or evidence targets retain their own record destination and native availability checks.

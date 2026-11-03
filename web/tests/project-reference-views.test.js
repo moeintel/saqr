@@ -48,7 +48,7 @@ test('all six project destinations are native panels with one selected tab on di
   assert.equal(downloads.length,2);
   for(const [,attributes,body] of downloads){
    assert.match(body,/<svg[^>]*class="project-download-artwork"[^>]*aria-hidden="true"/);
-   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : ['nlp-proposal','appendix','assignment-2'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>v2\.9 PDF<\/span>/);
+   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : ['nlp-proposal','appendix','assignment-2'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>v3\.1 PDF<\/span>/);
    assert.match(attributes,/data-pdf-filename="[^"<>]+\.(?:pdf|pptx)"/);
   }
   assert.match(header,/role="status" aria-live="polite" data-pdf-status/);

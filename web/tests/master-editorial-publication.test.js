@@ -46,23 +46,23 @@ test('every approved course link resolves to the correct preserved course topic'
 });
 
 test('reader, canonical Markdown and publication metadata agree while retained downloads declare their edition',()=>{
- const currentLock=json("docs/governance/reference-v3.0/SOURCE_LOCK.json");
+ const currentLock=json("docs/governance/reference-v3.1/SOURCE_LOCK.json");
  const reader=json(currentLock.readerProjection.path),context={window:{}};
  vm.runInNewContext(read('web/src/ai-project/project-data.js'),context);
  const idea=context.window.MAAI_PROJECTS.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');
  const predecessor={window:{}};vm.runInNewContext(read(gov+'before/web/src/ai-project/project-data.js'),predecessor);
- const unchanged=c=>{const x=JSON.parse(JSON.stringify(c));delete x.updated;delete x.links[0].href;delete x.links[0].note;delete x.workstreams[1].ask;delete x.workstreams[1].status;const idea=x.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');delete idea.completeProposal;delete idea.academicReference;delete idea.courses.production.question;delete idea.courses.production.build;return x;};
+ const unchanged=c=>{const x=JSON.parse(JSON.stringify(c));delete x.updated;delete x.links[0].href;delete x.links[0].note;delete x.workstreams[1].ask;delete x.workstreams[1].status;const idea=x.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');delete idea.completeProposal;delete idea.accStudy;delete idea.name;delete idea.title;delete idea.question;delete idea.thesis;delete idea.research.title;delete idea.academicReference;delete idea.courses.production.question;delete idea.courses.production.build;return x;};
  assert.deepEqual(unchanged(context.window.MAAI_PROJECTS),unchanged(predecessor.window.MAAI_PROJECTS),'unrelated catalogue records, choices and link targets remain exact');
- assert.equal(idea.completeProposal.referenceVersion,'3.0');assert.equal(reader.version,'3.0');
+ assert.equal(idea.completeProposal.referenceVersion,'3.1');assert.equal(reader.version,'3.1');
  assert.equal(idea.completeProposal.sourceMarkdown,read(currentLock.canonicalPath));
  assert.equal(read('web'+idea.completeProposal.source),read(currentLock.canonicalPath));
  assert.equal(hash(read(currentLock.readerProjection.path)),currentLock.readerProjection.sha256);
  assert.deepEqual(JSON.parse(JSON.stringify(idea.completeProposal.sections)),reader.sections);
  assert.equal(idea.completeProposal.sections.length,10);assert.equal(idea.completeProposal.technicalNotes.length,10);
- assert.match(idea.completeProposal.exportStatus,/PDF remains the preserved approved v2\.9/);
+ assert.match(idea.completeProposal.exportStatus,/Approved v3\.1 proposal/);
  const workspace=read('web/src/ai-project/project-workspace.js');
- assert.equal(workspace.split('Download preserved Master v2.9 PDF · 50 A4 pages').length-1,2,'initial render and tab switches');
- assert.match(workspace,/approved Master v2\.9 PDF follows the 50-page A4 design/);
+ assert.equal(workspace.split('Download approved Master v3.1 proposal PDF · 17 A4 pages').length-1,2,'initial render and tab switches');
+ assert.match(workspace,/historical Master v2\.9 PDF remains preserved/);
  assert.equal(json('backend/src/saqr/api/documentation-files.json')[currentLock.canonicalPath],currentLock.canonicalPath);
 });
 

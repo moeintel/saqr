@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Master v3.1 source and paper adoption · 3 November 2026
+
+The user approved and adopted Master v3.1, the shorter proposal and revised Assignment #2. The proposal has17 physical A4 pages; Assignment #2 has25, with all six original SVG diagrams. Every approved text block is present in the rendered/PDF editions, including resolved experiment values; fonts and exact historical evidence are embedded. Full canonical source and a readable technical reference remain available. The four-role core,212 business/protocol files, both research questions,40/240 Production study and separate Applied NLP protocol remain unchanged. The required MoVA/two-A100 target retains its uncompleted integration/resource gates; no runtime model is activated by these documents. All3,315 main backend tests pass with two existing skips; all1,144 frontend tests, syntax/build, source/diagram custody and all-six-tab preview checks pass. This is software/publication evidence, not independent quality, GPU acceptance or faculty acceptance. [Approved scope](governance/reference-v3.1/APPROVAL.json), [source lock](governance/reference-v3.1/SOURCE_LOCK.json), [checks](governance/reference-v3.1/CHECKS.json), [exports](exports/reference-v3.1/EXPORT.json). The private4363 upgrade is separately authorized and must retain its closed session, data, accounting and original allowances.
+
 ## Final Master and UI audit · 3 November 2026
 
 The full active `main` backend suite passed **3,315 tests with two existing skips**, with all **3,317 collected tests executed exactly once**. All **1,141 web tests**, syntax/build and the existing Assignment export verification passed. Seventeen added regression cases cover the repairs below.
