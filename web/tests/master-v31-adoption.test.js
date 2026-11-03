@@ -37,3 +37,12 @@ test('publication resolves measured evidence fields from the approved preview',(
  for(const run of manifest.runs)assert.ok(text.includes(String(run.pytest_seconds)));
  assert.ok(text.includes(`Python ${manifest.environment.python}`));
 });
+
+test('native Assignment sidebar opens the same approved edition and package as its PDF',()=>{
+ const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
+ for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name).toString(),context);
+ const text=context.window.MAAI_PROJECT_WORKSPACE.render({section:'assignment-2'});
+ assert.match(text,/href="\/src\/ai-project\/assets\/publication-v3\.1\/assignment\.html"/);
+ assert.match(text,/href="\/src\/ai-project\/assets\/publication-v3\.1\/saqr-submission-v3\.1\.zip"/);
+ assert.doesNotMatch(text,/href="assets\/assignment-2\//);
+});
