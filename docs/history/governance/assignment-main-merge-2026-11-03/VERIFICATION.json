@@ -1,6 +1,6 @@
 {
   "date": "2026-11-03",
-  "phase": "scoped integration verified; main merge and final browser confirmation follow",
+  "phase": "passed; merged to local main and running app freshly verified",
   "approval": "APPROVAL.json",
   "web": {
     "tests": 1127,
@@ -93,5 +93,54 @@
   },
   "original_working_folder_preserved": true,
   "scope": "Approved Assignment reader/PDF, shared Explore/artwork, Prof. Manzoor and browser-local tile order; no tender backend/case changes",
-  "runtime": "Existing520a5268 private release on4363 already serves identical scoped files; no restart/migration or permission/allowance change"
+  "runtime": "Existing520a5268 private release on4363 already serves identical scoped files; no restart/migration or permission/allowance change",
+  "merge_commit": "dda24f384b25a66d8698b1f6d336f0d24f0c4d65",
+  "merged_tree": "2a6418da622caf6f1e6551550c1ce7df07c2a59c",
+  "changed_paths": 77,
+  "merged_tree_equals_tested_integration": true,
+  "browser": {
+    "status": "passed",
+    "artwork": "block",
+    "byline": "Mohammad Abu Jafar · Prof. Manzoor · 3 November 2026 · Master v3.0",
+    "diagrams": 6,
+    "errors": "[]",
+    "opacity": "0.55",
+    "pages": 14,
+    "panel": "assignment-2",
+    "pdf": "/src/ai-project/assets/assignment-2/saqr-aip-assignment-2-2026-11-03.pdf",
+    "tileOrder": [
+      "implementation",
+      "nlp-proposal",
+      "appendix",
+      "agents",
+      "course-map",
+      "assignment-2"
+    ],
+    "masterTargetPreserved": true,
+    "returnToAssignmentTarget": true
+  },
+  "fresh_download_equals_main_pdf": true,
+  "post_merge_running": {
+    "read_routes": 13,
+    "served_assets": 13,
+    "master_source_exact": true,
+    "protected_hashes": 89,
+    "companion_databases_exact": 14,
+    "original_source_mailbox_and_core_records_exact": true,
+    "original_model_rows": 71,
+    "new_model_calls": 0,
+    "unknown_facts_still_null": 7,
+    "existing_sow_requirements": 98,
+    "matrix_criteria": 6,
+    "all_actual_supplier_scores_pending": 4,
+    "native_assessment_rows": 0,
+    "new_supplier_messages": 0,
+    "decision": "incomplete/HOLD",
+    "qualified_suppliers": 0,
+    "comparable_offers": 0,
+    "control": "draining",
+    "AI": "session_closed",
+    "served_commit": "520a526870e8b329462388c0007afbd055295777"
+  },
+  "publication": "Normal origin/main push follows final audit commit; no force or private runtime data"
 }
