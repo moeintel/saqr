@@ -75,7 +75,14 @@ export function mountAssignmentView(root) {
       }
       if(host.closest('[role="tabpanel"]').hidden)return;
       host.replaceChildren();
-      await mountAssignment(host.shadowRoot,{editable:false});loaded=true;
+      await mountAssignment(host.shadowRoot,{editable:false});
+      // Hidden panels have no measurable page bounds; rebuild on return.
+      if(host.closest('[role="tabpanel"]').hidden){
+        host.shadowRoot.querySelector('.sheets')?.replaceChildren();
+        delete host.dataset.pageCount;
+        return;
+      }
+      loaded=true;
     } catch {
       const notice=document.createElement('p');notice.setAttribute('role','status');
       notice.textContent='Assignment 2 could not load. Use Open full document above, or select another tile and try again.';

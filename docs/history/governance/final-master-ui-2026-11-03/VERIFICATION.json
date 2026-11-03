@@ -26,12 +26,13 @@
       }
     ]
   },
-  "main_web_tests": 1131,
+  "main_web_tests": 1134,
   "main_syntax_build": "passed",
-  "focused_regressions": 4,
+  "focused_regressions": 7,
   "pdf": "Original approved bytes unchanged; existing export verification passed",
   "browser_controls": "CONTROLS.json",
   "Master_review": "MASTER_REVIEW.json",
   "runner_setup": "Excluded setup attempts used an unsuitable pytest collection root and picked historical tests. Final explicit active-tests collection executed all3314 identities exactly once with no failures/errors.",
-  "scope": "APPROVAL.json"
+  "scope": "APPROVAL.json",
+  "hidden_load": "HIDDEN_LOAD_SCOPE.json"
 }
