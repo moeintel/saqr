@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-02",
+  "timezone": "Asia/Dubai",
+  "source_root": "/Users/moe/.codex/worktrees/saqr-e2e-contract-audit",
+  "revision": "4186abe5985b3e14eb7b412ee71aa7673422f642",
+  "branch": "codex/integrity-e2e-contract-audit",
+  "worktree_before": "M README.md\n M docs/architecture.md\n?? docs/journey-map/",
+  "environment": {
+    "python": "3.14.3",
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "sqlite": "3.51.3",
+    "packages": {
+      "pytest": "9.1.1",
+      "fastapi": "0.142.2",
+      "pydantic": "2.13.5",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1"
+    },
+    "import_origin": "/Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend/src/saqr"
+  },
+  "sources": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+    "docs/governance/reference-v3.0/SOURCE_LOCK.json": "7d7947b64754ba809335e96c3d5937bd5d372866d9e4f25fe4632978e78b0bcf",
+    "docs/architecture.md": "762f49d1177f7ef4deb5e5fdccf19680e4633889ae78fc19a1b3a8cf0e53822b",
+    "docs/implementation-status.md": "f8836ceb173bd7aaceed93cf0f69303f4435383cdd9a8df2616764af9b81683a",
+    "docs/runbook.md": "5b20727b968bbd9f466fa5024aaa92490450ec1587e7ef3204025e62d8036b02",
+    "tests/integration/test_course_runtime_controls.py": "6e6a1db0f39a4c9378d7ea9b6e6d540b949c5122923372aa7b47a090736acda4",
+    "tests/recovery/test_course_runtime_shutdown.py": "f6044ad60d4f040c6ab3c8acb419b5789d7b9bc08094779c3a782cb83d452b61",
+    "tests/conftest.py": "bcfc90a5749b5364a03a4112cfd94b6b060ea1458ca4bfdeb42ae10a49aacf13",
+    "scripts/rehearse_course_runtime.py": "034ec338c37aca54b0dfd10274b3aeadaa414be39a162ce1cc50ee56818bf4ac",
+    "backend/uv.lock": "0e519955b488a37ddeb518c8173b890aa80c9355322bc56f3be140f6b8232f04",
+    "deploy/requirements.lock": "553595604baecaf2d54d7e126600cadff7d045f4b47b2a6fbb2610e6be064fbe",
+    "backend/src/saqr/controls/operations.py": "50c2424f63f2d187922137db4226c12040188d5ee5e432c5c61d042c8a701aa8",
+    "backend/src/saqr/contracts/agent_roles.json": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac"
+  },
+  "runs": [
+    {
+      "name": "experiment-1-admission",
+      "argv": [
+        "/Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend/.venv/bin/python",
+        "-m",
+        "pytest",
+        "../tests/integration/test_course_runtime_controls.py::test_atomic_account_capacity_and_case_budget",
+        "../tests/integration/test_course_runtime_controls.py::test_concurrent_admission_is_serialized_and_case_keys_are_distinct",
+        "../tests/integration/test_course_runtime_controls.py::test_queue_is_owned_bounded_idempotent_and_drainable",
+        "-v",
+        "--durations=10",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=/Users/moe/.codex/visualizations/2026/11/01/01a195bf-71e2-77a0-bcee-864817882bea/assignment-2-v2/evidence/experiment-1-admission.xml"
+      ],
+      "cwd": "/Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 2.0307,
+      "external_calls": 0,
+      "data": "Disposable synthetic SQLite fixtures; injected providers; no private runtime opened."
+    },
+    {
+      "name": "experiment-2-recovery",
+      "argv": [
+        "/Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend/.venv/bin/python",
+        "-m",
+        "pytest",
+        "../tests/recovery/test_course_runtime_shutdown.py::test_real_forced_exit_closes_dispatch_and_keeps_unknown_work",
+        "../tests/recovery/test_course_runtime_shutdown.py::test_isolated_restore_never_overwrites_newer_usage",
+        "../tests/recovery/test_course_runtime_shutdown.py::test_fixture_preparation_refuses_existing_runtime_files",
+        "-v",
+        "--durations=10",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=/Users/moe/.codex/visualizations/2026/11/01/01a195bf-71e2-77a0-bcee-864817882bea/assignment-2-v2/evidence/experiment-2-recovery.xml"
+      ],
+      "cwd": "/Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 3.7069,
+      "external_calls": 0,
+      "data": "Disposable synthetic SQLite fixtures; injected providers; no private runtime opened."
+    }
+  ],
+  "worktree_after": "M README.md\n M docs/architecture.md\n?? docs/journey-map/",
+  "revision_after": "4186abe5985b3e14eb7b412ee71aa7673422f642",
+  "source_hashes_unchanged_after_tests": true,
+  "notes": "README.md and docs/architecture.md had existing edits; docs/journey-map was untracked. No application sources were changed for this artifact. Working documentation is separately hash-pinned, not represented as clean committed source.",
+  "final_source_revision": "36136a177ad64c943f0630386592be36ce9562e7",
+  "final_worktree_status": "",
+  "documentation_changes_after_tests": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/journey-map/README.md",
+    "docs/journey-map/SOURCE.json",
+    "docs/journey-map/VERIFICATION.json",
+    "docs/journey-map/build.py",
+    "docs/journey-map/content.json",
+    "docs/journey-map/index.html",
+    "docs/journey-map/journey.js",
+    "docs/journey-map/map.svg",
+    "docs/journey-map/styles.css"
+  ],
+  "code_tests_scripts_configuration_unchanged_after_tests": true,
+  "final_note": "Documentation commit arrived after tests. All inspected source snapshot bytes remain exact; backend, tests, scripts, config, deploy and web have no change since tested revision. Final worktree is clean."
+}

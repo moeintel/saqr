@@ -1,0 +1,78 @@
+{
+  "source_commit": "0f317736eb6d10cbacea8c2a9f751c6155c87792",
+  "date": "2026-11-03",
+  "environment": {
+    "python": "3.14.3",
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "sqlite": "3.51.3",
+    "pytest": "9.1.1",
+    "fastapi": "0.142.2",
+    "pydantic": "2.13.5"
+  },
+  "data": "Temporary synthetic fixtures; injected provider; network blocked by tests/conftest.py. No private runtime, credentials, acquisition or supplier action.",
+  "sources": {
+    "tests/integration/test_course_runtime_controls.py": "6e6a1db0f39a4c9378d7ea9b6e6d540b949c5122923372aa7b47a090736acda4",
+    "tests/recovery/test_course_runtime_shutdown.py": "f6044ad60d4f040c6ab3c8acb419b5789d7b9bc08094779c3a782cb83d452b61"
+  },
+  "runs": [
+    {
+      "experiment": "admission",
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "exit_code": 0,
+      "wall_seconds": 2.7628,
+      "pytest_seconds": 1.007,
+      "test_ids": [
+        "tests/integration/test_course_runtime_controls.py::test_atomic_account_capacity_and_case_budget",
+        "tests/integration/test_course_runtime_controls.py::test_concurrent_admission_is_serialized_and_case_keys_are_distinct",
+        "tests/integration/test_course_runtime_controls.py::test_queue_is_owned_bounded_idempotent_and_drainable"
+      ],
+      "command": [
+        "PYTHONPATH=backend/src:tests:tests/integration",
+        "<compatible-python>",
+        "-m",
+        "pytest",
+        "--rootdir=.",
+        "tests/integration/test_course_runtime_controls.py::test_atomic_account_capacity_and_case_budget",
+        "tests/integration/test_course_runtime_controls.py::test_concurrent_admission_is_serialized_and_case_keys_are_distinct",
+        "tests/integration/test_course_runtime_controls.py::test_queue_is_owned_bounded_idempotent_and_drainable",
+        "-v",
+        "--durations=10",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=evidence/current/admission.xml"
+      ]
+    },
+    {
+      "experiment": "recovery",
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "exit_code": 0,
+      "wall_seconds": 5.0559,
+      "pytest_seconds": 2.873,
+      "test_ids": [
+        "tests/recovery/test_course_runtime_shutdown.py::test_real_forced_exit_closes_dispatch_and_keeps_unknown_work",
+        "tests/recovery/test_course_runtime_shutdown.py::test_isolated_restore_never_overwrites_newer_usage",
+        "tests/recovery/test_course_runtime_shutdown.py::test_fixture_preparation_refuses_existing_runtime_files"
+      ],
+      "command": [
+        "PYTHONPATH=backend/src:tests:tests/integration",
+        "<compatible-python>",
+        "-m",
+        "pytest",
+        "--rootdir=.",
+        "tests/recovery/test_course_runtime_shutdown.py::test_real_forced_exit_closes_dispatch_and_keeps_unknown_work",
+        "tests/recovery/test_course_runtime_shutdown.py::test_isolated_restore_never_overwrites_newer_usage",
+        "tests/recovery/test_course_runtime_shutdown.py::test_fixture_preparation_refuses_existing_runtime_files",
+        "-v",
+        "--durations=10",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=evidence/current/recovery.xml"
+      ]
+    }
+  ],
+  "status": "passed"
+}

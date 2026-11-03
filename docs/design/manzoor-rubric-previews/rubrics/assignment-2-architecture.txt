@@ -1,0 +1,138 @@
+In the proposal assignment, you developed a project proposal describing the problem you intend to solve, your proposed AI approach, intended users, and preliminary production strategy. In this second assignment, you must transform your approved proposal into a comprehensive, implementation-ready technical architecture for an AI production system.
+Your architecture must describe the application, AI execution environment, model-serving infrastructure, orchestration or agent harness, parallelism strategy, deployment optimization, data management, interfaces, reliability, monitoring, security, and DevOps/MLOps lifecycle. The objective is to show how the system will operate reliably, efficiently, securely, economically, and at scale.
+- What will be deployed? Identify components, technologies, models, and infrastructure.
+- How will it operate? Specify interfaces, protocols, orchestration, data movement, and workflows.
+- How will AI execution be optimized? Evaluate serving, parallelism, batching, caching, scheduling, and placement.
+- How will production behavior be managed? Define evaluation, security, observability, release, and recovery.
+- How will it be validated? Present experiments, estimates, measurable targets, and trade-offs.
+This is not another proposal. High-level diagrams, generic tool lists, and unsupported performance claims are insufficient. Another engineer should be able to begin implementation without independently making major architectural decisions.
+Dimension
+Proposal deliverable
+Architecture deliverable
+Primary objective
+Explain what and why
+Specify exactly how
+System design
+Conceptual components
+Detailed services, responsibilities, dependencies
+Technology
+Candidate tools
+Selected tools, versions, configurations
+AI execution
+Proposed model/algorithm
+Complete runtime and execution pipeline
+Agentic AI
+Proposed agents
+Harness, tools, state, permissions, orchestration
+Parallelism
+Scaling intentions
+DP/TP/PP/EP analysis and placement
+Inference optimization
+Performance goals
+Batching, caching, quantization, routing, scheduling
+Integration
+General interactions
+APIs, protocols, schemas, errors
+Deployment
+Local/cloud intention
+Hosts, CPU/GPU, networks, containers, storage
+MLOps/LLMOps/AIOps
+Lifecycle intentions
+Experiments, evaluation gates, CI/CD, rollback
+Reliability and cost
+General expectations
+Failure recovery, SLOs, resource-level costs
+ 
+You may revise decisions from the proposal, but must document and justify significant changes.
+Define functional and nonfunctional requirements, users, workload, data volumes, concurrency, latency, throughput, availability, hardware limits, and budget. Provide a system context diagram and at least three Architecture Decision Records (ADRs) identifying alternatives and trade-offs.
+Expected artifacts: Requirements table; context diagram; at least three ADRs; proposal-to-architecture traceability table.
+Describe frontend, application services, AI/ML components, orchestrators, inference services, databases, queues, external systems, and monitoring. For every major component specify responsibility, technology, deployment location, interfaces, inputs, outputs, dependencies, and failure behavior. Explain synchronous versus asynchronous execution.
+Expected artifacts: Component/container diagram; component specification table.
+Specify REST/HTTPS, gRPC, WebSockets, SQL, events, queues, or function calls as appropriate. For each major interface document caller, receiver, endpoint/topic, request and response schemas, authentication, timeout, retries, idempotency, errors, and versioning. Show successful execution and failure recovery.
+Expected artifacts: Interface contracts; example payloads; end-to-end sequence diagram.
+Identify exact model, algorithm, or solver, version, runtime, inputs/outputs, resource requirements, and execution pipeline. For LLMs: prompts, context, tokens, structured outputs, validation, fallback. For RAG: embeddings, chunking, indexing, retrieval, reranking, evidence checks. For predictive ML, vision, or optimization: relevant preprocessing, training/inference boundaries, postprocessing, solver design, and evaluation.
+Expected artifacts: AI execution diagram; model/runtime specification; output validation and fallback design.
+Assess data parallelism (DP), tensor parallelism (TP), pipeline parallelism (PP), expert parallelism (EP), context parallelism, and distributed inference where relevant. Explain placement, memory, communication, and performance trade-offs. For MoE consider expert routing, placement, load balancing, and all-to-all communication. Single-device/API projects must justify why advanced parallelism is unnecessary.
+Expected artifacts: Parallelism decision matrix; placement diagram if applicable; hardware and communication analysis.
+For agentic or multi-step workflows, select and justify LangGraph, CrewAI, AutoGen, OpenAI Agents SDK, a custom harness, or another framework. Specify agent roles, tool contracts, permissions, context/memory, persistent state, checkpoints, retries, timeouts, human approvals, termination, tracing, and evaluation. Separate AI planning from deterministic authorization. Non-agentic projects justify the simpler alternative.
+Expected artifacts: Harness/workflow diagram; state diagram; tool interfaces; execution-control design.
+Design serving and optimization for the actual workload. Evaluate relevant runtimes, quantization, continuous batching, KV/prefix caching, queueing, request routing, admission control, scheduling, model placement, scaling, and prefill/decode disaggregation. State baseline, bottlenecks, selected optimizations, and measurable performance/quality/cost trade-offs. No project is required to implement every technique.
+Expected artifacts: Optimization decision table; serving topology; workload model; baseline-versus-optimized evaluation plan.
+Specify ingestion, preprocessing, storage, retrieval, outputs, retention, and deletion. Provide sources, schemas, relationships, keys, indexes, transaction boundaries, data integrity, and versioning. Distinguish raw, processed, training/evaluation data, model artifacts, prompts, outputs, and audit records as applicable.
+Expected artifacts: Data-flow diagram; logical data model; persistence/versioning specifications.
+Specify operating systems, hosts, cloud/local environment, containers, CPU/GPU, memory, storage, networking, ports, volumes, and secrets. Explain clean-checkout startup, service dependencies, placement, inter-host communication, and justified platform choice (Docker Compose, Kubernetes, managed services, etc.). Include preliminary capacity and operating-cost estimates.
+Expected artifacts: Deployment topology; resource allocation table; deployment configuration specification.
+Design source control, testing, CI/CD, builds, environment management, experiment tracking, model/prompt/data versioning, release gates, monitoring, and rollback. Explain how behavior-changing model, prompt, retrieval, agent, or serving updates are evaluated and promoted.
+Expected artifacts: DevOps/MLOps lifecycle diagram; release pipeline; experiment tracking; release-gate specification.
+Identify failures and threats. Define retries, timeouts, idempotency, checkpointing, queue recovery, backups, authentication, authorization, isolation, secrets, input validation, prompt-injection defenses, and safe tool actions. Specify project-relevant monitoring metrics, collection points, thresholds, and operational responses (e.g., TTFT, throughput, cache hit rate, queue depth, task success, cost).
+Expected artifacts: Reliability/failure matrix; security architecture; monitoring and recovery specifications.
+Complete at least two focused, reproducible experiments testing critical assumptions, such as model-serving memory/latency, batching, quantization, caching, harness tool execution, API/database integration, queue delivery, solver performance, or container/GPU connectivity. For each include question, environment, procedure, code/commands, observed measurements, limitations, and resulting design decision. Distinguish estimates from measurements.
+Expected artifacts: Two reproducible validation records with evidence.
+Diagram
+Required information
+System context
+Users, external systems, boundaries, interactions
+Component/container
+Services, technologies, dependencies, labeled interfaces
+End-to-end sequence
+User request, protocols, execution, errors and recovery
+AI execution pipeline
+Preprocessing, model/algorithm, validation, outputs
+Agent harness/workflow
+Tools, state, permissions, approvals, if applicable
+Parallelism/placement
+Partitioning, GPUs/nodes, communication, if applicable
+Deployment/serving
+Hosts, containers, CPU/GPU, networks, storage
+Data architecture
+Flows, stores, schemas, artifacts
+DevOps/MLOps lifecycle
+Development, evaluation, release, monitoring, rollback
+ 
+Diagrams may be combined if all relevant perspectives remain clear. Label important connections with actual interfaces and protocols.
+Criterion
+Points
+Assessment focus
+Requirements, architecture decisions, and traceability
+5
+Measurable requirements, ADRs, consistency with proposal
+System architecture and component design
+10
+Responsibilities, modularity, dependencies
+Interfaces, protocols, and integration
+10
+Contracts, schemas, protocols, retries and errors
+AI model and execution architecture
+10
+Runtime, execution, validation, fallback
+Parallelism and distributed execution strategy
+10
+DP/TP/PP/EP assessment, placement, communication, justification
+Agent harness and orchestration architecture
+10
+Harness, state, tools, permissions, execution control
+Deployment and inference optimization
+15
+Batching, caching, quantization, scheduling, scaling, efficiency
+Data architecture and persistence
+5
+Data flows, schemas, integrity, versioning
+DevOps/MLOps and production lifecycle
+10
+Automation, tracking, evaluation, release gates, rollback
+Security, reliability, and observability
+5
+Threats, failures, monitoring, recovery
+Technical validation and feasibility
+5
+Two reproducible experiments and design implications
+Documentation and technical consistency
+5
+Diagrams, clarity, consistency, traceability
+TOTAL
+100
+ 
+ 
+Your proposal established the motivation and intended solution. This assignment establishes the engineering blueprint for delivering it in production. For every major decision, explain the technology, rationale, execution location, interfaces, resources, performance under load, failure behavior, and validation approach.
+The architecture must demonstrate an understanding of AI execution, orchestration, parallelism, deployment optimization, data management, production reliability, lifecycle management, and operational cost. Grading rewards technical depth, correctness, feasibility, consistency, and implementability—not the number of tools, diagrams, agents, or GPUs proposed.
+

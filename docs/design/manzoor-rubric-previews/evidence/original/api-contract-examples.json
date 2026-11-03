@@ -1,0 +1,1046 @@
+{
+  "description": "Synthetic local API observations, not exhaustive response schemas or a sourcing-quality experiment.",
+  "data": "Constructed goal only; temporary SQLite; no credentials or private runtime; socket connections blocked.",
+  "model_calls": 0,
+  "actions": 0,
+  "cases_after_replay_conflict_and_validation": 1,
+  "records": [
+    {
+      "name": "create",
+      "method": "POST",
+      "path": "/api/sourcing-tasks",
+      "request": {
+        "goal": "Find event photographers for a synthetic university event in Abu Dhabi.",
+        "request_key": "a2-synthetic-001",
+        "language": "en",
+        "has_initial_attachments": false,
+        "initial_attachment_count": 0,
+        "entry_intent": "brief_only",
+        "entry_capability": "brief"
+      },
+      "http_status": 201,
+      "response": {
+        "id": "case_8415528ab7f04b5d",
+        "title": "Find event photographers for a synthetic university event in Abu Dhabi.",
+        "description": "Find event photographers for a synthetic university event in Abu Dhabi.",
+        "category": "",
+        "jurisdiction": "",
+        "language": "en",
+        "status": "active",
+        "phase": "brief",
+        "data_label": "user_supplied",
+        "active_requirement_version": 1,
+        "created_at": "2026-11-02T19:33:00+00:00",
+        "updated_at": "2026-11-02T19:33:00+00:00",
+        "stopped_at": null,
+        "active_authority_version": 1,
+        "category_id": null,
+        "category_version": 1,
+        "serial_number": 1,
+        "mandate": {
+          "allowed_actions": [],
+          "allowed_recipients": [],
+          "max_follow_ups": 0,
+          "max_negotiation_rounds": 0,
+          "operating_budget": "0",
+          "purchase_authority": false
+        },
+        "completion": {},
+        "category_metadata": null,
+        "category_name": "",
+        "display_reference": "PR-001",
+        "operating_budget": {
+          "currency": "AED",
+          "limit_aed": "0",
+          "committed_aed": "0",
+          "remaining_aed": "0",
+          "needs_reconciliation": false,
+          "legacy_usage_unknown": false,
+          "reservations": []
+        },
+        "authority_versions": [
+          {
+            "id": "authority_879bf112a05241a6",
+            "case_id": "case_8415528ab7f04b5d",
+            "version": 1,
+            "created_by": "buyer",
+            "reason": "Original saved case authority",
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "mandate": {
+              "allowed_actions": [],
+              "allowed_recipients": [],
+              "max_follow_ups": 0,
+              "max_negotiation_rounds": 0,
+              "operating_budget": "0",
+              "purchase_authority": false
+            },
+            "completion": {}
+          }
+        ],
+        "requirement_versions": [
+          {
+            "id": "req_54239f049d7e47dc",
+            "case_id": "case_8415528ab7f04b5d",
+            "version": 1,
+            "created_by": "buyer",
+            "correction_note": null,
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "requirements": [],
+            "unresolved": []
+          }
+        ],
+        "requirements": {
+          "id": "req_54239f049d7e47dc",
+          "case_id": "case_8415528ab7f04b5d",
+          "version": 1,
+          "created_by": "buyer",
+          "correction_note": null,
+          "created_at": "2026-11-02T19:33:00+00:00",
+          "requirements": [],
+          "unresolved": []
+        },
+        "suppliers": [],
+        "evidence": [],
+        "quotations": [],
+        "conditions": [],
+        "messages": [],
+        "questions": [],
+        "actions": [],
+        "interventions": [],
+        "decision_packages": [],
+        "latest_decision_package": null,
+        "context_fingerprint": "c1678758064e1aea34d731d13da42ab8b371fbdbff2c32bace27794f7f67cf2d",
+        "qualifications": [],
+        "documents": [],
+        "agent_analyses": [],
+        "agent_conversations": [],
+        "drafts": [],
+        "run": null,
+        "research": null,
+        "activity": [
+          {
+            "id": "audit_a5e4f729830e4800",
+            "case_id": "case_8415528ab7f04b5d",
+            "actor": "principal_development_owner",
+            "event_type": "sourcing_goal_saved",
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "detail": {
+              "authority": "unconfigured",
+              "entry_intent": "brief_only",
+              "initial_attachment_count": 0,
+              "mode": "goal_first_v1"
+            }
+          },
+          {
+            "id": "audit_b6597c7d6e954281",
+            "case_id": "case_8415528ab7f04b5d",
+            "actor": "buyer",
+            "event_type": "agent_entry",
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "detail": {
+              "agent": "lead",
+              "capability": "brief",
+              "kind": "user_direct_new",
+              "prior_conversation": false,
+              "reference": null,
+              "requirement_version": 1,
+              "role_contract_version": 2,
+              "source_agent": null,
+              "source_capability": null
+            }
+          },
+          {
+            "id": "audit_33bfef5f9c3f45fb",
+            "case_id": "case_8415528ab7f04b5d",
+            "actor": "buyer",
+            "event_type": "case_created",
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "detail": {
+              "data_label": "user_supplied"
+            }
+          }
+        ],
+        "agent_activity": {},
+        "conversation_activity": {},
+        "agent_entries": {
+          "brief": {
+            "first": {
+              "agent": "lead",
+              "capability": "brief",
+              "kind": "user_direct_new",
+              "prior_conversation": false,
+              "reference": null,
+              "requirement_version": 1,
+              "role_contract_version": 2,
+              "source_agent": null,
+              "source_capability": null,
+              "event_id": "audit_b6597c7d6e954281",
+              "created_at": "2026-11-02T19:33:00+00:00",
+              "effective_source_capability": null
+            },
+            "handovers": []
+          }
+        },
+        "agent_jobs": [],
+        "source_summary": {
+          "case_id": "case_8415528ab7f04b5d",
+          "requirement_version": 1,
+          "case_stopped": false,
+          "offers": [],
+          "sources": [],
+          "incoming_messages": [],
+          "open_questions": [],
+          "superseded_source_ids": [],
+          "status": "complete",
+          "digest": "c51d682ad174dde4580f218e79b94b31c9ba2586224f4cb6f6c3b2f0d9982220",
+          "notice": "Rebuilt from current permitted records. Exact source excerpts and recorded interpretations stay separate. Missing values remain unknown; no qualification, readiness or buyer decision is granted."
+        },
+        "goal_first": {
+          "case_id": "case_8415528ab7f04b5d",
+          "mode": "goal_first_v1",
+          "original_goal": "Find event photographers for a synthetic university event in Abu Dhabi.",
+          "draft_version": 1,
+          "confirmed_requirement_version": null,
+          "created_by": "principal_development_owner",
+          "created_at": "2026-11-02T19:33:00+00:00",
+          "updated_at": "2026-11-02T19:33:00+00:00",
+          "input_state": "ready",
+          "input_version": 1,
+          "initial_attachment_count": 0,
+          "control_state": "active",
+          "control_version": 1,
+          "facts": [],
+          "questions": [],
+          "decisions": [],
+          "goal_origin": {
+            "kind": "buyer_statement",
+            "passage": "Find event photographers for a synthetic university event in Abu Dhabi."
+          },
+          "context_fields": {
+            "research_area": {
+              "status": "unknown",
+              "value": null,
+              "fact_ids": []
+            },
+            "purchase_budget": {
+              "status": "unknown",
+              "value": null,
+              "fact_ids": []
+            }
+          },
+          "input_manifest": {},
+          "document_coverage": {
+            "required": false,
+            "complete": true,
+            "basis": null,
+            "review_id": null,
+            "protocol": 2
+          },
+          "authority_state": "unconfigured",
+          "category": null,
+          "jurisdiction": null,
+          "entry_intent": "brief_only",
+          "coordination": null,
+          "coordination_history": [],
+          "statements": [],
+          "preparations": []
+        }
+      }
+    },
+    {
+      "name": "exact-key-replay",
+      "method": "POST",
+      "path": "/api/sourcing-tasks",
+      "request": {
+        "goal": "Find event photographers for a synthetic university event in Abu Dhabi.",
+        "request_key": "a2-synthetic-001",
+        "language": "en",
+        "has_initial_attachments": false,
+        "initial_attachment_count": 0,
+        "entry_intent": "brief_only",
+        "entry_capability": "brief"
+      },
+      "http_status": 201,
+      "response": {
+        "id": "case_8415528ab7f04b5d",
+        "title": "Find event photographers for a synthetic university event in Abu Dhabi.",
+        "description": "Find event photographers for a synthetic university event in Abu Dhabi.",
+        "category": "",
+        "jurisdiction": "",
+        "language": "en",
+        "status": "active",
+        "phase": "brief",
+        "data_label": "user_supplied",
+        "active_requirement_version": 1,
+        "created_at": "2026-11-02T19:33:00+00:00",
+        "updated_at": "2026-11-02T19:33:00+00:00",
+        "stopped_at": null,
+        "active_authority_version": 1,
+        "category_id": null,
+        "category_version": 1,
+        "serial_number": 1,
+        "mandate": {
+          "allowed_actions": [],
+          "allowed_recipients": [],
+          "max_follow_ups": 0,
+          "max_negotiation_rounds": 0,
+          "operating_budget": "0",
+          "purchase_authority": false
+        },
+        "completion": {},
+        "category_metadata": null,
+        "category_name": "",
+        "display_reference": "PR-001",
+        "operating_budget": {
+          "currency": "AED",
+          "limit_aed": "0",
+          "committed_aed": "0",
+          "remaining_aed": "0",
+          "needs_reconciliation": false,
+          "legacy_usage_unknown": false,
+          "reservations": []
+        },
+        "authority_versions": [
+          {
+            "id": "authority_879bf112a05241a6",
+            "case_id": "case_8415528ab7f04b5d",
+            "version": 1,
+            "created_by": "buyer",
+            "reason": "Original saved case authority",
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "mandate": {
+              "allowed_actions": [],
+              "allowed_recipients": [],
+              "max_follow_ups": 0,
+              "max_negotiation_rounds": 0,
+              "operating_budget": "0",
+              "purchase_authority": false
+            },
+            "completion": {}
+          }
+        ],
+        "requirement_versions": [
+          {
+            "id": "req_54239f049d7e47dc",
+            "case_id": "case_8415528ab7f04b5d",
+            "version": 1,
+            "created_by": "buyer",
+            "correction_note": null,
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "requirements": [],
+            "unresolved": []
+          }
+        ],
+        "requirements": {
+          "id": "req_54239f049d7e47dc",
+          "case_id": "case_8415528ab7f04b5d",
+          "version": 1,
+          "created_by": "buyer",
+          "correction_note": null,
+          "created_at": "2026-11-02T19:33:00+00:00",
+          "requirements": [],
+          "unresolved": []
+        },
+        "suppliers": [],
+        "evidence": [],
+        "quotations": [],
+        "conditions": [],
+        "messages": [],
+        "questions": [],
+        "actions": [],
+        "interventions": [],
+        "decision_packages": [],
+        "latest_decision_package": null,
+        "context_fingerprint": "c1678758064e1aea34d731d13da42ab8b371fbdbff2c32bace27794f7f67cf2d",
+        "qualifications": [],
+        "documents": [],
+        "agent_analyses": [],
+        "agent_conversations": [],
+        "drafts": [],
+        "run": null,
+        "research": null,
+        "activity": [
+          {
+            "id": "audit_a5e4f729830e4800",
+            "case_id": "case_8415528ab7f04b5d",
+            "actor": "principal_development_owner",
+            "event_type": "sourcing_goal_saved",
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "detail": {
+              "authority": "unconfigured",
+              "entry_intent": "brief_only",
+              "initial_attachment_count": 0,
+              "mode": "goal_first_v1"
+            }
+          },
+          {
+            "id": "audit_b6597c7d6e954281",
+            "case_id": "case_8415528ab7f04b5d",
+            "actor": "buyer",
+            "event_type": "agent_entry",
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "detail": {
+              "agent": "lead",
+              "capability": "brief",
+              "kind": "user_direct_new",
+              "prior_conversation": false,
+              "reference": null,
+              "requirement_version": 1,
+              "role_contract_version": 2,
+              "source_agent": null,
+              "source_capability": null
+            }
+          },
+          {
+            "id": "audit_33bfef5f9c3f45fb",
+            "case_id": "case_8415528ab7f04b5d",
+            "actor": "buyer",
+            "event_type": "case_created",
+            "created_at": "2026-11-02T19:33:00+00:00",
+            "detail": {
+              "data_label": "user_supplied"
+            }
+          }
+        ],
+        "agent_activity": {},
+        "conversation_activity": {},
+        "agent_entries": {
+          "brief": {
+            "first": {
+              "agent": "lead",
+              "capability": "brief",
+              "kind": "user_direct_new",
+              "prior_conversation": false,
+              "reference": null,
+              "requirement_version": 1,
+              "role_contract_version": 2,
+              "source_agent": null,
+              "source_capability": null,
+              "event_id": "audit_b6597c7d6e954281",
+              "created_at": "2026-11-02T19:33:00+00:00",
+              "effective_source_capability": null
+            },
+            "handovers": []
+          }
+        },
+        "agent_jobs": [],
+        "source_summary": {
+          "case_id": "case_8415528ab7f04b5d",
+          "requirement_version": 1,
+          "case_stopped": false,
+          "offers": [],
+          "sources": [],
+          "incoming_messages": [],
+          "open_questions": [],
+          "superseded_source_ids": [],
+          "status": "complete",
+          "digest": "c51d682ad174dde4580f218e79b94b31c9ba2586224f4cb6f6c3b2f0d9982220",
+          "notice": "Rebuilt from current permitted records. Exact source excerpts and recorded interpretations stay separate. Missing values remain unknown; no qualification, readiness or buyer decision is granted."
+        },
+        "goal_first": {
+          "case_id": "case_8415528ab7f04b5d",
+          "mode": "goal_first_v1",
+          "original_goal": "Find event photographers for a synthetic university event in Abu Dhabi.",
+          "draft_version": 1,
+          "confirmed_requirement_version": null,
+          "created_by": "principal_development_owner",
+          "created_at": "2026-11-02T19:33:00+00:00",
+          "updated_at": "2026-11-02T19:33:00+00:00",
+          "input_state": "ready",
+          "input_version": 1,
+          "initial_attachment_count": 0,
+          "control_state": "active",
+          "control_version": 1,
+          "facts": [],
+          "questions": [],
+          "decisions": [],
+          "goal_origin": {
+            "kind": "buyer_statement",
+            "passage": "Find event photographers for a synthetic university event in Abu Dhabi."
+          },
+          "context_fields": {
+            "research_area": {
+              "status": "unknown",
+              "value": null,
+              "fact_ids": []
+            },
+            "purchase_budget": {
+              "status": "unknown",
+              "value": null,
+              "fact_ids": []
+            }
+          },
+          "input_manifest": {},
+          "document_coverage": {
+            "required": false,
+            "complete": true,
+            "basis": null,
+            "review_id": null,
+            "protocol": 2
+          },
+          "authority_state": "unconfigured",
+          "category": null,
+          "jurisdiction": null,
+          "entry_intent": "brief_only",
+          "coordination": null,
+          "coordination_history": [],
+          "statements": [],
+          "preparations": []
+        }
+      }
+    },
+    {
+      "name": "changed-payload-same-key",
+      "method": "POST",
+      "path": "/api/sourcing-tasks",
+      "request": {
+        "goal": "Find caterers for a different synthetic event.",
+        "request_key": "a2-synthetic-001",
+        "language": "en",
+        "has_initial_attachments": false,
+        "initial_attachment_count": 0,
+        "entry_intent": "brief_only",
+        "entry_capability": "brief"
+      },
+      "http_status": 409,
+      "response": {
+        "code": "brief_conflict",
+        "detail": "This request key belongs to a different sourcing goal or input selection"
+      }
+    },
+    {
+      "name": "working-brief",
+      "method": "GET",
+      "path": "/api/cases/case_8415528ab7f04b5d/working-brief",
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "case_id": "case_8415528ab7f04b5d",
+        "mode": "goal_first_v1",
+        "original_goal": "Find event photographers for a synthetic university event in Abu Dhabi.",
+        "draft_version": 1,
+        "confirmed_requirement_version": null,
+        "created_by": "principal_development_owner",
+        "created_at": "2026-11-02T19:33:00+00:00",
+        "updated_at": "2026-11-02T19:33:00+00:00",
+        "input_state": "ready",
+        "input_version": 1,
+        "initial_attachment_count": 0,
+        "control_state": "active",
+        "control_version": 1,
+        "facts": [],
+        "questions": [],
+        "decisions": [],
+        "goal_origin": {
+          "kind": "buyer_statement",
+          "passage": "Find event photographers for a synthetic university event in Abu Dhabi."
+        },
+        "context_fields": {
+          "research_area": {
+            "status": "unknown",
+            "value": null,
+            "fact_ids": []
+          },
+          "purchase_budget": {
+            "status": "unknown",
+            "value": null,
+            "fact_ids": []
+          }
+        },
+        "input_manifest": {},
+        "document_coverage": {
+          "required": false,
+          "complete": true,
+          "basis": null,
+          "review_id": null,
+          "protocol": 2
+        },
+        "authority_state": "unconfigured",
+        "category": null,
+        "jurisdiction": null,
+        "entry_intent": "brief_only",
+        "coordination": null,
+        "coordination_history": [],
+        "statements": [],
+        "preparations": [],
+        "readiness": [
+          {
+            "action": "check_affordability",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "confirmed_requirements_required",
+                "detail": "Confirm the current purchasing constraints before this action.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "purchase_budget_required",
+                "detail": "A purchase budget is required for an affordability claim.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "affordability_evidence_required",
+                "detail": "Current complete costs must support affordability.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340928+00:00",
+            "required_confirmation": {
+              "code": "confirmed_requirements_required",
+              "detail": "Confirm the current purchasing constraints before this action.",
+              "question_or_decision_id": null
+            }
+          },
+          {
+            "action": "check_availability",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "confirmed_requirements_required",
+                "detail": "Confirm the current purchasing constraints before this action.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "date_required",
+                "detail": "A confirmed date is required for an availability claim.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "availability_evidence_required",
+                "detail": "Current supplier evidence must support availability.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340940+00:00",
+            "required_confirmation": {
+              "code": "confirmed_requirements_required",
+              "detail": "Confirm the current purchasing constraints before this action.",
+              "question_or_decision_id": null
+            }
+          },
+          {
+            "action": "compare_offers",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "confirmed_requirements_required",
+                "detail": "Confirm the current purchasing constraints before this action.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "compare_authority_required",
+                "detail": "Current native comparison authority is required.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "quotations_required",
+                "detail": "Current native quotations are required; incomplete comparisons remain partial.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340945+00:00",
+            "required_confirmation": {
+              "code": "confirmed_requirements_required",
+              "detail": "Confirm the current purchasing constraints before this action.",
+              "question_or_decision_id": null
+            }
+          },
+          {
+            "action": "draft_clarification",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "confirmed_requirements_required",
+                "detail": "Confirm the current purchasing constraints before this action.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "supplier_required",
+                "detail": "A current native supplier record is required.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "clarification_authority_required",
+                "detail": "Current native clarification authority is required.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "clarification_ai_blocked",
+                "detail": "The model connection is not ready. Ask the workspace administrator to review AI setup.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340948+00:00",
+            "required_confirmation": {
+              "code": "confirmed_requirements_required",
+              "detail": "Confirm the current purchasing constraints before this action.",
+              "question_or_decision_id": null
+            }
+          },
+          {
+            "action": "draft_outreach",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "confirmed_requirements_required",
+                "detail": "Confirm the current purchasing constraints before this action.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "supplier_required",
+                "detail": "A current native supplier record is required.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "draft_authority_required",
+                "detail": "Current native draft authority is required.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "draft_ai_blocked",
+                "detail": "The model connection is not ready. Ask the workspace administrator to review AI setup.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340951+00:00",
+            "required_confirmation": {
+              "code": "confirmed_requirements_required",
+              "detail": "Confirm the current purchasing constraints before this action.",
+              "question_or_decision_id": null
+            }
+          },
+          {
+            "action": "edit_brief",
+            "eligible": true,
+            "blockers": [],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340954+00:00",
+            "required_confirmation": null
+          },
+          {
+            "action": "explore_records",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "query_required",
+                "detail": "A useful bounded research query is required.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "research_scope_required",
+                "detail": "Confirm the exact research scope and finite limits first.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "original_research_limits",
+                "detail": "The original research deadline and request allowance must be verified before continuing.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "index_checkpoint_required",
+                "detail": "A current native index-first checkpoint is required before research planning.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "source_policy_required",
+                "detail": "Current source policy and access checks are required.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340955+00:00",
+            "required_confirmation": {
+              "code": "research_scope_required",
+              "detail": "Confirm the exact research scope and finite limits first.",
+              "question_or_decision_id": null
+            }
+          },
+          {
+            "action": "lookup_records",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "query_required",
+                "detail": "A useful bounded research query is required.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "research_scope_required",
+                "detail": "Confirm the exact research scope and finite limits first.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "original_research_limits",
+                "detail": "The original research deadline and request allowance must be verified before continuing.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "source_policy_required",
+                "detail": "Current source policy and access checks are required.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340958+00:00",
+            "required_confirmation": {
+              "code": "research_scope_required",
+              "detail": "Confirm the exact research scope and finite limits first.",
+              "question_or_decision_id": null
+            }
+          },
+          {
+            "action": "parse_attachment",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "attachment_required",
+                "detail": "Choose a saved accessible attachment.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340961+00:00",
+            "required_confirmation": null
+          },
+          {
+            "action": "qualify_supplier",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "confirmed_requirements_required",
+                "detail": "Confirm the current purchasing constraints before this action.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "supplier_required",
+                "detail": "A current native supplier record is required.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340963+00:00",
+            "required_confirmation": {
+              "code": "confirmed_requirements_required",
+              "detail": "Confirm the current purchasing constraints before this action.",
+              "question_or_decision_id": null
+            }
+          },
+          {
+            "action": "save_candidates",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "query_required",
+                "detail": "A useful bounded research query is required.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "research_scope_required",
+                "detail": "Confirm the exact research scope and finite limits first.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "source_policy_required",
+                "detail": "Current source policy and access checks are required.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "index_checkpoint_required",
+                "detail": "A current native index-first checkpoint is required for handoff.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "complete_review_required",
+                "detail": "A complete current native evidence review is required; candidate count is not readiness.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340965+00:00",
+            "required_confirmation": {
+              "code": "research_scope_required",
+              "detail": "Confirm the exact research scope and finite limits first.",
+              "question_or_decision_id": null
+            }
+          },
+          {
+            "action": "summarize_attachment",
+            "eligible": false,
+            "blockers": [
+              {
+                "code": "attachment_required",
+                "detail": "Choose a saved accessible attachment.",
+                "question_or_decision_id": null
+              },
+              {
+                "code": "ai_blocked",
+                "detail": "The model connection is not ready. Ask the workspace administrator to review AI setup.",
+                "question_or_decision_id": null
+              }
+            ],
+            "basis_versions": {
+              "draft": 1,
+              "requirements": null,
+              "native_requirements": 1,
+              "authority": 1,
+              "inputs": 1,
+              "control": 1
+            },
+            "evaluated_at": "2026-11-02T19:33:00.340967+00:00",
+            "required_confirmation": null
+          }
+        ],
+        "permissions": {
+          "can_operate": true,
+          "can_control": true,
+          "can_recover": true
+        },
+        "controls": {
+          "pause": true,
+          "recover_preparation": true
+        },
+        "research_scope": {
+          "confirmed": false,
+          "checkpoint_current": false
+        },
+        "next_question_id": null,
+        "progress": {
+          "status": "needs_confirmation",
+          "label": "Confirm a research scope",
+          "detail": "Choose the exact saved-record scope and finite limits. Purchase budget and date can remain unknown."
+        }
+      }
+    },
+    {
+      "name": "document-coverage",
+      "method": "GET",
+      "path": "/api/cases/case_8415528ab7f04b5d/working-brief/document-coverage",
+      "request": null,
+      "http_status": 200,
+      "response": {
+        "required": false,
+        "segments": [],
+        "basis": null,
+        "complete": true,
+        "review_id": null,
+        "protocol": 2,
+        "confirmed_facts": [],
+        "draft_version": 0,
+        "draft_decisions": []
+      }
+    },
+    {
+      "name": "invalid-goal",
+      "method": "POST",
+      "path": "/api/sourcing-tasks",
+      "request": {
+        "goal": "x",
+        "request_key": "a2-invalid",
+        "language": "en",
+        "has_initial_attachments": false,
+        "initial_attachment_count": 0,
+        "entry_intent": "brief_only",
+        "entry_capability": "brief"
+      },
+      "http_status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "goal"
+            ],
+            "msg": "String should have at least 3 characters",
+            "input": "x",
+            "ctx": {
+              "min_length": 3
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

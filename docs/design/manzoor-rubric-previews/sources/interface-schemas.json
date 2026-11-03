@@ -1,0 +1,1936 @@
+{
+  "SourcingCreate": {
+    "additionalProperties": false,
+    "properties": {
+      "goal": {
+        "maxLength": 10000,
+        "minLength": 3,
+        "title": "Goal",
+        "type": "string"
+      },
+      "language": {
+        "default": "en",
+        "maxLength": 12,
+        "minLength": 2,
+        "title": "Language",
+        "type": "string"
+      },
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "has_initial_attachments": {
+        "default": false,
+        "title": "Has Initial Attachments",
+        "type": "boolean"
+      },
+      "initial_attachment_count": {
+        "default": 0,
+        "maximum": 8,
+        "minimum": 0,
+        "title": "Initial Attachment Count",
+        "type": "integer"
+      },
+      "entry_intent": {
+        "default": "brief_only",
+        "enum": [
+          "brief_only",
+          "specialist_task",
+          "lead_requested"
+        ],
+        "title": "Entry Intent",
+        "type": "string"
+      },
+      "entry_capability": {
+        "default": "brief",
+        "enum": [
+          "brief",
+          "research",
+          "qualification",
+          "comparison",
+          "outreach"
+        ],
+        "title": "Entry Capability",
+        "type": "string"
+      }
+    },
+    "required": [
+      "goal",
+      "request_key"
+    ],
+    "title": "SourcingCreate",
+    "type": "object"
+  },
+  "SettleInputs": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "expected_input_version": {
+        "minimum": 1,
+        "title": "Expected Input Version",
+        "type": "integer"
+      },
+      "document_ids": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 8,
+        "title": "Document Ids",
+        "type": "array"
+      },
+      "skipped_document_ids": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 8,
+        "title": "Skipped Document Ids",
+        "type": "array"
+      },
+      "failed_uploads": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 8,
+        "title": "Failed Uploads",
+        "type": "array"
+      },
+      "continue_without_failed": {
+        "default": false,
+        "title": "Continue Without Failed",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "expected_input_version",
+      "document_ids"
+    ],
+    "title": "SettleInputs",
+    "type": "object"
+  },
+  "Prepare": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "expected_input_version": {
+        "minimum": 1,
+        "title": "Expected Input Version",
+        "type": "integer"
+      },
+      "continue_from": {
+        "anyOf": [
+          {
+            "maxLength": 160,
+            "minLength": 3,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Continue From"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "expected_input_version"
+    ],
+    "title": "Prepare",
+    "type": "object"
+  },
+  "PreparationRecovery": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "preparation_id": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Preparation Id",
+        "type": "string"
+      },
+      "reason": {
+        "maxLength": 500,
+        "minLength": 10,
+        "title": "Reason",
+        "type": "string"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "preparation_id",
+      "reason"
+    ],
+    "title": "PreparationRecovery",
+    "type": "object"
+  },
+  "DraftPatch": {
+    "$defs": {
+      "Fact": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "minLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Id"
+          },
+          "key": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_.-]+$",
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "buyer_fact",
+              "buyer_unknown",
+              "research_instruction",
+              "supplier_requirement"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "state": {
+            "default": "proposed",
+            "enum": [
+              "proposed",
+              "unknown"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "buyer_statement",
+              "document_extraction",
+              "existing_record"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/$defs/Source"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Sources",
+            "type": "array"
+          },
+          "requirement": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/RequirementInput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "role",
+          "value",
+          "origin",
+          "sources"
+        ],
+        "title": "Fact",
+        "type": "object"
+      },
+      "JsonValue": {},
+      "Question": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "minLength": 3,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Id"
+          },
+          "fact_key": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Fact Key",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 600,
+            "minLength": 3,
+            "title": "Text",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 400,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "kind": {
+            "default": "clarification",
+            "enum": [
+              "clarification",
+              "constraint_confirmation",
+              "operational_approval"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "blocks": {
+            "items": {
+              "enum": [
+                "edit_brief",
+                "parse_attachment",
+                "summarize_attachment",
+                "lookup_records",
+                "explore_records",
+                "check_availability",
+                "check_affordability",
+                "qualify_supplier",
+                "draft_outreach",
+                "draft_clarification",
+                "compare_offers",
+                "save_candidates"
+              ],
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Blocks",
+            "type": "array"
+          },
+          "deferrable": {
+            "default": false,
+            "title": "Deferrable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fact_key",
+          "text",
+          "reason",
+          "blocks"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
+      "RequirementInput": {
+        "properties": {
+          "key": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value"
+          },
+          "mandatory": {
+            "title": "Mandatory",
+            "type": "boolean"
+          },
+          "operator": {
+            "default": "equals",
+            "enum": [
+              "equals",
+              "lte",
+              "gte",
+              "contains",
+              "true"
+            ],
+            "title": "Operator",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Unit"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 1000,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Weight"
+          },
+          "value_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "text",
+                  "number",
+                  "boolean"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value Type"
+          },
+          "tolerance": {
+            "anyOf": [
+              {
+                "maximum": 1000000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tolerance"
+          },
+          "source_evidence_id": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Evidence Id"
+          },
+          "source_note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Note"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Valid Until"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "value",
+          "mandatory"
+        ],
+        "title": "RequirementInput",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "goal",
+              "answer",
+              "document",
+              "evidence",
+              "statement",
+              "requirement"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 160,
+            "minLength": 3,
+            "title": "Id",
+            "type": "string"
+          },
+          "passage": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Passage",
+            "type": "string"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "passage"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "facts": {
+        "items": {
+          "$ref": "#/$defs/Fact"
+        },
+        "maxItems": 512,
+        "title": "Facts",
+        "type": "array"
+      },
+      "questions": {
+        "items": {
+          "$ref": "#/$defs/Question"
+        },
+        "maxItems": 20,
+        "title": "Questions",
+        "type": "array"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "facts"
+    ],
+    "title": "DraftPatch",
+    "type": "object"
+  },
+  "ConfirmationProposal": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "expected_confirmed_requirement_version": {
+        "anyOf": [
+          {
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expected Confirmed Requirement Version"
+      },
+      "expected_native_requirement_version": {
+        "minimum": 1,
+        "title": "Expected Native Requirement Version",
+        "type": "integer"
+      },
+      "selected_fact_ids": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "title": "Selected Fact Ids",
+        "type": "array"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "expected_confirmed_requirement_version",
+      "expected_native_requirement_version",
+      "selected_fact_ids"
+    ],
+    "title": "ConfirmationProposal",
+    "type": "object"
+  },
+  "Confirm": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "expected_confirmed_requirement_version": {
+        "anyOf": [
+          {
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expected Confirmed Requirement Version"
+      },
+      "expected_native_requirement_version": {
+        "minimum": 1,
+        "title": "Expected Native Requirement Version",
+        "type": "integer"
+      },
+      "selected_fact_ids": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 512,
+        "minItems": 1,
+        "title": "Selected Fact Ids",
+        "type": "array"
+      },
+      "decision_id": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Decision Id",
+        "type": "string"
+      },
+      "expected_decision_version": {
+        "minimum": 1,
+        "title": "Expected Decision Version",
+        "type": "integer"
+      },
+      "correction_note": {
+        "maxLength": 500,
+        "minLength": 3,
+        "title": "Correction Note",
+        "type": "string"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "expected_confirmed_requirement_version",
+      "expected_native_requirement_version",
+      "selected_fact_ids",
+      "decision_id",
+      "expected_decision_version",
+      "correction_note"
+    ],
+    "title": "Confirm",
+    "type": "object"
+  },
+  "ResearchScope": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "expected_native_requirement_version": {
+        "minimum": 1,
+        "title": "Expected Native Requirement Version",
+        "type": "integer"
+      },
+      "goal": {
+        "maxLength": 4000,
+        "minLength": 10,
+        "title": "Goal",
+        "type": "string"
+      },
+      "location": {
+        "maxLength": 160,
+        "minLength": 2,
+        "title": "Location",
+        "type": "string"
+      },
+      "source_mode": {
+        "default": "case",
+        "enum": [
+          "case",
+          "saved"
+        ],
+        "title": "Source Mode",
+        "type": "string"
+      },
+      "max_requests": {
+        "default": 12,
+        "maximum": 40,
+        "minimum": 4,
+        "title": "Max Requests",
+        "type": "integer"
+      },
+      "minutes": {
+        "default": 5,
+        "maximum": 15,
+        "minimum": 1,
+        "title": "Minutes",
+        "type": "integer"
+      },
+      "execution": {
+        "default": "independent",
+        "enum": [
+          "independent",
+          "delegated"
+        ],
+        "title": "Execution",
+        "type": "string"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "expected_native_requirement_version",
+      "goal",
+      "location"
+    ],
+    "title": "ResearchScope",
+    "type": "object"
+  },
+  "DelegateCase": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "expected_input_version": {
+        "minimum": 1,
+        "title": "Expected Input Version",
+        "type": "integer"
+      },
+      "expected_control_version": {
+        "minimum": 1,
+        "title": "Expected Control Version",
+        "type": "integer"
+      },
+      "expected_native_requirement_version": {
+        "minimum": 1,
+        "title": "Expected Native Requirement Version",
+        "type": "integer"
+      },
+      "expected_authority_version": {
+        "minimum": 1,
+        "title": "Expected Authority Version",
+        "type": "integer"
+      },
+      "scope": {
+        "maxLength": 2000,
+        "minLength": 10,
+        "title": "Scope",
+        "type": "string"
+      },
+      "actions": {
+        "items": {
+          "enum": [
+            "research",
+            "save_candidates",
+            "qualify_supplier",
+            "compare_offers",
+            "draft_outreach",
+            "draft_clarification"
+          ],
+          "type": "string"
+        },
+        "maxItems": 6,
+        "minItems": 1,
+        "title": "Actions",
+        "type": "array"
+      },
+      "deadline": {
+        "maxLength": 40,
+        "minLength": 20,
+        "title": "Deadline",
+        "type": "string"
+      },
+      "max_decisions": {
+        "maximum": 40,
+        "minimum": 1,
+        "title": "Max Decisions",
+        "type": "integer"
+      },
+      "max_work_items": {
+        "maximum": 40,
+        "minimum": 1,
+        "title": "Max Work Items",
+        "type": "integer"
+      },
+      "replaces_run_id": {
+        "anyOf": [
+          {
+            "maxLength": 160,
+            "minLength": 3,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Replaces Run Id"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "expected_input_version",
+      "expected_control_version",
+      "expected_native_requirement_version",
+      "expected_authority_version",
+      "scope",
+      "actions",
+      "deadline",
+      "max_decisions",
+      "max_work_items"
+    ],
+    "title": "DelegateCase",
+    "type": "object"
+  },
+  "AdoptCase": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_context_fingerprint": {
+        "maxLength": 64,
+        "minLength": 64,
+        "title": "Expected Context Fingerprint",
+        "type": "string"
+      },
+      "expected_native_requirement_version": {
+        "minimum": 1,
+        "title": "Expected Native Requirement Version",
+        "type": "integer"
+      },
+      "expected_authority_version": {
+        "minimum": 1,
+        "title": "Expected Authority Version",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_context_fingerprint",
+      "expected_native_requirement_version",
+      "expected_authority_version"
+    ],
+    "title": "AdoptCase",
+    "type": "object"
+  },
+  "CloseDelegation": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "run_id": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Run Id",
+        "type": "string"
+      },
+      "expected_control_version": {
+        "minimum": 1,
+        "title": "Expected Control Version",
+        "type": "integer"
+      },
+      "reason": {
+        "maxLength": 500,
+        "minLength": 3,
+        "title": "Reason",
+        "type": "string"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "run_id",
+      "expected_control_version",
+      "reason"
+    ],
+    "title": "CloseDelegation",
+    "type": "object"
+  },
+  "GoalControl": {
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_draft_version": {
+        "minimum": 1,
+        "title": "Expected Draft Version",
+        "type": "integer"
+      },
+      "action": {
+        "enum": [
+          "pause",
+          "resume"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "reason": {
+        "maxLength": 500,
+        "minLength": 3,
+        "title": "Reason",
+        "type": "string"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_draft_version",
+      "action",
+      "reason"
+    ],
+    "title": "GoalControl",
+    "type": "object"
+  },
+  "CoverageDraft": {
+    "$defs": {
+      "SegmentDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "segment_id": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Segment Id",
+            "type": "string"
+          },
+          "disposition": {
+            "enum": [
+              "requirement",
+              "context"
+            ],
+            "title": "Disposition",
+            "type": "string"
+          },
+          "fact_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 512,
+            "title": "Fact Ids",
+            "type": "array"
+          },
+          "note": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "segment_id",
+          "disposition",
+          "note"
+        ],
+        "title": "SegmentDecision",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "expected_basis": {
+        "maxLength": 64,
+        "minLength": 64,
+        "title": "Expected Basis",
+        "type": "string"
+      },
+      "expected_version": {
+        "minimum": 0,
+        "title": "Expected Version",
+        "type": "integer"
+      },
+      "decisions": {
+        "items": {
+          "$ref": "#/$defs/SegmentDecision"
+        },
+        "maxItems": 2000,
+        "title": "Decisions",
+        "type": "array"
+      }
+    },
+    "required": [
+      "expected_basis",
+      "expected_version"
+    ],
+    "title": "CoverageDraft",
+    "type": "object"
+  },
+  "CoverageConfirmation": {
+    "$defs": {
+      "SegmentDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "segment_id": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Segment Id",
+            "type": "string"
+          },
+          "disposition": {
+            "enum": [
+              "requirement",
+              "context"
+            ],
+            "title": "Disposition",
+            "type": "string"
+          },
+          "fact_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 512,
+            "title": "Fact Ids",
+            "type": "array"
+          },
+          "note": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "segment_id",
+          "disposition",
+          "note"
+        ],
+        "title": "SegmentDecision",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "expected_basis": {
+        "maxLength": 64,
+        "minLength": 64,
+        "title": "Expected Basis",
+        "type": "string"
+      },
+      "expected_progress_version": {
+        "minimum": 0,
+        "title": "Expected Progress Version",
+        "type": "integer"
+      },
+      "decisions": {
+        "items": {
+          "$ref": "#/$defs/SegmentDecision"
+        },
+        "maxItems": 2000,
+        "minItems": 1,
+        "title": "Decisions",
+        "type": "array"
+      },
+      "original_documents_reviewed": {
+        "const": true,
+        "title": "Original Documents Reviewed",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "request_key",
+      "expected_basis",
+      "expected_progress_version",
+      "decisions",
+      "original_documents_reviewed"
+    ],
+    "title": "CoverageConfirmation",
+    "type": "object"
+  },
+  "AgentConversationInput": {
+    "additionalProperties": false,
+    "properties": {
+      "capability": {
+        "anyOf": [
+          {
+            "enum": [
+              "brief",
+              "qualification",
+              "outreach",
+              "comparison"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Capability"
+      },
+      "retry_of": {
+        "anyOf": [
+          {
+            "maxLength": 160,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Retry Of"
+      },
+      "supplier_id": {
+        "anyOf": [
+          {
+            "maxLength": 160,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Supplier Id"
+      },
+      "message": {
+        "maxLength": 4000,
+        "minLength": 3,
+        "title": "Message",
+        "type": "string"
+      },
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 8,
+        "title": "Request Key",
+        "type": "string"
+      }
+    },
+    "required": [
+      "message",
+      "request_key"
+    ],
+    "title": "AgentConversationInput",
+    "type": "object"
+  },
+  "ResearchStart": {
+    "additionalProperties": false,
+    "properties": {
+      "contract_version": {
+        "const": "request-candidate-v1",
+        "default": "request-candidate-v1",
+        "title": "Contract Version",
+        "type": "string"
+      },
+      "goal": {
+        "maxLength": 4000,
+        "minLength": 10,
+        "title": "Goal",
+        "type": "string"
+      },
+      "location": {
+        "default": "",
+        "maxLength": 160,
+        "title": "Location",
+        "type": "string"
+      },
+      "mode": {
+        "default": "suppliers",
+        "enum": [
+          "suppliers",
+          "overview",
+          "company"
+        ],
+        "title": "Mode",
+        "type": "string"
+      },
+      "category_group": {
+        "default": "",
+        "maxLength": 120,
+        "title": "Category Group",
+        "type": "string"
+      },
+      "specific_purchase": {
+        "default": "",
+        "maxLength": 240,
+        "title": "Specific Purchase",
+        "type": "string"
+      },
+      "area_override_confirmed": {
+        "default": false,
+        "title": "Area Override Confirmed",
+        "type": "boolean"
+      },
+      "target_supplier_count": {
+        "anyOf": [
+          {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Target Supplier Count"
+      },
+      "source_mode": {
+        "default": "all",
+        "enum": [
+          "all",
+          "saved",
+          "public",
+          "case",
+          "private"
+        ],
+        "title": "Source Mode",
+        "type": "string"
+      },
+      "automatic_public": {
+        "default": true,
+        "title": "Automatic Public",
+        "type": "boolean"
+      },
+      "depth": {
+        "default": "standard",
+        "enum": [
+          "quick",
+          "standard",
+          "deep"
+        ],
+        "title": "Depth",
+        "type": "string"
+      },
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "max_requests": {
+        "default": 12,
+        "maximum": 200,
+        "minimum": 4,
+        "title": "Max Requests",
+        "type": "integer"
+      },
+      "minutes": {
+        "default": 5,
+        "maximum": 15,
+        "minimum": 1,
+        "title": "Minutes",
+        "type": "integer"
+      },
+      "max_cost_aed": {
+        "anyOf": [
+          {
+            "exclusiveMinimum": 0.0,
+            "maximum": 100.0,
+            "type": "number"
+          },
+          {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Max Cost Aed"
+      }
+    },
+    "required": [
+      "goal",
+      "request_key"
+    ],
+    "title": "ResearchStart",
+    "type": "object"
+  },
+  "ResearchPrepare": {
+    "additionalProperties": false,
+    "properties": {
+      "message": {
+        "maxLength": 4000,
+        "minLength": 3,
+        "title": "Message",
+        "type": "string"
+      },
+      "request_key": {
+        "maxLength": 160,
+        "minLength": 3,
+        "title": "Request Key",
+        "type": "string"
+      },
+      "region_suggestion": {
+        "default": "",
+        "maxLength": 160,
+        "title": "Region Suggestion",
+        "type": "string"
+      },
+      "max_requests": {
+        "default": 16,
+        "maximum": 200,
+        "minimum": 4,
+        "title": "Max Requests",
+        "type": "integer"
+      },
+      "minutes": {
+        "default": 15,
+        "maximum": 15,
+        "minimum": 1,
+        "title": "Minutes",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "message",
+      "request_key"
+    ],
+    "title": "ResearchPrepare",
+    "type": "object"
+  },
+  "ResearchControl": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "pause",
+          "resume",
+          "stop",
+          "increase"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "reason": {
+        "default": "",
+        "maxLength": 500,
+        "title": "Reason",
+        "type": "string"
+      },
+      "max_requests": {
+        "anyOf": [
+          {
+            "maximum": 200,
+            "minimum": 4,
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Max Requests"
+      },
+      "additional_minutes": {
+        "default": 0,
+        "maximum": 15,
+        "minimum": 0,
+        "title": "Additional Minutes",
+        "type": "integer"
+      },
+      "max_cost_aed": {
+        "anyOf": [
+          {
+            "exclusiveMinimum": 0.0,
+            "maximum": 500.0,
+            "type": "number"
+          },
+          {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Max Cost Aed"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "title": "ResearchControl",
+    "type": "object"
+  },
+  "ResearchCandidate": {
+    "$defs": {
+      "ResearchClaim": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_key": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Claim Key",
+            "type": "string"
+          },
+          "statement": {
+            "maxLength": 600,
+            "minLength": 3,
+            "title": "Statement",
+            "type": "string"
+          },
+          "source_id": {
+            "maxLength": 160,
+            "title": "Source Id",
+            "type": "string"
+          },
+          "passage": {
+            "maxLength": 1600,
+            "minLength": 10,
+            "title": "Passage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_key",
+          "statement",
+          "source_id",
+          "passage"
+        ],
+        "title": "ResearchClaim",
+        "type": "object"
+      },
+      "ResearchQuestion": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "maxLength": 600,
+            "minLength": 10,
+            "title": "Question",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 400,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "requirement_key": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Requirement Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "reason"
+        ],
+        "title": "ResearchQuestion",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "handoff_to": {
+        "anyOf": [
+          {
+            "enum": [
+              "qualification",
+              "outreach"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Handoff To"
+      },
+      "expected_review_fingerprint": {
+        "anyOf": [
+          {
+            "maxLength": 64,
+            "minLength": 64,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Expected Review Fingerprint"
+      },
+      "name": {
+        "maxLength": 200,
+        "minLength": 2,
+        "title": "Name",
+        "type": "string"
+      },
+      "website": {
+        "description": "Company's own evidenced website, or an empty string when unknown; never a directory/evidence URL",
+        "maxLength": 2000,
+        "title": "Website",
+        "type": "string"
+      },
+      "source_id": {
+        "maxLength": 160,
+        "title": "Source Id",
+        "type": "string"
+      },
+      "passage": {
+        "maxLength": 1600,
+        "minLength": 10,
+        "title": "Passage",
+        "type": "string"
+      },
+      "summary": {
+        "maxLength": 800,
+        "minLength": 3,
+        "title": "Summary",
+        "type": "string"
+      },
+      "fit": {
+        "default": "partial",
+        "enum": [
+          "potential",
+          "partial"
+        ],
+        "title": "Fit",
+        "type": "string"
+      },
+      "claims": {
+        "items": {
+          "$ref": "#/$defs/ResearchClaim"
+        },
+        "maxItems": 8,
+        "title": "Claims",
+        "type": "array"
+      },
+      "questions": {
+        "items": {
+          "$ref": "#/$defs/ResearchQuestion"
+        },
+        "maxItems": 516,
+        "title": "Questions",
+        "type": "array"
+      }
+    },
+    "required": [
+      "name",
+      "website",
+      "source_id",
+      "passage",
+      "summary"
+    ],
+    "title": "ResearchCandidate",
+    "type": "object"
+  },
+  "LeadDecision_example_only": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "kind",
+      "basis",
+      "option_id",
+      "claims",
+      "buyer_question",
+      "reason"
+    ],
+    "properties": {
+      "kind": {
+        "enum": [
+          "execute",
+          "ask_buyer",
+          "hold",
+          "summarize",
+          "strategy"
+        ]
+      },
+      "basis": {
+        "const": "basis_example"
+      },
+      "option_id": {
+        "enum": [
+          null,
+          "option_example"
+        ]
+      },
+      "claims": {
+        "type": "array",
+        "maxItems": 12,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "text",
+            "source_refs"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "fact",
+                "proposal",
+                "unknown"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "source_refs": {
+              "type": "array",
+              "maxItems": 8,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "source_example"
+                ]
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "fact"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "source_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "buyer_question": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 3,
+        "maxLength": 1000
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 1000
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "execute"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "option_id": {
+              "enum": [
+                "option_example"
+              ]
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "option_id": {
+              "type": "null"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "ask_buyer"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "buyer_question": {
+              "type": "string"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "buyer_question": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "RoleContract": {
+    "version": 2,
+    "roles": {
+      "lead": [
+        "brief",
+        "coordination"
+      ],
+      "supplier_intelligence": [
+        "research",
+        "qualification"
+      ],
+      "commercial_intelligence": [
+        "comparison"
+      ],
+      "supplier_engagement": [
+        "outreach"
+      ]
+    },
+    "capability_owner": {
+      "brief": "lead",
+      "coordination": "lead",
+      "research": "supplier_intelligence",
+      "qualification": "supplier_intelligence",
+      "comparison": "commercial_intelligence",
+      "outreach": "supplier_engagement"
+    },
+    "legacy_aliases": {
+      "brief": {
+        "role": "lead",
+        "capability": "brief"
+      },
+      "research": {
+        "role": "supplier_intelligence",
+        "capability": "research"
+      },
+      "qualification": {
+        "role": "supplier_intelligence",
+        "capability": "qualification"
+      },
+      "comparison": {
+        "role": "commercial_intelligence",
+        "capability": "comparison"
+      },
+      "outreach": {
+        "role": "supplier_engagement",
+        "capability": "outreach"
+      }
+    },
+    "task_capability": {
+      "brief": "brief",
+      "intake": "brief",
+      "rfq": "outreach",
+      "assessment": "qualification",
+      "clarification": "outreach",
+      "decision": "comparison",
+      "commercial_review": "comparison",
+      "commercial_extraction": "comparison",
+      "research_plan": "research",
+      "research_intake": "research",
+      "research_review": "research",
+      "lead_decision": "coordination",
+      "lead_review": "coordination"
+    },
+    "explicit_capability_tasks": {
+      "agent_conversation": [
+        "brief",
+        "research",
+        "qualification",
+        "outreach",
+        "comparison"
+      ]
+    },
+    "conversation_table_capabilities": [
+      "brief",
+      "qualification",
+      "outreach",
+      "comparison"
+    ],
+    "labels": {
+      "lead": "Sourcing Lead",
+      "supplier_intelligence": "Supplier Intelligence",
+      "commercial_intelligence": "Commercial Intelligence",
+      "supplier_engagement": "Supplier Engagement & Negotiation"
+    },
+    "capability_labels": {
+      "brief": "Brief & strategy",
+      "coordination": "Case coordination",
+      "research": "Research",
+      "qualification": "Qualification",
+      "comparison": "Commercial analysis",
+      "outreach": "Supplier engagement"
+    }
+  },
+  "ModelRequest": {
+    "task": "str",
+    "prompt": "str",
+    "response_schema": "dict[str, Any]",
+    "case_id": "str | None",
+    "prompt_version": "str",
+    "timeout_seconds": "int | None",
+    "reasoning_effort": "str | None",
+    "max_output_tokens": "int",
+    "agent": "str | None",
+    "operation_key": "str | None",
+    "requested_by": "str | None",
+    "retry_of": "str | None",
+    "session_id": "str | None",
+    "capability": "str | None",
+    "role_contract_version": "int"
+  },
+  "ModelResponse": {
+    "content": "dict[str, Any]",
+    "provider": "str",
+    "model_id": "str",
+    "model_version": "str | None",
+    "latency_ms": "int",
+    "input_units": "int | None",
+    "output_units": "int | None",
+    "cost": "str | None",
+    "budget_reservation_id": "str | None",
+    "cost_aed": "str | None",
+    "attempt_id": "str | None",
+    "finish_reason": "str | None",
+    "reasoning_units": "int | None",
+    "cached_input_units": "int | None",
+    "provider_total_units": "int | None",
+    "reasoning_accounting_anomaly": "bool"
+  }
+}

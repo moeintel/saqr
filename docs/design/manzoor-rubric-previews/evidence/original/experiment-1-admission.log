@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- /Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend/.venv/bin/python
+rootdir: /Users/moe/.codex/worktrees/saqr-e2e-contract-audit
+plugins: cov-7.1.0, anyio-4.15.1
+collecting ... collected 3 items
+
+../tests/integration/test_course_runtime_controls.py::test_atomic_account_capacity_and_case_budget PASSED [ 33%]
+../tests/integration/test_course_runtime_controls.py::test_concurrent_admission_is_serialized_and_case_keys_are_distinct PASSED [ 66%]
+../tests/integration/test_course_runtime_controls.py::test_queue_is_owned_bounded_idempotent_and_drainable PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-e2e-contract-audit/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/moe/.codex/visualizations/2026/11/01/01a195bf-71e2-77a0-bcee-864817882bea/assignment-2-v2/evidence/experiment-1-admission.xml -
+============================= slowest 10 durations =============================
+0.27s call     tests/integration/test_course_runtime_controls.py::test_atomic_account_capacity_and_case_budget
+0.22s call     tests/integration/test_course_runtime_controls.py::test_queue_is_owned_bounded_idempotent_and_drainable
+0.13s call     tests/integration/test_course_runtime_controls.py::test_concurrent_admission_is_serialized_and_case_keys_are_distinct
+0.05s setup    tests/integration/test_course_runtime_controls.py::test_atomic_account_capacity_and_case_budget
+0.05s setup    tests/integration/test_course_runtime_controls.py::test_queue_is_owned_bounded_idempotent_and_drainable
+0.05s setup    tests/integration/test_course_runtime_controls.py::test_concurrent_admission_is_serialized_and_case_keys_are_distinct
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+========================= 3 passed, 1 warning in 1.16s =========================
