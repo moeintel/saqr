@@ -1,0 +1,35 @@
+{
+  "authorization": "Current user request, quoted in APPROVAL.json, explicitly includes fixing anything missed in the running UI.",
+  "finding": "An Assignment layout completing after its panel is hidden sees zero geometry and can be retained as one page. Reopening a prepared document also invokes the lazy component before native panel visibility is committed.",
+  "before_browser": {
+    "errors": "[]",
+    "pages": 1,
+    "panel": "assignment-2"
+  },
+  "after_browser": {
+    "diagrams": 6,
+    "errors": "[]",
+    "pages": 14
+  },
+  "change": [
+    "Discard hidden page output and its count; retain the template for a fresh layout on return.",
+    "Commit native tab visibility before invoking activation callbacks.",
+    "Bump module cache versions."
+  ],
+  "focused_tests": "Three loading/activation regressions, including a failing predecessor reproduction and visible-layout reuse control.",
+  "fault_fixture": "Isolated preview only: explicit1.6-second layout delay, load-start/load-settled markers and delayed local fonts. No fixture delay or marker enters production code.",
+  "representations": [
+    "assignment-view.js",
+    "project-workspace.js",
+    "boot.js",
+    "index.html",
+    "assignment-loading.test.js",
+    "README, architecture/runbook/status/journey source hashes"
+  ],
+  "unchanged": [
+    "Canonical proposals/protocols",
+    "PDF,144 body blocks and six SVGs",
+    "98-topic source",
+    "Actual case/authority/accounting/permissions"
+  ]
+}

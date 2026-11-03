@@ -878,7 +878,7 @@
     root._proposalReader.activate(root.querySelector('[data-sourcing-panel]:not([hidden])')?.dataset.sourcingPanel||'implementation');
     disposeReadingNavigation=()=>root._proposalReader.destroy();
     const select = section => {
-      onNavigate?.(section);navigate(root,section);
+      navigate(root,section);onNavigate?.(section);
     };
     root._slidesDeck=window.MAAI_SOURCING_SLIDES.mount(root.querySelector('[data-sourcing-deck]'),{
       onProposal:()=>select('proposal'),
