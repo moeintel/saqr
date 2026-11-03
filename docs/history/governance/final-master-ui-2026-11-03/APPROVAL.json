@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-03",
+  "request": "double check main and the running app on 4363 against master v3.0 one last time, including the assignment PDF, six diagrams and all UI controls, and fix anything missed",
+  "predecessor_main": "06c31fff8014a07c59933d9913441b96f205d6b4",
+  "predecessor_runtime": "520a526870e8b329462388c0007afbd055295777",
+  "before": "Course Next selectsN01.02 in the URL; passive tracking reselectsN01.01 while the requested row remains visible. Workspace README incorrectly calls the Master downloadv2.7 and five sections.",
+  "after": "Keep a visible explicitly selected topic; resume normal tracking when scrolling elsewhere. Correct historicalv2.9 PDF/currentv3.0 screen provenance and six tiles.",
+  "required": [
+    "course-map-view.js topic observer",
+    "module cache versions in project-reference-views.js, boot.js, index.html",
+    "four regressions",
+    "README, architecture/runbook/status/journey source synchronization",
+    "merge fixes to main; controlled private UI upgrade preserving existing backend/case state"
+  ],
+  "excluded": [
+    "Master/NLP source and protocol revision",
+    "PDF, diagrams, evidence ZIP or98-topic content regeneration",
+    "other private-backend promotion to main",
+    "AI/research/supplier/purchase action, new allowance or source permission",
+    "original dirty working-folder edits"
+  ]
+}

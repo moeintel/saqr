@@ -1,6 +1,6 @@
 import {ROLE_ROSTER} from '../agents/roles.js';
 const guideKey=role=>({lead:'brief',supplier_intelligence:'research',commercial_intelligence:'commercial',supplier_engagement:'outreach'}[role]);
-import {mountOriginalCourseMap} from './course-map-view.js';
+import {mountOriginalCourseMap} from './course-map-view.js?v=20261103-course-scroll';
 import {renderAgentGuide,resolveAgentGuide} from '../agents/guide-view.js';
 import {agentGuide} from '../agents/guide-content.js';
 import {agentAvatar} from '../agents/personas.js';
