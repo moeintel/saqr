@@ -45,7 +45,7 @@ export function recordedJourney(caseData) {
     Boolean((caseData.requirements?.requirements || caseData.current_requirements || []).length || caseData.goal_first?.facts?.length || completedSteps.has("brief")),
     Boolean((caseData.suppliers || []).length || activity.research || completedSteps.has("research")),
     Boolean(hasQualification || activity.qualification || completedSteps.has("qualification")),
-    Boolean((caseData.messages || []).length || (caseData.quotations || []).length || completedSteps.has("outreach")),
+    Boolean((caseData.messages || []).length || (caseData.quotations || []).length || (caseData.drafts || []).some(draft => ["rfq", "clarification"].includes(draft.surface) && ["proposed", "applied"].includes(draft.status)) || completedSteps.has("outreach")),
     Boolean(caseData.latest_decision_package && !caseData.latest_decision_package.is_stale || completedSteps.has("comparison")),
   ];
   const packageData = caseData.latest_decision_package;

@@ -225,6 +225,8 @@ The structural repair checkpoint used offline HTTP responses and native workflow
 
 A separately authorized explicit minute increase applies to paused unified investigations as well as goal-first Research. Remaining time is first clipped to the actual old deadline. Added minutes extend `max(now, old deadline)` by exactly that amount; adding requests alone cannot revive an expired time window. Existing usage and the current investigation identity remain. Increasing the allowance does not resume work: the next native action is explicit. A delegated child cannot enlarge its parent envelope. The latest prototype’s five-minute allocation stayed below its unchanged whole-run deadline.
 
+After an explicit increase, the Research report shows the current reviewed request allowance and deadline. The initial authorization stays in native history; prior usage and separate source/collection restrictions still apply.
+
 Review delegation displays the decision with the greatest native admission slot, independent of the opaque keys’ serialization order. Its latest reviewed wording still does not override the visible native buyer stop or grant supplier authority.
 
 
