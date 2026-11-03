@@ -1,0 +1,43 @@
+{
+  "user_request": "let me be able to drag and change the place of tiles as well from ui dunamically",
+  "before": "Six fixed tile slots; keyboard arrows follow original static order.",
+  "after": "Drag a tile onto another slot, or use Alt+arrows; DOM/grid/ordinary keyboard order stay consistent. Browser-local preference survives reload; reset restores default order.",
+  "predecessor_commit": "60545185ca21a8c8e105ef5007d78d181483ab27",
+  "required": [
+    "web/src/ai-project/tile-order.js",
+    "web/src/ai-project/tile-order.css",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/project-workspace.js",
+    "web/src/ai-project/README.md",
+    "web/tests/project-tile-order.test.js",
+    "web/package.json"
+  ],
+  "required_sync": [
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "docs/implementation-status.md",
+    "docs/journey-map/SOURCE.json"
+  ],
+  "preserved": [
+    "Tile IDs, original numeric labels, destinations, selected tab and document contents",
+    "Master/NLP, PDFs, tender policy and private case/accounting",
+    "No backend or external-action permission changes"
+  ],
+  "before_sha256": {
+    "web/src/ai-project/tile-order.js": "857b917b7fc433c1bb91c745094ac62d616d88be791a22005a86388bbfa858c0",
+    "web/src/ai-project/tile-order.css": "cef26740508e33315a2c9f63a91c714df476bb6b85b43b223c64145a2da378cd",
+    "web/src/ai-project/boot.js": "384a4189512d5243dab323c97c381d67acb1f5e8eac52e67b5004f5c4e38ecdb",
+    "web/src/ai-project/index.html": "57f89a621af0d53a53b5e771979e646201cb1fe22e78ddc5a0a78705d7c931a1",
+    "web/src/ai-project/project-workspace.js": "37f9f7e57dcf28a6fdc8c906e5e674976fcd5f0ae2b9b1c20a66cb026ed4850d",
+    "web/src/ai-project/README.md": "73fe1e73e17bc8f79444d149239df2f4eb049a8b5e948487dfacd9afe38f3007",
+    "web/package.json": "a87e48c293ba0b6a697063fb92f41db42ed0d3ee43e4c3862ab53999cd8379bf"
+  },
+  "excluded": [
+    "Free-floating tiles outside the existing grid",
+    "Account/device synchronization",
+    "Model/source/supplier actions",
+    "PDF generation",
+    "Main merge or push"
+  ]
+}

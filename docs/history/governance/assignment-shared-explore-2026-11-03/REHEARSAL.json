@@ -1,0 +1,40 @@
+{
+  "status": "passed on isolated app copy",
+  "web_passed": 1134,
+  "syntax_and_build": "passed",
+  "default_comparison": {
+    "document_x": 243.9930725097656,
+    "document_width": 793.6979370117188,
+    "rail_x": 1056.5799560546875,
+    "rail_width": 328.9757080078125,
+    "gap": 18.9,
+    "shared_heading_font": "700 9.45px/12.285px Proposal Inter",
+    "shared_link_grid": true,
+    "shared_link_font_size": 9.975,
+    "ANLP_alignment_match": true
+  },
+  "actual_desktop_widths": [
+    1422,
+    1184,
+    1024
+  ],
+  "all_widths": {
+    "pages": 14,
+    "right_rail": true,
+    "page_and_rail_fit": true,
+    "contents": 11
+  },
+  "annex_clearance_above_header_px": 20.5,
+  "ANLP_return_restores_contents": true,
+  "resizing_across_native_breakpoint_retains_contents": true,
+  "viewport_override": "reset",
+  "cover": "Mohammad Abu Jafar \u00b7 Prof. Manzoor \u00b7 3 November 2026 \u00b7 Master v3.0",
+  "original_body_blocks": 144,
+  "original_svg_figures": 6,
+  "PDF_generated": false,
+  "preview_repairs": [
+    "Shared compact styles initially stacked the index; an Assignment-only override preserves the approved right rail.",
+    "Use scrollIntoView with a scale-correct header margin so both native scroll containers and window scrolling work.",
+    "Refresh contents when the shared index is rebuilt on navigation or resize."
+  ]
+}

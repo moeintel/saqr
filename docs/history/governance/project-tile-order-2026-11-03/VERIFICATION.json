@@ -1,0 +1,81 @@
+{
+  "status": "passed: native drag, keyboard, persistence, reset and closed private activation",
+  "runtime_commit": "515b3de299f1ae1bea3e6cbeb76d49be9c5dcba5",
+  "web_passed": 1141,
+  "new_web_tests": 7,
+  "syntax_and_build": "passed",
+  "immutable_documentation_passed": 25,
+  "backend_unchanged": {
+    "frozen_files": 434,
+    "prior_passed": 3381,
+    "existing_skips": 2
+  },
+  "package": {
+    "commit": "515b3de299f1ae1bea3e6cbeb76d49be9c5dcba5",
+    "tracked_files": 13843,
+    "symlinks": 40,
+    "all_git_blob_matches": true,
+    "full_backend_frozen_matches": 434
+  },
+  "operation": {
+    "status": "passed",
+    "commit": "515b3de299f1ae1bea3e6cbeb76d49be9c5dcba5",
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1513,
+    "protected_tables_exact": 25,
+    "changed_live_tables": [
+      "principals"
+    ],
+    "case_policy_and_all_facts_exact": true,
+    "authority_version": 4,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "running_checks": {
+    "read_routes": 13,
+    "served_assets": 13,
+    "master_source_exact": true,
+    "protected_hashes": 89,
+    "companion_databases_exact": 14,
+    "original_source_mailbox_and_core_records_exact": true,
+    "original_model_rows": 71,
+    "new_model_calls": 0,
+    "unknown_facts_still_null": 7,
+    "existing_sow_requirements": 98,
+    "matrix_criteria": 6,
+    "all_actual_supplier_scores_pending": 4,
+    "native_assessment_rows": 0,
+    "new_supplier_messages": 0,
+    "decision": "incomplete/HOLD",
+    "qualified_suppliers": 0,
+    "comparable_offers": 0,
+    "control": "draining",
+    "AI": "session_closed",
+    "served_commit": "515b3de299f1ae1bea3e6cbeb76d49be9c5dcba5"
+  },
+  "served_reader_and_tile_assets": 14,
+  "browser": {
+    "port": 4363,
+    "actual_mouse_drag": "AIP slot6\u21921; DOM/grid changed and Course map stayed selected",
+    "reload": "Custom order retained",
+    "keyboard": "Alt+Right moved tile without opening it; plain Right opened the correct next visual tile",
+    "reset": "Original order restored and retained after reload; Course map left open",
+    "console_errors_or_warnings": 0,
+    "browser_preference_only": true,
+    "selected_view_and_original_order_restored": true
+  },
+  "preserved": [
+    "Master v3.0/NLP, document body, diagrams and exports",
+    "All98 confirmed SOW requirements and seven pending/null facts",
+    "Tender authority, all original source/accounting records and stopped allowances",
+    "No new model, source collection, supplier message or purchase"
+  ],
+  "main_merge_or_push": false
+}

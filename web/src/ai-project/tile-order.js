@@ -1,0 +1,101 @@
+// Browser-only presentation preference. Tile identities, routes and document content stay fixed.
+export const tileOrderKey='saqr.projectTileOrder.v1';
+
+export function normalizeTileOrder(value,defaults) {
+  if(!Array.isArray(value)||value.some(id=>typeof id!=='string'||!defaults.includes(id))||new Set(value).size!==value.length)return [...defaults];
+  return [...value,...defaults.filter(id=>!value.includes(id))];
+}
+export function moveTile(order,source,target) {
+  const from=order.indexOf(source),to=order.indexOf(target);
+  if(from<0||to<0||from===to)return [...order];
+  const moved=[...order];moved.splice(from,1);moved.splice(to,0,source);return moved;
+}
+export function loadTileOrder(defaults,storage) {
+  try{return normalizeTileOrder(JSON.parse(storage.getItem(tileOrderKey)),defaults);}catch{return [...defaults];}
+}
+export function saveTileOrder(order,storage) {
+  try{storage.setItem(tileOrderKey,JSON.stringify(order));return true;}catch{return false;}
+}
+
+export function mountProjectTileOrder(root) {
+  const list=root.querySelector('.sourcing-tabs');
+  if(!list||list.dataset.reorderReady)return;
+  list.dataset.reorderReady='true';
+  const tiles=[...list.querySelectorAll('[data-sourcing-tab]')];
+  const defaults=tiles.map(tile=>tile.dataset.sourcingTab);
+  const byId=new Map(tiles.map(tile=>[tile.dataset.sourcingTab,tile]));
+  let storage;try{storage=window.localStorage;}catch{ /* Session reordering still works. */ }
+  let order=loadTileOrder(defaults,storage),dragging=null,ignoreClickBefore=0;
+  const help=document.createElement('span');help.id='project-tile-order-help';help.className='project-tile-order-help';
+  help.textContent='Click a tile to open it. Drag onto another tile to reorder. Use Alt plus the arrow keys to move a focused tile.';
+  const status=document.createElement('p');status.className='project-tile-order-status';status.setAttribute('role','status');
+  const reset=document.createElement('button');reset.type='button';reset.className='project-tile-order-reset';reset.textContent='Reset tile order';reset.title='Restore the original tile positions';
+  list.after(help,reset,status);
+  const announce=(message,error=false)=>{status.textContent=message;status.classList.toggle('is-error',error);};
+  function apply(next) {
+    order=next;
+    for(const id of order){
+      const tile=byId.get(id);
+      // Override the original fixed slots, allowing grid auto-placement to follow DOM order.
+      tile.style.setProperty('grid-column','auto','important');tile.style.setProperty('grid-row','auto','important');
+      list.append(tile);
+    }
+    reset.hidden=order.every((id,index)=>id===defaults[index]);
+    root._proposalReader?.refresh();
+  }
+  function commit(next,message) {
+    apply(next);
+    const saved=saveTileOrder(order,storage);
+    announce(saved?message+' Saved in this browser.':message+' For this visit only; browser storage is unavailable.',!saved);
+  }
+  const tileAt=event=>{
+    const tile=event.target.closest('[data-sourcing-tab]');return tile&&list.contains(tile)?tile:null;
+  };
+  const clearTargets=()=>tiles.forEach(tile=>tile.classList.remove('project-tile-drop'));
+  const cleanup=()=>{dragging=null;clearTargets();tiles.forEach(tile=>tile.classList.remove('project-tile-dragging'));};
+  for(const tile of tiles){
+    tile.draggable=true;tile.title='Click to open. Drag to reorder. Alt + arrow keys move this tile.';
+    tile.setAttribute('aria-describedby',[tile.getAttribute('aria-describedby'),help.id].filter(Boolean).join(' '));
+    const grip=document.createElement('span');grip.className='project-tile-grip';grip.setAttribute('aria-hidden','true');grip.textContent='⠿';tile.append(grip);
+  }
+  list.addEventListener('dragstart',event=>{
+    const tile=tileAt(event);if(!tile)return;
+    dragging=tile.dataset.sourcingTab;tile.classList.add('project-tile-dragging');
+    if(event.dataTransfer){event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',dragging);}
+  });
+  list.addEventListener('dragover',event=>{
+    const target=tileAt(event);if(!dragging||!target)return;
+    event.preventDefault();if(event.dataTransfer)event.dataTransfer.dropEffect='move';
+    clearTargets();if(target.dataset.sourcingTab!==dragging)target.classList.add('project-tile-drop');
+  });
+  list.addEventListener('dragleave',event=>{if(!list.contains(event.relatedTarget))clearTargets();});
+  list.addEventListener('drop',event=>{
+    const target=tileAt(event);if(!dragging||!target)return;
+    event.preventDefault();const source=dragging,destination=target.dataset.sourcingTab;
+    if(source!==destination){
+      commit(moveTile(order,source,destination),'Tile moved to position '+(order.indexOf(destination)+1)+'.');
+      byId.get(source).focus({preventScroll:true});
+    }
+    ignoreClickBefore=Date.now()+300;cleanup();
+  });
+  list.addEventListener('dragend',cleanup);
+  list.addEventListener('click',event=>{
+    if(dragging||Date.now()<ignoreClickBefore){event.preventDefault();event.stopImmediatePropagation();}
+  },true);
+  list.addEventListener('keydown',event=>{
+    if(!event.altKey||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;
+    const tile=tileAt(event);if(!tile)return;
+    event.preventDefault();event.stopPropagation();
+    const columns=getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length||3;
+    const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[event.key];
+    const destination=order.indexOf(tile.dataset.sourcingTab)+step;
+    if(destination<0||destination>=order.length)return;
+    commit(moveTile(order,tile.dataset.sourcingTab,order[destination]),'Tile moved to position '+(destination+1)+'.');
+    tile.focus({preventScroll:true});
+  });
+  reset.addEventListener('click',()=>{
+    commit([...defaults],'Original tile order restored.');
+    list.querySelector('[aria-selected="true"]')?.focus({preventScroll:true});
+  });
+  apply(order);
+}

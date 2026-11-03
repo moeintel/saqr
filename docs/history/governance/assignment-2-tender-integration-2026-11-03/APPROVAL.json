@@ -1,0 +1,33 @@
+{
+  "source_chat": "Architecture Assignment",
+  "source_thread": "01a195bf-71e2-77a0-bcee-864817882bea",
+  "question": "The reader update is tested and the patch applies cleanly to the other agent\u2019s final release. May I send it to \u201cAudit project integrity and drift\u201d so that agent can add the Assignment 2 reader and renamed NLP tile to the same app on port4363?",
+  "answer": "Yes, send the patch for port4363",
+  "verified_from_native_chat": true,
+  "patch_sha256": "21f32775dfcb8bb461d997f28c0c666a5cd99cb28add3e45a2fba0018e0b6f46",
+  "predecessor_commit": "312ece0d",
+  "scope": [
+    "web/src/ai-project/project-workspace.js",
+    "web/src/ai-project/assignment-view.js",
+    "web/src/ai-project/assignment-2.css",
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/README.md",
+    "web/tests/assignment-2.test.js",
+    "web/tests/project-reference-views.test.js",
+    "web/src/ai-project/assets/assignment-2/compact.css",
+    "web/src/ai-project/assets/assignment-2/index.html",
+    "web/src/ai-project/assets/assignment-2/SOURCE.json",
+    "web/src/ai-project/assets/assignment-2/paginate.js",
+    "web/src/ai-project/assets/assignment-2/saqr-assignment-2-submission.zip",
+    "web/src/ai-project/assets/assignment-2/fonts/Inter-Regular.ttf",
+    "web/src/ai-project/assets/assignment-2/fonts/Cinzel-Variable.ttf"
+  ],
+  "excluded": [
+    "Backend/database/case behavior changes",
+    "AI, source, supplier and purchase actions",
+    "Master v3.0 or NLP assessment content changes",
+    "PDF generation",
+    "Main merge or push"
+  ]
+}

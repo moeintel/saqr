@@ -1,0 +1,97 @@
+{
+  "status": "passed: approved navigation patch, package, controlled private activation and actual browser journeys",
+  "runtime_commit": "315b77fbc48d9fd08fc45058f06dd7ad9e14110a",
+  "web_tests_passed": 1134,
+  "syntax_and_build": "passed",
+  "immutable_documentation_checks": 25,
+  "full_backend_unchanged": {
+    "frozen_files_match": 434,
+    "prior_passed": 3381,
+    "existing_skips": 2
+  },
+  "package": {
+    "commit": "315b77fbc48d9fd08fc45058f06dd7ad9e14110a",
+    "tracked_files": 13823,
+    "symlinks": 40,
+    "all_git_blob_matches": true,
+    "full_backend_frozen_matches": 434
+  },
+  "operation": {
+    "status": "passed",
+    "commit": "315b77fbc48d9fd08fc45058f06dd7ad9e14110a",
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1507,
+    "protected_tables_exact": 25,
+    "changed_live_tables": [
+      "principals"
+    ],
+    "case_policy_and_all_facts_exact": true,
+    "authority_version": 4,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "running_native_checks": {
+    "read_routes": 13,
+    "served_assets": 13,
+    "master_source_exact": true,
+    "protected_hashes": 89,
+    "companion_databases_exact": 14,
+    "original_source_mailbox_and_core_records_exact": true,
+    "original_model_rows": 71,
+    "new_model_calls": 0,
+    "unknown_facts_still_null": 7,
+    "existing_sow_requirements": 98,
+    "matrix_criteria": 6,
+    "all_actual_supplier_scores_pending": 4,
+    "native_assessment_rows": 0,
+    "new_supplier_messages": 0,
+    "decision": "incomplete/HOLD",
+    "qualified_suppliers": 0,
+    "comparable_offers": 0,
+    "control": "draining",
+    "AI": "session_closed",
+    "served_commit": "315b77fbc48d9fd08fc45058f06dd7ad9e14110a"
+  },
+  "reader_assets": {
+    "status": "passed",
+    "reader_routes": 12,
+    "all_served_candidate_hashes_match": true,
+    "served_commit": "315b77fbc48d9fd08fc45058f06dd7ad9e14110a",
+    "source_and_diagrams_unchanged": true
+  },
+  "browser": {
+    "actual_port": 4363,
+    "actual_desktop_widths": [
+      1422,
+      1184,
+      1024
+    ],
+    "sidebar": "right and sticky; within viewport",
+    "document": "14 physical pages retained and screen-fitted",
+    "labels": [
+      "06 AIP Assignment #2",
+      "02 ANLP Assignment #1"
+    ],
+    "annex_navigation": "correct heading remains visible; same assignment route retained",
+    "switch_to_ANLP": "ANLP visible; Assignment2 has hidden and display:none",
+    "return_and_reload": "correct selected tile,14 pages and right sidebar",
+    "viewport_override": "reset;1422x800 restored",
+    "console_errors_or_warnings": 0,
+    "settled_screenshot": "retained privately"
+  },
+  "preserved": [
+    "Original document prose, tables, six SVGs and evidence bundle",
+    "Master v3.0 and NLP assessment source",
+    "Tender policy authority v4,98 confirmed requirements and seven unknown/null facts",
+    "All original sourcing/model/budget rows and stopped allowances",
+    "No new PDF, inference, source collection, supplier message or purchase"
+  ],
+  "main_merge_or_push": false
+}

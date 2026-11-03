@@ -1,0 +1,150 @@
+{
+  "phase": "passed; immutable release active and browser verified",
+  "web_tests": 1145,
+  "focused_download_regressions": 4,
+  "syntax_and_build": "passed",
+  "master_and89_protected_hashes": "exact",
+  "unchanged_backend_baseline_files": 434,
+  "backend_baseline": "3381 passed;2 existing skips, no backend change",
+  "pdf": {
+    "pages": 14,
+    "A4": true,
+    "text_blocks": 265,
+    "figures": 6,
+    "tagged": true,
+    "embedded_fonts": true,
+    "exact_attachment": true,
+    "outside_page_words": 0,
+    "footer_overlap_words": 0,
+    "all19_original_archive_entries_exact": true
+  },
+  "visual_review": "All14 pages/contact sheet; detailed diagram pages4,5,6,7,9; no clipping or missing glyph observed",
+  "preview": "14 pages, no layout errors; artwork display block/opacity0.55/width328.96; specific Assignment PDF and hidden archived PPT",
+  "runtime": "Immutable520a5268 on127.0.0.1:4363; no key, model/worker or live action",
+  "scope": "Approved assignment export/controls only; no proposal/body/diagram/AI/case action",
+  "code_commit": "520a526870e8b329462388c0007afbd055295777",
+  "native_documentation_checks": 25,
+  "package": {
+    "commit": "520a526870e8b329462388c0007afbd055295777",
+    "tracked_blobs_exact": 13899,
+    "symlinks_exact": 40,
+    "baseline_files_exact": 434,
+    "web": "check/1145 tests/build passed",
+    "native_documentation": "25 passed",
+    "test_invocation_correction": "Native tests are under repository-root tests/, not backend/tests/; rerun passed without source change."
+  },
+  "closed_cutover": {
+    "status": "passed",
+    "commit": "520a526870e8b329462388c0007afbd055295777",
+    "pid": 41849,
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1515,
+    "protected_tables_exact": 25,
+    "changed_live_tables": [
+      "principals"
+    ],
+    "case_policy_and_all_facts_exact": true,
+    "authority_version": 4,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "running": {
+    "read_routes": 13,
+    "served_assets": 13,
+    "master_source_exact": true,
+    "protected_hashes": 89,
+    "companion_databases_exact": 14,
+    "original_source_mailbox_and_core_records_exact": true,
+    "original_model_rows": 71,
+    "new_model_calls": 0,
+    "unknown_facts_still_null": 7,
+    "existing_sow_requirements": 98,
+    "matrix_criteria": 6,
+    "all_actual_supplier_scores_pending": 4,
+    "native_assessment_rows": 0,
+    "new_supplier_messages": 0,
+    "decision": "incomplete/HOLD",
+    "qualified_suppliers": 0,
+    "comparable_offers": 0,
+    "control": "draining",
+    "AI": "session_closed",
+    "served_commit": "520a526870e8b329462388c0007afbd055295777"
+  },
+  "served_reader_assets": 16,
+  "browser_downloads_sha256_exact": 2,
+  "pdf_geometry": {
+    "pages": 14,
+    "outside_page_words": 0,
+    "body_footer_overlap_words": 0,
+    "vector_drawing_counts": [
+      50,
+      54,
+      53,
+      50,
+      36,
+      67,
+      45,
+      35,
+      53,
+      52,
+      27,
+      26,
+      40,
+      9
+    ]
+  },
+  "browser": {
+    "direct_entry": {
+      "artwork": {
+        "display": "block",
+        "opacity": "0.55",
+        "width": 328.9583435058594
+      },
+      "byline": "Mohammad Abu Jafar · Prof. Manzoor · 3 November 2026 · Master v3.0",
+      "errors": "[]",
+      "exploreLinks": 11,
+      "pages": 14,
+      "panel": "assignment-2",
+      "pdf": "/src/ai-project/assets/assignment-2/saqr-aip-assignment-2-2026-11-03.pdf",
+      "pptVisible": "none",
+      "tileOrder": [
+        "implementation",
+        "nlp-proposal",
+        "appendix",
+        "agents",
+        "course-map",
+        "assignment-2"
+      ]
+    },
+    "tab_targets": "Assignment, Master and NLP correct; return/reload correct",
+    "annex_C": {
+      "target": "validation",
+      "top": 253.35,
+      "headerBottom": 233.32
+    },
+    "compact_desktop": {
+      "viewport": 1184,
+      "artworkWidth": 176.4,
+      "exploreWidth": 176.4,
+      "pages": 14,
+      "errors": [],
+      "horizontalOverflow": false
+    },
+    "viewport_reset": true,
+    "tile_order_preserved": true
+  },
+  "historical19_page_pdf_sha256_exact": true,
+  "exclusions": [
+    "No canonical proposal/body/diagram/protocol revision",
+    "No private data/key/database committed",
+    "No AI/source/supplier action or allowance change",
+    "No main merge or push"
+  ]
+}

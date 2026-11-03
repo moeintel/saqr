@@ -1,0 +1,39 @@
+{
+  "user_request": "explore is still not like other tabs, ensure alighment, also no need to mention CPA CFE, also add manzoor name",
+  "before": "Assignment-only190px rail,22px gap, separate typography; cover lists CPA,CFE and no named professor.",
+  "after": "Use the existing shared Explore rail/grid/type/current-section behavior; cover lists Mohammad Abu Jafar and Prof. Manzoor.",
+  "predecessor_commit": "0563bf29c6a9de7361046a968b3620d468b67222",
+  "required_source_files": [
+    "web/src/ai-project/project-workspace.js",
+    "web/src/ai-project/assignment-view.js",
+    "web/src/ai-project/assignment-2.css",
+    "web/src/ai-project/assets/assignment-2/index.html",
+    "web/src/ai-project/assets/assignment-2/SOURCE.json",
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/README.md"
+  ],
+  "required_sync": [
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "docs/journey-map/SOURCE.json"
+  ],
+  "before_sha256": {
+    "web/src/ai-project/project-workspace.js": "5cb384cdf6bdfd1c6154282914d13478c448d7c4f8b86f0e7b56f24a5e531c22",
+    "web/src/ai-project/assignment-view.js": "e7ece7e9d0151ce1ed621b78e65a7da9a82bd67c3f159f1bf6ab21953f2b8799",
+    "web/src/ai-project/assignment-2.css": "b4575bbc31200884789602a8b98598c1c0226146077336c0ef5f4e948e94687a",
+    "web/src/ai-project/assets/assignment-2/index.html": "c51fe95d85f10002ebb1b2f6a94b1e0985a49c3d8198396b1e3e8766b9b88760",
+    "web/src/ai-project/assets/assignment-2/SOURCE.json": "0c47e16b2548a643a22a716835133cc2b54659d191d46b84bc9f8dd73193e3f3",
+    "web/src/ai-project/index.html": "07af7374fb05c4d787e90da62ac65f5189744f52d6951311ccb3f58cc4c94af8",
+    "web/src/ai-project/boot.js": "2f0db79022493746438161f70a96f93c823fac95f80e6224f46fe8e0e71af7bb",
+    "web/src/ai-project/README.md": "ef7292bae620beda8dcf98773c7774dc94ee4103d0ec75fbedf8cff4083d42f3"
+  },
+  "excluded": [
+    "Master/NLP canonical sources and all document body sections/diagrams",
+    "Existing PDF and evidence-bundle bytes",
+    "Tender policy/case facts/permissions/accounting",
+    "AI/source/supplier actions",
+    "Main merge/push"
+  ]
+}

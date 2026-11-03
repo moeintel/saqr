@@ -11,21 +11,21 @@ const read=name=>readFileSync(new URL(name,root),'utf8');
 const map=JSON.parse(read('docs/course-map/2026-10-24/map.json'));
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 
-test('all five project destinations are native panels with one selected tab on direct entry',()=>{
+test('all six project destinations are native panels with one selected tab on direct entry',()=>{
  const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
  const workspace=context.window.MAAI_PROJECT_WORKSPACE;
- for(const section of ['implementation','nlp-proposal','appendix','agents','course-map']){
+ for(const section of ['implementation','nlp-proposal','appendix','agents','course-map','assignment-2']){
   assert.equal(workspace.sectionId(section),section);
   const html=workspace.render({section});
-  assert.equal((html.match(/role="tab"/g)||[]).length,5);
+  assert.equal((html.match(/role="tab"/g)||[]).length,6);
   assert.equal((html.match(/aria-selected="true"/g)||[]).length,1);
   assert.match(html,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
   assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
   assert.doesNotMatch(html,/project-reference-links|<iframe|<(?:details|summary)\b/);
   assert.doesNotMatch(html,/data-product-identity/);
   assert.match(html,/data-sourcing-tab="implementation"[^>]*><span>01<\/span> <strong>Project Proposal<\/strong>/);
-  assert.match(html,new RegExp('data-proposal-subtitle'+(['agents','course-map'].includes(section)?' hidden':'')+'>AI that researches markets'));
+  assert.match(html,new RegExp('data-proposal-subtitle'+(['agents','course-map','assignment-2'].includes(section)?' hidden':'')+'>AI that researches markets'));
   assert.match(html,new RegExp('data-project-agent-navigation'+(section==='agents'?'':' hidden')+'></div>'));
   assert.match(html,/data-sourcing-tab="agents"[^>]*><span>04<\/span> <strong>SAQR's Agents<\/strong>/);
   assert.match(html,new RegExp('data-course-introduction'+(section==='course-map'?'':' hidden')+'>'));
@@ -48,7 +48,7 @@ test('all five project destinations are native panels with one selected tab on d
   assert.equal(downloads.length,2);
   for(const [,attributes,body] of downloads){
    assert.match(body,/<svg[^>]*class="project-download-artwork"[^>]*aria-hidden="true"/);
-   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : ['nlp-proposal','appendix'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>v2\.9 PDF<\/span>/);
+   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : ['nlp-proposal','appendix','assignment-2'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>v2\.9 PDF<\/span>/);
    assert.match(attributes,/data-pdf-filename="[^"<>]+\.(?:pdf|pptx)"/);
   }
   assert.match(header,/role="status" aria-live="polite" data-pdf-status/);

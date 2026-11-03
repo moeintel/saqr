@@ -1,4 +1,6 @@
+import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261026-combined-agents';
+import {mountAssignmentView} from './assignment-view.js?v=20261103-shared-explore';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
@@ -151,12 +153,15 @@ try {
     }
   }, {capture:true});
   references=mountProjectReferenceViews(root,{preferences:()=>verifiedProfile||{}});
-  workspace.mount(root, {onNavigate:section=>{recordSection(section);references.activate(section);}});
+  const assignment=mountAssignmentView(root);
+  workspace.mount(root, {onNavigate:section=>{recordSection(section);references.activate(section);assignment.activate(section);}});
+  mountProjectTileOrder(root);
   references.activate(currentSection());
-  window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());});
+  assignment.activate(currentSection());
+  window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());assignment.activate(currentSection());});
   window.addEventListener('hashchange', () => {
     const params = new URLSearchParams(location.hash.slice(1));
-    if (params.has('project')) {workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());}
+    if (params.has('project')) {workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());assignment.activate(currentSection());}
   });
   await document.fonts.ready;
   host.focus({preventScroll:true});
