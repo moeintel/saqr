@@ -12,6 +12,7 @@ test('publication r2 extends the exact v3.1 Master and preserves both previous P
   const lock=json('docs/governance/reference-v3.1-publication-r2/SOURCE_LOCK.json');
   assert.equal(sha(read(lock.canonicalPath)),lock.canonicalSha256);
   assert.equal(sha(read(lock.unchangedCanonicalLock.path)),lock.unchangedCanonicalLock.sha256);
+  assert.equal(sha(read(lock.runtimePagination.path)),lock.runtimePagination.sha256);
   const before=json(lock.exports.retained_previous),after=json(lock.exports.current_edition);
   assert.equal(after.papers.proposal.pages,17);assert.equal(after.papers.assignment.pages,20);
   for(const record of [before,after])for(const paper of Object.values(record.papers))assert.equal(sha(read(paper.pdf.path)),paper.pdf.sha256);

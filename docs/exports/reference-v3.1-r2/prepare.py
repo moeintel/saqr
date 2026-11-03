@@ -14,7 +14,8 @@ def prepare():
     ASSETS.mkdir(parents=True,exist_ok=True)
     for folder in ['diagrams','figures']:shutil.copytree(OLD/folder,ASSETS/folder,dirs_exist_ok=True)
     shutil.copy2(REVIEW/'assignment-cover.svg',ASSETS/'assignment-cover.svg')
-    shutil.copy2(REVIEW/'paginate.js',ASSETS/'paginate.js')
+    runtime=json.loads((ROOT/'docs/governance/reference-v3.1-publication-r2/SOURCE_LOCK.json').read_text())['runtimePagination']
+    assert sha(ASSETS/'paginate.js')==runtime['sha256'],'Runtime paginator must match its publication lock'
     css=(REVIEW/'publication.css').read_text().replace('/src/assets/fonts/','../../../assets/fonts/').replace('/src/ai-project/assets/proposal-fonts/','../proposal-fonts/')
     # WeasyPrint 66 does not implement inset; explicit edges preserve the approved browser geometry.
     css+='\n.cover-sheet .page-content,.cover-content{top:0;right:0;bottom:0;left:0}\n'

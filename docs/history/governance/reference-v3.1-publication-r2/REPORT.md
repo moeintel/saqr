@@ -8,4 +8,6 @@ The rubric audit maps all proposal workbook criteria, earlier weighted criteria,
 
 All 37 PDF pages and the six full-size diagrams were inspected. Automated checks compare every rendered text block and diagram label to its PDF page, exact embedded source attachments, internal and portable source links, unchanged source fingerprints and public package contents. See VERIFICATION.json and the retained logs.
 
+Native verification additionally caught an SVG intrinsic-size race: a separate preload did not guarantee dimensions for newly cloned template nodes. The current runtime imports the actual nodes into the active document and decodes them before measuring. Both reader activations now run on hash/history navigation. Cold direct entry, rapid hidden-tab switches, Back/Forward and reload preserve 17/20 pages with no overflow; the approved preview sources and PDF page allocation remain unchanged.
+
 The closed private-app cutover and final deployed browser results are recorded separately after activation; no case facts, scores, usage, supplier actions or execution permissions are changed by this publication.

@@ -160,10 +160,10 @@ try {
   references.activate(currentSection());
   assignment.activate(currentSection());
   proposal.activate(currentSection());
-  window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());assignment.activate(currentSection());});
+  window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());});
   window.addEventListener('hashchange', () => {
     const params = new URLSearchParams(location.hash.slice(1));
-    if (params.has('project')) {workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());assignment.activate(currentSection());}
+    if (params.has('project')) {workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());}
   });
   await document.fonts.ready;
   host.focus({preventScroll:true});

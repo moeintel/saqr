@@ -175,19 +175,21 @@ export async function mountPublication(root = document) {
     owner.fonts.load('600 23px ProposalTitle'), owner.fonts.load('italic 16px ProposalItalic')
   ]);
   await owner.fonts.ready;
-  await Promise.all([...source.content.querySelectorAll('img')].map(async image => {
-    const preload = new Image(); preload.src = image.getAttribute('src'); await preload.decode();
-  }));
+  // Decode the very nodes we will measure. A separate preload does not guarantee
+  // that a newly cloned SVG has intrinsic dimensions during synchronous layout.
+  const sections = [...source.content.children].map(section => owner.importNode(section, true));
+  await Promise.all(sections.flatMap(section => [...section.querySelectorAll('img')])
+    .map(image => image.decode()));
   sheets.replaceChildren();
-  for (const section of source.content.children) {
+  for (const section of sections) {
     if (section.tagName !== 'SECTION') continue;
     if (section.hasAttribute('data-cover')) {
       newPage(); page.classList.add('cover-sheet');
-      const cover = section.cloneNode(true); cover.className = 'cover-content';
+      const cover = section; cover.className = 'cover-content';
       content.append(cover); continue;
     }
     if (!page || page.classList.contains('cover-sheet')) newPage();
-    const nodes = [...section.children].map(node => node.cloneNode(true));
+    const nodes = [...section.children];
     const title = owner.createElement('div'); title.className = 'section-heading'; title.id = section.id;
     while (nodes.length && (nodes[0].classList.contains('eyebrow') || /^H[12]$/.test(nodes[0].tagName))) title.append(nodes.shift());
     if (title.children.length) heading(title, nodes[0]);

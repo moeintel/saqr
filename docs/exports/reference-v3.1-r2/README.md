@@ -2,6 +2,8 @@
 
 The user approved the restored covers and current layouts on 4 November 2026: proposal 17 A4 pages; Assignment #2 20 pages including its matching cover. The exact canonical Master v3.1, source lock, questions, core, protocols, original cover and six diagram sources remain unchanged. Earlier publication files and export records remain at their original paths.
 
+The current reader paginator is tracked in the publication assets and pinned by the publication lock. It decodes the actual cloned image nodes before measuring, rather than relying on separate preloads, so native cold loads preserve the approved allocation. The approved preview module remains unchanged as review custody.
+
 `prepare.py` creates the successor static reader assets from the approved editable review. The browser page bodies in `proposal-pages.html` and `assignment-pages.html` are the settled allocation used by both the native reader and PDFs. Never reallocate or regenerate a changed design without its current approval.
 
 After verifying the approved page allocation, reproduce with the bundled Python and cached WeasyPrint 66.0:

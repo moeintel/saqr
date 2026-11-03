@@ -20,5 +20,10 @@
     "docs/design/publication-layout-2026-11-03/paginate.js": "abca4c3a205350316cf2c88b2f05d3c84e560b9d5afe498184cd9b20653dca3c"
   },
   "source_and_study_scope": "Only publication layout/reference changes. Canonical source, core, questions and study protocols remain exact.",
-  "private_runtime_scope": "Closed reader/code upgrade only; data, usage, allowances, unconfirmed facts and stopped gates preserved."
+  "private_runtime_scope": "Closed reader/code upgrade only; data, usage, allowances, unconfirmed facts and stopped gates preserved.",
+  "runtimePagination": {
+    "path": "web/src/ai-project/assets/publication-v3.1-r2/paginate.js",
+    "sha256": "3c6d3eedbc5d629f4b94fe85318f082750ada82717a38aa84e99c243aaf79ea7",
+    "correction": "Decode the actual cloned image nodes before measuring native page layout. Approved visual allocation and frozen PDF pages remain unchanged; original approved preview source remains exact."
+  }
 }

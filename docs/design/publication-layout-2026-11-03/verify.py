@@ -50,7 +50,7 @@ new=(HERE/'assignment-cover.svg').read_text()
 assert new==cover.read_text().replace('>PROJECT PROPOSAL<','>AIP ASSIGNMENT #2<').replace('SAQR — Project Proposal','SAQR — AIP Assignment #2')
 approved=json.loads((HERE/'APPROVAL.json').read_text())
 assert approved['layout_approval']=='Approve both layouts (Recommended)'
-allowed_files={'backend/src/saqr/api/documentation-files.json','docs/REPOSITORY_AUTHORITY.md','docs/architecture.md','docs/implementation-status.md','docs/runbook.md','web/src/ai-project/assignment-view.js','web/src/ai-project/project-presentation.js','web/src/ai-project/project-workspace.js','web/tests/master-map-alignment.test.js','web/tests/master-v31-adoption.test.js','web/tests/publication-layout.test.js'}
+allowed_files={'backend/src/saqr/api/documentation-files.json','docs/REPOSITORY_AUTHORITY.md','docs/architecture.md','docs/implementation-status.md','docs/runbook.md','web/src/ai-project/assignment-view.js','web/src/ai-project/boot.js','web/src/ai-project/project-presentation.js','web/src/ai-project/project-workspace.js','web/tests/master-map-alignment.test.js','web/tests/master-v31-adoption.test.js','web/tests/publication-layout.test.js'}
 allowed_prefixes=('docs/design/publication-layout-2026-11-03/','docs/exports/reference-v3.1-r2/','docs/history/governance/reference-v3.1-publication-r2/','web/src/ai-project/assets/publication-v3.1-r2/')
 changed=subprocess.check_output(['git','diff','--name-only','63a04b77'],cwd=ROOT,text=True).splitlines()
 changed+=subprocess.check_output(['git','ls-files','--others','--exclude-standard'],cwd=ROOT,text=True).splitlines()
