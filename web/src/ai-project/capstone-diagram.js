@@ -9,10 +9,21 @@ export const capstonePalette = [
   {id:'learning',label:'Learn',ink:'#276358',tint:'#fbf9f4',rule:'#d6d8d5'}
 ];
 const stageFamilies=[0,1,1,2,3,4,4,5];
+// Small, self-contained line symbols; labels retain the meaning without relying on glyph fonts.
+const stageSymbols = [
+  ['requirements','<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 9h6M9 13h6M9 17h4"/>'],
+  ['orchestrator','<rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v5M4 16v-3h16v3"/><rect x="1" y="16" width="6" height="6" rx="1"/><rect x="9" y="16" width="6" height="6" rx="1"/><rect x="17" y="16" width="6" height="6" rx="1"/>'],
+  ['intelligence','<circle cx="12" cy="12" r="4"/><circle cx="4" cy="4" r="2"/><circle cx="20" cy="4" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="20" r="2"/><path d="m6 6 3 3m6 0 3-3M6 18l3-3m6 0 3 3"/>'],
+  ['evaluation','<path d="M3 3v18h18M7 16v-5m5 5V7m5 9v-8M5 8l6-4 5 1 5-3"/>'],
+  ['governance','<path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5l8-3Z"/><path d="m8 12 3 3 5-6"/>'],
+  ['serving','<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.1M7 17.5h.1M13 6.5h5M13 17.5h5M12 10v4"/>'],
+  ['gpu','<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M8 1v4m4-4v4m4-4v4M8 19v4m4-4v4m4-4v4M1 8h4m-4 4h4m-4 4h4m14-8h4m-4 4h4m-4 4h4"/>'],
+  ['learning','<path d="M20 8a9 9 0 0 0-16-2L2 9m0-6v6h6m-4 7a9 9 0 0 0 16 2l2-3m0 6v-6h-6M8 14l3-4 3 2 3-4"/>']
+];
 
 export function renderCapstoneDiagram(data) {
   const out=[],nodes=new Map(),left=76,span=1024,centre=588,stages=[];
-  const text=(value,x,y,size=18.5,kind='body')=>`<text class="${kind}" x="${x}" y="${y}" font-size="${size}">${esc(value)}</text>`;
+  const text=(value,x,y,size=16.5,kind='body')=>`<text class="${kind}" x="${x}" y="${y}" font-size="${size}">${esc(value)}</text>`;
   const edge=(d,kind='edge',arrow=true,meta={})=>{
     const marker=kind==='feedback-edge'?'feedback':kind==='response-edge'?'response':kind==='control-edge'?'control':kind==='hold-edge'?'hold':'data';
     const attrs=Object.entries(meta).map(([key,value])=>` data-${key}="${esc(value)}"`).join('');
@@ -20,7 +31,7 @@ export function renderCapstoneDiagram(data) {
   };
   const node=(stage,index,x,y,w,h,label,lines=[])=>{
     const source=data.stages[stage].cards[index],detail=source.slice(1).join(' · '),id=`${stage+1}-${index}`,tone=capstonePalette[stageFamilies[stage]].ink;
-    out.push(`<g data-capstone-node="${id}" data-capstone-title="${esc(source[0])}" data-capstone-detail="${esc(detail)}" data-capstone-tone="${tone}" tabindex="0" role="group" aria-label="${esc(source.join('. '))}"><title>${esc(source.join('. '))}</title><rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${text(label,x+14,y+26,22,'node-title')}${lines.map((line,i)=>text(line,x+14,y+49+i*24,18.5)).join('')}</g>`);
+    out.push(`<g data-capstone-node="${id}" data-capstone-title="${esc(source[0])}" data-capstone-detail="${esc(detail)}" data-capstone-tone="${tone}" tabindex="0" role="group" aria-label="${esc(source.join('. '))}"><title>${esc(source.join('. '))}</title><rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${text(label,x+14,y+24,19,'node-title')}${lines.map((line,i)=>text(line,x+14,y+45+i*22,16.5)).join('')}</g>`);
     const box={id,x,y,w,h,cx:x+w/2,cy:y+h/2,right:x+w,bottom:y+h};nodes.set(id,box);return box;
   };
   const row=(stage,indices,y,h,labels,bodies,flow=false)=>{
@@ -30,8 +41,8 @@ export function renderCapstoneDiagram(data) {
     return boxes;
   };
   function stage(index,y,h,build) {
-    const p=capstonePalette[stageFamilies[index]];
-    out.push(`<g id="capstone-stage-${index+1}" data-capstone-heading="" data-capstone-stage="${index+1}" data-family="${p.id}" tabindex="-1" style="--tone:${p.ink};--tint:${p.tint};--rule:${p.rule}" aria-label="${index+1}. ${esc(data.stages[index].title)}"><desc>${esc(data.stages[index].result||'')}</desc><rect class="stage" x="48" y="${y}" width="1080" height="${h}"/><path class="stage-rule" d="M48 ${y}H1128"/>${text(String(index+1).padStart(2,'0'),88,y+32,19,'stage-number')}${text(data.stages[index].title,112,y+32,26,'stage-title')}`);
+    const p=capstonePalette[stageFamilies[index]],[symbol,art]=stageSymbols[index];
+    out.push(`<g id="capstone-stage-${index+1}" data-capstone-heading="" data-capstone-stage="${index+1}" data-family="${p.id}" tabindex="-1" style="--tone:${p.ink};--tint:${p.tint};--rule:${p.rule}" aria-label="${index+1}. ${esc(data.stages[index].title)}"><desc>${esc(data.stages[index].result||'')}</desc><rect class="stage" x="48" y="${y}" width="1080" height="${h}" rx="8"/>${text(String(index+1).padStart(2,'0'),84,y+31,16.5,'stage-number')}<g class="stage-symbol" data-capstone-symbol="${symbol}" aria-hidden="true" transform="translate(108 ${y+12}) scale(.9)">${art}</g>${text(data.stages[index].title,144,y+31,23,'stage-title')}`);
     build(y+44);out.push('</g>');stages.push({top:y,bottom:y+h});
   }
   stage(0,72,108,y=>node(0,0,left,y,span,56,'Requirements Registry & Workload Specifications',['Models · Users · Latency · Quality · Throughput · SLOs · Budgets · Deployment constraints']));
@@ -57,7 +68,7 @@ export function renderCapstoneDiagram(data) {
     out.push(edge(`M${boxes[1].right+3} ${boxes[1].cy}H${boxes[2].x-4}`,'control-edge',true,{connector:'approved-plan',source:'5-1',target:'5-2',condition:'approved'}));
     const holdY=y+80;
     out.push(edge(`M${centre} ${boxes[1].bottom+1}V${holdY-3}`,'hold-edge',true,{connector:'approval-hold',source:'5-1',target:'approval-hold',condition:'pending-or-rejected'}));
-    out.push(`<g data-capstone-hold=""><rect class="hold" x="366" y="${holdY}" width="444" height="24" rx="8"/>${text('Pending / rejected: keep current configuration',380,holdY+18,17,'hold-text')}</g>`);
+    out.push(`<g data-capstone-hold=""><rect class="hold" x="366" y="${holdY}" width="444" height="24" rx="8"/>${text('Pending / rejected: keep current configuration',380,holdY+17,15.5,'hold-text')}</g>`);
   });
   stage(5,1018,320,y=>{
     const routers=row(5,[0,1,2],y+6,72,['Client → API Gateway','NVIDIA Switchyard','NVIDIA Dynamo'],[['Auth · Admission · Rate limits'],['Model: quality · Task · Cost'],['KV locality · Queue · Health']],true);
@@ -65,14 +76,14 @@ export function renderCapstoneDiagram(data) {
     out.push(edge(`M${routers[2].cx} ${routers[2].bottom+2}V${engine.y-12}H${centre}V${engine.y-4}`,'edge',true,{source:'6-2',target:'6-3'}));
     const choiceY=engine.bottom+22;
     out.push(edge(`M${centre} ${engine.bottom+2}V${choiceY-13}`));
-    out.push(`<g data-serving-choice=""><path class="choice" d="M${centre} ${choiceY-12}L${centre+19} ${choiceY}L${centre} ${choiceY+12}L${centre-19} ${choiceY}Z"/>${text('OR',centre,choiceY+5,16,'choice-text')}${text('Selected serving layout',left,choiceY+6,17,'choice-label')}</g>`);
+    out.push(`<g data-serving-choice=""><path class="choice" d="M${centre} ${choiceY-12}L${centre+19} ${choiceY}L${centre} ${choiceY+12}L${centre-19} ${choiceY}Z"/>${text('OR',centre,choiceY+5,14.5,'choice-text')}${text('Selected serving layout',left,choiceY+6,15.5,'choice-label')}</g>`);
     const layouts=row(5,[4,5],y+204,64,['Aggregated Serving','Disaggregated Serving'],[['Prefill + decode on the same workers'],['Separate prefill/decode · KV transfer']]);
     layouts.forEach((a,i)=>out.push(edge(`M${centre+(i?19:-19)} ${choiceY}H${a.cx}V${a.y-4}`,'edge',true,{connector:'serving-alternative',source:'6-3',target:a.id,condition:i?'disaggregated':'aggregated'})));
   });
   stage(6,1356,110,y=>{
     node(6,0,left,y,span,32,'gpu-02 · 8 × NVIDIA A100 80GB',[]);
     const gap=10,w=(span-7*gap)/8;
-    out.push(`<g data-capstone-gpus="" aria-label="Eight GPU testbed">${Array.from({length:8},(_,i)=>`<rect class="gpu" x="${left+i*(w+gap)}" y="${y+36}" width="${w}" height="26" rx="5"/><text class="gpu-label" x="${left+i*(w+gap)+w/2}" y="${y+57}">GPU ${i}</text>`).join('')}</g>`);
+    out.push(`<g data-capstone-gpus="" aria-label="Eight GPU testbed">${Array.from({length:8},(_,i)=>`<rect class="gpu" x="${left+i*(w+gap)}" y="${y+36}" width="${w}" height="26" rx="5"/><text class="gpu-label" x="${left+i*(w+gap)+w/2}" y="${y+56}">GPU ${i}</text>`).join('')}</g>`);
   });
   stage(7,1484,210,y=>{
     const a=row(7,[0,1],y,68,['Telemetry & Monitoring','Historical Workload & Experiment Store'],[['Traces · Tokens · GPU/VRAM · TTFT/ITL · SLOs'],['Requirements · Traces · Configs · Outcomes']],true);
@@ -105,10 +116,10 @@ export function renderCapstoneDiagram(data) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1240 1754.2857" role="img" aria-labelledby="capstone-map-title capstone-map-description" data-capstone-diagram="">
     <title id="capstone-map-title">Agentic Inference Autopilot · Complete system architecture · One A4</title><desc id="capstone-map-description">${esc(data.introduction+' '+data.positioning+' '+data.objective)} Eight stages, 27 components and one A4. Solid arrows carry requests/data; dashed burgundy arrows configure serving after approval; green feedback returns from evaluation; navy tokens return from serving to the gateway. One serving layout is selected. Unapproved changes remain held. Hover or focus a component for its full specification.</desc>
     <defs>${marker('data','#7b858b')}${marker('control','#742d3e')}${marker('feedback','#276358')}${marker('response','#173b57')}${marker('hold','#742d3e')}</defs>
-    <style>svg{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fbf9f4}text{fill:#555b5e}.stage{fill:none;stroke:none}.stage-rule{stroke:#d6d8d5;stroke-width:1}.node{fill:#fff;stroke:#d6d8d5;stroke-width:1.1}.node-title{fill:#173b57;font-weight:600}.stage-title{fill:#173b57;font-weight:600}.stage-number{fill:var(--tone);text-anchor:middle;font-family:ui-monospace,monospace;font-weight:600}.edge{stroke:#7b858b;stroke-width:1.3;fill:none}.control-edge{stroke:#742d3e;stroke-width:1.5;stroke-dasharray:6 4;fill:none}.feedback-edge{stroke:#276358;stroke-width:1.5;stroke-dasharray:7 5;fill:none}.response-edge{stroke:#173b57;stroke-width:1.5;fill:none}.response-label{fill:#173b57;font:14px ui-monospace,monospace}.control-label{fill:#742d3e;font:14px ui-monospace,monospace}.hold{fill:#fbf9f4;stroke:#c9adb3;stroke-width:1}.hold-edge{stroke:#742d3e;stroke-width:1.3;fill:none}.hold-text{fill:#742d3e}.gpu{fill:#fff;stroke:#d6d8d5}.gpu-label{fill:#173b57;font:18.5px ui-monospace,monospace;text-anchor:middle}.loop-label{fill:#276358;font:14px ui-monospace,monospace;letter-spacing:.03em}.choice{fill:#fff;stroke:#7b858b;stroke-width:1.2}.choice-text{fill:#173b57;font-weight:600;text-anchor:middle}.choice-label{fill:#555b5e}.legend{fill:#6d6b67}[data-capstone-heading]:focus,[data-capstone-node]:focus{outline:2px solid var(--tone);outline-offset:3px}[data-capstone-node]:hover .node{stroke:var(--tone);stroke-width:2}</style>
+    <style>svg{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fbf9f4}text{fill:#555b5e}.stage{fill:#fbf9f4;stroke:#aebbc4;stroke-width:1.6}.stage-symbol{fill:none;stroke:var(--tone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.node{fill:#fff;stroke:#d6d8d5;stroke-width:1.1}.node-title{fill:#173b57;font-weight:600}.stage-title{fill:#173b57;font-weight:600}.stage-number{fill:var(--tone);text-anchor:middle;font-family:ui-monospace,monospace;font-weight:600}.edge{stroke:#7b858b;stroke-width:1.3;fill:none}.control-edge{stroke:#742d3e;stroke-width:1.5;stroke-dasharray:6 4;fill:none}.feedback-edge{stroke:#276358;stroke-width:1.5;stroke-dasharray:7 5;fill:none}.response-edge{stroke:#173b57;stroke-width:1.5;fill:none}.response-label{fill:#173b57;font:14px ui-monospace,monospace}.control-label{fill:#742d3e;font:14px ui-monospace,monospace}.hold{fill:#fbf9f4;stroke:#c9adb3;stroke-width:1}.hold-edge{stroke:#742d3e;stroke-width:1.3;fill:none}.hold-text{fill:#742d3e}.gpu{fill:#fff;stroke:#d6d8d5}.gpu-label{fill:#173b57;font:16.5px ui-monospace,monospace;text-anchor:middle}.loop-label{fill:#276358;font:14px ui-monospace,monospace;letter-spacing:.03em}.choice{fill:#fff;stroke:#7b858b;stroke-width:1.2}.choice-text{fill:#173b57;font-weight:600;text-anchor:middle}.choice-label{fill:#555b5e}.legend{fill:#6d6b67}[data-capstone-heading]:focus,[data-capstone-node]:focus{outline:2px solid var(--tone);outline-offset:3px}[data-capstone-node]:hover .node{stroke:var(--tone);stroke-width:2}</style>
     <rect width="1240" height="1754.2857" fill="#fbf9f4"/>
-    ${text('READ 01–08 ↓    ·    Solid: requests / data    ·    Dashed: approved changes / learning    ·    Navy return: tokens',48,48,16,'legend')}
+    ${text('READ 01–08 ↓    ·    Solid: requests / data    ·    Dashed: approved changes / learning    ·    Navy return: tokens',48,48,14.5,'legend')}
     ${out.join('')}
-    ${text('Design specification · Integrations and gpu-02 availability remain unverified.',48,1718,16)}
+    ${text('Design specification · Integrations and gpu-02 availability remain unverified.',48,1718,14.5)}
   </svg>`;
 }
