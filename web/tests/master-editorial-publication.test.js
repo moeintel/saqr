@@ -61,7 +61,7 @@ test('reader, canonical Markdown and publication metadata agree while retained d
  assert.equal(idea.completeProposal.sections.length,10);assert.equal(idea.completeProposal.technicalNotes.length,10);
  assert.match(idea.completeProposal.exportStatus,/Approved v3\.1 proposal/);
  const workspace=read('web/src/ai-project/project-workspace.js');
- assert.equal(workspace.split('Download approved Master v3.1 proposal PDF · 17 A4 pages').length-1,2,'initial render and tab switches');
+ assert.equal(workspace.split('Download approved Master v3.1 proposal PDF · 13 A4 pages').length-1,2,'initial render and tab switches');
  assert.match(workspace,/historical Master v2\.9 PDF remains preserved/);
  assert.equal(json('backend/src/saqr/api/documentation-files.json')[currentLock.canonicalPath],currentLock.canonicalPath);
 });

@@ -32,6 +32,6 @@ test('current publication downloads are sealed to the verified portable package'
   assert.equal(checks.status,'passed');assert.equal(checks.bundle_relative_references_resolve,true);
   for(const item of [record.bundle,record.source_bundle])assert.equal(sha(read(item.path)),item.sha256);
   const loader=read('web/src/ai-project/assignment-view.js').toString();
-  assert.match(loader,/assets\/publication-v3\.1-r2\/paginate\.js/);
-  assert.match(loader,/assets\/publication-v3\.1-r2\/\$\{/);
+  assert.match(loader,/assets\/publication-v3\.1-r3\/paginate\.js/);
+  assert.match(loader,/assets\/publication-v3\.1-r3\/\$\{/);
 });

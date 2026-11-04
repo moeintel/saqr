@@ -1,4 +1,4 @@
-import {mountPublication} from './assets/publication-v3.1-r2/paginate.js';
+import {mountPublication} from './assets/publication-v3.1-r3/paginate.js';
 
 // Same-origin static documents; no case or runtime API calls.
 export function mountAssignmentView(root,{proposal=false}={}) {
@@ -33,15 +33,15 @@ export function mountAssignmentView(root,{proposal=false}={}) {
   function renderContents() {
     const contents=root.querySelector(proposal?'[data-proposal-publication-contents]':'[data-assignment-contents]');
     const template=host?.shadowRoot?.querySelector('#document-source');
-    if(!contents||!template)return;
+    const plan=host?.shadowRoot?.querySelector('#page-plan');
+    if(!contents||!template||!plan)return;
     contents.replaceChildren();
-    for(const section of template.content.querySelectorAll('section[id]')){
-      const heading=section.querySelector('h2,h1');if(!heading)continue;
-      const link=document.createElement('a');link.href='#'+section.id;link.dataset.assignmentJump=section.id;
-      const marker=(section.querySelector('.eyebrow')?.textContent||'').split(' / ')[0];
-      const label=document.createElement('span');label.textContent=/^\d/.test(marker)?marker.replace(/^ANNEX /,''):'—';
-      link.setAttribute('aria-label',`${marker} ${heading.textContent}`);
-      const title=document.createElement('span');title.textContent=section.hasAttribute('data-cover')?'Cover':heading.textContent;
+    for(const [index,page] of JSON.parse(plan.textContent).entries()){
+      const id='page-'+(index+1);
+      const link=document.createElement('a');link.href='#'+id;link.dataset.assignmentJump=id;
+      const label=document.createElement('span');label.textContent=String(index+1).padStart(2,'0');
+      link.setAttribute('aria-label',`${index+1}. ${page.title}`);
+      const title=document.createElement('span');title.textContent=page.title;
       link.append(label,title);contents.append(link);
     }
     const count=root.querySelector(proposal?'[data-proposal-pages]':'[data-assignment-pages]');
@@ -55,17 +55,17 @@ export function mountAssignmentView(root,{proposal=false}={}) {
     pending=true;
     try {
       if(!prepared){
-        const url=new URL(`./assets/publication-v3.1-r2/${proposal?'proposal':'assignment'}.html`,import.meta.url);
+        const url=new URL(`./assets/publication-v3.1-r3/${proposal?'proposal':'assignment'}.html`,import.meta.url);
         const response=await fetch(url);
         if(!response.ok)throw new Error('Document unavailable');
         const source=new DOMParser().parseFromString(await response.text(),'text/html');
-        const template=source.querySelector('#document-source'),toolbar=source.querySelector('.toolbar');
-        if(!template||!toolbar)throw new Error('Document incomplete');
+        const template=source.querySelector('#document-source'),toolbar=source.querySelector('.toolbar'),plan=source.querySelector('#page-plan');
+        if(!template||!toolbar||!plan)throw new Error('Document incomplete');
         const shadow=host.shadowRoot||host.attachShadow({mode:'open'});
         const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('publication.css',url).href;
         const styled=new Promise((resolve,reject)=>{css.onload=resolve;css.onerror=reject;});
         const pages=document.createElement('main');pages.className='sheets';pages.setAttribute('aria-label',proposal?'Approved project proposal':'Assignment 2 and technical annex');
-        shadow.replaceChildren(css,toolbar,template,pages);
+        shadow.replaceChildren(css,toolbar,template,plan,pages);
         for(const link of shadow.querySelectorAll('a[href]')){
           if(!link.getAttribute('href').startsWith('#'))link.href=new URL(link.getAttribute('href'),url).href;
         }

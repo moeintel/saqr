@@ -270,8 +270,8 @@ function currentProposalDownload(section, switching = false) {
 }
 
 test('Master PDF uses the approved v3.1 proposal on initial load and tab switches',()=>{
- const filename='saqr-project-proposal-v3.1-r2.pdf';
- const expected={url:'/src/ai-project/assets/publication-v3.1-r2/proposal.pdf',filename,label:'v3.1 PDF'};
+ const filename='saqr-project-proposal-v3.1-r3.pdf';
+ const expected={url:'/src/ai-project/assets/publication-v3.1-r3/proposal.pdf',filename,label:'v3.1 PDF'};
  for(const section of ['implementation','proposal','overview','blueprint'])
   assert.deepEqual(currentProposalDownload(section),expected,section);
  assert.deepEqual(currentProposalDownload('implementation',true),expected,'return to Master');
@@ -291,7 +291,7 @@ test('the Master PDF update preserves other proposal and historical download tar
 });
 
  test('Assignment PDF has its own current document binding on entry and switching',()=>{
-  const name='saqr-aip-assignment-2-v3.1-r2.pdf';
-  const expected={url:'/src/ai-project/assets/publication-v3.1-r2/assignment.pdf',filename:name,label:'DOWNLOAD PDF'};
+  const name='saqr-aip-assignment-2-v3.1-r3.pdf';
+  const expected={url:'/src/ai-project/assets/publication-v3.1-r3/assignment.pdf',filename:name,label:'DOWNLOAD PDF'};
   for(const switching of [false,true])assert.deepEqual(currentProposalDownload('assignment-2',switching),expected);
  });
