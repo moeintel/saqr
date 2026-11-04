@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "main_commit": "16372dc9bab41c5e7c605b3adf755de17b355566",
+  "private_commit": "a5e57b27350bc00c20ac9849c7360d925b8794d6",
+  "served_ui_files_exact": 11,
+  "served_publication_files_exact": 4,
+  "canonical_master_exact": true,
+  "locked_business_fingerprints_exact": 212,
+  "protected_originals_exact": 12,
+  "approved_preview_sources_exact": 2,
+  "private_protected_tables_unchanged_after_UI_checks": 25,
+  "original_dirty_folder_unchanged": true,
+  "AI": "session_closed",
+  "dispatch": "draining",
+  "scope": {
+    "baseline": "b387a406",
+    "all_visible_and_full_specification_text_exact": true,
+    "all_semantic_connector_metadata_exact": true,
+    "icons_and_A4_dimensions_exact": true,
+    "font_sizes_and_palette_exact": true,
+    "change": "White Capstone canvas/header/paper; consistent sibling card heights and vertically centred text blocks; unchanged content, roles and request/control/feedback topology",
+    "exclusions": [
+      "No PDF generation",
+      "No Master/core/study/protocol changes",
+      "No cancelled responsive/A3 redesign",
+      "No runtime authority or external actions"
+    ]
+  },
+  "software_checks": {
+    "main_web": 1159,
+    "private_web": 1170,
+    "native_documentation": 25,
+    "syntax_and_build": "passed"
+  },
+  "browser": {
+    "stages": 8,
+    "components": 27,
+    "icons": 8,
+    "frames": 8,
+    "GPUs": 8,
+    "A4_mm": [
+      210,
+      297
+    ],
+    "surfaces_white": true,
+    "max_vertical_text_padding_difference_SVG_units": 0.224319374717334,
+    "text_left_padding_SVG_units": 20,
+    "sibling_card_heights_SVG_units": [
+      64,
+      80
+    ],
+    "compact_full_width_heights_SVG_units": [
+      32,
+      56
+    ],
+    "body_font_SVG_units": 16.5,
+    "node_title_font_SVG_units": 19,
+    "stage_font_SVG_units": 23,
+    "no_clipping_or_text_arrow_box_intersections": true,
+    "all_eight_Explore_links_pass": true,
+    "detail_and_Escape_pass": true,
+    "other_project_theme_preserved": true,
+    "wide_viewport_CSS_px": 1920,
+    "narrow_viewport_CSS_px": 1220,
+    "no_horizontal_overflow": true,
+    "console_errors": 0
+  },
+  "cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "protected_tables_exact": 25,
+    "case_policy_and_all_facts_exact": true,
+    "model_calls_added": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "PDF_generated": false,
+  "runtime_record": "capstone-white-alignment-cutover-2026-11-05/operation.json"
+}
