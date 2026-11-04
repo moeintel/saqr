@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-04",
+  "timezone": "Asia/Dubai",
+  "scope": "Capstone presentation only: one A4 flow audit, local ChatGPT-inspired colours, title and original description in the native header; no Saqr core or study change",
+  "source_commit": "2368baf78d0b5ee70174637c6ff44d3660277763",
+  "served_private_commit": "1327eb5a9165a7d2eece32c1a73a36f431ea2a3d",
+  "format": {
+    "page_count": 1,
+    "width_mm": 210,
+    "height_mm": 297,
+    "svg_count": 1,
+    "stage_count": 8,
+    "component_count": 27,
+    "gpu_count": 8,
+    "labelled_colour_families": 6,
+    "editable_svg": "web/src/ai-project/assets/capstone-v3.1/architecture.svg",
+    "svg_sha256": "f06368627da55776615ba5eb4bf1146c11be47dac216d90456b3d1299d31dfeb",
+    "original_architecture_data_sha256": "0ebea36101b0facdf0e77ae99dfe2140a00bd0b0bfc1349b962efce0a1b249cc",
+    "body_font_pt_at_A4": 8.88,
+    "component_heading_pt_at_A4": 10.56,
+    "header_owns_title_and_description": true
+  },
+  "flow_checks": {
+    "approved_configuration_to_serving_engine": true,
+    "pending_or_rejected_hold_has_no_deployment_edge": true,
+    "serving_layouts_are_OR_alternatives": true,
+    "tokens_return_from_engine_to_gateway": true,
+    "validated_feedback_to_profiler_and_orchestrator": true,
+    "valid_semantic_edge_references": true,
+    "readability_is_supported_by_labels_and_legend_not_colour_alone": true
+  },
+  "browser": {
+    "deployed_geometry": {
+      "arrowTextIntersections": [],
+      "clippedCardLabels": [],
+      "colourFamilies": 6,
+      "components": 27,
+      "headerOwnsDescription": true,
+      "height": "297mm",
+      "layout": {
+        "capstoneDocument": "",
+        "diagramCount": "1",
+        "layoutErrors": "[]",
+        "pageCount": "1"
+      },
+      "pageClipping": [],
+      "stages": 8,
+      "textMarginsMm": {
+        "bottom": 5.565779774174334,
+        "left": 8.129029467162564,
+        "right": 5.169276064430814,
+        "top": 5.319649296918551
+      },
+      "width": "210mm"
+    },
+    "all_eight_Explore_selections": [
+      {
+        "current": "01Requirements",
+        "stage": 1
+      },
+      {
+        "current": "02Control plane",
+        "stage": 2
+      },
+      {
+        "current": "03Intelligence services",
+        "stage": 3
+      },
+      {
+        "current": "04Evaluate & decide",
+        "stage": 4
+      },
+      {
+        "current": "05Governed deployment",
+        "stage": 5
+      },
+      {
+        "current": "06Inference data plane",
+        "stage": 6
+      },
+      {
+        "current": "07GPU infrastructure",
+        "stage": 7
+      },
+      {
+        "current": "08Observe & improve",
+        "stage": 8
+      }
+    ],
+    "full_component_detail_on_keyboard_focus": true,
+    "Escape_dismissal": true,
+    "Fall_2026_hides_Capstone_header": true,
+    "Capstone_reentry_restores_header": true,
+    "console_errors": 0,
+    "standalone_svg_valid_XML": true
+  },
+  "validation": {
+    "main_web_tests": 1159,
+    "private_web_tests": 1170,
+    "native_documentation_tests": 25,
+    "syntax_and_build": "passed",
+    "contrast_tests": "passed: palette text >=4.5:1 and component headings >=7:1"
+  },
+  "custody": {
+    "served_ui_files_exact": 11,
+    "served_publication_files_exact": 4,
+    "canonical_master_exact": true,
+    "locked_business_fingerprints_exact": 212,
+    "protected_originals_exact": 12,
+    "approved_preview_sources_exact": 2,
+    "private_protected_tables_unchanged_after_UI_checks": 25,
+    "original_dirty_folder_unchanged": true
+  },
+  "cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1543,
+    "protected_tables_exact": 25,
+    "changed_live_tables": [
+      "principals"
+    ],
+    "case_policy_and_all_facts_exact": true,
+    "authority_version": 4,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "primary_source_crosschecks": [
+    "https://github.com/NVIDIA-NeMo/Switchyard",
+    "https://www.nvidia.com/en-us/ai/dynamo/",
+    "https://docs.nvidia.com/dynamo/latest/knowledge-base/concepts/system-architecture/disaggregated-serving"
+  ],
+  "PDF_generated": false,
+  "limits": "Presentation and software checks establish no implemented Capstone integration, GPU access, inference benefit, independent study result, faculty acceptance or new operating authority."
+}
