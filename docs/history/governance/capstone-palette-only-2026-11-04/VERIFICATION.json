@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-04",
+  "timezone": "Asia/Dubai",
+  "scope": "Only copy the cancelled preview palette onto the restored A4 diagram; preserve all dimensions, text, fonts, padding, icons, arrows and interactions",
+  "source_commit": "1c720242d08069d9db0eada53de4239ce73913f0",
+  "served_private_commit": "de5cd6fbdf8ea5d18275e123c8d591dc34d5af50",
+  "colour_only_proof": {
+    "reference_commit": "6808ff33",
+    "normalised_svg_sha256": "99bc7f21d723d74776f0d38d1c741af02e048f50d10123a0c81cb8fe0030e892",
+    "all_non_colour_svg_bytes_exact": true,
+    "all_non_colour_paper_css_bytes_exact": true,
+    "same_text_sizes_coordinates_spacing_icons_arrows_and_A4_dimensions": true
+  },
+  "palette": {
+    "neutral": [
+      "#334155",
+      "#f7f8fa",
+      "#dce2e8"
+    ],
+    "blue": [
+      "#255a8a",
+      "#f0f6fc",
+      "#cbdff1"
+    ],
+    "purple": [
+      "#6a4c91",
+      "#f5f1fb",
+      "#ded1ee"
+    ],
+    "green": [
+      "#29664e",
+      "#f0f7f3",
+      "#cce2d5"
+    ]
+  },
+  "browser": {
+    "geometry": {
+      "GPUs": 8,
+      "arrowTextIntersections": [],
+      "bodyFont": "16.5",
+      "clippedLabels": [],
+      "components": 27,
+      "headerDescriptionFont": "11.5px",
+      "headerTitleFont": "19px",
+      "height": "297mm",
+      "layerFrames": 8,
+      "layout": {
+        "capstoneDocument": "",
+        "diagramCount": "1",
+        "layoutErrors": "[]",
+        "pageCount": "1"
+      },
+      "nodeTitleFont": "19",
+      "pageClipping": [],
+      "stageTitleFont": "23",
+      "stages": 8,
+      "symbols": 8,
+      "symbolsOutsideFrames": [],
+      "width": "210mm"
+    },
+    "spacing": {
+      "arrowNodeIntersections": [],
+      "bodyColour": "rgb(67, 74, 77)",
+      "bodyWeight": "450",
+      "headingColours": [
+        "rgb(51, 65, 85)",
+        "rgb(37, 90, 138)",
+        "rgb(106, 76, 145)",
+        "rgb(41, 102, 78)"
+      ],
+      "minimumHorizontalLayerInset": 31.999885566809695,
+      "minimumHorizontalTextInset": 19.99985984629451,
+      "nodeOutsideLayers": [],
+      "paperHeightPx": 1121.3975830078125,
+      "paperWidthPx": 792.5868530273438,
+      "symbolTextOverlaps": [],
+      "textMarginsMm": {
+        "bottom": 5.56577901643789,
+        "left": 8.129029467162564,
+        "right": 5.169270505449708,
+        "top": 5.783214267169971
+      },
+      "textOutsideNodes": []
+    },
+    "links": [
+      {
+        "stage": 1,
+        "current": "01\nRequirements"
+      },
+      {
+        "stage": 2,
+        "current": "02\nControl plane"
+      },
+      {
+        "stage": 3,
+        "current": "03\nIntelligence services"
+      },
+      {
+        "stage": 4,
+        "current": "04\nEvaluate & decide"
+      },
+      {
+        "stage": 5,
+        "current": "05\nGoverned deployment"
+      },
+      {
+        "stage": 6,
+        "current": "06\nInference data plane"
+      },
+      {
+        "stage": 7,
+        "current": "07\nGPU infrastructure"
+      },
+      {
+        "stage": 8,
+        "current": "08\nObserve & improve"
+      }
+    ],
+    "detailsOpened": true,
+    "EscapeDismissed": true,
+    "consoleErrors": []
+  },
+  "validation": {
+    "main_web_tests": 1159,
+    "private_web_tests": 1170,
+    "native_documentation_tests": 25,
+    "syntax_and_build": "passed",
+    "SVG_XML": "valid",
+    "cancelled_redesign_files_included": false
+  },
+  "custody": {
+    "served_ui_files_exact": 11,
+    "served_publication_files_exact": 4,
+    "canonical_master_exact": true,
+    "locked_business_fingerprints_exact": 212,
+    "protected_originals_exact": 12,
+    "approved_preview_sources_exact": 2,
+    "private_protected_tables_unchanged_after_UI_checks": 25,
+    "original_dirty_folder_unchanged": true
+  },
+  "cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1551,
+    "protected_tables_exact": 25,
+    "changed_live_tables": [
+      "principals"
+    ],
+    "case_policy_and_all_facts_exact": true,
+    "authority_version": 4,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "original_architecture_data_sha256": "0ebea36101b0facdf0e77ae99dfe2140a00bd0b0bfc1349b962efce0a1b249cc",
+  "PDF_generated": false
+}
