@@ -7,14 +7,14 @@ The diagram remains one A4 overview of the supplied design, with eight stages an
 | Requirements → orchestrator → three agents | Requirements feed planning; the orchestrator delegates. Specialist use of shared services is grouped without claiming simultaneous execution. |
 | Profiler → predictive intelligence; predictions + inventory → optimizers | Forecasts and actual hardware constraints support configuration and allocation proposals. |
 | Candidates → benchmark/simulate → rank → governance | Unsafe candidates are rejected; recommendations still pass the proposed policy/change controls. |
-| Approval → deployment → serving engine | This is an **approved-only configuration path**, shown dashed amber. Pending/rejected approval terminates at a hold. It is separate from live client requests. |
+| Approval → deployment → serving engine | This is an **approved-only configuration path**, shown dashed burgundy. Pending/rejected approval terminates at a hold. It is separate from live client requests. |
 | Gateway → Switchyard → Dynamo → engine | Conceptual model selection precedes worker selection and generation. These boxes specify roles, not proof of a deployed service chain. |
 | Engine → OR → aggregated/disaggregated → GPUs | One serving layout is selected; the alternatives merge into the GPU execution layer. |
-| Serving engine → gateway | The blue return represents generated-token delivery, not a direct response from a GPU inventory record. It abstracts intermediate transport hops. |
+| Serving engine → gateway | The navy return represents generated-token delivery, not a direct response from a GPU inventory record. It abstracts intermediate transport hops. |
 | Runtime/GPU telemetry → history → training/validation → evaluation | Observations and controlled evaluation support the next decision cycle. |
 | Evaluation → profiler / orchestrator | Green feedback is shown separately from current client traffic; it does not grant autonomous deployment authority. |
 
-The source tags key edges with source/target IDs and approval/layout conditions. Tests retain these semantics alongside exact node identities. Browser checks inspect every node's text bounds, whole-page text bounds and orthogonal arrow segments against text rectangles. The diagram uses labelled colour families and a flow legend, so meaning does not depend on colour alone.
+The source tags key edges with source/target IDs and approval/layout conditions. Tests retain these semantics alongside exact node identities. Browser checks inspect every node's text bounds, whole-page text bounds and orthogonal arrow segments against text rectangles. The diagram uses stage numbers, explicit arrow labels and a compact reading key, so meaning does not depend on colour alone.
 
 Primary-source cross-checks, read on 4 November 2026:
 

@@ -70,13 +70,14 @@ test('Capstone preserves the shared editorial frame without a PDF or execution c
   assert.doesNotMatch(renderCapstone(),/data-project-pdf|<script|<iframe/);
   assert.match(read('ai-project/boot.js'),/mountCapstoneView/);
 });
-test('header owns the visible title context and description while the A4 starts with its colour key',()=>{
+test('header owns the visible title context and description while the A4 starts with a compact reading key',()=>{
   const header=renderCapstoneHeader(),svg=renderCapstoneDiagram(capstoneArchitecture);
   assert.ok(header.includes(capstoneArchitecture.edition));
   assert.ok(header.includes(capstoneArchitecture.introduction));
   const visibleText=[...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m=>m[1]);
   assert.ok(!visibleText.includes(capstoneArchitecture.title));
-  assert.equal((svg.match(/data-colour-legend=/g)||[]).length,6);
+  assert.match(svg,/READ 01–08/);
+  assert.doesNotMatch(svg,/data-colour-legend|class="stage-chip"|class="node-accent"/);
   assert.match(read('ai-project/project-workspace.js'),/data-inference-introduction/);
 });
 test('arrows distinguish approved control, held changes, mutually exclusive serving layouts and token/learning returns',()=>{
@@ -99,15 +100,15 @@ test('arrows distinguish approved control, held changes, mutually exclusive serv
   const known=new Set(['approval-hold',...Array.from({length:8},(_,i)=>'stage-'+(i+1)),...capstoneArchitecture.stages.flatMap((stage,i)=>stage.cards.map((_,j)=>`${i+1}-${j}`))]);
   for(const edge of edges)for(const key of ['data-source','data-target'])for(const ref of (edge[key]||'').split(' ').filter(Boolean))assert.ok(known.has(ref),ref);
 });
-test('pastel families retain readable text contrast on white nodes and tinted stages',()=>{
+test('restrained accents retain readable contrast on the common ivory surface',()=>{
   const luminance=hex=>{
     const values=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
     return .2126*values[0]+.7152*values[1]+.0722*values[2];
   };
   const contrast=(a,b)=>{const values=[luminance(a),luminance(b)].sort((x,y)=>y-x);return (values[0]+.05)/(values[1]+.05);};
   for(const p of capstonePalette){assert.ok(contrast(p.ink,p.tint)>=4.5,p.id+' heading');assert.ok(contrast('#ffffff',p.ink)>=4.5,p.id+' badge');}
-  assert.ok(contrast('#4c5968','#ffffff')>=4.5);
-  assert.ok(contrast('#243449','#ffffff')>=7);
+  assert.ok(contrast('#555b5e','#ffffff')>=4.5);
+  assert.ok(contrast('#173b57','#ffffff')>=7);
 });
 test('project identity updates on same-document sidebar navigation and browser history',()=>{
   const source=read('ai-project/boot.js');

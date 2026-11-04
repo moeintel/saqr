@@ -1,12 +1,12 @@
 // One A4 overview. Original technical content stays exact in titles, ARIA and focus details.
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export const capstonePalette = [
-  {id:'requirements',label:'Requirements',ink:'#53627a',tint:'#f1f4f8',rule:'#d0d9e5'},
-  {id:'planning',label:'Plan / services',ink:'#276d60',tint:'#edf6f2',rule:'#c5dfd5'},
-  {id:'evaluation',label:'Evaluate',ink:'#6b5791',tint:'#f5f1f9',rule:'#d9cfea'},
-  {id:'governance',label:'Govern',ink:'#8d6324',tint:'#fbf5e8',rule:'#e7d8b9'},
-  {id:'serving',label:'Serve / GPU',ink:'#335f92',tint:'#eef4fb',rule:'#ccdcee'},
-  {id:'learning',label:'Learn',ink:'#437451',tint:'#f0f7f1',rule:'#cfe2d0'}
+  {id:'requirements',label:'Requirements',ink:'#173b57',tint:'#fbf9f4',rule:'#d6d8d5'},
+  {id:'planning',label:'Plan / services',ink:'#276358',tint:'#fbf9f4',rule:'#d6d8d5'},
+  {id:'evaluation',label:'Evaluate',ink:'#173b57',tint:'#fbf9f4',rule:'#d6d8d5'},
+  {id:'governance',label:'Govern',ink:'#742d3e',tint:'#fbf9f4',rule:'#d6d8d5'},
+  {id:'serving',label:'Serve / GPU',ink:'#173b57',tint:'#fbf9f4',rule:'#d6d8d5'},
+  {id:'learning',label:'Learn',ink:'#276358',tint:'#fbf9f4',rule:'#d6d8d5'}
 ];
 const stageFamilies=[0,1,1,2,3,4,4,5];
 
@@ -20,7 +20,7 @@ export function renderCapstoneDiagram(data) {
   };
   const node=(stage,index,x,y,w,h,label,lines=[])=>{
     const source=data.stages[stage].cards[index],detail=source.slice(1).join(' · '),id=`${stage+1}-${index}`,tone=capstonePalette[stageFamilies[stage]].ink;
-    out.push(`<g data-capstone-node="${id}" data-capstone-title="${esc(source[0])}" data-capstone-detail="${esc(detail)}" data-capstone-tone="${tone}" tabindex="0" role="group" aria-label="${esc(source.join('. '))}"><title>${esc(source.join('. '))}</title><rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><path class="node-accent" d="M${x+2} ${y+13}V${y+h-13}"/>${text(label,x+14,y+26,22,'node-title')}${lines.map((line,i)=>text(line,x+14,y+49+i*24,18.5)).join('')}</g>`);
+    out.push(`<g data-capstone-node="${id}" data-capstone-title="${esc(source[0])}" data-capstone-detail="${esc(detail)}" data-capstone-tone="${tone}" tabindex="0" role="group" aria-label="${esc(source.join('. '))}"><title>${esc(source.join('. '))}</title><rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${text(label,x+14,y+26,22,'node-title')}${lines.map((line,i)=>text(line,x+14,y+49+i*24,18.5)).join('')}</g>`);
     const box={id,x,y,w,h,cx:x+w/2,cy:y+h/2,right:x+w,bottom:y+h};nodes.set(id,box);return box;
   };
   const row=(stage,indices,y,h,labels,bodies,flow=false)=>{
@@ -31,7 +31,7 @@ export function renderCapstoneDiagram(data) {
   };
   function stage(index,y,h,build) {
     const p=capstonePalette[stageFamilies[index]];
-    out.push(`<g id="capstone-stage-${index+1}" data-capstone-heading="" data-capstone-stage="${index+1}" data-family="${p.id}" tabindex="-1" style="--tone:${p.ink};--tint:${p.tint};--rule:${p.rule}" aria-label="${index+1}. ${esc(data.stages[index].title)}"><desc>${esc(data.stages[index].result||'')}</desc><rect class="stage" x="48" y="${y}" width="1080" height="${h}" rx="12"/><circle class="stage-chip" cx="88" cy="${y+27}" r="13"/>${text(String(index+1).padStart(2,'0'),88,y+32,13,'stage-number')}${text(data.stages[index].title,112,y+32,28,'stage-title')}`);
+    out.push(`<g id="capstone-stage-${index+1}" data-capstone-heading="" data-capstone-stage="${index+1}" data-family="${p.id}" tabindex="-1" style="--tone:${p.ink};--tint:${p.tint};--rule:${p.rule}" aria-label="${index+1}. ${esc(data.stages[index].title)}"><desc>${esc(data.stages[index].result||'')}</desc><rect class="stage" x="48" y="${y}" width="1080" height="${h}"/><path class="stage-rule" d="M48 ${y}H1128"/>${text(String(index+1).padStart(2,'0'),88,y+32,19,'stage-number')}${text(data.stages[index].title,112,y+32,26,'stage-title')}`);
     build(y+44);out.push('</g>');stages.push({top:y,bottom:y+h});
   }
   stage(0,72,108,y=>node(0,0,left,y,span,56,'Requirements Registry & Workload Specifications',['Models · Users · Latency · Quality · Throughput · SLOs · Budgets · Deployment constraints']));
@@ -89,7 +89,7 @@ export function renderCapstoneDiagram(data) {
   // Approved configuration is a control path, distinct from client inference requests.
   const deploy=get('5-2'),engine=get('6-3'),gateway=get('6-0');
   out.push(edge(`M${deploy.right+3} ${deploy.cy}H1156V${engine.cy}H${engine.right+4}`,'control-edge',true,{connector:'approved-configuration',source:'5-2',target:'6-3',condition:'approved'}));
-  out.push(`<text class="control-label" x="1146" y="${(deploy.cy+engine.cy)/2}" transform="rotate(-90 1146 ${(deploy.cy+engine.cy)/2})" text-anchor="middle">APPROVED CONFIG</text>`);
+  out.push(`<text class="control-label" x="1146" y="${(deploy.cy+engine.cy)/2}" transform="rotate(-90 1146 ${(deploy.cy+engine.cy)/2})" text-anchor="middle">APPROVED CHANGE</text>`);
   for(const id of ['6-4','6-5']){const a=get(id);out.push(edge(`M${a.cx} ${a.bottom+2}V1346H${centre}`,'edge',false,{source:id,target:'stage-7'}));}
   out.push(edge(`M${centre} 1346V1352`));
   out.push(edge(`M${centre} 1469V1480`,'edge',true,{source:'stage-6 stage-7',target:'stage-8',flow:'runtime-and-GPU-telemetry'}));
@@ -97,18 +97,17 @@ export function renderCapstoneDiagram(data) {
   const evaluation=get('8-3'),profiler=get('3-0'),master=get('2-0'),feedbackX=1192;
   out.push(edge(`M${evaluation.right+3} ${evaluation.cy}H${feedbackX}V${master.cy}H${master.right+4}`,'feedback-edge',true,{connector:'evaluation-to-orchestrator',source:'8-3',target:'2-0'}));
   out.push(edge(`M${feedbackX} 478H${profiler.cx}V${profiler.y-4}`,'feedback-edge',true,{connector:'evaluation-to-profiler',source:'8-3',target:'3-0'}));
-  out.push(`<text class="loop-label" x="1206" y="955" transform="rotate(-90 1206 955)" text-anchor="middle">VALIDATED FEEDBACK → PROFILER / AGENTS → RE-OPTIMIZATION</text>`);
+  out.push(`<text class="loop-label" x="1206" y="955" transform="rotate(-90 1206 955)" text-anchor="middle">VALIDATED FEEDBACK</text>`);
   // Tokens return from serving to the gateway, not directly from the physical GPU inventory.
   out.push(edge(`M${engine.x-3} ${engine.cy}H34V${gateway.cy}H${gateway.x-4}`,'response-edge',true,{connector:'engine-token-return',source:'6-3',target:'6-0'}));
   out.push(`<text class="response-label" x="62" y="${(engine.cy+gateway.cy)/2}" transform="rotate(-90 62 ${(engine.cy+gateway.cy)/2})" text-anchor="middle">TOKENS</text>`);
   const marker=(id,colour)=>`<marker id="capstone-arrow-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="${colour}" stroke-width="1.6"/></marker>`;
-  const legend=capstonePalette.map((p,i)=>`<g data-colour-legend="${p.id}"><circle cx="${62+i*180}" cy="41" r="5" fill="${p.ink}"/>${text(p.label,75+i*180,47,16,'legend')}</g>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1240 1754.2857" role="img" aria-labelledby="capstone-map-title capstone-map-description" data-capstone-diagram="">
-    <title id="capstone-map-title">Agentic Inference Autopilot · Complete system architecture · One A4</title><desc id="capstone-map-description">${esc(data.introduction+' '+data.positioning+' '+data.objective)} Eight stages, 27 components and one A4. Solid arrows carry requests/data; dashed amber arrows configure serving after approval; green feedback returns from evaluation; blue tokens return from serving to the gateway. One serving layout is selected. Unapproved changes remain held. Hover or focus a component for its full specification.</desc>
-    <defs>${marker('data','#657487')}${marker('control','#8d6324')}${marker('feedback','#437451')}${marker('response','#335f92')}${marker('hold','#8c3f45')}</defs>
-    <style>svg{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fdfdfb}text{fill:#4c5968}.stage{fill:var(--tint);stroke:var(--rule);stroke-width:1.2}.node{fill:#fff;stroke:var(--rule);stroke-width:1.3}.node-accent{stroke:var(--tone);stroke-width:3;stroke-linecap:round;fill:none}.node-title{fill:#243449;font-weight:650}.stage-title{fill:var(--tone);font-weight:650}.stage-chip{fill:var(--tone)}.stage-number{fill:#fff;text-anchor:middle;font-family:ui-monospace,monospace}.edge{stroke:#657487;stroke-width:1.7;fill:none}.control-edge{stroke:#8d6324;stroke-width:1.8;stroke-dasharray:6 4;fill:none}.feedback-edge{stroke:#437451;stroke-width:1.8;stroke-dasharray:7 5;fill:none}.response-edge{stroke:#335f92;stroke-width:1.8;fill:none}.response-label{fill:#335f92;font:13px ui-monospace,monospace}.control-label{fill:#8d6324;font:13px ui-monospace,monospace}.hold{fill:#fff4f3;stroke:#ae5a5a;stroke-width:1.1}.hold-edge{stroke:#ae5a5a;stroke-width:1.5;fill:none}.hold-text{fill:#8c3f45}.gpu{fill:#fff;stroke:var(--rule)}.gpu-label{fill:#335f92;font:18.5px ui-monospace,monospace;text-anchor:middle}.loop-label{fill:#437451;font:13px ui-monospace,monospace;letter-spacing:.03em}.choice{fill:#fff;stroke:#335f92;stroke-width:1.4}.choice-text{fill:#335f92;font-weight:650;text-anchor:middle}.choice-label{fill:#335f92}.legend{fill:#4c5968}[data-capstone-heading]:focus,[data-capstone-node]:focus{outline:2px solid var(--tone);outline-offset:3px}[data-capstone-node]:hover .node{stroke:var(--tone);stroke-width:2}</style>
-    <rect width="1240" height="1754.2857" fill="#fdfdfb"/>${legend}
-    ${text('Solid: request / data   ·   Amber dashed: approved control   ·   Green dashed: learning   ·   Blue: tokens',48,66,14,'legend')}
+    <title id="capstone-map-title">Agentic Inference Autopilot · Complete system architecture · One A4</title><desc id="capstone-map-description">${esc(data.introduction+' '+data.positioning+' '+data.objective)} Eight stages, 27 components and one A4. Solid arrows carry requests/data; dashed burgundy arrows configure serving after approval; green feedback returns from evaluation; navy tokens return from serving to the gateway. One serving layout is selected. Unapproved changes remain held. Hover or focus a component for its full specification.</desc>
+    <defs>${marker('data','#7b858b')}${marker('control','#742d3e')}${marker('feedback','#276358')}${marker('response','#173b57')}${marker('hold','#742d3e')}</defs>
+    <style>svg{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fbf9f4}text{fill:#555b5e}.stage{fill:none;stroke:none}.stage-rule{stroke:#d6d8d5;stroke-width:1}.node{fill:#fff;stroke:#d6d8d5;stroke-width:1.1}.node-title{fill:#173b57;font-weight:600}.stage-title{fill:#173b57;font-weight:600}.stage-number{fill:var(--tone);text-anchor:middle;font-family:ui-monospace,monospace;font-weight:600}.edge{stroke:#7b858b;stroke-width:1.3;fill:none}.control-edge{stroke:#742d3e;stroke-width:1.5;stroke-dasharray:6 4;fill:none}.feedback-edge{stroke:#276358;stroke-width:1.5;stroke-dasharray:7 5;fill:none}.response-edge{stroke:#173b57;stroke-width:1.5;fill:none}.response-label{fill:#173b57;font:14px ui-monospace,monospace}.control-label{fill:#742d3e;font:14px ui-monospace,monospace}.hold{fill:#fbf9f4;stroke:#c9adb3;stroke-width:1}.hold-edge{stroke:#742d3e;stroke-width:1.3;fill:none}.hold-text{fill:#742d3e}.gpu{fill:#fff;stroke:#d6d8d5}.gpu-label{fill:#173b57;font:18.5px ui-monospace,monospace;text-anchor:middle}.loop-label{fill:#276358;font:14px ui-monospace,monospace;letter-spacing:.03em}.choice{fill:#fff;stroke:#7b858b;stroke-width:1.2}.choice-text{fill:#173b57;font-weight:600;text-anchor:middle}.choice-label{fill:#555b5e}.legend{fill:#6d6b67}[data-capstone-heading]:focus,[data-capstone-node]:focus{outline:2px solid var(--tone);outline-offset:3px}[data-capstone-node]:hover .node{stroke:var(--tone);stroke-width:2}</style>
+    <rect width="1240" height="1754.2857" fill="#fbf9f4"/>
+    ${text('READ 01–08 ↓    ·    Solid: requests / data    ·    Dashed: approved changes / learning    ·    Navy return: tokens',48,48,16,'legend')}
     ${out.join('')}
     ${text('Design specification · Integrations and gpu-02 availability remain unverified.',48,1718,16)}
   </svg>`;
