@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-04",
+  "timezone": "Asia/Dubai",
+  "scope": "Replace the initial five-page Capstone presentation with one A4 architecture diagram; no canonical/core/study change",
+  "source_commit": "d872dcc7821e69ff3cab6c39e325cbb2e77d3644",
+  "served_private_commit": "01c50b1aaca6d27d2a53d00b1e2515640c92016d",
+  "format": {
+    "page_count": 1,
+    "width_mm": 210,
+    "height_mm": 297,
+    "svg_count": 1,
+    "stage_count": 8,
+    "component_count": 27,
+    "gpu_count": 8,
+    "editable_svg": "web/src/ai-project/assets/capstone-v3.1/architecture.svg",
+    "svg_sha256": "899abc4054f41497b4b583cc9f71bc954f19e99cccd23412cc9452a74e7e2bf7",
+    "original_architecture_data_sha256": "0ebea36101b0facdf0e77ae99dfe2140a00bd0b0bfc1349b962efce0a1b249cc"
+  },
+  "browser": {
+    "all_eight_Explore_selections": true,
+    "label_clipping": [],
+    "native_layout_errors": [],
+    "full_component_detail_on_keyboard_focus": true,
+    "Escape_dismissal": true,
+    "console_errors": 0,
+    "standalone_svg_valid_XML": true
+  },
+  "validation": {
+    "main_web_tests": 1156,
+    "private_web_tests": 1167,
+    "native_documentation_tests": 25,
+    "syntax_and_build": "passed"
+  },
+  "custody": {
+    "canonical_master_exact": true,
+    "locked_business_fingerprints_exact": 212,
+    "protected_originals_exact": 12,
+    "approved_preview_sources_exact": 2,
+    "private_protected_tables_unchanged_after_UI_checks": 25,
+    "original_dirty_folder_unchanged": true
+  },
+  "cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "case_policy_and_all_facts_exact": true,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "PDF_generated": false
+}
