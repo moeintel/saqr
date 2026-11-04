@@ -1,21 +1,24 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
+import {mountCapstoneView} from './capstone.js?v=20261104-autopilot';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-hidden-load';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
 import {api} from '../api.js';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261017-command-final';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261104-project-spaces';
 import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
 import {bindWorkspaceAiSwitch} from '../components/workspace-ai-switch.js';
 
 const host = document.getElementById('main-content');
 const workspace = window.MAAI_PROJECT_WORKSPACE;
+const capstoneEntry = new URLSearchParams(location.hash.slice(1)).get('project')==='inference-autopilot';
+document.title = capstoneEntry?'Capstone · Agentic Inference Autopilot':'Fall 2026 Project · Saqr';
 const returnPath = projectReturnPath(new URLSearchParams(location.search).get('return'));
 document.getElementById('workspace-navigation').innerHTML = renderWorkspaceNavigation({project:true});
-document.getElementById('ai-project-nav').setAttribute('aria-current','page');
+document.getElementById(capstoneEntry?'capstone-nav':'ai-project-nav').setAttribute('aria-current','page');
 document.getElementById('workspace-header').innerHTML = renderWorkspaceHeader({project:true});
-syncWorkspaceHeader(document,workspaceHeading({page:'project'}));
+syncWorkspaceHeader(document,workspaceHeading({page:capstoneEntry?'capstone':'project'}));
 observeWorkspaceHeader();
 document.getElementById('return-to-workspace').href = returnPath;
 // Only the outer Saqr frame follows the main workspace. Document styling stays independent.
@@ -143,6 +146,7 @@ try {
   if (!workspace) throw new Error('The project renderer did not load.');
   host.innerHTML = workspace.render({standalone:true, section:currentSection()});
   const root = host.querySelector('[data-sourcing-workspace]');
+  const capstone = mountCapstoneView(root);
   root.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (!link || link.getAttribute('href').startsWith('#')) return;
@@ -155,15 +159,16 @@ try {
   references=mountProjectReferenceViews(root,{preferences:()=>verifiedProfile||{}});
   const assignment=mountAssignmentView(root);
   const proposal=mountAssignmentView(root,{proposal:true});
-  workspace.mount(root, {onNavigate:section=>{recordSection(section);references.activate(section);assignment.activate(section);proposal.activate(section);}});
+  workspace.mount(root, {onNavigate:section=>{recordSection(section);references.activate(section);assignment.activate(section);proposal.activate(section);capstone.activate(section);}});
   mountProjectTileOrder(root);
   references.activate(currentSection());
   assignment.activate(currentSection());
   proposal.activate(currentSection());
-  window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());});
+  capstone.activate(currentSection());
+  window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());capstone.activate(currentSection());});
   window.addEventListener('hashchange', () => {
     const params = new URLSearchParams(location.hash.slice(1));
-    if (params.has('project')) {workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());}
+    if (params.has('project')) {workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());capstone.activate(currentSection());}
   });
   await document.fonts.ready;
   host.focus({preventScroll:true});

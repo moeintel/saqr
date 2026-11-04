@@ -1,0 +1,12 @@
+/* The separate sidebar project shares the Fall 2026 paper reader and Explore rail. */
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"]{--project-columns:minmax(0,210mm) minmax(176.4px,1fr)!important;--project-index-width:var(--sourcing-index-width,176.4px)}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header .sourcing-header-details :is(.sourcing-header-actions,.sourcing-header-byline){display:none!important}
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] #projects-title{font:600 21px/1.2 Inter,system-ui,sans-serif!important;max-width:100%!important}
+#main-content .sourcing-workspace #sourcing-panel-inference-autopilot{grid-column:1;grid-row:1;min-width:0;padding:0!important;margin:0!important;background:transparent!important;border:0!important}
+[data-capstone-document]{display:block;width:100%;min-width:0}
+@media screen and (min-width:961px) and (max-width:1299px){
+ body.global-view #main-content .sourcing-workspace[data-active-panel="inference-autopilot"] .sourcing-panels{display:grid!important}
+ body.global-view #main-content .sourcing-workspace[data-active-panel="inference-autopilot"] .sourcing-panels>.sourcing-navigation{position:fixed!important;inset:auto!important;top:var(--sourcing-index-top)!important;left:var(--sourcing-index-left)!important;width:var(--sourcing-index-width)!important;max-height:calc(100dvh - var(--header-h,0px) - var(--sourcing-frozen-header-h,0px) - 28px)!important;margin:0!important}
+}
+
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] :is(.project-record,.project-tile-order-help,.project-tile-order-reset,.project-tile-order-status){display:none!important}

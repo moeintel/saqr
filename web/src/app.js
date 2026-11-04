@@ -9,7 +9,7 @@ import {renderGoalInputSettlement} from './cases/brief-chat.js';
 import {directoryPayload} from './directory.js';
 import {ROLE_ROSTER,ownerOf,capabilityOf} from './agents/roles.js';
 import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261017-command-final';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261104-project-spaces';
 import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspace-controls.js?v=20261015-sidebar-usage';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261017-static-orbit-plugs';
 import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
@@ -2932,6 +2932,11 @@ function bindEvents() {
   $("settings-nav").addEventListener("click", () => openSettings("personal"));
   $("usage-analyst-nav").addEventListener("click", () => openUsage());
   $("ai-project-nav").addEventListener("click", openProjectDocuments);
+  $("capstone-nav").addEventListener("click", () => {
+    if (!canNavigate()) return;
+    const path = projectEntryPath(location.pathname + location.search + location.hash);
+    location.assign(path.replace(/#.*$/, "#view=projects&project=inference-autopilot"));
+  });
   $("back-to-desk").addEventListener("click", async () => {
     if(inlinePortfolioCase()) {if(!canNavigate())return;const page=state.portfolioContext.page;state.portfolioContext=null;state.current=null;state.dirty=false;$('workspace-content').append($('case-workspace'));showPage(page);await refreshPortfolio({preserve:false});updateUrl('replace');return;}
     openDesk();

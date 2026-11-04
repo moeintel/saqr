@@ -12,7 +12,8 @@ export const workspaceLinks = [
   ['settings-nav','Settings','/?view=settings&workspace=personal&section=appearance'],
   ['usage-analyst-nav','Usage Analyst','/?view=usage'],
   ['introduction-nav','About','/?view=about'],
-  ['ai-project-nav','AI project','/src/ai-project/index.html'],
+  ['ai-project-nav','Fall 2026 Project','/src/ai-project/index.html'],
+  ['capstone-nav','Capstone','/src/ai-project/index.html#view=projects&project=inference-autopilot'],
 ];
 export const portfolioHeadings = {
   cases:['CASE COMMAND','All sourcing cases','Attention, stage and commercial readiness across the recorded portfolio.'],
@@ -53,7 +54,8 @@ export function renderWorkspaceNavigation({project=false}={}) {
           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
           <button id="usage-analyst-nav" type="button" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="nav-copy">Usage Analyst<small>Tokens · calls · coverage</small></span></button>
           <button id="introduction-nav" type="button" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="nav-copy">About</span></button>
-          <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">AI project<small>Proposal · agents · course map</small></span></button>
+          <button id="ai-project-nav" type="button" aria-label="Fall 2026 Project" title="Fall 2026 Project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">Fall 2026 Project<small>Proposal · agents · course map</small></span></button>
+          <button id="capstone-nav" type="button" aria-label="Capstone" title="Capstone"><span class="nav-icon" data-saqr-icon="connections" aria-hidden="true"></span><span class="nav-copy">Capstone<small>Agentic Inference Autopilot</small></span></button>
         </nav>
         <div class="nav-foot">
           <button class="workspace-info-toggle" type="button" popovertarget="workspace-info" aria-label="Workspace details" title="Workspace details"><span aria-hidden="true">!</span></button>
@@ -98,7 +100,8 @@ export function workspaceHeading(state,commandHeading={}) {
   if (state.page==='usage') return {eyebrow:'Saqr / AI usage',title:'Usage Analyst',description:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.'};
   if (state.page==='about' && state.agentGuide) return {eyebrow:'Saqr / About',title:'Four roles',description:'One saved case. Clear responsibilities. Your decision.'};
   if (state.page==='about') return {eyebrow:'Saqr / About',title:'About Saqr',description:'Autonomous Sourcing Intelligence'};
-  if (state.page==='project') return {eyebrow:'Saqr / AI project',title:'Your AI project',description:'Project Proposal / AI in Production · Applied NLP · Supporting · Four roles · Course map'};
+  if (state.page==='capstone') return {eyebrow:'Saqr / Capstone',title:'Capstone',description:'Agentic Inference Autopilot · Final Startup System Architecture · Version 3.1'};
+  if (state.page==='project') return {eyebrow:'Saqr / Fall 2026',title:'Fall 2026 Project',description:'Project Proposal / AI in Production · Applied NLP · Supporting · Four roles · Course map'};
   if (portfolioHeadings[state.page]) return {eyebrow:`Saqr / ${workspaceLinks.find(([id])=>id===state.page+'-nav')?.[1]||'Evidence & knowledge'}`,title:portfolioHeadings[state.page][1],description:portfolioHeadings[state.page][2]};
   return {eyebrow:'Saqr / Command',title:commandHeading.title||'Your sourcing work, in focus.',description:commandHeading.description||'Your cases, the next useful step and four specialists ready to help.'};
 }

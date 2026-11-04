@@ -1,5 +1,7 @@
 # Saqr architecture
 
+The shared sidebar presents **Fall 2026 Project** (the existing six document tiles) and **Capstone** (Agentic Inference Autopilot) as separate destinations. The capstone is a static design reader using the existing publication stylesheet; it adds no inference infrastructure or operational control to Saqr. [Approved scope and sources](design/capstone-autopilot/README.md).
+
 ## Master v3.1 adoption · 3 November 2026
 
 The user adopted [Master v3.1](reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md) and the revised proposal/Assignment. The approved short proposal is the main reader; full canonical source and technical detail remain accessible. ACC is a secondary rule-based repair experiment. The required deployment target is MoVA on one same-node pair of A100 80 GB GPUs; it is not a claim that the closed private app has switched model or passed GPU integration. The custom harness, four roles/five capabilities, case/evidence controls, independent protocols and all original study counts stay unchanged. Native permissions, finite allowances and buyer authority govern operation. [Adoption scope](governance/reference-v3.1/APPROVAL.json).

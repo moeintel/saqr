@@ -1,0 +1,11 @@
+/* Only capstone content arrangements; typography, paper, tables and folios use publication r3. */
+.capstone-opening h1{font-size:39px;max-width:620px}
+.capstone-opening{margin-bottom:30px}
+.chunk+.chunk{margin-top:26px}
+.gpu-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:14px 0}
+.gpu-row span{padding:12px 2px;text-align:center;border:1px solid var(--rule);background:var(--canvas);font:11px/1.4 ui-monospace,monospace;color:var(--navy)}
+.feedback{display:block;padding:15px;margin-top:20px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;font-weight:600;text-align:center}
+.architecture-overview{max-width:440px;margin:18px auto 0;display:grid;gap:0}
+.architecture-overview a{display:grid;grid-template-columns:24px 1fr 28px;gap:10px;padding:5px 10px;border:1px solid var(--rule);margin-bottom:-1px;text-decoration:none;font:12px/1.35 Inter,sans-serif;background:var(--canvas)}
+.architecture-overview a span{font:10px/1.5 ui-monospace,monospace;color:var(--wine)}
+h2:focus-visible{outline:2px solid var(--wine);outline-offset:3px}

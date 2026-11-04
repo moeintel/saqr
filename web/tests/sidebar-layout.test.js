@@ -49,7 +49,7 @@ test('sidebar preference applies before paint but never enters document viewer s
 });
 test('icon navigation retains full labels, titles, permission indicators and real destinations',()=>{
   const index=renderWorkspaceNavigation();
-  for(const name of ['Command','Cases','Suppliers','Quotations','Evidence & knowledge','Settings','About','AI project']) {
+  for(const name of ['Command','Cases','Suppliers','Quotations','Evidence & knowledge','Settings','About','Fall 2026 Project','Capstone']) {
     assert.ok(index.includes(`aria-label="${name}" title="${name}"`));
   }
   const html=renderSettingsCenter({active:'personal',section:'appearance',roles:[]});
