@@ -1,0 +1,285 @@
+{
+  "date": "2026-11-04",
+  "timezone": "Asia/Dubai",
+  "scope": "Running Capstone completeness/readability audit and authorized simple colour/side-padding refinement; no content, topology, core, study or operating-authority change",
+  "source_commit": "77933dd211a24fc064bd7ea482fc53299c4de0d8",
+  "served_private_commit": "20e0a3ae4c2132c62f47df8d5ce2ac84e0b79a54",
+  "editable_svg": "web/src/ai-project/assets/capstone-v3.1/architecture.svg",
+  "svg_sha256": "da658bfafd8ee5753c6c17882b0a445ade13ea33a7835751aba91548cadb21b1",
+  "all_27_live_component_IDs_titles_and_full_specifications_exact": true,
+  "readability": {
+    "architecture_data_sha256": "0ebea36101b0facdf0e77ae99dfe2140a00bd0b0bfc1349b962efce0a1b249cc",
+    "body_contrast_on_white": 9.03095887315706,
+    "heading_contrasts": [
+      {
+        "id": "requirements",
+        "contrast": 11.090236165133087
+      },
+      {
+        "id": "planning",
+        "contrast": 6.626489020864155
+      },
+      {
+        "id": "evaluation",
+        "contrast": 11.090236165133087
+      },
+      {
+        "id": "governance",
+        "contrast": 9.123798699442668
+      },
+      {
+        "id": "serving",
+        "contrast": 11.090236165133087
+      },
+      {
+        "id": "learning",
+        "contrast": 6.626489020864155
+      }
+    ],
+    "body_pt": 7.921005842011685,
+    "node_title_pt": 9.121158242316486,
+    "stage_heading_pt": 11.041402082804165,
+    "text_horizontal_inset_mm": 3.3870967741935485,
+    "layer_horizontal_inset_mm": 5.419354838709677
+  },
+  "browser": {
+    "geometry": {
+      "GPUs": 8,
+      "arrowTextIntersections": [],
+      "bodyFont": "16.5",
+      "clippedLabels": [],
+      "components": 27,
+      "headerDescriptionFont": "11.5px",
+      "headerTitleFont": "19px",
+      "height": "297mm",
+      "layerFrames": 8,
+      "layout": {
+        "capstoneDocument": "",
+        "diagramCount": "1",
+        "layoutErrors": "[]",
+        "pageCount": "1"
+      },
+      "nodeTitleFont": "19",
+      "pageClipping": [],
+      "stageTitleFont": "23",
+      "stages": 8,
+      "symbols": 8,
+      "symbolsOutsideFrames": [],
+      "width": "210mm"
+    },
+    "spacing": {
+      "arrowNodeIntersections": [],
+      "bodyColour": "rgb(67, 74, 77)",
+      "bodyWeight": "450",
+      "headingColours": [
+        "rgb(23, 59, 87)",
+        "rgb(39, 99, 88)",
+        "rgb(116, 45, 62)"
+      ],
+      "minimumHorizontalLayerInset": 31.999885566809695,
+      "minimumHorizontalTextInset": 19.99985984629451,
+      "nodeOutsideLayers": [],
+      "paperHeightPx": 1121.3975830078125,
+      "paperWidthPx": 792.5868530273438,
+      "symbolTextOverlaps": [],
+      "textMarginsMm": {
+        "bottom": 5.56577901643789,
+        "left": 8.129029467162564,
+        "right": 5.169270505449708,
+        "top": 5.783214267169971
+      },
+      "textOutsideNodes": []
+    },
+    "components": [
+      {
+        "id": "1-0",
+        "title": "Requirements Registry & Workload Specifications"
+      },
+      {
+        "id": "2-0",
+        "title": "Master Orchestrator / Agent Planner"
+      },
+      {
+        "id": "2-1",
+        "title": "DevOps Agent"
+      },
+      {
+        "id": "2-2",
+        "title": "Reliability Agent"
+      },
+      {
+        "id": "2-3",
+        "title": "Cost Agent"
+      },
+      {
+        "id": "3-0",
+        "title": "Workload Profiler"
+      },
+      {
+        "id": "3-1",
+        "title": "Predictive Intelligence Engine"
+      },
+      {
+        "id": "3-4",
+        "title": "GPU Resource Inventory & Topology"
+      },
+      {
+        "id": "3-2",
+        "title": "Configuration Optimizer"
+      },
+      {
+        "id": "3-3",
+        "title": "GPU Allocation Optimizer"
+      },
+      {
+        "id": "4-0",
+        "title": "Candidate Configuration Generation"
+      },
+      {
+        "id": "4-1",
+        "title": "Benchmarking & What-If Simulation"
+      },
+      {
+        "id": "4-2",
+        "title": "Policy Arbitration & Configuration Ranking"
+      },
+      {
+        "id": "5-0",
+        "title": "Security, Permissions & Guardrails"
+      },
+      {
+        "id": "5-1",
+        "title": "Approval & Change Management"
+      },
+      {
+        "id": "5-2",
+        "title": "Deployment Controller"
+      },
+      {
+        "id": "6-0",
+        "title": "Client Applications \u2192 API Gateway"
+      },
+      {
+        "id": "6-1",
+        "title": "Model Router: NVIDIA Switchyard"
+      },
+      {
+        "id": "6-2",
+        "title": "Worker Router: NVIDIA Dynamo"
+      },
+      {
+        "id": "6-3",
+        "title": "Inference Serving Engines"
+      },
+      {
+        "id": "6-4",
+        "title": "Aggregated Serving"
+      },
+      {
+        "id": "6-5",
+        "title": "Disaggregated Serving"
+      },
+      {
+        "id": "7-0",
+        "title": "Initial experimental testbed: gpu-02, 8 \u00d7 NVIDIA A100 80GB"
+      },
+      {
+        "id": "8-0",
+        "title": "Telemetry & Monitoring"
+      },
+      {
+        "id": "8-1",
+        "title": "Historical Workload & Experiment Store"
+      },
+      {
+        "id": "8-2",
+        "title": "Prediction Model Training & Validation"
+      },
+      {
+        "id": "8-3",
+        "title": "Evaluation & Continuous Improvement"
+      }
+    ],
+    "links": [
+      {
+        "stage": 1,
+        "current": "01\nRequirements"
+      },
+      {
+        "stage": 2,
+        "current": "02\nControl plane"
+      },
+      {
+        "stage": 3,
+        "current": "03\nIntelligence services"
+      },
+      {
+        "stage": 4,
+        "current": "04\nEvaluate & decide"
+      },
+      {
+        "stage": 5,
+        "current": "05\nGoverned deployment"
+      },
+      {
+        "stage": 6,
+        "current": "06\nInference data plane"
+      },
+      {
+        "stage": 7,
+        "current": "07\nGPU infrastructure"
+      },
+      {
+        "stage": 8,
+        "current": "08\nObserve & improve"
+      }
+    ],
+    "detailOpened": true,
+    "EscapeDismissed": true,
+    "fall": {
+      "artworkRestored": true,
+      "capstoneHeaderHidden": true
+    },
+    "errors": []
+  },
+  "validation": {
+    "main_web_tests": 1159,
+    "private_web_tests": 1170,
+    "native_documentation_tests": 25,
+    "syntax_and_build": "passed",
+    "SVG_XML": "valid",
+    "original_content_and_semantic_edge_regressions": "passed",
+    "visual_inspection": "Full-page running-app screenshot and A4-sized native rendering inspected; no PDF generated"
+  },
+  "custody": {
+    "served_ui_files_exact": 11,
+    "served_publication_files_exact": 4,
+    "canonical_master_exact": true,
+    "locked_business_fingerprints_exact": 212,
+    "protected_originals_exact": 12,
+    "approved_preview_sources_exact": 2,
+    "private_protected_tables_unchanged_after_UI_checks": 25,
+    "original_dirty_folder_unchanged": true
+  },
+  "cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1549,
+    "protected_tables_exact": 25,
+    "changed_live_tables": [
+      "principals"
+    ],
+    "case_policy_and_all_facts_exact": true,
+    "authority_version": 4,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "PDF_generated": false,
+  "limits": "Browser/software checks establish no physical printer proof, implemented Capstone integration, GPU access, independent result, faculty acceptance or new operating permission."
+}
