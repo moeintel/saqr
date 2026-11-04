@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-04",
+  "timezone": "Asia/Dubai",
+  "scope": "Capstone typography, eight decorative vector stage symbols and eight layer borders only; no content, topology, runtime authority, core or study changes",
+  "source_commit": "2a57785774bf593e3a0ca1af44cde16d8797db7e",
+  "served_private_commit": "1e3efe23b120b46b5536c4401294aa6dc7c57ca6",
+  "original_architecture_data_sha256": "0ebea36101b0facdf0e77ae99dfe2140a00bd0b0bfc1349b962efce0a1b249cc",
+  "editable_svg": "web/src/ai-project/assets/capstone-v3.1/architecture.svg",
+  "svg_sha256": "cca918b01bfcc6b7aa87181e65883e4a1ec453866568ed5bbf9b773a3466efab",
+  "body_font_pt_at_A4": 7.92,
+  "node_title_font_pt_at_A4": 9.12,
+  "stage_heading_font_pt_at_A4": 11.04,
+  "symbols": "Self-contained inline SVG paths; stage labels/numbers remain; no external assets or font glyphs",
+  "browser": {
+    "geometry": {
+      "GPUs": 8,
+      "arrowTextIntersections": [],
+      "bodyFont": "16.5",
+      "clippedLabels": [],
+      "components": 27,
+      "headerDescriptionFont": "11.5px",
+      "headerTitleFont": "19px",
+      "height": "297mm",
+      "layerFrames": 8,
+      "layout": {
+        "capstoneDocument": "",
+        "diagramCount": "1",
+        "layoutErrors": "[]",
+        "pageCount": "1"
+      },
+      "nodeTitleFont": "19",
+      "pageClipping": [],
+      "stageTitleFont": "23",
+      "stages": 8,
+      "symbols": 8,
+      "symbolsOutsideFrames": [],
+      "width": "210mm"
+    },
+    "links": [
+      {
+        "stage": 1,
+        "current": "01\nRequirements"
+      },
+      {
+        "stage": 2,
+        "current": "02\nControl plane"
+      },
+      {
+        "stage": 3,
+        "current": "03\nIntelligence services"
+      },
+      {
+        "stage": 4,
+        "current": "04\nEvaluate & decide"
+      },
+      {
+        "stage": 5,
+        "current": "05\nGoverned deployment"
+      },
+      {
+        "stage": 6,
+        "current": "06\nInference data plane"
+      },
+      {
+        "stage": 7,
+        "current": "07\nGPU infrastructure"
+      },
+      {
+        "stage": 8,
+        "current": "08\nObserve & improve"
+      }
+    ],
+    "detailOpened": true,
+    "EscapeDismissed": true,
+    "fall": {
+      "artworkRestored": true,
+      "capstoneHeaderHidden": true,
+      "titleFont": "21px"
+    },
+    "errors": []
+  },
+  "validation": {
+    "main_web_tests": 1159,
+    "private_web_tests": 1170,
+    "native_documentation_tests": 25,
+    "syntax_and_build": "passed",
+    "SVG_XML": "valid",
+    "content_and_semantic_edge_regressions": "passed"
+  },
+  "custody": {
+    "served_ui_files_exact": 11,
+    "served_publication_files_exact": 4,
+    "canonical_master_exact": true,
+    "locked_business_fingerprints_exact": 212,
+    "protected_originals_exact": 12,
+    "approved_preview_sources_exact": 2,
+    "private_protected_tables_unchanged_after_UI_checks": 25,
+    "original_dirty_folder_unchanged": true
+  },
+  "cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1547,
+    "protected_tables_exact": 25,
+    "changed_live_tables": [
+      "principals"
+    ],
+    "case_policy_and_all_facts_exact": true,
+    "authority_version": 4,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "PDF_generated": false,
+  "limits": "Presentation and software checks establish no implemented Capstone integration, GPU access, measured benefit, independent result, faculty acceptance or new operating authority."
+}
