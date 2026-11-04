@@ -1,12 +1,12 @@
 // One A4 overview. Original technical content stays exact in titles, ARIA and focus details.
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export const capstonePalette = [
-  {id:'requirements',label:'Requirements',ink:'#173b57',tint:'#fbf9f4',rule:'#d6d8d5'},
-  {id:'planning',label:'Plan / services',ink:'#276358',tint:'#fbf9f4',rule:'#d6d8d5'},
-  {id:'evaluation',label:'Evaluate',ink:'#173b57',tint:'#fbf9f4',rule:'#d6d8d5'},
-  {id:'governance',label:'Govern',ink:'#742d3e',tint:'#fbf9f4',rule:'#d6d8d5'},
-  {id:'serving',label:'Serve / GPU',ink:'#173b57',tint:'#fbf9f4',rule:'#d6d8d5'},
-  {id:'learning',label:'Learn',ink:'#276358',tint:'#fbf9f4',rule:'#d6d8d5'}
+  {id:'requirements',label:'Requirements',ink:'#173b57',tint:'#fbf9f4',rule:'#b4c1ca'},
+  {id:'planning',label:'Plan / services',ink:'#276358',tint:'#fbf9f4',rule:'#adc9bf'},
+  {id:'evaluation',label:'Evaluate',ink:'#173b57',tint:'#fbf9f4',rule:'#b4c1ca'},
+  {id:'governance',label:'Govern',ink:'#742d3e',tint:'#fbf9f4',rule:'#c9b3bb'},
+  {id:'serving',label:'Serve / GPU',ink:'#173b57',tint:'#fbf9f4',rule:'#b4c1ca'},
+  {id:'learning',label:'Learn',ink:'#276358',tint:'#fbf9f4',rule:'#adc9bf'}
 ];
 const stageFamilies=[0,1,1,2,3,4,4,5];
 // Small, self-contained line symbols; labels retain the meaning without relying on glyph fonts.
@@ -22,7 +22,7 @@ const stageSymbols = [
 ];
 
 export function renderCapstoneDiagram(data) {
-  const out=[],nodes=new Map(),left=76,span=1024,centre=588,stages=[];
+  const out=[],nodes=new Map(),left=80,span=1016,centre=588,stages=[];
   const text=(value,x,y,size=16.5,kind='body')=>`<text class="${kind}" x="${x}" y="${y}" font-size="${size}">${esc(value)}</text>`;
   const edge=(d,kind='edge',arrow=true,meta={})=>{
     const marker=kind==='feedback-edge'?'feedback':kind==='response-edge'?'response':kind==='control-edge'?'control':kind==='hold-edge'?'hold':'data';
@@ -31,7 +31,7 @@ export function renderCapstoneDiagram(data) {
   };
   const node=(stage,index,x,y,w,h,label,lines=[])=>{
     const source=data.stages[stage].cards[index],detail=source.slice(1).join(' · '),id=`${stage+1}-${index}`,tone=capstonePalette[stageFamilies[stage]].ink;
-    out.push(`<g data-capstone-node="${id}" data-capstone-title="${esc(source[0])}" data-capstone-detail="${esc(detail)}" data-capstone-tone="${tone}" tabindex="0" role="group" aria-label="${esc(source.join('. '))}"><title>${esc(source.join('. '))}</title><rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${text(label,x+14,y+24,19,'node-title')}${lines.map((line,i)=>text(line,x+14,y+45+i*22,16.5)).join('')}</g>`);
+    out.push(`<g data-capstone-node="${id}" data-capstone-title="${esc(source[0])}" data-capstone-detail="${esc(detail)}" data-capstone-tone="${tone}" tabindex="0" role="group" aria-label="${esc(source.join('. '))}"><title>${esc(source.join('. '))}</title><rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${text(label,x+20,y+24,19,'node-title')}${lines.map((line,i)=>text(line,x+20,y+45+i*22,16.5)).join('')}</g>`);
     const box={id,x,y,w,h,cx:x+w/2,cy:y+h/2,right:x+w,bottom:y+h};nodes.set(id,box);return box;
   };
   const row=(stage,indices,y,h,labels,bodies,flow=false)=>{
@@ -116,7 +116,7 @@ export function renderCapstoneDiagram(data) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1240 1754.2857" role="img" aria-labelledby="capstone-map-title capstone-map-description" data-capstone-diagram="">
     <title id="capstone-map-title">Agentic Inference Autopilot · Complete system architecture · One A4</title><desc id="capstone-map-description">${esc(data.introduction+' '+data.positioning+' '+data.objective)} Eight stages, 27 components and one A4. Solid arrows carry requests/data; dashed burgundy arrows configure serving after approval; green feedback returns from evaluation; navy tokens return from serving to the gateway. One serving layout is selected. Unapproved changes remain held. Hover or focus a component for its full specification.</desc>
     <defs>${marker('data','#7b858b')}${marker('control','#742d3e')}${marker('feedback','#276358')}${marker('response','#173b57')}${marker('hold','#742d3e')}</defs>
-    <style>svg{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fbf9f4}text{fill:#555b5e}.stage{fill:#fbf9f4;stroke:#aebbc4;stroke-width:1.6}.stage-symbol{fill:none;stroke:var(--tone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.node{fill:#fff;stroke:#d6d8d5;stroke-width:1.1}.node-title{fill:#173b57;font-weight:600}.stage-title{fill:#173b57;font-weight:600}.stage-number{fill:var(--tone);text-anchor:middle;font-family:ui-monospace,monospace;font-weight:600}.edge{stroke:#7b858b;stroke-width:1.3;fill:none}.control-edge{stroke:#742d3e;stroke-width:1.5;stroke-dasharray:6 4;fill:none}.feedback-edge{stroke:#276358;stroke-width:1.5;stroke-dasharray:7 5;fill:none}.response-edge{stroke:#173b57;stroke-width:1.5;fill:none}.response-label{fill:#173b57;font:14px ui-monospace,monospace}.control-label{fill:#742d3e;font:14px ui-monospace,monospace}.hold{fill:#fbf9f4;stroke:#c9adb3;stroke-width:1}.hold-edge{stroke:#742d3e;stroke-width:1.3;fill:none}.hold-text{fill:#742d3e}.gpu{fill:#fff;stroke:#d6d8d5}.gpu-label{fill:#173b57;font:16.5px ui-monospace,monospace;text-anchor:middle}.loop-label{fill:#276358;font:14px ui-monospace,monospace;letter-spacing:.03em}.choice{fill:#fff;stroke:#7b858b;stroke-width:1.2}.choice-text{fill:#173b57;font-weight:600;text-anchor:middle}.choice-label{fill:#555b5e}.legend{fill:#6d6b67}[data-capstone-heading]:focus,[data-capstone-node]:focus{outline:2px solid var(--tone);outline-offset:3px}[data-capstone-node]:hover .node{stroke:var(--tone);stroke-width:2}</style>
+    <style>svg{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fbf9f4}text{fill:#434a4d}.body{font-weight:450}.stage{fill:#fbf9f4;stroke:var(--rule);stroke-width:1.8}.stage-symbol{fill:none;stroke:var(--tone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.node{fill:#fff;stroke:#d6d8d5;stroke-width:1.1}.node-title{fill:#173b57;font-weight:600}.stage-title{fill:var(--tone);font-weight:600}.stage-number{fill:var(--tone);text-anchor:middle;font-family:ui-monospace,monospace;font-weight:600}.edge{stroke:#7b858b;stroke-width:1.3;fill:none}.control-edge{stroke:#742d3e;stroke-width:1.5;stroke-dasharray:6 4;fill:none}.feedback-edge{stroke:#276358;stroke-width:1.5;stroke-dasharray:7 5;fill:none}.response-edge{stroke:#173b57;stroke-width:1.5;fill:none}.response-label{fill:#173b57;font:14px ui-monospace,monospace}.control-label{fill:#742d3e;font:14px ui-monospace,monospace}.hold{fill:#fbf9f4;stroke:#c9adb3;stroke-width:1}.hold-edge{stroke:#742d3e;stroke-width:1.3;fill:none}.hold-text{fill:#742d3e}.gpu{fill:#fff;stroke:#d6d8d5}.gpu-label{fill:#173b57;font:16.5px ui-monospace,monospace;text-anchor:middle}.loop-label{fill:#276358;font:14px ui-monospace,monospace;letter-spacing:.03em}.choice{fill:#fff;stroke:#7b858b;stroke-width:1.2}.choice-text{fill:#173b57;font-weight:600;text-anchor:middle}.choice-label{fill:#434a4d}.legend{fill:#6d6b67}[data-capstone-heading]:focus,[data-capstone-node]:focus{outline:2px solid var(--tone);outline-offset:3px}[data-capstone-node]:hover .node{stroke:var(--tone);stroke-width:2}</style>
     <rect width="1240" height="1754.2857" fill="#fbf9f4"/>
     ${text('READ 01–08 ↓    ·    Solid: requests / data    ·    Dashed: approved changes / learning    ·    Navy return: tokens',48,48,14.5,'legend')}
     ${out.join('')}

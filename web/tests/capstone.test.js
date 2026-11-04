@@ -107,7 +107,7 @@ test('restrained accents retain readable contrast on the common ivory surface',(
   };
   const contrast=(a,b)=>{const values=[luminance(a),luminance(b)].sort((x,y)=>y-x);return (values[0]+.05)/(values[1]+.05);};
   for(const p of capstonePalette){assert.ok(contrast(p.ink,p.tint)>=4.5,p.id+' heading');assert.ok(contrast('#ffffff',p.ink)>=4.5,p.id+' badge');}
-  assert.ok(contrast('#555b5e','#ffffff')>=4.5);
+  assert.ok(contrast('#434a4d','#ffffff')>=7);
   assert.ok(contrast('#173b57','#ffffff')>=7);
 });
 test('project identity updates on same-document sidebar navigation and browser history',()=>{
