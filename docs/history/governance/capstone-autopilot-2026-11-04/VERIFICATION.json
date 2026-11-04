@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-04",
+  "timezone": "Asia/Dubai",
+  "scope": "Separate Capstone sidebar reader and Fall 2026 Project label; no seventh tile",
+  "source_commit": "fa398365a3a73a0490bfe4370c93ce2f03494812",
+  "served_private_commit": "f40a54dff79fad50ef844bbb08ba7c7a745efb79",
+  "capstone": {
+    "title": "Agentic Inference Autopilot",
+    "edition": "Final Startup System Architecture | Version 3.1",
+    "stages": 8,
+    "components": 27,
+    "pages": 5,
+    "page_layout_errors": [],
+    "shared_stylesheet": "web/src/ai-project/assets/publication-v3.1-r3/publication.css",
+    "all_stage_links_below_frozen_header": true,
+    "feedback_return": "stage 3",
+    "sidebar_main_and_viewer": true,
+    "browser_history_identity": true
+  },
+  "validation": {
+    "main_web_tests": 1156,
+    "private_web_tests": 1167,
+    "native_documentation_tests": 25,
+    "syntax_and_build": "passed",
+    "console_errors": 0
+  },
+  "custody": {
+    "served_ui_files_exact": 9,
+    "served_publication_files_exact": 4,
+    "canonical_master_exact": true,
+    "locked_business_fingerprints_exact": 212,
+    "protected_originals_exact": 12,
+    "approved_preview_sources_exact": 2,
+    "private_protected_tables_unchanged_after_UI_checks": 25,
+    "original_dirty_folder_unchanged": true
+  },
+  "closed_cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "protected_tables_exact": 25,
+    "case_policy_and_all_facts_exact": true,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "existing_papers": {
+    "proposal_pages": 13,
+    "assignment_pages": 17,
+    "six_diagrams_loaded": true,
+    "layout_errors": [],
+    "PDF_and_source_bytes_unchanged": true
+  },
+  "excluded": [
+    "canonical proposal revision",
+    "study/protocol change",
+    "PDF generation",
+    "model/GPU work",
+    "infrastructure activation",
+    "new spending or allowance",
+    "supplier contact",
+    "private case change",
+    "remote Git push"
+  ]
+}
