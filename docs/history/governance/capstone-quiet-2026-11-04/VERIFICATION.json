@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-04",
+  "timezone": "Asia/Dubai",
+  "scope": "Reduce visual noise in the existing Capstone diagram; preserve data, topology, A4 size, header and original specifications",
+  "source_commit": "02efadbe6865995ccdcb16538845b9f03e2cb117",
+  "served_private_commit": "aae2ee9507848cbb6cdcfe986ba57f93bcd92adb",
+  "previous_edition": "3b51ff4202f22132c2a1fa151ec6a324d2de1dd2",
+  "visual_changes": [
+    "Common ivory surface and navy headings replace six coloured stage panels",
+    "Fine grey rules replace outer stage boxes; filled badges and node accent bars removed",
+    "Compact reading key and shorter feedback caption",
+    "Capstone-only suppression of large decorative Explore illustration and dotted header ornament"
+  ],
+  "format": {
+    "width_mm": 210,
+    "height_mm": 297,
+    "pages": 1,
+    "stages": 8,
+    "components": 27,
+    "GPUs": 8,
+    "editable_svg": "web/src/ai-project/assets/capstone-v3.1/architecture.svg",
+    "svg_sha256": "6de359f4974ce948c782d367a5fd3d0a9395064b9e653e89a5af73f82adddcdb",
+    "original_architecture_data_sha256": "0ebea36101b0facdf0e77ae99dfe2140a00bd0b0bfc1349b962efce0a1b249cc"
+  },
+  "browser": {
+    "live": {
+      "artworkHidden": true,
+      "clippedLabels": [],
+      "components": 27,
+      "height": "297mm",
+      "layoutErrors": "[]",
+      "pageClipping": [],
+      "stages": 8,
+      "width": "210mm"
+    },
+    "links": [
+      {
+        "stage": 1,
+        "current": "01\nRequirements"
+      },
+      {
+        "stage": 2,
+        "current": "02\nControl plane"
+      },
+      {
+        "stage": 3,
+        "current": "03\nIntelligence services"
+      },
+      {
+        "stage": 4,
+        "current": "04\nEvaluate & decide"
+      },
+      {
+        "stage": 5,
+        "current": "05\nGoverned deployment"
+      },
+      {
+        "stage": 6,
+        "current": "06\nInference data plane"
+      },
+      {
+        "stage": 7,
+        "current": "07\nGPU infrastructure"
+      },
+      {
+        "stage": 8,
+        "current": "08\nObserve & improve"
+      }
+    ],
+    "fall": {
+      "artworkRestored": true,
+      "headerHidden": true
+    },
+    "errors": []
+  },
+  "geometry": {
+    "arrowTextIntersections": [],
+    "artworkHidden": true,
+    "clippedLabels": [],
+    "components": 27,
+    "gpus": 8,
+    "height": "297mm",
+    "layout": {
+      "capstoneDocument": "",
+      "diagramCount": "1",
+      "layoutErrors": "[]",
+      "pageCount": "1"
+    },
+    "pageClipping": [],
+    "stages": 8,
+    "textMarginsMm": {
+      "bottom": 5.565795939218454,
+      "left": 8.129029467162564,
+      "right": 5.169270505449708,
+      "top": 5.488929638951291
+    },
+    "width": "210mm"
+  },
+  "validation": {
+    "main_web_tests": 1159,
+    "private_web_tests": 1170,
+    "native_documentation_tests": 25,
+    "syntax_and_build": "passed",
+    "focus_detail_and_Escape": "passed",
+    "contrast": "passed",
+    "SVG_XML": "valid",
+    "semantic_edge_tests": "passed"
+  },
+  "custody": {
+    "served_ui_files_exact": 11,
+    "served_publication_files_exact": 4,
+    "canonical_master_exact": true,
+    "locked_business_fingerprints_exact": 212,
+    "protected_originals_exact": 12,
+    "approved_preview_sources_exact": 2,
+    "private_protected_tables_unchanged_after_UI_checks": 25,
+    "original_dirty_folder_unchanged": true
+  },
+  "cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1545,
+    "protected_tables_exact": 25,
+    "changed_live_tables": [
+      "principals"
+    ],
+    "case_policy_and_all_facts_exact": true,
+    "authority_version": 4,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "PDF_generated": false,
+  "limits": "Presentation and software checks do not establish implemented Capstone integration, GPU access, independent results, faculty acceptance or new operating permissions."
+}

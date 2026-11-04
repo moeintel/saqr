@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Quieter Capstone presentation · 4 November 2026
+
+Following the user's “visually annoying” feedback, the Capstone now uses a common ivory surface, navy headings, fine grey section rules and limited control/feedback accents. Coloured stage panels, filled badges, card accent bars, the six-colour key and the large Explore illustration are removed from this view; other documents retain their artwork. All eight stages, 27 components, eight GPUs, original specifications and semantic connections remain on one A4. The private app serves release **`aae2ee95`**, matching main UI code **`02efadbe`**. Live checks passed all eight Explore links, header/artwork isolation, text bounds and zero console errors. Main/private web suites passed **1,159/1,170 tests**, syntax/build and 25 native documentation checks. [Verification](history/governance/capstone-quiet-2026-11-04/VERIFICATION.json) records the closed upgrade, preserved private state and unchanged Master/core/study/publication bytes. No PDF was generated. The previous colour edition and its checks remain in Git and the dated entry below.
+
 ## Capstone colour, header and flow audit · 4 November 2026
 
 The user requested a complete one-A4 check, elegant ChatGPT-inspired colouring and the title/description in the page header. The successor preserves all **eight stages, 27 components and eight GPUs** on one **210 × 297 mm** editable SVG. Six labelled colour families distinguish requirements, planning, evaluation, governance, serving and learning. The corrected arrows separate approved configuration changes, pending/rejected holds, alternative serving layouts, generated-token return and validated feedback. These are presentation clarifications of the supplied design; the original architecture-data digest is exact. Full component specifications remain available on hover and keyboard focus.
