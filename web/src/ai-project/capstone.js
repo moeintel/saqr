@@ -1,3 +1,5 @@
+import {renderCapstoneDiagram} from './capstone-diagram.js';
+
 // Separate capstone design supplied by Abu Jafar. This reader executes no infrastructure work.
 export const capstoneArchitecture = {
   title: 'Agentic Inference Autopilot',
@@ -52,23 +54,12 @@ export const capstoneArchitecture = {
   ]
 };
 
-const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-export const capstonePagePlan = [[0], [1, 2], [3, 4], [5, 6], [7]];
-
 export function renderCapstone() {
-  const data = capstoneArchitecture;
-  const stage = index => {
-    const item = data.stages[index];
-    return `<section class="chunk" data-capstone-stage="${index + 1}"><div class="eyebrow">Stage ${String(index + 1).padStart(2, '0')} / Complete architecture mind map</div><h2 id="capstone-stage-${index + 1}" tabindex="-1">${esc(item.title)}</h2>
-      <div class="table-wrap"><table class="two"><thead><tr><th scope="col">Component</th><th scope="col">Responsibilities &amp; signals</th></tr></thead><tbody>${item.cards.map(([title, description, detail]) => `<tr><td>${esc(title)}</td><td>${esc(description)}${detail ? `<p>${esc(detail)}</p>` : ''}</td></tr>`).join('')}</tbody></table></div>
-      ${index === 6 ? `<div class="gpu-row" aria-label="Eight GPU testbed">${Array.from({length: 8}, (_, gpu) => `<span>GPU ${gpu}</span>`).join('')}</div>` : ''}
-      ${item.result ? `<p class="boundary">${esc(item.result)}</p>` : ''}
-      ${index === 7 ? '<a class="feedback" href="#capstone-stage-3" data-capstone-jump="3">↻ Return to shared intelligence &amp; optimization services</a>' : ''}
-    </section>`;
-  };
-  const overview = `<nav class="architecture-overview" aria-label="Complete architecture mind map">${data.stages.map((item,index)=>`<a href="#capstone-stage-${index+1}" data-capstone-jump="${index+1}"><span>${String(index+1).padStart(2,'0')}</span>${esc(item.short)}${index<7?'<span aria-hidden="true">↓</span>':'<span aria-hidden="true">↻ 03</span>'}</a>`).join('')}</nav>`;
-  const opening = `<section class="chunk capstone-opening"><div class="eyebrow">Capstone / Startup system architecture</div><h1>${esc(data.title)}</h1><p class="lead">${esc(data.edition)}</p><p class="small">Mohammad Abu Jafar</p><div class="cover-rule"></div><p class="abstract">${esc(data.introduction)}</p><p>${esc(data.positioning)}</p><p class="question">${esc(data.objective)}</p><p class="note">Design specification · Integrations and gpu-02 availability remain unverified.</p>${overview}</section>`;
-  return `<main class="sheets" aria-label="Agentic Inference Autopilot architecture">${capstonePagePlan.map((indices, page) => `<article class="sheet" id="capstone-page-${page + 1}" aria-label="Capstone page ${page + 1} of ${capstonePagePlan.length}"><header class="run-head"><strong>Capstone</strong><span>AGENTIC INFERENCE AUTOPILOT <span class="edition">/ V3.1</span></span></header><div class="page-body">${page === 0 ? opening : ''}${indices.map(stage).join('')}</div><footer class="folio"><span>MOHAMMAD ABU JAFAR / ARCHITECTURE V3.1</span><span class="number">${String(page + 1).padStart(2, '0')} <span class="edition">/ ${capstonePagePlan.length}</span></span></footer></article>`).join('')}</main>`;
+  return `<article class="capstone-document" aria-label="Agentic Inference Autopilot · One A4 architecture">
+    <div class="capstone-reader-tools"><span>Complete architecture · One A4</span><a href="/src/ai-project/assets/capstone-v3.1/architecture.svg" target="_blank" rel="noopener">Open editable A4 diagram ↗</a></div>
+    <figure class="capstone-sheet" aria-label="Complete architecture on one A4 page">${renderCapstoneDiagram(capstoneArchitecture)}</figure>
+    <aside class="capstone-node-detail" id="capstone-node-detail" role="tooltip" hidden><strong></strong><p></p></aside>
+  </article>`;
 }
 
 export function mountCapstoneView(root) {
@@ -76,25 +67,43 @@ export function mountCapstoneView(root) {
   if (!host) return {activate() {}};
   const shadow = host.attachShadow({mode: 'open'});
   const base = new URL('./assets/publication-v3.1-r3/publication.css', import.meta.url);
-  shadow.innerHTML = `<link rel="stylesheet" href="${base.href}"><link rel="stylesheet" href="${new URL('./capstone-paper.css', import.meta.url).href}">${renderCapstone()}`;
+  shadow.innerHTML = `<link rel="stylesheet" href="${base.href}"><link rel="stylesheet" href="${new URL('./capstone-paper.css?v=20261104-connected-diagram', import.meta.url).href}">${renderCapstone()}`;
+  const detail=shadow.querySelector('.capstone-node-detail');
+  function hideDetail(){detail.hidden=true;}
+  function showDetail(event){
+    const node=event.target.closest?.('[data-capstone-node]');
+    if(!node){hideDetail();return;}
+    detail.querySelector('strong').textContent=node.dataset.capstoneTitle;
+    detail.querySelector('p').textContent=node.dataset.capstoneDetail;
+    detail.hidden=false;
+    const box=node.getBoundingClientRect(),width=Math.min(400,window.innerWidth-32);
+    detail.style.width=width+'px';
+    detail.style.left=Math.max(16,Math.min(box.left,window.innerWidth-width-16))+'px';
+    detail.style.top=Math.max(16,Math.min(box.bottom+8,window.innerHeight-detail.offsetHeight-16))+'px';
+  }
+  shadow.addEventListener('pointerover',showDetail);
+  shadow.addEventListener('pointerout',event=>{if(!event.relatedTarget?.closest?.('[data-capstone-node]'))hideDetail();});
+  shadow.addEventListener('focusin',showDetail);
+  shadow.addEventListener('focusout',hideDetail);
+  shadow.addEventListener('keydown',event=>{if(event.key==='Escape')hideDetail();});
+  const releaseAnchor=()=>{root._capstoneAnchor=null;root._proposalReader?.refresh();};
+  root.addEventListener('wheel',releaseAnchor,{passive:true});
+  root.addEventListener('keydown',event=>{if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(event.key))releaseAnchor();});
   let frame = 0;
   function measure() {
     if (!host.clientWidth || host.closest('[role="tabpanel"]').hidden) return;
-    const width = parseFloat(getComputedStyle(shadow.querySelector('.sheet')).width);
-    const scale = Math.min(1, host.clientWidth / width);
-    host.style.setProperty('--assignment-screen-scale', String(scale));
-    const errors = [];
-    for (const [index, page] of [...shadow.querySelectorAll('.sheet')].entries()) {
-      const body = page.querySelector('.page-body'), bounds = body.getBoundingClientRect();
-      const overflow = [...body.querySelectorAll('*')].some(node => {
-        const box = node.getBoundingClientRect();
-        return box.width && box.height && (box.bottom > bounds.bottom + .7 || box.right > bounds.right + .7);
-      });
-      page.dataset.overflow = String(overflow);
-      if (overflow) errors.push(index + 1);
+    const diagram=shadow.querySelector('[data-capstone-diagram]');
+    const errors=[];
+    for(const node of diagram.querySelectorAll('[data-capstone-node]')){
+      const box=node.querySelector('rect').getBoundingClientRect();
+      for(const text of node.querySelectorAll('text')){
+        const span=text.getBoundingClientRect();
+        if(span.left<box.left-1||span.right>box.right+1||span.top<box.top-1||span.bottom>box.bottom+1)errors.push(node.dataset.capstoneNode);
+      }
     }
-    host.dataset.pageCount = String(capstonePagePlan.length);
-    host.dataset.layoutErrors = JSON.stringify(errors);
+    host.dataset.diagramCount='1';
+    host.dataset.pageCount='1';
+    host.dataset.layoutErrors=JSON.stringify([...new Set(errors)]);
     root._proposalReader?.refresh();
   }
   function activate(section) {
@@ -104,9 +113,10 @@ export function mountCapstoneView(root) {
   function jump(event) {
     const link = event.target.closest('[data-capstone-jump]');
     if (!link) return;
-    event.preventDefault(); event.stopImmediatePropagation();
+    event.preventDefault(); event.stopImmediatePropagation();hideDetail();
     const target = shadow.getElementById('capstone-stage-' + Number(link.dataset.capstoneJump));
     if (!target) return;
+    root._capstoneAnchor=target;
     target.focus({preventScroll: true});
     const appBottom = document.querySelector('#workspace-header')?.getBoundingClientRect().bottom || 0;
     const offset = appBottom + (root.dataset.freezeHeader === 'true' ? root.querySelector('.sourcing-header').getBoundingClientRect().height : 0) + 20;

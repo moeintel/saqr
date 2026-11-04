@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {capstoneArchitecture,capstonePagePlan,renderCapstone} from '../src/ai-project/capstone.js';
+import {createHash} from 'node:crypto';
+import {renderCapstoneDiagram} from '../src/ai-project/capstone-diagram.js';
+import {capstoneArchitecture,renderCapstone} from '../src/ai-project/capstone.js';
 import {projectEntryPath} from '../src/ai-project/navigation.js';
 import {workspaceLinks,renderWorkspaceNavigation,workspaceHeading} from '../src/components/workspace-shell.js';
 
@@ -39,19 +41,29 @@ test('Capstone retains safe return navigation and the existing unsaved-work guar
   assert.equal(new URL(projectEntryPath('https://outside.example'),'http://saqr.local').searchParams.get('return'),'/?view=desk');
   assert.match(read('app.js'),/\$\("capstone-nav"\)\.addEventListener\("click", \(\) => \{\s*if \(!canNavigate\(\)\) return;/);
 });
-test('all eight architecture stages appear once across five papers, with the feedback return and eight GPUs',()=>{
-  assert.deepEqual(capstonePagePlan.flat(),[0,1,2,3,4,5,6,7]);
-  assert.equal(capstoneArchitecture.stages.length,8);
-  const html=renderCapstone();
-  assert.equal((html.match(/class="sheet"/g)||[]).length,5);
+test('one connected diagram preserves all supplied content, serving alternatives, holds and both return paths',()=>{
+  assert.equal(createHash('sha256').update(JSON.stringify(capstoneArchitecture)).digest('hex'),'0ebea36101b0facdf0e77ae99dfe2140a00bd0b0bfc1349b962efce0a1b249cc','Exact pre-redesign architecture content');
+  const html=renderCapstone(),svg=renderCapstoneDiagram(capstoneArchitecture);
+  assert.equal((html.match(/<svg\b/g)||[]).length,1);
   assert.equal((html.match(/data-capstone-stage=/g)||[]).length,8);
-  assert.equal((html.match(/<span>GPU [0-7]<\/span>/g)||[]).length,8);
-  for(const word of ['Requirements Registry','Master Orchestrator','DevOps Agent','Reliability Agent','Cost Agent','Workload Profiler','Predictive Intelligence Engine','Configuration Optimizer','GPU Allocation Optimizer','GPU Resource Inventory','What-If Simulation','Policy Arbitration','Security, Permissions','Approval &amp; Change Management','Deployment Controller','NVIDIA Switchyard','NVIDIA Dynamo','vLLM','TensorRT-LLM','Aggregated Serving','Disaggregated Serving','gpu-02','Historical Workload','Prediction Model Training','Evaluation &amp; Continuous Improvement'])assert.ok(html.includes(word),word);
-  assert.match(html,/Feedback → Workload Profiler → Predictive Intelligence → Agents → Re-optimization/);
-  assert.match(html,/class="feedback" href="#capstone-stage-3"/);
+  assert.equal((html.match(/data-capstone-node=/g)||[]).length,27);
+  assert.equal((html.match(/class="gpu-label"/g)||[]).length,8);
+  assert.doesNotMatch(html,/<table|class="sheet"|class="folio"/);
+  const accessible=html.replaceAll(/<[^>]+>/g,' ').replaceAll('&amp;','&').replaceAll(/\s+/g,' ');
+  for(const stage of capstoneArchitecture.stages)for(const card of stage.cards)for(const part of card)assert.ok(accessible.includes(part),part);
+  for(const stage of capstoneArchitecture.stages)if(stage.result)assert.ok(accessible.includes(stage.result),stage.result);
+  assert.match(svg,/data-capstone-hold/);
+  assert.match(svg,/class="feedback-edge"/);
+  assert.match(svg,/class="response-edge"/);
+  assert.doesNotMatch(svg,/data-capstone-(?:diagram|heading|hold|gpus)(?=[\s>])/,'Standalone SVG requires XML attribute values');
+  assert.match(svg,/Selected serving layout/);
+  assert.match(svg,/width="210mm" height="297mm"/);
+  assert.equal((html.match(/class="capstone-sheet"/g)||[]).length,1);
+  assert.match(html,/id="capstone-node-detail" role="tooltip" hidden/);
   assert.match(html,/Design specification · Integrations and gpu-02 availability remain unverified/);
+  assert.equal(read('ai-project/assets/capstone-v3.1/architecture.svg'),svg+'\n','Standalone vector and native diagram agree');
 });
-test('Capstone reuses the actual publication stylesheet without an export or execution control',()=>{
+test('Capstone preserves the shared editorial frame without a PDF or execution control',()=>{
   const source=read('ai-project/capstone.js');
   assert.match(source,/assets\/publication-v3\.1-r3\/publication\.css/);
   assert.doesNotMatch(source,/fetch\(|\/api\/|\.pdf|terraform apply|kubectl/);

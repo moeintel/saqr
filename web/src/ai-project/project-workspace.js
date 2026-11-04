@@ -853,9 +853,14 @@
         for(const [name,value] of [['fade-start',Math.max(0,start-28)],['nav-top',start],['nav-bottom',end],['fade-end',end+48]])rail.style.setProperty('--rail-'+name,value+'px');
       }
       const top=appTop+(freeze?headerHeight:0)+30;
-      const headings=active==='inference-autopilot'?[...(root.querySelector('[data-capstone-document]')?.shadowRoot?.querySelectorAll('h2[id]')||[])]:active==='assignment-2'?[...(root.querySelector('[data-assignment-document]')?.shadowRoot?.querySelectorAll('.section-heading[id]')||[])]:[...root.querySelectorAll(`[data-sourcing-panel="${active}"] ${active==='appendix'?'h3[id]':'h2'}`)];
+      const headings=active==='inference-autopilot'?[...(root.querySelector('[data-capstone-document]')?.shadowRoot?.querySelectorAll('[data-capstone-heading]')||[])]:active==='assignment-2'?[...(root.querySelector('[data-assignment-document]')?.shadowRoot?.querySelectorAll('.section-heading[id]')||[])]:[...root.querySelectorAll(`[data-sourcing-panel="${active}"] ${active==='appendix'?'h3[id]':'h2'}`)];
       let current=headings[0];
       for(const heading of headings){if(heading.getBoundingClientRect().top<=top)current=heading;else break;}
+      if(active==='inference-autopilot'&&root._capstoneAnchor){
+        const bounds=root._capstoneAnchor.getBoundingClientRect();
+        if(bounds.bottom>top&&bounds.top<window.innerHeight)current=root._capstoneAnchor;
+        else root._capstoneAnchor=null;
+      }
       // The short final academic section can reach the page end before the heading reaches the top.
       const last=headings.at(-1),scrolling=document.scrollingElement;
       if(['appendix','academic','implementation','production-proposal','nlp-proposal','assignment-2'].includes(active)&&last&&scrolling&&window.scrollY>=scrolling.scrollHeight-window.innerHeight-2&&last.getBoundingClientRect().top<window.innerHeight-dockHeight)current=last;
