@@ -58,3 +58,16 @@ test('Capstone reuses the actual publication stylesheet without an export or exe
   assert.doesNotMatch(renderCapstone(),/data-project-pdf|<script|<iframe/);
   assert.match(read('ai-project/boot.js'),/mountCapstoneView/);
 });
+test('project identity updates on same-document sidebar navigation and browser history',()=>{
+  const source=read('ai-project/boot.js');
+  const start=source.indexOf('function syncProjectIdentity('),end=source.indexOf('\nsyncProjectIdentity(',start);
+  const document={title:''},headers=[];
+  const context=vm.createContext({document,workspaceHeading,syncWorkspaceHeader:(_,heading)=>headers.push(heading)});
+  vm.runInContext(source.slice(start,end)+'\nthis.sync=syncProjectIdentity;',context);
+  for(const section of ['inference-autopilot','assignment-2','inference-autopilot']){
+    context.sync(section);
+    assert.equal(headers.at(-1).title,section==='inference-autopilot'?'Capstone':'Fall 2026 Project');
+    assert.match(document.title,section==='inference-autopilot'?/^Capstone/:/^Fall 2026 Project/);
+  }
+  for(const event of ['popstate','hashchange'])assert.match(source,new RegExp("addEventListener\\('"+event+"'[\\s\\S]*?syncProjectIdentity\\(currentSection\\(\\)\\)"));
+});

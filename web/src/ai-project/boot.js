@@ -13,12 +13,16 @@ import {bindWorkspaceAiSwitch} from '../components/workspace-ai-switch.js';
 const host = document.getElementById('main-content');
 const workspace = window.MAAI_PROJECT_WORKSPACE;
 const capstoneEntry = new URLSearchParams(location.hash.slice(1)).get('project')==='inference-autopilot';
-document.title = capstoneEntry?'Capstone · Agentic Inference Autopilot':'Fall 2026 Project · Saqr';
 const returnPath = projectReturnPath(new URLSearchParams(location.search).get('return'));
 document.getElementById('workspace-navigation').innerHTML = renderWorkspaceNavigation({project:true});
 document.getElementById(capstoneEntry?'capstone-nav':'ai-project-nav').setAttribute('aria-current','page');
 document.getElementById('workspace-header').innerHTML = renderWorkspaceHeader({project:true});
-syncWorkspaceHeader(document,workspaceHeading({page:capstoneEntry?'capstone':'project'}));
+function syncProjectIdentity(section) {
+  const capstone = section==='inference-autopilot';
+  document.title = capstone?'Capstone · Agentic Inference Autopilot':'Fall 2026 Project · Saqr';
+  syncWorkspaceHeader(document,workspaceHeading({page:capstone?'capstone':'project'}));
+}
+syncProjectIdentity(capstoneEntry?'inference-autopilot':'implementation');
 observeWorkspaceHeader();
 document.getElementById('return-to-workspace').href = returnPath;
 // Only the outer Saqr frame follows the main workspace. Document styling stays independent.
@@ -159,16 +163,16 @@ try {
   references=mountProjectReferenceViews(root,{preferences:()=>verifiedProfile||{}});
   const assignment=mountAssignmentView(root);
   const proposal=mountAssignmentView(root,{proposal:true});
-  workspace.mount(root, {onNavigate:section=>{recordSection(section);references.activate(section);assignment.activate(section);proposal.activate(section);capstone.activate(section);}});
+  workspace.mount(root, {onNavigate:section=>{recordSection(section);syncProjectIdentity(section);references.activate(section);assignment.activate(section);proposal.activate(section);capstone.activate(section);}});
   mountProjectTileOrder(root);
   references.activate(currentSection());
   assignment.activate(currentSection());
   proposal.activate(currentSection());
   capstone.activate(currentSection());
-  window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());capstone.activate(currentSection());});
+  window.addEventListener('popstate', () => {syncProjectIdentity(currentSection());workspace.navigate(root,currentSection());references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());capstone.activate(currentSection());});
   window.addEventListener('hashchange', () => {
     const params = new URLSearchParams(location.hash.slice(1));
-    if (params.has('project')) {workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());capstone.activate(currentSection());}
+    if (params.has('project')) {syncProjectIdentity(currentSection());workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());capstone.activate(currentSection());}
   });
   await document.fonts.ready;
   host.focus({preventScroll:true});
