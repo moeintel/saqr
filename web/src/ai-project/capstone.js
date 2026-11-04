@@ -1,4 +1,4 @@
-import {renderCapstoneDiagram} from './capstone-diagram.js';
+import {renderCapstoneDiagram} from './capstone-diagram.js?v=20261104-elegant-mindmap';
 
 // Separate capstone design supplied by Abu Jafar. This reader executes no infrastructure work.
 export const capstoneArchitecture = {
@@ -54,6 +54,11 @@ export const capstoneArchitecture = {
   ]
 };
 
+const headerEscape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+export function renderCapstoneHeader() {
+  return `<p class="capstone-header-edition">${headerEscape(capstoneArchitecture.edition)}</p><p class="capstone-header-description">${headerEscape(capstoneArchitecture.introduction)}</p>`;
+}
+
 export function renderCapstone() {
   return `<article class="capstone-document" aria-label="Agentic Inference Autopilot · One A4 architecture">
     <div class="capstone-reader-tools"><span>Complete architecture · One A4</span><a href="/src/ai-project/assets/capstone-v3.1/architecture.svg" target="_blank" rel="noopener">Open editable A4 diagram ↗</a></div>
@@ -63,16 +68,19 @@ export function renderCapstone() {
 }
 
 export function mountCapstoneView(root) {
+  const introduction=root.querySelector('[data-inference-introduction]');
+  if(introduction)introduction.innerHTML=renderCapstoneHeader();
   const host = root.querySelector('[data-capstone-document]');
   if (!host) return {activate() {}};
   const shadow = host.attachShadow({mode: 'open'});
   const base = new URL('./assets/publication-v3.1-r3/publication.css', import.meta.url);
-  shadow.innerHTML = `<link rel="stylesheet" href="${base.href}"><link rel="stylesheet" href="${new URL('./capstone-paper.css?v=20261104-connected-diagram', import.meta.url).href}">${renderCapstone()}`;
+  shadow.innerHTML = `<link rel="stylesheet" href="${base.href}"><link rel="stylesheet" href="${new URL('./capstone-paper.css?v=20261104-elegant-mindmap', import.meta.url).href}">${renderCapstone()}`;
   const detail=shadow.querySelector('.capstone-node-detail');
   function hideDetail(){detail.hidden=true;}
   function showDetail(event){
     const node=event.target.closest?.('[data-capstone-node]');
     if(!node){hideDetail();return;}
+    detail.style.borderColor=node.dataset.capstoneTone;
     detail.querySelector('strong').textContent=node.dataset.capstoneTitle;
     detail.querySelector('p').textContent=node.dataset.capstoneDetail;
     detail.hidden=false;

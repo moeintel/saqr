@@ -10,3 +10,7 @@
 }
 
 #main-content .sourcing-workspace[data-active-panel="inference-autopilot"] :is(.project-record,.project-tile-order-help,.project-tile-order-reset,.project-tile-order-status){display:none!important}
+
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-inference-introduction]{grid-column:1;grid-row:2;min-width:0;margin:6px 0 2px}
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-inference-introduction] .capstone-header-edition{margin:0 0 7px;font:11px/1.5 ui-monospace,monospace;color:#53627a}
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-inference-introduction] .capstone-header-description{margin:0;font:calc(12.6px + var(--frame-step,0px)*.5)/1.55 Inter,system-ui,sans-serif;color:#4c5968;max-width:850px}

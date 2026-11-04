@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
-import {renderCapstoneDiagram} from '../src/ai-project/capstone-diagram.js';
-import {capstoneArchitecture,renderCapstone} from '../src/ai-project/capstone.js';
+import {renderCapstoneDiagram,capstonePalette} from '../src/ai-project/capstone-diagram.js';
+import {capstoneArchitecture,renderCapstone,renderCapstoneHeader} from '../src/ai-project/capstone.js';
 import {projectEntryPath} from '../src/ai-project/navigation.js';
 import {workspaceLinks,renderWorkspaceNavigation,workspaceHeading} from '../src/components/workspace-shell.js';
 
@@ -69,6 +69,45 @@ test('Capstone preserves the shared editorial frame without a PDF or execution c
   assert.doesNotMatch(source,/fetch\(|\/api\/|\.pdf|terraform apply|kubectl/);
   assert.doesNotMatch(renderCapstone(),/data-project-pdf|<script|<iframe/);
   assert.match(read('ai-project/boot.js'),/mountCapstoneView/);
+});
+test('header owns the visible title context and description while the A4 starts with its colour key',()=>{
+  const header=renderCapstoneHeader(),svg=renderCapstoneDiagram(capstoneArchitecture);
+  assert.ok(header.includes(capstoneArchitecture.edition));
+  assert.ok(header.includes(capstoneArchitecture.introduction));
+  const visibleText=[...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m=>m[1]);
+  assert.ok(!visibleText.includes(capstoneArchitecture.title));
+  assert.equal((svg.match(/data-colour-legend=/g)||[]).length,6);
+  assert.match(read('ai-project/project-workspace.js'),/data-inference-introduction/);
+});
+test('arrows distinguish approved control, held changes, mutually exclusive serving layouts and token/learning returns',()=>{
+  const svg=renderCapstoneDiagram(capstoneArchitecture);
+  const edges=[...svg.matchAll(/<path\b[^>]*data-(?:source|connector)[^>]*\/>/g)].map(m=>Object.fromEntries([...m[0].matchAll(/([\w-]+)="([^"]*)"/g)].map(([,k,v])=>[k,v])));
+  const connector=name=>edges.find(e=>e['data-connector']===name);
+  assert.equal(connector('approved-configuration')['data-source'],'5-2');
+  assert.equal(connector('approved-configuration')['data-target'],'6-3');
+  assert.equal(connector('approved-configuration')['data-condition'],'approved');
+  assert.equal(connector('approval-hold')['data-condition'],'pending-or-rejected');
+  assert.equal(connector('approval-hold')['data-target'],'approval-hold');
+  assert.equal(connector('engine-token-return')['data-source'],'6-3');
+  assert.equal(connector('engine-token-return')['data-target'],'6-0');
+  for(const [name,target] of [['evaluation-to-profiler','3-0'],['evaluation-to-orchestrator','2-0']]){
+    assert.equal(connector(name)['data-source'],'8-3');assert.equal(connector(name)['data-target'],target);
+  }
+  const alternatives=edges.filter(e=>e['data-connector']==='serving-alternative');
+  assert.deepEqual(alternatives.map(e=>e['data-condition']),['aggregated','disaggregated']);
+  assert.match(svg,/data-serving-choice=""/);
+  const known=new Set(['approval-hold',...Array.from({length:8},(_,i)=>'stage-'+(i+1)),...capstoneArchitecture.stages.flatMap((stage,i)=>stage.cards.map((_,j)=>`${i+1}-${j}`))]);
+  for(const edge of edges)for(const key of ['data-source','data-target'])for(const ref of (edge[key]||'').split(' ').filter(Boolean))assert.ok(known.has(ref),ref);
+});
+test('pastel families retain readable text contrast on white nodes and tinted stages',()=>{
+  const luminance=hex=>{
+    const values=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+    return .2126*values[0]+.7152*values[1]+.0722*values[2];
+  };
+  const contrast=(a,b)=>{const values=[luminance(a),luminance(b)].sort((x,y)=>y-x);return (values[0]+.05)/(values[1]+.05);};
+  for(const p of capstonePalette){assert.ok(contrast(p.ink,p.tint)>=4.5,p.id+' heading');assert.ok(contrast('#ffffff',p.ink)>=4.5,p.id+' badge');}
+  assert.ok(contrast('#4c5968','#ffffff')>=4.5);
+  assert.ok(contrast('#243449','#ffffff')>=7);
 });
 test('project identity updates on same-document sidebar navigation and browser history',()=>{
   const source=read('ai-project/boot.js');
