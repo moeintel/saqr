@@ -1,0 +1,447 @@
+{
+  "status": "passed",
+  "baseline_main": "628d3025e163617a76f20157b3de6b36596ca2fe",
+  "canonical_Master_3_1_exact": true,
+  "protected_counts": {
+    "protected": 12,
+    "approved_preview_sources": 2,
+    "business_source_fingerprints": 212
+  },
+  "core_protocol_and_locked_sources_exact": true,
+  "prior_papers_and_PDFs_unchanged": true,
+  "no_PDF_created": true,
+  "no_running_app_or_case_changes": true,
+  "retired_internal_notes": [
+    {
+      "text": "No arbitrary extra 144-run obligation is introduced.",
+      "reason": "An excluded planning aside, not an approved run count. The exact 240-run protocol and finite serving-experiment gate are unchanged."
+    },
+    {
+      "text": "Discuss production focus and lifecycle with Prof. Manzoor before submission.",
+      "reason": "Follow-up stays in the editorial review rather than the submission paper; no contact or acceptance inferred."
+    }
+  ],
+  "papers": {
+    "proposal": {
+      "pages": 13,
+      "blocks_represented_once": 115,
+      "proposed_editorial_changes": 70,
+      "all_source_links_retained": true,
+      "technical_numeric_set_exact": true,
+      "images": [
+        {
+          "file": "web/src/ai-project/assets/proposal-artwork/reference-v2.9/cover-v2.9.svg",
+          "sha256": "8e535b50c4bb950d0010211a80c37597e55a9358e5aaa8685c8ff08403ba83a2"
+        },
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/figures/workflow.svg",
+          "sha256": "430d7bc40890563d5a8ee14c4361373d549cd804f394aaf637cbc632cee24663"
+        },
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/figures/acc.svg",
+          "sha256": "3dd559eabcee02dc53aedf336639dd79353e709e2054f0e42923f034fe3d6cc0"
+        },
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/figures/architecture.svg",
+          "sha256": "124f6b8c7d4299c2c4a0b99c1ea8052e7cb53be88d78c477ee0cb6880c5f60a7"
+        }
+      ],
+      "section_pages": {
+        "proposal-cover": [
+          1
+        ],
+        "p01": [
+          2
+        ],
+        "p02": [
+          2,
+          3
+        ],
+        "p03": [
+          2,
+          8
+        ],
+        "p11": [
+          3,
+          10,
+          11
+        ],
+        "p04": [
+          4
+        ],
+        "p05": [
+          5,
+          10
+        ],
+        "p06": [
+          6
+        ],
+        "p07": [
+          7,
+          8
+        ],
+        "p08": [
+          8,
+          9
+        ],
+        "p09": [
+          8,
+          9
+        ],
+        "p14": [
+          8,
+          13
+        ],
+        "p10": [
+          10
+        ],
+        "p13": [
+          11,
+          13
+        ],
+        "p12": [
+          12
+        ]
+      },
+      "block_pages": {
+        "proposal-cover:0": 1,
+        "proposal-cover:1": 1,
+        "p01:0": 2,
+        "p01:1": 2,
+        "p01:2": 2,
+        "p01:3": 2,
+        "p01:4": 2,
+        "p01:5": 2,
+        "p01:6": 2,
+        "p01:7": 2,
+        "p01:8": 2,
+        "p01:9": 2,
+        "p01:10": 2,
+        "p01:11": 2,
+        "p02:9": 2,
+        "p03:0": 2,
+        "p03:1": 2,
+        "p03:2": 2,
+        "p03:3": 2,
+        "p03:4": 2,
+        "p02:0": 3,
+        "p02:1": 3,
+        "p02:2": 3,
+        "p02:3": 3,
+        "p02:4": 3,
+        "p02:5": 3,
+        "p02:6": 3,
+        "p02:7": 3,
+        "p02:8": 3,
+        "p11:6": 3,
+        "p11:7": 3,
+        "p04:0": 4,
+        "p04:1": 4,
+        "p04:2": 4,
+        "p04:3": 4,
+        "p04:4": 4,
+        "p05:0": 5,
+        "p05:1": 5,
+        "p05:2": 5,
+        "p05:3": 5,
+        "p05:4": 5,
+        "p05:5": 5,
+        "p05:6": 5,
+        "p05:8": 5,
+        "p05:9": 5,
+        "p06:0": 6,
+        "p06:1": 6,
+        "p06:2": 6,
+        "p06:3": 6,
+        "p06:4": 6,
+        "p06:5": 6,
+        "p06:6": 6,
+        "p06:7": 6,
+        "p06:8": 6,
+        "p07:3": 7,
+        "p07:4": 7,
+        "p07:5": 7,
+        "p07:6": 7,
+        "p07:0": 8,
+        "p07:1": 8,
+        "p07:2": 8,
+        "p03:5": 8,
+        "p03:6": 8,
+        "p03:7": 8,
+        "p03:8": 8,
+        "p08:5": 8,
+        "p09:3": 8,
+        "p09:4": 8,
+        "p09:5": 8,
+        "p09:6": 8,
+        "p08:4": 8,
+        "p14:0": 8,
+        "p14:1": 8,
+        "p14:2": 8,
+        "p14:3": 8,
+        "p08:0": 9,
+        "p08:1": 9,
+        "p08:2": 9,
+        "p08:3": 9,
+        "p09:0": 9,
+        "p09:1": 9,
+        "p09:2": 9,
+        "p10:0": 10,
+        "p10:1": 10,
+        "p10:2": 10,
+        "p10:3": 10,
+        "p10:4": 10,
+        "p10:5": 10,
+        "p10:6": 10,
+        "p10:7": 10,
+        "p10:8": 10,
+        "p05:7": 10,
+        "p11:4": 10,
+        "p11:5": 10,
+        "p11:0": 11,
+        "p11:1": 11,
+        "p11:2": 11,
+        "p11:3": 11,
+        "p13:5": 11,
+        "p13:6": 11,
+        "p12:0": 12,
+        "p12:1": 12,
+        "p12:2": 12,
+        "p12:3": 12,
+        "p12:4": 12,
+        "p13:0": 13,
+        "p13:1": 13,
+        "p13:2": 13,
+        "p13:3": 13,
+        "p13:4": 13,
+        "p14:4": 13,
+        "p14:5": 13,
+        "p14:6": 13,
+        "p14:7": 13,
+        "p14:8": 13
+      }
+    },
+    "assignment": {
+      "pages": 17,
+      "blocks_represented_once": 118,
+      "proposed_editorial_changes": 76,
+      "all_source_links_retained": true,
+      "technical_numeric_set_exact": true,
+      "images": [
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/assignment-cover.svg",
+          "sha256": "eee3d284e3431cb2f9d9b1ab7078b1ff6ef379c2aab7afe41660907148f499e5"
+        },
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/diagrams/f1-topology.svg",
+          "sha256": "c535d45970cb031bb2d42001db6b98d428c1315b55bd0056c08c543b92dd39f2"
+        },
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/diagrams/f2-sequence.svg",
+          "sha256": "6377bb0a67ab5ee92112b57bf51e7f51e43e8eaf1489c191edcea747e7dec017"
+        },
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/diagrams/f4-workflow.svg",
+          "sha256": "6ddddd80ed17b91700c623aa3bf756c5a252a338e8c0313050b350af7c1865fd"
+        },
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/diagrams/f4-state.svg",
+          "sha256": "9b1a6dc4d7e3f51513cec71b4c30eb4ddab67831c2589127a78c3b4ae0d5b26f"
+        },
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/diagrams/f3-data.svg",
+          "sha256": "9edac052089b02586d1e0b971367eb9082e8e1e4b33d032628ca1032d4be6e0b"
+        },
+        {
+          "file": "web/src/ai-project/assets/publication-v3.1-r2/diagrams/f5-lifecycle.svg",
+          "sha256": "fc0d6f38395787c2e47831a0d18fc54c46af912ea3f30fd9352adfe2d28d4c1c"
+        }
+      ],
+      "section_pages": {
+        "assignment-cover": [
+          1
+        ],
+        "a01": [
+          2
+        ],
+        "a02": [
+          3
+        ],
+        "a03": [
+          4
+        ],
+        "a13": [
+          4,
+          12,
+          13
+        ],
+        "a06": [
+          5
+        ],
+        "a17": [
+          5,
+          17
+        ],
+        "a04": [
+          6
+        ],
+        "a05": [
+          7
+        ],
+        "a07": [
+          8
+        ],
+        "a08": [
+          9
+        ],
+        "a18": [
+          9,
+          17
+        ],
+        "a09": [
+          10
+        ],
+        "a10": [
+          10,
+          13
+        ],
+        "a11": [
+          11
+        ],
+        "a12": [
+          12
+        ],
+        "a14": [
+          14,
+          17
+        ],
+        "a15": [
+          15
+        ],
+        "a16": [
+          16
+        ]
+      },
+      "block_pages": {
+        "assignment-cover:0": 1,
+        "assignment-cover:1": 1,
+        "a01:0": 2,
+        "a01:1": 2,
+        "a01:2": 2,
+        "a01:3": 2,
+        "a01:4": 2,
+        "a01:5": 2,
+        "a01:6": 2,
+        "a01:7": 2,
+        "a01:8": 2,
+        "a02:0": 3,
+        "a02:1": 3,
+        "a02:2": 3,
+        "a02:3": 3,
+        "a03:0": 4,
+        "a03:1": 4,
+        "a03:2": 4,
+        "a03:3": 4,
+        "a03:4": 4,
+        "a03:5": 4,
+        "a03:6": 4,
+        "a13:2": 4,
+        "a06:0": 5,
+        "a06:1": 5,
+        "a06:2": 5,
+        "a06:3": 5,
+        "a06:4": 5,
+        "a06:5": 5,
+        "a06:6": 5,
+        "a06:7": 5,
+        "a17:3": 5,
+        "a17:4": 5,
+        "a17:5": 5,
+        "a17:6": 5,
+        "a17:7": 5,
+        "a04:0": 6,
+        "a04:1": 6,
+        "a04:2": 6,
+        "a04:3": 6,
+        "a04:4": 6,
+        "a04:5": 6,
+        "a05:0": 7,
+        "a05:1": 7,
+        "a05:2": 7,
+        "a05:3": 7,
+        "a07:0": 8,
+        "a07:1": 8,
+        "a07:2": 8,
+        "a07:3": 8,
+        "a08:0": 9,
+        "a08:1": 9,
+        "a08:2": 9,
+        "a08:3": 9,
+        "a08:4": 9,
+        "a18:3": 9,
+        "a18:4": 9,
+        "a09:0": 10,
+        "a09:1": 10,
+        "a09:2": 10,
+        "a09:3": 10,
+        "a09:4": 10,
+        "a09:5": 10,
+        "a09:6": 10,
+        "a09:7": 10,
+        "a10:0": 10,
+        "a10:1": 10,
+        "a10:2": 10,
+        "a10:3": 10,
+        "a10:4": 10,
+        "a10:5": 10,
+        "a11:0": 11,
+        "a11:1": 11,
+        "a11:2": 11,
+        "a11:3": 11,
+        "a12:0": 12,
+        "a12:1": 12,
+        "a12:2": 12,
+        "a12:3": 12,
+        "a12:4": 12,
+        "a12:5": 12,
+        "a13:7": 12,
+        "a13:0": 13,
+        "a13:1": 13,
+        "a13:3": 13,
+        "a13:6": 13,
+        "a13:4": 13,
+        "a13:5": 13,
+        "a10:6": 13,
+        "a10:7": 13,
+        "a14:0": 14,
+        "a14:1": 14,
+        "a14:2": 14,
+        "a14:3": 14,
+        "a15:0": 15,
+        "a15:1": 15,
+        "a15:2": 15,
+        "a15:3": 15,
+        "a15:4": 15,
+        "a15:5": 15,
+        "a16:0": 16,
+        "a16:1": 16,
+        "a16:2": 16,
+        "a16:3": 16,
+        "a16:4": 16,
+        "a16:5": 16,
+        "a16:6": 16,
+        "a17:0": 17,
+        "a17:1": 17,
+        "a17:2": 17,
+        "a17:8": 17,
+        "a14:4": 17,
+        "a18:0": 17,
+        "a18:1": 17,
+        "a18:2": 17,
+        "a18:5": 17,
+        "a18:6": 17,
+        "a14:5": 17
+      }
+    }
+  }
+}
