@@ -677,7 +677,7 @@
     if(panel==='production-proposal')return `<aside class="proposal-contents production-contents"><p class="proposal-index-heading">Explore the historical companion</p><nav aria-label="AI in Production proposal sections">${[...window.MAAI_PRODUCTION_PROPOSAL.sections.map(section=>section.title),'References and requirement provenance'].map((title,n)=>`<a href="#production-proposal-section-${n+1}" data-production-proposal-jump="${n+1}"><span>${n<11?String(n+1).padStart(2,'0'):'R'}</span><span>${esc(title)}</span></a>`).join('')}</nav></aside>`;
     if(panel==='proposal')return window.MAAI_PROJECT_PRESENTATION.proposalContents(i);
     if(panel==='blueprint')return `<aside class="proposal-contents blueprint-contents"><p class="proposal-index-heading">Explore the blueprint</p><nav aria-label="AI and IT blueprint pages">${['Product operating model','Runtime architecture and action flow','Information model and interface contracts','Trust, security and production control','Evidence plan and staged delivery'].map((title,n)=>`<a href="#blueprint-section-${n+1}" data-blueprint-jump="${n+1}"><span>${String(n+1).padStart(2,'0')}</span><span>${title}</span></a>`).join('')}</nav></aside>`;
-    if(panel==='inference-autopilot')return `<aside class="proposal-contents"><p class="proposal-index-heading">Explore the Capstone</p><nav aria-label="Capstone architecture stages">${['Requirements','Control plane','Intelligence services','Evaluate & decide','Governed deployment','Inference data plane','GPU infrastructure','Observe & improve'].map((title,n)=>`<a href="#capstone-stage-${n+1}" data-capstone-jump="${n+1}"><span>${String(n+1).padStart(2,'0')}</span><span>${esc(title)}</span></a>`).join('')}</nav></aside>`;
+    if(panel==='inference-autopilot')return '';
     if(panel==='assignment-2')return assignmentNavigation();
     if(panel==='nlp-proposal')return `<aside class="proposal-contents nlp-proposal-contents"><p class="proposal-index-heading">Explore the Applied NLP proposal</p><nav aria-label="Applied NLP proposal sections">${nlpProposalHeadings.map((title,n)=>`<a href="#nlp-proposal-section-${n+1}" data-nlp-proposal-jump="${n+1}"><span>${String(n+1).padStart(2,'0')}</span><span>${esc(title)}</span></a>`).join('')}</nav></aside>`;
     if(panel==='presentation')return `<aside class="proposal-contents"><p class="proposal-index-heading">In this presentation</p><nav aria-label="Presentation slides">${['The project','The complete workflow','The operating system','The research contribution','Evidence and evaluation','Delivery and feasibility','Specialist experience','Bounded market research'].map((title,n)=>`<a href="#presentation-slide-${n+1}" data-slide-jump="${n+1}"><span>${String(n+1).padStart(2,'0')}</span><span>${title}</span></a>`).join('')}</nav></aside>`;
@@ -694,7 +694,7 @@
   function placeSharedNavigation(root,panel) {
     const navigation=root.querySelector('[data-shared-navigation]');
     if(!navigation)return;
-    const dedicated=['implementation','production-proposal','agents','course-map'].includes(panel);
+    const dedicated=['implementation','production-proposal','agents','course-map','inference-autopilot'].includes(panel);
     navigation.hidden=dedicated;
     if(window.matchMedia('(min-width:961px)').matches&&!dedicated)root.querySelector('.sourcing-panels').prepend(navigation);
     else root.querySelector('.sourcing-header').after(navigation);
@@ -703,7 +703,7 @@
     const implementation=panel==='implementation',production=panel==='production-proposal';
     // One navigation serves the continuous phone flow and the desktop A4 rail.
     const sharedNavigation=root.querySelector('[data-shared-navigation]');
-    sharedNavigation.innerHTML=implementation||production||['agents','course-map'].includes(panel)?'':contents(i,panel);
+    sharedNavigation.innerHTML=implementation||production||['agents','course-map','inference-autopilot'].includes(panel)?'':contents(i,panel);
     placeSharedNavigation(root,panel);
     let productionNavigation=root.querySelector('[data-production-navigation]');
     if(production){
@@ -734,7 +734,7 @@
     const active = panelId(sectionId(section));
     const metadata = i.projectHeaderMetadata||Object.fromEntries([...i.completeProposal.sourceMarkdown.matchAll(/^\*\*(Subtitle|Author|Date|Status):\*\*\s*(.+)$/gm)].map(([,key,value])=>[key,value.trim()]));
     const implementationActive=active==='implementation',productionActive=active==='production-proposal',nlpProposalActive=active==='nlp-proposal';
-    const referenceActive=['agents','course-map'].includes(active);
+    const referenceActive=['agents','course-map','inference-autopilot'].includes(active);
     const titleMarkup=esc(active==='inference-autopilot'?'Agentic Inference Autopilot':f.productName||f.label);
     const exportLabel='DOWNLOAD PDF';
     const headerDownload=download(i,active==='assignment-2'?'assignment-2':implementationActive?'full':productionActive?'production':nlpProposalActive?'nlp':active==='appendix'?'appendix':active==='academic'?'academic':'full',exportLabel).replace('</button>',downloadArtwork.pdf+'</button><button type="button" class="sourcing-button" title="Download the archived presentation (PPT)" aria-label="Download archived presentation (PPT)" data-project-ppt="/src/ai-project/autonomous-sourcing-presentation.pptx" data-pdf-filename="autonomous-sourcing-presentation.pptx">'+downloadArtwork.ppt+'<span data-pdf-label>'+'EARLIER PPT'+'</span><span data-pdf-icon aria-hidden="true">↓</span></button>');
@@ -753,7 +753,7 @@
       <section class="sourcing-panel nlp-proposal-panel" role="tabpanel" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-agents" aria-labelledby="sourcing-tab-agents" tabindex="0" data-sourcing-panel="agents" ${active==='agents'?'':'hidden'}><div data-project-agent-guide></div></section>
       <section class="sourcing-panel assignment-panel" role="tabpanel" id="sourcing-panel-assignment-2" aria-labelledby="sourcing-tab-assignment-2" tabindex="0" data-sourcing-panel="assignment-2" ${active==='assignment-2'?'':'hidden'}>${assignmentDocument()}</section>
-      <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-inference-autopilot" aria-labelledby="sourcing-tab-inference-autopilot" tabindex="0" data-sourcing-panel="inference-autopilot" ${active==='inference-autopilot'?'':'hidden'}><div data-capstone-document></div></section>
+      <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-inference-autopilot" aria-labelledby="projects-title" tabindex="0" data-sourcing-panel="inference-autopilot" ${active==='inference-autopilot'?'':'hidden'}><div data-capstone-document></div></section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-course-map" aria-labelledby="sourcing-tab-course-map" tabindex="0" data-sourcing-panel="course-map" ${active==='course-map'?'':'hidden'}><div data-project-course-map></div></section>
       </div>
       <section class="project-record" aria-labelledby="project-record-title"><h2 id="project-record-title">Project record</h2><p class="small-note">Active Master v3.1 · v3.0, v2.9, v2.8, v2.7, v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Checked-in retrieval remains BM25/off; any separately approved local trial retains its own exact scope. Independent quality promotion remains pending. Live communication retains separate release gates. The current v3.1 proposal has 13 A4 pages; Assignment #2 has 17. The historical Master v2.9 PDF remains preserved with its 50-page design. PPT retains its earlier edition. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></section>

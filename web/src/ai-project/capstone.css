@@ -1,46 +1,30 @@
-/* The separate sidebar project shares the Fall 2026 paper reader and Explore rail. */
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"]{--project-columns:210mm 176px!important;--project-frame-gap:24px!important;--project-index-width:176px;width:calc(210mm + 24px + 176px)!important;max-width:100%!important;margin-inline:auto!important}
+/* Capstone keeps the shared paper reader, without an Explore side column. */
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"]{--project-columns:minmax(0,210mm)!important;--project-frame-gap:0px!important;width:210mm!important;max-width:100%!important;margin-inline:auto!important}
 #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header .sourcing-header-details :is(.sourcing-header-actions,.sourcing-header-byline){display:none!important}
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] #projects-title{font:600 19px/1.2 Inter,system-ui,sans-serif!important;max-width:100%!important}
-#main-content .sourcing-workspace #sourcing-panel-inference-autopilot{grid-column:1;grid-row:1;min-width:0;padding:0!important;margin:0!important;background:transparent!important;border:0!important}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] :is(.project-record,.project-tile-order-help,.project-tile-order-reset,.project-tile-order-status,[data-shared-navigation]){display:none!important}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] #projects-title{font:600 24px/1.2 Inter,system-ui,sans-serif!important;max-width:100%!important;letter-spacing:-.02em}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header{box-sizing:border-box;isolation:isolate;width:100%!important;margin-inline:0!important;padding:22px 0 18px!important}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-title-block{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-title-block>h1{width:auto!important;max-width:68%!important}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] [data-inference-introduction]{position:relative;z-index:2;grid-column:1;grid-row:2;width:65%;min-width:0;margin:10px 0 4px}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .capstone-header-edition{margin:0 0 12px;font:10px/1.5 ui-monospace,monospace;letter-spacing:.045em;text-transform:uppercase;color:#53627a;text-wrap:balance}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .capstone-header-description{margin:0;font:12.5px/1.65 Inter,system-ui,sans-serif;color:#4c5968;text-wrap:pretty}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header-meta{width:65%!important;margin:8px 0 0!important}
+/* Restore the existing convergence artwork and dotted header divider. */
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header-abstract{display:block!important;position:absolute!important;inset:0 0 0 auto!important;width:32%!important;height:100%!important;opacity:.65!important;mask-image:none!important;-webkit-mask-image:none!important;overflow:hidden;z-index:0;pointer-events:none}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header-abstract img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;transform:none!important;max-width:100%!important}
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-panels{display:grid!important;grid-template-columns:minmax(0,210mm)!important;gap:0!important}
+#main-content .sourcing-workspace #sourcing-panel-inference-autopilot{grid-column:1!important;grid-row:1!important;min-width:0;padding:0!important;margin:0!important;background:transparent!important;border:0!important}
 [data-capstone-document]{display:block;width:100%;min-width:0}
-@media screen and (min-width:961px) and (max-width:1299px){
- body.global-view #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-panels{display:grid!important}
- body.global-view #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-panels>.sourcing-navigation{position:fixed!important;inset:auto!important;top:var(--sourcing-index-top)!important;left:var(--sourcing-index-left)!important;width:var(--sourcing-index-width)!important;max-height:calc(100dvh - var(--header-h,0px) - var(--sourcing-frozen-header-h,0px) - 28px)!important;margin:0!important}
-}
-
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] :is(.project-record,.project-tile-order-help,.project-tile-order-reset,.project-tile-order-status){display:none!important}
-
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] [data-inference-introduction]{grid-column:1;grid-row:2;min-width:0;margin:6px 0 2px}
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] [data-inference-introduction] .capstone-header-edition{margin:0 0 7px;font:10.5px/1.5 ui-monospace,monospace;color:#53627a}
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] [data-inference-introduction] .capstone-header-description{margin:0;font:calc(11.5px + var(--frame-step,0px)*.5)/1.55 Inter,system-ui,sans-serif;color:#4c5968;max-width:850px}
-
-/* Keep the Capstone architecture as the visual focus; other papers retain their artwork. */
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header-abstract{display:none!important}
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header::after{content:none!important}
-
-/* Fixed-width variant: one bounded header/body grid, with no expanding side track. */
-#main-content:has(>.sourcing-workspace[data-active-panel="inference-autopilot"]){container-name:capstone-frame;container-type:inline-size}
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header{box-sizing:border-box;width:100%!important;margin-inline:0!important;padding-inline:0!important}
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-title-block{grid-template-columns:var(--project-columns)!important;column-gap:24px!important}
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-panels{grid-template-columns:var(--project-columns)!important;column-gap:24px!important}
-#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] [data-inference-introduction]{max-width:210mm}
-@container capstone-frame (max-width:993.7px){
- #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"]{width:210mm!important;--project-columns:minmax(0,210mm)!important}
- #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-title-block{grid-template-columns:minmax(0,1fr)!important}
- #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-panels{display:grid!important;grid-template-columns:minmax(0,210mm)!important;row-gap:16px!important}
- #main-content .sourcing-workspace #sourcing-panel-inference-autopilot{grid-row:2!important;grid-column:1!important}
- body.global-view #app.project-frame #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-navigation{position:static!important;inset:auto!important;grid-column:1!important;grid-row:1!important;box-sizing:border-box;width:100%!important;max-height:none!important;margin:0!important;overflow:visible!important}
- #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .proposal-contents nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px 12px!important}
- #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .proposal-contents a{min-height:28px!important}
-}
-@container capstone-frame (max-width:600px){
- #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .proposal-contents nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-
-/* White Capstone canvas; keep the shared sidebar and other project papers unchanged. */
+/* The white canvas is local to Capstone; other project documents retain their theme. */
 body:has([data-active-panel="inference-autopilot"]) #app.workspace-frame>#workspace,
 body:has([data-active-panel="inference-autopilot"]) #workspace-header,
 #main-content:has(>.sourcing-workspace[data-active-panel="inference-autopilot"]),
 #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"],
 #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header{background:#fff!important}
+@media(max-width:960px){
+ #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] [data-inference-introduction],
+ #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header-meta{width:100%!important}
+ #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-title-block>h1{max-width:100%!important}
+ #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header-abstract{opacity:.12!important;width:100%!important}
+}

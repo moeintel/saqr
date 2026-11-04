@@ -1,4 +1,4 @@
-import {renderCapstoneDiagram} from './capstone-diagram.js?v=20261105-white-alignment';
+import {renderCapstoneDiagram} from './capstone-diagram.js?v=20261105-paired-layout';
 
 // Separate capstone design supplied by Abu Jafar. This reader executes no infrastructure work.
 export const capstoneArchitecture = {
@@ -74,7 +74,7 @@ export function mountCapstoneView(root) {
   if (!host) return {activate() {}};
   const shadow = host.attachShadow({mode: 'open'});
   const base = new URL('./assets/publication-v3.1-r3/publication.css', import.meta.url);
-  shadow.innerHTML = `<link rel="stylesheet" href="${base.href}"><link rel="stylesheet" href="${new URL('./capstone-paper.css?v=20261105-white-alignment', import.meta.url).href}">${renderCapstone()}`;
+  shadow.innerHTML = `<link rel="stylesheet" href="${base.href}"><link rel="stylesheet" href="${new URL('./capstone-paper.css?v=20261105-paired-layout', import.meta.url).href}">${renderCapstone()}`;
   const detail=shadow.querySelector('.capstone-node-detail');
   function hideDetail(){detail.hidden=true;}
   function showDetail(event){
@@ -94,9 +94,6 @@ export function mountCapstoneView(root) {
   shadow.addEventListener('focusin',showDetail);
   shadow.addEventListener('focusout',hideDetail);
   shadow.addEventListener('keydown',event=>{if(event.key==='Escape')hideDetail();});
-  const releaseAnchor=()=>{root._capstoneAnchor=null;root._proposalReader?.refresh();};
-  root.addEventListener('wheel',releaseAnchor,{passive:true});
-  root.addEventListener('keydown',event=>{if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(event.key))releaseAnchor();});
   let frame = 0;
   function measure() {
     if (!host.clientWidth || host.closest('[role="tabpanel"]').hidden) return;
@@ -118,21 +115,6 @@ export function mountCapstoneView(root) {
     if (section !== 'inference-autopilot') return;
     cancelAnimationFrame(frame); frame = requestAnimationFrame(measure);
   }
-  function jump(event) {
-    const link = event.target.closest('[data-capstone-jump]');
-    if (!link) return;
-    event.preventDefault(); event.stopImmediatePropagation();hideDetail();
-    const target = shadow.getElementById('capstone-stage-' + Number(link.dataset.capstoneJump));
-    if (!target) return;
-    root._capstoneAnchor=target;
-    target.focus({preventScroll: true});
-    const appBottom = document.querySelector('#workspace-header')?.getBoundingClientRect().bottom || 0;
-    const offset = appBottom + (root.dataset.freezeHeader === 'true' ? root.querySelector('.sourcing-header').getBoundingClientRect().height : 0) + 20;
-    window.scrollTo({top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset), behavior: 'instant'});
-    root._proposalReader?.refresh();
-  }
-  root.addEventListener('click', jump);
-  shadow.addEventListener('click', jump);
   for (const style of shadow.querySelectorAll('link')) style.addEventListener('load', async () => {await document.fonts.ready;activate(root.dataset.activePanel);});
   const resize = new ResizeObserver(() => activate(root.dataset.activePanel)); resize.observe(host);
   document.fonts.ready.then(() => activate(root.dataset.activePanel));

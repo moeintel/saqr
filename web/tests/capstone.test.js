@@ -26,6 +26,9 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.equal(workspace.sectionId('inference-autopilot'),'inference-autopilot');
   assert.match(html,/data-active-panel="inference-autopilot"/);
   assert.match(html,/data-capstone-document/);
+  assert.match(html,/data-shared-navigation hidden/);
+  assert.doesNotMatch(html,/Explore the Capstone|data-capstone-jump/);
+  assert.match(html,/id="sourcing-panel-inference-autopilot" aria-labelledby="projects-title"/);
   assert.match(html,/id="sourcing-panel-inference-autopilot"[^>]*data-sourcing-panel="inference-autopilot" >/);
   assert.equal((html.match(/role="tab"/g)||[]).length,6);
   assert.doesNotMatch(html,/data-sourcing-tab="inference-autopilot"/);
@@ -84,6 +87,8 @@ test('arrows distinguish approved control, held changes, mutually exclusive serv
   const svg=renderCapstoneDiagram(capstoneArchitecture);
   const edges=[...svg.matchAll(/<path\b[^>]*data-(?:source|connector)[^>]*\/>/g)].map(m=>Object.fromEntries([...m[0].matchAll(/([\w-]+)="([^"]*)"/g)].map(([,k,v])=>[k,v])));
   const connector=name=>edges.find(e=>e['data-connector']===name);
+  assert.equal(connector('optimization-to-evaluation')['data-source'],'3-2 3-3');
+  assert.equal(connector('optimization-to-evaluation')['data-target'],'4-0');
   assert.equal(connector('approved-configuration')['data-source'],'5-2');
   assert.equal(connector('approved-configuration')['data-target'],'6-3');
   assert.equal(connector('approved-configuration')['data-condition'],'approved');
