@@ -37,3 +37,10 @@
 @container capstone-frame (max-width:600px){
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .proposal-contents nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* White Capstone canvas; keep the shared sidebar and other project papers unchanged. */
+body:has([data-active-panel="inference-autopilot"]) #app.workspace-frame>#workspace,
+body:has([data-active-panel="inference-autopilot"]) #workspace-header,
+#main-content:has(>.sourcing-workspace[data-active-panel="inference-autopilot"]),
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"],
+#main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .sourcing-header{background:#fff!important}

@@ -9,7 +9,7 @@ export const capstonePalette = [
   {id:'learning',label:'Learn',ink:'#29664e',tint:'#f0f7f3',rule:'#cce2d5'}
 ];
 const stageFamilies=[0,1,1,2,3,4,4,5];
-// Colours only: retain the original family identities, geometry and all diagram text.
+// Retain the existing layer identities and their approved restrained palette.
 const paletteForStage=index=>{
   const family=capstonePalette[stageFamilies[index]];
   const colour=index===2?capstonePalette[2]:index===6?capstonePalette[0]:family;
@@ -37,7 +37,9 @@ export function renderCapstoneDiagram(data) {
   };
   const node=(stage,index,x,y,w,h,label,lines=[])=>{
     const source=data.stages[stage].cards[index],detail=source.slice(1).join(' · '),id=`${stage+1}-${index}`,tone=paletteForStage(stage).ink;
-    out.push(`<g data-capstone-node="${id}" data-capstone-title="${esc(source[0])}" data-capstone-detail="${esc(detail)}" data-capstone-tone="${tone}" tabindex="0" role="group" aria-label="${esc(source.join('. '))}"><title>${esc(source.join('. '))}</title><rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${text(label,x+20,y+24,19,'node-title')}${lines.map((line,i)=>text(line,x+20,y+45+i*22,16.5)).join('')}</g>`);
+    // Centre the complete title/body block; sibling cards share a height and left inset.
+    const titleY=y+(h-(21+lines.length*22))/2+(lines.length?18:17.5);
+    out.push(`<g data-capstone-node="${id}" data-capstone-title="${esc(source[0])}" data-capstone-detail="${esc(detail)}" data-capstone-tone="${tone}" tabindex="0" role="group" aria-label="${esc(source.join('. '))}"><title>${esc(source.join('. '))}</title><rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${text(label,x+20,titleY,19,'node-title')}${lines.map((line,i)=>text(line,x+20,titleY+(i+1)*22,16.5)).join('')}</g>`);
     const box={id,x,y,w,h,cx:x+w/2,cy:y+h/2,right:x+w,bottom:y+h};nodes.set(id,box);return box;
   };
   const row=(stage,indices,y,h,labels,bodies,flow=false)=>{
@@ -53,13 +55,13 @@ export function renderCapstoneDiagram(data) {
   }
   stage(0,72,108,y=>node(0,0,left,y,span,56,'Requirements Registry & Workload Specifications',['Models · Users · Latency · Quality · Throughput · SLOs · Budgets · Deployment constraints']));
   stage(1,198,218,y=>{
-    const master=node(1,0,280,y,616,60,'Master Orchestrator / Agent Planner',['Requirements · Delegation · Coordination · Conflict resolution']);
+    const master=node(1,0,280,y-2,616,64,'Master Orchestrator / Agent Planner',['Requirements · Delegation · Coordination · Conflict resolution']);
     const agents=row(1,[1,2,3],y+88,80,['DevOps Agent','Reliability Agent','Cost Agent'],[['Serving · Placement','Routing · Scaling'],['Protect SLOs · Detect faults','Recovery plans'],['Token economics · GPU-hours','Budgets · Quality/cost']]);
     const bus=master.bottom+12;out.push(edge(`M${centre} ${master.bottom+2}V${bus}`,'edge',false));
     agents.forEach(a=>out.push(edge(`M${centre} ${bus}H${a.cx}V${a.y-3}`,'edge',true,{source:master.id,target:a.id})));
   });
   stage(2,434,246,y=>{
-    const inputs=row(2,[0,1,4],y+8,88,['Workload Profiler','Predictive Intelligence','GPU Inventory & Topology'],[['Traffic · Tokens · Concurrency','Queues · Prefill/decode · KV cache'],['Demand · Capacity · Performance','Forecast uncertainty'],['GPU / VRAM / allocations','NVLink / IB · Compatibility']]);
+    const inputs=row(2,[0,1,4],y+12,80,['Workload Profiler','Predictive Intelligence','GPU Inventory & Topology'],[['Traffic · Tokens · Concurrency','Queues · Prefill/decode · KV cache'],['Demand · Capacity · Performance','Forecast uncertainty'],['GPU / VRAM / allocations','NVLink / IB · Compatibility']]);
     out.push(edge(`M${inputs[0].right+3} ${inputs[0].cy}H${inputs[1].x-4}`,'edge',true,{source:'3-0',target:'3-1'}));
     const opts=row(2,[2,3],y+112,80,['Configuration Optimizer','GPU Allocation Optimizer'],[['Engine · Batching · Quantization · Replicas','TP / PP · Prefill/decode layout'],['Placement · GPU assignment · Pools','Sharing · Capacity reservations']]);
     const bus=y+104;
@@ -67,9 +69,9 @@ export function renderCapstoneDiagram(data) {
     out.push(edge(`M${inputs[2].cx} ${inputs[2].bottom+2}V${bus}H${centre}`,'edge',false));
     opts.forEach(a=>out.push(edge(`M${centre} ${bus}H${a.cx}V${a.y-3}`,'edge',true,{source:'3-1 3-4',target:a.id})));
   });
-  stage(3,698,128,y=>row(3,[0,1,2],y,72,['Candidate configurations','Benchmark & simulate','Policy & ranking'],[['Valid hardware / software'],['TTFT · ITL · Goodput · Quality · Cost'],['Reject unsafe · Rank options']],true));
+  stage(3,698,128,y=>row(3,[0,1,2],y+4,64,['Candidate configurations','Benchmark & simulate','Policy & ranking'],[['Valid hardware / software'],['TTFT · ITL · Goodput · Quality · Cost'],['Reject unsafe · Rank options']],true));
   stage(4,844,156,y=>{
-    const boxes=row(4,[0,1,2],y,72,['Permissions & Guardrails','Approval & Change','Deployment Controller'],[['Scoped tools · SLO/budget bounds'],['Plan/diff · Dry run · High-risk approval'],['Approved plan · Git/IaC · Rollback']]);
+    const boxes=row(4,[0,1,2],y+4,64,['Permissions & Guardrails','Approval & Change','Deployment Controller'],[['Scoped tools · SLO/budget bounds'],['Plan/diff · Dry run · High-risk approval'],['Approved plan · Git/IaC · Rollback']]);
     out.push(edge(`M${boxes[0].right+3} ${boxes[0].cy}H${boxes[1].x-4}`,'edge',true,{source:'5-0',target:'5-1'}));
     out.push(edge(`M${boxes[1].right+3} ${boxes[1].cy}H${boxes[2].x-4}`,'control-edge',true,{connector:'approved-plan',source:'5-1',target:'5-2',condition:'approved'}));
     const holdY=y+80;
@@ -77,8 +79,8 @@ export function renderCapstoneDiagram(data) {
     out.push(`<g data-capstone-hold=""><rect class="hold" x="366" y="${holdY}" width="444" height="24" rx="8"/>${text('Pending / rejected: keep current configuration',380,holdY+17,15.5,'hold-text')}</g>`);
   });
   stage(5,1018,320,y=>{
-    const routers=row(5,[0,1,2],y+6,72,['Client → API Gateway','NVIDIA Switchyard','NVIDIA Dynamo'],[['Auth · Admission · Rate limits'],['Model: quality · Task · Cost'],['KV locality · Queue · Health']],true);
-    const engine=node(5,3,236,y+104,704,56,'Serving engine · vLLM / TensorRT-LLM',['Batching · KV-cache management · Parallelism · Quantization']);
+    const routers=row(5,[0,1,2],y+10,64,['Client → API Gateway','NVIDIA Switchyard','NVIDIA Dynamo'],[['Auth · Admission · Rate limits'],['Model: quality · Task · Cost'],['KV locality · Queue · Health']],true);
+    const engine=node(5,3,236,y+100,704,64,'Serving engine · vLLM / TensorRT-LLM',['Batching · KV-cache management · Parallelism · Quantization']);
     out.push(edge(`M${routers[2].cx} ${routers[2].bottom+2}V${engine.y-12}H${centre}V${engine.y-4}`,'edge',true,{source:'6-2',target:'6-3'}));
     const choiceY=engine.bottom+22;
     out.push(edge(`M${centre} ${engine.bottom+2}V${choiceY-13}`));
@@ -92,8 +94,8 @@ export function renderCapstoneDiagram(data) {
     out.push(`<g data-capstone-gpus="" aria-label="Eight GPU testbed">${Array.from({length:8},(_,i)=>`<rect class="gpu" x="${left+i*(w+gap)}" y="${y+36}" width="${w}" height="26" rx="5"/><text class="gpu-label" x="${left+i*(w+gap)+w/2}" y="${y+56}">GPU ${i}</text>`).join('')}</g>`);
   });
   stage(7,1484,210,y=>{
-    const a=row(7,[0,1],y,68,['Telemetry & Monitoring','Historical Workload & Experiment Store'],[['Traces · Tokens · GPU/VRAM · TTFT/ITL · SLOs'],['Requirements · Traces · Configs · Outcomes']],true);
-    const b=row(7,[2,3],y+88,68,['Prediction Model Training & Validation','Evaluation & Continuous Improvement'],[['Demand · Capacity/performance · Drift'],['Baselines · Incident replay · Regression · Accuracy']],true);
+    const a=row(7,[0,1],y+2,64,['Telemetry & Monitoring','Historical Workload & Experiment Store'],[['Traces · Tokens · GPU/VRAM · TTFT/ITL · SLOs'],['Requirements · Traces · Configs · Outcomes']],true);
+    const b=row(7,[2,3],y+90,64,['Prediction Model Training & Validation','Evaluation & Continuous Improvement'],[['Demand · Capacity/performance · Drift'],['Baselines · Incident replay · Regression · Accuracy']],true);
     out.push(edge(`M${a[1].cx} ${a[1].bottom+2}V${a[1].bottom+11}H${b[0].cx}V${b[0].y-4}`,'edge',true,{source:'8-1',target:'8-2'}));
   });
   const get=id=>nodes.get(id);
@@ -122,8 +124,8 @@ export function renderCapstoneDiagram(data) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1240 1754.2857" role="img" aria-labelledby="capstone-map-title capstone-map-description" data-capstone-diagram="">
     <title id="capstone-map-title">Agentic Inference Autopilot · Complete system architecture · One A4</title><desc id="capstone-map-description">${esc(data.introduction+' '+data.positioning+' '+data.objective)} Eight stages, 27 components and one A4. Solid arrows carry requests/data; dashed burgundy arrows configure serving after approval; green feedback returns from evaluation; navy tokens return from serving to the gateway. One serving layout is selected. Unapproved changes remain held. Hover or focus a component for its full specification.</desc>
     <defs>${marker('data','#7b858b')}${marker('control','#742d3e')}${marker('feedback','#276358')}${marker('response','#173b57')}${marker('hold','#742d3e')}</defs>
-    <style>svg{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7f9}text{fill:#434a4d}.body{font-weight:450}.stage{fill:var(--tint);stroke:var(--rule);stroke-width:1.8}.stage-symbol{fill:none;stroke:var(--tone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.node{fill:#fff;stroke:#e0e5eb;stroke-width:1.1}.node-title{fill:#173b57;font-weight:600}.stage-title{fill:var(--tone);font-weight:600}.stage-number{fill:var(--tone);text-anchor:middle;font-family:ui-monospace,monospace;font-weight:600}.edge{stroke:#7b858b;stroke-width:1.3;fill:none}.control-edge{stroke:#742d3e;stroke-width:1.5;stroke-dasharray:6 4;fill:none}.feedback-edge{stroke:#276358;stroke-width:1.5;stroke-dasharray:7 5;fill:none}.response-edge{stroke:#173b57;stroke-width:1.5;fill:none}.response-label{fill:#173b57;font:14px ui-monospace,monospace}.control-label{fill:#742d3e;font:14px ui-monospace,monospace}.hold{fill:#fbf9f4;stroke:#c9adb3;stroke-width:1}.hold-edge{stroke:#742d3e;stroke-width:1.3;fill:none}.hold-text{fill:#742d3e}.gpu{fill:#fff;stroke:#d6d8d5}.gpu-label{fill:#173b57;font:16.5px ui-monospace,monospace;text-anchor:middle}.loop-label{fill:#276358;font:14px ui-monospace,monospace;letter-spacing:.03em}.choice{fill:#fff;stroke:#7b858b;stroke-width:1.2}.choice-text{fill:#173b57;font-weight:600;text-anchor:middle}.choice-label{fill:#434a4d}.legend{fill:#6d6b67}[data-capstone-heading]:focus,[data-capstone-node]:focus{outline:2px solid var(--tone);outline-offset:3px}[data-capstone-node]:hover .node{stroke:var(--tone);stroke-width:2}</style>
-    <rect width="1240" height="1754.2857" fill="#f6f7f9"/>
+    <style>svg{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff}text{fill:#434a4d}.body{font-weight:450}.stage{fill:var(--tint);stroke:var(--rule);stroke-width:1.8}.stage-symbol{fill:none;stroke:var(--tone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.node{fill:#fff;stroke:#e0e5eb;stroke-width:1.1}.node-title{fill:#173b57;font-weight:600}.stage-title{fill:var(--tone);font-weight:600}.stage-number{fill:var(--tone);text-anchor:middle;font-family:ui-monospace,monospace;font-weight:600}.edge{stroke:#7b858b;stroke-width:1.3;fill:none}.control-edge{stroke:#742d3e;stroke-width:1.5;stroke-dasharray:6 4;fill:none}.feedback-edge{stroke:#276358;stroke-width:1.5;stroke-dasharray:7 5;fill:none}.response-edge{stroke:#173b57;stroke-width:1.5;fill:none}.response-label{fill:#173b57;font:14px ui-monospace,monospace}.control-label{fill:#742d3e;font:14px ui-monospace,monospace}.hold{fill:#fbf9f4;stroke:#c9adb3;stroke-width:1}.hold-edge{stroke:#742d3e;stroke-width:1.3;fill:none}.hold-text{fill:#742d3e}.gpu{fill:#fff;stroke:#d6d8d5}.gpu-label{fill:#173b57;font:16.5px ui-monospace,monospace;text-anchor:middle}.loop-label{fill:#276358;font:14px ui-monospace,monospace;letter-spacing:.03em}.choice{fill:#fff;stroke:#7b858b;stroke-width:1.2}.choice-text{fill:#173b57;font-weight:600;text-anchor:middle}.choice-label{fill:#434a4d}.legend{fill:#6d6b67}[data-capstone-heading]:focus,[data-capstone-node]:focus{outline:2px solid var(--tone);outline-offset:3px}[data-capstone-node]:hover .node{stroke:var(--tone);stroke-width:2}</style>
+    <rect width="1240" height="1754.2857" fill="#fff"/>
     ${text('READ 01–08 ↓    ·    Solid: requests / data    ·    Dashed: approved changes / learning    ·    Navy return: tokens',48,48,14.5,'legend')}
     ${out.join('')}
     ${text('Design specification · Integrations and gpu-02 availability remain unverified.',48,1718,14.5)}

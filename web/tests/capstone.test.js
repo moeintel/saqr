@@ -100,7 +100,7 @@ test('arrows distinguish approved control, held changes, mutually exclusive serv
   const known=new Set(['approval-hold',...Array.from({length:8},(_,i)=>'stage-'+(i+1)),...capstoneArchitecture.stages.flatMap((stage,i)=>stage.cards.map((_,j)=>`${i+1}-${j}`))]);
   for(const edge of edges)for(const key of ['data-source','data-target'])for(const ref of (edge[key]||'').split(' ').filter(Boolean))assert.ok(known.has(ref),ref);
 });
-test('restrained accents retain readable contrast on the common ivory surface',()=>{
+test('restrained accents retain readable contrast on tinted layers and white cards',()=>{
   const luminance=hex=>{
     const values=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
     return .2126*values[0]+.7152*values[1]+.0722*values[2];
