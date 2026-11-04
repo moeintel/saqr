@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "main_commit": "78319ecb93c683999eab0d1812cd0299136257d2",
+  "private_commit": "057cd9c2db7efbd82dc66769307c149afff9283d",
+  "served_ui_files_exact": 11,
+  "served_publication_files_exact": 4,
+  "canonical_master_exact": true,
+  "locked_business_fingerprints_exact": 212,
+  "protected_originals_exact": 12,
+  "approved_preview_sources_exact": 2,
+  "private_protected_tables_unchanged_after_UI_checks": 25,
+  "original_dirty_folder_unchanged": true,
+  "AI": "session_closed",
+  "dispatch": "draining",
+  "scope": {
+    "baseline": "fa0bc722",
+    "full_component_titles_details_and_ARIA_exact": true,
+    "existing_approval_serving_token_and_feedback_semantics_exact": true,
+    "A4_dimensions_exact": true,
+    "node_body_stage_font_sizes_unchanged": [
+      19,
+      16.5,
+      23
+    ],
+    "approved_changes": [
+      "Remove Capstone Explore and side column",
+      "Restore original header artwork/divider and improve text hierarchy",
+      "Place stages 3 and 4 side by side, retaining dependencies and sequential flow",
+      "Reflow compact labels without reducing diagram text sizes"
+    ],
+    "excluded": [
+      "PDF production",
+      "Master/core/studies/protocol changes",
+      "Operational, model, supplier or GPU actions",
+      "Cancelled responsive/A3 redesign"
+    ]
+  },
+  "software_checks": {
+    "main_web": 1159,
+    "private_web": 1170,
+    "native_documentation": 25,
+    "syntax_and_build": "passed"
+  },
+  "browser": {
+    "stages": 8,
+    "components": 27,
+    "icons": 8,
+    "frames": 8,
+    "GPUs": 8,
+    "A4_mm": [
+      210,
+      297
+    ],
+    "no_clipping_overflow_or_text_arrow_box_intersections": true,
+    "all_stage_headings_within_own_layers": true,
+    "stage_3_and_4_same_top_and_bottom_with_separate_frames": true,
+    "optimization_to_evaluation_bridge": "3-2/3-3 \u2192 4-0",
+    "Explore_removed_on_initial_load_and_native_return": true,
+    "original_header_artwork_loaded": true,
+    "dotted_divider_restored": true,
+    "header_description_clear_of_artwork": true,
+    "all_27_full_details_exact_and_within_viewport": true,
+    "Escape_dismisses_details": true,
+    "diagram_text_sizes_unchanged": [
+      19,
+      16.5,
+      23
+    ],
+    "horizontal_card_padding_SVG_units": 20,
+    "max_vertical_text_padding_difference_SVG_units": 0.2243238507800438,
+    "other_project_theme_six_tiles_and_contents_preserved": true,
+    "viewport_CSS_px": [
+      1422,
+      1920,
+      1220
+    ],
+    "console_errors": 0
+  },
+  "cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "protected_tables_exact": 25,
+    "case_policy_and_all_facts_exact": true,
+    "model_calls_added": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "PDF_generated": false
+}
