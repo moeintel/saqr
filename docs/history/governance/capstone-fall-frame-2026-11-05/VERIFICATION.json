@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "date": "2026-11-05",
+  "timezone": "Asia/Dubai",
+  "scope": "Capstone header, outer canvas and A4 frame parity with Fall 2026",
+  "main_code_commit": "a5fa4adb1f607a85f777c3f51eb86554ae9cd892",
+  "private_release_commit": "a8740e51d5b4dd93c43c106ec11f68ad573c3381",
+  "private_pid": 32332,
+  "web_checks": {
+    "main_tests": 1159,
+    "private_tests": 1170,
+    "syntax_and_build": "passed",
+    "native_documentation_tests": 25
+  },
+  "browser": {
+    "viewport_widths_css_px": [
+      1220,
+      1422,
+      1920
+    ],
+    "header_canvas_and_padding_match_Fall_2026": true,
+    "fixed_A4_mm": [
+      210,
+      297
+    ],
+    "stages": 8,
+    "components": 27,
+    "GPUs": 8,
+    "clipped_nodes": 0,
+    "horizontal_overflow": false,
+    "console_errors": 0,
+    "details_escape_return_navigation": "passed",
+    "Fall_document_tiles_preserved": 6
+  },
+  "protected": {
+    "Master_v3_1_exact": true,
+    "core_study_fingerprints_exact": 212,
+    "originals_exact": 12,
+    "approved_sources_exact": 2,
+    "renderer_and_SVG_exact_to_f656cb1b": true,
+    "existing_papers_and_six_Assignment_diagrams_exact": true,
+    "original_dirty_workspace_unchanged": true
+  },
+  "closed_cutover": {
+    "consistent_backups": 16,
+    "isolated_restore_tables": 111,
+    "isolated_restore_rows": 1559,
+    "protected_tables_exact": 25,
+    "migration": null,
+    "case_facts_and_policy_exact": true,
+    "allowance_exact": true,
+    "model_calls_added": 0,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "separate_icon_preview_adopted": false,
+  "PDF_generated": false,
+  "remote_push": false
+}
