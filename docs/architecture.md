@@ -1,6 +1,6 @@
 # Saqr architecture
 
-The shared sidebar presents **Fall 2026 Project** (the existing six document tiles) and **Capstone** (Agentic Inference Autopilot) as separate destinations. The capstone is a static reader containing one connected A4 SVG architecture diagram with separate request, approved-control, token-return and validated-feedback paths and using the existing publication stylesheet for its editorial frame with the shared Fall 2026 cream canvas, full-width illustrated header and fixed A4 paper alignment, aligned text blocks, no Explore rail and side-by-side shared-services/evaluation stages; it adds no inference infrastructure or operational control to Saqr. [Approved scope and sources](design/capstone-autopilot/README.md).
+The shared sidebar presents **Fall 2026 Project** (the existing six document tiles) and **Capstone** (Agentic Inference Autopilot) as separate destinations. The capstone is a static reader containing one connected A4 SVG architecture diagram with separate request, approved-control, token-return and validated-feedback paths and using the existing publication stylesheet for its editorial frame with the shared Fall 2026 cream canvas, full-width header with horizontal artwork and fixed A4 paper alignment, aligned text blocks, no Explore rail and side-by-side shared-services/evaluation stages; it adds no inference infrastructure or operational control to Saqr. [Approved scope and sources](design/capstone-autopilot/README.md).
 
 ## Master v3.1 adoption · 3 November 2026
 

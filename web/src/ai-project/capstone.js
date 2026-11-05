@@ -1,4 +1,4 @@
-import {renderCapstoneDiagram} from './capstone-diagram.js?v=20261105-fall-frame';
+import {renderCapstoneDiagram} from './capstone-diagram.js?v=20261105-horizontal-header';
 
 // Separate capstone design supplied by Abu Jafar. This reader executes no infrastructure work.
 export const capstoneArchitecture = {
@@ -74,7 +74,7 @@ export function mountCapstoneView(root) {
   if (!host) return {activate() {}};
   const shadow = host.attachShadow({mode: 'open'});
   const base = new URL('./assets/publication-v3.1-r3/publication.css', import.meta.url);
-  shadow.innerHTML = `<link rel="stylesheet" href="${base.href}"><link rel="stylesheet" href="${new URL('./capstone-paper.css?v=20261105-fall-frame', import.meta.url).href}">${renderCapstone()}`;
+  shadow.innerHTML = `<link rel="stylesheet" href="${base.href}"><link rel="stylesheet" href="${new URL('./capstone-paper.css?v=20261105-horizontal-header', import.meta.url).href}">${renderCapstone()}`;
   const detail=shadow.querySelector('.capstone-node-detail');
   function hideDetail(){detail.hidden=true;}
   function showDetail(event){
