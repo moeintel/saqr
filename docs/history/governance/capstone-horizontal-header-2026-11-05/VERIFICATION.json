@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "date": "2026-11-05",
+  "timezone": "Asia/Dubai",
+  "scope": "Restore horizontal header artwork and improve Capstone header typography/spacing",
+  "main_code_commit": "eda962e6f98a131fcb573b855f0cb8575a77b4fc",
+  "private_release_commit": "9212d1d228e93b3e6adbd5ea23e7b814839e328f",
+  "private_pid": 35868,
+  "web": {
+    "main_tests": 1159,
+    "private_tests": 1170,
+    "syntax_build": "passed",
+    "native_documentation_tests": 25
+  },
+  "browser": {
+    "viewport_widths_css_px": [
+      1220,
+      1422,
+      1920
+    ],
+    "image_unrotated_and_contained_in_header": true,
+    "image_clear_of_text": true,
+    "header_clipping": false,
+    "horizontal_overflow": false,
+    "title_px": 24,
+    "description_px": 12.6,
+    "A4_mm": [
+      210,
+      297
+    ],
+    "stages": 8,
+    "components": 27,
+    "GPUs": 8,
+    "clipped_nodes": 0,
+    "Fall_return_and_six_tiles": "passed",
+    "console_errors": 0
+  },
+  "preserved": {
+    "original_image_renderer_and_SVG_exact_to_25f6675e": true,
+    "Master_v3_1_exact": true,
+    "core_study_fingerprints_exact": 212,
+    "protected_originals_exact": 12,
+    "approved_sources_exact": 2,
+    "publications_and_six_Assignment_diagrams_exact": true,
+    "private_tables_exact": 25,
+    "case_facts_and_policy_exact": true,
+    "stopped_allowance_exact": true,
+    "original_dirty_workspace_unchanged": true
+  },
+  "cutover": {
+    "consistent_backups": 16,
+    "isolated_restore_tables": 111,
+    "isolated_restore_rows": 1561,
+    "migration": null,
+    "model_calls_added": 0,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "PDF_generated": false,
+  "separate_icon_preview_adopted": false,
+  "remote_push": false
+}
