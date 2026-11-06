@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-06",
+  "status": "passed",
+  "main_code": "5b259f76def22c7a798fe7c29ef164416fb999b6",
+  "private_release": "a088b36a22b1ce52b8ebecd329c797b58d8513b8",
+  "selected_review": "0d5fb63f / systems",
+  "reader": {
+    "pages": 7,
+    "page_content_exact_to_selected_review": true,
+    "formal_question_verbatim": true,
+    "core_topics": 21,
+    "references": 6,
+    "reference_urls": 5,
+    "header_DOM_exact": true,
+    "native_Explore_links_tested": 7,
+    "reload_passed": true,
+    "back_forward_passed": true,
+    "desktop_widths_tested": [
+      1220,
+      1422,
+      1920
+    ],
+    "page_or_horizontal_overflow": false,
+    "prose_width_px": 580,
+    "architecture_width_px": 660,
+    "table_widths_px": [
+      620,
+      650,
+      700
+    ],
+    "body_type_px": 13.5,
+    "typography_correction": "Selected Cinzel bytes loaded through a note-only document font alias; no Fall font change.",
+    "visually_reviewed_pages": 7,
+    "console_warnings_or_errors": 0
+  },
+  "verification": {
+    "main_web_tests": 1168,
+    "private_web_tests": 1179,
+    "syntax_and_build": "passed for both editions",
+    "native_documentation_tests": 25,
+    "full_backend_tests_rerun": false,
+    "backend_change": "None; private backend matches the previous running release.",
+    "source_projection_build_check": "passed"
+  },
+  "preservation": {
+    "status": "passed",
+    "main_commit": "5b259f76def22c7a798fe7c29ef164416fb999b6",
+    "private_commit": "a088b36a22b1ce52b8ebecd329c797b58d8513b8",
+    "served_ui_files_exact": 19,
+    "served_publication_files_exact": 4,
+    "canonical_master_exact": true,
+    "locked_business_fingerprints_exact": 212,
+    "protected_originals_exact": 12,
+    "approved_preview_sources_exact": 2,
+    "private_protected_tables_unchanged_after_UI_checks": 25,
+    "original_dirty_folder_unchanged": true,
+    "AI": "session_closed",
+    "dispatch": "draining",
+    "protected_adoption_files": 7,
+    "all_selected_review_page_body_text_exact": true,
+    "all_six_served_Assignment_diagrams_exact": true,
+    "Fall_Proposal_pages": 13,
+    "Fall_Assignment_pages": 17,
+    "Fall_tiles": 6,
+    "original_manuscript_served_exact": true
+  },
+  "cutover": {
+    "owner_exit": true,
+    "backup_databases": 16,
+    "isolated_restore": true,
+    "migration": null,
+    "restored_tables": 111,
+    "restored_rows": 1569,
+    "protected_tables_exact": 25,
+    "case_policy_and_all_facts_exact": true,
+    "model_calls_added": 0,
+    "fresh_allowance_exact": true,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "excluded": [
+    "PDF generation",
+    "Canonical manuscript/header rewrite",
+    "Master/core/study protocol changes",
+    "Private fact/offer/score changes",
+    "Model, GPU, supplier and collection actions",
+    "Remote publishing"
+  ],
+  "evidence_boundary": "Software/document integrity checks do not establish research results, commercial demand, infrastructure readiness or faculty acceptance."
+}
