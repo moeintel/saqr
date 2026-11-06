@@ -1,13 +1,13 @@
 import {blocks as original,coreMap,editorialChanges} from '../aixora-vc-options-2026-11-06/content.js';
 import {aixoraDocument} from '../../../web/src/ai-project/assets/aixora/document.js';
 import {noteIcon} from '../../../web/src/ai-project/assets/aixora/annotated-note.js';
-import {renderArchitecture} from './architecture.js';
+import {renderPortraitArchitecture} from './portrait.js';
 export {coreMap,editorialChanges,aixoraDocument};
 const core=(ids,html)=>`<section data-core="${ids}">${html}</section>`;
 const icon=name=>`<span class="editorial-icon">${noteIcon(name)}</span>`;
 const box=(label,title,body,glyph='target')=>`<section class="insight">${icon(glyph)}<div><span class="micro">${label}</span><h3>${title}</h3>${body}</div></section>`;
 const page=(kicker,title,html,short,cls='')=>({kicker,title,html,short:short||title,cls,format:'a4'});
-const architecture=()=>({...page('SYSTEM ARCHITECTURE / STANDALONE FIELD MAP','One control plane. Two workload paths. One shared GPU fleet.',renderArchitecture(),'Complete architecture','architecture-page'),format:'a3-landscape'});
+const architecture=()=>({...page('ONE CONTROL PLANE / TWO WORKLOAD PATHS / ONE SHARED GPU FLEET','The complete AI infrastructure journey',renderPortraitArchitecture(),'Complete architecture','architecture-page portrait-architecture'),format:'a4',architecture:true});
 const question=aixoraDocument.blocks[25].html.replace(/<[^>]+>/g,'');
 const rq=core('question',`<blockquote class="research-question"><span class="micro">FORMAL RESEARCH QUESTION · SOURCE WORDING</span><p>${question}</p></blockquote>`);
 const evidence=core('positioning',`<div class="evidence-note"><strong>Evidence boundary</strong><p>This is proposed research. Performance gains, prediction accuracy, agent effectiveness, customer demand and economic benefit remain unproven.</p></div>`);
@@ -105,8 +105,8 @@ export const editions={
   ]}
 };
 export const proposedChanges=[
-  {area:'Architecture completeness',before:'Current reader: control and execution split across two portrait pages; example configuration choices and layer detail condensed.',after:'One standalone landscape sheet includes all four journey stages, full control / execution paths, L1–L6 infrastructure roles, exact examples, GPU IDs, study comparisons and the complete product horizon.',effect:'Restores detail from the supplied map. No added runtime capability or deployment authority.'},
+  {area:'Architecture completeness',before:'The adopted reader splits control and execution across two pages. The first five-option preview used a complete A3 landscape sheet.',after:'One portrait A4 architecture keeps all four stages and 51 mapped details. Repeated input fields and responsibilities are consolidated; display copy is shorter, with the detailed wording retained in the coverage panel.',effect:'Preserves component responsibilities and technical concepts, rather than claiming the shortened display is word-for-word original prose. No added runtime capability or deployment authority.'},
   {area:'Architecture safeguards',before:'Supplied PDF says “Tested on the existing GPU fleet” and places research comparisons inside the management flow.',after:'Planned, access-conditional testbed; study protocol shown separately from runtime request flow; independent validation and human approval remain explicit.',effect:'Retains approved corrections and avoids treating a design as measured results.'},
-  {area:'Format',before:'Seven portrait A4 pages, with architecture distributed between pages 3 and 4.',after:'Five complete review editions: five or six A4 portrait pages plus one A3 landscape architecture sheet. Reading view removes physical paper scaling for screen review.',effect:'One architecture page stays self-contained at readable physical type sizes; fewer sheets in the balanced and investor editions.'},
+  {area:'Format',before:'The preceding five-option review used an A3 landscape architecture sheet.',after:'Every sheet is now A4 portrait. Architecture uses a purpose-built compact layout, not a scaled A3 map. Reading view remains available for screen reading.',effect:'Six or seven total A4 pages per edition, with the complete architecture on page 3. The prior A3 edition is preserved at commit d4556faa.'},
   {area:'Editorial framing',before:'The original manuscript and adopted note contain the same research core in longer narrative sections.',after:'Distinct strategy, engineering, investor, operating-model and faculty arguments use structured exhibits, tables and concise headings.',effect:'Presentation wording is proposed in these review artifacts. Original manuscript, current reader and header remain unchanged.'}
 ];

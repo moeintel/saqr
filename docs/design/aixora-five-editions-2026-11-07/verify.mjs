@@ -4,11 +4,12 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import {editions,coreMap,aixoraDocument} from './content.js';
-import {architectureInventory,map,renderArchitecture} from './architecture.js';
+import {architectureInventory,map} from './architecture.js';
+import {portraitInventory,renderPortraitArchitecture} from './portrait.js';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const words=s=>s.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-const allText=renderArchitecture();
+const allText=renderPortraitArchitecture();
 assert.equal(Object.keys(editions).length,5);
 assert.equal(architectureInventory.length,51);
 assert.equal(new Set(architectureInventory.map(i=>i.id)).size,51);
@@ -26,18 +27,20 @@ const originalMapTerms=['chatbot / RAG','user concurrency','dataset','deadline',
   'topology','busy jobs','Master Orchestrator','Compute Agent','Reliability Agent','Cost Agent',
   'TP / DP / PP / FSDP','batch','precision','replication','2 / 4 / 8 GPUs','VRAM','shared loads',
   'TP=1 × 2 replicas | TP=2 × 1 | TP=4 × 1','DP | FSDP | TP / PP when supported',
-  'L1 · Application','L2 · Access gateway','Switchyard','Dynamo routing','L3 · vLLM',
+  'L1 · Application','L2 · Gateway','Switchyard (opt.)','Dynamo (opt.)','L3 · vLLM',
   'prefill + decode','L2 / L4 · Submission','Slurm / Kubernetes','PyTorch / FSDP',
   'forward + backward','L6 · Shared GPU fleet','8 × NVIDIA A100 80GB','job priorities',
   'Docker / Kubernetes / Slurm','Linux / NVIDIA drivers / CUDA / NCCL',
   'TTFT','throughput','step time','GPU-hours','GPU IDs','outcomes',
   'vLLM / SGLang / TensorRT-LLM','PyTorch FSDP / DeepSpeed / Megatron Core',
   'migration','demand','execution time','actual','rollback','recovery','cloud',
-  'without agents','with agents','default','Native / conventional'];
+  'AIXORA − agents','AIXORA + agents','default','Native / conventional'];
 for(const term of originalMapTerms){
   assert.ok(words(allText).toLowerCase().includes(term.toLowerCase()),`Missing original map concept: ${term}`);
 }
-assert.ok(allText.indexOf('data-arch="master"')<allText.indexOf('class="agent-row"'));
+assert.equal(portraitInventory.length,51);
+assert.deepEqual(portraitInventory.map(i=>i.id),architectureInventory.map(i=>i.id));
+assert.ok(allText.indexOf('data-arch="master"')<allText.indexOf('class="portrait-agent-list"'));
 const inference=map.inference.map(i=>i.id);
 assert.deepEqual(inference,['inference-app','gateway','model-router','worker-router','inference-engine']);
 assert.deepEqual(map.training.map(i=>i.id),['training-app','training-submit','training-engine']);
@@ -46,18 +49,19 @@ const question=words(aixoraDocument.blocks[25].html);
 const summaries=[];
 for(const [key,e] of Object.entries(editions)){
   assert.ok(e.pages.length>=6&&e.pages.length<=7);
-  assert.equal(e.pages.filter(p=>p.format==='a3-landscape').length,1);
+  assert.ok(e.pages.every(p=>p.format==='a4'));
+  assert.equal(e.pages.filter(p=>p.architecture).length,1);
   const html=e.pages.map(p=>p.html).join('\n');
   for(const ref of originalRefs)assert.equal(html.split(ref).length-1,1,`${key}: reference`);
   assert.ok(words(html).includes(question),`${key}: formal question`);
   const ids=new Set([...html.matchAll(/data-core="([^"]+)"/g)].flatMap(m=>m[1].split(' ')));
   for(const c of coreMap)assert.ok(ids.has(c.id),`${key}: core ${c.id}`);
-  assert.equal(e.pages.find(p=>p.format==='a3-landscape').html,allText);
+  assert.equal(e.pages.find(p=>p.architecture).html,allText);
   for(const term of ['same underlying optimiz','uncertainty','failed','overhead','no improvement',
     'Human approval','subject to approved access','recommendation mode','prediction','reliability']){
     assert.ok(words(html).toLowerCase().includes(term.toLowerCase()),`${key}: invariant ${term}`);
   }
-  summaries.push({edition:key,name:e.name,sheets:e.pages.length,a4:e.pages.length-1,a3Landscape:1,architectureDetails:51,coreTopics:21,originalReferences:6,formalQuestionExact:true});
+  summaries.push({edition:key,name:e.name,sheets:e.pages.length,a4Portrait:e.pages.length,a3Landscape:0,architecturePage:3,architectureDetails:51,coreTopics:21,originalReferences:6,formalQuestionExact:true});
 }
 const protectedFiles={
   'web/src/ai-project/assets/aixora/proposal.md':'375aa76d296ebb9fa5cb618c1ad957129751da55cc0d6fc44ec7bd93f2e21f52',

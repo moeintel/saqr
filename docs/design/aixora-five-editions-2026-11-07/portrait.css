@@ -1,0 +1,111 @@
+/* Independent A4 composition, not a scaled version of the A3 map. */
+body .portrait-architecture .run-head{inset:19px 34px auto;display:flex;align-items:baseline;padding-bottom:7px;gap:20px}
+body .portrait-architecture .run-head strong{font-size:16px}
+body .portrait-architecture .run-head>span{max-width:none;font-size:9px}
+body .portrait-architecture .page-body{inset:60px 34px 47px}
+body .portrait-architecture .page-title{font:600 22px/1.15 var(--sans);margin:0 0 11px;max-width:none;color:var(--navy)}
+body .portrait-architecture .page-kicker{font:9px/1.3 var(--mono);margin:0 0 6px;padding:0;border:0;background:none;color:var(--wine)}
+body .portrait-architecture .folio{inset-inline:34px;bottom:16px;padding-top:8px}
+body .portrait-architecture .folio span{font-size:8px}
+.portrait-map{font:11.5px/1.26 var(--sans);display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.portrait-map .portrait-detail{min-width:0}
+.portrait-map .portrait-detail strong{font:600 11.5px/1.26 var(--sans);color:var(--navy);display:block;margin:0 0 2px}
+.portrait-map .portrait-detail p{font:400 11.5px/1.26 var(--sans);margin:0}
+.portrait-stage{border:1px solid var(--rule);border-radius:3px;padding:8px 9px}
+.portrait-stage-heading{display:flex;gap:8px;align-items:center;margin-bottom:7px;flex-wrap:wrap}
+.portrait-stage-heading>span{font:600 10px/20px var(--mono);color:var(--navy);background:var(--blue-tint);width:23px;height:20px;flex:none;text-align:center}
+.portrait-map .portrait-stage-heading h3{font:600 13px/1.2 var(--sans);margin:0;color:var(--navy)}
+.portrait-map .portrait-stage-heading p{font:9px/1.3 var(--mono);margin:0 0 0 auto;color:var(--muted)}
+.portrait-inputs{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:14px}
+.portrait-connector{display:flex;align-items:center;justify-content:center;gap:9px;height:14px;color:var(--wine)}
+.portrait-connector>span{font-size:17px;line-height:1}
+.portrait-connector small{font:8px/1.3 var(--mono);color:var(--muted)}
+.portrait-control{border-top:2px solid var(--navy)}
+.portrait-control-grid{display:grid;grid-template-columns:.9fr 1.35fr;gap:14px}
+.portrait-agents{background:var(--blue-tint);padding:8px 10px;align-self:stretch}
+.portrait-agents>[data-arch=master]{text-align:center}
+.portrait-parent-arrow{display:block;font-size:15px;line-height:16px;text-align:center;color:var(--navy)}
+.portrait-agent-list{display:grid;gap:6px}
+.portrait-agent-list .portrait-detail strong,.portrait-agent-list .portrait-detail p{display:inline;margin-right:4px}
+.portrait-label{display:block;font:8px/1.35 var(--mono);letter-spacing:.02em;color:var(--wine);margin-bottom:5px}
+.portrait-services{display:grid;align-content:start;gap:5px}
+.portrait-services .portrait-label{margin:0}
+.portrait-services .portrait-detail strong,.portrait-services .portrait-detail p{display:inline;margin-right:4px}
+.portrait-services .portrait-detail{padding-top:4px;border-top:1px solid var(--rule)}
+.portrait-process{display:grid;grid-template-columns:1fr 10px 1.15fr 10px 1.1fr 10px 1.15fr;gap:5px;border-block:1px solid var(--rule);padding:7px 0;margin-top:8px}
+.portrait-process .portrait-detail strong{font-size:11px}
+.portrait-process .portrait-detail p{font-size:11px}
+.portrait-flow-arrow{color:var(--wine);align-self:center;font-size:13px;line-height:1}
+.portrait-examples{padding:7px 0}
+.portrait-examples>div{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px}
+.portrait-examples .portrait-detail strong,.portrait-examples .portrait-detail p{font-size:10.5px;line-height:1.3}
+.portrait-approval{padding:7px 9px;background:var(--green-tint);border-left:2px solid var(--green);display:grid;gap:5px}
+.portrait-approval .portrait-detail strong,.portrait-approval .portrait-detail p{display:inline;margin-right:5px;font-size:11px}
+.portrait-execution{border-top:2px solid var(--wine)}
+.portrait-path{margin-bottom:6px}
+.portrait-inference,.portrait-training{display:grid;align-items:stretch;gap:4px}
+.portrait-inference{grid-template-columns:1fr 8px 1fr 8px 1fr 8px 1fr 8px .9fr 24px}
+.portrait-training{grid-template-columns:1fr 9px 1.5fr 9px 1.2fr 24px}
+.portrait-inference .portrait-detail,.portrait-training .portrait-detail{background:var(--blue-tint);padding:5px;border:1px solid var(--rule);border-radius:2px}
+.portrait-training .portrait-detail{background:var(--wine-tint)}
+.portrait-inference .portrait-detail strong,.portrait-training .portrait-detail strong{font-size:10.3px}
+.portrait-inference .portrait-detail p,.portrait-training .portrait-detail p{font-size:10.5px}
+.portrait-pool-link{font:9px/1.4 var(--mono);text-decoration:none;color:var(--wine);align-self:center;text-align:center}
+.portrait-output{margin-top:3px}
+.portrait-output strong,.portrait-output p{display:inline!important;font-size:10px!important;margin-right:5px!important}
+.portrait-fleet{display:grid;grid-template-columns:1.2fr .7fr 1fr;gap:12px;align-items:center;padding:6px 0;border-block:1px solid var(--rule)}
+.portrait-fleet .portrait-detail strong,.portrait-fleet .portrait-detail p{font-size:10.7px}
+.portrait-gpus{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.portrait-gpus span{font:9px/17px var(--mono);border:1px solid var(--navy);border-radius:2px;text-align:center;color:var(--navy)}
+.portrait-support{display:grid;grid-template-columns:1fr 1.2fr;gap:3px 12px;margin-top:5px}
+.portrait-support>.portrait-label{grid-column:1/-1;margin:0}
+.portrait-support .portrait-detail strong,.portrait-support .portrait-detail p{display:inline;font-size:10.5px;line-height:1.3;margin-right:4px}
+.portrait-learning{background:var(--green-tint)}
+.portrait-learning .portrait-stage-heading>span{background:var(--paper);color:var(--green)}
+.portrait-feedback{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.portrait-feedback .portrait-detail strong,.portrait-feedback .portrait-detail p{font-size:11px}
+.portrait-learning .feedback-return{display:block;margin-top:5px;border:0;padding:0;font:8px/1.4 var(--mono);text-align:right;color:var(--green)}
+.portrait-study{border-top:1px solid var(--navy);padding-top:6px}
+.portrait-study-arms{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:5px}
+.portrait-study-arms .portrait-detail strong,.portrait-study-arms .portrait-detail p{font-size:10.5px}
+.portrait-study>[data-arch=study-matching] strong,.portrait-study>[data-arch=study-matching] p{display:inline;font-size:10.5px;line-height:1.3;margin-right:5px}
+.portrait-horizon{background:var(--canvas);border-top:1px solid var(--rule);padding:6px 8px}
+.portrait-future-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:15px}
+.portrait-future-grid>section{display:grid;gap:4px;align-content:start}
+.portrait-future-grid .portrait-detail strong,.portrait-future-grid .portrait-detail p{display:inline;font-size:10.5px;line-height:1.3;margin-right:4px}
+.portrait-claim{border-top:1px solid var(--wine);padding-top:5px}
+.portrait-claim .portrait-detail strong,.portrait-claim .portrait-detail p{display:inline;font-size:10.5px;line-height:1.3;margin-right:5px}
+.portrait-services{gap:4px}.portrait-services .portrait-detail{border:0;padding:0}.portrait-agents{padding:6px 8px}.portrait-agent-list{gap:4px}.portrait-services .portrait-detail strong,.portrait-services .portrait-detail p{font-size:11px}.portrait-control-grid{grid-template-columns:.9fr 1.4fr;gap:12px}.portrait-stage{padding-block:6px}.portrait-stage-heading{margin-bottom:5px}.portrait-map{gap:4px}.portrait-process{padding-block:5px;margin-top:6px}.portrait-examples{padding-block:5px}.portrait-approval{padding-block:5px;gap:3px}.portrait-inference .portrait-detail,.portrait-training .portrait-detail{padding:3px 4px}.portrait-inference .portrait-detail strong{font-size:10.5px}.portrait-fleet{padding-block:5px}.portrait-feedback{display:block}.portrait-feedback .portrait-detail{display:inline}.portrait-feedback .portrait-detail strong,.portrait-feedback .portrait-detail p{display:inline;margin-right:4px}.portrait-feedback .portrait-detail:not(:last-child)::after{content:' → ';color:var(--green)}.portrait-learning .feedback-return{margin-top:3px}.portrait-future-grid{display:block}.portrait-future-grid>section{display:block}.portrait-future-grid .portrait-detail{display:inline}.portrait-future-grid .portrait-detail strong,.portrait-future-grid .portrait-detail p{display:inline;margin-right:4px}.portrait-future-grid .portrait-detail::after{content:' · ';color:var(--muted)}
+body .portrait-architecture .run-head{inset-inline:24px;align-items:center;gap:15px}
+body .portrait-architecture .run-head .page-title{font:600 17.5px/1.2 var(--sans);margin:0;flex:1}
+body .portrait-architecture .run-head>span{max-width:135px;font-size:8px;text-align:right}
+body .portrait-architecture .page-body{inset:58px 24px 44px}
+body .portrait-architecture .folio{inset-inline:24px}
+.portrait-map .portrait-detail strong{font-size:11px;line-height:1.22}
+.portrait-map .portrait-detail p{font-size:11px;line-height:1.22}
+.portrait-map .portrait-detail{font-size:11px;line-height:1.22}
+.portrait-map{font-size:11px;line-height:1.22}
+.portrait-path{display:grid;grid-template-columns:1fr auto;gap:3px;margin-bottom:5px}
+.portrait-path>.portrait-label{grid-column:1;grid-row:1;margin:0}
+.portrait-path>.portrait-output{grid-column:2;grid-row:1;margin:0}
+.portrait-inference,.portrait-training{grid-column:1/-1;grid-row:2;display:block;font-size:11px;line-height:1.3}
+.portrait-inference .portrait-detail,.portrait-training .portrait-detail{display:inline;background:none;border:0;padding:0;border-radius:0}
+.portrait-inference .portrait-detail strong,.portrait-inference .portrait-detail p,.portrait-training .portrait-detail strong,.portrait-training .portrait-detail p{display:inline;font-size:11px;line-height:1.25;margin-right:3px}
+.portrait-inference>.portrait-flow-arrow,.portrait-training>.portrait-flow-arrow{display:inline-block;margin-inline:3px;font-size:12px}
+.portrait-pool-link{display:inline-block;margin-left:3px}
+.portrait-map .portrait-examples .portrait-detail strong,.portrait-map .portrait-examples .portrait-detail p,.portrait-map .portrait-study .portrait-detail strong,.portrait-map .portrait-study .portrait-detail p,.portrait-map .portrait-future-grid .portrait-detail strong,.portrait-map .portrait-future-grid .portrait-detail p,.portrait-map .portrait-claim .portrait-detail strong,.portrait-map .portrait-claim .portrait-detail p{font-size:11px;line-height:1.22}
+.portrait-stage{padding:5px 8px}.portrait-stage-heading{margin-bottom:4px}.portrait-services{gap:3px}.portrait-process{padding-block:4px}.portrait-examples{padding-block:4px}.portrait-approval{padding-block:4px}.portrait-fleet{padding-block:4px}.portrait-support{margin-top:4px}
+.portrait-map{gap:3px}.portrait-stage{padding-block:4px}body .portrait-architecture .page-body{top:56px}
+.portrait-output strong,.portrait-output p{font-size:11px!important;line-height:1.22!important}.portrait-gpus span{font-size:10.5px}
+.reading-view .portrait-architecture .page-body{margin:20px 0}
+.reading-view .portrait-map{font-size:13px;line-height:1.45;gap:12px}
+.reading-view .portrait-map .portrait-detail strong,.reading-view .portrait-map .portrait-detail p{font-size:13px;line-height:1.45}
+.reading-view .portrait-stage{padding:14px}
+.reading-view .portrait-stage-heading{margin-bottom:12px}
+.reading-view .portrait-map .portrait-stage-heading h3{font-size:16px}
+.reading-view .portrait-stage-heading p{font-size:10px}
+.reading-view .portrait-connector{height:22px}
+.reading-view .portrait-connector small{font-size:9px}
+.reading-view .portrait-label{font-size:9px}
+@media(max-width:760px){.reading-view .portrait-inputs,.reading-view .portrait-control-grid,.reading-view .portrait-feedback,.reading-view .portrait-study-arms,.reading-view .portrait-future-grid,.reading-view .portrait-fleet,.reading-view .portrait-support,.reading-view .portrait-examples>div{grid-template-columns:1fr;gap:12px}.reading-view .portrait-process,.reading-view .portrait-inference,.reading-view .portrait-training{display:flex;flex-direction:column;gap:9px}.reading-view .portrait-flow-arrow{transform:rotate(90deg)}.reading-view .portrait-process .portrait-detail{padding-block:5px}.reading-view .portrait-stage-heading p{margin:0;flex-basis:100%}.reading-view .portrait-gpus{max-width:200px}.reading-view .portrait-support>.portrait-label{grid-column:1}.reading-view .portrait-pool-link{align-self:center}.reading-view .portrait-output strong,.reading-view .portrait-output p{font-size:12px!important}.reading-view .portrait-map .portrait-detail strong,.reading-view .portrait-map .portrait-detail p{font-size:13px}.reading-view .portrait-connector small{max-width:245px;text-align:center}}
+@media print{.paper-frame.arch-frame{width:210mm!important;height:297mm!important;page:auto}@page{size:A4 portrait;margin:0}}
