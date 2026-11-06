@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "date": "2026-11-06",
+  "timezone": "Asia/Dubai",
+  "scope": "Word-for-word AIXORA audit; Project Proposal editorial styling; requested identity in header; larger vertical artwork; Executive Summary starts the A4s",
+  "main_code_commit": "32748243841b5d86f9a15de4c982d9d828dffb94",
+  "private_release_commit": "b1aa0ab4eece2ed4f265d53391b4c2c8ce1ce32a",
+  "private_pid_at_verification": 73896,
+  "source": {
+    "proposal_sha256": "375aa76d296ebb9fa5cb618c1ad957129751da55cc0d6fc44ec7bd93f2e21f52",
+    "attachment_bytes_exact": true,
+    "proposal_header_and_compiled_source_exact_to_predecessor": "de76d67c3b3dab06f2ea42e728a9403970f2ce9a",
+    "rendered_blocks_once_in_source_order": 206,
+    "header_blocks": 5,
+    "paper_blocks": 201,
+    "rendered_wording_exact": true,
+    "header_paragraph_exact": true,
+    "first_A4_body_heading": "1. Executive Summary",
+    "author_preamble_repeated_on_A4": false,
+    "header_author": "Mohammad Adnan Abu Jafar",
+    "header_designation": "Capstone Research Proposal",
+    "header_supervisor": "Prof. Manzoor Khan",
+    "source_slogan_in_header": true,
+    "numbered_sections": 15,
+    "tables": 4,
+    "selected_references": 6,
+    "reference_URLs": 5,
+    "A4_pages": 14,
+    "Explore_destinations": 16,
+    "all_Explore_jumps_and_current_markers_pass": true,
+    "external_reference_claims_or_reachability_tested": false
+  },
+  "browser": {
+    "all_14_pages_visually_reviewed": true,
+    "desktop_widths_CSS_px": [
+      1220,
+      1422,
+      1920
+    ],
+    "no_page_or_text_clipping": true,
+    "layout_errors": 0,
+    "horizontal_overflow": false,
+    "vertical_original_artwork_spans_header_and_body_rail": true,
+    "Fall_return_six_tiles_and_13_page_proposal": "passed",
+    "Capstone_return": "passed",
+    "console_errors": 0
+  },
+  "software": {
+    "main_web_tests": 1166,
+    "private_web_tests": 1177,
+    "syntax_build": "passed",
+    "native_documentation_tests": 25,
+    "served_UI_files_exact": 16,
+    "served_publication_files_exact": 4
+  },
+  "protected": {
+    "Master_v3_1_exact": true,
+    "core_study_fingerprints_exact": 212,
+    "originals_exact": 12,
+    "approved_sources_exact": 2,
+    "prior_papers_PDFs_and_six_Assignment_diagrams_exact": true,
+    "previous_Capstone_reader_renderer_SVG_preserved": true,
+    "case_facts_and_policy_exact": true,
+    "private_tables_exact_after_UI_checks": 25,
+    "stopped_allowance_exact": true,
+    "original_dirty_workspace_unchanged": true
+  },
+  "cutover": {
+    "consistent_backups": 16,
+    "isolated_restore_tables": 111,
+    "isolated_restore_rows": 1565,
+    "owner_exit": true,
+    "migration": null,
+    "model_calls_added": 0,
+    "scores_recorded": 0,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "PDF_generated": false,
+  "remote_push": false,
+  "evidence_boundary": "Document integrity and software checks only; no new research result, infrastructure readiness or faculty acceptance is claimed."
+}
