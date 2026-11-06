@@ -1,5 +1,6 @@
 # Agentic Inference Autopilot · Capstone
 
+Historical predecessor: superseded by the exact [AIXORA Capstone proposal](../aixora-capstone-2026-11-06/README.md) on 6 November 2026. The earlier design and custody below remain historical; the active Capstone reader is AIXORA.
 Added on 4 November 2026 at Abu Jafar's request. This is a separate startup architecture design, not a replacement for Saqr or an amendment to its Master or studies.
 
 Approved scope: rename the AI Project sidebar entry to **Fall 2026 Project**, place **Capstone** directly underneath, and display the supplied eight-stage architecture with the same template and styling inside the pages. The user's follow-up explicitly superseded the initial request for a seventh tile. The six existing Fall 2026 tiles and browser ordering stay intact.

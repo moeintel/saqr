@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "date": "2026-11-06",
+  "timezone": "Asia/Dubai",
+  "scope": "Adopt the exact supplied AIXORA Capstone Research Proposal and header; restore Explore and shared A4 reader",
+  "main_code_commit": "d969f47e57968de75e4985a4e1c0af5073c3e7b5",
+  "private_release_commit": "4a02478186e0f5f79fdea12600c62657c150eb17",
+  "private_pid": 63111,
+  "source": {
+    "proposal_sha256": "375aa76d296ebb9fa5cb618c1ad957129751da55cc0d6fc44ec7bd93f2e21f52",
+    "attachment_bytes_exact": true,
+    "rendered_blocks_once_in_source_order": 206,
+    "rendered_wording_exact": true,
+    "header_exact": true,
+    "numbered_sections": 15,
+    "selected_references": 6,
+    "reference_URLs": 5,
+    "tables": 4,
+    "A4_pages": 14,
+    "Explore_destinations": 17,
+    "all_Explore_jumps_and_current_markers_pass": true
+  },
+  "browser": {
+    "desktop_widths_CSS_px": [
+      1220,
+      1422,
+      1920
+    ],
+    "no_page_or_text_clipping": true,
+    "horizontal_overflow": false,
+    "horizontal_image_inside_header": true,
+    "Fall_return_six_tiles_and_13_page_proposal": "passed",
+    "console_errors": 0
+  },
+  "software": {
+    "main_web_tests": 1164,
+    "private_web_tests": 1175,
+    "syntax_build": "passed",
+    "native_documentation_tests": 25
+  },
+  "protected": {
+    "Master_v3_1_exact": true,
+    "core_study_fingerprints_exact": 212,
+    "originals_exact": 12,
+    "approved_sources_exact": 2,
+    "prior_papers_and_six_Assignment_diagrams_exact": true,
+    "previous_Capstone_reader_renderer_SVG_preserved": true,
+    "case_facts_and_policy_exact": true,
+    "private_tables_exact": 25,
+    "stopped_allowance_exact": true,
+    "original_dirty_workspace_unchanged": true
+  },
+  "cutover": {
+    "consistent_backups": 16,
+    "isolated_restore_tables": 111,
+    "isolated_restore_rows": 1563,
+    "migration": null,
+    "model_calls_added": 0,
+    "AI": "session_closed",
+    "dispatch": "draining"
+  },
+  "PDF_generated": false,
+  "remote_push": false
+}

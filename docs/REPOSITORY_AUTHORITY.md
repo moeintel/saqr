@@ -14,6 +14,8 @@ This repository is the active source for Saqr code, configuration, tests, curren
 
 ## Proposal and AI Project copies
 
+The separate **Capstone** destination now holds the user-supplied **AIXORA Capstone Research Proposal**, adopted on 6 November 2026. Its [exact Markdown](../web/src/ai-project/assets/aixora/proposal.md), [header](../web/src/ai-project/assets/aixora/header.md) and [custody record](design/aixora-capstone-2026-11-06/README.md) replace the earlier inference-only Capstone reader. AIXORA does not revise Saqr Master v3.1, the Fall 2026 proposals, the sourcing core or their assessed study protocols; it authorizes no infrastructure execution.
+
 Master v3.1 is the main intended AI in Production submission. The AI Project reader uses its exact JSON/Markdown projections. The eleven-section Production companion is frozen [historical material](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [requirements checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP has a separate assessed language/data question. Supporting academic and appendix material retain their dated purpose.
 
 The active Master bytes, source lock, prior versions, brand and architecture-style locks stay preserved. A later implementation result does not rewrite an approved proposal silently. State the dated result beside it or prepare an exact new revision for approval. Current measured results belong in the status and methods/results pages.
