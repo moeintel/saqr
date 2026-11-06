@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIXORA · Five complete design editions</title><link rel="stylesheet" href="design.css"></head>
+<body>
+  <header class="review-header">
+    <div class="micro">AIXORA / FIVE COMPLETE EDITIONS / DESIGN REVIEW</div>
+    <h1>A complete system. Five ways to make the case.</h1>
+    <p>Each edition includes the restored, standalone architecture. Choose the argument and visual language that suit your audience. Current app and original sources remain preserved.</p>
+    <nav id="edition-picker" class="edition-picker" aria-label="Choose an edition"></nav>
+  </header>
+  <div class="review-toolbar">
+    <div><strong id="edition-summary"></strong><span id="sheet-summary"></span></div>
+    <div class="toolbar-controls"><button id="architecture-button" type="button">Architecture only</button><button id="reading-button" type="button" aria-pressed="false">Reading view</button><button id="audit-button" type="button">Coverage & changes</button><button id="edit-button" type="button" aria-pressed="false">Edit preview text</button></div>
+  </div>
+  <div class="review-layout">
+    <aside class="reader-rail"><span class="micro">IN THIS EDITION</span><nav id="page-index" aria-label="Pages"></nav><p id="edition-pitch"></p><button id="source-button" type="button">Original manuscript</button><p class="review-note">Design review only.<br>No PDFs generated.<br>Edits stay in this tab.</p></aside>
+    <main id="reader">
+      <section class="identity" aria-label="Preserved AIXORA header"><h2>AIXORA</h2><div id="preserved-header"></div></section>
+      <div class="edition-intro"><span class="micro">LAYOUT LOGIC</span><p id="composition"></p><p class="format-note">A4 portrait narrative · one A3 landscape architecture sheet. Use Reading view for unscaled screen text.</p></div>
+      <p id="layout-status" role="status"></p>
+      <div id="papers"></div>
+    </main>
+  </div>
+  <dialog id="review-dialog"><header><div><span class="micro">REVIEW SUPPORT / OUTSIDE THE PAPER</span><h2 id="dialog-title"></h2></div><button id="close-dialog" type="button">Close</button></header><div id="dialog-body"></div></dialog>
+  <script type="module" src="review.js"></script>
+</body></html>
