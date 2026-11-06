@@ -3,11 +3,14 @@ import { resolve } from "node:path";
 import { publishCourseMap } from './course-map.mjs';
 import { roleContract } from './role-contract.mjs';
 
+import {buildAixora} from './aixora.mjs';
+
 const root = resolve(import.meta.dirname, "..");
 const source = resolve(root, "src");
 const output = resolve(root, "dist");
 
 await roleContract({check:true});
+await buildAixora({check:true});
 await publishCourseMap(resolve(source,'ai-project/assets/course-map'));
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });

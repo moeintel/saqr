@@ -1,122 +1,98 @@
-import {renderCapstoneDiagram} from './capstone-diagram.js?v=20261105-horizontal-header';
+import {aixoraDocument} from './assets/aixora/document.js?v=20261106-aixora';
+export {aixoraDocument};
 
-// Separate capstone design supplied by Abu Jafar. This reader executes no infrastructure work.
-export const capstoneArchitecture = {
-  title: 'Agentic Inference Autopilot',
-  edition: 'Final Startup System Architecture | Version 3.1',
-  introduction: 'An autonomous, requirements-aware AI inference infrastructure optimization platform that analyzes application workloads, predicts future demand, intelligently selects serving configurations, optimizes GPU allocation, and continuously improves performance, reliability, quality, and cost.',
-  positioning: 'The platform operates as a vendor-neutral intelligence and orchestration layer above existing AI infrastructure, integrating technologies such as NVIDIA Dynamo, Switchyard, vLLM, TensorRT-LLM, and Kubernetes.',
-  objective: 'Its core objective is to convert application requirements into continuously optimized, evidence-backed inference infrastructure decisions.',
-  stages: [
-    {title: 'Application & customer requirements', short: 'Requirements', cards: [
-      ['Requirements Registry & Workload Specifications', 'Models • Users • Latency • Quality • Throughput • SLOs • Budgets • Deployment constraints']
-    ]},
-    {title: 'Agentic control plane', short: 'Control plane', cards: [
-      ['Master Orchestrator / Agent Planner', 'Understands requirements • Delegates tasks • Coordinates agents • Resolves conflicting decisions'],
-      ['DevOps Agent', 'Serving configurations, resource placement, routing and scaling proposals'],
-      ['Reliability Agent', 'SLO protection, fault detection, recovery and infrastructure plans'],
-      ['Cost Agent', 'Token economics, GPU-hours, budgets and quality-cost trade-offs']
-    ], result: 'Agents analyze, use shared services and submit evidence-backed proposals'},
-    {title: 'Shared intelligence & optimization services', short: 'Intelligence services', cards: [
-      ['Workload Profiler', 'Request arrival patterns • Input/output token lengths • Concurrency • Queue depth • Prefill/decode profiles • KV cache behavior'],
-      ['Predictive Intelligence Engine', 'Learned workload forecasts • Required GPU capacity • Expected latency and throughput • Configuration performance estimates • Prediction uncertainty'],
-      ['Configuration Optimizer', 'Engine, batching, quantization, replicas, tensor/pipeline parallelism, prefill/decode layout'],
-      ['GPU Allocation Optimizer', 'Workload placement, GPU assignment, pooling, resource sharing and capacity reservations'],
-      ['GPU Resource Inventory & Topology', 'GPU models • VRAM • Availability • Allocations • NVLink / InfiniBand topology • Driver and runtime compatibility']
-    ]},
-    {title: 'Configuration evaluation & decision engine', short: 'Evaluate & decide', cards: [
-      ['Candidate Configuration Generation', 'Config A • Config B • Config C • Valid hardware / software combinations'],
-      ['Benchmarking & What-If Simulation', 'TTFT • ITL • Goodput • GPU-hours • Cost • Quality • Reliability'],
-      ['Policy Arbitration & Configuration Ranking', 'Compare candidate outcomes • Reject unsafe options • Select recommendations']
-    ]},
-    {title: 'Governed execution & deployment', short: 'Governed deployment', cards: [
-      ['Security, Permissions & Guardrails', 'Scoped tools • Approved actions • SLO/budget constraints • Runbooks • Change history'],
-      ['Approval & Change Management', 'Infrastructure plan/diff • Dry-run validation • Human approval for high-risk changes'],
-      ['Deployment Controller', 'Git • Terraform/Pulumi • Docker • Kubernetes or controlled local runtime • Canary rollout • Rollback']
-    ], result: 'Approved changes configure the live platform'},
-    {title: 'Live inference data plane', short: 'Inference data plane', cards: [
-      ['Client Applications → API Gateway', 'Authentication • Admission • Rate limits • Timeouts • Retries / circuit breakers'],
-      ['Model Router: NVIDIA Switchyard', 'Select eligible model according to quality, task difficulty and cost'],
-      ['Worker Router: NVIDIA Dynamo', 'Choose serving worker using KV cache locality, queue load and health'],
-      ['Inference Serving Engines', 'vLLM • TensorRT-LLM', 'Continuous batching • KV-cache management • Model parallelism • Quantization'],
-      ['Aggregated Serving', 'Prefill + Decode on the same serving workers'],
-      ['Disaggregated Serving', 'Separate Prefill and Decode workers, with KV transfer']
-    ]},
-    {title: 'Physical GPU infrastructure', short: 'GPU infrastructure', cards: [
-      ['Initial experimental testbed: gpu-02, 8 × NVIDIA A100 80GB', 'GPU compute • VRAM • Model weights • KV cache • Hardware interconnects']
-    ], result: 'Generated tokens stream back to the client'},
-    {title: 'Observability, data & continuous learning', short: 'Observe & improve', cards: [
-      ['Telemetry & Monitoring', 'Request traces • Tokens • Queues • GPU utilization • VRAM • TTFT/ITL • SLOs • Failures'],
-      ['Historical Workload & Experiment Store', 'Requirements • Workload traces • Configurations • Decisions • Predictions • Outcomes'],
-      ['Prediction Model Training & Validation', 'Demand forecasting • Resource estimation • Performance prediction • Drift monitoring'],
-      ['Evaluation & Continuous Improvement', 'Baseline benchmarking • Incident replay • Regression tests • Prediction accuracy • Decision quality']
-    ], result: 'Feedback → Workload Profiler → Predictive Intelligence → Agents → Re-optimization'}
-  ]
-};
-
-const headerEscape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-export function renderCapstoneHeader() {
-  return `<p class="capstone-header-edition">${headerEscape(capstoneArchitecture.edition)}</p><p class="capstone-header-description">${headerEscape(capstoneArchitecture.introduction)}</p>`;
+export function renderCapstoneHeader(){
+  return '<p class="capstone-header-edition">'+aixoraDocument.edition+'</p><p class="capstone-header-description">'+aixoraDocument.headerHtml+'</p>';
 }
 
-export function renderCapstone() {
-  return `<article class="capstone-document" aria-label="Agentic Inference Autopilot · One A4 architecture">
-    <div class="capstone-reader-tools"><span>Complete architecture · One A4</span><a href="/src/ai-project/assets/capstone-v3.1/architecture.svg" target="_blank" rel="noopener">Open editable A4 diagram ↗</a></div>
-    <figure class="capstone-sheet" aria-label="Complete architecture on one A4 page">${renderCapstoneDiagram(capstoneArchitecture)}</figure>
-    <aside class="capstone-node-detail" id="capstone-node-detail" role="tooltip" hidden><strong></strong><p></p></aside>
-  </article>`;
-}
-
-export function mountCapstoneView(root) {
+// Static, same-origin publication reader. This performs no infrastructure work.
+export function mountCapstoneView(root){
   const introduction=root.querySelector('[data-inference-introduction]');
   if(introduction)introduction.innerHTML=renderCapstoneHeader();
-  const host = root.querySelector('[data-capstone-document]');
-  if (!host) return {activate() {}};
-  const shadow = host.attachShadow({mode: 'open'});
-  const base = new URL('./assets/publication-v3.1-r3/publication.css', import.meta.url);
-  shadow.innerHTML = `<link rel="stylesheet" href="${base.href}"><link rel="stylesheet" href="${new URL('./capstone-paper.css?v=20261105-horizontal-header', import.meta.url).href}">${renderCapstone()}`;
-  const detail=shadow.querySelector('.capstone-node-detail');
-  function hideDetail(){detail.hidden=true;}
-  function showDetail(event){
-    const node=event.target.closest?.('[data-capstone-node]');
-    if(!node){hideDetail();return;}
-    detail.style.borderColor=node.dataset.capstoneTone;
-    detail.querySelector('strong').textContent=node.dataset.capstoneTitle;
-    detail.querySelector('p').textContent=node.dataset.capstoneDetail;
-    detail.hidden=false;
-    const box=node.getBoundingClientRect(),width=Math.min(400,window.innerWidth-32);
-    detail.style.width=width+'px';
-    detail.style.left=Math.max(16,Math.min(box.left,window.innerWidth-width-16))+'px';
-    detail.style.top=Math.max(16,Math.min(box.bottom+8,window.innerHeight-detail.offsetHeight-16))+'px';
+  const host=root.querySelector('[data-capstone-document]');
+  if(!host)return {activate(){}};
+  const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
+  const pages=owner.createElement('main');pages.className='sheets aixora-pages';pages.setAttribute('aria-label','AIXORA · Capstone Research Proposal');
+  const styled=Promise.all(['assets/publication-v3.1-r3/publication.css','capstone-paper.css?v=20261106-aixora'].map(path=>{
+    const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
+    const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
+  }));
+  shadow.append(pages);
+  let loaded=false,pending=false;
+  function fit(){
+    const page=pages.firstElementChild;if(!page||!host.clientWidth)return;
+    const scale=Math.min(1,host.clientWidth/parseFloat(getComputedStyle(page).width));
+    host.style.setProperty('--assignment-screen-scale',String(scale));
   }
-  shadow.addEventListener('pointerover',showDetail);
-  shadow.addEventListener('pointerout',event=>{if(!event.relatedTarget?.closest?.('[data-capstone-node]'))hideDetail();});
-  shadow.addEventListener('focusin',showDetail);
-  shadow.addEventListener('focusout',hideDetail);
-  shadow.addEventListener('keydown',event=>{if(event.key==='Escape')hideDetail();});
-  let frame = 0;
-  function measure() {
-    if (!host.clientWidth || host.closest('[role="tabpanel"]').hidden) return;
-    const diagram=shadow.querySelector('[data-capstone-diagram]');
-    const errors=[];
-    for(const node of diagram.querySelectorAll('[data-capstone-node]')){
-      const box=node.querySelector('rect').getBoundingClientRect();
-      for(const text of node.querySelectorAll('text')){
-        const span=text.getBoundingClientRect();
-        if(span.left<box.left-1||span.right>box.right+1||span.top<box.top-1||span.bottom>box.bottom+1)errors.push(node.dataset.capstoneNode);
-      }
+  function renderContents(){
+    const nav=root.querySelector('[data-capstone-contents]');if(!nav)return;
+    nav.replaceChildren();
+    for(const [index,section] of aixoraDocument.sections.entries()){
+      const link=owner.createElement('a');link.href='#'+section.id;link.dataset.capstoneJump=section.id;
+      link.setAttribute('aria-label',section.title);
+      const number=owner.createElement('span');number.textContent=index===0?'—':section.title==='Selected References'?'R':String(index).padStart(2,'0');
+      const title=owner.createElement('span');title.textContent=section.title.replace(/^\d+\.\s*/, '');link.append(number,title);nav.append(link);
     }
-    host.dataset.diagramCount='1';
-    host.dataset.pageCount='1';
-    host.dataset.layoutErrors=JSON.stringify([...new Set(errors)]);
+    const count=root.querySelector('[data-capstone-pages]');
+    if(count&&loaded)count.textContent=host.dataset.pageCount+' pages · Capstone Research Proposal';
+  }
+  root.addEventListener('capstone-navigation-updated',renderContents);
+  root.addEventListener('click',event=>{
+    const link=event.target.closest('[data-capstone-jump]');if(!link)return;
+    event.preventDefault();
+    const target=shadow.getElementById(link.dataset.capstoneJump);if(!target)return;
+    root._capstoneAnchor=target;target.focus({preventScroll:true});
+    const offset=Math.max(root.querySelector('.sourcing-header')?.getBoundingClientRect().bottom||0,owner.querySelector('#workspace-header')?.getBoundingClientRect().bottom||0)+20;
+    window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset),behavior:'instant'});
     root._proposalReader?.refresh();
+  });
+  function paginate(){
+    pages.replaceChildren();const sheets=[];
+    function nextPage(){
+      const page=owner.createElement('article');page.className='sheet aixora-sheet';page.id='aixora-page-'+(sheets.length+1);
+      page.innerHTML='<header class="run-head"><strong>AIXORA</strong><span>CAPSTONE RESEARCH PROPOSAL</span></header><div class="page-body"></div><footer class="folio"><span>NOVEMBER 2026</span><span class="number"></span></footer>';
+      sheets.push(page);pages.append(page);return page.querySelector('.page-body');
+    }
+    const template=owner.createElement('template');
+    template.innerHTML=aixoraDocument.blocks.map(block=>block.html).join('');
+    const blocks=[...template.content.children];let body=nextPage();
+    const fits=()=>{
+      const bound=body.getBoundingClientRect();
+      return [...body.children].every(e=>{const r=e.getBoundingClientRect();return r.bottom<=bound.bottom+.5&&r.right<=bound.right+.5;});
+    };
+    for(let i=0;i<blocks.length;){
+      const unit=[blocks[i++]];
+      // Keep a subsection together and keep introductory labels with their content.
+      if(unit[0].tagName==='H3'){
+        while(i<blocks.length&&!/^H[1-3]$/.test(blocks[i].tagName))unit.push(blocks[i++]);
+      }else{
+        const needsNext=e=>/^H[1-3]$/.test(e.tagName)||(e.tagName==='P'&&(e.textContent.trim()==='↓'||e.textContent.trim().endsWith(':')||(e.children.length===1&&e.firstElementChild.tagName==='STRONG'&&e.textContent===e.firstElementChild.textContent)));
+        while(needsNext(unit.at(-1))&&i<blocks.length)unit.push(blocks[i++]);
+        if(unit[0].tagName==='H2'&&blocks[i]?.tagName==='TABLE')unit.push(blocks[i++]);
+      }
+      const hadContent=body.children.length>0;body.append(...unit);
+      if(!fits()&&hadContent){unit.forEach(e=>e.remove());body=nextPage();body.append(...unit);}
+      if(!fits())throw new Error('AIXORA source block exceeds the A4 content area');
+    }
+    sheets.forEach((sheet,i)=>{
+      sheet.setAttribute('aria-label','AIXORA · Page '+(i+1)+' of '+sheets.length);
+      sheet.querySelector('.number').textContent=String(i+1).padStart(2,'0')+' / '+sheets.length;
+    });
+    host.dataset.pageCount=String(sheets.length);host.dataset.sourceBlockCount=String(blocks.length);host.dataset.layoutErrors='[]';
   }
-  function activate(section) {
-    if (section !== 'inference-autopilot') return;
-    cancelAnimationFrame(frame); frame = requestAnimationFrame(measure);
+  async function activate(section){
+    if(section!=='inference-autopilot'||pending)return;
+    renderContents();if(loaded){fit();return;}
+    pending=true;
+    try{
+      await styled;await Promise.all([owner.fonts.load('14px Inter'),owner.fonts.load('600 14px Inter'),owner.fonts.load('600 23px Cinzel')]);await owner.fonts.ready;
+      if(host.closest('[role="tabpanel"]').hidden)return;
+      paginate();loaded=true;renderContents();fit();root._proposalReader?.refresh();
+    }catch(error){
+      host.dataset.layoutErrors=JSON.stringify([String(error.message)]);
+      const notice=owner.createElement('p');notice.setAttribute('role','status');notice.textContent='AIXORA could not be laid out. The exact Markdown source remains available in Explore.';pages.replaceChildren(notice);
+    }finally{pending=false;}
   }
-  for (const style of shadow.querySelectorAll('link')) style.addEventListener('load', async () => {await document.fonts.ready;activate(root.dataset.activePanel);});
-  const resize = new ResizeObserver(() => activate(root.dataset.activePanel)); resize.observe(host);
-  document.fonts.ready.then(() => activate(root.dataset.activePanel));
+  const resize=new ResizeObserver(fit);resize.observe(host);
   return {activate};
 }

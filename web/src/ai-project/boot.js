@@ -1,5 +1,5 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
-import {mountCapstoneView} from './capstone.js?v=20261105-horizontal-header';
+import {mountCapstoneView} from './capstone.js?v=20261106-aixora';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-hidden-load';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
@@ -19,7 +19,7 @@ document.getElementById(capstoneEntry?'capstone-nav':'ai-project-nav').setAttrib
 document.getElementById('workspace-header').innerHTML = renderWorkspaceHeader({project:true});
 function syncProjectIdentity(section) {
   const capstone = section==='inference-autopilot';
-  document.title = capstone?'Capstone · Agentic Inference Autopilot':'Fall 2026 Project · Saqr';
+  document.title = capstone?'Capstone · AIXORA':'Fall 2026 Project · Saqr';
   syncWorkspaceHeader(document,workspaceHeading({page:capstone?'capstone':'project'}));
 }
 syncProjectIdentity(capstoneEntry?'inference-autopilot':'implementation');

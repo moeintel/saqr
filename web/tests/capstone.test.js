@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {renderCapstoneDiagram,capstonePalette} from '../src/ai-project/capstone-diagram.js';
-import {capstoneArchitecture,renderCapstone,renderCapstoneHeader} from '../src/ai-project/capstone.js';
+import {capstoneArchitecture,renderCapstone,renderCapstoneHeader} from '../src/ai-project/capstone-legacy.js';
 import {projectEntryPath} from '../src/ai-project/navigation.js';
 import {workspaceLinks,renderWorkspaceNavigation,workspaceHeading} from '../src/components/workspace-shell.js';
 
@@ -26,8 +26,9 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.equal(workspace.sectionId('inference-autopilot'),'inference-autopilot');
   assert.match(html,/data-active-panel="inference-autopilot"/);
   assert.match(html,/data-capstone-document/);
-  assert.match(html,/data-shared-navigation hidden/);
-  assert.doesNotMatch(html,/Explore the Capstone|data-capstone-jump/);
+  assert.match(html,/data-shared-navigation>/);
+  assert.match(html,/data-capstone-contents/);
+  assert.match(html,/Explore the project/);
   assert.match(html,/id="sourcing-panel-inference-autopilot" aria-labelledby="projects-title"/);
   assert.match(html,/id="sourcing-panel-inference-autopilot"[^>]*data-sourcing-panel="inference-autopilot" >/);
   assert.equal((html.match(/role="tab"/g)||[]).length,6);
@@ -67,7 +68,7 @@ test('one connected diagram preserves all supplied content, serving alternatives
   assert.equal(read('ai-project/assets/capstone-v3.1/architecture.svg'),svg+'\n','Standalone vector and native diagram agree');
 });
 test('Capstone preserves the shared editorial frame without a PDF or execution control',()=>{
-  const source=read('ai-project/capstone.js');
+  const source=read('ai-project/capstone-legacy.js');
   assert.match(source,/assets\/publication-v3\.1-r3\/publication\.css/);
   assert.doesNotMatch(source,/fetch\(|\/api\/|\.pdf|terraform apply|kubectl/);
   assert.doesNotMatch(renderCapstone(),/data-project-pdf|<script|<iframe/);
