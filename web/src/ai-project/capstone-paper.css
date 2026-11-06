@@ -1,14 +1,48 @@
-/* AIXORA uses the same physical paper, typography and furniture as the Fall reader. */
+/* Project Proposal publication grammar: unchanged base fonts, A4 furniture and paper. */
 .aixora-pages{align-items:flex-start;gap:24px!important}
 .aixora-sheet{margin:0!important}
-.aixora-sheet .page-body{font-size:14px;line-height:1.5}
-.aixora-sheet h1{font-size:44px;line-height:1.1;margin:0 0 14px}
-.aixora-sheet h2{font-size:23px;line-height:1.2}
+.aixora-sheet:focus{outline:none}
+.aixora-sheet .page-body{font-size:14px;line-height:1.45}
+.aixora-sheet h2{font-size:23px;line-height:1.17}
 .aixora-sheet h3{font-size:15px;line-height:1.35}
-.aixora-sheet p{margin:0 0 12px}
+.aixora-sheet p{margin:0 0 10px}
 .aixora-sheet li{margin:5px 0}
-.aixora-sheet table{width:100%;table-layout:fixed;font-size:12.5px;line-height:1.4;break-inside:avoid}
+.aixora-sheet table{width:100%;table-layout:fixed;font-size:13px;line-height:1.4;break-inside:avoid}
 .aixora-sheet th,.aixora-sheet td{padding:8px 9px;vertical-align:top;overflow-wrap:anywhere}
+.aixora-sheet th{font:10px/1.4 ui-monospace,monospace}
+.aixora-sheet td:first-child{color:var(--navy);font-weight:600}
 .aixora-sheet hr{border:0;border-top:1px solid var(--rule);margin:18px 0}
 .aixora-sheet .page-body> :last-child{margin-bottom:0}
+.aixora-summary h2{font-size:32px;line-height:1.12;margin-bottom:22px}
+.aixora-sheet .lead{font:400 17px/1.4 Inter,system-ui,sans-serif;color:var(--navy)}
+.aixora-statement{margin:18px 0;padding:12px 0 12px 16px;border-left:2px solid var(--wine);font-size:16px;line-height:1.45;color:var(--navy)}
+.aixora-statement p:last-child{margin-bottom:0}
+.aixora-columns{column-count:2;column-gap:28px;margin:18px 0}
+.aixora-columns p{break-inside:avoid}
+.aixora-list-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;margin-top:12px;margin-bottom:14px}
+.aixora-list-grid li{padding:4px 2px;margin:0;break-inside:avoid}
+.aixora-reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:18px 0}
+.aixora-reasons p{border-top:1px solid var(--rule);padding-top:10px;margin:0}
+.aixora-reasons strong{display:block;margin-bottom:5px;color:var(--wine)}
+.aixora-feature+.aixora-feature,.aixora-phase+.aixora-phase{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule)}
+.aixora-feature>h3,.aixora-phase>h3{margin-top:0}
+.aixora-role-table th:first-child,.aixora-role-table td:first-child{width:28%}
+.aixora-components .page-body,.aixora-method .page-body,.aixora-roadmap .page-body{font-size:13.5px;line-height:1.42}
+.aixora-system{margin-top:16px}
+.aixora-system h3{margin:0 0 8px}
+.aixora-architecture .page-body{font-size:13.3px;line-height:1.4}
+.aixora-architecture h2{margin-bottom:12px}
+.aixora-architecture p{margin-bottom:7px}
+.aixora-process{border-left:2px solid var(--wine);padding:8px 12px 8px 15px;margin:12px 0;background:#f3f0e866}
+.aixora-flow-step{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:start}
+.aixora-flow-step p{margin:0!important}
+.aixora-flow-step ul{margin:0;padding-left:16px;font-size:13px}
+.aixora-flow-step .aixora-list-grid{gap:3px 18px}
+.aixora-process>.aixora-arrow{margin:2px 0!important;line-height:16px;color:var(--wine)}
+.aixora-market-table th:first-child,.aixora-market-table td:first-child{width:25%}
+.aixora-positioning .page-body{font-size:13.3px;line-height:1.4}
+.aixora-positioning .aixora-list-grid{margin-top:8px;margin-bottom:8px}
+.aixora-positioning h2{margin-bottom:10px}
+.aixora-closing ol{margin:9px 0;padding-left:22px;font-size:12.7px;line-height:1.4}
+.aixora-closing h2:not(:first-child){margin-top:22px}
 @media print{.aixora-sheet{margin:0;border:0;break-after:page}.aixora-sheet:last-child{break-after:auto}}

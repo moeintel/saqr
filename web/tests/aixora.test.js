@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {compileAixora,inline,buildAixora} from '../scripts/aixora.mjs';
-import {aixoraDocument,renderCapstoneHeader} from '../src/ai-project/capstone.js';
+import {aixoraDocument,aixoraLayout,aixoraBodySections,renderCapstoneHeader} from '../src/ai-project/capstone.js';
 
 const read=name=>readFileSync(new URL('../src/ai-project/assets/aixora/'+name,import.meta.url),'utf8');
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -44,4 +44,31 @@ test('rendered body wording matches the source, independently of Markdown stylin
 test('source formatting cannot inject executable HTML',()=>{
   assert.equal(inline('<script>alert(1)</script>'),'&lt;script&gt;alert(1)&lt;/script&gt;');
   assert.doesNotMatch(inline('[x](javascript:alert(1))'),/<a /);
+});
+test('the 14-page edition moves only the preamble to the header and begins with Executive Summary',()=>{
+  assert.equal(aixoraLayout.sourceSha256,aixoraDocument.sourceSha256);
+  assert.equal(aixoraLayout.pages.length,14);
+  assert.deepEqual(aixoraLayout.headerBlocks,[1,2,3,4,5]);
+  const all=[...aixoraLayout.headerBlocks];
+  for(const page of aixoraLayout.pages){
+    for(let n=page.range[0];n<=page.range[1];n++)all.push(n);
+    for(const [key,kind] of Object.entries(page.marks)){
+      const n=Number(key);assert.ok(n>=page.range[0]&&n<=page.range[1]);
+      if(kind==='aixora-list-grid')assert.ok(['ul','ol'].includes(aixoraDocument.blocks[n-1].tag),'Only real lists receive list layout');
+    }
+    for(const [from,to] of page.groups)assert.ok(from>=page.range[0]&&to<=page.range[1]&&from<=to);
+  }
+  assert.deepEqual(all,Array.from({length:206},(_,i)=>i+1),'Every source block retained exactly once in order');
+  assert.equal(aixoraDocument.blocks[aixoraLayout.pages[0].range[0]-1].raw,'## 1. Executive Summary');
+  assert.equal(aixoraBodySections.length,16);
+  assert.equal(aixoraBodySections[0].title,'1. Executive Summary');
+});
+test('the header includes the exact source slogan and author plus the requested supervisor',()=>{
+  const html=renderCapstoneHeader();
+  assert.ok(html.includes(aixoraDocument.blocks[1].raw.slice(3)));
+  assert.match(html,/Mohammad Adnan Abu Jafar/);
+  assert.match(html,/Capstone Research Proposal/);
+  assert.match(html,/Supervisor/);
+  assert.match(html,/Prof\. Manzoor Khan/);
+  for(const n of [2,3,4,5])assert.ok(html.includes('data-source-block="aixora-block-'+n+'"'));
 });
