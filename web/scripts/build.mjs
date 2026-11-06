@@ -5,6 +5,7 @@ import { roleContract } from './role-contract.mjs';
 
 import {buildAixora} from './aixora.mjs';
 import {buildAixoraNote} from './aixora-note.mjs';
+import {buildAixoraInvestment} from './aixora-investment.mjs';
 
 const root = resolve(import.meta.dirname, "..");
 const source = resolve(root, "src");
@@ -13,6 +14,7 @@ const output = resolve(root, "dist");
 await roleContract({check:true});
 await buildAixora({check:true});
 await buildAixoraNote({check:true});
+await buildAixoraInvestment({check:true});
 await publishCourseMap(resolve(source,'ai-project/assets/course-map'));
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });

@@ -1,15 +1,15 @@
 import {aixoraDocument} from './assets/aixora/document.js?v=20261106-editorial';
 import {aixoraLayout} from './assets/aixora/layout.js?v=20261106-editorial';
-import {aixoraAnnotatedNote as aixoraNote,decorateNoteBody} from './assets/aixora/annotated-note.js?v=20261106-annotations';
+import {aixoraInvestment as aixoraNote} from './assets/aixora/investment-note.js?v=20261107-investment';
 export {aixoraDocument,aixoraLayout};
 export {aixoraNote};
 export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-note-'+(index+1),title:page.short}));
 
 export function renderCapstoneNotePage(spec,index){
   const title=spec.title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const eyebrow=spec.html.match(/^<p class="eyebrow">.*?<\/p>/)?.[0]||'';
   const heading=index===0?'h1':'h2';
-  return '<header class="run-head"><strong>AIXORA</strong><span>TECHNICAL INVESTMENT NOTE</span></header><div class="page-body">'+eyebrow+'<'+heading+' id="aixora-note-'+(index+1)+'" data-capstone-heading tabindex="-1">'+title+'</'+heading+'>'+decorateNoteBody(spec.html.slice(eyebrow.length),index)+'</div><footer class="folio"><span>NOVEMBER 2026</span><span class="num">'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</span></footer>';
+  const label='<'+heading+' class="page-title" id="aixora-note-'+(index+1)+'" data-capstone-heading tabindex="-1">'+title+'</'+heading+'>';
+  return '<header class="run-head"><strong>AIXORA</strong>'+(spec.architecture?label:'')+'<span>Investment Memorandum / A4 portrait</span></header><div class="page-body">'+(spec.architecture?'':'<p class="page-kicker">'+spec.kicker+'</p>'+label)+'<div class="page-content">'+spec.html+'</div></div><footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</strong></footer>';
 }
 
 export function renderCapstoneHeader(){
@@ -26,8 +26,8 @@ export function mountCapstoneView(root){
   const host=root.querySelector('[data-capstone-document]');
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
-  const pages=owner.createElement('main');pages.className='sheets aixora-pages notebook';pages.setAttribute('aria-label','AIXORA · Technical Investment Note');
-  const styled=Promise.all(['assets/publication-v3.1-r3/publication.css','assets/aixora/technical-note.css?v=20261106-note-font','assets/aixora/annotated-note.css?v=20261106-annotations'].map(path=>{
+  const pages=owner.createElement('main');pages.className='sheets aixora-pages aixora-investment investment';pages.setAttribute('aria-label','AIXORA · Investment Memorandum');
+  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
@@ -48,7 +48,7 @@ export function mountCapstoneView(root){
       const title=owner.createElement('span');title.textContent=section.title.replace(/^\d+\.\s*/, '');link.append(number,title);nav.append(link);
     }
     const count=root.querySelector('[data-capstone-pages]');
-    if(count&&loaded)count.textContent=host.dataset.pageCount+' pages · Technical Investment Note';
+    if(count&&loaded)count.textContent=host.dataset.pageCount+' pages · Investment Memorandum';
   }
   root.addEventListener('capstone-navigation-updated',renderContents);
   root.addEventListener('click',event=>{
@@ -57,6 +57,15 @@ export function mountCapstoneView(root){
     const target=shadow.getElementById(link.dataset.capstoneJump);if(!target)return;
     root._capstoneAnchor=target;target.focus({preventScroll:true});
     const offset=Math.max(root.querySelector('.sourcing-header')?.getBoundingClientRect().bottom||0,owner.querySelector('#workspace-header')?.getBoundingClientRect().bottom||0)+20;
+    const paper=target.closest('.sheet')||target;
+    window.scrollTo({top:Math.max(0,paper.getBoundingClientRect().top+window.scrollY-offset),behavior:'instant'});
+    root._proposalReader?.refresh();
+  });
+  shadow.addEventListener('click',event=>{
+    const link=event.target.closest('.feedback-return,.portrait-pool-link');if(!link)return;
+    const target=shadow.getElementById(link.getAttribute('href').slice(1));if(!target)return;
+    event.preventDefault();
+    const offset=Math.max(root.querySelector('.sourcing-header')?.getBoundingClientRect().bottom||0,owner.querySelector('#workspace-header')?.getBoundingClientRect().bottom||0)+20;
     window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset),behavior:'instant'});
     root._proposalReader?.refresh();
   });
@@ -64,7 +73,7 @@ export function mountCapstoneView(root){
     if(aixoraNote.sourceSha256!==aixoraDocument.sourceSha256)throw new Error('AIXORA note source mismatch');
     pages.replaceChildren();
     for(const [index,spec] of aixoraNote.pages.entries()){
-      const page=owner.createElement('article');page.className='sheet aixora-sheet';page.id='aixora-page-'+(index+1);page.tabIndex=-1;
+      const page=owner.createElement('article');page.className='sheet aixora-sheet '+spec.cls;page.id='aixora-page-'+(index+1);page.tabIndex=-1;
       page.setAttribute('aria-label','AIXORA · Page '+(index+1)+' of '+aixoraNote.pages.length);
       page.innerHTML=renderCapstoneNotePage(spec,index);
       pages.append(page);
@@ -84,7 +93,7 @@ export function mountCapstoneView(root){
     renderContents();if(loaded){fit();return;}
     pending=true;
     try{
-      await styled;await Promise.all([owner.fonts.load('14px Inter'),owner.fonts.load('600 14px Inter'),owner.fonts.load('600 32px AixoraNoteCinzel'),owner.fonts.load('italic 20px AixoraEditorialSerif')]);await owner.fonts.ready;
+      await styled;await Promise.all([owner.fonts.load('14px Inter'),owner.fonts.load('600 14px Inter'),owner.fonts.load('600 32px AixoraNoteCinzel'),owner.fonts.load('italic 20px AixoraEditorialSerif'),owner.fonts.load('43px AixoraInvestmentDisplay')]);await owner.fonts.ready;
       if(host.closest('[role="tabpanel"]').hidden)return;
       paginate();loaded=true;renderContents();fit();root._proposalReader?.refresh();
     }catch(error){

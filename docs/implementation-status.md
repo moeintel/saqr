@@ -1,5 +1,10 @@
 # Saqr implementation status
 
+## AIXORA Investment Memorandum · 7 November 2026
+
+The user selected the third of five complete editions after requiring the architecture to fit one portrait A4. The native projection adopts the exact selected six-page copy and paper styling, with a complete 51-detail architecture on page 3, six Explore links, all 21 core topics, the exact formal question and six original references. The original manuscript/header, previous editions, header/artwork, Master v3.1, sourcing core, study protocols and Fall papers/PDFs/diagrams remain exact. This is a static presentation change; no PDF, model/GPU, supplier or collection work is included. Native preview and source checks are recorded in the [selection record](design/aixora-investment-adoption-2026-11-07/README.md); deployment evidence is added only after the controlled closed upgrade.
+
+
 ## AIXORA annotated journey and editorial design · 6 November 2026
 
 The requested AIXORA edition applies all five browser annotations: short institution/author display, serif title/slogan and restrained header palette, aligned page furniture/content, justified narrative prose with distinct research-question/callout styling, and editable line icons. The supplied four-stage journey is adapted across pages 3–4, keeping the seven-page note readable and preserving study comparisons separately on page 5. Original technology detail is retained intact on page 7; prediction remains conditional. The original manuscript/header, base note, Master, core and protocols remain exact. [Scope, before/after and checks](design/aixora-annotated-edition-2026-11-06/README.md). No PDF, model/GPU, supplier or collection work is part of the revision.
