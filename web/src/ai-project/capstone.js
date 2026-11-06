@@ -25,7 +25,7 @@ export function mountCapstoneView(root){
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
   const pages=owner.createElement('main');pages.className='sheets aixora-pages notebook';pages.setAttribute('aria-label','AIXORA · Technical Investment Note');
-  const styled=Promise.all(['assets/publication-v3.1-r3/publication.css','assets/aixora/technical-note.css?v=20261106-note'].map(path=>{
+  const styled=Promise.all(['assets/publication-v3.1-r3/publication.css','assets/aixora/technical-note.css?v=20261106-note-font'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
@@ -82,7 +82,7 @@ export function mountCapstoneView(root){
     renderContents();if(loaded){fit();return;}
     pending=true;
     try{
-      await styled;await Promise.all([owner.fonts.load('14px Inter'),owner.fonts.load('600 14px Inter'),owner.fonts.load('600 23px Cinzel'),owner.fonts.load('italic 17px SourceSerif')]);await owner.fonts.ready;
+      await styled;await Promise.all([owner.fonts.load('14px Inter'),owner.fonts.load('600 14px Inter'),owner.fonts.load('600 32px AixoraNoteCinzel'),owner.fonts.load('italic 17px SourceSerif')]);await owner.fonts.ready;
       if(host.closest('[role="tabpanel"]').hidden)return;
       paginate();loaded=true;renderContents();fit();root._proposalReader?.refresh();
     }catch(error){
