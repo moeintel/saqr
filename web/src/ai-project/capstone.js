@@ -1,7 +1,16 @@
 import {aixoraDocument} from './assets/aixora/document.js?v=20261106-editorial';
 import {aixoraLayout} from './assets/aixora/layout.js?v=20261106-editorial';
+import {aixoraNote} from './assets/aixora/technical-note.js?v=20261106-note';
 export {aixoraDocument,aixoraLayout};
-export const aixoraBodySections=aixoraDocument.sections.slice(1);
+export {aixoraNote};
+export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-note-'+(index+1),title:page.short}));
+
+export function renderCapstoneNotePage(spec,index){
+  const title=spec.title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const eyebrow=spec.html.match(/^<p class="eyebrow">.*?<\/p>/)?.[0]||'';
+  const heading=index===0?'h1':'h2';
+  return '<header class="run-head"><strong>AIXORA</strong><span>TECHNICAL INVESTMENT NOTE</span></header><div class="page-body">'+eyebrow+'<'+heading+' id="aixora-note-'+(index+1)+'" data-capstone-heading tabindex="-1">'+title+'</'+heading+'>'+spec.html.slice(eyebrow.length)+'</div><footer class="folio"><span>NOVEMBER 2026</span><span class="num">'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</span></footer>';
+}
 
 export function renderCapstoneHeader(){
   const block=(index,className)=>aixoraDocument.blocks[index-1].html.replace(/^<([a-z0-9]+)/,'<$1 class="'+className+'"');
@@ -15,8 +24,8 @@ export function mountCapstoneView(root){
   const host=root.querySelector('[data-capstone-document]');
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
-  const pages=owner.createElement('main');pages.className='sheets aixora-pages';pages.setAttribute('aria-label','AIXORA · Capstone Research Proposal');
-  const styled=Promise.all(['assets/publication-v3.1-r3/publication.css','capstone-paper.css?v=20261106-editorial'].map(path=>{
+  const pages=owner.createElement('main');pages.className='sheets aixora-pages notebook';pages.setAttribute('aria-label','AIXORA · Technical Investment Note');
+  const styled=Promise.all(['assets/publication-v3.1-r3/publication.css','assets/aixora/technical-note.css?v=20261106-note'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
@@ -37,7 +46,7 @@ export function mountCapstoneView(root){
       const title=owner.createElement('span');title.textContent=section.title.replace(/^\d+\.\s*/, '');link.append(number,title);nav.append(link);
     }
     const count=root.querySelector('[data-capstone-pages]');
-    if(count&&loaded)count.textContent=host.dataset.pageCount+' pages · Capstone Research Proposal';
+    if(count&&loaded)count.textContent=host.dataset.pageCount+' pages · Technical Investment Note';
   }
   root.addEventListener('capstone-navigation-updated',renderContents);
   root.addEventListener('click',event=>{
@@ -50,31 +59,20 @@ export function mountCapstoneView(root){
     root._proposalReader?.refresh();
   });
   function paginate(){
-    if(aixoraLayout.sourceSha256!==aixoraDocument.sourceSha256)throw new Error('AIXORA layout source mismatch');
+    if(aixoraNote.sourceSha256!==aixoraDocument.sourceSha256)throw new Error('AIXORA note source mismatch');
     pages.replaceChildren();
-    const template=owner.createElement('template');template.innerHTML=aixoraDocument.blocks.map(b=>b.html).join('');
-    const nodes=new Map([...template.content.children].map(node=>[Number(node.dataset.sourceBlock.split('-').at(-1)),node]));
-    const used=[...aixoraLayout.headerBlocks];
-    for(const [index,spec] of aixoraLayout.pages.entries()){
-      const page=owner.createElement('article');page.className='sheet aixora-sheet aixora-'+spec.kind;page.id='aixora-page-'+(index+1);page.tabIndex=-1;
-      page.setAttribute('aria-label','AIXORA · Page '+(index+1)+' of '+aixoraLayout.pages.length);
-      page.innerHTML='<header class="run-head"><strong>AIXORA</strong><span>CAPSTONE RESEARCH PROPOSAL</span></header><div class="page-body"></div><footer class="folio"><span>NOVEMBER 2026</span><span class="number">'+String(index+1).padStart(2,'0')+' / '+aixoraLayout.pages.length+'</span></footer>';
-      const body=page.querySelector('.page-body');
-      for(let n=spec.range[0];n<=spec.range[1];n++){body.append(nodes.get(n));used.push(n);}
-      for(const [n,className] of Object.entries(spec.marks))nodes.get(Number(n)).classList.add(className);
-      for(const [from,to,className] of spec.groups){
-        const first=nodes.get(from),wrap=owner.createElement('section');wrap.className=className;first.before(wrap);
-        for(let n=from;n<=to;n++)wrap.append(nodes.get(n));
-      }
+    for(const [index,spec] of aixoraNote.pages.entries()){
+      const page=owner.createElement('article');page.className='sheet aixora-sheet';page.id='aixora-page-'+(index+1);page.tabIndex=-1;
+      page.setAttribute('aria-label','AIXORA · Page '+(index+1)+' of '+aixoraNote.pages.length);
+      page.innerHTML=renderCapstoneNotePage(spec,index);
       pages.append(page);
     }
-    if(used.length!==aixoraDocument.blocks.length||used.some((n,i)=>n!==i+1))throw new Error('AIXORA source coverage mismatch');
     const errors=[];
     for(const page of pages.children){
       const body=page.querySelector('.page-body'),bound=body.getBoundingClientRect();
       for(const e of body.querySelectorAll('*')){const r=e.getBoundingClientRect();if(r.width&&r.height&&(r.left<bound.left-1||r.right>bound.right+1||r.top<bound.top-1||r.bottom>bound.bottom+1))errors.push(page.id);}
     }
-    host.dataset.pageCount=String(aixoraLayout.pages.length);host.dataset.sourceBlockCount=String(used.length-aixoraLayout.headerBlocks.length);host.dataset.layoutErrors=JSON.stringify([...new Set(errors)]);
+    host.dataset.pageCount=String(aixoraNote.pages.length);host.dataset.edition=aixoraNote.name;host.dataset.layoutErrors=JSON.stringify([...new Set(errors)]);
     if(errors.length)throw new Error('AIXORA content exceeds its page bounds: '+[...new Set(errors)].join(', '));
   }
 

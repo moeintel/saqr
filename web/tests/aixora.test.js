@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {compileAixora,inline,buildAixora} from '../scripts/aixora.mjs';
-import {aixoraDocument,aixoraLayout,aixoraBodySections,renderCapstoneHeader} from '../src/ai-project/capstone.js';
+import {aixoraDocument,aixoraLayout,aixoraBodySections,aixoraNote,renderCapstoneHeader,renderCapstoneNotePage} from '../src/ai-project/capstone.js';
+import {buildAixoraNote} from '../scripts/aixora-note.mjs';
+import {editions,coreMap} from '../../docs/design/aixora-vc-options-2026-11-06/content.js';
 
 const read=name=>readFileSync(new URL('../src/ai-project/assets/aixora/'+name,import.meta.url),'utf8');
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -45,7 +47,7 @@ test('source formatting cannot inject executable HTML',()=>{
   assert.equal(inline('<script>alert(1)</script>'),'&lt;script&gt;alert(1)&lt;/script&gt;');
   assert.doesNotMatch(inline('[x](javascript:alert(1))'),/<a /);
 });
-test('the 14-page edition moves only the preamble to the header and begins with Executive Summary',()=>{
+test('the preserved full-manuscript 14-page plan retains every original block',()=>{
   assert.equal(aixoraLayout.sourceSha256,aixoraDocument.sourceSha256);
   assert.equal(aixoraLayout.pages.length,14);
   assert.deepEqual(aixoraLayout.headerBlocks,[1,2,3,4,5]);
@@ -60,8 +62,31 @@ test('the 14-page edition moves only the preamble to the header and begins with 
   }
   assert.deepEqual(all,Array.from({length:206},(_,i)=>i+1),'Every source block retained exactly once in order');
   assert.equal(aixoraDocument.blocks[aixoraLayout.pages[0].range[0]-1].raw,'## 1. Executive Summary');
-  assert.equal(aixoraBodySections.length,16);
-  assert.equal(aixoraBodySections[0].title,'1. Executive Summary');
+});
+test('the adopted seven-page note is exactly the selected review with matching Explore destinations',async()=>{
+  await buildAixoraNote({check:true});
+  assert.deepEqual(aixoraNote.pages,editions.systems.pages);
+  assert.equal(aixoraNote.pages.length,7);
+  assert.equal(aixoraNote.sourceSha256,aixoraDocument.sourceSha256);
+  assert.equal(digest(JSON.stringify(aixoraNote.pages)),aixoraNote.contentSha256);
+  assert.equal(aixoraBodySections.length,7);
+  for(const [index,page] of aixoraNote.pages.entries()){
+    const section=aixoraBodySections[index],html=renderCapstoneNotePage(page,index);
+    assert.equal(section.title,page.short);
+    assert.equal(html.split('id="'+section.id+'"').length-1,1);
+    assert.match(html,/data-capstone-heading tabindex="-1"/);
+    assert.ok(html.includes(String(index+1).padStart(2,'0')+' / 7'));
+    assert.doesNotMatch(html,/<script\b|on(?:click|load|error)=/i);
+  }
+});
+test('the note retains the formal question, all core topics, original references and authority boundaries',()=>{
+  const html=aixoraNote.pages.map(page=>renderCapstoneNotePage(page,0)).join('');
+  const covered=new Set([...html.matchAll(/data-core="([^"]+)"/g)].flatMap(match=>match[1].split(' ')));
+  for(const item of coreMap)assert.ok(covered.has(item.id),item.label);
+  assert.ok(html.includes(aixoraDocument.blocks[25].html.replace(/<[^>]+>/g,'')));
+  for(const block of aixoraDocument.blocks.slice(199,205))assert.equal(html.split(block.html).length-1,1);
+  for(const boundary of ['recommendation mode','Human approval remains required','same underlying optimization methods wherever possible','subject to approved access and resource availability','may be explored through controlled workload changes','not promised capstone outcomes'])assert.ok(html.includes(boundary),boundary);
+  for(const arm of ['Existing / default configuration','Native / conventional optimization','AIXORA without agents','AIXORA with agents'])assert.ok(html.includes(arm));
 });
 test('the header includes the exact source slogan and author plus the requested supervisor',()=>{
   const html=renderCapstoneHeader();
