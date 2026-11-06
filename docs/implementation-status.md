@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## AIXORA annotated journey and editorial design · 6 November 2026
+
+The requested AIXORA edition applies all five browser annotations: short institution/author display, serif title/slogan and restrained header palette, aligned page furniture/content, justified narrative prose with distinct research-question/callout styling, and editable line icons. The supplied four-stage journey is adapted across pages 3–4, keeping the seven-page note readable and preserving study comparisons separately on page 5. Original technology detail is retained intact on page 7; prediction remains conditional. The original manuscript/header, base note, Master, core and protocols remain exact. [Scope, before/after and checks](design/aixora-annotated-edition-2026-11-06/README.md). No PDF, model/GPU, supplier or collection work is part of the revision.
+
 ## AIXORA Technical Investment Note · 6 November 2026
 
 The user selected and adopted the third editorial option as AIXORA’s current reader: **seven fixed A4 pages**, seven matching Explore destinations, all **21 core topics**, the verbatim formal research question and **six original references/five URL targets**. Its condensed wording matches the selected review. The exact original manuscript/header and previous full-manuscript page plan remain preserved; the native header and vertical artwork remain unchanged. Prose, architecture and tables have separate bounded widths. A note-only Cinzel font alias preserves the approved heading typography without changing Fall papers. Main/private web checks, native document checks, closed-cutover and running-browser evidence are recorded in the [adoption record](design/aixora-technical-note-2026-11-06/README.md). Master v3.1, sourcing core, study protocols, Fall papers/PDFs/six Assignment diagrams, private facts and stopped allowances remain excluded and exact. No AIXORA PDF, provider, GPU, collection or supplier action is part of this adoption.

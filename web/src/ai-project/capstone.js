@@ -1,6 +1,6 @@
 import {aixoraDocument} from './assets/aixora/document.js?v=20261106-editorial';
 import {aixoraLayout} from './assets/aixora/layout.js?v=20261106-editorial';
-import {aixoraNote} from './assets/aixora/technical-note.js?v=20261106-note';
+import {aixoraAnnotatedNote as aixoraNote,decorateNoteBody} from './assets/aixora/annotated-note.js?v=20261106-annotations';
 export {aixoraDocument,aixoraLayout};
 export {aixoraNote};
 export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-note-'+(index+1),title:page.short}));
@@ -9,12 +9,14 @@ export function renderCapstoneNotePage(spec,index){
   const title=spec.title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const eyebrow=spec.html.match(/^<p class="eyebrow">.*?<\/p>/)?.[0]||'';
   const heading=index===0?'h1':'h2';
-  return '<header class="run-head"><strong>AIXORA</strong><span>TECHNICAL INVESTMENT NOTE</span></header><div class="page-body">'+eyebrow+'<'+heading+' id="aixora-note-'+(index+1)+'" data-capstone-heading tabindex="-1">'+title+'</'+heading+'>'+spec.html.slice(eyebrow.length)+'</div><footer class="folio"><span>NOVEMBER 2026</span><span class="num">'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</span></footer>';
+  return '<header class="run-head"><strong>AIXORA</strong><span>TECHNICAL INVESTMENT NOTE</span></header><div class="page-body">'+eyebrow+'<'+heading+' id="aixora-note-'+(index+1)+'" data-capstone-heading tabindex="-1">'+title+'</'+heading+'>'+decorateNoteBody(spec.html.slice(eyebrow.length),index)+'</div><footer class="folio"><span>NOVEMBER 2026</span><span class="num">'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</span></footer>';
 }
 
 export function renderCapstoneHeader(){
   const block=(index,className)=>aixoraDocument.blocks[index-1].html.replace(/^<([a-z0-9]+)/,'<$1 class="'+className+'"');
-  return block(2,'capstone-header-slogan')+'<p class="capstone-header-description">'+aixoraDocument.headerHtml+'</p><div class="capstone-header-credits">'+block(3,'capstone-header-program')+block(4,'capstone-header-owner')+'<p class="capstone-header-supervisor"><span>Supervisor</span><strong>Prof. Manzoor Khan</strong></p></div>'+block(5,'capstone-header-source-rule');
+  const program=block(3,'capstone-header-program').replace(' data-source-block="aixora-block-3"',' data-display-variant="short"').replace('Mohamed bin Zayed University of Artificial Intelligence','MBZUAI').replace('</strong><br>','</strong>');
+  const owner=block(4,'capstone-header-owner').replace(' data-source-block="aixora-block-4"',' data-display-variant="short"').replace('Mohammad Adnan Abu Jafar','Mohammad Abu Jafar');
+  return block(2,'capstone-header-slogan')+'<p class="capstone-header-description">'+aixoraDocument.headerHtml+'</p><div class="capstone-header-credits">'+program+owner+'<p class="capstone-header-supervisor"><span>Supervisor</span><strong>Prof. Manzoor Khan</strong></p></div>'+block(5,'capstone-header-source-rule');
 }
 
 // Static, same-origin publication reader. This performs no infrastructure work.
@@ -25,7 +27,7 @@ export function mountCapstoneView(root){
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
   const pages=owner.createElement('main');pages.className='sheets aixora-pages notebook';pages.setAttribute('aria-label','AIXORA · Technical Investment Note');
-  const styled=Promise.all(['assets/publication-v3.1-r3/publication.css','assets/aixora/technical-note.css?v=20261106-note-font'].map(path=>{
+  const styled=Promise.all(['assets/publication-v3.1-r3/publication.css','assets/aixora/technical-note.css?v=20261106-note-font','assets/aixora/annotated-note.css?v=20261106-annotations'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
@@ -82,7 +84,7 @@ export function mountCapstoneView(root){
     renderContents();if(loaded){fit();return;}
     pending=true;
     try{
-      await styled;await Promise.all([owner.fonts.load('14px Inter'),owner.fonts.load('600 14px Inter'),owner.fonts.load('600 32px AixoraNoteCinzel'),owner.fonts.load('italic 17px SourceSerif')]);await owner.fonts.ready;
+      await styled;await Promise.all([owner.fonts.load('14px Inter'),owner.fonts.load('600 14px Inter'),owner.fonts.load('600 32px AixoraNoteCinzel'),owner.fonts.load('italic 20px AixoraEditorialSerif')]);await owner.fonts.ready;
       if(host.closest('[role="tabpanel"]').hidden)return;
       paginate();loaded=true;renderContents();fit();root._proposalReader?.refresh();
     }catch(error){

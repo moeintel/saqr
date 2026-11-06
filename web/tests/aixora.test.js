@@ -6,6 +6,7 @@ import {compileAixora,inline,buildAixora} from '../scripts/aixora.mjs';
 import {aixoraDocument,aixoraLayout,aixoraBodySections,aixoraNote,renderCapstoneHeader,renderCapstoneNotePage} from '../src/ai-project/capstone.js';
 import {buildAixoraNote} from '../scripts/aixora-note.mjs';
 import {editions,coreMap} from '../../docs/design/aixora-vc-options-2026-11-06/content.js';
+import {aixoraNote as baseNote} from '../src/ai-project/assets/aixora/technical-note.js';
 
 const read=name=>readFileSync(new URL('../src/ai-project/assets/aixora/'+name,import.meta.url),'utf8');
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -63,12 +64,13 @@ test('the preserved full-manuscript 14-page plan retains every original block',(
   assert.deepEqual(all,Array.from({length:206},(_,i)=>i+1),'Every source block retained exactly once in order');
   assert.equal(aixoraDocument.blocks[aixoraLayout.pages[0].range[0]-1].raw,'## 1. Executive Summary');
 });
-test('the adopted seven-page note is exactly the selected review with matching Explore destinations',async()=>{
+test('the base note remains exact and the annotated edition retains seven matching Explore destinations',async()=>{
   await buildAixoraNote({check:true});
-  assert.deepEqual(aixoraNote.pages,editions.systems.pages);
+  assert.deepEqual(baseNote.pages,editions.systems.pages);
   assert.equal(aixoraNote.pages.length,7);
   assert.equal(aixoraNote.sourceSha256,aixoraDocument.sourceSha256);
-  assert.equal(digest(JSON.stringify(aixoraNote.pages)),aixoraNote.contentSha256);
+  assert.equal(digest(JSON.stringify(baseNote.pages)),baseNote.contentSha256);
+  for(const index of [0,1,4,5])assert.deepEqual(aixoraNote.pages[index],baseNote.pages[index]);
   assert.equal(aixoraBodySections.length,7);
   for(const [index,page] of aixoraNote.pages.entries()){
     const section=aixoraBodySections[index],html=renderCapstoneNotePage(page,index);
@@ -85,15 +87,32 @@ test('the note retains the formal question, all core topics, original references
   for(const item of coreMap)assert.ok(covered.has(item.id),item.label);
   assert.ok(html.includes(aixoraDocument.blocks[25].html.replace(/<[^>]+>/g,'')));
   for(const block of aixoraDocument.blocks.slice(199,205))assert.equal(html.split(block.html).length-1,1);
-  for(const boundary of ['recommendation mode','Human approval remains required','same underlying optimization methods wherever possible','subject to approved access and resource availability','may be explored through controlled workload changes','not promised capstone outcomes'])assert.ok(html.includes(boundary),boundary);
+  for(const boundary of ['recommendation mode','High-impact changes require human approval','same underlying optimization methods wherever possible','subject to approved access and resource availability','may be explored through controlled workload changes','not promised capstone outcomes'])assert.ok(html.includes(boundary),boundary);
   for(const arm of ['Existing / default configuration','Native / conventional optimization','AIXORA without agents','AIXORA with agents'])assert.ok(html.includes(arm));
 });
-test('the header includes the exact source slogan and author plus the requested supervisor',()=>{
+test('the header shortens only the requested identity displays and keeps the source preamble exact',()=>{
   const html=renderCapstoneHeader();
   assert.ok(html.includes(aixoraDocument.blocks[1].raw.slice(3)));
-  assert.match(html,/Mohammad Adnan Abu Jafar/);
+  assert.match(html,/Mohammad Abu Jafar/);
+  assert.match(html,/MBZUAI/);
+  assert.doesNotMatch(html,/Mohammad Adnan|Mohamed bin Zayed University/);
+  assert.match(aixoraDocument.blocks[3].raw,/Mohammad Adnan Abu Jafar/);
+  assert.match(aixoraDocument.blocks[2].raw,/Mohamed bin Zayed University/);
   assert.match(html,/Capstone Research Proposal/);
   assert.match(html,/Supervisor/);
   assert.match(html,/Prof\. Manzoor Khan/);
-  for(const n of [2,3,4,5])assert.ok(html.includes('data-source-block="aixora-block-'+n+'"'));
+  for(const n of [2,5])assert.ok(html.includes('data-source-block="aixora-block-'+n+'"'));
+  assert.equal((html.match(/data-display-variant="short"/g)||[]).length,2);
+});
+test('the journey distinguishes agents, services, governed plans, native workloads and the study protocol',()=>{
+  const control=aixoraNote.pages[2].html,execution=aixoraNote.pages[3].html;
+  assert.equal((control.match(/class="journey-stage /g)||[]).length,2);
+  for(const role of ['Master AI Orchestrator','Compute Agent','Reliability Agent','Cost Agent'])assert.ok(control.includes(role));
+  assert.ok(control.includes('Shared optimization services'));
+  assert.ok(control.indexOf('Independent validation')<control.indexOf('Approved configuration + resource plan'));
+  assert.ok(control.includes('four-arm study is an evaluation protocol, separate from each live request'));
+  for(const boundary of ['Optional model selection: Switchyard','Optional worker selection: Dynamo','Subject to approved access and availability','Stacks shown are illustrative compatible options','Feedback → workload profile','demand, resource, execution-time and candidate-performance estimates'])assert.ok(execution.includes(boundary),boundary);
+  assert.doesNotMatch(execution,/Tested on the existing GPU fleet|best-in-class|Multiple servers and clouds/);
+  const oldTechnology=baseNote.pages[3].html.slice(baseNote.pages[3].html.indexOf('<h3>Technology compatibility remains explicit</h3>'));
+  assert.ok(aixoraNote.pages[6].html.includes(oldTechnology),'All existing technology detail is relocated intact');
 });
