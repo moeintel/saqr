@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIXORA · Venture and technical editions</title>
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+  <header class="review-header">
+    <div class="review-eyebrow">AIXORA / EDITORIAL REVIEW</div>
+    <h1>One core. Three ways to make the case.</h1>
+    <p>Complete condensed editions for investors and technical readers. Proposed wording and structure for review; the original source, header and 12-page preview are preserved.</p>
+    <nav class="edition-picker" aria-label="Choose a complete edition">
+      <a href="?edition=dual" data-edition="dual"><span>Recommended · 6 A4s</span><strong>Dual Lens</strong><small>Business clarity, technical credibility</small></a>
+      <a href="?edition=venture" data-edition="venture"><span>Shortest · 5 A4s</span><strong>Founder Memo</strong><small>Problem, wedge, proof and upside</small></a>
+      <a href="?edition=systems" data-edition="systems"><span>Deepest · 7 A4s</span><strong>Technical Investment Note</strong><small>Optimization, architecture and diligence</small></a>
+    </nav>
+  </header>
+  <div class="review-toolbar">
+    <span id="edition-summary" aria-live="polite"></span>
+    <div><button type="button" id="coverage-button">Core coverage</button><button type="button" id="changes-button">Editorial changes</button><button type="button" id="source-button">Original source</button><button type="button" id="edit-button" aria-pressed="false">Edit preview text</button></div>
+  </div>
+  <div class="review-layout">
+    <aside class="reader-rail"><span class="rail-label">READ THIS EDITION</span><nav id="page-index" aria-label="Pages in this edition"></nav><p>Fixed A4 paper.<br>Prose, diagrams and tables use their own bounded measures.</p><a href="http://127.0.0.1:4407/src/ai-project/index.html#view=projects&amp;project=inference-autopilot">Open the preserved 12-page preview ↗</a></aside>
+    <main>
+      <section class="document-identity" aria-label="Preserved AIXORA identity">
+        <h2>AIXORA</h2><div id="preserved-header"></div>
+      </section>
+      <div class="layout-status" id="layout-status" role="status"></div>
+      <div id="papers" class="papers"></div>
+    </main>
+  </div>
+  <dialog id="review-dialog"><header><div><span class="review-eyebrow">REVIEW SUPPORT · OUTSIDE THE PAPER</span><h2 id="dialog-title"></h2></div><button type="button" id="close-dialog" aria-label="Close review panel">Close</button></header><div id="dialog-body"></div></dialog>
+  <script type="module" src="review.js"></script>
+</body>
+</html>

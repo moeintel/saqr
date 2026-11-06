@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-06",
+  "status": "Editable review options; wording and design not adopted",
+  "base_commit": "73ef9aa1",
+  "editions": {
+    "dual": {
+      "name": "Dual Lens",
+      "pages": 6,
+      "core_topics_covered": 21,
+      "original_references": 6,
+      "original_reference_urls": 5,
+      "formal_question_verbatim": true,
+      "header_DOM_matches_existing_renderer": true,
+      "page_bounds_errors": 0,
+      "horizontal_overflow": false
+    },
+    "venture": {
+      "name": "Founder Memo",
+      "pages": 5,
+      "core_topics_covered": 21,
+      "original_references": 6,
+      "original_reference_urls": 5,
+      "formal_question_verbatim": true,
+      "header_DOM_matches_existing_renderer": true,
+      "page_bounds_errors": 0,
+      "horizontal_overflow": false
+    },
+    "systems": {
+      "name": "Technical Investment Note",
+      "pages": 7,
+      "core_topics_covered": 21,
+      "original_references": 6,
+      "original_reference_urls": 5,
+      "formal_question_verbatim": true,
+      "header_DOM_matches_existing_renderer": true,
+      "page_bounds_errors": 0,
+      "horizontal_overflow": false
+    }
+  },
+  "validation": {
+    "syntax": "Both browser modules pass node --check",
+    "rendered_A4s": 18,
+    "visually_reviewed_pages": 18,
+    "page_navigation_links_tested": 18,
+    "desktop_CSS_widths": [
+      1220,
+      1920
+    ],
+    "fixed_content_widths_px": {
+      "prose": 580,
+      "architecture": 660,
+      "comparison_table": 620,
+      "metrics_table": 650,
+      "wide_table": 700
+    },
+    "console_warnings_or_errors": 0,
+    "source_dialog_exact_bytes": true,
+    "coverage_dialog_rows_per_edition": 21,
+    "editorial_before_after_entries": 5,
+    "local_text_edit_toggle_tested": true,
+    "preview_edits_persist": "In memory across edition switches; reload clears them",
+    "reference_validation": "All six original entries and five URL targets exact. NVIDIA/PyTorch capability summaries checked against primary documentation. ACM title/year/DOI corroborated via publisher search; full paper not accessed. Link reachability is not asserted for every original reference."
+  },
+  "preservation": {
+    "original_proposal_sha256": "375aa76d296ebb9fa5cb618c1ad957129751da55cc0d6fc44ec7bd93f2e21f52",
+    "header_markdown_sha256": "f2eb40d76e4e3a0b900607bd3b89507b19d8d8a3a45cffe43070834f834131da",
+    "rendered_header_sha256": "5d2053371df148b42884bfbb36cc01ab0c2069fa4117f59e5298e35d1b745749",
+    "master_v31_sha256": "81a89058dd5b6afdd2ad7554f8d3232bb62ab8426dcc6bd8b4136f4320343e26",
+    "protected": 12,
+    "approved_preview_sources": 2,
+    "business_source_fingerprints": 212,
+    "main_and_private_runtime": {
+      "status": "passed",
+      "main_commit": "107f5d13ac6ede51127a849d2c29e896fbea3638",
+      "private_commit": "b1aa0ab4eece2ed4f265d53391b4c2c8ce1ce32a",
+      "served_ui_files_exact": 16,
+      "served_publication_files_exact": 4,
+      "canonical_master_exact": true,
+      "locked_business_fingerprints_exact": 212,
+      "protected_originals_exact": 12,
+      "approved_preview_sources_exact": 2,
+      "private_protected_tables_unchanged_after_UI_checks": 25,
+      "original_dirty_folder_unchanged": true,
+      "AI": "session_closed",
+      "dispatch": "draining"
+    },
+    "current_12_page_preview_unchanged": true
+  },
+  "exclusions": [
+    "No canonical proposal wording adoption",
+    "No main merge or private app upgrade",
+    "No PDF generation or printer package refresh",
+    "No study/protocol/runtime behavior change",
+    "No provider, GPU, supplier or source collection action"
+  ],
+  "limitations": [
+    "Coverage is a manually reviewed editorial crosswalk, not independent research validation.",
+    "These short editions condense the manuscript; they do not reproduce every original sentence.",
+    "Buyer, urgency, pricing, ROI, traction and defensibility remain hypotheses."
+  ]
+}
