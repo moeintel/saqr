@@ -6,30 +6,35 @@ import {revisedOpeningHtml} from './assets/aixora/revised-opening.js';
 export {aixoraDocument,aixoraLayout};
 export {aixoraNote};
 const proposalGuide=[
-  {title:'Why this problem matters',description:'Problem, motivation and research question'},
-  {title:'What AIXORA proposes',description:'Proposed solution, inputs and outputs'},
-  {title:'How AIXORA is designed',description:'System architecture and responsibilities'},
-  {title:'How it will be evaluated',description:'Study design, baselines and measures'},
-  {title:'What the capstone will deliver',description:'Build plan, outputs and scope limits'},
-  {title:'Existing tools and next steps',description:'Related work, future direction and references'}
+  {title:'Problem',description:'Motivation, hypotheses and research question'},
+  {title:'Proposed solution',description:'Use cases, inputs and outputs'},
+  {title:'Architecture',description:'How the platform recommends, executes and learns'},
+  {title:'Evaluation',description:'Study design, baselines and measures'},
+  {title:'Delivery plan',description:'Build phases, deliverables and scope'},
+  {title:'Related work and next steps',description:'Existing tools, future directions and references'}
 ];
-export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-note-'+(index+1),...proposalGuide[index],kicker:proposalGuide[index].title.toUpperCase()}));
+export const aixoraBodySections=aixoraNote.pages.map((_,index)=>({
+  id:'aixora-note-'+(index+1),
+  number:String(index+1).padStart(2,'0'),
+  ...proposalGuide[index]
+}));
 const architectureDetails=new Map(aixoraNote.architecture.map(detail=>[detail.id,detail]));
 
 export function renderCapstoneNotePage(spec,index){
-  const pageNumber=String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length;
+  const section=aixoraBodySections[index];
+  const pageNumber=section.number+' / '+aixoraNote.pages.length;
+  const sectionLabel=section.number+' / '+section.title;
   const footer='<footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+pageNumber+'</strong></footer>';
-  const runningHead='<header class="run-head"><strong>AIXORA</strong><span data-capstone-section-label>'+aixoraBodySections[index].title+'</span></header>';
-  if(index===0){
-    return runningHead+revisedOpeningHtml+footer;
-  }
-  const displayTitle=spec.architecture?aixoraBodySections[index].title:spec.title;
-  const title=displayTitle.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const label='<h2 class="page-title" id="aixora-note-'+(index+1)+'"'+(spec.architecture?' data-capstone-section-label':'')+' data-capstone-heading tabindex="-1">'+title+'</h2>';
+  const runningHead=label=>'<header class="run-head"><strong>AIXORA</strong>'+label+'</header>';
+  const ordinaryHead=runningHead('<span data-capstone-section-label>'+sectionLabel+'</span>');
+  if(index===0)return ordinaryHead+revisedOpeningHtml+footer;
+  const title=spec.title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const headingAttributes=' id="'+section.id+'" data-capstone-heading tabindex="-1"';
   if(spec.architecture){
-    return '<header class="run-head"><strong>AIXORA</strong>'+label+'</header><h3 class="classic-page-title">'+classicArchitectureTitle+'</h3><div class="page-body">'+classicArchitectureHtml+'</div><footer class="folio"><span>CORE · RECOMMENDATION MODE · HIGH-IMPACT CHANGES NEED HUMAN APPROVAL</span><strong>'+pageNumber+'</strong></footer>';
+    const label='<h2 class="page-title"'+headingAttributes+' data-capstone-section-label>'+sectionLabel+'</h2>';
+    return runningHead(label)+'<h3 class="classic-page-title">'+classicArchitectureTitle+'</h3><div class="page-body">'+classicArchitectureHtml+'</div><footer class="folio"><span>CORE · RECOMMENDATION MODE · HIGH-IMPACT CHANGES NEED HUMAN APPROVAL</span><strong>'+pageNumber+'</strong></footer>';
   }
-  return runningHead+'<div class="page-body">'+label+'<div class="page-content">'+spec.html+'</div></div>'+footer;
+  return ordinaryHead+'<div class="page-body"><h2 class="page-title"'+headingAttributes+'>'+title+'</h2><div class="page-content">'+spec.html+'</div></div>'+footer;
 }
 
 export function renderCapstoneHeader(){
@@ -47,7 +52,7 @@ export function mountCapstoneView(root){
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
   const pages=owner.createElement('main');pages.className='sheets aixora-pages aixora-investment investment';pages.setAttribute('aria-label','AIXORA · Investment Memorandum');
-  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css','assets/aixora/revised-opening.css?v=20261107-proposal-editorial','assets/aixora/proposal-editorial.css?v=20261107-proposal-editorial'].map(path=>{
+  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css','assets/aixora/revised-opening.css?v=20261107-proposal-editorial','assets/aixora/proposal-editorial.css?v=20261107-reader-fit'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
@@ -58,17 +63,19 @@ export function mountCapstoneView(root){
   shadow.append(pages,detail);
   let loaded=false,pending=false;
   function fit(){
-    const page=pages.firstElementChild;if(!page||!host.clientWidth)return;
-    const scale=Math.min(1,host.clientWidth/parseFloat(getComputedStyle(page).width));
-    host.style.setProperty('--assignment-screen-scale',String(scale));
+    if(!loaded||!host.clientWidth)return;
+    const paper=getComputedStyle(pages);
+    const scale=Math.min(1,host.clientWidth/parseFloat(paper.width));
+    host.style.setProperty('--aixora-reader-scale',String(scale));
+    host.style.setProperty('--aixora-reader-height',Math.ceil(parseFloat(paper.height)*scale)+'px');
   }
   function renderContents(){
     const nav=root.querySelector('[data-capstone-contents]');if(!nav)return;
     nav.replaceChildren();
     for(const [index,section] of aixoraBodySections.entries()){
       const link=owner.createElement('a');link.href='#'+section.id;link.dataset.capstoneJump=section.id;
-      link.setAttribute('aria-label',section.title);
-      const number=owner.createElement('span');number.textContent=section.title==='Selected References'?'R':String(index+1).padStart(2,'0');
+      link.setAttribute('aria-label',section.number+' / '+section.title);
+      const number=owner.createElement('span');number.textContent=section.number;
       const copy=owner.createElement('span'),title=owner.createElement('strong'),description=owner.createElement('small');
       title.textContent=section.title;description.textContent=section.description;copy.append(title,description);link.append(number,copy);nav.append(link);
       if(index===0){
@@ -82,16 +89,20 @@ export function mountCapstoneView(root){
     const count=root.querySelector('[data-capstone-pages]');
     if(count&&loaded)count.textContent=host.dataset.pageCount+' pages';
   }
+  function scrollToPaper(target){
+    const workspaceHeader=owner.querySelector('#workspace-header')?.getBoundingClientRect().bottom||0;
+    const frozenHeader=root.dataset.freezeHeader==='true'?root.querySelector('.sourcing-header')?.getBoundingClientRect().bottom||0:0;
+    const top=target.getBoundingClientRect().top+window.scrollY-Math.max(workspaceHeader,frozenHeader)-20;
+    window.scrollTo({top:Math.max(0,top),behavior:'instant'});
+    root._proposalReader?.refresh();
+  }
   root.addEventListener('capstone-navigation-updated',renderContents);
   root.addEventListener('click',event=>{
     const link=event.target.closest('[data-capstone-jump],[data-capstone-topic-jump]');if(!link)return;
     event.preventDefault();
     const target=shadow.getElementById(link.dataset.capstoneTopicJump||link.dataset.capstoneJump);if(!target)return;
     root._capstoneAnchor=target.closest('.sheet')?.querySelector('[data-capstone-heading]')||target;target.focus({preventScroll:true});
-    const offset=Math.max(root.querySelector('.sourcing-header')?.getBoundingClientRect().bottom||0,owner.querySelector('#workspace-header')?.getBoundingClientRect().bottom||0)+20;
-    const paper=link.dataset.capstoneTopicJump?target:(target.closest('.sheet')||target);
-    window.scrollTo({top:Math.max(0,paper.getBoundingClientRect().top+window.scrollY-offset),behavior:'instant'});
-    root._proposalReader?.refresh();
+    scrollToPaper(link.dataset.capstoneTopicJump?target:(target.closest('.sheet')||target));
   });
   shadow.addEventListener('click',event=>{
     const component=event.target.closest('button[data-arch]');
@@ -107,9 +118,7 @@ export function mountCapstoneView(root){
     const link=event.target.closest('.feedback-return,.portrait-pool-link,.classic-sheet .return-link');if(!link)return;
     const target=shadow.getElementById(link.getAttribute('href').slice(1));if(!target)return;
     event.preventDefault();
-    const offset=Math.max(root.querySelector('.sourcing-header')?.getBoundingClientRect().bottom||0,owner.querySelector('#workspace-header')?.getBoundingClientRect().bottom||0)+20;
-    window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset),behavior:'instant'});
-    root._proposalReader?.refresh();
+    scrollToPaper(target);
   });
   function paginate(){
     if(aixoraNote.sourceSha256!==aixoraDocument.sourceSha256)throw new Error('AIXORA note source mismatch');

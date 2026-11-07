@@ -106,3 +106,39 @@
 .editorial-sheet .horizon-timeline section:first-child {
   border-top-color: var(--wine);
 }
+
+@media screen {
+  /* Lay out the six physical sheets at full size, then scale the finished reader. */
+  :host([data-page-count]) {
+    position: relative;
+    block-size: var(--aixora-reader-height);
+    overflow: clip;
+  }
+
+  .sheets.aixora-investment {
+    inline-size: 210mm;
+    zoom: 1;
+  }
+
+  :host([data-page-count]) .sheets.aixora-investment {
+    position: absolute;
+    inset: 0 auto auto 50%;
+    transform: translateX(-50%) scale(var(--aixora-reader-scale, 1));
+    transform-origin: top center;
+  }
+
+  .classic-sheet .architecture {
+    zoom: 1;
+    transform: none;
+  }
+
+  :host .classic-sheet .run-head {
+    justify-content: space-between;
+  }
+
+  :host .classic-sheet .run-head .page-title {
+    flex: none;
+    font: 400 9px/1.3 var(--mono);
+    text-transform: uppercase;
+  }
+}

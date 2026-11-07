@@ -22,3 +22,41 @@
 /* One scroll owner uses the available desktop rail height. */
 body.global-view #main-content .sourcing-workspace[data-active-panel="inference-autopilot"] .sourcing-panels>.sourcing-navigation{max-height:calc(100dvh - var(--sourcing-index-top,300px) - 18px)!important}
 #main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-capstone-contents]{max-height:none!important;overflow:visible!important}
+
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-capstone-contents] a[data-capstone-jump] {
+  border-block-start: 1px solid var(--sourcing-line, #d6d8d5);
+  grid-template-columns: 20px minmax(0, 1fr) !important;
+}
+
+@media screen and (max-width: 960px) {
+  #main-content .sourcing-workspace[data-active-panel="inference-autopilot"] .proposal-contents {
+    padding: 12px !important;
+    border: 1px solid var(--sourcing-line, #d6d8d5);
+    background: var(--frame-white, #fbf9f4);
+  }
+}
+
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-capstone-pages] {
+  margin: 6px 0;
+  font: 11px/1.4 Inter, system-ui, sans-serif;
+  color: var(--sourcing-muted, #6d6b67);
+}
+
+@media screen and (max-width: 960px) {
+  #main-content .sourcing-workspace[data-active-panel="inference-autopilot"] .capstone-header-credits {
+    flex-wrap: wrap;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .capstone-header-credits {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .capstone-header-credits p {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+}

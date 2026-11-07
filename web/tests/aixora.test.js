@@ -126,7 +126,7 @@ test('the selected Investment Memorandum is reproduced exactly with six native A
   assert.ok(aixoraNote.pages.every(p=>p.format==='a4'));
   for(const [index,page] of aixoraNote.pages.entries()){
     const section=aixoraBodySections[index],html=renderCapstoneNotePage(page,index);
-    assert.ok(section.title && section.description && section.kicker);
+    assert.ok(section.number && section.title && section.description);
     assert.equal(html.split('id="'+section.id+'"').length-1,1);
     assert.match(html,/data-capstone-heading tabindex="-1"/);
     assert.ok(html.includes(String(index+1).padStart(2,'0')+' / 6'));
@@ -160,7 +160,7 @@ test('the adopted Control Tower Classic retains all 51 mapped details and native
 });
 
 test('proposal contents expose the academic sections and unique direct topic targets',()=>{
-  assert.deepEqual(aixoraBodySections.map(s=>s.title),['Why this problem matters','What AIXORA proposes','How AIXORA is designed','How it will be evaluated','What the capstone will deliver','Existing tools and next steps']);
+  assert.deepEqual(aixoraBodySections.map(s=>s.title),['Problem','Proposed solution','Architecture','Evaluation','Delivery plan','Related work and next steps']);
   const opening=renderCapstoneNotePage(aixoraNote.pages[0],0);
   for(const id of ['aixora-problem','aixora-motivation','aixora-research-question'])assert.equal(opening.split('id="'+id+'"').length-1,1,id);
   assert.match(opening,/>Optimize AI infrastructure around workload requirements\.<\/h1>/);
@@ -179,7 +179,7 @@ test('each reader-facing contents entry matches its visible page section label',
     const html=renderCapstoneNotePage(aixoraNote.pages[index],index);
     const label=html.match(/<[^>]*data-capstone-section-label[^>]*>([^<]+)</)?.[1];
     assert.ok(label,'Visible section label on page '+(index+1));
-    assert.equal(label.toLowerCase(),section.title.toLowerCase());
+    assert.equal(label,section.number+' / '+section.title);
   }
   assert.doesNotMatch(renderCapstoneNotePage(aixoraNote.pages[0],0),/FORMAL RESEARCH QUESTION · SOURCE WORDING/);
 });
