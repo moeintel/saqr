@@ -78,7 +78,7 @@ export const editions={
     page('PLATE 07 / ECOSYSTEM & REFERENCES','Native capabilities are foundations and baselines.',`${positioning}${contribution}${future}${refs}`,'Ecosystem & references','sources-page')
   ]},
   investment:{number:'03',name:'Investment Memorandum',theme:'investment',tag:'VC conversation',subtitle:'A thesis, a wedge and a way to disprove it',pitch:'Best for investors: sharper commercial questions and a product story, backed by the same complete architecture and study.',composition:'Serif-led thesis, problem/value mechanism, product wedge, architecture diligence sheet, falsifiable evidence plan and investment-gate conclusion.',pages:[
-    page('INVESTMENT THESIS / RESEARCH-LED PRODUCT','Make the GPUs already owned work better together.',`${problem}<blockquote class="investment-statement">AIXORA investigates the decision between application requirements and existing AI infrastructure.</blockquote>${joint}${commercial}${rq}${evidence}`,'Investment thesis','opening'),
+    page('INVESTMENT THESIS / RESEARCH-LED PRODUCT','Optimize AI infrastructure around workload requirements.',`${problem}<blockquote class="investment-statement">AIXORA investigates the decision between application requirements and existing AI infrastructure.</blockquote>${joint}${commercial}${rq}${evidence}`,'Investment thesis','opening'),
     page('PRODUCT / INITIAL WEDGE','Start with a difficult decision on a shared GPU host.',`${example}${contract}${part('Where the product could be useful',cases)}`,'Product & initial wedge'),
     architecture(),
     page('DILIGENCE / VALUE CREATION TEST','No performance story without the right comparison.',`${comparison}${matched}${metrics}${success}`,'Technical diligence'),

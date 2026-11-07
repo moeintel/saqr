@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-07",
+  "user_approval": "ok use “Optimize AI infrastructure around workload requirements.” update main and the app on 4363, check it fits properly, and keep the paragraph and everything else unchanged",
+  "baseline_main": "6e167e1b9b88a45dcfaa3bf185eb79da839f99a8",
+  "before": "Make the GPUs already owned work better together.",
+  "after": "Optimize AI infrastructure around workload requirements.",
+  "scope": [
+    "Page 1 headline only in the selected Investment Memorandum source and generated native projection",
+    "Main and closed private app on port 4363",
+    "Readability, wrapping, A4 page bounds and unchanged-content verification"
+  ],
+  "excluded": [
+    "All paragraphs, other headings and page bodies",
+    "Header, styles, fonts, navigation and six-page layout",
+    "Architecture, core, study protocols and source manuscript",
+    "PDF regeneration, live model/GPU/supplier actions and private data changes"
+  ],
+  "previous_version": "git show 6e167e1b:docs/design/aixora-five-editions-2026-11-07/content.js"
+}

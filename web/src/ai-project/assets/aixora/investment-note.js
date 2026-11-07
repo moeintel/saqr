@@ -1,10 +1,11 @@
-// Approved option 3. Regenerate with web/scripts/aixora-investment.mjs.
+// Approved option 3 with the approved headline revision. Regenerate with web/scripts/aixora-investment.mjs.
 export const aixoraInvestment = {
   "name": "Investment Memorandum",
   "sourceSha256": "375aa76d296ebb9fa5cb618c1ad957129751da55cc0d6fc44ec7bd93f2e21f52",
   "approvedReview": "dac40310",
+  "approvedHeadlineRevision": "docs/design/aixora-headline-2026-11-07/APPROVAL.json",
   "selectedOption": 3,
-  "contentSha256": "cf4d46d54e77305095c12896ca14c59a54989b96f803d10114a982c8e7a02db3",
+  "contentSha256": "09930a9dbdff0212f9f5683c410c227d7e683f3b06bf6ab2d9e3966bdcf4ec42",
   "styleSources": {
     "design.css": "1a9747520d460c3566a2bf059d514f69678ae6f5fd14cc00fd39df8fc47adc31",
     "portrait.css": "3684fd8e09514be29583108119911369143ec0d8914aad675f68ad4cea8689b7"
@@ -12,7 +13,7 @@ export const aixoraInvestment = {
   "pages": [
     {
       "kicker": "INVESTMENT THESIS / RESEARCH-LED PRODUCT",
-      "title": "Make the GPUs already owned work better together.",
+      "title": "Optimize AI infrastructure around workload requirements.",
       "html": "<section data-core=\"problem workloads joint\"><p class=\"lead\">AI performance depends on two connected choices: how the workload runs and where it runs.</p><p class=\"measure\">A model can fit in memory and still run poorly. Configuration, parallelism, GPU placement and neighboring workloads affect one another. Training and inference bring different deadlines, response-time needs and resource constraints.</p></section><blockquote class=\"investment-statement\">AIXORA investigates the decision between application requirements and existing AI infrastructure.</blockquote><section data-core=\"joint\"><div class=\"joint-visual\"><section><span class=\"micro\">HOW THE WORK RUNS</span><span class=\"editorial-icon\"><svg class=\"note-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5m12-6h5m-5 6h5\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"/></svg></span><h3>Configuration + parallelism</h3><p>Framework settings, precision, batching, sharding, replicas and distribution across GPUs.</p></section><div class=\"joint-link\" aria-label=\"Evaluated jointly\">↔<span>joint search</span></div><section><span class=\"micro\">WHERE THE WORK RUNS</span><span class=\"editorial-icon\"><svg class=\"note-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"7\" rx=\"2\"/><path d=\"M7 6.5h.1M7 17.5h.1M11 6.5h6m-6 11h6\"/></svg></span><h3>GPU placement + allocation</h3><p>Available devices, VRAM, interconnects, competing allocations and workload priorities.</p></section></div></section><section data-core=\"commercial risks\"><div class=\"commercial-gates\"><section><span class=\"micro\">CUSTOMER HYPOTHESIS</span><h3>Shared GPU platform teams</h3><p>Confirm who owns workload outcomes, who owns the budget and what triggers a purchase.</p></section><section><span class=\"micro\">VALUE HYPOTHESIS</span><h3>Better decisions after overhead</h3><p>Test usable capacity, workload outcomes and decision effort. Willingness to pay, ROI and traction remain unmeasured.</p></section><section><span class=\"micro\">RISK TO THE THESIS</span><h3>Native tools may be enough</h3><p>Strong baselines may remove the gap; agent coordination may add cost, inconsistency or integration burden.</p></section></div></section><section data-core=\"question\"><blockquote class=\"research-question\"><span class=\"micro\">FORMAL RESEARCH QUESTION · SOURCE WORDING</span><p>Can a requirements-aware, agent-assisted platform jointly optimize AI workload configurations, parallelism strategies, and GPU resource allocation, delivering measurable improvements over conventional and existing optimization approaches?</p></blockquote></section><section data-core=\"positioning\"><div class=\"evidence-note\"><strong>Evidence boundary</strong><p>This is proposed research. Performance gains, prediction accuracy, agent effectiveness, customer demand and economic benefit remain unproven.</p></div></section>",
       "short": "Investment thesis",
       "cls": "opening",
