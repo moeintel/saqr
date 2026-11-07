@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {compileAixora,inline,buildAixora} from '../scripts/aixora.mjs';
 import {aixoraDocument,aixoraLayout,aixoraBodySections,aixoraNote,renderCapstoneNotePage} from '../src/ai-project/capstone.js';
+import {strataInitial} from '../src/ai-project/assets/aixora/cover-preview.js';
 import {buildAixoraNote} from '../scripts/aixora-note.mjs';
 import {buildAixoraInvestment} from '../scripts/aixora-investment.mjs';
 import {editions as selectedEditions} from '../../docs/design/aixora-five-editions-2026-11-07/content.js';
@@ -103,24 +104,27 @@ test('the journey distinguishes agents, services, governed plans, native workloa
   const oldTechnology=baseNote.pages[3].html.slice(baseNote.pages[3].html.indexOf('<h3>Technology compatibility remains explicit</h3>'));
   assert.ok(annotated.pages[6].html.includes(oldTechnology),'All existing technology detail is relocated intact');
 });
-test('the selected Investment Memorandum is reproduced exactly with six native A4 destinations',async()=>{
+test('the submission revision retains six native A4 destinations and the preserved opening and architecture sources',async()=>{
   await buildAixoraInvestment({check:true});
   assert.equal(aixoraNote.name,'Investment Memorandum');
   assert.equal(aixoraNote.approvedReview,'dac40310');
-  assert.deepEqual(aixoraNote.pages,selectedEditions.investment.pages);
+  assert.deepEqual(aixoraNote.pages.slice(0,3),selectedEditions.investment.pages.slice(0,3));
   assert.equal(aixoraNote.pages.length,6);
   assert.equal(aixoraBodySections.length,6);
   assert.ok(aixoraNote.pages.every(p=>p.format==='a4'));
   for(const [index,page] of aixoraNote.pages.entries()){
     const section=aixoraBodySections[index],html=renderCapstoneNotePage(page,index);
     assert.ok(section.number && section.title && section.description);
+    assert.ok(html.startsWith('<header class="run-head">'));
+    assert.ok(html.includes('<span class="aixora-running-initial">A'+strataInitial+'</span>IXORA'));
+    assert.ok(html.includes('<span data-capstone-section-label>'+section.number+' / '+section.title+'</span>'));
     assert.equal(html.split('id="'+section.id+'"').length-1,1);
     assert.match(html,/data-capstone-heading tabindex="-1"/);
     assert.ok(html.includes(String(index+1).padStart(2,'0')+' / 6'));
     if(index!==0&&!page.architecture){
       const body=html.split('<div class="page-content">')[1].split('</div></div><footer')[0];
       const paragraphs=value=>[...value.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/g)].map(match=>match[0]);
-      assert.deepEqual(paragraphs(body),paragraphs(page.html),'Every original paragraph remains exact');
+      assert.deepEqual(paragraphs(body),paragraphs(page.html),'Every paragraph of the current edition remains exact');
     }
     assert.doesNotMatch(html,/<script\b|on(?:click|load|error)=/i);
   }
@@ -129,6 +133,10 @@ test('the selected Investment Memorandum is reproduced exactly with six native A
   for(const item of coreMap)assert.ok(covered.has(item.id),item.id);
   assert.ok(html.includes(aixoraDocument.blocks[25].html.replace(/<[^>]+>/g,'')));
   for(const block of aixoraDocument.blocks.slice(199,205))assert.equal(html.split(block.html).length-1,1);
+  const [evaluation,delivery,relatedWork]=aixoraNote.pages.slice(3).map(page=>page.html);
+  for(const phrase of ['settings-only tuning','allocation-only tuning','sequential tuning','joint search','benchmark GPU-hour budget','Compare C and D with the same optimizer'])assert.ok(evaluation.includes(phrase),phrase);
+  for(const phrase of ['held-out loss target','fixed request replay','95th-percentile latency target','GPU-hours for both','are provisional'])assert.ok(delivery.includes(phrase),phrase);
+  assert.equal(relatedWork.split('https://www.usenix.org/conference/osdi21/presentation/qiao').length-1,2);
 });
 test('the adopted Control Tower Classic retains all 51 mapped details and native internal links',()=>{
   const page=aixoraNote.pages[2],html=renderCapstoneNotePage(page,2);
@@ -136,11 +144,20 @@ test('the adopted Control Tower Classic retains all 51 mapped details and native
   assert.equal(aixoraNote.architecture.length,51);
   for(const entry of aixoraNote.architecture)assert.equal(html.split('data-arch="'+entry.id+'"').length-1,1,entry.id);
   assert.match(html,/class="architecture tower tower-classic"/);
-  assert.match(html,/<h3 class="classic-page-title">From workload requirements to a validated execution plan<\/h3>/);
+  assert.match(html,/<h2 class="page-title classic-page-title" id="aixora-note-3" data-capstone-heading tabindex="-1">From workload requirements to a validated execution plan<\/h2>/);
   assert.equal((html.match(/class="stage /g)||[]).length,4);
   assert.equal((html.match(/aria-controls="classic-architecture-detail" aria-haspopup="dialog"/g)||[]).length,51);
   assert.ok(html.indexOf('data-arch="master"')<html.indexOf('class="agents"'));
   for(const phrase of ['High-impact changes require approval','RECOMMENDATION MODE','access pending','Placement ≠ request routing','Research comparisons','Product horizon','Joint optimization and additional agent value remain unproven.'])assert.ok(html.includes(phrase),phrase);
+  assert.match(html, /<strong>Joint optimizer<\/strong><span class="caption">Pairs feasible setups with GPUs/);
+  assert.match(html, /4-GPU FSDP against 8-GPU tensor parallelism/);
+  for(const example of ['TP=1, 2 replicas','TP=2, 1 replica','TP=4, 1 replica'])assert.ok(html.includes(example));
+  const inference=aixoraNote.architecture.find(record=>record.id==='example-inference');
+  assert.match(inference.reviewText,/Illustrative candidates, subject to compatibility checks and benchmarking/);
+  assert.match(inference.originalText,/TP=1 × 2 replicas/);
+  assert.match(html, /<strong>C Optimizer only<\/strong>/);
+  assert.match(html, /<strong>D Optimizer \+ agents<\/strong>/);
+  assert.match(html, /Same optimizer for C vs D/);
   for(const target of ['map-requirements','map-gpus'])assert.equal(html.split('id="'+target+'"').length-1,1);
   assert.equal((html.match(/href="#map-gpus"/g)||[]).length,2);
   assert.equal((html.match(/href="#map-requirements"/g)||[]).length,1);

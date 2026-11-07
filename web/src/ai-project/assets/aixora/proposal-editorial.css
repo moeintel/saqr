@@ -3,7 +3,34 @@
   --aixora-prose-size: 15px;
 }
 
-.investment .editorial-sheet .page-title {
+.aixora-pages .run-head .aixora-running-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.aixora-pages .run-head .aixora-running-initial {
+  position: relative;
+  inline-size: 20px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: end;
+  color: var(--aixora-sheet-paper);
+}
+
+.aixora-running-initial svg {
+  position: absolute;
+  inset: 50% auto auto 0;
+  inline-size: 20px;
+  block-size: 20px;
+  transform: translateY(-50%);
+}
+
+.aixora-pages .run-head [data-capstone-section-label] {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.investment :is(.editorial-sheet, .classic-sheet) .page-title {
   max-width: none;
 }
 
@@ -74,6 +101,17 @@
   font-size: 13px;
 }
 
+.investment #aixora-page-4 .page-content {
+  gap: 14px;
+}
+
+.editorial-sheet .ablation {
+  margin-block-end: 8px;
+  padding: 8px 10px;
+  border-inline-start: 2px solid var(--navy);
+  background: #edf0ed;
+}
+
 .editorial-sheet .success-box,
 .investment .editorial-sheet .investment-close {
   padding: 0;
@@ -130,11 +168,23 @@
 }
 
 .investment .editorial-sheet.sources-page .page-content {
-  gap: 15px;
+  gap: 8px;
+}
+
+.editorial-sheet.sources-page .table-compare {
+  line-height: 1.3;
+}
+
+.editorial-sheet.sources-page .table-compare :is(th, td) {
+  padding-block: 4px;
 }
 
 .investment .editorial-sheet.sources-page .page-content .refs {
   font-size: 12px;
+}
+
+.investment .editorial-sheet.sources-page .refs li {
+  margin-block-end: 4px;
 }
 
 .editorial-sheet .horizon-timeline section {
@@ -163,20 +213,5 @@
     inset: 0 auto auto 50%;
     transform: translateX(-50%) scale(var(--aixora-reader-scale, 1));
     transform-origin: top center;
-  }
-
-  .classic-sheet .architecture {
-    zoom: 1;
-    transform: none;
-  }
-
-  :host .classic-sheet .run-head {
-    justify-content: space-between;
-  }
-
-  :host .classic-sheet .run-head .page-title {
-    flex: none;
-    font: 400 9px/1.3 var(--mono);
-    text-transform: uppercase;
   }
 }

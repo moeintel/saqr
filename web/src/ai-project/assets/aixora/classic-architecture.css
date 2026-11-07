@@ -1335,7 +1335,7 @@
 
 .classic-sheet .tower-classic {
   --blue: #eee9dc;
-  gap: 10px;
+  gap: 5px;
 }
 
 .classic-sheet .tower-classic .inputs {
@@ -1381,20 +1381,47 @@
 }
 
 .classic-sheet .tower-classic .actor-hierarchy {
-  margin-inline: 0px;
+  margin-inline: 0;
+  margin-block-end: 4px;
+}
+
+.classic-sheet .tower-classic .agents .caption {
+  display: block;
+  font-size: 9.8px;
+}
+
+.classic-sheet .tower-classic .service-suite .group-label > span {
+  display: inline;
+  margin-inline-start: 7px;
+}
+
+.classic-sheet .tower-classic .optimizer-example {
+  margin: 4px 0 0;
+  padding: 3px 6px;
+  border-inline-start: 2px solid var(--wine);
+  background: var(--paper);
+  font: 10.5px/1.23 var(--sans);
+}
+
+.classic-sheet .tower-classic .optimizer-example strong {
+  color: var(--navy);
+}
+
+.classic-sheet .tower-classic .optimizer-example > span {
+  display: block;
 }
 
 .classic-sheet .tower-classic :is(.services, .decision-flow) {
-  row-gap: 6px;
-}
-
-.classic-sheet .tower-classic .services {
   --detail-label-width: 136px;
+  row-gap: 3px;
 }
 
 .classic-sheet .tower-classic .decision-flow {
-  --detail-label-width: 66px;
   align-items: stretch;
+}
+
+.classic-sheet .tower-classic .decision-flow > .node {
+  gap: 5px;
 }
 
 .classic-sheet .tower-classic :is(.services, .decision-flow) .node ~ .node {
@@ -1404,7 +1431,7 @@
 
 .classic-sheet .tower-classic .decision-flow > .node::before {
   content: "↓";
-  flex: 0 0 10px;
+  flex: 0 0 14px;
   color: var(--wine);
   font: 10px/1.3 var(--sans);
   text-align: center;
@@ -1658,7 +1685,7 @@
   grid-template-columns: minmax(0px, 1.73fr) minmax(0px, 2.35fr) minmax(0px, 0.94fr);
   align-items: stretch;
   gap: 0px;
-  margin-block-start: 23px;
+  margin-block-start: 3px;
   padding: 5px 0px;
   background: var(--paper);
   border: 1px solid var(--rule);
@@ -1682,9 +1709,8 @@
 }
 
 .classic-sheet .tower-classic .study-arms {
-  grid-template-columns: repeat(4, minmax(0px, max-content));
-  justify-content: space-between;
-  gap: 3px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 4px;
 }
 
 .classic-sheet .tower-classic .study-arms .node strong {
@@ -1755,31 +1781,17 @@
 }
 
 :host .classic-sheet .page-body {
-  inset: 108px 28px 41px;
+  bottom: 41px;
 }
 
-.classic-sheet .classic-page-title {
-  position: absolute;
-  inset: 54px 28px auto;
-  margin: 0;
-  color: var(--navy);
-  font: 600 23px/1.15 Inter, system-ui, sans-serif;
-  letter-spacing: -.02em;
+.classic-sheet .architecture {
+  /* Scale the layout box as well as the diagram for A4 print pagination. */
+  zoom: .9185;
 }
 
 .classic-sheet .pool-arrow {
   margin: 0;
   text-decoration: none;
-}
-
-@media screen {
-  /* Preserve the approved line breaks when the reader fits the A4 to its column. */
-  .classic-sheet .architecture {
-    inline-size: calc(210mm - 58px);
-    zoom: calc(1 / var(--assignment-screen-scale, 1));
-    transform: scale(var(--assignment-screen-scale, 1));
-    transform-origin: top left;
-  }
 }
 
 .classic-sheet .node:focus-visible {

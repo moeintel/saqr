@@ -5,7 +5,7 @@ const motifs = [
   ['Validate<br>outcomes', '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>']
 ];
 const icon = drawing => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
-const strataInitial = `<svg class="aixora-strata-symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+export const strataInitial = `<svg class="aixora-strata-symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <path fill="#173B57" d="M26 7h12l19 52H46L32 18l-5.3 15.1-11.2 3.1Z"/>
   <path fill="#742D3E" d="M5 41 21 36l16 5-16 5Z"/>
   <path fill="#607784" d="M5 48l7-2.2 9 2.8 9-2.8 7 2.2-16 5Z"/>
@@ -21,7 +21,9 @@ const strataLetters = `<svg class="cover-strata-letters" viewBox="0 0 218 64" fi
 
 export function renderAixoraCover(documentSource) {
   const artwork = new URL('./cover-engraved-relief.png', import.meta.url).href;
-  const introduction = documentSource.headerHtml.replace(' Through ', '</p><p>Through ');
+  const introduction = documentSource.headerHtml
+    .replace('decision-making, predictive intelligence, and', 'decision-making and')
+    .replace(' Through ', '</p><p>Through ');
   return `<article class="aixora-cover" aria-labelledby="aixora-cover-title">
     <div class="cover-masthead">
       <p>Capstone research proposal</p>

@@ -34,7 +34,7 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.doesNotMatch(html,/data-capstone-contents|Proposal contents/);
   assert.match(html,/id="sourcing-panel-inference-autopilot" aria-label="AIXORA capstone proposal"/);
   assert.match(html,/data-sourcing-panel="inference-autopilot" ><div data-capstone-document><\/div><footer class="capstone-download">/);
-  assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/AIXORA_Capstone_Proposal\.pdf\?v=20261107-light-paper" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
+  assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/AIXORA_Capstone_Proposal\.pdf\?v=20261108-submission-review" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
   assert.doesNotMatch(workspace.render({section:'implementation'}),/<header class="sourcing-header" hidden>/);
   assert.equal((html.match(/role="tab"/g)||[]).length,6);
   assert.doesNotMatch(html,/data-sourcing-tab="inference-autopilot"/);
@@ -44,7 +44,7 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
 });
 test('the AIXORA download asset is the exact approved Strata cover and six-page proposal',()=>{
   const pdf=readFileSync(new URL('../src/ai-project/assets/aixora/AIXORA_Capstone_Proposal.pdf',import.meta.url));
-  assert.equal(createHash('sha256').update(pdf).digest('hex'),'bcc4b9c58294f928e03f67b5b45a26c4e96d177019ff22e63d18c2563a3611c9');
+  assert.equal(createHash('sha256').update(pdf).digest('hex'),'0c5692ca0ea93c4f070e1d8cdbeed6ed9d959429fac47af9eae2d131e5a9d927');
 });
 test('AIXORA cover and both sidebar layouts use their approved Strata artwork',()=>{
   const fills = svg => [...svg.matchAll(/fill="([^"]+)"/g)].map(match=>match[1]);
@@ -59,7 +59,7 @@ test('AIXORA cover and both sidebar layouts use their approved Strata artwork',(
   assert.deepEqual(fills(title),['#173B57','#742D3E','#607784','#96523C','#173B57']);
   const introduction=cover.split('<div class="cover-introduction"><p>')[1].split('</p></div>')[0];
   assert.equal(introduction.split('</p><p>').length,2);
-  assert.equal(introduction.replace('</p><p>',' '),aixoraDocument.headerHtml);
+  assert.equal(introduction.replace('</p><p>',' '),aixoraDocument.headerHtml.replace('decision-making, predictive intelligence, and','decision-making and'));
   for(const project of [false,true]){
     const capstone = renderWorkspaceNavigation({project}).split('id="capstone-nav"')[1];
     assert.ok(capstone.includes(strataSymbol));
