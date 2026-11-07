@@ -11,17 +11,16 @@ const strataInitial = `<svg class="aixora-strata-symbol" viewBox="0 0 64 64" ari
   <path fill="#607784" d="M5 48l7-2.2 9 2.8 9-2.8 7 2.2-16 5Z"/>
   <path fill="#96523C" d="m5 54.5 7-2.2 9 2.8 9-2.8 7 2.2-16 5Z"/>
 </svg>`;
-const strataLetters = `<svg class="cover-strata-letters" viewBox="0 0 226 64" fill="#173B57" fill-rule="evenodd" aria-hidden="true" focusable="false">
+const strataLetters = `<svg class="cover-strata-letters" viewBox="0 0 218 64" fill="#173B57" fill-rule="evenodd" aria-hidden="true" focusable="false">
   <path d="M0 7h19v9h-5v34h5v9H0v-9h5V16H0Z"/>
-  <path transform="translate(-2)" d="M28 7h12l9.5 16.5L59 7h12L55.5 32.5 72 59H59.5l-10-17-10 17H27l16-26.5Z"/>
-  <path transform="translate(-4)" d="M90 7h25l10 10v32l-10 10H90L80 49V17Zm4 10-4 4v24l4 4h17l4-4V21l-4-4Z"/>
-  <path transform="translate(-6)" d="M135 7h29l10 10v16l-7 7 13 19h-12l-12-18h-11v18h-10Zm10 10v14h15l4-4v-6l-4-4Z"/>
-  <path transform="translate(-8)" d="M203 7h12l19 52h-11l-4-12h-20l-4 12h-11Zm-.5 31h13l-6.5-20Z"/>
+  <path transform="translate(-4)" d="M28 7h12l9.5 16.5L59 7h12L55.5 32.5 72 59H59.5l-10-17-10 17H27l16-26.5Z"/>
+  <path transform="translate(-8)" d="M90 7h25l10 10v32l-10 10H90L80 49V17Zm4 10-4 4v24l4 4h17l4-4V21l-4-4Z"/>
+  <path transform="translate(-12)" d="M135 7h29l10 10v16l-7 7 13 19h-12l-12-18h-11v18h-10Zm10 10v14h15l4-4v-6l-4-4Z"/>
+  <path transform="translate(-16)" d="M203 7h12l19 52h-11l-4-12h-20l-4 12h-11Zm-.5 31h13l-6.5-20Z"/>
 </svg>`;
 
 export function renderAixoraCover(documentSource) {
-  const artwork = new URL('./cover-engineering-study.png', import.meta.url).href;
-  const subtitle = documentSource.blocks[1].html.replace(/^<h2[^>]*>/, '<p class="cover-subtitle">').replace(/<\/h2>$/, '</p>');
+  const artwork = new URL('./cover-engraved-relief.png', import.meta.url).href;
   const introduction = documentSource.headerHtml.replace(' Through ', '</p><p>Through ');
   return `<article class="aixora-cover" aria-labelledby="aixora-cover-title">
     <div class="cover-masthead">
@@ -29,29 +28,10 @@ export function renderAixoraCover(documentSource) {
     </div>
     <p class="cover-date"><time datetime="2026-11">November 2026</time></p>
     <figure class="cover-art">
-      <img src="${artwork}" width="804" height="1956" alt="Illustrative compute lab with a closed GPU server installed in a ventilated rack">
-      <figcaption class="cover-study">
-        <p class="cover-study-label">Illustrative engineering study</p>
-        <p class="cover-study-title">One workload. One host.</p>
-        <p class="cover-study-note">Same inference model · Same 8-GPU server</p>
-        <table aria-label="Candidate execution and placement plans">
-          <thead><tr><th scope="col">Plan</th><th scope="col">Tensor split</th><th scope="col">GPU placement</th></tr></thead>
-          <tbody>
-            ${[2,4].map((count,index)=>`<tr>
-              <th scope="row">${index===0?'A':'B'}</th>
-              <td>${count}-way</td>
-              <td><div class="cover-gpu-slots" role="img" aria-label="GPUs 0 through ${count-1} selected out of 8">
-                ${Array.from({length:8},(_,slot)=>`<span${slot<count?' class="selected"':''} aria-hidden="true">${slot}</span>`).join('')}
-              </div></td>
-            </tr>`).join('')}
-          </tbody>
-        </table>
-        <p class="cover-study-note">Benchmark latency and GPU-hours</p>
-      </figcaption>
+      <img src="${artwork}" width="793" height="1983" alt="Three flowing engraved fields and a straight resource pattern meet along a copper seam, then settle into a shared grid.">
     </figure>
     <div class="cover-copy">
       <h2 id="aixora-cover-title" aria-label="AIXORA">${strataInitial}${strataLetters}</h2>
-      ${subtitle}
       <div class="cover-introduction"><p>${introduction}</p></div>
     </div>
     <ul class="cover-motifs">${motifs.map(([label,drawing])=>'<li>'+icon(drawing)+'<span>'+label+'</span></li>').join('')}</ul>

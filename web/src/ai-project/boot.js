@@ -1,11 +1,12 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
-import {mountCapstoneView} from './capstone.js?v=20261107-engineering-study';
+import {mountCapstoneView} from './capstone.js?v=20261107-light-paper';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-hidden-load';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
 import {api} from '../api.js';
+import {renderFamilyIcon} from '../icon-library/icons.js';
 import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261107-strata';
 import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
 import {bindWorkspaceAiSwitch} from '../components/workspace-ai-switch.js';
@@ -34,6 +35,14 @@ let verifiedProfile = null;
 let references;
 let workspaceAi;
 const controlsHost = document.getElementById('workspace-header-controls');
+function mountCapstoneDownload() {
+  const download = host.querySelector('.capstone-download a')?.cloneNode();
+  if (!download) return;
+  download.className = 'capstone-toolbar-download';
+  download.setAttribute('aria-label', 'Download AIXORA proposal PDF');
+  download.innerHTML = renderFamilyIcon('download', {size:20});
+  controlsHost.querySelector('.workspace-controls').prepend(download);
+}
 function controlsNotice(message) {
   const notice = document.getElementById('project-controls-notice');
   notice.textContent = message;
@@ -128,6 +137,7 @@ async function readWorkspaceProfile() {
 // Read signed-in identity once. No model, research or supplier request is made.
 api.authStatus().then(async session=>{
   controlsHost.innerHTML = renderWorkspaceControls({project:true,principal:session.authenticated?session.principal:null,appearance:shellRoot.dataset.shellAppearance});
+  mountCapstoneDownload();
   mountFamilyIconSlots(controlsHost);
   mountDocumentAppearance();
   document.getElementById('session-status').textContent = session.authenticated ? `Signed in as ${session.principal?.display_name || session.principal?.email || 'your account'}` : 'Not signed in';
@@ -150,6 +160,7 @@ try {
   if (!workspace) throw new Error('The project renderer did not load.');
   host.innerHTML = workspace.render({standalone:true, section:currentSection()});
   const root = host.querySelector('[data-sourcing-workspace]');
+  mountCapstoneDownload();
   const capstone = mountCapstoneView(root);
   root.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
