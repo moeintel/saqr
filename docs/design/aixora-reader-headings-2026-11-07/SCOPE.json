@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-07",
+  "user_request": "double check all 6 AIXORA pages on 4363 against the new Proposal contents. make sure headings and links match, everything is readable and nothing is cut off. keep my wording and core unchanged, no PDFs yet,also the wording of promplem and content titles must be more deisgneed for reader",
+  "baseline_main": "74fd4664",
+  "scope": "Reader-facing headings and contents labels only; preserve all original body paragraphs and core.",
+  "contents": [
+    "Why this problem matters",
+    "What AIXORA proposes",
+    "How AIXORA is designed",
+    "How it will be evaluated",
+    "What the capstone will deliver",
+    "Existing tools and next steps"
+  ],
+  "problem_signpost": "The problem: workload settings and resources affect each other",
+  "motivation_signpost": "The motivation: better decisions for each workload",
+  "question_caption": "RESEARCH QUESTION",
+  "architecture_heading_before": "The complete AI infrastructure journey",
+  "architecture_heading_after": "How AIXORA is designed",
+  "changes": [
+    "Derive page section labels from the same metadata as the six contents entries",
+    "Use the same reader-facing title on the architecture page",
+    "Use clear sentence-case 13px problem/motivation signposts",
+    "Replace the working-note quotation caption with Research question",
+    "Retain the approved five editorial headlines, all paragraphs, topic IDs, six pages and eight links"
+  ],
+  "preserved": [
+    "Original manuscript/header and selected source module",
+    "All original paragraph HTML and the exact research question",
+    "Architecture body and its 51 details",
+    "Master v3.1, sourcing core and study protocols",
+    "Existing PDFs and private runtime data/permissions"
+  ],
+  "PDF_export": "Not included; HTML only."
+}

@@ -5,27 +5,29 @@ import {noteIcon} from './assets/aixora/annotated-note.js';
 export {aixoraDocument,aixoraLayout};
 export {aixoraNote};
 const proposalGuide=[
-  {title:'Problem & motivation',description:'Why this problem matters',kicker:'PROBLEM / MOTIVATION / RESEARCH QUESTION'},
-  {title:'Proposed solution',description:'Workflows, inputs and outputs',kicker:'PROPOSED SOLUTION / WORKLOAD DECISIONS'},
-  {title:'System architecture',description:'Agents, services and execution',kicker:'SYSTEM ARCHITECTURE'},
-  {title:'Research & evaluation',description:'Comparisons, measures and success',kicker:'RESEARCH METHOD / EVALUATION PLAN'},
-  {title:'Delivery & scope',description:'Phases, deliverables and boundaries',kicker:'DELIVERY PLAN / DELIVERABLES & SCOPE'},
-  {title:'Existing tools & references',description:'Related work and future direction',kicker:'EXISTING TOOLS / FUTURE DIRECTION / REFERENCES'}
+  {title:'Why this problem matters',description:'Problem, motivation and research question'},
+  {title:'What AIXORA proposes',description:'Proposed solution, inputs and outputs'},
+  {title:'How AIXORA is designed',description:'System architecture and responsibilities'},
+  {title:'How it will be evaluated',description:'Study design, baselines and measures'},
+  {title:'What the capstone will deliver',description:'Build plan, outputs and scope limits'},
+  {title:'Existing tools and next steps',description:'Related work, future direction and references'}
 ];
-export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-note-'+(index+1),...proposalGuide[index]}));
+export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-note-'+(index+1),...proposalGuide[index],kicker:proposalGuide[index].title.toUpperCase()}));
 
 export function renderCapstoneNotePage(spec,index){
-  const title=spec.title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const displayTitle=spec.architecture?aixoraBodySections[index].title:spec.title;
+  const title=displayTitle.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const heading=index===0?'h1':'h2';
-  const label='<'+heading+' class="page-title" id="aixora-note-'+(index+1)+'" data-capstone-heading tabindex="-1">'+title+'</'+heading+'>';
+  const label='<'+heading+' class="page-title" id="aixora-note-'+(index+1)+'"'+(spec.architecture?' data-capstone-section-label':'')+' data-capstone-heading tabindex="-1">'+title+'</'+heading+'>';
   const icons={'CUSTOMER HYPOTHESIS':'person','VALUE HYPOTHESIS':'chart','RISK TO THE THESIS':'shield'};
   let body=spec.html.replace(/<span class="micro">(CUSTOMER HYPOTHESIS|VALUE HYPOTHESIS|RISK TO THE THESIS)<\/span>/g,(match,name)=>match+'<span class="hypothesis-icon">'+noteIcon(icons[name])+'</span>');
   if(index===0){
-    body=body.replace('<p class="lead">','<h3 class="proposal-topic" id="aixora-problem" tabindex="-1">Problem</h3><p class="lead">')
-      .replace(/(<blockquote class="investment-statement">[\s\S]*?<\/blockquote>)/,'<section class="proposal-motivation"><h3 class="proposal-topic" id="aixora-motivation" tabindex="-1">Motivation</h3>$1</section>')
+    body=body.replace('<p class="lead">','<h3 class="proposal-topic" id="aixora-problem" tabindex="-1">The problem: workload settings and resources affect each other</h3><p class="lead">')
+      .replace(/(<blockquote class="investment-statement">[\s\S]*?<\/blockquote>)/,'<section class="proposal-motivation"><h3 class="proposal-topic" id="aixora-motivation" tabindex="-1">The motivation: better decisions for each workload</h3>$1</section>')
+      .replace('FORMAL RESEARCH QUESTION · SOURCE WORDING','RESEARCH QUESTION')
       .replace('<blockquote class="research-question">','<blockquote id="aixora-research-question" tabindex="-1" class="research-question">');
   }
-  return '<header class="run-head"><strong>AIXORA</strong>'+(spec.architecture?label:'')+'</header><div class="page-body">'+(spec.architecture?'':'<p class="page-kicker">'+aixoraBodySections[index].kicker+'</p>'+label)+'<div class="page-content">'+body+'</div></div><footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</strong></footer>';
+  return '<header class="run-head"><strong>AIXORA</strong>'+(spec.architecture?label:'')+'</header><div class="page-body">'+(spec.architecture?'':'<p class="page-kicker" data-capstone-section-label>'+aixoraBodySections[index].kicker+'</p>'+label)+'<div class="page-content">'+body+'</div></div><footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</strong></footer>';
 }
 
 export function renderCapstoneHeader(){

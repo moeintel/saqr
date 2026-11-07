@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## AIXORA reader-facing headings · 7 November 2026
+
+The requested heading review gives the contents six reader-facing titles and derives each visible page section label from that same metadata. The architecture heading matches its contents title. Clear sentence-case problem/motivation signposts replace the generic labels; the quotation caption is Research question. The five approved editorial headlines, original paragraphs, exact question, supplied header, architecture body, raw sources, core, protocols and PDFs remain unchanged. [Scope and verification](design/aixora-reader-headings-2026-11-07/README.md). No PDF or execution action is included.
+
 ## AIXORA proposal contents and signposts · 7 November 2026
 
 The requested navigation clarity replaces investment-oriented rail labels with Proposal contents and six plain proposal sections, plus brief descriptions and direct Motivation/Research question links. Page 1 visibly marks Problem/Motivation; page kickers follow the same proposal vocabulary. The compact-desktop contents rail uses its available viewport height instead of the inherited 180px cap. Original paragraphs, approved page titles, header, six pages, architecture, source data, core, protocols and PDFs remain unchanged. Main code `4036cc50` is served by closed private release `7eb9f2c1` on 4363. All six primary and two direct-topic links pass, all eight links fit the checked 1,242 × 800 rail, and all six A4 pages remain within bounds. Main/private web checks and 25 native documentation checks pass. All 226 protected fingerprints, private data, stopped allowance and both PDFs remain exact with zero new model calls. [Scope and verification](design/aixora-proposal-contents-2026-11-07/README.md). No PDF or execution action is included.

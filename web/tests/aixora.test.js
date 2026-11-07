@@ -156,9 +156,19 @@ test('the adopted portrait architecture retains all 51 mapped details and native
 });
 
 test('proposal contents expose the academic sections and unique direct topic targets',()=>{
-  assert.deepEqual(aixoraBodySections.map(s=>s.title),['Problem & motivation','Proposed solution','System architecture','Research & evaluation','Delivery & scope','Existing tools & references']);
+  assert.deepEqual(aixoraBodySections.map(s=>s.title),['Why this problem matters','What AIXORA proposes','How AIXORA is designed','How it will be evaluated','What the capstone will deliver','Existing tools and next steps']);
   const opening=renderCapstoneNotePage(aixoraNote.pages[0],0);
   for(const id of ['aixora-problem','aixora-motivation','aixora-research-question'])assert.equal(opening.split('id="'+id+'"').length-1,1,id);
-  assert.match(opening,/>Problem<\/h3>/);
-  assert.match(opening,/>Motivation<\/h3>/);
+  assert.match(opening,/>The problem: workload settings and resources affect each other<\/h3>/);
+  assert.match(opening,/>The motivation: better decisions for each workload<\/h3>/);
+});
+
+test('each reader-facing contents entry matches its visible page section label',()=>{
+  for(const [index,section] of aixoraBodySections.entries()){
+    const html=renderCapstoneNotePage(aixoraNote.pages[index],index);
+    const label=html.match(/<[^>]*data-capstone-section-label[^>]*>([^<]+)</)?.[1];
+    assert.ok(label,'Visible section label on page '+(index+1));
+    assert.equal(label.toLowerCase(),section.title.toLowerCase());
+  }
+  assert.doesNotMatch(renderCapstoneNotePage(aixoraNote.pages[0],0),/FORMAL RESEARCH QUESTION · SOURCE WORDING/);
 });
