@@ -1,3 +1,4 @@
+import {renderAixoraCover} from './assets/aixora/cover-preview.js';
 import {aixoraDocument} from './assets/aixora/document.js?v=20261106-editorial';
 import {aixoraLayout} from './assets/aixora/layout.js?v=20261106-editorial';
 import {aixoraInvestment as aixoraNote} from './assets/aixora/investment-note.js?v=20261107-investment';
@@ -52,7 +53,7 @@ export function mountCapstoneView(root){
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
   const pages=owner.createElement('main');pages.className='sheets aixora-pages aixora-investment investment';pages.setAttribute('aria-label','AIXORA · Investment Memorandum');
-  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css','assets/aixora/revised-opening.css?v=20261107-proposal-editorial','assets/aixora/proposal-editorial.css?v=20261107-reader-fit'].map(path=>{
+  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css','assets/aixora/revised-opening.css?v=20261107-proposal-editorial','assets/aixora/proposal-editorial.css?v=20261107-reader-fit','assets/aixora/cover-preview.css'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
@@ -87,7 +88,7 @@ export function mountCapstoneView(root){
       }
     }
     const count=root.querySelector('[data-capstone-pages]');
-    if(count&&loaded)count.textContent=host.dataset.pageCount+' pages';
+    if(count&&loaded)count.textContent='Cover + '+host.dataset.pageCount+' pages';
   }
   function scrollToPaper(target){
     const workspaceHeader=owner.querySelector('#workspace-header')?.getBoundingClientRect().bottom||0;
@@ -136,6 +137,7 @@ export function mountCapstoneView(root){
       const body=page.querySelector('.page-body'),bound=body.getBoundingClientRect();
       for(const e of body.querySelectorAll('*')){const r=e.getBoundingClientRect();if(r.width&&r.height&&(r.left<bound.left-1||r.right>bound.right+1||r.top<bound.top-1||r.bottom>bound.bottom+1))errors.push(page.id);}
     }
+    pages.insertAdjacentHTML('afterbegin',renderAixoraCover(aixoraDocument));
     host.dataset.pageCount=String(aixoraNote.pages.length);host.dataset.edition=aixoraNote.name;host.dataset.layoutErrors=JSON.stringify([...new Set(errors)]);
     if(errors.length)throw new Error('AIXORA content exceeds its page bounds: '+[...new Set(errors)].join(', '));
   }
