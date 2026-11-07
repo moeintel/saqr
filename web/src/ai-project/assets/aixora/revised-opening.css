@@ -1,14 +1,15 @@
 /* Typography and layout for AIXORA proposal page 1. */
-.investment .hybrid-opening .page-content {
+.investment :is(.hybrid-opening, .editorial-sheet) .page-content {
   gap: 21px;
 }
 
-.investment .hybrid-opening .page-title {
+.investment :is(.hybrid-opening, .editorial-sheet) .page-title {
   margin-bottom: 13px;
   font-size: 40px;
 }
 
-.hybrid-opening .brief-step {
+.hybrid-opening .brief-step,
+.editorial-sheet .page-content :is(.part-heading, .success-box > h3, .deliverables > h3, .investment-close > h3, [data-core="references"] > h3) {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -18,7 +19,8 @@
   letter-spacing: .025em;
 }
 
-.hybrid-opening .brief-step::after {
+.hybrid-opening .brief-step::after,
+.editorial-sheet :is(.part-heading, .success-box > h3, .deliverables > h3, .investment-close > h3, [data-core="references"] > h3)::after {
   content: "";
   flex: 1;
   height: 1px;
