@@ -12,3 +12,9 @@
 .investment .opening .research-question::before{content:"“";position:absolute;left:15px;top:9px;font:42px/1 Georgia,serif;color:var(--wine)}
 .investment .opening .research-question .micro{display:block;padding-left:27px;font-size:8.5px;letter-spacing:.05em}
 .investment .opening .research-question p{font:400 18px/1.35 AixoraInvestmentDisplay,Georgia,serif;color:var(--navy);margin:10px 0 0;text-align:left;text-wrap:pretty}
+
+/* Align architecture page furniture with the five editorial pages.
+   Keep the wider technical map, its text sizes and vertical clearance. */
+.investment .portrait-architecture .run-head,.investment .portrait-architecture .folio{inset-inline:58px}
+.investment .portrait-architecture .run-head strong{font-size:17px}
+.investment .portrait-architecture .folio span{font-size:9px}

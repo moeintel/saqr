@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## AIXORA complete six-page presentation audit · 7 November 2026
+
+A fresh live review of all six A4s found one page-furniture inconsistency: the architecture header/footer used smaller side insets and smaller brand/caption type. Three scoped style rules match those horizontal insets and type sizes to the other five pages. The wider technical map, all body geometry, body type, 51 architecture details, headings and exact six-page body HTML remain unchanged. Original sources, supplied paragraph, Master, core, protocols and PDFs remain exact. [Scope and verification](design/aixora-six-page-audit-2026-11-07/README.md). No PDF or execution action is included.
+
 ## AIXORA submission presentation · 7 November 2026
 
 The seven requested browser annotations align the header to the A4 edge, put the requested MAAI/author/date/supervisor metadata on one row, remove the running-head format label, align the opening prose, center the narrower comparison, add three hypothesis icons and refine the exact research quotation. All six paper bodies retain their wording; the complete 51-detail architecture, original header paragraph/Markdown, Master, core, protocols, previous editions and PDFs remain unchanged. This is a static presentation revision. Main code `8c416426` is served by closed private release `e8f01aaf` on 4363. All six A4 pages and Explore links pass, all wording and 226 protected governance/core/study fingerprints remain exact, and main/private web checks plus 25 native documentation checks pass. Private data and the stopped allowance remain preserved with zero new model calls. [Scope and verification](design/aixora-submission-polish-2026-11-07/README.md). No PDF, model/GPU, collection or supplier action is included.

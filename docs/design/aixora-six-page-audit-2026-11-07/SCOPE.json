@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-07",
+  "user_request": "double check all 6 pages on 4363 for consistent formatting, alignment and readability, including the architecture. fix anything missed, keep my wording and core unchanged, and don’t generate PDFs yet",
+  "baseline_main": "b92ca7b5",
+  "before": "Architecture running header and footer have 24px side insets versus the common 58px; brand/caption sizes are 16px/8px versus 17px/9px.",
+  "after": "Match the architecture header/footer horizontal insets and brand/caption sizes to the other five pages.",
+  "affected": [
+    "Native isolated submission-polish.css",
+    "Dated presentation verification and current status/runbook note",
+    "Main and closed private UI on port 4363"
+  ],
+  "preserved": [
+    "All six headings and exact page body HTML",
+    "Supplied header paragraph and credits",
+    "Architecture map positions, 51 details, arrows and all body text sizes",
+    "Original sources, Master v3.1, core and study protocols",
+    "Existing PDFs, private case facts, accounting and runtime controls"
+  ],
+  "no_PDF_generation": true
+}
