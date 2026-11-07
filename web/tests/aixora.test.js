@@ -163,11 +163,14 @@ test('proposal contents expose the academic sections and unique direct topic tar
   assert.deepEqual(aixoraBodySections.map(s=>s.title),['Why this problem matters','What AIXORA proposes','How AIXORA is designed','How it will be evaluated','What the capstone will deliver','Existing tools and next steps']);
   const opening=renderCapstoneNotePage(aixoraNote.pages[0],0);
   for(const id of ['aixora-problem','aixora-motivation','aixora-research-question'])assert.equal(opening.split('id="'+id+'"').length-1,1,id);
-  assert.match(opening,/>AI teams must meet workload targets with the GPUs they have\.<\/h1>/);
-  assert.match(opening,/>Benchmark the complete execution plan on the GPUs available\.<\/h3>/);
-  assert.deepEqual([...opening.matchAll(/class="section-label meta">([^<]+)</g)].map(match=>match[1]),
+  assert.match(opening,/>Optimize AI infrastructure around workload requirements\.<\/h1>/);
+  assert.match(opening,/<p class="problem-paragraph central-problem">Organizations need a reliable way/);
+  assert.deepEqual([...opening.matchAll(/<(?:h2|p) [^>]*class="(?:page-kicker )?brief-step"[^>]*>([^<]+)</g)].map(match=>match[1]),
     ['01 / Problem','02 / Motivation','03 / Hypotheses','04 / Research question']);
-  const question=opening.match(/<blockquote[^>]*>([^<]+)<\/blockquote>/)?.[1];
+  assert.deepEqual([...opening.matchAll(/class="hypothesis-number">([^<]+)</g)].map(match=>match[1]),
+    ['Hypothesis 1','Hypothesis 2']);
+  assert.equal((opening.match(/<img\b/g)||[]).length,3);
+  const question=opening.match(/<blockquote[^>]*><p>([^<]+)<\/p><\/blockquote>/)?.[1];
   assert.equal(question,aixoraDocument.blocks[25].html.replace(/<[^>]+>/g,''));
 });
 

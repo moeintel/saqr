@@ -1,0 +1,221 @@
+/* Typography and layout for AIXORA proposal page 1. */
+.investment .hybrid-opening .page-content {
+  gap: 21px;
+}
+
+.investment .hybrid-opening .page-title {
+  margin-bottom: 13px;
+  font-size: 40px;
+}
+
+.hybrid-opening .brief-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 7px;
+  color: var(--wine);
+  font: 400 18px/1.16 AixoraInvestmentDisplay, Georgia, serif;
+  letter-spacing: .025em;
+}
+
+.hybrid-opening .brief-step::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--rule), transparent);
+}
+
+.hybrid-opening .brief-evidence {
+  position: absolute;
+  inset: auto 58px 58px;
+  display: flex;
+  gap: 7px;
+  color: var(--muted);
+  font: 9px/1.35 var(--sans);
+  letter-spacing: -.037em;
+  white-space: nowrap;
+}
+
+.hybrid-opening .brief-evidence strong {
+  color: var(--navy);
+}
+
+.investment .hybrid-opening .joint-visual {
+  width: auto;
+  margin: 8px 0 0;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  column-gap: 13px;
+}
+
+.investment .hybrid-opening .joint-visual > section {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-rows: min-content min-content 1fr;
+  gap: 3px 6px;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.hybrid-opening .joint-visual :is(.micro, h3, p) {
+  margin: 0;
+}
+
+.hybrid-opening .joint-visual .micro {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  max-width: none;
+  padding-right: 0;
+  color: var(--ink);
+  font: 700 16.5px/1.24 var(--sans);
+  letter-spacing: normal;
+}
+
+.hybrid-opening .joint-visual h3 {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  color: var(--ink);
+  font: 700 12px/1.5 var(--sans);
+}
+
+.hybrid-opening .joint-visual p {
+  grid-column: 1 / -1;
+}
+
+.hybrid-opening .joint-visual .editorial-icon {
+  position: static;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+  justify-self: start;
+}
+
+.hybrid-opening .joint-visual .editorial-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hybrid-opening :is(.problem-paragraph, .motivation-method) {
+  color: var(--ink);
+  font: 400 16.5px/1.24 var(--sans);
+}
+
+.hybrid-opening :is(.problem-paragraph, .motivation-method) {
+  margin: 0;
+  text-align: justify;
+  text-align-last: left;
+}
+
+.hybrid-opening :is(.problem-paragraph, .illustrated-row) {
+  margin-inline: 12px;
+}
+
+.hybrid-opening .illustrated-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: start;
+  gap: 15px;
+}
+
+.hybrid-opening .motivation-method {
+  margin-block-start: 8px;
+}
+
+.hybrid-opening .workload-content {
+  margin-top: 4px;
+}
+
+.hybrid-opening .central-problem {
+  margin-block-end: 8px;
+}
+
+.hybrid-opening .illustrated-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hybrid-opening .hypothesis-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.hybrid-opening .hypothesis-ledger :is(th, td) {
+  padding: 2px 8px;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hybrid-opening .hypothesis-ledger :is(th, td) + :is(th, td) {
+  border-inline-start: 1px solid var(--rule);
+}
+
+.hybrid-opening .hypothesis-ledger thead {
+  background: #edf0ed;
+}
+
+.hybrid-opening .hypothesis-ledger thead th {
+  color: var(--navy);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.hybrid-opening .hypothesis-ledger thead th:first-child {
+  width: 44px;
+}
+
+.hybrid-opening .hypothesis-ledger thead th:first-child,
+.hybrid-opening .hypothesis-ledger th[scope="row"] {
+  color: var(--navy);
+  font: 600 11px/1.3 var(--sans);
+}
+
+.hybrid-opening .hypothesis-ledger th[scope="row"] {
+  background: var(--canvas);
+}
+
+.hybrid-opening .hypothesis-ledger td {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.hybrid-opening .hypothesis-ledger tr:last-child td {
+  background: #f2e9da;
+}
+
+.hybrid-opening .hypothesis-ledger strong {
+  margin-right: 3px;
+}
+
+.hybrid-opening .hypothesis-ledger .risk-description {
+  display: inline;
+}
+
+.hybrid-opening .illustrated-row .ledger-layout {
+  margin-block-start: 6px;
+}
+
+.sheet.hybrid-opening .hypothesis-ledger .hypothesis-number {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--muted);
+  font: 600 10px/1.25 var(--sans);
+  text-align: start;
+}
+
+.sheet.hybrid-opening .hypothesis-ledger th:first-child {
+  padding-inline: 6px;
+}
+
+.investment .hybrid-opening .research-question {
+  padding: 8px 15px 8px 38px;
+}
+
+.investment .hybrid-opening .research-question p {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.24;
+}
