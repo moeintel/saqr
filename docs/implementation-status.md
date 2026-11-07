@@ -2,7 +2,7 @@
 
 ## AIXORA reader-facing headings · 7 November 2026
 
-The requested heading review gives the contents six reader-facing titles and derives each visible page section label from that same metadata. The architecture heading matches its contents title. Clear sentence-case problem/motivation signposts replace the generic labels; the quotation caption is Research question. The five approved editorial headlines, original paragraphs, exact question, supplied header, architecture body, raw sources, core, protocols and PDFs remain unchanged. [Scope and verification](design/aixora-reader-headings-2026-11-07/README.md). No PDF or execution action is included.
+The requested heading review gives the contents six reader-facing titles and derives each visible page section label from that same metadata. The architecture heading matches its contents title. Clear sentence-case problem/motivation signposts replace the generic labels; the quotation caption is Research question. The five approved editorial headlines, original paragraphs, exact question, supplied header, architecture body, raw sources, core, protocols and PDFs remain unchanged. Main code `30e778ad` is served by closed private release `98e7e2af` on 4363. All six labels match their contents entries, all eight links pass, and the six pages remain within bounds at 1,422px and 1,242px desktop widths. Main/private web checks and 25 native documentation checks pass; protected fingerprints, private data, stopped allowance and both PDFs remain exact with zero new model calls. [Scope and verification](design/aixora-reader-headings-2026-11-07/README.md). No PDF or execution action is included.
 
 ## AIXORA proposal contents and signposts · 7 November 2026
 
