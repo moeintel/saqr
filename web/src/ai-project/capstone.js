@@ -2,7 +2,7 @@ import {aixoraDocument} from './assets/aixora/document.js?v=20261106-editorial';
 import {aixoraLayout} from './assets/aixora/layout.js?v=20261106-editorial';
 import {aixoraInvestment as aixoraNote} from './assets/aixora/investment-note.js?v=20261107-investment';
 import {classicArchitectureHtml,classicArchitectureTitle} from './assets/aixora/classic-architecture.js';
-import {noteIcon} from './assets/aixora/annotated-note.js';
+import {decisionBriefHtml} from './assets/aixora/decision-brief.js';
 export {aixoraDocument,aixoraLayout};
 export {aixoraNote};
 const proposalGuide=[
@@ -17,23 +17,18 @@ export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-
 const architectureDetails=new Map(aixoraNote.architecture.map(detail=>[detail.id,detail]));
 
 export function renderCapstoneNotePage(spec,index){
+  const pageNumber=String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length;
+  const footer='<footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+pageNumber+'</strong></footer>';
+  if(index===0){
+    return '<header class="run-head"><strong>AIXORA</strong><span data-capstone-section-label>'+aixoraBodySections[index].title+'</span></header><div class="page-body decision-brief">'+decisionBriefHtml+'</div>'+footer;
+  }
   const displayTitle=spec.architecture?aixoraBodySections[index].title:spec.title;
   const title=displayTitle.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const heading=index===0?'h1':'h2';
-  const label='<'+heading+' class="page-title" id="aixora-note-'+(index+1)+'"'+(spec.architecture?' data-capstone-section-label':'')+' data-capstone-heading tabindex="-1">'+title+'</'+heading+'>';
-  const pageNumber=String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length;
+  const label='<h2 class="page-title" id="aixora-note-'+(index+1)+'"'+(spec.architecture?' data-capstone-section-label':'')+' data-capstone-heading tabindex="-1">'+title+'</h2>';
   if(spec.architecture){
     return '<header class="run-head"><strong>AIXORA</strong>'+label+'</header><h3 class="classic-page-title">'+classicArchitectureTitle+'</h3><div class="page-body">'+classicArchitectureHtml+'</div><footer class="folio"><span>CORE · RECOMMENDATION MODE · HIGH-IMPACT CHANGES NEED HUMAN APPROVAL</span><strong>'+pageNumber+'</strong></footer>';
   }
-  const icons={'CUSTOMER HYPOTHESIS':'person','VALUE HYPOTHESIS':'chart','RISK TO THE THESIS':'shield'};
-  let body=spec.html.replace(/<span class="micro">(CUSTOMER HYPOTHESIS|VALUE HYPOTHESIS|RISK TO THE THESIS)<\/span>/g,(match,name)=>match+'<span class="hypothesis-icon">'+noteIcon(icons[name])+'</span>');
-  if(index===0){
-    body=body.replace('<p class="lead">','<h3 class="proposal-topic" id="aixora-problem" tabindex="-1">The problem: workload settings and resources affect each other</h3><p class="lead">')
-      .replace(/(<blockquote class="investment-statement">[\s\S]*?<\/blockquote>)/,'<section class="proposal-motivation"><h3 class="proposal-topic" id="aixora-motivation" tabindex="-1">The motivation: better decisions for each workload</h3>$1</section>')
-      .replace('FORMAL RESEARCH QUESTION · SOURCE WORDING','RESEARCH QUESTION')
-      .replace('<blockquote class="research-question">','<blockquote id="aixora-research-question" tabindex="-1" class="research-question">');
-  }
-  return '<header class="run-head"><strong>AIXORA</strong></header><div class="page-body"><p class="page-kicker" data-capstone-section-label>'+aixoraBodySections[index].kicker+'</p>'+label+'<div class="page-content">'+body+'</div></div><footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+pageNumber+'</strong></footer>';
+  return '<header class="run-head"><strong>AIXORA</strong></header><div class="page-body"><p class="page-kicker" data-capstone-section-label>'+aixoraBodySections[index].kicker+'</p>'+label+'<div class="page-content">'+spec.html+'</div></div>'+footer;
 }
 
 export function renderCapstoneHeader(){
@@ -51,7 +46,7 @@ export function mountCapstoneView(root){
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
   const pages=owner.createElement('main');pages.className='sheets aixora-pages aixora-investment investment';pages.setAttribute('aria-label','AIXORA · Investment Memorandum');
-  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css'].map(path=>{
+  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css','assets/aixora/decision-brief.css'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
@@ -119,7 +114,7 @@ export function mountCapstoneView(root){
     if(aixoraNote.sourceSha256!==aixoraDocument.sourceSha256)throw new Error('AIXORA note source mismatch');
     pages.replaceChildren();
     for(const [index,spec] of aixoraNote.pages.entries()){
-      const page=owner.createElement('article');page.className='sheet aixora-sheet '+spec.cls;page.id='aixora-page-'+(index+1);page.tabIndex=-1;
+      const page=owner.createElement('article');page.className='sheet aixora-sheet '+(index===0?'decision-sheet':spec.cls);page.id='aixora-page-'+(index+1);page.tabIndex=-1;
       if(spec.architecture)page.classList.add('classic-sheet');
       page.setAttribute('aria-label','AIXORA · Page '+(index+1)+' of '+aixoraNote.pages.length);
       page.innerHTML=renderCapstoneNotePage(spec,index);

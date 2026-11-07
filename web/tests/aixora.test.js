@@ -103,7 +103,6 @@ test('the submission header keeps the source preamble exact and applies the requ
   assert.doesNotMatch(html,/<br>/);
   const page=renderCapstoneNotePage(aixoraNote.pages[0],0);
   assert.doesNotMatch(page,/Investment Memorandum \/ A4 portrait/);
-  assert.equal((page.match(/class="hypothesis-icon"/g)||[]).length,3);
 });
 test('the journey distinguishes agents, services, governed plans, native workloads and the study protocol',()=>{
   const control=annotated.pages[2].html,execution=annotated.pages[3].html;
@@ -131,7 +130,7 @@ test('the selected Investment Memorandum is reproduced exactly with six native A
     assert.equal(html.split('id="'+section.id+'"').length-1,1);
     assert.match(html,/data-capstone-heading tabindex="-1"/);
     assert.ok(html.includes(String(index+1).padStart(2,'0')+' / 6'));
-    if(!page.architecture){
+    if(index!==0&&!page.architecture){
       const body=html.split('<div class="page-content">')[1].split('</div></div><footer')[0];
       const paragraphs=value=>[...value.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/g)].map(match=>match[0]);
       assert.deepEqual(paragraphs(body),paragraphs(page.html),'Every original paragraph remains exact');
@@ -164,8 +163,12 @@ test('proposal contents expose the academic sections and unique direct topic tar
   assert.deepEqual(aixoraBodySections.map(s=>s.title),['Why this problem matters','What AIXORA proposes','How AIXORA is designed','How it will be evaluated','What the capstone will deliver','Existing tools and next steps']);
   const opening=renderCapstoneNotePage(aixoraNote.pages[0],0);
   for(const id of ['aixora-problem','aixora-motivation','aixora-research-question'])assert.equal(opening.split('id="'+id+'"').length-1,1,id);
-  assert.match(opening,/>The problem: workload settings and resources affect each other<\/h3>/);
-  assert.match(opening,/>The motivation: better decisions for each workload<\/h3>/);
+  assert.match(opening,/>AI teams must meet workload targets with the GPUs they have\.<\/h1>/);
+  assert.match(opening,/>Benchmark the complete execution plan on the GPUs available\.<\/h3>/);
+  assert.deepEqual([...opening.matchAll(/class="section-label meta">([^<]+)</g)].map(match=>match[1]),
+    ['01 / Problem','02 / Motivation','03 / Hypotheses','04 / Research question']);
+  const question=opening.match(/<blockquote[^>]*>([^<]+)<\/blockquote>/)?.[1];
+  assert.equal(question,aixoraDocument.blocks[25].html.replace(/<[^>]+>/g,''));
 });
 
 test('each reader-facing contents entry matches its visible page section label',()=>{
