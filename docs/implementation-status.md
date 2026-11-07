@@ -2,7 +2,7 @@
 
 ## AIXORA complete six-page presentation audit · 7 November 2026
 
-A fresh live review of all six A4s found one page-furniture inconsistency: the architecture header/footer used smaller side insets and smaller brand/caption type. Three scoped style rules match those horizontal insets and type sizes to the other five pages. The wider technical map, all body geometry, body type, 51 architecture details, headings and exact six-page body HTML remain unchanged. Original sources, supplied paragraph, Master, core, protocols and PDFs remain exact. [Scope and verification](design/aixora-six-page-audit-2026-11-07/README.md). No PDF or execution action is included.
+A fresh live review of all six A4s found one page-furniture inconsistency: the architecture header/footer used smaller side insets and smaller brand/caption type. Three scoped style rules match those horizontal insets and type sizes to the other five pages. The wider technical map, all body geometry, body type, 51 architecture details, headings and exact six-page body HTML remain unchanged. Original sources, supplied paragraph, Master, core, protocols and PDFs remain exact. Main code `65dfd940` is served by closed private release `b3385a60` on 4363. All six pages were visually reviewed; text/geometry checks at 1,422px and 1,242px desktop widths, all six Explore links, main/private web checks and 25 native documentation checks pass. The 226 protected governance/core/study fingerprints, both PDFs, private data and stopped allowance remain exact with zero new model calls. [Scope and verification](design/aixora-six-page-audit-2026-11-07/README.md). No PDF or execution action is included.
 
 ## AIXORA submission presentation · 7 November 2026
 

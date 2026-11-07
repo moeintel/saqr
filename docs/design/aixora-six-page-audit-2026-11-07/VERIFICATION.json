@@ -1,12 +1,33 @@
 {
-  "status": "preflight passed",
-  "pages_visually_reviewed": 6,
-  "issues_found_and_fixed": [
-    "Architecture header/footer horizontal margins and brand/caption type sizes"
+  "status": "passed",
+  "main_code_commit": "65dfd940",
+  "private_release_commit": "b3385a60dff036e2bcf2025f4be009effea7b78c",
+  "pages_visually_reviewed_at_native_size": 6,
+  "issue_fixed": "Architecture running-header/footer horizontal alignment and brand/caption type sizes",
+  "all_six_running_headers_and_footers_share_horizontal_margins": true,
+  "brand_font_css_px": 17,
+  "footer_caption_font_css_px": 9,
+  "all_page_headings_body_HTML_body_fonts_and_geometry_exact": true,
+  "source_header_paragraph_exact": true,
+  "desktop_widths_css_px": [
+    1422,
+    1242
   ],
-  "all_page_body_HTML_headings_body_fonts_and_geometry_exact": true,
+  "all_six_pages_free_of_text_clipping_and_overflow": true,
   "architecture_details": 51,
   "references": 6,
-  "text_clipping_overflow": "none",
+  "Explore_destinations_checked": 6,
+  "protected_core_governance_study_files_exact": 226,
+  "adoption_protected_files_exact": 11,
+  "served_UI_files_exact": 28,
+  "both_existing_PDFs_exact": true,
+  "private_protected_tables_exact": 25,
+  "original_dirty_workspace_unchanged": true,
+  "main_web_tests": 1171,
+  "private_package_web_tests": 1182,
+  "native_documentation_tests": 25,
+  "AI": "session_closed",
+  "dispatch": "draining",
+  "model_calls_added": 0,
   "pdfs_generated": 0
 }
