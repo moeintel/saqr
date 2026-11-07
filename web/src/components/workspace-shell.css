@@ -35,6 +35,10 @@
   #workspace-navigation .nav-copy{min-width:0}
   #workspace-navigation .nav-icon{width:18px;height:18px;flex:0 0 18px}
   #workspace-navigation .nav-icon>.saqr-family-icon{width:24px;height:24px}
+  #workspace-navigation #capstone-nav .aixora-strata-nav{display:grid;place-items:center}
+  #workspace-navigation .aixora-strata-nav svg{display:block;width:100%;height:100%}
+  html[data-appearance=dark] .workspace-frame:not(.project-frame) #capstone-nav .aixora-strata-nav,
+  html[data-shell-appearance=dark] .project-frame #capstone-nav .aixora-strata-nav{background:#fbf9f4;border-radius:3px}
   #workspace-navigation .sidebar-toggle{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;padding:4px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--muted);cursor:pointer}
   #workspace-navigation .sidebar-toggle svg{display:block;width:18px;height:18px}
   #workspace-navigation .sidebar-icon-rail{opacity:.28}

@@ -1,4 +1,5 @@
-import {renderAixoraCover} from './assets/aixora/cover-preview.js';
+import {renderAixoraCover} from './assets/aixora/cover-preview.js?v=20261107-strata';
+import {strataLockup} from './assets/aixora/strata-brand.js';
 import {aixoraDocument} from './assets/aixora/document.js?v=20261106-editorial';
 import {aixoraLayout} from './assets/aixora/layout.js?v=20261106-editorial';
 import {aixoraInvestment as aixoraNote} from './assets/aixora/investment-note.js?v=20261107-investment';
@@ -143,8 +144,13 @@ export function mountCapstoneView(root){
   }
 
   async function activate(section){
-    if(section!=='inference-autopilot'||pending)return;
-    const title=root.querySelector('#projects-title');if(title)title.dataset.sourceBlock=aixoraDocument.blocks[0].key;
+    if(section!=='inference-autopilot')return;
+    const title=root.querySelector('#projects-title');
+    if(title){
+      title.dataset.sourceBlock=aixoraDocument.blocks[0].key;
+      if(!title.querySelector('.aixora-strata-lockup'))title.innerHTML=strataLockup+'<span class="aixora-strata-title">AIXORA</span>';
+    }
+    if(pending)return;
     renderContents();if(loaded){fit();return;}
     pending=true;
     try{

@@ -1,3 +1,5 @@
+import {strataSymbol} from './strata-brand.js';
+
 const motifs = [
   ['Profile<br>workloads', '<path d="M3 18h18M4 13l4-4 4 3 7-7"/><circle cx="19" cy="5" r="1.5"/>'],
   ['Evaluate<br>resources', '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01m4-10h6m-6 10h6"/>'],
@@ -11,7 +13,7 @@ export function renderAixoraCover(documentSource) {
   const subtitle = documentSource.blocks[1].html.replace(/^<h2[^>]*>/, '<p class="cover-subtitle">').replace(/<\/h2>$/, '</p>');
   return `<article class="aixora-cover" aria-labelledby="aixora-cover-title">
     <div class="cover-masthead">
-      ${icon('<rect x="7" y="7" width="10" height="10" rx="1.25"/><rect x="10" y="10" width="4" height="4" rx=".5"/><path d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4"/>')}
+      ${strataSymbol}
       <p>Capstone research proposal</p>
     </div>
     <p class="cover-date"><time datetime="2026-11">November 2026</time></p>

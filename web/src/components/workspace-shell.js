@@ -1,3 +1,4 @@
+import {strataSymbol} from '../ai-project/assets/aixora/strata-brand.js';
 import {escapeHtml as e} from '../comparisons/table.js';
 import {currentTitle,workState} from '../cases/presentation.js';
 import {renderWorkspaceControls} from './workspace-controls.js?v=20261015-sidebar-usage';
@@ -55,7 +56,7 @@ export function renderWorkspaceNavigation({project=false}={}) {
           <button id="usage-analyst-nav" type="button" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="nav-copy">Usage Analyst<small>Tokens · calls · coverage</small></span></button>
           <button id="introduction-nav" type="button" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="nav-copy">About</span></button>
           <button id="ai-project-nav" type="button" aria-label="Fall 2026 Project" title="Fall 2026 Project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">Fall 2026 Project<small>Proposal · agents · course map</small></span></button>
-          <button id="capstone-nav" type="button" aria-label="Capstone" title="Capstone"><span class="nav-icon" data-saqr-icon="connections" aria-hidden="true"></span><span class="nav-copy">Capstone<small>AIXORA</small></span></button>
+          <button id="capstone-nav" type="button" aria-label="Capstone" title="Capstone"><span class="nav-icon aixora-strata-nav" aria-hidden="true">${strataSymbol}</span><span class="nav-copy">Capstone<small>AIXORA</small></span></button>
         </nav>
         <div class="nav-foot">
           <button class="workspace-info-toggle" type="button" popovertarget="workspace-info" aria-label="Workspace details" title="Workspace details"><span aria-hidden="true">!</span></button>

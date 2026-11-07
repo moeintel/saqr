@@ -5,6 +5,9 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {renderCapstoneDiagram,capstonePalette} from '../src/ai-project/capstone-diagram.js';
 import {capstoneArchitecture,renderCapstone,renderCapstoneHeader} from '../src/ai-project/capstone-legacy.js';
+import {renderAixoraCover} from '../src/ai-project/assets/aixora/cover-preview.js';
+import {aixoraDocument} from '../src/ai-project/assets/aixora/document.js';
+import {strataSymbol,strataLockup} from '../src/ai-project/assets/aixora/strata-brand.js';
 import {projectEntryPath} from '../src/ai-project/navigation.js';
 import {workspaceLinks,renderWorkspaceNavigation,workspaceHeading} from '../src/components/workspace-shell.js';
 
@@ -47,6 +50,17 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
 test('the AIXORA download asset is the exact approved six-page export',()=>{
   const pdf=readFileSync(new URL('../src/ai-project/assets/aixora/AIXORA_Capstone_Proposal.pdf',import.meta.url));
   assert.equal(createHash('sha256').update(pdf).digest('hex'),'feea98e540726b390b5d0789c77dbd3ec8ebc28dc6bd5af3ec8eeefebbb11c31');
+});
+test('AIXORA cover and both sidebar layouts share the approved Strata artwork',()=>{
+  const fills = svg => [...svg.matchAll(/fill="([^"]+)"/g)].map(match=>match[1]);
+  const colors = ['#742D3E','#173B57','#607784','#96523C'];
+  assert.deepEqual(fills(strataSymbol),colors);
+  assert.deepEqual(fills(strataLockup),[...colors,colors[0]]);
+  assert.ok(renderAixoraCover(aixoraDocument).includes(strataSymbol));
+  for(const project of [false,true]){
+    const capstone = renderWorkspaceNavigation({project}).split('id="capstone-nav"')[1];
+    assert.ok(capstone.includes(strataSymbol));
+  }
 });
 test('Capstone retains safe return navigation and the existing unsaved-work guard',()=>{
   const path=projectEntryPath('/?case=case_saved&view=desk').replace(/#.*$/,'#view=projects&project=inference-autopilot');

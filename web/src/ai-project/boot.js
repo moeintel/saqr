@@ -1,12 +1,12 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
-import {mountCapstoneView} from './capstone.js?v=20261107-aixora-cover';
+import {mountCapstoneView} from './capstone.js?v=20261107-strata';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-hidden-load';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
 import {api} from '../api.js';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261104-project-spaces';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261107-strata';
 import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
 import {bindWorkspaceAiSwitch} from '../components/workspace-ai-switch.js';
 
