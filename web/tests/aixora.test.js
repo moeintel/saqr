@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {compileAixora,inline,buildAixora} from '../scripts/aixora.mjs';
-import {aixoraDocument,aixoraLayout,aixoraBodySections,aixoraNote,renderCapstoneHeader,renderCapstoneNotePage} from '../src/ai-project/capstone.js';
+import {aixoraDocument,aixoraLayout,aixoraBodySections,aixoraNote,renderCapstoneNotePage} from '../src/ai-project/capstone.js';
 import {buildAixoraNote} from '../scripts/aixora-note.mjs';
 import {buildAixoraInvestment} from '../scripts/aixora-investment.mjs';
 import {editions as selectedEditions} from '../../docs/design/aixora-five-editions-2026-11-07/content.js';
@@ -26,7 +26,7 @@ test('the generated projection is reproducible and the replacement header is exa
   await buildAixora({check:true});
   const expected='**AIXORA** is an intelligent, requirements-aware AI infrastructure optimization platform that analyzes AI workloads, evaluates existing computing resources, and recommends optimal execution configurations, parallelism strategies, and GPU allocations. Through agent-assisted decision-making, predictive intelligence, and continuous performance evaluation, the platform aims to improve the efficiency, reliability, and cost-effectiveness of AI training, fine-tuning, inference, and other computing workloads.';
   assert.equal(aixoraDocument.header,expected);
-  assert.ok(renderCapstoneHeader().includes('<strong>AIXORA</strong>'+expected.slice(10)));
+  assert.equal(aixoraDocument.headerHtml,'<strong>AIXORA</strong>'+expected.slice(10));
 });
 test('all section destinations, tables and reference targets are preserved',()=>{
   assert.equal(aixoraDocument.sections.length,17);
@@ -86,23 +86,10 @@ test('the preserved annotated note retains question, core topics, references and
   for(const boundary of ['recommendation mode','High-impact changes require human approval','same underlying optimization methods wherever possible','subject to approved access and resource availability','may be explored through controlled workload changes','not promised capstone outcomes'])assert.ok(html.includes(boundary),boundary);
   for(const arm of ['Existing / default configuration','Native / conventional optimization','AIXORA without agents','AIXORA with agents'])assert.ok(html.includes(arm));
 });
-test('the submission header keeps the source preamble exact and applies the requested single-row credits',()=>{
-  const html=renderCapstoneHeader();
-  assert.ok(html.includes(aixoraDocument.blocks[1].raw.slice(3)));
-  assert.match(html,/Mohammad Abu Jafar/);
-  assert.match(html,/MBZUAI/);
-  assert.doesNotMatch(html,/Mohammad Adnan|Mohamed bin Zayed University/);
+test('the source retains the full institutional and author names',()=>{
   assert.match(aixoraDocument.blocks[3].raw,/Mohammad Adnan Abu Jafar/);
   assert.match(aixoraDocument.blocks[2].raw,/Mohamed bin Zayed University/);
-  assert.match(html,/MAAI Class of 2027 \| MBZUAI/);
-  assert.match(html,/Supervisor/);
-  assert.match(html,/Prof\. Manzoor Khan/);
-  for(const n of [2,5])assert.ok(html.includes('data-source-block="aixora-block-'+n+'"'));
-  assert.equal((html.match(/data-display-variant="short"/g)||[]).length,2);
-  assert.match(html,/MAAI Class of 2027 \| MBZUAI/);
-  assert.doesNotMatch(html,/<br>/);
-  const page=renderCapstoneNotePage(aixoraNote.pages[0],0);
-  assert.doesNotMatch(page,/Investment Memorandum \/ A4 portrait/);
+  assert.doesNotMatch(renderCapstoneNotePage(aixoraNote.pages[0],0),/Investment Memorandum \/ A4 portrait/);
 });
 test('the journey distinguishes agents, services, governed plans, native workloads and the study protocol',()=>{
   const control=annotated.pages[2].html,execution=annotated.pages[3].html;

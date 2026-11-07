@@ -1,5 +1,5 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
-import {mountCapstoneView} from './capstone.js?v=20261107-cover-colors';
+import {mountCapstoneView} from './capstone.js?v=20261107-engineering-study';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-hidden-load';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';

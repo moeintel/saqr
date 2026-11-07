@@ -6,7 +6,7 @@ const motifs = [
 ];
 const icon = drawing => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
 const strataInitial = `<svg class="aixora-strata-symbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <path fill="#742D3E" d="M26 7h12l19 52H46L32 18l-5.3 15.1-11.2 3.1Z"/>
+  <path fill="#173B57" d="M26 7h12l19 52H46L32 18l-5.3 15.1-11.2 3.1Z"/>
   <path fill="#742D3E" d="M5 41 21 36l16 5-16 5Z"/>
   <path fill="#607784" d="M5 48l7-2.2 9 2.8 9-2.8 7 2.2-16 5Z"/>
   <path fill="#96523C" d="m5 54.5 7-2.2 9 2.8 9-2.8 7 2.2-16 5Z"/>
@@ -20,7 +20,7 @@ const strataLetters = `<svg class="cover-strata-letters" viewBox="0 0 226 64" fi
 </svg>`;
 
 export function renderAixoraCover(documentSource) {
-  const artwork = new URL('./cover-gpu-lab.png', import.meta.url).href;
+  const artwork = new URL('./cover-engineering-study.png', import.meta.url).href;
   const subtitle = documentSource.blocks[1].html.replace(/^<h2[^>]*>/, '<p class="cover-subtitle">').replace(/<\/h2>$/, '</p>');
   const introduction = documentSource.headerHtml.replace(' Through ', '</p><p>Through ');
   return `<article class="aixora-cover" aria-labelledby="aixora-cover-title">
@@ -28,7 +28,27 @@ export function renderAixoraCover(documentSource) {
       <p>Capstone research proposal</p>
     </div>
     <p class="cover-date"><time datetime="2026-11">November 2026</time></p>
-    <figure class="cover-art"><img src="${artwork}" width="1024" height="1536" alt="Concept illustration of a GPU accelerator tray in a research lab"></figure>
+    <figure class="cover-art">
+      <img src="${artwork}" width="804" height="1956" alt="Illustrative compute lab with a closed GPU server installed in a ventilated rack">
+      <figcaption class="cover-study">
+        <p class="cover-study-label">Illustrative engineering study</p>
+        <p class="cover-study-title">One workload. One host.</p>
+        <p class="cover-study-note">Same inference model · Same 8-GPU server</p>
+        <table aria-label="Candidate execution and placement plans">
+          <thead><tr><th scope="col">Plan</th><th scope="col">Tensor split</th><th scope="col">GPU placement</th></tr></thead>
+          <tbody>
+            ${[2,4].map((count,index)=>`<tr>
+              <th scope="row">${index===0?'A':'B'}</th>
+              <td>${count}-way</td>
+              <td><div class="cover-gpu-slots" role="img" aria-label="GPUs 0 through ${count-1} selected out of 8">
+                ${Array.from({length:8},(_,slot)=>`<span${slot<count?' class="selected"':''} aria-hidden="true">${slot}</span>`).join('')}
+              </div></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        <p class="cover-study-note">Benchmark latency and GPU-hours</p>
+      </figcaption>
+    </figure>
     <div class="cover-copy">
       <h2 id="aixora-cover-title" aria-label="AIXORA">${strataInitial}${strataLetters}</h2>
       ${subtitle}

@@ -29,19 +29,13 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.equal(workspace.sectionId('inference-autopilot'),'inference-autopilot');
   assert.match(html,/data-active-panel="inference-autopilot"/);
   assert.match(html,/data-capstone-document/);
-  assert.match(html,/data-shared-navigation>/);
-  assert.match(html,/data-capstone-contents/);
-  assert.match(html,/Proposal contents/);
-  const header=html.slice(0,html.indexOf('</header>'));
-  assert.deepEqual([...header.matchAll(/data-project-pdf="([^"]+)"/g)].map(match=>match[1]),[
-    '/src/ai-project/assets/aixora/AIXORA_Capstone_Proposal.pdf'
-  ]);
-  assert.match(header,/data-pdf-filename="AIXORA_Capstone_Proposal\.pdf"/);
-  assert.match(header,/<span data-pdf-label>Download PDF<\/span>/);
-  assert.match(header,/Cover \+ 6 A4 pages/);
-  assert.doesNotMatch(header,/data-download-group hidden/);
-  assert.match(html,/id="sourcing-panel-inference-autopilot" aria-labelledby="projects-title"/);
-  assert.match(html,/id="sourcing-panel-inference-autopilot"[^>]*data-sourcing-panel="inference-autopilot" >/);
+  assert.match(html,/<header class="sourcing-header" hidden>/);
+  assert.match(html,/data-shared-navigation hidden><\/div>/);
+  assert.doesNotMatch(html,/data-capstone-contents|Proposal contents/);
+  assert.match(html,/id="sourcing-panel-inference-autopilot" aria-label="AIXORA capstone proposal"/);
+  assert.match(html,/data-sourcing-panel="inference-autopilot" ><div data-capstone-document><\/div><footer class="capstone-download">/);
+  assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/AIXORA_Capstone_Proposal\.pdf" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
+  assert.doesNotMatch(workspace.render({section:'implementation'}),/<header class="sourcing-header" hidden>/);
   assert.equal((html.match(/role="tab"/g)||[]).length,6);
   assert.doesNotMatch(html,/data-sourcing-tab="inference-autopilot"/);
   assert.match(workspace.render({section:'capstone'}),/data-active-panel="academic"/,'Preserve the earlier academic capstone route');
@@ -50,7 +44,7 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
 });
 test('the AIXORA download asset is the exact approved Strata cover and six-page proposal',()=>{
   const pdf=readFileSync(new URL('../src/ai-project/assets/aixora/AIXORA_Capstone_Proposal.pdf',import.meta.url));
-  assert.equal(createHash('sha256').update(pdf).digest('hex'),'7e439546b951f6f4e73ca3bdc5371fad64be17f1176152b596103d356bbc1426');
+  assert.equal(createHash('sha256').update(pdf).digest('hex'),'8b3fe409ef4ffacd726f4c5fea590e9b1f6316bcba826f6789ac010037235669');
 });
 test('AIXORA cover and both sidebar layouts use their approved Strata artwork',()=>{
   const fills = svg => [...svg.matchAll(/fill="([^"]+)"/g)].map(match=>match[1]);
@@ -61,7 +55,7 @@ test('AIXORA cover and both sidebar layouts use their approved Strata artwork',(
   const title=cover.split('<h2 id="aixora-cover-title" aria-label="AIXORA">')[1].split('</h2>')[0];
   assert.match(title,/class="aixora-strata-symbol"/);
   assert.match(title,/class="cover-strata-letters" viewBox="0 0 226 64"/);
-  assert.deepEqual(fills(title),['#742D3E','#742D3E','#607784','#96523C','#173B57']);
+  assert.deepEqual(fills(title),['#173B57','#742D3E','#607784','#96523C','#173B57']);
   const introduction=cover.split('<div class="cover-introduction"><p>')[1].split('</p></div>')[0];
   assert.equal(introduction.split('</p><p>').length,2);
   assert.equal(introduction.replace('</p><p>',' '),aixoraDocument.headerHtml);
@@ -115,7 +109,6 @@ test('header owns the visible title context and description while the A4 starts 
   assert.ok(!visibleText.includes(capstoneArchitecture.title));
   assert.match(svg,/READ 01–08/);
   assert.doesNotMatch(svg,/data-colour-legend|class="stage-chip"|class="node-accent"/);
-  assert.match(read('ai-project/project-workspace.js'),/data-inference-introduction/);
 });
 test('arrows distinguish approved control, held changes, mutually exclusive serving layouts and token/learning returns',()=>{
   const svg=renderCapstoneDiagram(capstoneArchitecture);
