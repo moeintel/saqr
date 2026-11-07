@@ -1,4 +1,8 @@
 /* Apply the opening's editorial treatment to the four companion sheets. */
+.sheets.aixora-investment {
+  --aixora-prose-size: 15px;
+}
+
 .investment .editorial-sheet .page-title {
   max-width: none;
 }
@@ -67,10 +71,6 @@
 .editorial-sheet .boundary {
   max-width: none;
   background: #f1ece8;
-}
-
-.editorial-sheet :is(.comparison-ladder, .success-box, .horizon-timeline, .investment-close) p,
-.editorial-sheet .boundary {
   font-size: 13px;
 }
 
@@ -91,8 +91,46 @@
   font: 400 10.5px/1.35 var(--sans);
 }
 
-.editorial-sheet :is(.delivery-roadmap p, .scope-bands p, .deliverables li) {
+.investment .hybrid-opening :is(.problem-paragraph, .motivation-method, .joint-visual p),
+.investment .editorial-sheet .page-content p {
+  font-size: var(--aixora-prose-size);
+}
+
+.editorial-sheet .deliverables li {
   font-size: 12px;
+}
+
+.investment #aixora-page-5 .page-content {
+  gap: 11px;
+}
+
+#aixora-page-5 .page-content > section {
+  margin-inline: 0;
+}
+
+#aixora-page-5 .page-content .deliverables > h3 {
+  margin-inline: 0;
+}
+
+#aixora-page-5 .delivery-roadmap {
+  row-gap: 8px;
+}
+
+#aixora-page-5 .delivery-roadmap > li {
+  padding-block-start: 5px !important;
+}
+
+#aixora-page-5 .delivery-roadmap p,
+#aixora-page-5 .scope-bands p {
+  line-height: 1.36;
+}
+
+#aixora-page-5 .scope-bands p {
+  padding-block: 5px;
+}
+
+.investment .editorial-sheet.sources-page .page-content {
+  gap: 15px;
 }
 
 .investment .editorial-sheet.sources-page .page-content .refs {

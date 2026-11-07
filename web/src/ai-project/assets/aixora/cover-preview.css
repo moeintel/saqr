@@ -15,15 +15,7 @@
 
   .cover-masthead {
     position: absolute;
-    inset: 36px auto auto var(--cover-left);
-    display: grid;
-    gap: 20px;
-  }
-
-  .cover-masthead svg {
-    inline-size: 43px;
-    block-size: 43px;
-    color: var(--cover-accent);
+    inset: 38px auto auto var(--cover-left);
   }
 
   .cover-masthead p,
@@ -84,10 +76,27 @@
   }
 
   #aixora-cover-title {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    min-block-size: 85.26px;
     margin: 0 0 18px;
     color: #742d3e;
     font: 400 87px/.98 AixoraInvestmentDisplay, Georgia, serif;
     letter-spacing: -.025em;
+  }
+
+  #aixora-cover-title > .aixora-strata-symbol {
+    flex: none;
+    inline-size: 72px;
+    block-size: 72px;
+    margin-inline-start: -4px;
+  }
+
+  #aixora-cover-title > .cover-strata-letters {
+    flex: none;
+    inline-size: 254.25px;
+    block-size: 72px;
   }
 
   .cover-subtitle {
@@ -97,9 +106,20 @@
   }
 
   .cover-introduction {
-    margin: 36px 0 0;
+    display: grid;
+    gap: 12px;
+    margin-block-start: 26px;
     color: #2b2d2f;
-    font: 400 15px/1.6 Inter, system-ui, sans-serif;
+    font: 400 var(--aixora-prose-size, 15px)/1.53 Inter, system-ui, sans-serif;
+    text-wrap: pretty;
+  }
+
+  .cover-introduction p {
+    margin: 0;
+  }
+
+  .cover-introduction p + p {
+    color: #44505a;
   }
 
   .cover-motifs {

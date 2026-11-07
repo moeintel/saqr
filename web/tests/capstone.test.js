@@ -50,14 +50,21 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
 });
 test('the AIXORA download asset is the exact approved Strata cover and six-page proposal',()=>{
   const pdf=readFileSync(new URL('../src/ai-project/assets/aixora/AIXORA_Capstone_Proposal.pdf',import.meta.url));
-  assert.equal(createHash('sha256').update(pdf).digest('hex'),'810ca5a82e35281cc4a9e0c2d4099eab209085be69986ce85d29defb36a21fdb');
+  assert.equal(createHash('sha256').update(pdf).digest('hex'),'7e439546b951f6f4e73ca3bdc5371fad64be17f1176152b596103d356bbc1426');
 });
-test('AIXORA cover and both sidebar layouts share the approved Strata artwork',()=>{
+test('AIXORA cover and both sidebar layouts use their approved Strata artwork',()=>{
   const fills = svg => [...svg.matchAll(/fill="([^"]+)"/g)].map(match=>match[1]);
   const colors = ['#742D3E','#173B57','#607784','#96523C'];
   assert.deepEqual(fills(strataSymbol),colors);
   assert.deepEqual(fills(strataLockup),[...colors,colors[0]]);
-  assert.ok(renderAixoraCover(aixoraDocument).includes(strataSymbol));
+  const cover=renderAixoraCover(aixoraDocument);
+  const title=cover.split('<h2 id="aixora-cover-title" aria-label="AIXORA">')[1].split('</h2>')[0];
+  assert.match(title,/class="aixora-strata-symbol"/);
+  assert.match(title,/class="cover-strata-letters" viewBox="0 0 226 64"/);
+  assert.deepEqual(fills(title),['#742D3E','#742D3E','#607784','#96523C','#173B57']);
+  const introduction=cover.split('<div class="cover-introduction"><p>')[1].split('</p></div>')[0];
+  assert.equal(introduction.split('</p><p>').length,2);
+  assert.equal(introduction.replace('</p><p>',' '),aixoraDocument.headerHtml);
   for(const project of [false,true]){
     const capstone = renderWorkspaceNavigation({project}).split('id="capstone-nav"')[1];
     assert.ok(capstone.includes(strataSymbol));
