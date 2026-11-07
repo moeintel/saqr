@@ -29,6 +29,13 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.match(html,/data-shared-navigation>/);
   assert.match(html,/data-capstone-contents/);
   assert.match(html,/Proposal contents/);
+  const header=html.slice(0,html.indexOf('</header>'));
+  assert.deepEqual([...header.matchAll(/data-project-pdf="([^"]+)"/g)].map(match=>match[1]),[
+    '/src/ai-project/assets/aixora/AIXORA_Capstone_Proposal.pdf'
+  ]);
+  assert.match(header,/data-pdf-filename="AIXORA_Capstone_Proposal\.pdf"/);
+  assert.match(header,/<span data-pdf-label>Download PDF<\/span>/);
+  assert.doesNotMatch(header,/data-download-group hidden/);
   assert.match(html,/id="sourcing-panel-inference-autopilot" aria-labelledby="projects-title"/);
   assert.match(html,/id="sourcing-panel-inference-autopilot"[^>]*data-sourcing-panel="inference-autopilot" >/);
   assert.equal((html.match(/role="tab"/g)||[]).length,6);
@@ -36,6 +43,10 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.match(workspace.render({section:'capstone'}),/data-active-panel="academic"/,'Preserve the earlier academic capstone route');
   assert.equal(workspaceHeading({page:'capstone'}).title,'Capstone');
   assert.equal(workspaceHeading({page:'project'}).title,'Fall 2026 Project');
+});
+test('the AIXORA download asset is the exact approved six-page export',()=>{
+  const pdf=readFileSync(new URL('../src/ai-project/assets/aixora/AIXORA_Capstone_Proposal.pdf',import.meta.url));
+  assert.equal(createHash('sha256').update(pdf).digest('hex'),'feea98e540726b390b5d0789c77dbd3ec8ebc28dc6bd5af3ec8eeefebbb11c31');
 });
 test('Capstone retains safe return navigation and the existing unsaved-work guard',()=>{
   const path=projectEntryPath('/?case=case_saved&view=desk').replace(/#.*$/,'#view=projects&project=inference-autopilot');
