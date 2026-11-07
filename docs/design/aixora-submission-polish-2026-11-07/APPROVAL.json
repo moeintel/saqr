@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-07",
+  "authority": "Seven explicit user browser annotations on the running AIXORA page.",
+  "baseline_main": "9f5b7255",
+  "changes": [
+    {
+      "comment": 1,
+      "before": "Header title and introduction inset 68px from the A4 edge.",
+      "after": "Title, slogan, paragraph and credits align with the outer A4 edge."
+    },
+    {
+      "comment": 2,
+      "before": "Multi-row program, proposer/date and supervisor credits.",
+      "after": "One row: MAAI Class of 2027 | MBZUAI; Proposed by Mohammad Abu Jafar; November 2026; Supervisor Prof. Manzoor Khan."
+    },
+    {
+      "comment": 3,
+      "before": "Investment Memorandum / A4 portrait on each paper running head.",
+      "after": "Remove the format label from all six running heads; retain AIXORA and the architecture heading."
+    },
+    {
+      "comment": 4,
+      "before": "Opening lead is larger and narrower than the body paragraph.",
+      "after": "Consistent body reading width, aligned left/right edges and restrained lead typography; wording unchanged."
+    },
+    {
+      "comment": 5,
+      "before": "660px HOW/WHERE comparison.",
+      "after": "580px centered comparison with equal sibling widths."
+    },
+    {
+      "comment": 6,
+      "before": "Text-only customer/value/risk hypotheses.",
+      "after": "Decorative person/chart/shield icons between the labels and headings in all three columns."
+    },
+    {
+      "comment": 7,
+      "before": "Research question between thin horizontal rules.",
+      "after": "Inset quotation with a restrained tint, burgundy quote mark and left rule, and readable serif text; exact question unchanged."
+    }
+  ],
+  "representations": [
+    "Native AIXORA header renderer and isolated header stylesheet",
+    "Native paper renderer and isolated paper stylesheet",
+    "AI Project stylesheet inclusion",
+    "Focused source/markup preservation checks",
+    "Current runbook and dated implementation status",
+    "Main and closed private UI deployment on port 4363"
+  ],
+  "preserved": [
+    "Approved opening headline and every paper body word",
+    "Original manuscript/header Markdown, prior editions and styles",
+    "Complete 51-detail architecture and six Explore destinations",
+    "Master v3.1, core, study protocols and existing PDFs",
+    "Private case state, permissions, stopped allowances and runtime controls"
+  ],
+  "pdf_export": "Not included; review HTML before any newly requested export."
+}

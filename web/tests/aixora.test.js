@@ -86,7 +86,7 @@ test('the preserved annotated note retains question, core topics, references and
   for(const boundary of ['recommendation mode','High-impact changes require human approval','same underlying optimization methods wherever possible','subject to approved access and resource availability','may be explored through controlled workload changes','not promised capstone outcomes'])assert.ok(html.includes(boundary),boundary);
   for(const arm of ['Existing / default configuration','Native / conventional optimization','AIXORA without agents','AIXORA with agents'])assert.ok(html.includes(arm));
 });
-test('the header shortens only the requested identity displays and keeps the source preamble exact',()=>{
+test('the submission header keeps the source preamble exact and applies the requested single-row credits',()=>{
   const html=renderCapstoneHeader();
   assert.ok(html.includes(aixoraDocument.blocks[1].raw.slice(3)));
   assert.match(html,/Mohammad Abu Jafar/);
@@ -94,11 +94,16 @@ test('the header shortens only the requested identity displays and keeps the sou
   assert.doesNotMatch(html,/Mohammad Adnan|Mohamed bin Zayed University/);
   assert.match(aixoraDocument.blocks[3].raw,/Mohammad Adnan Abu Jafar/);
   assert.match(aixoraDocument.blocks[2].raw,/Mohamed bin Zayed University/);
-  assert.match(html,/Capstone Research Proposal/);
+  assert.match(html,/MAAI Class of 2027 \| MBZUAI/);
   assert.match(html,/Supervisor/);
   assert.match(html,/Prof\. Manzoor Khan/);
   for(const n of [2,5])assert.ok(html.includes('data-source-block="aixora-block-'+n+'"'));
   assert.equal((html.match(/data-display-variant="short"/g)||[]).length,2);
+  assert.match(html,/MAAI Class of 2027 \| MBZUAI/);
+  assert.doesNotMatch(html,/<br>/);
+  const page=renderCapstoneNotePage(aixoraNote.pages[0],0);
+  assert.doesNotMatch(page,/Investment Memorandum \/ A4 portrait/);
+  assert.equal((page.match(/class="hypothesis-icon"/g)||[]).length,3);
 });
 test('the journey distinguishes agents, services, governed plans, native workloads and the study protocol',()=>{
   const control=annotated.pages[2].html,execution=annotated.pages[3].html;
@@ -126,7 +131,7 @@ test('the selected Investment Memorandum is reproduced exactly with six native A
     assert.equal(html.split('id="'+section.id+'"').length-1,1);
     assert.match(html,/data-capstone-heading tabindex="-1"/);
     assert.ok(html.includes(String(index+1).padStart(2,'0')+' / 6'));
-    assert.ok(html.includes('<div class="page-content">'+page.html+'</div>'));
+    assert.ok(html.replace(/<span class="hypothesis-icon">[\s\S]*?<\/span>/g,'').includes('<div class="page-content">'+page.html+'</div>'));
     assert.doesNotMatch(html,/<script\b|on(?:click|load|error)=/i);
   }
   const html=aixoraNote.pages.map(p=>p.html).join('');

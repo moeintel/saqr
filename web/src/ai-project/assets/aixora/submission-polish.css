@@ -1,0 +1,14 @@
+/* Submission polish. Paper wording, architecture and A4 geometry are preserved. */
+.investment .opening .page-content>section:first-child :is(.lead,.measure){max-width:none;text-align:justify;text-align-last:left}
+.investment .opening .lead{font:500 13.4px/1.5 var(--sans);color:var(--ink,#2b2d2f);margin-bottom:8px}
+.investment .joint-visual{width:580px;max-width:100%;margin-inline:auto;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:12px}
+.investment .joint-visual section{padding:13px 12px}
+.investment .commercial-gates{gap:24px;padding-block:12px}
+.investment .commercial-gates .micro{display:block}
+.investment .hypothesis-icon{display:block;width:22px;height:22px;margin:8px 0 7px;color:var(--wine)}
+.investment .hypothesis-icon svg{display:block;width:22px;height:22px}
+.investment .commercial-gates h3{margin-top:0}
+.investment .opening .research-question{position:relative;max-width:none;margin:0;border-block:0;border-left:2px solid var(--wine);background:#f1ece8;padding:14px 18px 15px}
+.investment .opening .research-question::before{content:"“";position:absolute;left:15px;top:9px;font:42px/1 Georgia,serif;color:var(--wine)}
+.investment .opening .research-question .micro{display:block;padding-left:27px;font-size:8.5px;letter-spacing:.05em}
+.investment .opening .research-question p{font:400 18px/1.35 AixoraInvestmentDisplay,Georgia,serif;color:var(--navy);margin:10px 0 0;text-align:left;text-wrap:pretty}

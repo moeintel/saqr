@@ -1,6 +1,7 @@
 import {aixoraDocument} from './assets/aixora/document.js?v=20261106-editorial';
 import {aixoraLayout} from './assets/aixora/layout.js?v=20261106-editorial';
 import {aixoraInvestment as aixoraNote} from './assets/aixora/investment-note.js?v=20261107-investment';
+import {noteIcon} from './assets/aixora/annotated-note.js';
 export {aixoraDocument,aixoraLayout};
 export {aixoraNote};
 export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-note-'+(index+1),title:page.short}));
@@ -9,13 +10,15 @@ export function renderCapstoneNotePage(spec,index){
   const title=spec.title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const heading=index===0?'h1':'h2';
   const label='<'+heading+' class="page-title" id="aixora-note-'+(index+1)+'" data-capstone-heading tabindex="-1">'+title+'</'+heading+'>';
-  return '<header class="run-head"><strong>AIXORA</strong>'+(spec.architecture?label:'')+'<span>Investment Memorandum / A4 portrait</span></header><div class="page-body">'+(spec.architecture?'':'<p class="page-kicker">'+spec.kicker+'</p>'+label)+'<div class="page-content">'+spec.html+'</div></div><footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</strong></footer>';
+  const icons={'CUSTOMER HYPOTHESIS':'person','VALUE HYPOTHESIS':'chart','RISK TO THE THESIS':'shield'};
+  const body=spec.html.replace(/<span class="micro">(CUSTOMER HYPOTHESIS|VALUE HYPOTHESIS|RISK TO THE THESIS)<\/span>/g,(match,name)=>match+'<span class="hypothesis-icon">'+noteIcon(icons[name])+'</span>');
+  return '<header class="run-head"><strong>AIXORA</strong>'+(spec.architecture?label:'')+'</header><div class="page-body">'+(spec.architecture?'':'<p class="page-kicker">'+spec.kicker+'</p>'+label)+'<div class="page-content">'+body+'</div></div><footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</strong></footer>';
 }
 
 export function renderCapstoneHeader(){
   const block=(index,className)=>aixoraDocument.blocks[index-1].html.replace(/^<([a-z0-9]+)/,'<$1 class="'+className+'"');
-  const program=block(3,'capstone-header-program').replace(' data-source-block="aixora-block-3"',' data-display-variant="short"').replace('Mohamed bin Zayed University of Artificial Intelligence','MBZUAI').replace('</strong><br>','</strong>');
-  const owner=block(4,'capstone-header-owner').replace(' data-source-block="aixora-block-4"',' data-display-variant="short"').replace('Mohammad Adnan Abu Jafar','Mohammad Abu Jafar');
+  const program='<p class="capstone-header-program" data-display-variant="short"><strong>MAAI Class of 2027 | MBZUAI</strong></p>';
+  const owner='<p class="capstone-header-owner" data-display-variant="short"><span>Proposed by</span><strong>Mohammad Abu Jafar</strong><time datetime="2026-11">November 2026</time></p>';
   return block(2,'capstone-header-slogan')+'<p class="capstone-header-description">'+aixoraDocument.headerHtml+'</p><div class="capstone-header-credits">'+program+owner+'<p class="capstone-header-supervisor"><span>Supervisor</span><strong>Prof. Manzoor Khan</strong></p></div>'+block(5,'capstone-header-source-rule');
 }
 
@@ -27,7 +30,7 @@ export function mountCapstoneView(root){
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
   const pages=owner.createElement('main');pages.className='sheets aixora-pages aixora-investment investment';pages.setAttribute('aria-label','AIXORA · Investment Memorandum');
-  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment'].map(path=>{
+  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
