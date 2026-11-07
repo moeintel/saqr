@@ -131,9 +131,11 @@ test('the selected Investment Memorandum is reproduced exactly with six native A
     assert.equal(html.split('id="'+section.id+'"').length-1,1);
     assert.match(html,/data-capstone-heading tabindex="-1"/);
     assert.ok(html.includes(String(index+1).padStart(2,'0')+' / 6'));
-    const body=html.split('<div class="page-content">')[1].split('</div></div><footer')[0];
-    const paragraphs=value=>[...value.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/g)].map(match=>match[0]);
-    assert.deepEqual(paragraphs(body),paragraphs(page.html),'Every original paragraph remains exact');
+    if(!page.architecture){
+      const body=html.split('<div class="page-content">')[1].split('</div></div><footer')[0];
+      const paragraphs=value=>[...value.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/g)].map(match=>match[0]);
+      assert.deepEqual(paragraphs(body),paragraphs(page.html),'Every original paragraph remains exact');
+    }
     assert.doesNotMatch(html,/<script\b|on(?:click|load|error)=/i);
   }
   const html=aixoraNote.pages.map(p=>p.html).join('');
@@ -142,14 +144,17 @@ test('the selected Investment Memorandum is reproduced exactly with six native A
   assert.ok(html.includes(aixoraDocument.blocks[25].html.replace(/<[^>]+>/g,'')));
   for(const block of aixoraDocument.blocks.slice(199,205))assert.equal(html.split(block.html).length-1,1);
 });
-test('the adopted portrait architecture retains all 51 mapped details and native internal links',()=>{
+test('the adopted Control Tower Classic retains all 51 mapped details and native internal links',()=>{
   const page=aixoraNote.pages[2],html=renderCapstoneNotePage(page,2);
   assert.equal(page.architecture,true);
   assert.equal(aixoraNote.architecture.length,51);
   for(const entry of aixoraNote.architecture)assert.equal(html.split('data-arch="'+entry.id+'"').length-1,1,entry.id);
-  assert.equal((html.match(/class="portrait-stage(?: |")/g)||[]).length,4);
-  assert.ok(html.indexOf('data-arch="master"')<html.indexOf('class="portrait-agent-list"'));
-  for(const phrase of ['Human approval for high-impact changes','Prototype: recommendation mode','subject to approved access / resource availability','GPU placement ≠ per-request worker routing','PLANNED RESEARCH COMPARISONS','PRODUCT HORIZON','no unrestricted capstone production changes'])assert.ok(html.includes(phrase),phrase);
+  assert.match(html,/class="architecture tower tower-classic"/);
+  assert.match(html,/<h3 class="classic-page-title">From workload requirements to a validated execution plan<\/h3>/);
+  assert.equal((html.match(/class="stage /g)||[]).length,4);
+  assert.equal((html.match(/aria-controls="classic-architecture-detail" aria-haspopup="dialog"/g)||[]).length,51);
+  assert.ok(html.indexOf('data-arch="master"')<html.indexOf('class="agents"'));
+  for(const phrase of ['High-impact changes require approval','RECOMMENDATION MODE','access pending','Placement ≠ request routing','Research comparisons','Product horizon','Joint optimization and additional agent value remain unproven.'])assert.ok(html.includes(phrase),phrase);
   for(const target of ['map-requirements','map-gpus'])assert.equal(html.split('id="'+target+'"').length-1,1);
   assert.equal((html.match(/href="#map-gpus"/g)||[]).length,2);
   assert.equal((html.match(/href="#map-requirements"/g)||[]).length,1);

@@ -1,0 +1,1796 @@
+/* Approved Control Tower Classic map styles from preview b6a95e9b, scoped to page 3. */
+.classic-sheet .architecture {
+  --canvas: #f3f0e8;
+  --paper: #fbf9f4;
+  --navy: #173b57;
+  --wine: #742d3e;
+  --ink: #2b2d2f;
+  --muted: #6d6b67;
+  --rule: #d6d8d5;
+  --blue: #eef2f5;
+  --rose: #f4edef;
+  --green: #35594c;
+  --green-tint: #eef2ed;
+  --gold: #89651f;
+  --sans: Inter, system-ui, -apple-system, sans-serif;
+  --mono: SFMono-Regular,Consolas,monospace;
+}
+
+.classic-sheet * {
+  box-sizing: border-box;
+}
+
+.classic-sheet button {
+  font: inherit;
+}
+
+.classic-sheet button,
+.classic-sheet a {
+  touch-action: manipulation;
+}
+
+.classic-sheet button {
+  cursor: pointer;
+}
+
+.classic-sheet button:focus-visible,
+.classic-sheet a:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 3px;
+}
+
+.classic-sheet a {
+  color: var(--wine);
+}
+
+.classic-sheet .architecture {
+  font: 11.8px/1.24 var(--sans);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.classic-sheet .stage {
+  min-width: 0px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 9px 10px;
+  background: var(--paper);
+}
+
+.classic-sheet .stage-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  min-width: 0px;
+}
+
+.classic-sheet .stage-number {
+  font: 600 10px/22px var(--mono);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  text-align: center;
+  color: var(--navy);
+  background: var(--blue);
+  flex: 0 0 auto;
+}
+
+.classic-sheet .stage-head h3 {
+  font-size: 13.2px;
+  line-height: 1.25;
+  margin: 0px;
+  color: var(--navy);
+}
+
+.classic-sheet .stage-head > small {
+  font: 8px/1.35 var(--mono);
+  margin-left: auto;
+  color: var(--muted);
+  text-align: right;
+  max-width: 150px;
+}
+
+.classic-sheet .glyph {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: var(--wine);
+}
+
+.classic-sheet .glyph svg {
+  width: 100%;
+  height: 100%;
+}
+
+.classic-sheet .stage-head > .glyph {
+  width: 18px;
+  height: 18px;
+}
+
+.classic-sheet .node {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0px;
+  min-width: 0px;
+  text-align: left;
+  padding: 0px;
+  display: flex;
+  gap: 6px;
+  align-items: start;
+  border-radius: 3px;
+  user-select: text;
+}
+
+.classic-sheet .node:hover {
+  background: rgb(233, 231, 224);
+}
+
+.classic-sheet .node .glyph {
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+}
+
+.classic-sheet .node-copy {
+  display: block;
+  min-width: 0px;
+}
+
+.classic-sheet .node strong {
+  display: block;
+  color: var(--navy);
+  font-size: 11.8px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.classic-sheet .node .caption {
+  display: block;
+  font-size: 11.3px;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.classic-sheet .input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 14px;
+}
+
+.classic-sheet .input-row .node strong {
+  font-size: 11.5px;
+}
+
+.classic-sheet .input-row .caption {
+  font-size: 10.9px;
+}
+
+.classic-sheet .connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: var(--wine);
+  height: 11px;
+}
+
+.classic-sheet .connector > span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.classic-sheet .connector small {
+  font: 7.8px/1.2 var(--mono);
+  color: var(--muted);
+}
+
+.classic-sheet .control {
+  border-top: 2px solid var(--navy);
+}
+
+.classic-sheet .actor-hierarchy {
+  max-width: 610px;
+  margin: 0px auto 8px;
+}
+
+.classic-sheet .master-node {
+  max-width: 380px;
+  margin: 0px auto;
+  justify-content: center;
+  text-align: center;
+  padding: 5px 12px;
+  border: 1px solid rgb(193, 205, 212);
+  background: var(--blue);
+  border-radius: 5px;
+}
+
+.classic-sheet .master-node .caption {
+  font-size: 11.3px;
+}
+
+.classic-sheet .parent-link {
+  display: block;
+  height: 12px;
+  font-size: 15px;
+  line-height: 12px;
+  text-align: center;
+  color: var(--navy);
+}
+
+.classic-sheet .agents {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.classic-sheet .agents .node {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.classic-sheet .agents .caption {
+  font-size: 10.9px;
+}
+
+.classic-sheet .group-label {
+  font: 8.3px/1.3 var(--mono);
+  color: var(--wine);
+  letter-spacing: 0.025em;
+  margin: 0px 0px 5px;
+}
+
+.classic-sheet .group-label > span {
+  color: var(--muted);
+  margin-left: 7px;
+  font-size: 8px;
+}
+
+.classic-sheet .service-suite {
+  border-block: 1px solid var(--rule);
+  padding: 6px 0px;
+  margin-bottom: 7px;
+}
+
+.classic-sheet .services {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr 1.1fr 1.1fr;
+  gap: 9px;
+}
+
+.classic-sheet .services .node {
+  display: block;
+}
+
+.classic-sheet .services .node .glyph {
+  float: left;
+  margin: 1px 4px 0px 0px;
+}
+
+.classic-sheet .services .node strong {
+  font-size: 11.2px;
+  line-height: 1.2;
+}
+
+.classic-sheet .services .caption {
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+
+.classic-sheet .decision-flow {
+  display: grid;
+  grid-template-columns: 1fr 8px 1.25fr 8px 1.15fr 8px 1.1fr;
+  gap: 5px;
+  align-items: start;
+  margin-bottom: 6px;
+}
+
+.classic-sheet .decision-flow .node strong {
+  font-size: 11.4px;
+}
+
+.classic-sheet .decision-flow .caption {
+  font-size: 10.4px;
+  line-height: 1.2;
+}
+
+.classic-sheet .flow-arrow {
+  color: var(--wine);
+  align-self: center;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.classic-sheet .examples {
+  margin-bottom: 6px;
+}
+
+.classic-sheet .examples > div {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 10px;
+}
+
+.classic-sheet .examples .node strong,
+.classic-sheet .examples .caption {
+  font-size: 10.5px;
+  line-height: 1.23;
+}
+
+.classic-sheet .examples .group-label {
+  font-size: 7.7px;
+  margin-bottom: 3px;
+}
+
+.classic-sheet .approval {
+  position: relative;
+  background: var(--green-tint);
+  border-left: 2px solid var(--green);
+  padding: 6px 8px 19px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 13px;
+}
+
+.classic-sheet .approval .node strong {
+  font-size: 11px;
+}
+
+.classic-sheet .approval .caption {
+  font-size: 10.6px;
+  line-height: 1.2;
+}
+
+.classic-sheet .failure-route {
+  position: absolute;
+  left: 29px;
+  bottom: 4px;
+  font: 8px/1.2 var(--mono);
+  color: var(--wine);
+}
+
+.classic-sheet .execution {
+  border-top: 2px solid var(--wine);
+}
+
+.classic-sheet .paths {
+  display: grid;
+  gap: 6px;
+}
+
+.classic-sheet .workload-path > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.classic-sheet .workload-path h4 {
+  font: 600 9px/1.3 var(--mono);
+  color: var(--wine);
+  margin: 0px;
+}
+
+.classic-sheet .workload-path .output-node {
+  display: block;
+  text-align: right;
+}
+
+.classic-sheet .output-node strong {
+  display: inline;
+  font-size: 9.4px;
+  margin: 0px 2px;
+}
+
+.classic-sheet .path-nodes {
+  display: grid;
+  grid-template-columns: 1fr 8px 0.85fr 8px 1.1fr 8px 1.1fr 8px 0.85fr 32px;
+  gap: 4px;
+  align-items: stretch;
+}
+
+.classic-sheet .training .path-nodes {
+  grid-template-columns: 1fr 8px 1.6fr 8px 1.2fr 32px;
+}
+
+.classic-sheet .path-nodes > .node {
+  display: block;
+  padding: 5px 6px;
+  background: var(--blue);
+  border-radius: 4px;
+}
+
+.classic-sheet .training .path-nodes > .node {
+  background: var(--rose);
+}
+
+.classic-sheet .path-nodes .node strong {
+  font-size: 10.8px;
+}
+
+.classic-sheet .path-nodes .caption {
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+
+.classic-sheet .pool-arrow {
+  font: 8.3px/1.3 var(--mono);
+  align-self: center;
+  color: var(--wine);
+  text-align: center;
+}
+
+.classic-sheet .brand {
+  display: block;
+  max-width: 100%;
+  height: 17px;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+  margin: 0px 0px 3px;
+  flex: 0 0 auto;
+}
+
+.classic-sheet .brand.vllm {
+  height: 17px;
+  max-width: 44px;
+}
+
+.classic-sheet .brand.pytorch {
+  height: 13px;
+  max-width: 76px;
+}
+
+.classic-sheet .brand.kubernetes {
+  height: 17px;
+  width: 17px;
+  margin: 0px;
+}
+
+.classic-sheet .brand.nvidia {
+  width: 76px;
+  height: auto;
+  margin: 0px;
+}
+
+.classic-sheet .fleet {
+  display: grid;
+  grid-template-columns: 1.25fr 0.6fr 1.1fr;
+  gap: 13px;
+  align-items: center;
+  border-block: 1px solid var(--rule);
+  padding: 6px 0px;
+  margin-top: 6px;
+}
+
+.classic-sheet .fleet-brand {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.classic-sheet .fleet .node strong {
+  font-size: 10.9px;
+}
+
+.classic-sheet .fleet .caption {
+  font-size: 10.4px;
+  line-height: 1.2;
+}
+
+.classic-sheet .gpu-bank {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+
+.classic-sheet .gpu-bank > span {
+  border: 1px solid rgb(183, 194, 200);
+  border-radius: 3px;
+  color: var(--navy);
+  text-align: center;
+  font: 8.5px/14px var(--mono);
+  background: rgb(255, 255, 255);
+}
+
+.classic-sheet .learning {
+  background: var(--green-tint);
+  border-color: rgb(203, 213, 205);
+}
+
+.classic-sheet .learning .stage-head {
+  margin-bottom: 4px;
+}
+
+.classic-sheet .learning .stage-head .glyph {
+  color: var(--green);
+}
+
+.classic-sheet .learning .stage-number {
+  color: var(--green);
+  background: var(--paper);
+}
+
+.classic-sheet .feedback {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.classic-sheet .feedback .node strong {
+  font-size: 11px;
+}
+
+.classic-sheet .feedback .caption {
+  font-size: 10.7px;
+  line-height: 1.2;
+}
+
+.classic-sheet .return-link {
+  display: block;
+  font: 8px/1.3 var(--mono);
+  color: var(--green);
+  text-align: right;
+  margin-top: 4px;
+  text-decoration: none;
+}
+
+.classic-sheet .study {
+  border-top: 1px solid rgb(170, 183, 192);
+  padding-top: 6px;
+}
+
+.classic-sheet .study-arms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin-bottom: 5px;
+}
+
+.classic-sheet .study-arms .node strong {
+  font-size: 11px;
+}
+
+.classic-sheet .protocol {
+  display: block;
+}
+
+.classic-sheet .protocol strong {
+  display: inline;
+  font-size: 10.5px;
+  margin-right: 5px;
+}
+
+.classic-sheet .protocol .caption {
+  display: inline;
+  font-size: 10.4px;
+  line-height: 1.25;
+}
+
+.classic-sheet .horizon {
+  background: rgb(240, 238, 231);
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
+.classic-sheet .compatible {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.25fr;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.classic-sheet .inline-node {
+  display: inline;
+  line-height: 1.2;
+}
+
+.classic-sheet .inline-node .node-copy {
+  display: inline;
+}
+
+.classic-sheet .inline-node strong,
+.classic-sheet .inline-node .caption {
+  display: inline;
+  font-size: 10.3px;
+  line-height: 1.22;
+  margin-right: 3px;
+}
+
+.classic-sheet .future-notes {
+  display: block;
+}
+
+.classic-sheet .future-notes > .node:not(:last-child)::after {
+  content: " · ";
+  color: var(--muted);
+}
+
+.classic-sheet .hypothesis {
+  border-top: 1px solid var(--wine);
+  padding-top: 4px;
+}
+
+.classic-sheet .hypothesis .node strong,
+.classic-sheet .hypothesis .caption {
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+
+.classic-sheet .tower {
+  gap: 7px;
+}
+
+.classic-sheet .two-planes {
+  display: grid;
+  grid-template-columns: 1.18fr 26px 1fr;
+  align-items: start;
+}
+
+.classic-sheet .tower .control,
+.classic-sheet .tower .execution {
+  min-height: 0px;
+  border-radius: 5px;
+  padding: 8px;
+}
+
+.classic-sheet .tower .control {
+  background: rgb(245, 247, 247);
+}
+
+.classic-sheet .tower .stage-head {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.classic-sheet .tower .stage-head h3 {
+  font-size: 12.5px;
+}
+
+.classic-sheet .tower .stage-head > small {
+  flex-basis: 100%;
+  max-width: none;
+  text-align: left;
+  margin: 0px 0px 0px 27px;
+}
+
+.classic-sheet .tower .stage-head > .glyph {
+  display: none;
+}
+
+.classic-sheet .tower .actor-hierarchy {
+  margin-bottom: 8px;
+}
+
+.classic-sheet .tower .master-node {
+  padding: 5px;
+}
+
+.classic-sheet .tower .agents {
+  gap: 7px;
+}
+
+.classic-sheet .tower .agents .node {
+  display: block;
+  padding: 4px 2px;
+}
+
+.classic-sheet .tower .agents .node > .glyph {
+  float: left;
+  margin-right: 4px;
+}
+
+.classic-sheet .tower .agents .node strong {
+  font-size: 10.9px;
+}
+
+.classic-sheet .tower .agents .caption {
+  font-size: 10.5px;
+}
+
+.classic-sheet .tower .services {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+
+.classic-sheet .tower .services .node {
+  display: flex;
+  gap: 5px;
+}
+
+.classic-sheet .tower .services .node-copy {
+  display: inline;
+}
+
+.classic-sheet .tower .services strong,
+.classic-sheet .tower .services .caption {
+  display: inline;
+  margin-right: 4px;
+  font-size: 10.8px;
+  line-height: 1.25;
+}
+
+.classic-sheet .tower .services .node .glyph {
+  float: none;
+  flex: 0 0 auto;
+}
+
+.classic-sheet .tower .group-label > span {
+  display: block;
+  margin-left: 0px;
+  margin-top: 2px;
+}
+
+.classic-sheet .tower .decision-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 3px 0px;
+}
+
+.classic-sheet .tower .decision-flow > .flow-arrow {
+  display: none;
+}
+
+.classic-sheet .tower .decision-flow .node strong,
+.classic-sheet .tower .decision-flow .caption {
+  display: inline;
+  font-size: 10.6px;
+  line-height: 1.24;
+  margin-right: 4px;
+}
+
+.classic-sheet .tower .examples > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.classic-sheet .tower .examples .node strong,
+.classic-sheet .tower .examples .caption {
+  display: inline;
+  font-size: 10.4px;
+  margin-right: 5px;
+}
+
+.classic-sheet .tower .approval {
+  grid-template-columns: 1fr;
+  gap: 7px;
+  padding: 6px 6px 18px;
+}
+
+.classic-sheet .tower .approval .caption {
+  font-size: 10.6px;
+}
+
+.classic-sheet .plan-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  align-self: center;
+  color: var(--wine);
+  font-size: 25px;
+}
+
+.classic-sheet .plan-bridge span {
+  font: 7px/1.4 var(--mono);
+  text-align: center;
+}
+
+.classic-sheet .tower .paths {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.classic-sheet .tower .workload-path > header {
+  display: block;
+}
+
+.classic-sheet .tower .workload-path h4 {
+  font-size: 8.2px;
+}
+
+.classic-sheet .tower .output-node {
+  margin-top: 3px;
+}
+
+.classic-sheet .tower .path-nodes,
+.classic-sheet .tower .training .path-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.classic-sheet .tower .path-nodes > .node {
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.classic-sheet .tower .path-nodes .node-copy {
+  display: block;
+}
+
+.classic-sheet .tower .path-nodes .node strong,
+.classic-sheet .tower .path-nodes .caption {
+  display: inline;
+  font-size: 10.7px;
+  line-height: 1.25;
+  margin-right: 4px;
+}
+
+.classic-sheet .tower .path-nodes > .flow-arrow {
+  align-self: center;
+  font-size: 10px;
+  transform: rotate(90deg);
+  height: 5px;
+  line-height: 5px;
+}
+
+.classic-sheet .tower .pool-arrow {
+  align-self: center;
+  font-size: 8px;
+}
+
+.classic-sheet .tower .brand.vllm {
+  height: 14px;
+  margin: 0px;
+}
+
+.classic-sheet .tower .brand.pytorch {
+  width: 57px;
+  height: auto;
+  margin: 0px;
+}
+
+.classic-sheet .tower .fleet {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: stretch;
+}
+
+.classic-sheet .tower .fleet-brand {
+  grid-template-columns: 65px 1fr;
+  gap: 8px;
+}
+
+.classic-sheet .tower .brand.nvidia {
+  width: 65px;
+}
+
+.classic-sheet .tower .fleet .caption,
+.classic-sheet .tower .fleet .node strong {
+  font-size: 10.5px;
+}
+
+.classic-sheet .tower .gpu-bank {
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.classic-sheet .tower .stage.learning .stage-head > .glyph {
+  display: inline-flex;
+}
+
+.classic-sheet .tower .compatible {
+  grid-template-columns: 1fr 1.2fr 1.25fr;
+}
+
+.classic-sheet .tower .learning .stage-head {
+  flex-wrap: nowrap;
+}
+
+.classic-sheet .tower .feedback {
+  gap: 12px;
+}
+
+.classic-sheet .architecture {
+  gap: 5px;
+}
+
+.classic-sheet .stage {
+  padding: 7px 10px;
+}
+
+.classic-sheet .stage-head {
+  margin-bottom: 6px;
+}
+
+.classic-sheet .stage-number {
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+}
+
+.classic-sheet .actor-hierarchy {
+  margin-bottom: 7px;
+}
+
+.classic-sheet .agents .node {
+  align-items: center;
+  padding: 5px 4px;
+}
+
+.classic-sheet .agents .caption {
+  display: none;
+}
+
+.classic-sheet .service-suite {
+  padding: 6px 0px;
+}
+
+.classic-sheet .services .caption {
+  display: none;
+}
+
+.classic-sheet .services .node {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.classic-sheet .services .node .glyph {
+  float: none;
+  margin: 0px;
+  flex: 0 0 auto;
+}
+
+.classic-sheet .services .node strong {
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+
+.classic-sheet .examples .node strong {
+  display: none;
+}
+
+.classic-sheet .examples .caption {
+  font-size: 11px;
+  line-height: 1.25;
+  margin: 0px;
+}
+
+.classic-sheet .examples .node {
+  display: block;
+}
+
+.classic-sheet .path-nodes > .node {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.classic-sheet .path-nodes .brand.vllm {
+  width: 31px;
+  height: 17px;
+  margin: 0px;
+}
+
+.classic-sheet .path-nodes .brand.pytorch {
+  width: 51px;
+  height: 15px;
+  margin: 0px;
+}
+
+.classic-sheet .path-nodes .node strong {
+  font-size: 11px;
+}
+
+.classic-sheet .path-nodes .caption {
+  font-size: 11px;
+}
+
+.classic-sheet .feedback .node {
+  display: block;
+}
+
+.classic-sheet .feedback .node > .glyph {
+  display: none;
+}
+
+.classic-sheet .feedback .node strong {
+  font-size: 11.5px;
+}
+
+.classic-sheet .feedback .caption {
+  font-size: 11.1px;
+}
+
+.classic-sheet .compatible .node strong {
+  display: none;
+}
+
+.classic-sheet .compatible .caption {
+  font-size: 10.9px;
+}
+
+.classic-sheet .hypothesis .node strong,
+.classic-sheet .hypothesis .caption {
+  font-size: 10.9px;
+}
+
+.classic-sheet .horizon .group-label {
+  margin-bottom: 5px;
+}
+
+.classic-sheet .fleet {
+  grid-template-columns: 1.3fr 0.5fr 1.05fr;
+  gap: 10px;
+}
+
+.classic-sheet .fleet-brand {
+  grid-template-columns: 65px 1fr;
+}
+
+.classic-sheet .brand.nvidia {
+  width: 65px;
+}
+
+.classic-sheet .tower .agents .caption {
+  display: none;
+}
+
+.classic-sheet .tower .services .caption {
+  display: inline;
+}
+
+.classic-sheet .tower .examples .node strong {
+  display: none;
+}
+
+.classic-sheet .tower .path-nodes .node strong,
+.classic-sheet .tower .path-nodes .caption {
+  font-size: 11px;
+}
+
+.classic-sheet .tower .services strong,
+.classic-sheet .tower .services .caption {
+  font-size: 11px;
+}
+
+.classic-sheet .tower .compatible .node strong {
+  display: none;
+}
+
+.classic-sheet .architecture {
+  gap: 4px;
+}
+
+.classic-sheet .parent-link {
+  position: relative;
+  font-size: 0px;
+  height: 12px;
+}
+
+.classic-sheet .parent-link::before {
+  content: "";
+  position: absolute;
+  left: 16.66%;
+  right: 16.66%;
+  top: 6px;
+  border-top: 1px solid rgb(154, 170, 182);
+}
+
+.classic-sheet .parent-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0px;
+  height: 6px;
+  border-left: 1px solid rgb(154, 170, 182);
+}
+
+.classic-sheet .agents .node {
+  position: relative;
+}
+
+.classic-sheet .agents .node::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  height: 6px;
+  border-left: 1px solid rgb(154, 170, 182);
+}
+
+.classic-sheet .two-planes {
+  grid-template-columns: 1.18fr 42px 1fr;
+}
+
+.classic-sheet .plan-bridge span {
+  font-size: 7.5px;
+  line-height: 1.5;
+}
+
+.classic-sheet .brand.kubernetes {
+  width: 14px;
+  height: 14px;
+}
+
+.classic-sheet .future-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+}
+
+.classic-sheet .future-notes > .node:not(:last-child)::after {
+  content: none;
+}
+
+.classic-sheet .master-node {
+  background: rgb(240, 232, 232);
+  box-shadow: inset 2px 0 var(--wine);
+}
+
+.classic-sheet .node:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 3px;
+}
+
+.classic-sheet :is(.route, .tower) .decision-flow [data-arch="joint-step"] strong {
+  color: var(--wine);
+}
+
+.classic-sheet :is(.route, .tower) .examples > div,
+.classic-sheet :is(.route, .tower) .example-setups {
+  display: grid;
+  gap: 5px;
+}
+
+.classic-sheet :is(.route, .tower) .example-operator {
+  place-self: center;
+  color: var(--wine);
+  font: 600 10px/1.2 var(--mono);
+}
+
+.classic-sheet :is(.route, .tower) .examples .node {
+  background: var(--blue);
+  border-inline-start: 2px solid rgb(163, 181, 194);
+  padding: 2px 6px;
+}
+
+.classic-sheet :is(.route, .tower) .examples [data-arch="example-placement"] {
+  background: rgb(242, 238, 232);
+  border-inline-start-color: rgb(181, 156, 114);
+}
+
+.classic-sheet :is(.route, .tower) .examples .node strong {
+  display: block;
+}
+
+.classic-sheet :is(.route, .tower) .examples > .group-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font: 600 11px/1.2 var(--sans);
+  color: var(--wine);
+}
+
+.classic-sheet :is(.route, .tower) .examples > .group-label > span {
+  margin-inline-start: 0px;
+  font: 9px/1.2 var(--sans);
+  text-align: right;
+}
+
+.classic-sheet .closing-notes {
+  display: grid;
+  grid-template-columns: minmax(0px, 1.62fr) minmax(0px, 1.83fr) minmax(0px, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding-inline: var(--content-indent, 24px);
+}
+
+.classic-sheet .closing-notes > :is(.study, .horizon, .hypothesis) {
+  margin: 0px;
+  padding-block-start: 4px;
+}
+
+.classic-sheet .closing-notes :is(.group-label, .hypothesis strong) {
+  color: var(--navy);
+  font: 600 11px/1.2 var(--sans);
+}
+
+.classic-sheet .closing-notes .group-label > span {
+  display: block;
+  margin: 2px 0px 0px;
+  font: 8px/1.2 var(--mono);
+}
+
+.classic-sheet .closing-notes .study-arms {
+  grid-template-columns: repeat(2, minmax(0px, 1fr));
+  gap: 5px 4px;
+  margin-block-end: 4px;
+}
+
+.classic-sheet .closing-notes .study-arms .node {
+  padding: 2px 3px;
+  background: rgb(242, 238, 232);
+  border-block-start: 1px solid var(--rule);
+}
+
+.classic-sheet .closing-notes .study-arms .node:nth-child(n+3) {
+  background: var(--blue);
+  border-block-start-color: rgb(163, 181, 194);
+}
+
+.classic-sheet .closing-notes .study-arms strong {
+  text-wrap: balance;
+}
+
+.classic-sheet .closing-notes .protocol {
+  text-wrap: pretty;
+}
+
+.classic-sheet .closing-notes > .horizon {
+  background: transparent;
+  border-block-start: 1px solid rgb(181, 156, 114);
+  border-radius: 0px;
+  padding-inline: 0px;
+  padding-block-end: 0px;
+}
+
+.classic-sheet .closing-notes > .horizon > .group-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.classic-sheet .closing-notes > .horizon > .group-label > span {
+  margin: 0px;
+}
+
+.classic-sheet .closing-notes .horizon-content {
+  background: rgb(242, 238, 232);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.classic-sheet .closing-notes .compatible {
+  grid-template-columns: minmax(0px, 1fr);
+  gap: 1px;
+  margin-block-end: 3px;
+}
+
+.classic-sheet .closing-notes .compatible .node strong {
+  display: inline;
+  margin-inline: 0px 4px;
+  font-size: 10.4px;
+}
+
+.classic-sheet .closing-notes .compatible :is([data-arch="future-training"], [data-arch="future-coordination"]) strong {
+  display: block;
+}
+
+.classic-sheet .closing-notes .future-notes {
+  display: grid;
+  grid-template-columns: minmax(0px, 0.9fr) minmax(0px, 1.1fr);
+  gap: 1px 6px;
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 2px;
+}
+
+.classic-sheet .closing-notes .future-notes .node {
+  text-wrap: balance;
+}
+
+.classic-sheet .closing-notes > .hypothesis > .node {
+  display: block;
+  inline-size: 100%;
+}
+
+.classic-sheet .closing-notes .hypothesis :is(.node-copy, strong, .caption) {
+  display: block;
+}
+
+.classic-sheet .closing-notes .hypothesis strong {
+  margin-inline: 0px;
+}
+
+.classic-sheet .closing-notes .hypothesis .caption {
+  margin-inline: 0px;
+  margin-block-start: 5px;
+  padding: 3px 7px;
+  background: var(--rose);
+  border-inline-start: 2px solid var(--wine);
+  text-wrap: pretty;
+}
+
+.classic-sheet .tower .examples > .group-label {
+  display: block;
+}
+
+.classic-sheet .tower .examples > .group-label > span {
+  text-align: start;
+}
+
+.classic-sheet .tower .examples > div {
+  grid-template-columns: 14px minmax(0px, 1fr);
+  gap: 3px 5px;
+}
+
+.classic-sheet .tower .example-setups {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0px, 1.16fr) 14px minmax(0px, 0.84fr);
+}
+
+.classic-sheet .tower .example-setups :is(strong, .caption) {
+  margin-inline-end: 0px;
+}
+
+.classic-sheet .tower .examples [data-arch="example-placement"] strong {
+  display: inline;
+}
+
+.classic-sheet .tower-classic {
+  --blue: #eee9dc;
+  gap: 10px;
+}
+
+.classic-sheet .tower-classic .inputs {
+  background: rgb(242, 238, 232);
+}
+
+.classic-sheet .tower-classic .stage-head {
+  flex-wrap: nowrap;
+}
+
+.classic-sheet .tower-classic .inputs .stage-head {
+  margin-bottom: 8px;
+}
+
+.classic-sheet .tower-classic .stage-head > small {
+  flex-basis: auto;
+  max-width: 150px;
+  margin-left: auto;
+  text-align: right;
+}
+
+.classic-sheet .tower-classic .stage-number {
+  background: rgb(104, 85, 72);
+  border: 2px solid var(--paper);
+  color: rgb(255, 255, 255);
+  font-size: 8px;
+  line-height: 16px;
+}
+
+.classic-sheet .tower-classic .learning .stage-number {
+  background: var(--green);
+}
+
+.classic-sheet .tower-classic .two-planes {
+  align-items: stretch;
+}
+
+.classic-sheet .tower-classic .control {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgb(247, 244, 237);
+}
+
+.classic-sheet .tower-classic .actor-hierarchy {
+  margin-inline: 0px;
+}
+
+.classic-sheet .tower-classic :is(.services, .decision-flow) {
+  row-gap: 6px;
+}
+
+.classic-sheet .tower-classic .services {
+  --detail-label-width: 136px;
+}
+
+.classic-sheet .tower-classic .decision-flow {
+  --detail-label-width: 66px;
+  align-items: stretch;
+}
+
+.classic-sheet .tower-classic :is(.services, .decision-flow) .node ~ .node {
+  border-block-start: 1px solid rgb(229, 223, 211);
+  padding-block-start: 2px;
+}
+
+.classic-sheet .tower-classic .decision-flow > .node::before {
+  content: "↓";
+  flex: 0 0 10px;
+  color: var(--wine);
+  font: 10px/1.3 var(--sans);
+  text-align: center;
+}
+
+.classic-sheet .tower-classic .decision-flow > .node:first-child::before {
+  content: "•";
+}
+
+.classic-sheet .tower-classic .evidence-cue {
+  margin: 3px 0px 0px;
+  color: var(--green);
+  font: 8.5px/1.2 var(--sans);
+}
+
+.classic-sheet .tower-classic .input-row .node {
+  align-items: center;
+  padding-inline: 5px;
+  background: var(--paper);
+}
+
+.classic-sheet .tower-classic :is(.input-row, .feedback) .node > .glyph {
+  inline-size: 28px;
+  block-size: 28px;
+  margin: 0px;
+}
+
+.classic-sheet .tower-classic .examples > div {
+  grid-template-columns: minmax(0px, 1.25fr) 13px minmax(0px, 0.98fr) 9px minmax(0px, 0.99fr);
+  gap: 3px;
+}
+
+.classic-sheet .tower-classic .example-setups {
+  display: contents;
+}
+
+.classic-sheet .tower-classic .examples .node {
+  padding-inline: 4px;
+}
+
+.classic-sheet .tower-classic .example-setups .node {
+  border-inline-start-color: rgb(182, 165, 139);
+}
+
+.classic-sheet .tower-classic .examples .node strong {
+  display: block;
+  margin-inline-end: 0px;
+}
+
+.classic-sheet .tower-classic .examples .caption {
+  display: block;
+  margin: 0px;
+  text-wrap: balance;
+}
+
+.classic-sheet .tower-classic .examples :is([data-arch="example-inference"], [data-arch="example-training"]) .caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 3px;
+}
+
+.classic-sheet .tower-classic .examples .caption-item {
+  max-inline-size: 100%;
+  padding-inline: 2px;
+  background: var(--paper);
+  border-radius: 2px;
+  overflow-wrap: anywhere;
+}
+
+.classic-sheet .tower-classic .execution {
+  --execution-box-width: 70%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.classic-sheet .tower-classic :is(.path-nodes, .fleet, .execution > .evidence-cue) {
+  inline-size: var(--execution-box-width);
+  margin-inline: auto;
+}
+
+.classic-sheet .tower-classic .workload-path .path-nodes {
+  gap: 1px;
+}
+
+.classic-sheet .tower-classic .workload-path > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.classic-sheet .tower-classic .output-node {
+  margin-top: 0px;
+}
+
+.classic-sheet .tower-classic .path-nodes > .node {
+  gap: 3px;
+  padding: 2px 5px;
+}
+
+.classic-sheet .tower-classic .path-nodes {
+  --detail-label-width: 70px;
+  --detail-column-gap: 4px;
+}
+
+.classic-sheet .tower-classic .execution .node > :is(.brand, .brand-set),
+.classic-sheet .tower-classic .path-nodes .node > .glyph {
+  order: 1;
+  margin: 0px 0px 0px auto;
+  flex: 0 0 auto;
+}
+
+.classic-sheet .tower-classic .path-nodes .brand {
+  object-position: right center;
+}
+
+.classic-sheet .tower-classic .path-nodes .brand.nvidia {
+  inline-size: 37px;
+}
+
+.classic-sheet .tower-classic .path-nodes .brand.dynamo {
+  inline-size: 17px;
+  block-size: 17px;
+}
+
+.classic-sheet .tower-classic .path-nodes .brand.vllm {
+  inline-size: 18px;
+}
+
+.classic-sheet .tower-classic .path-nodes .brand.pytorch {
+  inline-size: 49px;
+}
+
+.classic-sheet .tower-classic .brand-set {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.classic-sheet .tower-classic .brand-set > .brand {
+  inline-size: 14px;
+  block-size: 14px;
+  margin: 0px;
+}
+
+.classic-sheet .tower-classic .fleet {
+  padding: 3px;
+  gap: 3px;
+  border: 0px;
+  border-radius: 4px;
+  background: var(--green-tint);
+}
+
+.classic-sheet .tower-classic .fleet-brand {
+  position: relative;
+  display: block;
+}
+
+.classic-sheet .tower-classic .fleet-brand > .brand {
+  position: absolute;
+  inset: 0px 0px auto auto;
+  inline-size: 48px;
+  block-size: 12px;
+  object-position: right center;
+}
+
+.classic-sheet .tower-classic .fleet-brand .node strong {
+  padding-inline-end: 53px;
+}
+
+.classic-sheet .tower-classic .gpu-bank {
+  grid-template-columns: repeat(4, minmax(0px, 1fr));
+  gap: 2px 3px;
+}
+
+.classic-sheet .tower-classic .gpu-bank > span {
+  line-height: 11px;
+}
+
+.classic-sheet .tower-classic [data-arch="fleet-policy"] .caption {
+  display: none;
+}
+
+.classic-sheet .tower-classic .supporting {
+  margin-block-start: 4px;
+}
+
+.classic-sheet .tower-classic .support-scope {
+  margin: 0px;
+  color: var(--muted);
+  font: 8px/1.3 var(--mono);
+}
+
+.classic-sheet .tower-classic .supporting .node {
+  padding-block: 1px;
+  background: rgb(240, 238, 231);
+}
+
+.classic-sheet .tower-classic .supporting .caption {
+  text-wrap: balance;
+}
+
+.classic-sheet .tower-classic .learning {
+  display: grid;
+  grid-template-columns: minmax(0px, 1fr) auto;
+  align-items: center;
+  row-gap: 6px;
+  padding-block: 5px;
+}
+
+.classic-sheet .tower-classic .learning .stage-head {
+  margin-bottom: 0px;
+}
+
+.classic-sheet .tower-classic .learning .return-link {
+  grid-area: 1 / 2;
+  margin-top: 0px;
+}
+
+.classic-sheet .tower-classic .feedback {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0px, 1fr) 14px minmax(0px, 1fr) 14px minmax(0px, 1fr);
+  gap: 7px;
+}
+
+.classic-sheet .tower-classic .feedback > .node {
+  display: flex;
+  align-items: center;
+  padding: 1px 5px;
+  background: var(--paper);
+  border: 1px solid rgb(210, 223, 215);
+}
+
+.classic-sheet .tower-classic .feedback > .node > .glyph {
+  display: inline-flex;
+  color: var(--green);
+}
+
+.classic-sheet .tower-classic :is(.input-row, .feedback) .node-copy {
+  align-self: flex-start;
+}
+
+.classic-sheet .tower-classic .feedback > .flow-arrow {
+  justify-self: center;
+  color: var(--green);
+  font-size: 12px;
+}
+
+.classic-sheet .tower-classic .closing-notes {
+  grid-template-columns: minmax(0px, 1.73fr) minmax(0px, 2.35fr) minmax(0px, 0.94fr);
+  align-items: stretch;
+  gap: 0px;
+  margin-block-start: 23px;
+  padding: 5px 0px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+}
+
+.classic-sheet .tower-classic .study-arms .node:nth-child(n+3) {
+  border-block-start-color: rgb(182, 165, 139);
+}
+
+.classic-sheet .tower-classic .study > .group-label,
+.classic-sheet .tower-classic .study-contrasts {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.classic-sheet .tower-classic .study > .group-label > span {
+  margin: 0px;
+}
+
+.classic-sheet .tower-classic .study-arms {
+  grid-template-columns: repeat(4, minmax(0px, max-content));
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.classic-sheet .tower-classic .study-arms .node strong {
+  font-size: 10px;
+  text-wrap: wrap;
+}
+
+.classic-sheet .tower-classic .study-contrasts {
+  margin: 0px 0px 4px;
+  color: var(--muted);
+  font: 8px/1.3 var(--mono);
+}
+
+.classic-sheet .tower-classic .study-contrasts strong {
+  color: var(--navy);
+}
+
+.classic-sheet .tower-classic .closing-notes > :is(.study, .horizon, .hypothesis) {
+  border-block-start: 0px;
+  padding: 0px 8px;
+}
+
+.classic-sheet .tower-classic .closing-notes > * + * {
+  border-inline-start: 1px solid var(--rule);
+}
+
+.classic-sheet .tower-classic .horizon-content {
+  border: 1px solid rgb(220, 210, 195);
+}
+
+.classic-sheet .tower-classic .compatible > .node {
+  display: block;
+  padding: 2px 4px;
+}
+
+.classic-sheet .tower-classic .compatible > .node + .node {
+  border-block-start: 1px solid var(--rule);
+}
+
+.classic-sheet .tower-classic .compatible {
+  --detail-label-width: 112px;
+}
+
+.classic-sheet .tower-classic :is(.services, .decision-flow, .path-nodes, .compatible) .node-copy {
+  display: grid;
+  grid-template-columns: var(--detail-label-width) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--detail-column-gap, 6px);
+}
+
+.classic-sheet .tower-classic :is(.services, .decision-flow, .path-nodes, .compatible) .node :is(strong, .caption) {
+  display: block;
+  margin: 0px;
+}
+
+.classic-sheet .tower-classic .horizon-kicker {
+  margin: 2px 0px;
+  padding-block-start: 2px;
+  border-block-start: 1px solid var(--rule);
+  color: var(--muted);
+  font: 600 8px/1.2 var(--mono);
+}
+
+.classic-sheet .tower-classic .future-notes {
+  grid-template-columns: minmax(0px, 0.85fr) minmax(0px, 1.15fr);
+  border-block-start: 0px;
+  padding-block-start: 0px;
+}
+
+:host .classic-sheet .page-body {
+  inset: 108px 28px 41px;
+}
+
+.classic-sheet .classic-page-title {
+  position: absolute;
+  inset: 54px 28px auto;
+  margin: 0;
+  color: var(--navy);
+  font: 600 23px/1.15 Inter, system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+
+.classic-sheet .pool-arrow {
+  margin: 0;
+  text-decoration: none;
+}
+
+@media screen {
+  /* Preserve the approved line breaks when the reader fits the A4 to its column. */
+  .classic-sheet .architecture {
+    inline-size: calc(210mm - 58px);
+    zoom: calc(1 / var(--assignment-screen-scale, 1));
+    transform: scale(var(--assignment-screen-scale, 1));
+    transform-origin: top left;
+  }
+}
+
+.classic-sheet .node:focus-visible {
+  z-index: 1;
+}
+
+#classic-architecture-detail {
+  width: min(560px, calc(100% - 36px));
+}
+
+#classic-architecture-detail .classic-detail-source {
+  font: 10px/1.5 var(--mono);
+  color: var(--muted);
+}
