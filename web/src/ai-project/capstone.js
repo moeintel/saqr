@@ -4,15 +4,28 @@ import {aixoraInvestment as aixoraNote} from './assets/aixora/investment-note.js
 import {noteIcon} from './assets/aixora/annotated-note.js';
 export {aixoraDocument,aixoraLayout};
 export {aixoraNote};
-export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-note-'+(index+1),title:page.short}));
+const proposalGuide=[
+  {title:'Problem & motivation',description:'Why this problem matters',kicker:'PROBLEM / MOTIVATION / RESEARCH QUESTION'},
+  {title:'Proposed solution',description:'Workflows, inputs and outputs',kicker:'PROPOSED SOLUTION / WORKLOAD DECISIONS'},
+  {title:'System architecture',description:'Agents, services and execution',kicker:'SYSTEM ARCHITECTURE'},
+  {title:'Research & evaluation',description:'Comparisons, measures and success',kicker:'RESEARCH METHOD / EVALUATION PLAN'},
+  {title:'Delivery & scope',description:'Phases, deliverables and boundaries',kicker:'DELIVERY PLAN / DELIVERABLES & SCOPE'},
+  {title:'Existing tools & references',description:'Related work and future direction',kicker:'EXISTING TOOLS / FUTURE DIRECTION / REFERENCES'}
+];
+export const aixoraBodySections=aixoraNote.pages.map((page,index)=>({id:'aixora-note-'+(index+1),...proposalGuide[index]}));
 
 export function renderCapstoneNotePage(spec,index){
   const title=spec.title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const heading=index===0?'h1':'h2';
   const label='<'+heading+' class="page-title" id="aixora-note-'+(index+1)+'" data-capstone-heading tabindex="-1">'+title+'</'+heading+'>';
   const icons={'CUSTOMER HYPOTHESIS':'person','VALUE HYPOTHESIS':'chart','RISK TO THE THESIS':'shield'};
-  const body=spec.html.replace(/<span class="micro">(CUSTOMER HYPOTHESIS|VALUE HYPOTHESIS|RISK TO THE THESIS)<\/span>/g,(match,name)=>match+'<span class="hypothesis-icon">'+noteIcon(icons[name])+'</span>');
-  return '<header class="run-head"><strong>AIXORA</strong>'+(spec.architecture?label:'')+'</header><div class="page-body">'+(spec.architecture?'':'<p class="page-kicker">'+spec.kicker+'</p>'+label)+'<div class="page-content">'+body+'</div></div><footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</strong></footer>';
+  let body=spec.html.replace(/<span class="micro">(CUSTOMER HYPOTHESIS|VALUE HYPOTHESIS|RISK TO THE THESIS)<\/span>/g,(match,name)=>match+'<span class="hypothesis-icon">'+noteIcon(icons[name])+'</span>');
+  if(index===0){
+    body=body.replace('<p class="lead">','<h3 class="proposal-topic" id="aixora-problem" tabindex="-1">Problem</h3><p class="lead">')
+      .replace(/(<blockquote class="investment-statement">[\s\S]*?<\/blockquote>)/,'<section class="proposal-motivation"><h3 class="proposal-topic" id="aixora-motivation" tabindex="-1">Motivation</h3>$1</section>')
+      .replace('<blockquote class="research-question">','<blockquote id="aixora-research-question" tabindex="-1" class="research-question">');
+  }
+  return '<header class="run-head"><strong>AIXORA</strong>'+(spec.architecture?label:'')+'</header><div class="page-body">'+(spec.architecture?'':'<p class="page-kicker">'+aixoraBodySections[index].kicker+'</p>'+label)+'<div class="page-content">'+body+'</div></div><footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+String(index+1).padStart(2,'0')+' / '+aixoraNote.pages.length+'</strong></footer>';
 }
 
 export function renderCapstoneHeader(){
@@ -48,19 +61,27 @@ export function mountCapstoneView(root){
       const link=owner.createElement('a');link.href='#'+section.id;link.dataset.capstoneJump=section.id;
       link.setAttribute('aria-label',section.title);
       const number=owner.createElement('span');number.textContent=section.title==='Selected References'?'R':String(index+1).padStart(2,'0');
-      const title=owner.createElement('span');title.textContent=section.title.replace(/^\d+\.\s*/, '');link.append(number,title);nav.append(link);
+      const copy=owner.createElement('span'),title=owner.createElement('strong'),description=owner.createElement('small');
+      title.textContent=section.title;description.textContent=section.description;copy.append(title,description);link.append(number,copy);nav.append(link);
+      if(index===0){
+        const shortcuts=owner.createElement('div');shortcuts.className='capstone-topic-shortcuts';
+        for(const [id,label] of [['aixora-motivation','Motivation'],['aixora-research-question','Research question']]){
+          const topic=owner.createElement('a');topic.href='#'+id;topic.dataset.capstoneTopicJump=id;topic.textContent=label;shortcuts.append(topic);
+        }
+        nav.append(shortcuts);
+      }
     }
     const count=root.querySelector('[data-capstone-pages]');
-    if(count&&loaded)count.textContent=host.dataset.pageCount+' pages · Investment Memorandum';
+    if(count&&loaded)count.textContent=host.dataset.pageCount+' pages';
   }
   root.addEventListener('capstone-navigation-updated',renderContents);
   root.addEventListener('click',event=>{
-    const link=event.target.closest('[data-capstone-jump]');if(!link)return;
+    const link=event.target.closest('[data-capstone-jump],[data-capstone-topic-jump]');if(!link)return;
     event.preventDefault();
-    const target=shadow.getElementById(link.dataset.capstoneJump);if(!target)return;
-    root._capstoneAnchor=target;target.focus({preventScroll:true});
+    const target=shadow.getElementById(link.dataset.capstoneTopicJump||link.dataset.capstoneJump);if(!target)return;
+    root._capstoneAnchor=target.closest('.sheet')?.querySelector('[data-capstone-heading]')||target;target.focus({preventScroll:true});
     const offset=Math.max(root.querySelector('.sourcing-header')?.getBoundingClientRect().bottom||0,owner.querySelector('#workspace-header')?.getBoundingClientRect().bottom||0)+20;
-    const paper=target.closest('.sheet')||target;
+    const paper=link.dataset.capstoneTopicJump?target:(target.closest('.sheet')||target);
     window.scrollTo({top:Math.max(0,paper.getBoundingClientRect().top+window.scrollY-offset),behavior:'instant'});
     root._proposalReader?.refresh();
   });

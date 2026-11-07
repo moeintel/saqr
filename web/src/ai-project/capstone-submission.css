@@ -10,3 +10,15 @@
 #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .capstone-header-owner>strong{font-weight:500!important;color:#2b2d2f!important;letter-spacing:0!important}
 #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .capstone-header-owner time{padding-left:7px;border-left:1px solid #d6d8d5;color:#6d6b67}
 #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="inference-autopilot"] .capstone-header-supervisor>strong{font-weight:500!important}
+
+/* Proposal contents use plain section names and exact subsection jumps. */
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-capstone-contents] a[data-capstone-jump]{align-items:start;padding-block:6px!important}
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-capstone-contents] a[data-capstone-jump] strong{display:block;font-size:11.5px;line-height:1.35;font-weight:600}
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-capstone-contents] a[data-capstone-jump] small{display:block;margin-top:2px;font-size:9.5px;line-height:1.4;color:#6d6b67}
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] .capstone-topic-shortcuts{display:flex;flex-wrap:wrap;gap:4px 12px;margin:1px 0 7px 18px}
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] .capstone-topic-shortcuts a{display:inline!important;padding:0!important;border:0!important;font:10px/1.5 Inter,system-ui,sans-serif!important;color:#742d3e!important;text-decoration:underline;text-underline-offset:3px}
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] .capstone-topic-shortcuts a:focus-visible{outline:2px solid #742d3e;outline-offset:3px}
+
+/* One scroll owner uses the available desktop rail height. */
+body.global-view #main-content .sourcing-workspace[data-active-panel="inference-autopilot"] .sourcing-panels>.sourcing-navigation{max-height:calc(100dvh - var(--sourcing-index-top,300px) - 18px)!important}
+#main-content .sourcing-workspace[data-active-panel="inference-autopilot"] [data-capstone-contents]{max-height:none!important;overflow:visible!important}

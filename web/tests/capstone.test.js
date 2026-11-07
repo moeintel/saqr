@@ -28,7 +28,7 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.match(html,/data-capstone-document/);
   assert.match(html,/data-shared-navigation>/);
   assert.match(html,/data-capstone-contents/);
-  assert.match(html,/Explore the project/);
+  assert.match(html,/Proposal contents/);
   assert.match(html,/id="sourcing-panel-inference-autopilot" aria-labelledby="projects-title"/);
   assert.match(html,/id="sourcing-panel-inference-autopilot"[^>]*data-sourcing-panel="inference-autopilot" >/);
   assert.equal((html.match(/role="tab"/g)||[]).length,6);

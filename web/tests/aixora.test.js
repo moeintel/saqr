@@ -127,11 +127,13 @@ test('the selected Investment Memorandum is reproduced exactly with six native A
   assert.ok(aixoraNote.pages.every(p=>p.format==='a4'));
   for(const [index,page] of aixoraNote.pages.entries()){
     const section=aixoraBodySections[index],html=renderCapstoneNotePage(page,index);
-    assert.equal(section.title,page.short);
+    assert.ok(section.title && section.description && section.kicker);
     assert.equal(html.split('id="'+section.id+'"').length-1,1);
     assert.match(html,/data-capstone-heading tabindex="-1"/);
     assert.ok(html.includes(String(index+1).padStart(2,'0')+' / 6'));
-    assert.ok(html.replace(/<span class="hypothesis-icon">[\s\S]*?<\/span>/g,'').includes('<div class="page-content">'+page.html+'</div>'));
+    const body=html.split('<div class="page-content">')[1].split('</div></div><footer')[0];
+    const paragraphs=value=>[...value.matchAll(/<p\b[^>]*>[\s\S]*?<\/p>/g)].map(match=>match[0]);
+    assert.deepEqual(paragraphs(body),paragraphs(page.html),'Every original paragraph remains exact');
     assert.doesNotMatch(html,/<script\b|on(?:click|load|error)=/i);
   }
   const html=aixoraNote.pages.map(p=>p.html).join('');
@@ -151,4 +153,12 @@ test('the adopted portrait architecture retains all 51 mapped details and native
   for(const target of ['map-requirements','map-gpus'])assert.equal(html.split('id="'+target+'"').length-1,1);
   assert.equal((html.match(/href="#map-gpus"/g)||[]).length,2);
   assert.equal((html.match(/href="#map-requirements"/g)||[]).length,1);
+});
+
+test('proposal contents expose the academic sections and unique direct topic targets',()=>{
+  assert.deepEqual(aixoraBodySections.map(s=>s.title),['Problem & motivation','Proposed solution','System architecture','Research & evaluation','Delivery & scope','Existing tools & references']);
+  const opening=renderCapstoneNotePage(aixoraNote.pages[0],0);
+  for(const id of ['aixora-problem','aixora-motivation','aixora-research-question'])assert.equal(opening.split('id="'+id+'"').length-1,1,id);
+  assert.match(opening,/>Problem<\/h3>/);
+  assert.match(opening,/>Motivation<\/h3>/);
 });

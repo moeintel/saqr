@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-07",
+  "user_request": "can i get a better explore the project naming, also i cant tell where is the problem, motiviatoin ..etc",
+  "baseline_main": "ffb6ac47",
+  "before": "Explore the project with investment-oriented labels; page 1 has no explicit Problem/Motivation headings. Compact desktop inherits a 180px rail cap.",
+  "after": "Proposal contents with six plain proposal-section labels, one-line descriptions, direct Motivation/Research question jumps, matching page kickers and explicit Problem/Motivation signposts. The rail uses available height with one scroll owner.",
+  "primary_labels": [
+    "Problem & motivation",
+    "Proposed solution",
+    "System architecture",
+    "Research & evaluation",
+    "Delivery & scope",
+    "Existing tools & references"
+  ],
+  "affected": [
+    "Native AIXORA contents/header rail template",
+    "Native reader section metadata, topic targets and scroll handling",
+    "Scoped paper/rail presentation styles",
+    "Focused navigation and paragraph-preservation tests",
+    "Current runbook/status and closed private 4363 UI"
+  ],
+  "preserved": [
+    "Original paragraph wording, approved page titles and header",
+    "Architecture map, all 51 details and original references",
+    "Original manuscript/header and selected six-page source data",
+    "Master v3.1, sourcing core and study protocols",
+    "Private case state, stopped allowance and existing PDFs"
+  ],
+  "PDFs": "No generation; design review remains in HTML."
+}
