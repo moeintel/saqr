@@ -36,7 +36,9 @@ test('all settings and specialist headings use the same header contract',()=>{
   const group=settingsGroups.find(g=>g.pages.includes(id));const h=workspaceHeading({page:'settings',settingsPage:id,settingsTab:group.id});assert.equal(h.title,'Settings');assert.equal(h.description,'Your workspace, connected services and research controls.');assert.equal(h.eyebrow,'Saqr / Settings');
  }
  for(const name of ['Sourcing Brief Agent','Market Research Agent','Qualification Agent','Outreach & Negotiation Agent','Commercial Intelligence Agent'])assert.equal(workspaceHeading({page:'case',agentName:name,current:{title:'Saved context'}}).title,name);
- assert.deepEqual(workspaceHeading({page:'desk'},sourcingDeskHeading([])),{eyebrow:'',title:'COMMAND',description:''});
+ assert.deepEqual(workspaceHeading({page:'desk'},sourcingDeskHeading([])),{
+  eyebrow:'Saqr / Command',title:'COMMAND',description:'Work with a specialist, or let the Lead coordinate your case.'
+ });
 });
 test('header updates only text, retaining controls and escaping titles through textContent',()=>{
  const nodes=Object.fromEntries(['workspace-eyebrow','workspace-title','workspace-description','workspace-header-controls'].map(id=>[id,{textContent:'before'}]));const controls=nodes['workspace-header-controls'];

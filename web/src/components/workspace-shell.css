@@ -129,13 +129,7 @@
     zoom:clamp(0.01,100cqi / var(--workspace-header-width,1px),1);
   }
   #workspace:has(#desk-workspace:not([hidden]) .command-home) > #workspace-header {
-    --workspace-header-width:520px;
-    align-items:center;
-    min-height:56px;
-    padding-block:10px;
-
-    & :is(#workspace-eyebrow,#workspace-description):empty {display:none}
-    & #workspace-header-controls {margin:0}
+    --workspace-header-width:720px;
   }
 }
 @media print{#workspace-header,#workspace-navigation,.project-contextbar{display:none!important}#app.workspace-frame{display:block}#workspace-content{padding:0} .project-frame #workspace-content{--header-h:0px}}
