@@ -1,13 +1,13 @@
-import {renderAixoraCover,strataInitial} from './assets/aixora/cover-preview.js?v=20261108-submission-review';
-import {aixoraDocument} from './assets/aixora/document.js?v=20261106-editorial';
+import {renderAixoraCover,strataInitial,strataLetters} from './assets/aixora/cover-preview.js?v=20261108-cover-typography';
+import {aixoraDocument} from './assets/aixora/demand-capacity/document.js';
 import {aixoraLayout} from './assets/aixora/layout.js?v=20261106-editorial';
-import {aixoraInvestment as aixoraNote} from './assets/aixora/investment-note.js?v=20261108-submission-review';
-import {classicArchitectureHtml,classicArchitectureTitle} from './assets/aixora/classic-architecture.js?v=20261108-submission-review';
-import {revisedOpeningHtml} from './assets/aixora/revised-opening.js';
+import {aixoraInvestment as aixoraNote} from './assets/aixora/demand-capacity/investment-note.js';
+import {classicArchitectureHtml,classicArchitectureTitle} from './assets/aixora/demand-capacity/classic-architecture.js';
+import {revisedOpeningHtml} from './assets/aixora/demand-capacity/revised-opening.js';
 export {aixoraDocument,aixoraLayout};
 export {aixoraNote};
 const proposalGuide=[
-  {title:'Problem',description:'Motivation, hypotheses and research question'},
+  {title:'Problem',description:'Background, motivation, hypotheses and research question'},
   {title:'Proposed solution',description:'Use cases, inputs and outputs'},
   {title:'Architecture',description:'How the platform recommends, executes and learns'},
   {title:'Evaluation',description:'Study design, baselines and measures'},
@@ -26,7 +26,7 @@ export function renderCapstoneNotePage(spec,index){
   const pageNumber=section.number+' / '+aixoraNote.pages.length;
   const sectionLabel=section.number+' / '+section.title;
   const footer='<footer class="folio"><span>NOVEMBER 2026 · MBZUAI · MOHAMMAD ABU JAFAR</span><strong>'+pageNumber+'</strong></footer>';
-  const ordinaryHead='<header class="run-head"><strong class="aixora-running-mark"><span class="aixora-running-initial">A'+strataInitial+'</span>IXORA</strong><span data-capstone-section-label>'+sectionLabel+'</span></header>';
+  const ordinaryHead='<header class="run-head"><span class="aixora-running-mark" role="img" aria-label="AIXORA">'+strataInitial+strataLetters+'</span><span data-capstone-section-label>'+sectionLabel+'</span></header>';
   if(index===0)return ordinaryHead+revisedOpeningHtml+footer;
   const title=spec.title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const headingAttributes=' id="'+section.id+'" data-capstone-heading tabindex="-1"';
@@ -42,7 +42,7 @@ export function mountCapstoneView(root){
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
   const pages=owner.createElement('main');pages.className='sheets aixora-pages aixora-investment investment';pages.setAttribute('aria-label','AIXORA capstone proposal');
-  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css?v=20261108-submission-review','assets/aixora/revised-opening.css?v=20261107-architecture-margins','assets/aixora/proposal-editorial.css?v=20261108-submission-review','assets/aixora/cover-preview.css?v=20261107-light-paper'].map(path=>{
+  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css?v=20261108-submission-review','assets/aixora/revised-opening.css?v=20261108-cover-typography','assets/aixora/proposal-editorial.css?v=20261108-cover-typography','assets/aixora/cover-preview.css?v=20261108-cover-typography','assets/aixora/demand-capacity/layout.css'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));

@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {compileAixora,inline,buildAixora} from '../scripts/aixora.mjs';
-import {aixoraDocument,aixoraLayout,aixoraBodySections,aixoraNote,renderCapstoneNotePage} from '../src/ai-project/capstone.js';
-import {strataInitial} from '../src/ai-project/assets/aixora/cover-preview.js';
+import {aixoraDocument as demandCapacityDocument,aixoraLayout,aixoraBodySections,aixoraNote,renderCapstoneNotePage} from '../src/ai-project/capstone.js';
+import {aixoraDocument} from '../src/ai-project/assets/aixora/document.js';
+import {aixoraInvestment as submissionNote} from '../src/ai-project/assets/aixora/investment-note.js';
+import {strataInitial,strataLetters} from '../src/ai-project/assets/aixora/cover-preview.js';
 import {buildAixoraNote} from '../scripts/aixora-note.mjs';
 import {buildAixoraInvestment} from '../scripts/aixora-investment.mjs';
 import {editions as selectedEditions} from '../../docs/design/aixora-five-editions-2026-11-07/content.js';
@@ -104,11 +106,13 @@ test('the journey distinguishes agents, services, governed plans, native workloa
   const oldTechnology=baseNote.pages[3].html.slice(baseNote.pages[3].html.indexOf('<h3>Technology compatibility remains explicit</h3>'));
   assert.ok(annotated.pages[6].html.includes(oldTechnology),'All existing technology detail is relocated intact');
 });
-test('the submission revision retains six native A4 destinations and the preserved opening and architecture sources',async()=>{
+test('the demand and capacity edition retains six native A4 destinations and the original submission is reproducible',async()=>{
   await buildAixoraInvestment({check:true});
-  assert.equal(aixoraNote.name,'Investment Memorandum');
-  assert.equal(aixoraNote.approvedReview,'dac40310');
-  assert.deepEqual(aixoraNote.pages.slice(0,3),selectedEditions.investment.pages.slice(0,3));
+  assert.equal(submissionNote.approvedReview,'dac40310');
+  assert.deepEqual(submissionNote.pages.slice(0,3),selectedEditions.investment.pages.slice(0,3));
+  assert.deepEqual(compileAixora(read('demand-capacity/proposal.md'),read('demand-capacity/header.md')),demandCapacityDocument);
+  assert.equal(aixoraNote.sourceSha256,demandCapacityDocument.sourceSha256);
+  assert.equal(digest(JSON.stringify(aixoraNote.pages)),aixoraNote.contentSha256);
   assert.equal(aixoraNote.pages.length,6);
   assert.equal(aixoraBodySections.length,6);
   assert.ok(aixoraNote.pages.every(p=>p.format==='a4'));
@@ -116,7 +120,7 @@ test('the submission revision retains six native A4 destinations and the preserv
     const section=aixoraBodySections[index],html=renderCapstoneNotePage(page,index);
     assert.ok(section.number && section.title && section.description);
     assert.ok(html.startsWith('<header class="run-head">'));
-    assert.ok(html.includes('<span class="aixora-running-initial">A'+strataInitial+'</span>IXORA'));
+    assert.ok(html.includes('<span class="aixora-running-mark" role="img" aria-label="AIXORA">'+strataInitial+strataLetters+'</span>'));
     assert.ok(html.includes('<span data-capstone-section-label>'+section.number+' / '+section.title+'</span>'));
     assert.equal(html.split('id="'+section.id+'"').length-1,1);
     assert.match(html,/data-capstone-heading tabindex="-1"/);
@@ -169,13 +173,19 @@ test('proposal contents expose the academic sections and unique direct topic tar
   for(const id of ['aixora-problem','aixora-motivation','aixora-research-question'])assert.equal(opening.split('id="'+id+'"').length-1,1,id);
   assert.match(opening,/>Optimize AI infrastructure around workload requirements\.<\/h1>/);
   assert.match(opening,/<p class="problem-paragraph central-problem">Organizations need a reliable way/);
-  assert.deepEqual([...opening.matchAll(/<(?:h2|p) [^>]*class="(?:page-kicker )?brief-step"[^>]*>([^<]+)</g)].map(match=>match[1]),
-    ['01 / Problem','02 / Motivation','03 / Hypotheses','04 / Research question']);
+  assert.deepEqual([...opening.matchAll(/<(?:h2|p) [^>]*class="(?:page-kicker )?brief-step"[^>]*>([^<]+)</g)].map(match=>match[1].trim()),
+    ['01 / Background','02 / Problem','03 / Motivation','04 / Hypotheses','05 / Research question']);
   assert.deepEqual([...opening.matchAll(/class="hypothesis-number">([^<]+)</g)].map(match=>match[1]),
     ['Hypothesis 1','Hypothesis 2']);
   assert.equal((opening.match(/<img\b/g)||[]).length,3);
   const question=opening.match(/<blockquote[^>]*><p>([^<]+)<\/p><\/blockquote>/)?.[1];
   assert.equal(question,aixoraDocument.blocks[25].html.replace(/<[^>]+>/g,''));
+  assert.match(opening,/<p class="motivation-method">[^<]*With enough workload history/);
+  assert.match(opening,/<strong>Optional forecast evaluation\.<\/strong> If sufficient data exists/);
+  assert.match(renderCapstoneNotePage(aixoraNote.pages[2],2),/Prediction · conditional<\/strong><span class="caption">Sufficient history \+ validation/);
+  assert.match(aixoraNote.pages[3].html,/Prediction · if implemented/);
+  assert.match(aixoraNote.pages[4].html,/If sufficient history and time exist/);
+  assert.match(aixoraNote.pages[5].html,/if sufficient history exists/);
 });
 
 test('each reader-facing contents entry matches its visible page section label',()=>{

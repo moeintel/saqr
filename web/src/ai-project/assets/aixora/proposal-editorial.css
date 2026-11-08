@@ -1,33 +1,41 @@
 /* Apply the opening's editorial treatment to the four companion sheets. */
 .sheets.aixora-investment {
   --aixora-prose-size: 15px;
+  --aixora-prose-leading: 1.53;
+  --aixora-prose-gap: 12px;
 }
 
 .aixora-pages .run-head .aixora-running-mark {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  gap: .3px;
 }
 
-.aixora-pages .run-head .aixora-running-initial {
-  position: relative;
-  inline-size: 20px;
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: end;
-  color: var(--aixora-sheet-paper);
-}
-
-.aixora-running-initial svg {
-  position: absolute;
-  inset: 50% auto auto 0;
-  inline-size: 20px;
+.aixora-running-mark > svg {
+  display: block;
   block-size: 20px;
-  transform: translateY(-50%);
+}
+
+.aixora-running-mark .aixora-strata-symbol {
+  inline-size: 20px;
+  margin-inline-start: -1.1px;
+}
+
+.aixora-running-mark .cover-strata-letters {
+  inline-size: 68.125px;
+  stroke: var(--aixora-sheet-paper);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.aixora-pages .run-head {
+  align-items: center;
 }
 
 .aixora-pages .run-head [data-capstone-section-label] {
-  font-size: 11px;
-  font-weight: 700;
+  font: 400 11px/1.4 Inter, system-ui, sans-serif;
+  letter-spacing: .1em;
 }
 
 .investment :is(.editorial-sheet, .classic-sheet) .page-title {
@@ -132,6 +140,20 @@
 .investment .hybrid-opening :is(.problem-paragraph, .motivation-method, .joint-visual p),
 .investment .editorial-sheet .page-content p {
   font-size: var(--aixora-prose-size);
+  line-height: var(--aixora-prose-leading);
+}
+
+.investment .editorial-sheet .page-content p:has(+ p) {
+  margin-block-end: var(--aixora-prose-gap);
+}
+
+.hybrid-opening :is(.problem-paragraph, .motivation-method) {
+  hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
+}
+
+.investment .hybrid-opening .page-content {
+  gap: 17px;
 }
 
 .editorial-sheet .deliverables li {
@@ -139,7 +161,7 @@
 }
 
 .investment #aixora-page-5 .page-content {
-  gap: 11px;
+  gap: 8px;
 }
 
 #aixora-page-5 .page-content > section {
@@ -151,20 +173,27 @@
 }
 
 #aixora-page-5 .delivery-roadmap {
-  row-gap: 8px;
+  row-gap: 6px;
 }
 
 #aixora-page-5 .delivery-roadmap > li {
   padding-block-start: 5px !important;
 }
 
-#aixora-page-5 .delivery-roadmap p,
-#aixora-page-5 .scope-bands p {
-  line-height: 1.36;
+#aixora-page-5 .delivery-roadmap p {
+  margin-block-end: 0;
+}
+
+#aixora-page-5 .delivery-roadmap small {
+  margin-block-start: 2px;
+}
+
+#aixora-page-5 .testbed {
+  padding-block: 9px;
 }
 
 #aixora-page-5 .scope-bands p {
-  padding-block: 5px;
+  padding-block: 4px;
 }
 
 .investment .editorial-sheet.sources-page .page-content {

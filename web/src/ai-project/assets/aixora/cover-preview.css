@@ -124,7 +124,7 @@
     display: flow-root;
     margin-block-start: 108px;
     color: #2b2d2f;
-    font: 400 var(--aixora-prose-size, 15px)/1.53 Inter, system-ui, sans-serif;
+    font: 400 var(--aixora-prose-size, 15px)/var(--aixora-prose-leading, 1.53) Inter, system-ui, sans-serif;
     text-align: justify;
     text-align-last: start;
     text-wrap: pretty;
@@ -145,7 +145,7 @@
   }
 
   .cover-introduction p + p {
-    margin-block-start: 12px;
+    margin-block-start: var(--aixora-prose-gap, 12px);
     color: #44505a;
   }
 

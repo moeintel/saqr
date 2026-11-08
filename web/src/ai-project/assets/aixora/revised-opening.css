@@ -129,7 +129,7 @@
 }
 
 .hybrid-opening .central-problem {
-  margin-block-end: 8px;
+  margin-block-end: var(--aixora-prose-gap, 8px);
 }
 
 .hybrid-opening .illustrated-row img {
