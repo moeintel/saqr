@@ -31,6 +31,17 @@ test('one persistent header owns all global controls, with content actions retai
  for(const path of ['index.html','ai-project/index.html']){const html=read(path);assert.equal((html.match(/id="workspace-header"/g)||[]).length,1);assert.equal((html.match(/id="workspace-navigation"/g)||[]).length,1);assert.match(html,/workspace-shell.css/);}
  assert.match(renderSourcingDesk([]),/<h2 class="command-section-title" id="command-cases-heading">Your cases <span class="count">0<\/span><\/h2>/);
 });
+test('both workspace shells share the Strata display font for titles and section headings',()=>{
+ const stylesheets=['index.html','ai-project/index.html'].map(path=>read(path).match(/href="([^"]+workspace-shell\.css[^"]*)"/)?.[1]);
+ assert.ok(stylesheets[0]);
+ assert.equal(stylesheets[0],stylesheets[1]);
+ const css=read('components/workspace-shell.css');
+ const asset=css.match(/@font-face\{font-family:Strata Display;src:url\('\/src\/([^']+)'\)/)?.[1];
+ assert.ok(asset);
+ assert.equal(readFileSync(new URL('../src/'+asset,import.meta.url)).toString('ascii',0,4),'wOFF');
+ assert.match(css,/#workspace-header #workspace-title\{[^}]*Strata Display[^}]*text-transform:uppercase/);
+ assert.match(css,/#workspace-content :is\([^{}]*\.command-section-title[^{}]*\)\s*\{[^}]*font-family:Strata Display[^}]*font-weight:700/);
+});
 test('all settings and specialist headings use the same header contract',()=>{
  for(const [id,def] of Object.entries(settingsPages)){
   const group=settingsGroups.find(g=>g.pages.includes(id));const h=workspaceHeading({page:'settings',settingsPage:id,settingsTab:group.id});assert.equal(h.title,'Settings');assert.equal(h.description,'Your workspace, connected services and research controls.');assert.equal(h.eyebrow,'Saqr / Settings');

@@ -2,6 +2,7 @@
 @font-face{font-family:Inter;src:url('/src/assets/fonts/Inter-Regular.ttf')}
 @font-face{font-family:Inter;src:url('/src/assets/fonts/Inter-SemiBold.ttf');font-weight:600}
 @font-face{font-family:SourceSerif;src:url('/src/assets/fonts/SourceSerif4-Regular.ttf')}
+@font-face{font-family:Strata Display;src:url('/src/assets/fonts/StrataDisplay-Bold.woff?v=2') format('woff');font-weight:700;font-display:swap}
 @media screen {
   html{scrollbar-gutter:stable}
   .workspace-frame{--frame-step:0px;--frame-title-size:24px;--sidebar-width:224px;--workspace-header-height:117px;--frame-paper:#f4f1e9;--frame-white:#fffdf8;--frame-ink:#142a3b;--frame-body:#39464d;--frame-muted:#687078;--frame-line:#d7d4ca}
@@ -19,7 +20,26 @@
   #workspace-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;min-height:117px;padding:24px 30px 18px;margin:0;border:0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:250;text-align:left}
   #workspace-header .workspace-header-copy{min-width:0}
   #workspace-header .eyebrow{display:block;color:var(--muted);font:500 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.1em;margin:0 0 6px;text-transform:uppercase}
-  #workspace-header #workspace-title{font:675 calc(var(--frame-title-size) + var(--frame-step))/1.25 SaqrWordmark,Georgia,serif;color:var(--ink);margin:0;letter-spacing:-.02em;max-width:none;overflow-wrap:anywhere}
+  #workspace-header #workspace-title{font:700 calc(var(--frame-title-size) + var(--frame-step))/1.25 Strata Display,Inter,Arial,sans-serif;color:var(--ink);margin:0;letter-spacing:0;text-transform:uppercase;max-width:none;overflow-wrap:anywhere}
+  #workspace-content :is(
+    .command-section-title,
+    .portfolio-dashboard-head h2,
+    .portfolio-list>header h2,
+    .portfolio-search-results>header h2,
+    .supplier-directory-summary h2,
+    .internal-directory>header h2,
+    .settings-page-hero h2,
+    .settings-main .section-head h3,
+    .usage-analyst :is(.ua-panel,.ua-explore) h2,
+    .intro-introduction h2
+  ){
+    font-family:Strata Display,Inter,Arial,sans-serif;
+    font-weight:700;
+    letter-spacing:0;
+    text-transform:uppercase;
+    color:color-mix(in srgb,var(--frame-section-ink,var(--frame-ink)) 87%,var(--frame-paper));
+  }
+  #workspace-content .command-section-title{--frame-section-ink:var(--saqr-logo-mark)}
   #workspace-header p{color:var(--muted);font:400 calc(12px + var(--frame-step)*.5)/1.5 Inter,Arial,sans-serif;margin:6px 0 0;max-width:80ch}
   #workspace-header-controls{margin:3px 0 0;min-width:0}
   #workspace-header .workspace-controls{margin:0}
