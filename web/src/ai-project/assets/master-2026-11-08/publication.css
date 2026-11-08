@@ -1,0 +1,53 @@
+@import url("../publication-v3.1-r3/publication.css");
+
+.master-cover .chunk {
+  margin-block-start: 135px;
+  max-width: 620px;
+}
+
+.master-cover h1 {
+  font-size: 76px;
+  margin-block-end: 20px;
+}
+
+.master-cover .master-subtitle {
+  font-size: 32px;
+  text-wrap: wrap;
+}
+
+.master-cover .master-edition {
+  color: var(--wine);
+  font-size: 17px;
+}
+
+.master-cover .master-credits {
+  margin-block-start: 36px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.master-table td,
+.master-table th {
+  padding-block: 6px;
+}
+
+.master-diagram figure {
+  margin-block: 0;
+}
+
+.master-diagram figure a {
+  display: block;
+}
+
+/* Short role labels and longer descriptions need different column measures. */
+[data-section="product-scope"] th:nth-child(1) { width: 18%; }
+[data-section="product-scope"] th:nth-child(2) { width: 17%; }
+[data-section="product-scope"] th:nth-child(3) { width: 34%; }
+[data-section="product-scope"] th:nth-child(4) { width: 31%; }
+[data-section="product-scope"] .master-table {
+  font-size: 12px;
+  line-height: 1.35;
+}
+[data-section="product-scope"] .master-table td {
+  padding-block: 5px;
+}

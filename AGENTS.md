@@ -6,7 +6,7 @@ This repository is the active source for **Saqr — Autonomous Sourcing Intellig
 
 Use the five main documents linked from [README](README.md):
 
-1. [Master v3.1](docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md): approved scope and single active AI in Production proposal; submission and faculty acceptance unconfirmed.
+1. [Consolidated Master, 8 November 2026](web/src/ai-project/assets/master-2026-11-08/SAQR08112026.docx): active locked project proposal and architecture; submission and faculty acceptance unconfirmed. [Master v3.1](docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md) retains its exact technical detail and study references.
 2. [Implementation status](docs/implementation-status.md): built, measured and missing work.
 3. [Architecture](docs/architecture.md): current implementation, explained against code/configuration.
 4. [Runbook](docs/runbook.md): controlled operation, stopping, recovery and upgrade.
@@ -20,7 +20,7 @@ Search `backend/src`, `web/src`, active configuration and current architecture f
 
 Use **Abu Jafar**, **Prof. Manzoor** and **Prof. Artem** in current and future writing. Preserve locked sources, dated approvals and historical quotations exactly. Naming does not imply faculty approval.
 
-The active Master lock is `docs/governance/reference-v3.1/SOURCE_LOCK.json`. Brand authority is `brand/BRAND_LOCK.json`. Original sources, older proposals, protocols, exports and locks remain exact. Preserve an approved source and its lock rather than rewriting history; a proposal revision needs separate approval.
+The active Master lock is `docs/governance/master-2026-11-08/SOURCE_LOCK.json`. Brand authority is `brand/BRAND_LOCK.json`. Original sources, older proposals, protocols, exports and locks remain exact. Preserve an approved source and its lock rather than rewriting history; a proposal revision needs separate approval.
 
 All movable old records live in [History](docs/history/README.md). Five directory aliases preserve original governance/review/archive lookup paths without duplicate bodies. Protected originals and app-bound reader assets retain required paths. Current guides may cite a specific immutable plan or execution edition in History without making the whole archive current.
 

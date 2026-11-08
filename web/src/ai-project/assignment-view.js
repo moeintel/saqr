@@ -1,4 +1,5 @@
 import {mountPublication} from './assets/publication-v3.1-r3/paginate.js';
+import {mountMasterProposal} from './assets/master-2026-11-08-architecture/reader.js?v=20261108-original-cover';
 
 // Same-origin static documents; no case or runtime API calls.
 export function mountAssignmentView(root,{proposal=false}={}) {
@@ -27,6 +28,14 @@ export function mountAssignmentView(root,{proposal=false}={}) {
     const plan=host?.shadowRoot?.querySelector('#page-plan');
     if(!contents||!template||!plan)return;
     contents.replaceChildren();
+    const cover=host.shadowRoot.getElementById('proposal-cover');
+    if(cover){
+      const link=document.createElement('a');
+      link.href='#'+cover.id;link.dataset.assignmentJump=cover.id;
+      const label=document.createElement('span');label.textContent='—';
+      const title=document.createElement('span');title.textContent=cover.getAttribute('aria-label');
+      link.append(label,title);contents.append(link);
+    }
     for(const [index,page] of JSON.parse(plan.textContent).entries()){
       const id='page-'+(index+1);
       const link=document.createElement('a');link.href='#'+id;link.dataset.assignmentJump=id;
@@ -46,12 +55,14 @@ export function mountAssignmentView(root,{proposal=false}={}) {
     pending=true;
     try {
       if(!prepared){
-        const url=new URL(`./assets/publication-v3.1-r3/${proposal?'proposal':'assignment'}.html`,import.meta.url);
+        const file=proposal?'master-2026-11-08-architecture/proposal.html':'publication-v3.1-r3/assignment.html';
+        const url=new URL(`./assets/${file}`,import.meta.url);
         const response=await fetch(url);
         if(!response.ok)throw new Error('Document unavailable');
         const source=new DOMParser().parseFromString(await response.text(),'text/html');
         const template=source.querySelector('#document-source'),toolbar=source.querySelector('.toolbar'),plan=source.querySelector('#page-plan');
-        if(!template||!toolbar||!plan)throw new Error('Document incomplete');
+        const cover=source.querySelector('#proposal-cover-source');
+        if(!template||!toolbar||!plan||(proposal&&!cover))throw new Error('Document incomplete');
         const shadow=host.shadowRoot||host.attachShadow({mode:'open'});
         const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('publication.css',url).href;
         const styled=new Promise((resolve,reject)=>{css.onload=resolve;css.onerror=reject;});
@@ -69,10 +80,14 @@ export function mountAssignmentView(root,{proposal=false}={}) {
           }
         }`;
         shadow.replaceChildren(css,fit,toolbar,template,plan,pages);
+        if(cover)shadow.append(cover);
         for(const link of shadow.querySelectorAll('a[href]')){
           if(!link.getAttribute('href').startsWith('#'))link.href=new URL(link.getAttribute('href'),url).href;
         }
-        for(const image of template.content.querySelectorAll('img[src]'))image.src=new URL(image.getAttribute('src'),url).href;
+        for(const section of [template,cover]){
+          if(!section)continue;
+          for(const image of section.content.querySelectorAll('img[src]'))image.src=new URL(image.getAttribute('src'),url).href;
+        }
         for(const link of template.content.querySelectorAll('a[href]'))if(!link.getAttribute('href').startsWith('#'))link.href=new URL(link.getAttribute('href'),url).href;
         shadow.addEventListener('click',event=>{
           const link=event.target.closest('a[href^="#"]');
@@ -82,7 +97,8 @@ export function mountAssignmentView(root,{proposal=false}={}) {
       }
       if(host.closest('[role="tabpanel"]').hidden)return;
       host.replaceChildren();
-      await mountPublication(host.shadowRoot);
+      const mount=proposal?mountMasterProposal:mountPublication;
+      await mount(host.shadowRoot);
       // Hidden panels have no measurable page bounds; rebuild on return.
       if(host.closest('[role="tabpanel"]').hidden){
         host.shadowRoot.querySelector('.sheets')?.replaceChildren();
@@ -92,7 +108,9 @@ export function mountAssignmentView(root,{proposal=false}={}) {
       loaded=true;
     } catch {
       const notice=document.createElement('p');notice.setAttribute('role','status');
-      notice.textContent=`${proposal?'Project proposal':'Assignment 2'} could not load. Use Open full document above, or select another tile and try again.`;
+      notice.textContent=proposal
+        ? 'Project proposal could not load. Select another tile and try again.'
+        : 'Assignment 2 could not load. Use Open full document above, or select another tile and try again.';
       (host.shadowRoot||host).replaceChildren(notice);prepared=false;
     } finally {pending=false;}
   }

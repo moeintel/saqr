@@ -1,12 +1,12 @@
 # Saqr
 
-**A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Four specialist roles preserve five independent capabilities in one durable case and one Model Service. Master v3.1 aligns the approved proposal with the implementation; v3.0 and v2.9 remain preserved.
+**A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Four specialist roles preserve five independent capabilities in one durable case and one Model Service. The locked 8 November 2026 master consolidates the approved proposal and includes the supplied architecture diagram.
 
 ## Start here
 
 | Main document | Source | Use |
 |---|---|---|
-| Main proposal | [docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md](docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md) | Approved Saqr scope and intended AI in Production submission. |
+| Main proposal | [SAQR08112026.docx](web/src/ai-project/assets/master-2026-11-08/SAQR08112026.docx) and [source lock](docs/governance/master-2026-11-08/SOURCE_LOCK.json) | Active consolidated project proposal and supplied architecture. |
 | Implementation status | [docs/implementation-status.md](docs/implementation-status.md) | What is built, measured and still missing. |
 | Architecture | [docs/architecture.md](docs/architecture.md) | How the current implementation works. |
 | Runbook | [docs/runbook.md](docs/runbook.md) | Operate, stop, recover and upgrade within authority. |

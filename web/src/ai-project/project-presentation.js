@@ -34,7 +34,7 @@
     </figure>`;
   }
   function proposalContents(idea){
-    if(idea.completeProposal?.submission)return '<aside class="proposal-contents" aria-label="Proposal contents"><p class="proposal-index-heading">Explore the project</p><nav data-proposal-publication-contents aria-label="Project sections index"></nav><p class="small-note" data-proposal-pages></p><div class="assignment-links"><a href="/src/ai-project/assets/publication-v3.1-r3/proposal.html" target="_blank" rel="noopener">Open full document</a><a href="/src/ai-project/assets/publication-v3.1/technical-reference.html" target="_blank" rel="noopener">Full Master v3.1 source and technical notes</a><a href="/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md" target="_blank" rel="noopener">Exact Markdown source</a></div></aside>';
+    if(idea.completeProposal?.submission)return '<aside class="proposal-contents" aria-label="Proposal contents"><p class="proposal-index-heading">Explore the project</p><nav data-proposal-publication-contents aria-label="Project sections index"></nav><p class="small-note" data-proposal-pages></p><div class="assignment-links"><a href="/src/ai-project/assets/master-2026-11-08-architecture/proposal.html" target="_blank" rel="noopener">Open full document</a><a href="/src/ai-project/assets/publication-v3.1/technical-reference.html" target="_blank" rel="noopener">Full Master v3.1 source and technical notes</a><a href="/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md" target="_blank" rel="noopener">Prior v3.1 Markdown source</a></div></aside>';
     if(idea.completeProposal?.contents){
       return `<aside class="proposal-contents"><p class="proposal-index-heading">Explore the project</p><nav aria-label="Project sections index">${idea.completeProposal.contents.map(item=>{const label=item.number<=10?String(item.number).padStart(2,'0'):item.number===11?'R':String.fromCharCode(65+item.number-12);const title=item.title.replace(/^(?:\d+\.|[A-J]\.)\s*/,'');return `<a href="#${esc(item.id)}" data-proposal-jump="${item.number}"${item.number>=11?' data-proposal-supplement':''}><span>${label}</span><span>${esc(title)}</span></a>`;}).join('')}</nav></aside>`;
     }
@@ -77,7 +77,7 @@
   }
   function completeProposal(idea,{inlineDocument=false}={}){
     const full=idea.completeProposal;if(!full)return '';
-    if(full.submission)return `<article class="project-full-document" data-complete-proposal data-fixed-publication data-master-version="${esc(full.referenceVersion)}" data-source-hash="${esc(full.sourceHash)}"><div class="assignment-document" data-proposal-document aria-label="Approved project proposal"><p role="status">Loading approved proposal…</p></div></article>`;
+    if(full.submission)return `<article class="project-full-document" data-complete-proposal data-fixed-publication><div class="assignment-document" data-proposal-document aria-label="Approved project proposal"><p role="status">Loading approved proposal…</p></div></article>`;
     if(full.pages){
       // Editable UI refinements; the published page source and PDF stay immutable.
       const pages=full.referenceVersion==='2.9'?full.pages.map((page,index)=>{
