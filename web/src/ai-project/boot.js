@@ -1,5 +1,6 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
 import {mountCapstoneView} from './capstone.js?v=20261108-submission-review';
+import {bindCapstoneSlides,renderCapstoneSlides} from './capstone-slides.js?v=20261108-capstone-slides';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-hidden-load';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
@@ -7,23 +8,35 @@ import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './p
 import {projectReturnPath} from './navigation.js';
 import {api} from '../api.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261107-strata';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261108-capstone-tabs';
 import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
 import {bindWorkspaceAiSwitch} from '../components/workspace-ai-switch.js';
 
 const host = document.getElementById('main-content');
 const workspace = window.MAAI_PROJECT_WORKSPACE;
-const capstoneEntry = new URLSearchParams(location.hash.slice(1)).get('project')==='inference-autopilot';
 const returnPath = projectReturnPath(new URLSearchParams(location.search).get('return'));
 document.getElementById('workspace-navigation').innerHTML = renderWorkspaceNavigation({project:true});
-document.getElementById(capstoneEntry?'capstone-nav':'ai-project-nav').setAttribute('aria-current','page');
-document.getElementById('workspace-header').innerHTML = renderWorkspaceHeader({project:true});
-function syncProjectIdentity(section) {
-  const capstone = section==='inference-autopilot';
-  document.title = capstone?'Capstone · AIXORA':'Fall 2026 Project · Saqr';
-  syncWorkspaceHeader(document,workspaceHeading({page:capstone?'capstone':'project'}));
+const isCapstoneSection = section => section==='inference-autopilot'||section==='capstone-slides';
+const initialSection = currentSection();
+const initialNav = isCapstoneSection(initialSection)?'capstone-nav':'ai-project-nav';
+if (new URLSearchParams(location.hash.slice(1)).get('project')==='capstone-slides') {
+  history.replaceState(history.state,'',sectionHash(initialSection));
 }
-syncProjectIdentity(capstoneEntry?'inference-autopilot':'implementation');
+document.getElementById(initialNav).setAttribute('aria-current','page');
+document.getElementById('workspace-header').innerHTML = renderWorkspaceHeader({project:true});
+document.getElementById('workspace-title').insertAdjacentHTML('afterend',`
+  <div class="capstone-tabs" role="tablist" aria-label="Capstone views" hidden>
+    <button id="capstone-proposal-tab" type="button" role="tab" aria-controls="sourcing-panel-inference-autopilot" data-capstone-tab="inference-autopilot">Proposal</button>
+    <button id="capstone-slides-tab" type="button" role="tab" aria-controls="sourcing-panel-capstone-slides" data-capstone-tab="capstone-slides">Slides</button>
+  </div>`);
+const capstoneTabs = document.querySelector('.capstone-tabs');
+function syncProjectIdentity(section) {
+  const page = isCapstoneSection(section)?'capstone':'project';
+  const heading = workspaceHeading({page});
+  document.title = heading.title + (page==='project'?' · Saqr':' · AIXORA');
+  syncWorkspaceHeader(document,heading);
+}
+syncProjectIdentity(currentSection());
 observeWorkspaceHeader();
 document.getElementById('return-to-workspace').href = returnPath;
 // Only the outer Saqr frame follows the main workspace. Document styling stays independent.
@@ -149,11 +162,19 @@ api.authStatus().then(async session=>{
 }).catch(()=>{controlsNotice('Your session could not be verified.');mountDocumentAppearance();});
 
 function currentSection() {
-  return workspace.sectionId(new URLSearchParams(location.hash.slice(1)).get('project') || 'implementation');
+  const params = new URLSearchParams(location.hash.slice(1));
+  const project = params.get('project') || 'implementation';
+  if (project==='inference-autopilot'&&params.get('tab')==='slides') return 'capstone-slides';
+  return workspace.sectionId(project);
+}
+function sectionHash(section) {
+  const params = new URLSearchParams({view:'projects', project:section==='capstone-slides'?'inference-autopilot':section});
+  if (section==='capstone-slides') params.set('tab','slides');
+  return `#${params}`;
 }
 function recordSection(section) {
-  const params = new URLSearchParams({view:'projects', project:section});
-  if (location.hash !== `#${params}`) history.pushState(null, '', `#${params}`);
+  const hash = sectionHash(section);
+  if (location.hash !== hash) history.pushState(null,'',hash);
 }
 
 try {
@@ -162,6 +183,12 @@ try {
   const root = host.querySelector('[data-sourcing-workspace]');
   mountCapstoneDownload();
   const capstone = mountCapstoneView(root);
+  const slideHost = root.querySelector('[data-capstone-slides]');
+  function activateSlides(section) {
+    if (section!=='capstone-slides'||slideHost.firstElementChild) return;
+    slideHost.innerHTML = renderCapstoneSlides();
+    bindCapstoneSlides(slideHost.firstElementChild);
+  }
   root.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (!link || link.getAttribute('href').startsWith('#')) return;
@@ -174,16 +201,51 @@ try {
   references=mountProjectReferenceViews(root,{preferences:()=>verifiedProfile||{}});
   const assignment=mountAssignmentView(root);
   const proposal=mountAssignmentView(root,{proposal:true});
-  workspace.mount(root, {onNavigate:section=>{recordSection(section);syncProjectIdentity(section);references.activate(section);assignment.activate(section);proposal.activate(section);capstone.activate(section);}});
+  function activateSection(section) {
+    syncProjectIdentity(section);
+    capstoneTabs.hidden = !isCapstoneSection(section);
+    for (const tab of capstoneTabs.querySelectorAll('[data-capstone-tab]')) {
+      const active = tab.dataset.capstoneTab===section;
+      tab.setAttribute('aria-selected',String(active));
+      tab.tabIndex = active?0:-1;
+    }
+    references.activate(section);
+    assignment.activate(section);
+    proposal.activate(section);
+    capstone.activate(section);
+    activateSlides(section);
+  }
+  workspace.mount(root, {onNavigate:section=>{recordSection(section);activateSection(section);}});
+  function selectCapstoneTab(tab) {
+    const section = tab.dataset.capstoneTab;
+    if (currentSection()!==section) {
+      recordSection(section);
+      workspace.navigate(root,section,{focus:false});
+      activateSection(section);
+    }
+    tab.focus({preventScroll:true});
+  }
+  capstoneTabs.addEventListener('click',event=>{
+    const tab=event.target.closest('[data-capstone-tab]');
+    if (tab) selectCapstoneTab(tab);
+  });
+  capstoneTabs.addEventListener('keydown',event=>{
+    const tab=event.target.closest('[data-capstone-tab]');
+    if (!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const selectFirst = event.key==='Home'||(event.key!=='End'&&tab===capstoneTabs.lastElementChild);
+    selectCapstoneTab(selectFirst?capstoneTabs.firstElementChild:capstoneTabs.lastElementChild);
+  });
   mountProjectTileOrder(root);
-  references.activate(currentSection());
-  assignment.activate(currentSection());
-  proposal.activate(currentSection());
-  capstone.activate(currentSection());
-  window.addEventListener('popstate', () => {syncProjectIdentity(currentSection());workspace.navigate(root,currentSection());references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());capstone.activate(currentSection());});
+  activateSection(currentSection());
+  window.addEventListener('popstate', () => {const section=currentSection();workspace.navigate(root,section);activateSection(section);});
   window.addEventListener('hashchange', () => {
     const params = new URLSearchParams(location.hash.slice(1));
-    if (params.has('project')) {syncProjectIdentity(currentSection());workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());assignment.activate(currentSection());proposal.activate(currentSection());capstone.activate(currentSection());}
+    if (!params.has('project')) return;
+    const section=currentSection();
+    if (params.get('project')==='capstone-slides') history.replaceState(history.state,'',sectionHash(section));
+    workspace.navigate(root,section,{focus:false});
+    activateSection(section);
   });
   await document.fonts.ready;
   host.focus({preventScroll:true});

@@ -1,0 +1,657 @@
+#main-content .sourcing-workspace[data-active-panel="capstone-slides"] {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+#main-content [data-active-panel="capstone-slides"] .sourcing-panels {
+  display: block !important;
+  width: 100% !important;
+  padding: 12px 0 28px !important;
+  margin: 0 !important;
+  background: transparent;
+}
+
+.project-frame:has([data-active-panel="capstone-slides"]) .project-contextbar,
+#main-content [data-active-panel="capstone-slides"] :is(.project-record,.sourcing-header) {
+  display: none !important;
+}
+
+#main-content #sourcing-panel-capstone-slides {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.aixora-deck {
+  --deck-paper: #fffefa;
+  --deck-ink: #2b2d2f;
+  --deck-navy: #173b57;
+  --deck-wine: #742d3e;
+  --deck-rule: #d6d8d5;
+  --deck-tint: #f3f0e8;
+  --deck-sage: #edf1eb;
+  --deck-rose: #f4e8eb;
+  --deck-blue: #e9eff3;
+  --deck-copper: #96523c;
+  --deck-clay: #f5ece4;
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  font: 15px/1.45 Inter, system-ui, sans-serif;
+  color: var(--deck-ink);
+}
+
+.aixora-deck-stage {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--deck-paper);
+  outline: 1px solid var(--deck-rule);
+}
+
+.aixora-slide {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  gap: .82cqw;
+  padding: 3cqw 5.25cqw 2.55cqw;
+  font: 400 1.57cqw/1.32 Inter, system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.aixora-slide[hidden],
+.aixora-deck-controls [hidden] {
+  display: none !important;
+}
+
+.aixora-slide :is(h2,h3,p,blockquote,ol) {
+  margin: 0;
+  padding: 0;
+}
+
+.aixora-slide h2 {
+  max-width: 100%;
+  color: var(--deck-wine);
+  font: 400 3.58cqw/1.06 AixoraInvestmentDisplay, Georgia, serif;
+  letter-spacing: -.02em;
+}
+
+.aixora-slide h3 {
+  margin-bottom: .55cqw;
+  color: var(--deck-navy);
+  font: 650 1.68cqw/1.2 Inter, system-ui, sans-serif;
+}
+
+.aixora-slide .aixora-slide-section,
+.aixora-slide-folio {
+  color: var(--deck-navy);
+  font: 500 1.16cqw/1.3 Inter, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+
+.aixora-slide-content {
+  display: grid;
+  gap: 1.5cqw;
+  margin-block-start: .85cqw;
+}
+
+.aixora-slide-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3cqw;
+}
+
+.aixora-slide-panel {
+  min-width: 0;
+  border-top: 1px solid var(--deck-rule);
+  padding-block-start: .6cqw;
+}
+
+.aixora-slide .aixora-slide-note {
+  border-inline-start: .22cqw solid var(--deck-wine);
+  padding: .8cqw 1.2cqw;
+  background: var(--deck-tint);
+  color: var(--deck-navy);
+  font-size: 1.45cqw;
+}
+
+.aixora-slide-note strong,
+.aixora-slide-source strong {
+  margin-inline-end: .45cqw;
+}
+
+.aixora-slide blockquote {
+  border-top: 1px solid var(--deck-rule);
+  padding-top: .9cqw;
+  color: var(--deck-navy);
+  font: 400 1.95cqw/1.18 AixoraInvestmentDisplay, Georgia, serif;
+}
+
+.aixora-slide-label {
+  display: block;
+  margin-bottom: .42cqw;
+  color: var(--deck-wine);
+  font: 650 1.05cqw/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.aixora-slide-pairing {
+  display: grid;
+  grid-template-columns: 9.1cqw minmax(0, 1fr) 2.35cqw minmax(0, 1fr);
+  gap: .55cqw;
+}
+
+.aixora-slide-decision-art {
+  grid-row: span 2;
+  align-self: center;
+  display: block;
+  width: 8.7cqw;
+}
+
+.aixora-slide-pairing > section {
+  padding: 1cqw 1.3cqw;
+  border-top: .18cqw solid var(--deck-copper);
+  background: var(--deck-clay);
+}
+
+.aixora-slide-pairing > section:nth-of-type(2) {
+  border-color: var(--deck-navy);
+  background: var(--deck-blue);
+}
+
+.aixora-slide-pairing > p {
+  grid-column: 2 / -1;
+  padding: .58cqw 1.3cqw;
+  background: var(--deck-navy);
+  color: var(--deck-paper);
+  font-size: 1.4cqw;
+}
+
+.aixora-slide-pair-symbol,
+.aixora-slide-handoff {
+  align-self: center;
+  text-align: center;
+  color: var(--deck-wine);
+  font: 400 2.6cqw/1 AixoraInvestmentDisplay, Georgia, serif;
+}
+
+.aixora-slide-decision .aixora-slide-content {
+  gap: 1.05cqw;
+}
+
+.aixora-slide-architecture-map,
+.aixora-slide-landscape {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) 3cqw minmax(0, 1fr);
+}
+
+.aixora-slide-architecture-map .aixora-slide-panel {
+  padding: 1.2cqw 1.35cqw 1cqw;
+  border-top: .22cqw solid var(--deck-navy);
+  background: var(--deck-blue);
+}
+
+.aixora-slide-architecture-map .aixora-slide-panel:last-child {
+  border-color: #4f6a5b;
+  background: var(--deck-sage);
+}
+
+.aixora-slide-architecture .aixora-slide-content {
+  gap: 1.1cqw;
+}
+
+.aixora-slide-architecture .aixora-slide-lines > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4.3fr);
+  padding-block: .59cqw;
+}
+
+.aixora-slide-marks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4cqw;
+  margin-top: .55cqw;
+}
+
+.aixora-slide-mark {
+  display: block;
+  height: 1.45cqw;
+  max-width: 3.8cqw;
+  object-fit: contain;
+}
+
+.aixora-slide-feedback,
+.aixora-slide-measures,
+.aixora-slide-synthesis {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 1.3cqw;
+  align-items: center;
+}
+
+.aixora-slide-feedback {
+  gap: .75cqw;
+  padding: .4cqw 1.05cqw;
+  border-inline-start: .22cqw solid #416554;
+  background: var(--deck-sage);
+}
+
+.aixora-slide-feedback > span {
+  color: #416554;
+  font-size: 1.85cqw;
+  line-height: 1;
+}
+
+.aixora-slide-feedback .aixora-slide-note {
+  padding: .3cqw 0;
+  border: 0;
+  background: transparent;
+}
+
+.aixora-slide-measures-art,
+.aixora-slide-synthesis-art {
+  display: block;
+  width: 7.8cqw;
+}
+
+.aixora-slide-synthesis .aixora-slide-note {
+  border-color: var(--deck-copper);
+  background: var(--deck-clay);
+}
+
+.aixora-slide-lines,
+.aixora-slide-lines dd {
+  margin: 0;
+}
+
+.aixora-slide-lines > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.1fr);
+  gap: .85cqw;
+  padding: .8cqw 0;
+  border-bottom: 1px solid var(--deck-rule);
+  font-size: 1.49cqw;
+  line-height: 1.33;
+}
+
+.aixora-slide-lines > div:last-child {
+  border-bottom: 0;
+}
+
+.aixora-slide-lines dt {
+  color: var(--deck-navy);
+  font-weight: 650;
+}
+
+.aixora-slide .aixora-slide-cohorts {
+  counter-reset: deck-group;
+  list-style: none;
+  display: grid;
+  gap: .3cqw;
+}
+
+.aixora-slide-cohorts > li {
+  counter-increment: deck-group;
+  display: grid;
+  grid-template-columns: 2cqw minmax(0, 1fr) minmax(0, 1.23fr);
+  gap: .6cqw;
+  align-items: baseline;
+  padding: .5cqw .75cqw;
+  background: var(--deck-tint);
+  font-size: 1.36cqw;
+}
+
+.aixora-slide-cohorts > li::before {
+  content: counter(deck-group, upper-alpha);
+  color: var(--deck-wine);
+  font-weight: 650;
+}
+
+.aixora-slide-cohorts > li:nth-child(2) {
+  background: var(--deck-clay);
+}
+
+.aixora-slide-cohorts > li:nth-child(3) {
+  background: var(--deck-sage);
+}
+
+.aixora-slide-cohorts > li:nth-child(4) {
+  background: var(--deck-blue);
+}
+
+.aixora-slide .aixora-slide-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6cqw;
+  list-style: none;
+}
+
+.aixora-slide-controls-grid > li {
+  display: grid;
+  align-content: start;
+  gap: .25cqw;
+  padding: .65cqw .8cqw;
+  border: 1px solid var(--deck-rule);
+  font-size: 1.35cqw;
+}
+
+.aixora-slide-controls-grid > li:last-child {
+  border-color: #aab8aa;
+  background: var(--deck-sage);
+}
+
+.aixora-slide :is(.aixora-slide-cohorts,.aixora-slide-controls-grid,.aixora-slide-sequence) strong {
+  color: var(--deck-navy);
+}
+
+.aixora-slide-testbed {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) 20cqw;
+  align-items: center;
+  gap: 1.7cqw;
+  padding-inline-start: 1.25cqw;
+  background: var(--deck-clay);
+}
+
+.aixora-slide-testbed strong {
+  color: var(--deck-wine);
+  font: 400 4cqw/1 AixoraInvestmentDisplay, Georgia, serif;
+}
+
+.aixora-slide-testbed-art {
+  display: block;
+  width: 100%;
+  height: 7.6cqw;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.aixora-slide-gpu-array {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: .24cqw;
+  margin-top: .48cqw;
+}
+
+.aixora-slide-gpu-array > span {
+  height: .55cqw;
+  background: var(--deck-copper);
+}
+
+.aixora-slide .aixora-slide-sequence {
+  counter-reset: deck-phase;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4cqw;
+}
+
+.aixora-slide-sequence > li {
+  counter-increment: deck-phase;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .4cqw;
+  padding: .7cqw .2cqw 0;
+  border-top: .18cqw solid var(--phase-accent, var(--deck-navy));
+  font-size: 1.43cqw;
+}
+
+.aixora-slide-sequence > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: -.32cqw;
+  inset-inline-end: -.92cqw;
+  width: .42cqw;
+  height: .42cqw;
+  border-block-start: .12cqw solid var(--phase-accent, var(--deck-navy));
+  border-inline-end: .12cqw solid var(--phase-accent, var(--deck-navy));
+  transform: rotate(45deg);
+}
+
+.aixora-slide-sequence > li:nth-child(2) { --phase-accent: var(--deck-copper); }
+.aixora-slide-sequence > li:nth-child(3) { --phase-accent: var(--deck-wine); }
+.aixora-slide-sequence > li:nth-child(4) { --phase-accent: #416554; }
+
+.aixora-slide-sequence > li::before {
+  content: counter(deck-phase, decimal-leading-zero);
+  color: var(--deck-wine);
+  font: 400 1.5cqw/1 AixoraInvestmentDisplay, Georgia, serif;
+}
+
+.aixora-slide-landscape {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2.6cqw;
+}
+
+.aixora-slide-landscape .aixora-slide-panel {
+  border-top: .18cqw solid var(--deck-wine);
+  padding: 1cqw 1.2cqw .5cqw;
+  background: var(--deck-rose);
+}
+
+.aixora-slide-landscape .aixora-slide-panel:last-child {
+  border-color: var(--deck-navy);
+  background: var(--deck-blue);
+}
+
+.aixora-slide-landscape .aixora-slide-lines > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  font-size: 1.44cqw;
+}
+
+.aixora-slide .aixora-slide-source {
+  border-top: 1px solid var(--deck-rule);
+  padding-top: .75cqw;
+  font-size: 1.25cqw;
+}
+
+@container (max-width: 340px) {
+  .aixora-slide-related .aixora-slide-content {
+    gap: .85cqw;
+  }
+
+  .aixora-slide-related .aixora-slide-lines > div {
+    padding-block: .55cqw;
+  }
+}
+
+.aixora-slide a,
+.aixora-deck-reference a {
+  color: var(--deck-navy);
+  text-underline-offset: .18em;
+}
+
+.aixora-slide-folio {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: auto;
+  padding-block-start: .7cqw;
+  border-top: 1px solid var(--deck-rule);
+}
+
+.aixora-slide-cover .aixora-slide-section,
+.aixora-slide-cover .aixora-slide-folio {
+  width: 57%;
+}
+
+.aixora-slide-cover .aixora-slide-content {
+  flex: 1;
+  align-items: center;
+}
+
+.aixora-slide-cover-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 39%;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 47%;
+}
+
+.aixora-slide-cover-copy {
+  max-width: 58%;
+  display: grid;
+  gap: 1.65cqw;
+}
+
+.aixora-slide-cover-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2cqw;
+}
+
+.aixora-slide-cover-pair > span {
+  display: grid;
+  border-top: 1px solid var(--deck-rule);
+  padding-top: .6cqw;
+  font-size: 1.43cqw;
+}
+
+.aixora-slide-cover-pair strong {
+  color: var(--deck-navy);
+}
+
+.aixora-slide-wordmark {
+  display: flex;
+  align-items: center;
+  gap: .12cqw;
+  margin-inline-start: -.45cqw;
+}
+
+.aixora-slide-wordmark > svg {
+  display: block;
+  height: 6cqw;
+}
+
+.aixora-slide-wordmark .aixora-strata-symbol {
+  width: 6cqw;
+}
+
+.aixora-slide-wordmark .cover-strata-letters {
+  width: 20.44cqw;
+}
+
+.aixora-slide .aixora-slide-deckline {
+  color: var(--deck-wine);
+  font: 400 3.4cqw/1.09 AixoraInvestmentDisplay, Georgia, serif;
+}
+
+.aixora-slide .aixora-slide-credit {
+  color: var(--deck-navy);
+  font-size: 1.42cqw;
+}
+
+.aixora-deck-controls,
+.aixora-deck-reference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 12px;
+  padding: 12px 0;
+  color: var(--deck-navy);
+}
+
+.aixora-deck-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.aixora-deck-controls :is(button,select),
+.aixora-deck-reference button,
+.aixora-deck dialog button {
+  max-width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--deck-rule);
+  border-radius: 3px;
+  background: var(--deck-paper);
+  color: var(--deck-navy);
+  font: inherit;
+}
+
+.aixora-deck-controls button:disabled {
+  opacity: .55;
+}
+
+.aixora-deck :focus-visible {
+  outline: 2px solid var(--deck-wine);
+  outline-offset: 2px;
+}
+
+.aixora-deck-reference {
+  border-top: 1px solid var(--deck-rule);
+}
+
+.aixora-deck dialog {
+  width: min(720px, calc(100% - 28px));
+  max-height: 78dvh;
+  padding: 20px;
+  border: 1px solid var(--deck-rule);
+  border-radius: 4px;
+  color: var(--deck-ink);
+  background: var(--deck-paper);
+}
+
+.aixora-deck dialog::backdrop {
+  background: #173b5755;
+}
+
+.aixora-deck dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.aixora-deck dialog h2 {
+  margin: 0;
+  color: var(--deck-navy);
+  font: 400 25px/1.1 AixoraInvestmentDisplay, Georgia, serif;
+}
+
+.aixora-deck dialog :is(p,dl) {
+  max-width: 80ch;
+  margin: 5px 0 0;
+  color: var(--deck-ink);
+}
+
+.aixora-deck dialog dl > div {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--deck-rule);
+}
+
+.aixora-deck dialog dt {
+  font-weight: 650;
+}
+
+.aixora-deck dialog dd {
+  margin: 0;
+}
+
+.aixora-deck:fullscreen {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 100%;
+  max-width: none;
+  background: var(--deck-tint);
+}
+
+.aixora-deck:fullscreen .aixora-deck-stage {
+  width: min(100vw, calc((100dvh - 64px) * 16 / 9));
+}
+
+.aixora-deck:fullscreen .aixora-deck-reference {
+  display: none;
+}

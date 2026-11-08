@@ -6,6 +6,8 @@ import {createHash} from 'node:crypto';
 import {renderCapstoneDiagram,capstonePalette} from '../src/ai-project/capstone-diagram.js';
 import {capstoneArchitecture,renderCapstone,renderCapstoneHeader} from '../src/ai-project/capstone-legacy.js';
 import {renderAixoraCover} from '../src/ai-project/assets/aixora/cover-preview.js';
+import {renderCapstoneSlides} from '../src/ai-project/capstone-slides.js';
+import {aixoraInvestment} from '../src/ai-project/assets/aixora/investment-note.js';
 import {aixoraDocument} from '../src/ai-project/assets/aixora/document.js';
 import {strataSymbol,strataLockup} from '../src/ai-project/assets/aixora/strata-brand.js';
 import {projectEntryPath} from '../src/ai-project/navigation.js';
@@ -20,6 +22,7 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
     const nav=renderWorkspaceNavigation({project});
     assert.match(nav,/aria-label="Fall 2026 Project"/);
     assert.match(nav,/aria-label="Capstone"/);
+    assert.doesNotMatch(nav,/capstone-slides-nav/);
     assert.ok(nav.indexOf('id="ai-project-nav"')<nav.indexOf('id="capstone-nav"'));
   }
   const context=vm.createContext({window:{},URL,URLSearchParams,location:new URL('http://saqr.local/')});
@@ -32,7 +35,7 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.match(html,/<header class="sourcing-header" hidden>/);
   assert.match(html,/data-shared-navigation hidden><\/div>/);
   assert.doesNotMatch(html,/data-capstone-contents|Proposal contents/);
-  assert.match(html,/id="sourcing-panel-inference-autopilot" aria-label="AIXORA capstone proposal"/);
+  assert.match(html,/id="sourcing-panel-inference-autopilot" aria-labelledby="capstone-proposal-tab"/);
   assert.match(html,/data-sourcing-panel="inference-autopilot" ><div data-capstone-document><\/div><footer class="capstone-download">/);
   assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/AIXORA_Capstone_Proposal\.pdf\?v=20261108-submission-review" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
   assert.doesNotMatch(workspace.render({section:'implementation'}),/<header class="sourcing-header" hidden>/);
@@ -41,6 +44,23 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.match(workspace.render({section:'capstone'}),/data-active-panel="academic"/,'Preserve the earlier academic capstone route');
   assert.equal(workspaceHeading({page:'capstone'}).title,'Capstone');
   assert.equal(workspaceHeading({page:'project'}).title,'Fall 2026 Project');
+  const slides=workspace.render({section:'capstone-slides'});
+  assert.match(slides,/data-active-panel="capstone-slides"/);
+  assert.match(slides,/data-sourcing-panel="capstone-slides" ><div data-capstone-slides>/);
+  assert.match(slides,/<header class="sourcing-header" hidden>/);
+  assert.match(slides,/id="sourcing-panel-capstone-slides" aria-labelledby="capstone-slides-tab"/);
+  assert.ok(!workspaceLinks.some(([id])=>id==='capstone-slides-nav'));
+});
+test('the widescreen capstone keeps the full architecture inventory and evaluation controls',()=>{
+  const deck=renderCapstoneSlides();
+  assert.equal((deck.match(/<article class="aixora-slide/g)||[]).length,6);
+  const ids=[...deck.matchAll(/data-component="([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(new Set(ids).size,51);
+  assert.deepEqual(ids,aixoraInvestment.architecture.map(record=>record.id));
+  const visibleDeck=deck.slice(0,deck.indexOf('    <div class="aixora-deck-controls"'));
+  for(const text of ['AIXORA without agents','AIXORA with agents','Settings-only tuning','Allocation-only tuning','Sequential tuning','Qiao et al. (2021)','OSDI 21','Dynamo Profiler / AIConfigurator','Dynamo Planner','PyTorch FSDP','llm-tuna'])assert.ok(visibleDeck.includes(text),text);
+  assert.match(visibleDeck,/<a href="https:\/\/www\.usenix\.org\/conference\/osdi21\/presentation\/qiao"[^>]*>Pollux: Co-adaptive Cluster Scheduling for Goodput-Optimized Deep Learning<\/a>/);
+
 });
 test('the AIXORA download asset is the exact approved Strata cover and six-page proposal',()=>{
   const pdf=readFileSync(new URL('../src/ai-project/assets/aixora/AIXORA_Capstone_Proposal.pdf',import.meta.url));
@@ -147,12 +167,31 @@ test('project identity updates on same-document sidebar navigation and browser h
   const source=read('ai-project/boot.js');
   const start=source.indexOf('function syncProjectIdentity('),end=source.indexOf('\nsyncProjectIdentity(',start);
   const document={title:''},headers=[];
-  const context=vm.createContext({document,workspaceHeading,syncWorkspaceHeader:(_,heading)=>headers.push(heading)});
+  const context=vm.createContext({document,workspaceHeading,isCapstoneSection:section=>['inference-autopilot','capstone-slides'].includes(section),syncWorkspaceHeader:(_,heading)=>headers.push(heading)});
   vm.runInContext(source.slice(start,end)+'\nthis.sync=syncProjectIdentity;',context);
-  for(const section of ['inference-autopilot','assignment-2','inference-autopilot']){
+  for(const [section,title] of [['inference-autopilot','Capstone'],['assignment-2','Fall 2026 Project'],['capstone-slides','Capstone']]){
     context.sync(section);
-    assert.equal(headers.at(-1).title,section==='inference-autopilot'?'Capstone':'Fall 2026 Project');
-    assert.match(document.title,section==='inference-autopilot'?/^Capstone/:/^Fall 2026 Project/);
+    assert.equal(headers.at(-1).title,title);
+    assert.ok(document.title.startsWith(title+' · '));
   }
-  for(const event of ['popstate','hashchange'])assert.match(source,new RegExp("addEventListener\\('"+event+"'[\\s\\S]*?syncProjectIdentity\\(currentSection\\(\\)\\)"));
+  assert.match(source,/function activateSection\(section\) \{\s*syncProjectIdentity\(section\)/);
+  for(const event of ['popstate','hashchange'])assert.match(source,new RegExp("addEventListener\\('"+event+"'[\\s\\S]*?activateSection\\(section\\)"));
+});
+
+test('Capstone Slides uses a tab on the Capstone route and accepts the original link',()=>{
+  const source=read('ai-project/boot.js');
+  const start=source.indexOf('function currentSection()'),end=source.indexOf('function recordSection(',start);
+  const location={hash:''};
+  const workspace={sectionId:section=>section};
+  const context=vm.createContext({URLSearchParams,location,workspace});
+  vm.runInContext(source.slice(start,end)+'\nthis.readTab=currentSection;this.writeTab=sectionHash;',context);
+  for (const hash of ['#view=projects&project=capstone-slides','#view=projects&project=inference-autopilot&tab=slides']) {
+    location.hash=hash;
+    assert.equal(context.readTab(),'capstone-slides');
+  }
+  assert.equal(context.writeTab('capstone-slides'),'#view=projects&project=inference-autopilot&tab=slides');
+  location.hash=context.writeTab('inference-autopilot');
+  assert.equal(context.readTab(),'inference-autopilot');
+  assert.match(source,/role="tablist" aria-label="Capstone views"/);
+  assert.match(source,/id="capstone-slides-tab" type="button" role="tab" aria-controls="sourcing-panel-capstone-slides"/);
 });

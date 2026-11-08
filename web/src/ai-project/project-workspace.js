@@ -3,9 +3,10 @@
   const tracks = ['nlp', 'production', 'capstone'];
   const facultyNames = {nlp:'Professor Artem Shelmanov',production:'Professor Manzoor Khan'};
   const tabs = [['implementation','01','Project Proposal'],['nlp-proposal','02','ANLP Assignment #1'],['appendix','03','Supporting'],['agents','04',"SAQR's Agents"],['course-map','05','Course map'],['assignment-2','06','AIP Assignment #2']];
-  const sections = ['inference-autopilot', 'assignment-2', 'agents', 'course-map', 'appendix', 'proposal', 'academic', 'presentation', 'implementation', 'blueprint', 'production-proposal', 'nlp-proposal', 'versions', 'requirements', 'overview', ...tracks];
+  const sections = ['inference-autopilot', 'capstone-slides', 'assignment-2', 'agents', 'course-map', 'appendix', 'proposal', 'academic', 'presentation', 'implementation', 'blueprint', 'production-proposal', 'nlp-proposal', 'versions', 'requirements', 'overview', ...tracks];
   const sectionId = section => section === 'overview' ? 'proposal' : sections.includes(section) ? section : 'implementation';
-  const panelId = section => ['blueprint','proposal','overview'].includes(section) ? 'implementation' : ['inference-autopilot','assignment-2','agents','course-map','appendix','presentation','implementation','production-proposal','nlp-proposal'].includes(section) ? section : tracks.includes(section) || ['academic','versions','requirements'].includes(section) ? 'academic' : 'implementation';
+  const panelId = section => ['blueprint','proposal','overview'].includes(section) ? 'implementation' : ['inference-autopilot','capstone-slides','assignment-2','agents','course-map','appendix','presentation','implementation','production-proposal','nlp-proposal'].includes(section) ? section : tracks.includes(section) || ['academic','versions','requirements'].includes(section) ? 'academic' : 'implementation';
+  const isAixora = panel => panel==='inference-autopilot'||panel==='capstone-slides';
   const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   const primaryPanel = panel => ['academic','production-proposal'].includes(panel) ? 'appendix' : panel;
   function documentStatus(panel, fallback) {
@@ -694,7 +695,7 @@
   function placeSharedNavigation(root,panel) {
     const navigation=root.querySelector('[data-shared-navigation]');
     if(!navigation)return;
-    const dedicated=['implementation','production-proposal','agents','course-map','inference-autopilot'].includes(panel);
+    const dedicated=isAixora(panel)||['implementation','production-proposal','agents','course-map'].includes(panel);
     navigation.hidden=dedicated;
     if(window.matchMedia('(min-width:961px)').matches&&!dedicated)root.querySelector('.sourcing-panels').prepend(navigation);
     else root.querySelector('.sourcing-header').after(navigation);
@@ -703,7 +704,7 @@
     const implementation=panel==='implementation',production=panel==='production-proposal';
     // One navigation serves the continuous phone flow and the desktop A4 rail.
     const sharedNavigation=root.querySelector('[data-shared-navigation]');
-    sharedNavigation.innerHTML=implementation||production||['agents','course-map','inference-autopilot'].includes(panel)?'':contents(i,panel);
+    sharedNavigation.innerHTML=implementation||production||isAixora(panel)||['agents','course-map'].includes(panel)?'':contents(i,panel);
     placeSharedNavigation(root,panel);
     let productionNavigation=root.querySelector('[data-production-navigation]');
     if(production){
@@ -734,9 +735,9 @@
     const active = panelId(sectionId(section));
     const metadata = i.projectHeaderMetadata||Object.fromEntries([...i.completeProposal.sourceMarkdown.matchAll(/^\*\*(Subtitle|Author|Date|Status):\*\*\s*(.+)$/gm)].map(([,key,value])=>[key,value.trim()]));
     const implementationActive=active==='implementation',productionActive=active==='production-proposal',nlpProposalActive=active==='nlp-proposal';
-    const capstoneActive=active==='inference-autopilot';
-    const referenceActive=['agents','course-map','inference-autopilot'].includes(active);
-    const titleMarkup=esc(active==='inference-autopilot'?'AIXORA':f.productName||f.label);
+    const capstoneActive=isAixora(active);
+    const referenceActive=capstoneActive||['agents','course-map'].includes(active);
+    const titleMarkup=esc(capstoneActive?'AIXORA':f.productName||f.label);
     const headerDownload=download(i,active==='assignment-2'?'assignment-2':implementationActive?'full':productionActive?'production':nlpProposalActive?'nlp':active==='appendix'?'appendix':active==='academic'?'academic':'full','DOWNLOAD PDF').replace('</button>',downloadArtwork.pdf+'</button><button type="button" class="sourcing-button" title="Download the archived presentation (PPT)" aria-label="Download archived presentation (PPT)" data-project-ppt="/src/ai-project/autonomous-sourcing-presentation.pptx" data-pdf-filename="autonomous-sourcing-presentation.pptx">'+downloadArtwork.ppt+'<span data-pdf-label>'+'EARLIER PPT'+'</span><span data-pdf-icon aria-hidden="true">↓</span></button>');
     return `<section class="tool-view sourcing-workspace" data-sourcing-workspace data-reading-layout="single-column" data-header-design="proposal-locked" data-project-square-shell="a4" data-active-panel="${active}" data-document-context="${implementationActive?'full':productionActive?'production-proposal':nlpProposalActive?'nlp-proposal':'full'}" data-production-export="${new URLSearchParams(location.search).has('productionPdf')}" data-production-pdf="${productionActive||new URLSearchParams(location.search).has('productionPdf')}" data-project-id="${i.slug}" aria-labelledby="projects-title">
       <header class="sourcing-header"${capstoneActive?' hidden':''}><div class="sourcing-hero"><div class="sourcing-title-block"><h1 id="projects-title" tabindex="-1">${titleMarkup}</h1><div class="sourcing-header-abstract" aria-hidden="true"><img src="${assetUrl('/src/ai-project/assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png')}" alt="" decoding="async"></div><div class="sourcing-header-details"><p class="sourcing-subtitle" data-proposal-subtitle${['agents','course-map','assignment-2','inference-autopilot'].includes(active)?' hidden':''}>AI that researches markets, engages suppliers autonomously within the buyer’s mandate, and compares commercial offers. It builds reusable supplier and pricing knowledge to help reduce costs, shorten purchasing cycles and strengthen commercial decisions.</p><div data-project-agent-navigation${active==='agents'?'':' hidden'}></div><div data-course-introduction${active==='course-map'?'':' hidden'}><h2 class="project-course-title">How I apply your course to my project</h2><nav class="project-course-switcher" aria-label="Choose a course"><a href="#view=projects&amp;project=course-map&amp;course=nlp" data-course-choice="nlp"><strong>Applied NLP</strong><span>${esc(facultyNames.nlp)}</span></a><a href="#view=projects&amp;project=course-map&amp;course=production" data-course-choice="production"><strong>AI in Production</strong><span>${esc(facultyNames.production)}</span></a></nav></div><div class="sourcing-header-meta"><p class="sourcing-header-status" data-proposal-status data-default-status="${esc(metadata.Status)}"><strong>Status:</strong> ${esc(documentStatus(active,metadata.Status))}</p><div class="sourcing-header-byline"><div class="sourcing-header-author"><p data-proposal-author><strong>Student<span class="sourcing-meta-colon">:</span></strong> ${esc(metadata.Author)}</p><p data-proposal-semester><strong>Semester<span class="sourcing-meta-colon">:</span></strong> Fall 2026</p><p data-proposal-final-semester><strong>Final project:</strong> Next semester</p></div>${P.workstreams.filter(w=>['nlp','production'].includes(w.id)).map(w=>`<div class="sourcing-header-course" data-header-course="${w.id}"><a href="${esc(w.requirementsSource)}" aria-label="${esc(w.code+' '+w.course+' syllabus')}" data-header-course-code>${w.id==='nlp'?'Applied NLP':'AI in Production'}<span class="sourcing-meta-colon">:</span></a><p class="sourcing-header-course-name">${esc(w.course)}</p><p class="sourcing-header-instructor" data-header-instructor>${esc(facultyNames[w.id])}</p></div>`).join('')}</div></div><div class="sourcing-header-actions" aria-label="Project controls"><div class="sourcing-tabs" role="tablist" aria-label="Project sections">${tabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&primaryPanel(active)==='appendix'?active:id}" aria-selected="${primaryPanel(active)===id}" tabindex="${primaryPanel(active)===id?'0':'-1'}" data-sourcing-tab="${id}"${id==='presentation'?' data-sourcing-slides aria-label="Open six-slide full project presentation"':''}><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div>${headerDownload}</div></div>
@@ -752,7 +753,8 @@
       <section class="sourcing-panel nlp-proposal-panel" role="tabpanel" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-agents" aria-labelledby="sourcing-tab-agents" tabindex="0" data-sourcing-panel="agents" ${active==='agents'?'':'hidden'}><div data-project-agent-guide></div></section>
       <section class="sourcing-panel assignment-panel" role="tabpanel" id="sourcing-panel-assignment-2" aria-labelledby="sourcing-tab-assignment-2" tabindex="0" data-sourcing-panel="assignment-2" ${active==='assignment-2'?'':'hidden'}>${assignmentDocument()}</section>
-      <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-inference-autopilot" aria-label="AIXORA capstone proposal" tabindex="0" data-sourcing-panel="inference-autopilot" ${active==='inference-autopilot'?'':'hidden'}><div data-capstone-document></div><footer class="capstone-download"><a href="${aixoraPdf.href}" download="${aixoraPdf.filename}" title="${aixoraPdf.title}">Download PDF</a></footer></section>
+      <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-inference-autopilot" aria-labelledby="capstone-proposal-tab" tabindex="0" data-sourcing-panel="inference-autopilot" ${active==='inference-autopilot'?'':'hidden'}><div data-capstone-document></div><footer class="capstone-download"><a href="${aixoraPdf.href}" download="${aixoraPdf.filename}" title="${aixoraPdf.title}">Download PDF</a></footer></section>
+      <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-capstone-slides" aria-labelledby="capstone-slides-tab" tabindex="0" data-sourcing-panel="capstone-slides" ${active==='capstone-slides'?'':'hidden'}><div data-capstone-slides></div></section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-course-map" aria-labelledby="sourcing-tab-course-map" tabindex="0" data-sourcing-panel="course-map" ${active==='course-map'?'':'hidden'}><div data-project-course-map></div></section>
       </div>
       <section class="project-record" aria-labelledby="project-record-title"><h2 id="project-record-title">Project record</h2><p class="small-note">Active Master v3.1 · v3.0, v2.9, v2.8, v2.7, v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Checked-in retrieval remains BM25/off; any separately approved local trial retains its own exact scope. Independent quality promotion remains pending. Live communication retains separate release gates. The current v3.1 proposal has 13 A4 pages; Assignment #2 has 17. The historical Master v2.9 PDF remains preserved with its 50-page design. PPT retains its earlier edition. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></section>
@@ -762,10 +764,11 @@
     const baseline=panel==='implementation',production=panel==='production-proposal',nlpProposal=panel==='nlp-proposal',i=project();
     root.dataset.activePanel=panel;
     const title=root.querySelector('#projects-title');
-    if(title&&i)title.textContent=panel==='inference-autopilot'?'AIXORA':i.appliedFraming.productName||i.appliedFraming.label;
+    if(title&&i)title.textContent=isAixora(panel)?'AIXORA':i.appliedFraming.productName||i.appliedFraming.label;
+    const nav=isAixora(panel)?'capstone-nav':'ai-project-nav';
     for(const id of ['ai-project-nav','capstone-nav']){
       const link=root.ownerDocument?.getElementById(id);
-      if(link){if(id===(panel==='inference-autopilot'?'capstone-nav':'ai-project-nav'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
+      if(link){if(id===nav)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
     }
     root.dataset.documentContext=baseline?'full':production?'production-proposal':nlpProposal?'nlp-proposal':'full';
     root.dataset.productionPdf=production||new URLSearchParams(location.search).has('productionPdf')?'true':'false';
@@ -773,8 +776,8 @@
     const introduction=root.querySelector('[data-proposal-subtitle]');
     const courseIntroduction=root.querySelector('[data-course-introduction]');
     const header=root.querySelector('.sourcing-header');
-    if(header)header.hidden=panel==='inference-autopilot';
-    if(introduction)introduction.hidden=['agents','course-map','assignment-2','inference-autopilot'].includes(panel);
+    if(header)header.hidden=isAixora(panel);
+    if(introduction)introduction.hidden=isAixora(panel)||['agents','course-map','assignment-2'].includes(panel);
     const agentNavigation=root.querySelector('[data-project-agent-navigation]');
     if(agentNavigation)agentNavigation.hidden=panel!=='agents';
     if(courseIntroduction)courseIntroduction.hidden=panel!=='course-map';
@@ -827,7 +830,7 @@
       const appTop=appHeader?.getBoundingClientRect().bottom||0;
       const dockHeight=appDock?.getBoundingClientRect().height||0;
       // Freeze the project header on desktop when the active view uses it.
-      const freeze=active!=='inference-autopilot'&&window.innerWidth>960;
+      const freeze=!isAixora(active)&&window.innerWidth>960;
       root.dataset.freezeHeader=String(freeze);
       root.style.setProperty('--sourcing-frozen-header-h',(freeze?headerHeight:0)+'px');
       // Keep the active Explore rail aligned to the A4 body-grid column
@@ -882,7 +885,7 @@
     if(root)root._onProductionAnchor=onProductionAnchor;
     if (!root) return;
     disposeReadingNavigation();
-    if(['production-proposal','inference-autopilot'].includes(root.dataset.activePanel))updateDocumentContext(root,root.dataset.activePanel);
+    if(root.dataset.activePanel==='production-proposal'||isAixora(root.dataset.activePanel))updateDocumentContext(root,root.dataset.activePanel);
     root._proposalReader=createReadingNavigation(root);
     root._proposalReader.activate(root.querySelector('[data-sourcing-panel]:not([hidden])')?.dataset.sourcingPanel||'implementation');
     disposeReadingNavigation=()=>root._proposalReader.destroy();

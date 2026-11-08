@@ -11,7 +11,7 @@ export const strataInitial = `<svg class="aixora-strata-symbol" viewBox="0 0 64 
   <path fill="#607784" d="M5 48l7-2.2 9 2.8 9-2.8 7 2.2-16 5Z"/>
   <path fill="#96523C" d="m5 54.5 7-2.2 9 2.8 9-2.8 7 2.2-16 5Z"/>
 </svg>`;
-const strataLetters = `<svg class="cover-strata-letters" viewBox="0 0 218 64" fill="#173B57" fill-rule="evenodd" aria-hidden="true" focusable="false">
+export const strataLetters = `<svg class="cover-strata-letters" viewBox="0 0 218 64" fill="#173B57" fill-rule="evenodd" aria-hidden="true" focusable="false">
   <path d="M0 7h19v9h-5v34h5v9H0v-9h5V16H0Z"/>
   <path transform="translate(-4)" d="M28 7h12l9.5 16.5L59 7h12L55.5 32.5 72 59H59.5l-10-17-10 17H27l16-26.5Z"/>
   <path transform="translate(-8)" d="M90 7h25l10 10v32l-10 10H90L80 49V17Zm4 10-4 4v24l4 4h17l4-4V21l-4-4Z"/>
