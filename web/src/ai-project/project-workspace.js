@@ -268,7 +268,6 @@
     const documentNode=root.querySelector(a4Documents[panel][0]);
     if(!documentNode)return;
     documentNode._a4SourceMarkup ||= documentNode.innerHTML;
-    if(window.innerWidth<=960&&panel!=='implementation'&&!reportPanels.has(panel)){restoreEditorialDocument(documentNode);return;}
     if(documentNode.dataset.a4PagesReady==='true')return;
     restoreEditorialDocument(documentNode);
     for(const paragraph of documentNode.querySelectorAll('.body-chapter p')){
@@ -474,7 +473,7 @@
       if(fits())return;
       // Keep a short course-map note with the paragraph it belongs to.
       const keepCourseNote=panel==='implementation'&&node.hasAttribute('data-course-links')&&previous?.matches('p')&&
-        node.getBoundingClientRect().bottom-previous.getBoundingClientRect().top<current.clientHeight*.5;
+        node.getBoundingClientRect().bottom-previous.getBoundingClientRect().top<current.getBoundingClientRect().height*.5;
       node.remove();
       if(keepCourseNote){previous.remove();newPage();current.append(previous,node);return;}
 
@@ -593,7 +592,7 @@
     documentNode.dataset.a4PageCount=String(pages.length);
     documentNode.dataset.a4PagesReady='true';
     documentNode.dataset.proposalFontsReady=String(proposalFontsLoaded);
-    documentNode.dataset.a4LayoutWidth=String(Math.round(documentNode.getBoundingClientRect().width));
+    documentNode.dataset.a4LayoutWidth=String(documentNode.clientWidth);
     documentNode.dataset.a4Overflow=String(pages.some(sheet=>!editorialPageFits(sheet.querySelector('.project-a4-sheet-body'))));
   }
   let proposalFontsReady;
@@ -624,9 +623,8 @@
       return;
     }
     const documentNode=root.querySelector(a4Documents[panel][0]);
-    if(!documentNode||!documentNode.getBoundingClientRect().width)return;
-    if(window.innerWidth<=960&&panel!=='implementation'&&!reportPanels.has(panel)){restoreEditorialDocument(documentNode);return;}
-    const width=String(Math.round(documentNode.getBoundingClientRect().width));
+    if(!documentNode||!documentNode.clientWidth)return;
+    const width=String(documentNode.clientWidth);
     if(documentNode.dataset.a4LayoutWidth&&documentNode.dataset.a4LayoutWidth!==width)restoreEditorialDocument(documentNode);
     paginateEditorialDocument(root,panel);
     const overflow=[...(documentNode?.querySelectorAll('.project-a4-sheet-body')||[])].some(body=>!editorialPageFits(body));
@@ -697,12 +695,12 @@
     if(!navigation)return;
     const dedicated=isAixora(panel)||['implementation','production-proposal','agents','course-map'].includes(panel);
     navigation.hidden=dedicated;
-    if(window.matchMedia('(min-width:961px)').matches&&!dedicated)root.querySelector('.sourcing-panels').prepend(navigation);
+    if(!dedicated)root.querySelector('.sourcing-panels').prepend(navigation);
     else root.querySelector('.sourcing-header').after(navigation);
   }
   function updateNavigation(root,i,panel) {
     const implementation=panel==='implementation',production=panel==='production-proposal';
-    // One navigation serves the continuous phone flow and the desktop A4 rail.
+    // Keep the selected document’s navigation in its reader rail.
     const sharedNavigation=root.querySelector('[data-shared-navigation]');
     sharedNavigation.innerHTML=implementation||production||isAixora(panel)||['agents','course-map'].includes(panel)?'':contents(i,panel);
     placeSharedNavigation(root,panel);
@@ -826,33 +824,31 @@
     let active=panelId(root.dataset.activePanel),pending=0;
     const update=()=>{
       if(!root.isConnected)return;
+      const fit=root.currentCSSZoom||1;
       const headerHeight=header.getBoundingClientRect().height;
       const appTop=appHeader?.getBoundingClientRect().bottom||0;
       const dockHeight=appDock?.getBoundingClientRect().height||0;
-      // Freeze the project header on desktop when the active view uses it.
-      const freeze=!isAixora(active)&&window.innerWidth>960;
+      const freeze=!isAixora(active);
       root.dataset.freezeHeader=String(freeze);
-      root.style.setProperty('--sourcing-frozen-header-h',(freeze?headerHeight:0)+'px');
-      // Keep the active Explore rail aligned to the A4 body-grid column
-      // without inheriting the document footer's sticky boundary.
+      root.style.setProperty('--sourcing-frozen-header-h',(freeze?headerHeight/fit:0)+'px');
+      // Align the artwork to the same grid track as Explore.
       const index=root.querySelector('.implementation-navigation,.production-navigation,.sourcing-panels > .sourcing-navigation')||root.querySelector(':scope > .sourcing-navigation');
       if(index){
         const frame=root.querySelector('.sourcing-panels'),box=frame.getBoundingClientRect(),style=getComputedStyle(frame);
         const columns=style.gridTemplateColumns.split(' ').map(parseFloat);
         if(columns.length===2&&columns.every(Number.isFinite)){
-          root.style.setProperty('--sourcing-index-left',(box.left+parseFloat(style.paddingLeft)+columns[0]+parseFloat(style.columnGap))+'px');
+          root.style.setProperty('--sourcing-index-left',(box.left/fit+parseFloat(style.paddingLeft)+columns[0]+parseFloat(style.columnGap))+'px');
           root.style.setProperty('--sourcing-index-width',columns[1]+'px');
-          index.style.setProperty('--sourcing-index-top',(header.getBoundingClientRect().bottom+10)+'px');
-          index.style.setProperty('--sourcing-index-root-top',(header.getBoundingClientRect().bottom-root.getBoundingClientRect().top+10)+'px');
+          index.style.setProperty('--sourcing-index-root-top',((header.getBoundingClientRect().bottom-root.getBoundingClientRect().top)/fit+10)+'px');
         }
       }
       // Keep the full stationary rail; reduce contrast only behind the reading index.
       const rail=root.querySelector('.sourcing-header-abstract');
-      if(rail&&index&&window.innerWidth>960){
+      if(rail&&index){
         const railTop=rail.getBoundingClientRect().top;
         const links=index.querySelector('.proposal-contents')||index;
         const bounds=links.getBoundingClientRect();
-        const start=Math.max(0,bounds.top-railTop),end=Math.max(start,bounds.bottom-railTop);
+        const start=Math.max(0,(bounds.top-railTop)/fit),end=Math.max(start,(bounds.bottom-railTop)/fit);
         for(const [name,value] of [['fade-start',Math.max(0,start-28)],['nav-top',start],['nav-bottom',end],['fade-end',end+48]])rail.style.setProperty('--rail-'+name,value+'px');
       }
       const top=appTop+(freeze?headerHeight:0)+30;
@@ -869,13 +865,11 @@
     const queue=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{syncEditorialPagination(root,active);update();});};
     const textChanges=new MutationObserver(queue);
     textChanges.observe(root,{childList:true,characterData:true,subtree:true});
-    const implementationBreakpoint=window.matchMedia('(min-width:961px)');
-    const syncImplementationBreakpoint=()=>{updateNavigation(root,project(),active);syncEditorialPagination(root,active);};
-    implementationBreakpoint.addEventListener('change',syncImplementationBreakpoint);
-    syncImplementationBreakpoint();
-    const resize=new ResizeObserver(queue);[header,appHeader,appDock].filter(Boolean).forEach(el=>resize.observe(el));
+    updateNavigation(root,project(),active);
+    syncEditorialPagination(root,active);
+    const resize=new ResizeObserver(queue);[root,header,appHeader,appDock].filter(Boolean).forEach(el=>resize.observe(el));
     window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);
-    const destroy=()=>{resize.disconnect();textChanges.disconnect();cancelAnimationFrame(pending);implementationBreakpoint.removeEventListener('change',syncImplementationBreakpoint);window.removeEventListener('scroll',queue);window.removeEventListener('resize',queue);window.removeEventListener('maai:view-rendered',viewChanged);};
+    const destroy=()=>{resize.disconnect();textChanges.disconnect();cancelAnimationFrame(pending);window.removeEventListener('scroll',queue);window.removeEventListener('resize',queue);window.removeEventListener('maai:view-rendered',viewChanged);};
     const viewChanged=()=>{if(!root.isConnected)destroy();};window.addEventListener('maai:view-rendered',viewChanged);
     document.fonts.ready.then(queue);
     return {activate(panel){active=panel;update();},refresh:queue,destroy};
@@ -925,7 +919,7 @@
           target.tabIndex=-1;target.focus({preventScroll:true});
           const offset=(document.querySelector('.atlas-header,#workspace-header')?.getBoundingClientRect().height||0)+(root.dataset.freezeHeader==='true'?(root.querySelector('.sourcing-header')?.getBoundingClientRect().height||0):0)+24;
           const top=Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);
-          requestAnimationFrame(()=>window.scrollTo({top,behavior:'instant'}));
+          requestAnimationFrame(()=>window.scrollTo({top,left:0,behavior:'instant'}));
         }
         root._proposalReader.refresh();return;
       }
@@ -946,7 +940,7 @@
             target.focus({preventScroll:true});
             const offset=(document.querySelector('.atlas-header,#workspace-header')?.getBoundingClientRect().height||0)+(root.dataset.freezeHeader==='true'?(root.querySelector('.sourcing-header')?.getBoundingClientRect().height||0):0)+24;
             const top=Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);
-            requestAnimationFrame(()=>window.scrollTo({top,behavior:'instant'}));
+            requestAnimationFrame(()=>window.scrollTo({top,left:0,behavior:'instant'}));
           }
         }
         root._proposalReader.refresh();return;

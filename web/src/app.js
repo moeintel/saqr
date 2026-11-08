@@ -1,4 +1,4 @@
-import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js';
+import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261108-fit-canvas-r5';
 import {markResultsStale} from './comparisons/table.js';
 import {createBriefWork,renderBriefWork} from './cases/brief-work.js';
 import {bindAiSetup} from './agents/ai-setup.js';
@@ -9,7 +9,7 @@ import {renderGoalInputSettlement} from './cases/brief-chat.js';
 import {directoryPayload} from './directory.js';
 import {ROLE_ROSTER,ownerOf,capabilityOf} from './agents/roles.js';
 import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261108-capstone-tabs';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261108-command-heading';
 import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspace-controls.js?v=20261015-sidebar-usage';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261017-static-orbit-plugs';
 import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
@@ -23,7 +23,7 @@ import { mountAuthGate, signOut, removePrivateOverlays } from './auth.js?v=20261
 import { researchSource, researchActivity, researchAllowance, researchPending, syncResearchPlan } from "./agents/research.js?v=20261011-icon-placement";
 import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob, renderAdvisorySource } from "./agents/workspace.js?v=20261017-command-final";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
-import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-command-final";
+import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261108-command-heading";
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderBadgeMetricsPopout, renderAgentBadgeDetails, renderBadgeAutonomyPopout, renderBadgeAuthorityEditor, renderBadgeConnectionsPopout, renderAgentContext } from "./agents/badges.js?v=20261017-command-final";
 import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261017-command-final";
 import {

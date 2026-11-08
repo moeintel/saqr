@@ -35,7 +35,6 @@
 [data-project-agent-navigation] .project-agent-team{display:flex;flex:0 0 44px;width:44px;align-items:flex-end}
 [data-project-agent-navigation] .project-agent-team .specialist-avatar{flex-basis:20px;width:20px;height:32px}
 [data-project-agent-navigation] .project-agent-team .specialist-avatar+.specialist-avatar{margin-left:-14px}
-@media(max-width:1050px){[data-project-agent-navigation] .agent-guide-roles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .project-reference-view .agent-guide :is(h3,h4,h5){font-size:var(--project-section-size);font-weight:600}
 .project-reference-view :is(.agent-guide-eyebrow,.agent-guide-stage-label,.agent-guide-map-meta,.agent-guide-map .agent-guide-stage-note){font-size:var(--project-support-size)}
 .project-reference-view .agent-guide-map-heading :is(h3,h4){font-size:var(--project-title-size)}
@@ -77,9 +76,8 @@
 .project-reference-view .project-agent-combined .agent-guide-throughout{padding-top:10px}
 .project-reference-view .project-agent-combined .agent-guide-map .agent-guide-throughout p{font-size:10px;line-height:1.4;margin-top:5px}
 .project-reference-view .project-agent-combined .agent-guide-map figcaption{font-size:10px;line-height:1.4;margin-top:10px}
-@media(max-width:960px){.project-reference-view .project-agent-overview{grid-template-columns:1fr}}
 /* Five agents uses the existing A4 reader; controls remain outside its numbered sheets. */
-@media screen and (min-width:961px){
+@media screen{
  #main-content .sourcing-workspace[data-active-panel="agents"] .sourcing-panels{display:grid!important}
  #main-content .sourcing-workspace[data-active-panel="agents"] .project-reference-view{grid-column:1!important;grid-row:1;min-width:0;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 }
@@ -90,7 +88,7 @@
 .project-reference-view .project-a4-sheet-body>.agent-guide-map-heading{padding-inline:0}
 .project-reference-view .project-a4-continuation::before{content:attr(data-continuation-label) " · continued"}
 /* Course map has no right document index or reserved index track. */
-@media screen and (min-width:961px){
+@media screen{
  #main-content .sourcing-workspace[data-active-panel="course-map"] .project-reference-view{max-width:none!important;padding:0!important;background:#f3f0e8!important}
 }
 

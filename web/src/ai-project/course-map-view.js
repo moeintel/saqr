@@ -127,9 +127,10 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
     if(!host.getClientRects().length)return;
     if(!columnsMounted&&root.querySelector('table').getBoundingClientRect().width){mountColumnWidths(root);columnsMounted=true;}
     const projectHeader=host.closest('[data-sourcing-workspace]').querySelector('.sourcing-header');
-    host.style.setProperty('--course-top',Math.max(0,projectHeader.getBoundingClientRect().bottom)+'px');
-    host.style.setProperty('--sticky-stack',nav.getBoundingClientRect().height+'px');
-    host.style.setProperty('--head-height',head.getBoundingClientRect().height+'px');schedule();
+    const fit=host.currentCSSZoom||1;
+    host.style.setProperty('--course-top',Math.max(0,projectHeader.getBoundingClientRect().bottom)/fit+'px');
+    host.style.setProperty('--sticky-stack',nav.offsetHeight+'px');
+    host.style.setProperty('--head-height',head.offsetHeight+'px');schedule();
   }
   function restore(params=new URLSearchParams(location.hash.slice(1))){
     let anchor=params.get('anchor');

@@ -36,7 +36,7 @@ test('all settings and specialist headings use the same header contract',()=>{
   const group=settingsGroups.find(g=>g.pages.includes(id));const h=workspaceHeading({page:'settings',settingsPage:id,settingsTab:group.id});assert.equal(h.title,'Settings');assert.equal(h.description,'Your workspace, connected services and research controls.');assert.equal(h.eyebrow,'Saqr / Settings');
  }
  for(const name of ['Sourcing Brief Agent','Market Research Agent','Qualification Agent','Outreach & Negotiation Agent','Commercial Intelligence Agent'])assert.equal(workspaceHeading({page:'case',agentName:name,current:{title:'Saved context'}}).title,name);
- assert.equal(workspaceHeading({page:'desk'},sourcingDeskHeading([])).title,sourcingDeskHeading([]).title);
+ assert.deepEqual(workspaceHeading({page:'desk'},sourcingDeskHeading([])),{eyebrow:'',title:'COMMAND',description:''});
 });
 test('header updates only text, retaining controls and escaping titles through textContent',()=>{
  const nodes=Object.fromEntries(['workspace-eyebrow','workspace-title','workspace-description','workspace-header-controls'].map(id=>[id,{textContent:'before'}]));const controls=nodes['workspace-header-controls'];
@@ -57,10 +57,18 @@ test('new-request handoff opens only the existing dialog on the allowlisted empt
  for(const [url,expected] of [['view=desk&request=new',true],['view=desk&request=new&case=recorded',false],['view=settings&request=new',false],['view=desk&request=research',false],['request=new',false]])assert.equal(requestHandoff(new URLSearchParams(url)),expected);
  const source=read('app.js');assert.match(source,/if\(requestHandoff\(params\)&&!state.busy\)\s*openNewSourcing\(\)/);
 });
-test('measured header height stays scoped to the app frame and updates when text wraps',()=>{
- let height=117,callback,observed;const properties={};const header={getBoundingClientRect:()=>({height})},app={style:{setProperty:(k,v)=>properties[k]=v}};
- const prior=globalThis.ResizeObserver;globalThis.ResizeObserver=class{constructor(fn){callback=fn;}observe(node){observed=node;}};
- try{observeWorkspaceHeader({getElementById:id=>id==='app'?app:header});assert.equal(properties['--workspace-header-height'],'117px');height=140;callback();assert.equal(properties['--workspace-header-height'],'140px');assert.equal(observed,header);}finally{globalThis.ResizeObserver=prior;}
+test('measured header height uses workspace coordinates even when the header has its own fit',()=>{
+ let height=117,callback;const observed=[],properties={};
+ const workspace={currentCSSZoom:1},header={parentElement:workspace,getBoundingClientRect:()=>({height})};
+ const app={style:{setProperty:(key,value)=>properties[key]=value}};
+ const prior=globalThis.ResizeObserver;globalThis.ResizeObserver=class{constructor(fn){callback=fn;}observe(node){observed.push(node);}};
+ try{
+  observeWorkspaceHeader({getElementById:id=>id==='app'?app:header});
+  assert.deepEqual(observed,[header,workspace]);
+  assert.equal(properties['--workspace-header-height'],'117px');
+  workspace.currentCSSZoom=.75;header.currentCSSZoom=.5;height=90;callback();
+  assert.equal(properties['--workspace-header-height'],'120px');
+ }finally{globalThis.ResizeObserver=prior;}
 });
 test('Settings keeps permissions and section search inside content while the outer sidebar stays mounted',()=>{
  const html=renderSettingsCenter({section:'appearance',roles:[]});assert.match(html,/settings-local-nav/);assert.match(html,/id="settings-search"/);assert.match(html,/Permission required/);assert.doesNotMatch(html,/data-sidebar-toggle|data-brand-home/);
@@ -92,4 +100,12 @@ test('compact workspace information keeps native status and actions in a labelle
   assert.match(html,/Commercial authority stays with you/);
   if(project) assert.match(html,/id="load-demo" hidden/);
  }
+});
+
+test('the shared screen canvas fits authored layouts and leaves Command fluid',()=>{
+ const css=read('components/workspace-shell.css');
+ assert.match(css,/min-inline-size:var\(--workspace-canvas-width,0px\)/);
+ assert.match(css,/--workspace-fit:clamp\(0.01,\(100cqi - var\(--sidebar-width\)\) \/ var\(--workspace-canvas-width,1px\),1\)/);
+ assert.match(css,/zoom:var\(--workspace-fit\)/);
+ assert.doesNotMatch(css,/--workspace-min-width/);
 });

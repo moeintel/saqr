@@ -110,10 +110,12 @@ export function fitCommandCasePreview(viewport){
  const bounds=anchors.filter(Boolean).map(node=>node.getBoundingClientRect());
  if(!bounds.length)return;
  const top=Math.min(...bounds.map(rect=>rect.top)),bottom=Math.max(...bounds.map(rect=>rect.bottom));
- const naturalTop=body.getBoundingClientRect().top-(Number.parseFloat(body.style.getPropertyValue('--case-frame-offset'))||0);
- body.style.setProperty('--case-frame-offset',`${top-naturalTop}px`);
+ const zoom=body.currentCSSZoom||1;
+ const offset=Number.parseFloat(body.style.getPropertyValue('--case-frame-offset'))||0;
+ const naturalTop=body.getBoundingClientRect().top-offset*zoom;
+ body.style.setProperty('--case-frame-offset',`${(top-naturalTop)/zoom}px`);
  // An open conversation can grow indefinitely; the case rail stays compact.
- body.style.setProperty('--case-frame-height',`${viewport.dataset.agentView==='workspace'?360:bottom-top}px`);
+ body.style.setProperty('--case-frame-height',`${viewport.dataset.agentView==='workspace'?360:(bottom-top)/zoom}px`);
  const rows=[...list.querySelectorAll('.command-list-row')];
  list.style.flex='0 0 auto';
  rows.forEach(row=>{row.hidden=false;});

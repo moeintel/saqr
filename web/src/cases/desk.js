@@ -582,7 +582,7 @@ function renderRegionSelect(region, variant) {
 }
 
 export function sourcingDeskHeading() {
-  return {title:'Your sourcing command.',description:'Work with a specialist, or let the Lead coordinate your case.'};
+  return {title:'COMMAND',description:''};
 }
 
 export function renderSourcingDesk(cases, view = {}, loadError = null) {

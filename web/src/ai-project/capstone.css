@@ -41,6 +41,12 @@
   min-width: 0;
 }
 
+@media screen {
+  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header {
+    --workspace-header-width:720px;
+  }
+}
+
 @media (forced-colors: none) {
   .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header #workspace-title {
     font-size: 0;
@@ -89,59 +95,6 @@
 
 .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header :is(#workspace-eyebrow, #workspace-description) {
   display: none;
-}
-
-@media screen and (max-width: 640px) {
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) {
-    --sidebar-width: 140px;
-  }
-
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-content {
-    padding-inline: 10px;
-  }
-
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation {
-    padding-inline: 8px;
-  }
-
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .saqr-home {
-    padding-inline: 0;
-  }
-
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .saqr-home-lockup {
-    width: 90px;
-    transform: scale(.76);
-  }
-
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .workspace-ai-toggle {
-    display: grid;
-    grid-template-columns: 18px minmax(0, 1fr) 26px;
-    gap: 2px 5px;
-    padding-inline: 5px;
-  }
-
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .workspace-ai-state {
-    grid-area: 2 / 2;
-    margin-left: 0;
-  }
-
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .workspace-ai-track {
-    grid-area: 1 / 3 / span 2;
-  }
-
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 10px;
-    gap: 8px;
-  }
-
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header :is(.eyebrow, #workspace-description) {
-    display: none;
-  }
-
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header .workspace-controls {
-    flex-wrap: wrap;
-  }
 }
 
 #workspace-header .workspace-header-copy:has(.capstone-tabs:not([hidden])) {

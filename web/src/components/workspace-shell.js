@@ -104,7 +104,7 @@ export function workspaceHeading(state,commandHeading={}) {
   if (state.page==='capstone') return {eyebrow:'Saqr / Capstone',title:'Capstone',description:'AIXORA · Capstone Research Proposal'};
   if (state.page==='project') return {eyebrow:'Saqr / Fall 2026',title:'Fall 2026 Project',description:'Project Proposal / AI in Production · Applied NLP · Supporting · Four roles · Course map'};
   if (portfolioHeadings[state.page]) return {eyebrow:`Saqr / ${workspaceLinks.find(([id])=>id===state.page+'-nav')?.[1]||'Evidence & knowledge'}`,title:portfolioHeadings[state.page][1],description:portfolioHeadings[state.page][2]};
-  return {eyebrow:'Saqr / Command',title:commandHeading.title||'Your sourcing work, in focus.',description:commandHeading.description||'Your cases, the next useful step and four specialists ready to help.'};
+  return {eyebrow:'',title:commandHeading.title||'COMMAND',description:commandHeading.description??''};
 }
 export function syncWorkspaceHeader(root,heading) {
   const fields={'workspace-eyebrow':heading.eyebrow,'workspace-title':heading.title,'workspace-description':heading.description};
@@ -127,6 +127,11 @@ export function requestHandoff(params) {return params.get('view')==='desk'&&para
 
 export function observeWorkspaceHeader(root=document) {
   const header=root.getElementById('workspace-header'),app=root.getElementById('app');
-  const update=()=>app.style.setProperty('--workspace-header-height',`${header.getBoundingClientRect().height}px`);
-  update();const observer=new ResizeObserver(update);observer.observe(header);return observer;
+  const workspace=header.parentElement;
+  const update=()=>app.style.setProperty('--workspace-header-height',`${header.getBoundingClientRect().height/(workspace.currentCSSZoom||1)}px`);
+  update();
+  const observer=new ResizeObserver(update);
+  observer.observe(header);
+  observer.observe(workspace);
+  return observer;
 }

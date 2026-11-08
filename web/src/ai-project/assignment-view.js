@@ -6,27 +6,18 @@ export function mountAssignmentView(root,{proposal=false}={}) {
   const sectionId=proposal?'implementation':'assignment-2';
   if(host)host.dataset.publicationKind=proposal?'proposal':'assignment';
   let prepared=false,loaded=false,pending=false;
-  // Fit physical pages to the reader column without changing their pagination.
-  function fitPages() {
-    const page=host?.shadowRoot?.querySelector('.sheet');
-    if(!page||!host.clientWidth)return;
-    const width=parseFloat(getComputedStyle(page).width);
-    const scale=String(Math.min(1,host.clientWidth/width));
-    if(host.style.getPropertyValue('--assignment-screen-scale')!==scale)host.style.setProperty('--assignment-screen-scale',scale);
-  }
-  const resize=new ResizeObserver(fitPages);
-  if(host)resize.observe(host);
   const jump=id=>{
     const target=host.shadowRoot?.getElementById(id);if(!target)return;
     const header=root.querySelector('.sourcing-header');
     const appHeader=document.querySelector('#workspace-header');
-    const offset=Math.max(header?.getBoundingClientRect().bottom||0,appHeader?.getBoundingClientRect().bottom||0)+20;
-    const scale=Number(getComputedStyle(host).getPropertyValue('--assignment-screen-scale'))||1;
-    target.style.scrollMarginTop=`${offset/scale}px`;
-    target.scrollIntoView({block:'start',behavior:'instant'});
+    const headerBottom=root.dataset.freezeHeader==='true'?header?.getBoundingClientRect().bottom||0:0;
+    const offset=Math.max(headerBottom,appHeader?.getBoundingClientRect().bottom||0)+20;
+    const top=target.getBoundingClientRect().top+window.scrollY-offset;
+    window.scrollTo({top,left:0,behavior:'instant'});
     root._proposalReader?.refresh();
   };
   root.addEventListener('click',event=>{
+    if(root.dataset.activePanel!==sectionId)return;
     const link=event.target.closest('[data-assignment-jump]');
     if(link){event.preventDefault();jump(link.dataset.assignmentJump);}
   });
@@ -48,10 +39,10 @@ export function mountAssignmentView(root,{proposal=false}={}) {
     if(count&&host.dataset.pageCount)count.textContent=`${host.dataset.pageCount} pages · ${proposal?'Project proposal':'Main document and annex'}`;
   }
   root.addEventListener('assignment-navigation-updated',renderContents);
-  host?.addEventListener('assignment-ready',()=>{renderContents();fitPages();});
+  host?.addEventListener('assignment-ready',()=>{renderContents();});
   async function activate(section) {
     if(section!==sectionId||pending||!host)return;
-    if(loaded){renderContents();fitPages();return;}
+    if(loaded){renderContents();return;}
     pending=true;
     try {
       if(!prepared){
@@ -65,7 +56,19 @@ export function mountAssignmentView(root,{proposal=false}={}) {
         const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('publication.css',url).href;
         const styled=new Promise((resolve,reject)=>{css.onload=resolve;css.onerror=reject;});
         const pages=document.createElement('main');pages.className='sheets';pages.setAttribute('aria-label',proposal?'Approved project proposal':'Assignment 2 and technical annex');
-        shadow.replaceChildren(css,toolbar,template,plan,pages);
+        const fit=document.createElement('style');
+        // Render A4 text at its authored size before scaling the painted page.
+        // This keeps font rounding from changing the approved page breaks.
+        fit.textContent=`@media screen {
+          :host .sheets { align-items: start; overflow: clip; }
+          :host .sheets > .sheet {
+            zoom: calc(1 / var(--workspace-fit,1));
+            transform: scale(var(--workspace-fit,1));
+            transform-origin: top left;
+            margin-block-end: calc((var(--workspace-fit,1) - 1) * 297mm);
+          }
+        }`;
+        shadow.replaceChildren(css,fit,toolbar,template,plan,pages);
         for(const link of shadow.querySelectorAll('a[href]')){
           if(!link.getAttribute('href').startsWith('#'))link.href=new URL(link.getAttribute('href'),url).href;
         }

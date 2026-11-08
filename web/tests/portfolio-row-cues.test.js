@@ -30,7 +30,7 @@ test('compact rows prioritize the primary title while retaining full location an
   const html=render(record),css=readFileSync(new URL('../src/portfolio.css',import.meta.url),'utf8');
   const row=html.match(/<button class="portfolio-row"[^>]+>/)?.[0];
   assert.ok(row);assert.match(row,/aria-label="[^"]*A complete long sourcing case title[^"]*Abu Dhabi/);assert.match(row,/title="[^"]*Abu Dhabi/);
-  const compact=css.indexOf('@media screen and (max-width:1350px)');assert.ok(compact>css.lastIndexOf('.portfolio-record-title small{display:inline'));
+  const compact=css.indexOf('@container workspace-layout (max-width:1130px)');assert.ok(compact>css.lastIndexOf('.portfolio-record-title small{display:inline'));
   assert.match(css.slice(compact),/html\[data-visual-style\] \.portfolio-record>\.portfolio-row \.portfolio-record-title small\{display:none\}/);
   assert.match(css,/min-height:44px/);assert.match(html,/<strong>A complete long sourcing case title<\/strong>/);
 });

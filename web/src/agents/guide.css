@@ -39,7 +39,7 @@
 [data-appearance=dark] .agent-guide{--guide-canvas:#161f27;--guide-surface:#1e2b35;--guide-heading:#d8e7ef;--guide-action:#e4b7c1;--guide-text:#e7e4dd;--guide-muted:#bcc2c5;--guide-line:#44515b;--guide-gold:#cbb078}
 /* Keep the approved diagram colours legible inside a dark app frame. */
 [data-appearance=dark] .agent-guide-map{--guide-surface:#fbf9f4;--guide-heading:#173b57;--guide-muted:#6d6b67;--guide-line:#d6d8d5;--guide-gold:#89651f}
-@media(max-width:1000px){.agent-guide-roles{gap:4px}.agent-guide-roles a{font-size:13px}.agent-guide-pairs>div{grid-template-columns:160px minmax(0,1fr);gap:18px}}
+@container workspace-layout (max-width:900px){.agent-guide-roles{gap:4px}.agent-guide-roles a{font-size:13px}.agent-guide-pairs>div{grid-template-columns:160px minmax(0,1fr);gap:18px}}
 @media(prefers-reduced-motion:reduce){.agent-guide *{scroll-behavior:auto!important}}
 
 /* About, Settings and AI Project use the same composed guide and content. */
@@ -74,6 +74,6 @@
 .agent-guide-combined .agent-guide-map .agent-guide-throughout p,.agent-guide-combined .agent-guide-map figcaption{font-size:11px}
 .agent-guide-combined .agent-guide-reading>section{max-width:none;margin-inline:0}
 .agent-guide-combined .agent-guide-reading>section>h3,.agent-guide-combined .agent-guide-reading>section>h4{font-size:20px}
-@media(max-width:960px){.agent-guide-combined .project-agent-overview{grid-template-columns:1fr}}
+@container workspace-layout (max-width:900px){.agent-guide-combined .project-agent-overview{grid-template-columns:1fr}}
 
-@media(max-width:1000px){.agent-guide-map{padding-left:30px;padding-right:30px}.agent-guide-map h4,.agent-guide-map h5{font-size:27px}.agent-guide-map p{font-size:20px}}
+@container workspace-layout (max-width:900px){.agent-guide-map{padding-left:30px;padding-right:30px}.agent-guide-map h4,.agent-guide-map h5{font-size:27px}.agent-guide-map p{font-size:20px}}

@@ -13,7 +13,7 @@ const item = overrides => ({id:'case-next',title:'Event suppliers',description:'
 
 test('first visit keeps four direct agents and one empty case rail without repeated onboarding',()=>{
   const html=renderSourcingDesk([]);
-  assert.equal(sourcingDeskHeading([]).title,'Your sourcing command.');
+  assert.equal(sourcingDeskHeading([]).title,'COMMAND');
   assert.match(html,/No saved cases yet/);
   assert.equal((html.match(/class="staff-badge"/g)||[]).length,4);
   assert.doesNotMatch(html,/class="command-metrics"|class="command-work-row"/);

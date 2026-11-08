@@ -1500,7 +1500,8 @@ html[data-appearance="dark"] #workspace-content .search-freshness.warning { colo
 #workspace-content .command-entry>.command-specialists{min-width:0;container-type:inline-size;container-name:specialist-area}
 #workspace-content .command-entry:has(.agent-orbit-viewport){display:grid;grid-template-columns:minmax(0,1fr) calc(var(--team-tools-width) * var(--team-tools-scale));column-gap:calc(24px * var(--team-tools-scale));align-items:start}
 #workspace-content .command-entry:has(.agent-orbit-viewport)>.command-specialists{grid-column:1;grid-row:1}
-#workspace-content .command-entry:has(.agent-orbit-viewport)>.command-topbar{grid-column:2;grid-row:1;width:100%;grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0}
+#workspace-content .command-entry:has(.agent-orbit-viewport)>.command-specialists>.command-panel-head{zoom:var(--team-tools-scale)}
+#workspace-content .command-entry:has(.agent-orbit-viewport)>.command-topbar{grid-column:2;grid-row:1;width:var(--team-tools-width);zoom:var(--team-tools-scale);grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0}
 #workspace-content .command-topbar{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start;width:100%;margin:0 0 20px}
 #workspace-content .command-topbar .saved-search-label>label{margin:0;color:var(--muted);font:500 calc(11px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face);letter-spacing:.01em;text-transform:none}
 #workspace-content .command-home[data-search-active="true"] :is(.command-case-rail,.command-cases-heading){display:none}
@@ -1518,6 +1519,12 @@ html[data-appearance="dark"] #workspace-content .search-freshness.warning { colo
 #workspace-content .command-home[data-search-active="true"] .command-entry>.command-topbar{width:100%;zoom:1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;margin:0;padding:0}
 #workspace-content .command-home[data-search-active="true"] #command-saved-search{max-width:none}
 #workspace-content .command-home[data-search-active="true"] .portfolio-search input{flex-basis:0}
+#workspace-content [data-search-workspace]{container-type:inline-size}
+#workspace-content .saved-search-filters{
+  --search-filter-width:640px;
+  min-inline-size:var(--search-filter-width);
+  zoom:clamp(0.01,100cqi / var(--search-filter-width),1);
+}
 #workspace-content .saved-search-root .saved-search-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #workspace-content .saved-search-root .saved-search-label>label{color:var(--ink)}
 #workspace-content .command-topbar .portfolio-search .saved-search-label>label{color:var(--muted);font:500 calc(11px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face)}
@@ -1636,6 +1643,15 @@ html[data-appearance="dark"] #workspace-content .search-freshness.warning { colo
 #workspace-content .command-topbar .portfolio-search .saved-search-label{position:absolute;top:7px;right:8px;min-height:0;margin:0;z-index:1}
 #workspace-content .command-topbar .portfolio-search .saved-search-label>label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #workspace-content .command-topbar .portfolio-search input{padding-right:31px}
+#workspace-content .command-home[data-search-active="true"] .portfolio-search{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+}
+#workspace-content .command-home[data-search-active="true"] .portfolio-search .saved-search-label{position:static;grid-area:1 / 2}
+#workspace-content .command-home[data-search-active="true"] .portfolio-search>div:not(.saved-search-label){grid-area:1 / 1}
+#workspace-content .command-home[data-search-active="true"] .portfolio-search input{padding-right:9px}
 #workspace-content .command-case-rail .command-list-row[hidden]{display:none}
 #workspace-content .command-case-rail .command-list-row:last-child{border-bottom:0}
 #workspace-content .command-case-rail .command-list-row strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(11.5px + var(--reading-step)*.3);font-weight:550;line-height:1.35}

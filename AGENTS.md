@@ -46,6 +46,8 @@ Preserve one durable sourcing case, evidence and current state, four specialist 
 4. SFT, DPO, LoRA, model specialization and learned ACC remain later capstone work. Desktop is the target; phone/tablet work remains deferred.
 5. Never commit `.env`, keys, SQLite databases, mailbox contents or other private runtime data. Do not copy those into documentation checkpoints.
 
+Use the shared desktop workspace in `web/src/components/workspace-shell.css` for new views. Use Command as the resize benchmark. Let fluid views adapt to their available space and scale authored compositions as a unit by setting `--workspace-canvas-width` on the shared shell. Keep shapes, text and connectors proportional. Base density rules on the component’s layout width and verify both sidebar modes when resizing.
+
 Put routine interface explanations in contextual help available on hover and keyboard focus. Keep errors, required decisions and current state visible.
 
 ## Evidence and operating authority

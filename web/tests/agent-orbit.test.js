@@ -302,7 +302,7 @@ test('roster and expanded workspace keep the same tool column through resize and
 
 test('case frame aligns both fleet edges, fits whole rows and restores them after resize',()=>{
  let fleetTop=80,fleetBottom=400,listTop=100,focused=false;
- const properties={},body={style:{getPropertyValue:key=>properties[key],setProperty:(key,value)=>{properties[key]=value;}},getBoundingClientRect:()=>({top:50+(Number.parseFloat(properties['--case-frame-offset'])||0)})};
+ const properties={},body={currentCSSZoom:1,style:{getPropertyValue:key=>properties[key],setProperty:(key,value)=>{properties[key]=value;}},getBoundingClientRect:()=>({top:50+(Number.parseFloat(properties['--case-frame-offset'])||0)*body.currentCSSZoom})};
  const rows=Array.from({length:6},()=>({hidden:false,getBoundingClientRect:()=>({height:70}),contains(node){return node===this;}}));
  const list={style:{},querySelectorAll:()=>rows,getBoundingClientRect:()=>({top:listTop})};
  const footer={getBoundingClientRect:()=>({height:32}),querySelector:()=>({focus(){focused=true;}})};
@@ -320,4 +320,9 @@ test('case frame aligns both fleet edges, fits whole rows and restores them afte
  assert.equal(properties['--case-frame-height'],'360px','expanded workspace does not stretch the case rail');
  frame.dataset.agentView='roster';listTop=100;fleetBottom=400;fitCommandCasePreview(frame);assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,true,true,true]);
  assert.equal(list.style.flex,'','natural-size measurement is cleared');
+ body.currentCSSZoom=.5;
+ fitCommandCasePreview(frame);
+ assert.equal(properties['--case-frame-offset'],'80px');
+ assert.equal(properties['--case-frame-height'],'620px');
+ assert.equal(body.getBoundingClientRect().top,fleetTop);
 });

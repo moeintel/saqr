@@ -221,7 +221,7 @@ test("regional command presents recorded cases and the next real action", () => 
     execution: { case_processing: false, confirmed_executing_role: null, state: "not_started" },
   });
   const html = renderSourcingDesk([item]);
-  assert.equal(sourcingDeskHeading([item]).title,'Your sourcing command.');
+  assert.equal(sourcingDeskHeading([item]).title,'COMMAND');
   assert.match(html, /Current cases/);
   assert.doesNotMatch(html, /Needs your attention/);
   assert.match(html, /Your sourcing specialists/);

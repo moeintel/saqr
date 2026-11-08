@@ -11,7 +11,7 @@
 .sourcing-header-actions .sourcing-button:disabled .project-download-artwork{opacity:.45}
 .sourcing-header-actions .sourcing-button:is(:hover,:focus-visible){background:rgb(251 249 244/.85)!important;box-shadow:inset 0 0 0 1px rgb(23 59 87/.12)!important}
 /* Screen reading uses the platform scale. Source content, diagram assets and print styles stay exact. */
-@media screen and (min-width:961px) {
+@media screen {
   .project-frame {--project-content-gutter:20px;--project-reader-gap:18.9px;}
   .global-view:has([data-semantic-body="true"]) .project-frame #workspace-content {
     padding-top:0!important;padding-inline:0!important;
@@ -35,9 +35,10 @@
     margin:10px 0 0!important;padding:0 0 72px!important;
   }
   .global-view:has([data-semantic-body="true"]) .sourcing-workspace[data-freeze-header="true"] :is(.implementation-navigation,.production-navigation,.sourcing-panels > .sourcing-navigation) {
-    position:fixed!important;top:var(--sourcing-index-top)!important;left:var(--sourcing-index-left)!important;
-    width:var(--sourcing-index-width)!important;margin:0!important;z-index:100!important;
-    max-height:calc(100dvh - var(--header-h,0px) - var(--sourcing-frozen-header-h,0px) - var(--dock-h,0px) - 20px)!important;
+    position:sticky!important;inset:auto!important;
+    top:calc(var(--header-h,0px) + var(--sourcing-frozen-header-h,0px) + 10px)!important;
+    width:100%!important;margin:0!important;align-self:start;z-index:100!important;
+    max-height:calc(100dvh / var(--workspace-fit) - var(--header-h,0px) - var(--sourcing-frozen-header-h,0px) - var(--dock-h,0px) - 20px)!important;
     overflow:auto!important;
   }
   #main-content .sourcing-workspace[data-semantic-body="true"] :is(.implementation-navigation,.production-navigation,.sourcing-navigation) .proposal-contents {
@@ -154,20 +155,12 @@
   .global-view:has([data-semantic-body="true"]) .sourcing-workspace .nlp-proposal-identity h2 {font:600 var(--project-title-size)/1.3 Inter,Arial,sans-serif!important;color:#173b57!important;}
 }
 /* Shared header and Explore alignment; the proposal reader retains its fixed A4 canvas. */
-@media screen and (min-width:961px){
+@media screen{
  .project-frame #workspace-header{min-height:56px;padding:10px var(--project-content-gutter);align-items:center;gap:16px}
- .project-frame:has(.sourcing-workspace[data-active-panel="implementation"]) #workspace-header {
-   margin-inline-end:var(--project-content-gutter);
- }
  .project-frame #workspace-header :is(#workspace-eyebrow,#workspace-description){display:none}
  .project-frame #workspace-header #workspace-title{font:600 calc(16px + var(--frame-step))/1.3 Inter,Arial,sans-serif}
  .project-frame #workspace-header-controls{margin:0}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header{width:calc(100% + 2 * var(--project-content-gutter))!important;margin-inline:calc(-1 * var(--project-content-gutter))!important;padding:16px var(--project-content-gutter) 12px!important}
- /* End the Project Proposal banner and its divider at the Explore rail's outer edge. */
- #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context][data-active-panel="implementation"] .sourcing-header {
-   width:calc(100% + var(--project-content-gutter))!important;
-   margin-inline-end:0!important;
- }
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header::before{content:none!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header::after{left:0!important;right:0!important;width:100%!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-title-block{display:grid!important;grid-template-columns:minmax(0,1fr) 176.4px!important;column-gap:var(--project-frame-gap)!important;min-height:0!important;padding:0!important}
@@ -222,7 +215,7 @@
 
 /* Screen A4 sheets: preserve the document content and let the existing paginator
    move whole paragraphs, list items and table rows between measured pages. */
-@media screen and (min-width:961px) {
+@media screen {
   .global-view:has([data-semantic-body="true"]) .sourcing-workspace .project-a4-sheet {
     display:flex!important;flex-direction:column!important;
     width:100%!important;height:calc(100cqi * 297 / 210)!important;
@@ -574,7 +567,7 @@
  #main-content .sourcing-workspace:is([data-active-panel="implementation"],[data-active-panel="nlp-proposal"],[data-active-panel="appendix"]){--project-index-width:var(--sourcing-index-width,294px);--project-columns:210mm minmax(176.4px,1fr)!important;width:100%!important;min-width:calc(210mm + 176.4px + var(--project-frame-gap,18.9px));max-width:none!important;}
  #main-content #sourcing-panel-implementation{width:210mm!important;container-type:inline-size;}
 
- #main-content #sourcing-panel-implementation .project-full-document{display:block!important;width:210mm!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;}
+ #main-content #sourcing-panel-implementation .project-full-document{display:block!important;width:min(100%,210mm)!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;}
  #main-content #sourcing-panel-implementation .project-a4-sheet{box-sizing:border-box!important;position:relative!important;display:flex!important;flex-direction:column!important;width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;margin:0 0 24px!important;border:1px solid #d6d8d5!important;overflow:visible!important;}
  #main-content #sourcing-panel-implementation .project-a4-sheet-body{flex:1 1 auto!important;min-height:0!important;overflow:visible!important;}
  #main-content #sourcing-panel-implementation .project-a4-sheet-folio{display:flex;flex:none;justify-content:space-between;gap:16px;}
@@ -653,25 +646,82 @@
  #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .project-a4-sheet-folio::before{content:"";position:absolute;top:-1px;left:0;width:30%;height:1px;background:#a53e18}
 }
 
-/* The proposal and Explore form a fixed-width reader on wide screens. */
-@media screen and (min-width:1300px) {
-  .project-frame:has(.sourcing-workspace[data-active-panel="implementation"]) {
-    --proposal-reader-width:calc(210mm + var(--project-reader-gap) + 190px);
+/* Fit the Fall reader and its controls as a single desktop composition. */
+@media screen {
+  #app.project-frame:has(.sourcing-workspace > .sourcing-header:not([hidden])) {
+    --project-explore-width:190px;
+    --project-paper-width:210mm;
+    --project-reader-width:calc(var(--project-paper-width) + var(--project-reader-gap) + var(--project-explore-width));
+    --workspace-canvas-width:calc(var(--project-reader-width) + 2 * var(--project-content-gutter));
   }
-  .project-frame:has(.sourcing-workspace[data-active-panel="implementation"]) #workspace-header {
-    max-width:calc(var(--proposal-reader-width) + var(--project-content-gutter));
+  .project-frame:has(.sourcing-workspace > .sourcing-header:not([hidden])) #workspace-header {
+    margin-inline-end:var(--project-content-gutter);
+    max-width:calc(var(--project-reader-width) + var(--project-content-gutter));
   }
-  .project-frame #main-content .sourcing-workspace[data-active-panel="implementation"] {
-    max-width:var(--proposal-reader-width)!important;
+  .project-frame #main-content .sourcing-workspace:has(> .sourcing-header:not([hidden])) {
+    --project-columns:var(--project-paper-width) var(--project-explore-width)!important;
+    display:block!important;
+    width:var(--project-reader-width)!important;
+    min-width:var(--project-reader-width)!important;
+    max-width:var(--project-reader-width)!important;
   }
-}
+  .project-frame #main-content .sourcing-workspace[data-active-panel="agents"]:has(> .sourcing-header:not([hidden])) {
+    --project-columns:minmax(0,1fr)!important;
+  }
+  .project-frame #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] > .sourcing-header:not([hidden]) {
+    width:calc(100% + var(--project-content-gutter))!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    margin-block-end:0!important;
+    margin-inline-end:0!important;
+    min-height:232px;
+  }
+  .project-frame #main-content .sourcing-workspace[data-semantic-body="true"] > .sourcing-header > .sourcing-hero {
+    width:100%;
+    max-width:none;
+    padding:0!important;
+  }
+  .project-frame #main-content .sourcing-workspace[data-semantic-body="true"] .sourcing-header-author {
+    display:contents;
+  }
+  .project-frame #main-content .sourcing-workspace[data-semantic-body="true"] .sourcing-header-byline {
+    gap:0;
+  }
+  .project-frame #main-content .sourcing-workspace[data-semantic-body="true"] .sourcing-header-byline :is([data-proposal-author],[data-proposal-semester],.sourcing-header-course) {
+    display:block;
+    grid-area:auto;
+  }
+  .project-frame #main-content .sourcing-workspace[data-semantic-body="true"] .sourcing-header-byline :is([data-proposal-author]>strong,[data-proposal-semester]>strong,[data-header-course-code]) {
+    display:block;
+  }
+  .project-frame #main-content .sourcing-workspace [data-shared-navigation][hidden] {
+    display:none!important;
+  }
+  body.global-view .project-frame #main-content .sourcing-workspace:has(> .sourcing-header:not([hidden])):not([data-active-panel="course-map"]) > .sourcing-panels {
+    display:grid!important;
+    align-items:start;
+    margin:10px 0 0!important;
+    padding:0 0 72px!important;
+    overflow:visible;
+  }
+  .project-frame #main-content .sourcing-workspace:has(> .sourcing-header:not([hidden])) .sourcing-panels > [data-sourcing-panel]:not([hidden]) {
+    grid-column:1;
+    grid-row:1;
+  }
+  .project-frame #main-content .sourcing-workspace .sourcing-panels > :is(.implementation-navigation,.production-navigation,.sourcing-navigation):not([hidden]) {
+    grid-column:2!important;
+    grid-row:1!important;
+  }
+  .project-frame #main-content .sourcing-workspace .sourcing-panels .proposal-contents {
+    font-size:11.5px;
+    margin:0;
+  }
+  .project-frame #main-content .sourcing-workspace .sourcing-panels .proposal-contents nav {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0;
+  }
+  .project-frame #main-content .sourcing-workspace .sourcing-panels .proposal-contents .proposal-index-heading {
+    display:block;
+  }
 
-/* Compact desktop: navigation fits the panel; only physical document pages pan. */
-@media screen and (min-width:900px) and (max-width:1299px){
- body.global-view #main-content .sourcing-workspace{min-width:0!important;width:100%!important;max-width:100%!important}
- body.global-view #main-content .sourcing-workspace .sourcing-panels{display:block!important;width:100%!important;min-width:0!important}
- body.global-view #main-content .sourcing-workspace>.sourcing-navigation,
- body.global-view #main-content .sourcing-workspace .sourcing-panels>:is(.sourcing-navigation,.implementation-navigation,.production-navigation){position:static!important;inset:auto!important;width:100%!important;max-height:180px!important;margin:12px 0!important;overflow:auto!important}
- body.global-view #main-content .sourcing-workspace :is(#sourcing-panel-implementation,#sourcing-panel-nlp-proposal,#sourcing-panel-appendix){width:100%!important;max-width:100%;overflow:auto}
- body.global-view #main-content .sourcing-workspace .sourcing-title-block>h1{max-width:100%!important;overflow-wrap:anywhere}
 }

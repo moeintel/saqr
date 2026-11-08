@@ -144,7 +144,7 @@ test('a directly opened companion keeps its own contents rail during reader init
  });
  const source=read('web/src/ai-project/project-workspace.js')
   .replace('  let disposeReadingNavigation=', '  window.testReadingNavigation=createReadingNavigation;\n  let disposeReadingNavigation=')
-  .replace('updateNavigation(root,project(),active);syncEditorialPagination(root,active);','window.initialPanels.push(active);');
+  .replace(/updateNavigation\(root,project\(\),active\);\s*syncEditorialPagination\(root,active\);/,'window.initialPanels.push(active);');
  vm.runInContext(source,context);
  for(const panel of ['nlp-proposal','appendix','implementation','agents','course-map']){
   context.window.testReadingNavigation({dataset:{activePanel:panel},isConnected:false,querySelector:()=>null});

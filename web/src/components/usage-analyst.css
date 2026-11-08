@@ -166,7 +166,7 @@
 
 @container ua-records (max-width:760px){.ua-explore>div{gap:4px;flex-wrap:wrap}.ua-explore button{flex:1 1 40%}.ua-explore .ua-arrow{display:none}}
 
-@media(max-width:1100px){.ua-record-layout.has-call{grid-template-columns:minmax(0,1fr)}
+@container workspace-layout (max-width:900px){.ua-record-layout.has-call{grid-template-columns:minmax(0,1fr)}
 .ua-call{position:relative;top:auto;max-height:none}
 .ua-call h3{font-size:1.6em}
 .ua-used{max-width:450px}
