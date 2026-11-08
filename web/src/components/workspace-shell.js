@@ -18,7 +18,7 @@ export const workspaceLinks = [
 ];
 export const portfolioHeadings = {
   cases:['CASE COMMAND','All sourcing cases','Attention, stage and commercial readiness across the recorded portfolio.'],
-  suppliers:['SUPPLIER DIRECTORY','Suppliers','Your supplier directory and saved review status.'],
+  suppliers:['SUPPLIER DIRECTORY','Saved supplier directory','Search saved supplier details and see which records need review.'],
   quotations:['COMMERCIAL INBOX','Quotations and supplier replies','Review changing terms without losing the original message, revision or request context.'],
   knowledge:['EVIDENCE & KNOWLEDGE','Permitted sourcing knowledge','Reusable observations retain their source, scope, age and recheck requirement.'],
 };
@@ -104,7 +104,7 @@ export function workspaceHeading(state,commandHeading={}) {
   if (state.page==='capstone') return {eyebrow:'Saqr / Capstone',title:'Capstone',description:'AIXORA · Capstone Research Proposal'};
   if (state.page==='project') return {eyebrow:'Saqr / Fall 2026',title:'Fall 2026 Project',description:'Project Proposal / AI in Production · Applied NLP · Supporting · Four roles · Course map'};
   if (portfolioHeadings[state.page]) return {eyebrow:`Saqr / ${workspaceLinks.find(([id])=>id===state.page+'-nav')?.[1]||'Evidence & knowledge'}`,title:portfolioHeadings[state.page][1],description:portfolioHeadings[state.page][2]};
-  return {eyebrow:'Saqr / Command',title:commandHeading.title||'COMMAND',description:commandHeading.description??''};
+  return {eyebrow:'Saqr / Command',title:commandHeading.title||'Your sourcing command',description:commandHeading.description??''};
 }
 export function syncWorkspaceHeader(root,heading) {
   const fields={'workspace-eyebrow':heading.eyebrow,'workspace-title':heading.title,'workspace-description':heading.description};

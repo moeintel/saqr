@@ -37,7 +37,10 @@ test('all settings and specialist headings use the same header contract',()=>{
  }
  for(const name of ['Sourcing Brief Agent','Market Research Agent','Qualification Agent','Outreach & Negotiation Agent','Commercial Intelligence Agent'])assert.equal(workspaceHeading({page:'case',agentName:name,current:{title:'Saved context'}}).title,name);
  assert.deepEqual(workspaceHeading({page:'desk'},sourcingDeskHeading([])),{
-  eyebrow:'Saqr / Command',title:'COMMAND',description:'Work with a specialist, or let the Lead coordinate your case.'
+  eyebrow:'Saqr / Command',title:'Your sourcing command',description:'Work with a specialist, or let the Lead coordinate your case.'
+ });
+ assert.deepEqual(workspaceHeading({page:'suppliers'}),{
+  eyebrow:'Saqr / Suppliers',title:'Saved supplier directory',description:'Search saved supplier details and see which records need review.'
  });
 });
 test('header updates only text, retaining controls and escaping titles through textContent',()=>{
