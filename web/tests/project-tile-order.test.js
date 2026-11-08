@@ -12,6 +12,13 @@ test('a saved custom order preserves every tile identity without mutating its in
 test('an older saved layout admits newly added tiles after its retained choices',()=>{
   assert.deepEqual(normalizeTileOrder(['course-map','implementation'],ids),['course-map','implementation','nlp-proposal','appendix','agents','assignment-2']);
 });
+test('a prior Fall layout drops Supporting and keeps the assignments below the other tiles',()=>{
+  const defaults=['implementation','agents','course-map','nlp-proposal','assignment-2'];
+  const assignments=['nlp-proposal','assignment-2'];
+  const saved=['assignment-2','agents','appendix','implementation','nlp-proposal','course-map'];
+  const storage={getItem:()=>JSON.stringify(saved)};
+  assert.deepEqual(loadTileOrder(defaults,storage,assignments),['agents','implementation','course-map','assignment-2','nlp-proposal']);
+});
 test('malformed, duplicate and unknown stored identities fall back to the complete default layout',()=>{
   for(const bad of [null,{},'assignment-2',[1],['course-map','course-map'],['__proto__'],['missing']])assert.deepEqual(normalizeTileOrder(bad,ids),ids);
 });

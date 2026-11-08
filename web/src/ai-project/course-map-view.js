@@ -37,8 +37,11 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
 #course-map .concept-heading>.topic-icon{margin:6px 0 0}
 :host{display:block;min-width:0}:host(.resizing-columns),:host(.resizing-columns) *{cursor:col-resize!important;user-select:none!important}[hidden]{display:none!important}header{position:static!important}.reading-nav{top:var(--course-top,0px)}thead th{top:calc(var(--course-top,0px) + var(--sticky-stack))}.week-label{top:calc(var(--course-top,0px) + var(--sticky-stack) + var(--head-height) + 16px)}[id]{scroll-margin-top:calc(var(--course-top,0px) + var(--sticky-stack) + var(--head-height) + 16px)}.topic-row[data-current-anchor]>td{box-shadow:inset 0 2px var(--burgundy)}
 .course-map-records{margin-top:16px}.coverage-summary>header{padding-inline:0}
-.reading-nav{padding:8px 24px}
-.course-topic-navigation{display:flex;align-items:center;gap:10px;max-width:720px;color:var(--navy);font-size:var(--body-size)}
+#course-surface,.reading-nav{background:var(--project-course-paper,var(--cream))}
+.reading-nav{padding:8px var(--project-course-gutter,24px)}
+:host([data-course-paper]) #course-map{padding-inline:var(--project-course-gutter)}
+:host([data-course-paper]) #course-map table{min-width:0}
+.course-topic-navigation{display:flex;align-items:center;gap:10px;max-width:var(--project-course-topic-width,720px);color:var(--navy);font-size:var(--body-size)}
 .course-topic-navigation label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .course-topic-navigation select{flex:1;min-width:0;height:34px;padding:5px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--ivory);color:var(--navy);font:inherit;cursor:pointer}
 .course-topic-controls{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--rule);border-radius:3px;background:var(--ivory)}
@@ -49,9 +52,6 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
 @media(max-width:600px){.course-topic-navigation{flex-wrap:wrap}.course-topic-navigation select{flex-basis:70%}}`;
   const surface=document.createElement('div');surface.id='course-surface';
   surface.append(...[...original.body.childNodes].map(node=>document.importNode(node,true)));
-  const alignment=document.createElement('p');alignment.className='small';
-  alignment.innerHTML='Current architecture: four roles, five independent capabilities. The 98 topics and coverage evidence below retain their 24 October cutoff. <a href="/docs/assessments/four-role-crosswalk.md">Read the 31 October crosswalk</a>.';
-  surface.prepend(alignment);
   // The native reader owns navigation and column sizing; source scripts stay inert.
   surface.querySelectorAll('script').forEach(node=>node.remove());
   for(const concept of surface.querySelectorAll('.concept-body')){
@@ -123,12 +123,12 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
     else{const weekRows=[...current.querySelectorAll('.topic-row')];let row=weekRows[0];for(const item of weekRows){if(item.getBoundingClientRect().top<=boundary)row=item;else break;}showTopic(row.dataset.concept);}
   }
   function schedule(){if(!scheduled)scheduled=requestAnimationFrame(markWeek);}
+  const readingHeader=host.closest('[data-sourcing-workspace]').querySelector('.sourcing-header')||document.getElementById('workspace-header');
   function measure(){
     if(!host.getClientRects().length)return;
     if(!columnsMounted&&root.querySelector('table').getBoundingClientRect().width){mountColumnWidths(root);columnsMounted=true;}
-    const projectHeader=host.closest('[data-sourcing-workspace]').querySelector('.sourcing-header');
     const fit=host.currentCSSZoom||1;
-    host.style.setProperty('--course-top',Math.max(0,projectHeader.getBoundingClientRect().bottom)/fit+'px');
+    host.style.setProperty('--course-top',Math.max(0,readingHeader?.getBoundingClientRect().bottom||0)/fit+'px');
     host.style.setProperty('--sticky-stack',nav.offsetHeight+'px');
     host.style.setProperty('--head-height',head.offsetHeight+'px');schedule();
   }
@@ -151,7 +151,7 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
     event.preventDefault();history.pushState(null,'',courseMapRoute(link.dataset.courseAnchor,activeCourse));restore();
   });
   window.addEventListener('scroll',schedule,{passive:true});
-  const observer=new ResizeObserver(measure);[nav,head,host.closest('[data-sourcing-workspace]').querySelector('.sourcing-header')].forEach(node=>observer.observe(node));
+  const observer=new ResizeObserver(measure);[nav,head,readingHeader].filter(Boolean).forEach(node=>observer.observe(node));
   measure();
   // Font swapping changes row heights; settle the reading layout before restoring a deep link.
   await document.fonts.ready;measure();return {activate:restore};

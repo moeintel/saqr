@@ -1,6 +1,6 @@
 import {ROLE_ROSTER} from '../agents/roles.js';
 const guideKey=role=>({lead:'brief',supplier_intelligence:'research',commercial_intelligence:'commercial',supplier_engagement:'outreach'}[role]);
-import {mountOriginalCourseMap} from './course-map-view.js?v=20261108-fit-canvas-r5';
+import {mountOriginalCourseMap} from './course-map-view.js?v=20261109-a4-controls';
 import {renderAgentGuide,resolveAgentGuide} from '../agents/guide-view.js';
 import {agentGuide} from '../agents/guide-content.js';
 import {agentAvatar} from '../agents/personas.js';
@@ -30,10 +30,17 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
     guideHost.querySelector('.agent-guide').classList.add('project-agent-combined');
     guideHost.querySelector('.agent-guide-breadcrumb')?.remove();
     guideHost.querySelector('.agent-guide-roles').remove();
-    guideNavigation.innerHTML=renderProjectAgentNavigation(guideRoute,values);
     const reading=guideHost.querySelector('.agent-guide-reading');
     reading.prepend(guideHost.querySelector('.agent-guide-heading'));
+    const controls=renderProjectAgentNavigation(guideRoute,values);
+    if(guideNavigation)guideNavigation.innerHTML=controls;
+    else{
+      const capabilities=guideHost.querySelector('.capability-tabs');
+      if(capabilities)reading.prepend(capabilities);
+      reading.insertAdjacentHTML('afterbegin','<div data-project-agent-navigation>'+controls+'</div>');
+    }
     // The existing reader paginates these blocks; original guide sources stay exact.
+    for(const paragraph of reading.querySelectorAll('[aria-labelledby="agent-guide-status"] > p'))paragraph.dataset.agentStatusCopy='';
     for(const section of reading.querySelectorAll(':scope > section'))section.classList.add('body-chapter');
     guideKey=key;
     root._proposalReader?.refresh();
@@ -50,13 +57,15 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
       const notice=mapHost.shadowRoot||mapHost;notice.innerHTML=`<p role="alert">${escape(error.message)}</p><button type="button" data-course-retry>Retry loading the course map</button>`;notice.querySelector('[data-course-retry]').addEventListener('click',loadMap);
     } finally {mapLoading=false;}
   }
-  guideNavigation.addEventListener('click',event=>{
-    const link=event.target.closest('[data-agent-guide]');
+  root.addEventListener('click',event=>{
+    const link=event.target.closest('[data-project-agent-navigation] [data-agent-guide]');
     if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     const href=link.getAttribute('href');
     event.preventDefault();history.pushState(null,'',href);showGuide();
-    // Retain keyboard position when replacing the selected guide and its controls.
-    guideNavigation.querySelector('.agent-guide-roles [aria-current="page"]')?.focus({preventScroll:true});
+    // Wait for the reader to paginate before restoring focus to the embedded controls.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(root.dataset.activePanel==='agents')root.querySelector('[data-project-agent-navigation] [aria-current="page"]')?.focus({preventScroll:true});
+    }));
     window.scrollTo({top:0,left:0,behavior:'instant'});
   });
   return {activate(section){

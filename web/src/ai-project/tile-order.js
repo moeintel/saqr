@@ -1,17 +1,21 @@
 // Browser-only presentation preference. Tile identities, routes and document content stay fixed.
 export const tileOrderKey='saqr.projectTileOrder.v1';
 
-export function normalizeTileOrder(value,defaults) {
-  if(!Array.isArray(value)||value.some(id=>typeof id!=='string'||!defaults.includes(id))||new Set(value).size!==value.length)return [...defaults];
-  return [...value,...defaults.filter(id=>!value.includes(id))];
+export function normalizeTileOrder(value,defaults,assignments=[]) {
+  if(!Array.isArray(value)||new Set(value).size!==value.length)return [...defaults];
+  // Old Fall layouts can include the retired Supporting tile.
+  const saved=value.filter(id=>id!=='appendix'||defaults.includes(id));
+  if(saved.some(id=>!defaults.includes(id)))return [...defaults];
+  const order=[...saved,...defaults.filter(id=>!saved.includes(id))];
+  return [...order.filter(id=>!assignments.includes(id)),...order.filter(id=>assignments.includes(id))];
 }
 export function moveTile(order,source,target) {
   const from=order.indexOf(source),to=order.indexOf(target);
   if(from<0||to<0||from===to)return [...order];
   const moved=[...order];moved.splice(from,1);moved.splice(to,0,source);return moved;
 }
-export function loadTileOrder(defaults,storage) {
-  try{return normalizeTileOrder(JSON.parse(storage.getItem(tileOrderKey)),defaults);}catch{return [...defaults];}
+export function loadTileOrder(defaults,storage,assignments) {
+  try{return normalizeTileOrder(JSON.parse(storage.getItem(tileOrderKey)),defaults,assignments);}catch{return [...defaults];}
 }
 export function saveTileOrder(order,storage) {
   try{storage.setItem(tileOrderKey,JSON.stringify(order));return true;}catch{return false;}
@@ -25,9 +29,11 @@ export function mountProjectTileOrder(root) {
   const defaults=tiles.map(tile=>tile.dataset.sourcingTab);
   const byId=new Map(tiles.map(tile=>[tile.dataset.sourcingTab,tile]));
   let storage;try{storage=window.localStorage;}catch{ /* Session reordering still works. */ }
-  let order=loadTileOrder(defaults,storage),dragging=null,ignoreClickBefore=0;
+  const assignments=tiles.filter(tile=>tile.hasAttribute('data-assignment-tile')).map(tile=>tile.dataset.sourcingTab);
+  const sameGroup=(source,target)=>assignments.includes(source)===assignments.includes(target);
+  let order=loadTileOrder(defaults,storage,assignments),dragging=null,ignoreClickBefore=0;
   const help=document.createElement('span');help.id='project-tile-order-help';help.className='project-tile-order-help';
-  help.textContent='Click a tile to open it. Drag onto another tile to reorder. Use Alt plus the arrow keys to move a focused tile.';
+  help.textContent='Click a tile to open it. Drag onto another tile to reorder. Use Alt plus the arrow keys to move a focused tile within its group.';
   const status=document.createElement('p');status.className='project-tile-order-status';status.setAttribute('role','status');
   const reset=document.createElement('button');reset.type='button';reset.className='project-tile-order-reset';reset.textContent='Reset tile order';reset.title='Restore the original tile positions';
   list.after(help,reset,status);
@@ -65,14 +71,16 @@ export function mountProjectTileOrder(root) {
   });
   list.addEventListener('dragover',event=>{
     const target=tileAt(event);if(!dragging||!target)return;
+    clearTargets();
+    if(!sameGroup(dragging,target.dataset.sourcingTab))return;
     event.preventDefault();if(event.dataTransfer)event.dataTransfer.dropEffect='move';
-    clearTargets();if(target.dataset.sourcingTab!==dragging)target.classList.add('project-tile-drop');
+    if(target.dataset.sourcingTab!==dragging)target.classList.add('project-tile-drop');
   });
   list.addEventListener('dragleave',event=>{if(!list.contains(event.relatedTarget))clearTargets();});
   list.addEventListener('drop',event=>{
     const target=tileAt(event);if(!dragging||!target)return;
     event.preventDefault();const source=dragging,destination=target.dataset.sourcingTab;
-    if(source!==destination){
+    if(source!==destination&&sameGroup(source,destination)){
       commit(moveTile(order,source,destination),'Tile moved to position '+(order.indexOf(destination)+1)+'.');
       byId.get(source).focus({preventScroll:true});
     }
@@ -86,10 +94,11 @@ export function mountProjectTileOrder(root) {
     if(!event.altKey||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;
     const tile=tileAt(event);if(!tile)return;
     event.preventDefault();event.stopPropagation();
-    const columns=getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length||3;
+    const columns=list.getAttribute('aria-orientation')==='vertical'?1:
+      getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length||3;
     const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[event.key];
     const destination=order.indexOf(tile.dataset.sourcingTab)+step;
-    if(destination<0||destination>=order.length)return;
+    if(destination<0||destination>=order.length||!sameGroup(tile.dataset.sourcingTab,order[destination]))return;
     commit(moveTile(order,tile.dataset.sourcingTab,order[destination]),'Tile moved to position '+(destination+1)+'.');
     tile.focus({preventScroll:true});
   });

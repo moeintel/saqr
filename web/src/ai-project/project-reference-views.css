@@ -76,10 +76,25 @@
 .project-reference-view .project-agent-combined .agent-guide-throughout{padding-top:10px}
 .project-reference-view .project-agent-combined .agent-guide-map .agent-guide-throughout p{font-size:10px;line-height:1.4;margin-top:5px}
 .project-reference-view .project-agent-combined .agent-guide-map figcaption{font-size:10px;line-height:1.4;margin-top:10px}
-/* Five agents uses the existing A4 reader; controls remain outside its numbered sheets. */
+/* The project guide carries its specialist navigation on the first A4 sheet. */
 @media screen{
  #main-content .sourcing-workspace[data-active-panel="agents"] .sourcing-panels{display:grid!important}
  #main-content .sourcing-workspace[data-active-panel="agents"] .project-reference-view{grid-column:1!important;grid-row:1;min-width:0;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ #main-content .sourcing-workspace[data-project-tile-rail] .project-a4-sheet[data-project-a4-sheet="agents"]:first-child{padding-block:18px 24px!important}
+ .project-reference-view .project-a4-sheet-body > [data-project-agent-navigation]{margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--guide-line)}
+ .project-reference-view .project-a4-sheet-body .project-agent-navigation{margin:0}
+ .project-reference-view .project-a4-sheet-body .agent-guide-roles{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .project-reference-view .project-a4-sheet-body .agent-guide-roles a{min-height:50px;padding:6px;gap:4px}
+ .project-reference-view .project-a4-sheet-body .project-agent-name{font-size:11.5px;line-height:1.15}
+ .project-reference-view .project-a4-sheet-body .agent-guide-roles .specialist-avatar{flex-basis:30px;width:30px;height:36px}
+ .project-reference-view .project-a4-sheet-body .project-agent-team{flex-basis:36px;width:36px}
+ .project-reference-view .project-a4-sheet-body .project-agent-team .specialist-avatar{flex-basis:16px;width:16px;height:26px}
+ .project-reference-view .project-a4-sheet-body .project-agent-team .specialist-avatar+.specialist-avatar{margin-left:-10px}
+ .project-reference-view .project-a4-sheet-body > .agent-guide-heading{padding-bottom:16px}
+ .project-reference-view .project-a4-sheet-body > .capability-tabs{display:flex;gap:8px;margin-bottom:12px}
+ .project-reference-view .project-a4-sheet-body > .capability-tabs a{padding:3px 8px;border:1px solid var(--guide-line);border-radius:3px;color:var(--guide-heading);text-decoration:none}
+ .project-reference-view .project-a4-sheet-body > .capability-tabs a[aria-current="page"]{border-color:var(--guide-action);color:var(--guide-action)}
+ .project-reference-view .project-a4-sheet:first-child .project-agent-overview{margin-bottom:0}
 }
 .project-reference-view .agent-guide-reading>.project-a4-sheet{margin:0 0 24px!important}
 .project-reference-view .project-a4-sheet-body>.agent-guide-heading{padding-top:0}
@@ -90,6 +105,11 @@
 /* Course map has no right document index or reserved index track. */
 @media screen{
  #main-content .sourcing-workspace[data-active-panel="course-map"] .project-reference-view{max-width:none!important;padding:0!important;background:#f3f0e8!important}
+ #main-content .sourcing-workspace[data-project-tile-rail] #sourcing-panel-course-map{
+  --project-course-paper:#faf9f7;--project-course-gutter:24px;--project-course-topic-width:none;
+  background:var(--project-course-paper)!important;border:1px solid #d6d8d5;border-radius:2px;
+ }
+ #sourcing-panel-course-map > [data-course-introduction]{padding:20px var(--project-course-gutter) 4px}
 }
 
 /* Full-width references keep the original artwork faint beneath their reading area. */

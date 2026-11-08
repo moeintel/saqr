@@ -17,6 +17,25 @@ test('all six project destinations are native panels with one selected tab on di
  const workspace=context.window.MAAI_PROJECT_WORKSPACE;
  for(const section of ['implementation','nlp-proposal','appendix','agents','course-map','assignment-2']){
   assert.equal(workspace.sectionId(section),section);
+  const native=workspace.render({standalone:true,section,tileRail:true});
+  const rail=native.match(/<aside class="project-tile-rail">([\s\S]+?)<\/aside>/)[1];
+  assert.match(rail,/role="tablist"[^>]*aria-orientation="vertical"/);
+  const railTiles=[...rail.matchAll(/data-sourcing-tab="([^"]+)"([^>]*?)><span>(\d+)<\/span>/g)];
+  assert.deepEqual(railTiles.map(([,id, ,number])=>[id,number]),[
+   ['implementation','01'],['agents','02'],['course-map','03'],['nlp-proposal','04'],['assignment-2','05'],
+  ]);
+  assert.deepEqual(railTiles.filter(([, ,attrs])=>attrs.includes('data-assignment-tile')).map(([,id])=>id),['nlp-proposal','assignment-2']);
+  if(section==='appendix'){
+   assert.match(native,/id="sourcing-panel-appendix" aria-label="Supporting Appendix"/);
+   assert.doesNotMatch(rail,/aria-selected="true"/);
+   assert.match(rail,/id="sourcing-tab-implementation"[^>]*tabindex="0"/);
+  }else assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
+  assert.doesNotMatch(native,/<header class="sourcing-header"|data-project-(?:pdf|ppt)=|data-shared-navigation|data-implementation-navigation/);
+  assert.match(native,/id="sourcing-panel-agents"[^>]*><div data-project-agent-guide>/);
+  assert.doesNotMatch(native,/id="sourcing-panel-agents"[^>]*><div data-project-agent-navigation>/);
+  assert.match(native,/<div data-project-course-map data-course-paper>/);
+  assert.match(native,/id="sourcing-panel-course-map"[^>]*><div data-course-introduction/);
+
   const html=workspace.render({section});
   assert.equal((html.match(/role="tab"/g)||[]).length,6);
   assert.equal((html.match(/aria-selected="true"/g)||[]).length,1);

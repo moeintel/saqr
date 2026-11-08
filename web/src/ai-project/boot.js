@@ -1,7 +1,7 @@
-import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
+import {mountProjectTileOrder} from './tile-order.js?v=20261108-fall-square-tiles';
 import {mountCapstoneView} from './capstone.js?v=20261108-full-proposal';
 import {mountFinalCapstoneSlides,finalDeckPowerPoint} from './capstone-full-slides.js?v=20261108-deck-toolbar';
-import {mountProjectReferenceViews} from './project-reference-views.js?v=20261108-fit-canvas-r5';
+import {mountProjectReferenceViews} from './project-reference-views.js?v=20261109-a4-pagination';
 import {mountAssignmentView} from './assignment-view.js?v=20261108-original-cover';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
@@ -194,7 +194,7 @@ function recordSection(section) {
 
 try {
   if (!workspace) throw new Error('The project renderer did not load.');
-  host.innerHTML = workspace.render({standalone:true, section:currentSection()});
+  host.innerHTML = workspace.render({standalone:true, section:currentSection(), tileRail:true});
   const root = host.querySelector('[data-sourcing-workspace]');
   const capstone = mountCapstoneView(root);
   const finalSlideHost = root.querySelector('[data-capstone-final-slides]');
