@@ -4,8 +4,7 @@ import {strataInitial, strataLetters} from './assets/aixora/cover-preview.js?v=2
 import {bindCapstoneSlides, renderCapstoneSlides} from './capstone-slides.js?v=20261108-full-proposal';
 
 const proposal = '#view=projects&project=inference-autopilot';
-const powerpoint = './assets/aixora/AIXORA_Capstone_Presentation.pptx';
-const finalPowerpoint = './assets/aixora/AIXORA_Final_Deck.pptx';
+const powerpoint = './assets/aixora/AIXORA_Final_Deck.pptx';
 const finalSelection = [
   ['slides', 0],
   ['slides', 1],
@@ -233,11 +232,6 @@ function applyBriefOpening(deck) {
   deck.querySelector('[data-aixora-slide-notes]').content.firstElementChild.textContent = opening.notes;
 }
 
-export function useTalkOpening(deck) {
-  applyBriefOpening(deck);
-  fitTalkSlides(deck.querySelector('.aixora-deck-stage'));
-}
-
 function applyFinalSelection(deck) {
   const brief = deck.ownerDocument.createElement('template');
   brief.innerHTML = renderCapstoneSlides();
@@ -262,11 +256,11 @@ function applyFinalSelection(deck) {
   deck.querySelector('[data-aixora-notes] p').textContent = chosen[0].note.textContent;
 }
 
-export function mountFullProposalSlides(host, {final=false}={}) {
+export function mountFinalCapstoneSlides(host) {
   if (host.shadowRoot) return;
   const document = host.ownerDocument;
   const shadow = host.attachShadow({mode:'open'});
-  for (const path of ['capstone-slides.css?v=20261108-full-proposal', 'capstone-full-slides.css?v=20261108-lower-cover']) {
+  for (const path of ['capstone-slides.css?v=20261108-final-capstone', 'capstone-full-slides.css?v=20261108-lower-cover']) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = new URL(path,import.meta.url).href;
@@ -274,7 +268,7 @@ export function mountFullProposalSlides(host, {final=false}={}) {
   }
   const deck = document.createElement('section');
   deck.className = 'aixora-deck full-proposal-deck';
-  deck.setAttribute('aria-label', final ? 'AIXORA final deck' : 'AIXORA capstone talk');
+  deck.setAttribute('aria-label', 'AIXORA final deck');
   const records = aixoraNote.architecture;
   deck.innerHTML = `<div class="aixora-deck-stage" tabindex="0" aria-label="Slide area. Use Left and Right to change slides.">${slides.map(renderSlide).join('')}</div>
     <div class="aixora-deck-controls" aria-label="Slide controls">
@@ -286,7 +280,7 @@ export function mountFullProposalSlides(host, {final=false}={}) {
       <span role="status" class="aixora-deck-status">1 of ${slides.length}</span>
     </div>
     <div class="aixora-deck-reference">
-      <a class="talk-download" href="${final ? finalPowerpoint : powerpoint}" download>Download PowerPoint</a>
+      <a class="talk-download" href="${powerpoint}" download>Download PowerPoint</a>
       <a href="${proposal}">Read the proposal and references</a>
     </div>
     <dialog data-aixora-notes aria-labelledby="talk-notes-title">
@@ -298,7 +292,7 @@ export function mountFullProposalSlides(host, {final=false}={}) {
       <dl>${records.map(record=>'<div data-component="'+esc(record.id)+'"><dt>'+esc(record.originalTitle)+'</dt><dd>'+esc(record.reviewText??record.originalText)+'</dd></div>').join('')}</dl>
     </dialog>
     <template data-aixora-slide-notes>${slides.map(slide=>'<p>'+esc(slide.notes)+'</p>').join('')}</template>`;
-  if (final) applyFinalSelection(deck);
+  applyFinalSelection(deck);
   const stage = deck.querySelector('.aixora-deck-stage');
   shadow.append(deck);
   bindCapstoneSlides(deck);

@@ -23,7 +23,7 @@ test('shared main and document sidebars put one AI control immediately above Set
     const html=renderWorkspaceNavigation({project});
     assert.equal((html.match(/id="workspace-ai-toggle"/g)||[]).length,1);
     assert(html.indexOf('id="workspace-ai-control"')<html.indexOf('id="settings-nav"'));
-    assert.match(html,/<button id="workspace-ai-toggle"[^>]*aria-describedby="workspace-ai-help"/);
+    assert.match(html,/<button id="workspace-ai-toggle"[^>]*aria-describedby="workspace-ai-help workspace-ai-feedback"/);
     assert.match(html,/Turning on sends no message/);assert.match(html,/finished test allowances stay closed/);
   }
   assert.match(read('components/workspace-shell.css'),/workspace-ai-control:is\(:hover,:focus-within\)/);

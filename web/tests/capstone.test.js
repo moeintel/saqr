@@ -44,19 +44,11 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.match(workspace.render({section:'capstone'}),/data-active-panel="academic"/,'Preserve the earlier academic capstone route');
   assert.equal(workspaceHeading({page:'capstone'}).title,'Capstone');
   assert.equal(workspaceHeading({page:'project'}).title,'Fall 2026 Project');
-  const slides=workspace.render({section:'capstone-slides'});
-  assert.match(slides,/data-active-panel="capstone-slides"/);
-  assert.match(slides,/data-sourcing-panel="capstone-slides" ><div data-capstone-slides>/);
-  assert.match(slides,/<header class="sourcing-header" hidden>/);
-  assert.match(slides,/id="sourcing-panel-capstone-slides" aria-labelledby="capstone-slides-tab"/);
-  const comparison=workspace.render({section:'capstone-compare'});
-  assert.match(comparison,/data-active-panel="capstone-compare"/);
-  assert.match(comparison,/id="sourcing-panel-capstone-compare" aria-labelledby="capstone-compare-tab"/);
-  assert.match(comparison,/data-sourcing-panel="capstone-compare" ><div data-capstone-compare>/);
   const final=workspace.render({section:'capstone-final-slides'});
   assert.match(final,/data-active-panel="capstone-final-slides"/);
   assert.match(final,/id="sourcing-panel-capstone-final-slides" aria-labelledby="capstone-final-slides-tab"/);
   assert.match(final,/data-sourcing-panel="capstone-final-slides" ><div data-capstone-final-slides>/);
+  assert.doesNotMatch(final,/data-sourcing-panel="capstone-(slides|full-slides|compare)"/);
   assert.ok(!workspaceLinks.some(([id])=>id==='capstone-slides-nav'));
 });
 test('the widescreen capstone keeps the full architecture inventory and evaluation controls',()=>{
@@ -181,15 +173,17 @@ test('project identity updates on same-document sidebar navigation and browser h
   const source=read('ai-project/boot.js');
   const start=source.indexOf('function syncProjectIdentity('),end=source.indexOf('\nsyncProjectIdentity(',start);
   const document={title:''},headers=[];
-  const context=vm.createContext({document,workspaceHeading,isCapstoneSection:section=>['inference-autopilot','capstone-slides'].includes(section),syncWorkspaceHeader:(_,heading)=>headers.push(heading)});
+  const context=vm.createContext({document,workspaceHeading,isCapstoneSection:section=>['inference-autopilot','capstone-final-slides'].includes(section),syncWorkspaceHeader:(_,heading)=>headers.push(heading)});
   vm.runInContext(source.slice(start,end)+'\nthis.sync=syncProjectIdentity;',context);
-  for(const [section,title] of [['inference-autopilot','Capstone'],['assignment-2','Fall 2026 Project'],['capstone-slides','Capstone']]){
+  for(const [section,title] of [['inference-autopilot','Capstone'],['assignment-2','Fall 2026 Project'],['capstone-final-slides','Capstone']]){
     context.sync(section);
     assert.equal(headers.at(-1).title,title);
     assert.ok(document.title.startsWith(title+' · '));
   }
   assert.match(source,/function activateSection\(section\) \{\s*syncProjectIdentity\(section\)/);
-  for(const event of ['popstate','hashchange'])assert.match(source,new RegExp("addEventListener\\('"+event+"'[\\s\\S]*?activateSection\\(section\\)"));
+  assert.match(source,/function restoreSection\(\) \{[\s\S]*?activateSection\(section\)/);
+  assert.match(source,/addEventListener\('popstate',restoreSection\)/);
+  assert.match(source,/addEventListener\('hashchange'[\s\S]*?restoreSection\(\)/);
 });
 
 test('Capstone slide tabs round-trip through the Capstone route and accept the original link',()=>{
@@ -197,24 +191,19 @@ test('Capstone slide tabs round-trip through the Capstone route and accept the o
   const start=source.indexOf('function currentSection()'),end=source.indexOf('function recordSection(',start);
   const location={hash:''};
   const workspace={sectionId:section=>section};
-  const context=vm.createContext({URLSearchParams,location,workspace,isCapstoneSection:section=>['inference-autopilot','capstone-slides','capstone-full-slides','capstone-compare','capstone-final-slides'].includes(section)});
-  vm.runInContext(source.slice(start,end)+'\nthis.readTab=currentSection;this.writeTab=sectionHash;',context);
-  for (const hash of ['#view=projects&project=capstone-slides','#view=projects&project=inference-autopilot&tab=slides']) {
+  const context=vm.createContext({URLSearchParams,location,history:{replaceState:(_state,_title,hash)=>{location.hash=hash;}},workspace,isCapstoneSection:section=>['inference-autopilot','capstone-final-slides'].includes(section)});
+  vm.runInContext(source.slice(start,end)+'\nthis.readTab=currentSection;this.writeTab=sectionHash;this.normalizeTab=normalizeFinalDeckHash;',context);
+  const finalHash='#view=projects&project=inference-autopilot&tab=final-slides';
+  const oldTabs=['slides','full-slides','compare'].map(tab=>'#view=projects&project=inference-autopilot&tab='+tab);
+  for (const hash of ['#view=projects&project=capstone-slides',...oldTabs,finalHash]) {
     location.hash=hash;
-    assert.equal(context.readTab(),'capstone-slides');
+    assert.equal(context.readTab(),'capstone-final-slides');
+    context.normalizeTab(context.readTab());
+    assert.equal(location.hash,finalHash);
   }
-  assert.equal(context.writeTab('capstone-slides'),'#view=projects&project=inference-autopilot&tab=slides');
-  location.hash=context.writeTab('capstone-full-slides');
-  assert.equal(location.hash,'#view=projects&project=inference-autopilot&tab=full-slides');
-  assert.equal(context.readTab(),'capstone-full-slides');
-  location.hash=context.writeTab('capstone-compare');
-  assert.equal(location.hash,'#view=projects&project=inference-autopilot&tab=compare');
-  assert.equal(context.readTab(),'capstone-compare');
-  location.hash=context.writeTab('capstone-final-slides');
-  assert.equal(location.hash,'#view=projects&project=inference-autopilot&tab=final-slides');
-  assert.equal(context.readTab(),'capstone-final-slides');
+  assert.equal(context.writeTab('capstone-final-slides'),finalHash);
   location.hash=context.writeTab('inference-autopilot');
   assert.equal(context.readTab(),'inference-autopilot');
   assert.match(source,/role="tablist" aria-label="Capstone views"/);
-  assert.match(source,/id="capstone-slides-tab" type="button" role="tab" aria-controls="sourcing-panel-capstone-slides"/);
+  assert.deepEqual([...source.matchAll(/data-capstone-tab="([^"]+)"/g)].map(match=>match[1]),['inference-autopilot','capstone-final-slides']);
 });

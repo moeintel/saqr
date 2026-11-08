@@ -1,11 +1,11 @@
-#main-content .sourcing-workspace:is([data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"]) {
+#main-content .sourcing-workspace:is([data-active-panel="capstone-final-slides"]) {
   display: block !important;
   width: 100% !important;
   max-width: none !important;
   padding: 0 !important;
 }
 
-#main-content :is([data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"]) .sourcing-panels {
+#main-content :is([data-active-panel="capstone-final-slides"]) .sourcing-panels {
   display: block !important;
   width: 100% !important;
   padding: 12px 0 28px !important;
@@ -13,12 +13,12 @@
   background: transparent;
 }
 
-.project-frame:has(:is([data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) .project-contextbar,
-#main-content :is([data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"]) :is(.project-record,.sourcing-header) {
+.project-frame:has(:is([data-active-panel="capstone-final-slides"])) .project-contextbar,
+#main-content :is([data-active-panel="capstone-final-slides"]) :is(.project-record,.sourcing-header) {
   display: none !important;
 }
 
-#main-content :is(#sourcing-panel-capstone-slides,#sourcing-panel-capstone-full-slides,#sourcing-panel-capstone-compare,#sourcing-panel-capstone-final-slides) {
+#main-content :is(#sourcing-panel-capstone-final-slides) {
   width: 100%;
   padding: 0;
   margin: 0;
@@ -875,136 +875,4 @@
 .aixora-slide-compute > p {
   color: #62615d;
   font-size: 1.18cqw;
-}
-
-[data-capstone-compare] {
-  container-type: inline-size;
-  width: min(100%, 1600px);
-  margin-inline: auto;
-  color: var(--controls-ink, #173b57);
-}
-
-.capstone-compare-heading {
-  margin-bottom: 20px;
-}
-
-.capstone-compare-heading h2,
-.capstone-compare-heading p,
-.capstone-compare-grid h3,
-.capstone-shortlist :is(h3,p) {
-  margin: 0;
-}
-
-.capstone-compare-heading p {
-  margin-top: 6px;
-}
-
-.capstone-compare-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 20px;
-}
-
-@container (max-width: 680px) {
-  .capstone-compare-grid { grid-template-columns: minmax(0, 1fr); }
-}
-
-.capstone-compare-grid > section,
-.capstone-shortlist {
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid var(--controls-line, #d6d8d5);
-  border-radius: 6px;
-  background: var(--controls-surface, #fbf9f4);
-}
-
-.capstone-compare-grid > section > header,
-.capstone-shortlist > header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.capstone-compare-grid h3,
-.capstone-shortlist h3 {
-  font-size: 16px;
-}
-
-[data-capstone-compare] button {
-  padding: 5px 9px;
-  border: 1px solid var(--controls-line, #d6d8d5);
-  border-radius: 4px;
-  background: var(--controls-surface, #fbf9f4);
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-[data-capstone-compare] [data-choose][aria-pressed="true"] {
-  background: #173b57;
-  color: #fff;
-}
-
-[data-capstone-compare] [data-choose][aria-pressed="true"]::after {
-  content: ' ✓';
-}
-
-[data-capstone-compare] button:disabled {
-  opacity: .5;
-  cursor: default;
-}
-
-.capstone-shortlist {
-  margin-top: 16px;
-}
-
-.capstone-shortlist ol {
-  margin: 0;
-  padding-left: 28px;
-}
-
-.capstone-shortlist li {
-  padding: 6px 0;
-}
-
-.capstone-shortlist li + li {
-  border-top: 1px solid var(--controls-line, #d6d8d5);
-}
-
-[data-capstone-compare] .capstone-shortlist-slide {
-  padding-inline: 4px;
-  border-color: transparent;
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.capstone-shortlist-actions {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-left: 8px;
-}
-
-.capstone-compare-heading h2 {
-  color: inherit;
-  font: 650 20px/1.25 Inter, system-ui, sans-serif;
-}
-
-:host([data-compare-deck]) .aixora-deck :is(.aixora-deck-controls,.aixora-deck-reference) {
-  gap: 6px 8px;
-  font-size: 13px;
-}
-
-:host([data-compare-deck]) .aixora-deck-controls label {
-  flex-basis: 100%;
-  order: -1;
-}
-
-:host([data-compare-deck]) .aixora-deck-controls select {
-  flex: 1;
 }

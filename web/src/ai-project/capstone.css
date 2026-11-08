@@ -42,11 +42,11 @@
 }
 
 @media (forced-colors: none) {
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-header #workspace-title {
+  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header #workspace-title {
     font-size: 0;
   }
 
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-title::before {
+  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-title::before {
     content: "";
     display: block;
     width: 118px;
@@ -91,59 +91,59 @@
   .capstone-download { display: none; }
 }
 
-.project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-header :is(#workspace-eyebrow, #workspace-description) {
+.project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header :is(#workspace-eyebrow, #workspace-description) {
   display: none;
 }
 
 @media screen and (max-width: 640px) {
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) {
+  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) {
     --sidebar-width: 140px;
   }
 
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-content {
+  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-content {
     padding-inline: 10px;
   }
 
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-navigation {
+  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation {
     padding-inline: 8px;
   }
 
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .saqr-home {
+  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .saqr-home {
     padding-inline: 0;
   }
 
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .saqr-home-lockup {
+  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .saqr-home-lockup {
     width: 90px;
     transform: scale(.76);
   }
 
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .workspace-ai-toggle {
+  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .workspace-ai-toggle {
     display: grid;
     grid-template-columns: 18px minmax(0, 1fr) 26px;
     gap: 2px 5px;
     padding-inline: 5px;
   }
 
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .workspace-ai-state {
+  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .workspace-ai-state {
     grid-area: 2 / 2;
     margin-left: 0;
   }
 
-  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .workspace-ai-track {
+  html:not([data-sidebar-mode="icons"]) .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-navigation .workspace-ai-track {
     grid-area: 1 / 3 / span 2;
   }
 
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-header {
+  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header {
     grid-template-columns: minmax(0, 1fr);
     padding: 10px;
     gap: 8px;
   }
 
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-header :is(.eyebrow, #workspace-description) {
+  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header :is(.eyebrow, #workspace-description) {
     display: none;
   }
 
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-slides"],[data-active-panel="capstone-full-slides"],[data-active-panel="capstone-compare"],[data-active-panel="capstone-final-slides"])) #workspace-header .workspace-controls {
+  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header .workspace-controls {
     flex-wrap: wrap;
   }
 }

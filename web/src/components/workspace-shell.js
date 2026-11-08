@@ -46,7 +46,7 @@ export function renderWorkspaceNavigation({project=false}={}) {
         </button>
         <nav class="utility-nav" aria-label="Saqr tools">
           <div id="workspace-ai-control" class="workspace-ai-control" hidden>
-            <button id="workspace-ai-toggle" class="workspace-ai-toggle" type="button" aria-label="Check AI work status" aria-describedby="workspace-ai-help">
+            <button id="workspace-ai-toggle" class="workspace-ai-toggle" type="button" aria-label="Check AI work status" aria-describedby="workspace-ai-help workspace-ai-feedback">
               <span class="nav-icon" data-saqr-icon="connections" aria-hidden="true"></span><span class="nav-copy">AI work</span><span id="workspace-ai-state" class="workspace-ai-state">Checking…</span><span class="workspace-ai-track" aria-hidden="true"></span>
             </button>
             <span id="workspace-ai-help" class="workspace-ai-help" role="tooltip">Pause or resume new AI and automated work for this workspace. Existing work can finish. Case approvals and spending limits still apply; finished test allowances stay closed. Turning on sends no message.</span>
