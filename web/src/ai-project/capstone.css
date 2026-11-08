@@ -47,21 +47,6 @@
   }
 }
 
-@media (forced-colors: none) {
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-header #workspace-title {
-    font-size: 0;
-  }
-
-  .project-frame:has(:is([data-active-panel="inference-autopilot"],[data-active-panel="capstone-final-slides"])) #workspace-title::before {
-    content: "";
-    display: block;
-    width: 118px;
-    aspect-ratio: 391 / 52;
-    background: currentColor;
-    mask: url("assets/aixora/capstone-title.svg") center / contain no-repeat;
-  }
-}
-
 .workspace-controls .capstone-toolbar-download {
   display: inline-grid;
   place-items: center;

@@ -158,7 +158,6 @@
 @media screen{
  .project-frame #workspace-header{min-height:56px;padding:10px var(--project-content-gutter);align-items:center;gap:16px}
  .project-frame #workspace-header :is(#workspace-eyebrow,#workspace-description){display:none}
- .project-frame #workspace-header #workspace-title{font:600 calc(16px + var(--frame-step))/1.3 Inter,Arial,sans-serif}
  .project-frame #workspace-header-controls{margin:0}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header{width:calc(100% + 2 * var(--project-content-gutter))!important;margin-inline:calc(-1 * var(--project-content-gutter))!important;padding:16px var(--project-content-gutter) 12px!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header::before{content:none!important}
