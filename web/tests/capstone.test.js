@@ -37,7 +37,7 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.doesNotMatch(html,/data-capstone-contents|Proposal contents/);
   assert.match(html,/id="sourcing-panel-inference-autopilot" aria-labelledby="capstone-proposal-tab"/);
   assert.match(html,/data-sourcing-panel="inference-autopilot" ><div data-capstone-document><\/div><footer class="capstone-download">/);
-  assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/demand-capacity\/AIXORA_Capstone_Proposal\.pdf\?v=20261108-compact-type" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
+  assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/demand-capacity\/AIXORA_Capstone_Proposal\.pdf\?v=20261108-cover-16" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
   assert.doesNotMatch(workspace.render({section:'implementation'}),/<header class="sourcing-header" hidden>/);
   assert.equal((html.match(/role="tab"/g)||[]).length,6);
   assert.doesNotMatch(html,/data-sourcing-tab="inference-autopilot"/);
@@ -66,7 +66,7 @@ test('the AIXORA download asset is the exact approved Strata cover and six-page 
   const pdf=readFileSync(new URL('../src/ai-project/assets/aixora/AIXORA_Capstone_Proposal.pdf',import.meta.url));
   assert.equal(createHash('sha256').update(pdf).digest('hex'),'0c5692ca0ea93c4f070e1d8cdbeed6ed9d959429fac47af9eae2d131e5a9d927');
   const current=readFileSync(new URL('../src/ai-project/assets/aixora/demand-capacity/AIXORA_Capstone_Proposal.pdf',import.meta.url));
-  assert.equal(createHash('sha256').update(current).digest('hex'),'03435ee7bd6c85819ddbc89575d7de4d6695e1b7bf4a85040567e46af5c6d9d7');
+  assert.equal(createHash('sha256').update(current).digest('hex'),'0be9cf6a3354a06f7e9604b25b5476c14bdd68f175b09257bfd3d2563b7b9812');
 });
 test('AIXORA cover and both sidebar layouts use their approved Strata artwork',()=>{
   const fills = svg => [...svg.matchAll(/fill="([^"]+)"/g)].map(match=>match[1]);

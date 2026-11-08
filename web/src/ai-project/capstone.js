@@ -42,7 +42,7 @@ export function mountCapstoneView(root){
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
   const pages=owner.createElement('main');pages.className='sheets aixora-pages aixora-investment investment';pages.setAttribute('aria-label','AIXORA capstone proposal');
-  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css?v=20261108-submission-review','assets/aixora/revised-opening.css?v=20261108-cover-typography','assets/aixora/proposal-editorial.css?v=20261108-cover-typography','assets/aixora/cover-preview.css?v=20261108-cover-typography','assets/aixora/demand-capacity/layout.css?v=20261108-compact-type'].map(path=>{
+  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css?v=20261108-submission-review','assets/aixora/revised-opening.css?v=20261108-cover-typography','assets/aixora/proposal-editorial.css?v=20261108-cover-typography','assets/aixora/cover-preview.css?v=20261108-cover-typography','assets/aixora/demand-capacity/layout.css?v=20261108-cover-16'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
