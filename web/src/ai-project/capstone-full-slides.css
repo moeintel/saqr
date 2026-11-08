@@ -1,0 +1,362 @@
+.full-proposal-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.full-proposal-slide[hidden] { display: none; }
+
+.talk-slide {
+  position: absolute;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 1120px;
+  height: 630px;
+  padding: 33px 60px 26px;
+  transform: scale(var(--proposal-slide-scale, 1));
+  transform-origin: top left;
+  background: var(--deck-paper);
+  font: 400 20px/1.36 Inter, system-ui, sans-serif;
+}
+
+.talk-slide :is(h2,h3,p,ol,figure,blockquote) { margin: 0; }
+.talk-slide ol { padding: 0; list-style: none; }
+
+.talk-header,
+.talk-slide footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: var(--deck-navy);
+}
+
+.talk-header {
+  border-bottom: 1px solid var(--deck-rule);
+  padding-bottom: 11px;
+}
+
+.talk-mark { display: inline-flex; align-items: center; gap: 1px; }
+.talk-mark svg { display: block; width: auto; height: 26px; }
+
+.talk-label,
+.talk-slide footer {
+  color: var(--deck-navy);
+  font: 600 12px/1.2 ui-monospace, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.talk-slide h2 {
+  margin: 24px 0 22px;
+  color: var(--deck-wine);
+  font: 400 46px/1.06 AixoraInvestmentDisplay, Georgia, serif;
+  letter-spacing: -.021em;
+}
+
+.talk-slide h3 {
+  color: var(--deck-navy);
+  font: 600 25px/1.16 Inter, system-ui, sans-serif;
+  letter-spacing: -.015em;
+}
+
+.talk-slide footer {
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid var(--deck-rule);
+}
+
+.talk-slide .talk-lead { color: var(--deck-navy); font-size: 22px; }
+
+.talk-opening {
+  padding-right: 418px;
+  background: #fbf9f4;
+}
+
+.talk-opening .talk-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 0;
+  border: 0;
+}
+
+.talk-opening .talk-mark svg { height: 60px; }
+.talk-opening h2 { margin-block: 25px 16px; font-size: 51px; text-wrap: balance; }
+.talk-opening .talk-lead { max-width: 510px; }
+.talk-opening-brief { padding-top: 71px; }
+.talk-opening-brief .talk-body { margin-top: auto; }
+.talk-opening-brief footer { margin-top: 40px; }
+
+.talk-cover-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 380px;
+  background: var(--deck-navy);
+  clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.talk-cover-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 51% 55%; }
+
+.talk-slide .talk-evolution {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin: 26px 0 25px;
+  padding-block: 11px;
+  border-block: 1px solid var(--deck-rule);
+  color: var(--deck-navy);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.talk-evolution li + li::before { content: "→"; margin-right: 11px; color: var(--deck-copper); }
+/* Match the three credits and copper rule on the proposal cover. */
+.talk-credits {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--deck-rule);
+  color: var(--deck-navy);
+}
+.talk-credits::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  width: 45%;
+  border-top: 1px solid var(--deck-copper);
+}
+.talk-credits > div + div {
+  padding-left: 17px;
+  border-left: 1px solid var(--deck-rule);
+}
+.talk-credits dt {
+  color: var(--deck-copper);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.talk-credits dd { margin: 4px 0 0; font-size: 14px; line-height: 1.25; }
+
+.talk-choices {
+  display: grid;
+  grid-template-columns: 1fr 52px 1fr;
+  align-items: stretch;
+  margin: 26px 0 24px;
+}
+
+.talk-choices > section {
+  padding: 24px 24px 28px;
+  border-top: 3px solid var(--deck-navy);
+  background: var(--deck-blue);
+}
+
+.talk-choices > section:last-child { border-color: var(--deck-wine); background: var(--deck-rose); }
+
+.talk-joint {
+  align-self: center;
+  text-align: center;
+  color: var(--deck-wine);
+  font-size: 31px;
+  line-height: 1;
+}
+
+.talk-slide h3 + p { margin-top: 8px; }
+.talk-slide .talk-label + h3 { margin-top: 9px; }
+.talk-slide .talk-callout {
+  padding: 14px 17px;
+  border-left: 2px solid var(--deck-wine);
+  color: var(--deck-navy);
+  background: var(--deck-tint);
+  font-size: 18px;
+}
+
+.talk-solution-grid {
+  display: grid;
+  grid-template-columns: 1.27fr 58px 1fr;
+  align-items: stretch;
+  margin-top: 9px;
+}
+
+.talk-planes {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 17px;
+}
+
+.talk-planes section {
+  padding: 19px 22px;
+  border-left: 3px solid var(--deck-navy);
+  background: var(--deck-blue);
+}
+
+.talk-planes section + section { border-color: var(--deck-copper); background: var(--deck-clay); }
+
+.talk-recommend {
+  display: grid;
+  align-content: center;
+  padding: 29px 31px;
+  background: var(--deck-navy);
+  color: var(--deck-paper);
+}
+
+.talk-recommend .talk-label { color: #d7e1e6; }
+.talk-recommend h3 { color: var(--deck-paper); font: 400 36px/1.12 AixoraInvestmentDisplay, Georgia, serif; }
+
+.talk-architecture-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.talk-flow { display: grid; gap: 8px; }
+
+.talk-flow > li {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 35px 154px minmax(0,1fr);
+  align-items: center;
+  gap: 11px;
+  min-height: 56px;
+  padding: 6px 12px;
+  border: 1px solid var(--deck-rule);
+  border-left: 3px solid var(--deck-navy);
+  background: var(--deck-tint);
+  font-size: 16px;
+}
+
+.talk-flow > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: -10px;
+  left: 25px;
+  width: 5px;
+  height: 6px;
+  border-right: 1px solid var(--deck-navy);
+  border-bottom: 1px solid var(--deck-navy);
+  transform: rotate(45deg);
+}
+
+.talk-flow > li strong { color: var(--deck-navy); font-size: 18px; }
+.talk-step { color: var(--deck-wine); font: 600 14px/1.2 ui-monospace, monospace; }
+
+.talk-arch-detail { display: grid; align-content: start; gap: 12px; }
+.talk-arch-detail section { padding-top: 8px; border-top: 1px solid var(--deck-rule); font-size: 15.5px; }
+.talk-arch-detail .talk-label { margin-bottom: 4px; }
+.talk-arch-detail .talk-conditional { color: #65511f; border-color: #c7ae71; }
+.talk-conditional .talk-label { color: #785a22; }
+
+.talk-architecture-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 15px;
+  color: var(--deck-navy);
+  font-size: 15px;
+}
+
+.talk-architecture-footer p span { margin-right: 5px; color: var(--deck-wine); font-size: 21px; }
+.talk-architecture-footer button {
+  padding: 6px 9px;
+  border: 1px solid var(--deck-rule);
+  border-radius: 3px;
+  color: var(--deck-navy);
+  background: var(--deck-paper);
+  font: 600 13px/1.3 Inter, system-ui, sans-serif;
+}
+
+.talk-cohorts,
+.talk-delivery-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+
+.talk-cohorts li {
+  padding: 14px 16px 15px;
+  border-top: 2px solid var(--deck-navy);
+  background: var(--deck-tint);
+  font-size: 16px;
+}
+
+.talk-cohorts li:nth-child(3) { background: var(--deck-blue); }
+.talk-cohorts li:nth-child(4) { border-color: var(--deck-wine); background: var(--deck-rose); }
+.talk-cohorts li > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--deck-wine);
+  font: 400 32px/1 AixoraInvestmentDisplay, Georgia, serif;
+}
+
+.talk-cohorts li strong,
+.talk-delivery-steps strong { display: block; margin-bottom: 5px; color: var(--deck-navy); font-size: 19px; }
+
+.talk-contrasts,
+.talk-positioning {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.talk-contrasts > section,
+.talk-positioning > section { border-top: 1px solid var(--deck-rule); padding-top: 13px; }
+.talk-contrasts p:not(.talk-label) { font-size: 17px; }
+.talk-slide .talk-measures {
+  margin-top: 21px;
+  padding: 12px 14px;
+  background: var(--deck-tint);
+  color: var(--deck-navy);
+  font-size: 17px;
+}
+
+.talk-measures strong { margin-right: 9px; }
+
+.talk-testbed {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  align-items: center;
+  gap: 25px;
+  padding: 18px 22px;
+  border-left: 3px solid var(--deck-navy);
+  background: var(--deck-blue);
+}
+
+.talk-testbed > strong {
+  color: var(--deck-navy);
+  font: 400 58px/1 AixoraInvestmentDisplay, Georgia, serif;
+}
+
+.talk-testbed p { font-size: 18px; }
+
+.talk-slide .talk-delivery-steps { margin: 22px 0; }
+.talk-delivery-steps > li { border-top: 1px solid var(--deck-rule); padding: 10px 8px 0 0; font-size: 16px; }
+.talk-delivery-steps li > span { display: block; color: var(--deck-wine); font: 600 13px/1.4 ui-monospace, monospace; margin-bottom: 6px; }
+
+.talk-slide .talk-horizon { margin-top: 24px; color: var(--deck-navy); font-size: 17px; }
+.talk-horizon strong { margin-right: 8px; }
+.talk-closing blockquote {
+  margin-top: 20px;
+  padding: 22px 30px;
+  border-left: 3px solid var(--deck-wine);
+  background: var(--deck-tint);
+  color: var(--deck-navy);
+  font: 400 36px/1.15 AixoraInvestmentDisplay, Georgia, serif;
+}
+
+.aixora-deck:has(.talk-opening) [data-aixora-notes] p { white-space: pre-line; margin-top: 14px; }
+
+.aixora-deck-reference a.talk-download {
+  padding: 7px 12px;
+  border: 1px solid var(--deck-navy);
+  border-radius: 3px;
+  background: var(--deck-navy);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}

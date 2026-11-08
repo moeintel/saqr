@@ -1,10 +1,9 @@
 import {escapeHtml as esc} from '../comparisons/table.js';
 import {strataInitial,strataLetters} from './assets/aixora/cover-preview.js?v=20261108-cover-typography';
-import {aixoraInvestment} from './assets/aixora/investment-note.js?v=20261108-submission-review';
+import {aixoraInvestment} from './assets/aixora/demand-capacity/investment-note.js';
 
 const art = './assets/aixora/';
-const visual = (file,style) => '<img class="aixora-slide-'+style+'" src="'+art+file+'" alt="">';
-const mark = (file) => visual('classic-logos/'+file+'.svg','mark');
+const visual = (file,style) => '<span class="aixora-slide-art aixora-slide-'+style+'"><img src="'+art+file+'" alt=""></span>';
 const proposal = '#view=projects&project=inference-autopilot';
 const question = 'Can a requirements-aware, agent-assisted platform jointly optimize AI workload configurations, parallelism strategies, and GPU resource allocation, delivering measurable improvements over conventional and existing optimization approaches?';
 const columns = (...sections) => '<div class="aixora-slide-columns">'+sections.join('')+'</div>';
@@ -12,135 +11,165 @@ const panel = (heading,body) => '<section class="aixora-slide-panel"><h3>'+headi
 const note = text => '<p class="aixora-slide-note">'+text+'</p>';
 const lines = items => '<dl class="aixora-slide-lines">'+items.map(([term,copy])=>
   '<div><dt>'+term+'</dt><dd>'+copy+'</dd></div>').join('')+'</dl>';
-const sequence = items => '<ol class="aixora-slide-sequence">'+items.map(([heading,copy])=>
-  '<li><strong>'+heading+'</strong><span>'+copy+'</span></li>').join('')+'</ol>';
+const sequence = (items,detail=()=>'') => '<ol class="aixora-slide-sequence">'+items.map(([heading,copy,value])=>
+  '<li><strong>'+heading+'</strong><span>'+copy+'</span>'+detail(value)+'</li>').join('')+'</ol>';
+const deviceRow = (count,slots) => '<span class="aixora-slide-device-row" aria-hidden="true">'+
+  Array.from({length:slots},(_,i)=>'<i'+(i<count?' class="is-selected"':'')+'></i>').join('')+'</span>';
+const gpuExample = count => '<span class="aixora-slide-gpu-example">'+deviceRow(count,4)+
+  '<strong>'+count+(count===1?' GPU':' GPUs')+'</strong></span>';
 const link = (url,text) => '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(text)+'</a>';
 const pollux = 'https://www.usenix.org/conference/osdi21/presentation/qiao';
+const aiHistory = 'https://www.ibm.com/think/topics/history-of-artificial-intelligence';
+const energyAndAI = 'https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary';
+const servingScale = 'https://docs.vllm.ai/en/latest/serving/parallelism_scaling/';
+
 const slides = [
   {
     section:'Capstone research proposal',
     title:'AIXORA',
     layout:'cover',
-    body:`<img class="aixora-slide-cover-art" src="${art}cover-engraved-relief.png" alt="">
+    body:`${visual('cover-engraved-relief.png','cover-art')}
       <div class="aixora-slide-cover-copy">
-        <div class="aixora-slide-wordmark" role="img" aria-label="AIXORA">${strataInitial}${strataLetters}</div>
+        <h2 class="aixora-slide-wordmark" aria-label="AIXORA">${strataInitial}${strataLetters}</h2>
         <p class="aixora-slide-deckline">Optimize AI infrastructure around workload requirements.</p>
-        <p>AIXORA analyzes workloads and available computing resources, then recommends execution settings, parallelism strategies and GPU allocations for training, fine-tuning and inference.</p>
-        <div class="aixora-slide-cover-pair"><span><strong>How it runs</strong>Settings and parallelism</span><span><strong>Where it runs</strong>Placement and allocation</span></div>
-        <p class="aixora-slide-credit"><strong>Mohammad Abu Jafar</strong><br>MAAI Class of 2027, MBZUAI<br>Supervisor Prof. Manzoor Khan</p>
+        <p class="aixora-slide-cover-scope">Training, fine-tuning and inference on shared GPU infrastructure.</p>
+        <p class="aixora-slide-credit"><strong>Mohammad Abu Jafar</strong> · MBZUAI<br>Supervisor: Prof. Manzoor Khan</p>
       </div>`,
-    notes:'Organizations need a reliable way to identify and validate effective workload configurations and GPU allocations based on application requirements and existing infrastructure. The capstone tests selected fine-tuning and inference workloads and keeps learned prediction conditional.'
+    notes:'AIXORA is a capstone research proposal. The core question is how to choose execution settings, parallelism and GPU allocation together for a workload on existing infrastructure.'
   },
   {
-    section:'Problem and hypotheses',
-    title:'One plan for the workload and the GPUs',
-    layout:'decision',
-    body:`<p>A fine-tuning job shares GPUs with a chatbot. A plan can fit in memory and still miss the job’s deadline or the chatbot’s latency target.</p>
-      <div class="aixora-slide-pairing">
-        ${visual('problem-workload-gpu.png','decision-art')}
-        <section><h3>How the work runs</h3><p>Compare batch size, precision and compatible data, tensor or pipeline parallelism, including FSDP where supported.</p></section>
-        <span class="aixora-slide-pair-symbol" aria-hidden="true">+</span>
-        <section><h3>Where the work runs</h3><p>Consider 2, 4 or 8 GPUs where feasible. Check available memory, GPU links and capacity reserved for the chatbot.</p></section>
-        <p>Benchmark each feasible pair against the deadline, latency target and GPU-hours.</p>
+    section:'Background and problem',
+    title:'Different AI workloads compete for the same GPUs',
+    layout:'context',
+    sources:[[aiHistory,'IBM · History of AI'],[energyAndAI,'IEA · Energy and AI'],[servingScale,'vLLM · Scaling']],
+    body:`<div class="aixora-slide-context-layout">
+      <div class="aixora-slide-context-copy">
+        <div class="aixora-slide-compute">
+          ${sequence([
+            ['Rule-based systems','Run an approval checklist on a CPU.',0],
+            ['Machine learning','Train a small image classifier.',1],
+            ['Generative AI','Serve a chatbot with rising traffic.',2],
+            ['Agentic AI','Handle many tasks with several model calls each.',4]
+          ],gpuExample)}
+          <p>Illustrative GPU allocations. Actual needs depend on the model, hardware and workload.</p>
+        </div>
+        ${panel('The problem','<p>Organizations need a reliable way to identify and validate effective workload configurations and GPU allocations based on application requirements and existing infrastructure.</p><p>A workload can fit in GPU memory and still miss a training deadline or an inference latency target. Available GPUs and competing jobs can change which settings meet those requirements.</p>')}
+        ${note('<strong>The two decisions</strong> Choose how the workload runs and where it runs, then test the complete plan against its targets.')}
       </div>
-      <blockquote><span class="aixora-slide-label">Research question</span>${question}</blockquote>
+      ${visual('slides-shared-gpu.jpg','context-art')}
+    </div>`,
+    notes:'The 0, 1, 2 and 4 GPU allocations are illustrative choices for four deliberately different workloads. They are not benchmarks, minimums, hardware recommendations or a forecast. In the agent example, the GPUs serve model calls from concurrent workflows. The orchestrator and ordinary tool calls may run on CPUs. Actual demand depends on model size, hardware, traffic and latency targets. These approaches coexist. IBM and the IEA provide background; vLLM documents single-GPU serving and options for scaling. None is the source of the illustrative counts.'
+  },
+  {
+    section:'Motivation, hypotheses and research question',
+    title:'What can the GPUs we already have deliver?',
+    layout:'research',
+    body:`<div class="aixora-slide-motivation">
+      ${visual('motivation-gpu-benchmark.png','motivation-art')}
+      ${note('<strong>Motivation</strong> My background in finance, procurement and operations shapes the question. What needs to run, what capacity is free or committed, and what can we deliver before buying or renting more?')}
+      </div>
       ${columns(
-        panel('H1 / Joint optimization improves execution','<p>Choosing settings, parallelism and GPU allocation together can improve performance or GPU efficiency within workload targets.</p>'),
-        panel('H2 / Agents improve recommendations','<p>With the same optimizer where feasible, agents can improve recommendation correctness or consistency.</p>'))}`,
-    notes:'The device counts are illustrative candidates. The prototype screens incompatible setups and records the tested configuration, GPU IDs, evidence, trade-offs and reasons for selection or rejection. Native tuning may meet targets at lower overhead. Agent cost, inconsistency or integration effort could offset any gains.'
+        panel('H1 / Better execution','<p>Choosing execution settings, parallelism and GPU placement together could improve performance or GPU efficiency while meeting workload targets.</p>'),
+        panel('H2 / Better recommendations','<p>With the same optimizer where feasible, agent coordination could improve the correctness or consistency of recommendations.</p>'))}
+      <blockquote><span class="aixora-slide-label">Research question</span>${question}</blockquote>`,
+    notes:'My Applied AI studies provide the technical foundation for controlled experiments. These are hypotheses. Native tuning may meet the same targets with lower overhead, and agent coordination can add cost or inconsistency. If enough measured history exists, evaluate demand, completion-time and GPU-availability forecasts against actual outcomes. Forecasting is an optional extension.'
   },
   {
     section:'Architecture',
-    title:'AIXORA recommends. Existing tools execute.',
+    title:'How AIXORA recommends an execution plan',
     layout:'architecture',
-    body:`${note('<strong>Inputs</strong> Workload targets and baseline, GPU memory and interconnects, current allocations and installed software.')}
+    body:`<div class="aixora-slide-architecture-intake">
+      ${note('<strong>Inputs</strong> Workload targets, current demand, GPU inventory, allocations and reservations.')}
+      ${visual('slides-orchestration.jpg','architecture-art')}
+      </div>
       <div class="aixora-slide-architecture-map">
-        ${panel('01 / Evaluate candidate plans',lines([
-          ['Optimizer','Workload Profiler and inventory feed the Configuration and GPU Allocation Optimizers. Benchmark feasible pairs.'],
-          ['Agents','Compute proposes setups, Reliability requests retests under shared load and Cost compares GPU-hours. The Master Orchestrator reconciles proposals.'],
-          ['Approval','Check feasibility independently. If a check fails, search again. Require human approval for high-impact changes.']
+        ${panel('01 / AIXORA compares plans',lines([
+          ['Shared services','Profile the workload. GPU Demand &amp; Capacity Intelligence identifies available resources and competing commitments.'],
+          ['Joint search','Pair execution settings and parallelism with GPU placement. Screen and benchmark feasible plans.'],
+          ['Agents','The Master Orchestrator weighs Compute, Reliability and Cost recommendations.']
         ]))}
-        <span class="aixora-slide-handoff" aria-label="Approved plan">→</span>
-        ${panel('02 / Run the approved plan',lines([
-          ['Inference <span class="aixora-slide-marks">'+mark('dynamo')+mark('vllm')+'</span>','Gateway → optional Switchyard model selection and Dynamo worker routing → vLLM prefill and decode → answer.'],
-          ['Training <span class="aixora-slide-marks">'+mark('kubernetes')+mark('pytorch')+'</span>','Slurm or Kubernetes → PyTorch/FSDP on assigned GPUs → model or checkpoint.'],
-          ['GPU runtime','Both paths share a GPU pool with Linux, drivers, CUDA and NCCL. Placement assigns GPUs. Request routing selects workers.']
+        <span class="aixora-slide-handoff" aria-label="Plan handoff">→</span>
+        ${panel('02 / Validate and execute',lines([
+          ['Validation','Check feasibility and constraints independently. High-impact changes require human approval.'],
+          ['Execution','Existing schedulers and frameworks run the approved plan on the assigned GPUs.'],
+          ['Mode','The prototype recommends plans. Learned forecasts require sufficient measured history and validation.']
         ]))}
       </div>
-      <div class="aixora-slide-feedback"><span aria-hidden="true">↺</span>${note('<strong>Evidence loop</strong> Latency, throughput, step time, memory, GPU-hours and failures inform the next recommendation.')}</div>`,
-    notes:'Placement assigns GPUs to a plan. Per-request routing selects a worker. Docker, Kubernetes and Slurm support execution, while AIXORA’s Master Orchestrator coordinates its specialists and has a separate role from NVIDIA Dynamo Planner. Prediction requires validated data. The inventory retains all 51 source records.'
+      <div class="aixora-slide-feedback"><span aria-hidden="true">↺</span>${note('<strong>Evidence feeds the next recommendation</strong> Record speed, memory use, GPU-hours and failures.')}</div>`,
+    notes:'The shared capabilities include Workload Profiler, GPU Demand & Capacity Intelligence, Configuration and Parallelism Optimizer and GPU Placement and Allocation Optimizer. Compute proposes compatible setups, Reliability checks risk under shared load, and Cost compares GPU-hours. Failed feasibility checks return to candidate search. Inference can use Gateway → optional Switchyard → optional Dynamo → vLLM. Fine-tuning can run through Slurm or Kubernetes using PyTorch/FSDP. GPU placement assigns devices to a plan. Request routing selects a worker. AIXORA’s Master Orchestrator and NVIDIA Dynamo Planner have distinct roles. The architecture inventory contains all 51 records from the revised proposal.'
+  },
+  {
+    section:'Worked example',
+    title:'A fine-tuning job shares GPUs with a chatbot',
+    layout:'decision',
+    body:`<p>Illustrative scenario. The research team has a training deadline, and the chatbot has a response-time target.</p>
+      <div class="aixora-slide-pairing">
+        ${visual('problem-workload-gpu.png','decision-art')}
+        <section><h3>How the work runs</h3><p>Compare batch size, precision and compatible ways to split the work across GPUs.</p></section>
+        <span class="aixora-slide-pair-symbol" aria-hidden="true">+</span>
+        <section><h3>Where the work runs</h3><p>Compare feasible 2-, 4- or 8-GPU placements. Check memory, GPU links and capacity reserved for the chatbot.</p></section>
+        <p>Benchmark the complete plan against the deadline, response-time target and GPU-hours.</p>
+      </div>
+      <figure class="aixora-slide-candidates">
+        <figcaption><strong>Illustrative candidate sizes</strong><span>Compare only placements the host can support.</span></figcaption>
+        ${[2,4,8].map(count=>`<div><strong>${count} GPUs</strong>${deviceRow(count,8)}</div>`).join('')}
+      </figure>
+      ${columns(
+        panel('Keep feasible options','<p>Screen out plans that exceed available capacity or break workload constraints.</p>'),
+        panel('Show the trade-offs','<p>Report which plans met both targets, what they cost in GPU-hours and where they fell short.</p>'))}`,
+    notes:'The GPU counts are illustrative candidate sizes, subject to available and reserved capacity. There is no assumed winning configuration. Use the same workload targets and a controlled benchmark. For inference, report response time and throughput under fixed request replay. For fine-tuning, report completion time against a held-out loss target. Track memory, GPU-hours and failures for both.'
   },
   {
     section:'Evaluation',
-    title:'Separate the value of joint search from agent coordination',
+    title:'How we’ll test joint search and agent coordination',
     layout:'study',
     body:`${columns(
       panel('Four comparison groups',`<ol class="aixora-slide-cohorts" type="A">
-        <li><strong>Existing defaults</strong><span>Baseline for the fixed workload</span></li>
-        <li><strong>Native tuning</strong><span>Established tools and tuning methods</span></li>
-        <li><strong>AIXORA without agents</strong><span>Joint search against the three controls</span></li>
-        <li><strong>AIXORA with agents</strong><span>Added value and overhead of coordination</span></li>
+        <li><strong>Existing defaults</strong><span>Baseline on fixed workloads</span></li>
+        <li><strong>Native tuning</strong><span>Existing optimization tools</span></li>
+        <li><strong>AIXORA without agents</strong><span>Joint search and its controls</span></li>
+        <li><strong>AIXORA with agents</strong><span>Added effect of coordination</span></li>
       </ol>`),
-      panel('Within group C',`<ol class="aixora-slide-controls-grid">
+      panel('Four ways to search within group C',`<ol class="aixora-slide-controls-grid">
         <li><strong>Settings-only tuning</strong><span>Keep GPUs fixed</span></li>
         <li><strong>Allocation-only tuning</strong><span>Keep settings fixed</span></li>
         <li><strong>Sequential tuning</strong><span>Settings first, then placement</span></li>
-        <li><strong>Joint search</strong><span>Evaluate settings and placement together</span></li>
+        <li><strong>Joint search</strong><span>Evaluate both together</span></li>
       </ol>`))}
-      ${note('<strong>Match the conditions</strong> Use the same feasible starting plan, candidate space, quality target and GPU-hour budget within C. Match the optimizer, workload, model version, host and measurement method across C and D.')}
-      <div class="aixora-slide-measures">
-        ${visual('hypotheses-gpu-comparison.png','measures-art')}
-        ${columns(
-          panel('Workload outcomes','<p>Fine-tuning time and speed. Inference latency and throughput. GPU-hours and memory for both.</p>'),
-          panel('Recommendation quality','<p>Feasibility, correctness, policy compliance and consistency. Report uncertainty, failures and full tuning overhead.</p>'))}
-      </div>`,
-    notes:'Repeat where feasible. Report cases with no improvement, resource cost per completed workload, and forecast accuracy only if prediction is implemented. Match workload and host conditions for the ablation as well. Performance and agent gains are hypotheses.'
+      <div class="aixora-slide-fairness">
+        ${note('<strong>Keep comparisons fair</strong> Match the workload and GPU-hour budget across the search methods in C. Compare C and D with the same optimizer where feasible.')}
+        ${visual('slides-benchmark-balance.jpg','measures-art')}
+      </div>
+      ${columns(
+        panel('Workload outcomes','<p>Fine-tuning time, inference latency and throughput, memory and GPU-hours.</p>'),
+        panel('Recommendation quality','<p>Feasibility, correctness and consistency. Report failures and the full cost of tuning.</p>'))}`,
+    notes:'Within C, match the feasible starting plan, candidate space, quality target, host conditions and GPU-hour budget. Across C and D, match the optimizer where feasible, workload, model version, host and measurement method. Repeat where feasible and report uncertainty and failures. The related work includes Pollux for co-adaptive training and native inference tuning tools. If the optional predictor is implemented, measure forecast error against actual outcomes before using forecasts in recommendations.'
   },
   {
     section:'Delivery plan',
-    title:'Two benchmarks on one GPU host',
+    title:'What the capstone will deliver',
     layout:'delivery',
-    body:`<div class="aixora-slide-testbed">
-      <div><strong>8 × A100</strong><div class="aixora-slide-gpu-array" aria-hidden="true">${'<span></span>'.repeat(8)}</div></div>
-      <div><h3>One host with NVIDIA A100 80GB GPUs</h3><p>Host access, model, dataset and numeric targets are provisional.</p></div>
+    body:`<div class="aixora-slide-testbed-overview">
+      <div class="aixora-slide-testbed-copy">
+        <div class="aixora-slide-testbed">
+          <strong>8 × A100</strong>
+          <div><h3>Planned testbed</h3><p>One host with NVIDIA A100 80 GB GPUs. Access and benchmark settings are provisional.</p></div>
+        </div>
+        ${columns(
+          panel('Fine-tuning','<p>One language-model job with fixed data, token count and a held-out loss target.</p>'),
+          panel('Inference','<p>Replay a fixed set of requests against a 95th-percentile latency target.</p>'))}
+      </div>
       ${visual('cover-gpu-lab.png','testbed-art')}
       </div>
-      ${columns(
-        panel('Fine-tuning benchmark','<p>One language-model job with a fixed dataset, training-token count and held-out loss target.</p>'),
-        panel('Inference benchmark','<p>Fixed request replay with a 95th-percentile latency target. Record GPU-hours for both benchmarks.</p>'))}
       ${sequence([
-        ['Baseline','Profile the workloads, inventory the stack and record baseline measurements.'],
-        ['Joint search','Build the feasibility checks and benchmark configuration and placement pairs.'],
-        ['Agent coordination','Add the orchestrator, three specialists and approval safeguards.'],
-        ['Evaluation','Deliver reproducible results, the prototype, architecture and final report.']
+        ['Baseline','Measure current performance.'],
+        ['Joint search','Compare feasible plans.'],
+        ['Agent coordination','Validate and explain recommendations.'],
+        ['Evaluation','Report reproducible results.']
       ])}
-      ${note('Prediction requires enough measured history and validation. New workloads and demand re-evaluation are conditional. Multi-host deployment is future work.')}`,
-    notes:'The capstone delivers a working research prototype, documented architecture, workload profiling and discovery, recommendations, a controlled benchmark, an agent interface, reproducible results and a final report. Scheduler replacement and unrestricted autonomous changes are outside the initial scope.'
-  },
-  {
-    section:'Related work and next steps',
-    title:'What existing tools already solve',
-    layout:'related',
-    body:`<div class="aixora-slide-landscape">
-      ${panel('Training',lines([
-        [link(pollux,'Pollux'),'Jointly tunes training settings and GPU resources for goodput.'],
-        [link('https://docs.pytorch.org/docs/stable/fsdp.html','PyTorch FSDP'),'Shards model state for memory-efficient distributed training.']
-      ]))}
-      ${panel('Inference',lines([
-        [link('https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/profiler/overview','Dynamo Profiler / AIConfigurator'),'Profiles inference and recommends deployment configurations.'],
-        [link('https://docs.nvidia.com/dynamo/dev/knowledge-base/modular-components/planner/overview','Dynamo Planner'),'Advises or adjusts serving capacity in response to traffic.'],
-        [link('https://doi.org/10.1145/3774904.3792953','llm-tuna'),'Searches vLLM settings automatically.']
-      ]))}
-      </div>
-      <div class="aixora-slide-synthesis">
-        ${visual('motivation-gpu-benchmark.png','synthesis-art')}
-        ${note('<strong>What AIXORA will test</strong> Can joint settings and placement recommendations improve training and inference outcomes on shared GPUs? Do agents improve those recommendations after overhead?')}
-      </div>
-      ${columns(
-        panel('Capstone','<p>Test a single-host prototype that recommends plans and records the evidence for each decision.</p>'),
-        panel('Future product','<p>Explore capacity planning, continuous re-optimization and governed deployment across hosts.</p>'))}
-      <p class="aixora-slide-source"><strong>Pollux source</strong> Qiao et al. (2021), ${link(pollux,'Pollux: Co-adaptive Cluster Scheduling for Goodput-Optimized Deep Learning')}, USENIX OSDI 21, pp. 1–18.</p>`,
-    notes:'These are examples from the proposal, not an exhaustive market inventory or a commitment to run all of them as baselines. Future product scope includes capacity planning, continuous re-optimization, multiple hosts and governed deployment. Further investment depends on reproducible benefit after overhead, a recurring need, manageable integration and buyer willingness to pay.'
+      ${note('<strong>Deliverables</strong> A prototype that recommends plans, reproducible benchmarks, and a report on findings and limits.')}
+      <p class="aixora-slide-source"><strong>Related work</strong> ${link(pollux,'Pollux · Qiao et al. (2021), OSDI 21')} · ${link('https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/profiler/overview','Dynamo Profiler / AIConfigurator')} · ${link('https://docs.dynamo.nvidia.com/dynamo/knowledge-base/modular-components/planner/overview','Dynamo Planner')} · ${link('https://docs.pytorch.org/docs/main/fsdp.html','PyTorch FSDP')} · ${link('https://doi.org/10.1145/3774904.3792953','llm-tuna')}</p>`,
+    notes:'The proposal calls for a documented architecture, workload profiling, infrastructure discovery, recommendations, controlled benchmarks, an agent interface and a final report. Learned prediction depends on sufficient history and validation. Continuous tuning and multiple hosts are possible future extensions. Related work linked on the slide: Qiao et al. (2021), Pollux: Co-adaptive Cluster Scheduling for Goodput-Optimized Deep Learning, USENIX OSDI 21, pp. 1–18, plus NVIDIA Dynamo Profiler, AIConfigurator and Planner, PyTorch FSDP and ACM Web Conference 2026 llm-tuna.'
   }
 ];
 
@@ -150,9 +179,9 @@ export function renderCapstoneSlides() {
     <div class="aixora-deck-stage" tabindex="0" aria-label="Slide area. Use Left and Right to change slides.">
       ${slides.map((slide,index)=>`<article class="aixora-slide aixora-slide-${slide.layout}" aria-label="${index+1} of ${slides.length}. ${esc(slide.title)}"${index?' hidden':''}>
         <p class="aixora-slide-section">${esc(slide.section)}</p>
-        ${index?'<h2>'+esc(slide.title)+'</h2>':''}
+        ${slide.layout==='cover'?'':'<h2>'+esc(slide.title)+'</h2>'}
         <div class="aixora-slide-content">${slide.body}</div>
-        <footer class="aixora-slide-folio"><span>${index?'AIXORA':'November 2026'}</span><span>${String(index+1).padStart(2,'0')}</span></footer>
+        <footer class="aixora-slide-folio"><span>AIXORA · Capstone</span>${slide.sources?'<span class="aixora-slide-folio-sources">'+slide.sources.map(([url,label])=>link(url,label)).join(' <span aria-hidden="true">/</span> ')+'</span>':''}<span>${String(index+1).padStart(2,'0')}</span></footer>
       </article>`).join('')}
     </div>
     <div class="aixora-deck-controls" aria-label="Slide controls">
@@ -181,13 +210,14 @@ export function renderCapstoneSlides() {
 
 export function bindCapstoneSlides(deck) {
   const stage = deck.querySelector('.aixora-deck-stage');
-  const slides = [...stage.querySelectorAll('article')];
-  const notes = deck.querySelector('[data-aixora-slide-notes]').content.children;
+  const slides = [...stage.querySelectorAll(':scope > article')];
+  const notes = deck.querySelector('[data-aixora-slide-notes]')?.content.children;
   const select = deck.querySelector('select');
   const previous = deck.querySelector('[data-aixora-slide-prev]');
   const next = deck.querySelector('[data-aixora-slide-next]');
   const present = deck.querySelector('[data-aixora-present]');
   const status = deck.querySelector('[role="status"]');
+  const view = deck.getRootNode();
   let index = 0;
   function show(requested) {
     const target = Math.max(0,Math.min(slides.length-1,requested));
@@ -196,10 +226,10 @@ export function bindCapstoneSlides(deck) {
     index = target;
     slides[index].hidden = false;
     select.value = String(index);
-    if ((index===0&&document.activeElement===previous)||(index===slides.length-1&&document.activeElement===next))stage.focus({preventScroll:true});
+    if ((index===0&&view.activeElement===previous)||(index===slides.length-1&&view.activeElement===next))stage.focus({preventScroll:true});
     previous.disabled = index===0;
     next.disabled = index===slides.length-1;
-    deck.querySelector('[data-aixora-notes] p').textContent = notes[index].textContent;
+    if (notes) deck.querySelector('[data-aixora-notes] p').textContent = notes[index].textContent;
     status.textContent = (index+1)+' of '+slides.length;
   }
   previous.addEventListener('click',()=>show(index-1));
@@ -219,7 +249,7 @@ export function bindCapstoneSlides(deck) {
   present.hidden = !document.fullscreenEnabled;
   present.addEventListener('click',async()=>{
     try {
-      if (document.fullscreenElement===deck) await document.exitFullscreen();
+      if (view.fullscreenElement===deck) await document.exitFullscreen();
       else {
         await deck.requestFullscreen();
         stage.focus({preventScroll:true});
@@ -229,8 +259,9 @@ export function bindCapstoneSlides(deck) {
     }
   });
   deck.addEventListener('fullscreenchange',()=>{
-    const full = document.fullscreenElement===deck;
+    const full = view.fullscreenElement===deck;
     present.textContent = full?'Exit full screen':'Present';
     if (!full) present.focus({preventScroll:true});
   });
+  return show;
 }

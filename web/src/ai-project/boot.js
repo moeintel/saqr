@@ -1,6 +1,8 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
-import {mountCapstoneView} from './capstone.js?v=20261108-cover-16';
-import {bindCapstoneSlides,renderCapstoneSlides} from './capstone-slides.js?v=20261108-capstone-slides';
+import {mountCapstoneView} from './capstone.js?v=20261108-full-proposal';
+import {bindCapstoneSlides,renderCapstoneSlides} from './capstone-slides.js?v=20261108-full-proposal';
+import {mountFullProposalSlides,useTalkOpening} from './capstone-full-slides.js?v=20261108-final-slides';
+import {mountCapstoneComparison} from './capstone-compare.js?v=20261108-final-slides';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-hidden-load';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
@@ -16,7 +18,7 @@ const host = document.getElementById('main-content');
 const workspace = window.MAAI_PROJECT_WORKSPACE;
 const returnPath = projectReturnPath(new URLSearchParams(location.search).get('return'));
 document.getElementById('workspace-navigation').innerHTML = renderWorkspaceNavigation({project:true});
-const isCapstoneSection = section => section==='inference-autopilot'||section==='capstone-slides';
+const isCapstoneSection = section => ['inference-autopilot','capstone-slides','capstone-full-slides','capstone-compare','capstone-final-slides'].includes(section);
 const initialSection = currentSection();
 const initialNav = isCapstoneSection(initialSection)?'capstone-nav':'ai-project-nav';
 if (new URLSearchParams(location.hash.slice(1)).get('project')==='capstone-slides') {
@@ -28,6 +30,9 @@ document.getElementById('workspace-title').insertAdjacentHTML('afterend',`
   <div class="capstone-tabs" role="tablist" aria-label="Capstone views" hidden>
     <button id="capstone-proposal-tab" type="button" role="tab" aria-controls="sourcing-panel-inference-autopilot" data-capstone-tab="inference-autopilot">Proposal</button>
     <button id="capstone-slides-tab" type="button" role="tab" aria-controls="sourcing-panel-capstone-slides" data-capstone-tab="capstone-slides">Slides</button>
+    <button id="capstone-full-slides-tab" type="button" role="tab" aria-controls="sourcing-panel-capstone-full-slides" data-capstone-tab="capstone-full-slides">Full Proposal Slides</button>
+    <button id="capstone-compare-tab" type="button" role="tab" aria-controls="sourcing-panel-capstone-compare" data-capstone-tab="capstone-compare">Compare slides</button>
+    <button id="capstone-final-slides-tab" type="button" role="tab" aria-controls="sourcing-panel-capstone-final-slides" data-capstone-tab="capstone-final-slides">Final deck</button>
   </div>`);
 const capstoneTabs = document.querySelector('.capstone-tabs');
 function syncProjectIdentity(section) {
@@ -165,11 +170,17 @@ function currentSection() {
   const params = new URLSearchParams(location.hash.slice(1));
   const project = params.get('project') || 'implementation';
   if (project==='inference-autopilot'&&params.get('tab')==='slides') return 'capstone-slides';
+  if (project==='inference-autopilot'&&params.get('tab')==='full-slides') return 'capstone-full-slides';
+  if (project==='inference-autopilot'&&params.get('tab')==='compare') return 'capstone-compare';
+  if (project==='inference-autopilot'&&params.get('tab')==='final-slides') return 'capstone-final-slides';
   return workspace.sectionId(project);
 }
 function sectionHash(section) {
-  const params = new URLSearchParams({view:'projects', project:section==='capstone-slides'?'inference-autopilot':section});
+  const params = new URLSearchParams({view:'projects', project:isCapstoneSection(section)?'inference-autopilot':section});
   if (section==='capstone-slides') params.set('tab','slides');
+  if (section==='capstone-full-slides') params.set('tab','full-slides');
+  if (section==='capstone-compare') params.set('tab','compare');
+  if (section==='capstone-final-slides') params.set('tab','final-slides');
   return `#${params}`;
 }
 function recordSection(section) {
@@ -184,10 +195,15 @@ try {
   mountCapstoneDownload();
   const capstone = mountCapstoneView(root);
   const slideHost = root.querySelector('[data-capstone-slides]');
+  const fullSlideHost = root.querySelector('[data-capstone-full-slides]');
+  const compareHost = root.querySelector('[data-capstone-compare]');
+  const finalSlideHost = root.querySelector('[data-capstone-final-slides]');
   function activateSlides(section) {
     if (section!=='capstone-slides'||slideHost.firstElementChild) return;
     slideHost.innerHTML = renderCapstoneSlides();
-    bindCapstoneSlides(slideHost.firstElementChild);
+    const deck = slideHost.firstElementChild;
+    useTalkOpening(deck);
+    bindCapstoneSlides(deck);
   }
   root.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
@@ -214,6 +230,9 @@ try {
     proposal.activate(section);
     capstone.activate(section);
     activateSlides(section);
+    if(section==='capstone-full-slides') mountFullProposalSlides(fullSlideHost);
+    if(section==='capstone-compare') mountCapstoneComparison(compareHost);
+    if(section==='capstone-final-slides') mountFullProposalSlides(finalSlideHost, {final:true});
   }
   workspace.mount(root, {onNavigate:section=>{recordSection(section);activateSection(section);}});
   function selectCapstoneTab(tab) {
@@ -233,8 +252,11 @@ try {
     const tab=event.target.closest('[data-capstone-tab]');
     if (!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
-    const selectFirst = event.key==='Home'||(event.key!=='End'&&tab===capstoneTabs.lastElementChild);
-    selectCapstoneTab(selectFirst?capstoneTabs.firstElementChild:capstoneTabs.lastElementChild);
+    const tabs = [...capstoneTabs.querySelectorAll('[role="tab"]')];
+    const index = tabs.indexOf(tab);
+    const step = event.key==='ArrowLeft'?-1:1;
+    const next = event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+step+tabs.length)%tabs.length;
+    selectCapstoneTab(tabs[next]);
   });
   mountProjectTileOrder(root);
   activateSection(currentSection());
