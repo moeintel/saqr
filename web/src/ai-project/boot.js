@@ -1,5 +1,5 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
-import {mountCapstoneView} from './capstone.js?v=20261108-demand-capacity';
+import {mountCapstoneView} from './capstone.js?v=20261108-compact-type';
 import {bindCapstoneSlides,renderCapstoneSlides} from './capstone-slides.js?v=20261108-capstone-slides';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-hidden-load';

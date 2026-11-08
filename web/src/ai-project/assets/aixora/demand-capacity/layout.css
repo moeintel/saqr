@@ -1,7 +1,8 @@
 /* Keep the demand and capacity revision within the existing seven A4 sheets. */
-.investment .hybrid-opening {
-  --aixora-prose-leading: 1.32;
-  --aixora-prose-gap: 7px;
+.sheets.aixora-investment {
+  --aixora-prose-size: 12px;
+  --aixora-prose-leading: 1.38;
+  --aixora-prose-gap: 8px;
 }
 
 .investment .hybrid-opening .page-title {
@@ -10,7 +11,7 @@
 }
 
 .investment .hybrid-opening .page-content {
-  gap: 8px;
+  gap: 7px;
 }
 
 .hybrid-opening .brief-step {
@@ -19,7 +20,7 @@
 
 .hybrid-opening .proposal-background p {
   margin: 0 12px;
-  font: 400 14px/1.38 var(--sans);
+  font: 400 var(--aixora-prose-size)/var(--aixora-prose-leading) var(--sans);
 }
 
 .hybrid-opening .illustrated-row {
@@ -61,12 +62,9 @@
   padding-block: 6px;
 }
 
-.investment #aixora-page-5 .testbed p {
-  line-height: 1.42;
-}
-
-#aixora-page-5 .scope-bands p {
-  line-height: 1.36;
+.investment .editorial-sheet .page-content .boundary {
+  font-size: var(--aixora-prose-size);
+  line-height: var(--aixora-prose-leading);
 }
 
 .investment .editorial-sheet.sources-page .page-content .refs {
