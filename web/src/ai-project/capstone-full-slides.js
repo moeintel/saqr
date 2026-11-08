@@ -3,16 +3,15 @@ import {aixoraNote} from './capstone.js?v=20261108-full-proposal';
 import {strataInitial, strataLetters} from './assets/aixora/cover-preview.js?v=20261108-cover-typography';
 import {bindCapstoneSlides, renderCapstoneSlides} from './capstone-slides.js?v=20261108-full-proposal';
 
-const proposal = '#view=projects&project=inference-autopilot';
-const powerpoint = './assets/aixora/AIXORA_Final_Deck.pptx';
+export const finalDeckPowerPoint = new URL('./assets/aixora/AIXORA_Final_Deck.pptx',import.meta.url).href;
 const finalSelection = [
   ['slides', 0],
   ['slides', 1],
   ['full-slides', 2],
+  ['full-slides', 6],
   ['full-slides', 3],
   ['full-slides', 4],
-  ['full-slides', 5],
-  ['full-slides', 6]
+  ['full-slides', 5]
 ];
 const art = './assets/aixora/';
 const wordmark = strataInitial+strataLetters;
@@ -70,16 +69,14 @@ Today, different tools optimize different parts. My research investigates whethe
   {
     label: 'Proposed solution',
     layout: 'solution',
-    title: 'A decision layer for existing AI infrastructure',
+    title: 'How AIXORA helps choose a plan',
     body: `
-      <div class="talk-solution-grid">
-        <div class="talk-planes">
-          <section><p class="talk-label">Above the hood</p><h3>Match demand to capacity</h3><p>Read application targets, available GPUs and competing workloads.</p></section>
-          <section><p class="talk-label">Under the hood</p><h3>Test feasible execution plans</h3><p>Compare combinations of configuration, parallelism and placement.</p></section>
-        </div>
-        <span class="talk-joint" aria-hidden="true">→</span>
-        <section class="talk-recommend"><p class="talk-label">AIXORA recommends</p><h3>A plan backed by benchmark evidence</h3><p>Show trade-offs across performance, reliability and cost.</p></section>
-      </div>`,
+      <p class="talk-lead"><strong>Example</strong> A chatbot needs fast replies while a training job is using some of the same GPUs.</p>
+      <ol class="talk-solution-grid">
+        <li><p class="talk-label">01</p><h3>Check what’s available</h3><p>Check the chatbot’s response-time target and which GPUs are free.</p></li>
+        <li><p class="talk-label">02</p><h3>Test different plans</h3><p>Try different settings, ways to split the work, and GPU assignments.</p></li>
+        <li><p class="talk-label">03</p><h3>Recommend a plan</h3><p>Show which plans meet the response-time target and how much GPU time they use.</p></li>
+      </ol>`,
     notes: `AIXORA is an intelligent decision layer above existing AI infrastructure.
 
 It understands workload requirements, evaluates GPU demand and available capacity, and generates different execution and allocation options.
@@ -246,8 +243,16 @@ function applyFinalSelection(deck) {
     };
   });
   chosen.forEach(({slide, option}, index) => {
+    const number = index + 1;
+    const label = option.textContent.replace(/^\d+ \/ /, '');
     slide.hidden = index !== 0;
     option.value = String(index);
+    option.textContent = number+' / '+label;
+    if (slide.classList.contains('full-proposal-slide')) {
+      slide.setAttribute('aria-label', number+' · '+label);
+      slide.querySelector('footer span:last-child').textContent =
+        String(number).padStart(2,'0')+' / '+String(chosen.length).padStart(2,'0');
+    }
   });
   deck.querySelector('.aixora-deck-stage').replaceChildren(...chosen.map(item => item.slide));
   deck.querySelector('select').replaceChildren(...chosen.map(item => item.option));
@@ -260,7 +265,7 @@ export function mountFinalCapstoneSlides(host) {
   if (host.shadowRoot) return;
   const document = host.ownerDocument;
   const shadow = host.attachShadow({mode:'open'});
-  for (const path of ['capstone-slides.css?v=20261108-final-capstone', 'capstone-full-slides.css?v=20261108-lower-cover']) {
+  for (const path of ['capstone-slides.css?v=20261108-final-capstone', 'capstone-full-slides.css?v=20261108-deck-toolbar']) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = new URL(path,import.meta.url).href;
@@ -278,10 +283,6 @@ export function mountFinalCapstoneSlides(host) {
       <button type="button" data-aixora-present>Present</button>
       <button type="button" data-aixora-reference="notes" aria-haspopup="dialog">Speaker notes</button>
       <span role="status" class="aixora-deck-status">1 of ${slides.length}</span>
-    </div>
-    <div class="aixora-deck-reference">
-      <a class="talk-download" href="${powerpoint}" download>Download PowerPoint</a>
-      <a href="${proposal}">Read the proposal and references</a>
     </div>
     <dialog data-aixora-notes aria-labelledby="talk-notes-title">
       <header><h2 id="talk-notes-title">Speaker notes</h2><form method="dialog"><button autofocus>Close</button></form></header>

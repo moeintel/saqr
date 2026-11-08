@@ -57,10 +57,6 @@
 }
 
 .workspace-controls .capstone-toolbar-download {
-  display: none;
-}
-
-.project-frame:has([data-active-panel="inference-autopilot"]) .capstone-toolbar-download {
   display: inline-grid;
   place-items: center;
   box-sizing: border-box;

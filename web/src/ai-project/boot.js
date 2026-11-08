@@ -1,6 +1,6 @@
 import {mountProjectTileOrder} from './tile-order.js?v=20261103-drag-order';
 import {mountCapstoneView} from './capstone.js?v=20261108-full-proposal';
-import {mountFinalCapstoneSlides} from './capstone-full-slides.js?v=20261108-final-capstone';
+import {mountFinalCapstoneSlides,finalDeckPowerPoint} from './capstone-full-slides.js?v=20261108-deck-toolbar';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261103-course-scroll';
 import {mountAssignmentView} from './assignment-view.js?v=20261103-hidden-load';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
@@ -46,13 +46,24 @@ let verifiedProfile = null;
 let references;
 let workspaceAi;
 const controlsHost = document.getElementById('workspace-header-controls');
-function mountCapstoneDownload() {
-  const download = host.querySelector('.capstone-download a')?.cloneNode();
+function mountCapstoneDownload(section) {
+  const controls = controlsHost.querySelector('.workspace-controls');
+  controls.querySelector('.capstone-toolbar-download')?.remove();
+  if (!isCapstoneSection(section)) return;
+  const finalDeck = section==='capstone-final-slides';
+  const download = finalDeck
+    ? document.createElement('a')
+    : host.querySelector('.capstone-download a')?.cloneNode();
   if (!download) return;
+  if (finalDeck) {
+    download.href = finalDeckPowerPoint;
+    download.download = '';
+    download.title = 'Download PowerPoint';
+  }
   download.className = 'capstone-toolbar-download';
-  download.setAttribute('aria-label', 'Download AIXORA proposal PDF');
+  download.setAttribute('aria-label', finalDeck?'Download PowerPoint':'Download AIXORA proposal PDF');
   download.innerHTML = renderFamilyIcon('download', {size:20});
-  controlsHost.querySelector('.workspace-controls').prepend(download);
+  controls.prepend(download);
 }
 function controlsNotice(message) {
   const notice = document.getElementById('project-controls-notice');
@@ -148,7 +159,7 @@ async function readWorkspaceProfile() {
 // Read signed-in identity once. No model, research or supplier request is made.
 api.authStatus().then(async session=>{
   controlsHost.innerHTML = renderWorkspaceControls({project:true,principal:session.authenticated?session.principal:null,appearance:shellRoot.dataset.shellAppearance});
-  mountCapstoneDownload();
+  mountCapstoneDownload(currentSection());
   mountFamilyIconSlots(controlsHost);
   mountDocumentAppearance();
   document.getElementById('session-status').textContent = session.authenticated ? `Signed in as ${session.principal?.display_name || session.principal?.email || 'your account'}` : 'Not signed in';
@@ -185,7 +196,6 @@ try {
   if (!workspace) throw new Error('The project renderer did not load.');
   host.innerHTML = workspace.render({standalone:true, section:currentSection()});
   const root = host.querySelector('[data-sourcing-workspace]');
-  mountCapstoneDownload();
   const capstone = mountCapstoneView(root);
   const finalSlideHost = root.querySelector('[data-capstone-final-slides]');
   root.addEventListener('click', event => {
@@ -202,6 +212,7 @@ try {
   const proposal=mountAssignmentView(root,{proposal:true});
   function activateSection(section) {
     syncProjectIdentity(section);
+    mountCapstoneDownload(section);
     capstoneTabs.hidden = !isCapstoneSection(section);
     for (const tab of capstoneTabs.querySelectorAll('[data-capstone-tab]')) {
       const active = tab.dataset.capstoneTab===section;
