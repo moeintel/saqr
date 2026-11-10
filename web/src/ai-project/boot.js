@@ -2,7 +2,7 @@ import {mountProjectTileOrder} from './tile-order.js?v=20261108-fall-square-tile
 import {mountCapstoneView} from './capstone.js?v=20261108-full-proposal';
 import {mountFinalCapstoneSlides,finalDeckPowerPoint} from './capstone-full-slides.js?v=20261108-deck-toolbar';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261109-a4-pagination';
-import {mountAssignmentView} from './assignment-view.js?v=20261108-original-cover';
+import {mountAssignmentView} from './assignment-view.js?v=20261109-proposal-editorial';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';

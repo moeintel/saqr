@@ -1,5 +1,5 @@
 import {mountPublication} from './assets/publication-v3.1-r3/paginate.js';
-import {mountMasterProposal} from './assets/master-2026-11-08-architecture/reader.js?v=20261108-original-cover';
+import {mountMasterProposal} from './assets/master-2026-11-09-reader/reader.js?v=20261109-proposal-layout';
 
 // Same-origin static documents; no case or runtime API calls.
 export function mountAssignmentView(root,{proposal=false}={}) {
@@ -55,7 +55,7 @@ export function mountAssignmentView(root,{proposal=false}={}) {
     pending=true;
     try {
       if(!prepared){
-        const file=proposal?'master-2026-11-08-architecture/proposal.html':'publication-v3.1-r3/assignment.html';
+        const file=proposal?'master-2026-11-09-editorial/proposal.html':'publication-v3.1-r3/assignment.html';
         const url=new URL(`./assets/${file}`,import.meta.url);
         const response=await fetch(url);
         if(!response.ok)throw new Error('Document unavailable');
@@ -81,6 +81,8 @@ export function mountAssignmentView(root,{proposal=false}={}) {
         }`;
         shadow.replaceChildren(css,fit,toolbar,template,plan,pages);
         if(cover)shadow.append(cover);
+        const sourceNotes=source.querySelector('.proposal-source-notes');
+        if(sourceNotes)shadow.append(sourceNotes);
         for(const link of shadow.querySelectorAll('a[href]')){
           if(!link.getAttribute('href').startsWith('#'))link.href=new URL(link.getAttribute('href'),url).href;
         }

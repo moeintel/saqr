@@ -1,0 +1,51 @@
+@import url("../master-2026-11-08-architecture/publication.css");
+
+.run-head { top: 16px; height: 34px; align-items: center; }
+.run-head img { display: block; width: auto; height: 33px; }
+.summary-editorial .page-body { top: 76px; }
+.summary-intro h2 {
+  font-size: 36px;
+  line-height: 1.08;
+  margin-block-end: 21px;
+  padding-block-end: 12px;
+}
+.summary-intro p {
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0;
+}
+.summary-columns { gap: 26px; margin-top: 28px; }
+.summary-columns .chunk > p { font-size: 14px; line-height: 1.55; margin-block: 0 14px; }
+.summary-columns .column + .column { padding-left: 24px; }
+.summary-columns .column + .column p:first-child {
+  background: #f1ece7;
+  border-inline-start: 2px solid var(--wine);
+  padding: 11px 13px;
+}
+.classic-sheet .architecture-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+}
+.classic-sheet .architecture-title span {
+  color: var(--muted);
+  font: 600 10px/1.3 ui-monospace, monospace;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 840px) {
+  body[data-document="proposal"] .sheets {
+    --proposal-fit: min(1, calc((100vw - 24px) / 210mm));
+    zoom: var(--proposal-fit);
+    overflow: clip;
+  }
+  body[data-document="proposal"] .sheet {
+    zoom: calc(1 / var(--proposal-fit));
+    transform: scale(var(--proposal-fit));
+    transform-origin: top center;
+    margin-block-end: calc((var(--proposal-fit) - 1) * 297mm);
+  }
+}

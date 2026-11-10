@@ -51,3 +51,63 @@ test('the illustrated cover uses the exact prior artwork outside the numbered pa
   assert.match(cover, /class="sheet cover" id="proposal-cover"/);
   assert.doesNotMatch(cover, /class="folio"/);
 });
+
+test('the approved reader retains the proposal body and puts the existing map inside Section 4', () => {
+  const base = 'web/src/ai-project/assets/';
+  const previous = read(base+'master-2026-11-08-architecture/proposal.html').toString();
+  const edition = base+'master-2026-11-09-reader/';
+  const current = read(edition+'proposal.html').toString();
+  const body = html => html.slice(html.indexOf('<section id="executive-summary">'), html.indexOf('<section id="architecture-map"'));
+  const diagram = html => html.slice(html.indexOf('<div class="saqr-map">'), html.indexOf('</template>',html.indexOf('<div class="saqr-map">')));
+  const pages = html => JSON.parse(html.match(/<script id="page-plan" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(body(current), body(previous));
+  assert.equal(diagram(current), diagram(previous));
+  assert.doesNotMatch(current, /id="word-cover"/);
+  assert.match(current, /href="\.\.\/master-2026-11-08\/SAQR08112026\.docx"/);
+  assert.match(current, /class="architecture-title">4\. System Architecture <span>Execution map/);
+  assert.match(current, /<img src="cover\.svg"/);
+  const plan = pages(current);
+  const original = pages(previous);
+  assert.equal(plan.length, original.length-1);
+  const summary = plan[0].parts;
+  assert.ok([summary[0],...summary[1].columns.flat()].every(part=>part.section==='executive-summary'));
+  assert.deepEqual([...summary[0].blocks,...summary[1].columns.flat().flatMap(part=>part.blocks)],[0,1,2,3,4,5,6]);
+  const mapIndex=plan.findIndex(page=>page.parts[0].section==='architecture-map');
+  assert.equal(plan[mapIndex-1].parts[0].section,'system-architecture');
+  assert.equal(plan[mapIndex+1].parts[0].section,'system-architecture-model');
+  assert.deepEqual(plan.slice(1).filter((_,index)=>index+1!==mapIndex),original.slice(2,-1));
+
+  const oldCover = read(base+'proposal-artwork/reference-v2.9/cover-v2.9.svg').toString();
+  assert.equal(read(edition+'cover.svg').toString(),oldCover
+    .replace('>Prof. Artem<','>Prof. Artem Shelmanov<')
+    .replace('>Prof. Manzoor<','>Prof. Manzoor Khan<'));
+});
+
+test('the editorial proposal keeps the numbered contents and research pages in sync', () => {
+  const base = 'web/src/ai-project/';
+  const route = 'master-2026-11-09-editorial/proposal.html';
+  const proposal = read(base+'assets/'+route).toString();
+  const prior = read(base+'assets/master-2026-11-09-reader/proposal.html').toString();
+  assert.ok(read(base+'assignment-view.js').toString().includes(route));
+  assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+route));
+
+  const [, pagePlan] = proposal.match(/<script id="page-plan" type="application\/json">([\s\S]*?)<\/script>/);
+  const plan = JSON.parse(pagePlan);
+  assert.equal(plan.length, 13);
+  assert.deepEqual(plan[0].parts.map(part=>part.section), ['author-note','proposal-contents']);
+  assert.equal(plan[0].title, 'Opening note and contents');
+  assert.match(proposal, /<div class="author-quote-label">Opening note<\/div>/);
+
+  const roles = proposal.match(/<section id="product-scope">([\s\S]*?)<\/section>/)[1];
+  assert.equal([...roles.matchAll(/<strong>Supplier Intelligence<\/strong>/g)].length, 1);
+  assert.match(roles, /<td rowspan="2"><strong>Supplier Intelligence<\/strong><\/td><td><strong>2\. Research<\/strong>[\s\S]*?<\/tr><tr><td><strong>3\. Qualification<\/strong>/);
+
+  const contents = proposal.match(/<section id="proposal-contents">([\s\S]*?)<\/section>/)[1];
+  const pages = [...contents.matchAll(/href="#page-(\d+)"/g)].map(match=>Number(match[1]));
+  assert.deepEqual(pages, [2,3,4,5,8,9,10,11,12,13]);
+  assert.equal(plan[5].parts[0].section, 'architecture-map');
+  assert.match(JSON.stringify(plan[8]), /academic-research-nlp.+academic-research-production/);
+  const map = html => html.match(/<div class="saqr-map">[\s\S]*?<\/template>/)[0];
+  assert.equal(map(proposal), map(prior));
+  assert.match(proposal, /<\/template>\s*<main[^>]*><\/main>\s*<details class="proposal-source-notes">/);
+});
