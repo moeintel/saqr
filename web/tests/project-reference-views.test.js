@@ -11,7 +11,7 @@ const read=name=>readFileSync(new URL(name,root),'utf8');
 const map=JSON.parse(read('docs/course-map/2026-10-24/map.json'));
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 
-test('all six project destinations are native panels with one selected tab on direct entry',()=>{
+test('project destinations keep native panels and group both assignments in the standalone header',()=>{
  const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
  const workspace=context.window.MAAI_PROJECT_WORKSPACE;
@@ -19,17 +19,29 @@ test('all six project destinations are native panels with one selected tab on di
   assert.equal(workspace.sectionId(section),section);
   const native=workspace.render({standalone:true,section,tileRail:true});
   const rail=native.match(/<aside class="project-tile-rail">([\s\S]+?)<\/aside>/)[1];
-  assert.match(rail,/role="tablist"[^>]*aria-orientation="vertical"/);
-  const railTiles=[...rail.matchAll(/data-sourcing-tab="([^"]+)"([^>]*?)><span>(\d+)<\/span>/g)];
-  assert.deepEqual(railTiles.map(([,id, ,number])=>[id,number]),[
-   ['implementation','01'],['agents','02'],['course-map','03'],['nlp-proposal','04'],['assignment-2','05'],
+  assert.match(rail,/role="tablist"[^>]*aria-orientation="horizontal"/);
+  const railTiles=[...rail.matchAll(/data-sourcing-tab="([^"]+)"[^>]*><span>(\d+)<\/span>/g)];
+  assert.deepEqual(railTiles.map(([,id,number])=>[id,number]),[
+   ['implementation','01'],['agents','02'],['course-map','03'],
   ]);
-  assert.deepEqual(railTiles.filter(([, ,attrs])=>attrs.includes('data-assignment-tile')).map(([,id])=>id),['nlp-proposal','assignment-2']);
+  const dropdown=rail.match(/<details class="project-assignments"[^>]*>([\s\S]+?)<\/details>/)[1];
+  const assignmentChoices=[...dropdown.matchAll(/data-sourcing-tab="([^"]+)"[^>]*data-assignment-tile/g)];
+  assert.deepEqual(assignmentChoices.map(([,id])=>id),['nlp-proposal','assignment-2']);
+  assert.equal(dropdown.includes('aria-current="page"'), ['nlp-proposal','assignment-2'].includes(section));
   if(section==='appendix'){
    assert.match(native,/id="sourcing-panel-appendix" aria-label="Supporting Appendix"/);
    assert.doesNotMatch(rail,/aria-selected="true"/);
    assert.match(rail,/id="sourcing-tab-implementation"[^>]*tabindex="0"/);
-  }else assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
+  }else if(['nlp-proposal','assignment-2'].includes(section)){
+   const label=section==='nlp-proposal'?'ANLP Assignment #1':'AIP Assignment #2';
+   assert.match(dropdown,new RegExp('data-assignment-label>'+label+'<'));
+   assert.match(dropdown,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-current="page"'));
+   assert.match(native,new RegExp('role="region" id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
+   assert.doesNotMatch(rail,/aria-selected="true"/);
+  }else{
+   assert.match(dropdown,/data-assignment-label>Assignments</);
+   assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
+  }
   assert.doesNotMatch(native,/<header class="sourcing-header"|data-project-(?:pdf|ppt)=|data-shared-navigation|data-implementation-navigation/);
   assert.match(native,/id="sourcing-panel-agents"[^>]*><div data-project-agent-guide>/);
   assert.doesNotMatch(native,/id="sourcing-panel-agents"[^>]*><div data-project-agent-navigation>/);
