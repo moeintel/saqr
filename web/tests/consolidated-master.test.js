@@ -114,8 +114,12 @@ test('the approved reader keeps delivery and conclusion on the same closing page
   const base = 'web/src/ai-project/';
   const route = 'fall-2026-approved-reader/proposal.html';
   const proposal = read(base+'assets/'+route).toString();
-  assert.ok(read(base+'assignment-view.js').toString().includes(route));
-  assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+route));
+  const finalRoute = 'fall-2026-final-reader/proposal.html';
+  assert.ok(read(base+'assignment-view.js').toString().includes(finalRoute));
+  assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+finalRoute));
+  const final = read(base+'assets/'+finalRoute).toString();
+  assert.equal([...final.matchAll(/<article class="sheet\b/g)].length, 19);
+  assert.match(final, /id="annex-7"/);
   assert.equal([...proposal.matchAll(/<article class="sheet\b/g)].length, 12);
   const closingPage = proposal.match(/<article [^>]*id="page-11"[\s\S]*?<\/article>/)[0];
   assert.match(closingPage, /id="budget-delivery"[\s\S]*id="delivery-priorities"[\s\S]*id="conclusion"/);

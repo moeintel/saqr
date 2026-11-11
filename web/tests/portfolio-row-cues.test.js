@@ -8,7 +8,7 @@ const render=item=>renderPortfolioWorkspace('cases',{summary:{counts:{},data_cla
 
 test('only an exact native queued goal check receives the clearer row label without changing state or stage',()=>{
   const before=JSON.stringify(record),html=render(record);
-  assert.match(html,/class="portfolio-record-status">Check queued<\/span>/);
+  assert.match(html,/class="portfolio-record-status" title="Check queued"/);
   assert.equal(JSON.stringify(record),before);assert.equal(record.execution.state,'queued');assert.equal(record.execution.case_processing,false);assert.equal(record.run.stage,'brief');
 });
 
@@ -21,18 +21,16 @@ test('ordinary queued work, incomplete markers and active Research retain the ca
     {agent_activity:{research:{status:'queued'}}},
     {agent_activity:{research:{status:'running'}}},
   ]){
-    const html=render({...record,...change});assert.match(html,/class="portfolio-record-status">Queued<\/span>/);assert.doesNotMatch(html,/class="portfolio-record-status">Check queued/);
+    const html=render({...record,...change});assert.match(html,/class="portfolio-record-status" title="Queued"/);assert.doesNotMatch(html,/class="portfolio-record-status" title="Check queued"/);
   }
-  assert.match(render({...record,execution:{state:'blocked',label:'Blocked'}}),/class="portfolio-record-status">Blocked<\/span>/);
+  assert.match(render({...record,execution:{state:'blocked',label:'Blocked'}}),/class="portfolio-record-status" title="Blocked"/);
 });
 
 test('compact rows prioritize the primary title while retaining full location and title context for access',()=>{
-  const html=render(record),css=readFileSync(new URL('../src/portfolio.css',import.meta.url),'utf8');
-  const row=html.match(/<button class="portfolio-row"[^>]+>/)?.[0];
-  assert.ok(row);assert.match(row,/aria-label="[^"]*A complete long sourcing case title[^"]*Abu Dhabi/);assert.match(row,/title="[^"]*Abu Dhabi/);
-  const compact=css.indexOf('@container workspace-layout (max-width:1130px)');assert.ok(compact>css.lastIndexOf('.portfolio-record-title small{display:inline'));
-  assert.match(css.slice(compact),/html\[data-visual-style\] \.portfolio-record>\.portfolio-row \.portfolio-record-title small\{display:none\}/);
-  assert.match(css,/min-height:44px/);assert.match(html,/<strong>A complete long sourcing case title<\/strong>/);
+  const html=render(record),css=readFileSync(new URL('../src/portfolio-centre.css',import.meta.url),'utf8');
+  assert.match(html,/class="workstreams-name"[^>]+title="A complete long sourcing case title">A complete long sourcing case title<\/button>/);
+  assert.match(html,/<td class="workstreams-muted" title="Abu Dhabi">Abu Dhabi<\/td>/);
+  assert.match(css,/--register-row: 32px/);assert.match(css,/text-overflow: ellipsis/);
 });
 
 
@@ -41,7 +39,7 @@ test('current decision and unresolved buyer questions lead to the matching nativ
   const item={...record,run:null,latest_decision_package:decision};
   const payload={data:{items:[item],total:1}};
   const ready=renderPortfolioWorkspace('cases',payload,{expanded:{id:item.id,caseData:item}});
-  assert.match(ready,/class="portfolio-record-next">Review decision<\/span>/);
+  assert.match(ready,/class="portfolio-record-next" title="Review decision">Review decision<\/td>/);
   assert.match(ready,/data-portfolio-tools="decision">Review decision →/);
   const pending={...item,open_question_count:1};
   const needsInput=renderPortfolioWorkspace('cases',{data:{items:[pending]}},{expanded:{id:pending.id,caseData:pending}});

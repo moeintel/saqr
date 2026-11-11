@@ -1,6 +1,8 @@
 # Preserved approved exports
 
-Master v2.9 is the active proposal, controlled by [its source lock](../governance/reference-v2.9/SOURCE_LOCK.json). Its approved [50-page A4 PDF](reference-v2.9/saqr-ai-in-production-master-v2.9-2026-10-26.pdf) uses the same fixed page cuts and latest cover as the AI Project reader: 17 main pages, 30 technical appendix pages, plus cover, contents and references. The [export record](reference-v2.9/EXPORT.json) binds the source, page checks and course-map links. All previous proposals, locks, the v2.8 33-page PDF and older PDF/PPT files remain exact. PPT retains its earlier edition. Do not label an older export as the current proposal.
+The [Saqr Fall 2026 Final Proposal](../reference/fall-2026/saqr-fall-2026-final.pdf) is the canonical 19-page PDF, including Annex A–1 through A–7. Its [source lock](../governance/fall-2026-final/SOURCE_LOCK.json) binds the exact file served in AI Project.
+
+Master v2.9 is a preserved edition, controlled by [its source lock](../governance/reference-v2.9/SOURCE_LOCK.json). Its approved [50-page A4 PDF](reference-v2.9/saqr-ai-in-production-master-v2.9-2026-10-26.pdf) retains its approved page cuts and cover: 17 main pages, 30 technical appendix pages, plus cover, contents and references. The [export record](reference-v2.9/EXPORT.json) binds the source, page checks and course-map links. All previous proposals, locks, the v2.8 33-page PDF and older PDF/PPT files remain exact. PPT retains its earlier edition. Do not label an older export as the current proposal.
 
 - `autonomous_sourcing_master_proposal_mohammad_abujafar.pdf` — previous approved Master export
 - `autonomous_sourcing_academic_plan_mohammad_abujafar.pdf` — three-course academic plan
@@ -14,7 +16,7 @@ Master v2.9 is the active proposal, controlled by [its source lock](../governanc
 - `autonomous-sourcing-presentation.pptx` — previous approved presentation export
 
 
-Use the current AI Project reader or canonical Markdown for current wording. Previous history remains in the existing version folders. The earlier documentation cleanup changed no export bytes. The later approved NLP synchronization is recorded below. PDF regeneration requires approval that the current design is settled; an earlier PDF deliverable request is not that approval.
+Use the canonical final PDF or its AI Project reader for current wording. Previous history remains in the existing version folders. The earlier documentation cleanup changed no export bytes. The later approved NLP synchronization is recorded below. PDF regeneration requires approval that the current design is settled; an earlier PDF deliverable request is not that approval.
 
 ## Applied NLP feedback revision · 24 October 2026
 

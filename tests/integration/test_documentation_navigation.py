@@ -1,5 +1,7 @@
 """Documentation links use exact saved files without publishing private runtime state."""
 
+from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 import json
 import posixpath
@@ -10,12 +12,14 @@ from urllib.parse import urljoin, urlsplit
 import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
+from pypdf import PdfReader
 
 from saqr.api.app import create_app
 from saqr.api.documentation import PUBLISHED_FILES, _published_file
 from saqr.controls.identity import AuthSettings
 
 
+PROPOSAL_READER_URL = "/api/documentation/docs/reference/fall-2026/saqr-fall-2026-final.pdf"
 ROOT = Path(__file__).parents[2]
 
 
@@ -51,6 +55,26 @@ def _reader(tmp_path, **overrides):
         database_path=tmp_path / "fixture.db", document_path=tmp_path / "documents",
         mailbox_path=tmp_path / "mailbox", web_path=ROOT / "web/src", **overrides,
     ))
+
+
+def test_final_proposal_reader_serves_the_locked_pdf_and_all_annex_pages(tmp_path):
+    lock_path = "docs/governance/fall-2026-final/SOURCE_LOCK.json"
+    with _reader(tmp_path) as client:
+        lock = client.get("/api/documentation/" + lock_path).json()
+        assert PROPOSAL_READER_URL == "/api/documentation/" + lock["canonicalPath"]
+        response = client.get(PROPOSAL_READER_URL)
+        assert response.status_code == 200
+        assert sha256(response.content).hexdigest() == lock["canonicalSha256"]
+        pdf = PdfReader(BytesIO(response.content))
+        annex = lock["architectureAnnex"]
+        assert len(pdf.pages) == lock["pages"] == 19
+        assert "Requirements and design choices" in pdf.pages[annex["firstPhysicalPage"] - 1].extract_text()
+        assert "What passed and what still needs GPU access" in pdf.pages[annex["lastPhysicalPage"] - 1].extract_text()
+        assert response.headers["x-frame-options"] == "DENY"
+        assert "frame-ancestors 'none';" in response.headers["content-security-policy"]
+        partial = client.get(PROPOSAL_READER_URL, headers={"Range": "bytes=0-4"})
+        assert partial.status_code == 206 and partial.content == b"%PDF-"
+        assert partial.headers["x-frame-options"] == "DENY"
 
 
 def test_all_published_map_and_reader_targets_are_exact_read_only_files(tmp_path):
@@ -130,6 +154,9 @@ def test_document_sources_require_identity_and_production_hides_api_schema(tmp_p
         redirect_uri="https://saqr.example/api/auth/callback", cookie_secure=True,
     )
     with _reader(tmp_path, auth_settings=settings) as client:
+        denied = client.get(PROPOSAL_READER_URL)
+        assert denied.status_code == 401
+        assert denied.headers["x-frame-options"] == "DENY"
         assert client.get("/api/documentation/course-map.html").status_code == 401
         assert client.get("/api/documentation/docs/history/governance/implementation/core-truthfulness-2026-10-28/REPORT.md").status_code == 401
         assert client.get("/course-map.html").status_code == 401

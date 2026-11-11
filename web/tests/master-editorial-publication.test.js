@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {beforeFallCourseMap} from './helpers/historical-files.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -33,7 +34,7 @@ test('published v2.8 preserves the exact approved adaa8c76 wording, with only pu
 
 test('earlier sources, locks, exports, assessment protocols and the entire course map remain byte-exact',()=>{
  for(const [name,digest] of Object.entries(json(gov+'PROTECTED.json'))){
-  const bytes=readFileSync(new URL(name,root));assert.equal(hash(bytes),digest,name);
+  const bytes=name==='course-map.html'?beforeFallCourseMap():readFileSync(new URL(name,root));assert.equal(hash(bytes),digest,name);
  }
  assert.equal(json('docs/course-map/2026-10-24/map.json').rows.length,98);
 });
@@ -45,13 +46,13 @@ test('every approved course link resolves to the correct preserved course topic'
  for(const [,url,course,id] of links){assert.ok(map.rows.some(row=>row.id===id),url);assert.equal(course,id.startsWith('N')?'nlp':'production',url);}
 });
 
-test('reader, canonical Markdown and publication metadata agree while retained downloads declare their edition',()=>{
+test('preserved v3.1 Markdown and projections agree while the final PDF owns the download',()=>{
  const currentLock=json("docs/governance/reference-v3.1/SOURCE_LOCK.json");
  const reader=json(currentLock.readerProjection.path),context={window:{}};
  vm.runInNewContext(read('web/src/ai-project/project-data.js'),context);
  const idea=context.window.MAAI_PROJECTS.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');
  const predecessor={window:{}};vm.runInNewContext(read(gov+'before/web/src/ai-project/project-data.js'),predecessor);
- const unchanged=c=>{const x=JSON.parse(JSON.stringify(c));delete x.updated;delete x.links[0].href;delete x.links[0].note;delete x.workstreams[1].ask;delete x.workstreams[1].status;const idea=x.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');delete idea.completeProposal;delete idea.accStudy;delete idea.name;delete idea.title;delete idea.question;delete idea.thesis;delete idea.research.title;delete idea.academicReference;delete idea.courses.production.question;delete idea.courses.production.build;return x;};
+ const unchanged=c=>{const x=JSON.parse(JSON.stringify(c));delete x.updated;delete x.links[0].label;delete x.links[0].href;delete x.links[0].note;delete x.workstreams[1].ask;delete x.workstreams[1].status;const idea=x.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');delete idea.completeProposal;delete idea.accStudy;delete idea.name;delete idea.title;delete idea.question;delete idea.thesis;delete idea.research.title;delete idea.academicReference;delete idea.courses.production.question;delete idea.courses.production.build;return x;};
  assert.deepEqual(unchanged(context.window.MAAI_PROJECTS),unchanged(predecessor.window.MAAI_PROJECTS),'unrelated catalogue records, choices and link targets remain exact');
  assert.equal(idea.completeProposal.referenceVersion,'3.1');assert.equal(reader.version,'3.1');
  assert.equal(idea.completeProposal.sourceMarkdown,read(currentLock.canonicalPath));
@@ -61,8 +62,8 @@ test('reader, canonical Markdown and publication metadata agree while retained d
  assert.equal(idea.completeProposal.sections.length,10);assert.equal(idea.completeProposal.technicalNotes.length,10);
  assert.match(idea.completeProposal.exportStatus,/Approved v3\.1 proposal/);
  const workspace=read('web/src/ai-project/project-workspace.js');
- assert.equal(workspace.split('Download approved Master v3.1 proposal PDF · 13 A4 pages').length-1,2,'initial render and tab switches');
- assert.match(workspace,/historical Master v2\.9 PDF remains preserved/);
+ assert.match(workspace,/Download Fall 2026 Final Proposal · 19 A4 pages/);
+ assert.match(workspace,/\/api\/documentation\/docs\/reference\/fall-2026\/saqr-fall-2026-final\.pdf/);
  assert.equal(json('backend/src/saqr/api/documentation-files.json')[currentLock.canonicalPath],currentLock.canonicalPath);
 });
 

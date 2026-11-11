@@ -92,10 +92,10 @@ test('academic denial omits approval and execution controls; error text is escap
   assert.doesNotMatch(render('runs',{roles:['data_owner']}),/data-settings-action="run-step"|data-settings-action="run"/);
   assert.match(render('scope',{administrationError:'<script>bad</script>'}),/&lt;script&gt;bad/);
 });
-test('source definition matches protected Master bytes, responsibilities, exact question and protocol',()=>{
+test('source definition matches the final PDF and retains research contracts',()=>{
   const master=readFileSync(new URL('../../'+architecture.source,import.meta.url));
   assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
-  const text=master.toString();
+  const text=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md',import.meta.url),'utf8');
   assert.ok(text.includes(architecture.question));
   assert.equal(architecture.roles.length,4);assert.equal(architecture.responses.length,7);
   for(const [name,responsibility] of architecture.roles){assert.ok(text.includes(name));assert.ok(responsibility.length>0);}

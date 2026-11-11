@@ -2,7 +2,12 @@
   "version": 1,
   "date": "2026-11-03",
   "purpose": "Public professor-facing derived implementation journey; no private case snapshot",
-  "master": {
+  "proposal": {
+    "path": "docs/reference/fall-2026/saqr-fall-2026-final.pdf",
+    "sha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1",
+    "pages": 19
+  },
+  "historical_master_crosswalk": {
     "path": "docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md",
     "sha256": "81a89058dd5b6afdd2ad7554f8d3232bb62ab8426dcc6bd8b4136f4320343e26",
     "sections": "16 checked crosswalk topics"
@@ -62,21 +67,23 @@
     "backend/src/saqr/workflows/research_methods.py": "ec3e0f7c42054f4157cd241f32c639e2d337893f76a1a802fe6434bae91302b3",
     "backend/src/saqr/workflows/research_order.py": "3d6fe62e7bd700833065c88e308dc8b16aa671e06ad4b664f5c7543eccaf341d",
     "backend/src/saqr/workflows/supplier_collection.py": "2f867f400ef6789ad63b204166710c20db6238d5b0e515cd3f7a2d9c5b57e643",
-    "course-map.html": "2192fc0f7e58928e5e57e2ef4cb81c5f6b4cf4ebdf69544cbc0c4df1d5607267",
-    "docs/architecture.md": "782137ad5539c3dd7d920b43025d7e01767e220bbf007662665c9cf9380d73fc",
+    "course-map.html": "49c516e47f055404fd3242a4f7b1cdab18d716282978a9e821cada74cdf94fbe",
+    "docs/architecture.md": "16ef9bfcf0e9c4d5b104ae8eabdd827e4ca376ad9581b818cd265a186f240220",
     "docs/assessments/applied_nlp/proposal-draft.md": "7167e695af9ebad6281a3a6ed43e211d074a61fc23682e315c26118202e8af70",
     "docs/design/architecture-style/STYLE_LOCK.json": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae",
+    "docs/governance/fall-2026-final/SOURCE_LOCK.json": "1c2b7c4c7a6c3e001a3a082be5d494c5fdea2bb3071752f479d057a4372eb03e",
     "docs/governance/reference-v3.1/SOURCE_LOCK.json": "087751e526c6879bfb1e46fead63ec6fd445167fb81356cd01a4e4b85eeb35f8",
-    "docs/implementation-status.md": "efe1d44b34ef4deb8c54093102ac0cf3263f5ec95b2e59e6209871e33f8d3ba3",
+    "docs/implementation-status.md": "246f98512f225791aa8856d3f268952b5fbba9fe94b5719988659a6c1bf69e65",
     "docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md": "81a89058dd5b6afdd2ad7554f8d3232bb62ab8426dcc6bd8b4136f4320343e26",
-    "docs/runbook.md": "6644c1a36f48c8efa11eb2323b623f1b28665d181c60ece7f0dcdb2a607a8fed",
+    "docs/reference/fall-2026/saqr-fall-2026-final.pdf": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1",
+    "docs/runbook.md": "1b71bb9eac191416e4fa132cf0c20c9f016dbd5f2b443d19167e4181b75160d7",
     "evaluations/nlp/protocol.json": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973"
   },
   "authoring": {
     "content.json": "5e629449976544cb20fea8f29a0c2aeadf9e284643740b6e1a658fc2d775ac71",
-    "build.py": "b1806a3753259808975aa1db77b09854fb927a408416b2107a25ac982dd430a4",
+    "build.py": "a9d57b14c64fd5619a6dc7a009aec53cfa94cf117a41e6c3878d3d4f3740ad5a",
     "styles.css": "575d6921112adad69f6579a57cf5e38475a0a5f7c1b07248fccf2fd71088401f",
     "journey.js": "1f278a1c14e8025b4a765e084438fd0154c603ec926b4f2e5efdbd3bf89e5330",
-    "README.md": "8fa35ec4fd7bea8ddbde908d49e5669293bbb14d96e19d7a36afd032fda99343"
+    "README.md": "92f29abbb0dc6697ed594f29dcb0a52821f2b1b9969aaf790e785de76b276a4c"
   }
 }

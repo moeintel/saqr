@@ -78,7 +78,7 @@ const supplierRow={id:'native-example',reference:'EX-001',owner_id:'owner',acces
 function supplierState(changes={}){return {...directoryDefaults(),loaded:true,template,items:[supplierRow],total:1,summary:{total_suppliers:61,needs_review:53,private_to_you:true},...changes};}
 test('directory-first view shows native totals, one search and saved labels without case zero counts',()=>{
  const html=renderSupplierDirectory(supplierState(),{principal});
- assert.match(html,/<h2>61 /);assert.match(html,/>53 Needs review</);assert.match(html,/Private to you/);
+ assert.match(html,/Saved suppliers<\/dt><dd>61<\/dd>/);assert.match(html,/aria-label="Needs review: 53">53</);assert.match(html,/Private to you/);
  assert.match(html,/1–1 of 1/);assert.match(html,/Needs review/);
  assert.equal((html.match(/id="supplier-directory-query"/g)||[]).length,1);
  assert.doesNotMatch(html,/Supplier records|Current quotations|NEEDS BUYER|616/);
@@ -87,9 +87,9 @@ test('directory-first view shows native totals, one search and saved labels with
 });
 test('loading, denied, no-suppliers and no-matches are distinct; stale counts and private details do not render',()=>{
  const loading=renderSupplierDirectory(supplierState({loaded:false,loading:true}),{principal});
- assert.match(loading,/Loading suppliers/);assert.doesNotMatch(loading,/<h2>61|Example Events|No saved suppliers/);
+ assert.match(loading,/Loading suppliers/);assert.doesNotMatch(loading,/Saved suppliers<\/dt><dd>61|Example Events|No saved suppliers/);
  const failed=renderSupplierDirectory(supplierState({error:'Access changed',selected:supplierRow}),{principal});
- assert.match(failed,/role="alert"/);assert.match(failed,/Retry/);assert.doesNotMatch(failed,/<h2>61|53 Needs review|Example Events/);
+ assert.match(failed,/role="alert"/);assert.match(failed,/Retry/);assert.doesNotMatch(failed,/Saved suppliers<\/dt><dd>61|Needs review: 53|Example Events/);
  assert.match(renderSupplierDirectory(supplierState({total:0,items:[],query:'no match'}),{principal}),/No suppliers match this search/);
  assert.match(renderSupplierDirectory(supplierState({total:0,items:[],summary:{total_suppliers:0,needs_review:0,private_to_you:false}}),{principal}),/No saved suppliers yet/);
 });

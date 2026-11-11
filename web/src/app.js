@@ -2948,6 +2948,18 @@ function bindEvents() {
     if(event.target.closest("#case-workspace"))return;
     const button = event.target.closest("button,[data-settings-page]");
     if (!button) return;
+    if(button.hasAttribute('data-workstream-group')){
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+      return;
+    }
+    if(button.hasAttribute('data-case-register-view')){
+      const stateFilter=button.closest('.portfolio-workspace')?.querySelector('.portfolio-filters select[name="state"]');
+      if(stateFilter&&stateFilter.value!==button.dataset.caseRegisterView){
+        stateFilter.value=button.dataset.caseRegisterView;
+        stateFilter.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+      return;
+    }
     if(button.dataset.supplierView){await switchSupplierView(button.dataset.supplierView);return;}
     if(button.dataset.directoryAction){await directoryClick(button);return;}
     if(button.dataset.portfolioRecord){await expandPortfolioRecord(button.dataset.portfolioRecord);return;}

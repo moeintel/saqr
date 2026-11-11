@@ -37,9 +37,17 @@ export function beforeWordExtraction(){
  return bytes;
 }
 // These formerly unchanged inputs now have a navigation successor.
+export function beforeFallCourseMap(){
+ const path='docs/history/governance/fall-2026-final/before/course-map.html.gz';
+ const bytes=gunzipSync(readFileSync(new URL(path,root)));
+ assert.equal(hash(bytes),'2192fc0f7e58928e5e57e2ef4cb81c5f6b4cf4ebdf69544cbc0c4df1d5607267','exact course map before Fall proposal alignment');
+ return bytes;
+}
 const retainedInputs={
+  'web/tests/directory.test.js': {file:'docs/history/governance/portfolio-centre-2026-11-12/before/directory.test.js',sha256:'62ae1514087b17e7c1abe6c546ff4ebb94d623d461dfe132db223441539f4ef9'},
   // The approved sidebar rename preserves the exact test input used by dated audits.
   'web/tests/sidebar-layout.test.js': {file:'docs/history/governance/capstone-autopilot-2026-11-04/sidebar-layout-before.test.js.gz',sha256:'eb12c04230efc1d1fe47f5e49c03e62d7ceb3c1f51f246051ab67c33191a1cef',gzip:true},
+  'course-map.html': {file:'docs/history/governance/fall-2026-final/before/course-map.html.gz',sha256:'2192fc0f7e58928e5e57e2ef4cb81c5f6b4cf4ebdf69544cbc0c4df1d5607267',gzip:true},
   // Currency validation declares an existing dependency; dated audits retain the exact old configuration.
   'backend/pyproject.toml': {file:'docs/history/governance/deployed-contract-audit-2026-11-02/before/backend/pyproject.toml.gz',sha256:'b6508ae6b0f1c0491e8bba2f8decd565efbea3d7c46bcb4a53729bcc61c76b7d',gzip:true},
   'backend/uv.lock': {file:'docs/history/governance/deployed-contract-audit-2026-11-02/before/backend/uv.lock.gz',sha256:'c64ba323ab80582c6d88d5ea5affb8a48224f44ea1e4a8c8f74480e77347718a',gzip:true},

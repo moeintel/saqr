@@ -19,7 +19,7 @@ test('Assignment 2 direct entry selects its own native panel without a Master do
   assert.match(html,/id="sourcing-panel-assignment-2"[^>]*data-sourcing-panel="assignment-2"\s*>/);
   assert.doesNotMatch(html,/data-download-group hidden/);
   const header=html.slice(0,html.indexOf('</header>'));
-  assert.match(header,/data-project-pdf="[^"]*assignment.pdf"/);
+  assert.match(header,/data-project-pdf="\/api\/documentation\/docs\/reference\/fall-2026\/saqr-fall-2026-final\.pdf"/);
   assert.doesNotMatch(header,/data-project-pdf="[^"]*master/);
   assert.match(html,/data-assignment-document/);
   assert.doesNotMatch(html,/<iframe/);

@@ -2,7 +2,7 @@ import {mountProjectTileOrder} from './tile-order.js?v=20261110-fall-assignments
 import {mountCapstoneView} from './capstone.js?v=20261108-full-proposal';
 import {mountFinalCapstoneSlides,finalDeckPowerPoint} from './capstone-full-slides.js?v=20261108-deck-toolbar';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261109-a4-pagination';
-import {mountAssignmentView} from './assignment-view.js?v=20261110-proposal-reader';
+import {mountAssignmentView} from './assignment-view.js?v=20261112-fall-final';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
@@ -49,12 +49,7 @@ const controlsHost = document.getElementById('workspace-header-controls');
 function mountSectionDownload(section) {
   const controls = controlsHost.querySelector('.workspace-controls');
   controls.querySelector('.proposal-toolbar-download,.capstone-toolbar-download')?.remove();
-  const pdf = section === 'implementation' ? {
-    href: new URL('./assets/fall-2026-approved-reader/saqr-fall-2026-final.pdf', import.meta.url),
-    filename: 'saqr-fall-2026-final.pdf',
-    label: 'Download Project Proposal PDF',
-    title: 'Download Project Proposal PDF · 12 pages'
-  } : workspace?.assignmentDownload(section);
+  const pdf = workspace?.assignmentDownload(section);
   if (pdf) {
     const download = document.createElement('a');
     download.className = 'proposal-toolbar-download';

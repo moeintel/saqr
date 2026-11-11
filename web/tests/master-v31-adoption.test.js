@@ -38,11 +38,11 @@ test('publication resolves measured evidence fields from the approved preview',(
  assert.ok(text.includes(`Python ${manifest.environment.python}`));
 });
 
-test('native Assignment sidebar opens the same approved edition and package as its PDF',()=>{
+test('native Assignment sidebar opens the final proposal and identifies the earlier evidence bundle',()=>{
  const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name).toString(),context);
  const text=context.window.MAAI_PROJECT_WORKSPACE.render({section:'assignment-2'});
- assert.match(text,/href="\/src\/ai-project\/assets\/publication-v3\.1-r3\/assignment\.html"/);
- assert.match(text,/href="\/src\/ai-project\/assets\/publication-v3\.1-r3\/saqr-submission-v3\.1-r3\.zip"/);
+ assert.match(text,/href="\/src\/ai-project\/assets\/fall-2026-final-reader\/proposal\.html"/);
+ assert.match(text,/href="\/src\/ai-project\/assets\/publication-v3\.1-r3\/saqr-submission-v3\.1-r3\.zip"[^>]*>[\s\S]*?Archived v3\.1 evidence bundle/);
  assert.doesNotMatch(text,/href="assets\/assignment-2\//);
 });

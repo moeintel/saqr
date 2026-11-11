@@ -1,6 +1,8 @@
 # Saqr operating and recovery runbook
 
-## Master v3.1 adoption · 3 November 2026
+The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex specifies the selected MoVA serving route and its acceptance checks. Consult [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) for remaining evidence. Any integration rehearsal requires its own finite operating approval and verified source permissions.
+
+## Historical Master v3.1 adoption · 3 November 2026
 
 The user adopted [Master v3.1](reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md) and the revised proposal/Assignment. The approved short proposal is the main reader; full canonical source and technical detail remain accessible. ACC is a secondary rule-based repair experiment. The required deployment target is MoVA on one same-node pair of A100 80 GB GPUs; it is not a claim that the closed private app has switched model or passed GPU integration. The custom harness, four roles/five capabilities, case/evidence controls, independent protocols and all original study counts stay unchanged. Native permissions, finite allowances and buyer authority govern operation. [Adoption scope](governance/reference-v3.1/APPROVAL.json).
 
@@ -19,7 +21,7 @@ This source includes the [approved qualification/comparison repair](history/gove
 
 ## Current four-role contract · 31 October 2026
 
-Master v3.0 introduced the four-role proposal; the adopted v3.1 retains that core. Four roles preserve Brief, Research, Qualification, Comparison and Outreach as independently usable capabilities. Supplier Intelligence groups Research and Qualification without merging their tools or evidence gates. The Lead adds explicitly bounded coordination; it selects opaque eligible native options and receives typed, freshness-aware native qualification/comparison results. Private-source-derived outcomes remain local. ACC, native checks, complete support review, original limits and buyer authority still govern continuation.
+The four-role design is retained in the Fall 2026 Final Proposal. Four roles preserve Brief, Research, Qualification, Comparison and Outreach as independently usable capabilities. Supplier Intelligence groups Research and Qualification without merging their tools or evidence gates. The Lead adds explicitly bounded coordination; it selects opaque eligible native options and receives typed, freshness-aware native qualification/comparison results. Private-source-derived outcomes remain local. ACC, native checks, complete support review, original limits and buyer authority still govern continuation.
 
 The isolated [prototype runbook](prototype.md) describes the synthetic workspace and finite real-AI allowance. Its outcomes must be read from its retained validation record; implementation alone establishes no successful model run. The historical UI, trial and course-coverage entries below describe their own dates, not additional current controls. Current desktop layout preserves the falcon, prominent Lead, three specialist cards, aligned compact case rail and animated inline specialist workspace. In narrow desktop windows, authored pages and their neighboring controls scale together. Switch to the icon sidebar to give the workspace more room.
 
@@ -45,7 +47,7 @@ The approved Compact Signature dashboard places the falcon beside the broad Lead
 5. A later deployment must drain the original runtime, retain a private backup, verify the baseline and apply migration 035 under a separate bounded operational approval. Test the exact target copy before activation. Do not copy private databases, credentials or mailbox contents into this repository or its review artifacts.
 
 
-Current source account · 31 October 2026. [Status](implementation-status.md) reports measured evidence; [Master v3.1](reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md), adopted 3 November 2026, defines the approved proposal. This guide does not authorize a new live action or trial.
+Current source account · 31 October 2026. [Status](implementation-status.md) reports measured evidence; [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf) defines the approved proposal. This guide does not authorize a new live action or trial.
 
 ## Inspect before starting
 
