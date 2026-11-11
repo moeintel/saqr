@@ -271,14 +271,14 @@ test("portfolio workspaces preserve source context and controlled empty states",
   assert.match(supplierHtml, /Case-linked supplier record/);
   assert.match(supplierHtml, /data-portfolio-record="supplier-1"/);
   assert.match(supplierHtml, /data-portfolio-record="supplier-1" aria-current="false"/);
-  assert.doesNotMatch(supplierHtml, /aria-expanded|portfolio-fold-supplier-1/);
+  assert.doesNotMatch(supplierHtml, /data-portfolio-record="supplier-1"[^>]*aria-expanded|portfolio-fold-supplier-1/);
   assert.doesNotMatch(supplierHtml, /AI confidence|savings/i);
 
   const emptyHtml = renderPortfolioWorkspace("knowledge", {
     summary,
     data: { as_of: summary.as_of, total: 0, counts: { permitted_observations: 0 }, items: [] },
   });
-  assert.match(emptyHtml, /Missing data is not replaced with demo content/);
+  assert.match(emptyHtml, /No recorded observations match this view/);
   assert.match(emptyHtml, /Searches saved records only/);
 });
 

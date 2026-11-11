@@ -40,10 +40,10 @@ test('each portfolio preserves honest counts, full accessible row values, filter
   const item={id:'fixture-row',case_id:'fixture-case',title:'A long constructed purchasing need',name:'Example supplier',supplier_name:'Example supplier',display_reference:'PR-001',case_title:'Constructed sourcing case',claim_key:'capability',source_label:'Saved original passage',evidence_status:'unresolved',category:'Events',location:{label:'Abu Dhabi'},buyer_attention:{reason:'Confirm the delivery window'},execution:{label:'Needs buyer'},revision:1,currency:'AED',unit_price:'100.00',updated_at:'2026-10-27T08:00:00Z'};
   for(const page of ['cases','suppliers','quotations','knowledge']){
     const html=renderPortfolioWorkspace(page,{summary:{counts:{cases:1},data_class:'recorded'},data:{items:[item],total:1,counts:{}}},{supplierView:'cases'});
-    assert.match(html,/class="portfolio-dashboard-head"/);
-    assert.match(html,/<\/header>\s*<section class="saved-search-root"/);
+    assert.match(html,/class="centre-banner" data-banner-page="(?:cases|suppliers|quotations|knowledge)"/);
+    assert.match(html,/<\/header>\s*(?:<nav[^>]+>[\s\S]*?<\/nav>\s*)?<section class="saved-search-root"/);
     assert.match(html,/name="data_class"/);assert.match(html,/Labelled fixture/);
-    assert.match(html,/aria-label="PR-001 · /);
+    assert.match(html,/class="workstreams-ref">PR-001<\/td>/);
     assert.match(html,/27 Oct 2026, 12:00/);
     assert.doesNotMatch(html,/undefined|null/);
   }

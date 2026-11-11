@@ -5,16 +5,19 @@ import vm from 'node:vm';
 import {renderPortfolioWorkspace} from '../src/portfolio.js';
 import {renderSettingsCenter,renderSettingsDialog} from '../src/settings-center.js';
 import {settingsPages,searchSettings} from '../src/settings-definition.js';
-const caseItem={id:'case-one',case_id:'case-one',title:'Recorded need',display_reference:'PR-032',category:'Legacy text',category_name:'Technology',category_metadata:{name:'Technology',artwork_url:'/src/assets/categories/category-01.png'},buyer_attention:{reason:'A decision is needed'},execution:{label:'Recorded'},updated_at:'2026-10-18'};
+const caseItem={id:'case-one',case_id:'case-one',title:'Recorded need',display_reference:'PR-032',category:'Legacy text',category_name:'Technology',category_metadata:{name:'Technology',artwork_url:'/src/assets/categories/category-01.png'},buyer_attention:{needs_buyer:true,reason:'A decision is needed'},execution:{label:'Recorded'},updated_at:'2026-10-18'};
 const c={id:'case-one',title:'Recorded need',display_reference:'PR-032',description:'Original buyer wording.',category_version:1,requirements:{requirements:[]},suppliers:[],evidence:[],active_requirement_version:1};
 const payload={summary:{counts:{},data_class:'recorded'},data:{items:[caseItem],total:1}};
 
 test('rows retain stable references and category names below artwork; selection opens a separate record view',()=>{
  const html=renderPortfolioWorkspace('cases',payload,{expanded:{id:'case-one',caseData:c},roles:['buyer']});
+ assert.match(html,/class="centre-banner" data-banner-page="(?:cases|suppliers|quotations|knowledge)"/);assert.match(html,/class="workstreams-table portfolio-register-table"/);
+ assert.match(html,/scope="rowgroup"><button type="button" data-workstream-group aria-expanded="true">/);assert.match(html,/data-case-register-view="needs_buyer"/);
+ assert.match(html,/popovertarget="portfolio-row-menu-0"/);
  assert.match(html,/PR-032/);assert.match(html,/src="\/src\/assets\/categories\/category-01.png" alt=""><small>Technology/);
  assert.match(html,/data-portfolio-record="case-one" aria-current="true"/);
- assert.doesNotMatch(html,/aria-expanded|portfolio-fold-case-one|⌃|⌄/);
- assert.ok(html.indexOf('portfolio-selected-record')>html.indexOf('</article>'));
+ assert.doesNotMatch(html,/data-portfolio-record="case-one"[^>]*aria-expanded|portfolio-fold-case-one/);
+ assert.ok(html.indexOf('portfolio-selected-record')>html.indexOf('</table>'));
  assert.match(html,/Original buyer wording/);assert.match(html,/data-category-assignment/);
  assert.equal((html.match(/id="portfolio-case-slot"/g)||[]).length,1);
  assert.doesNotMatch(html,/data-case="case-one"|<iframe/);
