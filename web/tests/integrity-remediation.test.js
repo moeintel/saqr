@@ -18,11 +18,16 @@ function currentWorkspace(){
   return {workspace:context.window.MAAI_PROJECT_WORKSPACE,catalog:context.window.MAAI_PROJECTS};
 }
 
-test('current reader metadata follows the loaded Master and supporting roles are consistent',()=>{
+test('the current proposal reader uses the final PDF independently of historical Master data',()=>{
   const {workspace,catalog}=currentWorkspace();
   const idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
   assert.equal(idea.completeProposal.referenceVersion,'3.1');
-  assert.match(workspace.currentEditionLabel(),/^Master v3.1 · 3 November 2026/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Final Proposal · 19 pages/);
+  const current=workspace.render({section:'implementation'});
+  const path=JSON.parse(read('docs/governance/fall-2026-final/SOURCE_LOCK.json')).canonicalPath;
+  const url='/api/documentation/'+path;
+  assert.ok(current.includes(`data-project-pdf="${url}"`));
+  assert.match(current,/data-proposal-document/);
   assert.match(workspace.currentEditionLabel(),/acceptance unconfirmed/);
   const html=workspace.render({section:'academic'});
   assert.match(html,/Current supporting academic overview/);
@@ -30,7 +35,7 @@ test('current reader metadata follows the loaded Master and supporting roles are
   assert.match(html,/Supplier Intelligence \(research and qualification\)/);
   assert.doesNotMatch(html,/Five bounded specialist agents|five specialist roles/);
   idea.completeProposal.referenceVersion='test-edition';
-  assert.match(workspace.currentEditionLabel(),/Master vtest-edition/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Final Proposal/);
   assert.doesNotMatch(read('web/src/ai-project/index.html'),/Reference 2.8/);
 });
 

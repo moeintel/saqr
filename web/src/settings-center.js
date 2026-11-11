@@ -4,7 +4,7 @@ import {renderAgentGuide} from './agents/guide-view.js';
 import {renderUsageWorkspace} from './components/usage-analyst.js?v=20261015-shared-shell';
 import {renderFamilyIcon} from './icon-library/icons.js';
 import { agentAvatar } from './agents/personas.js?v=20261017-command-final';
-import {settingsGroups, settingsPages, searchSettings, resolveSettingsRoute, canReadSettings, canConfigureResearch, roleDescriptions, architecture} from "./settings-definition.js?v=20261010-branding";
+import {settingsGroups, settingsPages, searchSettings, resolveSettingsRoute, canReadSettings, canConfigureResearch, roleDescriptions, architecture} from "./settings-definition.js?v=20261112-fall-proposal";
 
 const e = (value) => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icons = {
@@ -144,7 +144,7 @@ function artifactLink(academic,key) {
   return a&&a.url===`/api/research-evidence/artifacts/${key}`?`<a class="btn small" href="${e(a.url)}" target="_blank" rel="noopener">Inspect ${e(a.filename)}</a>`:'';
 }
 function sources(academic) {
-  return grid(section(`Locked Master Proposal v${e(architecture.source.match(/_V([\d_]+)_\d{4}-/)?.[1].replaceAll('_','.') || 'unknown')}`,'Read-only citation and source-lock metadata.',body(`<strong>${e(architecture.source)}</strong>${sourceHash(architecture.sha256)}<p class="small-note">Approved project authority. This citation does not publish the raw document or establish measured results.</p>`))+section('Methods, results & protocols','Existing authenticated allowlisted artifacts.',Object.entries(academic.artifacts||{}).map(([key,a])=>`<div class="source-row">${icon('sources')}<div><strong>${e(label(key))}</strong><small>${e(a.filename)}</small>${sourceHash(a.sha256)}</div>${artifactLink(academic,key)}</div>`).join('')||empty('No artifacts returned','The server returned no permitted artifacts.')),rail('Evidence integrity','<p>Full SHA-256 hashes identify exact source bytes. Frozen results retain their original evidence and claim limits.</p>')+rail('Academic inspection','<p>Methods, sources, negative findings and unrun studies remain visible together.</p><p>Local access does not constitute an external sharing approval.</p>'));
+  return grid(section('Locked Fall 2026 Final Proposal','Read-only citation and source-lock metadata.',body(`<strong>${e(architecture.source)}</strong>${sourceHash(architecture.sha256)}<p class="small-note">Approved proposal authority. <a href="/api/documentation/${e(architecture.source)}" target="_blank" rel="noopener">Open all 19 pages, including the architecture annex</a>.</p>`))+section('Methods, results & protocols','Existing authenticated allowlisted artifacts.',Object.entries(academic.artifacts||{}).map(([key,a])=>`<div class="source-row">${icon('sources')}<div><strong>${e(label(key))}</strong><small>${e(a.filename)}</small>${sourceHash(a.sha256)}</div>${artifactLink(academic,key)}</div>`).join('')||empty('No artifacts returned','The server returned no permitted artifacts.')),rail('Evidence integrity','<p>Full SHA-256 hashes identify exact source bytes. Frozen results retain their original evidence and claim limits.</p>')+rail('Academic inspection','<p>Methods, sources, negative findings and unrun studies remain visible together.</p><p>Local access does not constitute an external sharing approval.</p>'));
 }
 function categoryCatalogue(categories=[],roles=[]) {
  const edit=roles.includes('workspace_admin');

@@ -1,4 +1,4 @@
-// Controlled local project catalogue; active Master v3.1, historical decisions preserved.
+// Controlled local project catalogue; Fall 2026 proposal reference and preserved Master projections.
 window.MAAI_PROJECTS = {
   "updated": "3 November 2026",
   "selected": null,
@@ -33,7 +33,7 @@ window.MAAI_PROJECTS = {
       "ask": "Use Master v3.1 as the single active Production proposal and track the existing plan.",
       "deliverable": "Proposal with 11 sections and a published rubric. File format, page limit and team size are not stated.",
       "deadline": "30 September 2026 · 00:00 (LMS display; timezone unspecified)",
-      "status": "Master v3.1 active; study execution, submission and faculty acceptance unconfirmed.",
+      "status": "Fall 2026 Final Proposal adopted; study execution, submission and faculty acceptance unconfirmed.",
       "next": "Use the existing 30-slice plan and its execution record; resolve independent data, resource and target-host gates.",
       "href": "/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md",
       "official": "/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md",
@@ -88,9 +88,9 @@ window.MAAI_PROJECTS = {
   ],
   "links": [
     {
-      "label": "Master Proposal",
-      "href": "/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md",
-      "note": "Active Master v3.1: four roles, five independent capabilities, one case. Prior editions and approved exports remain preserved."
+      "label": "Fall 2026 Final Proposal",
+      "href": "/api/documentation/docs/reference/fall-2026/saqr-fall-2026-final.pdf",
+      "note": "Canonical 19-page proposal with Architecture Deliverable Annex A–1 through A–7."
     },
     {
       "label": "Product repository",

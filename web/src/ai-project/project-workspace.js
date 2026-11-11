@@ -13,10 +13,10 @@
   const primaryPanel = panel => ['academic','production-proposal'].includes(panel) ? 'appendix' : panel;
   function documentStatus(panel, fallback) {
     if(panel==='inference-autopilot')return 'Investment Memorandum';
-    if(panel==='assignment-2')return 'AIP Assignment #2 · Technical architecture and annex · Submission unconfirmed';
+    if(panel==='assignment-2')return 'AIP Assignment #2 · Project Proposal and Architecture Deliverable Annex · Submission unconfirmed';
     if(panel==='agents')return "SAQR's Agents · Shared case, evidence and buyer authority";
     if(panel==='course-map')return 'Course map · Preserved topics, recorded choices and evidence';
-    if(panel==='implementation')return 'AI in Production · Master v3.1 · Submission unconfirmed';
+    if(panel==='implementation')return 'AI in Production · Fall 2026 Final Proposal · Submission unconfirmed';
     if(panel==='nlp-proposal')return 'ANLP Assignment #1 · NLP study within Saqr · Submission unconfirmed';
     if(panel==='production-proposal')return 'Historical AI in Production course companion';
     if(panel==='academic')return 'Academic plan · Supporting material';
@@ -26,7 +26,7 @@
   function supportingNavigation(panel) {
     const documents=[['appendix','Supporting Appendix'],['academic','Academic plan'],['production-proposal','Historical AI in Production course companion']];
     const links=documents.map(([id,label])=>`<a href="#view=projects&project=${id}" data-supporting-document="${id}"${panel===id?' aria-current="page"':''}>${label}</a>`).join(' · ');
-    const archive=panel==='production-proposal'?'<p class="small-note" data-production-archive-note><strong>Historical course companion · frozen 24 October 2026; its approved study design is preserved.</strong> Master v3.1 remains the intended main AI in Production submission. <a href="/docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md" target="_blank" rel="noopener">Read the frozen course draft</a>. <a href="#view=projects&project=implementation" data-supporting-document="implementation">Open Project Proposal →</a></p>':'';
+    const archive=panel==='production-proposal'?'<p class="small-note" data-production-archive-note><strong>Historical course companion · frozen 24 October 2026; its approved study design is preserved.</strong> The Fall 2026 Final Proposal is the intended main AI in Production submission. <a href="/docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md" target="_blank" rel="noopener">Read the frozen course draft</a>. <a href="#view=projects&project=implementation" data-supporting-document="implementation">Open Project Proposal →</a></p>':'';
     return `<div class="sourcing-study" data-supporting-documents><p class="small-note"><strong>Supporting documents:</strong> ${links}</p>${archive}</div>`;
   }
   const assetUrl = path => {
@@ -48,8 +48,8 @@
     "/src/ai-project/proposal-pdfs/harness-executive-control-capstone.pdf": "autonomous_sourcing_individual_capstone_proposal_mohammad_abujafar.pdf"
 });
   const pdfFilename=file=>pdfDownloadNames[file.href]||file.filename;
-  const implementationPdf={href:'/src/ai-project/assets/publication-v3.1-r3/proposal.pdf',filename:'saqr-project-proposal-v3.1-r3.pdf'};
-  const assignmentPdf={href:'/src/ai-project/assets/publication-v3.1-r3/assignment.pdf',filename:'saqr-aip-assignment-2-v3.1-r3.pdf'};
+  const implementationPdf={href:'/api/documentation/docs/reference/fall-2026/saqr-fall-2026-final.pdf',filename:'saqr-fall-2026-final.pdf',title:'Download Fall 2026 Final Proposal · 19 A4 pages'};
+  const assignmentPdf={...implementationPdf,filename:'saqr-aip-assignment-2.pdf',title:'Download AIP Assignment #2 PDF · 19 A4 pages'};
   const aixoraPdf={href:'/src/ai-project/assets/aixora/demand-capacity/AIXORA_Capstone_Proposal.pdf?v=20261108-cover-16',filename:'AIXORA_Capstone_Proposal.pdf',title:'Download AIXORA proposal PDF · Cover + 6 A4 pages'};
   const pendingDownloads=new WeakMap();
   const academicPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-academic-plan.pdf',filename:'autonomous-sourcing-academic-plan.pdf'};
@@ -64,25 +64,23 @@
   }).join('');
   const project = () => P.ideas.find(i => i.slug === P.projectFocus.id && i.collection === 'current');
   function assignmentDownload(section) {
+    if(section==='implementation')return {...implementationPdf,label:'Download Project Proposal PDF'};
     if (!assignmentTabs.has(section)) return null;
     const file = section === 'assignment-2'
       ? assignmentPdf
       : project()?.proposalDownloads.find(item => item.track === 'nlp');
     if (!file) return null;
     const [, , label] = tabs.find(([id]) => id === section);
-    return {href:file.href, filename:pdfFilename(file), label:`Download ${label} PDF`};
+    return {href:file.href, filename:pdfFilename(file), label:`Download ${label} PDF`,title:file.title};
   }
   function currentEditionLabel() {
-    const full=project()?.completeProposal;
-    if(!full?.referenceVersion)return 'Approved Master reference unavailable';
-    const date=full.sourceMarkdown?.match(/^Project proposal · Master (?:successor )?v[^·]+ · (.+)$/m)?.[1];
-    return `Master v${full.referenceVersion}${date?' · '+date:''} · Submission and faculty acceptance unconfirmed`;
+    return 'Fall 2026 Final Proposal · 19 pages · Submission and faculty acceptance unconfirmed';
   }
   const names = {nlp: 'Applied NLP', production: 'AI in Production', capstone: 'Individual capstone'};
   const supportingAppendixPdf={href:'/src/ai-project/supporting-appendix-business-methods-and-nlp-foundations.pdf',filename:'supporting-appendix-business-methods-and-nlp-foundations.pdf'};
   function download(i, track, label) {
     const file = track === 'assignment-2' ? assignmentPdf : track === 'appendix' ? supportingAppendixPdf : track === 'academic' ? academicPdf : ['full','implementation'].includes(track) ? implementationPdf : track === 'production' ? productionPdf : i.proposalDownloads.find(f => f.track === track);
-    return `<div class="sourcing-download" data-download-group><button type="button" class="sourcing-button ${['full','implementation'].includes(track) ? 'is-primary' : ''}" title="${file.title || (file===assignmentPdf?'Download AIP Assignment #2 PDF · 17 A4 pages':file===implementationPdf?'Download approved Master v3.1 proposal PDF · 13 A4 pages':label==='DOWNLOAD PDF'?'Download PDF':esc(label))}" data-project-pdf="${esc(file.href)}" data-pdf-filename="${esc(pdfFilename(file))}" data-pdf-track="${track}"><span data-pdf-label${label==='Full business proposal PDF'?' style="white-space:normal;min-width:0;max-width:84px"':''}>${esc(file===implementationPdf?'v3.1 PDF':label)}</span> <span data-pdf-icon aria-hidden="true">↓</span></button><p class="sourcing-download-status" role="status" aria-live="polite" data-pdf-status></p></div>`;
+    return `<div class="sourcing-download" data-download-group><button type="button" class="sourcing-button ${['full','implementation'].includes(track) ? 'is-primary' : ''}" title="${file.title || (file===assignmentPdf?'Download AIP Assignment #2 PDF · 19 A4 pages':file===implementationPdf?'Download Fall 2026 Final Proposal · 19 A4 pages':label==='DOWNLOAD PDF'?'Download PDF':esc(label))}" data-project-pdf="${esc(file.href)}" data-pdf-filename="${esc(pdfFilename(file))}" data-pdf-track="${track}"><span data-pdf-label${label==='Full business proposal PDF'?' style="white-space:normal;min-width:0;max-width:84px"':''}>${esc(file===implementationPdf?'Final PDF':label)}</span> <span data-pdf-icon aria-hidden="true">↓</span></button><p class="sourcing-download-status" role="status" aria-live="polite" data-pdf-status></p></div>`;
   }
   function academicPlan(i) {
     const blocks=[], e=i.proposal.editorial;
@@ -612,7 +610,7 @@
     }
     if(contentsBody){
       const entries=[...documentNode.querySelectorAll('h2[id^="proposal-section-"]')].filter(heading=>heading.id!=='proposal-section-0');
-      contentsBody.innerHTML='<h2>Contents</h2><p class="publication-contents-note">Project Proposal · Master v3.1</p><nav aria-label="Proposal contents">'+entries.map(heading=>{
+      contentsBody.innerHTML='<h2>Contents</h2><p class="publication-contents-note">Historical Master v3.1</p><nav aria-label="Proposal contents">'+entries.map(heading=>{
         const number=heading.id.slice('proposal-section-'.length),page=pages.indexOf(heading.closest('.project-a4-sheet'))+1;
         const sectionNumber=heading.querySelector('.proposal-section-number')?.textContent.trim()||'';
         const sectionTitle=heading.querySelector('.proposal-section-title')?.textContent.trim()||heading.textContent.trim();
@@ -754,10 +752,10 @@
   // https://commons.wikimedia.org/wiki/File:Microsoft_Office_PowerPoint_(2019%E2%80%932025).svg
   const downloadArtwork={"pdf":"<svg class=\"project-download-artwork\" viewBox=\"0 0 256 256\" width=\"26\" height=\"26\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M45.257 0h165.485C235.886 0 256 20.114 256 45.257v165.486C256 235.886 235.886 256 210.742 256H45.257C20.114 256 0 235.886 0 210.743V45.257C0 20.114 20.114 0 45.257 0z\" /><path fill=\"#fbf9f4\" d=\"M204.144 147.657c-11.887-12.343-44.344-7.314-52.115-6.4-11.428-10.972-19.199-24.229-21.942-28.8 4.114-12.343 6.856-24.686 7.314-37.942 0-11.429-4.571-23.771-17.372-23.771-4.571 0-8.686 2.742-10.972 6.399-5.485 9.601-3.2 28.801 5.486 48.458-5.028 14.171-9.6 27.885-22.4 52.114-13.257 5.484-41.143 18.285-43.429 32-.914 4.113.457 8.229 3.657 11.428 3.2 2.743 7.314 4.114 11.429 4.114 16.914 0 33.371-23.313 44.8-42.972 9.6-3.199 24.686-7.771 39.772-10.514 17.828 15.543 33.371 17.828 41.6 17.828 10.971 0 15.086-4.571 16.457-8.686 2.285-4.57.914-9.599-2.285-13.256zm-11.43 7.772c-.457 3.2-4.57 6.399-11.885 4.571-8.686-2.285-16.457-6.4-23.314-11.886 5.943-.915 19.199-2.286 28.8-.457 3.657.914 7.314 3.2 6.399 7.772zm-76.342-94.172c.914-1.371 2.286-2.285 3.657-2.285 4.114 0 5.028 5.028 5.028 9.143-.457 9.601-2.286 19.2-5.485 28.343-6.858-18.286-5.486-31.087-3.2-35.201zm-.914 88.686c3.657-7.314 8.686-20.115 10.514-25.601 4.114 6.856 10.971 15.086 14.629 18.743 0 .458-14.172 3.2-25.143 6.858zm-26.972 18.286C77.972 185.6 67 196.571 61.057 196.571c-.914 0-1.829-.457-2.743-.914-1.372-.915-1.829-2.286-1.372-4.114 1.372-6.4 13.258-15.086 31.544-23.314z\" /></svg>","ppt":"<svg class=\"project-download-artwork\" viewBox=\"0 0 1919.95 1786\" width=\"26\" height=\"26\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M1160.9,982.3L1026.95,0h-10.002C529.872,1.422,135.372,395.922,133.95,882.998V893L1160.9,982.3z\" opacity=\".45\" /> <path fill=\"currentColor\" d=\"M1036.952,0h-10.002v893l446.5,178.6l446.5-178.6v-10.002C1918.528,395.922,1524.028,1.422,1036.952,0z\" opacity=\".7\" /> <path fill=\"currentColor\" d=\"M1919.95,893v9.823c-1.398,487.185-395.992,881.779-883.177,883.177h-19.646 c-487.185-1.398-881.779-395.992-883.177-883.177V893H1919.95z\" /> <path fill=\"currentColor\" d=\"M81.843,401.85h818.613c45.201,0,81.843,36.643,81.843,81.843v818.613 c0,45.201-36.643,81.844-81.843,81.844H81.843C36.643,1384.15,0,1347.507,0,1302.307V483.693C0,438.493,36.643,401.85,81.843,401.85 z\" /> <path fill=\"#fbf9f4\" d=\"M500.08,620.144c53.289-3.596,106.119,11.883,149.042,43.668c35.8,31.961,54.929,78.599,51.883,126.493 c0.585,33.294-8.287,66.071-25.584,94.524c-17.512,27.964-42.742,50.263-72.646,64.207c-34.187,15.9-71.564,23.751-109.259,22.95 H389.973v192.441H283.929V620.144H500.08z M389.884,888.848h91.265c28.933,2.125,57.641-6.438,80.683-24.066 c19.058-18.282,29.047-44.063,27.281-70.413c0-59.98-34.857-89.97-104.57-89.97h-94.658V888.848z\" /> </svg>"};
   function assignmentNavigation() {
-    return `<aside class="proposal-contents assignment-contents" aria-label="Assignment 2 contents"><p class="proposal-index-heading">Explore AIP Assignment #2</p><nav data-assignment-contents></nav><div class="assignment-links"><span data-assignment-pages role="status">Loading pages…</span><a href="/src/ai-project/assets/publication-v3.1-r3/assignment.html" target="_blank" rel="noopener"><span aria-hidden="true">↗</span><span>Open full document</span></a><a href="/src/ai-project/assets/publication-v3.1-r3/saqr-submission-v3.1-r3.zip" download="saqr-submission-v3.1-r3.zip"><span aria-hidden="true">↓</span><span>Evidence bundle</span></a></div></aside>`;
+    return `<aside class="proposal-contents assignment-contents" aria-label="Assignment 2 contents"><p class="proposal-index-heading">Explore AIP Assignment #2</p><nav data-assignment-contents></nav><div class="assignment-links"><span data-assignment-pages role="status">Loading pages…</span><a href="/src/ai-project/assets/fall-2026-final-reader/proposal.html" target="_blank" rel="noopener"><span aria-hidden="true">↗</span><span>Open full document</span></a><a href="/src/ai-project/assets/publication-v3.1-r3/saqr-submission-v3.1-r3.zip" download="saqr-submission-v3.1-r3.zip"><span aria-hidden="true">↓</span><span>Archived v3.1 evidence bundle</span></a></div></aside>`;
   }
   function assignmentDocument() {
-    return `<div class="assignment-document" data-assignment-document aria-label="Assignment 2 — technical architecture and annex"><p role="status">Open Assignment 2 to load the document.</p></div>`;
+    return `<div class="assignment-document" data-assignment-document aria-label="Assignment 2 project proposal and architecture annex"><p role="status">Open Assignment 2 to load the document.</p></div>`;
   }
   function render({standalone = false, section = 'implementation', tileRail = false} = {}) {
     const i = project(); if (!i) return '<section class="tool-view"><h1>Project unavailable</h1><p>The sourcing record could not be loaded. Reload the page to try again.</p></section>';
@@ -804,7 +802,7 @@
       <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-capstone-final-slides" aria-labelledby="capstone-final-slides-tab" tabindex="0" data-sourcing-panel="capstone-final-slides" ${active==='capstone-final-slides'?'':'hidden'}><div data-capstone-final-slides></div></section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-course-map" aria-labelledby="sourcing-tab-course-map" tabindex="0" data-sourcing-panel="course-map" ${active==='course-map'?'':'hidden'}>${tileRail?courseIntroduction:''}<div data-project-course-map${tileRail?' data-course-paper':''}></div></section>
       </div>
-      <section class="project-record" aria-labelledby="project-record-title"><h2 id="project-record-title">Project record</h2><p class="small-note">Active Master v3.1 · v3.0, v2.9, v2.8, v2.7, v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Checked-in retrieval remains BM25/off; any separately approved local trial retains its own exact scope. Independent quality promotion remains pending. Live communication retains separate release gates. The current v3.1 proposal has 13 A4 pages; Assignment #2 has 17. The historical Master v2.9 PDF remains preserved with its 50-page design. PPT retains its earlier edition. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></section>
+      <section class="project-record" aria-labelledby="project-record-title"><h2 id="project-record-title">Project record</h2><p class="small-note">Fall 2026 Final Proposal · 19 pages including the architecture annex. Earlier Masters v3.1, v3.0, v2.9, v2.8, v2.7, v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Checked-in retrieval remains BM25/off; any separately approved local trial retains its own exact scope. Independent quality promotion remains pending. Live communication retains separate release gates. The current v3.1 proposal has 13 A4 pages; Assignment #2 has 17. The historical Master v2.9 PDF remains preserved with its 50-page design. PPT retains its earlier edition. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></section>
     </section>`;
   }
   function updateDocumentContext(root,panel) {
@@ -837,11 +835,11 @@
     const button=root.querySelector('[data-project-pdf]');
     if(!button||!i)return;
     const file=panel==='assignment-2'?assignmentPdf:panel==='appendix'?supportingAppendixPdf:panel==='academic'?academicPdf:baseline?implementationPdf:production?productionPdf:nlpProposal?i.proposalDownloads.find(item=>item.track==='nlp'):implementationPdf;
-    const label=file===implementationPdf?'v3.1 PDF':'DOWNLOAD PDF';
+    const label=file===implementationPdf?'Final PDF':'DOWNLOAD PDF';
     pendingDownloads.delete(button);
     button.dataset.projectPdf=file.href;button.dataset.pdfFilename=pdfFilename(file);button.dataset.pdfTrack=panel==='assignment-2'?'assignment-2':panel==='appendix'?'appendix':panel==='academic'?'academic':baseline?'full':production?'production':nlpProposal?'nlp':'full';button.dataset.originalLabel=label;
-    button.querySelector('[data-pdf-label]').textContent=label;button.querySelector('[data-pdf-icon]').textContent='↓';button.disabled=false;button.title=file.title || (file===assignmentPdf?'Download AIP Assignment #2 PDF · 17 A4 pages':file===implementationPdf?'Download approved Master v3.1 proposal PDF · 13 A4 pages':'Download PDF');delete button.dataset.downloadState;
-    if(['academic','production-proposal'].includes(panel)){button.title=production?'Previous approved export of the archived course draft; use Master v3.1 for the intended main submission.':'Previous approved export of the supporting Academic plan.';}
+    button.querySelector('[data-pdf-label]').textContent=label;button.querySelector('[data-pdf-icon]').textContent='↓';button.disabled=false;button.title=file.title || (file===assignmentPdf?'Download AIP Assignment #2 PDF · 19 A4 pages':file===implementationPdf?'Download Fall 2026 Final Proposal · 19 A4 pages':'Download PDF');delete button.dataset.downloadState;
+    if(['academic','production-proposal'].includes(panel)){button.title=production?'Previous approved export of the archived course draft; open the Fall 2026 Final Proposal for the intended main submission.':'Previous approved export of the supporting Academic plan.';}
     const ppt=root.querySelector('[data-project-ppt] [data-pdf-label]');
     if(ppt)ppt.textContent='EARLIER PPT';
     const pdfLabel=button.querySelector('[data-pdf-label]');pdfLabel.style.whiteSpace='';pdfLabel.style.minWidth='';pdfLabel.style.maxWidth='';
@@ -922,7 +920,7 @@
         for(const [name,value] of [['fade-start',Math.max(0,start-28)],['nav-top',start],['nav-bottom',end],['fade-end',end+48]])rail.style.setProperty('--rail-'+name,value+'px');
       }
       const top=appTop+(freeze?headerHeight:0)+30;
-      const headings=active==='assignment-2'?[...(root.querySelector('[data-assignment-document]')?.shadowRoot?.querySelectorAll('.section-heading[id]')||[])]:[...root.querySelectorAll(`[data-sourcing-panel="${active}"] ${active==='appendix'?'h3[id]':'h2'}`)];
+      const headings=active==='assignment-2'?[...(root.querySelector('[data-assignment-document]')?.shadowRoot?.querySelectorAll('.sheets > .sheet[id], .proposal-source-notes[id]')||[])]:[...root.querySelectorAll(`[data-sourcing-panel="${active}"] ${active==='appendix'?'h3[id]':'h2'}`)];
       let current=headings[0];
       for(const heading of headings){if(heading.getBoundingClientRect().top<=top)current=heading;else break;}
       // The short final academic section can reach the page end before the heading reaches the top.

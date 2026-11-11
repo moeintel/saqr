@@ -1,5 +1,14 @@
 # Saqr implementation status
 
+## Fall 2026 proposal alignment · 12 November 2026
+
+The [19-page Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf) and its [source lock](governance/fall-2026-final/SOURCE_LOCK.json) now govern Saqr. The selected Production target is MoVA 36B BF16 on two same-host A100 80 GB GPUs through Dynamo and vLLM. The historical 2,048-token endpoint checks in Annex A–3 leave the 16,384 combined-token test through Saqr open, along with structured output, tool continuation, actual allocation, permission, workload performance and full cost. The dated $429.60 GPU and $460.80 infrastructure comparison exceeds the $200 model and $400 total ceilings. The university allocation and actual charges remain open.
+
+## Assignment 2 compact reader · 3 November 2026
+
+The separate technical architecture now has a 14-page editable preview, reduced from the 19-page export by tighter spacing, column allocation and pagination, with required prose, table rows and all six diagrams preserved. AI Project has a sixth **Assignment 2** tile with a native scoped reader and local evidence link. Verification is recorded in the [bounded UI/layout record](history/governance/assignment-2-proposal-style-2026-11-03/VERIFICATION.json). The user-authorized handoff integrated these reader assets into the existing private app on **127.0.0.1:4363**, preserving the other agent’s scoring release and private state. Both tiles, all 14 pages and annex navigation were browser-verified there. No revised PDF, proposal modification or new AI/source/supplier activity is included.
+
+
 ## Proportional desktop layout · 8 November 2026
 
 Command provides the fit benchmark. Its card board, connectors and compact case rail shrink with the available width. The shared workspace titles use SaqrWordmark, the typeface of the Command section headings, at a slightly larger size and heavier weight. Command and Suppliers distinguish their page titles from the sidebar labels with “Your sourcing command” and “Saved supplier directory.” The Command header and saved-record filter row fit their own compositions. Fall 2026 scales its 210 mm paper, 190 px Explore rail and both headers together. The publication reader measures sheets at their authored size before scaling the screen display. Capstone fits its header and retains its existing A4, slide reader and fullscreen sizing. Operational dashboards use the shared shell fit with density rules based on the resulting layout width.
@@ -282,7 +291,7 @@ The Brief conversation distinguishes a saved document and its text-extraction st
 
 ## Current four-role contract · 31 October 2026
 
-Master v3.0 now owns the current proposal. Four roles preserve Brief, Research, Qualification, Comparison and Outreach as independently usable capabilities. Supplier Intelligence groups Research and Qualification without merging their tools or evidence gates. The Lead adds explicitly bounded coordination; it selects opaque eligible native options and receives typed, freshness-aware native qualification/comparison results. Private-source-derived outcomes remain local. ACC, native checks, complete support review, original limits and buyer authority still govern continuation.
+The 31 October four-role alignment was recorded in Master v3.0 and is retained in the Fall 2026 Final Proposal. Four roles preserve Brief, Research, Qualification, Comparison and Outreach as independently usable capabilities. Supplier Intelligence groups Research and Qualification without merging their tools or evidence gates. The Lead adds explicitly bounded coordination; it selects opaque eligible native options and receives typed, freshness-aware native qualification/comparison results. Private-source-derived outcomes remain local. ACC, native checks, complete support review, original limits and buyer authority still govern continuation.
 
 The isolated [prototype runbook](prototype.md) describes the synthetic workspace and finite real-AI allowance. Its outcomes must be read from its retained validation record; implementation alone establishes no successful model run. The historical UI, trial and course-coverage entries below describe their own dates, not additional current controls. Current desktop layout preserves the falcon, prominent Lead, three specialist cards, aligned compact case rail and animated inline specialist workspace.
 
@@ -617,8 +626,8 @@ The historical [five-role acceptance matrix](reviews/2026-10-23-whole-system-aud
 
 ## Authority and scope
 
-- Master: **v3.1**, adopted on 3 November 2026. It is the intended AI in Production submission; submission and faculty acceptance remain unconfirmed.
-- Production: Master v3.1 is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
+- Proposal: **Saqr Fall 2026 Final Proposal**, including the architecture annex. Submission and faculty acceptance remain unconfirmed.
+- Production: the Fall 2026 final PDF is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the proposal and annex. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
 - Academic/default scope: event photography in Abu Dhabi, English. The separate local research pilot serves Dubai; this does not silently alter the academic study.
 - Local retrieval: hybrid and TinyBERT were enabled by separate trial approval. Checked-in examples remain BM25/off. Independent promotion is pending.
 - The 616 private Needs review suppliers and 2,414 imported records/grants were unchanged in the last trial. No new crawling, messages, purchases or executed handover occurred in it.

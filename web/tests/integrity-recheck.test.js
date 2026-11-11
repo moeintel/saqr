@@ -5,14 +5,14 @@ import {createHash} from 'node:crypto';
 import {architecture} from '../src/settings-definition.js';
 import {renderSettingsCenter} from '../src/settings-center.js';
 
-test('Settings Sources cites the active Master lock and its exact canonical bytes',()=>{
+test('Settings Sources cites the final proposal lock and its exact canonical bytes',()=>{
   const root=new URL('../../',import.meta.url);
-  const lock=JSON.parse(readFileSync(new URL('docs/governance/reference-v3.1/SOURCE_LOCK.json',root),'utf8'));
+  const lock=JSON.parse(readFileSync(new URL('docs/governance/fall-2026-final/SOURCE_LOCK.json',root),'utf8'));
   assert.equal(architecture.source,lock.canonicalPath);
   assert.equal(architecture.sha256,lock.canonicalSha256);
   assert.equal(createHash('sha256').update(readFileSync(new URL(architecture.source,root))).digest('hex'),lock.canonicalSha256);
   const html=renderSettingsCenter({section:'sources',roles:['researcher'],academic:{}});
-  assert.ok(html.includes('Locked Master Proposal v'+lock.referenceVersion));
+  assert.ok(html.includes('Locked Fall 2026 Final Proposal'));
   assert.ok(html.includes(lock.canonicalPath));
   assert.ok(html.includes(lock.canonicalSha256));
   assert.doesNotMatch(html,/Locked Master Proposal v2\.9|V2_9/);

@@ -2,7 +2,7 @@
 
 Current software successor · 24 October 2026. Shared admission/drain, native case timing/accounting, four executable controller policies and an isolated predecessor-schema/receipt restore rehearsal now have software paths and engineering checks. The independent 40-case/240-run study, real class GPU work and target-host validation remain unrun. No result table is filled from fixture execution. See the [execution evidence](../../reviews/2026-10-24-course-runtime-completion/index.html).
 
-Dated evidence summary · 23 October 2026; proposal ownership aligned on 31 October 2026. The approved Master targets are planned acceptance criteria, not achieved results. Master v3.0 is the single active Production proposal. The former eleven-section companion is frozen in [History](../../history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md).
+Dated evidence summary · 23 October 2026; proposal ownership aligned on 31 October 2026. The approved Master targets are planned acceptance criteria, not achieved results. The [19-page Fall 2026 Final Proposal](../../reference/fall-2026/saqr-fall-2026-final.pdf) is the current proposal. The former eleven-section companion is frozen in [History](../../history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md).
 
 ## Latest bounded real-model functional result
 
@@ -44,7 +44,7 @@ These results are actual local measurements from labelled structured fixtures. T
 
 The [audited plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) and [execution record](../../reviews/2026-10-24-course-runtime-completion/index.html) distinguish delivered software from remaining evidence. Shared admission/readiness/drain, future timing/accounting and four executable policies exist. Independent acceptance/retrieval/language labels, full costs, actual matched runs and target-host recovery remain open. The Academic registry attaches existing fixture/protocol artifacts; the separate runner executes the four policies.
 
-The main Master design remains 40 episodes (12 development, 8 validation, 20 held-out), with 20 held-out × 4 arms × 3 repeats = 240 main runs. The second scorer checks 80 existing first-repeat outputs. No extra episodes or held-out tuning is authorized. Two-GPU class tests are a separate bounded comparison and are not results already achieved.
+The Production study retains 40 episodes (12 development, 8 validation, 20 held-out), with 20 held-out × 4 arms × 3 repeats = 240 main runs. The second scorer checks 80 existing first-repeat outputs. No extra episodes or held-out tuning is authorized. Two-GPU class tests are a separate bounded comparison and are not results already achieved.
 
 ## Reproduce code checks
 

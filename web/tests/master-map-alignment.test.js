@@ -65,7 +65,7 @@ test('preserved Master v2.7 and course map use the approved names without implyi
  assert.ok(read('docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md').toString().includes('approved by Moe'));
 });
 
-test('current Master projections agree; map fingerprints retain their exact recorded cutoff',()=>{
+test('preserved v3.1 projections agree; map fingerprints retain their exact recorded cutoff',()=>{
  const lock=json('docs/governance/reference-v3.1/SOURCE_LOCK.json');
  const reader=json(lock.readerProjection.path);
  const idea=json('web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json');
@@ -112,11 +112,11 @@ test('dated physical cleanup preserves every moved byte, protected lookup and di
  assert.equal(hash(read(record.checkpoint.path)),record.checkpoint.sha256);
 });
 
-test('current Production package has one active proposal and eleven direct Master requirement mappings',()=>{
+test('current Production package has one active proposal and eleven final proposal requirement mappings',()=>{
  assert.equal(existsSync(new URL('docs/assessments/ai_in_production/proposal-draft.md',root)),false);
  assert.ok(existsSync(new URL('docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md',root)));
  const guide=read('docs/assessments/ai_in_production/README.md').toString();
- assert.match(guide,/Single active proposal/);assert.match(guide,/Master v3\.0/);assert.match(guide,/faculty acceptance remain unconfirmed/);
+ assert.match(guide,/Single active proposal/);assert.match(guide,/Fall 2026 Final Proposal/);assert.match(guide,/faculty acceptance remain unconfirmed/);
  const checklist=read('docs/assessments/ai_in_production/requirements-checklist.md').toString();
  const rows=checklist.split('\n').filter(x=>/^\| \d/.test(x));assert.equal(rows.length,11);
  for(const row of rows){const cells=row.split('|');assert.equal(cells.length,5);assert.match(cells[2],/§/);}
@@ -146,7 +146,7 @@ test('current course states agree with the catalogue while preserving personal c
  for(let i=0;i<3;i++)for(const key of ['id','deliverable','deadline','deadlineAt','milestones','ownership','requirementsSource'])assert.deepEqual(canonical.workstreams[i][key],prior.workstreams[i][key],key);
  const [nlp,production,capstone]=canonical.workstreams;
  assert.equal(nlp.owner,'Prof. Artem');assert.match(nlp.status,/Working proposal adopted/);
- assert.equal(production.owner,'Prof. Manzoor');assert.match(production.status,/Master v3\.1 active/);
+ assert.equal(production.owner,'Prof. Manzoor');assert.match(production.status,/Fall 2026 Final Proposal adopted/);
  for(const stream of [nlp,production])assert.match(stream.status,/submission and faculty acceptance unconfirmed/);
  assert.match(capstone.status,/supervisor and committee unconfirmed/);
  for(const name of ['README.md','methods-and-results.md']){
@@ -164,7 +164,8 @@ test('current entry points resolve and ordinary search separates current work fr
   }
  }
  const listed=execFileSync('rg',['--files'],{cwd:root,encoding:'utf8'}).split('\n');
- assert.ok(listed.includes('docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md'));
+ assert.ok(listed.includes('docs/reference/fall-2026/saqr-fall-2026-final.pdf'));
+ assert.ok(!listed.includes('docs/reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md'));
  assert.ok(listed.includes('backend/src/saqr/api/app.py'));
  assert.ok(!listed.some(n=>n.startsWith('docs/history/')));
  assert.ok(!listed.includes('docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md'));
@@ -269,9 +270,10 @@ function currentProposalDownload(section, switching = false) {
  return {url:button.dataset.projectPdf,filename:button.dataset.pdfFilename,label:label.textContent};
 }
 
-test('Master PDF uses the approved v3.1 proposal on initial load and tab switches',()=>{
- const filename='saqr-project-proposal-v3.1-r3.pdf';
- const expected={url:'/src/ai-project/assets/publication-v3.1-r3/proposal.pdf',filename,label:'v3.1 PDF'};
+test('Project Proposal downloads the locked Fall PDF on initial load and tab switches',()=>{
+ const lock=json('docs/governance/fall-2026-final/SOURCE_LOCK.json');
+ const filename='saqr-fall-2026-final.pdf';
+ const expected={url:'/api/documentation/'+lock.canonicalPath,filename,label:'Final PDF'};
  for(const section of ['implementation','proposal','overview','blueprint'])
   assert.deepEqual(currentProposalDownload(section),expected,section);
  assert.deepEqual(currentProposalDownload('implementation',true),expected,'return to Master');
@@ -291,7 +293,7 @@ test('the Master PDF update preserves other proposal and historical download tar
 });
 
  test('Assignment PDF has its own current document binding on entry and switching',()=>{
-  const name='saqr-aip-assignment-2-v3.1-r3.pdf';
-  const expected={url:'/src/ai-project/assets/publication-v3.1-r3/assignment.pdf',filename:name,label:'DOWNLOAD PDF'};
+  const name='saqr-aip-assignment-2.pdf';
+  const expected={url:'/api/documentation/docs/reference/fall-2026/saqr-fall-2026-final.pdf',filename:name,label:'DOWNLOAD PDF'};
   for(const switching of [false,true])assert.deepEqual(currentProposalDownload('assignment-2',switching),expected);
  });

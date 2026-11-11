@@ -11,7 +11,7 @@ const data = {id:'case',title:'Photography',description:'Photograph a two-day co
 test('every specialist method names the active proposal and keeps quality claims bounded',()=>{
   for(const {stage} of AGENTS){
     const html=renderAgentMethod(stage);
-    assert.match(html,/Active Master v3\.0/);assert.match(html,/Local checks do not establish live quality/);
+    assert.match(html,/Fall 2026 Final Proposal/);assert.match(html,/Local checks do not establish live quality/);
     assert.doesNotMatch(html,/Master Proposal v1\.7|Market Research core v1\.2/);
   }
 });

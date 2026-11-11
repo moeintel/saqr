@@ -1,8 +1,8 @@
 # Saqr technical journey mind map
 
-This is the professor-facing **derived implementation explainer** for Saqr — Autonomous Sourcing Intelligence. The formal research title remains *Autonomous Supply Market Research and Commercial Sourcing*. The approved [Master v3.0](../reference/SAQR_MASTER_PROPOSAL_V3_0_2026-10-31.md) remains the proposal authority; [Implementation status](../implementation-status.md) owns actual results and missing evidence.
+This is the professor-facing **derived implementation explainer** for Saqr — Autonomous Sourcing Intelligence. The formal research title remains *Autonomous Supply Market Research and Commercial Sourcing*. The locked [Fall 2026 Final Proposal](../reference/fall-2026/saqr-fall-2026-final.pdf) governs Saqr; [Implementation status](../implementation-status.md) owns actual results and missing evidence.
 
-Open [index.html](index.html) from the repository in a browser. It works offline: CSS, JavaScript and embedded content are local. Click a role or nested tool; keyboard Enter/Space also selects it. Technical contracts, the 16-topic Master crosswalk and evidence boundaries follow the main map. Relative source links require the repository alongside this directory.
+Open [index.html](index.html) from the repository in a browser. It works offline: CSS, JavaScript and embedded content are local. Click a role or nested tool; keyboard Enter/Space also selects it. Technical contracts, the 16-topic proposal and historical detail crosswalk and evidence boundaries follow the main map. Relative source links require the repository alongside this directory.
 
 The map has **four role containers**. Research and Qualification are **two separate, independently usable tools inside Supplier Intelligence**. The human buyer decision sits outside the four-role contract. Direct specialist entry and explicit finite Lead delegation remain distinct; diagram arrows do not imply concurrency or a mandatory full workflow.
 
@@ -14,7 +14,7 @@ The map has **four role containers**. Research and Qualification are **two separ
 | `build.py` | Standard-library-only generator and source/semantic checks; no app imports or network/provider calls. |
 | `map.svg` | Generated editable vector journey; nested role/tool structure is machine-checkable. |
 | `index.html`, `styles.css`, `journey.js` | Offline interactive explanation; read-only selection, no runtime controls or storage. |
-| `SOURCE.json` | Active Master hash, role ownership, authoring hashes and referenced source-file hashes. |
+| `SOURCE.json` | Final PDF and historical technical reference hashes, role ownership, authoring hashes and referenced source-file hashes. |
 
 ## Rebuild and check
 
@@ -26,9 +26,9 @@ python3 docs/journey-map/build.py --check
 node --check docs/journey-map/journey.js
 ```
 
-The builder verifies locked Master/style bytes, the exact four-role contract, all five specialist capability owners, nested Research/Qualification placement, cited Master headings, existing source files and absence of private-case/runtime markers. `--check` also rejects stale generated files/manifests. These are documentation checks, not functional sourcing or independent evaluation results.
+The builder verifies locked proposal, historical Master and style bytes, the exact four-role contract, all five specialist capability owners, nested Research/Qualification placement, cited historical Master headings, existing source files and absence of private-case/runtime markers. `--check` also rejects stale generated files/manifests. These are documentation checks, not functional sourcing or independent evaluation results.
 
-When the approved Master or implementation changes, review the explanations and crosswalk before rebuilding; a fresh hash alone does not prove semantic accuracy. Keep the approved source lock intact. The role labels come from `backend/src/saqr/contracts/agent_roles.json`.
+When the approved proposal or implementation changes, review the explanations and crosswalk before rebuilding; a fresh hash alone does not prove semantic accuracy. Keep the approved source lock intact. The role labels come from `backend/src/saqr/contracts/agent_roles.json`.
 
 ## Scope and limits of this revision
 

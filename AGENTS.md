@@ -6,7 +6,7 @@ This repository is the active source for **Saqr — Autonomous Sourcing Intellig
 
 Use the five main documents linked from [README](README.md):
 
-1. [Consolidated Master, 8 November 2026](web/src/ai-project/assets/master-2026-11-08/SAQR08112026.docx): active locked project proposal and architecture; submission and faculty acceptance unconfirmed. [Master v3.1](docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md) retains its exact technical detail and study references.
+1. [Saqr Fall 2026 Final Proposal](docs/reference/fall-2026/saqr-fall-2026-final.pdf): sole Saqr proposal authority, including Architecture Deliverable Annex A–1 through A–7; submission and faculty acceptance unconfirmed.
 2. [Implementation status](docs/implementation-status.md): built, measured and missing work.
 3. [Architecture](docs/architecture.md): current implementation, explained against code/configuration.
 4. [Runbook](docs/runbook.md): controlled operation, stopping, recovery and upgrade.
@@ -20,7 +20,7 @@ Search `backend/src`, `web/src`, active configuration and current architecture f
 
 Use **Abu Jafar**, **Prof. Manzoor** and **Prof. Artem** in current and future writing. Preserve locked sources, dated approvals and historical quotations exactly. Naming does not imply faculty approval.
 
-The active Master lock is `docs/governance/master-2026-11-08/SOURCE_LOCK.json`. Brand authority is `brand/BRAND_LOCK.json`. Original sources, older proposals, protocols, exports and locks remain exact. Preserve an approved source and its lock rather than rewriting history; a proposal revision needs separate approval.
+The active proposal lock is `docs/governance/fall-2026-final/SOURCE_LOCK.json`. Brand authority is `brand/BRAND_LOCK.json`. Original sources, older proposals, protocols, exports and locks remain exact. Preserve an approved source and its lock rather than rewriting history; a proposal revision needs separate approval.
 
 All movable old records live in [History](docs/history/README.md). Five directory aliases preserve original governance/review/archive lookup paths without duplicate bodies. Protected originals and app-bound reader assets retain required paths. Current guides may cite a specific immutable plan or execution edition in History without making the whole archive current.
 
@@ -38,7 +38,7 @@ Read-only inspection and separate review artifacts may proceed. Existing explici
 
 ## Product and coding boundaries
 
-Preserve one durable sourcing case, evidence and current state, four specialist roles with five independent capabilities, shared Model Service, ACC interventions when needed, deterministic commercial controls, controlled actions and buyer authority. The current roles are Sourcing Lead (Brief and coordination), Supplier Intelligence (separate Research and Qualification tools), Commercial Intelligence, and Supplier Engagement & Negotiation. `backend/src/saqr/contracts/agent_roles.json` is the single role contract. Master v3.1 retains the four-role design adopted in v3.0; original Master v2.9 and its exports remain exact historical authority. Explicit finite case delegation is separate from independent specialist use.
+Preserve one durable sourcing case, evidence and current state, four specialist roles with five independent capabilities, shared Model Service, ACC interventions when needed, deterministic commercial controls, controlled actions and buyer authority. The current roles are Sourcing Lead (Brief and coordination), Supplier Intelligence (separate Research and Qualification tools), Commercial Intelligence, and Supplier Engagement & Negotiation. `backend/src/saqr/contracts/agent_roles.json` is the single role contract. The Fall 2026 Final Proposal adopts this four-role design. Earlier Masters and exports are preserved references. Explicit finite case delegation is separate from independent specialist use.
 
 1. Inspect relevant files and state what exists and the smallest planned change before coding. Reuse existing code; keep it lean, explicit and boring. Avoid unnecessary layers, future features, unrelated refactors and naive hardcoding.
 2. Keep business logic deterministic where possible; use models for language/reasoning. Keep K2 and provider-specific logic behind replaceable `model_service`. One validated runtime model is the initial implementation; more routing needs measured justification.
@@ -58,7 +58,7 @@ Current native state and the latest explicit bounded approval govern operation. 
 
 Checked-in retrieval examples remain BM25/off. Separately approved local settings apply only within their recorded scope. Earlier defaults, completed-trial allowances and reports grant no automatic promotion, new allowance or reopening of uncertain work.
 
-Planned class GPU work remains separate from production operation. Actual access, interconnect, model/engine, schedule and a finite experiment allowance must be resolved before execution. The existing study runner does not establish completed runs or independent results.
+The approved Production target is MoVA 36B in BF16 on two same-host A100 80 GB GPUs through Dynamo and vLLM. Actual access, served revision, application integration, schedule and finite experiment allowance must be resolved before execution. Any separate class optimization work retains its own scope and approval. The existing study runner does not establish completed runs or independent results.
 
 ## Durable controls remain binding
 

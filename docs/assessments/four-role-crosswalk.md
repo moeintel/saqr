@@ -1,6 +1,6 @@
 # Four-role implementation and academic crosswalk
 
-Master v3.0 is the current proposal. The 24 October course map remains a dated baseline with all 98 topic identities, choices, scores and evidence cutoffs preserved. A changed role count does not improve those scores or create new empirical evidence.
+The [Fall 2026 Final Proposal](../reference/fall-2026/saqr-fall-2026-final.pdf) is the current proposal. The 24 October course map remains a dated baseline with all 98 topic identities, choices, scores and evidence cutoffs preserved. A changed role count does not improve those scores or create new empirical evidence.
 
 | Preserved independent capability | Current owner | Acceptance path |
 |---|---|---|

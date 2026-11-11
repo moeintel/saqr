@@ -6,13 +6,13 @@
 
 | Main document | Source | Use |
 |---|---|---|
-| Main proposal | [SAQR08112026.docx](web/src/ai-project/assets/master-2026-11-08/SAQR08112026.docx) and [source lock](docs/governance/master-2026-11-08/SOURCE_LOCK.json) | Active consolidated project proposal and supplied architecture. |
+| Main proposal | [Saqr Fall 2026 Final Proposal](docs/reference/fall-2026/saqr-fall-2026-final.pdf) | Sole approved proposal, including the seven-page Architecture Deliverable Annex. |
 | Implementation status | [docs/implementation-status.md](docs/implementation-status.md) | What is built, measured and still missing. |
 | Architecture | [docs/architecture.md](docs/architecture.md) | How the current implementation works. |
 | Runbook | [docs/runbook.md](docs/runbook.md) | Operate, stop, recover and upgrade within authority. |
 | Course map | [course-map.html](course-map.html) | Daily course reading; links to the same approved plan and execution record. |
 
-[Technical journey mind map](docs/journey-map/index.html) is the professor-facing implementation explainer: four roles, Research and Qualification inside Supplier Intelligence, technical contracts and a source-pinned Master crosswalk. [Editable sources and rebuild instructions](docs/journey-map/README.md). It is derived guidance; the five main documents above retain their authority.
+[Technical journey mind map](docs/journey-map/index.html) is the professor-facing implementation explainer: four roles, Research and Qualification inside Supplier Intelligence, technical contracts and a crosswalk to the locked proposal and earlier technical detail. [Editable sources and rebuild instructions](docs/journey-map/README.md). It is derived guidance; the five main documents above retain their authority.
 
 [Repository authority](docs/REPOSITORY_AUTHORITY.md) explains precedence and maintenance. [History](docs/history/README.md) holds earlier drafts, dated reviews, approvals and evidence. Historical material is excluded from ordinary current-document searches and grants no new execution authority.
 

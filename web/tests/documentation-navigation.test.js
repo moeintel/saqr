@@ -20,12 +20,14 @@ test('current reader routes use the app origin and retain historical provenance 
     assert.doesNotMatch(html,/class="project-reference-links"/);
     assert.ok(!html.includes('127.0.0.1:51283'),section+' never needs the preview server');
     for(const [,target] of html.matchAll(/data-project-pdf="([^"]+)"/g)){
-      assert.ok(target.startsWith('/src/'));
-      assert.ok(existsSync(new URL('web/'+target.slice(1),root)),target+' existing export');
+      const url=new URL(target,'http://saqr.local');
+      assert.equal(url.origin,'http://saqr.local');
+      const name=target.startsWith('/api/documentation/')?target.slice('/api/documentation/'.length):'web'+target;
+      assert.ok(existsSync(new URL(name,root)),target+' existing export');
     }
-    assert.match(html,/data-pdf-label>(?:v3\.1 PDF|DOWNLOAD PDF)</);assert.match(html,/data-pdf-label>EARLIER PPT</);
+    assert.match(html,/data-pdf-label>(?:Final PDF|DOWNLOAD PDF)</);assert.match(html,/data-pdf-label>EARLIER PPT</);
     assert.match(html,/Download the archived presentation/);
-    if(section==='implementation'){assert.match(html,/data-pdf-label>v3\.1 PDF</);assert.match(html,/href="\/docs\//);}
+    if(section==='implementation'){assert.match(html,/data-pdf-label>Final PDF</);assert.match(html,/href="\/docs\//);}
     if(section==='production-proposal')assert.match(html,/Historical course companion/);
   }
 });

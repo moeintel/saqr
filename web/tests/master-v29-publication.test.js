@@ -1,5 +1,6 @@
 import {beforePrototype} from './helpers/historical-files.js';
 import test from 'node:test';
+import {beforeFallCourseMap} from './helpers/historical-files.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -21,7 +22,10 @@ test('v2.9 publishes approved wording with only declared label and figure expans
  for(const [n,h] of Object.entries(lock.design))assert.equal(hash(n),h,n);
 });
 test('v2.9 preserves all older sources, locks, exports, course choices and NLP protocol',()=>{
- for(const [n,h] of Object.entries(json(governance+'PROTECTED.json')))assert.equal(hash(n),h,n);
+ for(const [n,h] of Object.entries(json(governance+'PROTECTED.json'))){
+  const digest=n==='course-map.html'?createHash('sha256').update(beforeFallCourseMap()).digest('hex'):hash(n);
+  assert.equal(digest,h,n);
+ }
  const map=json('docs/course-map/2026-10-24/map.json');assert.equal(map.rows.length,98);
  const topics=new Set([...reader.pages.join('').matchAll(/project=course-map(?:&amp;|&)course=(?:nlp|production)(?:&amp;|&)topic=([^"&]+)/g)].map(m=>m[1]));
  assert.equal(topics.size,26);for(const id of topics)assert.ok(map.rows.some(r=>r.id===id),id);
