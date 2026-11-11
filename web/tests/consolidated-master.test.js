@@ -88,8 +88,6 @@ test('the editorial proposal keeps the numbered contents and research pages in s
   const route = 'master-2026-11-09-editorial/proposal.html';
   const proposal = read(base+'assets/'+route).toString();
   const prior = read(base+'assets/master-2026-11-09-reader/proposal.html').toString();
-  assert.ok(read(base+'assignment-view.js').toString().includes(route));
-  assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+route));
 
   const [, pagePlan] = proposal.match(/<script id="page-plan" type="application\/json">([\s\S]*?)<\/script>/);
   const plan = JSON.parse(pagePlan);
@@ -110,4 +108,17 @@ test('the editorial proposal keeps the numbered contents and research pages in s
   const map = html => html.match(/<div class="saqr-map">[\s\S]*?<\/template>/)[0];
   assert.equal(map(proposal), map(prior));
   assert.match(proposal, /<\/template>\s*<main[^>]*><\/main>\s*<details class="proposal-source-notes">/);
+});
+
+test('the approved reader keeps delivery and conclusion on the same closing page', () => {
+  const base = 'web/src/ai-project/';
+  const route = 'fall-2026-approved-reader/proposal.html';
+  const proposal = read(base+'assets/'+route).toString();
+  assert.ok(read(base+'assignment-view.js').toString().includes(route));
+  assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+route));
+  assert.equal([...proposal.matchAll(/<article class="sheet\b/g)].length, 12);
+  const closingPage = proposal.match(/<article [^>]*id="page-11"[\s\S]*?<\/article>/)[0];
+  assert.match(closingPage, /id="budget-delivery"[\s\S]*id="delivery-priorities"[\s\S]*id="conclusion"/);
+  assert.match(closingPage, /11 <span class="edition">\/ 11<\/span>/);
+  assert.match(proposal, /href="#conclusion"><span class="contents-section">10<\/span>[\s\S]*?<span class="sr-only">Page <\/span>11<\/span>/);
 });

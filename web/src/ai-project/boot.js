@@ -1,8 +1,8 @@
-import {mountProjectTileOrder} from './tile-order.js?v=20261108-fall-square-tiles';
+import {mountProjectTileOrder} from './tile-order.js?v=20261110-fall-assignments';
 import {mountCapstoneView} from './capstone.js?v=20261108-full-proposal';
 import {mountFinalCapstoneSlides,finalDeckPowerPoint} from './capstone-full-slides.js?v=20261108-deck-toolbar';
 import {mountProjectReferenceViews} from './project-reference-views.js?v=20261109-a4-pagination';
-import {mountAssignmentView} from './assignment-view.js?v=20261109-proposal-editorial';
+import {mountAssignmentView} from './assignment-view.js?v=20261110-proposal-reader';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
@@ -46,9 +46,26 @@ let verifiedProfile = null;
 let references;
 let workspaceAi;
 const controlsHost = document.getElementById('workspace-header-controls');
-function mountCapstoneDownload(section) {
+function mountSectionDownload(section) {
   const controls = controlsHost.querySelector('.workspace-controls');
-  controls.querySelector('.capstone-toolbar-download')?.remove();
+  controls.querySelector('.proposal-toolbar-download,.capstone-toolbar-download')?.remove();
+  const pdf = section === 'implementation' ? {
+    href: new URL('./assets/fall-2026-approved-reader/saqr-fall-2026-final.pdf', import.meta.url),
+    filename: 'saqr-fall-2026-final.pdf',
+    label: 'Download Project Proposal PDF',
+    title: 'Download Project Proposal PDF · 12 pages'
+  } : workspace?.assignmentDownload(section);
+  if (pdf) {
+    const download = document.createElement('a');
+    download.className = 'proposal-toolbar-download';
+    download.href = pdf.href;
+    download.download = pdf.filename;
+    download.title = pdf.title || pdf.label;
+    download.setAttribute('aria-label', pdf.label);
+    download.innerHTML = renderFamilyIcon('download', {size:16}) + '<span>Download PDF</span>';
+    controls.prepend(download);
+    return;
+  }
   if (!isCapstoneSection(section)) return;
   const finalDeck = section==='capstone-final-slides';
   const download = finalDeck
@@ -159,7 +176,7 @@ async function readWorkspaceProfile() {
 // Read signed-in identity once. No model, research or supplier request is made.
 api.authStatus().then(async session=>{
   controlsHost.innerHTML = renderWorkspaceControls({project:true,principal:session.authenticated?session.principal:null,appearance:shellRoot.dataset.shellAppearance});
-  mountCapstoneDownload(currentSection());
+  mountSectionDownload(currentSection());
   mountFamilyIconSlots(controlsHost);
   mountDocumentAppearance();
   document.getElementById('session-status').textContent = session.authenticated ? `Signed in as ${session.principal?.display_name || session.principal?.email || 'your account'}` : 'Not signed in';
@@ -196,6 +213,7 @@ try {
   if (!workspace) throw new Error('The project renderer did not load.');
   host.innerHTML = workspace.render({standalone:true, section:currentSection(), tileRail:true});
   const root = host.querySelector('[data-sourcing-workspace]');
+  const projectTabs = root.querySelector('.project-tile-rail');
   const capstone = mountCapstoneView(root);
   const finalSlideHost = root.querySelector('[data-capstone-final-slides]');
   root.addEventListener('click', event => {
@@ -212,7 +230,7 @@ try {
   const proposal=mountAssignmentView(root,{proposal:true});
   function activateSection(section) {
     syncProjectIdentity(section);
-    mountCapstoneDownload(section);
+    mountSectionDownload(section);
     capstoneTabs.hidden = !isCapstoneSection(section);
     for (const tab of capstoneTabs.querySelectorAll('[data-capstone-tab]')) {
       const active = tab.dataset.capstoneTab===section;
@@ -225,7 +243,10 @@ try {
     capstone.activate(section);
     if(section==='capstone-final-slides') mountFinalCapstoneSlides(finalSlideHost);
   }
-  workspace.mount(root, {onNavigate:section=>{recordSection(section);activateSection(section);}});
+  workspace.mount(root, {
+    tabHost: projectTabs,
+    onNavigate: section => {recordSection(section);activateSection(section);}
+  });
   function selectCapstoneTab(tab) {
     const section = tab.dataset.capstoneTab;
     if (currentSection()!==section) {
@@ -250,6 +271,19 @@ try {
     selectCapstoneTab(tabs[next]);
   });
   mountProjectTileOrder(root);
+  if (projectTabs) {
+    const assignments = projectTabs.querySelector('.project-assignments');
+    assignments.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !assignments.open) return;
+      event.preventDefault();
+      assignments.open = false;
+      assignments.querySelector('summary').focus({preventScroll:true});
+    });
+    document.addEventListener('pointerdown', event => {
+      if (assignments.open && !assignments.contains(event.target)) assignments.open = false;
+    });
+    document.getElementById('workspace-header').append(projectTabs);
+  }
   activateSection(currentSection());
   function restoreSection() {
     const section=currentSection();

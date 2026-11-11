@@ -63,6 +63,15 @@
     return esc(part);
   }).join('');
   const project = () => P.ideas.find(i => i.slug === P.projectFocus.id && i.collection === 'current');
+  function assignmentDownload(section) {
+    if (!assignmentTabs.has(section)) return null;
+    const file = section === 'assignment-2'
+      ? assignmentPdf
+      : project()?.proposalDownloads.find(item => item.track === 'nlp');
+    if (!file) return null;
+    const [, , label] = tabs.find(([id]) => id === section);
+    return {href:file.href, filename:pdfFilename(file), label:`Download ${label} PDF`};
+  }
   function currentEditionLabel() {
     const full=project()?.completeProposal;
     if(!full?.referenceVersion)return 'Approved Master reference unavailable';
@@ -761,8 +770,17 @@
     const titleMarkup=esc(capstoneActive?'AIXORA':f.productName||f.label);
     const visibleTabs=tileRail?railOrder.map((id,index)=>[id,'0'+(index+1),tabs.find(([tab])=>tab===id)[2]]):tabs;
     const activeTab=primaryPanel(active);
-    const focusTab=visibleTabs.some(([id])=>id===activeTab)?activeTab:visibleTabs[0][0];
-    const projectTabs=`<div class="sourcing-tabs" role="tablist" aria-label="Project sections"${tileRail?' aria-orientation="vertical"':''}>${visibleTabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&activeTab==='appendix'?active:id}" aria-selected="${activeTab===id}" tabindex="${focusTab===id?'0':'-1'}" data-sourcing-tab="${id}"${tileRail&&assignmentTabs.has(id)?' data-assignment-tile':''}><span>${n}</span> <strong>${tileRail&&assignmentTabs.has(id)?esc(label).replace(" #","&nbsp;#"):label}</strong></button>`).join('')}</div>`;
+    const mainTabs = tileRail ? visibleTabs.filter(([id]) => !assignmentTabs.has(id)) : visibleTabs;
+    const focusTab = mainTabs.some(([id]) => id === activeTab) ? activeTab : mainTabs[0][0];
+    const projectTabs=`<div class="sourcing-tabs" role="tablist" aria-label="Project sections"${tileRail?' aria-orientation="horizontal"':''}>${mainTabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&activeTab==='appendix'?active:id}" aria-selected="${activeTab===id}" tabindex="${focusTab===id?'0':'-1'}" data-sourcing-tab="${id}"><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div>`;
+    const assignments = tileRail ? visibleTabs.filter(([id]) => assignmentTabs.has(id)) : [];
+    const currentAssignment = assignments.find(([id]) => id === activeTab);
+    const assignmentDropdown = tileRail ? `<details class="project-assignments"${currentAssignment ? ' data-assignment-active' : ''}>
+      <summary><span data-assignment-label>${currentAssignment ? esc(currentAssignment[2]) : 'Assignments'}</span></summary>
+      <div class="project-assignment-options">
+        ${assignments.map(([id,,label]) => `<button type="button" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id}" data-sourcing-tab="${id}" data-assignment-tile${activeTab === id ? ' aria-current="page"' : ''}><strong>${esc(label)}</strong></button>`).join('')}
+      </div>
+    </details>` : '';
     const supportingLabel=label=>tileRail?`aria-label="${label}"`:'aria-labelledby="sourcing-tab-appendix"';
     const courseIntroduction=`<div data-course-introduction${active==='course-map'?'':' hidden'}><h2 class="project-course-title">How I apply your course to my project</h2><nav class="project-course-switcher" aria-label="Choose a course"><a href="#view=projects&amp;project=course-map&amp;course=nlp" data-course-choice="nlp"><strong>Applied NLP</strong><span>${esc(facultyNames.nlp)}</span></a><a href="#view=projects&amp;project=course-map&amp;course=production" data-course-choice="production"><strong>AI in Production</strong><span>${esc(facultyNames.production)}</span></a></nav></div>`;
     const headerDownload=tileRail?'':download(i,active==='assignment-2'?'assignment-2':implementationActive?'full':productionActive?'production':nlpProposalActive?'nlp':active==='appendix'?'appendix':active==='academic'?'academic':'full','DOWNLOAD PDF').replace('</button>',downloadArtwork.pdf+'</button><button type="button" class="sourcing-button" title="Download the archived presentation (PPT)" aria-label="Download archived presentation (PPT)" data-project-ppt="/src/ai-project/autonomous-sourcing-presentation.pptx" data-pdf-filename="autonomous-sourcing-presentation.pptx">'+downloadArtwork.ppt+'<span data-pdf-label>'+'EARLIER PPT'+'</span><span data-pdf-icon aria-hidden="true">↓</span></button>');
@@ -771,7 +789,7 @@
       </div></div>
       </header><div class="sourcing-navigation" data-shared-navigation${implementationActive||productionActive||referenceActive?' hidden':''}>${implementationActive||productionActive||referenceActive?'':contents(i,active)}</div>
       `}
-      ${tileRail?`<aside class="project-tile-rail"${capstoneActive?' hidden':''}>${projectTabs}</aside>`:''}
+      ${tileRail?`<aside class="project-tile-rail"${capstoneActive?' hidden':''}><div class="project-section-navigation">${projectTabs}${assignmentDropdown}</div></aside>`:''}
       <div class="sourcing-panels">${!tileRail&&productionActive?`<div class="production-navigation" data-production-navigation>${productionNavigationMarkup(i)}</div>`:''}<section class="sourcing-panel appendix-panel" role="tabpanel" id="sourcing-panel-appendix" ${supportingLabel('Supporting Appendix')} tabindex="0" data-sourcing-panel="appendix" ${active==='appendix'?'':'hidden'}>${supportingNavigation('appendix')}${window.MAAI_SOURCING_APPENDIX.render()}</section>${!tileRail&&implementationActive?`\n      <div class="implementation-navigation" data-implementation-navigation>${implementationNavigation(i)}</div>`:''}
       <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-academic" ${supportingLabel('Academic plan')} tabindex="0" data-sourcing-panel="academic" ${active==='academic'?'':'hidden'}>
         ${supportingNavigation('academic')}${academicDocument(i,standalone)}
@@ -779,9 +797,9 @@
       <section class="sourcing-panel sourcing-presentation-panel" role="tabpanel" id="sourcing-panel-presentation" aria-label="Sourcing presentation" tabindex="0" data-sourcing-panel="presentation" ${active==='presentation'?'':'hidden'}><div data-sourcing-deck></div></section>
       <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-implementation" aria-labelledby="sourcing-tab-implementation" tabindex="0" data-sourcing-panel="implementation" ${active==='implementation'?'':'hidden'}>${window.MAAI_PROJECT_PRESENTATION.completeProposal(i,{inlineDocument:true})}${i.completeProposal.format==='approved-master-v2'?'':`<section data-record-section class="sourcing-study sourcing-references"><h3 class="record-section-heading">Supporting research references </h3><p>These sources inform the supporting study. They do not establish novelty or measured advantage.</p><ul>${i.sources.map(s=>`<li><a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join('')}</ul></section>`}</section>
       <section class="sourcing-panel production-proposal-panel" role="tabpanel" id="sourcing-panel-production-proposal" ${supportingLabel('Historical AI in Production course companion')} tabindex="0" data-sourcing-panel="production-proposal" ${active==='production-proposal'?'':'hidden'}>${supportingNavigation('production-proposal')}${productionDocument()}</section>
-      <section class="sourcing-panel nlp-proposal-panel" role="tabpanel" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
+      <section class="sourcing-panel nlp-proposal-panel" role="${tileRail ? 'region' : 'tabpanel'}" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-agents" aria-labelledby="sourcing-tab-agents" tabindex="0" data-sourcing-panel="agents" ${active==='agents'?'':'hidden'}><div data-project-agent-guide></div></section>
-      <section class="sourcing-panel assignment-panel" role="tabpanel" id="sourcing-panel-assignment-2" aria-labelledby="sourcing-tab-assignment-2" tabindex="0" data-sourcing-panel="assignment-2" ${active==='assignment-2'?'':'hidden'}>${assignmentDocument()}</section>
+      <section class="sourcing-panel assignment-panel" role="${tileRail ? 'region' : 'tabpanel'}" id="sourcing-panel-assignment-2" aria-labelledby="sourcing-tab-assignment-2" tabindex="0" data-sourcing-panel="assignment-2" ${active==='assignment-2'?'':'hidden'}>${assignmentDocument()}</section>
       <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-inference-autopilot" aria-labelledby="capstone-proposal-tab" tabindex="0" data-sourcing-panel="inference-autopilot" ${active==='inference-autopilot'?'':'hidden'}><div data-capstone-document></div><footer class="capstone-download"><a href="${aixoraPdf.href}" download="${aixoraPdf.filename}" title="${aixoraPdf.title}">Download PDF</a></footer></section>
       <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-capstone-final-slides" aria-labelledby="capstone-final-slides-tab" tabindex="0" data-sourcing-panel="capstone-final-slides" ${active==='capstone-final-slides'?'':'hidden'}><div data-capstone-final-slides></div></section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-course-map" aria-labelledby="sourcing-tab-course-map" tabindex="0" data-sourcing-panel="course-map" ${active==='course-map'?'':'hidden'}>${tileRail?courseIntroduction:''}<div data-project-course-map${tileRail?' data-course-paper':''}></div></section>
@@ -801,7 +819,7 @@
     }
     root.dataset.documentContext=baseline?'full':production?'production-proposal':nlpProposal?'nlp-proposal':'full';
     root.dataset.productionPdf=production||new URLSearchParams(location.search).has('productionPdf')?'true':'false';
-    const rail=root.querySelector('.project-tile-rail');
+    const rail=root._projectTabHost || root.querySelector('.project-tile-rail');
     if(rail)rail.hidden=isAixora(panel);
     const introduction=root.querySelector('[data-proposal-subtitle]');
     const courseIntroduction=root.querySelector('[data-course-introduction]');
@@ -835,12 +853,27 @@
     if(edition)edition.textContent=currentEditionLabel();
     const selected = sectionId(section), panel = panelId(selected);
     root.querySelectorAll('[data-sourcing-panel]').forEach(el=>el.hidden=el.dataset.sourcingPanel!==panel);
-    const tiles=[...root.querySelectorAll('[data-sourcing-tab]')];
+    const tiles=[...(root._projectTabHost || root).querySelectorAll('[data-sourcing-tab]')];
     const tab=tiles.find(tile=>tile.dataset.sourcingTab===primaryPanel(panel));
+    const assignment = tab?.hasAttribute('data-assignment-tile') ? tab : null;
+    const focusedTab = assignment ? tiles[0] : tab || tiles[0];
     for(const tile of tiles){
+      if (tile.hasAttribute('data-assignment-tile')) {
+        if (tile === assignment) tile.setAttribute('aria-current', 'page');
+        else tile.removeAttribute('aria-current');
+        continue;
+      }
       tile.setAttribute('aria-selected',String(tile===tab));
-      tile.tabIndex=tile===(tab||tiles[0])?0:-1;
+      tile.tabIndex=tile===focusedTab?0:-1;
       if(tile.dataset.sourcingTab==='appendix')tile.setAttribute('aria-controls','sourcing-panel-'+(tile===tab?panel:'appendix'));
+    }
+    const assignments = root._projectTabHost?.querySelector('.project-assignments');
+    if (assignments) {
+      const focusInside = assignments.open && assignments.contains(root.ownerDocument.activeElement);
+      assignments.toggleAttribute('data-assignment-active', Boolean(assignment));
+      assignments.querySelector('[data-assignment-label]').textContent = assignment ? assignment.querySelector('strong').textContent : 'Assignments';
+      assignments.open = false;
+      if (focusInside && !focus) assignments.querySelector('summary').focus({preventScroll:true});
     }
     updateNavigation(root,project(),panel);
     updateDocumentContext(root,panel);
@@ -851,7 +884,7 @@
     if(panel==='presentation')root._slidesDeck?.show(root._slidesDeck.index());
     root._proposalReader?.activate(panel);
     if(scroll)window.scrollTo({top:0,left:0,behavior:'instant'});
-    if(focus)tab?.focus({preventScroll:true});
+    if(focus)(assignment ? assignments?.querySelector('summary') : tab)?.focus({preventScroll:true});
     if(selected==='blueprint'&&scroll)requestAnimationFrame(()=>{const heading=root.querySelector('#blueprint-section-1');heading?.focus({preventScroll:true});heading?.scrollIntoView({block:'start',behavior:'instant'});root._proposalReader?.refresh();});
   }
   function createReadingNavigation(root) {
@@ -913,9 +946,11 @@
     return {activate(panel){active=panel;update();},refresh:queue,destroy};
   }
   let disposeReadingNavigation=()=>{};
-  function mount(root, {onNavigate,onProductionAnchor} = {}) {
-    if(root)root._onProductionAnchor=onProductionAnchor;
+  function mount(root, {onNavigate,onProductionAnchor,tabHost} = {}) {
     if (!root) return;
+    root._onProductionAnchor=onProductionAnchor;
+    root._projectTabHost=tabHost;
+    const tabEvents=tabHost || root;
     disposeReadingNavigation();
     if(root.dataset.activePanel==='production-proposal'||isAixora(root.dataset.activePanel))updateDocumentContext(root,root.dataset.activePanel);
     root._proposalReader=createReadingNavigation(root);
@@ -938,15 +973,21 @@
     });
     if(root.dataset.activePanel==='production-proposal')document.fonts.ready.then(()=>{if(root.isConnected)paginateProduction(root);});
     if(a4Documents[root.dataset.activePanel])document.fonts.ready.then(()=>{if(root.isConnected){syncEditorialPagination(root,root.dataset.activePanel);root._proposalReader.refresh();}});
-    root.addEventListener('keydown',event=>{
-      const tab=event.target.closest('[data-sourcing-tab]');if(!tab)return;
-      const vertical=tab.closest('[role="tablist"]').getAttribute('aria-orientation')==='vertical';
+    tabEvents.addEventListener('keydown',event=>{
+      const tab=event.target.closest('[data-sourcing-tab]');
+      const list=tab?.closest('[role="tablist"]');
+      if(!list)return;
+      const vertical=list.getAttribute('aria-orientation')==='vertical';
       const [previous,forward]=vertical?['ArrowUp','ArrowDown']:['ArrowLeft','ArrowRight'];
       if(![previous,forward,'Home','End'].includes(event.key))return;
-      event.preventDefault();const ordered=[...root.querySelectorAll('[data-sourcing-tab]')].map(tile=>tile.dataset.sourcingTab);
+      event.preventDefault();const ordered=[...list.querySelectorAll('[data-sourcing-tab]')].map(tile=>tile.dataset.sourcingTab);
       const current=ordered.indexOf(tab.dataset.sourcingTab);
       const next=event.key==='Home'?0:event.key==='End'?ordered.length-1:(current+(event.key===forward?1:-1)+ordered.length)%ordered.length;
       select(ordered[next]);
+    });
+    tabEvents.addEventListener('click', event => {
+      const tab=event.target.closest('[data-sourcing-tab]');
+      if(tab)select(tab.dataset.sourcingTab);
     });
     root.addEventListener('click', async event => {
       const supporting=event.target.closest('[data-supporting-document]');
@@ -985,8 +1026,6 @@
         }
         root._proposalReader.refresh();return;
       }
-      const tab = event.target.closest('[data-sourcing-tab]');
-      if (tab) {select(tab.dataset.sourcingTab);return;}
       const citation=event.target.closest('[data-appendix-citation]');
       if(citation){event.preventDefault();const target=root.querySelector(citation.getAttribute('href'));target?.focus({preventScroll:true});target?.scrollIntoView({block:'start',behavior:'instant'});return;}
       const button = event.target.closest('[data-project-pdf],[data-project-ppt]'); if (!button) return;
@@ -1012,5 +1051,5 @@
       finally {clearTimeout(timeout);if(current()){button.disabled=false;pendingDownloads.delete(button);}}
     });
   }
-  window.MAAI_PROJECT_WORKSPACE={render,mount,navigate,sections,sectionId,academicPlan,pdfDownloadNames,currentEditionLabel};
+  window.MAAI_PROJECT_WORKSPACE={render,mount,navigate,sections,sectionId,academicPlan,pdfDownloadNames,currentEditionLabel,assignmentDownload};
 })();

@@ -725,88 +725,223 @@
 
 }
 
+/* Fall project tabs share the workspace header and keep the A4 reader at its authored width. */
 @media screen {
-  #app.project-frame:has(.project-tile-rail:not([hidden])) {
+  #app.project-frame:has(#workspace-header .project-tile-rail:not([hidden])) {
     --project-paper-width:210mm;
-    --project-tile-rail-width:calc(108px + 8 * var(--viewer-step,0px));
-    --project-reader-width:calc(var(--project-paper-width) + var(--project-reader-gap) + var(--project-tile-rail-width));
-    --workspace-canvas-width:calc(var(--project-reader-width) + 2 * var(--project-content-gutter));
+    --workspace-canvas-width:calc(var(--project-paper-width) + var(--project-reader-gap) + 108px + 8 * var(--viewer-step,0px) + 2 * var(--project-content-gutter));
   }
-  .project-frame #main-content .sourcing-workspace[data-project-tile-rail]:has(> .project-tile-rail:not([hidden])) {
+  .project-frame:has(#workspace-header .project-tile-rail:not([hidden])) #main-content .sourcing-workspace[data-project-tile-rail] {
     --project-columns:var(--project-paper-width)!important;
     --sourcing-tabs-h:0px;
-    display:grid!important;
-    grid-template-columns:var(--project-paper-width) var(--project-tile-rail-width);
-    column-gap:var(--project-reader-gap);
-    align-items:start;
-    width:var(--project-reader-width)!important;
-    min-width:var(--project-reader-width)!important;
-    max-width:var(--project-reader-width)!important;
+    display:block!important;
+    width:var(--project-paper-width)!important;
+    min-width:var(--project-paper-width)!important;
+    max-width:var(--project-paper-width)!important;
     padding-top:12px!important;
   }
-  .project-frame #main-content .sourcing-workspace[data-project-tile-rail]:has(> .project-tile-rail:not([hidden])) > .sourcing-panels {
-    grid-area:1 / 1;
+  .project-frame:has(#workspace-header .project-tile-rail:not([hidden])) #main-content .sourcing-workspace[data-project-tile-rail] > .sourcing-panels {
     min-width:0;
     margin:0!important;
   }
   .sourcing-workspace[data-project-tile-rail] .project-record {
     display:none!important;
   }
-  #main-content .project-tile-rail:not([hidden]) {
-    grid-area:1 / 2;
-    position:sticky;
-    top:calc(var(--header-h,0px) + 8px);
+  #workspace-header:has(> .project-tile-rail:not([hidden])) {
+    --fall-header-accent: #742d3e;
+    row-gap: 9px;
+    padding-block: 9px 0;
+    background: var(--white);
   }
-  #main-content .project-tile-rail .sourcing-tabs {
-    position:static;
-    display:flex!important;
-    flex-direction:column;
-    gap:6px;
-    margin:0;
-    padding:0;
-    border:0;
-    background:transparent;
+  html[data-shell-appearance="dark"] #workspace-header:has(> .project-tile-rail:not([hidden])) {
+    --fall-header-accent: #e6a2b1;
   }
-  #main-content .project-tile-rail .sourcing-tabs [data-sourcing-tab] {
-    box-sizing:border-box;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:3px;
-    width:100%;
-    height:72px;
-    min-height:0;
-    margin:0;
-    padding:6px 8px;
-    border:1px solid var(--sourcing-rule);
-    border-radius:4px;
-    background:var(--color-surface);
-    color:var(--crisp-palette-ink);
-    font:600 12px/1.2 var(--crisp-body-font);
-    text-align:center;
-    white-space:normal;
+  #workspace-header:has(> .project-tile-rail:not([hidden])) #workspace-title {
+    font-size: calc(21px + var(--frame-step, 0px));
   }
-  #main-content .project-tile-rail .sourcing-tabs [data-sourcing-tab] > strong {
-    font:inherit;
-    overflow-wrap:normal;
-    word-break:normal;
+  #workspace-header:has(> .project-tile-rail:not([hidden])) .workspace-controls {
+    gap: 7px;
   }
-  #main-content .project-tile-rail .sourcing-tabs [data-sourcing-tab] > span:first-child {
-    margin:0;
-    color:var(--crisp-palette-accent);
-    font:600 10px/1 var(--mono);
-    letter-spacing:.08em;
-    font-variant-numeric:tabular-nums;
+  #workspace-header:has(> .project-tile-rail:not([hidden])) .workspace-controls :is(.workspace-theme, .workspace-appearance-trigger, .workspace-profile-trigger) {
+    border-color: transparent;
+    background: transparent;
   }
-  #main-content .project-tile-rail .sourcing-tabs [data-sourcing-tab]:hover {
-    border-color:var(--crisp-palette-accent);
+  #workspace-header:has(> .project-tile-rail:not([hidden])) .workspace-controls :is(.workspace-theme, .workspace-appearance-trigger, .workspace-profile-trigger):hover {
+    background: var(--paper);
   }
-  #main-content .project-tile-rail .sourcing-tabs [data-sourcing-tab][aria-selected="true"] {
-    border-color:color-mix(in srgb,var(--sourcing-rule) 55%,var(--crisp-palette-accent) 45%);
-    background:color-mix(in srgb,var(--color-surface) 90%,var(--crisp-palette-accent) 10%);
-    color:color-mix(in srgb,var(--crisp-palette-ink) 72%,var(--color-ink));
-    box-shadow:inset 2px 0 var(--crisp-palette-accent);
+  #workspace-header .workspace-controls .proposal-toolbar-download {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 10px;
+    margin-inline-end: 8px;
+    border: 1px solid #742d3e;
+    border-radius: 4px;
+    background: #742d3e;
+    color: #fff;
+    font: 600 12px/1.3 Inter, system-ui, sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  #workspace-header .proposal-toolbar-download::after {
+    position: absolute;
+    inset: 0 -9px 0 auto;
+    border-inline-end: 1px solid var(--line);
+    content: "";
+    pointer-events: none;
+  }
+  #workspace-header .proposal-toolbar-download svg {
+    --saqr-icon-ink: #fff;
+    --saqr-icon-accent: #fff;
+    width: 15px;
+    height: 15px;
+  }
+  #workspace-header .proposal-toolbar-download:hover {
+    background: #5d2031;
+  }
+  #workspace-header > .project-tile-rail {
+    grid-column: 1 / -1;
+    min-width: 0;
+    position: relative;
+    margin-inline: calc(-1 * var(--project-content-gutter));
+    padding-inline: var(--project-content-gutter);
+    border-top: 1px solid var(--line);
+    background: var(--white);
+    container-type: inline-size;
+  }
+  #workspace-header .project-section-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 18px;
+  }
+  #workspace-header .project-tile-rail .sourcing-tabs {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    align-items: stretch;
+    gap: 0 18px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  #workspace-header .project-tile-rail [data-sourcing-tab] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 37px;
+    margin: 0;
+    padding: 4px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 700 calc(12px + var(--frame-step, 0px) * .5)/1.3 Inter, system-ui, sans-serif;
+    text-align: left;
+    cursor: grab;
+  }
+  #workspace-header .project-assignments {
+    position: relative;
+    padding-inline-start: 12px;
+  }
+  #workspace-header .project-assignments::before {
+    position: absolute;
+    inset: 8px auto 8px 0;
+    border-inline-start: 1px solid var(--line);
+    content: "";
+  }
+  #workspace-header .project-assignments > summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 37px;
+    color: var(--ink);
+    font: 700 calc(12px + var(--frame-step, 0px) * .5)/1.3 Inter, system-ui, sans-serif;
+    list-style: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  #workspace-header .project-assignments > summary::-webkit-details-marker { display: none; }
+  #workspace-header .project-assignments > summary::after {
+    width: 5px;
+    height: 5px;
+    margin: -3px 3px 0 0;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  #workspace-header .project-assignments[open] > summary::after {
+    margin-top: 3px;
+    transform: rotate(225deg);
+  }
+  #workspace-header .project-assignments:is([open], [data-assignment-active]) > summary,
+  #workspace-header .project-assignments > summary:hover {
+    color: var(--fall-header-accent);
+  }
+  #workspace-header .project-assignments[data-assignment-active] > summary {
+    box-shadow: inset 0 -2px var(--fall-header-accent);
+  }
+  #workspace-header .project-assignments > summary:focus-visible {
+    outline: 2px solid var(--fall-header-accent);
+    outline-offset: -2px;
+  }
+  #workspace-header .project-assignment-options {
+    position: absolute;
+    z-index: 1;
+    inset: 100% auto auto 12px;
+    min-width: max-content;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--white);
+    box-shadow: 0 5px 15px #0002;
+  }
+  #workspace-header .project-assignment-options [data-sourcing-tab] {
+    width: 100%;
+    padding-inline: 10px;
+    border-radius: 3px;
+  }
+  #workspace-header .project-assignment-options [data-sourcing-tab]:is(:hover, [aria-current="page"]) {
+    color: var(--fall-header-accent);
+    background: color-mix(in srgb, var(--fall-header-accent) 8%, var(--white));
+  }
+  #workspace-header .project-tile-rail [data-sourcing-tab] > strong {
+    font: inherit;
+  }
+  #workspace-header .project-tile-rail [data-sourcing-tab] > span:first-child {
+    display: none;
+  }
+  #workspace-header .project-tile-rail [data-sourcing-tab]:is(:hover, [aria-selected="true"]) {
+    color: var(--fall-header-accent);
+  }
+  #workspace-header .project-tile-rail [data-sourcing-tab][aria-selected="true"] {
+    box-shadow: inset 0 -2px var(--fall-header-accent);
+  }
+  #workspace-header .project-tile-rail [data-sourcing-tab]:focus-visible,
+  #workspace-header .project-tile-rail .project-tile-drop {
+    outline: 2px solid var(--fall-header-accent);
+    outline-offset: -2px;
+  }
+  #workspace-header .project-tile-rail .project-tile-grip {
+    position: absolute;
+    inset: 1px auto auto 0;
+    font: 10px/1 system-ui;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #workspace-header .project-tile-rail [data-sourcing-tab]:is(:hover, :focus-visible) .project-tile-grip {
+    opacity: .65;
+  }
+  #workspace-header .project-tile-rail .project-tile-dragging {
+    opacity: .45;
+    cursor: grabbing;
+  }
+  @container (max-width: 590px) {
+    #workspace-header :is(.project-section-navigation, .project-tile-rail .sourcing-tabs) { column-gap: 11px; }
   }
 }
 @media print {
