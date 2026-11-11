@@ -30,7 +30,7 @@ window.MAAI_PROJECTS = {
       "code": "MAAI7501",
       "course": "Artificial Intelligence in Production",
       "owner": "Prof. Manzoor",
-      "ask": "Use Master v3.1 as the single active Production proposal and track the existing plan.",
+      "ask": "Use the Fall 2026 Final Proposal and its architecture annex as the single active proposal and track the existing plan.",
       "deliverable": "Proposal with 11 sections and a published rubric. File format, page limit and team size are not stated.",
       "deadline": "30 September 2026 · 00:00 (LMS display; timezone unspecified)",
       "status": "Fall 2026 Final Proposal adopted; study execution, submission and faculty acceptance unconfirmed.",
