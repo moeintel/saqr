@@ -1,7 +1,7 @@
 import {centreBanner, workstreamGroup, tableRegion, workstreamRowMenu} from './portfolio-table.js';
 import {nextAction} from './cases/presentation.js';
 import {renderDirectory,renderSupplierDirectory} from './directory.js';
-import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from './components/saved-search.js?v=20261017-command-final';
+import {renderSavedSearchForm, renderSavedSearchWorkspace, searchDefaults, normalizeSearchQuery} from './components/saved-search.js?v=20261017-command-final';
 import { buyerPlanningText, escapeHtml as e } from "./comparisons/table.js?v=20261009-integration-repairs";
 
 
@@ -164,12 +164,13 @@ export function renderPortfolioWorkspace(page, payload, options = {}) {
   const data = page === "cases" ? (payload?.data || summary) : payload?.data;
   const items = data?.items || [];
   const [title, description] = registerNames[page];
+  const searchState = options.searchState || {query:"",scope:searchDefaults(),status:"idle",groups:[]};
   const current=items.find(item=>item.id===options.expanded?.id);
   const detail=current?`<section class="portfolio-selected-record" aria-labelledby="portfolio-record-heading"><h2 id="portfolio-record-heading" tabindex="-1">${e(ref(current))} · ${e(recordColumns(page,current)[0])}</h2>${recordDetail(page,current,options.expanded,options)}</section>`:'';
-  return `<div class="portfolio-workspace centre-workspace" data-page="${e(page)}" data-search-active="${Boolean(normalizeSearchQuery(options.searchState?.query))}">
-    ${centreBanner({page, title, description, metrics: bannerMetrics(summary, data, page), fixture: summary?.data_class === 'fixture'})}
+  return `<div class="portfolio-workspace centre-workspace" data-page="${e(page)}" data-search-active="${Boolean(normalizeSearchQuery(searchState.query))}">
+    ${centreBanner({page, title, description, metrics: bannerMetrics(summary, data, page), fixture: summary?.data_class === 'fixture', search: renderSavedSearchForm(searchState,'portfolio-search-input',{hero:true})})}
     ${supplierTabs || (page === 'cases' ? caseViews(options) : '')}
-    ${renderSavedSearch(options.searchState || {query:"",scope:searchDefaults(),status:"idle",groups:[]})}
+    ${renderSavedSearchWorkspace(searchState)}
     <div class="portfolio-controls">${portfolioFilters(options)}
     <label class="portfolio-category-filter workstreams-filter-popover" id="register-category" style="position-anchor: --register-category" popover>Category<select data-portfolio-category><option value="">All categories</option>${(options.categories||[]).map(c=>`<option value="${e(c.id)}" ${options.categoryId===c.id?'selected':''}>${e(c.name)}${c.archived_at?' · Archived':''}</option>`).join('')}</select></label></div>
     ${environmentBar(summary, options.error)}

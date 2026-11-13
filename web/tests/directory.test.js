@@ -81,6 +81,9 @@ test('directory-first view shows native totals, one search and saved labels with
  assert.match(html,/Saved suppliers<\/dt><dd>61<\/dd>/);assert.match(html,/aria-label="Needs review: 53">53</);assert.match(html,/Private to you/);
  assert.match(html,/1–1 of 1/);assert.match(html,/Needs review/);
  assert.equal((html.match(/id="supplier-directory-query"/g)||[]).length,1);
+ assert.match(html,/<header class="centre-banner"[^>]*>[\s\S]*?<form id="supplier-directory-filter"[^>]*data-directory-filter[\s\S]*?id="supplier-directory-query"[\s\S]*?<\/form>\s*<dl class="centre-metrics"/);
+ assert.match(html,/<select form="supplier-directory-filter" name="review"/);
+ assert.match(html,/<select form="supplier-directory-filter" name="page_size"/);
  assert.doesNotMatch(html,/Supplier records|Current quotations|NEEDS BUYER|616/);
  const missing={...supplierRow,fields:{'Supplier Name':'Unknown review'}};
  assert.match(renderSupplierDirectory(supplierState({items:[missing]}),{principal}),/data-needs-review="false">Not recorded/);

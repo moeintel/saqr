@@ -86,12 +86,24 @@ export function renderSearchFilters(scope) {
     <label>State<select name="state">${options([['','All states'],['needs_buyer','Needs buyer'],['running','Case processing'],['queued','Queued'],['waiting','Waiting'],['blocked','Blocked'],['ready','Decision ready'],['recorded','Recorded'],['not_started','Not started'],['stopped','Stopped']],scope.state)}</select></label>
   </form>`;
 }
-export function renderSavedSearch(state,inputId='portfolio-search-input') {
+export function renderSavedSearchForm(state,inputId='portfolio-search-input',{hero=false}={}) {
+  const help=`<span class="saved-search-help"><button type="button" aria-label="About saved-record search" aria-describedby="${e(inputId)}-hint">i</button><span id="${e(inputId)}-hint" class="saved-search-hint" role="tooltip">Searches saved records only. Market discovery remains a controlled case action.</span></span>`;
+  const input=`<input id="${e(inputId)}" data-saved-search-input name="q" type="search" value="${e(state.query)}" aria-describedby="${e(inputId)}-hint" placeholder="Case, supplier, quotation or evidence">`;
+  const label=`<label for="${e(inputId)}">Search saved sourcing records</label>`;
+  const controls='<button type="submit">Search</button><button type="button" data-search-clear>Clear</button>';
+  return `<form class="portfolio-search${hero?' centre-hero-search':''}" data-saved-search-form role="search" aria-label="Search saved sourcing records">${hero
+    ? `<span class="centre-sr-only">${label}</span><div><span class="centre-search-field">${input}${help}</span>${controls}</div>`
+    : `<div class="saved-search-label">${label}${help}</div><div>${input}${controls}</div>`}</form>`;
+}
+export function renderSavedSearchWorkspace(state,toolbar='') {
   const active=Boolean(normalizeSearchQuery(state.query));
   return `<section class="saved-search-root" data-saved-search aria-label="Search saved sourcing records">
-    <div class="page-toolbar"><form class="portfolio-search" data-saved-search-form role="search" aria-label="Search saved sourcing records"><div class="saved-search-label"><label for="${e(inputId)}">Search saved sourcing records</label><span class="saved-search-help"><button type="button" aria-label="About saved-record search" aria-describedby="${e(inputId)}-hint">i</button><span id="${e(inputId)}-hint" class="saved-search-hint" role="tooltip">Searches saved records only. Market discovery remains a controlled case action.</span></span></div><div><input id="${e(inputId)}" data-saved-search-input name="q" type="search" value="${e(state.query)}" aria-describedby="${e(inputId)}-hint" placeholder="Case, supplier, quotation or evidence"><button type="submit">Search</button><button type="button" data-search-clear>Clear</button></div></form></div>
+    ${toolbar}
     <div data-search-workspace${active?'':' hidden'}>${renderSearchFilters(state.scope)}<div data-search-results aria-live="polite" aria-atomic="false" aria-busy="${['loading','loadingMore'].includes(state.status)}">${renderSearchResults(state)}</div></div>
   </section>`;
+}
+export function renderSavedSearch(state,inputId) {
+  return renderSavedSearchWorkspace(state,`<div class="page-toolbar">${renderSavedSearchForm(state,inputId)}</div>`);
 }
 export function renderSearchResults(state) {
   if(!normalizeSearchQuery(state.query))return '';

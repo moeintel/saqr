@@ -44,6 +44,7 @@ export function beforeFallCourseMap(){
  return bytes;
 }
 const retainedInputs={
+  'web/src/components/saved-search.js': {file:'docs/history/governance/portfolio-centre-2026-11-12/before/saved-search.js',sha256:'2ea8aaf606bede3e41b7dce288dc95b239a7aa6002a488b4fe25844f717640a1'},
   'web/tests/directory.test.js': {file:'docs/history/governance/portfolio-centre-2026-11-12/before/directory.test.js',sha256:'62ae1514087b17e7c1abe6c546ff4ebb94d623d461dfe132db223441539f4ef9'},
   // The approved sidebar rename preserves the exact test input used by dated audits.
   'web/tests/sidebar-layout.test.js': {file:'docs/history/governance/capstone-autopilot-2026-11-04/sidebar-layout-before.test.js.gz',sha256:'eb12c04230efc1d1fe47f5e49c03e62d7ceb3c1f51f246051ab67c33191a1cef',gzip:true},
