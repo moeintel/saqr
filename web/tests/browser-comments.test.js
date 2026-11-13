@@ -41,6 +41,8 @@ test('each portfolio preserves honest counts, full accessible row values, filter
   for(const page of ['cases','suppliers','quotations','knowledge']){
     const html=renderPortfolioWorkspace(page,{summary:{counts:{cases:1},data_class:'recorded'},data:{items:[item],total:1,counts:{}}},{supplierView:'cases'});
     assert.match(html,/class="centre-banner" data-banner-page="(?:cases|suppliers|quotations|knowledge)"/);
+    assert.match(html,/<header class="centre-banner"[^>]*>[\s\S]*?<form class="portfolio-search centre-hero-search"[^>]*>[\s\S]*?data-saved-search-input[\s\S]*?<\/form>\s*<dl class="centre-metrics"/);
+    assert.equal((html.match(/data-saved-search-input/g)||[]).length,1);
     assert.match(html,/<\/header>\s*(?:<nav[^>]+>[\s\S]*?<\/nav>\s*)?<section class="saved-search-root"/);
     assert.match(html,/name="data_class"/);assert.match(html,/Labelled fixture/);
     assert.match(html,/class="workstreams-ref">PR-001<\/td>/);

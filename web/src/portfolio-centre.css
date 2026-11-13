@@ -20,42 +20,36 @@ html[data-appearance="dark"] .centre-workspace {
 }
 
 #workspace-content .portfolio-workspace.centre-workspace { display: block; }
-#workspace-content .portfolio-workspace.centre-workspace[data-search-active="true"] > .centre-banner { display: block !important; }
-.centre-workspace .centre-banner {
+#workspace-content .centre-workspace .centre-banner {
   position: relative;
   isolation: isolate;
-  display: block;
-  min-height: 224px;
+  display: flex;
+  align-items: center;
+  min-height: 252px;
   margin: 0 0 14px;
   overflow: hidden;
-  padding: 22px 24px;
+  padding: 22px 24px 18px;
   border: 1px solid #263e56;
   border-radius: 5px;
   background: #1c354f;
   color: #fbf9f4;
   font-family: system-ui, sans-serif;
 }
+#workspace-content .portfolio-workspace.centre-workspace[data-search-active="true"] > .centre-banner { display: flex !important; }
 .centre-banner-art {
   position: absolute;
   z-index: -1;
   inset: 0 0 0 auto;
-  width: 65%;
+  width: 72%;
   height: 100%;
-  background: url('./assets/portfolio-centre.webp') 59% center / cover no-repeat;
-  mask-image: linear-gradient(90deg, transparent, #000 40%);
+  background: var(--centre-illustration, url('./assets/portfolio-centre.webp')) var(--centre-image-position, 65%) center / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent 1%, #000 50%);
 }
-[data-banner-page="suppliers"] { --centre-illustration: url('./assets/portfolio-suppliers.webp'); }
-[data-banner-page="quotations"] { --centre-illustration: url('./assets/portfolio-quotations.webp'); }
-[data-banner-page="knowledge"] { --centre-illustration: url('./assets/portfolio-knowledge.webp'); }
-[data-banner-page]:not([data-banner-page="cases"]) .centre-banner-art {
-  width: 61%;
-  background:
-    var(--centre-illustration) right 13% center / auto 96% no-repeat,
-    radial-gradient(ellipse at 74% 50%, #5b798e 0, #2c4a62 43%, transparent 75%);
-  mask-image: linear-gradient(90deg, transparent, #000 36%);
-}
-[data-banner-page="knowledge"] .centre-banner-art { background-size: min(91%, 520px) auto, auto; }
-.centre-banner-copy { width: min(57%, 520px); }
+[data-banner-page="cases"] { --centre-image-position: 59%; }
+[data-banner-page="suppliers"] { --centre-illustration: url('./assets/portfolio-suppliers-panorama.webp'); }
+[data-banner-page="quotations"] { --centre-illustration: url('./assets/portfolio-quotations-panorama.webp'); }
+[data-banner-page="knowledge"] { --centre-illustration: url('./assets/portfolio-knowledge-panorama.webp'); }
+.centre-banner-copy { width: min(75%, 440px); }
 .centre-banner .centre-kicker {
   color: #d3e3ef;
   font: 600 10px/1.35 ui-monospace, monospace;
@@ -63,14 +57,14 @@ html[data-appearance="dark"] .centre-workspace {
   text-transform: uppercase;
 }
 #workspace-content .centre-workspace .centre-banner .centre-banner-title {
-  margin: 5px 0 6px;
+  margin: 0 0 6px;
   color: #fff;
   font: 700 clamp(25px, 2.55vw, 36px)/1.1 system-ui, sans-serif;
   letter-spacing: -.04em;
   text-transform: none;
 }
-.centre-banner p { max-width: 42ch; margin: 0; color: #edf2f6; font-size: 13px; line-height: 1.45; }
-.centre-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.centre-banner p { max-width: 44ch; margin: 0; color: #edf2f6; font-size: 13px; line-height: 1.45; }
+.centre-metrics { width: min(100%, 400px); display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
 .centre-metrics > div { position: relative; flex: 1 1 70px; display: flex; flex-direction: column-reverse; justify-content: start; min-width: 0; padding: 6px 0; border-top: 1px solid #dbe5ef56; }
 .centre-metrics dt { color: #e2eaf2; font-size: 10px; line-height: 1.2; }
 .centre-metrics dd { margin: 0 0 3px; color: #fff; font: 700 22px/1.05 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
@@ -102,16 +96,13 @@ html[data-appearance="dark"] .centre-workspace {
   white-space: nowrap;
 }
 #workspace-content .workstreams-tabs button:is([aria-current="page"],[aria-pressed="true"]) { color: var(--register-action); border-bottom-color: var(--register-action); }
-#workspace-content .centre-workspace > .saved-search-root {
+#workspace-content .centre-workspace > .saved-search-root:has([data-search-workspace]:not([hidden])) {
   margin: 0;
   padding: 7px 10px;
   border: 1px solid var(--register-rule);
   background: var(--register-surface);
 }
-#workspace-content .centre-workspace > .workstreams-tabs + .saved-search-root { border-top: 0; }
-#workspace-content .centre-workspace > .saved-search-root .portfolio-search { max-width: 520px; }
-#workspace-content .centre-workspace .portfolio-search input { min-height: 30px; }
-#workspace-content .centre-workspace .portfolio-search button { min-height: 30px; }
+#workspace-content .centre-workspace > .saved-search-root [data-search-workspace][hidden] { display: none; }
 
 #workspace-content .centre-workspace .portfolio-controls {
   margin: 0;
@@ -272,7 +263,8 @@ html[data-appearance="dark"] .centre-workspace {
 
 #workspace-content .centre-workspace .supplier-directory { margin: 0; padding: 0; border: 0; background: transparent; }
 #workspace-content .centre-workspace .supplier-search { margin: 0 0 10px; padding: 7px 10px; border: 1px solid var(--register-rule); border-top: 0; background: var(--register-surface); }
-#workspace-content .centre-workspace .supplier-search :is(input,select,button) { min-height: 29px; }
+#workspace-content .centre-workspace .supplier-search > label:first-of-type { flex: 0 1 auto; }
+#workspace-content .centre-workspace .supplier-search :is(select,button) { min-height: 29px; }
 #workspace-content .centre-workspace .supplier-table-scroll .workstreams-table .supplier-review { display: inline; min-height: 0; padding: 0; border: 0; background: none; font-size: inherit; }
 #workspace-content .centre-workspace .supplier-table-scroll .workstreams-table th > button { justify-content: space-between; min-height: 19px; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 #workspace-content .centre-workspace .supplier-table-scroll .workstreams-table .supplier-number { font-size: 11px; }
@@ -280,13 +272,13 @@ html[data-appearance="dark"] .centre-workspace {
 .centre-workspace .knowledge-directory-table th:last-child { width: 260px; }
 #workspace-content .centre-workspace .knowledge-record-actions button:not(.workstreams-name) { min-height: 22px; padding: 1px 5px; margin-inline-end: 3px; font-size: 11px; }
 @media (max-width: 800px) {
-  .centre-workspace .centre-banner { padding: 16px; }
-  .centre-banner-art { width: 60%; opacity: .65; }
+  #workspace-content .centre-workspace .centre-banner { padding: 17px; }
+  .centre-banner-art { width: 76%; mask-image: linear-gradient(90deg, transparent, #000 69%); }
   .centre-banner-copy { width: 70%; }
 }
 @media (max-width: 520px) {
-  .centre-banner-copy { width: 92%; }
-  .centre-banner-art { opacity: .27; }
+  .centre-banner-copy { width: 100%; }
+  .centre-banner-art { width: 100%; opacity: .3; }
 }
 
 #workspace-content .centre-workspace .workstreams-row-menu:popover-open { left: auto; right: anchor(right, 50%); }
@@ -317,34 +309,68 @@ html[data-appearance="dark"] .centre-workspace {
   min-height: 0;
 }
 #workspace-content .centre-workspace .workstreams-table .portfolio-category small { display: block; margin: 0; }
-#workspace-content .centre-workspace > .saved-search-root .portfolio-search {
+#workspace-content .centre-banner .centre-hero-search {
   position: relative;
-  padding-right: 30px;
-}
-#workspace-content .centre-workspace > .saved-search-root .saved-search-label {
-  position: absolute;
-  top: 3px;
-  right: 2px;
-  min-height: 0;
-  margin: 0;
-  z-index: 1;
-}
-#workspace-content .centre-workspace > .saved-search-root .saved-search-label > label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+  display: block;
+  width: min(100%, 400px);
+  margin: 16px 0 0;
   padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
-#workspace-content .centre-workspace > .saved-search-root .portfolio-search input,
-#workspace-content .centre-workspace > .saved-search-root .portfolio-search button:not(.saved-search-help button) {
-  height: 32px;
-  min-height: 32px;
-  padding-block: 3px;
-  font-size: 12px;
+#workspace-content .centre-banner .centre-hero-search > div {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+#workspace-content .centre-banner .centre-search-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+#workspace-content .centre-banner .centre-search-field .saved-search-help {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+}
+#workspace-content .centre-banner .centre-hero-search .saved-search-help > button {
+  color: #425665;
+  border-color: #a9bbcc;
+}
+#workspace-content .centre-banner .centre-hero-search .saved-search-hint {
+  inset: calc(100% + 8px) 0 auto auto;
+  width: 220px;
+}
+#workspace-content .centre-banner .centre-hero-search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid #e9e4dc;
+  border-radius: 4px;
+  background: #fbf9f4;
+  color: #192d3d;
+  font: 400 13px/1.4 system-ui, sans-serif;
+}
+#workspace-content .centre-banner .centre-search-field input[type="search"] { padding-right: 32px; }
+#workspace-content .centre-banner .centre-hero-search input[type="search"]::placeholder { color: #5b6470; }
+#workspace-content .centre-banner .centre-hero-search > div:has(input:placeholder-shown) > [data-search-clear] { display: none; }
+#workspace-content .centre-banner .centre-hero-search > div > button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #dbaeb9;
+  border-radius: 4px;
+  background: #742d3e;
+  color: #fff;
+  font: 650 12px/1.2 system-ui, sans-serif;
+}
+#workspace-content .centre-banner .centre-hero-search > div > button[type="button"] {
+  background: #1c354f;
+  border-color: #a9bbcc;
+}
+#workspace-content .centre-banner .centre-hero-search :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 #workspace-content .centre-workspace .portfolio-filters > label:not([popover]) {
   flex: 0 1 auto;
