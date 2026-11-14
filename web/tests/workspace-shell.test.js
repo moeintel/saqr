@@ -29,7 +29,7 @@ test('one persistent header owns all global controls, with content actions retai
  assert.equal((shell.match(/data-workspace-theme/g)||[]).length,1);
  for(const content of [renderSourcingDesk([]),renderIntroduction(),renderUsageWorkspace({roles:['buyer']}),renderSettingsCenter({section:'appearance'}),...['cases','suppliers','quotations','knowledge'].map(p=>renderPortfolioWorkspace(p))])assert.doesNotMatch(content,/data-workspace-theme|data-workspace-profile|<h1/);
  for(const path of ['index.html','ai-project/index.html']){const html=read(path);assert.equal((html.match(/id="workspace-header"/g)||[]).length,1);assert.equal((html.match(/id="workspace-navigation"/g)||[]).length,1);assert.match(html,/workspace-shell.css/);}
- assert.match(renderSourcingDesk([]),/<h2 class="command-section-title" id="command-cases-heading">Your cases <span class="count">0<\/span><\/h2>/);
+ assert.match(renderSourcingDesk([]),/<h2 id="command-cases-heading">Buyer actions<\/h2>/);
 });
 test('both workspace shells share the Strata display font for titles and section headings',()=>{
  const stylesheets=['index.html','ai-project/index.html'].map(path=>read(path).match(/href="([^"]+workspace-shell\.css[^"]*)"/)?.[1]);
@@ -64,6 +64,11 @@ test('current-case renderer shows every loaded case and retains selection',()=>{
  assert.equal(closed.count,8);assert.equal((closed.markup.match(/data-case=/g)||[]).length,8);assert.equal(closed.moreText,undefined);
  assert.equal((open.markup.match(/data-case=/g)||[]).length,8);assert.match(open.markup,/data-case="case-6"[^>]*aria-current="page"/);assert.equal(open.moreText,undefined);
  assert.equal(JSON.stringify(cases),before);assert.equal(currentCaseView(cases.slice(0,4)).count,4);
+});
+test('only the saved Command rail uses the current case handoff',()=>{
+ assert.match(currentCaseView(cases,{compact:true}).markup,/data-command-handoff/);
+ for(const options of [{},{compact:true,scenario:true},{compact:true,project:true}])
+  assert.doesNotMatch(currentCaseView(cases,options).markup,/data-command-handoff/);
 });
 test('missing case data is explicit and saved titles and IDs remain inert in both shells',()=>{
  const unavailable=currentCaseView([],{error:'offline'});assert.equal(unavailable.count,'Unavailable');assert.match(unavailable.markup,/Saved cases unavailable/);assert.equal(currentCaseView([]).count,0);

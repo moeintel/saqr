@@ -1,5 +1,13 @@
 # Saqr implementation status
 
+## Buyer workspace usability · 14 November 2026
+
+Command places full case titles and direct buyer actions above the specialist roster. All cases preserves the selected record scope. The compact colored specialist headers show the current case and its next action above chat. The case register distinguishes pending replies, incomplete comparisons and decision-ready packages.
+
+The Engage specialist opens the exact message in the same supplier thread as the inbox. Review reply and Continue draft appear together when both apply. Quotations shows the change from the previous quoted amount and opens the saved revision history within the register.
+
+Local browser checks covered brief focus, reply and Decision handoffs, all five specialist views, shared threads, unsent draft access and quotation history. Supplier sending stayed disabled and the outbox remained empty.
+
 ## Specialist headers on localhost:4363 · 14 November 2026
 
 The top page header uses the standard theme background with compact spacing. The specialist header and case controls use the active specialist palette. The workspace uses less padding and shows a compact case title row. The saved fixture title is **R6 Scholar Research Robot Arms**. Browser verification covered Lead, Research, Qualification, Comparison and Outreach with the same case, and exercised Case overview, Case details and Review case requirements. The 1,142 web tests, syntax and build passed.

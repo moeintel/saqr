@@ -1,6 +1,7 @@
 import {capabilityOf} from './roles.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import {decisionIsStale, escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
+import {supplierThreadParams,visibleThreadSupplier} from '../engage/thread-link.js';
 
 const symbols = {method:'method',setup:'settings',sources:'sources',record:'saved',connection:'connections',inspect:'search',review:'warning',verified:'complete',authority:'locked',message:'messages'};
 export function workSymbol(name) {
@@ -10,18 +11,19 @@ export function workSymbol(name) {
 const titles = {brief:'Purchasing brief',research:'Research findings',qualification:'Supplier checks',outreach:'Supplier correspondence',comparison:'Offer review'};
 const textValue = value => Array.isArray(value) ? value.join(', ') : value == null ? 'Not recorded' : String(value);
 const row = (title, detail, status='', attributes='', glyph='') => {
-  const tag = attributes ? 'button' : 'div';
-  return `<${tag} class="sheet-row" ${attributes?`type="button" ${attributes}`:''}>${glyph?workSymbol(glyph):''}<span class="sheet-row-copy"><strong>${e(title)}</strong><small>${e(detail)}</small></span>${status?`<em>${e(status)}</em>`:''}${attributes?'<span class="sheet-row-arrow" aria-hidden="true">↗</span>':''}</${tag}>`;
+  const tag = attributes.startsWith('href=') ? 'a' : attributes ? 'button' : 'div';
+  return `<${tag} class="sheet-row" ${tag==='button'?'type="button" ':''}${attributes}>${glyph?workSymbol(glyph):''}<span class="sheet-row-copy"><strong>${e(title)}</strong><small>${e(detail)}</small></span>${status?`<em>${e(status)}</em>`:''}${attributes?'<span class="sheet-row-arrow" aria-hidden="true">↗</span>':''}</${tag}>`;
 };
 const tools = stage => stage === 'research' ? 'research-work-tools' : 'agent-work-tools';
 const current = stage => stage === 'research' ? 'research-current-work' : 'agent-current-work';
-const action = (stage,label,extra='') => `<button type="button" class="sheet-primary" data-agent-section="${tools(stage)}" ${extra}>${e(label)}<span aria-hidden="true">→</span></button>`;
+const action = (stage,label,style='sheet-primary') => `<button type="button" class="${style}" data-agent-section="${tools(stage)}">${e(label)}<span aria-hidden="true">→</span></button>`;
+const needsReplyReview = message => message.direction==='inbound'&&message.status==='needs_review';
 
 // Presentation of saved records only. No new assessment, model request or sourcing action.
 export function sheetModel(data,stage,supplierId=null) {
   const requirements=data.requirements?.requirements||[],suppliers=data.suppliers||[];
   const stopped=data.status==='stopped';
-  let summary='',metrics=[],rows=[],label='Review current work',note='',status='Review';
+  let summary='',metrics=[],rows=[],label='Review current work',note='',status='Review',threadHref;
   if(stage==='brief') {
     const open=(data.questions||[]).filter(q=>!['answered','resolved','closed'].includes(q.status));
     summary=requirements.length?'Confirmed requirements guide supplier enquiries.':'Prepare and confirm what suppliers must provide.';
@@ -52,13 +54,24 @@ export function sheetModel(data,stage,supplierId=null) {
     label='Review supplier checks';note='A failed must-have condition blocks fit. Earlier checks stay in the saved case.';
     status=gates.some(g=>g.status==='fail')?'Blocked':gates.some(g=>g.status==='unknown')?'Evidence needed':gates.length?'Checked':'To check';
   } else if(stage==='outreach') {
-    const messages=(data.messages||[]).filter(m=>!supplierId||m.supplier_id===supplierId);
-    const open=messages.filter(m=>m.direction==='inbound'&&m.status==='needs_review');
+    const threadSuppliers=new Map(suppliers.filter(s=>visibleThreadSupplier(data,s)).map(s=>[s.id,s]));
+    const messages=(data.messages||[]).filter(m=>(!suppliers.length||threadSuppliers.has(m.supplier_id))&&(!supplierId||m.supplier_id===supplierId));
+    const open=messages.filter(needsReplyReview);
     const savedWording=(data.drafts||[]).some(d=>['rfq','clarification'].includes(d.surface)&&['proposed','applied'].includes(d.status)&&(!supplierId||d.supplier_id===supplierId));
-    summary=suppliers.length?'Keep supplier questions, replies and open terms together. Review wording before a permitted send.':'Add a supplier to prepare questions and keep its correspondence in this case.';
+    const href=(id,message)=>`?${supplierThreadParams(data.data_label,id,message,data.id)}`;
+    const next=open.at(-1);
+    const latestDraft=(data.drafts||[]).find(d=>threadSuppliers.has(d.supplier_id)&&['rfq','clarification'].includes(d.surface)&&d.status==='proposed'&&!d.applied_at);
+    const selected=next?.supplier_id||supplierId||latestDraft?.supplier_id||messages.at(-1)?.supplier_id||threadSuppliers.keys().next().value;
+    if(threadSuppliers.has(selected))threadHref=href(selected,next?.id);
+    summary=suppliers.length?'Use Engage to review supplier replies and continue unsent drafts.':'Add a supplier to prepare questions and keep its correspondence in this case.';
     metrics=[[suppliers.length,'suppliers'],[messages.length,'messages'],[open.length,'replies to review']];
-    rows=messages.slice(-3).reverse().map(m=>row(m.subject,m.direction==='inbound'?'Supplier reply':'Outgoing message',m.status==='needs_review'?'Needs review':m.status||'Saved',`data-agent-section="${tools(stage)}"`,'message'));
-    label=suppliers.length?'Review correspondence':'Add a supplier';note='Drafting sends nothing. Purchases and commercial commitments stay with you.';
+    const recent=[...open.toReversed(),...messages.filter(m=>!needsReplyReview(m)).reverse()].slice(0,3);
+    rows=recent.map(m=>row(
+      m.subject,[threadSuppliers.get(m.supplier_id)?.name,m.direction==='inbound'?'Supplier reply':'Outgoing message'].filter(Boolean).join(' · '),
+      m.status==='needs_review'?'Needs review':m.status||'Saved',
+      threadSuppliers.has(m.supplier_id)&&m.id?`href="${e(href(m.supplier_id,m.id))}" data-open-engage-thread`:'','message'));
+    label=threadHref?'Open supplier thread':suppliers.length?'Prepare wording':'Add a supplier';
+    note='Drafting sends nothing. Purchases and commercial commitments stay with you.';
     status=open.length?'Needs review':messages.length||savedWording?'Saved':'Not started';
   } else if(stage==='comparison') {
     const all=(data.agent_analyses||[]).filter(a=>capabilityOf(a)==='comparison');
@@ -85,20 +98,22 @@ export function sheetModel(data,stage,supplierId=null) {
       label='Review another offer';
     }
   }
-  return {title:titles[stage],summary,metrics,rows,label:stopped?'Review saved work':label,note,status:stopped?'Stopped':status};
+  return {title:titles[stage],summary,metrics,rows,label:stopped&&!threadHref?'Review saved work':label,note,status:stopped?'Stopped':status,threadHref};
 }
 
 export function renderWorkingSheet(data,stage,supplierId=null,health={}) {
   const m=sheetModel(data,stage,supplierId),r=data.research;
   const running=stage==='research'&&data.status!=='stopped'&&['running','queued'].includes(r?.status);
-  const next=running?`<button type="button" class="sheet-primary" data-research-control="pause">Pause research${renderFamilyIcon('paused',{size:18})}</button>`:action(stage,m.label);
+  const next=running?`<button type="button" class="sheet-primary" data-research-control="pause">Pause research${renderFamilyIcon('paused',{size:18})}</button>`:
+    m.threadHref?`<a class="sheet-primary" href="${e(m.threadHref)}" data-open-engage-thread>${e(m.label)}<span aria-hidden="true">→</span></a>`:action(stage,m.label);
+  const wording=m.threadHref?action(stage,'Prepare wording','sheet-back'):'';
   const connected=health.search?.configured??Boolean(health.search?.provider&&health.search.provider!=='unconfigured');
   const connection=stage==='research'&&!connected?'<p class="sheet-connection-note">Live web search is not connected. Saved records remain available.</p>':'';
   const decisionLabel = data.completion?.tender_scoring ? 'Review tender scoring and comparison'
     : data.latest_decision_package || data.quotations?.length ? 'Open decision' : '';
   const decision = stage==='comparison'&&decisionLabel
     ? `<button type="button" class="text-button" data-case="${e(data.id)}" data-view="decision">${decisionLabel} →</button>` : '';
-  return `<section id="${current(stage)}" class="sheet-view sheet-current" data-sheet-view><p class="sheet-summary">${e(m.summary)}</p><dl class="sheet-metrics">${m.metrics.map(([value,label])=>`<div><dd>${e(value)}</dd><dt>${e(label)}</dt></div>`).join('')}</dl><div class="sheet-rows">${m.rows.join('')||`<p class="sheet-empty">${stage==='qualification'?'No current supplier checks saved.':stage==='outreach'?'No supplier correspondence saved.':stage==='comparison'?'No current offer lines to display.':'Current results will appear here as they are saved.'}</p>`}</div><div class="sheet-next">${connection}${decision}${next}<p>${e(m.note)}</p></div></section>`;
+  return `<section id="${current(stage)}" class="sheet-view sheet-current" data-sheet-view><p class="sheet-summary">${e(m.summary)}</p><dl class="sheet-metrics">${m.metrics.map(([value,label])=>`<div><dd>${e(value)}</dd><dt>${e(label)}</dt></div>`).join('')}</dl><div class="sheet-rows">${m.rows.join('')||`<p class="sheet-empty">${stage==='qualification'?'No current supplier checks saved.':stage==='outreach'?'No supplier correspondence saved.':stage==='comparison'?'No current offer lines to display.':'Current results will appear here as they are saved.'}</p>`}</div><div class="sheet-next">${connection}${decision}${next}${wording}<p>${e(m.note)}</p></div></section>`;
 }
 
 export function renderSheetHeader(data,stage,supplierId=null) {

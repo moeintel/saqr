@@ -43,38 +43,28 @@ test('New sourcing request remains visible on Command, specialist and portfolio 
  assert.match(source,/if\(!state.health\?\.goal_first_entry\)\{\$\('request-dialog'\)\.showModal\(\);return;\}/);
  assert.match(source,/state.deskAgent='brief';state.agentEntry='new'/);
 });
-test('Current cases is a visible navigation list and is absent from the sidebar',()=>{
- const nav=renderWorkspaceNavigation(),html=renderSourcingDesk(records(10));
- assert.doesNotMatch(nav,/Current cases|id="case-list"|id="case-list-more"|case-list-motion/);
- assert.doesNotMatch(html,/id="command-case-list-more"/);
- assert.match(html,/id="command-current-cases" aria-label="Saved sourcing cases"/);
+test('buyer actions stay in Command and the existing sidebar is unchanged',()=>{
+ const nav=renderWorkspaceNavigation(),html=renderSourcingDesk([item({open_question_count:1})]);
+ assert.doesNotMatch(nav,/Buyer actions|id="case-list"|case-list-motion/);
+ assert.match(html,/id="command-current-cases" aria-label="Cases with buyer actions"/);
  assert.doesNotMatch(source,/bindSidebarCaseMotion|sidebarCaseMotion|toggleSidebarCases/);
  assert.doesNotMatch(navigation,/api\.|fetch\(|setInterval|setTimeout|requestAnimationFrame|persist|savePreference|\.sort\(/);
- assert.ok(html.indexOf('aria-label="Current cases"')<html.indexOf('Recent activity'));
+ assert.ok(html.indexOf('Buyer actions')<html.indexOf('Recent activity'));
 });
-test('Current cases retains the full saved list beside the region-filtered map',()=>{
- const saved=[item({id:'dubai',title:'Dubai request',location:{region:'dubai'},run:{status:'blocked'}}),item({id:'abudhabi',title:'Abu Dhabi request',location:{region:'abu_dhabi'},run:{status:'waiting'}})];
- const html=renderSourcingDesk(saved,{region:'Dubai',filter:'Needs you'});
- assert.doesNotMatch(html,/case-ticker|pause-case-ticker/);assert.match(html,/Your cases/);assert.match(renderWorkspaceNavigation(),/id="new-request"/);
- const list=html.match(/id="command-current-cases"[\s\S]*?<\/nav>/)?.[0];
- assert.match(list,/Dubai request/);assert.match(list,/Abu Dhabi request/);
- const scenario=renderSourcingDesk(saved,{mode:'scenario'});assert.match(scenario,/data-desk-case="scenario-/);assert.doesNotMatch(scenario,/case-ticker/);
-});
-
-
-test('Command supplies all saved cases to the height-fit preview with the full count and All cases destination',()=>{
- for(const count of [0,1,2,3,10,30]){
-  const saved=records(count),before=JSON.stringify(saved),html=renderSourcingDesk(saved);
-  const list=html.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
-  const shown=[...list.matchAll(/data-case="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(shown,saved.map(c=>c.id));
-  assert.match(html,new RegExp(`<span class="count">${count}<\/span>`));
-  assert.match(html,/data-action="all-cases"/);
-  if(count) assert.ok(html.includes(`View all ${count} cases`));
-  assert.equal(JSON.stringify(saved),before);
- }
- const scenario=renderSourcingDesk([],{mode:'scenario'}),list=scenario.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
- assert.equal((list.match(/data-desk-case="scenario-/g)||[]).length,10);
+test('Command prioritizes buyer actions and preserves access to the full register',()=>{
+ const saved=records(11).map(record=>({...record,open_question_count:1}));
+ const decision=item({id:'ready',status:'decision_ready',latest_decision_package:{status:'decision_ready',is_stale:false,comparison:[]}});
+ const inactive=item({id:'stopped',status:'stopped',replies_needing_review:3});
+ const html=renderSourcingDesk([...saved,decision,inactive],{region:'Dubai',filter:'Needs you'});
+ const list=html.match(/id="command-current-cases"[\s\S]*?<\/ul>/)[0];
+ assert.equal((list.match(/data-command-handoff/g)||[]).length,6);
+ assert.match(list,/Review the brief/);
+ assert.match(list,/data-case="ready"[^>]+Review decision/);
+ assert.doesNotMatch(list,/data-case="stopped"/);
+ assert.match(html,/6 of 12 cases with an action/);
+ assert.match(html,/data-action="all-cases">All cases/);
+ const scenario=renderSourcingDesk([],{mode:'scenario'}),scenarioList=scenario.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
+ assert.equal((scenarioList.match(/data-desk-case="scenario-/g)||[]).length,10);
  assert.match(scenario,/View all 10 cases/);
 });
 

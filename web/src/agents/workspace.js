@@ -9,6 +9,7 @@ import {tokenDigits,formatTokens} from '../components/token-counts.js';
 import {formatReply, renderPending, renderMessage, renderChatInput, renderConversationHeading, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation, renderAssistanceStatus, conversationFailure} from './conversation.js?v=20261011-icon-placement';
 import { agentAvatar, avatarEdit } from './personas.js?v=20261017-command-final';
 import { escapeHtml as e } from "../comparisons/table.js?v=20261009-integration-repairs";
+import {commandCaseDestination,decisionState,nextAction} from '../cases/presentation.js';
 
 // Capability desks are distinct tools; the owner roster comes from the shared contract.
 export const AGENTS = [
@@ -158,7 +159,33 @@ export function renderAgentNewConversation(stage,options={}) {
   if(!AGENTS.some(agent=>agent.stage===stage))return '';
   return `<section class="agent-launcher agent-new-conversation agent-start-stable" aria-labelledby="agent-composer-heading"><header><h3 id="agent-composer-heading">${e(startQuestions[stage])}</h3>${startHelp(stage)}</header>${renderAgentStartControls(stage,options)}</section>`;
 }
-export function renderAgentHeader(data, stage, values={}, health={}, {inlineBrief=false}={}) {
+function specialistNextAction(data, stage, supplierId) {
+  const action=nextAction(data), decision=decisionState(data);
+  const button=(label,attributes)=>`<button type="button" class="agent-next-action" ${attributes}>${e(label)} →</button>`;
+  if (data.status==='stopped') return button(action.label,'data-view="evidence"');
+  if (action.view==='requirements'||(data.goal_first&&!data.goal_first.confirmed_requirement_version)) {
+    return data.goal_first?button('Review the brief','data-goal-action="requirements"'):button(action.label,'data-view="requirements"');
+  }
+  const destination=commandCaseDestination(stage==='outreach'&&supplierId
+    ? {...data,messages:data.messages?.filter(message=>message.supplier_id===supplierId)}
+    : data);
+  if (destination.view==='engage') {
+    const params=new URLSearchParams({...destination,case_id:data.id});
+    return `<a class="agent-next-action" href="?${e(params)}" data-open-engage-thread>Review supplier reply →</a>`;
+  }
+  if (decision.key==='ready') return button('Review decision','data-view="decision"');
+  if (stage==='comparison'&&data.latest_decision_package) return button('Review comparison','data-view="decision"');
+  if (action.action==='open-workflow'&&!data.goal_first) return button(action.label,'data-action="open-workflow"');
+  if (action.view&&action.view!==`agent-${stage}`) {
+    return button(action.label,`data-view="${e(action.view)}"${action.supplierId?` data-supplier="${e(action.supplierId)}"`:''}`);
+  }
+  if (stage==='brief'&&data.goal_first) return button('Review requirements','data-goal-action="requirements"');
+  const labels={brief:'Review requirements',research:'Review research',qualification:'Review supplier checks',outreach:'Prepare wording',comparison:'Review an offer'};
+  const tools=stage==='research'?'research-work-tools':'agent-work-tools';
+  return button(labels[stage],`data-agent-section="${tools}"`);
+}
+
+export function renderAgentHeader(data, stage, values={}, health={}, {inlineBrief=false,supplierId=null}={}) {
   const agent=AGENTS.find(item=>item.stage===stage), r=data.research;
   const turns=(data.agent_conversations||[]).filter(item=>capabilityOf(item)===stage);
   const pending=turns.some(requestIsActive);
@@ -177,7 +204,7 @@ export function renderAgentHeader(data, stage, values={}, health={}, {inlineBrie
   const area=data.goal_first?.context_fields?.research_area;
   const confirmedArea=area?.status==='known'?area.value:null;
   const strip=inlineBrief?`<span>Working v${data.goal_first.draft_version}${data.goal_first.confirmed_requirement_version?` · requirements v${data.goal_first.confirmed_requirement_version}`:' · Requirements not confirmed'}</span><button type="button" class="text-button" data-goal-action="details" aria-controls="goal-case-editor">Case details</button>`:null;
-  return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" ${!active&&!attention&&!stopped?'hidden':''} data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header>${capabilityTabs(stage,{caseId:data.id})}<div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||confirmedArea||'Area not confirmed':confirmedArea||data.jurisdiction||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}</div>`;
+  return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" ${!active&&!attention&&!stopped?'hidden':''} data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header>${capabilityTabs(stage,{caseId:data.id})}<div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||confirmedArea||'Area not confirmed':confirmedArea||data.jurisdiction||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}${specialistNextAction(data,stage,supplierId)}</div>`;
 }
 function advisorySource(data,id) {
   if(!data?.goal_first)return null;

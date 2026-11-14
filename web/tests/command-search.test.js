@@ -73,9 +73,9 @@ test('late overview read cannot replace an active search',async()=>{let resolve;
 test('explicit missing supplier renders an unavailable state rather than a different supplier',()=>{const record={id:'c1',title:'Saved case',suppliers:[{id:'s1',name:'First supplier'}],quotations:[],messages:[],evidence:[],drafts:[],conditions:[],questions:[],supplier_checks:[]};const html=renderTab(record,'suppliers','missing');assert.match(html,/no longer available/i);assert.doesNotMatch(html,/id="supplier-detail"/);});
 
 
-test('saved search precedes the case rail and specialists without duplicating counts or actions',()=>{
- const html=renderSourcingDesk([{id:'c1',status:'active',title:'Saved case'}]);
- const top=html.indexOf('class="command-topbar"'),overview=html.indexOf('class="command-case-panel command-case-rail"'),search=html.indexOf('id="command-saved-search"'),specialists=html.indexOf('class="command-specialists"');
+test('saved search sits before buyer actions and specialists without duplicate controls',()=>{
+ const html=renderSourcingDesk([{id:'c1',status:'active',title:'Saved case',open_question_count:1}]);
+ const top=html.indexOf('class="command-buyer-actions command-topbar"'),overview=html.indexOf('class="command-buyer-list"'),search=html.indexOf('id="command-saved-search"'),specialists=html.indexOf('class="command-specialists"');
  const heading=html.indexOf('id="command-cases-heading"');
  assert.ok(top>=0&&top<heading&&heading<search&&search<overview&&overview<specialists);
  assert.equal((html.match(/id="command-current-cases"/g)||[]).length,1);

@@ -31,7 +31,7 @@ test('Quotations renders offer rows with distinct source, revision and decision 
   assert.match(markup,/35 days/);
   assert.match(markup,/Total unstated.*AED 100 \/ unit/s);
   assert.match(markup,/thread=cedar&amp;record=cedar-reply&amp;data_class=fixture">Original reply/);
-  assert.match(markup,/supplier=cedar&amp;quotation=cedar2">Revisions/);
+  assert.match(markup,/supplier=cedar&amp;quotation=cedar2" data-offer-history="cedar2">Revisions/);
   assert.equal((markup.match(/case=robot&amp;view=decision">Decision/g)||[]).length,2);
   assert.match(markup,/Reply unlinked/);
   assert.match(markup,/Research &lt;robot&gt; arms/);

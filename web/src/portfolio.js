@@ -18,6 +18,9 @@ const dateTime = (value) => {
 };
 
 function stateLabel(item) {
+  if (item.status!=='stopped'&&item.execution?.state!=='stopped'&&
+      !item.execution?.case_processing&&!item.execution?.lease_expired&&Number(item.replies_needing_review)>0)
+    return 'Reply needs review';
   const checkId=item.run?.state?.goal_check?.id;
   if(item.execution?.state==='queued'&&item.run?.status==='queued'&&typeof checkId==='string'&&checkId&&!['queued','running'].includes(item.agent_activity?.research?.status))return 'Check queued';
   return item.execution?.label || item.execution?.state?.replaceAll("_", " ") || "Not started";

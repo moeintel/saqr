@@ -54,7 +54,7 @@ test('five specialist workspaces expose their own jobs; only commercial uses the
   const outreach=renderTab(data,'agent-outreach');
   assert.match(outreach,/Add the supplier/);
   const populated=renderTab({...data,suppliers:[{id:"s",name:"Example",website:"https://example.com"}]},"agent-outreach");
-  assert.match(populated,/Messages currently go to the local test mailbox/);
+  assert.match(populated,/data-open-engage-thread>Open supplier thread/);
   for(const html of [brief,research,qualification,outreach]) assert.doesNotMatch(html,/agent-document-form/);
   assert.match(renderAgentWorkspace(data,'comparison'),/agent-document-form/);
 });
