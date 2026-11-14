@@ -515,6 +515,8 @@ class CaseRepository:
         stage = "research" if research_active else run.get("stage")
         processing = bool(status == "running" and lease and lease > as_of)
         lease_expired = bool(status == "running" and lease and lease <= as_of)
+        decision = case.get("latest_decision_package") or {}
+        current_decision_status = None if decision.get("is_stale") else decision.get("status")
         if case.get("status") == "stopped":
             state = "stopped"
             processing = False
@@ -522,12 +524,21 @@ class CaseRepository:
             state = status
         elif processing:
             state = "running"
-        elif case.get("latest_decision_package") and not case["latest_decision_package"].get("is_stale"):
+        elif current_decision_status == "decision_ready":
             state = "ready"
-        elif run or case.get("agent_activity"):
+        elif run or case.get("agent_activity") or current_decision_status:
             state = "recorded"
         else:
             state = "not_started"
+        label = state.replace("_", " ").title()
+        if processing:
+            label = f"Case processing · last recorded stage: {stage}"
+        elif lease_expired:
+            label = f"Execution unconfirmed · recovery needed · last recorded stage: {stage}"
+        elif state == "ready":
+            label = "Decision ready"
+        elif state == "recorded" and current_decision_status == "incomplete":
+            label = "Comparison incomplete"
         return {
             "state": state,
             "case_processing": processing,
@@ -537,13 +548,7 @@ class CaseRepository:
             "confirmed_executing_capability": "research" if research_active and processing else None,
             "lease_until": lease,
             "updated_at": execution.get("updated_at") or case.get("updated_at"),
-            "label": (
-                f"Case processing · last recorded stage: {stage}"
-                if processing else (
-                    f"Execution unconfirmed · recovery needed · last recorded stage: {stage}"
-                    if lease_expired else state.replace("_", " ").title()
-                )
-            ),
+            "label": label,
         }
 
     @staticmethod
@@ -1122,7 +1127,7 @@ class CaseRepository:
             (case_id,),
         )
         case["messages"] = self.database.fetch_all(
-            "SELECT * FROM messages WHERE case_id=? ORDER BY created_at", (case_id,)
+            "SELECT * FROM messages WHERE case_id=? ORDER BY created_at,rowid", (case_id,)
         )
         case["questions"] = self.database.fetch_all(
             "SELECT * FROM unresolved_questions WHERE case_id=? ORDER BY created_at",

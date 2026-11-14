@@ -9,6 +9,7 @@ import {renderSavedSearch, searchDefaults, normalizeSearchQuery} from "../compon
 import {
   caseBucket,
   currentTitle,
+  decisionState,
   label,
   nextAction,
   workState,
@@ -585,6 +586,37 @@ export function sourcingDeskHeading() {
   return {title:'Your sourcing command',description:'Work with a specialist, or let the Lead coordinate your case.'};
 }
 
+function buyerAction(item) {
+  if(item.status==='stopped')return null;
+  const replies=Number(item.replies_needing_review||0);
+  if(replies)return {item,kind:'reply',state:replies===1?'Reply needs review':`${replies} replies need review`,label:'Review supplier reply'};
+  if(Number(item.open_question_count||0))return {item,kind:'brief',state:'Buyer question open',label:'Review the brief'};
+  if(decisionState(item).key==='ready')return {item,kind:'decision',state:'Decision ready',label:'Review decision'};
+  if(item.run?.status==='needs_buyer'||item.run?.status==='blocked')
+    return {item,kind:'exception',state:'Buyer input needed',label:'Open case'};
+  return null;
+}
+
+function renderBuyerActions(cases, savedSearch, error) {
+  const actions=orderedCases(cases).map(buyerAction).filter(Boolean);
+  const ready=actions.filter(({kind})=>kind==='decision');
+  const attention=actions.filter(({kind})=>kind!=='decision');
+  const preview=[...attention.slice(0,ready.length?5:6),...ready].slice(0,6);
+  const rows=preview.map(({item,kind,state,label:action})=>`
+    <li class="command-buyer-row">
+      <div class="command-buyer-case"><span>${escape(item.display_reference||item.id.slice(-8).toUpperCase())}</span><strong>${escape(currentTitle(item))}</strong></div>
+      <span class="command-buyer-state" data-kind="${kind}">${escape(state)}</span>
+      <button type="button" class="text-button command-buyer-action" data-case="${escape(item.id)}" data-command-handoff aria-label="${escape(action)}: ${escape(currentTitle(item))}">${escape(action)} <span aria-hidden="true">→</span></button>
+    </li>`).join('');
+  const count=actions.length>preview.length?`<small>${preview.length} of ${actions.length} cases with an action</small>`:'';
+  return `<section class="command-buyer-actions command-topbar" aria-labelledby="command-cases-heading">
+    <header class="command-buyer-heading"><h2 id="command-cases-heading">Buyer actions</h2><button class="text-button" type="button" data-action="all-cases">All cases <span aria-hidden="true">↗</span></button></header>
+    ${savedSearch}
+    <div class="command-buyer-list">${rows?`<ul id="command-current-cases" aria-label="Cases with buyer actions">${rows}</ul>${count}`:
+      `<p>${error?'Saved cases unavailable. Retry loading above.':cases.length?'No buyer actions are pending.':'No saved cases yet.'}</p>`}</div>
+  </section>`;
+}
+
 export function renderSourcingDesk(cases, view = {}, loadError = null) {
   const options = normalizeView(view, loadError);
   const sourceCases = options.mode === "scenario" ? SCENARIO_CASES : currentRecordedCases(cases, options.summary);
@@ -595,7 +627,10 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
   const rows = orderedCases(sourceCases, options.filter)
     .filter(item => options.region === "all" || recordedEmirate(item) === options.region)
     .filter(item => options.mode === "recorded" || options.agent === "all" || recordedAgentStep(item, options.agent));
-  const currentCases=currentCaseView(options.mode==='scenario'?sourceCases:options.launchCases||cases,{currentId:options.caseId,error:options.loadError,scenario:options.mode==='scenario',compact:true});
+  const currentCases=options.mode==='scenario'?currentCaseView(sourceCases,{currentId:options.caseId,scenario:true,compact:true}):null;
+  const savedCases=options.launchCases||cases;
+  const actionClass=options.searchState?.scope?.data_class||(savedCases.length&&savedCases.every(item=>item.data_label==='development_fixture')?'fixture':'recorded');
+  const actionCases=savedCases.filter(item=>(item.data_label==='development_fixture')===(actionClass==='fixture'));
   const explicitRegions = Object.values(regions).reduce((sum, count) => sum + count, 0);
   const focus = focusContent(sourceCases, agents, options);
   const selectedCase = sourceCases.find(item => item.id === options.caseId);
@@ -620,12 +655,12 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
     <div class="command-entry">
-    <aside class="command-topbar" aria-labelledby="command-cases-heading">
+    ${currentCases?`<aside class="command-topbar" aria-labelledby="command-cases-heading">
       <header class="command-cases-heading"><h2 class="command-section-title" id="command-cases-heading">Your cases <span class="count">${currentCases.count}</span></h2></header>
       <div class="command-case-body">${savedSearch}<section class="command-case-panel command-case-rail" aria-label="Current cases">
       <nav class="command-current-list" id="command-current-cases" aria-label="Saved sourcing cases">${currentCases.markup}</nav>
       <footer><button class="text-button" data-action="all-cases" type="button" aria-label="View all cases">${typeof currentCases.count === "number" && currentCases.count > 0 ? `View all ${currentCases.count} cases` : "All cases"} <span aria-hidden="true">↗</span></button></footer>
-    </section></div></aside>
+    </section></div></aside>`:renderBuyerActions(actionCases,savedSearch,options.loadError)}
     <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Four sourcing agents"><header class="command-panel-head"><div><h2 class="command-section-title" id="agent-roster-heading" tabindex="-1">Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: ownerOf(options.agent) === agent.role && options.mode === "recorded" && !options.agentRoster, unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])), {panel:specialistPanel,expanded:options.mode === "recorded" && agents.some(agent=>agent.role===ownerOf(options.agent)) && !options.agentRoster})}</section>
     </div>
     <header class="command-map-heading"><h2 class="command-section-title">Your sourcing landscape</h2>${renderMapControls("compact")}</header>

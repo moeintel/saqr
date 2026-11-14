@@ -1,4 +1,5 @@
 import { decisionIsStale, escapeHtml as escape } from "../comparisons/table.js?v=20261009-buyer-context-2";
+import {supplierThreadParams,visibleThreadSupplier} from '../engage/thread-link.js';
 
 export const label = (value) =>
   String(value || "").replaceAll("_", " ").replaceAll("-", " ");
@@ -204,6 +205,19 @@ export function decisionState(caseData) {
   };
 }
 
+export function commandCaseDestination(caseData) {
+  if (caseData.status === "stopped") return { view: "desk" };
+  const supplierIds = new Set((caseData.suppliers || [])
+    .filter(supplier => visibleThreadSupplier(caseData,supplier))
+    .map(supplier => supplier.id));
+  const reply = (caseData.messages || []).findLast(message =>
+    message.direction === "inbound" && message.status === "needs_review" && supplierIds.has(message.supplier_id));
+  if (reply) return Object.fromEntries(supplierThreadParams(caseData.data_label,reply.supplier_id,reply.id));
+  if (firstOpenQuestion(caseData)||Number(caseData.open_question_count||0)>0)
+    return {view:"requirements"};
+  return { view: decisionState(caseData).key === "ready" ? "decision" : "desk" };
+}
+
 export function workState(caseData) {
   const run = caseData.run;
   if (caseData.status === "stopped")
@@ -217,6 +231,8 @@ export function workState(caseData) {
     const names = {prepared:"Research ready to start",answer_ready:"Research answer saved",queued:"Research queued",running:"Research in progress",paused:"Research paused",changed:"Research needs review",needs_detail:"Research needs your input",failed:"Research needs attention",ready_for_qualification:"Research saved for qualification"};
     return {key:research.status,label:names[research.status] || `Research · ${label(research.status)}`,tone:["failed","needs_detail","changed"].includes(research.status)?"warning":"neutral"};
   }
+  if (decision.key === "incomplete" && !["queued", "running", "waiting", "needs_buyer", "blocked"].includes(run?.status))
+    return { ...decision, label: "Comparison incomplete" };
   if (!run) return { key: "not_recorded", label: "No run recorded", tone: "neutral" };
   const labels = {
     queued: "Current check queued",

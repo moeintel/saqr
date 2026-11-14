@@ -30,6 +30,7 @@ import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderBadgeMetricsPopout, renderAgentBadgeDetails, renderBadgeAutonomyPopout, renderBadgeAuthorityEditor, renderBadgeConnectionsPopout, renderAgentContext } from "./agents/badges.js?v=20261017-command-final";
 import { currentTitle, renderCaseFacts, renderTab, requirementRow } from "./cases/workspace.js?v=20261017-command-final";
 import {
+  commandCaseDestination,
   decisionState,
   label,
   workState,
@@ -1076,7 +1077,9 @@ function renderDeskAgent() {
   if (sharedSearchVisible() && getSavedSearch().active()) getSavedSearch().submit();
 }
 function openDeskCases() {
-  if (state.deskMode !== "scenario") return openPortfolio("cases").catch(showError);
+  if (state.deskMode !== "scenario") return openPortfolio("cases",true,{
+    dataClass:state.portfolioDataClass,query:'',region:'',stage:'',state:'',
+  }).catch(showError);
   if (!canNavigate()) return;
   state.filter = "All"; state.deskRegion = "all"; state.deskAgent = "all";
   renderDesk(); updateUrl("replace");
@@ -1309,12 +1312,14 @@ function openEngage(params=new URLSearchParams(), navigate=true) {
   showPage('engage');
   return engageInbox.open(params.get('folder')||(params.get('view')==='quotations'?'quotations':'action'),{
     navigate,dataClass,group:params.get('group'),query:params.get('q'),selected:params.get('thread'),target:params.get('record'),
+    caseId:params.get('case_id'),
   });
 }
 function syncEngageNavigation(view, mode) {
   const params=new URLSearchParams({view:'engage',folder:view.folder});
   if(view.group!=='case') params.set('group',view.group);
-  if(view.dataClass==='fixture') params.set('data_class','fixture');
+  if(view.dataClass==='fixture'||view.caseId) params.set('data_class',view.dataClass);
+  if(view.caseId) params.set('case_id',view.caseId);
   if(view.query) params.set('q',view.query);
   if(view.selected) params.set('thread',view.selected);
   if(view.target) params.set('record',view.target);
@@ -1429,7 +1434,8 @@ function applyDeskParams(params) {
   state.deskAgent=params.get('agent')||'all';state.agentEntry=['new','cases'].includes(params.get('entry'))?params.get('entry'):'lobby';
   state.deskCase=params.get('selected_case')||'all';
   state.filter=validDeskFilter(params.get('map_state')||(params.get('view')==='desk'?params.get('state'):null));
-  restoreSearch(params.get('q')||'',{data_class:params.get('data_class')||'recorded',region:legacyMap?null:params.get('region'),stage:params.get('stage'),state:params.get('view')==='desk'&&['All','Needs you','In progress','Ready','Waiting'].includes(params.get('state'))?null:params.get('state')});
+  const fixturesOnly=state.cases.length&&state.cases.every(item=>item.data_label==='development_fixture');
+  restoreSearch(params.get('q')||'',{data_class:params.get('data_class')||(fixturesOnly?'fixture':'recorded'),region:legacyMap?null:params.get('region'),stage:params.get('stage'),state:params.get('view')==='desk'&&['All','Needs you','In progress','Ready','Waiting'].includes(params.get('state'))?null:params.get('state')});
 }
 function validDeskFilter(value) {
   return ["All", "Needs you", "In progress", "Ready", "Waiting"].includes(value) ? value : "All";
@@ -2170,13 +2176,21 @@ function handleSettingsSubmit(form) {
   if(operations[kind]) settingsMutation('Research record saved.',operations[kind]);
 }
 
-async function openCase(id, requested = "desk", navigate = true, supplierId = null, recordTarget = null) {
+async function openCase(id, requested = "desk", navigate = true, supplierId = null, recordTarget = null, {commandHandoff = false} = {}) {
   if (navigate && !canNavigate()) return;
   const epoch = ++state.openEpoch;
   const editEpoch = state.editEpoch;
   const [data, knowledge] = await Promise.all([api.getCase(id), api.getKnowledge(id)]);
   if (epoch !== state.openEpoch) return;
   if (editEpoch !== state.editEpoch) { toast("Navigation paused because you started editing. Your edits are still here."); return; }
+  if (commandHandoff) {
+    const destination = commandCaseDestination(data);
+    if (destination.view === "engage") {
+      state.dirty = false;
+      return openEngage(new URLSearchParams(destination), navigate);
+    }
+    requested = destination.view;
+  }
   const target=recordTarget||(supplierId?{kind:'supplier',case_id:id,supplier_id:supplierId}:null);
   const resolved=target?validateRecordTarget(data,target):null;
   if(resolved){if(recordTarget)requested=resolved.tab;supplierId=resolved.supplier;}
@@ -2199,7 +2213,7 @@ async function openCase(id, requested = "desk", navigate = true, supplierId = nu
   await refreshCases({ silent: true });
   if(epoch!==state.openEpoch || state.current?.id!==id)return;
   const targetSection = { requirements: "requirements-editor", authority: "case-authority", activity: "case-activity", knowledge: "reusable-knowledge" }[requested];
-  if (targetSection) revealCaseSection(targetSection);
+  if (targetSection && revealCaseSection(targetSection)) return;
   $('workspace-title').setAttribute('tabindex','-1');
   if(recordTarget) revealRecordTarget(recordTarget);
   else if(!inlineAgentCase()){$('workspace-title').setAttribute('tabindex','-1');$('workspace-title').focus({preventScroll:true});}
@@ -2262,6 +2276,7 @@ function revealCaseSection(id) {
   target.setAttribute("tabindex", "-1");
   target.scrollIntoView({ block: "start" });
   target.focus({ preventScroll: true });
+  return true;
 }
 
 function workScroll(id) {const root=$(id);return root?.querySelector?.('.sheet-viewport')||root;}
@@ -2579,7 +2594,8 @@ async function contentClick(event) {
     return;
   }
   if(button.dataset.agentSection) {
-    const pane=button.closest('.agent-work-column');
+    const pane=button.closest('.agent-work-column')||
+      (button.classList?.contains('agent-next-action')?button.closest('.agent-workspace')?.querySelector('.agent-work-column'):null);
     if(!pane)return;
     const research=pane.id==='research-work-scroll';
     const inspection=$(research?'research-inline-inspection':'agent-inline-inspection');
@@ -3119,7 +3135,8 @@ function bindEvents() {
     if (control.dataset.action === 'appearance-settings') { openSettings('personal',true,null,'appearance'); return; }
     if (control.dataset.case) {
       try {
-        await openCase(control.dataset.case, control.dataset.view || "desk", true, control.dataset.supplier || null);
+        await openCase(control.dataset.case, control.dataset.view || "desk", true, control.dataset.supplier || null,
+          null, {commandHandoff: control.hasAttribute('data-command-handoff')});
       } catch(error) {showError(error);}
     }
     else if (control.dataset.deskMode) {
@@ -3203,6 +3220,13 @@ function bindEvents() {
   });
   $("case-facts").addEventListener("click", (event) => contentClick(event).catch(showError));
   $("tab-content").addEventListener("click", (event) => {
+    const engageLink=event.target.closest('a[data-open-engage-thread]');
+    if (engageLink) {
+      if (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+      event.preventDefault();
+      Promise.resolve(openEngage(new URL(engageLink.href).searchParams)).catch(showError);
+      return;
+    }
     const person = event.target.closest("[data-person]");
     if (person) {
       if (state.busy || state.dirty) { toast("Finish your edits before changing the companion appearance."); return; }

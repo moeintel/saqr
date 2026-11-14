@@ -20,6 +20,7 @@ def quote_summary(row, *, as_of):
     offer = read_json(row.pop("commercial_json")) or {}
     terms = read_json(row.pop("terms_json")) or {}
     row["quoted_grand_total"] = offer.get("quoted_grand_total")
+    row["quoted_total_basis"] = offer.get("quoted_total_basis", "unknown")
     if row["currency"] == "UNKNOWN":
         row["currency"] = None
     validity = quotation_validity({**row, "commercial": offer, "terms": terms}, as_of=as_of)
@@ -81,8 +82,15 @@ def inbox(repository, writable, *, data_class, folder, q, limit, cursor):
             for quote in repository.database.fetch_all(scope + f"""
                 SELECT q.id,q.case_id,q.supplier_id,q.revision,q.created_at,q.currency,q.unit_price,
                        q.lead_time_days,q.valid_until,q.terms_json,q.commercial_json,q.serial_number,
+                       prior.revision AS prior_revision,prior.currency AS prior_currency,
+                       prior.commercial_json AS prior_commercial_json,
                        {QUOTE_REPLY} AS source_message_id
                 FROM quotations q JOIN suppliers_in_scope s USING(case_id,supplier_id)
+                LEFT JOIN quotations prior ON prior.id=(
+                    SELECT p.id FROM quotations p
+                    WHERE p.case_id=q.case_id AND p.supplier_id=q.supplier_id AND p.revision<q.revision
+                    ORDER BY p.revision DESC LIMIT 1
+                )
                 WHERE q.revision=(SELECT max(r.revision) FROM quotations r
                                   WHERE r.case_id=q.case_id AND r.supplier_id=q.supplier_id)
             """, (*case_ids, fixture, fixture)):
@@ -125,7 +133,17 @@ def inbox(repository, writable, *, data_class, folder, q, limit, cursor):
     now = clock()
     for item in page:
         if "offer" in item:
-            quote_summary(item["offer"], as_of=now)
+            offer = quote_summary(item["offer"], as_of=now)
+            prior_revision = offer.pop("prior_revision")
+            prior_currency = offer.pop("prior_currency")
+            prior = read_json(offer.pop("prior_commercial_json")) or {}
+            if prior_revision is not None:
+                offer["prior_quote"] = {
+                    "revision": prior_revision,
+                    "currency": None if prior_currency == "UNKNOWN" else prior_currency,
+                    "quoted_grand_total": prior.get("quoted_grand_total"),
+                    "quoted_total_basis": prior.get("quoted_total_basis", "unknown"),
+                }
     return dict(as_of=as_of, data_class=data_class, filters=filters,
                 counts={"replies_needing_review": pending}, items=page, total=len(items), next_cursor=next_cursor)
 

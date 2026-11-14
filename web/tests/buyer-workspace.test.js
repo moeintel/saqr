@@ -222,7 +222,7 @@ test("regional command presents recorded cases and the next real action", () => 
   });
   const html = renderSourcingDesk([item]);
   assert.equal(sourcingDeskHeading([item]).title,'Your sourcing command');
-  assert.match(html, /Current cases/);
+  assert.match(html, /Buyer actions/);
   assert.doesNotMatch(html, /Needs your attention/);
   assert.match(html, /Your sourcing specialists/);
   assert.match(html, /Sourcing Lead/);
@@ -369,7 +369,7 @@ test("recorded cases remain the truthful default, including a load failure", () 
   assert.match(html, /Explore illustrative scenario/);
   assert.match(html, /Saved cases could not be loaded/);
   assert.match(html, /Saved cases unavailable/);
-  assert.match(html, /<span class="count">Unavailable<\/span>/);
+  assert.doesNotMatch(html, /No buyer actions are pending/);
   assert.doesNotMatch(html, /10 illustrative cases/);
 });
 

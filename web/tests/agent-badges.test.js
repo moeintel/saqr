@@ -72,7 +72,7 @@ test('Command presents one set of four specialists before the map in visual and 
   const firstVisit = renderSourcingDesk([]);
   assert.match(firstVisit, /No saved cases yet/);
   assert.match(firstVisit, /data-agent-new="brief"/);
-  assert.match(firstVisit, /Current cases/);
+  assert.match(firstVisit, /Buyer actions/);
   assert.doesNotMatch(firstVisit, /command-overview-hero/);
 });
 

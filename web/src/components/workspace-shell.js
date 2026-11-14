@@ -127,7 +127,7 @@ export function currentCaseView(cases=[],{currentId=null,error=null,project=fals
       ? `<span class="case-preview-reference">${e(reference)}</span><strong>${e(title)}</strong><i class="status-dot ${e(work.tone)}" aria-hidden="true"></i><span class="saved-search-hint" role="tooltip" aria-hidden="true">${e(details)}</span>`
       : `<span class="status-dot ${e(work.tone)}"></span><span><strong>${e(title)}</strong><small>${e(work.label)} · ${e(suppliers)}</small></span>`;
     const attrs=`${scenario?'data-desk-case':'data-case'}="${e(item.id)}" title="${e(details)}"${compact?` aria-label="${e(details)}"`:''} aria-current="${currentId===item.id?'page':'false'}"`;
-    return project?`<a ${attrs} href="/?case=${encodeURIComponent(item.id)}&amp;view=desk">${content}</a>`:`<button type="button" class="command-list-row" ${attrs}>${content}</button>`;
+    return project?`<a ${attrs} href="/?case=${encodeURIComponent(item.id)}&amp;view=desk">${content}</a>`:`<button type="button" class="command-list-row" ${attrs}${compact&&!scenario?' data-command-handoff':''}>${content}</button>`;
   }).join('') || `<p class="case-list-empty">${error?'Saved cases unavailable. Use Retry loading above.':'No saved cases yet.'}</p>`;
   return {markup,count:error&&!cases.length?'Unavailable':cases.length};
 }

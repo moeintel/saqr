@@ -181,3 +181,38 @@ html[data-agent-focus="true"] #workspace #command-agent-panel .command-agent-pan
 html[data-agent-focus="true"] #workspace #command-agent-panel .agent-brief-strip {
   padding-inline: 10px 7px;
 }
+
+html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-workspace > .agent-brief-strip {
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  padding-block: 2px 5px;
+}
+
+html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-brief-strip > span {
+  flex: 1 1 12em;
+}
+
+html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-brief-strip .agent-next-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  border: 1px solid var(--specialist-header-button-fill);
+  border-radius: 4px;
+  padding: 3px 8px;
+  color: var(--specialist-header-role-on);
+  background: var(--specialist-header-button-fill);
+  font-size: calc(10px + var(--reading-step, 0px) * .5);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-brief-strip .agent-next-action:is(:hover,:focus-visible) {
+  filter: brightness(.9);
+}
+
+html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-brief-strip .agent-next-action:focus-visible {
+  outline: 2px solid var(--specialist-header-trim);
+  outline-offset: 2px;
+}

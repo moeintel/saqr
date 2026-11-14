@@ -36,7 +36,7 @@ test('all page families offer the same controls without moving existing page act
     for(const label of ['Profile &amp; start page','Settings','Appearance','About Saqr']) assert.ok(html.includes(label));
     assert.match(html,/Use light appearance/);
   }
-  assert.match(command,/<h2 class="command-section-title" id="command-cases-heading">Your cases <span class="count">0<\/span><\/h2>/);
+  assert.match(command,/<h2 id="command-cases-heading">Buyer actions<\/h2>/);
   assert.doesNotMatch(command,/<header class="command-welcome">/);
   assert.match(pages[3],/Refresh current Settings records/);
   assert.match(pages[4],/Search saved sourcing records/);

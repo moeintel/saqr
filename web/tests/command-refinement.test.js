@@ -11,7 +11,7 @@ const item = overrides => ({id:'case-next',title:'Event suppliers',description:'
   jurisdiction:'UAE',status:'active',data_label:'user_supplied',suppliers:[],questions:[],quotations:[],
   requirements:{requirements:[]},execution:{case_processing:false},...overrides});
 
-test('first visit keeps four direct agents and one empty case rail without repeated onboarding',()=>{
+test('first visit keeps four direct agents and one empty action list',()=>{
   const html=renderSourcingDesk([]);
   assert.equal(sourcingDeskHeading([]).title,'Your sourcing command');
   assert.match(html,/No saved cases yet/);
@@ -20,13 +20,13 @@ test('first visit keeps four direct agents and one empty case rail without repea
   assert.doesNotMatch(html,/Create your first case|command-onboarding|Source and assignment details/);
 });
 
-test('current cases replace attention rows, preserve saved order and escape case names',()=>{
- const records=[item({id:'first',title:'Event <script> & dinner'}),item({id:'second'})];
- const html=renderSourcingDesk(records),list=html.match(/<nav class="command-current-list"[\s\S]*?<\/nav>/)[0];
- assert.match(list,/data-case="first"/);assert.ok(list.indexOf('data-case="first"')<list.indexOf('data-case="second"'));
- assert.match(list,/Event &lt;script&gt; &amp; dinner/);assert.doesNotMatch(list,/<script>/);
- assert.doesNotMatch(html,/Needs your attention|command-work-row/);
- assert.ok(html.indexOf('Current cases')<html.indexOf('Recent activity'));
+test('buyer actions escape complete case names and sit above the specialists',()=>{
+ const records=[item({id:'first',title:'Event <script> & dinner',replies_needing_review:1}),item({id:'idle'})];
+ const html=renderSourcingDesk(records),list=html.match(/<ul id="command-current-cases"[\s\S]*?<\/ul>/)[0];
+ assert.match(list,/data-case="first" data-command-handoff/);
+ assert.match(list,/Event &lt;script&gt; &amp; dinner/);
+ assert.doesNotMatch(list,/<script>|data-case="idle"/);
+ assert.ok(html.indexOf('Buyer actions')<html.indexOf('Your sourcing specialists'));
 });
 
 test('compact map uses direct region controls while the full map retains the selector and unique IDs',()=>{
@@ -65,7 +65,7 @@ test('failed loading cannot masquerade as a successful first visit',()=>{
   const html=renderSourcingDesk([],{},'Connection unavailable');
   assert.doesNotMatch(html,/Start with what you need|Create your first case/);
   assert.match(html,/data-action="retry-cases"/);
-  assert.match(html,/<span class="count">Unavailable<\/span>/);
+  assert.match(html,/Saved cases unavailable/);
   assert.match(html,/Region counts are unavailable until case records load/);
   assert.match(html,/Abu Dhabi · case records unavailable/);
   assert.doesNotMatch(html,/No recorded work/);
@@ -188,11 +188,13 @@ test('halo stagger survives the important animation override in both map views',
 });
 
 
-test('current-case rows retain quoted titles and honest saved work metadata',()=>{
- const html=renderSourcingDesk([item({title:'Event "Dinner" & stage'})]);
- const row=html.match(/<button type="button" class="command-list-row"[\s\S]*?<\/button>/)[0];
- assert.match(row,/Event &quot;Dinner&quot; &amp; stage/);assert.match(row,/title="/);assert.match(row,/aria-current="false"/);
- assert.match(row,/Suppliers not reported/);assert.doesNotMatch(row,/undefined/);
+test('buyer action rows retain quoted titles and label the real action',()=>{
+ const html=renderSourcingDesk([item({title:'Event "Dinner" & stage',open_question_count:1})]);
+ const row=html.match(/<li class="command-buyer-row">[\s\S]*?<\/li>/)[0];
+ assert.match(row,/Event &quot;Dinner&quot; &amp; stage/);
+ assert.match(row,/Buyer question open/);
+ assert.match(row,/aria-label="Review the brief: Event/);
+ assert.doesNotMatch(row,/undefined/);
 });
 
 test('map label alignment honors the existing end anchor at tall desktop sizes',()=>{
@@ -202,22 +204,23 @@ test('map label alignment honors the existing end anchor at tall desktop sizes',
   assert.match(css,/\.command-home \.regional-map-region text\[text-anchor="end"\]\s*\{\s*text-anchor:end;/);
 });
 
-test('case rail retains the complete portfolio when the map region changes',()=>{
+test('buyer actions retain case scope when the map region changes',()=>{
   const cases=[item({id:'needs',jurisdiction:'Dubai, UAE',open_question_count:1}),
     item({id:'processing',jurisdiction:'Abu Dhabi, UAE',execution:{case_processing:true,lease_until:new Date(Date.now()+60_000).toISOString()}}),
     item({id:'stopped',status:'stopped'})];
   for(const region of ['all','Dubai','Fujairah']){
     const html=renderSourcingDesk(cases,{region});
-    const rail=html.match(/<section class="command-case-panel command-case-rail"[\s\S]*?<\/section>/)[0];
-    assert.match(html,/<h2[^>]+id="command-cases-heading">Your cases <span class="count">3<\/span>/);
-    for(const item of cases) assert.ok(rail.includes(`data-case="${item.id}"`));
+    const rail=html.match(/<section class="command-buyer-actions[\s\S]*?<\/section>/)[0];
+    assert.match(rail,/id="command-cases-heading">Buyer actions/);
+    assert.match(html,/<ul id="command-current-cases"[\s\S]*?data-case="needs"/);
+    assert.doesNotMatch(html.match(/<ul id="command-current-cases"[\s\S]*?<\/ul>/)[0],/data-case="(?:processing|stopped)"/);
     assert.ok(html.indexOf(rail)<html.indexOf('Your sourcing landscape'));
     assert.equal((html.match(/id="command-current-cases"/g)||[]).length,1);
     assert.doesNotMatch(html,/command-overview-hero|Your next move|command-onboarding|Source and assignment details/);
   }
   const unavailable=renderSourcingDesk([],{},'Unavailable');
   assert.match(unavailable,/Saved cases unavailable/);
-  assert.match(unavailable,/<span class="count">Unavailable<\/span>/);
+  assert.doesNotMatch(unavailable,/No saved cases yet/);
 });
 
 test('38 real flight poses preserve original art and use one unchanged flight duration',()=>{
