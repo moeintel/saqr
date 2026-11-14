@@ -10,9 +10,11 @@ from saqr.prototype import PrototypeAllowance
 from saqr.storage.database import json_text, read_json
 
 RESEARCH_PROTOCOL = 'unified-synthetic-v1'
-PHOTO_TEXT = ('Synthetic Harbour Studio provides university event photography across Abu Dhabi. '
-              'Two photographers can be requested for five-hour assignments. '
-              'Availability and edited-image delivery must be confirmed. This is constructed prototype data.')
+ROBOT_CATEGORY = 'Research & Labs'
+ROBOT_PURCHASE = 'Research robot arms'
+ROBOT_TEXT = ('Cedar Automation Lab supplies fictional R6 Scholar research robot arms in Abu Dhabi. '
+              'Each arm has a 5 kg payload, 910 mm reach and a ROS 2 Jazzy SDK. '
+              'Stock and commissioning dates require a written quotation. This is constructed prototype data.')
 
 
 def workspace(folder, *, port=4316):
@@ -39,7 +41,7 @@ def seed(app):
     # Exercise the same unified Research path as the product. Only the input
     # corpus is constructed; retrieval, schemas and complete review stay native.
     values.setdefault('integrations', {}).setdefault('supplier_index', {}).update(
-        category='Marketing & Media', purchase='Event photography', area='Abu Dhabi')
+        category=ROBOT_CATEGORY, purchase=ROBOT_PURCHASE, area='Abu Dhabi')
     repo.database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?', (json_text(values), config['id']))
     cases = {}
     from saqr.contracts.roles import OWNERS
@@ -58,9 +60,9 @@ def seed(app):
         mandate = {**view['mandate'], 'operating_budget': '10', 'allowed_actions': ['draft_rfq','compare_offers','clarify_terms']}
         repo.revise_authority(case, mandate, view['completion'], 'Approved synthetic prototype only; no external effects.', view['active_authority_version'])
         cases[capability] = case
-    case = repo.create_case(title='Explore · synthetic university photography',
-        description='Find two photographers for five hours each for a university event in Abu Dhabi. Date and deliverables are undecided.',
-        category='event photography', jurisdiction='Abu Dhabi', language='en',
+    case = repo.create_case(title='Explore · synthetic R6 Scholar robot arms',
+        description='Find two R6 Scholar research robot arms with the ROS 2 Jazzy SDK for delivery and commissioning in Abu Dhabi. Confirm stock and the commissioning timeline.',
+        category=ROBOT_PURCHASE, jurisdiction='Abu Dhabi', language='en',
         mandate={'allowed_actions': ['draft_rfq','compare_offers'], 'allowed_recipients': [],
                  'operating_budget': '10', 'max_follow_ups': 0, 'max_negotiation_rounds': 0, 'purchase_authority': False},
         completion={'minimum_qualified_suppliers': 1, 'minimum_comparable_quotes': 1},
@@ -68,22 +70,22 @@ def seed(app):
         entry_agent=OWNERS['research'], entry_capability='research')
     app.state.access.grant_case(actor, case, 'owner', granted_by=actor)
     cases['research'] = case
-    repo.add_evidence(case, {'claim_key':'synthetic_photography_source',
+    repo.add_evidence(case, {'claim_key':'synthetic_robot_catalog',
         'claim_type':'capability', 'value':None, 'evidence_status':'supplier_stated',
-        'source_label':'Constructed Harbour Studio passage · not a real supplier',
-        'source_uri':'https://harbour.example', 'passage':PHOTO_TEXT,
+        'source_label':'Fictional Cedar Automation Lab catalog',
+        'source_uri':'https://cedar-automation.example/', 'passage':ROBOT_TEXT,
         'scope':'research', 'confidentiality':'case'})
     from saqr.storage.supplier_index import SupplierIndex
     from saqr.storage.database import utc_now
     index = SupplierIndex(repo.database)
-    index.save_profile({'id':'prototype-harbour', 'label':'Constructed supplier page',
+    index.save_profile({'id':'prototype-cedar-robot-arms', 'label':'Constructed supplier page',
         'kind':'trusted_hub', 'family':'supplier', 'permission':'permitted',
         'permission_basis':'Authored synthetic fixture only; no remote acquisition or real supplier permission.',
-        'category':'Marketing & Media', 'area':'Abu Dhabi', 'fixture':True,
-        'seed_urls':['https://harbour.example/']}, actor=actor)
-    index.publish('prototype-harbour', {'url':'https://harbour.example/',
-        'title':'Synthetic Harbour Studio', 'supplier_name':'Synthetic Harbour Studio',
-        'supplier_website':'https://harbour.example/', 'text':PHOTO_TEXT,
+        'category':ROBOT_CATEGORY, 'area':'Abu Dhabi', 'fixture':True,
+        'seed_urls':['https://cedar-automation.example/']}, actor=actor)
+    index.publish('prototype-cedar-robot-arms', {'url':'https://cedar-automation.example/',
+        'title':'Cedar Automation Lab', 'supplier_name':'Cedar Automation Lab',
+        'supplier_website':'https://cedar-automation.example/', 'text':ROBOT_TEXT,
         'family':'supplier', 'captured_at':utc_now(), 'checked_at':utc_now()})
     configure_research(app, {'research_protocol':RESEARCH_PROTOCOL})
     app.state.prototype.approve_synthetic_corpus()
@@ -220,13 +222,16 @@ def validate(app, manifest, report_path):
     case = cases['research']
     def research():
         from saqr.contracts.research import ResearchStart
+        seed_case = repo.require_case(case)
+        config = repo.database.fetch_one("SELECT config_json FROM operating_config_versions WHERE status='active'")
+        index_scope = read_json(config['config_json'])['integrations']['supplier_index']
         envelope = app.state.prototype.snapshot()['limits']
         minutes = 10 if not envelope else min(15, int((datetime.fromisoformat(envelope['deadline']) - datetime.now(UTC)).total_seconds() // 60))
         if minutes < 1:
             raise ValueError('The original prototype deadline leaves no Research window')
-        payload = ResearchStart(goal=repo.require_case(case)['description'],
-            location='Abu Dhabi',source_mode='saved' if manifest.get('research_protocol') == RESEARCH_PROTOCOL else 'case',automatic_public=False,
-            category_group='Marketing & Media',specific_purchase='Event photography',
+        payload = ResearchStart(goal=seed_case['description'],
+            location=seed_case['jurisdiction'],source_mode='saved' if manifest.get('research_protocol') == RESEARCH_PROTOCOL else 'case',automatic_public=False,
+            category_group=index_scope['category'],specific_purchase=index_scope['purchase'],
             request_key='prototype-research',max_requests=12,minutes=minutes,max_cost_aed='3')
         flow.research.start(case, payload.model_dump(mode='json'), actor)
         return flow.research.drive(case)

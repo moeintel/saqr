@@ -229,6 +229,7 @@ def test_context_projection_and_readiness_share_budget_alias_without_promoting_a
     state = snapshot(repo, ident, actor)
     assert state['purchase_budget_known'] is True
     assert state['affordability_evidence'] is False
+    assert current['purchase_budget_aed'] == '1500'
     assert state['confirmed_requirements_current'] is False
     assert current['goal_first']['confirmed_requirement_version'] is None
     assert current['goal_first']['authority_state'] == 'unconfigured'

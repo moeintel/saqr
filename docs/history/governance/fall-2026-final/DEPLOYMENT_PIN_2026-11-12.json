@@ -1,0 +1,54 @@
+{
+  "recorded": "2026-11-12",
+  "scope": "Approved freshness fixture fix, complete software checks and local release pinning.",
+  "source": {
+    "commit": "496d16913faa3a294a0668512eea753055e9afb6",
+    "tag": "saqr-fall-2026-2026-11-12",
+    "base": "fbc011ffa259113b49932de27db65b8ca252f038",
+    "buildContext": "Git archive of the pinned commit"
+  },
+  "image": {
+    "target": "production",
+    "platform": "linux/arm64",
+    "localTag": "saqr:fall-2026-496d1691",
+    "indexDigest": "sha256:a3af03d51dc08a8b092f5c598fd122a8de6d68da9909b6d6db93f588f9456a3f",
+    "platformManifestDigest": "sha256:71e3fe70361bc94faca8c53991e2ad6a94d6f2f3e344c644694a3fedf225cdb5",
+    "configDigest": "sha256:774ab2c5bbf6b534c0b5b6c4c1751b60dc7c916187bbbd2203b8a70ac0b812c7",
+    "archive": "saqr-fall-2026-496d1691-linux-arm64.tar.gz",
+    "archiveSha256": "469a2f1351358e877a29c9cfc51815f9e65f97a8f72f80f67e48427b87441665"
+  },
+  "checks": {
+    "backendCollected": 3384,
+    "backendPassed": 3382,
+    "backendSkipped": 2,
+    "backendFailed": 0,
+    "backendErrors": 0,
+    "webPassed": 1133,
+    "webSyntax": "passed",
+    "webBuild": "passed",
+    "journeyMapSourceCheck": "passed",
+    "pipCheck": "passed",
+    "archiveContainsVerifiedImageIndex": true
+  },
+  "proposalSmoke": {
+    "method": "Default production image startup with network disabled, temporary database and native disposable buyer session.",
+    "startup": 200,
+    "anonymousPdf": 401,
+    "anonymousLock": 401,
+    "authenticatedPdf": 200,
+    "authenticatedLock": 200,
+    "authenticatedApproval": 200,
+    "range": 206,
+    "contentType": "application/pdf",
+    "bytes": 7481576,
+    "sha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1",
+    "sourceLockSha256": "1c2b7c4c7a6c3e001a3a082be5d494c5fdea2bb3071752f479d057a4372eb03e",
+    "pages": 19,
+    "annexPhysicalPages": [
+      13,
+      19
+    ],
+    "schema": "038_tender_assessments"
+  },
+  "operatingScope": "Isolated smoke test and portable local image archive. Target-host acceptance and rollout remain pending."
+}

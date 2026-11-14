@@ -25,8 +25,8 @@ test('Research interpretation headings do not duplicate mutable limit values whi
   const section=html.match(/id="research-interpretation-allowance"[\s\S]*?<\/section>/)?.[0];assert.ok(section);
   const heading=section.match(/<h3[^>]*>(.*?)<\/h3>/)?.[1];assert.equal(heading,goal?'Case research limits':'Reply allowance');
   assert.doesNotMatch(heading,/\d|requests|minutes/);
-  assert.match(section,new RegExp(`name="max_requests"[^>]*value="${saved?12:16}"`));
-  assert.match(section,new RegExp(`name="minutes"[^>]*value="${saved?5:15}"`));
+  assert.match(section,new RegExp(`name="max_requests"[^>]*value="${saved ? 12 : goal ? 20 : 16}"`));
+  assert.match(section,new RegExp(`name="minutes"[^>]*value="${saved ? 5 : goal ? 60 : 15}"`));
  }
 });
 test('goal-first deadline display uses only native timestamp bytes and leaves a missing deadline unknown',()=>{

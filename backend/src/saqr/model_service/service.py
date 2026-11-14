@@ -104,7 +104,7 @@ def incomplete_brief_tool_attempt(call):
     from saqr.contracts.roles import capability_of
     return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
         and (call['model_id'].casefold().startswith('ifm/k2-horizon') or call['model_id'] in {'gpt-6.1-sol','gpt-6-luna'}) and capability_of(call)=='brief'
-        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15',
+        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15','goal-first-brief-v16-passages','goal-first-brief-v17-order-delivery','goal-first-brief-v18-native-delivery','goal-first-brief-v19-text-spans','goal-first-brief-v20-native-budget','goal-first-brief-v21-numeric-spans',
                                                                'document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11'}
         and call['provider_outcome']!='response')
 

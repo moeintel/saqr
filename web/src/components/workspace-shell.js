@@ -6,8 +6,9 @@ import {renderWorkspaceControls} from './workspace-controls.js?v=20261015-sideba
 export const workspaceLinks = [
   ['sourcing-desk','Command','/?view=desk'],
   ['cases-nav','Cases','/?view=cases'],
+  ['engage-nav','Engage','/?view=engage'],
+  ['quotations-nav','Quotations','/?view=engage&folder=quotations'],
   ['suppliers-nav','Suppliers','/?view=suppliers'],
-  ['quotations-nav','Quotations','/?view=quotations'],
   ['knowledge-nav','Evidence & knowledge','/?view=knowledge'],
   ['new-request','New sourcing case','/?view=desk&request=new'],
   ['settings-nav','Settings','/?view=settings&workspace=personal&section=appearance'],
@@ -37,8 +38,13 @@ export function renderWorkspaceNavigation({project=false}={}) {
         </button>
         <nav class="portfolio-nav" aria-label="Portfolio workspaces">
           <button id="cases-nav" type="button" data-portfolio-page="cases" aria-label="Cases" title="Cases"><span class="nav-icon" data-saqr-icon="cases" aria-hidden="true"></span><span class="nav-copy"><strong>Cases</strong><small>Attention and readiness</small></span></button>
+          <div class="engage-navigation">
+            <button id="engage-nav" type="button" aria-label="Engage" title="Engage"><span class="nav-icon" data-saqr-icon="messages" aria-hidden="true"></span><span class="nav-copy"><strong>Engage</strong></span><span id="engage-nav-count" hidden></span></button>
+            <div id="engage-folders" class="engage-folders" aria-label="Engage folders" hidden>
+              <button id="quotations-nav" type="button" data-engage-folder="quotations" aria-label="Quotations" title="Quotations">Quotations</button>
+            </div>
+          </div>
           <button id="suppliers-nav" type="button" data-portfolio-page="suppliers" aria-label="Suppliers" title="Suppliers"><span class="nav-icon" data-saqr-icon="suppliers" aria-hidden="true"></span><span class="nav-copy"><strong>Suppliers</strong><small>Private directory · review status</small></span></button>
-          <button id="quotations-nav" type="button" data-portfolio-page="quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="nav-copy"><strong>Quotations</strong><small>Replies and revisions</small></span></button>
           <button id="knowledge-nav" type="button" data-portfolio-page="knowledge" aria-label="Evidence & knowledge" title="Evidence & knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="nav-copy"><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
         </nav>
         <button id="new-request" class="button button-primary sidebar-new-request" type="button" aria-label="New sourcing case" title="New sourcing case">
@@ -78,6 +84,7 @@ export function renderWorkspaceNavigation({project=false}={}) {
       markup=markup.replace(pattern,(_,attrs,content)=>'<a'+attrs.replace(/ type="button"/,'')+' href="'+e(href)+'">'+content+'</a>');
     }
     markup=markup.replace('id="load-demo"','id="load-demo" hidden');
+    markup=markup.replace('id="engage-folders" class="engage-folders" aria-label="Engage folders" hidden','id="engage-folders" class="engage-folders" aria-label="Engage folders"');
     markup=markup.replace('Checking model connection…','Runtime status is not checked in the document viewer.');
   }
   return markup;
@@ -93,6 +100,7 @@ export function workspaceHeading(state,commandHeading={}) {
   if (state.page==='case'&&state.current?.goal_first&&['desk','agent-brief'].includes(state.tab)) return {eyebrow:'Saqr / Sourcing Brief',title:'Sourcing Lead',description:`${state.current.display_reference||'Saved case'} · Your request, working brief and decisions.`};
   if (agent) return {eyebrow:'Saqr / Command',title:agent,description:state.current?currentTitle(state.current):'Your saved conversations, sources and current work.'};
   if (state.page==='unavailable') return {eyebrow:'Saqr / Saved record',title:'Record unavailable',description:'The requested destination could not be opened. Open Command to browse your saved cases.'};
+  if (state.page==='engage') return {eyebrow:'',title:'Engage',description:''};
   if (state.page==='case'&&state.current?.goal_first) return {eyebrow:'Saqr / Cases',title:'Sourcing workspace',description:'One saved goal · working brief · buyer decisions.'};
   if (state.page==='case') return {eyebrow:'Saqr / Cases',title:currentTitle(state.current||{}),description:'Saved case · existing evidence, current state and buyer authority.'};
   if (state.page==='settings') {

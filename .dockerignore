@@ -37,6 +37,8 @@
 **/*.sqlite-*
 var
 web/dist
+docs/assessments/ai_in_production/assignment-3/*.bundle
+docs/assessments/ai_in_production/assignment-3/*.zip
 
 # Published documentation navigation assets; explicit files, not a history-tree mount.
 !AGENTS.md
@@ -63,6 +65,9 @@ web/dist
 !docs/history/course-proposals/ai-in-production/2026-10-24/
 !docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md
 !docs/history/governance/
+!docs/history/governance/fall-2026-final/
+!docs/history/governance/fall-2026-final/SOURCE_LOCK.json
+!docs/history/governance/fall-2026-final/APPROVAL.json
 !docs/history/governance/implementation/
 !docs/history/governance/implementation/completion-audit-2026-10-21/
 !docs/history/governance/implementation/completion-audit-2026-10-21/STATUS.json
@@ -118,6 +123,8 @@ web/dist
 !docs/history/reviews/2026-10-24-course-runtime-completion/index.html
 !docs/implementation-status.md
 !docs/reference/
+!docs/reference/fall-2026/
+!docs/reference/fall-2026/saqr-fall-2026-final.pdf
 !docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md
 !docs/runbook.md
 !tests/

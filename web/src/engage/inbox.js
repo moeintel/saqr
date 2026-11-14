@@ -1,0 +1,448 @@
+import {escapeHtml as e} from '../comparisons/table.js';
+import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer} from '../cases/reply-offer.js';
+
+export const folders = {action:'Needs action', inbox:'All threads', quotations:'Quotations', review:'Needs review', drafts:'Drafts'};
+const supportedFolder = value => Object.hasOwn(folders, value);
+const names = {quotation:'Quotation recorded', draft:'Proposed wording', message:'Correspondence'};
+const fullTime = new Intl.DateTimeFormat('en-AE',{dateStyle:'medium',timeStyle:'short'});
+const shortDate = new Intl.DateTimeFormat('en-AE',{day:'numeric',month:'short'});
+const shortTime = new Intl.DateTimeFormat('en-AE',{hour:'numeric',minute:'2-digit'});
+const amountFormat = new Intl.NumberFormat('en-AE',{maximumFractionDigits:2});
+const time = value => value ? fullTime.format(new Date(value)) : '';
+const listTime = value => value ? (new Date(value).toDateString()===new Date().toDateString()?shortTime:shortDate).format(new Date(value)) : '';
+const initials = name => name.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase();
+const money = (value, currency) => value != null && currency ? `${e(currency)} ${amountFormat.format(value)}` : 'Amount unresolved';
+
+export function groupEngageThreads(items, group) {
+  const groups = new Map();
+  for (const item of items) {
+    const key = group==='case' ? item.case_id : JSON.stringify(item.supplier_group);
+    if (!groups.has(key)) {
+      groups.set(key, {label:group==='case' ? item.case_title : item.supplier_name, items:[]});
+    }
+    groups.get(key).items.push(item);
+  }
+  return [...groups.values()];
+}
+function renderList(items, group, selected) {
+  return groupEngageThreads(items,group).map(({label,items:rows})=>`
+    <section class="engage-group"><h3>${e(label)}</h3>
+    ${rows.map(row=>{
+      const next = row.pending?'Review supplier reply':row.has_draft?'Continue unsent draft':row.subject||names[row.latest_kind];
+      return `<button type="button" class="engage-thread" data-thread="${e(row.id)}" aria-current="${row.id===selected}">
+        <span class="engage-avatar" aria-hidden="true">${e(initials(row.supplier_name))}</span><span class="engage-thread-copy">
+        <span class="engage-row"><strong>${e(group==='case'?row.supplier_name:row.case_title)}</strong><time title="${e(time(row.sort_time))}">${e(listTime(row.sort_time))}</time></span>
+        <small>${e(next||'Conversation')}</small></span></button>`;
+    }).join('')}</section>`).join('');
+}
+
+function offerValidity(offer) {
+  const validity=offer.validity;
+  if (validity?.status==='unresolved') return '<span title="'+e(validity.reason)+'">Needs clarification</span>';
+  if (!validity?.effective_valid_until) return 'Unstated';
+  const date=e(time(validity.effective_valid_until));
+  return validity.status==='expired'?`Expired <small>${date}</small>`:date;
+}
+
+export function renderQuotationRegister(items, dataClass) {
+  if (!items.length) return '';
+  return `<div class="engage-offer-scroll"><table class="engage-offer-table">
+    <caption class="sr-only">Current quotation revisions by case and supplier</caption>
+    <thead><tr><th scope="col">Supplier</th><th scope="col">Case</th><th scope="col">Quoted total</th>
+      <th scope="col">Lead time</th><th scope="col">Validity</th><th scope="col">Open</th></tr></thead>
+    <tbody>${items.map(row=>{
+      const offer=row.offer;
+      const decisionUrl=new URLSearchParams({case:row.case_id,view:'decision'});
+      const replyUrl=new URLSearchParams({view:'engage',folder:'inbox',thread:row.supplier_id,record:offer.source_message_id});
+      if (dataClass==='fixture') replyUrl.set('data_class','fixture');
+      const revisionsUrl=new URLSearchParams({case:row.case_id,view:'suppliers',supplier:row.supplier_id,quotation:offer.id});
+      const total=offer.quoted_grand_total==null?'Total unstated':money(offer.quoted_grand_total,offer.currency);
+      return `<tr id="engage-offer-${e(offer.id)}">
+        <th scope="row">${e(row.supplier_name)}<small>QT-${e(String(offer.serial_number).padStart(3,'0'))} · v${e(offer.revision)}</small></th>
+        <td><strong>${e(row.case_reference)}</strong><small>${e(row.case_title)}</small></td>
+        <td><strong>${total}</strong>${offer.quoted_grand_total==null&&offer.unit_price!=null&&offer.currency?
+          `<small>${money(offer.unit_price,offer.currency)} / unit</small>`:''}</td>
+        <td>${offer.lead_time_days==null?'Unstated':e(offer.lead_time_days)+' days'}</td>
+        <td>${offerValidity(offer)}</td>
+        <td><div class="engage-offer-actions">
+          ${offer.source_message_id?`<a href="?${e(replyUrl)}">Original reply</a>`:'<span>Reply unlinked</span>'}
+          <a href="?${e(revisionsUrl)}">Revisions</a>
+          <a href="?${e(decisionUrl)}">Decision</a>
+        </div></td>
+      </tr>`;
+    }).join('')}</tbody></table></div>`;
+}
+
+function quoteCard(quote, thread) {
+  const type=quote.id===thread.quotations[0]?.id?'Current quote':'Earlier revision';
+  const quoteUrl=new URLSearchParams({case:thread.case_id,view:'suppliers',supplier:thread.supplier_id,quotation:quote.id});
+  return `<div class="engage-inline-offer"><div><strong>${money(quote.quoted_grand_total,quote.currency)}</strong>
+    <small>${type} · v${e(quote.revision)}${quote.lead_time_days==null?'':' · '+e(quote.lead_time_days)+' days'}</small></div>
+    <a href="?${e(quoteUrl)}" data-engage-case="quotation" data-quote="${e(quote.id)}">View quotation ↗</a></div>`;
+}
+function messageBody(body, excerpts) {
+  const boundary=body.indexOf('\n',240);
+  const compact=excerpts && body.length>480;
+  return {compact, text:compact?body.slice(0,boundary>0&&boundary<400?boundary:240):body};
+}
+function renderMessage(message, thread, target, showAll) {
+  const outbound=message.direction==='outbound';
+  const sender=outbound?'You':thread.supplier_name;
+  const quoted=thread.quotations.filter(quote=>quote.source_message_id===message.id);
+  const {compact,text}=messageBody(message.body,!showAll&&message.id!==target);
+  return `<article tabindex="-1" class="engage-message ${outbound?'outbound':''}" data-message="${e(message.id)}">
+    <span class="engage-avatar" aria-hidden="true">${e(initials(sender))}</span>
+    <div class="engage-message-content">
+      <p class="engage-chat-caption"><strong>${e(sender)}</strong><time title="${e(time(message.sent_at||message.created_at))}">${e(shortTime.format(new Date(message.sent_at||message.created_at)))}</time>
+      ${outbound&&message.status!=='sent'?`<small>${e(message.status.replaceAll('_',' '))}</small>`:
+        !outbound&&message.status==='reviewed'?'<small>Reviewed</small>':''}</p>
+      <div class="engage-bubble">${message.subject?`<strong class="engage-message-subject">${e(message.subject)}</strong>`:''}
+      <div class="engage-message-body">${e(text)}${compact?'…':''}</div>
+      ${quoted.map(quote=>quoteCard(quote,thread)).join('')}</div>
+      ${compact?`<details class="engage-original"><summary>Original ${outbound?'message':'reply'}</summary><div class="engage-message-body">${e(message.body)}</div></details>`:''}
+    </div></article>`;
+}
+function renderReview(thread, message) {
+  return `<form id="engage-review" class="engage-editor" data-message="${e(message)}" novalidate>
+    <label>Review note (required)<textarea name="note" rows="2" required minlength="3" maxlength="1000"
+      aria-describedby="engage-review-error" placeholder="What did you verify or leave open?"></textarea></label>
+    <p id="engage-review-error" class="engage-error" role="alert" hidden></p>
+    ${renderReplyOffer(thread.requirements,message)}
+    <div class="engage-card-actions"><button type="button" class="engage-button" data-close-action>Cancel</button>
+      <button type="submit" class="engage-button engage-primary">Mark reviewed</button></div>
+  </form>`;
+}
+function draftLabel(draft) {
+  return draft.surface==='rfq'?'RFQ':'Reply';
+}
+function renderDock(thread, panel) {
+  const pending=thread.messages.filter(message=>message.direction==='inbound'&&message.status==='needs_review');
+  const draft=panel?.id&&thread.drafts.find(item=>item.id===panel.id);
+  if (panel?.type==='review'&&thread.can_write) return renderReview(thread,panel.id);
+  if (thread.can_write&&(panel?.type==='reply'||(panel?.type==='draft'&&draft))) {
+    return `<form id="engage-compose" class="engage-editor" novalidate>
+      <label>${draft?(draft.surface==='rfq'?'Unsent RFQ to':'Unsent reply to'):'Reply to'} ${e(thread.supplier_name)}
+        <textarea name="body" rows="3" required maxlength="20000" aria-describedby="engage-compose-error"
+          placeholder="Write your reply…">${e(draft?.body||'')}</textarea></label>
+      <p id="engage-compose-error" class="engage-error" role="alert" hidden></p>
+      <div class="engage-dock-actions"><small>Supplier sending disabled</small><div class="engage-card-actions">
+        <button class="engage-button" type="button" data-close-action>Close</button>
+        <button class="engage-button engage-primary" type="submit">${draft?'Save draft changes':'Save reply draft'}</button></div></div>
+    </form>`;
+  }
+  if (panel?.type==='draft'&&draft) {
+    return `<div class="engage-draft-preview"><strong>Unsent ${draftLabel(draft)}</strong>
+      <div class="engage-message-body">${e(draft.body)}</div>
+      <button class="engage-button" type="button" data-close-action>Close draft</button></div>`;
+  }
+  const next=pending[0], first=thread.drafts[0];
+  const alternateDrafts=thread.drafts.slice(next&&thread.can_write?0:1);
+  const status=!thread.can_write?(thread.workspace_paused?'Workspace paused':'Read-only conversation'):
+    next?'Supplier reply needs review':first?`Unsent ${draftLabel(first)}`:'Supplier sending disabled';
+  let action='';
+  if (next&&thread.can_write) action=`<button class="engage-button engage-primary" type="button" data-review="${e(next.id)}">Review reply</button>`;
+  else if (first) action=`<button class="engage-button engage-primary" type="button" data-edit-draft="${e(first.id)}">${thread.can_write?'Continue draft':'View draft'}</button>`;
+  else if (thread.can_write) action='<button class="engage-button engage-primary" type="button" data-compose-reply>Reply</button>';
+  return `<div class="engage-dock-actions"><div><strong>${e(status)}</strong>
+    ${next&&thread.can_write?'<p>Check the offer and record what’s still open.</p>':!thread.can_write&&first?`<p>Unsent ${draftLabel(first)}</p>`:''}</div>${action}</div>
+    ${alternateDrafts.length?`<details class="engage-draft-picker"><summary>Saved drafts (${alternateDrafts.length})</summary>
+      ${alternateDrafts.map(item=>`<button class="engage-button" type="button" data-edit-draft="${e(item.id)}">${draftLabel(item)} · ${e(time(item.updated_at))}</button>`).join('')}</details>`:''}`;
+}
+function renderReader(thread,{target,panel}) {
+  const linkedQuotes=new Set(thread.messages.map(message=>message.id));
+  const quotes=thread.quotations.filter(quote=>!linkedQuotes.has(quote.source_message_id));
+  const decision=new URLSearchParams({case:thread.case_id,view:'decision'});
+  return `<header class="engage-reader-head"><div><h2>${e(thread.supplier_name)}</h2>
+      <small>${e(thread.case_reference)} · ${e(thread.case_title)}</small></div>
+      <a href="?${e(decision)}">Case decision ↗</a>
+    </header>
+    <div class="engage-timeline"><div class="engage-flow">
+    ${thread.messages.map((message,index)=>{
+      const day=message.created_at.slice(0,10);
+      const prior=thread.messages[index-1]?.created_at.slice(0,10);
+      return (day!==prior?`<div class="engage-date">${e(shortDate.format(new Date(message.created_at)))}</div>`:'')+
+        renderMessage(message,thread,target,panel?.type==='review'&&message.id===panel.id);
+    }).join('')||'<p class="engage-empty">No supplier messages recorded.</p>'}
+    ${quotes.length?`<section class="engage-records"><h3>Recorded quotations</h3>${quotes.map(quote=>quoteCard(quote,thread)).join('')}</section>`:''}
+    </div></div>
+    <footer class="engage-dock"><div class="engage-flow" data-action-dock>${renderDock(thread,panel)}</div></footer>`;
+}
+
+export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,onNavigation,onCount,saved}) {
+  let view, listRequest, threadRequest, searchTimer, pendingDraft;
+  const find = select => root.querySelector(select);
+  function stop() {
+    listRequest?.abort();
+    threadRequest?.abort();
+    clearTimeout(searchTimer);
+    pendingDraft=null;
+    view=null;
+  }
+  function reset(folder, options) {
+    const input = options.query || '';
+    view={folder:supportedFolder(folder)?folder:'action', group:options.group==='supplier'?'supplier':'case',
+      dataClass:options.dataClass==='fixture'?'fixture':'recorded', query:input, selected:options.selected||null,
+      target:options.target||null, items:[], cursor:null, total:0, thread:null, panel:null};
+    const quotations=view.folder==='quotations';
+    root.innerHTML=`<section class="engage-inbox ${quotations?'engage-register':''}" aria-label="${quotations?'Quotation register':'Engage inbox'}">
+      <aside class="engage-queue" aria-labelledby="engage-queue-title">
+      <div class="engage-queue-controls"><div class="engage-queue-head"><h2 id="engage-queue-title"></h2>
+      <button class="engage-button engage-quiet" type="button" data-engage-refresh title="Refresh saved ${quotations?'offers':'correspondence'}">Refresh</button></div>
+      <div class="engage-view-row"><div class="engage-view-controls" role="group" aria-label="Engage views">
+      ${['action','inbox','quotations'].map(key=>`<button type="button" class="engage-button" data-local-folder="${key}">${folders[key]}</button>`).join('')}
+      </div></div>
+      <input class="engage-search" type="search" placeholder="Search ${quotations?'offers':'conversations'}" maxlength="200" aria-label="Search ${quotations?'offers':'conversations'}">
+      <div class="engage-queue-tools"><span id="engage-result-count"></span>
+      ${quotations?'':`<label class="engage-group-label">Group by <select data-engage-group aria-label="Group by">
+        <option value="case">Case</option><option value="supplier">Supplier</option></select></label>`}</div></div>
+      <div class="engage-thread-list"></div></aside>
+      ${quotations?'':'<section class="engage-reader" aria-label="Reading pane"></section>'}
+    </section>`;
+    find('.engage-search').value=input;
+    if (find('[data-engage-group]')) find('[data-engage-group]').value=view.group;
+  }
+  async function open(folder='action', options={}) {
+    stop();
+    reset(folder,options);
+    onCount(null);
+    onNavigation(view,options.navigate?'push':'replace');
+    await list();
+  }
+  function paintList(error) {
+    find('#engage-queue-title').textContent=folders[view.folder];
+    const quotations=view.folder==='quotations';
+    const noun=quotations?'current offer':'conversation';
+    find('#engage-result-count').textContent=error?'':`${view.total} ${noun}${view.total===1?'':'s'}`;
+    const list=find('.engage-thread-list');
+    const top=list.scrollTop;
+    list.innerHTML=error?`<p class="engage-empty" role="alert">${e(error)}</p>`:
+      ((quotations?renderQuotationRegister(view.items,view.dataClass):renderList(view.items,view.group,view.selected))||
+        `<p class="engage-empty">${view.folder==='action'&&!view.query?'You’re caught up. Open All threads to browse.':view.folder==='review'&&!view.query?'No replies need review.':`No ${noun}s match this view.`}</p>`)+
+      (view.cursor?'<button class="engage-button engage-more" type="button" data-engage-more>Load more</button>':'');
+    list.scrollTop=top;
+    root.querySelectorAll('[data-local-folder]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.localFolder===view.folder)));
+  }
+  async function list({append=false, reload=false}={}) {
+    const current=view;
+    listRequest?.abort();
+    if (!append) threadRequest?.abort();
+    const request=listRequest=new AbortController();
+    find('#engage-queue-title').textContent=folders[current.folder];
+    if (!append) find('.engage-thread-list').innerHTML=`<p class="engage-empty" role="status">Loading ${current.folder==='quotations'?'offers':'conversations'}…</p>`;
+    try {
+      const result=await api.engageInbox({data_class:current.dataClass,folder:current.folder,q:current.query,
+        ...(append?{cursor:current.cursor}:{})},request.signal);
+      if (request.signal.aborted || view!==current) return;
+      const rows=append?new Map(current.items.map(row=>[row.id,row])):new Map();
+      for (const row of result.items) rows.set(row.id,row);
+      current.items=[...rows.values()];
+      current.cursor=result.next_cursor;
+      current.total=result.total;
+      onCount(result.counts.replies_needing_review);
+      if (current.folder==='quotations') {
+        current.selected=null;
+        paintList();
+        onNavigation(current,'replace');
+        return;
+      }
+      let kept=rows.get(current.selected);
+      if (!append&&!kept&&!current.query&&(current.target||current.selected)) {
+        const locate=await api.engageInbox({data_class:current.dataClass,folder:current.folder,
+          q:current.selected||current.target,limit:1},request.signal);
+        if (request.signal.aborted||view!==current) return;
+        kept=locate.items.find(row=>!current.selected||row.id===current.selected);
+        if (kept) current.items=[kept,...current.items];
+      }
+      const row=kept||current.items[0];
+      if (current.selected!==row?.id) current.panel=null;
+      current.selected=row?.id||null;
+      paintList();
+      onNavigation(current,'replace');
+      if (row) {
+        if (!kept||!current.thread||reload) await readThread(row);
+      } else {
+        current.thread=null;
+        find('.engage-reader').innerHTML='<p class="engage-empty">Choose a conversation to read the thread.</p>';
+      }
+    } catch(error) {
+      if (request.signal.aborted || view!==current) return;
+      current.items=[]; current.cursor=null; current.thread=null;
+      current.selected=null;
+      onCount(null);
+      find('.engage-reader')?.replaceChildren();
+      paintList(error.message);
+    }
+  }
+  async function readThread(row) {
+    threadRequest?.abort();
+    const request=threadRequest=new AbortController();
+    const current=view, reader=find('.engage-reader');
+    current.thread=null;
+    reader.innerHTML='<p class="engage-empty" role="status">Loading conversation…</p>';
+    try {
+      const thread=await api.engageThread(row.case_id,row.supplier_id,request.signal);
+      if (request.signal.aborted||view!==current||current.selected!==row.id) return;
+      current.thread=thread;
+      reader.innerHTML=renderReader(thread,current);
+      const timeline=find('.engage-timeline');
+      timeline.scrollTop=timeline.scrollHeight;
+      if (current.target) {
+        const message=[...timeline.querySelectorAll('.engage-message')].find(node=>node.dataset.message===current.target);
+        if (message) {
+          timeline.scrollTop+=message.getBoundingClientRect().top-timeline.getBoundingClientRect().top;
+          message.focus({preventScroll:true});
+        }
+      }
+    } catch(error) {
+      if (request.signal.aborted||view!==current) return;
+      reader.innerHTML=`<p class="engage-empty" role="alert">${e(error.message)}</p>`;
+    }
+  }
+  function select(row) {
+    if (!row||view.selected===row.id||!canNavigate()) return;
+    dirty(false);
+    pendingDraft=null;
+    view.target=null;
+    view.panel=null;
+    view.selected=row.id;
+    paintList();
+    onNavigation(view,'replace');
+    readThread(row);
+    [...root.querySelectorAll('[data-thread]')].find(button=>button.dataset.thread===row.id)?.focus({preventScroll:true});
+  }
+  function setPanel(panel, focus=true) {
+    view.panel=panel;
+    const dock=find('[data-action-dock]');
+    dock.innerHTML=renderDock(view.thread,panel);
+    if (panel?.type==='review') {
+      const message=[...root.querySelectorAll('.engage-message')].find(item=>item.dataset.message===panel.id);
+      const original=message?.querySelector('.engage-original');
+      if (original) original.open=true;
+      message?.scrollIntoView({block:'nearest'});
+    }
+    if (focus) (dock.querySelector('textarea')||dock.querySelector('button'))?.focus({preventScroll:true});
+  }
+  root.addEventListener('click',event=>{
+    if (!view) return;
+    if (busy()) { if (event.target.closest('a')) event.preventDefault(); return; }
+    const link=event.target.closest('[data-engage-case]');
+    if (link) {
+      if (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+      event.preventDefault();
+      navigateCase(view.thread,link.dataset.quote);
+      return;
+    }
+    const button=event.target.closest('button');
+    if (!button) return;
+    const {thread,review:reviewId,localFolder,editDraft}=button.dataset;
+    if (thread) return select(view.items.find(row=>row.id===thread));
+    if (localFolder) return folder(localFolder);
+    if (button.hasAttribute('data-engage-more')&&view.cursor) return list({append:true});
+    if (button.hasAttribute('data-engage-refresh')&&canNavigate()) {
+      dirty(false);
+      pendingDraft=null;
+      view.panel=null;
+      return list({reload:true});
+    }
+    if (reviewId&&view.thread?.can_write) return setPanel({type:'review',id:reviewId});
+    if (editDraft) return setPanel({type:'draft',id:editDraft});
+    if (button.hasAttribute('data-compose-reply')) return setPanel({type:'reply'});
+    if (button.hasAttribute('data-close-action')&&canNavigate()) {
+      dirty(false);
+      return setPanel(null);
+    }
+    handleReplyOfferClick(event);
+  });
+  root.addEventListener('keydown',event=>{
+    const button=event.target.closest('[data-thread]');
+    if (!view||!button||!['ArrowUp','ArrowDown'].includes(event.key)) return;
+    const order=[...root.querySelectorAll('[data-thread]')];
+    const target=order[order.indexOf(button)+(event.key==='ArrowDown'?1:-1)];
+    const next=target&&view.items.find(row=>row.id===target.dataset.thread);
+    if (next) {event.preventDefault();select(next);}
+  });
+  root.addEventListener('change',event=>{
+    if (!view||!event.target.matches('[data-engage-group]')) return;
+    view.group=event.target.value;
+    paintList();
+    onNavigation(view,'replace');
+  });
+  root.addEventListener('input',event=>{
+    if (!view) return;
+    if (!event.target.matches('.engage-search')) {if(event.target.closest('#engage-compose,#engage-review'))dirty(true);return;}
+    clearTimeout(searchTimer);
+    const query=event.target.value.trim();
+    searchTimer=setTimeout(()=>{
+      if (!view||!canNavigate()) {if(view)event.target.value=view.query;return;}
+      dirty(false);
+      view.query=query;view.target=null;view.selected=null;view.panel=null;
+      list();
+    },220);
+  });
+  root.addEventListener('submit',async event=>{
+    if (!view||!['engage-compose','engage-review'].includes(event.target.id)) return;
+    event.preventDefault();
+    if (!view?.thread||busy()) return;
+    const current=view, thread=current.thread, form=event.target;
+    const errorBox=form.querySelector('.engage-error');
+    const isDraft=form.id==='engage-compose';
+    const field=isDraft?form.elements.body:form.elements.note;
+    const text=field.value.trim();
+    const missing=isDraft?!text:text.length<3;
+    errorBox.hidden=true;
+    field.removeAttribute('aria-invalid');
+    if (missing||text.length>field.maxLength) {
+      errorBox.textContent=missing
+        ? (isDraft?'Enter wording for this draft.':'Enter a review note of at least three characters.')
+        : `Use ${field.maxLength} characters or fewer.`;
+      errorBox.hidden=false;
+      field.setAttribute('aria-invalid','true');
+      field.focus();
+      return;
+    }
+    const controls=[...root.querySelectorAll('button,input,textarea,select')].filter(control=>!control.disabled);
+    const editing=isDraft&&current.panel?.type==='draft'?thread.drafts.find(item=>item.id===current.panel.id):null;
+    busy(true);
+    form.setAttribute('aria-busy','true');
+    controls.forEach(control=>{control.disabled=true;});
+    try {
+      if (isDraft) {
+        if (editing) {
+          await api.editEngageDraft(thread.case_id,thread.supplier_id,editing.id,{body:text,edit_token:editing.edit_token});
+        } else {
+          if (!pendingDraft||pendingDraft.body!==text||pendingDraft.supplier!==thread.supplier_id)
+            pendingDraft={body:text,supplier:thread.supplier_id,request_key:crypto.randomUUID()};
+          await api.saveEngageDraft(thread.case_id,thread.supplier_id,{body:text,request_key:pendingDraft.request_key});
+        }
+        pendingDraft=null;
+        saved('Draft saved. It remains unsent.');
+      } else {
+        const offer=event.submitter?.hasAttribute('data-save-itemized-offer')
+          ?itemizedReplyOffer(form,thread.supplier_id,thread.requirement_version):{};
+        await api.reviewMessage(thread.case_id,form.dataset.message,{note:text,...offer});
+        saved(offer.quotation?'Reviewed offer saved. Refresh the case comparison.':'Reply reviewed.');
+      }
+      if (view!==current) return;
+      dirty(false);
+      current.panel=isDraft?null:{type:'reply'};
+      if (!isDraft&&['action','review'].includes(current.folder)) {
+        current.folder='inbox';
+        onNavigation(current,'replace');
+      }
+      await list({reload:true});
+      (find('[data-action-dock] textarea')||find('[data-action-dock] button'))?.focus({preventScroll:true});
+    } catch(error) {
+      if (view===current) {errorBox.textContent=error.message;errorBox.hidden=false;}
+    } finally {
+      busy(false);
+      form.removeAttribute('aria-busy');
+      controls.forEach(control=>{if(control.isConnected)control.disabled=false;});
+    }
+  });
+  function folder(name) {
+    if (!view||!supportedFolder(name)||!canNavigate()||view.folder===name) return;
+    dirty(false);
+    return open(name,{...view,query:'',target:null,navigate:true});
+  }
+  return {open,folder,stop};
+}

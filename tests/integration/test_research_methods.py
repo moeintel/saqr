@@ -1,6 +1,6 @@
 """Research methods: permitted history, exact claims and sourced question handoffs."""
 import json
-from datetime import UTC,datetime
+from datetime import UTC,datetime,timedelta
 import pytest
 from conftest import create_case
 from saqr.contracts.research import ResearchDecision
@@ -79,10 +79,13 @@ def test_claims_bind_exact_distinct_sources_and_never_auto_verify_official_text(
     case,flow,_,_,_ = start(repository)
     flow.step(case)
     state = research_view(repository,case)['state']
+    today = datetime.now(UTC).date()
+    supplier_date = (today - timedelta(days=1)).isoformat()
+    register_date = (today - timedelta(days=2)).isoformat()
     state['sources']=[{'id':'supplier','type':'page','url':'https://example.com/services','title':'Supplier',
-        'text':'Example Studio provides photography in Abu Dhabi.','retrieved_at':'2026-10-09'},
+        'text':'Example Studio provides photography in Abu Dhabi.','retrieved_at':supplier_date},
         {'id':'register','type':'page','url':'https://official.example.org/entry','title':'Public register','source_family':'register',
-        'text':'Example Studio is listed under registration ABC123.','retrieved_at':'2026-10-08'}]
+        'text':'Example Studio is listed under registration ABC123.','retrieved_at':register_date}]
     decision = ResearchDecision.model_validate({'action':'finish','outcome':'ready_for_qualification',
         'findings':[{'statement':'Photography capability is supplier-stated.','source_id':'supplier','passage':state['sources'][0]['text']}], 'rationale':'Relevant capability source and registration lead retained.','plan':['Capability'],
         'coverage':[{'area':'Capability','status':'needs_supplier','requirement_keys':['lead_time_days'],'source_ids':['supplier']}],
@@ -98,7 +101,7 @@ def test_claims_bind_exact_distinct_sources_and_never_auto_verify_official_text(
     saved = flow.save_candidate(case,**{k:state['candidates'][0][k] for k in ('source_id','name','website','passage')})
     record = next(e for e in repository.evidence(case) if e['claim_key']=='registration')
     assert record['supplier_id']==saved['id'] and record['evidence_status']=='unresolved'
-    assert record['source_uri']=='https://official.example.org/entry' and record['observed_at']=='2026-10-08'
+    assert record['source_uri']=='https://official.example.org/entry' and record['observed_at']==register_date
     decision.candidates[0].claims[0].passage='Invented registration information'
     with pytest.raises(ValueError,match='Claim excerpt'): flow._apply_decision(case,state,decision)
 

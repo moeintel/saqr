@@ -91,6 +91,30 @@ def commercial_binding(database, case_id):
     return result
 
 
+def purchase_budget_aed(repository, case_id):
+    brief = WorkingBrief(repository).projection(case_id)
+    if not brief:
+        return None
+    budget = brief['context_fields']['purchase_budget']
+    value = budget['value']
+    if budget['status'] != 'known' or type(value) not in (int, float) or value < 0:
+        return None
+    # Buyer context does not store a unit. Confirm AED from its exact buyer source.
+    amount = r'(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2})?'
+    quoted_aed = re.compile(rf'\bAED\s+({amount})(?!\w|[.,]\d)|(?<![\w.,+−-])({amount})\s+AED\b', re.I)
+    cap = Decimal(str(value))
+    facts = [fact for fact in brief['facts'] if fact['id'] in budget['fact_ids']]
+    for fact in facts:
+        if fact['role'] != 'buyer_fact' or not any(
+            source['kind'] in {'goal', 'statement', 'answer', 'document'}
+            and any(Decimal((match[1] or match[2]).replace(',', '')) == cap
+                    for match in quoted_aed.finditer(source['passage']))
+            for source in fact['sources']
+        ):
+            return None
+    return format(cap.normalize(), 'f') if facts else None
+
+
 def require_goal_open(repository, case_id, connection):
     state = workspace(repository.database, case_id, connection)
     if state:

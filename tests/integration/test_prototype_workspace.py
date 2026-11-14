@@ -23,7 +23,7 @@ def test_constructed_workspace_has_five_independent_entries_and_offline_validati
     saved = repo.get_case_view(manifest['cases']['research'])['research']['state']
     assert saved['source_mode'] == 'saved'
     assert saved['unified']['authorization']['automatic_public'] is False
-    assert any('Synthetic Harbour Studio' in source['text'] for source in saved['sources'])
+    assert any('Cedar Automation Lab supplies fictional R6 Scholar' in source['text'] for source in saved['sources'])
     assert app.state.prototype.snapshot()['requests']==0
     assert repo.database.fetch_one('SELECT count(*) n FROM outbox')['n']==0
 

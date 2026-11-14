@@ -3129,6 +3129,14 @@ input:focus-visible {
 .ranking-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding-top: 12px; }
 .ranking-details p { margin: 0; padding: 10px; background: var(--surface); }
 .ranking-details small { display: block; margin-top: 5px; }
+.tender-matrix table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.tender-matrix th, .tender-matrix td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.tender-supplier { border-top: 1px solid var(--line); padding: 12px 0; }
+.tender-supplier > h4 { font-weight: 600; margin: 0 0 10px; }
+.tender-supplier fieldset { margin: 16px 0; padding: 16px; border: 1px solid var(--line); min-width: 0; }
+.tender-supplier [data-tender-source] { padding: 10px 0; border-top: 1px solid var(--line); }
+.tender-supplier blockquote { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--line); }
+.tender-supplier label:not(.checkbox-label) { display: grid; gap: 6px; margin: 10px 0; }
 .comparison-table .supplier-link {
   display: block;
   color: var(--ink);

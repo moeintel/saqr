@@ -44,7 +44,7 @@ These results are actual local measurements from labelled structured fixtures. T
 
 The [audited plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) and [execution record](../../reviews/2026-10-24-course-runtime-completion/index.html) distinguish delivered software from remaining evidence. Shared admission/readiness/drain, future timing/accounting and four executable policies exist. Independent acceptance/retrieval/language labels, full costs, actual matched runs and target-host recovery remain open. The Academic registry attaches existing fixture/protocol artifacts; the separate runner executes the four policies.
 
-The Production study retains 40 episodes (12 development, 8 validation, 20 held-out), with 20 held-out × 4 arms × 3 repeats = 240 main runs. The second scorer checks 80 existing first-repeat outputs. No extra episodes or held-out tuning is authorized. Two-GPU class tests are a separate bounded comparison and are not results already achieved.
+The Production study uses R6 Scholar variants for 40 episodes (12 development, 8 validation, 20 held out). Its 20 held-out episodes × four approaches × three repeats give 240 planned main runs. The second scorer checks 80 first-repeat outputs. The [completed local robot-arm walkthrough](../../implementation-status.md#local-r6-scholar-decision--14-november-2026) supplies development evidence. Freeze the episode splits and independent rubrics before running the study. Two-GPU class tests remain a separate bounded comparison.
 
 ## Reproduce code checks
 

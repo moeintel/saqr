@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-03",
+  "user_request": "go ahead and implement the full tender scoring matrix, then test it in the private SOW app against the SOW and master v3.0. keep unconfirmed facts pending",
+  "preceding_approved_policy": {
+    "technical_weights": [
+      20,
+      15,
+      20,
+      20,
+      15,
+      10
+    ],
+    "technical_minimum": "75",
+    "technical_commercial_mix": [
+      70,
+      30
+    ],
+    "independent_minima": [
+      2,
+      2
+    ],
+    "target_counts": [
+      3,
+      3
+    ]
+  },
+  "bounded_scope": "Optional native tender matrix, exact-source buyer assessment, deterministic calculations and currentness, private closed upgrade and offline/running validation. Preserve pending facts.",
+  "no_new_model_or_collection_allowance": true,
+  "supplier_messages": false,
+  "purchases": false,
+  "main_merge_or_push": false,
+  "master_revision": false
+}

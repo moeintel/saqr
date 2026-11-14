@@ -3,6 +3,7 @@ from copy import deepcopy
 import json
 import pytest
 from saqr.model_service.service import ModelUnavailable
+from saqr.model_service.providers.openai import OpenAIProvider
 from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider,_local_response_schema
 from saqr.workflows import research_review as review
 from saqr.workflows.research_methods import final_review_items,REPORT_REVIEW_POLICY
@@ -41,6 +42,27 @@ def test_whole_sources_and_every_exact_native_item_fit_before_scans(repository):
     assert closure['requests']==len(plan['steps']) and closure['seconds']==180*len(plan['steps'])
     requests=[flow._review_request(case,deepcopy(state),n,capacity=True) for n in range(len(plan['steps']))]
     assert closure['model_units']==sum(len(q.prompt.encode())+len(json.dumps(q.response_schema,ensure_ascii=False,separators=(',',':'),sort_keys=True).encode())+2048+q.max_output_tokens for q in requests)
+
+
+def test_openai_constrains_exact_native_review_keys_without_changing_the_contract(repository):
+    case, flow, state = complete_context(repository)
+    provider = OpenAIProvider(base_url='https://api.openai.com', api_key='offline')
+    flow.model = provider
+    state['model_binding'] = flow._model_binding()
+    flow._begin_review(case, state)
+    request = flow._review_request(case, state, 0, capacity=True)
+    native_schema = deepcopy(request.response_schema)
+    body = provider.request_body(request)
+    wire = body['response_format']['json_schema']
+    assert body['response_format']['type'] == 'json_schema' and wire['strict'] is True
+    assert wire['schema'] == native_schema == request.response_schema
+    assert body['messages'][1]['content'] == request.prompt
+    keys = native_schema['properties']['items']['required']
+    packet = {'items': {key: {'text_support': 'unclear', 'reason': 'Unconfirmed by this source.'} for key in keys}}
+    validator = _local_response_schema(wire['schema'])
+    assert validator.is_valid(packet)
+    packet['items'].pop(keys[0])
+    assert not validator.is_valid(packet)
 
 
 @pytest.mark.parametrize('fault',['provider_limit','plan_limit','prompt_hash'])

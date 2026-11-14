@@ -67,6 +67,34 @@ test('agents start a new task separately from visible saved-case choices', () =>
   assert.match(renderAgentNewConversation('research'),/shared case record/);
 });
 
+test('Outreach starter wording excludes private case text and keeps applied wording', () => {
+  const record = {...data, description:'Robot arms. Internal budget AED 160,000. Buyer-only note.',
+    suppliers:[{id:'supplier',name:'Example'}]};
+  const html = renderTab(record,'agent-outreach','supplier');
+  const starter = html.match(/<textarea id="accepted-rfq-supplier"[^>]*>(.*?)<\/textarea>/s)?.[1];
+  assert.match(starter,/itemized quotation/i);
+  assert.doesNotMatch(starter,/160,000|Buyer-only note/);
+  assert.match(html,/Request wording — starter wording/);
+  assert.match(html,/Starter wording · no draft applied/);
+  const applied = renderTab({...record,drafts:[{surface:'rfq',supplier_id:'supplier',status:'applied',
+    body:'Buyer-approved quotation request.',requirement_version:1}]},'agent-outreach','supplier');
+  assert.match(applied,/Request wording — accepted text/);
+  assert.match(applied,/id="accepted-rfq-supplier"[^>]*>Buyer-approved quotation request\./);
+});
+
+test('goal-first Research offers one review window and shows saved limits on later turns', async () => {
+  const {renderResearch} = await import('../src/agents/research.js');
+  const record = {...data,goal_first:{draft_version:1}};
+  const fresh = renderResearch(record);
+  assert.match(fresh,/name="minutes"[^>]*max="60"[^>]*value="60"/);
+  assert.match(fresh,/name="max_requests"[^>]*value="20"/);
+  const research = {status:'prepared',actions:[],usage:{requests:1},state:{initial_minutes:15,
+    limits:{max_requests:16},conversation:[],coverage:[],gaps:[],sources:[],candidates:[]}};
+  const saved = renderResearch({...record,research});
+  assert.match(saved,/name="minutes"[^>]*value="15" readonly/);
+  assert.match(saved,/name="max_requests"[^>]*value="16" readonly/);
+});
+
 test('each live agent dashboard retains its task controls, examples and saved-case continuation', () => {
   const questions=['What do you need to buy?','What would you like to find?','What should we check?','What should we ask the supplier?','What would you like to understand?'];
   const cases=[{...data,title:'Photography <brief>'},{...data,id:'stopped',status:'stopped'},{...data,id:'illustrative',data_label:'illustrative_scenario'}];

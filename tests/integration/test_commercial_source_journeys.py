@@ -11,6 +11,41 @@ def source(text):
     return {'page':1, 'excerpt':text}
 
 
+def test_itemized_reply_records_exact_requirement_evidence_atomically(client):
+    sdk = dict(key='sdk', label='SDK', value='ROS 2 Jazzy SDK', value_type='text',
+               mandatory=True, operator='contains')
+    repo, cid, base, sid = sourcing_case(client, [sdk])
+    offer, body = structured_offer()
+    clause = 'ROS 2 Jazzy SDK included.'
+    body += '\n' + clause
+    response = client.post(base+'/events', json={'event_id':'authored-sdk-reply', 'event_type':'supplier_reply',
+        'payload':{'supplier_id':sid, 'subject':'Simulated offer', 'body':body}})
+    assert response.status_code == 200
+    message = repo.get_case_view(cid)['messages'][0]
+    review = base+'/messages/'+message['id']+'/review'
+    payload = dict(note='Reviewed the quoted charges and SDK passage.',
+        quotation={'supplier_id':sid, 'commercial':offer}, expected_requirement_version=1,
+        requirement_evidence=[{'requirement_key':'sdk', 'value':'ROS 2 Jazzy SDK', 'passage':clause}])
+    rejected = deepcopy(payload)
+    rejected['requirement_evidence'][0]['passage'] = 'ROS 2 Jazzy SDK supplied without restrictions.'
+    assert client.post(review, json=rejected).status_code == 409
+    rejected['requirement_evidence'][0]['passage'] = 'ROS 2 Jazzy SDK'
+    assert client.post(review, json=rejected).status_code == 409
+    assert not repo.quotations(cid) and not repo.evidence(cid)
+    assert repo.get_case_view(cid)['messages'][0]['status'] == 'needs_review'
+    assert client.post(review, json={**payload, 'expected_requirement_version':2}).status_code == 409
+    response = client.post(review, json=payload)
+    assert response.status_code == 200, response.text
+    view = response.json()
+    quote = view['quotations'][0]
+    evidence = next(e for e in view['evidence'] if e['claim_key']=='sdk')
+    assert evidence['scope'] == 'offer:'+quote['id'] and evidence['passage'] == clause
+    assert client.post(base+'/compare').json()['status'] == 'decision_ready'
+    assert client.post(review, json=payload).status_code == 409
+    assert len(repo.quotations(cid)) == 1
+    assert not repo.database.fetch_all('SELECT * FROM outbox')
+
+
 def open_offer():
     raw, text = structured_offer()
     text = text.replace('\nGrand total 400 including tax', '')

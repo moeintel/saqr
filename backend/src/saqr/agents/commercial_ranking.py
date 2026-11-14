@@ -87,3 +87,30 @@ def rank(rows, metrics, price_weight):
         details['ranking'] = {'score':str(score), 'criteria':contributions,
                               'cost_basis':str(cost), 'currency':row.currency}
     return sorted(eligible, key=lambda row:(-Decimal(metrics[row.supplier_id]['ranking']['score']),metrics[row.supplier_id]['cost'],row.supplier_id))
+
+
+def rank_tender(rows, metrics, policy):
+    """Price normalization uses only mandatory- and technical-eligible offers."""
+    eligible = [row for row in rows if row.eligible and metrics[row.supplier_id]['cost'] is not None]
+    if not eligible or len({row.currency for row in eligible}) != 1:
+        return eligible
+    minimum = min(metrics[row.supplier_id]['cost'] for row in eligible)
+    for row in eligible:
+        details = metrics[row.supplier_id]
+        cost = details['cost']
+        technical = Decimal(details['tender']['technical_score'])
+        commercial = Decimal(100) if cost == 0 else minimum / cost * 100
+        tech_contribution = technical * policy['technical_weight'] / 100
+        cost_contribution = commercial * policy['commercial_weight'] / 100
+        details['ranking'] = {'score': str(tech_contribution + cost_contribution), 'scale': 100,
+            'cost_basis': str(cost), 'currency': row.currency,
+            'criteria': [
+                {'key': 'technical', 'label': 'Technical assessment', 'utility': str(technical / 100),
+                 'weight': str(policy['technical_weight']), 'contribution': str(tech_contribution),
+                 'method': 'Weighted technical score × technical share'},
+                {'key': 'commercial_cost', 'label': 'Commercial assessment', 'utility': str(commercial / 100),
+                 'weight': str(policy['commercial_weight']), 'contribution': str(cost_contribution),
+                 'method': 'Lowest eligible comparable cost / this cost × 100 × commercial share; zero cost scores 100'}]}
+        details['tender']['commercial_score'] = str(commercial)
+        details['tender']['overall_score'] = details['ranking']['score']
+    return sorted(eligible, key=lambda row: (-Decimal(metrics[row.supplier_id]['ranking']['score']), row.supplier_id))

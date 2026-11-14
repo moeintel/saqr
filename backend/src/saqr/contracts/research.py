@@ -6,6 +6,9 @@ from saqr.contracts.supplier_index import CollectionJob
 from saqr.contracts.goal_first import MAX_WORKING_FACTS
 
 MAX_RESEARCH_CONDITIONS = MAX_WORKING_FACTS + 4
+MAX_INITIAL_RESEARCH_MINUTES = 60
+MAX_RESEARCH_RATIONALE_CHARS = 600
+SUPPLIER_CONFIRMATION_REASON = 'Supplier confirmation is required.'
 
 
 class ResearchStart(BaseModel):
@@ -23,7 +26,7 @@ class ResearchStart(BaseModel):
     depth: Literal['quick', 'standard', 'deep'] = 'standard'
     request_key: str = Field(min_length=3, max_length=160)
     max_requests: int = Field(default=12, ge=4, le=200)
-    minutes: int = Field(default=5, ge=1, le=15)
+    minutes: int = Field(default=5, ge=1, le=MAX_INITIAL_RESEARCH_MINUTES)
     max_cost_aed: Decimal | None = Field(default=None, gt=0, le=100)
 
 
@@ -33,7 +36,7 @@ class ResearchPrepare(BaseModel):
     request_key: str = Field(min_length=3, max_length=160)
     region_suggestion: str = Field(default='', max_length=160)
     max_requests: int = Field(default=16, ge=4, le=200)
-    minutes: int = Field(default=15, ge=1, le=15)
+    minutes: int = Field(default=15, ge=1, le=MAX_INITIAL_RESEARCH_MINUTES)
 
 
 class ResearchDetail(BaseModel):
@@ -341,7 +344,7 @@ class ResearchCollectionRequest(BaseModel):
 class ResearchDecision(BaseModel):
     model_config = ConfigDict(extra='forbid')
     action: Literal['search', 'read', 'map', 'finish', 'clarify']
-    rationale: str = Field(min_length=3, max_length=600)
+    rationale: str = Field(min_length=3, max_length=MAX_RESEARCH_RATIONALE_CHARS)
     query: str = Field(default='', max_length=2000)
     url: str = Field(default='', max_length=2000)
     plan: list[str] = Field(default_factory=list, max_length=5)

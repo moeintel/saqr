@@ -1,0 +1,31 @@
+{
+  "recorded": "2026-11-12",
+  "sourceLock": "docs/governance/fall-2026-final/SOURCE_LOCK.json",
+  "artifact": {
+    "matchesSelectedPdfByteForByte": true,
+    "physicalPages": 19,
+    "annexPhysicalPages": [13, 19],
+    "readerAndDownloadShareOneAuthenticatedRoute": true,
+    "nativeBrowserAnnexPageVerified": 13
+  },
+  "preservation": {
+    "courseMapPredecessor": "docs/history/governance/fall-2026-final/before/course-map.html.gz",
+    "courseMapPredecessorUncompressedSha256": "2192fc0f7e58928e5e57e2ef4cb81c5f6b4cf4ebdf69544cbc0c4df1d5607267",
+    "identicalCourseTopicRows": 98,
+    "masterV3_0Sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98",
+    "appliedNlpProtocolSha256": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973"
+  },
+  "checks": {
+    "webSyntaxAndBuild": "passed",
+    "webTestsPassed": 1134,
+    "documentationRouteTestsPassed": 26,
+    "journeyMapSourceCheck": "passed",
+    "backendSuite": {
+      "passed": 3381,
+      "skipped": 2,
+      "failed": 1,
+      "failure": "tests/integration/test_research_methods.py::test_claims_bind_exact_distinct_sources_and_never_auto_verify_official_text",
+      "diagnosis": "The unchanged October 9 fixture source is outside the 30-day freshness window. The test reproduced in isolation and passed with only the source-policy clock pinned to November 1 in the test process."
+    }
+  }
+}

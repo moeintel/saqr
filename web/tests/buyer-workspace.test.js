@@ -336,7 +336,7 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /INTERACTIVE SCENARIO/);
   assert.match(html, /10 illustrative cases/);
   assert.match(html, /not live procurement data/i);
-  assert.match(html, /Two professional event photographers/);
+  assert.match(html, /Two R6 Scholar research robot arms/);
   assert.match(html, /Fleet EV charging installation/);
   assert.match(html, /Temperature-controlled courier contract/);
   assert.match(html, /Explore illustrative scenario/);

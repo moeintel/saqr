@@ -210,6 +210,8 @@ export function workState(caseData) {
     return { key: "stopped", label: "Work stopped", tone: "historical" };
   if (Number(caseData.replies_needing_review || 0) > 0)
     return { key: "needs_buyer", label: "Reply needs review", tone: "warning" };
+  const decision = decisionState(caseData);
+  if (decision.key === "ready" && caseData.status === "decision_ready") return decision;
   const research = caseData.agent_activity?.research;
   if (research && run?.status !== "running") {
     const names = {prepared:"Research ready to start",answer_ready:"Research answer saved",queued:"Research queued",running:"Research in progress",paused:"Research paused",changed:"Research needs review",needs_detail:"Research needs your input",failed:"Research needs attention",ready_for_qualification:"Research saved for qualification"};
@@ -261,7 +263,7 @@ export function nextAction(caseData) {
       view: "evidence",
     };
   const researchDraft = caseData.agent_activity?.research;
-  if (caseData.run?.status !== "running" && ["prepared","needs_detail"].includes(researchDraft?.status))
+  if (decision.key !== "ready" && caseData.run?.status !== "running" && ["prepared","needs_detail"].includes(researchDraft?.status))
     return {title:work.label,reason:researchDraft.detail,label:"Review market research",view:"agent-research"};
   if (question)
     return {
@@ -284,9 +286,6 @@ export function nextAction(caseData) {
       label: "Review supplier reply",
       view: "suppliers",
     };
-  const research = caseData.agent_activity?.research;
-  if (research && caseData.run?.status !== "running" && ["prepared","answer_ready","queued","running","paused","changed","needs_detail","failed","limit","ready_for_qualification"].includes(research.status))
-    return {title: work.label, reason:research.detail, label:"Review market research", view:"agent-research"};
   if (decision.key === "ready")
     return {
       title: "The current evidence supports a decision package.",
@@ -294,6 +293,9 @@ export function nextAction(caseData) {
       label: "Review decision",
       view: "decision",
     };
+  const research = caseData.agent_activity?.research;
+  if (research && caseData.run?.status !== "running" && ["prepared","answer_ready","queued","running","paused","changed","needs_detail","failed","limit","ready_for_qualification"].includes(research.status))
+    return {title: work.label, reason:research.detail, label:"Review market research", view:"agent-research"};
   if (["queued", "running"].includes(work.key))
     return {
       title: work.key === "queued" ? "A current-state check is queued." : "The sourcing team is working.",

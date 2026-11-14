@@ -1,0 +1,71 @@
+{
+  "recorded": "2026-11-14",
+  "scope": "Local Linux arm64 release candidate with the approved Brief, Research and Outreach fixes and IANA 2026f. Built from the isolated Git archive.",
+  "source": {
+    "commit": "0ce0b7f27576a5e37bc871d378f7c14ff3e218fa",
+    "base": "aa527809",
+    "tag": "saqr-fall-2026-rc-2026-11-14"
+  },
+  "schema": "038_tender_assessments",
+  "image": {
+    "target": "production",
+    "platform": "linux/arm64",
+    "localTag": "saqr:fall-2026-0ce0b7f2",
+    "indexDigest": "sha256:74e1e27a017183e7a572babaf39b102423182c54e1d77ad03f476df0d666db7d",
+    "platformManifestDigest": "sha256:eb3ec430a2f272c96a6fde51cfb1731429b1e5a48bd76ce83e19b3575eec0d9b",
+    "configDigest": "sha256:76e77a7eca6abae3ea989484b3351e7b9c4d4b435d90dfd46579d617678123aa",
+    "archive": "saqr-fall-2026-0ce0b7f2-linux-arm64.tar.gz",
+    "archiveSha256": "5ae1c052434cad3ca5968b4c47406b0f6594a4a5ed0a4d91833464a9d493c954"
+  },
+  "timezone": {
+    "ianaRelease": "2026f",
+    "ianaArchiveSha256": "01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d",
+    "havanaExpiryUTC": {
+      "2026-11-01": "2026-11-02T04:00:00+00:00",
+      "2025-11-02": "2025-11-03T05:00:00+00:00"
+    }
+  },
+  "checks": {
+    "focusedBackend": {
+      "tests": 109,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "webPassed": 1135,
+    "webSyntax": "passed",
+    "webBuild": "passed",
+    "pipCheck": "passed"
+  },
+  "proposalSmoke": {
+    "startup": 200,
+    "schema": "038_tender_assessments",
+    "sqlite": "3.51.3",
+    "fts5": true,
+    "tzdata": "2026f",
+    "havanaExpiryUTC": {
+      "2026-11-01": "2026-11-02T04:00:00+00:00",
+      "2025-11-02": "2025-11-03T05:00:00+00:00"
+    },
+    "anonymousPdf": 401,
+    "anonymousLock": 401,
+    "authenticatedPdf": 200,
+    "authenticatedLock": 200,
+    "authenticatedApproval": 200,
+    "range": 206,
+    "sourceLockSha256": "1c2b7c4c7a6c3e001a3a082be5d494c5fdea2bb3071752f479d057a4372eb03e",
+    "pdfSha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1",
+    "pdfBytes": 7481576,
+    "outbox": 0,
+    "pages": 19,
+    "annexPhysicalPages": [
+      13,
+      19
+    ],
+    "method": "Default image startup with network disabled, temporary database and a disposable native buyer session under production auth settings."
+  },
+  "pending": [
+    "Target-host rehearsal including real OIDC login and TLS",
+    "MoVA qualification and proposal acceptance"
+  ]
+}

@@ -61,6 +61,17 @@ test('commercial summaries retain original source locations and do not adopt ass
  const m=sheetModel({...data,agent_analyses:[analysis]},'comparison');assert.equal(m.status,'Hold');assert.match(m.rows[0],/currency unstated/);assert.match(m.rows[0],/data-analysis-source="a" data-source-page="2"/);
  assert.equal(sheetModel({...data,agent_analyses:[{...analysis,is_stale:true}]},'comparison').metrics[1][0],0);
 });
+test('a current comparison is visible even if offers were reviewed from supplier replies',()=>{
+ const decision={status:'decision_ready',is_stale:false,recommendation:{supplier_name:'Cedar Automation Lab'},
+  comparison:[{supplier_name:'Cedar Automation Lab',total:'145950.00',currency:'AED',eligible:true}]};
+ const record={...data,latest_decision_package:decision};
+ const model=sheetModel(record,'comparison');
+ assert.equal(model.status,'Decision ready');
+ assert.match(model.summary,/Cedar Automation Lab/);
+ assert.match(model.rows[0],/145,950\.00/);
+ assert.match(renderWorkingSheet(record,'comparison'),/data-view="decision">Open decision/);
+ assert.doesNotMatch(sheetModel({...record,latest_decision_package:{...decision,is_stale:true}},'comparison').summary,/Cedar Automation Lab/);
+});
 test('research action controls reflect real running work, and stopped records remain reviewable',()=>{
  const r={...data,research:{status:'running',state:{},usage:{requests:2}}};
  assert.match(renderWorkingSheet(r,'research'),/data-research-control="pause"/);

@@ -1,0 +1,37 @@
+{
+  "fixture": "Authored Abu Dhabi photography quotes and buyer review",
+  "test": "tests/integration/test_commercial_source_journeys.py::test_master_photography_revisions_restart_and_current_requirements",
+  "revisions": [
+    {
+      "offer_revision": 1,
+      "status": "incomplete",
+      "coverage": "fail",
+      "total_aed": "4200.00",
+      "comparable_offers": 0
+    },
+    {
+      "offer_revision": 2,
+      "status": "incomplete",
+      "coverage": "pass",
+      "total_aed": "5250.00",
+      "comparable_offers": 0
+    },
+    {
+      "offer_revision": 3,
+      "status": "decision_ready",
+      "coverage": "pass",
+      "total_aed": "5775.00",
+      "comparable_offers": 1
+    }
+  ],
+  "assertions_passed": [
+    "Reopened storage preserved decision-ready state.",
+    "Revising the requirement to six hours made the stored package stale.",
+    "Fresh comparison after the change returned incomplete.",
+    "Outbox remained empty."
+  ],
+  "model": "Deterministic replay of authored extraction responses",
+  "provider_calls": 0,
+  "supplier_messages_sent": 0,
+  "git_commit": "496d16913faa3a294a0668512eea753055e9afb6"
+}

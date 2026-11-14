@@ -1,8 +1,143 @@
 # Saqr implementation status
 
+## Specialist headers on localhost:4363 · 14 November 2026
+
+The top page header uses the standard theme background with compact spacing. The specialist header and case controls use the active specialist palette. The workspace uses less padding and shows a compact case title row. The saved fixture title is **R6 Scholar Research Robot Arms**. Browser verification covered Lead, Research, Qualification, Comparison and Outreach with the same case, and exercised Case overview, Case details and Review case requirements. The 1,142 web tests, syntax and build passed.
+
+The title change preserved the case description, comparison fingerprint and current Decision. Falcon’s simulated follow-up remained pending, Cedar’s original RFQ stayed byte-for-byte identical and unsent, and the outbox remained empty. Supplier sending remained disabled. The authenticated 19-page proposal matched the source lock.
+
+## Engage review and draft save feedback · 14 November 2026
+
+The local R6 Scholar copy reproduced silent submission blocking when the required review note was empty. With a valid note and draft body, both saves succeeded. The Engage repair labels the required note, explains missing input inline and marks the reviewed message in the thread. A disposable browser run verified both empty-form errors, a saved review and a saved unsent reply reopened under Continue draft. The buyer’s original Falcon review and draft still need to be entered on the running fixture.
+
+## Local Falcon reply for buyer review · 14 November 2026
+
+The R6 Scholar fixture on localhost:4363 has one new simulated Falcon follow-up about SDK documentation. It is pending buyer review. The browser can review that message and save an unsent reply draft. Saqr marked the previous comparison stale because the case received new correspondence. Both existing quotations and the original proposed Cedar RFQ matched their saved records. The supplier send route was denied, the outbox stayed empty and no model calls were made.
+
+## Local Engage draft editing · 14 November 2026
+
+On localhost:4363, the R6 Scholar fixture accepts browser saves for new unsent replies and edits to existing unsent drafts. Cedar offers Continue draft and Falcon offers Reply under All threads. The local launcher admits these two write routes for the fixture case from the normal browser origin. Supplier sends were denied, the original RFQ matched its backup, the outbox stayed empty and the closed model allowance was preserved. The separate workspace on 127.0.0.1:4363 stayed paused.
+
+## Engage conversation actions · 14 November 2026
+
+Port 4363 opens Engage on Needs action, with All threads and Quotations available from the same workspace. Supplier replies and their linked offers appear in the conversation. One action area handles review, reply and continuing a saved unsent draft. The local workspace remains paused and can display saved drafts.
+
+The disposable browser run reviewed a new simulated Falcon reply and saved the resulting clarification draft without sending. Cedar’s Continue draft saved revised wording on the same RFQ record in the copy. Both current offers remained accessible. The original RFQ on 4363 remained proposed, unapplied and byte-for-byte identical, with no outbound messages, outbox items or new model calls.
+
+## Engage quotation register · 14 November 2026
+
+Quotations has one row per latest recorded offer for each supplier and case. The R6 Scholar register shows Cedar at AED 145,950 and 35 days and Falcon at AED 152,250 and 38 days. Each row links to its saved supplier reply, quotation revisions and the case Decision. A disposable copy verified all six destinations. Quoted figures remain labeled as supplier terms. The original RFQ remains proposed and unapplied, with zero outbound messages and an empty outbox.
+
+## Compact Engage inbox · 14 November 2026
+
+Port 4363 serves the cross-case Engage inbox with Supplier and Case grouping, original correspondence, recorded quotation revisions and unsent drafts. Quotations is inside Engage. Suppliers and Evidence & knowledge stay in the main sidebar. The original R6 Scholar case still has two reviewed replies, two quotations and one proposed RFQ. Its Needs review queue and outbox are empty. Both loopback workspaces remained drained and no model calls were made. The served 19-page proposal still matched the source lock.
+
+A disposable local copy exercised supplier and case grouping, a native reply review that reduced the pending count from three to two, and a saved clarification draft. An itemized reply review also linked the exact SDK passage to a new quotation revision. The isolated tests made no outbound sends and the original records on 4363 were preserved. The layout uses saved Saqr correspondence. Live Outlook integration remains pending.
+
+## Buyer reply review and budget check · 14 November 2026
+
+The updated Engage UI captures itemized quotations and exact requirement evidence from a recorded reply. A disposable copy on port 4364 saved an AED 152,250 Falcon revision with its SDK missing and held the decision at one eligible offer. A source-linked SDK confirmation restored two eligible offers. An AED 169,050 revision kept two technically qualified suppliers and held the decision at one eligible offer because Falcon exceeded the AED 160,000 cap by AED 9,050. Cedar’s checked total stayed AED 14,050 under the cap. The disposable test outbox stayed empty, with zero new model calls.
+
+The fixes are active on 4363. A deterministic comparison refreshed the same two reviewed quotes under the AED 160,000 cap. Cedar stayed eligible at AED 145,950 and Falcon at AED 152,250. The earlier decision and buyer review remain in history. The original RFQ stayed proposed and unapplied, with two reviewed inbound replies, zero outbound messages, an empty outbox and zero new model calls. Both local workspaces returned to drain. The served 19-page proposal still matched the source lock.
+
+## Production study scope revised · 14 November 2026
+
+The [19-page proposal and architecture annex](reference/fall-2026/saqr-fall-2026-final.pdf) now specify fictional R6 Scholar robot-arm sourcing for AI in Production. The local walkthrough below is development evidence. The 40-episode plan and independent review are pending. The [source lock](governance/fall-2026-final/SOURCE_LOCK.json) records the revised PDF, editable source and exact predecessor.
+
+## Local R6 Scholar decision · 14 November 2026
+
+The featured local demo is the R6 Scholar research robot-arm case on port 4363. The original AI Brief, saved-source Research results and proposed Cedar RFQ are retained. Falcon moved from reviewed Research to Qualification. A simulated buyer reviewed two clearly labeled fictional supplier replies and recorded 12 exact offer-linked facts for each. Both suppliers passed all 12 required checks, and the unchanged completion thresholds of two qualified suppliers and two comparable offers were met. Cedar Automation Lab quoted AED 145,950 including VAT and 35 calendar days from purchase order receipt. Falcon Lab Robotics quoted AED 152,250 and 38 days on the same basis. The simulated buyer preferred Cedar and saved the review with the decision ID in the Lead conversation.
+
+The continuation used native source checks, arithmetic and ranking. It made zero new model calls and did not extend or reopen the earlier allowance. The original proposed RFQ is unsent and unapplied. There was no outbound correspondence, outbox item, award or purchase. The local trial exercises the workflow with constructed inputs. The Fall 2026 Final Proposal governs the formal study.
+
+The updated local guide, prompts and illustrative scenario use the R6 Scholar example. Command displays the decision-ready status, Commercial Intelligence opens the existing Decision view, and the specialist header shows the confirmed Abu Dhabi area. Browser verification showed both comparable totals and the recommendation. The backend suite passed 3,409 tests with two skips, and all 1,138 web tests, the syntax check and build passed. The authenticated route still serves all 19 pages with the source-lock hash.
+
+## Havana expiry fixture and full backend verification · 14 November 2026
+
+The date-only Havana fixture now uses the observed 2 November 2025 clock change. It still checks that the offer remains valid one second before the next local midnight and expires at that boundary. The test previously expected Cuba to fall back in November 2026. [IANA 2026f](https://www.iana.org/time-zones/releases/2026f) records the cancellation. The fixed assertion passed on macOS with 2026f and in the retained Linux arm64 image with 2026a. The full backend run covered all 3,411 collected test IDs exactly once across ten parallel groups, with 3,409 passes, two existing skips, and zero failures or errors.
+
+The retained Linux image uses 2026a and calculates the November 2026 Havana expiry an hour later than 2026f. The next release needs current timezone data and a target-image check of the November 2026 boundary. The 12 November Linux arm64 pin also predates the current Brief and supplier-question changes on 4363. Review that source diff and establish a new commit, target-platform image digest, and schema before host acceptance. [Prior release pin](history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-12.json) · [Deployment handover](history/governance/fall-2026-final/DEPLOYMENT_HANDOVER_2026-11-12.md)
+
+## Supplier-specific confirmation and fresh robot-arm RFQ · 14 November 2026
+
+New OpenAI supplier investigations prepare confirmation questions against each supplier’s own eligible evidence and the confirmed requirement. General supplier follow-ups use a neutral next action. The offline regression checks the Falcon and Cedar SDK case and the strict OpenAI response schema. The focused backend run passed 73 tests, the final wire checks passed, and all 1,136 web tests and the web check and build passed. The earlier full backend run reproduced a failure at the Havana quotation-expiry boundary.
+
+The fresh case on 4363 confirmed 12 requirements in one GPT-6 Luna Brief attempt. Saved-source BM25 retrieved four fictional catalogs. Falcon had its own requirement-linked SDK question. Cedar’s catalog supported Cedar’s SDK condition. Initial source review supported 45 of 46 statements and flagged how the overall coverage summary referred to gaps. Saqr ran its one bounded correction and supported all 54 statements in the full re-review. The market report remained Partial with supplier confirmations open. The native Research handoff accepted Cedar’s reviewed lead and AI saved one proposed RFQ. The draft requests itemized pricing and confirmation of stock and buying terms. The purchase budget stayed in buyer context. There were zero sent messages and the outbox was empty.
+
+The run used 21 of 28 Research actions and 21 of 30 provider attempts with AED 0.09417448 in configured charges, no reused Brief, zero extensions and zero unsettled usage. Provider permission was revoked and dispatch returned to drain. The authenticated documentation route served the 19-page proposal with the source-lock SHA-256.
+
+## Numeric source spans and fresh robot-arm source review · 14 November 2026
+
+Port 4363 runs short Brief v21. Saqr reads numeric values and units from the model's selected source spans. Preparation details identifies a rejected numeric selection by label, citation and reason. All 64 focused backend checks, 1,136 web tests, and the web check and build passed. The served 19-page proposal matched the source lock.
+
+The fresh R6 Scholar case prepared and confirmed 12 requirements in one GPT-6 Luna Brief attempt. AED 160,000 stayed in buyer context. Saved-source BM25 retrieved four fictional catalogs and produced two provisional leads. All six review batches finished and supported 35 of 36 statements. The remaining item was an unlinked Falcon SDK question whose next action claimed that Falcon had stated ROS 2 support. The reviewer had no citation for that premise. The bounded correction stopped before model dispatch because the failed item had no matching public correction record. Research used 9 of 28 actions. The run closed with 8 reported provider attempts, AED 0.03787314 in configured charges, zero extensions, zero unsettled usage, no reused Brief, zero RFQ drafts and an empty outbox. Trial provider permission was revoked and dispatch returned to drain.
+
+## Native AED purchase budget and fresh robot-arm attempt · 14 November 2026
+
+Port 4363 runs short Brief v20. For a fresh Brief with one explicit AED purchase budget in the original request, Saqr reads the exact amount and retains the source sentence as buyer context. The model cannot set the budget field in that path. The offline regression verified AED 160,000, its exact citation, and exclusion from supplier requirements. All 64 focused backend checks, 1,136 web tests, and the web check and build passed. The served 19-page proposal matched the source lock.
+
+The fresh case used the original fictional R6 Scholar request and one GPT-6 Luna Brief attempt. HTTP 200 and usage were recorded. Native validation rejected a numeric selection because the cited range did not verify the required number, unit, or comparison rule. The receipt retains no response body and the error does not identify the selection. Saqr preserved the original request and saved no proposed Brief, Research investigation, or RFQ. The run closed with the original limits and deadline, zero extensions, no reused Brief, AED 0.00336934 in configured charges, no unsettled usage, and an empty outbox. Trial provider permission was revoked and both loopback workspaces returned to drain.
+
+## Supplier confirmation rationale and fresh robot-arm attempt · 14 November 2026
+
+Port 4363 runs the revised Research draft and correction guidance. The completion rationale names terms suppliers still need to confirm, and remains subject to complete source review. The focused regression exercised both draft and correction requests. The related backend checks, 1,136 web tests and web checks and build passed. The served 19-page proposal matched the source lock.
+
+The fresh case used the original R6 Scholar request and one GPT-6 Luna Brief attempt. The attempt returned HTTP 200 with reported usage, and native validation rejected the proposed budget because it could not verify the exact numeric amount and AED currency against the cited range. Research and RFQ drafting did not start, so the revised rationale remains unverified live. The trial closed with AED 0.00396432 in configured charges, no unsettled usage, zero extensions, no reused Brief, and an empty outbox. Both loopback workspaces returned to drain and trial provider permission was revoked.
+
+## Brief collision diagnostics and robot-arm re-review · 14 November 2026
+
+Port 4363 shows the first conflicting pair in Brief Preparation details, using response positions, labels and source references. The same validation rejects duplicate fact identities and collisions with saved facts. All 57 focused backend tests and 1,136 web tests passed, along with the web check and build. The served 19-page proposal matched the source lock.
+
+The fresh robot-arm case prepared and confirmed its own Brief. Local BM25 retrieved four fictional catalogs and produced two provisional supplier leads. The first source review supported 36 of 37 statements. The original allowance covered one substantive correction and all nine re-review batches. The reviewer supported 50 of 51 corrected statements and rejected the completion rationale’s claim that open supplier confirmations had been recorded. Native handoff withheld Outreach. The run ended with zero drafts, zero outbox items, zero extensions and no unsettled usage. All 19 model attempts returned HTTP 200 with paced dispatch, and Saqr recorded AED 0.08759896 in configured charges. Research used 20 of 28 requests. Trial provider permission was revoked and dispatch returned to drain.
+
+## API billing verification and fresh robot-arm attempt · 14 November 2026
+
+The user activated API billing for the Personal Organization. The billing overview showed USD 10.00 in credit. The existing GPT-6 Luna project key returned HTTP 200 with reported usage on the new case’s only Brief attempt. Saqr rejected the proposal because two selections resolved to the same native fact key. The native error records the collision but does not identify the selections. Research, source review and RFQ drafting did not begin. The trial closed with zero extensions, zero unsettled attempts, AED 0.00398824 in configured charges and an empty outbox. Trial provider permission was revoked. The 19-page proposal served on port 4363 matched the source lock.
+
+## Source-span Brief and live robot-arm Research · 14 November 2026
+
+Port 4363 runs short Brief v19. The model selects numbered spans and Saqr copies the exact text from the retained source. All 57 focused backend tests and 1,136 web tests passed, along with the web check and build. The served 19-page proposal matched the source lock.
+
+One fresh GPT-6 Luna call prepared the original R6 Scholar request. Buyer review confirmed 12 supplier requirements without manual reconstruction. Two arms and Abu Dhabi delivery were correct. The AED 160,000 purchase budget stayed in buyer context. Local BM25 retrieved four fictional catalogs and Research saved two provisional leads. The initial review covered 41 statements and flagged a conflict between the Cedar SDK citation and its condition status. Research used its single permitted correction. The re-review saved 24 supported statements before OpenAI returned HTTP 429 on batch five of nine. Native handoff remained blocked and no RFQ or outbox item was created. The original limits and deadline were preserved with zero extensions. The closed run recorded 15 provider attempts, AED 0.07329246 in settled configured charges and one AED 0.06933812 reservation held for unknown usage. Trial permission was revoked and both loopback workspaces returned to drain.
+
+## Native delivery area and separate budget validation · 14 November 2026
+
+Port 4363 ran the short Brief v18 repair in this trial. The model response schema leaves the delivery-area field to the original delivery directive. A proposed purchase budget uses its own exact AED validation and error. All 55 focused backend tests and 1,136 web tests passed, along with the web checks and build. The served 19-page proposal matched the source lock.
+
+A fresh fictional robot-arm case made one live GPT-6 Luna Brief attempt against the original request. Native validation rejected a text value that was not verbatim inside its cited source range. The case retained the request and failure in the live Brief view. Research, source review and RFQ drafting did not start. The trial records AED 0.00347826 in configured charges, zero unsettled attempts, zero allowance extensions and an empty outbox. Both loopback workspaces returned to drain and the trial's provider permission was revoked.
+
+## Order quantity, delivery area and live trial view · 14 November 2026
+
+Port 4363 ran the short Brief v17 repair in this trial. Offline regression tests reproduce both previous classification errors and confirm that Saqr retains a mandatory quantity of two arms and the exact Abu Dhabi delivery area. All 51 focused backend tests and 1,136 web tests passed. The live case view completes its normal first-visit preference save inside the isolated fixture, and the browser showed both the original request and the saved attempt outcome.
+
+The separate fresh live case made one GPT-6 Luna Brief attempt. The provider returned, but native validation rejected a buyer context selection for failing the exact area or AED budget contract. The retained receipt contains usage and no response body, so the exact field is unverified. The trial saved no usable proposal, Research or RFQ. The closed trial retains AED 0.0033747 in configured charges, zero unsettled attempts, its original limits, no reused Brief and an empty outbox. The private workspace stayed in drain and the 19-page proposal served on 4363 still matches the source lock.
+
+## Fresh robot-arm trial on 4363 · 14 November 2026
+
+The approved Brief repair was activated on port 4363 after a closed backup and restore check. The served proposal still has 19 pages and matches the source lock. The private workspace remained in drain. A separate, empty fictional case used the original R6 Scholar request and made one live GPT-6 Luna Brief attempt. The structured reply passed native citation validation and saved 15 proposed facts. Buyer review withheld confirmation because the model classified the order quantity of two as buyer context and assigned the lab name as the research area even though delivery and commissioning were specified for Abu Dhabi. Research and RFQ drafting did not start. The run closed without a reused brief, a second attempt, an allowance extension or an outbox item. Saqr recorded AED 0.00314238 in configured charges and zero unsettled attempts. The provisional Brief and the original allowance remain available for inspection.
+
+## Short Brief preparation repair · 13 November 2026
+
+The approved short OpenAI Brief repair retains saved facts and questions natively and resolves original citations from exact source references. Offline tests use the original fictional R6 Scholar request and a constructed provider response through the normal Brief endpoint. The fresh case has no prefilled brief and needs a separate buyer confirmation. Bad references, invalid literals, duplicates, model-supplied deferral controls and incomplete responses remain blocked. This change has no new live provider result and was not applied to the running 4363 release.
+
+The focused backend checks passed all 305 tests. The full offline backend run recorded 3,392 passes, two skips and one Havana quotation-validity failure. The same boundary failure reproduced with unchanged `HEAD` code and the host's time-zone data. All 1,136 web tests passed, and the web checks and build succeeded.
+
 ## Fall 2026 proposal alignment · 12 November 2026
 
 The [19-page Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf) and its [source lock](governance/fall-2026-final/SOURCE_LOCK.json) now govern Saqr. The selected Production target is MoVA 36B BF16 on two same-host A100 80 GB GPUs through Dynamo and vLLM. The historical 2,048-token endpoint checks in Annex A–3 leave the 16,384 combined-token test through Saqr open, along with structured output, tool continuation, actual allocation, permission, workload performance and full cost. The dated $429.60 GPU and $460.80 infrastructure comparison exceeds the $200 model and $400 total ceilings. The university allocation and actual charges remain open.
+
+The [deployment handover](history/governance/fall-2026-final/DEPLOYMENT_HANDOVER_2026-11-12.md) records the local 4363 proposal download repair, the exact PDF and authentication checks, five passing isolated sourcing tests, and the outstanding release, target-host and study gates. The local app is in drain. The stock image passed its isolated PDF smoke test.
+
+The [robot-arm buyer trial](history/governance/fall-2026-final/ROBOT_ARM_BUYER_TRIAL_2026-11-12.md) reached a current decision from reviewed fictional quotes and seven mandatory requirements. Local BM25 returned both viable sources, while CPU model timeouts blocked Brief preparation and Research publication. The trial branch improves the Brief recovery controls and access to the saved Commercial decision.
+
+The isolated OpenAI follow-up used GPT-6 Luna to prepare 12 mandatory brief requirements. Local BM25 retrieved four saved fictional catalogs. After one substantive correction in the final run, all 55 statements passed current source review. The normal buyer handoff selected Cedar Automation Lab because its catalog explicitly stated ROS 2 Jazzy SDK availability. Outreach saved one proposed RFQ with three source references. It asks for two arms, all required specifications and terms, an itemized price, and the event that starts the 42-day window. The research report remains Partial pending supplier confirmation. The outbox, quotations and supplier messages were empty, all 20 model calls reported usage, and the sandbox entered drain. Saqr recorded AED 0.08687632 in configured charges for this run and AED 0.38631908 across the repair reruns.
+
+Earlier reruns stopped at schema, citation and review gates. Strict OpenAI draft and verdict schemas, exact local validation, shorter condition wording and explicit source-text mapping let the final case reach Outreach through normal buyer controls. In that run, the Outreach fallback labeled **accepted text** repeated the internal buyer request and budget. The proposed RFQ excluded the budget and sending remained disabled.
+
+The follow-up offers a 60-minute initial window and 20 requests in fresh goal-first specialist Research. The first rerun completed its review and re-review inside that window, then stopped at a citation rejection. A fresh repeat passed all 42 statements across seven batches, retained the exact initial deadline and limits, and saved an unsent Cedar RFQ. Both runs recorded zero allowance extensions and empty outboxes. Outreach displayed a generic **Starter wording** field and the saved **Proposed wording**, both without the internal budget. The isolated checks completed with 3,384 backend passes and two skips, 1,135 web passes, and a successful web build. The compiled guide check passed after the web rebuild.
+
+The local 4363 release was upgraded after a checked SQLite, document, mailbox and receipt backup. The private workspace at 127.0.0.1:4363 stayed in drain, and its case, model, budget, approval and outbox rows matched the backup. The same release served the fictional trial at localhost:4363 with a separate store. The trial reused the exact buyer-confirmed brief after live Brief validation rejected new proposals. One 20-request investigation stopped when its re-review needed more requests than its original cap. The final case started with 60 minutes and 24 requests, passed all 42 material statements, retained its original deadline and recorded zero allowance extensions. Cedar’s RFQ remained proposed and the fixture outbox was empty. The starter and proposed wording both excluded the internal budget. The served 19-page proposal matched its locked SHA-256.
+
 
 ## Assignment 2 compact reader · 3 November 2026
 
@@ -136,6 +271,11 @@ The user approved the current14-page AIP Assignment #2 design for PDF export, it
 
 The selected private app on **127.0.0.1:4363** now runs immutable **520a526870e8b329462388c0007afbd055295777**. All **1,145 web tests**, syntax/build and25 immutable documentation checks passed. All13,899 tracked blobs/40 symlinks match;434 unchanged backend/test/configuration files retain the full3,381-pass/two-existing-skip baseline. The live browser passed specific PDF/ZIP downloads with exact hashes, Master/NLP/Assignment switching, reload, annex navigation and compact1184px layout; all14 pages have no overflow. Running verification passed13 native routes,13 tender assets,16 reader/export assets and89 protected hashes. Owner exit,16 coordinated backups and isolated111-table/1,515-row restoration passed without migration. All25 protected tables,14 companion databases, stopped allowances,98 requirements and seven pending/null facts remain exact. The SOW stays **incomplete/HOLD**, four unscored leads and no qualified suppliers or offers. AI remains session_closed and dispatch draining; no new model/source/supplier action, main merge or push occurred. [Final verification](history/governance/assignment-pdf-controls-2026-11-03/VERIFICATION.json). This export establishes no submission, faculty acceptance, new experiment or supplier outcome.
 
+## Tender scoring matrix · 3 November 2026
+
+The approved implementation adds a configurable source-linked buyer tender scorecard: weighted technical criteria, a technical pass mark, eligible-pool commercial normalization and an explicit technical/commercial blend. Missing scores remain null; failed mandatory conditions, a failed technical threshold, unresolved terms, differing currencies, open buyer questions or stale support cannot produce a ready recommendation. Highest-score ties require buyer selection. Supplier mandatory qualification and technically eligible comparable offers remain separate counts. Prior price/preference scoring stays available without an active matrix.
+
+Migration038 appends immutable assessments with their policy, quotation, reviewer, exact sources and optimistic bindings. Decision provides score entry, current contributions and retained history; the Commercial tool links to it and working-limit edits preserve the matrix. Focused/full software checks, controlled private activation and the SOW/Master crosswalk are recorded in the [tender verification](history/governance/tender-scoring-2026-11-03/VERIFICATION.json). Activation/results remain pending until that record is final. No independent sourcing quality or completed private SOW is claimed. Master v3.0, protected sources, prior allowances and live-action restrictions remain unchanged.
 
 ## Private main upgrade · 3 November 2026
 
@@ -619,7 +759,7 @@ That trial recorded 1,808 backend and 618 web checks. The later [Production alig
 | Data sent to model providers | Shared Model Service checks current actor, exact case-source digest, receiving service, task and finite Data Owner permission before dispatch and publication | Actual source/provider terms and current native approval; no permission is inferred from case access |
 | ACC | Transparent assessment/response rules and intervention records at defined workflow points; four executable study policies | No per-reply ACC guarantee, learned controller or independent benefit result; the 240-run study remains pending |
 | Usage and recovery | Durable actions, receipts, shared admission, observed queue/source/model/workflow/wait intervals and case accounting in Usage Analyst | Older timing gaps, actual supplier response time and full host/source/reviewer costs |
-| Deployment | Local readiness, durable drain, bounded shutdown, common-image worker profiles and fixture migration/receipt-restore rehearsal | Actual image build, target-host identity/TLS, resource/load evidence and deployment rehearsal |
+| Deployment | Local readiness, durable drain, bounded shutdown, common-image worker profiles, fixture migration/receipt-restore rehearsal and isolated Linux arm64 stock-image PDF smoke test | Pinned release for the intended host, target-host identity/TLS, resource/load evidence and deployment rehearsal |
 | Academic | Permission/reviewer/run registry, four executable study policies, native tool/Model Service accounting and distinct refresh/ACC behavior tests | Permitted grouped cases, independent labels, calibration/freeze and actual held-out runs |
 
 The historical [five-role acceptance matrix](reviews/2026-10-23-whole-system-audit/index.html#roles) names source paths, current tests and open proof. Test selection is evidence, not a claim that every behavior is exhaustively covered.
@@ -628,7 +768,7 @@ The historical [five-role acceptance matrix](reviews/2026-10-23-whole-system-aud
 
 - Proposal: **Saqr Fall 2026 Final Proposal**, including the architecture annex. Submission and faculty acceptance remain unconfirmed.
 - Production: the Fall 2026 final PDF is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the proposal and annex. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
-- Academic/default scope: event photography in Abu Dhabi, English. The separate local research pilot serves Dubai; this does not silently alter the academic study.
+- Featured local demo: two fictional R6 Scholar research robot arms, with delivery and commissioning in Abu Dhabi. The formal study scope is in the locked proposal. The separately governed discovery pilot has its own configured coverage.
 - Local retrieval: hybrid and TinyBERT were enabled by separate trial approval. Checked-in examples remain BM25/off. Independent promotion is pending.
 - The 616 private Needs review suppliers and 2,414 imported records/grants were unchanged in the last trial. No new crawling, messages, purchases or executed handover occurred in it.
 

@@ -74,7 +74,7 @@ def source_changed(repository, con, case_id, actor=None):
         queue_check(repository, con, case_id, candidate)
 
 
-def snapshot(repository, case_id, actor, *, model=None, research_state=None):
+def snapshot(repository, case_id, actor, *, model=None, research_state=None, view=None):
     rights = permissions(repository, case_id, actor)
     if not rights['can_view']:
         return dict(**rights, stopped=True, paused=True, inputs_settled=False, questions=[], basis_versions={})
@@ -97,6 +97,12 @@ def snapshot(repository, case_id, actor, *, model=None, research_state=None):
     with db.read_snapshot() as con:
         budget = budget_view(con, case_id)
         totals = usage(con, case_id) if research else None
+    quotations_available = bool(repository.latest_quotations(case_id))
+    package = (view or repository.get_case_view(case_id))['latest_decision_package'] if quotations_available else None
+    affordability_evidence = bool(package and not package['is_stale'] and any(
+        row.get('purchase_budget', {}).get('status') in {'within_budget', 'over_budget'}
+        for row in package['comparison']
+    ))
     return dict(**rights, stopped=case['status'] == 'stopped', paused=brief['control_state'] == 'paused',
         inputs_settled=brief['input_state'] == 'ready', questions=questions,
         accessible_attachment=bool(db.fetch_one("SELECT id FROM documents WHERE case_id=? AND extraction_status='extracted'", (case_id,))),
@@ -111,14 +117,13 @@ def snapshot(repository, case_id, actor, *, model=None, research_state=None):
         source_policy_current=bool(research.get('source_policy', {}).get('version') == POLICY_VERSION),
         research_accounting_ready=not (budget['legacy_usage_unknown'] or any(r['status'] in {'uncertain', 'overrun'} for r in budget['reservations'])),
         confirmed_requirements_current=bool(requirements and brief['confirmed_requirement_version'] == case['active_requirement_version']),
-        supplier_available=bool(repository.suppliers(case_id)), quotations_available=bool(repository.latest_quotations(case_id)),
+        supplier_available=bool(repository.suppliers(case_id)), quotations_available=quotations_available,
         draft_authority=validate_action(action_type='draft_rfq', mandate=case['mandate']).allowed,
         clarification_authority=validate_action(action_type='clarify_terms', mandate=case['mandate']).allowed,
         compare_authority=bool(case['completion'] and validate_action(action_type='compare_offers', mandate=case['mandate']).allowed),
         confirmed_date=any(f['state'] == 'confirmed' and f['key'] in {'date', 'event_date', 'delivery_date', 'required_timing'} for f in facts),
         purchase_budget_known=brief['context_fields']['purchase_budget']['status'] == 'known',
-        # No new availability/affordability engine: native evidence rules still own claims.
-        availability_evidence=False, affordability_evidence=False,
+        availability_evidence=False, affordability_evidence=affordability_evidence,
         basis_versions={'draft': brief['draft_version'], 'requirements': brief['confirmed_requirement_version'],
                         'native_requirements': case['active_requirement_version'], 'authority': case['active_authority_version'],
                         'inputs': brief['input_version'], 'control': brief['control_version']})
@@ -228,7 +233,7 @@ class GoalRunner:
         if not g:
             return None
         view = view or self.repository.get_case_view(case_id)
-        state = snapshot(self.repository, case_id, actor, model=self.flow.model)
+        state = snapshot(self.repository, case_id, actor, model=self.flow.model, view=view)
         state['reviewed_candidates_current'] = self.candidate_review_current(view)
         readiness = [evaluate_action(state, actor, action) for action in sorted(SUPPORTED)]
         g.update(readiness=readiness, permissions={k: state[k] for k in ('can_operate', 'can_control', 'can_recover')},
@@ -274,7 +279,7 @@ class GoalRunner:
 
     def _goal_options(self, case_id, actor, parent):
         view = self.repository.get_case_view(case_id)
-        current = snapshot(self.repository, case_id, actor, model=self.flow.model)
+        current = snapshot(self.repository, case_id, actor, model=self.flow.model, view=view)
         current['reviewed_candidates_current'] = self.candidate_review_current(view)
         if parent['work_items_used'] >= parent['max_work_items']:
             return current, []

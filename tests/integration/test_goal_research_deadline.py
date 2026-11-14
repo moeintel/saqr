@@ -22,9 +22,9 @@ def setup_case(client, *, goal_first=True):
     return case, model
 
 
-def prepare(client, case, key):
+def prepare(client, case, key, minutes=2):
     return client.post(f'/api/cases/{case}/agents/research/prepare', json=dict(
-        message=MESSAGE, request_key=key, max_requests=4, minutes=2))
+        message=MESSAGE, request_key=key, max_requests=4, minutes=minutes))
 
 
 def saved(client, case):
@@ -38,6 +38,25 @@ def set_window(client, case, seconds, remaining=90):
     state['remaining_seconds'] = remaining
     client.app.state.database.execute('UPDATE market_research SET state_json=? WHERE case_id=?', (json_text(state), case))
     return state
+
+
+def test_goal_first_research_accepts_one_longer_initial_window_without_refill(client):
+    enable(client)
+    case = create(client)['id']
+    model = IntakeModel()
+    client.app.state.flow.model = model
+    client.app.state.flow.search = NoDiscovery()
+    assert prepare(client, case, 'invalid-window', minutes=61).status_code == 422
+    assert prepare(client, case, 'initial-window', minutes=60).json()['status'] == 'prepared'
+    before = saved(client, case)
+    assert before['initial_minutes'] == 60
+    assert 3590 < before['remaining_seconds'] <= 3600
+    assert prepare(client, case, 'another-turn', minutes=60).json()['status'] == 'prepared'
+    after = saved(client, case)
+    assert after['deadline'] == before['deadline']
+    assert after['limits'] == before['limits']
+    assert after['remaining_seconds'] <= before['remaining_seconds']
+    assert len(model.calls) == 2
 
 
 def test_expired_goal_intake_cannot_reopen_time_or_spend_by_sending_another_message(client):
