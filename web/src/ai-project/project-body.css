@@ -947,3 +947,15 @@
 @media print {
   .project-tile-rail {display:none}
 }
+
+.fall-proposal-reader {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #fbf9f4;
+  border: 1px solid #d6d8d5;
+  color: #2b2d2f;
+}
+.fall-proposal-reader h2 { margin: 0; color: #173b57; }
+.fall-proposal-reader p { margin: .5rem 0 1rem; color: #6d6b67; }
+.fall-proposal-reader nav { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+.fall-proposal-reader nav a:not(.sourcing-button) { color: #742d3e; text-underline-offset: .18em; }

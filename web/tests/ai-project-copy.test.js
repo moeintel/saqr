@@ -103,7 +103,8 @@ test('historical approval snapshot: entry loads only local project modules and t
 
 test('historical approval snapshot: AI project frame has the same workspace destinations and current reference without changing documents',()=>{
   const html=readFileSync(new URL('index.html',bundle),'utf8');
-  for(const view of ['desk','cases','suppliers','quotations','knowledge','settings']) assert.ok(renderWorkspaceNavigation({project:true}).includes('/?view='+view),view);
+  for(const view of ['desk','cases','suppliers','engage','knowledge','settings']) assert.ok(renderWorkspaceNavigation({project:true}).includes('/?view='+view),view);
+  assert.match(renderWorkspaceNavigation({project:true}),/\/\?view=engage&amp;folder=quotations/);
   assert.match(html,/aria-label="Saqr navigation"/);
   assert.match(renderWorkspaceNavigation({project:true}),/data-sidebar-toggle/);
   assert.match(html,/Reference 2.6/);

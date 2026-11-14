@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saqr · Implemented architecture</title><link rel="stylesheet" href="pack.css"></head><body><main>
+<p><a href="index.html">Assignment 3 pack</a></p><header><p class="meta">03 · Implemented architecture · 496d1691</p><h1>From request to buyer decision</h1><p>Read from top to bottom. Any specialist can work on the same case. The app checks evidence and authority at each relevant transition.</p></header>
+<figure class="flow" aria-label="Five stages from buyer request through controlled execution to decision or hold">
+<article><p class="meta">01 · Browser</p><h2>Buyer workspace</h2><p>Submit a goal and files. Confirm requirements, inspect evidence and decide.</p></article><div class="arrow" aria-hidden="true">↓</div>
+<article><p class="meta">02 · FastAPI + SQLite</p><h2>One versioned case</h2><p>Typed API, local identity or configured OIDC, case access, documents, requirements and history.</p></article><div class="arrow" aria-hidden="true">↓</div>
+<article><p class="meta">03 · Python workflows + workers</p><h2>Run the selected work</h2><p>Brief or bounded Lead coordination, Research, Qualification, Comparison or Outreach. Saved retrieval uses FTS5/BM25. Model requests use one accounted Model Service.</p></article><div class="arrow" aria-hidden="true">↓</div>
+<article><p class="meta">04 · Source, version and authority checks</p><h2>Validate before saving</h2><p>Check exact evidence, expiry, current revisions, allowed actions, and commercial totals. Workers keep durable ownership and recovery records.</p></article><div class="arrow" aria-hidden="true">↓</div>
+<article class="hold"><p class="meta">05 · Result</p><h2>Decision package, proposed draft, or hold</h2><p>The buyer decides. New requirements or changed sources can send work back for review.</p></article>
+<figcaption>The arrows show data and work dependencies. Independent specialist entry is available, and the stages do not imply simultaneous role execution.</figcaption></figure>
+<section class="sheet" style="margin-top:1.4rem"><h2>Interfaces and runtime boundaries</h2><div class="scroll"><table><thead><tr><th>Interface</th><th>Data and authority</th></tr></thead><tbody>
+<tr><td>Browser → API</td><td>Typed requests and case views. Session, case permission, request-forgery protection and current versions govern writes.</td></tr>
+<tr><td>API and workers → SQLite and protected files</td><td>Durable case, revisions, receipts, jobs and source bytes. Local volumes, WAL and owner proof support recovery.</td></tr>
+<tr><td>Workflows → Model Service</td><td>Permitted context, structured responses and usage. Admission and budgets are checked before dispatch. The assessed photography run uses replay. Later OpenAI evidence uses a separate local revision.</td></tr>
+<tr><td>Outreach → sandbox</td><td>Proposed wording and simulated or saved supplier material. No live supplier delivery occurs in the demo.</td></tr>
+<tr><td>Private GPU route · proposed</td><td>Model Service → Dynamo → vLLM → MoVA 36B BF16 on two same-host A100 80 GB GPUs. The proposed 16,384-token application profile and target host remain open.</td></tr>
+</tbody></table></div></section></main></body></html>

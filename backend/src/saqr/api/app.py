@@ -34,6 +34,8 @@ from saqr.contracts.schemas import (
     CompletionInput,
     DraftInput,
     DraftUpdate,
+    EngageDraftInput,
+    EngageDraftEdit,
     IntakeInterpretationInput,
     QuestionResolution,
     EvidenceInput,
@@ -63,6 +65,7 @@ from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput,
 from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer, ResearchCollectionRequest
 from saqr.contracts.supplier_index import CollectionJob, CollectionControl
 from saqr.contracts.retrieval import EmbeddingBuild, EmbeddingBuildControl
+from saqr.contracts.tender import TenderAssessment
 from saqr.workflows.embedding_build import EmbeddingBuilds, snapshot as retrieval_snapshot
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.workflows.supplier_collection import SupplierCollection
@@ -264,6 +267,8 @@ def create_app(
             case_id, suffix = match.group(1), match.group(2) or ""
             if suffix.startswith('provider-data') and method!='GET':
                 return 'data:approve',case_id
+            if suffix == 'tender-assessments' and method != 'GET':
+                return 'case:control', case_id
             if suffix in {'working-brief/decisions', 'working-brief/confirm', 'working-brief/control', 'working-brief/research-scope', 'working-brief/recover-preparation', 'working-brief/document-coverage'} and method != 'GET':
                 return 'case:control',case_id
             if method == "GET":
@@ -1059,6 +1064,24 @@ def create_app(
             limit=limit, cursor=cursor,
         ))
 
+    @app.get("/api/portfolio/engage", response_model=PortfolioResponse)
+    def engage_inbox(
+        request: Request, repository: Repo, data_class: DataClass = "recorded",
+        folder: Literal["action", "inbox", "review", "quotations", "drafts"] = "review",
+        q: str = Query(default="", max_length=200),
+        limit: int = Query(default=50, ge=1, le=100), cursor: str | None = None,
+    ) -> dict[str, Any]:
+        from saqr.storage.engage import inbox
+
+        def read():
+            principal = request.state.principal
+            visible = access.allowed_case_ids(principal, "case:view")
+            writable = access.allowed_case_ids(principal, "case:operate")
+            return inbox(repository.scoped(visible), writable, data_class=data_class,
+                         folder=folder, q=q, limit=limit, cursor=cursor)
+
+        return checked_portfolio(repository, read)
+
     @app.get("/api/portfolio/activity", response_model=PortfolioResponse)
     def portfolio_activity(
         repository: Repo,
@@ -1283,6 +1306,30 @@ def create_app(
                 view['lead_assistance']['permission_review']['tasks'] = ['lead_decision', 'lead_review']
             view['brief_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='intake')
         return view
+
+    @app.get("/api/cases/{case_id}/engage/{supplier_id}")
+    def engage_thread(case_id: str, supplier_id: str, repository: Repo, request: Request):
+        from saqr.storage.engage import thread
+
+        with database.read_snapshot():
+            repository.require_result_read(case_id)
+            can_write = access.permits(request.state.principal, "case:operate", case_id)[0]
+            result = thread(repository, case_id, supplier_id, can_write=can_write)
+            repository.require_result_read(case_id)
+            return result
+
+    @app.post("/api/cases/{case_id}/engage/{supplier_id}/draft", status_code=201)
+    def engage_reply_draft(case_id: str, supplier_id: str, payload: EngageDraftInput, repository: Repo):
+        from saqr.storage.engage import save_reply_draft
+
+        return save_reply_draft(repository, case_id, supplier_id, **payload.model_dump())
+
+    @app.patch("/api/cases/{case_id}/engage/{supplier_id}/draft/{draft_id}")
+    def engage_edit_draft(case_id: str, supplier_id: str, draft_id: str,
+                          payload: EngageDraftEdit, repository: Repo):
+        from saqr.storage.engage import edit_reply_draft
+
+        return edit_reply_draft(repository, case_id, supplier_id, draft_id, **payload.model_dump())
 
     @app.put("/api/cases/{case_id}/requirements")
     def revise_requirements(
@@ -1547,6 +1594,8 @@ def create_app(
             message_id,
             payload.note,
             payload.quotation.model_dump() if payload.quotation else None,
+            expected_requirement_version=payload.expected_requirement_version,
+            requirement_evidence=[row.model_dump() for row in payload.requirement_evidence],
         )
         background.add_task(workflow.advance, case_id)
         return repository.get_case_view(case_id)
@@ -1610,6 +1659,11 @@ def create_app(
             return workflow.compare_case(case_id)
         except ValueError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    @app.post('/api/cases/{case_id}/tender-assessments', status_code=201)
+    def record_tender_assessment(case_id: str, payload: TenderAssessment, request: Request, repository: Repo):
+        from saqr.storage.tender_scoring import record
+        return record(repository, case_id, payload, request.state.principal.id)
 
     @app.get("/api/cases/{case_id}/knowledge")
     def reusable_knowledge(case_id: str, repository: Repo, request: Request) -> dict[str, Any]:

@@ -1,6 +1,6 @@
 # Saqr
 
-**A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Four specialist roles preserve five independent capabilities in one durable case and one Model Service. The locked 8 November 2026 master consolidates the approved proposal and includes the supplied architecture diagram.
+**A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Four specialist roles preserve five independent capabilities in one durable case and one Model Service.
 
 ## Start here
 
@@ -33,7 +33,7 @@ just dev
 
 Open `http://127.0.0.1:4310`. `just dev` starts the API and ordinary case worker; it does **not** supervise research, collection or retrieval worker modes. API health is not complete service readiness. Use the [runbook](docs/runbook.md) for modes, identity and recovery. Do not restart an existing approved local trial to apply documentation.
 
-The checked-in default scope is event photography in Abu Dhabi, English and sandbox correspondence. The separately approved Dubai research pilot is not a change to the academic study scope. Runtime state/configuration is private and is not determined by an old static status string.
+The local demo and the AI in Production study source two fictional R6 Scholar research robot arms for delivery and commissioning in Abu Dhabi. The [Fall 2026 Final Proposal](docs/reference/fall-2026/saqr-fall-2026-final.pdf) defines the study. Settings reports the instance's configured operating scope and permissions.
 
 ## Verify
 

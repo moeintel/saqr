@@ -9,7 +9,20 @@ RUN curl -fsSL https://www.sqlite.org/2026/sqlite-autoconf-3510300.tar.gz -o sql
     && ./configure --prefix=/opt/saqr-sqlite --enable-fts5 \
     && make -j2 && make install
 
+# Compile a pinned IANA release for the system zoneinfo reader used by Python.
+FROM sqlite-build AS timezone-build
+WORKDIR /build/timezone
+RUN curl -fsSL https://data.iana.org/time-zones/releases/tzdata2026f.tar.gz -o tzdata.tar.gz \
+    && echo '01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d  tzdata.tar.gz' | sha256sum -c - \
+    && tar -xzf tzdata.tar.gz \
+    && test "$(cat version)" = 2026f \
+    && zic -d /opt/saqr-zoneinfo africa antarctica asia australasia europe northamerica southamerica etcetera factory backward \
+    && cp version zone.tab zone1970.tab zonenow.tab iso3166.tab /opt/saqr-zoneinfo/
+
 FROM python:3.14.3-slim@sha256:5e59aae31ff0e87511226be8e2b94d78c58f05216efda3b07dbbed938ec8583b AS runtime
+COPY --from=timezone-build /opt/saqr-zoneinfo /opt/saqr-zoneinfo
+ENV TZDIR=/opt/saqr-zoneinfo PYTHONTZPATH=/opt/saqr-zoneinfo
+RUN python -c 'from datetime import UTC, datetime; from zoneinfo import ZoneInfo; assert datetime(2026, 11, 2, tzinfo=ZoneInfo("America/Havana")).astimezone(UTC) == datetime(2026, 11, 2, 4, tzinfo=UTC)'
 COPY --from=sqlite-build /opt/saqr-sqlite /opt/saqr-sqlite
 ENV LD_LIBRARY_PATH=/opt/saqr-sqlite/lib
 RUN python -c "import sqlite3; assert sqlite3.sqlite_version_info == (3,51,3), sqlite3.sqlite_version; sqlite3.connect(':memory:').execute('CREATE VIRTUAL TABLE search_probe USING fts5(content)')"

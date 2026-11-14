@@ -1,0 +1,21 @@
+{
+  "status": "software checks passed; private activation pending",
+  "backend_passed": 3381,
+  "backend_existing_skips": 2,
+  "web_passed": 1130,
+  "new_backend_checks": 66,
+  "new_web_checks": 10,
+  "collected_backend_ids": 3383,
+  "all_backend_ids_executed_once": true,
+  "master_unchanged": true,
+  "protected_hashes": 89,
+  "actual_private_activation": "pending",
+  "actual_sow_complete": false,
+  "model_calls_authorized_or_made": 0,
+  "supplier_messages_authorized_or_made": 0,
+  "setup_and_superseded_checks": [
+    "The first web regression attempt found old DOM harness compatibility and the native-disclosure prohibition; handlers now use existing dataset conventions and visible sections. Final1130 checks pass.",
+    "An isolated migration-test helper initially assumed FTS tables had rowids; comparison now handles every preserved table. Final66 focused and full3381-pass runs include this check."
+  ],
+  "independent_quality_established": false
+}

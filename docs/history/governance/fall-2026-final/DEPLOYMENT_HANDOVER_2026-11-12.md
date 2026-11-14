@@ -1,0 +1,41 @@
+# Saqr deployment handover
+
+12 November 2026
+
+The local proposal repair and isolated sourcing rehearsal passed. The stock Linux arm64 image passed its authenticated PDF smoke test. Production acceptance still requires a pinned release, the target-host rehearsal, and the MoVA application checks below. [Implementation status](../../../implementation-status.md#fall-2026-proposal-alignment--12-november-2026) · [Runbook](../../../runbook.md)
+
+The release is pinned locally at commit `496d16913faa3a294a0668512eea753055e9afb6` and a Linux arm64 image digest. The full suite passed with two existing backend skips. The [release pin](DEPLOYMENT_PIN_2026-11-12.json) records the portable image checksum and isolated PDF results. Target-host rehearsal remains open.
+
+## Proposal authority
+
+Use the 19-page Fall 2026 Final Proposal for requirements and acceptance. The Architecture Deliverable Annex occupies physical pages 13–19 (A–1 through A–7). SHA-256 is `b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1`. The architecture and runbook describe implementation and operation. Master v3.0 and other earlier editions are historical references. Applied NLP retains its own adopted study. Submission and faculty acceptance are unconfirmed. [Final Proposal](../../../reference/fall-2026/saqr-fall-2026-final.pdf) · [Annex](../../../reference/fall-2026/saqr-fall-2026-final.pdf#page=13) · [Source lock](SOURCE_LOCK.json) · [Repository authority](../../../REPOSITORY_AUTHORITY.md)
+
+## Verified on this handover
+
+| Surface | Result |
+| --- | --- |
+| Private local app `127.0.0.1:4363` | The Project Proposal browser link reads **Download PDF · 19 pages** and points to `/api/documentation/docs/reference/fall-2026/saqr-fall-2026-final.pdf`. The existing HTML preview contains 12 proposal sheets and seven annex sheets. Local health, PDF and lock returned HTTP 200. The PDF was 7,481,576 bytes and matched the lock and page count. A production-authentication fixture against the same candidate returned HTTP 401 without a session and HTTP 200 with a disposable native buyer session. The running app uses its existing loopback development identity. |
+| Local cutover | The active local release was cloned. The candidate adds the three locked documentation files and their allowlist entries, updates the proposal link and label, and refreshes the page asset version. The prior release and a coordinated restricted backup were retained after drain and verified owner exit. Backup SQLite integrity and foreign keys passed. The app restarted in drain with dispatch closed. |
+| Isolated sourcing case | A new synthetic case retained one case ID from goal and confirmed brief through simulated reply, buyer review, qualification and comparison. The case had zero outbox writes and zero model calls. The focused tests used disposable SQLite, documents and mailbox paths. |
+| Isolated commercial and coordination checks | In the photography case, four hours failed the five-hour requirement. Five hours with travel at cost still held comparison. The source-supported revision reached decision-ready at AED 5,775.00. Reopening storage preserved the result. Raising the requirement to six hours made it stale and a fresh comparison incomplete. A broader replay reached a decision-ready package from seeded inputs, kept Research Partial, required buyer input for Lead and left RFQ drafts proposed. Five focused tests passed after cutover. |
+| Stock Docker image | Image `sha256:5c12ed03dd3e228005df38b9941d50bdd3f9b5e572bad8eab832d95e7300496d` passed default startup, dependency validation and the locked PDF check under a disposable buyer session. That build used the repository checkout. The private local release has its own UI assets. [Docker build evidence](DOCKER_LOCK_REFRESH.json) |
+
+The sandbox used authored inputs and local replay. Supplier-backed qualification, Outlook exchange, automatic preparation of the existing private SOW, real-model continuation and a completed real decision package remain open. The checkout passed 31 focused tests covering the sandbox and documentation navigation. The earlier full-checkout verification recorded 3,381 backend passes, two skips and one failure from an October fixture crossing the source freshness window. The fixture test passed with its policy clock pinned inside the window. [Alignment verification](VERIFICATION.json) · [Current private SOW status](../../../implementation-status.md#actual-private-sow-continuation--3-november-2026)
+
+To reproduce the sandbox from a checkout with backend dependencies installed, run from the repository root:
+
+```sh
+uv run --project backend --locked pytest -q \
+  tests/integration/test_prototype_simulation.py::test_new_independent_case_keeps_one_case_through_buyer_review_and_comparison \
+  tests/integration/test_prototype_simulation.py::test_one_goal_first_case_preserves_buyer_review_through_a_simulated_reply \
+  tests/integration/test_commercial_source_journeys.py::test_master_photography_revisions_restart_and_current_requirements \
+  tests/integration/test_prototype_unified.py::test_all_native_prototype_journeys_use_one_accounted_run_without_external_actions
+```
+
+## Remaining work in order
+
+1. **Pin the handover release.** Review the current workspace diff, including parallel UI work, then record the approved commit, target-platform image digest and schema. Fix the freshness fixture by pinning its test clock or dating it relative to the test clock. Preserve the production freshness policy. Run the full suite and rebuild before host acceptance.
+2. **Rehearse the app on the intended host.** Verify production identity, TLS, restricted configuration, authenticated PDF hash, coordinated restore, worker supervision, durable drain, recovery and case continuity on the exact image. Use isolated synthetic inputs. Record resource use, p95 reads against the two-second target and success of the 30-second health probes against the 99% target over two hours. Include the model-call, case-duration and throughput targets once MoVA is qualified. [Proposal §7](../../../reference/fall-2026/saqr-fall-2026-final.pdf#page=10) · [Architecture](../../../architecture.md) · [Runbook](../../../runbook.md)
+3. **Qualify MoVA through Saqr.** Confirm allocation, immutable served revision, data permission, private route and approved costs for `IFM/K2-Horizon-MoVA-36B-A4B` in BF16, using Dynamo and vLLM at tensor parallelism 2 across two same-host A100 80 GB GPUs. The first application change is an explicit MoVA profile inside the shared Model Service. The current compatible provider matches the `ifm/k2-horizon` prefix and selects up to 32,768 output tokens. Enforce 16,384 combined tokens and at most 2,048 output for MoVA, preserving the other K2 profile. Test structured output, tool continuation, evidence controls and accounting at one serving sequence. Measure latency, memory, recovery and costs before increasing load. The historical 2,048 combined-token endpoint check leaves this acceptance open. The dated $429.60 GPU and $460.80 infrastructure estimates exceed the proposal's $200 model and $400 total ceilings. [Provider code](../../../../backend/src/saqr/model_service/providers/openai_compatible.py) · [Annex](../../../reference/fall-2026/saqr-fall-2026-final.pdf#page=13)
+4. **Complete independent acceptance.** Freeze the 12 development, eight validation and 20 held-out Production episodes. After technical acceptance and a feasible approved budget, execute the 240 planned main runs and retain failure, recovery and full cost records. Arrange the independent review of held-out rubrics and 80 outputs. Track Applied NLP separately, including its 50 retrieval request families and exact served 375B model revision. [Production study](../../../assessments/ai_in_production/README.md) · [Applied NLP protocol](../../../../evaluations/nlp/protocol.json)
+5. **Record the rollout decision.** The deployment owner records target acceptance, operating scope, rollback evidence and authorized actions. Live collection, supplier messages, purchases, private external sharing and deployment each require current bounded authorization and native permissions. The buyer owns the final sourcing decision. [Runbook](../../../runbook.md)

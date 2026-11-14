@@ -41,6 +41,7 @@ def initialize(flow,case_id,state,payload,actor):
     from saqr.workflows.research_correction import POLICY as correction_policy
     from saqr.workflows.research_requirements import POLICY as screening_policy
     from saqr.workflows.research_methods import REPORT_REVIEW_POLICY
+    from saqr.workflows.research_order import SUPPLIER_QUESTION_POLICY
     authorization={**({'request_facts_policy':state['request_facts_policy']} if state.get('request_facts_policy') else {}),'version':2,'evidence_correction':correction_policy,'requirement_screening':screening_policy,'report_review':REPORT_REVIEW_POLICY,'case_id':case_id,'actor_id':actor,'brief_version':state['requirement_version'],
         'request_key':payload['request_key'],'source_mode':mode,'automatic_public':automatic,'config_id':config_id,
         'scope':[state['category_group'],state['specific_purchase'],state['location'],state['language']],
@@ -51,6 +52,8 @@ def initialize(flow,case_id,state,payload,actor):
         'public_terms':index.automatic_discovery.service_terms,'http_attempts':max(0,200-http_used),'http_bytes':max(0,67108864-bytes_used),
         'prior_http_attempts':http_used,'prior_http_bytes':bytes_used,
         'new_domains':20,'pages_per_domain':3,'deadline':state['deadline'],'limits':state['limits'],'prices':state['price_rates']}
+    if flow.model.research_protocol.get('supplier_question_policy') == SUPPLIER_QUESTION_POLICY:
+        authorization['supplier_question_policy'] = SUPPLIER_QUESTION_POLICY
     state['unified']={'version':2,'authorization':authorization,'authorization_hash':digest(authorization),
         'stage':'checkpoint','build_jobs':[],'collection_job':None,'outcomes':[]}
 

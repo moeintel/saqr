@@ -4,7 +4,7 @@ The **Capstone** destination follows **Fall 2026 Project** in the sidebar. The *
 
 The [Fall 2026 Final Proposal](../../../docs/reference/fall-2026/saqr-fall-2026-final.pdf) is Saqr’s approved proposal authority. Its [source lock](../../../docs/governance/fall-2026-final/SOURCE_LOCK.json) preserves the exact 19 A4 pages, including the Architecture Deliverable Annex on physical pages 13–19.
 
-Project Proposal and AIP Assignment #2 use the same 19-page native reader. Both Download PDF controls retrieve the locked proposal. Earlier proposal and assignment editions remain available as historical records.
+Project Proposal and AIP Assignment #2 use the same 19-page native reader. Both Download PDF controls retrieve the locked proposal. AIP Assignment #3 opens the retained implementation and validation pack from the Assignments menu. Earlier proposal and assignment editions remain available as historical records.
 
 The four roles, five independent capabilities, persistent case, Model Service, buyer authority and study protocols are unchanged. ACC is a secondary bounded repair experiment. MoVA on one same-node pair of A100 80 GB GPUs is the required target, with integration and resource gates; publishing these papers does not configure or activate that endpoint.
 

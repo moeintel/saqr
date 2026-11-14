@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-13",
+  "git_commit": "496d16913faa3a294a0668512eea753055e9afb6",
+  "environment": "macOS arm64, CPython 3.14.3, SQLite 3.51.3 and FTS5",
+  "commands": [
+    "uv sync --project backend --locked --all-extras",
+    "cd web && npm run check && npm run build && npm test",
+    "cd backend && python -m pytest -o addopts='' -q --tb=short ../tests/integration/test_commercial_source_journeys.py ../tests/integration/test_prototype_simulation.py ../tests/integration/test_documentation_navigation.py ../tests/integration/test_controller_study_runner.py ../tests/recovery/test_course_runtime_shutdown.py"
+  ],
+  "web": {"passed": 1133, "failed": 0, "build": "passed"},
+  "focused_backend": {"passed": 82, "failed": 0, "seconds": 47.48},
+  "archive_only_check": "One web check and one focused backend recovery check require Git metadata or history. The clean Git checkout rerun passed both.",
+  "scope": "Isolated local fixture verification, with no live provider calls or supplier messages."
+}

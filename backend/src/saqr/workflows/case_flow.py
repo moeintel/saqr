@@ -666,6 +666,8 @@ class CaseFlow:
             ],
             minimum_comparable_quotes=int(view['completion'].get('minimum_comparable_quotes', 2)),
             minimum_qualified_suppliers=int(view['completion'].get('minimum_qualified_suppliers', 2)),
+            tender_assessments=(view.get('tender_scoring') or {}).get('suppliers'),
+            purchase_budget_aed=view['purchase_budget_aed'],
         )
         evidence_version = max(
             (int(item["version"]) for item in view["evidence"]), default=0

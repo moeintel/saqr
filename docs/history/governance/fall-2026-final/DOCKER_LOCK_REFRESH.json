@@ -1,0 +1,39 @@
+{
+  "recorded": "2026-11-12",
+  "approvedScope": "Refresh the Docker runtime dependency lock from backend/uv.lock, rebuild the stock image, and verify the authenticated route against the exact 19-page source-locked PDF.",
+  "excluded": [
+    "Changes to the backend resolution, Docker test lock or application code",
+    "Changes to the proposal and its source lock",
+    "Deployment, private runtime data, external identity providers and model or supplier activity"
+  ],
+  "dependencyLock": {
+    "path": "deploy/requirements.lock",
+    "previousRevision": "fbc011ffa259113b49932de27db65b8ca252f038",
+    "previousSha256": "553595604baecaf2d54d7e126600cadff7d045f4b47b2a6fbb2610e6be064fbe",
+    "sourcePath": "backend/uv.lock",
+    "sourceSha256": "0e519955b488a37ddeb518c8173b890aa80c9355322bc56f3be140f6b8232f04",
+    "sha256": "4c47bfd317fdafadce9028ae374dc82c89a487da27a3aa49299544e31e7e5964",
+    "exportCommand": "uv export --project backend --locked --no-dev --no-emit-project --no-annotate --no-header --format requirements-txt",
+    "added": ["argon2-cffi", "argon2-cffi-bindings", "attrs", "jsonschema", "jsonschema-specifications", "pillow", "referencing", "rpds-py", "warcio"],
+    "platformMarkersChanged": ["cffi", "pycparser"],
+    "existingVersionsAndHashesMatch": true
+  },
+  "verification": {
+    "image": "sha256:5c12ed03dd3e228005df38b9941d50bdd3f9b5e572bad8eab832d95e7300496d",
+    "platform": "linux/arm64",
+    "dockerfileTarget": "production",
+    "startup": "Default image command with production authentication settings and a disposable database and buyer session. Requests used container loopback with no external network or published port.",
+    "healthStatus": 200,
+    "anonymousPdfStatus": 401,
+    "authenticatedPdfStatus": 200,
+    "authenticatedLockStatus": 200,
+    "authenticatedApprovalStatus": 200,
+    "contentType": "application/pdf",
+    "bytes": 7481576,
+    "sha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1",
+    "pages": 19,
+    "annexPhysicalPages": [13, 19],
+    "pipCheck": "passed",
+    "focusedRepositoryTestsPassed": 2
+  }
+}

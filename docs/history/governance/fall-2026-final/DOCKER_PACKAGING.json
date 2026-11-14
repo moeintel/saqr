@@ -1,0 +1,31 @@
+{
+  "recorded": "2026-11-12",
+  "approvedScope": "Add the five proposed Docker build-context entries for the final proposal, source lock and approval record, then verify the authenticated PDF route in isolation.",
+  "excluded": [
+    "Changes to locked proposal or source records",
+    "Changes to checked-in dependencies, application code or deployment settings",
+    "Existing runtime data, external identity providers and model or supplier activity"
+  ],
+  "build": {
+    "platform": "linux/arm64",
+    "productionImage": "sha256:26dcf1848c08426a3b63672963d7e2b6815eb503ea437db2990b6f32ebb9b02e",
+    "beforePatchCopyProbe": "Passed using the previous .dockerignore. The parent directory rules already admitted all three files.",
+    "productionImagePackageCheck": "The PDF, source lock and approval record were present and agreed on the exact hash. The PDF had 19 pages.",
+    "productionImageStartup": "Blocked by ModuleNotFoundError for jsonschema. The checked-in Docker runtime requirements omit packages present in backend/uv.lock.",
+    "isolatedVerificationImage": "sha256:22a5a7287da67ec45be06d44a06cbcfe75b51ecc7307e70eaefc4ec59bf0f36c",
+    "verificationImageDependencySource": "Hash-pinned runtime requirements exported from backend/uv.lock and installed only in the disposable image. It inherits the packaged proposal files from the production image."
+  },
+  "verification": {
+    "method": "Native production authentication middleware with a disposable buyer session, an empty database and HTTP over container loopback. The container had no external network, published port or workspace mount.",
+    "anonymousStatus": 401,
+    "authenticatedPdfStatus": 200,
+    "authenticatedLockStatus": 200,
+    "authenticatedApprovalStatus": 200,
+    "contentType": "application/pdf",
+    "bytes": 7481576,
+    "sha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1",
+    "pages": 19,
+    "annexPhysicalPages": [13, 19],
+    "focusedRepositoryTestsPassed": 2
+  }
+}

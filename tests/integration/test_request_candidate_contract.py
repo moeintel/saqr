@@ -1,10 +1,12 @@
 """Authored request-origin and reference-bound correction controls; no network."""
 from copy import deepcopy
+from dataclasses import replace
 from datetime import datetime,UTC,timedelta
 from types import SimpleNamespace
 import json
 import pytest
-from saqr.contracts.research import ResearchDecision,ResearchIntake
+from saqr.contracts.research import ResearchDecision,ResearchIntake,SUPPLIER_CONFIRMATION_REASON
+from saqr.model_service.providers.openai import OpenAIProvider
 from saqr.model_service.providers.openai_compatible import _local_response_schema
 from saqr.model_service.service import ModelResponse
 from saqr.storage.database import read_json,json_text
@@ -108,6 +110,20 @@ def test_full_correction_updates_exact_suppliers_preserves_website_and_reviews_c
     assert result['status']=='diminishing_returns',result['reason']
     state=result['state'];assert state['review']['complete'] and state['review_current'] and state['repair_cycles']==1
     assert len(repairs)==1 and len(state['candidates'])==2 and len({c['candidate_ref'] for c in state['candidates']})==2
+    repair = repairs[0]
+    canonical = {key: value for key, value in repair.response_schema.items() if key != 'x-saqr-draft-wire'}
+    openai = OpenAIProvider(base_url='https://api.openai.com', api_key='offline')
+    request = replace(repair, session_id=None, prompt_version='market-research-correction-v5-flat-native', response_schema=canonical)
+    wire = openai.request_body(request)['response_format']['json_schema']
+    assert wire['strict'] is True
+    assert 'allOf' not in wire['schema']['properties']['candidates']
+    assert 'allOf' in request.response_schema['properties']['candidates']
+    assert wire['schema']['properties']['rationale']['maxLength'] == 600
+    assert 'rationale as one short sentence of at most 600 characters' in request.prompt.partition('\n')[0]
+    assert wire['schema']['properties']['plan']['maxItems'] == len(state['plan'])
+    branches = wire['schema']['$defs']['RetrievalCondition']['anyOf']
+    needs_supplier = next(branch['properties'] for branch in branches if branch['properties']['status']['enum'] == ['needs_supplier'])
+    assert needs_supplier['reason']['enum'] == [SUPPLIER_CONFIRMATION_REASON]
     assert state['candidates'][0]['website']==first[0]['website'] and first[0]['website']
     assert all(c['summary'].startswith('Corrected') for c in state['candidates'])
     assert state['candidates'][0]['claims'][0]['statement']=='Corrected service description remains supplier-stated.'

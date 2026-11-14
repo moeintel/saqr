@@ -115,23 +115,23 @@ function scenarioCase({
 // These fixtures make the command surface inspectable without writing fake records to storage.
 export const SCENARIO_CASES = [
   scenarioCase({
-    id: "photography",
-    title: "Two professional event photographers",
-    description: "Leadership event coverage with overtime and backup-equipment terms still unresolved.",
-    category: "professional-services",
+    id: "research-robot-arms",
+    title: "Two R6 Scholar research robot arms",
+    description: "Laboratory equipment with the ROS 2 Jazzy SDK, installation, training and commissioning in Abu Dhabi.",
+    category: "laboratory-equipment",
     jurisdiction: "Abu Dhabi, UAE",
     time: "14:35",
     stage: "outreach",
     status: "needs_buyer",
-    reason: "Approve, edit or hold the proposed overtime counteroffer.",
+    reason: "Review the draft asking suppliers to confirm availability and itemized costs.",
     replies: 1,
     suppliers: 3,
     steps: {
-      brief: { status: "complete", detail: "Event scope and access window confirmed." },
-      research: { status: "complete", detail: "Twelve providers screened." },
-      qualification: { status: "complete", detail: "Three providers passed evidence checks." },
-      outreach: { status: "needs_buyer", detail: "Overtime changed from AED 450 to AED 600." },
-      comparison: { status: "incomplete", detail: "Two final offers still contain missing terms." },
+      brief: { status: "complete", detail: "Robot-arm specifications and commissioning deadline confirmed." },
+      research: { status: "complete", detail: "Saved equipment catalogs reviewed." },
+      qualification: { status: "complete", detail: "Supplier catalog claims checked against the brief." },
+      outreach: { status: "needs_buyer", detail: "Review the unsent request for a written quote." },
+      comparison: { status: "incomplete", detail: "Current itemized quotations are needed." },
     },
   }),
   scenarioCase({

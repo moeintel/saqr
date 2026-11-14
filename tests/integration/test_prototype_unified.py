@@ -4,6 +4,7 @@ from decimal import Decimal
 
 from saqr.contracts.research import ResearchStart
 from saqr.controls.operations import acting_as
+from saqr.prototype_workspace import ROBOT_CATEGORY, ROBOT_PURCHASE
 from test_prototype_transport import configured
 
 
@@ -12,7 +13,7 @@ def authored_research_wire(body):
     if 'items' in context:
         return '\n'.join(json.dumps({item['item_id']:{'text_support':'supported',
             'reason':'Authored offline verdict; not model-quality evidence.'}}) for item in context['items'])
-    source=next(s for s in context['sources'] if s.get('supplier_name')=='Synthetic Harbour Studio')
+    source=next(s for s in context['sources'] if s.get('supplier_name')=='Cedar Automation Lab')
     ref=source['quote_refs'][0]['ref']
     rows=[{'record':'header','action':{'kind':'finish'},'plan':context['plan'],
            'rationale':'The saved constructed supplier page supports a lead; date and availability remain unresolved.'},
@@ -26,11 +27,11 @@ def authored_research_wire(body):
             'reason':'The passage states this service and area.' if supported else 'This condition remains unconfirmed.',
             'gap_owner':'none' if supported else 'public_source'})
     rows.extend([{'record':'supplier','supplier_key':'s1','candidate_ref':'',
-                  'name':'Synthetic Harbour Studio','website':source['supplier_website'],
-                  'summary':'Synthetic Harbour Studio states event photography across Abu Dhabi.',
+                  'name':'Cedar Automation Lab','website':source['supplier_website'],
+                  'summary':'Cedar Automation Lab supplies fictional R6 Scholar research robot arms in Abu Dhabi.',
                   'quote_ref':ref},
                  {'record':'finding_update','item_id':'','evidence_ref':ref,
-                  'statement':'Synthetic Harbour Studio states event photography across Abu Dhabi.'},
+                  'statement':'Cedar Automation Lab supplies fictional R6 Scholar research robot arms in Abu Dhabi.'},
                  {'record':'end'}])
     return '\n'.join(json.dumps(row) for row in rows)
 
@@ -41,7 +42,7 @@ def test_prototype_runs_current_wire_and_complete_review_with_native_partial(tmp
     with app.state.prototype.validation_scope(), acting_as(manifest['actor']):
         app.state.flow.research.start(case,ResearchStart(goal=repo.require_case(case)['description'],
             source_mode='saved',automatic_public=False,location='Abu Dhabi',
-            category_group='Marketing & Media',specific_purchase='Event photography',
+            category_group=ROBOT_CATEGORY,specific_purchase=ROBOT_PURCHASE,
             request_key='current-wire',max_requests=12,minutes=10,max_cost_aed='3').model_dump(mode='json'),manifest['actor'])
         before=repo.get_case_view(case)['research']['state']
         result=app.state.flow.research.drive(case)

@@ -1,10 +1,14 @@
 .env
+.env.local
+.DS_Store
 .venv/
 backend/.pytest_cache/
 backend/.coverage
 **/__pycache__/
 **/*.py[cod]
 web/dist/
+/docs/assessments/ai_in_production/assignment-3/*.bundle
+/docs/assessments/ai_in_production/assignment-3/*.zip
 var/*.db
 var/*.db-*
 var/documents/*

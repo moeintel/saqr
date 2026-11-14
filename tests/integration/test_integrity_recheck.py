@@ -86,7 +86,9 @@ def test_ambiguous_or_conflicting_timezone_cannot_become_valid(term):
     ('2026-11-01 UTC+04:00', '2026-11-01T20:00:00+00:00'),
     ('2026-11-01 Etc/GMT+4', '2026-11-02T04:00:00+00:00'),
     ('2026-11-01 America/New_York', '2026-11-02T05:00:00+00:00'),
-    ('2026-11-01 America/Havana', '2026-11-02T05:00:00+00:00'),
+    # Havana repeated midnight on this date. Use an observed transition rather
+    # than the projected November 2026 transition that Cuba later canceled.
+    ('2025-11-02 America/Havana', '2025-11-03T05:00:00+00:00'),
     ('2026-11-01T01:30:00-05:00 America/New_York', '2026-11-01T06:30:00+00:00'),
     ('2026-11-01T01:30:00-05:00 UTC-05:00 America/New_York', '2026-11-01T06:30:00+00:00'),
     ('2026-11-01T20:00:00+00:00 UTC', '2026-11-01T20:00:00+00:00'),

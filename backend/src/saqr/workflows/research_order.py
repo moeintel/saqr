@@ -8,10 +8,16 @@ from saqr.workflows.research_policy import source_check, claim_purpose, regulate
 ORDER_VERSION = 'research-order-v2'
 POOL_LIMIT = 8
 REQUEST_FACTS_POLICY = 'request-candidate-v1'
+SUPPLIER_QUESTION_POLICY = 'supplier-evidence-v1'
+SUPPLIER_FOLLOW_UP = 'Ask the supplier to confirm.'
 
 
 def request_facts_enabled(state):
     return state.get('request_facts_policy')==REQUEST_FACTS_POLICY
+
+
+def supplier_questions_by_evidence(state):
+    return (state.get('unified') or {}).get('authorization', {}).get('supplier_question_policy') == SUPPLIER_QUESTION_POLICY
 
 
 def confirmed_request_facts(state):
@@ -181,20 +187,40 @@ def aggregate_goal(state, conditions):
 
 def complete_supplier_questions(state, conditions):
     """Prepare missing drafts from the confirmed brief; never answer or send them."""
+    from saqr.workflows.research_requirements import identity_matches
+
     expected={c['key']:c for c in state['research_conditions']}
-    gaps=[c for c in conditions if c['request_key']!='goal' and c['status']=='needs_supplier']
+    by_evidence = supplier_questions_by_evidence(state)
+    sources = {source['id']: source for source in state.get('sources', [])}
     for candidate in state.get('candidates',[]):
         questions=candidate.setdefault('questions',[])
-        for gap in gaps:
-            key=gap['request_key'];keys=condition_keys(state,key)
+        own_refs = {candidate['source_id'], *(claim['source_id'] for claim in candidate.get('claims', []))} if by_evidence else set()
+        for assessment in conditions:
+            key = assessment['request_key']
+            if key == 'goal':
+                continue
+            condition = expected[key]
+            needs_question = assessment['status'] == 'needs_supplier'
+            if by_evidence and assessment['status'] == 'supported' and key.startswith(('req:', 'detail:')):
+                purpose = claim_purpose(state, key.removeprefix('req:'), condition['text'])
+                if not regulated_purpose(purpose):
+                    needs_question = not any(
+                        ref in own_refs and ref in sources and company_key(sources[ref])
+                        and identity_matches(sources[ref], candidate)
+                        and condition_source_check(state, condition, sources[ref])['status'] == 'usable'
+                        for ref in assessment['source_refs'])
+            if not needs_question:
+                continue
+            keys=condition_keys(state,key)
             if any(q.get('requirement_key') in keys for q in questions):continue
-            condition=expected[key];label=condition['text'];value=condition.get('expected')
+            label=condition['text'];value=condition.get('expected')
             if value is not None and str(value).casefold() not in label.casefold():
                 comparison={'gte':'at least ','lte':'at most ','equals':'exactly ','contains':'contains ','true':'required '}.get(condition.get('operator'),'')
                 label+=' ('+comparison+str(value)+(' '+condition['unit'] if condition.get('unit') else '')
                 if condition.get('tolerance') is not None:label+='; absolute tolerance '+str(condition['tolerance'])+(' '+condition['unit'] if condition.get('unit') else '')
                 label+=')'
-            question=f'Can you confirm this requirement for the requested event: {label}?'
+            question=(f'Can you confirm {label} for the requested purchase?' if by_evidence
+                      else f'Can you confirm this requirement for the requested event: {label}?')
             if len(question)>600:
                 # Link the complete native condition rather than slicing away
                 # its constraints. It remains fully visible in the request.

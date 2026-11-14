@@ -33,6 +33,15 @@ test('Command sees independent research and opens its workspace',()=>{
   assert.equal(nextAction(item).view,'agent-research');
 });
 
+test('Command prioritizes a current decision over completed research',()=>{
+  const item={...data,status:'decision_ready',agent_activity:{research:{status:'diminishing_returns'}},
+    latest_decision_package:{is_stale:false,status:'decision_ready',recommendation:{reason:'Lowest supported offer'},
+      comparison:[{eligible:true},{eligible:true}]}};
+  assert.equal(workState(item).label,'Decision ready · 2 comparable');
+  assert.equal(nextAction(item).view,'decision');
+  assert.equal(workState({...item,replies_needing_review:1}).label,'Reply needs review');
+});
+
 test('case journey and supplier fit reflect independent current qualification',()=>{
   const item={...data,run:null,suppliers:[{id:'s',name:'Checked supplier'}], requirement_versions:[],
     agent_activity:{research:{status:'queued'},qualification:{status:'complete'}},

@@ -8,6 +8,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from saqr.contracts.commercial import CommercialOffer
 from saqr.contracts.roles import AgentSelector
+from saqr.contracts.tender import TenderPolicy
 
 
 class StrictInput(BaseModel):
@@ -22,7 +23,7 @@ class PersonalPreferencesInput(StrictInput):
     text_scale: Literal["standard", "large", "larger"] | None = None
     start_destination: Literal["command", "last_workspace"] | None = None
     last_workspace: Literal[
-        "desk", "cases", "suppliers", "quotations", "knowledge", "settings"
+        "desk", "cases", "suppliers", "quotations", "engage", "knowledge", "settings"
     ] | None = None
     agent_personas: dict[AgentSelector, str] | None = None
 
@@ -180,6 +181,7 @@ class CompletionInput(BaseModel):
     require_all_mandatory_supported: Literal[True] = True
     price_weight: float = Field(default=1, gt=0, le=1000, allow_inf_nan=False)
     tco: TCOScope | None = None
+    tender_scoring: TenderPolicy | None = None
 
 
 class PortfolioWarning(BaseModel):
@@ -419,9 +421,25 @@ class MessageInput(BaseModel):
     context_fingerprint: str | None = None
 
 
+class ReplyRequirementEvidence(StrictInput):
+    requirement_key: str = Field(min_length=1, max_length=100)
+    value: str = Field(min_length=1, max_length=2000)
+    passage: str = Field(min_length=1, max_length=4000)
+
+
 class MessageReviewInput(BaseModel):
     note: str = Field(min_length=3, max_length=1000)
     quotation: QuotationInput | None = None
+    expected_requirement_version: int | None = Field(default=None, ge=1)
+    requirement_evidence: list[ReplyRequirementEvidence] = Field(default_factory=list, max_length=512)
+
+    @model_validator(mode="after")
+    def offer_evidence_basis(self):
+        if (self.expected_requirement_version is not None or self.requirement_evidence) and (
+            not self.quotation or not self.quotation.commercial or self.expected_requirement_version is None
+        ):
+            raise ValueError("Link requirement evidence to a structured offer and current requirements")
+        return self
 
     @field_validator("note")
     @classmethod
@@ -453,6 +471,16 @@ class DraftInput(BaseModel):
 class DraftUpdate(BaseModel):
     action: Literal["save", "apply", "discard"]
     body: str | None = Field(default=None, max_length=20000)
+
+
+class EngageDraftInput(StrictInput):
+    body: str = Field(min_length=1, max_length=20000)
+    request_key: str = Field(min_length=8, max_length=80, pattern=r"^[A-Za-z0-9_-]+$")
+
+
+class EngageDraftEdit(StrictInput):
+    body: str = Field(min_length=1, max_length=20000)
+    edit_token: str = Field(pattern=r"^[a-f0-9]{64}$")
 
 
 class QuestionResolution(BaseModel):

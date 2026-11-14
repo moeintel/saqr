@@ -29,7 +29,7 @@ const source = (analysis, location) => location ? `<button class="text-button" t
 
 export const AGENT_PROMPTS = {
   brief: ['Help me write a clear purchasing brief.', 'What details are missing from my request?'],
-  research: ['Two photographers for five hours each.', 'Find media production companies in Abu Dhabi.'],
+  research: ['Find suppliers for two R6 Scholar research robot arms.', 'Find robot-arm suppliers that commission equipment in Abu Dhabi.'],
   qualification: ['What evidence should I ask this supplier for?', 'Explain the current supplier checks.'],
   outreach: ['Help me ask a supplier for a quotation.', 'Draft a polite request to clarify delivery.'],
   comparison: ['Help me understand a commercial offer.', 'What costs and conditions should I check?'],
@@ -174,8 +174,10 @@ export function renderAgentHeader(data, stage, values={}, health={}, {inlineBrie
   const confirmedVersion=data.goal_first?.confirmed_requirement_version;
   const requirementVersion=data.active_requirement_version??data.requirements?.version??confirmedVersion;
   const briefState=data.goal_first?(confirmedVersion?`Requirements v${e(requirementVersion)}`:`${data.goal_first.draft_version?`Working v${e(data.goal_first.draft_version)} · `:''}Requirements not confirmed`):`Brief v${e(data.active_requirement_version||data.requirements?.version||1)}`;
+  const area=data.goal_first?.context_fields?.research_area;
+  const confirmedArea=area?.status==='known'?area.value:null;
   const strip=inlineBrief?`<span>Working v${data.goal_first.draft_version}${data.goal_first.confirmed_requirement_version?` · requirements v${data.goal_first.confirmed_requirement_version}`:' · Requirements not confirmed'}</span><button type="button" class="text-button" data-goal-action="details" aria-controls="goal-case-editor">Case details</button>`:null;
-  return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" ${!active&&!attention&&!stopped?'hidden':''} data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header>${capabilityTabs(stage,{caseId:data.id})}<div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||'Area not confirmed':data.jurisdiction||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}</div>`;
+  return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" ${!active&&!attention&&!stopped?'hidden':''} data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header>${capabilityTabs(stage,{caseId:data.id})}<div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||confirmedArea||'Area not confirmed':confirmedArea||data.jurisdiction||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}</div>`;
 }
 function advisorySource(data,id) {
   if(!data?.goal_first)return null;
@@ -258,6 +260,7 @@ export function renderAgentWorkspace(data, stage, supplierId, options={}) {
   <button class="button button-primary" type="submit" ${stopped ? "disabled" : ""}>Review offer</button><button class="text-button" type="submit" data-new-offer-review hidden ${stopped ? "disabled" : ""}>Start a new review</button><p class="small-note" data-offer-review-status aria-live="polite"></p><p class="form-error" role="alert" hidden></p><p class="agent-upload-status" aria-live="polite"></p></form></div>
   <section class="agent-results agent-main"><h3>Offer review and sources</h3>${analyses.length ? analyses.map((analysis) => renderAnalysis(analysis, stopped)).join("") : '<p>Choose an offer to see its scope, checked figures and questions here.</p>'}</section>
   </div><p class="small-note">An offer assessment keeps open questions visible. The buyer retains the purchase decision.</p>
+  ${data.completion?.tender_scoring?'<button class="button button-secondary" type="button" data-view="decision">Review tender scoring and comparison →</button>':''}
   <button class="text-button" type="button" data-view="desk">Review brief →</button> <button class="text-button" type="button" data-view="suppliers">Open supplier records →</button> <button class="text-button" type="button" data-view="evidence">Open evidence →</button>`,options.health,supplierId,options.preferences)}</div>`;
 }
 

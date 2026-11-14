@@ -403,7 +403,11 @@ class CaseRepository:
                     case.pop(field, None)
             case["context_fingerprint"] = self.context_fingerprint(case["id"])
             if decision:
-                decision["is_stale"] = decision.get("context_fingerprint") != case["context_fingerprint"]
+                from saqr.storage.working_brief import purchase_budget_aed
+                decision["is_stale"] = (
+                    decision.get("context_fingerprint") != case["context_fingerprint"]
+                    or decision['recommendation'].get('purchase_budget_aed') != purchase_budget_aed(self, case['id'])
+                )
             case["latest_decision_package"] = decision
             activity_type = case.pop("latest_activity_type")
             case["latest_activity"] = (
@@ -1109,6 +1113,9 @@ class CaseRepository:
                 case_id, supplier["id"], as_of=as_of
             )
         case["evidence"] = self.evidence(case_id)
+        if case['completion'].get('tender_scoring'):
+            from saqr.storage.tender_scoring import projection as tender_projection
+            case['tender_scoring'] = tender_projection(self, case_id, as_of=as_of)
         case["quotations"] = self.quotations(case_id)
         case["conditions"] = self.database.fetch_all(
             "SELECT * FROM commercial_conditions WHERE case_id=? ORDER BY created_at",
@@ -1153,9 +1160,13 @@ class CaseRepository:
              "qualification_status": s["qualification_status"], "is_stale": s["qualification_is_stale"]}
             for s in case["suppliers"] if s.get("qualification_checked_at")
         ]
+        from saqr.storage.working_brief import purchase_budget_aed
+        budget = purchase_budget_aed(self, case_id)
+        case["purchase_budget_aed"] = budget
         for package in case["decision_packages"]:
             package["is_stale"] = (
                 package.get("context_fingerprint") != case["context_fingerprint"]
+                or package['recommendation'].get('purchase_budget_aed') != budget
             )
         case["documents"] = self.database.fetch_all(
             "SELECT id,filename,media_type,sha256,extraction_status,created_at,agent,supplier_id,role_contract_version,capability FROM documents WHERE case_id=? ORDER BY rowid DESC",
@@ -1813,12 +1824,13 @@ class CaseRepository:
         return [self._decode_json_fields(row, "terms_json", "commercial_json") for row in rows]
 
     def review_inbound_message(
-        self, case_id: str, message_id: str, note: str, quotation: dict[str, Any] | None = None
+        self, case_id: str, message_id: str, note: str, quotation: dict[str, Any] | None = None,
+        *, expected_requirement_version: int | None = None, requirement_evidence=(),
     ) -> None:
         if self.require_case(case_id)["status"] == "stopped":
             raise ValueError("Stopped cases cannot review replies")
         now = utc_now()
-        with self.database.transaction() as connection:
+        with self.database.transaction() as connection, self.database.bind_reads(connection):
             if connection.execute(
                 "SELECT status FROM cases WHERE id=?", (case_id,)
             ).fetchone()[0] == "stopped":
@@ -1861,6 +1873,15 @@ class CaseRepository:
                 ).fetchone()
                 quote_id = new_id("quote")
                 revision = int(prior["revision"]) + 1 if prior else 1
+                if expected_requirement_version is not None:
+                    from saqr.workflows.reply_review import record_requirement_evidence
+                    if prior:
+                        connection.execute(
+                            "UPDATE evidence SET evidence_status='superseded' WHERE case_id=? AND supplier_id=? AND scope=?",
+                            (case_id, message['supplier_id'], 'offer:' + prior['id']),
+                        )
+                    record_requirement_evidence(self, connection, case_id, message, quote_id,
+                                                expected_requirement_version, requirement_evidence)
                 connection.execute(
                     """INSERT INTO quotations(
                     id,case_id,supplier_id,revision,currency,unit_price,quantity,delivery_charge,
@@ -1964,6 +1985,10 @@ class CaseRepository:
             self.require_result_publication(case_id, connection)
             case = self.require_case(case_id)
             fingerprint = self.context_fingerprint(case_id)
+            if 'purchase_budget_aed' in recommendation:
+                from saqr.storage.working_brief import purchase_budget_aed
+                if recommendation['purchase_budget_aed'] != purchase_budget_aed(self, case_id):
+                    raise ValueError('Purchase cap changed while comparing offers. Refresh the comparison.')
             from saqr.storage.document_coverage import status as coverage_status
             if status == 'decision_ready' and not coverage_status(connection, case_id)['complete']:
                 raise ValueError('Review selected document text before recording a decision-ready package')
@@ -2017,11 +2042,11 @@ class CaseRepository:
             )
         return package_id
 
-    def context_fingerprint(self, case_id: str, supplier_id: str | None = None, *, as_of=None) -> str:
+    def context_fingerprint(self, case_id: str, supplier_id: str | None = None, *, as_of=None, _include_tender=True) -> str:
         with self.database.read_snapshot():
-            return self._context_fingerprint(case_id, supplier_id, as_of=as_of or clock())
+            return self._context_fingerprint(case_id, supplier_id, as_of=as_of or clock(), _include_tender=_include_tender)
 
-    def _context_fingerprint(self, case_id: str, supplier_id: str | None, *, as_of) -> str:
+    def _context_fingerprint(self, case_id: str, supplier_id: str | None, *, as_of, _include_tender=True) -> str:
         """Compare material inputs, not progress timestamps or model prose."""
         case = self.require_case(case_id)
         evidence = [
@@ -2076,6 +2101,9 @@ class CaseRepository:
             inputs['working_brief'] = working
             mapped = {row['question_id'] for row in self.database.fetch_all('SELECT DISTINCT question_id FROM working_question_versions WHERE case_id=?', (case_id,))}
             inputs['questions'] = [q for q in inputs['questions'] if q['id'] not in mapped]
+        if _include_tender and case['completion'].get('tender_scoring'):
+            from saqr.storage.tender_scoring import records
+            inputs['tender_assessments'] = [row['id'] for row in records(self, case_id, supplier_id)]
         return json_digest(inputs)
 
     def wake_run(self, case_id: str) -> None:
@@ -2182,11 +2210,14 @@ class CaseRepository:
         )
 
     def update_draft(
-        self, case_id: str, draft_id: str, action: str, body: str | None
+        self, case_id: str, draft_id: str, action: str, body: str | None, *, precondition=None
     ) -> dict[str, Any]:
         # The write lock makes version validation and application one operation.
         with self.database.transaction() as connection:
             draft = self.require_draft(case_id, draft_id)
+            if precondition:
+                with self.database.bind_reads(connection):
+                    precondition(connection, draft)
             case = self.require_case(case_id)
             if case["status"] == "stopped":
                 raise ValueError("This case is stopped")

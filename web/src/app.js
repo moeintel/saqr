@@ -1,5 +1,8 @@
+import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js';
+import {createEngageInbox} from './engage/inbox.js';
 import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261108-fit-canvas-r5';
 import {markResultsStale} from './comparisons/table.js';
+import {addTenderSource,tenderAssessmentPayload} from './comparisons/tender.js';
 import {createBriefWork,renderBriefWork} from './cases/brief-work.js';
 import {bindAiSetup} from './agents/ai-setup.js';
 import {bindWorkspaceAiSwitch} from './components/workspace-ai-switch.js';
@@ -153,7 +156,9 @@ let pollTimer;
 let authenticationEnded=false;
 let aiSetup;
 let workspaceAi;
+let engageInbox;
 function clearAuthenticatedScreen() {
+  engageInbox?.stop();
   parkSourcingEntry();
   goalFirst?.clear();
   if($('sourcing-entry-workspace'))$('sourcing-entry-workspace').replaceChildren();
@@ -395,6 +400,9 @@ function renderNavigation() {
   for (const page of PORTFOLIO_PAGES) {
     $(`${page}-nav`).setAttribute("aria-current", (state.page === page || inlinePortfolioCase()&&state.portfolioContext.page===page) ? "page" : "false");
   }
+  const engage = state.page === 'engage';
+  $("engage-nav").setAttribute('aria-current',engage?'page':'false');
+  $("engage-folders").hidden=!engage;
   $("settings-nav").setAttribute("aria-current", state.page === "settings" ? "page" : "false");
   $("usage-analyst-nav").setAttribute("aria-current",state.page === "usage" ? "page" : "false");
   $("new-request").hidden = false;
@@ -1260,6 +1268,7 @@ function renderCase() {
   $("refresh-notice").hidden = true;
 }
 function showPage(page) {
+  if (state.page==='engage'&&page!=='engage') engageInbox?.stop();
   if($("evidence-drawer").open){closingSourceForNavigation=true;$("evidence-drawer").close();}
   savedSearch?.cancel();
   if(page!=="case")state.recordTarget=null;
@@ -1279,15 +1288,46 @@ function showPage(page) {
   } else if ($("desk-workspace").contains($("case-workspace"))) $("workspace-content").append($("case-workspace"));
   $("desk-workspace").hidden = page !== "desk" && !embedded;
   $("case-workspace").hidden = page !== "case";
-  $("secondary-workspace").hidden = !inPortfolio && !["settings", "usage", "unavailable", ...PORTFOLIO_PAGES].includes(page);
+  $("secondary-workspace").hidden = !inPortfolio && !["engage", "settings", "usage", "unavailable", ...PORTFOLIO_PAGES].includes(page);
   syncSourcingEntry();
   if(inPortfolio){renderPortfolioPage();$('portfolio-case-slot')?.append($('case-workspace'));}
   renderNavigation();
   updateWorkspaceHeader();
   const destination = page === "case" ? "desk" : page;
-  if (state.preferences?.values && ["desk", "cases", "suppliers", "quotations", "knowledge", "settings"].includes(destination) && state.preferences.values.last_workspace !== destination) {
+  if (state.preferences?.values && ["desk", "cases", "suppliers", "quotations", "engage", "knowledge", "settings"].includes(destination) && state.preferences.values.last_workspace !== destination) {
     persistPreferences({ last_workspace: destination }).catch(() => { toast('Your last workspace could not be saved.'); });
   }
+}
+function openEngage(params=new URLSearchParams(), navigate=true) {
+  if (navigate&&!canNavigate()) return;
+  ++state.openEpoch;
+  state.current=null;
+  state.supplier=null;
+  state.dirty=false;
+  const dataClass=params.get('data_class')||
+    (state.cases.length&&state.cases.every(item=>item.data_label==='development_fixture')?'fixture':'recorded');
+  showPage('engage');
+  return engageInbox.open(params.get('folder')||(params.get('view')==='quotations'?'quotations':'action'),{
+    navigate,dataClass,group:params.get('group'),query:params.get('q'),selected:params.get('thread'),target:params.get('record'),
+  });
+}
+function syncEngageNavigation(view, mode) {
+  const params=new URLSearchParams({view:'engage',folder:view.folder});
+  if(view.group!=='case') params.set('group',view.group);
+  if(view.dataClass==='fixture') params.set('data_class','fixture');
+  if(view.query) params.set('q',view.query);
+  if(view.selected) params.set('thread',view.selected);
+  if(view.target) params.set('record',view.target);
+  for (const button of $("engage-folders").querySelectorAll('[data-engage-folder]'))
+    button.setAttribute('aria-current',button.dataset.engageFolder===view.folder?'page':'false');
+  if(mode==='push') navigationIndex+=1;
+  history[`${mode}State`]({...history.state,saqrIndex:navigationIndex},'',`?${params}`);
+}
+function updateEngageCount(count) {
+  const badge=$('engage-nav-count');
+  badge.hidden=!count;
+  badge.textContent=count||'';
+  badge.setAttribute('aria-label',`${count||0} replies need review`);
 }
 async function navigateAiSetup(destination) {
   const id=state.current?.id;if(!id)return;
@@ -2101,7 +2141,7 @@ function handleSettingsSubmit(form) {
     const key=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=key;
     const payload=collectionJobPayload(values,index,key);
     const source=index.profiles.find(p=>p.id===payload.source_id),automatic=payload.mode==='automatic_wider_web';
-    reviewSettingsChange({title:'Review bounded discovery',detail:'Archive pages are selected automatically for wider-web recipes. The collection worker processes only this saved finite job. Supplier correspondence stays separate.',rows:[['Source recipe',source.label,source.label],['Collection type','No new job',automatic?'Automatic wider-web discovery':'Trusted source update'],['Scope',`${config.purchase||'event photography'} · ${config.area||'Dubai'}`,`${config.purchase||'event photography'} · ${config.area||'Dubai'}`],['Request limit','No new job',values.max_requests],['Response byte limit','No new job',values.max_bytes]],operation:()=>context?.researchGap?api.authorizeResearchCollection(context.researchGap.case_id,{gap_key:context.researchGap.gap_key,expected_coverage_hash:context.researchGap.coverage_hash,job:payload}):api.startCollection(payload)});return;
+    reviewSettingsChange({title:'Review bounded discovery',detail:'Archive pages are selected automatically for wider-web recipes. The collection worker processes only this saved finite job. Supplier correspondence stays separate.',rows:[['Source recipe',source.label,source.label],['Collection type','No new job',automatic?'Automatic wider-web discovery':'Trusted source update'],['Scope',`${config.purchase||'Purchase not configured'} · ${config.area||'Area not configured'}`,`${config.purchase||'Purchase not configured'} · ${config.area||'Area not configured'}`],['Request limit','No new job',values.max_requests],['Response byte limit','No new job',values.max_bytes]],operation:()=>context?.researchGap?api.authorizeResearchCollection(context.researchGap.case_id,{gap_key:context.researchGap.gap_key,expected_coverage_hash:context.researchGap.coverage_hash,job:payload}):api.startCollection(payload)});return;
   }
   if(kind==='collection-increase') {
     const job=state.administration.supplier_index.jobs.find(j=>j.id===context.id);
@@ -2530,6 +2570,7 @@ async function contentClick(event) {
   if(state.current?.goal_first&&await goalFirst.click(event))return;
   const button = event.target.closest("button");
   if (!button || !state.current || state.busy) return;
+  if(button.dataset.tenderAddSource!==undefined){addTenderSource(button,state.current);state.dirty=true;return;}
   if(button.dataset.simulateDraft){
     await mutation(button,null,async()=>{await api.simulatePrototypeReply(state.current.id,button.dataset.simulateDraft);await refreshCurrent();toast('Simulated reply saved for review. No message was sent.');});return;
   }
@@ -2702,9 +2743,14 @@ async function contentSubmit(event) {
   const offerReview = form.classList.contains("record-offer-form")
     ? reviewedOffer(form, state.current.agent_analyses.find((item) => item.id === form.dataset.analysis)) : null;
   const authorityReview = form.id === "authority-form" ? authorityPayload(form, state.current) : null;
+  const tenderReview = form.dataset.tenderSupplier ? tenderAssessmentPayload(form,state.current) : null;
   await mutation(event.submitter, form, async () => {
     let savedNotice = 'Saved to the sourcing case. Versions and history are retained.';
-    if(form.id==='agent-conversation-form') {
+    if(tenderReview) {
+      await api.recordTenderAssessment(id,tenderReview);
+      delete form.dataset.requestKey;delete form.dataset.unsaved;
+      savedNotice='Reviewed assessment saved. Refresh comparison to apply the current scores.';
+    } else if(form.id==='agent-conversation-form') {
       const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
       await api.converse(id,form.dataset.agent,{message:data.get('message').trim(),supplier_id:form.dataset.supplier||null,request_key:requestKey});
       delete form.dataset.requestKey;form.elements.message.value='';delete form.dataset.unsaved;
@@ -2808,12 +2854,11 @@ async function contentSubmit(event) {
       const result = await api.sendMessage(id, { supplier_id: supplier.id, subject: data.get("subject"), body: data.get("body"), action_type: data.get("action_type"), context_fingerprint: supplier.context_fingerprint });
       if (result.delivery.status !== "sent") throw new Error(`Message ${result.delivery.status}: ${result.delivery.last_error || "Check case activity before retrying."}`);
     } else if (form.classList.contains("message-review-form")) {
-      await api.reviewMessage(id, form.dataset.message, {
-        note: data.get("note").trim(),
-        quotation: data.get("include_quote")
-          ? { ...quotationTerms(data), supplier_id: form.dataset.supplier }
-          : null,
-      });
+      const terms = event.submitter?.hasAttribute('data-save-itemized-offer')
+        ? itemizedReplyOffer(form, form.dataset.supplier, Number(form.dataset.requirementVersion))
+        : {quotation:data.get("include_quote") ? {...quotationTerms(data), supplier_id:form.dataset.supplier} : null};
+      await api.reviewMessage(id, form.dataset.message, {note:data.get("note").trim(), ...terms});
+      if (terms.quotation?.commercial) savedNotice = 'Reviewed offer saved. Refresh the comparison.';
     }
     state.dirty = false; await refreshCurrent(); toast(savedNotice);
   });
@@ -2927,8 +2972,13 @@ function bindEvents() {
   });
   $("sourcing-desk").addEventListener("click", () => openDesk());
   for (const page of PORTFOLIO_PAGES) {
-    $(`${page}-nav`).addEventListener("click", () => openPortfolio(page));
+    if(page!=='quotations') $(`${page}-nav`).addEventListener("click", () => openPortfolio(page));
   }
+  $("engage-nav").addEventListener('click',()=>openEngage());
+  $("engage-folders").addEventListener('click',event=>{
+    const folder=event.target.closest('[data-engage-folder]')?.dataset.engageFolder;
+    if(folder) engageInbox.folder(folder);
+  });
   $("settings-nav").addEventListener("click", () => openSettings("personal"));
   $("usage-analyst-nav").addEventListener("click", () => openUsage());
   $("ai-project-nav").addEventListener("click", openProjectDocuments);
@@ -3174,6 +3224,7 @@ function bindEvents() {
   $("tab-content").addEventListener("change", markUnsaved);
   $("tab-content").addEventListener("change",event=>{if(state.current?.goal_first)goalFirst.change(event);});
   $("tab-content").addEventListener("change",event=>{if(event.target.matches("[data-research-select]"))updateResearchSelection();});
+  $("tab-content").addEventListener("click", handleReplyOfferClick);
   $("tab-content").addEventListener("change", (event) => { if (event.target.name === "include_quote") event.target.closest("form").querySelector(".quote-inputs").hidden = !event.target.checked; });
   $("tab-content").addEventListener("change", (event) => {
     const form=event.target.form;
@@ -3237,6 +3288,7 @@ function bindEvents() {
     const params = new URL(location.href).searchParams; const id = params.get("case");
     if (shouldShowIntroduction(params, state.preferences?.values)) openIntroduction(false);
     else if (id) openCaseLocation(params);
+    else if (['engage','quotations'].includes(params.get('view'))) openEngage(params,false);
     else if (params.get("view")==="usage") openUsage(false,params.get("case_id"));
     else if (PORTFOLIO_PAGES.has(params.get("view"))) openPortfolio(params.get("view"), false, {
       supplierView:params.get('supplier_view'),recordId:params.get('record')||'',categoryId:params.get("category_id")||"", query: params.get("q") || "", dataClass: params.get("data_class"),
@@ -3288,6 +3340,7 @@ async function poll() {
     await workspaceAi?.refresh({force:false});
     if(state.healthRecoveryPending||state.health?.prototype)await refreshRuntimeHealth();
     if(!state.session?.authenticated)return;
+    if (state.page==='engage') return;
     if (PORTFOLIO_PAGES.has(state.page)) {
       if(state.portfolioRecordId&&!(state.page==='suppliers'&&state.supplierView!=='cases')) {
         const notice=$('refresh-notice'),copy=notice.querySelector?.('span');
@@ -3344,6 +3397,13 @@ async function boot() {
     return;
   }
   $("workspace-navigation").innerHTML=renderWorkspaceNavigation();
+  engageInbox=createEngageInbox($("secondary-workspace"),{
+    api,canNavigate,onNavigation:syncEngageNavigation,onCount:updateEngageCount,saved:toast,
+    dirty:value=>{state.dirty=value;state.editEpoch++;},
+    busy:value=>value===undefined?state.busy:(state.busy=value),
+    navigateCase:(thread,quote)=>openCase(thread.case_id,'suppliers',true,thread.supplier_id,quote?
+      {kind:'quotation',case_id:thread.case_id,supplier_id:thread.supplier_id,quotation_id:quote}:null).catch(showError),
+  });
   $("workspace-header").innerHTML=renderWorkspaceHeader({principal:state.session.principal,appearance:document.documentElement.dataset.appearance});
   observeWorkspaceHeader();
   bindEvents();
@@ -3368,6 +3428,7 @@ async function boot() {
   const params = new URL(location.href).searchParams; const id = params.get("case");
   if (shouldShowIntroduction(params, state.preferences.values)) openIntroduction(false);
   else if (id) await openCaseLocation(params);
+  else if (['engage','quotations'].includes(params.get('view'))) await openEngage(params,false);
   else if (params.get("view")==="usage") await openUsage(false,params.get("case_id"));
   else if (PORTFOLIO_PAGES.has(params.get("view"))) await openPortfolio(params.get("view"), false, {
     supplierView:params.get('supplier_view'),recordId:params.get('record')||'',categoryId:params.get("category_id")||"", query: params.get("q") || "", dataClass: params.get("data_class"),
@@ -3379,7 +3440,8 @@ async function boot() {
     await openSettings(route.workspace,false,params.get("case_id"),route.section);
   } else if (!params.has("view") && state.preferences.values.start_destination === "last_workspace") {
     const destination = state.preferences.values.last_workspace;
-    if (PORTFOLIO_PAGES.has(destination)) await openPortfolio(destination, false);
+    if (['engage','quotations'].includes(destination)) await openEngage(new URLSearchParams({view:destination}),false);
+    else if (PORTFOLIO_PAGES.has(destination)) await openPortfolio(destination, false);
     else if (destination === "settings") await openSettings("personal", false);
     else { applyDeskParams(params); openDesk(false); }
   } else { applyDeskParams(params); openDesk(false); }

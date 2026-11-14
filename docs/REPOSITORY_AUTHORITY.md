@@ -31,6 +31,8 @@ The user selected option 3, **Investment Memorandum**, on 7 November 2026 after 
 
 On 8 November 2026, the user approved the [AIXORA demand and capacity revision](../web/src/ai-project/assets/aixora/demand-capacity/proposal.md) and its [seven-page A4 PDF](../web/src/ai-project/assets/aixora/demand-capacity/AIXORA_Capstone_Proposal.pdf). The Capstone Proposal tab uses this edition, with the 51-component architecture on the fourth PDF sheet. GPU Demand & Capacity Intelligence uses workload and infrastructure data. Learned forecasting is conditional on sufficient measured history and validation.
 
+
+
 New implementation evidence belongs in [Implementation status](implementation-status.md) and the methods/results records. Any proposal revision requires its own approval and a successor source lock. Design approval is required before generating a new export.
 
 ## Runtime authority
@@ -39,7 +41,7 @@ New implementation evidence belongs in [Implementation status](implementation-st
 
 The shared Model Service checks current provider-data permission before external dispatch and publication. Recorded case data requires a Data Owner approval naming the exact current sources, receiving service, task and finite expiry; case access alone grants no external-processing permission. Market Research also keeps its narrower private-context boundary. Actual source/provider terms and current native approvals remain separate gates. Constructed fixtures retain their explicit fixture exception. Redaction alone does not approve sending recorded case data. See the Fall 2026 Final Proposal §8 and Annex A–6.
 
-The static Abu Dhabi scope is distinct from the separately approved local Dubai pilot. Read native runtime status for the current instance. The native **About → Four roles** guide uses the [locked style](design/architecture-style/STYLE_LOCK.json); its explanation grants no execution authority, and its standalone predecessor remains History.
+The fictional R6 Scholar sourcing case is the local demo and the basis of the AI in Production study. The discovery pilot follows its configured coverage. Read native runtime status for the current instance. **About → Four roles** uses the [locked style](design/architecture-style/STYLE_LOCK.json). Its standalone predecessor remains in History.
 
 ## Required synchronization after an approved change
 

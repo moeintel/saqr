@@ -1,6 +1,6 @@
 import {capabilityOf} from './roles.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
-import {escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
+import {decisionIsStale, escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
 
 const symbols = {method:'method',setup:'settings',sources:'sources',record:'saved',connection:'connections',inspect:'search',review:'warning',verified:'complete',authority:'locked',message:'messages'};
 export function workSymbol(name) {
@@ -64,11 +64,26 @@ export function sheetModel(data,stage,supplierId=null) {
     const all=(data.agent_analyses||[]).filter(a=>capabilityOf(a)==='comparison');
     const latest=all.filter(a=>!a.is_stale&&a.body?.offer&&a.body?.assessment).at(-1);
     const assessment=latest?.body.assessment,offer=latest?.body.offer;
-    summary=latest?'Inspect the original offer, checked amounts and unresolved terms before recording your review.':all.length?'Earlier offer work remains available. Review its context before relying on it.':'Choose an offer to review its scope, figures and conditions together.';
-    metrics=[[all.length,'offer reviews'],[(offer?.lines||[]).length,'service lines'],[(assessment?.questions||[]).length,'open questions']];
+    const recorded=(data.quotations||[]).filter(quote=>!supplierId||quote.supplier_id===supplierId).length;
+    summary=latest?'Inspect the original offer, checked amounts and unresolved terms before recording your review.':all.length?'Earlier offer work remains available. Review its context before relying on it.':recorded?'Review saved quotes together in the case comparison, or inspect a new offer.':'Choose an offer to review its scope, figures and conditions together.';
+    metrics=[[all.length||recorded,all.length||!recorded?'offer reviews':'recorded offers'],[(offer?.lines||[]).length,'service lines'],[(assessment?.questions||[]).length,'open questions']];
     rows=(offer?.lines||[]).slice(0,3).map(line=>row(line.description||line.category||'Service line',line.quoted_total==null?'Amount not stated':`${textValue(line.quoted_total)} ${offer.currency||'currency unstated'}`,'Source',line.source?`data-analysis-source="${e(latest.id)}" data-source-page="${e(line.source.page)}" data-source-excerpt="${e(line.source.excerpt)}"`:`data-agent-section="${tools(stage)}"`));
     label=all.length?'Review offer and questions':'Choose an offer';note='Supplier terms and buyer assumptions remain separate. Recording is not approval.';
     status=assessment?.commercial_action==='HOLD'?'Hold':latest?.status==='recorded'?'Recorded':'To review';
+    const decision=data.latest_decision_package;
+    if (decision && !decisionIsStale(data, decision)) {
+      const comparison=decision.comparison||[];
+      const eligible=comparison.filter(item=>item.eligible);
+      const supplier=decision.recommendation?.supplier_name;
+      summary=supplier?`Saqr recommends ${supplier}. Open the decision to review the totals and evidence.`:'A comparison is saved. Open the decision to see which terms need review.';
+      metrics=[[comparison.length,'suppliers assessed'],[eligible.length,'comparable offers']];
+      rows=comparison.slice(0,3).map(item=>{
+        const total=item.total!=null&&item.currency?`${item.currency} ${Number(item.total).toLocaleString('en-AE',{minimumFractionDigits:2,maximumFractionDigits:2})}`:'';
+        return row(item.supplier_name,item.eligible?total:'Review open terms',item.eligible?'Comparable':'Needs review');
+      });
+      status=decision.status==='decision_ready'?'Decision ready':'Needs review';
+      label='Review another offer';
+    }
   }
   return {title:titles[stage],summary,metrics,rows,label:stopped?'Review saved work':label,note,status:stopped?'Stopped':status};
 }
@@ -79,8 +94,11 @@ export function renderWorkingSheet(data,stage,supplierId=null,health={}) {
   const next=running?`<button type="button" class="sheet-primary" data-research-control="pause">Pause research${renderFamilyIcon('paused',{size:18})}</button>`:action(stage,m.label);
   const connected=health.search?.configured??Boolean(health.search?.provider&&health.search.provider!=='unconfigured');
   const connection=stage==='research'&&!connected?'<p class="sheet-connection-note">Live web search is not connected. Saved records remain available.</p>':'';
-  const tender=stage==='comparison'&&data.completion?.tender_scoring?`<button type="button" class="text-button" data-case="${e(data.id)}" data-view="decision">Review tender scoring and comparison →</button>`:'';
-  return `<section id="${current(stage)}" class="sheet-view sheet-current" data-sheet-view><p class="sheet-summary">${e(m.summary)}</p><dl class="sheet-metrics">${m.metrics.map(([value,label])=>`<div><dd>${e(value)}</dd><dt>${e(label)}</dt></div>`).join('')}</dl><div class="sheet-rows">${m.rows.join('')||`<p class="sheet-empty">${stage==='qualification'?'No current supplier checks saved.':stage==='outreach'?'No supplier correspondence saved.':stage==='comparison'?'No current offer lines to display.':'Current results will appear here as they are saved.'}</p>`}</div><div class="sheet-next">${connection}${next}${tender}<p>${e(m.note)}</p></div></section>`;
+  const decisionLabel = data.completion?.tender_scoring ? 'Review tender scoring and comparison'
+    : data.latest_decision_package || data.quotations?.length ? 'Open decision' : '';
+  const decision = stage==='comparison'&&decisionLabel
+    ? `<button type="button" class="text-button" data-case="${e(data.id)}" data-view="decision">${decisionLabel} →</button>` : '';
+  return `<section id="${current(stage)}" class="sheet-view sheet-current" data-sheet-view><p class="sheet-summary">${e(m.summary)}</p><dl class="sheet-metrics">${m.metrics.map(([value,label])=>`<div><dd>${e(value)}</dd><dt>${e(label)}</dt></div>`).join('')}</dl><div class="sheet-rows">${m.rows.join('')||`<p class="sheet-empty">${stage==='qualification'?'No current supplier checks saved.':stage==='outreach'?'No supplier correspondence saved.':stage==='comparison'?'No current offer lines to display.':'Current results will appear here as they are saved.'}</p>`}</div><div class="sheet-next">${connection}${decision}${next}<p>${e(m.note)}</p></div></section>`;
 }
 
 export function renderSheetHeader(data,stage,supplierId=null) {

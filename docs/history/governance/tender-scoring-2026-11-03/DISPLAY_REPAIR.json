@@ -1,0 +1,7 @@
+{
+  "scope": "Before private activation, isolated browser test only",
+  "observed": "Native weighted74.9998 correctly failed the75 threshold, but display rounded to75.",
+  "change": "Tender score text preserves exact Decimal digits, trimming only redundant fractional zeros. Unknown remains Pending.",
+  "regression": "web/tests/tender-scoring.test.js::weighted technical precision cannot round a failing score up to the pass mark",
+  "after": "Browser confirmed exact74.9998 and the explicit below-pass-mark exclusion message."
+}

@@ -14,7 +14,7 @@ import {projectEntryPath} from '../src/ai-project/navigation.js';
 import {workspaceLinks,renderWorkspaceNavigation,workspaceHeading} from '../src/components/workspace-shell.js';
 
 const read = name => readFileSync(new URL('../src/'+name,import.meta.url),'utf8');
-test('Capstone is a separate sidebar destination after Fall 2026 Project, with no seventh tile',()=>{
+test('Capstone is a separate sidebar destination after Fall 2026 Project, with no Capstone project tile',()=>{
   const index=workspaceLinks.findIndex(([id])=>id==='ai-project-nav');
   assert.equal(workspaceLinks[index][1],'Fall 2026 Project');
   assert.equal(workspaceLinks[index+1][0],'capstone-nav');
@@ -39,7 +39,7 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.match(html,/data-sourcing-panel="inference-autopilot" ><div data-capstone-document><\/div><footer class="capstone-download">/);
   assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/demand-capacity\/AIXORA_Capstone_Proposal\.pdf\?v=20261108-cover-16" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
   assert.doesNotMatch(workspace.render({section:'implementation'}),/<header class="sourcing-header" hidden>/);
-  assert.equal((html.match(/role="tab"/g)||[]).length,6);
+  assert.equal((html.match(/role="tab"/g)||[]).length,7);
   assert.doesNotMatch(html,/data-sourcing-tab="inference-autopilot"/);
   assert.match(workspace.render({section:'capstone'}),/data-active-panel="academic"/,'Preserve the earlier academic capstone route');
   assert.equal(workspaceHeading({page:'capstone'}).title,'Capstone');

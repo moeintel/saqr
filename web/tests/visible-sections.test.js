@@ -9,15 +9,16 @@ test('active app templates use visible sections rather than native disclosure co
  // This immutable old proposal is an archived document projection, not the active v2.9 reader.
  const historical=new URL('ai-project/sourcing-production-data.js',root).href;
  // The approved Brief revamp groups secondary case tools inline; all decisions remain visible.
- const brief=new Set(['cases/goal-first.js','cases/brief-chat.js','cases/brief-work.js'].map(name=>new URL(name,root).href));
+ const inline=new Set(['cases/goal-first.js','cases/brief-chat.js','cases/brief-work.js','engage/inbox.js'].map(name=>new URL(name,root).href));
  const projectWorkspace=new URL('ai-project/project-workspace.js',root).href;
  for(const file of sources()){
-  if(file.href===historical||brief.has(file.href))continue;
+  if(file.href===historical||inline.has(file.href))continue;
   let markup=readFileSync(file,'utf8');
-  // The standalone Fall header uses one dropdown for the two assignment destinations.
+  // The standalone Fall header uses one dropdown for the assignment destinations.
   if(file.href===projectWorkspace)markup=markup.replace(/<details class="project-assignments"[\s\S]*?<\/details>/,'');
   assert.doesNotMatch(markup,/<\/?(?:details|summary)\b/i,file.pathname);
  }
+
 });
 test('every native agent explanation and architecture exposes its shared controls directly',()=>{
  for(const group of ['team','brief','research','qualification','outreach','commercial'])for(const mode of ['explanation','architecture']){

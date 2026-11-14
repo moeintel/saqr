@@ -120,6 +120,8 @@ test('the approved reader keeps delivery and conclusion on the same closing page
   const final = read(base+'assets/'+finalRoute).toString();
   assert.equal([...final.matchAll(/<article class="sheet\b/g)].length, 19);
   assert.match(final, /id="annex-7"/);
+  assert.match(final, /R6 Scholar/);
+  assert.doesNotMatch(final, /127\.0\.0\.1:4363/);
   assert.equal([...proposal.matchAll(/<article class="sheet\b/g)].length, 12);
   const closingPage = proposal.match(/<article [^>]*id="page-11"[\s\S]*?<\/article>/)[0];
   assert.match(closingPage, /id="budget-delivery"[\s\S]*id="delivery-priorities"[\s\S]*id="conclusion"/);

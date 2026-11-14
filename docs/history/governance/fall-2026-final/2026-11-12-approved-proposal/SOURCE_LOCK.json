@@ -1,0 +1,47 @@
+{
+  "recorded": "2026-11-12",
+  "title": "Saqr Fall 2026 Final Proposal",
+  "status": "Sole approved Saqr proposal authority. Submission and faculty acceptance are unconfirmed.",
+  "canonicalPath": "docs/reference/fall-2026/saqr-fall-2026-final.pdf",
+  "canonicalSha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1",
+  "pages": 19,
+  "architectureAnnex": {
+    "firstPhysicalPage": 13,
+    "lastPhysicalPage": 19,
+    "firstFolio": "A–1",
+    "lastFolio": "A–7"
+  },
+  "productionTarget": {
+    "model": "IFM/K2-Horizon-MoVA-36B-A4B",
+    "precision": "BF16",
+    "hardware": "Two same-host NVIDIA A100 80 GB GPUs",
+    "serving": "Private Model Service route through Dynamo and vLLM",
+    "tensorParallelism": 2
+  },
+  "approvalRecord": "docs/governance/fall-2026-final/APPROVAL.json",
+  "preservedReferences": [
+    {
+      "edition": "Master v3.0",
+      "sourceLock": "docs/governance/reference-v3.0/SOURCE_LOCK.json",
+      "sha256": "06ca1ccf3420a8f8cd607c293163e270ea61a581f1007500a22eba4ef1299d98"
+    },
+    {
+      "edition": "Master v3.1",
+      "sourceLock": "docs/history/governance/reference-v3.1/SOURCE_LOCK.json",
+      "commit": "9d29d63c",
+      "sha256": "81a89058dd5b6afdd2ad7554f8d3232bb62ab8426dcc6bd8b4136f4320343e26"
+    },
+    {
+      "edition": "8 November consolidated Word proposal",
+      "sourceLock": "docs/history/governance/master-2026-11-08/SOURCE_LOCK.json",
+      "commit": "9d29d63c",
+      "sha256": "6fc79fd3f1f5a5528025a858aa69b921c6b798cc3729670d4571712bea54c57e"
+    },
+    {
+      "edition": "12-page proposal-only PDF",
+      "path": "web/src/ai-project/assets/fall-2026-approved-reader/saqr-fall-2026-final.pdf",
+      "commit": "9d29d63c",
+      "sha256": "16cacb25a024b46127e8d9182efcc8d01b0d50ab98dae6e79ed565f996465ab0"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "predecessor_commit": "9c771afd4785d6e54a89c0e2a82d242e571311a8",
+  "required_representations": [
+    "backend/migrations/038_tender_assessments.sql",
+    "backend/src/saqr/contracts/tender.py",
+    "backend/src/saqr/storage/tender_scoring.py",
+    "tests/integration/test_tender_matrix.py",
+    "tests/security/test_tender_assessment_access.py",
+    "tests/unit/test_tender_scoring.py",
+    "web/src/comparisons/tender.js",
+    "web/tests/tender-scoring.test.js",
+    "backend/src/saqr/agents/commercial_comparison.py",
+    "backend/src/saqr/agents/commercial_ranking.py",
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/contracts/schemas.py",
+    "backend/src/saqr/storage/repository.py",
+    "backend/src/saqr/workflows/case_flow.py",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/journey-map/SOURCE.json",
+    "docs/journey-map/content.json",
+    "docs/journey-map/index.html",
+    "docs/runbook.md",
+    "web/src/agents/guide-content.js",
+    "web/src/agents/workspace.js",
+    "web/src/api.js",
+    "web/src/app.js",
+    "web/src/cases/authority.js",
+    "web/src/comparisons/table.js",
+    "web/src/styles.css"
+  ],
+  "prior_versions": {
+    "backend/src/saqr/agents/commercial_comparison.py": {
+      "sha256": "b373df96c082929430ef1acd8bf2abe25a90f49844ad4e0567363fc6a6d003a0",
+      "artifact": "predecessors/backend__src__saqr__agents__commercial_comparison.py.gz"
+    },
+    "backend/src/saqr/agents/commercial_ranking.py": {
+      "sha256": "8037def12458bb10f99abfac63c27cc18f62c567405e43148bee87362d671200",
+      "artifact": "predecessors/backend__src__saqr__agents__commercial_ranking.py.gz"
+    },
+    "backend/src/saqr/api/app.py": {
+      "sha256": "80277589a89926a55bbe65aae9a0bce87b42d43a7299e49a17a7a20fa24a2672",
+      "artifact": "predecessors/backend__src__saqr__api__app.py.gz"
+    },
+    "backend/src/saqr/contracts/schemas.py": {
+      "sha256": "b6bda64bcaf1e9550f6514ef23482323fed9d11a07c0c4f536627abf16cdea73",
+      "artifact": "predecessors/backend__src__saqr__contracts__schemas.py.gz"
+    },
+    "backend/src/saqr/storage/repository.py": {
+      "sha256": "5d66f2729b0e9c72972eb48c1c29d55d26113c6453ff195c6e6831048e29997f",
+      "artifact": "predecessors/backend__src__saqr__storage__repository.py.gz"
+    },
+    "backend/src/saqr/workflows/case_flow.py": {
+      "sha256": "dea915f018077ce706122ad4f17cfcfc991efd61f8a76339eb791a88d0c8e81b",
+      "artifact": "predecessors/backend__src__saqr__workflows__case_flow.py.gz"
+    },
+    "docs/architecture.md": {
+      "sha256": "e56bddb3cbcff9f116e8bb040d3b596bb6c8928e1fe7d4273b72a8497d597161",
+      "artifact": "predecessors/docs__architecture.md.gz"
+    },
+    "docs/implementation-status.md": {
+      "sha256": "a0d91de593dce9df46c3325dd0136655d029ec24822b04d2deb082ec8b308002",
+      "artifact": "predecessors/docs__implementation-status.md.gz"
+    },
+    "docs/journey-map/content.json": {
+      "sha256": "5244ebc867b16160798efb84a92f08edec3661b83e967d5794c43bd7c03f255b",
+      "artifact": "predecessors/docs__journey-map__content.json.gz"
+    },
+    "docs/runbook.md": {
+      "sha256": "69e4fa058a690679addf546a350a63f33264269330205f8bd01de770e7534b66",
+      "artifact": "predecessors/docs__runbook.md.gz"
+    },
+    "web/src/agents/guide-content.js": {
+      "sha256": "701eae4d3692c376e52a1497a0ce504b46cd409902dfcf893a8c6d95e931f5d5",
+      "artifact": "predecessors/web__src__agents__guide-content.js.gz"
+    },
+    "web/src/agents/workspace.js": {
+      "sha256": "afaa51b58aeff6824b7603845b7decb07698a97b0c585df18aee19e9cd88d5c6",
+      "artifact": "predecessors/web__src__agents__workspace.js.gz"
+    },
+    "web/src/api.js": {
+      "sha256": "552e500427bfd8729293c075b90806a8895098f7d74b7c82c63ddcd381dcaf41",
+      "artifact": "predecessors/web__src__api.js.gz"
+    },
+    "web/src/app.js": {
+      "sha256": "557e861f9cc3fb8758e5b00371076f307827ee8e4ecaa3a3ba6157f35dc56384",
+      "artifact": "predecessors/web__src__app.js.gz"
+    },
+    "web/src/cases/authority.js": {
+      "sha256": "78d413540794ab602fa5e2bd0d49f92c762eaa9d9c1ea40a9e367d7118e8d466",
+      "artifact": "predecessors/web__src__cases__authority.js.gz"
+    },
+    "web/src/comparisons/table.js": {
+      "sha256": "595cda1c82b7c1784b1a55f33acd8eabe1ba93d025c50aa166c126e3a231228e",
+      "artifact": "predecessors/web__src__comparisons__table.js.gz"
+    },
+    "web/src/styles.css": {
+      "sha256": "2530a56e9ca9085d7c79b8b0b276a6db5b467e0881e5ad5a1727795d3185bc92",
+      "artifact": "predecessors/web__src__styles.css.gz"
+    },
+    "docs/journey-map/SOURCE.json": {
+      "sha256": "b64c945ff2eac915c22b5da361fa4596940ccd809b097f313e037398228cc4e8",
+      "artifact": "predecessors/docs__journey-map__SOURCE.json.gz"
+    },
+    "docs/journey-map/index.html": {
+      "sha256": "2e252d78dcb35da9c5c4464e40824fd8f393d9bd93156675e3d855ecb59ffe8b",
+      "artifact": "predecessors/docs__journey-map__index.html.gz"
+    }
+  },
+  "commercial_formula": "Lowest eligible comparable cost / this cost * 100; zero cost scores 100. Overall = technical score * technical share / 100 + commercial score * commercial share / 100. Highest-score ties require buyer selection.",
+  "preserve": [
+    "Master v3.0 and all protected hashes",
+    "four roles/five capabilities",
+    "buyer authority and source/permission/accounting controls",
+    "all existing private rows and stopped allowances",
+    "unknown dates/venue/options/documents/attendance and issued-instruction status"
+  ],
+  "exclusions": [
+    "automatic/model technical scores",
+    "AI inference, source collection, supplier contact or purchase",
+    "faculty acceptance or independent quality claims",
+    "training, GPU, wider deployment",
+    "main merge, push and PDF regeneration"
+  ],
+  "status": "Source implementation and full software checks passed; controlled private activation recorded separately."
+}

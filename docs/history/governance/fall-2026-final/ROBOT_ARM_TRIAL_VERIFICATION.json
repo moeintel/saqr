@@ -1,0 +1,170 @@
+{
+  "recorded": "2026-11-12",
+  "scope": "Isolated fictional University of Dubai robot-arm buyer trial",
+  "canonicalSha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1",
+  "trialFixes": [
+    "767bd838",
+    "20479523"
+  ],
+  "decision": {
+    "status": "decision_ready",
+    "recommendation": "Falcon Lab Robotics",
+    "currentRequirementVersion": 3,
+    "mandatoryRules": 7,
+    "qualifiedAndComparable": [
+      2,
+      2
+    ],
+    "suppliers": [
+      {
+        "supplier": "Cedar Automation Lab",
+        "totalAed": "151725.00",
+        "eligible": true,
+        "gates": {
+          "quantity": "pass",
+          "payload_kg": "pass",
+          "reach_mm": "pass",
+          "ros_sdk": "pass",
+          "warranty_months": "pass",
+          "lead_time_days": "pass",
+          "all_in_aed": "pass"
+        }
+      },
+      {
+        "supplier": "Falcon Lab Robotics",
+        "totalAed": "146475.00",
+        "eligible": true,
+        "gates": {
+          "quantity": "pass",
+          "payload_kg": "pass",
+          "reach_mm": "pass",
+          "ros_sdk": "pass",
+          "warranty_months": "pass",
+          "lead_time_days": "pass",
+          "all_in_aed": "pass"
+        }
+      },
+      {
+        "supplier": "Mica Robotics Workshop",
+        "totalAed": "112350.00",
+        "eligible": false,
+        "gates": {
+          "quantity": "pass",
+          "payload_kg": "fail",
+          "reach_mm": "fail",
+          "ros_sdk": "pass",
+          "warranty_months": "pass",
+          "lead_time_days": "pass",
+          "all_in_aed": "pass"
+        }
+      }
+    ],
+    "comparisonHistoryCount": 6,
+    "earlierDecisionStaleAfterCap": true,
+    "comparableBeforeSourceReReview": 0,
+    "reviewedInbound": 3,
+    "outboxEntries": 0,
+    "purchaseAuthority": false
+  },
+  "retrieval": {
+    "native": "SQLite FTS5/BM25",
+    "broadQueryOrder": [
+      "Meridian Lab Services",
+      "Mica Robotics Workshop",
+      "Falcon Lab Robotics",
+      "Cedar Automation Lab"
+    ],
+    "exactQuery": {
+      "query": "R6 Scholar",
+      "results": [
+        "Falcon Lab Robotics",
+        "Cedar Automation Lab",
+        "Mica Robotics Workshop"
+      ]
+    },
+    "nativeResearchPublished": false,
+    "modelPlanningOccurredAfterRetrieval": true
+  },
+  "model": {
+    "nativeInitialBriefAttempts": [
+      {
+        "task": "intake",
+        "status": "failed",
+        "usageState": "unknown",
+        "latencyMs": 104,
+        "error": "model_request_failed"
+      },
+      {
+        "task": "intake",
+        "status": "failed",
+        "usageState": "unknown",
+        "latencyMs": 120006,
+        "error": "timeout"
+      }
+    ],
+    "nativeFinalCaseAttempts": [
+      {
+        "task": "research_plan",
+        "status": "failed",
+        "usageState": "unknown",
+        "latencyMs": 30007,
+        "error": "timeout"
+      },
+      {
+        "task": "rfq",
+        "status": "failed",
+        "usageState": "reported",
+        "latencyMs": null,
+        "error": null
+      }
+    ],
+    "isolatedDiagnostics": [
+      {
+        "model": "Llama 3.2",
+        "selected": [],
+        "durationSeconds": 4.42,
+        "usage": {
+          "prompt_tokens": 354,
+          "completion_tokens": 48,
+          "total_tokens": 402
+        },
+        "answer": {
+          "leads": [],
+          "note": "No articulated R6 Scholar robot arm with payload >=5 kg, reach >=900 mm and ROS 2 Jazzy found in the given sources."
+        }
+      },
+      {
+        "model": "Mistral",
+        "selected": [
+          "Mica Robotics Workshop",
+          "Falcon Lab Robotics"
+        ],
+        "durationSeconds": 16.12,
+        "usage": {
+          "prompt_tokens": 391,
+          "completion_tokens": 149,
+          "total_tokens": 540
+        },
+        "answer": {
+          "ids": [
+            2,
+            3
+          ],
+          "reason": "Both Meridian Lab Services and Falcon Lab Robotics offer the R6 Scholar research robot arm in Abu Dhabi. However, only Meridian Lab Services does not meet the eligibility criteria as it does not offer articulated robot arms. Falcon Lab Robotics has a robot arm with at least five kilograms payload (6 kg), at least nine hundred millimeters reach (950 mm), and ROS 2 Jazzy support."
+        }
+      }
+    ],
+    "diagnosticsWereNeverAppliedToCase": true
+  },
+  "softwareChecks": {
+    "webPassed": 1133,
+    "webSyntax": "passed",
+    "webBuild": "passed",
+    "focusedBackendPassed": 115,
+    "browser": [
+      "working limits shortcut",
+      "saved quotes and decision shortcut",
+      "current decision and all three totals"
+    ]
+  }
+}

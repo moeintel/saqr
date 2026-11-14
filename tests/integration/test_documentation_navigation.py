@@ -6,6 +6,7 @@ from pathlib import Path
 import json
 import posixpath
 import re
+from unicodedata import normalize
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
@@ -57,6 +58,18 @@ def _reader(tmp_path, **overrides):
     ))
 
 
+def test_assignment_three_reader_exposes_pack_files_without_the_source_archive(tmp_path):
+    prefix = '/api/documentation/docs/assessments/ai_in_production/assignment-3/'
+    with _reader(tmp_path) as client:
+        index = client.get(prefix + 'index.html')
+        assert index.status_code == 200
+        assert 'Proposal-to-implementation matrix' in index.text
+        assert client.get(prefix + '04-traceability.html').status_code == 200
+        assert client.get(prefix + 'evidence/photography.json').json()['revisions'][-1]['total_aed'] == '5775.00'
+        assert client.get(prefix + 'evidence/saqr-photography-demo.mp4', headers={'Range': 'bytes=0-31'}).status_code == 206
+        assert client.get(prefix + 'saqr-496d1691.bundle').status_code == 404
+
+
 def test_final_proposal_reader_serves_the_locked_pdf_and_all_annex_pages(tmp_path):
     lock_path = "docs/governance/fall-2026-final/SOURCE_LOCK.json"
     with _reader(tmp_path) as client:
@@ -68,6 +81,17 @@ def test_final_proposal_reader_serves_the_locked_pdf_and_all_annex_pages(tmp_pat
         pdf = PdfReader(BytesIO(response.content))
         annex = lock["architectureAnnex"]
         assert len(pdf.pages) == lock["pages"] == 19
+        pages = [" ".join(normalize("NFKC", page.extract_text()).split()) for page in pdf.pages]
+        assert "two fictional R6 Scholar research robot arms" in pages[4]
+        assert "Dubai event photography" in pages[8]
+        assert all("photograph" not in text.casefold() for index, text in enumerate(pages) if index != 8)
+        assert all(f"A–{folio} / A–7" in pages[11 + folio] for folio in range(1, 8))
+        assert "Source two R6 Scholar arms in Abu Dhabi." in pages[15]
+        assert "40 episodes: 12 development, eight validation and 20 held out" in pages[9]
+        predecessor = lock["predecessor"]
+        prior_pdf = (ROOT / predecessor["pdf"]).read_bytes()
+        prior_lock = json.loads((ROOT / predecessor["sourceLock"]).read_bytes())
+        assert sha256(prior_pdf).hexdigest() == predecessor["sha256"] == prior_lock["canonicalSha256"]
         assert "Requirements and design choices" in pdf.pages[annex["firstPhysicalPage"] - 1].extract_text()
         assert "What passed and what still needs GPU access" in pdf.pages[annex["lastPhysicalPage"] - 1].extract_text()
         assert response.headers["x-frame-options"] == "DENY"
