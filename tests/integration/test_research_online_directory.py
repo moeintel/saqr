@@ -2,6 +2,7 @@ from datetime import UTC, datetime, timedelta
 
 import httpx
 import pytest
+from types import SimpleNamespace
 
 from saqr.contracts.supplier_index import IndexControl, SourceProfile
 from saqr.integrations.search.certificate_reader import _sector_rows, certificate_url_allowed
@@ -21,6 +22,33 @@ from saqr.workflows.supplier_collection import SupplierCollection
 
 MARKER = 'Search for Accredited Organizations'
 SCOPE = {'area': 'Abu Dhabi', 'terms': ['Quality Management Systems'], 'markers': [MARKER]}
+
+
+def test_browser_search_requires_a_current_public_eligible_checkpoint(monkeypatch):
+    goal = {'control_state': 'active', 'input_state': 'ready', 'original_goal': 'Find storage bins'}
+    monkeypatch.setattr(research_online, 'workspace', lambda *_: goal)
+    access = SimpleNamespace(get_principal=lambda actor: actor,
+                             permits=lambda actor, *_: (actor == 'buyer', ''))
+    monkeypatch.setattr(research_online, 'AccessService', lambda _: access)
+    repository = SimpleNamespace(database=object())
+    state = {'goal': goal['original_goal'], 'source_mode': 'saved', 'index_only': True,
+             'report_retrieval': {'pools': {'saved_case': {'status': 'results'}}}}
+    research = {'status': 'diminishing_returns', 'state': state}
+    case = {'id': 'test-case', 'data_label': 'user_supplied', 'status': 'active', 'research': research}
+
+    available = research_online.browser_search_available
+    assert available(repository, case, 'buyer')
+    assert not available(repository, case, 'reader')
+    assert not available(repository, {**case, 'status': 'stopped'}, 'buyer')
+    assert not available(repository, {**case, 'research': None}, 'buyer')
+    research['is_stale'] = True
+    assert not available(repository, case, 'buyer')
+    research['is_stale'] = False
+    goal['original_goal'] = 'Find storage bins using saved records. Do not use the web.'
+    assert not available(repository, case, 'buyer')
+    goal['original_goal'] = 'Find storage bins'
+    state['index_only'] = False
+    assert not available(repository, case, 'buyer')
 
 
 def row(name, reference, ident, location, status='Active'):

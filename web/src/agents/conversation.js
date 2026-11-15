@@ -56,9 +56,11 @@ export function conversationFailure(turn) {
   if(error.includes('draining'))return 'AI work was paused when this message was submitted. Your message is saved.';
   return `Reply unavailable. ${notSent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
 }
-export function renderConversationHeading(stage, action='', title=null) {
+export function renderConversationHeading(stage, action='', title=null, {caseHeading=false, subtitle=''}={}) {
   const id=`${stage}-conversation-help`;
-  const heading=title===null?`<h3>${e(roleLabel(stage))} chat</h3>`:`<div><span>Explore / Research</span><h3 id="research-chat-title">${e(title)}</h3></div>`;
+  const heading=caseHeading
+    ? `<div><h2 id="agent-heading" tabindex="-1"><span id="research-chat-title">${e(title)}</span></h2>${subtitle?`<span class="explore-chat-context">${e(subtitle)}</span>`:''}</div>`
+    : title===null?`<h3>${e(roleLabel(stage))} chat</h3>`:`<div><span>Explore / Research</span><h3 id="research-chat-title">${e(title)}</h3></div>`;
   return `<header class="agent-conversation-head${title===null?'':' explore-chat-head'}">${heading}<span class="saved-search-help agent-context-help"><button type="button" class="agent-help-trigger" aria-label="About this conversation" aria-describedby="${id}">i</button><span id="${id}" class="saved-search-hint" role="tooltip">Your messages stay with this case. Enter sends; Shift+Enter adds a line. Suggestions remain separate from confirmed case decisions.</span></span>${action}</header>`;
 }
 export function sizeChatInput(input) {
@@ -229,7 +231,7 @@ export function specialistChatEntry(stage, {fresh=false,allowAttachments=false}=
       <div class="specialist-entry-tools">
         <span class="small-note">Send shares recent chat messages with the configured AI service.</span>
         ${allowAttachments ? '<label class="goal-file-label">Attach to task<input name="files" type="file" multiple aria-label="Optional sourcing documents"></label><span class="small-note">Saved before AI</span><span data-agent-files aria-live="polite"></span>' : ''}
-        <button class="text-button" name="mode" value="case" type="submit">${stage==='research'?'Check saved records':'Save as a task'}</button>
+        ${stage==='research'?'':'<button class="text-button" name="mode" value="case" type="submit">Save as a task</button>'}
       </div>
       <p class="form-error" role="alert" hidden></p>
     </form></div>`;

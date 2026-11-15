@@ -183,7 +183,8 @@ def test_reviewed_purchase_aliases_start_local_and_mixed_requests_stay_unstarted
     active = db.fetch_one("SELECT id,config_json FROM operating_config_versions WHERE status='active'")
     config = read_json(active['config_json'])
     index_config = config['integrations']['supplier_index']
-    aliases = {'ISO 9001': ['ISO9001'], 'branded shirts': ['shirts with our company logo']}
+    aliases = {'ISO 9001': ['ISO9001'], 'branded shirts': ['shirts with our company logo'],
+               'cupcakes': ['cupcake']}
     profiles = []
     for ident, purchase in enumerate(aliases, 1):
         profiles.append(dict(id=f'alias-supplier-{ident}', label=f'Reviewed supplier {ident}', kind='supplier_site',
@@ -203,6 +204,8 @@ def test_reviewed_purchase_aliases_start_local_and_mixed_requests_stay_unstarted
         ('Find ISO9001 certification auditors in Abu Dhabi', True),
         ('Find shirts with our company logo in Abu Dhabi', True),
         ('Find ISO9001 auditors and branded shirts in Abu Dhabi', False),
+        ('Find someone who sells cupcake in Abu Dhabi', True),
+        ('Find branded cupcakes and branded shirts in Abu Dhabi', False),
     ]
     for number, (goal, usable) in enumerate(cases):
         created = client.post('/api/sourcing-tasks', json={'goal':goal,'request_key':f'alias-search-{number}',
@@ -218,6 +221,11 @@ def test_reviewed_purchase_aliases_start_local_and_mixed_requests_stay_unstarted
         else:
             assert len(chat['blockers']) == 1 and 'more than one reviewed purchase' in chat['blockers'][0]
             assert start.status_code == 409 and client.get(base).json()['research'] is None
+    branded = client.post('/api/sourcing-tasks', json={'goal':'Find branded cupcakes in Abu Dhabi',
+        'request_key':'alias-branded-cupcakes','entry_intent':'specialist_task',
+        'entry_capability':'research'}).raise_for_status().json()
+    chat = client.get('/api/cases/' + branded['id']).raise_for_status().json()['research_chat']
+    assert chat['can_check_saved'] and chat['source_mode'] == 'public'
     assert not db.fetch_all('SELECT id FROM index_jobs')
     assert not db.fetch_all('SELECT id FROM model_calls')
 
@@ -326,3 +334,86 @@ def test_bakery_source_review_finishes_with_renewed_approval_offline(client, mon
     assert sent.count('research_plan')==1 and sent.count('research_review')>=1
     assert all(a['status']=='settled' for a in saved['operating_budget']['reservations'])
     assert current['state']['limits']['max_requests']==20 and not saved['messages']
+
+
+def test_catalogue_search_discovers_only_in_scope_product_pages_after_saved_check(client, monkeypatch):
+    _, actor = prepare_case(client, monkeypatch)
+    database = client.app.state.database
+    active = database.fetch_one("SELECT id,config_json FROM operating_config_versions WHERE status='active'")
+    config = read_json(active['config_json'])
+    host = 'https://rental.example.org'
+    seed = host + '/equipment'
+    product = host + '/products/power-generators'
+    passage = 'Example Rentals supplies diesel power generators for hire in Abu Dhabi.'
+    profile = dict(id='rental-catalogue-test', label='Example Rentals', kind='supplier_site', family='supplier',
+                   permission='permitted', permission_basis='Synthetic source for offline testing',
+                   category='Equipment', purchase='Equipment rental', area='Abu Dhabi', terms=['generator'],
+                   seed_urls=[seed], catalogue_paths=['/products/'], required_markers=['Example Rentals'])
+    config['integrations']['supplier_index'].update(
+        collection=True, live_approved=True, budget_window='catalogue-test-window',
+        permission_basis='Synthetic test source', case_online_sources=[profile],
+        window_requests=5, window_bytes=2097152, maintenance_budget_aed='0.025',
+        request_cost_aed='0.001', mib_cost_aed='0.01',
+    )
+    database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
+                     (json_text(config), active['id']))
+    SupplierIndex(database).save_profile(profile, actor=actor)
+    calls = []
+
+    class Reader:
+        def execute(self, kind, *, url):
+            calls.append((kind, url))
+            pages = {
+                host + '/robots.txt': 'User-agent: *\nAllow: /\n',
+                seed: 'Example Rentals operates a hire fleet in Abu Dhabi.',
+                product: f"| {passage} " + "Extra product specifications. " * 25 + "|",
+            }
+            return {
+                'sources': [{'text': pages[url], 'url': url, 'title': 'Example Rentals'}],
+                'response_bytes': len(pages[url]),
+                'links': [host + '/booking/generators', host + '/products/scissor-lifts',
+                          'https://other.example.org/products/generators', product] if url == seed else [],
+            }
+
+    client.app.state.online_collection_reader = Reader()
+    created = client.post('/api/sourcing-tasks', json={
+        'goal': 'Find suppliers who rent power generators in Abu Dhabi.',
+        'request_key': 'catalogue-research-chat',
+        'entry_intent': 'specialist_task', 'entry_capability': 'research',
+    }).raise_for_status().json()
+    base = '/api/cases/' + created['id']
+    route = base + '/agents/research/chat'
+    chat = client.get(base).raise_for_status().json()['research_chat']
+    assert not calls and chat['index_only'] and chat['provider'] is None
+    client.post(route + '/start', json={
+        'expected_basis': chat['basis'], 'terms_confirmed': False,
+    }).raise_for_status()
+    cutoff = monotonic() + 5
+    while monotonic() < cutoff:
+        case = client.get(base).raise_for_status().json()
+        offer = case.get('research_online')
+        if offer and offer['status'] == 'available':
+            break
+        sleep(.03)
+    else:
+        pytest.fail(f"No offer after saved lookup: {case.get('research', {}).get('status')}")
+    pools = case['research']['state']['report_retrieval']['pools']
+    assert pools['saved_case']['status'] == pools['internal_directory']['status'] == 'zero'
+    assert not calls
+    assert offer['catalogue'] is True and offer['scope'] == 'generator'
+    assert [source['url'] for source in offer['offer_sources']] == [seed]
+    client.post(route + '/online', json={
+        'expected_basis': offer['basis'], 'expected_offer': offer['offer_basis'],
+    }).raise_for_status()
+    outcome = client.get(base).raise_for_status().json()['research_online']
+    assert outcome['status'] == 'completed'
+    lead, = outcome['sources']
+    assert lead['url'] == product and lead['passage'] == passage
+    assert calls == [('robots', host + '/robots.txt'), ('catalogue', seed), ('read', product)]
+    _, check = SupplierIndex(database).configuration()
+    from saqr.workflows.research_online import _saved_documents
+    assert _saved_documents(database, check.case_online_sources, catalogue_term='generator') == {
+        profile['id']: lead['document_id'],
+    }
+    assert not database.fetch_all('SELECT id FROM model_calls')
+    assert not database.fetch_all('SELECT id FROM outbox')

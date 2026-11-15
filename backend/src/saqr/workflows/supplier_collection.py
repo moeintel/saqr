@@ -12,6 +12,9 @@ from saqr.integrations.search.common_crawl import archive_url, records
 from saqr.integrations.search.certificate_reader import MAX_CERTIFICATE_BYTES, REFERENCE, certificate_profile
 from saqr.integrations.search.directory_reader import MAX_DIRECTORY_BYTES, directory_detail_profile, directory_profile
 from saqr.integrations.search.public_web import public_url
+from saqr.integrations.search.supplier_catalogue import (
+    CATALOGUE_BYTES, CATALOGUE_PAGES, CATALOGUE_REQUESTS, allows_catalogue_page, catalogue_links,
+)
 from saqr.storage.database import json_digest, json_text,read_json,utc_now
 from saqr.storage.repository import new_id
 from saqr.storage.supplier_index import SupplierIndex
@@ -41,7 +44,13 @@ class SupplierCollection:
                 raise PermissionError('The current collection window does not authorize this source')
             if not job.fixture and profile.kind=='trusted_hub' and not profile.required_markers:raise ValueError('Live hub collection needs reviewed content markers to detect source changes')
             case_source = profile in config.case_online_sources
-            if case_source and (job.mode != 'source' or job.max_depth or job.max_domains != 1 or job.max_pages_per_domain != 1):
+            if profile.catalogue_paths or job.catalogue_term:
+                if (not case_source or not profile.catalogue_paths or job.catalogue_term not in profile.terms
+                        or job.mode != 'source' or job.max_depth != 1 or job.max_domains != 1
+                        or job.max_pages_per_domain > CATALOGUE_PAGES or job.max_requests > CATALOGUE_REQUESTS
+                        or job.max_bytes > CATALOGUE_BYTES or job.seconds > 45):
+                    raise ValueError('Catalogue collection needs a reviewed topic and one bounded supplier site')
+            elif case_source and (job.mode != 'source' or job.max_depth or job.max_domains != 1 or job.max_pages_per_domain != 1):
                 raise ValueError('Online case collection is limited to the reviewed public page')
             if not case_source and (profile.category,profile.area,profile.language)!=(config.category,config.area,config.language):
                 raise ValueError('Source is outside the active collection scope')
@@ -203,6 +212,10 @@ class SupplierCollection:
             limiting='elapsed time' if row['deadline']<=utc_now() else 'job request count' if usage['requests']>=spec.max_requests else 'fetched bytes' if remaining<=0 else 'maintenance-window requests' if sum(u['requests'] for u in all_usage)>=config.window_requests else None
             if limiting:
                 connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",('Collection allowance exhausted: '+limiting,ident));return self.job(ident,connection)
+            if spec.catalogue_term and urlrow['url'] not in profile.seed_urls and not allows_catalogue_page(profile, urlrow['url']):
+                connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",
+                                   ('Catalogue page is outside the reviewed scope', ident))
+                return self.job(ident, connection)
             origin=urlunsplit((*urlsplit(urlrow['url'])[:2],'','',''))
             origin_key=('fixture:' if spec.fixture else 'live:')+origin
             originrow=connection.execute('SELECT * FROM index_origins WHERE origin=?',(origin_key,)).fetchone()
@@ -274,11 +287,16 @@ class SupplierCollection:
                         scope['name'] = profile.label
                     result = reader.execute('directory_detail' if directory_detail else 'directory',
                                             url=urlrow['url'], directory=scope)
-                else:result=reader.execute('read',url=urlrow['url'])
+                else:result=reader.execute('catalogue' if spec.catalogue_term and not urlrow['depth'] else 'read',
+                                           url=urlrow['url'])
+                fetched += result.get('response_bytes', 0)
                 links=result.get('links',[])
+                if spec.catalogue_term:
+                    if not deferred and not result.get('sources'):
+                        raise ValueError('Reviewed catalogue address did not return a readable page')
+                    links = catalogue_links(profile, spec.catalogue_term, links, result.get('link_labels', {}))
                 if (directory or directory_detail or directory_certificate) and not deferred and not result.get('sources'):
                     raise ValueError('Reviewed directory was not read at its recorded address')
-                fetched += result.get('response_bytes', 0)
                 bytes_known = 'response_bytes' in result
                 for source in result.get('sources',[]):
                     if not bytes_known:
@@ -330,7 +348,8 @@ class SupplierCollection:
                 if not error or (archive_partial and not str(error).startswith('Index storage')):
                     for doc in documents:
                         try:
-                            if any(marker.casefold() not in doc['text'].casefold() for marker in profile.required_markers):
+                            if (not spec.catalogue_term or not urlrow['depth']) and any(
+                                    marker.casefold() not in doc['text'].casefold() for marker in profile.required_markers):
                                 raise ValueError('Reviewed source markers changed; import quarantined')
                             document_id = self.index.publish(profile.id,doc,connection=connection,source_version=profile.version)
                             published_ids.append(document_id)
@@ -338,7 +357,7 @@ class SupplierCollection:
                         except ValueError as exc:
                             error='Source record rejected: '+str(exc)[:200];usage['failures']+=1
                     relevant=any(term.casefold() in doc['text'].casefold() for doc in documents for term in profile.terms)
-                    if relevant and not error and urlrow['depth']<spec.max_depth:
+                    if (relevant or spec.catalogue_term) and not error and urlrow['depth']<spec.max_depth:
                         for url in links[:100]:
                             try:
                                 target=public_url(url);host=urlsplit(target).hostname

@@ -2,9 +2,12 @@ import { escapeHtml as e } from '../comparisons/table.js';
 import { renderChatInput, renderMessage } from './conversation.js';
 
 export async function startSavedResearch(api, id, chat, onStart = () => {}) {
-  if (chat?.index_only !== true || !chat.area || chat.blockers?.length !== 0 || !chat.basis) return false;
+  if (!chat?.area || !chat.basis) return false;
+  const savedOnly = chat.can_check_saved === true;
+  if (!savedOnly && (chat.index_only !== true || chat.blockers?.length !== 0)) return false;
   onStart();
-  await api.approveResearchChat(id, {expected_basis:chat.basis, terms_confirmed:false});
+  await api.approveResearchChat(id, {expected_basis:chat.basis, terms_confirmed:false,
+    ...(savedOnly ? {saved_records_only:true} : {})});
   return true;
 }
 

@@ -757,7 +757,7 @@ function specialistTranscript(form) {
   const chat = state.specialistChats[key] ??= {turns:[], pending:null, suggested:null};
   const values = state.preferences?.values;
   const messages = chat.turns.map(turn => renderMessage(stage,values,formatReply(turn.text),{buyer:turn.role==='user'}));
-  const action = stage==='research' ? 'Check saved records' : stage==='brief' ? 'Open a sourcing brief' : 'Open a sourcing task';
+  const action = stage==='research' ? 'Continue research' : stage==='brief' ? 'Open a sourcing brief' : 'Open a sourcing task';
   if (chat.suggested && !chat.pending) {
     messages.push(`<div class="chat-actions"><button class="button button-secondary" type="submit" form="${form.id}"
       name="mode" value="case" data-use-chat-request formnovalidate>${action}</button></div>`);
@@ -775,13 +775,19 @@ async function specialistIntake(form, button, message, files=[]) {
   if (state.busy) return;
   const stage = form.dataset.agent;
   const chat = specialistTranscript(form);
+  const openTask = async (description, priorTurns=[]) => {
+    if (!description || description.length < 10) throw new Error('Describe what you want to work on first.');
+    await goalFirst.start(description, files, stage, stage==='brief'?'brief_only':'specialist_task', 'specialist',
+      stage==='research' ? id => {
+        state.specialistChats[`research:${id}`] = {turns:[], pending:null, suggested:null, priorTurns};
+      } : undefined);
+    chat.suggested = null;
+    if (stage==='research') chat.turns = [];
+  };
   if (button?.value === 'case') {
-    const description = button.hasAttribute('data-use-chat-request') ? chat.suggested : message;
-    return mutation(button, form, async () => {
-      if (!description || description.length < 10) throw new Error('Describe what you want to work on first.');
-      await goalFirst.start(description, files, stage, stage==='brief'?'brief_only':'specialist_task', 'specialist');
-      chat.suggested = null;
-    });
+    const useSuggestion = button.hasAttribute('data-use-chat-request');
+    return mutation(button, form, () => openTask(useSuggestion ? chat.suggested : message,
+      useSuggestion ? chat.turns.slice(0,-1) : chat.turns));
   }
   await mutation(button, form, async () => {
     if (message.length > 1200) throw new Error('AI chat accepts up to 1,200 characters per message. You can save a longer request as a task.');
@@ -791,8 +797,11 @@ async function specialistIntake(form, button, message, files=[]) {
       const result = await api.specialistMessage({
         capability:stage, message, history:chat.turns.slice(-4), request_key:crypto.randomUUID(), terms_confirmed:true,
       });
-      chat.turns.push({role:'user',text:message},{role:'assistant',text:result.reply});
-      chat.suggested = result.intent === 'sourcing' ? message : null;
+      const startResearch = stage==='research' && result.intent==='sourcing' && message.length>=10;
+      const priorTurns = startResearch ? chat.turns.slice() : null;
+      chat.turns.push({role:'user',text:message});
+      if (!startResearch) chat.turns.push({role:'assistant',text:result.reply});
+      chat.suggested = result.intent === 'sourcing' && message.length>=10 ? message : null;
       const field = form.elements.message || form.elements.description;
       if (field?.value.trim() === message) {
         field.value = '';
@@ -803,12 +812,14 @@ async function specialistIntake(form, button, message, files=[]) {
         }
         sizeChatInput(field);
       }
+      if (startResearch) await openTask(message, priorTurns);
     } finally {
       chat.pending = null;
       if (form.isConnected) specialistTranscript(form);
     }
   });
-  if (form.isConnected) (form.elements.message || form.elements.description)?.focus({preventScroll:true});
+  if (form.isConnected) (form.elements.message || form.elements.description)?.focus();
+  else if (stage==='research') $('explore-chat-message')?.focus();
 }
 
 async function startAgentTask(form,button) {
@@ -1343,9 +1354,14 @@ function renderCase() {
   });
   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
   if(state.current.goal_first&&['desk','agent-brief'].includes(state.tab))$('tab-content').setAttribute('aria-labelledby','goal-workspace-heading');
-  $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+  $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values,
+    priorResearchTurns: state.specialistChats[`research:${state.current.id}`]?.priorTurns,
+    health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
   if ($('research-fresh-form')?.hasAttribute('data-specialist-entry')) specialistTranscript($('research-fresh-form'));
-  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin',renderGoalInputSettlement(state.current,state.tab.slice(6))+`<section class="specialist-requirements" data-goal-workspace data-case-id="${escape(state.current.id)}"><div class="goal-main"><div id="goal-thread-scroll"><button type="button" class="text-button" data-goal-action="requirements">Review case requirements →</button>${state.current.documents?.length&&state.health?.document_coverage_version===2?'<button type="button" class="text-button" data-goal-action="coverage">Review document text →</button>':''}</div></div></section>`);
+  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief') {
+    const requirements=state.tab==='agent-research'?'':`<section class="specialist-requirements" data-goal-workspace data-case-id="${escape(state.current.id)}"><div class="goal-main"><div id="goal-thread-scroll"><button type="button" class="text-button" data-goal-action="requirements">Review case requirements →</button>${state.current.documents?.length&&state.health?.document_coverage_version===2?'<button type="button" class="text-button" data-goal-action="coverage">Review document text →</button>':''}</div></div></section>`;
+    $('tab-content').insertAdjacentHTML('afterbegin',renderGoalInputSettlement(state.current,state.tab.slice(6))+requirements);
+  }
   if(state.current.goal_first)setGoalBusy(state.busy);
   const nextThread=$('goal-thread-scroll');
   if(nextThread)nextThread.scrollTop=previousGoal?.caseId===state.current.id&&!previousGoal.atEnd?previousGoal.top:nextThread.scrollHeight;

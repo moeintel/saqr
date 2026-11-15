@@ -168,18 +168,22 @@ class ControlledPageReader:
                     'sources': [{**source, 'url': url, 'extractor': extractor}], 'links': []}
         page = PageLinks(); page.feed(original)
         links = []
+        labels = {}
         for href in page.links:
             try: target = public_url(urljoin(url, href))
             except ValueError: continue
             if target not in links: links.append(target)
-            if len(links) == 20: break
+            if kind == 'catalogue':
+                labels[target] = page.anchor_labels.get(href, '')
+            if len(links) == (100 if kind == 'catalogue' else 20): break
         if kind == 'map': return {'sources':[], 'links':links, 'credits':0, 'notice':'Observed links on this page only; no recursive crawling.'}
         text = original if not is_html or kind == 'robots' else trafilatura.extract(original, url=url, output_format='txt', include_comments=False, include_tables=True, include_formatting=True, favor_recall=True)
         if kind != 'robots' and (not text or len(text) < 20): raise ValueError('Source has no useful readable text; no browser fallback was attempted')
         identity=organization_identity(original,text,url) if is_html and kind!='robots' else {}
         return {'response_bytes':len(raw),'sources':[{'url':url, 'title':page.title.strip()[:240] or parts.hostname, 'text':text, **identity,
                             'original_text':original, 'original_hash':hashlib.sha256(bytes(raw)).hexdigest(),
-                            'extractor':'trafilatura-' + version('trafilatura'), 'type':'page'}], 'links':links, 'credits':0}
+                            'extractor':'trafilatura-' + version('trafilatura'), 'type':'page'}], 'links':links, 'credits':0,
+                **({'link_labels': labels} if kind == 'catalogue' else {})}
 
 
 def _communicate_collection(process, payload):

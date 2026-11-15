@@ -5,6 +5,7 @@ from pydantic import Field, StrictBool
 
 from saqr.contracts.goal_first import Input
 from saqr.contracts.research import ResearchStart
+from saqr.contracts.supplier_index import scope_phrase
 from saqr.controls.access import AccessService
 from saqr.controls.budget import amount, budget_view
 from saqr.controls.operations import RuntimeControl
@@ -14,7 +15,7 @@ from saqr.storage.database import json_digest, read_json
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.storage.working_brief import BriefConflict, workspace
 from saqr.workflows.research_intake import area_conflicts
-from saqr.workflows.research_online import matching_online_purchases, reviewed_sources
+from saqr.workflows.research_online import matching_online_purchases, reviewed_online_scope
 from saqr.workflows.unified_research import infer_mode
 
 CAP_AED = '2.00'
@@ -42,11 +43,8 @@ def _area(text):
     return next(iter(choices)) if len(choices) == 1 else ''
 
 
-def _scope_matches(text, purchase):
-    if not purchase:
-        return False
-    text=' '.join(re.findall(r'\w+',text.casefold()))
-    return re.search(r'\b'+re.escape(purchase.casefold().rstrip('s'))+r's?\b',text) is not None
+def _scope_pattern(purchase):
+    return re.compile(r'\b' + re.escape(scope_phrase(purchase).removesuffix('s')) + r's?\b')
 
 
 def _summary(repository, case_id, model, actor):
@@ -66,16 +64,20 @@ def _summary(repository, case_id, model, actor):
         wanted = None
         conflict = True
     source_mode = wanted or 'all'
+    scope = _scope_pattern(index.purchase) if index.purchase else None
+    request = scope_phrase(goal)
     in_scope = index.enabled and bool(area) and area != 'UAE' and not area_conflicts(index.area, area) and (
-        _scope_matches(goal, index.purchase) and case['language'] == index.language)
+        scope is not None and scope.search(request) is not None and case['language'] == index.language)
     eligible_public = in_scope and source_mode in {'all', 'saved', 'public'}
     if eligible_public and not wanted and not re.search(r'\b(private|internal|saved|our suppliers)\b', goal, re.I):
         source_mode = 'public'
-    online_purchases = matching_online_purchases(index, area, case['language'], goal)
+    # An umbrella term inside the more specific indexed purchase is the same request.
+    online_purchases = matching_online_purchases(
+        index, area, case['language'], scope.sub(' ', request) if eligible_public else request)
     combined_purchases = online_purchases | ({index.purchase} if eligible_public else set())
     mixed = len(combined_purchases) > 1 and source_mode in {'all', 'public'}
-    index_only = bool(not mixed and not eligible_public and source_mode in {'all', 'saved'} and
-                      reviewed_sources(SupplierIndex(db), index, area, case['language'], goal))
+    _, reviewed = reviewed_online_scope(SupplierIndex(db), index, area, case['language'], goal)
+    index_only = bool(not mixed and not eligible_public and source_mode in {'all', 'saved'} and reviewed)
     provider = None if index_only or mixed else assistance_status(repository, model, case_id, actor=actor, task=TASKS[0])
     permission = provider['permission_review'] if provider else None
     saved_blocked = conflict or mixed or len(original) < 10 or len(goal) > 4000

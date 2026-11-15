@@ -16,6 +16,9 @@ from saqr.integrations.search.certificate_reader import CERTIFICATE_EXTRACTOR, c
 from saqr.integrations.search.directory_reader import (
     DETAIL_EXTRACTOR, DIRECTORY_EXTRACTOR, canonical_detail_url, directory_detail_profile, directory_profile,
 )
+from saqr.integrations.search.supplier_catalogue import (
+    CATALOGUE_BYTES, CATALOGUE_PAGES, CATALOGUE_REQUESTS, allows_catalogue_page, catalogue_passage, topic_matches,
+)
 from saqr.storage.database import json_digest, read_json
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.storage.working_brief import BriefConflict, workspace
@@ -30,6 +33,7 @@ EVENT = 'research_online_started'
 REFINEMENT_EVENT = 'research_online_shortlist_refined'
 LEAD_EVENT = 'research_online_lead_saved'
 TERMINAL_SAVED = {'diminishing_returns', 'no_candidates', 'answer_ready', 'internal_only'}
+CHECKED_SAVED = TERMINAL_SAVED | {'ready_for_qualification'}
 FACETS = {
     'iso 9001': ('What kind of audit do you need?', {
         'certification': ('External certification audit', (
@@ -67,9 +71,15 @@ class LeadSelection(Approval):
 
 
 def _byte_allowance(profile):
+    if profile.catalogue_paths:
+        return CATALOGUE_BYTES
     if directory_profile(profile):
         return BYTES_PER_DIRECTORY
     return 2 * BYTES_PER_SOURCE if certificate_profile(profile) else BYTES_PER_SOURCE
+
+
+def _request_allowance(profile):
+    return CATALOGUE_REQUESTS if profile.catalogue_paths else REQUESTS_PER_SOURCE
 
 
 def _authorized(database, actor, case_id):
@@ -85,7 +95,7 @@ def matching_online_purchases(config, area, language, goal):
     request = ' ' + _terms(goal) + ' '
     purchases = {source.purchase for source in config.case_online_sources
                  if source.area.casefold() == area.casefold() and source.language == language
-                 and source.permission == 'permitted' and not source.fixture}
+                 and source.permission == 'permitted' and not source.fixture and not source.catalogue_paths}
     return {purchase for purchase in purchases
             if any(' ' + _terms(phrase) + ' ' in request
                    for phrase in (purchase, *config.case_purchase_aliases.get(purchase, [])))}
@@ -97,7 +107,7 @@ def reviewed_sources(index, config, area, language, goal):
         return []
     scopes = []
     for source in config.case_online_sources:
-        if (source.area.casefold() != area.casefold() or source.language != language
+        if (source.catalogue_paths or source.area.casefold() != area.casefold() or source.language != language
                 or source.permission != 'permitted' or source.fixture):
             continue
         if source.purchase not in purchases:
@@ -124,40 +134,92 @@ def reviewed_sources(index, config, area, language, goal):
     return scopes
 
 
-def _plan(repository, case, actor):
-    database = repository.database
+def _catalogue_scope(index, config, area, language, goal):
+    matches = {}
+    for source in config.case_online_sources:
+        if (not source.catalogue_paths or source.area.casefold() != area.casefold() or source.language != language
+                or source.permission != 'permitted' or source.fixture):
+            continue
+        try:
+            if index.profile(source.id, version=source.version) != source:
+                continue
+        except ValueError:
+            continue
+        for term in source.terms:
+            if topic_matches(term, goal):
+                matches.setdefault(term, []).append(source)
+    if len(matches) == 1:
+        return next(iter(matches.items()))
+    return None, []
+
+
+def reviewed_online_scope(index, config, area, language, request):
+    if not (config.enabled and config.collection and config.live_approved):
+        return None, []
+    scopes = reviewed_sources(index, config, area, language, request)
+    if scopes or matching_online_purchases(config, area, language, request):
+        return None, scopes
+    return _catalogue_scope(index, config, area, language, request)
+
+
+def _public_checkpoint(database, case, actor):
     research = case.get('research') or {}
     state = research.get('state') or {}
-    report = research.get('report') or {}
     pools = (state.get('report_retrieval') or {}).get('pools') or {}
     if (case['status'] == 'stopped' or case['data_label'] != 'user_supplied' or research.get('is_stale')
-            or research.get('status') not in TERMINAL_SAVED or report.get('suppliers') or state.get('candidates')
-            or pools.get('public_index', {}).get('status') not in {'out_of_scope', 'zero'}
-            or any(pools.get(pool, {}).get('status') != 'zero' for pool in ('saved_case', 'internal_directory'))
-            or not _authorized(database, actor, case['id'])):
+            or research.get('status') not in CHECKED_SAVED or not pools):
+        return None
+    access = AccessService(database)
+    if not access.permits(access.get_principal(actor), 'case:control', case['id'])[0]:
         return None
     goal = workspace(database, case['id'])
     if not goal or goal['control_state'] != 'active' or goal['input_state'] != 'ready':
         return None
     try:
-        if infer_mode(state.get('goal', '')) in {'case', 'private', 'saved'}:
+        if infer_mode(goal['original_goal'] + '\n' + (state.get('goal') or '')) in {'case', 'private', 'saved'}:
             return None
     except ValueError:
+        return None
+    if state.get('source_mode') in {'case', 'private'} or (
+            state.get('source_mode') == 'saved' and not state.get('index_only')):
+        return None
+    return research, state, pools, goal
+
+
+def browser_search_available(repository, case, actor):
+    """Offer a standalone web search without sending any case data."""
+    return _public_checkpoint(repository.database, case, actor) is not None
+
+
+def _plan(repository, case, actor):
+    database = repository.database
+    checkpoint = _public_checkpoint(database, case, actor)
+    if not checkpoint:
+        return None
+    research, state, pools, goal = checkpoint
+    report = research.get('report') or {}
+    if (research['status'] not in TERMINAL_SAVED or report.get('suppliers') or state.get('candidates')
+            or pools.get('public_index', {}).get('status') not in {'out_of_scope', 'zero'}
+            or any(pools.get(pool, {}).get('status') != 'zero' for pool in ('saved_case', 'internal_directory'))
+            or not _authorized(database, actor, case['id'])):
         return None
     index = SupplierIndex(database)
     config_id, config = index.configuration()
     if not (config.enabled and config.collection and config.live_approved):
         return None
     area = state.get('location') or ''
-    scopes = reviewed_sources(index, config, area, case['language'], state.get('goal') or '')
+    request = state.get('goal') or ''
+    topic, scopes = reviewed_online_scope(index, config, area, case['language'], request)
     if not scopes:
         return None
-    basis = json_digest([case['id'], actor, config_id, research['request_key'], case['active_requirement_version'],
-                         goal['control_version'], goal['input_version'], goal['draft_version'],
-                         [(source.id, source.version) for source in scopes]])
+    binding = [case['id'], actor, config_id, research['request_key'], case['active_requirement_version'],
+               goal['control_version'], goal['input_version'], goal['draft_version'],
+               [(source.id, source.version) for source in scopes]]
+    if topic:
+        binding.append(topic)
     # The reviewed source profile supplies the public scope. No case text enters collection.
-    return {'basis': basis, 'config_id': config_id, 'profiles': scopes, 'area': area,
-            'scope': scopes[0].purchase}
+    return {'basis': json_digest(binding), 'config_id': config_id, 'profiles': scopes, 'area': area,
+            'scope': topic or scopes[0].purchase, 'catalogue_term': topic}
 
 
 def _latest_event(database, case_id, actor, basis, event):
@@ -202,11 +264,27 @@ def _published_ids(database, job_id):
     return sorted({ident for row in rows for ident in read_json(row['result_json'], {}).get('published_ids', [])})
 
 
-def _saved_documents(database, profiles):
+def _saved_documents(database, profiles, *, catalogue_term=None):
     """Find current public snapshots with completed, scoped crawler receipts."""
     index = SupplierIndex(database)
     saved = {}
     for profile in profiles:
+        if profile.catalogue_paths:
+            rows = database.fetch_all("""
+                SELECT d.id FROM index_documents d JOIN index_jobs j
+                 ON j.source_id=d.source_id AND j.source_version=d.source_version
+                JOIN index_urls u ON u.job_id=j.id AND u.url=d.url AND u.depth=1
+                WHERE d.source_id=? AND d.source_version=? AND d.current=1 AND d.archived=0 AND d.fixture=0
+                  AND j.status IN ('completed','partial') AND j.request_key LIKE 'explore-online-%'
+                  AND json_extract(j.input_json,'$.catalogue_term')=? AND u.status='inspected'
+                  AND d.id IN (SELECT value FROM json_each(u.result_json,'$.published_ids'))
+                ORDER BY d.created_at DESC, d.id LIMIT 3
+                """, (profile.id, profile.version, catalogue_term))
+            leads = _shortlist_sources(database, profile, [row['id'] for row in rows],
+                                       catalogue_term=catalogue_term)
+            if leads:
+                saved[profile.id] = leads[0]['document_id']
+            continue
         row = database.fetch_one("""
             SELECT d.id, d.content_hash
             FROM index_documents d
@@ -226,9 +304,24 @@ def _saved_documents(database, profiles):
     return saved
 
 
-def _shortlist_sources(database, profile, ids, *, choices=None):
+def _shortlist_sources(database, profile, ids, *, choices=None, catalogue_term=None):
     index = SupplierIndex(database)
     if not ids:
+        return []
+    if profile.catalogue_paths:
+        if catalogue_term not in profile.terms:
+            return []
+        hits = index.inventory(category=profile.category, area=profile.area, language=profile.language, ids=ids)
+        for hit in hits:
+            if (hit['source_id'] != profile.id or hit['source_version'] != profile.version
+                    or hit['url'] == profile.seed_urls[0] or not allows_catalogue_page(profile, hit['url'])
+                    or not index.document_current(hit['id'], hit['content_hash'], require_current_check=True)):
+                continue
+            passage = catalogue_passage(catalogue_term, hit['text'])
+            if passage:
+                return [{'id': hit['id'], 'document_id': hit['id'], 'name': hit['supplier_name'] or profile.label,
+                         'title': hit['title'], 'url': hit['url'], 'source_url': hit['url'], 'kind': 'supplier',
+                         'checked_at': hit['checked_at'], 'passage': passage, 'fit': {}}]
         return []
     if certificate_profile(profile):
         hits = index.inventory(category=profile.category, area=profile.area, language=profile.language, ids=ids)
@@ -299,7 +392,8 @@ def _shortlist_sources(database, profile, ids, *, choices=None):
 
 
 def _read_sources(database, job, profile, *, choices=None):
-    return _shortlist_sources(database, profile, _published_ids(database, job['id']), choices=choices)
+    return _shortlist_sources(database, profile, _published_ids(database, job['id']), choices=choices,
+                              catalogue_term=job['input'].get('catalogue_term') if profile.catalogue_paths else None)
 
 
 def _attach_registry_details(sources):
@@ -368,7 +462,7 @@ def _offer(database, plan, saved):
     committed = sum((Decimal(row.get('cost_aed', '0')) + Decimal(row.get('reserved_cost_aed', '0'))
                      for row in usage), Decimal(0))
     remaining_cost = max(Decimal(0), config.maintenance_budget_aed - committed)
-    max_requests = min(len(profiles) * REQUESTS_PER_SOURCE, remaining_requests)
+    max_requests = min(sum(_request_allowance(profile) for profile in profiles), remaining_requests)
     max_bytes = min(sum(_byte_allowance(profile) for profile in profiles), remaining_bytes)
     max_cost = min(remaining_cost, max_requests * config.request_cost_aed
                    + max_bytes * config.mib_cost_aed / BYTES_PER_SOURCE)
@@ -407,7 +501,11 @@ def _run_history(database, case_id, actor):
     history = []
     for row in rows:
         usage = read_json(row['usage_json'])
-        reason = 'Page exceeded the read limit' if 'bounded reading size' in row['reason'] else ''
+        reason = ''
+        if 'bounded reading size' in row['reason']:
+            reason = 'Page exceeded the read limit'
+        elif 'timeout' in row['reason'].casefold() or 'reading time' in row['reason'].casefold():
+            reason = 'Page timed out'
         history.append({
             'name': row['name'], 'status': row['status'], 'at': row['created_at'], 'reason': reason,
             'requests': usage.get('requests', 0), 'bytes': usage.get('bytes', 0),
@@ -434,7 +532,7 @@ def project(repository, case, actor):
             jobs = {profile_id: collection.job(ident) for profile_id, ident in job_refs.items()}
             offer = {}
         else:
-            saved = _saved_documents(database, profiles)
+            saved = _saved_documents(database, profiles, catalogue_term=plan['catalogue_term'])
             jobs = {}
             offer = _offer(database, plan, saved)
         sources, checks = [], []
@@ -449,7 +547,8 @@ def project(repository, case, actor):
                 snapshot = database.fetch_one('SELECT content_hash FROM index_documents WHERE id=?', (document_id,))
                 current = snapshot and index.document_current(document_id, snapshot['content_hash'], require_current_check=True)
                 if current:
-                    sources.extend(_shortlist_sources(database, profile, [document_id], choices=choices))
+                    sources.extend(_shortlist_sources(database, profile, [document_id], choices=choices,
+                                                      catalogue_term=plan['catalogue_term']))
                 checks.append({**check, 'status': 'saved' if current else 'needs_refresh', 'published': int(bool(current))})
             elif not config.window_permits(profile.id):
                 checks.append({**check, 'status': 'outside_window', 'published': 0})
@@ -462,6 +561,8 @@ def project(repository, case, actor):
         else:
             status = 'completed' if statuses <= {'saved', 'completed'} else 'partial'
         result = {key: plan[key] for key in ('basis', 'area', 'scope')}
+        if plan['catalogue_term']:
+            result['catalogue'] = True
         if status == 'available':
             result.update(offer)
         if choices and sources:
@@ -598,7 +699,8 @@ def start(repository, case_id, actor, approval, collection):
             if prior.get('offer_basis') and prior['offer_basis'] != approval.expected_offer:
                 raise BriefConflict('This case already approved a different set of public sources.')
             return {**prior, 'idempotent': True}
-        saved_documents = _saved_documents(database, plan['profiles'])
+        topic = plan.get('catalogue_term')
+        saved_documents = _saved_documents(database, plan['profiles'], catalogue_term=topic)
         offer = _offer(database, plan, saved_documents)
         if offer['offer_basis'] != approval.expected_offer or not offer['offer_sources']:
             raise BriefConflict('The reviewed public scope changed. Review the latest sources in this case.')
@@ -609,8 +711,10 @@ def start(repository, case_id, actor, approval, collection):
             profile.id: collection.start({
                 'source_id': profile.id, 'expected_config_id': plan['config_id'],
                 'request_key': 'explore-online-' + json_digest([plan['basis'], profile.id]),
-                'max_requests': REQUESTS_PER_SOURCE, 'max_bytes': _byte_allowance(profile),
-                'max_domains': 1, 'max_pages_per_domain': 1, 'max_depth': 0, 'seconds': SECONDS,
+                'max_requests': _request_allowance(profile), 'max_bytes': _byte_allowance(profile),
+                'max_domains': 1, 'max_pages_per_domain': CATALOGUE_PAGES if topic else 1,
+                'max_depth': 1 if topic else 0, 'seconds': SECONDS,
+                **({'catalogue_term': topic} if topic else {}),
             }, actor=actor, connection=connection)['id']
             for profile in _pending_profiles(plan, saved_documents, config)
         }
