@@ -208,7 +208,16 @@ function specialistNextAction(data, stage, supplierId) {
   return button(labels[stage],`data-agent-section="${tools}"`);
 }
 
-export function renderAgentHeader(data, stage, values={}, health={}, {inlineBrief=false,supplierId=null}={}) {
+export function renderAgentHeader(data, stage, values={}, health={}, {inlineBrief=false,supplierId=null,chatFirst=false}={}) {
+  if (chatFirst) {
+    const documents = data.documents?.length && health.document_coverage_version===2;
+    return `<div class="explore-case-nav">${capabilityTabs(stage,{caseId:data.id})}
+      <nav class="explore-case-actions" aria-label="Case actions">
+        <button type="button" class="button button-secondary" data-view="desk">Case overview</button>
+        <button type="button" class="button button-secondary" data-goal-action="requirements">Review the brief</button>
+        ${documents?'<button type="button" class="button button-secondary" data-goal-action="coverage">Review document text</button>':''}
+      </nav></div>`;
+  }
   const agent=AGENTS.find(item=>item.stage===stage), r=data.research;
   const turns=(data.agent_conversations||[]).filter(item=>capabilityOf(item)===stage);
   const pending=turns.some(requestIsActive);

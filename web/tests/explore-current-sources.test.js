@@ -43,6 +43,16 @@ test('the submitted chat can start a local-only checkpoint with the exact curren
   assert.equal(calls.length,1);
 });
 
+test('a typed area starts only saved research even when paid research has blockers', async () => {
+  const calls = [];
+  const api = {approveResearchChat: async (...args) => calls.push(args)};
+  const setup = {original:'ok find me one that sells cupcake', reply:'Abu Dhabi', area:'Abu Dhabi',
+    can_check_saved:true, index_only:false, blockers:['Model permission required'], basis:'cupcake-basis'};
+  assert.equal(await startSavedResearch(api, 'cupcake', {...setup, area:''}), false);
+  assert.equal(await startSavedResearch(api, 'cupcake', setup), true);
+  assert.deepEqual(calls,[['cupcake',{expected_basis:'cupcake-basis',terms_confirmed:false,saved_records_only:true}]]);
+});
+
 test('current saved sources appear as actionable evidence without an online approval', () => {
   const html = renderResearch({...data, research_online: online});
   assert.match(html, /1 public lead for Abu Dhabi/);
@@ -66,6 +76,27 @@ test('successful public evidence keeps the initial checkpoint separate in Source
   assert.match(renderResearch({...data,research}), /Public supplier index · outside its reviewed coverage/);
 });
 
+test('the saved-record result appears before the separate online approval', () => {
+  const goal = 'ok find me one that sells cupcake';
+  const research = {...data.research, state:{index_only:true, location:'Abu Dhabi', conversation:[
+    {role:'buyer',text:goal},
+    {role:'saqr',text:'Where should the suppliers deliver?'},
+    {role:'buyer',text:'Abu Dhabi'},
+  ], report_retrieval:{pools:{
+    saved_case:{status:'zero'}, internal_directory:{status:'zero'}, public_index:{status:'out_of_scope'},
+  }}}};
+  const html = renderResearch({...data, description:goal, research, research_online:{
+    ...online, scope:'cupcakes', status:'available', sources:[], offer_sources:[{name:'Example Bakery',url:'https://bakery.example/'}],
+    offer_basis:'offer-basis', max_requests:1,
+  }}, {}, {}, [{role:'assistant',text:'Hi! What can I help you with?'}]);
+  const prior = html.indexOf('Hi! What can I help you with?');
+  const request = html.indexOf(goal, prior);
+  const reply = html.indexOf('Abu Dhabi</p>', request);
+  const result = html.indexOf('Saved cases · checked, no matches', reply);
+  assert.ok(prior>=0 && request>prior && reply>request && result>reply);
+  assert.ok(html.indexOf('id="research-online-form"')>result);
+});
+
 test('a mixed shortlist requests only the missing public source', () => {
   const html = renderResearch({...data, research_online: {...online,
     status: 'available', offer_basis: 'offer-basis', max_requests: 3, max_bytes: 2621440, max_cost_aed: '0.028',
@@ -77,6 +108,20 @@ test('a mixed shortlist requests only the missing public source', () => {
   assert.match(form, /3 web requests · 2\.5 MiB · AED 0\.028/);
   assert.match(form, /name="offer_basis" value="offer-basis"/);
   assert.doesNotMatch(form, /Example Printer/);
+});
+
+test('a completed saved check outside the reviewed scope offers standalone browser search', () => {
+  const research = {...data.research, state:{index_only:true, location:'Abu Dhabi',
+    report_retrieval:{pools:{saved_case:{status:'zero'}, internal_directory:{status:'zero'},
+      public_index:{status:'out_of_scope'}}},
+  }};
+  const input = {...data, description:'Find heavy-duty storage bins', research};
+  const html = renderResearch({...input, research_browser_search:true});
+  assert.ok(html.indexOf('Search the public web') > html.indexOf('Saved cases · checked, no matches'));
+  assert.match(html, /href="https:\/\/duckduckgo\.com\/" target="_blank" rel="noopener noreferrer"/);
+  assert.doesNotMatch(html, /id="research-online-form"/);
+  assert.doesNotMatch(renderResearch(input), /Open web search/);
+  assert.doesNotMatch(renderResearch({...input, research_browser_search:true, research_online:online}), /Open web search/);
 });
 
 test('an exhausted cost allowance explains why the online check is disabled', () => {

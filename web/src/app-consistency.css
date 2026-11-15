@@ -222,12 +222,12 @@
 }
 
 @media screen {
-  #workspace #workspace-content #tab-content .texting-conversation .conversation-turn {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .conversation-turn {
     align-items:end;
     gap:8px;
     margin-block:9px;
   }
-  #workspace #workspace-content #tab-content .texting-conversation .chat-bubble {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-bubble {
     width:fit-content;
     max-width:min(100%,46ch);
     padding:7px 11px;
@@ -235,7 +235,7 @@
     border-radius:14px 14px 14px 4px;
     background:var(--paper);
   }
-  #workspace #workspace-content #tab-content .texting-conversation .buyer-message .chat-bubble {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .buyer-message .chat-bubble {
     margin-inline-start:auto;
     border:0;
     border-radius:14px 14px 4px 14px;
@@ -243,32 +243,32 @@
     color:#fff;
     white-space:pre-wrap;
   }
-  #workspace #workspace-content #tab-content .texting-conversation .explore-lead + .explore-lead {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .explore-lead + .explore-lead {
     border-top:1px solid var(--line);
     margin-top:8px;
     padding-top:8px;
   }
-  #workspace #workspace-content #tab-content .texting-conversation .chat-bubble p:last-child {margin-bottom:0}
-  #workspace #workspace-content #tab-content .texting-conversation .specialist-message>.reply-identity {align-self:end}
-  #workspace #workspace-content #tab-content .texting-conversation .buyer-identity {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-bubble p:last-child {margin-bottom:0}
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .specialist-message>.reply-identity {align-self:end}
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .buyer-identity {
     position:absolute;
     inline-size:1px;
     block-size:1px;
     overflow:hidden;
     clip-path:inset(50%);
   }
-  #workspace #workspace-content #tab-content .texting-conversation .chat-input-shell {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-input-shell {
     align-items:end;
     padding:4px;
     border:1px solid var(--line);
     border-radius:19px;
     background:var(--paper);
   }
-  #workspace #workspace-content #tab-content .texting-conversation .chat-input-shell textarea {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-input-shell textarea {
     border:0;
     background:transparent;
   }
-  #workspace #workspace-content #tab-content .texting-conversation .chat-send {border-radius:50%}
+  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-send {border-radius:50%}
   .explore-compose-note {margin:5px 6px 0}
   .explore-choice-card,.explore-run-note {margin:6px 0 10px 30px}
   .explore-run-note .text-button {font-size:12px}
@@ -548,18 +548,86 @@
   #research-refine-form small {color:var(--muted)}
 }
 
-.specialist-entry-messages:not([hidden]) {
-  display: grid;
-  gap: 12px;
-  max-height: min(52vh, 380px);
-  overflow: auto;
-  padding: 12px 2px;
-}
+@media screen {
+  .agent-launcher:has(> .specialist-entry-chat) {
+    width: min(100%, 760px);
+    margin-inline: auto;
+  }
 
-.specialist-entry-tools {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px 12px;
-  padding-top: 4px;
+  .specialist-entry-chat {
+    min-inline-size: 0;
+  }
+
+  .specialist-entry-messages:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-height: none;
+    overflow: visible;
+    padding: 8px 2px 14px;
+  }
+
+  .specialist-entry-chat .conversation-turn {
+    display: flex;
+    min-width: 0;
+  }
+
+  .specialist-entry-chat .buyer-message {
+    justify-content: flex-end;
+  }
+
+  .specialist-entry-chat .chat-content {
+    min-width: 0;
+    max-width: min(100% - 35px, 54ch);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .specialist-entry-chat .chat-bubble > :first-child { margin-top: 0; }
+  .specialist-entry-chat .reply-identity {
+    flex: 0 0 27px;
+    font-size: 0;
+    line-height: 0;
+  }
+  .specialist-entry-chat .reply-avatar,
+  .specialist-entry-chat .reply-avatar img {
+    width: 27px;
+    height: 33px;
+  }
+
+  #workspace #workspace-content .specialist-entry-chat .agent-composer {
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  #workspace #workspace-content .specialist-entry-chat .chat-input-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px;
+    padding: 4px 5px 4px 12px;
+  }
+
+  .specialist-entry-chat .chat-input-shell textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 31px;
+    margin: 0;
+    padding: 5px 0;
+  }
+
+  .specialist-entry-chat .chat-send {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .specialist-entry-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    padding: 5px 9px 0;
+  }
 }

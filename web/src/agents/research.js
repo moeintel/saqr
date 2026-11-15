@@ -83,7 +83,6 @@ function savedRecordChecks(research) {
 export function renderResearchChatResult(data, values={}, {offerEvidence=false}={}) {
   const research = data.research, report = research?.report;
   const rows = researchLeads(data);
-  if (!rows.length && data.research_online) return '';
   const coverage = savedRecordChecks(research);
   if (!rows.length && (!research || (!report && !coverage.length) ||
       ['queued','running','prepared','needs_detail'].includes(research.status))) return '';
@@ -105,7 +104,7 @@ export function renderResearchChatResult(data, values={}, {offerEvidence=false}=
   }).join('');
   return renderMessage('research',values,`${rows.length===1?'':`<p>${e(summary)}</p>`}${leads}
     ${!rows.length&&coverage.length?`<ul class="explore-checked">${coverage.map(line=>`<li>${e(line)}</li>`).join('')}</ul>`:''}
-    ${!rows.length && research.state?.index_only ? '<p>This run checked saved records only. It made no live web requests.</p>' : ''}
+    ${!rows.length && research.state?.index_only && !data.research_online ? '<p>This run checked saved records only. It made no live web requests.</p>' : ''}
     ${rows.length>5?`<p>${rows.length-5} more in the research record.</p>`:''}
     ${current && report?.recommendation?.handover_available ? chatAction('Review leads for Qualification','data-agent-section="research-work-tools"',true) : ''}`,
     {key:'research-findings-'+research.request_key,metadata:current && report?.review?.status==='reviewed'?'Current source review complete':''});
@@ -160,7 +159,7 @@ function renderOnlineSources(online) {
         <small>Listed as ${e(source.status)}. ${source.registry_detail && !sector ? 'Review the certificate for industry coverage and confirm availability with the supplier.' : !sector ? 'Confirm exact ' + e(online.scope) + ' scope and availability.' : ''}</small>`
         : `<button class="text-button explore-lead-excerpt" type="button" data-explore-gap="${e(excerpt)}"
           aria-controls="${e(excerpt)}" aria-expanded="false">Read the supplier’s wording</button>
-          <blockquote id="${e(excerpt)}" hidden>${e(source.passage)}</blockquote>`}
+          <blockquote id="${e(excerpt)}" hidden>${researchReply(source.passage)}</blockquote>`}
       ${sector&&cert?`<div class="explore-sector-evidence">
         <strong>${e(sector.label)} · IAF ${e(sector.code)} · ISO 9001:${e(cert.edition)}</strong>
         <small>${sector.coverage==='limited'?'Limited scope. Check the activities covered in the certificate.':'Full sector as listed on the certificate. Confirm the audit scope with the supplier.'} Certificate valid through ${e(cert.valid_until)}.</small>
@@ -259,8 +258,9 @@ function renderExploreOnline(data,values) {
     <div class="chat-actions">${refinement&&!running&&online.sources.length>3?chatAction('Refine shortlist','data-shortlist-choices'):''}
       ${chatAction(industry?.selected ? 'See certificate coverage' : 'Online source details','data-agent-section="research-online-sources"')}</div></div>`,{key:'research-online-results'});
   const offer=available ? renderMessage('research',values,`<form id="research-online-form" class="explore-chat-approval explore-approval-card">
-      <h3>Search online for ${e(online.scope)}?</h3>
+      <h3>${online.catalogue?'Search public catalogues for':'Search online for'} ${e(online.scope)}?</h3>
       <p>${sources?'I can check these additional public sources.':`I found no leads in the saved sources checked for ${e(online.area)}. I can check these public sources next.`}</p>
+      ${online.catalogue?'<p>Saqr reads the listed supplier catalogues and follows relevant product links on those sites. This uses no search API and sends no messages to suppliers.</p>':''}
       <ul>${online.offer_sources.map(source=>`<li><a href="${e(source.url)}" target="_blank" rel="noopener noreferrer">${e(source.name)} ↗</a></li>`).join('')}</ul>
       <p class="small-note">${online.max_requests ? `Up to ${e(online.max_requests)} web requests${online.max_bytes ? ` · ${e((online.max_bytes / 1048576).toLocaleString('en', {maximumFractionDigits: 3}))} MiB` : ''} · AED ${e(online.max_cost_aed)} crawler limit`
         : `The current collection ${({bytes:'data', cost:'cost'})[online.limited_by] || 'request'} allowance is used up.`}</p>
@@ -270,6 +270,21 @@ function renderExploreOnline(data,values) {
       <p class="form-error" role="alert" hidden></p>
     </form>`,{key:'research-online-offer',status:'approval'}) : '';
   return shortlist+offer;
+}
+
+function renderBrowserSearch(data,values) {
+  const online = data.research_online;
+  if (!data.research_browser_search || online?.status === 'running'
+      || (online?.status === 'available' && online.max_requests) || online?.sources?.length) {
+    return '';
+  }
+  return renderMessage('research',values,`<div class="explore-chat-approval explore-approval-card">
+    <h3>Search the public web</h3>
+    <p>${online?'There’s no further in-app check available.':'Saqr has no reviewed public pages for this request.'} Open DuckDuckGo and enter public search terms. You can add a supplier you find here.</p>
+    <div class="chat-actions">
+      <a class="button button-primary" href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">Open web search ↗</a>
+      ${chatAction('Add a supplier','data-agent-section="research-saved-tools" data-sheet-target="research-add-supplier"')}
+    </div></div>`,{key:'research-browser-search'});
 }
 
 function renderOnlineDetails(online) {
@@ -396,7 +411,7 @@ function renderFreshSearchComposer() {
   return `<div class="agent-composer-dock">${specialistChatEntry('research',{fresh:true})}</div>`;
 }
 
-export function renderResearch(data, health={}, values={}) {
+export function renderResearch(data, health={}, values={}, priorTurns=[]) {
   const research=data.research, state=research?.state, active=data.status!=='stopped'&&['queued','running'].includes(research?.status);
   const connected=health.search?.configured ?? Boolean(health.search?.provider && health.search.provider!=='unconfigured');
   const intakeOnly=health.local_fixture_intake===true&&data.local_research_available!==true;
@@ -451,12 +466,16 @@ export function renderResearch(data, health={}, values={}) {
   const conversation=`<section class="research-conversation specialist-conversation" aria-labelledby="research-chat-title">
     ${renderConversationHeading('research',
       `<button type="button" class="button button-secondary" data-chat-work aria-controls="research-work-scroll" aria-expanded="true">Hide details</button>`,
-      title)}
+      title,{caseHeading:Boolean(data.goal_first),subtitle:data.goal_first?[location||chat?.area,
+        data.goal_first.confirmed_requirement_version?'Brief confirmed':'Working brief'].filter(Boolean).join(' · '):''})}
     <div id="research-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved research conversation" tabindex="0">
+      ${priorTurns.map((turn,index)=>renderMessage('research',values,researchReply(turn.text),
+        {buyer:turn.role==='user',key:`explore-prior-${index}`})).join('')}
       ${chat?researchChatTurns(chat,values):turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):`${longGoal?renderMessage('research',values,researchReply(originalGoal),{buyer:true,label:'Your saved request',key:'research-saved-request'}):''}<div class="conversation-empty"><h3>Start with what you know.</h3><p>${longGoal?'Your full request is saved above. Write a focused instruction of up to 4,000 characters.':'Tell me what you want to research. I’ll ask only what changes the next useful step.'}</p></div>`}
       ${chat?renderResearchApproval(chat,values,stopped):''}
       ${renderResearchChatResult(data,values,{offerEvidence})}
       ${renderExploreOnline(data,values)}
+      ${renderBrowserSearch(data,values)}
       ${!chat&&research?.status==='prepared'?renderMessage('research',values,chatAction('Review the research plan','data-agent-section="research-work-tools"',true),{key:'research-plan-next'}):''}
       ${busy?renderMessage('research',values,
         settling?'<p>Research is paused. The last request is finishing.</p>':
@@ -465,7 +484,8 @@ export function renderResearch(data, health={}, values={}) {
       ${attention}
       ${offerEvidence?renderExploreChoices():''}
       ${chat&&!stopped?renderResearchSuggestions(chat,busy):''}
-      ${freshSearch&&research?.report&&!researchLeads(data).length&&!data.research_online?renderExploreNextStep():''}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
+      ${freshSearch&&research?.report&&!researchLeads(data).length&&!data.research_online&&!data.research_browser_search
+        ? renderExploreNextStep() : ''}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
     </div>
     ${chat?renderResearchChat(chat,stopped,busy):freshSearch?renderFreshSearchComposer():`<div class="agent-composer-dock">${showAssistance?renderAssistanceStatus(data.research_assistance?.blockers?{...data.research_assistance,blockers}:data.research_assistance):''}${selfServe&&searchScope&&!research?`<p class="small-note">Public index coverage: ${e(searchScope.purchase)} · ${e(searchScope.area)}. Other searches can use permitted saved records.</p>`:''} ${conversationReadOnly||reviewStopped&&(expired||budgetHeld)?`<p class="research-readonly">${conversationReadOnly?'Saved conversation · earlier findings remain available for review.':'This run is saved. A new search starts in a separate conversation.'}</p>`:`<form id="research-prepare-form" class="agent-composer">
       <label class="sr-only" for="research-message">${turns.length?'Your reply or a correction':'What do you want to research?'}</label>

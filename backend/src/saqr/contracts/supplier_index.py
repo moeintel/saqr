@@ -173,11 +173,19 @@ class SourceProfile(Strict):
     area: str = Field(default='Dubai', max_length=160)
     language: str = Field(default='en', max_length=20)
     seed_urls: list[str] = Field(default_factory=list, max_length=20)
+    catalogue_paths: list[str] = Field(default_factory=list, max_length=4)
     allowed_hosts: list[str] = Field(default_factory=list, max_length=100)
     terms: list[str] = Field(default_factory=lambda:['photography', 'photographer', 'photo coverage'], max_length=30)
     required_markers: list[str] = Field(default_factory=list,max_length=20)
     max_age_days: int = Field(default=30, ge=1, le=365)
     fixture: bool = False
+
+    @model_serializer(mode='wrap')
+    def preserve_profile_bytes(self, handler):
+        value = handler(self)
+        if not self.catalogue_paths:
+            value.pop('catalogue_paths', None)
+        return value
 
     @property
     def named_hosts(self):
@@ -202,6 +210,12 @@ class SourceProfile(Strict):
             raise ValueError('Permitted sources need a recorded permission basis')
         if self.kind in {'wider_web_archive', 'automatic_wider_web'} and self.family != 'directory':
             raise ValueError('An archive is a discovery input, not an issuer or supplier authority')
+        if self.catalogue_paths and (
+            self.kind != 'supplier_site' or self.family != 'supplier' or len(self.seed_urls) != 1
+            or not self.seed_urls[0].startswith('https://') or not self.terms or not self.required_markers
+            or any(not re.fullmatch(r'/(?:[A-Za-z0-9_-]+/)+', path) for path in self.catalogue_paths)
+        ):
+            raise ValueError('A supplier catalogue needs one HTTPS seed, public path prefixes and reviewed topic and content markers')
         return self
 
 
@@ -284,6 +298,14 @@ class CollectionJob(Strict):
     seconds: int = Field(default=1800, ge=20, le=1800)
     fixture: bool = False
     archive_manifest: list[dict] = Field(default_factory=list, max_length=100)
+    catalogue_term: str | None = Field(default=None, min_length=2, max_length=200)
+
+    @model_serializer(mode='wrap')
+    def preserve_job_bytes(self, handler):
+        value = handler(self)
+        if self.catalogue_term is None:
+            value.pop('catalogue_term', None)
+        return value
 
     @model_validator(mode='after')
     def automatic_inputs(self):

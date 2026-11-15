@@ -216,3 +216,134 @@ html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-
   outline: 2px solid var(--specialist-header-trim);
   outline-offset: 2px;
 }
+
+
+/* Supplier Intelligence keeps the portrait and source connections in separate columns. */
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) {
+  --agent-portrait-width: clamp(94px, 15cqi, 146px);
+  --agent-portrait-height: clamp(110px, 17.5cqi, 170px);
+}
+
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-head {
+  --agent-head-padding-y: 9px;
+  grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width) clamp(165px, 28cqi, 286px);
+  column-gap: clamp(9px, 1.6cqi, 20px);
+  padding-inline: 6px;
+}
+
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-summary {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-head > .agent-desk-connections {
+  padding-inline-start: clamp(9px, 1.5cqi, 19px);
+}
+
+@container specialist-area (max-width: 540px) {
+  html[data-agent-focus="true"] #workspace #workspace-content
+    .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-head {
+    grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width);
+  }
+  html[data-agent-focus="true"] #workspace #workspace-content
+    .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-head > .agent-desk-connections {
+    padding-inline-start: 0;
+  }
+}
+
+/* Explore gives the case conversation the first row beneath the specialist masthead. */
+html[data-agent-focus="true"] {
+  --explore-identity-gradient: linear-gradient(113deg, #173b57 0 62%, #b18465 100%);
+}
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-masthead {
+  background: var(--specialist-header-base);
+  box-shadow: none;
+  padding-inline: 0;
+}
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby[data-agent-stage="research"] .command-agent-panel-head {
+  padding: 3px 10px;
+}
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head {
+  position: relative;
+  isolation: isolate;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  --explore-connections-width: clamp(190px, 29cqi, 325px);
+  grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width) var(--explore-connections-width);
+}
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--explore-connections-width) 0 0;
+  z-index: -1;
+  border-radius: 4px 0 0 4px;
+  background: var(--explore-identity-gradient);
+}
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-title {
+  padding: 12px clamp(12px, 2.5cqi, 26px);
+}
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-title :is(h2, dt, dd, .workspace-role, .agent-help-trigger) {
+  color: #fff9f0;
+}
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-title .agent-existing-trigger {
+  background: #fbf9f4;
+  color: #173b57;
+}
+html[data-agent-focus="true"] #workspace #workspace-content
+  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head > .agent-desk-connections {
+  align-self: stretch;
+  margin: 0;
+  padding: 10px clamp(10px, 1.7cqi, 20px);
+}
+.explore-chat-first .explore-case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 14px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.explore-chat-first .explore-case-nav .capability-tabs {
+  margin: 0;
+  border-bottom: 0;
+}
+.explore-case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-block: 4px;
+}
+.explore-chat-first .explore-case-actions button { min-height: 30px; padding: 4px 9px; }
+.explore-chat-first .explore-chat-head #agent-heading { padding: 0; border: 0; background: none; }
+.explore-chat-first .explore-chat-head { padding-block: 9px; }
+.explore-chat-first .explore-chat-context { display: block; margin-top: 2px; }
+@container specialist-area (max-width: 540px) {
+  html[data-agent-focus="true"] #workspace #workspace-content
+    .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head {
+    grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width);
+  }
+  html[data-agent-focus="true"] #workspace #workspace-content
+    .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head::before {
+    inset-inline-end: 0;
+  }
+  html[data-agent-focus="true"] #workspace #workspace-content
+    .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head > .agent-desk-connections {
+    background: var(--specialist-header-base);
+    border-radius: 0 0 4px 4px;
+  }
+}
