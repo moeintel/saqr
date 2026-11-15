@@ -336,6 +336,8 @@ Explore can complete a saved-record checkpoint for a reviewed online source scop
 
 Native loopback login exposes Explore chat for cases created by the signed-in buyer through active goal-first intake. The standard middleware checks identity, CSRF and case permission. The collection operation additionally checks the existing Operator responsibility and current reviewed source scope.
 
+For an event request, Explore asks for a calendar date in chat. The buyer can leave the date open and continue discovery. The saved date is buyer context. Research drafts a dated availability question only once the buyer supplies that date.
+
 A submitted Explore request starts the saved-record checkpoint once the native projection reports a recognized area and local-only search with no blockers. The current request fingerprint is rechecked by the server. Explore accepts the area reply once the new case is ready, then uses the same checkpoint. Model and public collection approvals remain separate actions.
 
 Starting an eligible Explore request can refresh Command's case list in the background. The newest case-list response takes precedence. A short, case-scoped poll can pick up a running local checkpoint early, with the regular case poll as fallback.

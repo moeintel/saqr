@@ -468,3 +468,49 @@ def test_catalogue_search_discovers_only_in_scope_pages_after_saved_check(client
     }
     assert not database.fetch_all('SELECT id FROM model_calls')
     assert not database.fetch_all('SELECT id FROM outbox')
+
+
+@pytest.mark.parametrize(('location_in_request', 'answer', 'date'), [
+    (True, 'December 10, 2026', 'December 10, 2026'),
+    (False, 'December 10, 2026', 'December 10, 2026'),
+    (True, 'The event date isn’t set yet', None),
+])
+def test_buyer_event_date_is_collected_before_saved_search(client, monkeypatch, location_in_request, answer, date):
+    prepare_case(client, monkeypatch)
+    monkeypatch.setattr(ResearchFlow, 'drive', lambda *_: None)
+    goal = 'Find an ice cream truck for a student event on campus'
+    if location_in_request:
+        goal += ' in Abu Dhabi'
+    row = client.post('/api/sourcing-tasks', json={
+        'goal':goal, 'request_key':'event-date-chat',
+        'entry_intent':'specialist_task','entry_capability':'research',
+    }).raise_for_status().json()
+    base = f'/api/cases/{row["id"]}'
+    route = base+'/agents/research/chat'
+    setup = client.get(base).raise_for_status().json()['research_chat']
+    if not location_in_request:
+        setup = client.post(route+'/reply', json={'message':'Abu Dhabi'}).raise_for_status().json()
+    assert setup['awaiting_event_date'] and not setup['can_check_saved']
+    assert 'What date is the event?' in setup['conversation'][-1]['text']
+    request = {'expected_basis':setup['basis'], 'terms_confirmed':False, 'saved_records_only':True}
+    assert client.post(route+'/start', json=request).status_code == 409
+    ambiguous = client.post(route+'/reply', json={'message':'December 10 or 12'}).raise_for_status().json()
+    assert ambiguous['awaiting_event_date'] and ambiguous['area'] == 'Abu Dhabi'
+    for rejected in ('Not December 10, 2026', 'December 10, 2026 will not work'):
+        setup = client.post(route+'/reply', json={'message':rejected}).raise_for_status().json()
+        assert setup['awaiting_event_date'] and not setup['can_check_saved']
+        assert setup['event'] == {'date':None, 'deferred':False}
+    setup = client.post(route+'/reply', json={'message':answer}).raise_for_status().json()
+    assert setup['area'] == 'Abu Dhabi' and not setup['awaiting_event_date'] and setup['can_check_saved']
+    assert setup['event'] == {'date':date,'deferred':date is None}
+    assert {'role':'buyer','text':answer} in setup['conversation']
+    assert client.post(route+'/start', json=request).status_code == 409
+    client.post(route+'/start', json={**request, 'expected_basis':setup['basis']}).raise_for_status()
+    state = client.get(base).raise_for_status().json()['research']['state']
+    assert state['goal'].startswith(goal) and state['event'] == setup['event']
+    if date:
+        fact, = state['confirmed_request_facts']
+        assert fact['label'] == 'Event date' and fact['value'] == fact['passage'] == date
+    else:
+        assert not state['confirmed_request_facts']
+    assert not client.app.state.database.fetch_all('SELECT id FROM outbox')

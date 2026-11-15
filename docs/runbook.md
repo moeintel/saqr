@@ -342,6 +342,8 @@ Choose **Explore the evidence** to open the **Sources** map beside the chat. Sel
 
 In Explore, submit the request and provide the area when asked. A supported request starts its saved-record check automatically. Current snapshots from reviewed public sources can appear directly in the shortlist. **Online source details** shows which saved sources were reused and which sources were freshly checked. **Search online** appears for sources that still need a check. Review the URLs and remaining request, data and cost limits on that card. If the window changes, review the refreshed offer. For a catalogue offer, the listed pages are starting points. Saqr reads each catalogue and follows up to two relevant product links on the same site. **Sources** links to the inspected pages, and **Run & usage** retains the run record. A failed check stays incomplete. The checkpoint and the crawler can run with the model disconnected.
 
+For an event request, enter the day, month and year or select **Date isn’t set yet**. The report assigns an unresolved date to the buyer. When the buyer provides a date, the report can draft a supplier availability question for that exact date.
+
 After a completed saved check misses, Explore starts the named public crawl when the case has automatic approval and the full approved limits are available. The chat names the source as the check starts and Run & usage records the requests. Other cases use **Search online** to approve the reviewed pages.
 
 For a completed saved check that allows public research, **Open web search** is available when Explore lacks an in-app check. This opens a blank DuckDuckGo search in the browser. Enter public search terms there. To bring a candidate back to the current case, choose **Add a supplier**.

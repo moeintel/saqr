@@ -435,6 +435,8 @@ class ResearchFlow:
                      'saved_plan_format': previous.get('saved_plan_format') if prior else self.model.research_protocol.get('saved_plan_format'),
                      'response_usage_protocol': previous.get('response_usage_protocol') if prior else self.model.research_protocol.get('response_usage_protocol'),
                      'mandatory_keys': [item['key'] for item in self.repository.requirement_versions(case_id)[-1]['requirements'] if item.get('mandatory')]}
+            if payload.get('_event'):
+                state['event'] = payload['_event']
             status, reason = 'queued', 'Research is queued. Saved findings and current requirements will guide the investigation.'
             if isinstance(self.search, DisabledSearchAdapter) and not (principal_id and self.model.kind!="unavailable"):
                 status = 'internal_only' if saved_sources or self.repository.suppliers(case_id) else 'unavailable'
@@ -1845,6 +1847,14 @@ class ResearchFlow:
                 'Put factual statements and supplier attributions in separate cited findings or candidate claims.'
             )
             prompt = prefix + ' ' + instructions + separator + body
+        if state.get('event'):
+            prefix, separator, body = prompt.partition('\n')
+            prompt = prefix + (
+                ' For this event, Saqr manages the event date and the open question about booking availability. '
+                'The date in the goal or buyer facts is the requested date only. Do not assume a supplier is available, '
+                'add a booking question, or combine availability with other open points. '
+                'Mention other unresolved terms separately. If there is no buyer date, say the buyer still needs to provide it.'
+            ) + separator + body
         if len(prompt.encode()) > self._draft_context_limit(): raise ResearchContextLimit('Research context exceeded its input limit')
         schema=ResearchDecision.model_json_schema()
         if supplier_questions:
@@ -2085,6 +2095,12 @@ class ResearchFlow:
         return self.search.execute(kind, query=pending.get('query', ''), url=pending.get('url', ''), case_id=case_id)
 
     def _apply_decision(self, case_id, state, decision, *, derive_outcome=False,candidate_refs=None):
+        if state.get('event'):
+            from saqr.workflows.research_event import booking_question
+            # Calendar availability is a native, single-owner follow-up. Keep
+            # other questions unchanged, including stock/capacity unrelated to a date.
+            decision.open_points = [p for p in decision.open_points if not booking_question(p.question)]
+            decision.open_point_updates = [p for p in decision.open_point_updates if not booking_question(p.question)]
         if derive_outcome and state.get('phase')=='repair' and (decision.findings or decision.open_points):
             raise ValueError('Current native correction requires explicit finding and open-point updates')
         if order_rules.supplier_questions_by_evidence(state) and any(
@@ -2203,6 +2219,13 @@ class ResearchFlow:
             else: state['candidates'].append(entry)
         if decision.action == 'search' and len(decision.query.strip()) < 3: raise ValueError('Provide a useful search query')
         if decision.action in {'read', 'map'}: public_url(decision.url)
+        if state.get('event') and decision.action == 'finish':
+            from saqr.workflows.research_event import follow_up
+            point = follow_up(state['event'], supplier_found=bool(state['candidates']))
+            if point and point not in state['open_points']:
+                if len(state['open_points']) >= 12:
+                    raise ValueError('Reserve one report follow-up for the buyer’s event date or supplier availability.')
+                state['open_points'].append(point)
         order_rules.apply_assessment(self.repository,case_id,state,decision)
         if derive_outcome:
             if not report_review_enabled(state) or not order_rules.applies(state) or state.get('mode','suppliers')!='suppliers':
@@ -2216,7 +2239,7 @@ class ResearchFlow:
             enough=state.get('target_supplier_count') is None or len(identified-{None})>=state['target_supplier_count']
             public_gap=any(p['owner']=='public_source' and p['material'] for p in state.get('open_points',[]))
             if (decision.action=='finish' and decision.retrieval_assessment.next_step not in {'partial','collection_gap'}
-                    and enough and not public_gap and state.get('findings')
+                    and enough and not public_gap and not (state.get('event') or {}).get('deferred') and state.get('findings')
                     and (not state.get('gaps') or state.get('open_points')) and ready_supported(state)):
                 decision.outcome='ready_for_qualification'
         if decision.action == 'finish' and decision.outcome in {'ready_for_qualification','answer_ready'}:

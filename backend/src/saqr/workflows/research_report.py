@@ -7,6 +7,7 @@ from saqr.workflows.research_privacy import public_source
 from saqr.workflows.research_methods import review_is_current,review_fingerprint,company_website,report_review_enabled
 from saqr.workflows.research_order import assessment_current,aggregate_goal,complete_supplier_questions
 from saqr.workflows import research_requirements as screening
+from saqr.workflows.research_event import follow_up as event_follow_up
 
 
 def public_collection(row,database=None):
@@ -146,6 +147,7 @@ def assemble(row,database=None):
     for key in ('limits','deadline'):
         if key in state:
             allowance[key]=deepcopy(state[key])
+    event_point = event_follow_up(state['event'], supplier_found=bool(state.get('candidates'))) if state.get('event') else None
     return {'version':3,'status':status,'review':{'status':review_state,'reason':review_message,**review_progress},'request':{'goal':state['goal'],'service':state.get('specific_purchase'),
         'area':state['location'],'target':target,'source_mode':state['source_mode'],'brief_version':row['requirement_version'],
         'case_id':row['case_id'],'as_of':utc_now(),
@@ -153,6 +155,7 @@ def assemble(row,database=None):
         'public_collection':public_collection(row,database),'unknowns':(state.get('intake') or {}).get('unknowns',[]),
         **({'confirmed_facts':state.get('confirmed_request_facts',[])} if state.get('request_facts_policy')=='request-candidate-v1' else {})},
         'suppliers':suppliers,'requirements':requirements,
+        **({'event_follow_up': event_point} if event_point in state.get('open_points', []) else {}),
         'requirement_screening':{'status':'current' if screen_current else 'incomplete' if screen and screen.get('status')=='incomplete' else 'needs_review',
             'confirmed_rules':sum(c['key'].startswith('req:') for c in state.get('research_conditions',[])),
             'confirmed_must_haves':sum(c['key'].startswith('req:') and bool(c.get('mandatory')) for c in state.get('research_conditions',[])),

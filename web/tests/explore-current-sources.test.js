@@ -4,7 +4,7 @@ import test from 'node:test';
 import {renderResearch} from '../src/agents/research.js';
 import {badgeConnections} from '../src/agents/badges.js';
 import {renderAgentHeader, renderSpecialistSearch} from '../src/agents/workspace.js';
-import {startSavedResearch} from '../src/agents/research-chat.js';
+import {renderResearchApproval, renderResearchSuggestions, startSavedResearch} from '../src/agents/research-chat.js';
 
 const data = {
   description: 'Find suppliers for branded shirts',
@@ -245,4 +245,12 @@ test('the case research status takes precedence over the general supplier index 
     assert.doesNotMatch(row, /Branded cupcakes|Local index only/);
   }
   assert.match(renderSpecialistSearch(health), /Local index only/);
+});
+
+
+test('Explore asks for the date in chat without starting research or rendering an approval', async () => {
+  const setup = {area:'Abu Dhabi', basis:'event-case', index_only:true, blockers:[], awaiting_event_date:true};
+  assert.equal(await startSavedResearch({approveResearchChat:() => assert.fail('date is still pending')}, 'event', setup), false);
+  assert.equal(renderResearchApproval(setup, {}, false), '');
+  assert.match(renderResearchSuggestions(setup, false), /Date isn’t set yet/);
 });
