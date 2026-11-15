@@ -355,6 +355,17 @@ function renderResearchSources(data) {
   </section>`;
 }
 
+function renderOnlineRunHistory(online) {
+  if (!online?.run_history?.length) return '';
+  const stages = {queued:'Queued',running:'Checking',completed:'Checked',partial:'Check incomplete',
+    stopped:'Stopped',paused:'Paused',failed:'Check failed'};
+  return `<h4>Online checks</h4><ul class="explore-source-list">${online.run_history.map(run=>`
+    <li><strong>${e(run.name)}</strong>
+      <small>${e(stages[run.status] || run.status)} · ${e(shortDate(run.at))} · ${e(run.requests)} web requests</small>
+      ${run.reason ? `<small>${e(run.reason)}</small>` : ''}
+      ${run.reserved_bytes ? '<small>Some data usage is still reserved.</small>' : ''}
+    </li>`).join('')}</ul>`;
+}
 function renderResearchUsage(data, interpretationLimits) {
   const research=data.research, review=research?.report?.review, budget=data.operating_budget;
   const holds=(budget?.reservations || []).filter(row=>['uncertain','overrun'].includes(row.status));
@@ -372,6 +383,7 @@ function renderResearchUsage(data, interpretationLimits) {
     ${renderResearchAttemptUsage(data)}
     ${interpretationLimits || (research?.state?.limits ? `<p>${e(research.usage?.requests ?? 0)} of ${e(research.state.limits.max_requests)} case requests · ${e(research.state.initial_minutes ?? 'Unknown')} initial minutes</p>${researchWindowContext(data)}` : '')}
     ${data.research_online?.status === 'running' ? '<p role="status">Checking approved public sources.</p>' : ''}
+    ${renderOnlineRunHistory(data.research_online)}
     ${research ? `<div class="chat-actions">
       ${data.status!=='stopped'&&['queued','running'].includes(research.status) ? control('pause','Pause research',true) : ''}
       ${chatAction('Run history','data-research-detail="activity"')}

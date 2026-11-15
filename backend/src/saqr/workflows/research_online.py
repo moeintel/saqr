@@ -388,6 +388,33 @@ def _offer(database, plan, saved):
             'offer_sources': [_profile_check(profile) for profile in profiles]}
 
 
+
+def _run_history(database, case_id, actor):
+    rows = database.fetch_all("""
+        WITH recent AS (
+            SELECT detail_json, created_at, rowid FROM audit_log
+            WHERE case_id=? AND actor=? AND event_type=?
+            ORDER BY rowid DESC LIMIT 4
+        )
+        SELECT recent.created_at, j.status, j.reason, j.usage_json,
+               json_extract(s.profile_json, '$.label') AS name
+        FROM recent
+        JOIN json_each(recent.detail_json, '$.jobs') selected
+        JOIN index_jobs j ON j.id=selected.value AND j.actor=?
+        JOIN index_sources s ON s.id=j.source_id AND s.version=j.source_version
+        ORDER BY recent.rowid DESC, selected.key
+        """, (case_id, actor, EVENT, actor))
+    history = []
+    for row in rows:
+        usage = read_json(row['usage_json'])
+        reason = 'Page exceeded the read limit' if 'bounded reading size' in row['reason'] else ''
+        history.append({
+            'name': row['name'], 'status': row['status'], 'at': row['created_at'], 'reason': reason,
+            'requests': usage.get('requests', 0), 'bytes': usage.get('bytes', 0),
+            'reserved_bytes': usage.get('reserved_bytes', 0),
+        })
+    return history
+
 def project(repository, case, actor):
     database = repository.database
     with database.read_snapshot():
@@ -455,7 +482,8 @@ def project(repository, case, actor):
                 sources, unknown, absent = _industry_matches(sources, industry_code)
                 result['industry'] = {'options': industries, 'selected': industry_code, 'unknown': len(unknown),
                                       'absent': len(absent), 'pending_sources': unknown, 'checked_without_sector': absent}
-        return {**result, 'status': status, 'checks': checks, 'sources': sources}
+        return {**result, 'status': status, 'checks': checks, 'sources': sources,
+                'run_history': _run_history(database, case['id'], actor)}
 
 
 def refine(repository, case_id, actor, payload):

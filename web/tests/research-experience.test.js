@@ -186,3 +186,13 @@ test('Research puts limits beside the transcript and ignores an old running row 
  assert.match(work,/id="research-run-usage"[\s\S]*Case research limits/);
  assert.match(work,/form="research-prepare-form" name="max_requests"/);
 });
+
+test('Earlier online checks and reserved data appear under Run and usage',()=>{
+ const online={status:'completed',checks:[],sources:[],run_history:[
+  {name:'Earlier supplier',status:'partial',at:'2026-11-15T06:00:00Z',requests:2,
+   reason:'Page exceeded the read limit',reserved_bytes:350000},
+ ]};
+ const [chat,work]=renderResearch({...data,research:research('answer_ready'),research_online:online},health).split('<aside class="agent-work-column');
+ assert.doesNotMatch(chat,/Earlier supplier|Page exceeded the read limit|data usage is still reserved/);
+ assert.match(work,/id="research-run-usage"[\s\S]*Earlier supplier[\s\S]*Check incomplete[\s\S]*Page exceeded the read limit[\s\S]*Some data usage is still reserved/);
+});
