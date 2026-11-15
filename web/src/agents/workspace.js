@@ -6,9 +6,10 @@ import {renderWorkingSheet,renderSheetHeader,sheetBack} from './working-sheet.js
 import {researchActionLabel} from './research.js?v=20261011-icon-placement';
 import {renderK2Brand} from '../components/k2-brand.js?v=20261011-working-sheet';
 import {tokenDigits,formatTokens} from '../components/token-counts.js';
-import {formatReply, renderPending, renderMessage, renderChatInput, renderConversationHeading, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation, renderAssistanceStatus, conversationFailure} from './conversation.js?v=20261011-icon-placement';
+import {formatReply, renderPending, renderMessage, renderChatInput, renderConversationHeading, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation, renderAssistanceStatus, conversationFailure, chatAction, chatWork, chatWorkBack, renderChatChoices} from './conversation.js?v=20261011-icon-placement';
 import { agentAvatar, avatarEdit } from './personas.js?v=20261017-command-final';
-import { escapeHtml as e } from "../comparisons/table.js?v=20261009-integration-repairs";
+import { decisionIsStale, escapeHtml as e } from "../comparisons/table.js?v=20261009-integration-repairs";
+import {supplierThreadParams,visibleThreadSupplier} from '../engage/thread-link.js';
 import {commandCaseDestination,decisionState,nextAction} from '../cases/presentation.js';
 
 // Capability desks are distinct tools; the owner roster comes from the shared contract.
@@ -129,17 +130,26 @@ export function renderSavedJob(data,jobId) {
   const step=data.run?.steps?.[job.agent];
   return header+`<p>${e(step?.detail||'Open the saved research and sources in this workspace.')}</p>`;
 }
+function renderSpecialistConnection(key, connection) {
+  const icon = {search:'search', mailbox:'outreach', model:'messages'}[key];
+  return `<li${key==='search'?' data-specialist-search':''}><span>${renderFamilyIcon(icon,{size:24})}</span><div><strong>${e(connection.title)}</strong><small data-connection-state="${connection.tone}">${e(connection.state)}</small>${connection.scope?`<small>${e(connection.scope)}</small>`:''}</div></li>`;
+}
+
+export function renderSpecialistSearch(health, researchOnline) {
+  return renderSpecialistConnection('search',badgeConnections({...health,research_online:researchOnline},'research').search);
+}
+
 function renderSpecialistConnections(stage,health={}) {
-  const agent=AGENTS.find(item=>item.stage===stage),connections=badgeConnections(health);
+  const agent=AGENTS.find(item=>item.stage===stage),connections=badgeConnections(health,stage);
   const keys=stage==='research'?['model','search']:stage==='outreach'?['model','mailbox']:['model'];
-  return `<aside class="agent-desk-connections" aria-label="Connections for this agent"><header class="agent-desk-section-head"><div>${renderFamilyIcon('connections',{size:25})}<h3>Connections</h3>${agentHelp(`${stage}-connections-help`,'About agent connections',`Setup is checked when used. Connections do not grant permission to act. Case documents: ${agent.documents}. Saved case & evidence keeps the current brief, sources and history.`)}</div><button type="button" data-badge-popout="connections" data-info-agent="${stage}" aria-haspopup="dialog" aria-controls="agent-badge-popout" aria-expanded="false" aria-label="Inspect agent connections">${renderFamilyIcon('settings',{size:16})}</button></header><ul>${keys.map(key=>{const c=connections[key];return `<li><span>${renderFamilyIcon(key==='search'?'search':key==='mailbox'?'outreach':'messages',{size:24})}</span><div><strong>${e(c.title)}</strong><small data-connection-state="${c.tone}">${e(c.state)}</small></div></li>`;}).join('')}<li><span>${renderFamilyIcon('upload',{size:24})}</span><div><strong>Case documents</strong></div></li><li><span>${renderFamilyIcon('evidence',{size:24})}</span><div><strong>Saved case &amp; evidence</strong></div></li></ul></aside>`;
+  return `<aside class="agent-desk-connections" aria-label="Connections for this agent"><header class="agent-desk-section-head"><div>${renderFamilyIcon('connections',{size:25})}<h3>Connections</h3>${agentHelp(`${stage}-connections-help`,'About agent connections',`Setup is checked when used. Connections do not grant permission to act. Case documents: ${agent.documents}. Saved case & evidence keeps the current brief, sources and history.`)}</div><button type="button" data-badge-popout="connections" data-info-agent="${stage}" aria-haspopup="dialog" aria-controls="agent-badge-popout" aria-expanded="false" aria-label="Inspect agent connections">${renderFamilyIcon('settings',{size:16})}</button></header><ul>${keys.map(key=>renderSpecialistConnection(key,connections[key])).join('')}<li><span>${renderFamilyIcon('upload',{size:24})}</span><div><strong>Case documents</strong></div></li><li><span>${renderFamilyIcon('evidence',{size:24})}</span><div><strong>Saved case &amp; evidence</strong></div></li></ul></aside>`;
 }
 export function renderAgentLobby(cases,stage,values={},health={},{entry='lobby',controls='',caseOpen=false}={}) {
   const agent=AGENTS.find(item=>item.stage===stage);if(!agent)return '';
   const work=agentCaseWork(cases,stage);
   const attention=work.filter(record=>record.state.tone==='attention').length;
   const goalEntry=health.goal_first_entry===true;
-  const starter=goalEntry&&stage==='brief'?'':renderAgentNewConversation(stage,{allowAttachments:goalEntry});
+  const starter=goalEntry&&stage==='brief'?'':renderAgentNewConversation(stage,{goalEntry,allowAttachments:goalEntry&&!health.local_fixture_intake});
   const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':entry==='cases'?`${capabilityTabs(stage)}<div id="agent-new-conversation-slot" hidden></div>${renderAgentCasePicker(cases,stage)}`:`${capabilityTabs(stage)}<div id="agent-new-conversation-slot">${starter}</div>${entry==='new'?'':`<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`}`;
   return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>${work.length===1?'case':'cases'}</dt><dd>${work.length}</dd></div><div><dt>${attention===1?'needs you':'need you'}</dt><dd>${attention}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="command-agent-content" ${entry==='cases'?'aria-current="page"':''}>Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
 }
@@ -152,8 +162,9 @@ const startHelp=stage=>{
   const agent=AGENTS.find(item=>item.stage===stage);
   return agentHelp(`${stage}-start-help`,'About starting a task',`${agent.job} ${stage==='brief'?'Your first message opens a sourcing case.':'Your first message opens a task with this specialist, backed by the shared case record. Use an existing case to continue related work.'} You confirm the important decisions. ${stage==='research'?'Review the goal before any search starts.':'Suggestions stay separate from confirmed purchasing decisions.'}`);
 };
-function renderAgentStartControls(stage,{allowAttachments=false}={}) {
-  return `<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer agent-intent-composer"><label class="sr-only" for="agent-start-message">${startQuestions[stage]}</label><div class="chat-input-shell agent-start-shell"><textarea id="agent-start-message" name="description" required minlength="${allowAttachments?3:10}" maxlength="${allowAttachments?10000:4000}" rows="1" placeholder="${startQuestions[stage]} Start with what you know."></textarea><button type="submit" class="chat-send" aria-label="${stage==='brief'?'Start a sourcing case':'Start '+AGENT_TASKS[stage].slice(4).toLowerCase()}" title="${allowAttachments?'Save your request and open this specialist':'Send your request to this agent'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span class="sr-only">${stage==='brief'?'Start case':'Start task'}</span></button></div>${allowAttachments?`<div class="agent-start-attachments"><label class="goal-file-label">＋ Attach<input name="files" type="file" multiple aria-label="Optional sourcing documents" aria-describedby="agent-file-help"></label><span id="agent-file-help" class="small-note">Up to 8 files · 25 MB each. Saved before AI.</span><span class="agent-selected-files" data-agent-files aria-live="polite"></span></div>`:''}<p class="form-error" role="alert" hidden></p></form><div class="agent-starters" aria-label="Example requests">${AGENT_PROMPTS[stage].map(text=>`<button type="button" data-agent-example="${e(text)}">${e(text)}</button>`).join('')}</div>`;
+function renderAgentStartControls(stage,{allowAttachments=false,goalEntry=allowAttachments}={}) {
+  const examples=`<div class="agent-starters${stage==='research'?' explore-suggestions':''}" aria-label="${stage==='research'&&goalEntry?'Send an example request':'Example requests'}">${AGENT_PROMPTS[stage].map(text=>`<button type="button" data-agent-example="${e(text)}">${e(text)}${stage==='research'&&goalEntry?' <span aria-hidden="true">↗</span>':''}</button>`).join('')}</div>`;
+  return `${stage==='research'?examples:''}<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer agent-intent-composer"><label class="sr-only" for="agent-start-message">${startQuestions[stage]}</label><div class="chat-input-shell agent-start-shell"><textarea id="agent-start-message" name="description" required minlength="${goalEntry?3:10}" maxlength="${goalEntry?10000:4000}" rows="1" placeholder="${startQuestions[stage]} Start with what you know."></textarea><button type="submit" class="chat-send" aria-label="${stage==='brief'?'Start a sourcing case':'Start '+AGENT_TASKS[stage].slice(4).toLowerCase()}" title="${goalEntry?'Save your request and open this specialist':'Send your request to this agent'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span class="sr-only">${stage==='brief'?'Start case':'Start task'}</span></button></div>${allowAttachments?`<div class="agent-start-attachments"><label class="goal-file-label">＋ Attach<input name="files" type="file" multiple aria-label="Optional sourcing documents" aria-describedby="agent-file-help"></label><span id="agent-file-help" class="small-note">Up to 8 files · 25 MB each. Saved before AI.</span><span class="agent-selected-files" data-agent-files aria-live="polite"></span></div>`:''}<p class="form-error" role="alert" hidden></p></form>${stage==='research'?'':examples}`;
 }
 export function renderAgentNewConversation(stage,options={}) {
   if(!AGENTS.some(agent=>agent.stage===stage))return '';
@@ -196,15 +207,19 @@ export function renderAgentHeader(data, stage, values={}, health={}, {inlineBrie
   const title=data.title||data.description||'Untitled case';
   const attention=!stopped&&!active&&(stage==='research'?['needs_detail','failed','unavailable','needs_review','limit'].includes(r?.status):turns.at(-1)?.status==='failed');
   const connected=health.search?.configured??Boolean(health.search?.provider&&health.search.provider!=='unconfigured');
-  const connection=stage==='research'?(health.search?.provider==='replay'?'Development replay':connected?'Web search set up':'Saved records available'):health.model_configured?'AI assistance set up':'Saved records available';
+  const search=badgeConnections({...health,research_online:data.research_online},stage).search;
+  const connection=stage==='research'?(search.short!=='Web'?search.state:connected?'Web search set up':'Saved records available'):health.model_configured?'AI assistance set up':'Saved records available';
   const tools=inlineBrief?`data-goal-action="ai-status"`:'data-action="research-connections"';
   const confirmedVersion=data.goal_first?.confirmed_requirement_version;
   const requirementVersion=data.active_requirement_version??data.requirements?.version??confirmedVersion;
   const briefState=data.goal_first?(confirmedVersion?`Requirements v${e(requirementVersion)}`:`${data.goal_first.draft_version?`Working v${e(data.goal_first.draft_version)} · `:''}Requirements not confirmed`):`Brief v${e(data.active_requirement_version||data.requirements?.version||1)}`;
   const area=data.goal_first?.context_fields?.research_area;
   const confirmedArea=area?.status==='known'?area.value:null;
+  const researchArea=data.research_online?.area;
+  const areaLabel=stage==='research'?r?.state?.location||confirmedArea
+    :confirmedArea||(stage==='qualification'&&researchArea?`Research area ${researchArea}`:data.jurisdiction);
   const strip=inlineBrief?`<span>Working v${data.goal_first.draft_version}${data.goal_first.confirmed_requirement_version?` · requirements v${data.goal_first.confirmed_requirement_version}`:' · Requirements not confirmed'}</span><button type="button" class="text-button" data-goal-action="details" aria-controls="goal-case-editor">Case details</button>`:null;
-  return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" ${!active&&!attention&&!stopped?'hidden':''} data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header>${capabilityTabs(stage,{caseId:data.id})}<div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||confirmedArea||'Area not confirmed':confirmedArea||data.jurisdiction||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}${specialistNextAction(data,stage,supplierId)}</div>`;
+  return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" ${!active&&!attention&&!stopped?'hidden':''} data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header>${capabilityTabs(stage,{caseId:data.id})}<div class="agent-brief-strip">${strip||`<span>${e(areaLabel||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}${specialistNextAction(data,stage,supplierId)}</div>`;
 }
 function advisorySource(data,id) {
   if(!data?.goal_first)return null;
@@ -238,6 +253,109 @@ export function replyMetadata(turn,{missingUsage='Usage not reported'}={}) {
   const usage=turn.model?replyUsage(turn.model):missingUsage;
   return `<span class="chat-usage">${e(usage)}</span><time datetime="${e(turn.created_at||'')}" title="${e(conversationTime(turn.created_at))}">${e(conversationTime(turn.created_at))}</time><span class="chat-model" title="${e(model)}">${e(modelName)}</span>`;
 }
+function supplierReplyChoice(data,supplierId) {
+  const target=(data.messages||[]).findLast(m=>m.direction==='inbound'&&m.status==='needs_review'&&(!supplierId||supplierId===m.supplier_id));
+  const supplier=target&&data.suppliers.find(s=>s.id===target.supplier_id&&visibleThreadSupplier(data,s));
+  return supplier?[{
+    title:`Review ${supplier.name}’s reply`,detail:'Open the original supplier conversation',attributes:'data-open-engage-thread',
+    href:`?${supplierThreadParams(data.data_label,supplier.id,target.id,data.id)}`,
+  }]:[];
+}
+function currentQualification(data,supplierId) {
+  return (data.qualifications||[]).filter(row=>!row.is_stale&&(!supplierId||row.supplier_id===supplierId));
+}
+function currentComparison(data) {
+  const decision=data.latest_decision_package;
+  return decision?.recommendation&&!decisionIsStale(data,decision)?decision:null;
+}
+function comparableCount(decision) {
+  const count=decision.recommendation.completion?.comparable_offer_count;
+  return Number.isInteger(count)?count:decision.comparison.filter(row=>row.eligible).length;
+}
+function resultMap(stage,title,rows) {
+  if(!rows.length)return '';
+  return `<section id="agent-result-map" class="sheet-view chat-result-map" data-sheet-view hidden>${sheetBack(stage)}<h3>${e(title)}</h3><ul class="explore-map">${rows.join('')}</ul></section>`;
+}
+function mapBranch(label,detail,children) {
+  return `<li class="explore-map-lead"><div class="explore-map-root"><strong>${e(label)}</strong><small>${e(detail)}</small></div>${children.length?`<ul class="explore-map-branches">${children.map(content=>`<li>${content}</li>`).join('')}</ul>`:''}</li>`;
+}
+function gateEvidence(gate) {
+  return [...(gate.evidence_ids||[]),...(gate.evidence_id?[gate.evidence_id]:[])];
+}
+function gateBranch(data,gate) {
+  const labels={pass:'Meets requirement',fail:'Does not meet requirement',unknown:'Evidence needed'};
+  const ids=[...new Set(gateEvidence(gate))];
+  return `<strong>${e(gate.label)}</strong><small>${e(labels[gate.status]||'See current record')}</small>${renderConversationSources(data,ids)}`;
+}
+function capabilityMap(data,stage,supplierId) {
+  if(stage==='qualification'){
+    return resultMap(stage,'Supplier evidence map',currentQualification(data,supplierId).map(row=>{
+      const needsReview=row.gates.filter(gate=>gate.status!=='pass');
+      const branches=needsReview.map(gate=>gateBranch(data,gate));
+      const support=[...new Set(row.gates.filter(gate=>gate.status==='pass').flatMap(gateEvidence))];
+      if(support.length)branches.push(`<strong>Evidence for met requirements</strong>${renderConversationSources(data,support)}`);
+      return mapBranch(row.supplier_name,`${row.gates.length-needsReview.length} of ${row.gates.length} requirements met`,branches);
+    }));
+  }
+  if(stage==='comparison'){
+    const decision=currentComparison(data);
+    if(!decision)return '';
+    return resultMap(stage,'What drove the comparison',decision.comparison.map(row=>{
+      const comparable=row.eligible?'Comparable':'Needs review';
+      const isVerified=row.eligible||row.purchase_budget?.status==='over_budget';
+      const total=isVerified&&row.currency&&row.total!=null
+        ? ` · ${row.currency} ${Number(row.total).toLocaleString('en-AE',{maximumFractionDigits:2})}` : '';
+      const review=(row.gates||[]).filter(gate=>gate.status!=='pass').map(gate=>gateBranch(data,gate));
+      for(const reason of row.unknowns||[])review.push(`<span>${e(reason)}</span>`);
+      if(row.purchase_budget?.status==='over_budget')review.push('<strong>Above the purchase budget</strong>');
+      return mapBranch(row.supplier_name,comparable+total,review);
+    }));
+  }
+  return '';
+}
+function capabilityChoices(data,stage,supplierId) {
+  if(stage==='qualification'){
+    return renderChatChoices('What would you like to do?',[
+      ...supplierReplyChoice(data,supplierId),
+      ...(currentQualification(data,supplierId).length?[{title:'Open supplier evidence map',detail:'See what each supplier still needs to demonstrate',attributes:'data-agent-section="agent-result-map"'}]:[]),
+      {title:'Open supplier checks',detail:'Review the current requirements and evidence',attributes:'data-agent-section="agent-work-tools"'},
+    ]);
+  }
+  if(stage==='comparison'){
+    const choices=supplierReplyChoice(data,supplierId);
+    if(currentComparison(data)?.comparison.length)choices.push({title:'What drove the comparison',detail:'See which offers counted and why',attributes:'data-agent-section="agent-result-map"'});
+    if(data.latest_decision_package)choices.push({title:'Open decision',detail:'See the saved offers and buyer decision',attributes:'data-view="decision"'});
+    choices.push({title:'Review an offer',detail:'Choose a saved or new offer',attributes:'data-agent-section="agent-work-tools"'});
+    return renderChatChoices('What would you like to do?',choices);
+  }
+  return '';
+}
+function capabilityUpdate(data,stage,supplierId) {
+  if(stage==='qualification'){
+    const rows=currentQualification(data,supplierId);
+    const supplier = (data.suppliers || []).find(item => item.id === supplierId);
+    const handoff = supplier && (data.evidence || []).filter(item => item.supplier_id === supplierId
+      && item.scope === 'candidate_only' && item.evidence_status === 'unresolved');
+    if (!rows.length && handoff?.length) {
+      const labels = {discovery:'Discovery source',registry_scope:'Listed scope',registry_listing:'Registration',
+        registry_location:'Directory address',registry_status:'Status in register',
+        registry_detail_address:'Registry contact address',registry_detail_phone:'Listed phone',
+        registry_detail_email:'Listed email',registry_detail_website:'Listed website',
+        registry_certificate_sector:'Official sector scope'};
+      return `<h3>${e(supplier.name)}</h3><p>Lead saved for qualification. Review the evidence before confirming supplier fit.</p>
+        <div class="chat-sources">${handoff.map(item => `<button class="text-button" type="button" data-evidence="${e(item.id)}">${e(labels[item.claim_key] || item.source_label)} ↗</button>`).join('')}</div>`;
+    }
+    if(!rows.length)return '<p>I can check how each supplier fits the confirmed requirements using the evidence saved in this case.</p>';
+    return `<h3>Supplier checks saved</h3><p>${rows.length} ${rows.length===1?'supplier checked':'suppliers checked'} against the confirmed requirements.</p>`;
+  }
+  if(stage==='comparison'){
+    const decision=currentComparison(data);
+    if(!decision)return `<p>${data.latest_decision_package?'The case changed after the saved comparison. Open Decision to review the latest information.':'Choose an offer to check its figures and terms against this case.'}</p>`;
+    const minimum=decision.recommendation.completion?.minimum_comparable_quotes;
+    return `<h3>${decision.recommendation.commercial_action==='HOLD'?'Hold for buyer review':'Comparison saved'}</h3><p>${comparableCount(decision)} ${Number.isInteger(minimum)?`of ${minimum} required offers are comparable.`:'comparable offers.'}</p>`;
+  }
+  return `<h3>${e(startQuestions[stage])}</h3><p>Ask a question about this case or open the current work.</p>${chatAction('Open current work','data-agent-section="agent-work-tools"')}`;
+}
 export function renderAgentConversation(data,stage,health={},supplierId=null,values={}) {
   const turns=(data.agent_conversations||[]).filter(item=>capabilityOf(item)===stage);
   const pending=turns.some(requestIsActive);
@@ -253,7 +371,7 @@ export function renderAgentConversation(data,stage,health={},supplierId=null,val
     const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${renderConversationSources(data,turn.source_ids||[])}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
     return buyer+renderMessage(stage,values,body,{key:key+'-'+turn.status,status:turn.status==='failed'?'failed':turn.status==='pending'?'interrupted':'',metadata:turn.status!=='pending'?replyMetadata(turn):''});
   }).join('');
-  return `<section class="specialist-conversation" aria-label="Agent conversation">${renderConversationHeading(stage)}<div id="agent-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved conversation" tabindex="0">${turns.length?messages:`${renderMessage(stage,values,formatReply(data.description),{buyer:true,label:'Your saved request',key:stage+'-saved-request'})}<div class="conversation-empty"><h3>${e(startQuestions[stage])}</h3><p>Add what you know, ask a question, or use the work beside this conversation.</p></div>`}<div id="agent-pending" hidden></div></div><div class="agent-composer-dock">${renderAssistanceStatus(readiness)}<form id="agent-conversation-form" data-agent="${stage}" data-supplier="${e(supplierId||'')}" class="agent-composer"><label class="sr-only" for="specialist-message">Message ${e(AGENTS.find(a=>a.stage===stage).name)}</label>${renderChatInput({id:'specialist-message',placeholder:setupBlocked?'Write a draft while setup is reviewed…':'Message this agent…',disabled:blocked,sendDisabled:blocked||setupBlocked,value:longRequest?'':firstRequest})}<div class="agent-composer-footer"><span>${pending?'Request in progress':stopped?'Saved conversation · work stopped':longRequest?'Your full request is saved above. Write an instruction of up to 4,000 characters.':''}</span><span class="message-budget">${turns.length} / 20</span></div><p class="form-error" role="alert" hidden></p></form></div></section>`;
+  return `<section class="specialist-conversation texting-conversation" aria-label="Agent conversation">${renderConversationHeading(stage,chatWork())}<div id="agent-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved conversation" tabindex="0">${turns.length?messages:`${renderMessage(stage,values,formatReply(data.description),{buyer:true,label:'Your saved request',key:stage+'-saved-request'})}${renderMessage(stage,values,capabilityUpdate(data,stage,supplierId),{key:stage+'-current-work'})}`}${capabilityChoices(data,stage,supplierId)}<div id="agent-pending" hidden></div></div><div class="agent-composer-dock">${setupBlocked?renderAssistanceStatus(readiness):''}<form id="agent-conversation-form" data-agent="${stage}" data-supplier="${e(supplierId||'')}" class="agent-composer"><label class="sr-only" for="specialist-message">Message ${e(AGENTS.find(a=>a.stage===stage).name)}</label>${renderChatInput({id:'specialist-message',placeholder:setupBlocked?'Write a draft while setup is reviewed…':'Message this agent…',disabled:blocked,sendDisabled:blocked||setupBlocked,value:longRequest?'':firstRequest})}<div class="agent-composer-footer"><span>${pending?'Request in progress':stopped?'Saved conversation · work stopped':longRequest?'Your full request is saved above. Write an instruction of up to 4,000 characters.':''}</span><span class="message-budget" title="Up to 20 saved AI turns per capability">${turns.length===20?'Conversation limit reached':''}</span></div><p class="form-error" role="alert" hidden></p></form></div></section>`;
 }
 function renderAgentSavedOutputs(data,stage) {
   const jobs=(data.agent_jobs||[]).filter(job=>capabilityOf(job)===stage);
@@ -266,7 +384,7 @@ export function renderAgentWorkLayout(data,stage,work,health={},supplierId=null,
   const setup=renderAgentSetup(data,stage,health).replace('<section id="agent-setup-controls"','<section data-sheet-view hidden id="agent-setup-controls"').replace('<header class="agent-section-heading">',sheetBack(stage)+'<header class="agent-section-heading">');
   const method=renderAgentMethod(stage,{visual:true}).replace('<section id=', '<section data-sheet-view hidden id=').replace('<header class="agent-section-heading">',sheetBack(stage)+'<header class="agent-section-heading">');
   const record=steps.replace('id="agent-work-record"','id="agent-replies-record" open');
-  return `<div class="agent-focus-layout">${renderAgentConversation(data,stage,health,supplierId,values)}<aside id="agent-work-scroll" class="agent-work-column agent-sheet" data-sheet-view="agent-current-work" aria-label="${e(shortNames[stage])} work" tabindex="0">${renderSheetHeader(data,stage,supplierId)}<div class="sheet-viewport"><section id="agent-inline-inspection" class="research-inline-inspection sheet-inspection" aria-label="Source details" hidden><button type="button" class="sheet-back" data-agent-source-close>← Back to work</button><div id="agent-inspection-content"></div></section><div id="agent-work-content">${renderWorkingSheet(data,stage,supplierId)}<section id="agent-work-tools" class="sheet-view sheet-tools" data-sheet-view hidden>${sheetBack(stage)}<h3>Review current work</h3>${work}</section>${setup}${method}<section id="agent-work-record" class="sheet-view sheet-record" data-sheet-view hidden>${sheetBack(stage)}<h3>Saved work</h3>${renderAgentSavedOutputs(data,stage)}${record}</section></div></div>${renderWorkNavigation(stage)}</aside></div>`;
+  return `<div class="agent-focus-layout unified-chat-layout">${renderAgentConversation(data,stage,health,supplierId,values)}<aside hidden id="agent-work-scroll" class="agent-work-column agent-sheet" data-sheet-view="agent-current-work" aria-label="${e(shortNames[stage])} work" tabindex="0">${chatWorkBack}${renderSheetHeader(data,stage,supplierId)}<div class="sheet-viewport"><section id="agent-inline-inspection" class="research-inline-inspection sheet-inspection" aria-label="Source details" hidden><button type="button" class="sheet-back" data-agent-source-close>← Back to work</button><div id="agent-inspection-content"></div></section><div id="agent-work-content">${renderWorkingSheet(data,stage,supplierId)}${capabilityMap(data,stage,supplierId)}<section id="agent-work-tools" class="sheet-view sheet-tools" data-sheet-view hidden>${sheetBack(stage)}<h3>Review current work</h3>${work}</section>${setup}${method}<section id="agent-work-record" class="sheet-view sheet-record" data-sheet-view hidden>${sheetBack(stage)}<h3>Saved work</h3>${renderAgentSavedOutputs(data,stage)}${record}</section></div></div>${renderWorkNavigation(stage)}</aside></div>`;
 }
 
 export function renderAgentWorkspace(data, stage, supplierId, options={}) {

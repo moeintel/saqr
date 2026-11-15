@@ -1247,10 +1247,11 @@ class CaseRepository:
         completion: dict[str, Any],
         reason: str,
         expected_version: int,
+        *, _connection=None,
     ) -> int:
         self.require_case(case_id)
         now = utc_now()
-        with self.database.transaction() as connection:
+        with (nullcontext(_connection) if _connection is not None else self.database.transaction()) as connection:
             row = connection.execute(
                 "SELECT status,active_authority_version FROM cases WHERE id=?", (case_id,)
             ).fetchone()
@@ -1280,7 +1281,8 @@ class CaseRepository:
             )
             from saqr.workflows.goal_runner import source_changed
             source_changed(self, connection, case_id)
-        self.wake_run(case_id)
+        if _connection is None:
+            self.wake_run(case_id)
         return version
 
     def system_record(self, case_id: str | None = None) -> dict[str, Any]:

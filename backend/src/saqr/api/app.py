@@ -63,6 +63,7 @@ from saqr.controls.mandate import validate_action
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
 from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
 from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer, ResearchCollectionRequest
+from saqr.workflows import research_chat, research_online
 from saqr.contracts.supplier_index import CollectionJob, CollectionControl
 from saqr.contracts.retrieval import EmbeddingBuild, EmbeddingBuildControl
 from saqr.contracts.tender import TenderAssessment
@@ -125,6 +126,7 @@ def create_app(
     model_service: Any = None,
     search_adapter: Any = None,
     auth_settings: AuthSettings | None = None,
+    local_fixture_intake: bool = False,
 ) -> FastAPI:
     database = Database(
         database_path or os.getenv("SAQR_DATABASE_PATH", ROOT / "var" / "saqr.db")
@@ -133,6 +135,8 @@ def create_app(
     repository = CaseRepository(database)
     catalogue = Catalogue(database)
     resolved_auth_settings = auth_settings or AuthSettings.from_env()
+    if local_fixture_intake and not resolved_auth_settings.development_ready:
+        raise ValueError("Fixture intake requires development identity")
     access = AccessService(database)
     declared_scope = json.loads((ROOT / "config/current-scope.json").read_text())
     settings = SettingsService(database, declared_scope, resolved_auth_settings.session_minutes)
@@ -176,6 +180,7 @@ def create_app(
     app.state.auth_settings = resolved_auth_settings
     app.state.settings = settings
     app.state.academic = academic
+    app.state.local_fixture_intake = local_fixture_intake
 
     def repo(request: Request) -> CaseRepository:
         principal: Principal = request.state.principal
@@ -265,6 +270,8 @@ def create_app(
         match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
         if match:
             case_id, suffix = match.group(1), match.group(2) or ""
+            if suffix.startswith('agents/research/chat/') and method!='GET':
+                return 'case:control', case_id
             if suffix.startswith('provider-data') and method!='GET':
                 return 'data:approve',case_id
             if suffix == 'tender-assessments' and method != 'GET':
@@ -663,7 +670,21 @@ def create_app(
 
     @app.get("/api/runtime-status")
     def runtime_status() -> dict[str, Any]:
+        from saqr.integrations.search.owned_index import SupplierIndexAdapter
+        from saqr.integrations.search.replay import DisabledSearchAdapter
         from saqr.model_service.readiness import execution_blocker
+
+        search = {
+            "provider": getattr(flow.search, "provider", type(flow.search).__name__),
+            "configured": not isinstance(flow.search, DisabledSearchAdapter),
+        }
+        if isinstance(flow.search, SupplierIndexAdapter):
+            _, config = flow.search.index.configuration()
+            search.update(
+                configured=config.enabled or flow.search.fixture,
+                mode="fixture_index" if flow.search.fixture else "local_index",
+                scope={"purchase": config.purchase, "area": config.area},
+            )
         return {
             "status": "ok",
             "product": "Saqr",
@@ -672,7 +693,8 @@ def create_app(
             "model_configured": flow.model.configured,
             "execution_blocker": execution_blocker(flow.model),
             "mailbox": "sandbox",
-            "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
+            "search": search,
+            "local_fixture_intake": local_fixture_intake,
             "external_actions": "disabled",
             "document_coverage_available": True,
             "document_coverage_version": 2,
@@ -1000,7 +1022,8 @@ def create_app(
 
     @app.get("/api/cases")
     def list_cases(repository: Repo) -> list[dict[str, Any]]:
-        return repository.list_cases()
+        with repository.database.read_snapshot():
+            return repository.list_cases()
 
     def checked_portfolio(repository: CaseRepository, call: Any) -> dict[str, Any]:
         try:
@@ -1288,24 +1311,57 @@ def create_app(
         case_id = workflow.create_development_scenario()
         return app.state.repository.get_case_view(case_id)
 
+    def research_chat_available(case_id: str, actor: str) -> bool:
+        fixture_gate = getattr(app.state, 'local_research_available', None)
+        if fixture_gate is not None:
+            return bool(fixture_gate(case_id))
+        if resolved_auth_settings.mode != 'local' or not settings.goal_first_enabled():
+            return False
+        return bool(database.fetch_one("""SELECT 1
+            FROM sourcing_create_requests AS intake
+            JOIN cases ON cases.id=intake.case_id
+            JOIN working_briefs ON working_briefs.case_id=intake.case_id
+            WHERE intake.case_id=? AND intake.actor_id=? AND cases.data_label='user_supplied'""",
+            (case_id, actor)))
+
     @app.get("/api/cases/{case_id}")
     def get_case(case_id: str, repository: Repo, request: Request) -> dict[str, Any]:
-        view = repository.get_case_view(case_id)
-        view['ai_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id)
-        view['research_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='research_intake')
-        from saqr.workflows.goal_runner import GoalRunner
-        view['goal_first'] = GoalRunner(flow).project(case_id, request.state.principal.id, view)
-        if view['goal_first'] is not None:
-            view['lead_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='lead_decision')
-            review = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='lead_review')
-            if not review['can_send']:
-                view['lead_assistance']['can_send'] = False
-                view['lead_assistance']['label'] = 'Lead support review needs setup'
-                view['lead_assistance']['blockers'] += review['blockers']
-            if view['lead_assistance'].get('permission_review'):
-                view['lead_assistance']['permission_review']['tasks'] = ['lead_decision', 'lead_review']
-            view['brief_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='intake')
-        return view
+        with repository.database.read_snapshot():
+            view = repository.get_case_view(case_id)
+            view['ai_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id)
+            actor = request.state.principal.id
+            view['research_assistance'] = assistance_status(repository, flow.model, case_id, actor=actor, task='research_intake')
+            available = research_chat_available(case_id, actor)
+            if available or hasattr(app.state, 'local_research_available'):
+                view['local_research_available'] = available
+            if available:
+                research = view['research_assistance']
+                tasks = ['research_intake', 'research_plan', 'research_review']
+                if research['permission_review']:
+                    research['permission_review']['tasks'] = tasks
+                for task in tasks[1:]:
+                    status = assistance_status(repository, flow.model, case_id, actor=actor, task=task)
+                    research['can_send'] = research['can_send'] and status['can_send']
+                    for blocker in status['blockers']:
+                        if blocker not in research['blockers']:
+                            research['blockers'].append(blocker)
+                if research['blockers']:
+                    research['label'] = research['blockers'][0]['title']
+                view['research_chat'] = research_chat.project(repository, case_id, flow.model, actor)
+                view['research_online'] = research_online.project(repository, view, actor)
+            from saqr.workflows.goal_runner import GoalRunner
+            view['goal_first'] = GoalRunner(flow).project(case_id, request.state.principal.id, view)
+            if view['goal_first'] is not None:
+                view['lead_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='lead_decision')
+                review = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='lead_review')
+                if not review['can_send']:
+                    view['lead_assistance']['can_send'] = False
+                    view['lead_assistance']['label'] = 'Lead support review needs setup'
+                    view['lead_assistance']['blockers'] += review['blockers']
+                if view['lead_assistance'].get('permission_review'):
+                    view['lead_assistance']['permission_review']['tasks'] = ['lead_decision', 'lead_review']
+                view['brief_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='intake')
+            return view
 
     @app.get("/api/cases/{case_id}/engage/{supplier_id}")
     def engage_thread(case_id: str, supplier_id: str, repository: Repo, request: Request):
@@ -1464,6 +1520,45 @@ def create_app(
     def run_document_agent(case_id: str, agent: AgentSelector, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
         return analyse_document(repository,workflow.model,case_id,agent,payload.model_dump())
 
+    def require_research_chat(case_id: str, actor: str):
+        if not research_chat_available(case_id, actor):
+            raise HTTPException(status_code=404, detail='Explore chat is unavailable for this case.')
+
+    @app.post('/api/cases/{case_id}/agents/research/chat/reply')
+    def answer_research_chat(case_id: str, payload: research_chat.ResearchChatReply, repository: Repo, request: Request):
+        require_research_chat(case_id, request.state.principal.id)
+        actor = request.state.principal.id
+        return research_chat.reply(repository, case_id, flow.model, actor, payload.message)
+
+    @app.post('/api/cases/{case_id}/agents/research/chat/start')
+    def start_research_chat(case_id: str, payload: research_chat.ResearchChatApproval, background_tasks: BackgroundTasks, request: Request):
+        require_research_chat(case_id, request.state.principal.id)
+        result = research_chat.approve(flow, case_id, request.state.principal.id, payload)
+        if result['status'] in {'queued', 'running'} and not result.get('idempotent'):
+            background_tasks.add_task(flow.research.drive, case_id)
+        return result
+
+    @app.post('/api/cases/{case_id}/agents/research/chat/online')
+    def start_online_research(case_id: str, payload: research_online.CollectionApproval, background_tasks: BackgroundTasks,
+                              repository: Repo, request: Request):
+        require_research_chat(case_id, request.state.principal.id)
+        actor = request.state.principal.id
+        collection = SupplierCollection(database, reader=getattr(app.state, 'online_collection_reader', None))
+        result = research_online.start(repository, case_id, actor, payload, collection)
+        if not result.get('idempotent'):
+            background_tasks.add_task(research_online.drive, repository, case_id, actor, result, collection)
+        return {'status': 'accepted'}
+
+    @app.post('/api/cases/{case_id}/agents/research/chat/refine')
+    def refine_online_research(case_id: str, payload: research_online.Refinement, repository: Repo, request: Request):
+        require_research_chat(case_id, request.state.principal.id)
+        return research_online.refine(repository, case_id, request.state.principal.id, payload)
+
+    @app.post('/api/cases/{case_id}/agents/research/chat/lead', status_code=201)
+    def save_online_research_lead(case_id: str, payload: research_online.LeadSelection, repository: Repo, request: Request):
+        require_research_chat(case_id, request.state.principal.id)
+        return research_online.save_lead(repository, case_id, request.state.principal.id, payload)
+
     @app.post('/api/cases/{case_id}/agents/research/prepare')
     def prepare_research(case_id: str, payload: ResearchPrepare, workflow: Flow, request: Request):
         return workflow.research.prepare(case_id, payload.model_dump(), principal_id=request.state.principal.id)
@@ -1474,6 +1569,11 @@ def create_app(
         from saqr.storage.working_brief import workspace
         if workspace(database, case_id):
             body['automatic_public'] = False
+        local_research = getattr(app.state, 'local_research_available', None)
+        if local_research and local_research(case_id):
+            from saqr.model_service.readiness import require_assistance
+            for task in ('research_plan', 'research_review'):
+                require_assistance(app.state.repository, workflow.model, case_id, actor=request.state.principal.id, task=task)
         result = workflow.research.start(case_id, body, principal_id=request.state.principal.id)
         if result['status'] in {'queued', 'running'}:
             background_tasks.add_task(workflow.research.drive, case_id)

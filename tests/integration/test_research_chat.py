@@ -1,0 +1,328 @@
+"""Buyer-owned conversational research approval, tested without network access."""
+from time import monotonic, sleep
+
+import pytest
+
+from saqr.contracts.supplier_index import IndexControl
+
+from saqr.integrations.search.owned_index import SupplierIndexAdapter
+from saqr.model_service.providers.openai import OpenAIProvider
+from saqr.storage.database import json_text, read_json, utc_now
+from saqr.storage.supplier_index import SupplierIndex
+from saqr.workflows.market_research import ResearchFlow
+from saqr.workflows.supplier_collection import SupplierCollection
+
+from test_goal_first_intake import enable
+
+ORIGINAL = 'suupliers who cell branded cupcake'
+
+
+def prepare_case(client, monkeypatch):
+    actor = enable(client)
+    database = client.app.state.database
+    monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION', '.50')
+    monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION', '1.85')
+    flow = client.app.state.flow
+    flow.model = OpenAIProvider(base_url='https://api.openai.com', api_key='offline-fixture')
+    flow.search = SupplierIndexAdapter(database)
+    client.app.state.local_research_available = lambda _: True
+    active = database.fetch_one("SELECT id, config_json FROM operating_config_versions WHERE status='active'")
+    config = read_json(active['config_json'])
+    profile = dict(id='bakery-test', label='Bakery fixture test', kind='supplier_site', family='supplier',
+                   permission='permitted', permission_basis='Synthetic offline test source',
+                   category='Events & Hospitality', purchase='Branded cupcakes', area='Abu Dhabi',
+                   seed_urls=['https://bakery.example.org/cupcakes'])
+    config['integrations']['supplier_index'] = dict(enabled=True, category=profile['category'],
+                                                    purchase=profile['purchase'], area=profile['area'], sources=[profile])
+    database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?', (json_text(config), active['id']))
+    index = SupplierIndex(database)
+    index.save_profile(profile, actor=actor)
+    index.publish(profile['id'], dict(url=profile['seed_urls'][0], title='Example Bakery',
+                 text='Example Bakery offers branded cupcakes for delivery to Abu Dhabi.',
+                 supplier_name='Example Bakery', supplier_website='https://bakery.example.org/',
+                 captured_at=utc_now(), checked_at=utc_now()))
+    row = client.post('/api/sourcing-tasks', json={'goal': ORIGINAL, 'request_key':'enable-chat-case',
+                      'entry_intent':'specialist_task','entry_capability':'research'}).json()
+    return f'/api/cases/{row["id"]}', actor
+
+
+def test_chat_approval_binds_reply_spend_and_run_atomically(client, monkeypatch):
+    base, actor = prepare_case(client, monkeypatch)
+    route = base+'/agents/research/chat'
+    database = client.app.state.database
+    checkpoints = []
+    monkeypatch.setattr(ResearchFlow, 'drive', lambda flow, case: checkpoints.append(case))
+    original = client.get(base).json()
+    assert original['research_chat']['area'] == ''
+    assert original['research'] is None
+    assert client.post(route+'/reply', json={'message':'Dubai or Abu Dhabi'}).status_code == 409
+    reply = client.post(route+'/reply', json={'message':'Deliver in Abu Dhabi.'})
+    assert reply.status_code == 200, reply.text
+    saved = client.get(base).json()
+    chat = saved['research_chat']
+    assert chat['reply'] == 'Deliver in Abu Dhabi.' and chat['source_mode'] == 'public'
+    assert chat['blockers'] == [] and chat['original'] == ORIGINAL
+    assert saved['operating_budget']['limit_aed'] == '0'
+    assert saved['research'] is None
+    assert client.post(route+'/start',json={'expected_basis':chat['basis'],'terms_confirmed':False}).status_code==409
+    assert client.post(route+'/start',json={'expected_basis':'a'*64,'terms_confirmed':True}).status_code==409
+    assert not database.fetch_all('SELECT id FROM provider_data_approvals')
+    request = {'expected_basis':chat['basis'], 'terms_confirmed': True}
+    response = client.post(route+'/start',json=request)
+    assert response.status_code == 200, response.text
+    assert response.json()['status'] == 'queued'
+    repeated = client.post(route+'/start',json=request)
+    assert repeated.json()['idempotent'] is True and len(checkpoints) == 1
+    current = client.get(base).json()
+    assert current['research_chat'] is None and current['description'] == ORIGINAL
+    assert current['research']['state']['goal'].endswith('Deliver in Abu Dhabi.')
+    limits = current['research']['state']['limits']
+    assert limits['max_cost_aed'] == '2.00' and limits['max_requests'] == 20
+    assert current['operating_budget']['limit_aed'] == '2.00'
+    assert current['mandate']['allowed_actions'] == current['mandate']['allowed_recipients'] == []
+    assert database.fetch_all('SELECT tasks_json FROM provider_data_approvals') == [
+        {'tasks_json':'["research_plan","research_review"]'}]
+    assert not database.fetch_all('SELECT id FROM model_calls')
+    assert not database.fetch_all('SELECT id FROM outbox')
+
+
+def test_reviewed_shortlist_for_another_purchase_uses_its_exact_passage(client, monkeypatch):
+    _, actor = prepare_case(client, monkeypatch)
+    database = client.app.state.database
+    active = database.fetch_one("SELECT id, config_json FROM operating_config_versions WHERE status='active'")
+    config = read_json(active['config_json'])
+    index_config = config['integrations']['supplier_index']
+    area, purchase = 'Abu Dhabi', 'desk lamps'
+    profiles = [
+        dict(id=f'desk-lamps-{suffix}', label=name, kind='supplier_site', family='supplier',
+             permission='permitted', permission_basis='Synthetic example for an offline test',
+             category='Facilities', purchase=purchase, area=area, required_markers=[purchase],
+             seed_urls=[f'https://{suffix}.example.org/lamps'])
+        for suffix, name in [('clamp', 'Example Clamp Supplier'), ('standing', 'Example Standing Supplier')]
+    ]
+    refinement = {
+        'question': 'How should the lamp mount?',
+        'options': [
+            {'key':'clamp-mount', 'label':'Clamp mount', 'phrases':['with an adjustable clamp']},
+            {'key':'free-standing', 'label':'Free standing', 'phrases':['with a stable weighted base']},
+        ],
+    }
+    index_config.update(collection=True, live_approved=True, budget_window='desk-lamp-window',
+                        permission_basis='Reviewed test source scope', maintenance_budget_aed='0.03',
+                        request_cost_aed='0.001', mib_cost_aed='0.01', case_online_sources=profiles)
+    with pytest.raises(ValueError, match='existing reviewed case scope'):
+        IndexControl.model_validate({**index_config,'case_purchase_refinements':{'chairs':refinement}})
+    index_config['case_purchase_refinements'] = {purchase:refinement}
+    database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
+                     (json_text(config), active['id']))
+    passages = [
+        'Example Clamp Supplier offers desk lamps with an adjustable clamp for shared workstations.',
+        'Example Standing Supplier offers desk lamps with a stable weighted base for workstations.',
+    ]
+    now = utc_now()
+    index = SupplierIndex(database)
+    for profile, passage in zip(profiles, passages, strict=True):
+        index.save_profile(profile, actor=actor)
+        url, = profile['seed_urls']
+        document = index.publish(profile['id'], {
+            'url':url, 'title':profile['label'], 'text':passage, 'captured_at':now, 'checked_at':now,
+        })
+        job_id = profile['id']+'-completed'
+        database.execute('''INSERT INTO index_jobs
+            (id,request_key,source_id,source_version,config_id,budget_window,actor,status,input_json,usage_json,
+             deadline,reason,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+            (job_id,'explore-online-'+job_id,profile['id'],1,active['id'],'desk-lamp-window',actor,
+             'completed','{}','{}',now,'',now,now))
+        with database.transaction() as connection:
+            SupplierCollection._enqueue(connection, job_id, url, '', 0)
+            connection.execute("UPDATE index_urls SET status='inspected', result_json=? WHERE job_id=?",
+                               (json_text({'published_ids':[document]}),job_id))
+    created = client.post('/api/sourcing-tasks', json={
+        'goal':'Find suppliers for desk lamps in Abu Dhabi.','request_key':'lamp-research-chat',
+        'entry_intent':'specialist_task','entry_capability':'research',
+    }).raise_for_status().json()
+    base = '/api/cases/'+created['id']
+    route = base+'/agents/research/chat'
+    chat = client.get(base).raise_for_status().json()['research_chat']
+    assert chat['index_only'] and chat['provider'] is None
+    client.post(route+'/start',json={'expected_basis':chat['basis'],'terms_confirmed':False}).raise_for_status()
+    deadline = monotonic()+4
+    while monotonic() < deadline:
+        current = client.get(base).raise_for_status().json()['research_online']
+        if current and current['status']=='completed':
+            break
+        sleep(.02)
+    else:
+        pytest.fail('Reviewed lamp shortlist did not complete')
+    assert current['refinement']['question'] == refinement['question']
+    assert {option['value']:option['count'] for option in current['refinement']['options']} == {
+        'all':2, 'clamp-mount':1, 'free-standing':1,
+    }
+    key = current['basis']
+    rejected = client.post(route+'/refine',json={'expected_basis':key,'choice':'unsupported'})
+    assert rejected.status_code == 409 and 'Choose an option shown for this shortlist' in rejected.text
+    client.post(route+'/refine',json={'expected_basis':key,'choice':'clamp-mount'}).raise_for_status()
+    changed = client.get(base).raise_for_status().json()
+    assert changed['id'] == created['id']
+    lead, = changed['research_online']['sources']
+    assert lead['name'] == profiles[0]['label'] and lead['passage'] == passages[0]
+    saved = client.post(route+'/lead',json={'expected_basis':key,'lead_id':lead['id']}).raise_for_status().json()
+    final = client.get(base).raise_for_status().json()
+    assert final['agent_entries']['qualification']['first']['reference'] == saved['id']
+    proof, = final['evidence']
+    assert proof['passage'] == passages[0] and proof['source_uri'] == profiles[0]['seed_urls'][0]
+    assert proof['scope']=='candidate_only' and proof['evidence_status']=='unresolved'
+    assert len(database.fetch_all('SELECT id FROM index_jobs'))==len(profiles)
+    assert not database.fetch_all('SELECT id FROM model_calls')
+    assert not database.fetch_all('SELECT id FROM outbox')
+
+
+def test_reviewed_purchase_aliases_start_local_and_mixed_requests_stay_unstarted(client, monkeypatch):
+    _, actor = prepare_case(client, monkeypatch)
+    db = client.app.state.database
+    active = db.fetch_one("SELECT id,config_json FROM operating_config_versions WHERE status='active'")
+    config = read_json(active['config_json'])
+    index_config = config['integrations']['supplier_index']
+    aliases = {'ISO 9001': ['ISO9001'], 'branded shirts': ['shirts with our company logo']}
+    profiles = []
+    for ident, purchase in enumerate(aliases, 1):
+        profiles.append(dict(id=f'alias-supplier-{ident}', label=f'Reviewed supplier {ident}', kind='supplier_site',
+            family='supplier', permission='permitted', permission_basis='Checked test scope', category='Test services',
+            purchase=purchase, area='Abu Dhabi', seed_urls=[f'https://supplier-{ident}.example.com/'],
+            required_markers=[purchase]))
+    index_config.update(collection=True, live_approved=True, budget_window='alias-window',
+                        permission_basis='Reviewed test source scope', maintenance_budget_aed='0.03',
+                        request_cost_aed='0.001', mib_cost_aed='0.01', case_online_sources=profiles,
+                        case_purchase_aliases=aliases)
+    db.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?', (json_text(config), active['id']))
+    for profile in profiles:
+        SupplierIndex(db).save_profile(profile, actor=actor)
+    monkeypatch.setattr(ResearchFlow, 'drive', lambda *_: None)
+
+    cases = [
+        ('Find ISO9001 certification auditors in Abu Dhabi', True),
+        ('Find shirts with our company logo in Abu Dhabi', True),
+        ('Find ISO9001 auditors and branded shirts in Abu Dhabi', False),
+    ]
+    for number, (goal, usable) in enumerate(cases):
+        created = client.post('/api/sourcing-tasks', json={'goal':goal,'request_key':f'alias-search-{number}',
+            'entry_intent':'specialist_task','entry_capability':'research'}).raise_for_status().json()
+        base = f'/api/cases/{created["id"]}'
+        chat = client.get(base).raise_for_status().json()['research_chat']
+        assert chat['index_only'] is usable and chat['provider'] is None
+        start = client.post(base+'/agents/research/chat/start',
+                            json={'expected_basis':chat['basis'],'terms_confirmed':False})
+        if usable:
+            assert chat['blockers'] == [] and start.status_code == 200
+            assert client.get(base).json()['research']['state']['index_only'] is True
+        else:
+            assert len(chat['blockers']) == 1 and 'more than one reviewed purchase' in chat['blockers'][0]
+            assert start.status_code == 409 and client.get(base).json()['research'] is None
+    assert not db.fetch_all('SELECT id FROM index_jobs')
+    assert not db.fetch_all('SELECT id FROM model_calls')
+
+
+def test_failed_queue_rolls_back_permission_and_allowance(client, monkeypatch):
+    base, _ = prepare_case(client, monkeypatch)
+    route = base+'/agents/research/chat'
+    chat = client.post(route+'/reply',json={'message':'Abu Dhabi'}).json()
+
+    def fail(*args, **kwargs):
+        raise ValueError('Queue is unavailable')
+
+    monkeypatch.setattr(ResearchFlow,'start',fail)
+    r = client.post(route+'/start',json={'expected_basis':chat['basis'],'terms_confirmed':True})
+    assert r.status_code == 409 and r.json()['detail'] == 'Queue is unavailable'
+    view = client.get(base).json()
+    assert view['active_authority_version'] == 1
+    assert view['operating_budget']['limit_aed'] == '0'
+    assert view['research'] is None
+    assert not client.app.state.database.fetch_all('SELECT id FROM provider_data_approvals')
+
+
+def test_chat_uses_native_index_and_reaches_accounted_model_offline(client, monkeypatch):
+    from saqr.model_service.service import ModelUnavailable
+    base, _ = prepare_case(client, monkeypatch)
+    flow = client.app.state.flow
+    model_attempts = []
+
+    def offline_provider(request, *, capture_usage):
+        model_attempts.append(request)
+        raise ModelUnavailable('Offline test reached the provider boundary', attribution={'not_sent': True})
+
+    monkeypatch.setattr(flow.model._provider, '_complete', offline_provider)
+    chat = client.post(base+'/agents/research/chat/reply',json={'message':'Abu Dhabi, please.'}).json()
+    response = client.post(base+'/agents/research/chat/start',
+                           json={'expected_basis':chat['basis'],'terms_confirmed':True})
+    assert response.status_code == 200, response.text
+    research = client.get(base).json()['research']
+    assert research['state']['conversation'][0]['text'] == ORIGINAL
+    assert research['state']['conversation'][2]['text'] == 'Abu Dhabi, please.'
+    assert any(source['supplier_name']=='Example Bakery' for source in research['state']['sources'])
+    assert len(model_attempts)==1 and model_attempts[0].task=='research_plan', (research['status'], research['reason'], [(a['kind'], a.get('result',{}).get('error')) for a in research['actions']])
+    assert 'Example Bakery' in model_attempts[0].prompt
+    assert all(a['charged_aed']=='0' for a in client.get(base).json()['operating_budget']['reservations'])
+
+
+def test_bakery_source_review_finishes_with_renewed_approval_offline(client, monkeypatch):
+    import json
+    from io import BytesIO
+    from saqr.controls.provider_data import ProviderDataPermissions
+    from saqr.model_service.providers import openai_compatible as wire
+
+    base, actor = prepare_case(client, monkeypatch)
+    flow = client.app.state.flow
+    sent = []
+
+    class Response(BytesIO):
+        status = 200
+        headers = {'x-request-id': 'offline-bakery-run'}
+
+    def transport(request, *, timeout):
+        message = json.loads(request.data)
+        ctx = json.loads(message['messages'][1]['content'].split('\n', 1)[1])
+        schema = message['response_format']['json_schema']['schema']
+        if schema['required'] == ['items']:
+            if 'research_review' not in sent:
+                ProviderDataPermissions(flow.repository).approve(
+                    case_id=base.rsplit('/', 1)[1], provider_binding=flow.model.binding_id,
+                    tasks=['research_plan','research_review'], approved_by=actor, terms_confirmed=True,
+                    reason='Explicit second approval for the same constructed case, added during this offline test.')
+            sent.append('research_review')
+            result = {'items': {key:{'text_support':'supported','reason':'The authored source and buyer facts support this limited statement.'}
+                               for key in schema['properties']['items']['required']}}
+        else:
+            sent.append('research_plan')
+            source = next(row for row in ctx['sources'] if row.get('quote_refs'))
+            first = source['quote_refs'][0]['ref']
+            defaults = dict(coverage=[], coverage_updates=[], removals=[], findings=[], open_points=[],
+                            focus_area=ctx['plan'][0], focus_question='', revision_reason='', gaps=[], open_point_updates=[])
+            result = {**defaults,'action':{'kind':'finish'},'plan':ctx['plan'],
+                'rationale':'A public supplier page supports a provisional bakery lead. Order details remain unknown.',
+                'candidates':[{'candidate_ref':'','quote_ref':first,'name':'Example Bakery','website':'',
+                               'summary':'Example Bakery offers branded cupcakes for delivery to Abu Dhabi.',
+                               'claims':[],'questions':[],'fit':'potential'}],
+                'finding_updates':[],
+                'retrieval_assessment':{'retrieval_action_id':ctx['retrieval_receipt']['action_id'],
+                    'conditions':[{'request_key':r['key'],'area':ctx['plan'][0],'status':'missing','source_refs':[],
+                        'gap_owner':'public_source','reason':'The constructed offline report keeps this condition unresolved.'}
+                        for r in ctx['research_conditions']],
+                    'next_step':'partial','reason':'Limited authored source evidence.'}}
+            result = {k: result[k] for k in schema['required']}
+        return Response(json.dumps({'id':'authored-response-'+str(len(sent)), 'model':flow.model.model_id,
+            'choices':[{'finish_reason':'stop','message':{'content':json.dumps(result)}}],
+            'usage':{'prompt_tokens':100,'completion_tokens':50,'total_tokens':150}}).encode())
+
+    monkeypatch.setattr(wire, 'urlopen', transport)
+    chat = client.post(base+'/agents/research/chat/reply', json={'message':'Abu Dhabi'}).json()
+    start = client.post(base+'/agents/research/chat/start',json={'expected_basis':chat['basis'],'terms_confirmed':True})
+    assert start.status_code == 200, start.text
+    saved = client.get(base).json()
+    current = saved['research']
+    assert current['status']=='diminishing_returns', (sent,current['status'],current['reason'],current['actions'][-1].get('result'))
+    assert current['report']['review']['status']=='reviewed'
+    assert current['report']['review']['completed_items']==current['report']['review']['total_items']>0
+    assert [s['name'] for s in current['report']['suppliers']] == ['Example Bakery']
+    assert sent.count('research_plan')==1 and sent.count('research_review')>=1
+    assert all(a['status']=='settled' for a in saved['operating_budget']['reservations'])
+    assert current['state']['limits']['max_requests']==20 and not saved['messages']

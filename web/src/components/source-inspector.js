@@ -30,15 +30,18 @@ export function renderEvidenceSource(item, caseData) {
   const warning = sourceValidityWarning(item.valid_until);
   const validity = sourceValidityDate(item.valid_until);
   const supplier = caseData.suppliers?.find((record) => record.id === item.supplier_id);
+  const certificate = item.claim_key === 'registry_certificate_sector';
+  const officialPdf = certificate && /^https:\/\/accreditation\.eiac\.gov\.ae\/api\/return_pdf_file\?file_name=[A-Za-z0-9]+\.pdf#page=[0-9]+$/.test(item.source_uri || '');
+  const sourceLink = officialPdf ? `<p><a href="${escape(item.source_uri)}" target="_blank" rel="noopener noreferrer">Open official certificate ↗</a></p>` : '';
   return `<span class="eyebrow">SOURCE INSPECTOR</span><h2>${escape(humanClaim(item.claim_key))}</h2><p class="source-subtitle">${supplier ? `${escape(supplier.name)} · ` : ""}${escape(item.source_label)} · version ${item.version}</p><div class="source-verdict"><div><span>Recorded value</span><strong>${escape(valueText(item.value))}</strong></div><div><span>Evidence state</span><strong class="evidence-status ${escape(item.evidence_status)}">${escape(label(item.evidence_status))}</strong></div><div><span>Applies to</span><strong>${escape(item.scope)}</strong></div></div><div class="source-passage"><span class="eyebrow">RETAINED SOURCE PASSAGE</span><blockquote>${escape(item.passage)}</blockquote></div><h3 class="source-trace-title">Trace and validity</h3><dl class="source-details">${[
     ["Claim value", valueText(item.value)],
     ["Status", label(item.evidence_status)],
     ["Scope", item.scope],
     ["Observed", date(item.observed_at)],
-    ["Valid until", validity ? date(validity) : item.valid_until ? `Unrecognized date: ${item.valid_until}` : "Not recorded"],
+    [certificate ? "Recheck by" : "Valid until", validity ? date(validity) : item.valid_until ? `Unrecognized date: ${item.valid_until}` : "Not recorded"],
     ["Page", item.page || "Source location not recorded"],
     ["Access", item.confidentiality],
-  ].map(([term, value]) => `<dt>${term}</dt><dd>${escape(value)}</dd>`).join("")}</dl>${warning ? `<p class="source-warning">${escape(warning)}</p>` : ""}`;
+  ].map(([term, value]) => `<dt>${term}</dt><dd>${escape(value)}</dd>`).join("")}</dl>${sourceLink}${warning ? `<p class="source-warning">${escape(warning)}</p>` : ""}`;
 }
 
 export function renderDocumentSource(document) {
@@ -54,6 +57,7 @@ export function humanClaim(key) {
     valid_until: "Quotation validity",
     standard: "Product standard",
     quantity: "Quoted quantity",
+    registry_certificate_sector: "Official sector scope",
   };
   return names[key] || String(key || "Source claim").replaceAll("_", " ");
 }

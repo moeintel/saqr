@@ -3,11 +3,14 @@ from datetime import UTC, datetime, timedelta
 from contextlib import nullcontext
 import hashlib
 import gzip
+import re
 from decimal import Decimal
 from urllib.parse import urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
 from saqr.contracts.supplier_index import CollectionJob
 from saqr.integrations.search.common_crawl import archive_url, records
+from saqr.integrations.search.certificate_reader import MAX_CERTIFICATE_BYTES, REFERENCE, certificate_profile
+from saqr.integrations.search.directory_reader import MAX_DIRECTORY_BYTES, directory_detail_profile, directory_profile
 from saqr.integrations.search.public_web import public_url
 from saqr.storage.database import json_digest, json_text,read_json,utc_now
 from saqr.storage.repository import new_id
@@ -34,8 +37,14 @@ class SupplierCollection:
             if job.archive_manifest and (not job.fixture or profile.kind!='wider_web_archive'):
                 raise ValueError('Manual archive input is supported only by legacy offline fixtures')
             if not job.fixture and (not config.enabled or not config.collection or not config.live_approved): raise ValueError('Live collection is disabled')
+            if not job.fixture and not config.window_permits(profile.id):
+                raise PermissionError('The current collection window does not authorize this source')
             if not job.fixture and profile.kind=='trusted_hub' and not profile.required_markers:raise ValueError('Live hub collection needs reviewed content markers to detect source changes')
-            if (profile.category,profile.area,profile.language)!=(config.category,config.area,config.language): raise ValueError('Source is outside the active collection scope')
+            case_source = profile in config.case_online_sources
+            if case_source and (job.mode != 'source' or job.max_depth or job.max_domains != 1 or job.max_pages_per_domain != 1):
+                raise ValueError('Online case collection is limited to the reviewed public page')
+            if not case_source and (profile.category,profile.area,profile.language)!=(config.category,config.area,config.language):
+                raise ValueError('Source is outside the active collection scope')
             existing=connection.execute('SELECT * FROM index_jobs WHERE request_key=?',(job.request_key,)).fetchone()
             if existing:
                 if CollectionJob.model_validate(read_json(existing['input_json'])).model_dump()!=job.model_dump(): raise ValueError('Job key already belongs to different work')
@@ -202,7 +211,11 @@ class SupplierCollection:
                 connection.execute('UPDATE index_urls SET due_at=? WHERE id=?',(due,urlrow['id']))
                 return self.job(ident,connection)
             robots_current=bool(originrow and originrow['robots_checked_at'] and datetime.fromisoformat(originrow['robots_checked_at'])>datetime.now(UTC)-timedelta(hours=24))
-            required_bytes=0 if profile.kind=='wider_web_archive' else 862000 if spec.fixture else 350000 if robots_current else 512000
+            directory = directory_profile(profile) and profile in config.case_online_sources
+            directory_detail = directory_detail_profile(profile) and profile in config.case_online_sources
+            directory_certificate = certificate_profile(profile) and profile in config.case_online_sources
+            page_bytes = MAX_DIRECTORY_BYTES if directory else MAX_CERTIFICATE_BYTES if directory_certificate else 350000
+            required_bytes=0 if profile.kind=='wider_web_archive' else 862000 if spec.fixture else page_bytes if robots_current else 512000
             if remaining<required_bytes:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Byte allowance cannot cover the next bounded read' WHERE id=?",(ident,));return self.job(ident,connection)
             reserve=min(remaining,8388608 if profile.kind=='wider_web_archive' else required_bytes)
@@ -249,13 +262,31 @@ class SupplierCollection:
                 if deferred:
                     actual_requests=robots_requests
                     result={'sources':[],'links':[]}
+                elif directory_certificate:
+                    reference = next(marker for marker in profile.required_markers if re.fullmatch(REFERENCE, marker))
+                    result = reader.execute('directory_certificate', url=urlrow['url'],
+                                            directory={'name': profile.label, 'reference': reference})
+                elif directory or directory_detail:
+                    scope = {
+                        'area': profile.area, 'terms': profile.terms, 'markers': profile.required_markers,
+                    }
+                    if directory_detail:
+                        scope['name'] = profile.label
+                    result = reader.execute('directory_detail' if directory_detail else 'directory',
+                                            url=urlrow['url'], directory=scope)
                 else:result=reader.execute('read',url=urlrow['url'])
                 links=result.get('links',[])
+                if (directory or directory_detail or directory_certificate) and not deferred and not result.get('sources'):
+                    raise ValueError('Reviewed directory was not read at its recorded address')
+                fetched += result.get('response_bytes', 0)
+                bytes_known = 'response_bytes' in result
                 for source in result.get('sources',[]):
-                    fetched+=result.get('response_bytes',len(source.get('original_text',source['text']).encode()))
+                    if not bytes_known:
+                        fetched += len(source.get('original_text',source['text']).encode())
                     documents.append({'url':source['url'],'title':source['title'],'text':source['text'],
                         'original_text':source.get('original_text',''),'captured_at':utc_now(),'checked_at':utc_now(),
                         'extractor':source.get('extractor','recorded-public-text-v1'),
+                        'discovery':source.get('discovery',{}) if directory or directory_detail or directory_certificate else {},
                         'supplier_name':source.get('supplier_name',''),'supplier_website':source.get('supplier_website',''),
                         'parent_url':urlrow['parent_url'],'family':profile.family if urlsplit(source['url']).hostname in profile.named_hosts else 'supplier'})
         except Exception as exc:
@@ -292,6 +323,7 @@ class SupplierCollection:
                 usage['reserved_cost_aed']=str(Decimal(usage.get('reserved_cost_aed','0'))-cost_reserve)
                 actual_cost=Decimal(0) if spec.fixture else config.request_cost_aed*actual_requests+config.mib_cost_aed*Decimal(fetched)/1048576
                 usage['cost_aed']=str(Decimal(usage.get('cost_aed','0'))+actual_cost)
+            published_ids = []
             if admitted and (not error or archive_partial) and current['deadline']>utc_now():
                 try:self.index.require_storage(connection, 131072 + sum(len(json_text(d).encode())*8 for d in documents) + min(100,len(links))*16384)
                 except ValueError as exc:error=str(exc)
@@ -300,7 +332,9 @@ class SupplierCollection:
                         try:
                             if any(marker.casefold() not in doc['text'].casefold() for marker in profile.required_markers):
                                 raise ValueError('Reviewed source markers changed; import quarantined')
-                            self.index.publish(profile.id,doc,connection=connection,source_version=profile.version);usage['published']+=1
+                            document_id = self.index.publish(profile.id,doc,connection=connection,source_version=profile.version)
+                            published_ids.append(document_id)
+                            usage['published'] += 1
                         except ValueError as exc:
                             error='Source record rejected: '+str(exc)[:200];usage['failures']+=1
                     relevant=any(term.casefold() in doc['text'].casefold() for doc in documents for term in profile.terms)
@@ -318,7 +352,8 @@ class SupplierCollection:
                             except ValueError:continue
             status='partial' if error or not admitted or current['deadline']<=utc_now() else 'queued'
             if current['status'] in {'paused','stopped'}:status=current['status']
-            connection.execute('UPDATE index_urls SET status=?,result_json=? WHERE id=?',('failed' if error else 'queued' if deferred and admitted else 'inspected' if admitted else 'discarded',json_text({'error':error,'documents':len(documents),'bytes':fetched}),urlrow['id']))
+            connection.execute('UPDATE index_urls SET status=?,result_json=? WHERE id=?',('failed' if error else 'queued' if deferred and admitted else 'inspected' if admitted else 'discarded',json_text({'error':error,'documents':len(documents),'bytes':fetched,
+                    **({'published_ids':published_ids} if published_ids else {})}),urlrow['id']))
             connection.execute('UPDATE index_jobs SET status=?,reason=?,usage_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?',
                 (status,error or ('Late result retained as history; publication fenced' if not admitted else ''),json_text(usage),utc_now(),ident))
             connection.execute('UPDATE index_origins SET lease_token=NULL,lease_until=NULL WHERE origin=? AND lease_token=?',(origin_key,token))

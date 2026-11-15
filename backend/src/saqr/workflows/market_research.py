@@ -423,7 +423,7 @@ class ResearchFlow:
                      'provisional': not bool(self.repository.requirement_versions(case_id)[-1]['requirements']),
                      'mode': mode, 'source_mode':source_mode, 'target_supplier_count':payload.get('target_supplier_count'), 'language':case['language'], 'category_group': payload.get('category_group') or previous.get('category_group') or case['category'],
                      'specific_purchase': payload.get('specific_purchase', previous.get('specific_purchase','')),
-                     'intake': previous.get('intake'), 'conversation': previous.get('conversation', []),
+                     'intake': previous.get('intake'), 'conversation': previous.get('conversation', payload.get('_chat_turns', [])),
                      'region_suggestion': previous.get('region_suggestion',''), 'plan_history': previous.get('plan_history', []) + ([{'at':utc_now(),'before':previous['plan'],'after':[],'reason':'Buyer started a fresh investigation.'}] if previous.get('plan') else []), 'findings': [], 'open_points': [], 'draft_changed':False,
                      'source_policy': policy_snapshot(self.repository.requirement_versions(case_id)[-1]['requirements'],goal),
                      'directory_actor_id':principal_id, 'directory_invalidated':False,
@@ -439,7 +439,7 @@ class ResearchFlow:
             if isinstance(self.search, DisabledSearchAdapter) and not (principal_id and self.model.kind!="unavailable"):
                 status = 'internal_only' if saved_sources or self.repository.suppliers(case_id) else 'unavailable'
                 reason = 'Internal records reviewed. External search is not connected; wider market coverage and current supplier suitability remain unconfirmed.'
-            elif self.model.kind == "unavailable":
+            elif self.model.kind == "unavailable" and not payload.get('_index_only'):
                 status, reason = 'unavailable', 'The research model is not connected. You can still review saved suppliers and sources.'
             if mode=='suppliers' and 'source_mode' in payload and (getattr(self.search,'local',False) or goal_mode):
                 from saqr.workflows.unified_research import initialize
@@ -994,6 +994,9 @@ class ResearchFlow:
                 if phase in timeout_phases:
                     reason='The model request reached its original deadline '+timeout_phases[phase]+'. No complete answer was accepted. Known and uncertain usage remain counted; no automatic retry ran.'
                     result.update(notice=reason,operational_block='model_timeout')
+                elif attribution.get('publication_permission_failed'):
+                    reason='The original AI data approval no longer matched the case when the reply returned. The reply was withheld and the saved evidence is unchanged.'
+                    result.update(notice=reason, operational_block='publication_permission', received_response=True)
                 elif attribution.get('response_json_failed'):
                     label=('intake answer' if intake else 'source-scan answer' if reviewing and (pending or {}).get('review_stage')=='scan'
                         else 'review answer' if reviewing else 'draft')

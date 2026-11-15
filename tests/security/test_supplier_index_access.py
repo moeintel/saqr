@@ -58,12 +58,17 @@ def test_configuration_removal_revokes_source_access_atomically(tmp_path):
 def test_collection_scope_cannot_expand_by_disabling_index_search(tmp_path):
     client=client_for(tmp_path)
     _,csrf=sign_in(client,'owner','workspace_admin','operator','release_owner')
-    base=active_config(client,csrf)['config'];headers={'X-CSRF-Token':csrf}
+    active=active_config(client,csrf)
+    base=active['config'];headers={'X-CSRF-Token':csrf}
     base['integrations']['supplier_index']={'enabled':False,'public_read':True,'area':'London','live_approved':True,'permission_basis':'Synthetic guard test','budget_window':'guard-test'}
     draft=client.post('/api/settings/configurations',json={'config':base,'reason':'Scope bypass regression test'},headers=headers)
     assert draft.status_code==201
-    validation=client.post('/api/settings/configurations/'+draft.json()['id']+'/validate',headers=headers).json()['validation']
-    assert not validation['valid'] and any('pilot' in error for error in validation['errors'])
+    path='/api/settings/configurations/'+draft.json()['id']
+    validation=client.post(path+'/validate',headers=headers).json()['validation']
+    assert not validation['valid']
+    assert 'The supplier index must match the reviewed scope for this release.' in validation['errors']
+    assert client.post(path+'/activate',headers=headers).status_code==409
+    assert active_config(client,csrf)['id']==active['id']
 
 
 def test_single_role_collection_operator_can_read_start_and_control(tmp_path):

@@ -329,3 +329,51 @@ test('all five roles use the approved rail hierarchy while current persona and r
   assert.equal(hero.includes('Web search'),stage==='research');assert.equal(hero.includes('Supplier email'),stage==='outreach');
  }
 });
+
+test('Explore distinguishes text intake and local fixture coverage from AI and live web search',()=>{
+ const health={goal_first_entry:true,local_fixture_intake:true,model_configured:false,
+  search:{provider:'supplier_index',configured:true,mode:'fixture_index',scope:{purchase:'Research robot arms',area:'Abu Dhabi'}}};
+ const lobby=renderAgentLobby([],'research',{},health);
+ assert.match(lobby,/AI assistance[\s\S]*Not set up/);
+ assert.match(lobby,/Supplier index[\s\S]*Local demo only[\s\S]*Research robot arms · Abu Dhabi/);
+ assert.doesNotMatch(lobby,/Web search|type="file"/);
+ const research=renderResearch({...data,research_assistance:{can_send:false}},health);
+ assert.match(research,/type="submit" class="button button-primary" disabled>Start research/);
+ assert.match(research,/Your request is saved. This local workspace cannot run supplier research/);
+});
+
+test('a local buyer can start Explore after the native approval and spending checks',()=>{
+ const health={local_fixture_intake:true,model_configured:true,
+  search:{configured:true,mode:'local_index',scope:{purchase:'Branded cupcakes',area:'Abu Dhabi'}}};
+ const buyerCase={...data,local_research_available:true};
+ const blocked=renderResearch({...buyerCase,research_assistance:{can_send:false}},health);
+ assert.match(blocked,/Review AI setup to start research/);
+ assert.match(blocked,/disabled>Start research/);
+ const ready=renderResearch({...buyerCase,research_assistance:{can_send:true}},health);
+ assert.match(ready,/button-primary" >Start research/);
+ assert.match(ready,/Public index coverage: Branded cupcakes · Abu Dhabi/);
+ assert.doesNotMatch(ready,/Research runs are disabled/);
+});
+
+test('Explore handles the missing delivery area and bounded approval in the conversation',()=>{
+ const chat={original:'suupliers who cell branded cupcake',area:'',reply:null,
+  public_scope:{purchase:'Branded cupcakes',area:'Abu Dhabi'},source_mode:'public',purchase:'Branded cupcakes',
+  provider:'api.openai.com',model:'gpt-6-luna',cap_aed:'2.00',basis:'a'.repeat(64),blockers:[]};
+ const question=renderResearch({...data,research_chat:chat});
+ assert.match(question,/Where should the suppliers deliver\?/);
+ assert.match(question,/research-chat-reply/);
+ assert.match(question,/aria-label="Suggested replies"[\s\S]*form="research-chat-reply" name="suggestion" formnovalidate value="Deliver in Abu Dhabi"[\s\S]*id="research-chat-reply"/);
+ assert.match(question,/aria-expanded="true">Hide details/);
+ assert.doesNotMatch(question,/id="research-start-form"|id="research-prepare-form"|Approve &amp; search/);
+ const approval=renderResearch({...data,research_chat:{...chat,area:'Abu Dhabi',reply:'Deliver in Abu Dhabi'}});
+ assert.match(approval,/Deliver in Abu Dhabi/);
+ assert.match(approval,/Search for suppliers in Abu Dhabi/);
+ assert.match(approval,/Saved pages in the approved public supplier index/);
+ assert.match(approval,/Up to AED 2.00/);
+ const outOfScope=renderResearch({...data,research_chat:{...chat,area:'Abu Dhabi',original:'Branded shirts',purchase:'',source_mode:'saved'}});
+ assert.match(outOfScope,/Saved cases and your supplier directory/);
+ assert.match(outOfScope,/Public search is unavailable for this request/);
+ assert.match(outOfScope,/Check saved records in Abu Dhabi/);
+ assert.match(approval,/Approve &amp; search/);
+ assert.match(approval,/name="terms" required/);
+});

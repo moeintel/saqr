@@ -6,6 +6,9 @@ from saqr.api.app import create_app
 from saqr.controls.identity import AuthSettings,SESSION_COOKIE,CSRF_COOKIE
 from saqr.controls.local_accounts import LocalAccounts,LoginRejected,LOCAL_ISSUER,LOGIN_COOKIE,HASHER
 from saqr.controls import local_accounts as local
+from saqr.model_service.service import UnavailableModelService
+from saqr.storage.database import json_text, read_json
+from saqr.storage.supplier_index import SupplierIndex
 
 PASS='amber orchard quiet harbor'
 ORIGIN='http://127.0.0.1:4310'
@@ -52,6 +55,73 @@ def test_local_account_uses_no_email_and_buyer_only(client):
     assert 'HttpOnly' in session and 'SameSite=strict' in session and 'Secure' not in session and 'Domain=' not in session
     assert response.headers['cache-control']=='no-store'
     assert LOGIN_COOKIE not in client.cookies
+
+
+def test_normal_local_buyer_can_start_reviewed_explore_without_fixture_gate(client):
+    actor = create(client)
+    app = client.app
+    assert not hasattr(app.state, 'local_research_available')
+    database = app.state.database
+    app.state.settings.ensure_initial_config(actor)
+    row = database.fetch_one("SELECT id,config_json FROM operating_config_versions WHERE status='active'")
+    config = read_json(row['config_json'])
+    config['goal_first_entry'] = True
+    profile = {
+        'id':'reviewed-desk-lamps', 'label':'Example Desk Lamps', 'kind':'supplier_site', 'family':'supplier',
+        'permission':'permitted', 'permission_basis':'Synthetic source for native Explore test',
+        'purchase':'desk lamps', 'area':'Abu Dhabi', 'category':'Facilities',
+        'seed_urls':['https://lamps.example.org/abu-dhabi'], 'required_markers':['desk lamps'],
+    }
+    config['integrations'].setdefault('supplier_index', {}).update(
+        enabled=True, collection=True, live_approved=True, permission_basis='Reviewed synthetic scope',
+        budget_window='local-explore-test', maintenance_budget_aed='0.03', request_cost_aed='0.001',
+        mib_cost_aed='0.01', case_online_sources=[profile],
+    )
+    database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',(json_text(config),row['id']))
+    SupplierIndex(database).save_profile(profile, actor=actor)
+
+    folder = database.path.parent
+    app = create_app(database_path=database.path,document_path=folder/'documents',
+                     mailbox_path=folder/'mail',web_path=folder/'missing',
+                     auth_settings=app.state.auth_settings,model_service=UnavailableModelService())
+    client = TestClient(app,base_url=ORIGIN,client=('127.0.0.1',50000))
+    assert sign_in(client).status_code == 200
+    headers = {'Origin':ORIGIN,'X-CSRF-Token':client.cookies.get(CSRF_COOKIE)}
+    created = client.post('/api/sourcing-tasks', headers=headers, json={
+        'goal':'Find desk lamps', 'request_key':'local-explore-native', 'entry_intent':'specialist_task',
+        'entry_capability':'research',
+    }).raise_for_status().json()
+    base = '/api/cases/'+created['id']
+    route = base+'/agents/research/chat'
+    initial = client.get(base).raise_for_status().json()
+    assert initial['local_research_available'] and initial['research_chat']['area'] == ''
+    assert client.post(route+'/reply',json={'message':'Abu Dhabi'}).status_code == 403
+    accepted = client.post(route+'/reply',headers=headers,json={'message':'Abu Dhabi'}).raise_for_status().json()
+    assert accepted['area'] == 'Abu Dhabi' and accepted['index_only']
+    started = client.post(route+'/start',headers=headers,json={
+        'expected_basis':accepted['basis'], 'terms_confirmed':False,
+    })
+    assert started.status_code == 200, started.text
+    current = client.get(base).raise_for_status().json()
+    assert current['research']['state']['index_only']
+    assert current['research_online'] is None
+
+    local.local_operator(database,'moe',enabled=True)
+    current = client.get(base).raise_for_status().json()
+    assert current['research_online']['status'] == 'available'
+    assert current['research_online']['offer_sources'][0]['url'] == profile['seed_urls'][0]
+    assert not database.fetch_all('SELECT id FROM index_jobs')
+    assert not database.fetch_all('SELECT id FROM model_calls')
+    assert not database.fetch_all('SELECT id FROM outbox')
+
+    unsigned = TestClient(app,base_url=ORIGIN,client=('127.0.0.1',50001))
+    assert unsigned.get(base).status_code == 401
+    local.local_operator(database,'moe',enabled=False)
+    online = current['research_online']
+    assert client.post(route+'/online',headers=headers,json={
+        'expected_basis':online['basis'],'expected_offer':online['offer_basis'],
+    }).status_code == 403
+    assert not database.fetch_all('SELECT id FROM index_jobs')
 
 
 def test_password_storage_and_policy(client):

@@ -62,7 +62,12 @@ def install_goal_first_routes(app):
     def create(payload: SourcingCreate, request: Request):
         if not app.state.settings.goal_first_enabled():
             raise HTTPException(status_code=409, detail='Goal-first entry is not active. Existing cases remain available.')
-        ident = SourcingEntry(repository).create(payload, request.state.principal.id)
+        local_intake = app.state.local_fixture_intake
+        if local_intake and payload.has_initial_attachments:
+            raise HTTPException(status_code=422, detail='This local workspace can save text requests only.')
+        ident = SourcingEntry(repository).create(
+            payload, request.state.principal.id, local_fixture_intake=local_intake,
+        )
         view = repository.get_case_view(ident)
         view['goal_first'] = SourcingEntry(repository).projection(ident)
         return view

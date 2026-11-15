@@ -39,6 +39,26 @@ def codes(status):
     return {b['code'] for b in status['blockers']}
 
 
+def test_case_view_uses_one_read_snapshot_for_assistance(client, monkeypatch):
+    from saqr.model_service import readiness
+
+    repository = client.app.state.repository
+    case_id = create_case(repository)
+    snapshots = []
+    check = readiness._assistance_status
+
+    def observe(repo, *args, **kwargs):
+        with repo.database.read_snapshot() as connection:
+            snapshots.append(connection)
+            return check(repo, *args, **kwargs)
+
+    monkeypatch.setattr(readiness, '_assistance_status', observe)
+    response = client.get(f'/api/cases/{case_id}')
+    assert response.status_code == 200
+    assert response.json()['id'] == case_id
+    assert len(snapshots) >= 2 and all(connection is snapshots[0] for connection in snapshots)
+
+
 @pytest.mark.parametrize('code',['session_closed','validation_only','session_inputs_changed','session_busy'])
 def test_execution_scope_blocks_before_turn_permission_or_money(repository, setup, code):
     case,actor,model,provider=setup
@@ -246,3 +266,31 @@ def test_invalid_price_is_not_treated_as_free(repository, setup, monkeypatch, pr
     status=assistance_status(repository,model,case,actor=actor)
     assert 'model_pricing' in codes(status) and not status['can_send']
     assert provider.calls==0
+
+
+@pytest.mark.parametrize('change', ['renewed', 'revoked', 'changed_source'])
+def test_in_flight_response_checks_its_original_provider_approval(repository, setup, monkeypatch, change):
+    case, actor, model, provider = setup
+    first = approve(repository, case, actor, model)
+    complete = provider.complete
+
+    def during_response(req):
+        result = complete(req)
+        if change == 'changed_source':
+            repository.database.execute('UPDATE cases SET description=? WHERE id=?', ('New case data', case))
+        second = approve(repository, case, actor, model)
+        assert second['id'] != first['id']
+        if change == 'revoked':
+            ProviderDataPermissions(repository).revoke(first['id'], actor)
+        return result
+
+    monkeypatch.setattr(provider, 'complete', during_response)
+    with acting_as(actor):
+        if change == 'renewed':
+            result = model.complete(request(case), operation_key='approved-in-flight')
+            assert result.content
+        else:
+            with pytest.raises(ModelUnavailable, match='output withheld') as error:
+                model.complete(request(case), operation_key='approved-in-flight')
+            assert error.value.attribution['provider_outcome'] == 'response'
+    assert provider.calls == 1

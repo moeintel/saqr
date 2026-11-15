@@ -130,3 +130,44 @@ test('pre-dispatch Research blocks remain visible in the chat without fabricated
  const active=renderResearch({...data,research:research('running')},health);
  assert.doesNotMatch(active.slice(active.indexOf('id="research-conversation-scroll"'),active.indexOf('id="research-pending"')),/saved work and usage remain/);
 });
+
+test('a partial run shows the lead and count in chat, keeping the verbatim source in the record',()=>{
+ const record=research('failed',{deadline:'2000-01-01T00:00:00Z',findings:[{statement:'Raw source text stays in the record',source_id:'source'}],sources:[{id:'source',type:'page'}]});
+ record.reason='This research action could not be completed.';
+ record.report={request:{area:'Abu Dhabi',unknowns:[],allowance:{limits:{max_requests:20}}},review:{status:'incomplete',completed_items:12,total_items:14},
+    status:'blocked',suppliers:[{name:'Example Bakery',source_id:'source',origin:'public',status:'Provisional',gaps:['Confirm delivery <terms>'],service_evidence:'Raw source text stays in the record'}],requirements:[],coverage:{activities:[],limitations:[]},recommendation:{},findings:[]};
+ record.state.specific_purchase='Branded cupcakes';
+ record.state.location='Abu Dhabi';
+ const budget={needs_reconciliation:true,reservations:[{status:'uncertain',reserved_aed:'0.065032'}]};
+ const assistance={can_send:false,blockers:[{code:'budget_uncertain',title:'Earlier charges need review'}]};
+ const html=renderResearch({...data,research:record,local_research_available:true,operating_budget:budget,research_assistance:assistance},{...health,goal_first_entry:true});
+ const [chat,work]=html.split('<aside class="agent-work-column');
+ assert.match(chat,/Example Bakery/);assert.match(chat,/Source review incomplete · 12 of 14/);
+ assert.match(chat,/Branded cupcakes for Abu Dhabi/);
+ assert.match(chat,/id="research-fresh-form"/);assert.match(chat,/aria-label="Review new search"/);
+ assert.match(chat,/Explore the evidence/);
+ assert.match(chat,/Start a fresh search/);
+ assert.doesNotMatch(chat,/Raw source text|earlier.*charge|0\.065032/i);
+ assert.match(work,/id="research-run-usage"[\s\S]*Earlier AI charge needs review[\s\S]*0\.065032 reserved/);
+ assert.match(work,/Raw source text stays in the record/);
+ assert.match(work,/class="explore-map-node" data-research-source="source"/);
+ assert.match(work,/aria-controls="explore-gaps-0" aria-expanded="false"/);
+ assert.match(work,/Confirm delivery &lt;terms&gt;/);
+});
+
+
+test('Explore renders a reviewed choice and its exact passage for an additional purchase',()=>{
+  const basis='a'.repeat(64);
+  const html=renderResearch({...data,research:research('diminishing_returns'),research_online:{
+    scope:'desk lamps',area:'Abu Dhabi',status:'completed',basis,checks:[],
+    refinement:{question:'How should the lamp mount?',choice:'clamp-mount',
+      options:[{value:'all',label:'Show all leads',count:2},{value:'clamp-mount',label:'Clamp mount',count:1}]},
+    sources:[{id:'index_document_aabbccddeeff0011',name:'Example Clamp Supplier',kind:'supplier',
+      url:'https://clamp.example.org/lamps',passage:'Desk lamps with an adjustable clamp for shared workstations.',
+      checked_at:'2026-11-15T01:00:00Z'}],
+  }},health);
+  assert.match(html,/How should the lamp mount\?/);
+  assert.match(html,/name="choice" value="clamp-mount" required\s+checked/);
+  assert.match(html,/Desk lamps with an adjustable clamp for shared workstations/);
+  assert.match(html,/data-online-lead="index_document_aabbccddeeff0011"/);
+});

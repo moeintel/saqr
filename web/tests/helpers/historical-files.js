@@ -43,7 +43,17 @@ export function beforeFallCourseMap(){
  assert.equal(hash(bytes),'2192fc0f7e58928e5e57e2ef4cb81c5f6b4cf4ebdf69544cbc0c4df1d5607267','exact course map before Fall proposal alignment');
  return bytes;
 }
+// Explore changed these live modules. Dated checks retain their exact bytes from 2b170e44.
+const explorePredecessors={
+  'web/src/components/source-inspector.js': {file:'docs/history/governance/explore-4363/before/web/src/components/source-inspector.js.gz',sha256:'62bc3f6a2e48e975aafa6e2822d8d09a273ad5e0120ee148639867f9e1b375d9',gzip:true},
+  'tests/security/test_local_identity.py': {file:'docs/history/governance/explore-4363/before/tests/security/test_local_identity.py.gz',sha256:'4a3096397aac71cd2ca017763920a192ba91ac2eb6baa3572766015db0ea0ccb',gzip:true},
+  'tests/security/test_supplier_index_access.py': {file:'docs/history/governance/explore-4363/before/tests/security/test_supplier_index_access.py.gz',sha256:'593faa2aa4bb1439659c2d9a3097d6210748d3da09d43a19e41a1bdc3043f3bc',gzip:true},
+  'backend/src/saqr/workflows/supplier_collection.py': {file:'docs/history/governance/explore-4363/before/backend/src/saqr/workflows/supplier_collection.py.gz',sha256:'2f867f400ef6789ad63b204166710c20db6238d5b0e515cd3f7a2d9c5b57e643',gzip:true},
+  'backend/src/saqr/contracts/supplier_index.py': {file:'docs/history/governance/explore-4363/before/backend/src/saqr/contracts/supplier_index.py.gz',sha256:'a3e4e35902e733ff24cee8907f5d500211b1661e8d661e1b8b521e432635b10d',gzip:true},
+  'backend/src/saqr/integrations/search/reader.py': {file:'docs/history/governance/explore-4363/before/backend/src/saqr/integrations/search/reader.py.gz',sha256:'988883bc9ee2d153061b04d116a9b94775b475c2bcbc3b88cd8e4277c2ad9768',gzip:true},
+};
 const retainedInputs={
+  ...explorePredecessors,
   'web/src/components/saved-search.js': {file:'docs/history/governance/portfolio-centre-2026-11-12/before/saved-search.js',sha256:'2ea8aaf606bede3e41b7dce288dc95b239a7aa6002a488b4fe25844f717640a1'},
   'web/tests/directory.test.js': {file:'docs/history/governance/portfolio-centre-2026-11-12/before/directory.test.js',sha256:'62ae1514087b17e7c1abe6c546ff4ebb94d623d461dfe132db223441539f4ef9'},
   // The approved sidebar rename preserves the exact test input used by dated audits.
@@ -244,6 +254,18 @@ const retainedInputs={
   "backend/src/saqr/controls/local_accounts.py": {"file": "docs/history/governance/implementation/goal-first-local-2026-10-27/before/backend/src/saqr/controls/local_accounts.py", "sha256": "3ddbc6a5407bbcc99a4b18c8aefbad45b3a616fff054c1a56127570a9be66cd8"}
 };
 
+function readRetained(name, entry){
+  const stored=readFileSync(new URL(entry.file,root));
+  const bytes=entry.gzip?gunzipSync(stored):stored;
+  assert.equal(hash(bytes),entry.sha256,name+' exact historical input');
+  return bytes;
+}
+
+export function beforeExplore(name){
+  assert.ok(Object.hasOwn(explorePredecessors,name), name+' exact pre-Explore input available');
+  return readRetained(name,explorePredecessors[name]);
+}
+
 function source(index){
   if(payloads.has(index))return payloads.get(index);
   const ref=data.sources[index];let bytes;
@@ -286,9 +308,7 @@ export function snapshot(name){
         const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
         return encoding?bytes.toString(encoding):bytes;
       }
-      const retainedBytes=readFileSync(new URL(retained.file,root));
-      const bytes=retained.gzip?gunzipSync(retainedBytes):retainedBytes;
-      assert.equal(hash(bytes),retained.sha256,key+' exact historical input');
+      const bytes=readRetained(key,retained);
       const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
       return encoding?bytes.toString(encoding):Buffer.from(bytes);
     }

@@ -1,0 +1,71 @@
+import { escapeHtml as e } from '../comparisons/table.js';
+import { renderChatInput, renderMessage } from './conversation.js';
+
+export async function startSavedResearch(api, id, chat, onStart = () => {}) {
+  if (chat?.index_only !== true || !chat.area || chat.blockers?.length !== 0 || !chat.basis) return false;
+  onStart();
+  await api.approveResearchChat(id, {expected_basis:chat.basis, terms_confirmed:false});
+  return true;
+}
+
+export function researchChatTurns(chat, values) {
+  const question = renderMessage('research', values, '<p>Where should the suppliers deliver?</p>',
+    {key:'explore-delivery-question'});
+  return renderMessage('research', values, '<p>'+e(chat.original)+'</p>', {buyer:true,key:'explore-original'})
+    + (!chat.area || chat.reply ? question : '')
+    + (chat.reply ? renderMessage('research', values, '<p>'+e(chat.reply)+'</p>',
+        {buyer:true,key:'explore-delivery-answer'}) : '');
+}
+
+export function renderResearchApproval(chat, values, stopped) {
+  if (stopped) return '';
+  const sources = {
+    public:'Saved pages in the approved public supplier index.',
+    case:'Permitted evidence in this case.',
+    private:'Permitted records in your supplier directory.',
+    saved:chat.purchase?'Saved cases, your supplier directory and matching pages in the public index.':'Saved cases and your supplier directory.',
+    all:'Permitted saved cases, supplier records and matching pages in the public index.',
+  };
+  const scope = chat.public_scope;
+  const publicGap = scope && !chat.purchase && ['saved','all'].includes(chat.source_mode);
+  if (chat.area && chat.index_only && !chat.blockers.length) return renderMessage('research',values,`<form id="research-chat-approval" class="explore-chat-approval explore-approval-card">
+    <h3>Check saved records in ${e(chat.area)}?</h3>
+    <p>I’ll check saved cases and the supplier directory first. This uses no AI or online requests.</p>
+    <input type="hidden" name="basis" value="${e(chat.basis)}">
+    <button type="submit" class="button button-primary">Check saved records</button>
+    <p class="form-error" role="alert" hidden></p>
+  </form>`,{key:'explore-approval',status:'approval'});
+  if (chat.area && !chat.blockers.length) return renderMessage('research',values,`<form id="research-chat-approval" class="explore-chat-approval explore-approval-card">
+      <h3>${publicGap?'Check saved records':'Search for suppliers'} in ${e(chat.area)}?</h3>
+      <p>I’ll look for ${chat.purchase?e(chat.purchase.toLowerCase()):'matches for your request'} and check the evidence.</p>
+      <dl class="explore-approval-plan">
+        <div><dt>Where</dt><dd>${sources[chat.source_mode]||sources.saved}${publicGap?` <span class="explore-scope-note">Public search is unavailable for this request. The index covers ${e(scope.purchase.toLowerCase())} in ${e(scope.area)} only.</span>`:''}</dd></div>
+        <div><dt>Limits</dt><dd><strong>Up to AED ${e(chat.cap_aed)}</strong> · 20 requests · 30 min</dd></div>
+      </dl>
+      <label class="explore-chat-consent"><input type="checkbox" name="terms" required> <span>I approve sharing my request, delivery area, relevant requirements and eligible public evidence with OpenAI for this search and review. Private records stay local.</span></label>
+      <div class="explore-approval-footer"><p class="small-note">${e(chat.model)} · Permission for this case and use expires in 1 hour · <a href="https://openai.com/policies/services-agreement/" target="_blank" rel="noopener noreferrer">OpenAI API terms ↗</a></p>
+      <button type="submit" class="button button-primary">Approve &amp; search</button></div>
+      <input type="hidden" name="basis" value="${e(chat.basis)}">
+      <p class="form-error" role="alert" hidden></p>
+    </form>`,{key:'explore-approval',status:'approval'});
+  if (chat.blockers.length) return renderMessage('research',values,`<h3>Search needs attention</h3><ul>${chat.blockers.map(item=>`<li>${e(item)}</li>`).join('')}</ul>`,{key:'explore-blocked',status:'failed'});
+  return '';
+}
+
+export function renderResearchSuggestions(chat, locked) {
+  const area = !locked && !chat.area && chat.public_scope?.area;
+  return area?`<div class="explore-suggestions" role="group" aria-label="Suggested replies">
+    <button type="submit" form="research-chat-reply" name="suggestion" formnovalidate value="${e('Deliver in '+area)}">Deliver in ${e(area)} <span aria-hidden="true">↗</span></button>
+  </div>`:'';
+}
+
+export function renderResearchChat(chat, stopped, locked) {
+  if (stopped) return '';
+  return `<div class="agent-composer-dock explore-chat-dock">
+    <form id="research-chat-reply" class="agent-composer">
+      <label class="sr-only" for="explore-chat-message">Reply to Explore</label>
+      ${renderChatInput({id:'explore-chat-message',placeholder:chat.area?'Correct the delivery area…':'Message the delivery area…',disabled:locked}).replace('maxlength="4000"','maxlength="400"')}
+      <p class="form-error" role="alert" hidden></p>
+    </form>
+  </div>`;
+}

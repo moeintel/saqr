@@ -136,6 +136,8 @@ export function openWorkSection(root,id,{focus=true,targetId=null}={}) {
   const view=views.find(node=>node.id===id);
   if(!view)return false;
   for(const node of views)node.hidden=node!==view;
+  const record=root.querySelector?.('[data-research-record]');
+  if(record?.contains)record.hidden=!record.contains(view);
   root.dataset.sheetView=id;
   root.querySelectorAll('.sheet-navigation button').forEach(button=>{
     if(button.dataset.agentSection===(id.endsWith('-work-tools')?id.replace('-work-tools','-current-work'):id))button.setAttribute('aria-current','page');

@@ -3,6 +3,7 @@
 Native case access never supplies third-party processing permission. Approval is
 an explicit Data Owner statement, not a software certification of legal terms.
 """
+from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
@@ -44,7 +45,7 @@ class ProviderDataPermissions:
         self.repository=repository;self.database=repository.database
 
     def approve(self, *, case_id, provider_binding, tasks, approved_by, reason, hours=24, terms_confirmed=False,
-                expected_source_digest=None, expected_provider_binding=None):
+                expected_source_digest=None, expected_provider_binding=None, _connection=None):
         access=AccessService(self.database);principal=access.get_principal(approved_by)
         from saqr.storage.model_usage import TASK_AGENTS
         if not access.permits(principal,'data:approve')[0] or not access.permits(principal,'case:view',case_id)[0]:
@@ -60,7 +61,7 @@ class ProviderDataPermissions:
                 or (expected_provider_binding is not None and expected_provider_binding != provider_binding)):
             raise ValueError('Case data or receiving service changed. Reopen AI setup and review the current details before approving.')
         ident='processing_'+uuid4().hex;expires=(datetime.now(UTC)+timedelta(hours=hours)).isoformat()
-        with self.database.transaction() as con:
+        with (nullcontext(_connection) if _connection is not None else self.database.transaction()) as con:
             principal=access.get_principal(approved_by)
             if not access.permits(principal,'data:approve')[0] or not access.permits(principal,'case:view',case_id)[0]:
                 raise PermissionError('Data Owner or case access changed during approval')
@@ -86,14 +87,17 @@ class ProviderDataPermissions:
             from saqr.workflows.goal_runner import source_changed
             source_changed(self.repository, con, row['case_id'], actor)
 
-    def require(self, request, binding):
+    def require(self, request, binding, *, approval_id=None):
         if not request.case_id:
             raise PermissionError('External intake without a case has no recorded data-processing permission; use direct intake')
         case=self.repository.require_case(request.case_id)
         if case['data_label']=='development_fixture':
+            if approval_id not in (None, 'constructed-fixture'):
+                raise PermissionError('The original data-processing permission no longer applies')
             return {'id':'constructed-fixture','source_digest':source_digest(self.repository,request.case_id)}
         digest=source_digest(self.repository,request.case_id)
-        rows=self.database.fetch_all('SELECT * FROM provider_data_approvals WHERE case_id=? AND provider_binding=? AND revoked_at IS NULL ORDER BY created_at DESC', (request.case_id,binding))
+        rows=self.database.fetch_all('SELECT * FROM provider_data_approvals WHERE case_id=? AND provider_binding=? AND revoked_at IS NULL AND (? IS NULL OR id=?) ORDER BY created_at DESC, rowid DESC',
+                                     (request.case_id, binding, approval_id, approval_id))
         access=AccessService(self.database)
         for row in rows:
             if row['source_digest']!=digest or request.task not in read_json(row['tasks_json']) or datetime.fromisoformat(row['expires_at'])<=datetime.now(UTC):continue

@@ -349,3 +349,48 @@ def test_first_document_added_after_goal_without_attachments_can_be_settled(clie
     assert after['input_state'] == 'ready'
     assert after['input_manifest']['documents'][0]['id'] == upload.json()['id']
     assert not client.app.state.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (case,))
+
+
+def test_local_fixture_intake_saves_text_without_dispatch(tmp_path):
+    from fastapi.testclient import TestClient
+    from saqr.api.app import create_app
+    from saqr.controls.identity import AuthSettings
+    from saqr.integrations.search.owned_index import SupplierIndexAdapter
+
+    app = create_app(database_path=tmp_path / 'trial.db', document_path=tmp_path / 'documents',
+                     mailbox_path=tmp_path / 'mailbox', local_fixture_intake=True,
+                     auth_settings=AuthSettings(environment='development', mode='development'))
+    app.state.flow.search = SupplierIndexAdapter(app.state.database, fixture=True)
+    with TestClient(app) as local:
+        enable(local)
+        status = local.get('/api/runtime-status').json()
+        _, config = app.state.flow.search.index.configuration()
+        assert status['local_fixture_intake'] is True
+        assert status['search'] == {'configured': True, 'provider': 'supplier_index', 'mode': 'fixture_index',
+                                    'scope': {'purchase': config.purchase, 'area': config.area}}
+        payload = {'goal': 'Find suppliers for branded cupcakes', 'request_key': 'cupcakes',
+                   'entry_intent': 'specialist_task', 'entry_capability': 'research'}
+        response = local.post('/api/sourcing-tasks', json={**payload, 'has_initial_attachments': True,
+                                                          'initial_attachment_count': 1})
+        assert response.status_code == 422
+        assert 'text requests only' in response.json()['detail']
+        runtime = '/api/settings/runtime-control'
+        def set_runtime(action):
+            version = local.get(runtime).json()['version']
+            response = local.post(f'{runtime}/{action}', json={'expected_version': version, 'reason': 'Test fixture intake'})
+            assert response.status_code == 200, response.text
+
+        set_runtime('drain')
+        assert local.post('/api/sourcing-tasks', json=payload).status_code == 503
+        set_runtime('resume')
+        response = local.post('/api/sourcing-tasks', json=payload)
+        assert response.status_code == 201, response.text
+        saved = response.json()
+        assert saved['description'] == payload['goal'] and saved['data_label'] == 'user_supplied'
+        assert saved['mandate']['allowed_actions'] == []
+        assert saved['mandate']['allowed_recipients'] == []
+        assert saved['mandate']['purchase_authority'] is False
+        assert local.post('/api/sourcing-tasks', json=payload).json()['id'] == saved['id']
+        assert app.state.database.fetch_all('SELECT id FROM cases') == [{'id': saved['id']}]
+        assert app.state.database.fetch_all('SELECT id FROM model_calls') == []
+        assert app.state.database.fetch_all('SELECT id FROM outbox') == []

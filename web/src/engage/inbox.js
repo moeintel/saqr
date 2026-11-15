@@ -1,3 +1,4 @@
+import {renderChatChoices} from '../agents/conversation.js';
 import {escapeHtml as e} from '../comparisons/table.js';
 import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer} from '../cases/reply-offer.js';
 import {quotedTotalChange} from '../cases/quotation-revision.js';
@@ -113,7 +114,7 @@ function renderMessage(message, thread, target, showAll) {
   const sender=outbound?'You':thread.supplier_name;
   const quoted=thread.quotations.filter(quote=>quote.source_message_id===message.id);
   const {compact,text}=messageBody(message.body,!showAll&&message.id!==target);
-  return `<article tabindex="-1" class="engage-message ${outbound?'outbound':''}" data-message="${e(message.id)}">
+  return `<article tabindex="-1" class="engage-message conversation-turn ${outbound?'outbound':''}" data-message="${e(message.id)}">
     <span class="engage-avatar" aria-hidden="true">${e(initials(sender))}</span>
     <div class="engage-message-content">
       <p class="engage-chat-caption"><strong>${e(sender)}</strong><time title="${e(time(message.sent_at||message.created_at))}">${e(shortTime.format(new Date(message.sent_at||message.created_at)))}</time>
@@ -143,14 +144,14 @@ function renderDock(thread, panel, target) {
   const draft=panel?.id&&thread.drafts.find(item=>item.id===panel.id);
   if (panel?.type==='review'&&thread.can_write) return renderReview(thread,panel.id);
   if (thread.can_write&&(panel?.type==='reply'||(panel?.type==='draft'&&draft))) {
-    return `<form id="engage-compose" class="engage-editor" novalidate>
+    return `<form id="engage-compose" class="engage-editor engage-text-composer" novalidate>
       <label>${draft?(draft.surface==='rfq'?'Unsent RFQ to':'Unsent reply to'):'Reply to'} ${e(thread.supplier_name)}
         <textarea name="body" rows="3" required maxlength="20000" aria-describedby="engage-compose-error"
           placeholder="Write your reply…">${e(draft?.body||'')}</textarea></label>
       <p id="engage-compose-error" class="engage-error" role="alert" hidden></p>
       <div class="engage-dock-actions"><small>Supplier sending disabled</small><div class="engage-card-actions">
         <button class="engage-button" type="button" data-close-action>Close</button>
-        <button class="engage-button engage-primary" type="submit">${draft?'Save draft changes':'Save reply draft'}</button></div></div>
+        <button class="engage-button engage-primary" type="submit">Save draft</button></div></div>
     </form>`;
   }
   if (panel?.type==='draft'&&draft) {
@@ -167,9 +168,12 @@ function renderDock(thread, panel, target) {
   const draftAction=first?`<button class="engage-button${canReview?'':' engage-primary'}" type="button" data-edit-draft="${e(first.id)}">${thread.can_write?'Continue draft':'View draft'}</button>`:'';
   const replyAction=!canReview&&!first&&thread.can_write?
     '<button class="engage-button engage-primary" type="button" data-compose-reply>Reply</button>':'';
-  return `<div class="engage-dock-actions"><div><strong>${e(status)}</strong>
+  return `${canReview&&first?renderChatChoices('Open items',[
+    {title:'Review reply',detail:'Check the offer and record what’s still open',attributes:`data-review="${e(next.id)}"`},
+    {title:'Continue draft',detail:`Open your unsent ${draftLabel(first).toLowerCase()}`,attributes:`data-edit-draft="${e(first.id)}"`},
+  ]):`<div class="engage-dock-actions"><div><strong>${e(status)}</strong>
     ${canReview?'<p>Check the offer and record what’s still open.</p>':!thread.can_write&&first?`<p>Unsent ${draftLabel(first)}</p>`:''}</div>
-    <div class="engage-card-actions">${reviewAction}${draftAction}${replyAction}</div></div>
+    <div class="engage-card-actions">${reviewAction}${draftAction}${replyAction}</div></div>`}
     ${alternateDrafts.length?`<details class="engage-draft-picker"><summary>Saved drafts (${alternateDrafts.length})</summary>
       ${alternateDrafts.map(item=>`<button class="engage-button" type="button" data-edit-draft="${e(item.id)}">${draftLabel(item)} · ${e(time(item.updated_at))}</button>`).join('')}</details>`:''}`;
 }
@@ -181,7 +185,7 @@ function renderReader(thread,{target,panel}) {
       <small>${e(thread.case_reference)} · ${e(thread.case_title)}</small></div>
       <a href="?${e(decision)}">Case decision ↗</a>
     </header>
-    <div class="engage-timeline"><div class="engage-flow">
+    <div class="engage-timeline" role="region" aria-label="Supplier conversation"><div class="engage-flow">
     ${thread.messages.map((message,index)=>{
       const day=message.created_at.slice(0,10);
       const prior=thread.messages[index-1]?.created_at.slice(0,10);
