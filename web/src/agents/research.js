@@ -60,12 +60,13 @@ function publicIndexOutOfScope(research) {
   return research?.state?.report_retrieval?.pools?.public_index?.status==='out_of_scope';
 }
 
-function noResearchMatches(research) {
+function noResearchMatches(research, {initial = false} = {}) {
   const pools=research?.state?.report_retrieval?.pools;
-  const labels={saved_case:'Saved cases',internal_directory:'Supplier directory',public_index:'Public supplier index'};
+  const labels = {saved_case:'Saved cases', internal_directory:'Supplier directory',
+    public_index:initial ? 'General supplier index' : 'Public supplier index'};
   return Object.entries(labels).flatMap(([key,label])=>{
     if(pools?.[key]?.status==='zero')return [`${label}: no matches`];
-    if(pools?.[key]?.status==='out_of_scope')return [`${label}: does not cover this request`];
+    if(pools?.[key]?.status==='out_of_scope')return [`${label}: ${initial ? 'outside its configured scope' : 'does not cover this request'}`];
     return [];
   });
 }
@@ -307,17 +308,28 @@ function renderEvidenceMap(data) {
 
 function renderResearchSources(data) {
   const map = renderEvidenceMap(data);
-  const checked = !map && noResearchMatches(data.research);
   const online = data.research_online;
   const publicSources = online?.sources?.filter(source => source.id) || [];
+  const checked = map ? [] : noResearchMatches(data.research, {initial: publicSources.length > 0});
+  const checkList = checked.length ? `<ul>${checked.map(line=>`<li>${e(line)}</li>`).join('')}</ul>` : '';
+  let savedContent = '';
+  if (map) {
+    savedContent = `<h3>Evidence map</h3><ul class="explore-map" aria-label="Supplier leads and their evidence">${map}</ul>`;
+  } else if (publicSources.length) {
+    if (checkList) {
+      savedContent = `<details class="explore-initial-check"><summary>Initial saved-record check</summary>${checkList}</details>`;
+    }
+  } else {
+    const empty = data.research?.report ? 'No supporting sources were saved for this run.' : 'Sources will appear here as research saves them.';
+    savedContent = `<h3>Saved sources</h3>${checkList || `<p>${empty}</p>`}`;
+  }
   return `<section id="research-sources" class="sheet-view explore-section" data-sheet-view>
     ${publicSources.length ? `<h3>Public sources</h3>
       <ul class="explore-source-list">${publicSources.map(source => `<li><a href="${e(source.url)}"
         target="_blank" rel="noopener noreferrer">${e(source.name)} ↗</a>
         <small>${source.kind==='register'?e(source.source_name):'Supplier website'}</small></li>`).join('')}</ul>` : ''}
     ${online?.checks?.length ? chatAction('See online checks','data-agent-section="research-online-sources"') : ''}
-    <h3>${map ? 'Evidence map' : 'Saved sources'}</h3>
-    ${map ? `<ul class="explore-map" aria-label="Supplier leads and their evidence">${map}</ul>` : checked.length?`<ul>${checked.map(line=>`<li>${e(line)}</li>`).join('')}</ul>`:data.research?.report?'<p>No supporting sources were saved for this run.</p>':'<p>Sources will appear here as research saves them.</p>'}
+    ${savedContent}
     ${data.research ? chatAction('Open research record','data-agent-section="research-current-work"') : ''}
     <div class="explore-utility-links">
       ${chatAction('Research tools','data-agent-section="research-work-tools"')}

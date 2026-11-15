@@ -344,6 +344,8 @@ In Explore, submit the request and provide the area when asked. A supported requ
 
 Read the shortlist’s starting points for leads with current certificate evidence or coverage across the available options. Choose an option above the supplier cards and select **Update shortlist** to focus the list using the saved sources. Use **Refine shortlist** to return to the choices from the end of a longer list. **Review in Qualification** adds the selected lead to the same case and opens its source excerpts. The research area can remain visible while you confirm the purchasing requirements and review the evidence.
 
+When the Sources panel has public results, open **Initial saved-record check** to see which inputs the first pass covered. The public source links stay visible above it.
+
 Explore accepts reviewed alternative wording for configured purchases. If a request covers two such purchases, select **New research task** for each. The saved-record check runs separately, with its own sources and any later collection approval.
 
 A Release Owner can configure a shortlist question under `integrations.supplier_index.case_purchase_refinements` for a purchase with already reviewed case sources. Supply a question and two to six labeled choices with exact phrases used in the retained public sources. Validate and activate the operating configuration. A supplier with no supporting passage remains visible under **Show all leads**. The choices do not change collection permissions.

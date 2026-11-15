@@ -348,6 +348,8 @@ Explore projects the current case's public source status into the specialist hea
 
 For a reviewed purchase, operating configuration can supply a shortlist question and choices with exact public-source phrases. Explore shows the passage supporting each choice. Selecting a choice does not widen collection or qualify the supplier. Historical ISO and shirt choices have defaults. Issuer certificate logic still follows the separate verified registry path.
 
+The Sources panel lists public results first and retains the initial saved-record check in a disclosure. This keeps an out-of-scope result for the general index attached to the phase that produced it.
+
 Explore derives its starting points from the current shortlist. A saved issuer certificate gives a buyer something exact to inspect before applying the industry filter. A supplier page covering multiple options gives the buyer a place to compare those options. Qualification can display the research area while keeping the confirmed requirement state separate.
 
 The online offer reflects settled and reserved request, byte and cost usage in the current collection window. An offer binds those remaining limits to its exact source list and saved snapshots. If the limits change before approval, the buyer reviews a refreshed offer.

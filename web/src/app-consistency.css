@@ -210,6 +210,8 @@
   .explore-source-list {list-style:none;margin:0 0 10px;padding:0}
   .explore-source-list > li {display:grid;justify-items:start;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
   .explore-source-list small {color:var(--muted)}
+  .explore-initial-check {margin:10px 0;color:var(--muted)}
+  .explore-initial-check > summary {cursor:pointer}
   .explore-utility-links {display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
   .explore-charge {padding:9px 10px;margin:10px 0;border-left:2px solid var(--agent-accent);background:var(--paper)}
   .explore-fresh-input {align-items:end}

@@ -53,6 +53,18 @@ test('current saved sources appear as actionable evidence without an online appr
   assert.doesNotMatch(html, /id="research-online-form"/);
 });
 
+test('successful public evidence keeps the initial checkpoint separate in Sources', () => {
+  const research = {...data.research, state:{report_retrieval:{pools:{
+    saved_case:{status:'zero'}, internal_directory:{status:'zero'}, public_index:{status:'out_of_scope'},
+  }}}};
+  const html = renderResearch({...data, research, research_online:online});
+  const sources = html.split('id="research-sources"')[1].split('</section>')[0];
+  assert.match(sources, /<h3>Public sources<\/h3>[\s\S]*https:\/\/printer\.example\.com/);
+  assert.match(sources, /<details class="explore-initial-check"><summary>Initial saved-record check<\/summary>[\s\S]*General supplier index: outside its configured scope/);
+  assert.doesNotMatch(sources, /<h3>Saved sources|does not cover this request/);
+  assert.match(renderResearch({...data,research}), /Public supplier index: does not cover this request/);
+});
+
 test('a mixed shortlist requests only the missing public source', () => {
   const html = renderResearch({...data, research_online: {...online,
     status: 'available', offer_basis: 'offer-basis', max_requests: 3, max_bytes: 2621440, max_cost_aed: '0.028',
