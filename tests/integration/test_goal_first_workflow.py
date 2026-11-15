@@ -234,3 +234,25 @@ def test_context_projection_and_readiness_share_budget_alias_without_promoting_a
     assert current['goal_first']['confirmed_requirement_version'] is None
     assert current['goal_first']['authority_state'] == 'unconfigured'
     assert repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (ident,)) == []
+
+
+def test_supplier_replies_commit_fresh_goal_checks_without_reopening_used_operations(client):
+    enable(client)
+    case = create(client)['id']
+    base = '/api/cases/' + case
+    db = client.app.state.database
+    supplier = client.post(base+'/suppliers', json={'name':'Simulated revision supplier'}).json()['id']
+    for serial in (1, 2):
+        payload = {'event_id':f'fresh-revision-{serial}', 'event_type':'supplier_reply',
+                   'payload':{'supplier_id':supplier, 'subject':f'Revision {serial}', 'body':'Revised offer for review.'}}
+        received = client.post(base+'/events', json=payload)
+        assert received.status_code == 200, received.text
+        duplicate = client.post(base+'/events', json=payload)
+        assert duplicate.json()['status'] == 'duplicate_ignored'
+
+    assert len(client.get(base).json()['messages']) == 2
+    operations = db.fetch_all("SELECT operation_key,state FROM runtime_operations WHERE case_id=? AND kind='case_queue'", (case,))
+    assert len(operations) == 2 and len({row['operation_key'] for row in operations}) == 2
+    assert all(row['state']=='completed' for row in operations)
+    assert db.fetch_all('SELECT id FROM model_calls WHERE case_id=?', (case,)) == []
+    assert db.fetch_all('SELECT id FROM outbox WHERE case_id=?', (case,)) == []

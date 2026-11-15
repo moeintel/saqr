@@ -435,7 +435,7 @@ class CaseFlow:
         """Receipt, message, supplied quotation and resume marker commit together."""
         from saqr.contracts.schemas import QuotationInput
 
-        case = self.repository.require_case(case_id)
+        self.repository.require_case(case_id)
         supplier_id = payload.get("supplier_id")
         quotation = None
         if supplier_id:
@@ -538,14 +538,15 @@ class CaseFlow:
                         "UPDATE suppliers SET status='quoted',updated_at=? WHERE id=?",
                         (now, supplier_id),
                     )
+            case_status = connection.execute("SELECT status FROM cases WHERE id=?", (case_id,)).fetchone()[0]
             outcome = (
                 "recorded_after_stop"
-                if case["status"] == "stopped"
+                if case_status == "stopped"
                 else "case_resumed"
                 if event_type == "supplier_reply"
                 else "recorded"
             )
-            if case["status"] != "stopped" and event_type in {
+            if case_status != "stopped" and event_type in {
                 "supplier_reply",
                 "deadline_elapsed",
             }:
@@ -553,10 +554,15 @@ class CaseFlow:
                     "UPDATE cases SET status='active',phase='clarification',updated_at=? WHERE id=?",
                     (now, case_id),
                 )
-                connection.execute(
-                    "UPDATE case_runs SET status='queued',next_due_at=NULL,updated_at=? WHERE case_id=? AND status NOT IN ('running','stopped')",
-                    (now, case_id),
-                )
+                from saqr.storage.working_brief import workspace
+                if workspace(self.repository.database, case_id, connection):
+                    from saqr.workflows.goal_runner import source_changed
+                    source_changed(self.repository, connection, case_id)
+                else:
+                    connection.execute(
+                        "UPDATE case_runs SET status='queued',next_due_at=NULL,updated_at=? WHERE case_id=? AND status NOT IN ('running','stopped')",
+                        (now, case_id),
+                    )
             connection.execute(
                 "UPDATE events SET processed_at=?,outcome=? WHERE event_id=?",
                 (now, outcome, event_id),
