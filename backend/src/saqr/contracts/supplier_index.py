@@ -106,6 +106,15 @@ class ShortlistRefinement(Strict):
         return values
 
 
+class ApprovedCaseCrawl(Strict):
+    case_id: str = Field(pattern=r'^case_[a-f0-9]{16}$')
+    actor_id: str = Field(min_length=3, max_length=120)
+    source_id: str = Field(pattern=r'^[a-zA-Z0-9_-]{3,100}$')
+    source_version: int = Field(ge=1)
+    budget_window: str = Field(min_length=1, max_length=100)
+    max_cost_aed: Decimal = Field(ge=0, le=1000, allow_inf_nan=False)
+
+
 class IndexControl(Strict):
     enabled: bool = False
     public_read: bool = False
@@ -122,6 +131,7 @@ class IndexControl(Strict):
     permission_basis: str = Field(default='', max_length=1000)
     automatic_discovery: AutomaticDiscovery = Field(default_factory=AutomaticDiscovery)
     sources: list[SourceProfile] = Field(default_factory=list, max_length=100)
+    approved_case_crawl: ApprovedCaseCrawl | None = None
     case_online_sources: list[SourceProfile] = Field(default_factory=list, max_length=20)
     case_purchase_aliases: dict[str, list[str]] = Field(default_factory=dict, max_length=20)
     case_purchase_refinements: dict[str, ShortlistRefinement] = Field(default_factory=dict, max_length=20)
@@ -129,6 +139,13 @@ class IndexControl(Strict):
     maintenance_budget_aed: Decimal | None = Field(default=None,gt=0,le=1000,allow_inf_nan=False)
     request_cost_aed: Decimal | None = Field(default=None,ge=0,le=10,allow_inf_nan=False)
     mib_cost_aed: Decimal | None = Field(default=None,ge=0,le=10,allow_inf_nan=False)
+
+    @model_serializer(mode='wrap')
+    def preserve_control_bytes(self, handler):
+        value = handler(self)
+        if self.approved_case_crawl is None:
+            value.pop('approved_case_crawl', None)
+        return value
 
     @model_validator(mode='after')
     def review_live(self):
@@ -142,6 +159,13 @@ class IndexControl(Strict):
             chosen = set(self.window_source_ids)
             if not self.collection or chosen - permitted or len(chosen) != len(self.window_source_ids):
                 raise ValueError('A restricted collection window needs unique reviewed public source IDs')
+        if approval := self.approved_case_crawl:
+            if (not self.enabled or not self.collection or self.window_source_ids != [approval.source_id]
+                    or approval.budget_window != self.budget_window or not any(
+                        (source.id, source.version) == (approval.source_id, approval.source_version)
+                        and source.permission == 'permitted' and not source.fixture
+                        for source in self.case_online_sources)):
+                raise ValueError('Automatic case collection needs an exact reviewed source and its restricted budget window')
         reviewed = {source.purchase for source in self.case_online_sources if source.permission == 'permitted' and not source.fixture}
         if self.case_purchase_refinements.keys() - reviewed:
             raise ValueError('Shortlist refinements must name an existing reviewed case scope')
@@ -174,6 +198,7 @@ class SourceProfile(Strict):
     language: str = Field(default='en', max_length=20)
     seed_urls: list[str] = Field(default_factory=list, max_length=20)
     catalogue_paths: list[str] = Field(default_factory=list, max_length=4)
+    catalogue_link_alias: str | None = Field(default=None, max_length=200)
     allowed_hosts: list[str] = Field(default_factory=list, max_length=100)
     terms: list[str] = Field(default_factory=lambda:['photography', 'photographer', 'photo coverage'], max_length=30)
     required_markers: list[str] = Field(default_factory=list,max_length=20)
@@ -185,6 +210,8 @@ class SourceProfile(Strict):
         value = handler(self)
         if not self.catalogue_paths:
             value.pop('catalogue_paths', None)
+        if self.catalogue_link_alias is None:
+            value.pop('catalogue_link_alias', None)
         return value
 
     @property
@@ -210,12 +237,20 @@ class SourceProfile(Strict):
             raise ValueError('Permitted sources need a recorded permission basis')
         if self.kind in {'wider_web_archive', 'automatic_wider_web'} and self.family != 'directory':
             raise ValueError('An archive is a discovery input, not an issuer or supplier authority')
+        directory_catalogue = self.kind == 'trusted_hub' and self.family == 'directory'
         if self.catalogue_paths and (
-            self.kind != 'supplier_site' or self.family != 'supplier' or len(self.seed_urls) != 1
+            (not directory_catalogue and (self.kind, self.family) != ('supplier_site', 'supplier'))
+            or len(self.seed_urls) != 1
             or not self.seed_urls[0].startswith('https://') or not self.terms or not self.required_markers
             or any(not re.fullmatch(r'/(?:[A-Za-z0-9_-]+/)+', path) for path in self.catalogue_paths)
         ):
-            raise ValueError('A supplier catalogue needs one HTTPS seed, public path prefixes and reviewed topic and content markers')
+            raise ValueError('A public catalogue needs one HTTPS seed, public path prefixes and reviewed topic and content markers')
+        if self.catalogue_link_alias is not None and (
+            not directory_catalogue or len(self.catalogue_paths) != 1
+            or not re.fullmatch(r'/(?:[A-Za-z0-9_-]+/)+', self.catalogue_link_alias)
+            or self.catalogue_link_alias == self.catalogue_paths[0]
+        ):
+            raise ValueError('A directory link alias must map one reviewed path prefix on the same host')
         return self
 
 

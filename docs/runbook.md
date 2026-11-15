@@ -342,11 +342,15 @@ Choose **Explore the evidence** to open the **Sources** map beside the chat. Sel
 
 In Explore, submit the request and provide the area when asked. A supported request starts its saved-record check automatically. Current snapshots from reviewed public sources can appear directly in the shortlist. **Online source details** shows which saved sources were reused and which sources were freshly checked. **Search online** appears for sources that still need a check. Review the URLs and remaining request, data and cost limits on that card. If the window changes, review the refreshed offer. For a catalogue offer, the listed pages are starting points. Saqr reads each catalogue and follows up to two relevant product links on the same site. **Sources** links to the inspected pages, and **Run & usage** retains the run record. A failed check stays incomplete. The checkpoint and the crawler can run with the model disconnected.
 
+After a completed saved check misses, Explore starts the named public crawl when the case has automatic approval and the full approved limits are available. The chat names the source as the check starts and Run & usage records the requests. Other cases use **Search online** to approve the reviewed pages.
+
 For a completed saved check that allows public research, **Open web search** is available when Explore lacks an in-app check. This opens a blank DuckDuckGo search in the browser. Enter public search terms there. To bring a candidate back to the current case, choose **Add a supplier**.
 
 Read the shortlist’s starting points for leads with current certificate evidence or coverage across the available options. Choose an option above the supplier cards and select **Update shortlist** to focus the list using the saved sources. Use **Refine shortlist** to return to the choices from the end of a longer list. **Review in Qualification** adds the selected lead to the same case and opens its source excerpts. The research area can remain visible while you confirm the purchasing requirements and review the evidence.
 
 When the Sources panel has public results, open **Initial saved-record check** to see which inputs the first pass covered. The public source links stay visible above it.
+
+A reviewed retailer directory can be a starting point for **Search online**. The approval shows the named directory, the scope and the request limit. Saqr follows up to four listings inside the reviewed path and links them in chat and Sources. A directory listing gives a buyer a lead for Qualification. Stock, delivery and commercial terms still need evidence.
 
 Explore accepts reviewed alternative wording for configured purchases. If a request covers two such purchases, select **New research task** for each. The saved-record check runs separately, with its own sources and any later collection approval.
 

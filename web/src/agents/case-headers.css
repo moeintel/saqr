@@ -4,7 +4,6 @@ html[data-agent-focus="true"] {
   --specialist-header-base: #fbf9f4;
   --specialist-header-role-on: #fffdf9;
   --specialist-header-title-ink: #173b57;
-  --specialist-header-agent: linear-gradient(105deg, color-mix(in srgb, var(--specialist-header-role) 23%, var(--specialist-header-base)), var(--specialist-header-base) 55%, color-mix(in srgb, var(--specialist-header-role) 30%, var(--specialist-header-base)));
   --specialist-header-case: color-mix(in srgb, var(--specialist-header-role) 6%, var(--specialist-header-base));
   --specialist-header-trim: var(--specialist-header-role);
   --specialist-header-case-rule: color-mix(in srgb, var(--specialist-header-role) 34%, var(--line));
@@ -56,33 +55,86 @@ html[data-agent-focus="true"] #workspace #workspace-content .agent-orbit-viewpor
 html[data-agent-focus="true"] #workspace #workspace-content #command-agent-panel {
   padding: 7px 9px 12px;
 }
+/* The masthead shares the same three surfaces across all specialist workspaces. */
 html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-masthead {
-  background: var(--specialist-header-agent);
-  border-radius: 3px;
-  padding-inline: 10px;
-  box-shadow: inset 2px 0 var(--specialist-header-trim);
+  background: var(--specialist-header-base);
+  border-radius: 5px;
 }
 html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-masthead > .command-agent-panel-head {
   min-height: 27px;
+  padding-inline: 10px;
 }
 html[data-agent-focus="true"] #workspace #workspace-content .agent-conversation-lobby {
-  --agent-portrait-width: 70px;
-  --agent-portrait-height: 80px;
+  --agent-portrait-width: clamp(88px, 17cqi, 158px);
+  --agent-portrait-height: clamp(94px, 16cqi, 132px);
   --agent-portrait-overhang: 0px;
   --agent-portrait-shift: 0px;
+  --masthead-identity: color-mix(in srgb, var(--specialist-header-role) 12%, #173b57);
+  --masthead-portrait: color-mix(in srgb, var(--specialist-header-role) 64%, #f3e1ca);
+  --masthead-identity-ink: #fff8ed;
 }
 html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-head {
-  --agent-head-padding-y: 4px;
-  min-height: 0;
+  --agent-head-padding-y: 0px;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width) clamp(180px, 29cqi, 315px);
+  gap: 0;
+  align-items: stretch;
+  min-height: var(--agent-portrait-height);
   margin-top: 3px;
-  column-gap: 9px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
 }
-html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-heading,
-html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-head .workspace-role {
-  margin-bottom: 3px;
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-head::before {
+  content: "";
+  position: absolute;
+  grid-area: 1 / 2 / 2 / 3;
+  inset: 0;
+  z-index: -1;
+  background: var(--masthead-portrait);
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 9px clamp(12px, 2.5cqi, 25px);
+  border-radius: 4px 0 0 4px;
+  background: var(--masthead-identity);
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-title :is(h2, dt, dd, .workspace-role, .agent-help-trigger) {
+  color: var(--masthead-identity-ink);
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-title .workspace-role {
+  color: color-mix(in srgb, var(--masthead-portrait) 50%, var(--masthead-identity-ink));
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-heading {
+  margin: 0 0 4px;
 }
 html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-summary {
-  gap: 2px 10px;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-metrics {
+  flex-wrap: wrap;
+  gap: 3px 10px;
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-metrics > div + div {
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid #fff8ed57;
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-head > .workspace-portrait {
+  grid-area: 1 / 2 / 2 / 3;
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-head > .agent-desk-connections {
+  grid-area: 1 / 3 / 2 / 4;
+  align-self: stretch;
+  align-content: center;
+  padding: 6px clamp(10px, 1.7cqi, 19px);
+  border-inline-start: 1px solid var(--line);
+  border-radius: 0 4px 4px 0;
+  background: var(--specialist-header-base);
 }
 html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-head .agent-desk-connections li {
   min-height: 18px;
@@ -127,12 +179,17 @@ html[data-agent-focus="true"][data-visual-style] #workspace #workspace-content #
   html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-head {
     grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width);
   }
+  html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-title {
+    border-radius: 4px 0 0;
+  }
+  html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-head::before {
+    border-radius: 0 4px 0 0;
+  }
   html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-head > .agent-desk-connections {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    padding: 3px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
+    grid-area: 2 / 1 / 3 / 3;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+    border-radius: 0 0 4px 4px;
   }
 }
 
@@ -157,6 +214,15 @@ html[data-agent-focus="true"] #workspace #command-agent-panel
   border-color: var(--specialist-header-trim);
   background: var(--specialist-header-case);
   text-decoration: none;
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-title .agent-existing-trigger {
+  border-color: #fff8ed8f;
+  background: transparent;
+  color: var(--masthead-identity-ink);
+}
+html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-title .agent-existing-trigger:is(:hover, :focus-visible) {
+  border-color: var(--masthead-identity-ink);
+  background: #fff8ed1c;
 }
 html[data-agent-focus="true"] #workspace #command-agent-panel
   .agent-brief-strip button:is([data-view="desk"],[data-goal-action="details"]) {
@@ -218,97 +284,7 @@ html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-
 }
 
 
-/* Supplier Intelligence keeps the portrait and source connections in separate columns. */
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) {
-  --agent-portrait-width: clamp(94px, 15cqi, 146px);
-  --agent-portrait-height: clamp(110px, 17.5cqi, 170px);
-}
-
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-head {
-  --agent-head-padding-y: 9px;
-  grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width) clamp(165px, 28cqi, 286px);
-  column-gap: clamp(9px, 1.6cqi, 20px);
-  padding-inline: 6px;
-}
-
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-summary {
-  display: grid;
-  justify-items: start;
-  gap: 10px;
-}
-
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-head > .agent-desk-connections {
-  padding-inline-start: clamp(9px, 1.5cqi, 19px);
-}
-
-@container specialist-area (max-width: 540px) {
-  html[data-agent-focus="true"] #workspace #workspace-content
-    .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-head {
-    grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width);
-  }
-  html[data-agent-focus="true"] #workspace #workspace-content
-    .agent-conversation-lobby:is([data-agent-stage="research"], [data-agent-stage="qualification"]) .agent-lobby-head > .agent-desk-connections {
-    padding-inline-start: 0;
-  }
-}
-
-/* Explore gives the case conversation the first row beneath the specialist masthead. */
-html[data-agent-focus="true"] {
-  --explore-identity-gradient: linear-gradient(113deg, #173b57 0 62%, #b18465 100%);
-}
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-masthead {
-  background: var(--specialist-header-base);
-  box-shadow: none;
-  padding-inline: 0;
-}
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby[data-agent-stage="research"] .command-agent-panel-head {
-  padding: 3px 10px;
-}
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head {
-  position: relative;
-  isolation: isolate;
-  gap: 0;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  --explore-connections-width: clamp(190px, 29cqi, 325px);
-  grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width) var(--explore-connections-width);
-}
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head::before {
-  content: "";
-  position: absolute;
-  inset: 0 var(--explore-connections-width) 0 0;
-  z-index: -1;
-  border-radius: 4px 0 0 4px;
-  background: var(--explore-identity-gradient);
-}
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-title {
-  padding: 12px clamp(12px, 2.5cqi, 26px);
-}
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-title :is(h2, dt, dd, .workspace-role, .agent-help-trigger) {
-  color: #fff9f0;
-}
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-title .agent-existing-trigger {
-  background: #fbf9f4;
-  color: #173b57;
-}
-html[data-agent-focus="true"] #workspace #workspace-content
-  .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head > .agent-desk-connections {
-  align-self: stretch;
-  margin: 0;
-  padding: 10px clamp(10px, 1.7cqi, 20px);
-}
+/* Explore case navigation and chat heading. */
 .explore-chat-first .explore-case-nav {
   display: flex;
   flex-wrap: wrap;
@@ -332,18 +308,3 @@ html[data-agent-focus="true"] #workspace #workspace-content
 .explore-chat-first .explore-chat-head #agent-heading { padding: 0; border: 0; background: none; }
 .explore-chat-first .explore-chat-head { padding-block: 9px; }
 .explore-chat-first .explore-chat-context { display: block; margin-top: 2px; }
-@container specialist-area (max-width: 540px) {
-  html[data-agent-focus="true"] #workspace #workspace-content
-    .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head {
-    grid-template-columns: minmax(0, 1fr) var(--agent-portrait-width);
-  }
-  html[data-agent-focus="true"] #workspace #workspace-content
-    .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head::before {
-    inset-inline-end: 0;
-  }
-  html[data-agent-focus="true"] #workspace #workspace-content
-    .agent-conversation-lobby[data-agent-stage="research"] .agent-lobby-head > .agent-desk-connections {
-    background: var(--specialist-header-base);
-    border-radius: 0 0 4px 4px;
-  }
-}

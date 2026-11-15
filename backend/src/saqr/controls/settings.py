@@ -228,7 +228,7 @@ class SettingsService:
             if len({source.id for source in profiles}) != len(profiles):
                 errors.append('Collection source IDs must be unique across the index and online case scopes.')
             if not index.collection or any(
-                source.fixture or not (source.kind == 'supplier_site' or directory_profile(source)
+                source.fixture or not (source.kind == 'supplier_site' or source.catalogue_paths or directory_profile(source)
                                        or directory_detail_profile(source) or certificate_profile(source))
                 or source.permission != 'permitted'
                 or len(source.seed_urls) != 1 or not source.required_markers
