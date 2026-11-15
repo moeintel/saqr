@@ -6,7 +6,7 @@ import re
 from time import sleep
 from zoneinfo import ZoneInfo
 
-from pydantic import Field
+from pydantic import Field, StrictBool
 
 from saqr.contracts.goal_first import Input
 from saqr.contracts.supplier_index import ShortlistChoiceKey, scope_phrase as _terms
@@ -60,6 +60,7 @@ class Approval(Input):
 
 class CollectionApproval(Approval):
     expected_offer: str = Field(pattern=r'^[a-f0-9]{64}$')
+    automatic: StrictBool = False
 
 
 class Refinement(Approval):
@@ -501,6 +502,22 @@ def _offer(database, plan, saved):
 
 
 
+def _automatic_allowed(config, case_id, actor, plan, saved, offer):
+    approval = config.approved_case_crawl
+    if not approval or (case_id, actor) != (approval.case_id, approval.actor_id):
+        return False
+    pending = _pending_profiles(plan, saved, config)
+    if len(pending) != 1:
+        return False
+    source, = pending
+    request_limit = _request_allowance(source)
+    byte_limit = _byte_allowance(source)
+    cost_bound = request_limit * config.request_cost_aed + byte_limit * config.mib_cost_aed / BYTES_PER_SOURCE
+    return ((source.id, source.version) == (approval.source_id, approval.source_version)
+            and offer['max_requests'] == request_limit and offer['max_bytes'] == byte_limit
+            and Decimal(offer['max_cost_aed']) == cost_bound <= approval.max_cost_aed)
+
+
 def _run_history(database, case_id, actor):
     rows = database.fetch_all("""
         WITH recent AS (
@@ -588,6 +605,11 @@ def project(repository, case, actor):
                 result['directory_catalogue'] = True
         if status == 'available':
             result.update(offer)
+            if (_automatic_allowed(config, case['id'], actor, plan, saved, offer)
+                    and RuntimeControl(database).control()['state'] == 'accepting'):
+                result['automatic'] = True
+        elif approval and approval.get('automatic'):
+            result['automatic'] = True
         if choices and sources:
             refinement = _latest_event(database, case['id'], actor, plan['basis'], REFINEMENT_EVENT)
             choice = refinement['choice'] if refinement and refinement['choice'] in choices else 'all'
@@ -730,6 +752,8 @@ def start(repository, case_id, actor, approval, collection):
         if not offer['max_requests']:
             raise BriefConflict('The current public collection allowance is used up. Review the limit shown in Explore.')
         _, config = SupplierIndex(database).configuration()
+        if approval.automatic and not _automatic_allowed(config, case_id, actor, plan, saved_documents, offer):
+            raise PermissionError('This public crawl needs the buyer to approve the current scope.')
         job_refs = {
             profile.id: collection.start({
                 'source_id': profile.id, 'expected_config_id': plan['config_id'],
@@ -742,7 +766,8 @@ def start(repository, case_id, actor, approval, collection):
             for profile in _pending_profiles(plan, saved_documents, config)
         }
         saved = {'basis': plan['basis'], 'jobs': list(job_refs.values()), 'job_refs': job_refs,
-                 'saved_documents': saved_documents, 'offer_basis': offer['offer_basis']}
+                 'saved_documents': saved_documents, 'offer_basis': offer['offer_basis'],
+                 **({'automatic': True} if approval.automatic else {})}
         repository._audit(connection, case_id, actor, EVENT, saved)
         return saved
 

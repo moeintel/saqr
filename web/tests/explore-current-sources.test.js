@@ -115,6 +115,20 @@ test('a reviewed mall directory appears as a bounded in-chat crawl and labels re
   assert.ok(html.includes(url));
 });
 
+test('Explore shows the approved automatic crawl after the saved check without an approval form', () => {
+  const research = {...data.research, state:{index_only:true, location:'Dubai', report_retrieval:{pools:{
+    saved_case:{status:'zero'}, internal_directory:{status:'zero'}, public_index:{status:'out_of_scope'},
+  }}}};
+  const html = renderResearch({...data, research, research_online:{
+    ...online, area:'Dubai', automatic:true, status:'available', sources:[], max_requests:7, max_bytes:2097152,
+    offer_sources:[{name:'Example Mall', url:'https://mall.example/stores/watches'}],
+  }});
+  assert.ok(html.indexOf('data-approved-crawl-status') > html.indexOf('Saved cases · checked, no matches'));
+  assert.match(html, /Checking Example Mall within your approved limit/);
+  assert.match(html, /Up to 7 web requests · 2 MiB/);
+  assert.doesNotMatch(html, /id="research-online-form"|Review public source list/);
+});
+
 test('a mixed shortlist requests only the missing public source', () => {
   const html = renderResearch({...data, research_online: {...online,
     status: 'available', offer_basis: 'offer-basis', max_requests: 3, max_bytes: 2621440, max_cost_aed: '0.028',

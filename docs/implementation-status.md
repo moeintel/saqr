@@ -2,7 +2,7 @@
 
 ## Explore Dubai watches pilot · 15 November 2026
 
-After the saved-record check, Explore can offer the Dubai Festival City Mall watches directory as a reviewed public starting point for the branded watches request. The buyer approves the named source and finite limits in chat. Saqr follows the directory links using its crawler and presents the publisher’s listings as retailer leads for Qualification.
+After the saved-record check, Explore can offer the Dubai Festival City Mall watches directory as a reviewed public starting point for the branded watches request. The local buyer approved automatic collection for the original Dubai watches case and exact directory version. Explore starts the crawl after the saved-record miss, within the same seven requests, 2 MiB and AED 0.027 accounting limit. Other cases retain explicit collection approval. Saqr presents the publisher’s listings as retailer leads for Qualification.
 
 ## Chat-first Explore and catalogue discovery · 15 November 2026
 

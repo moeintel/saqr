@@ -106,6 +106,15 @@ class ShortlistRefinement(Strict):
         return values
 
 
+class ApprovedCaseCrawl(Strict):
+    case_id: str = Field(pattern=r'^case_[a-f0-9]{16}$')
+    actor_id: str = Field(min_length=3, max_length=120)
+    source_id: str = Field(pattern=r'^[a-zA-Z0-9_-]{3,100}$')
+    source_version: int = Field(ge=1)
+    budget_window: str = Field(min_length=1, max_length=100)
+    max_cost_aed: Decimal = Field(ge=0, le=1000, allow_inf_nan=False)
+
+
 class IndexControl(Strict):
     enabled: bool = False
     public_read: bool = False
@@ -122,6 +131,7 @@ class IndexControl(Strict):
     permission_basis: str = Field(default='', max_length=1000)
     automatic_discovery: AutomaticDiscovery = Field(default_factory=AutomaticDiscovery)
     sources: list[SourceProfile] = Field(default_factory=list, max_length=100)
+    approved_case_crawl: ApprovedCaseCrawl | None = None
     case_online_sources: list[SourceProfile] = Field(default_factory=list, max_length=20)
     case_purchase_aliases: dict[str, list[str]] = Field(default_factory=dict, max_length=20)
     case_purchase_refinements: dict[str, ShortlistRefinement] = Field(default_factory=dict, max_length=20)
@@ -129,6 +139,13 @@ class IndexControl(Strict):
     maintenance_budget_aed: Decimal | None = Field(default=None,gt=0,le=1000,allow_inf_nan=False)
     request_cost_aed: Decimal | None = Field(default=None,ge=0,le=10,allow_inf_nan=False)
     mib_cost_aed: Decimal | None = Field(default=None,ge=0,le=10,allow_inf_nan=False)
+
+    @model_serializer(mode='wrap')
+    def preserve_control_bytes(self, handler):
+        value = handler(self)
+        if self.approved_case_crawl is None:
+            value.pop('approved_case_crawl', None)
+        return value
 
     @model_validator(mode='after')
     def review_live(self):
@@ -142,6 +159,13 @@ class IndexControl(Strict):
             chosen = set(self.window_source_ids)
             if not self.collection or chosen - permitted or len(chosen) != len(self.window_source_ids):
                 raise ValueError('A restricted collection window needs unique reviewed public source IDs')
+        if approval := self.approved_case_crawl:
+            if (not self.enabled or not self.collection or self.window_source_ids != [approval.source_id]
+                    or approval.budget_window != self.budget_window or not any(
+                        (source.id, source.version) == (approval.source_id, approval.source_version)
+                        and source.permission == 'permitted' and not source.fixture
+                        for source in self.case_online_sources)):
+                raise ValueError('Automatic case collection needs an exact reviewed source and its restricted budget window')
         reviewed = {source.purchase for source in self.case_online_sources if source.permission == 'permitted' and not source.fixture}
         if self.case_purchase_refinements.keys() - reviewed:
             raise ValueError('Shortlist refinements must name an existing reviewed case scope')

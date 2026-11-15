@@ -336,8 +336,8 @@ def test_bakery_source_review_finishes_with_renewed_approval_offline(client, mon
     assert current['state']['limits']['max_requests']==20 and not saved['messages']
 
 
-@pytest.mark.parametrize('directory', [False, True])
-def test_catalogue_search_discovers_only_in_scope_pages_after_saved_check(client, monkeypatch, directory):
+@pytest.mark.parametrize('directory,automatic', [(False, False), (True, False), (True, True)])
+def test_catalogue_search_discovers_only_in_scope_pages_after_saved_check(client, monkeypatch, directory, automatic):
     _, actor = prepare_case(client, monkeypatch)
     database = client.app.state.database
     active = database.fetch_one("SELECT id,config_json FROM operating_config_versions WHERE status='active'")
@@ -362,7 +362,8 @@ def test_catalogue_search_discovers_only_in_scope_pages_after_saved_check(client
     config['integrations']['supplier_index'].update(
         collection=True, live_approved=True, budget_window='catalogue-test-window',
         permission_basis='Synthetic test source', case_online_sources=[profile],
-        window_requests=7 if directory else 5, window_bytes=2097152, maintenance_budget_aed='0.025',
+        window_requests=7 if directory else 5, window_bytes=2097152,
+        maintenance_budget_aed='0.027' if directory else '0.025',
         request_cost_aed='0.001', mib_cost_aed='0.01',
     )
     database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
@@ -406,8 +407,18 @@ def test_catalogue_search_discovers_only_in_scope_pages_after_saved_check(client
         'request_key': 'catalogue-research-chat',
         'entry_intent': 'specialist_task', 'entry_capability': 'research',
     }).raise_for_status().json()
+    if automatic:
+        config['integrations']['supplier_index'].update(
+            window_source_ids=[profile['id']],
+            approved_case_crawl={'case_id': created['id'], 'actor_id': actor, 'source_id': profile['id'],
+                                 'source_version': 1, 'budget_window': 'catalogue-test-window',
+                                 'max_cost_aed': '0.027'},
+        )
+        database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
+                         (json_text(config), active['id']))
     base = '/api/cases/' + created['id']
     route = base + '/agents/research/chat'
+    assert client.get(base).raise_for_status().json().get('research_online') is None
     chat = client.get(base).raise_for_status().json()['research_chat']
     assert not calls and chat['index_only'] and chat['provider'] is None
     client.post(route + '/start', json={
@@ -431,11 +442,15 @@ def test_catalogue_search_discovers_only_in_scope_pages_after_saved_check(client
     assert bool(offer.get('directory_catalogue')) is directory
     assert offer['area'] == area
     assert [source['url'] for source in offer['offer_sources']] == [seed]
-    client.post(route + '/online', json={
-        'expected_basis': offer['basis'], 'expected_offer': offer['offer_basis'],
-    }).raise_for_status()
+    action = {'expected_basis': offer['basis'], 'expected_offer': offer['offer_basis']}
+    assert bool(offer.get('automatic')) is automatic
+    if not automatic:
+        assert client.post(route + '/online', json={**action, 'automatic': True}).status_code == 403
+        assert not calls
+    client.post(route + '/online', json={**action, 'automatic': automatic}).raise_for_status()
     outcome = client.get(base).raise_for_status().json()['research_online']
     assert outcome['status'] == 'completed'
+    assert bool(outcome.get('automatic')) is automatic
     lead, = outcome['sources']
     assert lead['url'] == product and lead['passage'] == passage
     assert lead['kind'] == ('directory' if directory else 'supplier')
@@ -443,6 +458,8 @@ def test_catalogue_search_discovers_only_in_scope_pages_after_saved_check(client
         assert lead['name'] == 'Example Watches' and lead['source_name'] == 'Example Mall'
         assert database.fetch_one('SELECT supplier_id FROM index_documents WHERE id=?', (lead['document_id'],)) == {'supplier_id': None}
         assert 'review_basis' not in outcome
+    assert calls == [('robots', host + '/robots.txt'), ('catalogue', seed), ('read', product)]
+    client.post(route + '/online', json={**action, 'automatic': automatic}).raise_for_status()
     assert calls == [('robots', host + '/robots.txt'), ('catalogue', seed), ('read', product)]
     _, check = SupplierIndex(database).configuration()
     from saqr.workflows.research_online import _saved_documents

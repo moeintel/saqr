@@ -1323,6 +1323,30 @@ function refreshStaleResultViews() {
   }
 }
 
+const approvedCrawlAttempts = new Map();
+function startApprovedCrawl(caseId, online) {
+  const status = document.querySelector('[data-approved-crawl-status]');
+  if (!status || online?.automatic !== true || online.status !== 'available') return;
+  const key = [caseId, online.basis, online.offer_basis].join(':');
+  if (approvedCrawlAttempts.has(key)) {
+    if (approvedCrawlAttempts.get(key)) status.textContent = approvedCrawlAttempts.get(key);
+    return;
+  }
+  approvedCrawlAttempts.set(key, '');
+  api.searchOnline(caseId, {
+    expected_basis: online.basis,
+    expected_offer: online.offer_basis,
+    automatic: true,
+  }).catch(error => {
+    const message = error.message || 'The approved source check could not start.';
+    approvedCrawlAttempts.set(key, message);
+    if (state.current?.id === caseId && state.current.research_online?.offer_basis === online.offer_basis) {
+      const latest = document.querySelector('[data-approved-crawl-status]');
+      if (latest) latest.textContent = message;
+    }
+  });
+}
+
 function renderCase() {
   if (state.tab === 'agent-research' && inlineAgentCase()) {
     const status = $('command-agent-panel')?.querySelector('[data-specialist-search]');
@@ -1366,6 +1390,7 @@ function renderCase() {
   const nextThread=$('goal-thread-scroll');
   if(nextThread)nextThread.scrollTop=previousGoal?.caseId===state.current.id&&!previousGoal.atEnd?previousGoal.top:nextThread.scrollHeight;
   restoreOfferReviewForm();
+  if (state.tab === 'agent-research') startApprovedCrawl(state.current.id, state.current.research_online);
   const conversation=$("research-conversation-scroll")||$("agent-conversation-scroll");
   if(conversation) {
     const key=state.current.id+':'+state.tab;
