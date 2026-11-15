@@ -321,7 +321,7 @@ class AccountedModelService:
         def guard():
             try:
                 runtime.guard(self.repository,operation)
-                if permissions.require(request,self.binding_id)!=permission:
+                if permissions.require(request,self.binding_id,approval_id=permission['id'])!=permission:
                     raise PermissionError('Data-processing permission changed before dispatch')
             except Exception as exc:
                 raise ModelUnavailable(str(exc), attribution={**unsent,'input_units':0,'output_units':0,'cost':'0'}) from exc
@@ -329,8 +329,12 @@ class AccountedModelService:
             response=self._provider_recorded(request,operation_key=operation_key,origin=origin,reservation=reservation,
                                              runtime_operation=operation,before_dispatch=guard)
             runtime.guard(self.repository,operation,publication=True)
-            if permissions.require(request,self.binding_id)!=permission:
-                raise ModelUnavailable('Data-processing permission or case sources changed; output withheld')
+            try:
+                if permissions.require(request,self.binding_id,approval_id=permission['id'])!=permission:
+                    raise PermissionError('Case sources changed')
+            except PermissionError as exc:
+                raise ModelUnavailable('The original data-processing permission or case sources changed; output withheld',
+                                       attribution={'publication_permission_failed':True}) from exc
             counts=(response.input_units,response.output_units)
             actual=sum(counts) if all(valid_usage_count(v) for v in counts) else None
             # A complete returned reply releases execution capacity. Missing
@@ -339,7 +343,9 @@ class AccountedModelService:
             if span:end_span(self.repository,span)
             return response
         except BaseException as exc:
-            data=model_attribution(response) if response is not None else dict(getattr(exc,'attribution',{}))
+            data=dict(getattr(exc,'attribution',{}))
+            if response is not None:
+                data.update(model_attribution(response),provider_outcome='response')
             exc.attribution=data
             known=all(valid_usage_count(data.get(k)) for k in ('input_units','output_units'))
             actual=data['input_units']+data['output_units'] if known else 0 if data.get('not_sent') else None

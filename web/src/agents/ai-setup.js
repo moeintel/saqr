@@ -4,10 +4,15 @@ export function renderAiSetup(status, title) {
   const review=status?.permission_review;
   const needsPermission=status?.blockers?.some(b=>b.code==='provider_permission');
   const destinations={operations:'Operations',integrations:'AI connection setup',budget:'Case spending limits'};
+  const use=review?.task==='research_intake'&&review.tasks?.includes('research_review')
+    ? 'Interpret this request, research suppliers and review supporting evidence'
+    : review?.task==='lead_decision'?'Reason about the case and review every material statement (up to two accounted calls per decision)'
+    : review?.task==='research_intake'?'Interpret this case’s research request'
+    : review?.task==='intake'?'Prepare this case’s working brief':'Reply to conversations in this case';
   return `<header class="ai-setup-heading"><div><small>THIS CASE</small><h2 id="ai-setup-title" tabindex="-1">AI setup</h2><p>${e(title)}</p></div><button type="button" class="text-button" data-ai-close>← Back to work</button></header>
     <p class="ai-setup-summary">${status?.can_send?'Local setup checks passed. Checking setup does not contact the receiving service.':'Resolve the items below before sending. Your draft and saved work are kept.'}</p>
     <ol class="ai-setup-checks">${(status?.blockers||[]).map(b=>`<li><strong>${e(b.title)}</strong><p>${e(b.detail)}</p>${destinations[b.action]?`<button type="button" class="text-button" data-ai-destination="${b.action}">${destinations[b.action]} →</button>`:''}</li>`).join('')}</ol>
-    ${review?`<dl class="ai-setup-recipient"><div><dt>Receiving service</dt><dd>${e(review.provider)}</dd></div><div><dt>Model</dt><dd>${e(review.model)}</dd></div><div><dt>Use</dt><dd>${review.task==='lead_decision'?'Reason about the case and review every material statement (up to two accounted calls per decision)':review.task==='research_intake'?'Interpret this case’s research request':review.task==='intake'?'Prepare this case’s working brief':'Reply to conversations in this case'}</dd></div></dl>`:''}
+    ${review?`<dl class="ai-setup-recipient"><div><dt>Receiving service</dt><dd>${e(review.provider)}</dd></div><div><dt>Model</dt><dd>${e(review.model)}</dd></div><div><dt>Use</dt><dd>${e(use)}</dd></div></dl>`:''}
     ${needsPermission&&review?.can_approve?`<form id="ai-permission-form"><h3>Approve this case’s current data</h3><p>The request can include the purchasing need, current requirements, supplier and offer records, evidence, document details and conversation. Review the data and the provider’s terms before approving.</p><p>Approval is limited to the receiving service and use above. Changed case data, expiry or revoked access requires a new review. This does not increase spending limits or start AI work.</p><label>Approval duration<select name="hours"><option value="1">1 hour</option><option value="8">8 hours</option><option value="24">24 hours</option></select></label><label>What data and use have you reviewed?<textarea name="reason" required minlength="30" maxlength="2000" rows="3" placeholder="Record the data, purpose and provider terms you reviewed."></textarea></label><label class="ai-setup-consent"><input name="terms" type="checkbox" required>I have authority to approve this data and have reviewed the receiving service’s terms for this use.</label><button type="submit" class="button button-primary">Approve this use only</button></form>`:needsPermission?'<p class="ai-setup-owner">A Data Owner with access to this case must record this approval. Your current account cannot approve it.</p>':''}
     <p class="form-error" role="alert" hidden></p><footer><button type="button" class="text-button" data-ai-refresh>Check again</button><span>Nothing is sent or resumed automatically.</span></footer>`;
 }
@@ -30,9 +35,20 @@ export function bindAiSetup({api, getCase, getTask, getViewVersion=()=>null, ref
     const content=pane?.querySelector('#research-work-content,#agent-work-content');
     if(!pane||!viewport||!content)throw new Error('Open a saved specialist conversation to review AI setup.');
     const inspection=pane.querySelector('#research-inline-inspection,#agent-inline-inspection');
-    if(placement?.pane!==pane)placement={pane,viewport,content,inspection,contentHidden:content.hidden,
+    const chat=pane.closest?.('.unified-chat-layout')?.querySelector('.specialist-conversation');
+    if(placement?.pane!==pane)placement={pane,viewport,content,inspection,chat,paneHidden:pane.hidden,chatHidden:chat?.hidden,contentHidden:content.hidden,
       inspectionHidden:inspection?.hidden,scrollTop:viewport.scrollTop,section:pane.dataset.sheetView,
       navigation:[...pane.querySelectorAll('.sheet-navigation button')].map(button=>[button,button.getAttribute('aria-current')])};
+    if(chat){
+      const sidePanel=pane.hasAttribute?.('data-chat-side-panel');
+      chat.hidden=!sidePanel;
+      pane.hidden=false;
+      if(sidePanel){
+        const toggle=chat.querySelector('[data-chat-work]');
+        toggle?.setAttribute('aria-expanded','true');
+        if(toggle)toggle.textContent='Hide details';
+      }
+    }
     viewport.append(view);content.hidden=true;if(inspection)inspection.hidden=true;view.hidden=false;
     pane.dataset.sheetView=view.id;for(const [button] of placement.navigation)button.removeAttribute('aria-current');
     viewport.scrollTop=0;view.querySelector('h2').focus({preventScroll:true});
@@ -40,7 +56,16 @@ export function bindAiSetup({api, getCase, getTask, getViewVersion=()=>null, ref
   function restorePlacement(){
     view.hidden=true;
     if(!placement)return;
-    const {pane,viewport,content,inspection,contentHidden,inspectionHidden,section,scrollTop,navigation}=placement;
+    const {pane,viewport,content,inspection,chat,paneHidden,chatHidden,contentHidden,inspectionHidden,section,scrollTop,navigation}=placement;
+    if(chat){
+      chat.hidden=chatHidden;
+      pane.hidden=paneHidden;
+      if(pane.hasAttribute?.('data-chat-side-panel')){
+        const toggle=chat.querySelector('[data-chat-work]');
+        toggle?.setAttribute('aria-expanded',String(!paneHidden));
+        if(toggle)toggle.textContent=paneHidden?'Show details':'Hide details';
+      }
+    }
     content.hidden=contentHidden;if(inspection)inspection.hidden=inspectionHidden;
     if(section===undefined)delete pane.dataset.sheetView;else pane.dataset.sheetView=section;
     for(const [button,value] of navigation){if(value===null)button.removeAttribute('aria-current');else button.setAttribute('aria-current',value);}
@@ -65,7 +90,10 @@ export function bindAiSetup({api, getCase, getTask, getViewVersion=()=>null, ref
       const status=task==='lead_decision'?data.lead_assistance:task==='research_intake'?data.research_assistance:task==='intake'?data.brief_assistance:data.ai_assistance;
       if(!status)throw new Error('AI setup checks are not available from this server yet. The updated API must be loaded before sending.');
       const draft=captureDraft()||formDraft;caseId=id;review=status.permission_review;
-      view.innerHTML=renderAiSetup(status,data.title);
+      const displayStatus=task==='research_intake'&&status.blockers?.some(b=>b.code==='budget_uncertain')
+        ? {...status,blockers:status.blockers.filter(b=>b.code!=='budget_uncertain')}
+        : status;
+      view.innerHTML=renderAiSetup(displayStatus,data.title);
       const form=view.querySelector('#ai-permission-form');
       if(form&&draft&&draft.caseId===id&&draft.task===review?.task&&draft.digest===review.source_digest&&draft.binding===review.provider_binding){
         form.elements.hours.value=draft.hours;form.elements.reason.value=draft.reason;form.elements.terms.checked=draft.terms;

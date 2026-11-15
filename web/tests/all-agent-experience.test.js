@@ -37,7 +37,7 @@ test('request motion is tied to fresh pending work; interrupted and stopped requ
 test('failed replies, unavailable models, source citations and the existing allowance stay explicit',()=>{
  const failed=renderAgentConversation({...data,agent_conversations:[turn('failed',{error:'Timeout <error>'})]},'brief',{});assert.match(failed,/Reply unavailable\. Check saved usage before retrying/);assert.match(failed,/Your message is saved/);
  const unavailable=renderAgentConversation(data,'brief',{model_configured:false});assert.match(unavailable,/class="chat-send"[^>]*disabled/);assert.doesNotMatch(unavailable,/name="message"[^>]*disabled/);
- const full=renderAgentConversation({...data,agent_conversations:Array.from({length:20},()=>turn())},'brief',{});assert.match(full,/20 \/ 20/);assert.match(full,/name="message"[^>]*disabled/);
+ const full=renderAgentConversation({...data,agent_conversations:Array.from({length:20},()=>turn())},'brief',{});assert.match(full,/Conversation limit reached/);assert.match(full,/name="message"[^>]*disabled/);
  const cited=renderAgentConversation({...data,evidence:[{id:'evidence'}],documents:[{id:'document'}],agent_conversations:[turn('succeeded',{source_ids:['evidence','document'],is_stale:true})]},'brief',{});assert.match(cited,/data-evidence="evidence"/);assert.match(cited,/data-document="document"/);assert.match(cited,/Earlier context/);
 });
 test('generic source inspection and reading position survive refresh without a modal or lost source',()=>{
@@ -62,4 +62,26 @@ test('temporary request status clears without overwriting a newly rendered saved
  ctx.h.showAgentPending('Preparing a reply');assert.equal(host.hidden,false);assert.equal(indicator.lastChild.textContent,'Preparing a reply');assert.equal(indicator.dataset.workState,'working');
  ctx.h.clearAgentPending();assert.equal(host.hidden,true);assert.equal(indicator.lastChild.textContent,'Saved to this case');assert.equal(indicator.dataset.workState,'saved');
  indicator.lastChild.textContent='Fresh saved state';ctx.h.clearAgentPending();assert.equal(indicator.lastChild.textContent,'Fresh saved state');
+});
+
+test('specialist result maps use current evidence and explain unverified offers',()=>{
+ const saved={...data,evidence:[{id:'sdk-source'}],qualifications:[
+  {supplier_name:'Cedar',gates:[{label:'SDK',status:'pass',evidence_id:'sdk-source'}]},
+  {supplier_name:'Falcon',gates:[{label:'SDK',status:'unknown'}]},
+  {supplier_name:'Old result',is_stale:true,gates:[]},
+ ]};
+ const qualification=renderAgentWorkLayout(saved,'qualification','');
+ const map=qualification.split('id="agent-result-map"')[1].split('id="agent-work-tools"')[0];
+ assert.match(qualification,/data-agent-section="agent-result-map"/);
+ assert.match(map,/Cedar[\s\S]*1 of 1 requirements met[\s\S]*data-evidence="sdk-source"/);
+ assert.match(map,/Falcon[\s\S]*Evidence needed/);
+ assert.doesNotMatch(map,/Old result/);
+ const decision={is_stale:false,recommendation:{commercial_action:'HOLD',completion:{comparable_offer_count:1,minimum_comparable_quotes:2}},
+  comparison:[{supplier_name:'Cedar',eligible:true,currency:'AED',total:'145950.00',gates:[]},
+   {supplier_name:'Falcon',eligible:false,currency:'AED',total:'152250.00',gates:[],purchase_budget:{status:'unverified'},unknowns:['Buyer review pending']}]};
+ const comparison=renderAgentWorkLayout({...data,latest_decision_package:decision},'comparison','');
+ assert.match(comparison,/1 of 2 required offers are comparable/);
+ assert.match(comparison,/145,950[\s\S]*Buyer review pending/);
+ assert.doesNotMatch(comparison,/152,250/);
+ assert.doesNotMatch(renderAgentWorkLayout({...data,latest_decision_package:{...decision,is_stale:true}},'comparison',''),/id="agent-result-map"/);
 });

@@ -15,7 +15,7 @@ test('ready decision is reachable above chat in every specialist', () => {
     const html=renderTab(item,'agent-'+stage);
     const header=html.indexOf('Network Equipment Procurement');
     const action=html.indexOf('class="agent-next-action" data-view="decision">Review decision');
-    const chat=html.indexOf('class="agent-focus-layout"');
+    const chat=html.indexOf('class="agent-focus-layout unified-chat-layout');
     assert.ok(header>=0&&header<action&&action<chat,stage);
   }
 });

@@ -54,10 +54,11 @@ test('unknown, removed, cross-case and non-goal source IDs are unavailable witho
 });
 
 test('advisory source clicks use the existing inline inspector and perform no API request',async()=>{
-  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8'),start=app.indexOf('  if(button.dataset.advisorySource)'),end=app.indexOf('  if (button.dataset.evidence)',start);
-  assert.ok(start>=0&&end>start);
+  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+  const handler=app.match(/^  if\s*\(button\.dataset\.advisorySource\)\s*\{[\s\S]*?^  \}/m)?.[0];
+  assert.ok(handler,'Expected the saved advisory source click handler');
   const opened=[],notices=[],state={current:data},context={state,renderAdvisorySource,openSource:(html,button)=>opened.push({html,button}),toast:text=>notices.push(text),api:new Proxy({},{get(){throw Error('Source review cannot dispatch an API action');}})};
-  vm.runInNewContext('async function click(button){'+app.slice(start,end)+'}this.click=click;',context);
+  vm.runInNewContext('async function click(button){'+handler+'}this.click=click;',context);
   for(const id of ['case-one','statement-one'])await context.click({dataset:{advisorySource:id}});
   assert.equal(opened.length,2);assert.match(opened[0].html,/Your original request/);assert.match(opened[1].html,/Your saved message/);
   state.current={...data,goal_first:{...data.goal_first,statements:[]}};await context.click({dataset:{advisorySource:'statement-one'}});

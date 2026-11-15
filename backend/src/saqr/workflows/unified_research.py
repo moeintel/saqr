@@ -42,6 +42,8 @@ def initialize(flow,case_id,state,payload,actor):
     from saqr.workflows.research_requirements import POLICY as screening_policy
     from saqr.workflows.research_methods import REPORT_REVIEW_POLICY
     from saqr.workflows.research_order import SUPPLIER_QUESTION_POLICY
+    if payload.get('_index_only'):
+        state['index_only'] = True
     authorization={**({'request_facts_policy':state['request_facts_policy']} if state.get('request_facts_policy') else {}),'version':2,'evidence_correction':correction_policy,'requirement_screening':screening_policy,'report_review':REPORT_REVIEW_POLICY,'case_id':case_id,'actor_id':actor,'brief_version':state['requirement_version'],
         'request_key':payload['request_key'],'source_mode':mode,'automatic_public':automatic,'config_id':config_id,
         'scope':[state['category_group'],state['specific_purchase'],state['location'],state['language']],
@@ -112,6 +114,11 @@ def advance(flow,case_id):
     if u['stage']=='checkpoint':
         if not state['order'].get('retrieval_action_id'):
             flow.step(case_id);return True
+        if state.get('index_only'):
+            u['stage'] = 'complete'
+            _save(flow, case_id, u, status='diminishing_returns',
+                  reason='Saved records checked. Supplier evidence still needs review.')
+            return False
         u['stage']='collection';_save(flow,case_id,u);return True
     if u['stage']=='collection':
         if auth['automatic_public'] and not u.get('collection_job'):

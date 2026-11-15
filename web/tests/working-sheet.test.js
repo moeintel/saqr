@@ -15,7 +15,7 @@ test('all five agents use one sheet with a visible result and hidden retained re
   assert.match(html,/class="sheet-view sheet-tools" data-sheet-view hidden/);
   assert.match(html,/<section data-sheet-view hidden id="agent-setup-controls"/);
   assert.match(html,/<section data-sheet-view hidden id="agent-method-/);
-  assert.match(html,/aria-label="Workspace sections"/);
+  assert.match(html,stage==='research'?/aria-label="Research details sections"/:/aria-label="Workspace sections"/);
   assert.equal((html.match(/class="sheet-primary"/g)||[]).length,1);
  }
 });

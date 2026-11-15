@@ -2,7 +2,7 @@
 from saqr.contracts.roles import CAPABILITY_SQL
 from saqr.contracts.goal_first import SettleInputs, SourcingCreate
 from saqr.controls.access import AccessService
-from saqr.controls.operations import actor_for
+from saqr.controls.operations import AdmissionDenied, actor_for
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.token_counts import token_count_strings
 from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace
@@ -14,7 +14,7 @@ class SourcingEntry:
         self.database = repository.database
         self.brief = WorkingBrief(repository)
 
-    def create(self, payload, actor):
+    def create(self, payload, actor, *, local_fixture_intake=False):
         payload = SourcingCreate.model_validate(payload).model_dump(mode='json')
         digest = json_digest(payload)
         with self.database.transaction() as con:
@@ -33,6 +33,8 @@ class SourcingEntry:
                 if not access.permits(access.get_principal(actor), 'case:view', old['case_id'])[0]:
                     raise PermissionError('Current case access is required to read the saved result')
                 return old['case_id']
+            if local_fixture_intake and con.execute('SELECT state FROM runtime_control WHERE id=1').fetchone()['state'] != 'accepting':
+                raise AdmissionDenied('The local workspace is paused. Keep your wording and try again after it resumes.')
             goal = payload['goal']
             from saqr.contracts.roles import OWNERS
             # These empty legacy storage fields are compatibility placeholders, never facts.

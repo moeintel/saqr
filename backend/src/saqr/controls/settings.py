@@ -28,6 +28,7 @@ class SettingsService:
         self.database = database
         self.default_scope = default_scope
         self.default_session_minutes = default_session_minutes
+        self.supplier_index_scope = ('Marketing & Media', 'event photography', 'Dubai', 'en')
 
     def preferences(self, principal_id: str) -> dict[str, Any]:
         row = self.database.fetch_one(
@@ -213,13 +214,27 @@ class SettingsService:
         if config.integrations.mailbox.enabled:
             errors.append("Live mailbox activity remains disabled until the P4 mailbox gate is satisfied.")
         index = config.integrations.supplier_index
-        if (index.enabled or index.public_read or index.collection or config.retrieval.manifest or config.retrieval.reranking.manifest) and (index.category, index.purchase, index.area, index.language) != ('Marketing & Media', 'event photography', 'Dubai', 'en'):
-            errors.append('The supplier-index pilot is event photography serving Dubai in English; wider coverage requires a reviewed release.')
+        if (index.enabled or index.public_read or index.collection or config.retrieval.manifest or config.retrieval.reranking.manifest) and (index.category, index.purchase, index.area, index.language) != self.supplier_index_scope:
+            errors.append('The supplier index must match the reviewed scope for this release.')
         if (index.public_read or index.collection) and not index.enabled:
             errors.append('Public reading and collection require the owned supplier index to be enabled.')
         for source in index.sources:
             if (source.category, source.purchase, source.area, source.language) != (index.category,index.purchase,index.area,index.language):
                 errors.append('Source profiles must match the approved supplier-index scope.')
+        if index.case_online_sources:
+            from saqr.integrations.search.certificate_reader import certificate_profile
+            from saqr.integrations.search.directory_reader import directory_detail_profile, directory_profile
+            profiles = index.sources + index.case_online_sources
+            if len({source.id for source in profiles}) != len(profiles):
+                errors.append('Collection source IDs must be unique across the index and online case scopes.')
+            if not index.collection or any(
+                source.fixture or not (source.kind == 'supplier_site' or directory_profile(source)
+                                       or directory_detail_profile(source) or certificate_profile(source))
+                or source.permission != 'permitted'
+                or len(source.seed_urls) != 1 or not source.required_markers
+                for source in index.case_online_sources
+            ):
+                errors.append('Online case sources need enabled collection and one reviewed public supplier or supported directory page per source.')
         if index.collection and any(s.kind=='wider_web_archive' and not s.fixture and s.permission=='permitted' for s in index.sources):
             errors.append('Live manual archive sources are retired; use an automatic wider-web source recipe.')
         if index.automatic_discovery.enabled:
@@ -272,11 +287,12 @@ class SettingsService:
             from saqr.storage.supplier_index import SupplierIndex
             index_config = OperatingConfigInput.model_validate(current['config']).integrations.supplier_index
             # An activated source list replaces the prior access set atomically.
-            admitted_ids={profile.id for profile in index_config.sources}
+            profiles = index_config.sources + index_config.case_online_sources
+            admitted_ids = {profile.id for profile in profiles}
             for source in connection.execute('SELECT id FROM index_sources WHERE active=1').fetchall():
                 if source['id'] not in admitted_ids:
                     connection.execute('UPDATE index_sources SET active=0 WHERE id=?',(source['id'],))
-            for profile in index_config.sources:
+            for profile in profiles:
                 SupplierIndex(self.database).save_profile(profile, actor=principal_id, connection=connection)
             connection.execute(
                 "UPDATE operating_config_versions SET status='superseded' WHERE status='active'"

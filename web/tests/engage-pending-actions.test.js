@@ -31,8 +31,9 @@ async function renderDock({messages = [incoming], drafts = [draft], canWrite = t
 test('pending reply and latest saved draft appear together, with older drafts still available', async () => {
   const dock = await renderDock({drafts:[draft,olderDraft]});
   const [actions, picker] = dock.split('<details');
-  assert.match(actions, /class="engage-button engage-primary"[^>]+data-review="incoming">Review reply/);
-  assert.match(actions, /class="engage-button"[^>]+data-edit-draft="latest">Continue draft/);
+  assert.match(actions, /class="chat-choice-card" aria-label="Open items"/);
+  assert.match(actions, /data-review="incoming"><span><strong>Review reply/);
+  assert.match(actions, /data-edit-draft="latest"><span><strong>Continue draft/);
   assert.doesNotMatch(actions, /data-edit-draft="older"|data-compose-reply/);
   assert.match(picker, /Saved drafts \(1\)/);
   assert.match(picker, /data-edit-draft="older"/);

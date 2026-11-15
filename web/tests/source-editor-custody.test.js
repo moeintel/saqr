@@ -13,7 +13,8 @@ function documentRead(id='document-one'){
   const context={sourceReadIntent:0,state:{current:{id:'case-one',goal_first:{},documents:[{id}]},openEpoch:7},api:{document:(...args)=>(requests.push(args),new Promise((resolve,reject)=>pending.push({resolve,reject})))},
     goalFirst:{inspectSource:html=>(opened.push({html,caseId:context.state.current?.id}),true)},$:()=>{throw Error('A Brief source must remain in its current inline inspector');},
     renderDocumentSource,showError:error=>errors.push(error),toast:message=>notices.push(message)};
-  vm.runInNewContext(app.slice(sourceStart,sourceEnd)+'async function click(button){'+app.slice(start,end)+'}this.click=click;',context);
+  const toggleStart=app.indexOf('function showChatWork('),toggleEnd=app.indexOf('function captureView(',toggleStart);
+  vm.runInNewContext('let sourceReturnChat=false,researchReturnChat=false;'+app.slice(toggleStart,toggleEnd)+app.slice(sourceStart,sourceEnd)+'async function click(button){'+app.slice(start,end)+'}this.click=click;',context);
   return {context,state:context.state,requests,opened,errors,notices,click:(source=id)=>context.click({dataset:{document:source}}),resolve:value=>pending.at(-1).resolve(value),reject:error=>pending.at(-1).reject(error),resolveAt:(index,value)=>pending[index].resolve(value),rejectAt:(index,error)=>pending[index].reject(error),openSource:(html,focus=true)=>context.openSource(html,null,focus),sourceOpened:()=>{context.sourceReadIntent++;},id};
 }
 const document=id=>({id,filename:'Authored <fixture>',extraction_status:'extracted',extracted_text:'Only <fixture> text & no markup',sha256:'authored-fixture-hash'});

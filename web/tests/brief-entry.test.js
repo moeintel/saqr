@@ -37,11 +37,11 @@ test('Brief creates sourcing cases while specialists keep their own task entry',
   assert.match(renderAgentLobby([],'research'),/id="agent-direct-form"/);
 });
 
-function controller(t,{uploadFails=false,createFailsOnce=false,canPrepare=true}={}) {
+function controller(t,{uploadFails=false,createFailsOnce=false,canPrepare=true,onResearchReady}={}) {
   const previous=globalThis.document;
   globalThis.document={createElement:()=>({setAttribute(){},addEventListener(){}}),getElementById:()=>null};
   t.after(()=>{globalThis.document=previous;});
-  const events=[],keys=[],bodies=[],data={id:'case-example',brief_assistance:{can_send:canPrepare},goal_first:{draft_version:1,input_version:1}};
+  const events=[],keys=[],bodies=[],caseOpens=[],refreshes=[],data={id:'case-example',brief_assistance:{can_send:canPrepare},goal_first:{draft_version:1,input_version:1}};
   let creates=0;
   const api={
     async createSourcing(body){events.push('create');keys.push(body.request_key);bodies.push(body);if(createFailsOnce&&++creates===1)throw new Error('Connection interrupted');return {id:data.id};},
@@ -49,8 +49,11 @@ function controller(t,{uploadFails=false,createFailsOnce=false,canPrepare=true}=
     async finalizeGoalInputs(id,body){events.push('settle');assert.deepEqual(body.document_ids,['doc-one']);},
     async prepareGoal(){events.push('prepare');},
   };
-  const bound=bindGoalFirst({api,getCase:()=>data,openCase:async(id,view)=>events.push('open:'+view),refresh:async()=>events.push('refresh'),notice:()=>events.push('notice'),onCreated:()=>events.push('created')});
-  return {bound,events,keys,bodies};
+  const bound=bindGoalFirst({api,getCase:()=>data,openCase:async(id,view,_navigate,_supplier,_target,options)=>{
+    events.push('open:'+view);caseOpens.push(options);
+  },refresh:async options=>{events.push('refresh');refreshes.push(options);},
+    notice:()=>events.push('notice'),onCreated:()=>events.push('created'),onResearchReady});
+  return {bound,events,keys,bodies,caseOpens,refreshes};
 }
 
 test('entry opens the same Brief case before preparation and has no modal operation',async t=>{
@@ -92,9 +95,19 @@ test('every specialist saves through the same case contract without starting AI 
   for(const stage of ['research','qualification','comparison','outreach']){
     const {bound,events,bodies}=controller(t);
     await bound.start('A specialist sourcing request',[],stage,'specialist_task','specialist');
-    assert.deepEqual(events,['create','open:agent-'+stage,'created','refresh']);
+    const expected=['create','open:agent-'+stage,'created'];
+    if(stage!=='research')expected.push('refresh');
+    assert.deepEqual(events,expected);
     assert.equal(bodies[0].entry_capability,stage);assert.equal(bodies[0].entry_intent,'specialist_task');
   }
+});
+
+test('the new Explore task and an accepted local checkpoint defer only the case list',async t=>{
+  const {bound,events,caseOpens,refreshes}=controller(t,{onResearchReady:async()=>true});
+  await bound.start('A reviewed sourcing request in Abu Dhabi',[],'research','specialist_task','specialist');
+  assert.deepEqual(events,['create','open:agent-research','created','refresh']);
+  assert.deepEqual(caseOpens,[{deferCaseList:true}]);
+  assert.deepEqual(refreshes,[{deferCaseList:true}]);
 });
 test('invalid attachment selection cannot create a case',async t=>{
   const {bound,events}=controller(t);

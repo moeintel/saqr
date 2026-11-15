@@ -54,7 +54,7 @@ export function renderGoalWorkspace(data,options={}) {
   return renderBriefChat(data,goalStatus(data),options);
 }
 
-export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,isBusy,isDirty,setBusy,onClean,onCreated,onEditing,onWork=()=>{},onSourceIntent=()=>{}}) {
+export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,isBusy,isDirty,setBusy,onClean,onCreated,onEditing,onWork=()=>{},onSourceIntent=()=>{},onResearchReady=()=>{}}) {
   const editor=document.createElement('section');
   editor.id='goal-case-editor';
   editor.className='goal-dialog goal-inline-editor';editor.hidden=true;editor.tabIndex=-1;editor.setAttribute('role','region');editor.setAttribute('aria-label','Sourcing case details');
@@ -148,7 +148,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     onWork('Saving your first message');
     const created=await api.createSourcing({goal,entry_capability:stage||'brief',entry_intent:stage&&stage!=='brief'?'specialist_task':intent,request_key:startKey,has_initial_attachments:files.length>0,initial_attachment_count:files.length});
     savedId=created.id;onWork('Case saved · opening your conversation',created.id);
-    await openCase(created.id,stage?`agent-${stage}`:'agent-brief',false);
+    await openCase(created.id,stage?`agent-${stage}`:'agent-brief',false,null,null,{deferCaseList:stage==='research'});
     onCreated?.(created.id,{source,stage});
     savedId=null;entrySignature=null;startKey=key();
     if(files.length){
@@ -162,8 +162,9 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
       await api.finalizeGoalInputs(created.id,{...payload(g),expected_input_version:g.input_version,document_ids:uploadResults.map(r=>r.doc.id)});
       await refresh();
     }
-    // Missing local permission is a review step, not a failed model attempt.
-    if((!stage||stage==='brief')&&current().brief_assistance?.can_send===true)await prepare();
+    if (stage === 'research') {
+      if (current()?.id === created.id && await onResearchReady(created.id, current().research_chat)) await refresh({deferCaseList:true});
+    } else if ((!stage || stage === 'brief') && current().brief_assistance?.can_send === true) await prepare();
     else await refresh();
     savedId=null;entrySignature=null;startKey=key();uploadResults=[];
 
@@ -316,7 +317,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
   function reviewLimits(){
     const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;
     editorBasis=structuredClone(data);activeFact=null;
-    editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??''}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??''}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>${delegationSummary(data)}<button type="button" class="text-button" data-goal-action="delegate">Review case delegation →</button>`;showEditor();return true;
+    editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??2}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??2}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>${delegationSummary(data)}<button type="button" class="text-button" data-goal-action="delegate">Review case delegation →</button>`;showEditor();return true;
   }
   function reviewDelegation(){
     const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;

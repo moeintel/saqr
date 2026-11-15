@@ -13,6 +13,13 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 import httpx
 import trafilatura
 from saqr.integrations.search.public_web import public_url
+from saqr.integrations.search.certificate_reader import (
+    CERTIFICATE_EXTRACTOR, MAX_CERTIFICATE_BYTES, certificate_url_allowed, extract_certificate,
+)
+from saqr.integrations.search.directory_reader import (
+    DETAIL_EXTRACTOR, DIRECTORY_EXTRACTOR, DIRECTORY_URL, MAX_DIRECTORY_BYTES,
+    extract_detail, extract_directory, is_detail_url,
+)
 
 
 _DNS = ThreadPoolExecutor(max_workers=2, thread_name_prefix="saqr-source-dns")
@@ -73,14 +80,15 @@ class ControlledPageReader:
     def __init__(self, transport=None, resolver=socket.getaddrinfo):
         self.transport, self.resolver = transport, resolver
 
-    def execute(self, kind, *, url, **_):
+    def execute(self, kind, *, url, directory=None, **_):
         # Real DNS and transport run in a killable process. Injected test transports
         # stay in-process; they cannot establish real network deadline guarantees.
         if self.transport is None and self.resolver is socket.getaddrinfo:
             process = subprocess.Popen([sys.executable, '-m', 'saqr.integrations.search.reader', kind],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             try:
-                output, _ = process.communicate(json.dumps({'url':public_url(url)}).encode(), timeout=20)
+                payload = {'url': public_url(url), 'directory': directory} if directory else {'url': public_url(url)}
+                output, _ = process.communicate(json.dumps(payload).encode(), timeout=20)
             except subprocess.TimeoutExpired:
                 process.kill(); process.communicate()
                 raise ValueError('Source exceeded its total reading time') from None
@@ -91,10 +99,24 @@ class ControlledPageReader:
                     response.raise_for_status()
                 raise ValueError(result['error'])
             return result
-        return self._execute(kind,url=url)
+        return self._execute(kind, url=url, directory=directory)
 
-    def _execute(self, kind, *, url):
+    def _execute(self, kind, *, url, directory=None):
         url = public_url(url)
+        if kind == 'directory':
+            if url != DIRECTORY_URL or not directory:
+                raise ValueError('Directory reading needs the reviewed source and scope')
+            byte_limit = MAX_DIRECTORY_BYTES
+        elif kind == 'directory_detail':
+            if not directory or not is_detail_url(url):
+                raise ValueError('Directory details need a reviewed listing')
+            byte_limit = 350000
+        elif kind == 'directory_certificate':
+            if not directory or not certificate_url_allowed(url):
+                raise ValueError('Certificate reading needs a reviewed issuer document')
+            byte_limit = MAX_CERTIFICATE_BYTES
+        else:
+            byte_limit = 512000 if kind == 'robots' else 350000
         parts = urlsplit(url)
         deadline = monotonic() + 20
         lookup = _DNS.submit(self.resolver, parts.hostname, parts.port or (443 if parts.scheme == 'https' else 80), type=socket.SOCK_STREAM)
@@ -110,22 +132,40 @@ class ControlledPageReader:
         host = '[' + address + ']' if ':' in address else address
         pinned = urlunsplit((parts.scheme, host + (':' + str(parts.port) if parts.port else ''), parts.path, parts.query, ''))
         with httpx.Client(transport=self.transport, timeout=5, follow_redirects=False, trust_env=False) as client:
-            with client.stream('GET', pinned, headers={'Host':parts.netloc, 'User-Agent':'Saqr-Research/1.0', 'Accept':'text/html,text/plain'}, extensions={'sni_hostname':parts.hostname}) as response:
+            accept = 'application/pdf' if kind == 'directory_certificate' else 'text/html,text/plain'
+            with client.stream('GET', pinned, headers={'Host':parts.netloc, 'User-Agent':'Saqr-Research/1.0', 'Accept':accept}, extensions={'sni_hostname':parts.hostname}) as response:
                 if monotonic() >= deadline: raise ValueError('Source exceeded its total reading time')
                 if response.status_code in {301,302,303,307,308}:
                     target = public_url(urljoin(url, response.headers.get('location', '')))
                     if target == url: raise ValueError('Source redirects to itself')
                     return {'sources':[], 'links':[target], 'credits':0, 'notice':'Redirect observed. Its destination requires a separate checked read.'}
                 response.raise_for_status()
-                if response.headers.get('content-type','').split(';')[0].strip() not in {'text/html','text/plain','application/xhtml+xml'}:
-                    raise ValueError('This reader accepts HTML or plain text sources')
+                content_type = response.headers.get('content-type', '').split(';')[0].strip()
+                allowed = {'application/pdf'} if kind == 'directory_certificate' else {'text/html', 'text/plain', 'application/xhtml+xml'}
+                if content_type not in allowed:
+                    raise ValueError('The response has a different type from the reviewed source')
                 raw = bytearray()
                 for chunk in response.iter_bytes():
                     if monotonic() >= deadline: raise ValueError('Source exceeded its total reading time')
                     raw.extend(chunk)
-                    if len(raw) > (512000 if kind == 'robots' else 350000): raise ValueError('Source exceeds the bounded reading size')
-                is_html = response.headers.get('content-type','').split(';')[0].strip() != 'text/plain'
-                original = bytes(raw).decode(response.encoding or 'utf-8', errors='replace')
+                    if len(raw) > byte_limit: raise ValueError('Source exceeds the bounded reading size')
+                is_html = content_type != 'text/plain'
+                if kind != 'directory_certificate':
+                    original = bytes(raw).decode(response.encoding or 'utf-8', errors='replace')
+        if kind == 'directory_certificate':
+            source = extract_certificate(bytes(raw), url=url, **directory)
+            source['discovery']['snapshot_sha256'] = hashlib.sha256(raw).hexdigest()
+            return {'response_bytes': len(raw),
+                    'sources': [{**source, 'url': url, 'extractor': CERTIFICATE_EXTRACTOR}], 'links': []}
+        if kind in {'directory', 'directory_detail'}:
+            if not is_html:
+                raise ValueError('Reviewed directory did not return its HTML layout')
+            parser, extractor = ((extract_directory, DIRECTORY_EXTRACTOR) if kind == 'directory'
+                                 else (extract_detail, DETAIL_EXTRACTOR))
+            source = parser(original, url=url, **directory)
+            source['discovery']['snapshot_sha256'] = hashlib.sha256(raw).hexdigest()
+            return {'response_bytes': len(raw),
+                    'sources': [{**source, 'url': url, 'extractor': extractor}], 'links': []}
         page = PageLinks(); page.feed(original)
         links = []
         for href in page.links:
@@ -288,7 +328,7 @@ if __name__ == '__main__':
             diagnostics=[]
             result={'documents':list(records(base64.b64decode(data['body'],validate=True),terms=data['terms'],expected=data['expected'],include_links=True,diagnostics=diagnostics))}
             if data.get('diagnostics'):result['diagnostics']=diagnostics
-        else:result=ControlledPageReader()._execute(mode,url=data['url'])
+        else:result=ControlledPageReader()._execute(mode,url=data['url'],directory=data.get('directory'))
     except Exception as exc:
         response=getattr(exc,'response',None)
         result={'error':type(exc).__name__+': '+str(exc)[:300], 'status':getattr(response,'status_code',None),

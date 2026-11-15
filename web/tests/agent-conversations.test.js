@@ -15,7 +15,7 @@ test('each agent selects its natural-language workspace inside Command with one 
 });
 test('saved conversation escapes content, retains failed turns and identifies earlier context',()=>{
  const html=renderAgentConversation({...data,agent_conversations:[{agent:'brief',message:'<script>x</script>',reply:'A suggestion',source_ids:[],status:'succeeded',is_stale:true,model:{label:'Development replay'},created_at:'today'},{agent:'brief',message:'Retry',status:'failed',error:'No model'}]},'brief');
- assert.match(html,/&lt;script&gt;/);assert.match(html,/Earlier context/);assert.match(html,/Reply unavailable/);assert.match(html,/2 \/ 20/);assert.doesNotMatch(html,/<script>/);
+ assert.match(html,/&lt;script&gt;/);assert.match(html,/Earlier context/);assert.match(html,/Reply unavailable/);assert.doesNotMatch(html,/Conversation limit reached/);assert.doesNotMatch(html,/<script>/);
  assert.match(renderAgentConversation({...data,status:'stopped'},'brief'),/disabled/);
 });
 test('personas remain optional and never replace a specialist role name',()=>{
@@ -117,9 +117,10 @@ test('every selectable portrait resolves to a local transparent WebP asset',()=>
 
 
 test('all five case conversations keep one accessible heading and the existing composer',()=>{
- for(const {stage} of AGENTS){
+ for(const {stage,name} of AGENTS){
   const html=stage==='research'?renderResearch(data,{model_configured:true}):renderAgentConversation(data,stage,{model_configured:true});
-  assert.equal((html.match(/<h3>Conversation<\/h3>/g)||[]).length,1);
+  assert.equal(html.split(stage==='research'?'<h3 id="research-chat-title">':`<h3>${name.replaceAll("&","&amp;")} chat</h3>`).length,2);
+  assert.match(html,/texting-conversation/);
   assert.match(html,new RegExp(`aria-describedby="${stage}-conversation-help"`));
   assert.match(html,new RegExp(`id="${stage}-conversation-help" class="saved-search-hint" role="tooltip"`));
   assert.match(html,/Enter sends; Shift\+Enter adds a line/);

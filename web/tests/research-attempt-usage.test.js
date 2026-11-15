@@ -9,7 +9,7 @@ const data=(actions=[action()],status='failed')=>({id:'case-one',description:'An
 test('the exact failed attempt shows known input/output independently of an absent assistant turn and retained estimated action units',()=>{
   const record=data(),before=JSON.stringify(record),caption=renderResearchAttemptUsage(record),html=renderResearch(record,{model_configured:true});
   assert.match(caption,/Latest Research attempt/);assert.match(caption,/974 in · 32,768 out/);assert.doesNotMatch(caption,/38,406|reported usage|settled|free/);
-  assert.match(html,/<\/article><p class="chat-caption" data-research-attempt="research-action">/);
+  assert.match(html,/id="research-run-usage"[\s\S]*data-research-attempt="research-action"/);
   assert.equal((html.match(/Latest Research attempt/g)||[]).length,1);assert.equal((html.match(/id="research-prepare-form"/g)||[]).length,1);
   assert.equal(JSON.stringify(record),before);assert.equal(record.research.actions[0].status,'failed');assert.equal(record.research.actions[0].result.model.output_units,'32768');
 });

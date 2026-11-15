@@ -16,7 +16,7 @@ html[data-page=engage] #workspace-header-controls {margin:0}
 html[data-page=engage] #workspace-content {padding:0}
 .engage-inbox {
   --paper:#fefcf8;--surface:#fbf9f4;--canvas:#f3f0e8;--line:#d6d8d5;--navy:#173b57;
-  --wine:#742d3e;--ink:#2b2d2f;--mute:#6d6b67;--active:#e9eeef;--outbound:#173b57;
+  --wine:#742d3e;--ink:#2b2d2f;--mute:#6d6b67;--active:#e9eeef;--outbound:#742d3e;
   --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   display:grid;grid-template-columns:minmax(234px,268px) minmax(0,1fr);
   min-height:480px;height:calc(100dvh - var(--workspace-header-height,56px));background:var(--canvas);color:var(--ink);
@@ -24,7 +24,7 @@ html[data-page=engage] #workspace-content {padding:0}
 }
 html[data-appearance=dark] .engage-inbox {
   --paper:#12232d;--surface:#0c1b23;--canvas:#0e1d26;--line:#34454d;--navy:#f4f0e6;
-  --wine:#934758;--ink:#e0e3df;--mute:#a6b0b1;--active:#223846;--outbound:#254964;
+  --wine:#934758;--ink:#e0e3df;--mute:#a6b0b1;--active:#223846;--outbound:#83384c;
 }
 .engage-inbox :is(h2,h3,p) {margin:0}
 .engage-inbox :is(h2,h3,strong,a) {color:var(--navy)}
@@ -91,15 +91,15 @@ html[data-appearance=dark] .engage-inbox {
 .engage-date::before,.engage-date::after {content:'';height:1px;background:var(--line);flex:1}
 .engage-reader {background:var(--paper)}
 .engage-flow {width:min(100%,730px);margin:0 auto}
-.engage-message {display:flex;align-items:flex-end;gap:8px;margin:0 0 14px}
+.engage-message {display:flex;align-items:flex-end;gap:8px;margin:0 0 9px}
 .engage-message.outbound {flex-direction:row-reverse}
 .engage-message .engage-avatar {border-radius:50%}
 .engage-message-content {max-width:min(88%,590px);min-width:0}
 .engage-message.outbound .engage-message-content {max-width:77%}
 .engage-chat-caption {display:flex;gap:7px;align-items:baseline;padding:0 2px 4px;font-size:11px}
 .outbound .engage-chat-caption {justify-content:flex-end}
-.engage-bubble {padding:8px 11px;border:1px solid var(--line);border-radius:13px 13px 13px 3px;background:var(--surface)}
-.outbound .engage-bubble {border-color:var(--outbound);border-radius:13px 13px 3px 13px;background:var(--outbound);color:white}
+.engage-bubble {padding:8px 11px;border:1px solid var(--line);border-radius:14px 14px 14px 4px;background:var(--surface)}
+.outbound .engage-bubble {border-color:var(--outbound);border-radius:14px 14px 4px 14px;background:var(--outbound);color:white}
 .engage-message-subject {display:block;margin-bottom:2px}
 .outbound .engage-message-subject {color:inherit}
 .engage-message-body {margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -158,3 +158,6 @@ html[data-appearance=dark] .engage-inbox {
 .engage-history-list li.engage-history-selected {background:var(--active)}
 .engage-history-list small {display:block;color:var(--mute);font-size:11px}
 .engage-history-decision {margin:8px 0 0;text-align:right}
+
+.engage-inbox .chat-choice-card {width:min(100%,330px);margin:0}
+.engage-inbox .engage-text-composer textarea {border-radius:16px;padding:8px 11px}

@@ -1,3 +1,4 @@
+import {roleLabel} from './roles.js';
 import {workSymbol,renderSheetNavigation} from './working-sheet.js?v=20261011-icon-placement';
 import {badgeConnections} from './badges.js?v=20261011-icon-placement';
 import {replyIdentity,buyerIdentity} from './personas.js?v=20261017-command-final';
@@ -21,11 +22,23 @@ export function formatReply(text) {
 export function renderMessage(stage,values,body,{buyer=false,label='',metadata='',key='',status=''}={}) {
   return `<article class="conversation-turn ${buyer?'buyer-message':'specialist-message'}${status?' message-'+e(status):''}"${key?` data-message-key="${e(key)}"`:''}>${buyer?buyerIdentity(label||'You'):replyIdentity(stage,values,label)}<div class="chat-content"><div class="chat-bubble">${body}</div>${metadata?`<div class="chat-caption">${metadata}</div>`:''}</div></article>`;
 }
+export function chatAction(label, attributes, primary=false) {
+  return `<button type="button" class="button ${primary?'button-primary':'button-secondary'}" ${attributes}>${e(label)}</button>`;
+}
+// Action rows point to existing UI controls. Opening a choice cannot grant approval.
+export function renderChatChoices(label, choices) {
+  return `<section class="chat-choice-card" aria-label="${e(label)}"><h3>${e(label)}</h3>${choices.map(({title,detail,attributes,href=''})=>{
+    const content=`<span><strong>${e(title)}</strong><small>${e(detail)}</small></span><span aria-hidden="true">→</span>`;
+    return href?`<a href="${e(href)}" ${attributes}>${content}</a>`:`<button type="button" ${attributes}>${content}</button>`;
+  }).join('')}</section>`;
+}
+export const chatWork = (label='Work & sources') => chatAction(label,'data-chat-work');
+export const chatWorkBack = '<button type="button" class="button button-secondary" data-chat-back>← Back to chat</button>';
 export function renderPending(label=replyWork,stage='research',values={}) {
   return `<article class="conversation-turn specialist-message agent-thinking" role="status" aria-live="polite">${replyIdentity(stage,values)}<div class="chat-content"><div class="chat-bubble agent-typing"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>${e(label)}</strong></div></div></article>`;
 }
-export function renderChatInput({id,placeholder,disabled=false,sendDisabled=disabled,value=''}) {
-  return `<div class="chat-input-shell"><textarea id="${e(id)}" name="message" required minlength="3" maxlength="4000" rows="1" placeholder="${e(placeholder)}" ${disabled?'disabled':''}>${e(value)}</textarea><button class="chat-send" type="submit" aria-label="Send message" title="${sendDisabled?'Resolve AI setup before sending':'Send message'}" ${disabled||sendDisabled?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>`;
+export function renderChatInput({id,placeholder,disabled=false,sendDisabled=disabled,value='',minLength=3,sendLabel='Send message'}) {
+  return `<div class="chat-input-shell"><textarea id="${e(id)}" name="message" required minlength="${minLength}" maxlength="4000" rows="1" placeholder="${e(placeholder)}" ${disabled?'disabled':''}>${e(value)}</textarea><button class="chat-send" type="submit" aria-label="${e(sendLabel)}" title="${e(sendDisabled?'Resolve AI setup before sending':sendLabel)}" ${disabled||sendDisabled?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>`;
 }
 
 export function renderAssistanceStatus(status) {
@@ -43,9 +56,10 @@ export function conversationFailure(turn) {
   if(error.includes('draining'))return 'AI work was paused when this message was submitted. Your message is saved.';
   return `Reply unavailable. ${notSent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
 }
-export function renderConversationHeading(stage) {
+export function renderConversationHeading(stage, action='', title=null) {
   const id=`${stage}-conversation-help`;
-  return `<header class="agent-conversation-head"><h3>Conversation</h3><span class="saved-search-help agent-context-help"><button type="button" class="agent-help-trigger" aria-label="About this conversation" aria-describedby="${id}">i</button><span id="${id}" class="saved-search-hint" role="tooltip">Your messages stay with this case. Enter sends; Shift+Enter adds a line. Suggestions remain separate from confirmed case decisions.</span></span></header>`;
+  const heading=title===null?`<h3>${e(roleLabel(stage))} chat</h3>`:`<div><span>Explore / Research</span><h3 id="research-chat-title">${e(title)}</h3></div>`;
+  return `<header class="agent-conversation-head${title===null?'':' explore-chat-head'}">${heading}<span class="saved-search-help agent-context-help"><button type="button" class="agent-help-trigger" aria-label="About this conversation" aria-describedby="${id}">i</button><span id="${id}" class="saved-search-hint" role="tooltip">Your messages stay with this case. Enter sends; Shift+Enter adds a line. Suggestions remain separate from confirmed case decisions.</span></span>${action}</header>`;
 }
 export function sizeChatInput(input) {
   if(!input?.matches?.('.chat-input-shell textarea'))return;
@@ -64,7 +78,7 @@ export function markMessageArrivals(pane,previous=null) {
 export function sendOnEnter(event, busy=false) {
   if(event.key!=='Enter'||event.shiftKey||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.keyCode===229)return false;
   const input=event.target,form=input?.form;
-  if(input?.tagName!=='TEXTAREA'||!['agent-direct-form','agent-conversation-form','research-prepare-form','goal-start-form','goal-chat-form'].includes(form?.id))return false;
+  if(input?.tagName!=='TEXTAREA'||!['agent-direct-form','agent-conversation-form','research-prepare-form','goal-start-form','goal-chat-form','research-chat-reply','research-fresh-form'].includes(form?.id))return false;
   event.preventDefault();
   const button=form.querySelector('button[type="submit"]');
   if(busy||event.repeat||input.disabled||!button||button.disabled)return false;
@@ -78,7 +92,7 @@ export const replyWork='Preparing a reply';
 // These describe existing work, not new methods or delegated authority.
 export const agentIdentity={
   brief:{strength:'A clear need, ready for supplier enquiries.',steps:['Your request and missing details','Proposed requirements and brief wording','Your review confirms the saved brief'],boundary:'Suggestions stay separate from confirmed requirements.'},
-  research:{strength:'Supplier discovery with evidence you can inspect.',steps:['Review the goal, area and allowance','Search, read useful sources and investigate gaps','Save sourced findings and the next useful action'],boundary:'Supplier statements and availability still need appropriate checks.'},
+  research:{strength:'Supplier discovery with a map of saved evidence and open questions beside the chat.',steps:['Review the goal, area and allowance','Search, read useful sources and investigate gaps','Save sourced findings and the next useful action'],boundary:'Supplier statements and availability still need appropriate checks.'},
   qualification:{strength:'Supplier fit checked against your requirements.',steps:['Current confirmed requirements','Recorded supplier evidence and validity','Meets, fails or needs evidence for each condition'],boundary:'Missing evidence stays unknown. You decide any exceptions.'},
   outreach:{strength:'Clear supplier questions and negotiation wording.',steps:['Current case facts and supplier questions','Editable requests, clarifications and replies','Review wording before any permitted send'],boundary:'Drafting sends nothing. Commercial commitments remain yours.'},
   comparison:{strength:'Offers understood, figures checked, conditions visible.',steps:['The supplier’s original offer','Offer terms and independently checked figures','Open conditions and a review for your decision'],boundary:'A recommendation does not award, purchase or accept terms.'},
@@ -187,12 +201,12 @@ export function renderAgentMethod(stage,{visual=false}={}) {
  return `<section id="agent-method-${stage}" data-agent-stage="${stage}" class="agent-method${visual?' agent-method-workspace':''}"><header class="agent-section-heading"><span class="agent-overline">Purpose &amp; method</span><h3>${workSymbol('method')}How it works</h3><p>${e(identity.strength)}</p></header><figure class="agent-architecture"><figcaption>Shared technical architecture</figcaption><div class="agent-method-path"><span><strong>Case &amp; evidence</strong><small>Current records</small></span><i aria-hidden="true">→</i><span><strong>Model Service</strong><small>AI proposes</small></span><i aria-hidden="true">→</i><span><strong>Code checks</strong><small>Access &amp; limits</small></span></div><div class="agent-method-return">Context checked · ACC when needed · outcomes saved to the same case</div></figure><ol class="agent-architecture-steps">${architectureRows[stage].map(([title,business,technical],index)=>`<li><div class="agent-business-step"><span class="agent-step-number">${String(index+1).padStart(2,'0')}</span><h4>${e(title)}</h4><p>${e(business)}</p></div><div class="agent-system-copy"><span>How Saqr does it</span><p>${e(technical)}</p></div></li>`).join('')}</ol><p class="agent-method-boundary">${e(identity.boundary)}</p><p class="agent-method-note">AI handles language and reasoning. Software checks access and allowance before a request and validates actions before execution. This diagram describes the shared pattern, not a fixed sequence of tool calls.</p><p class="agent-method-source">Fall 2026 Final Proposal · Current implementation guide · Local checks do not establish live quality.</p></section>`;
 }
 export function renderAgentSetup(data,stage,health={},controls='') {
- const connections=badgeConnections(health);
+ const connections=badgeConnections(health,stage);
  const keys=stage==='research'?['model','search']:stage==='outreach'?['model','mailbox']:['model'];
  const actions=data.mandate?.allowed_actions||[];
  const mode=data.status==='stopped'?'Work stopped':stage==='outreach'&&actions.some(a=>['sandbox_send','clarify_terms','follow_up','request_revision'].includes(a))?'Routine actions within case limits':'Prepare and review';
  const purpose=data.status==='stopped'?'Saved records remain available. No sourcing work is running.':stage==='research'?'Research stays within your reviewed goal and allowance.':stage==='outreach'?'Wording stays a draft until a permitted send is confirmed.':'The agent prepares suggestions. You confirm changes.';
- const detail={model:'Shared Model Service',search:'Find new public sources',mailbox:health.mailbox==='sandbox'?'Local test messages only':'Supplier correspondence'};
+ const detail={model:'Shared Model Service',search:connections.search.scope|| (connections.search.short==='Web'?'Find new public sources':'Search retained records'),mailbox:health.mailbox==='sandbox'?'Local test messages only':'Supplier correspondence'};
  return `<section id="agent-setup-controls" class="agent-setup-section" aria-label="Agent setup and working limits"><header class="agent-section-heading"><span class="agent-overline">This case</span><h3>${workSymbol('setup')}Agent setup</h3><p>Working limits and the connections this agent uses.</p></header><div class="agent-setup-permissions"><span class="agent-setup-icon">${workIcons.shield}</span><div><span class="agent-setup-label">Working level</span><strong>${mode}</strong><p>${purpose}</p></div><button type="button" class="agent-small-action" data-view="authority" aria-label="Review case permissions">Review ${workIcons.arrow}</button></div><p class="agent-setup-authority">Purchases, awards, payments and signatures stay with you.</p><div class="agent-setup-connections"><header><h4>Connections</h4><button type="button" class="agent-small-action" data-action="research-connections" aria-label="Configure connections">Configure ${workIcons.settings}</button></header><ul>${keys.map(key=>{const c=connections[key];return `<li><span class="agent-setup-icon">${workIcons[key==='model'?'plug':key==='search'?'search':'file']}</span><span><strong>${e(c.title)}</strong><small>${e(detail[key])}</small></span><span class="agent-connection-state" data-setup-state="${c.tone}" title="${e(c.text)}"><i aria-hidden="true"></i>${e(c.state)}</span></li>`;}).join('')}</ul><p class="agent-setup-note">Configured means setup is recorded. Availability is checked when used.</p></div>${controls}</section>`;
 }
 

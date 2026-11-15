@@ -1,13 +1,18 @@
 """Finite public collection jobs and evidence-preserving supplier records."""
 from __future__ import annotations
-from typing import Literal
+import re
+from typing import Annotated, Literal
 from decimal import Decimal
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, model_serializer
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, model_serializer, StringConstraints
 from saqr.integrations.search.public_web import public_url
 
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra='forbid')
+
+
+def scope_phrase(value: str) -> str:
+    return ' '.join(re.findall(r'[^\W_]+', value.casefold()))
 
 
 class AutomaticDiscovery(Strict):
@@ -68,6 +73,39 @@ class AutomaticDiscovery(Strict):
         return self
 
 
+ShortlistChoiceKey = Annotated[str, Field(pattern=r'^[a-z][a-z0-9-]{0,39}$')]
+ShortlistLabel = Annotated[str, StringConstraints(min_length=3, max_length=140, strip_whitespace=True)]
+ShortlistPhrase = Annotated[str, StringConstraints(min_length=3, max_length=200, strip_whitespace=True)]
+
+
+class ShortlistOption(Strict):
+    key: ShortlistChoiceKey
+    label: ShortlistLabel
+    phrases: list[ShortlistPhrase] = Field(min_length=1, max_length=12)
+
+    @field_validator('phrases')
+    @classmethod
+    def distinct_phrases(cls, values):
+        normalized = [scope_phrase(value) for value in values]
+        if any(len(phrase) < 3 for phrase in normalized) or len(set(normalized)) != len(normalized):
+            raise ValueError('Use distinct source phrases with at least three letters or digits')
+        return values
+
+
+class ShortlistRefinement(Strict):
+    question: ShortlistLabel
+    options: list[ShortlistOption] = Field(min_length=2, max_length=6)
+
+    @field_validator('options')
+    @classmethod
+    def distinct_choices(cls, values):
+        keys = {value.key for value in values}
+        labels = {scope_phrase(value.label) for value in values}
+        if 'all' in keys or len(keys) != len(values) or len(labels) != len(values):
+            raise ValueError('Use distinct shortlist choices; the all-leads choice is automatic')
+        return values
+
+
 class IndexControl(Strict):
     enabled: bool = False
     public_read: bool = False
@@ -84,6 +122,10 @@ class IndexControl(Strict):
     permission_basis: str = Field(default='', max_length=1000)
     automatic_discovery: AutomaticDiscovery = Field(default_factory=AutomaticDiscovery)
     sources: list[SourceProfile] = Field(default_factory=list, max_length=100)
+    case_online_sources: list[SourceProfile] = Field(default_factory=list, max_length=20)
+    case_purchase_aliases: dict[str, list[str]] = Field(default_factory=dict, max_length=20)
+    case_purchase_refinements: dict[str, ShortlistRefinement] = Field(default_factory=dict, max_length=20)
+    window_source_ids: list[str] | None = Field(default=None, min_length=1, max_length=20)
     maintenance_budget_aed: Decimal | None = Field(default=None,gt=0,le=1000,allow_inf_nan=False)
     request_cost_aed: Decimal | None = Field(default=None,ge=0,le=10,allow_inf_nan=False)
     mib_cost_aed: Decimal | None = Field(default=None,ge=0,le=10,allow_inf_nan=False)
@@ -94,7 +136,28 @@ class IndexControl(Strict):
             raise ValueError('Live reading/collection needs a reviewed permission basis and finite budget window')
         if self.collection and any(value is None for value in (self.maintenance_budget_aed,self.request_cost_aed,self.mib_cost_aed)):
             raise ValueError('Live collection requires known resource prices and a finite maintenance budget')
+        if self.window_source_ids is not None:
+            permitted = {profile.id for profile in [*self.sources, *self.case_online_sources]
+                         if not profile.fixture and profile.permission == 'permitted'}
+            chosen = set(self.window_source_ids)
+            if not self.collection or chosen - permitted or len(chosen) != len(self.window_source_ids):
+                raise ValueError('A restricted collection window needs unique reviewed public source IDs')
+        reviewed = {source.purchase for source in self.case_online_sources if source.permission == 'permitted' and not source.fixture}
+        if self.case_purchase_refinements.keys() - reviewed:
+            raise ValueError('Shortlist refinements must name an existing reviewed case scope')
+        phrases = {scope_phrase(purchase): purchase for purchase in reviewed}
+        for purchase, aliases in self.case_purchase_aliases.items():
+            if purchase not in reviewed or not 1 <= len(aliases) <= 8:
+                raise ValueError('Purchase aliases must name one existing reviewed case scope')
+            for alias in aliases:
+                phrase = scope_phrase(alias)
+                if not 3 <= len(alias) <= 160 or not 3 <= len(phrase) or phrase in phrases:
+                    raise ValueError('Each reviewed purchase alias must be distinct from existing scope phrases')
+                phrases[phrase] = purchase
         return self
+
+    def window_permits(self, source_id):
+        return self.window_source_ids is None or source_id in self.window_source_ids
 
 
 class SourceProfile(Strict):

@@ -94,7 +94,7 @@ def test_nonlive_cannot_advertise_a_larger_conversation_envelope(repository, sel
 @pytest.mark.parametrize('agent', ROLES)
 def test_each_role_checks_and_reserves_the_same_final_profile_once(client, monkeypatch, goal, agent):
     case, repo, actor, model, sent = setup(client, monkeypatch, goal=goal)
-    checked, permitted = [], []
+    checked, permitted, rechecked = [], [], []
     import saqr.model_service.readiness as readiness
     original_check = readiness.require_assistance
     original_permission = ProviderDataPermissions.require
@@ -105,9 +105,11 @@ def test_each_role_checks_and_reserves_the_same_final_profile_once(client, monke
         checked.append(kwargs['request'])
         return original_check(*args, **kwargs)
 
-    def permission(self, request, binding):
+    def permission(self, request, binding, *, approval_id=None):
         permitted.append(request)
-        return original_permission(self, request, binding)
+        if approval_id is not None:
+            rechecked.append(approval_id)
+        return original_permission(self, request, binding, approval_id=approval_id)
 
     monkeypatch.setattr(readiness, 'require_assistance', check)
     monkeypatch.setattr(ProviderDataPermissions, 'require', permission)
@@ -118,6 +120,7 @@ def test_each_role_checks_and_reserves_the_same_final_profile_once(client, monke
         repeated = agent_conversation.converse(repo, model, case, agent, payload)
     assert turn['status'] == 'succeeded' and repeated['id'] == turn['id'], turn
     assert len(sent) == len(checked) == 1 and permitted
+    assert len(rechecked) >= 2 and set(rechecked) == {'constructed-fixture'}
     request = checked[0]
     assert request.prompt_version == ('goal-first-brief-conversation-v8' if goal and agent == 'brief' else 'agent-conversation-v7')
     assert all((r.max_output_tokens, r.timeout_seconds, r.reasoning_effort) == (32768, 120, 'high') for r in [request, *permitted])

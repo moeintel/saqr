@@ -15,14 +15,42 @@ const limits = {
   comparison: { can: 'Reads offers, checks figures and identifies missing terms.', buyer: 'You choose the supplier. Awards, purchases, payments and signatures stay yours.', actions: ['compare_offers'] },
 };
 
+function casePublicSearch(online) {
+  if (!online) return null;
+  const state = {
+    available: online.max_requests ? 'Public check available' : 'Collection allowance used',
+    running: 'Checking public sources',
+    completed: 'Public sources checked',
+    partial: 'Public check incomplete',
+  }[online.status];
+  if (!state) return null;
+  return {
+    title: 'Supplier research', short: 'Index', state, tone: 'limited',
+    scope: [online.scope, online.area].filter(Boolean).join(' · '),
+    text: 'See the current case’s source checks and any web request approval in Explore.',
+  };
+}
+
 // These are setup signals, never connectivity tests or permission grants.
-export function badgeConnections(health = {}) {
+export function badgeConnections(health = {}, stage=null) {
   const setup = (value) => value === true ? 'Configured' : value === false ? 'Not set up' : 'Status unavailable';
-  const ai=health.ai_assistance;
+  const readiness=health.ai_assistance;
+  const ai=stage==='research'&&readiness?.blockers?.[0]?.code==='budget_uncertain' ? null : readiness;
+  const search=health.search;
+  const local=['local_index','fixture_index'].includes(search?.mode);
+  const scope=[search?.scope?.purchase,search?.scope?.area].filter(Boolean).join(' · ');
   const mailbox = health.mailbox === 'sandbox' ? 'Test only' : 'Status unavailable';
   return {
-    model: { title: 'AI assistance', short: 'AI', state: ai?.label || (health.model_configured===true?'Provider set up':setup(health.model_configured)), tone: ai?.can_send===true?'connected':'limited', text: ai?.blockers?.[0]?.detail || 'A provider setting is not permission to send case data. Open the case to check AI setup, current permission and allowance.' },
-    search: { title: 'Web search', short: 'Web', state: setup(health.search?.configured), tone: health.search?.configured === true ? 'connected' : 'limited', text: health.search?.configured === true ? 'A search service is set up. Each run still needs its approved goal, limits and permitted sources.' : health.search?.configured === false ? 'Live web discovery cannot start until a permitted search service is set up and enabled.' : 'Search setup could not be checked. Open connection settings to inspect it.' },
+    model: { title: 'AI assistance', short: 'AI', state: ai?.label || health.execution_blocker?.title || (health.model_configured===true?'Provider set up':setup(health.model_configured)), tone: ai?.can_send===true?'connected':'limited', text: ai?.blockers?.[0]?.detail || health.execution_blocker?.detail || (health.model_configured===false?'No AI provider is connected. You can save your request for later.':'Open the case to check current AI permission and allowance.') },
+    search: casePublicSearch(health.research_online) || (local ? {
+      title: 'Supplier index', short: 'Index', tone: 'limited',
+      state: search.configured ? (search.mode==='fixture_index'?'Local demo only':'Local index only') : 'Disabled',
+      scope,
+      text: 'Search is limited to retained index records. Live web search is off.',
+    } : search?.provider==='replay' ? {
+      title: 'Search replay', short: 'Replay', state: 'Recorded results only', tone: 'limited',
+      text: 'Development replay uses recorded responses. Live web search is off.',
+    } : { title: 'Web search', short: 'Web', state: setup(health.search?.configured), tone: health.search?.configured === true ? 'connected' : 'limited', text: health.search?.configured === true ? 'A search service is set up. Each run still needs its approved goal, limits and permitted sources.' : health.search?.configured === false ? 'Live web discovery cannot start until a permitted search service is set up and enabled.' : 'Search setup could not be checked. Open connection settings to inspect it.' }),
     mailbox: { title: 'Supplier email', short: 'Email', state: mailbox, tone: 'limited', text: health.mailbox === 'sandbox' ? 'The current mailbox is a local test environment. It cannot send to real suppliers.' : 'Mailbox setup could not be checked. This badge does not authorize supplier contact.' },
   };
 }
@@ -65,7 +93,7 @@ export function badgeWork(agent, unavailable = false, now = Date.now()) {
 export {avatarTheme as badgeAvatarTheme} from './personas.js?v=20261017-command-final';
 const plugIcon=()=>`<span class="connection-plug" aria-hidden="true">${renderFamilyIcon('connections',{size:16})}</span>`;
 export function badgeConnectionSummary(stage,health={}) {
- const connections=badgeConnections(health),items=tools[stage].map(key=>connections[key]);
+ const connections=badgeConnections(health,stage),items=tools[stage].map(key=>connections[key]);
  const states=items.map(c=>`${c.title}: ${c.state}`).join(' · ');
  return {title:`${items.length} connection ${items.length===1?'type':'types'}: ${states}. Setup is not a live connectivity test.`,html:`<span class="connection-caption">Connections</span><span class="connection-value">${plugIcon()}</span>`};
 }
@@ -152,13 +180,13 @@ export function renderBadgeAuthorityEditor(record,stage) {
 }
 export function renderBadgeConnectionsPopout(agent,{health={},error=null}={}) {
  if(!agent)return '';
- const connections=badgeConnections(health),items=tools[agent.stage].map(key=>connections[key]);
+ const connections=badgeConnections(health,agent.stage),items=tools[agent.stage].map(key=>connections[key]);
  return `<header><div><small>${e(agent.name)}</small><h3 id="badge-popout-heading" tabindex="-1">Connections <span class="badge-mode-hint">${items.length}</span></h3></div><button type="button" data-close-badge-popout aria-label="Close connections">×</button></header><ul class="badge-connection-list">${items.map(c=>`<li title="${e(c.text)}"><span>${c.title}</span><strong data-connection-state="${c.tone}">${c.state}</strong></li>`).join('')}</ul>${error?`<p class="form-error" role="alert">${e(error)}</p>`:''}<footer><button type="button" class="badge-control-refresh" data-badge-refresh>Refresh status</button><span class="badge-info" tabindex="0" aria-label="About connection setup" title="Setup status, not a live test. Provider credentials are configured outside Saqr; this panel cannot enable a live connection.">i</span></footer>`;
 }
 export function renderAgentContext(agent,{health={},unavailable=false,detail=null,savedCases=''}={}) {
  if(!agent)return '';
  const work=badgeWork(agent,unavailable),item=unavailable?null:agent.current?.item;
- const connections=badgeConnections(health);
+ const connections=badgeConnections(health,agent.stage);
  const button=(kind,text)=>`<button type="button" ${kind==='work'?savedWorkTarget(agent,unavailable):`data-badge-popout="${kind}" data-info-agent="${agent.stage}" data-info-case="${e(item?.id||'')}" aria-haspopup="dialog" aria-controls="agent-badge-popout" aria-expanded="false"`}>${text} →</button>`;
  const stamp=agent.current?.step.updated_at||item?.updated_at;
  return `<section class="workspace-context" aria-label="Selected agent information"><article><h3>${renderFamilyIcon('saved',{size:20})}Saved work</h3><strong>${unavailable?'Saved work unavailable.':item?e(work.task):'No saved task yet.'}</strong><p>${unavailable?'Retry loading saved cases.':item?`${e(currentTitle(item))}<br>Saved ${e(savedTime(stamp))} UAE · ${agent.assignments.length} ${agent.assignments.length===1?'case':'cases'}`:'Start with your request above. Figures stay empty until work is saved.'}</p>${button('work','View saved work')}${savedCases}</article><article><h3>${renderFamilyIcon('locked',{size:20})}Working limits</h3><strong>${modeName(work.mode)} <small>· ${item?'latest saved case':'depends on the case'}</small></strong><p>${descriptions[agent.stage]}</p>${button('autonomy','Review case limits')}</article><article><h3>${renderFamilyIcon('connections',{size:20})}Connection setup</h3><strong>${tools[agent.stage].map(key=>{const c=connections[key];return `${c.short} <span class="connection-state ${c.tone}">${c.state==='Configured'?'set up':c.state.toLowerCase()}</span>`;}).join(' · ')}</strong><p>Setup is shown here. Availability is checked when used.</p>${button('connections','Inspect connections')}</article></section>`;
@@ -200,7 +228,7 @@ export function renderAgentBadgeDetails(detail, { agents = [], cases = [], healt
   if (detail.kind === 'autonomy') body = authorityContent(agent.stage, cases, detail.caseId);
   if (detail.kind === 'connections') {
     const connections = badgeConnections(health);
-    body = `<div class="connection-list">${tools[agent.stage].map(key => { const c = connections[key]; return `<article class="connection-item"><h4>${c.title}</h4><strong>${c.state}</strong><p>${c.text}</p></article>`; }).join('')}<article class="connection-item"><h4>Case evidence</h4><strong>Saved with the case</strong><p>${agent.stage === 'comparison' ? 'Upload a supplier offer inside the Commercial Intelligence workspace.' : 'Uses the relevant requirements, documents and sources already saved in the case.'}</p></article></div><div class="connection-foot"><span>${error ? e(error) : `Setup checked · ${e(savedTime(healthAt))} UAE time · not a connectivity test`}</span><button type="button" class="inline-link" data-badge-settings>Open connection settings →</button><button type="button" class="inline-link" id="badge-status-refresh" data-badge-refresh>Refresh status</button></div>`;
+    body = `<div class="connection-list">${tools[agent.stage].map(key => { const c = connections[key]; return `<article class="connection-item"><h4>${e(c.title)}</h4><strong>${e(c.state)}</strong>${c.scope?`<p>${e(c.scope)}</p>`:''}<p>${e(c.text)}</p></article>`; }).join('')}<article class="connection-item"><h4>Case evidence</h4><strong>Saved with the case</strong><p>${agent.stage === 'comparison' ? 'Upload a supplier offer inside the Commercial Intelligence workspace.' : 'Uses the relevant requirements, documents and sources already saved in the case.'}</p></article></div><div class="connection-foot"><span>${error ? e(error) : `Setup checked · ${e(savedTime(healthAt))} UAE time · not a connectivity test`}</span><button type="button" class="inline-link" data-badge-settings>Open connection settings →</button><button type="button" class="inline-link" id="badge-status-refresh" data-badge-refresh>Refresh status</button></div>`;
   }
   if (detail.kind === 'work') body = `<div class="work-list">${unavailable ? '<p class="work-empty">Assignments could not be loaded. Retry loading saved cases before relying on this view.</p>' : agent.assignments.length ? agent.assignments.map(({ item, step }) => `<button type="button" class="work-row" ${item.data_label === 'development_fixture' ? `data-desk-case="${e(item.id)}"` : `data-case="${e(item.id)}" data-view="agent-${agent.stage}"`}><span>${e(currentTitle(item))}<br><small>${e(step.detail || 'Recorded assignment')}</small></span><small>${e(label(step.status))}<br>${e(savedTime(step.updated_at || item.updated_at))}</small></button>`).join('') : '<p class="work-empty">No recorded assignment. Open the workspace to start a focused task.</p>'}</div><p class="badge-note">${agent.assignments.some(({item}) => item.data_label === 'development_fixture') ? 'Illustrative scenario assignments. ' : ''}Dates are the last saved update, in UAE time. A saved state does not mean the agent is currently running.</p>`;
   return `<header class="detail-head"><div><span class="detail-kicker">${e(agent.name)}</span><h3 id="badge-details-heading" tabindex="-1">${subject}</h3></div><button type="button" id="badge-details-close" data-close-agent-info aria-label="Close agent details">Close ×</button></header>${body}`;

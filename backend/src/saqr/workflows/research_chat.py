@@ -1,0 +1,185 @@
+"""Conversational entry to the first independent, bounded supplier search."""
+import re
+
+from pydantic import Field, StrictBool
+
+from saqr.contracts.goal_first import Input
+from saqr.contracts.research import ResearchStart
+from saqr.controls.access import AccessService
+from saqr.controls.budget import amount, budget_view
+from saqr.controls.operations import RuntimeControl
+from saqr.controls.provider_data import ProviderDataPermissions, source_digest
+from saqr.model_service.readiness import assistance_status, require_assistance
+from saqr.storage.database import json_digest, read_json
+from saqr.storage.supplier_index import SupplierIndex
+from saqr.storage.working_brief import BriefConflict, workspace
+from saqr.workflows.research_intake import area_conflicts
+from saqr.workflows.research_online import matching_online_purchases, reviewed_sources
+from saqr.workflows.unified_research import infer_mode
+
+CAP_AED = '2.00'
+TASKS = ('research_plan', 'research_review')
+AREAS = ('Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman', 'Fujairah', 'Ras Al Khaimah',
+         'Umm Al Quwain', 'Al Ain', 'UAE')
+AREA_NAMES = re.compile(r'\b(' + '|'.join(map(re.escape, AREAS)) + r'|United Arab Emirates)\b', re.I)
+AREA_LABELS = {**{name.casefold(): name for name in AREAS}, 'united arab emirates': 'UAE'}
+
+
+class ResearchChatReply(Input):
+    message: str = Field(min_length=2, max_length=400)
+
+
+class ResearchChatApproval(Input):
+    expected_basis: str = Field(pattern=r'^[a-f0-9]{64}$')
+    terms_confirmed: StrictBool
+
+
+def _area(text):
+    choices = {AREA_LABELS[match[0].casefold()] for match in AREA_NAMES.finditer(text)}
+    if len(choices - {'UAE'}) == 1:
+        return next(iter(choices - {'UAE'}))
+    return next(iter(choices)) if len(choices) == 1 else ''
+
+
+def _scope_matches(text, purchase):
+    if not purchase:
+        return False
+    text=' '.join(re.findall(r'\w+',text.casefold()))
+    return re.search(r'\b'+re.escape(purchase.casefold().rstrip('s'))+r's?\b',text) is not None
+
+
+def _summary(repository, case_id, model, actor):
+    db = repository.database
+    case = repository.require_case(case_id)
+    original = workspace(db, case_id)['original_goal']
+    reply = db.fetch_one("""SELECT detail_json FROM audit_log WHERE case_id=? AND actor=?
+                          AND event_type='research_chat_reply' ORDER BY rowid DESC LIMIT 1""", (case_id, actor))
+    reply = read_json(reply['detail_json']) if reply else {}
+    area = reply.get('area') or _area(original) or _area(case['jurisdiction'])
+    goal = original + ('\nBuyer reply: ' + reply['message'] if reply else '')
+    config_id, index = SupplierIndex(db).configuration()
+    conflict = False
+    try:
+        wanted = infer_mode(goal)
+    except ValueError:
+        wanted = None
+        conflict = True
+    source_mode = wanted or 'all'
+    in_scope = index.enabled and bool(area) and area != 'UAE' and not area_conflicts(index.area, area) and (
+        _scope_matches(goal, index.purchase) and case['language'] == index.language)
+    eligible_public = in_scope and source_mode in {'all', 'saved', 'public'}
+    if eligible_public and not wanted and not re.search(r'\b(private|internal|saved|our suppliers)\b', goal, re.I):
+        source_mode = 'public'
+    online_purchases = matching_online_purchases(index, area, case['language'], goal)
+    combined_purchases = online_purchases | ({index.purchase} if eligible_public else set())
+    mixed = len(combined_purchases) > 1 and source_mode in {'all', 'public'}
+    index_only = bool(not mixed and not eligible_public and source_mode in {'all', 'saved'} and
+                      reviewed_sources(SupplierIndex(db), index, area, case['language'], goal))
+    provider = None if index_only or mixed else assistance_status(repository, model, case_id, actor=actor, task=TASKS[0])
+    permission = provider['permission_review'] if provider else None
+    blockers = [b['detail'] for b in provider['blockers'] if b['code'] not in {'provider_permission', 'case_budget'}] if provider else []
+    if mixed:
+        blockers.append('This request matches more than one reviewed purchase. Use New research task for each purchase.')
+    elif not index_only and (not permission or not permission['can_approve']):
+        blockers.append('The current account needs permission to approve this case for OpenAI.')
+    if conflict:
+        blockers.append('The source instructions conflict. State which sources I should use in your reply.')
+    if len(original) < 10 and not reply:
+        blockers.append('Tell me what you need and where it should be delivered.')
+    if len(goal) > 4000:
+        blockers.append('The request is longer than this chat search can read. Shorten it before starting.')
+    if area and not eligible_public and source_mode == 'public':
+        blockers.append('The public index has no approved coverage for this purchase and delivery area.')
+    if area and not eligible_public and source_mode == 'all':
+        source_mode = 'saved'
+    documents = []
+    if area and eligible_public:
+        documents = SupplierIndex(db).search(index.purchase, category=index.category, area=index.area, language=index.language)
+        if not documents and source_mode == 'public':
+            blockers.append('There is no eligible source evidence in the current index.')
+    if area and _area(case['jurisdiction']) and area_conflicts(case['jurisdiction'], area):
+        blockers.append('The delivery area differs from the saved case. Review the case area before searching.')
+    binding = json_digest({'config': config_id, 'case': source_digest(repository, case_id),
+                           'provider': 'native-index' if index_only else model.binding_id, 'goal': goal, 'area': area, 'mode': source_mode,
+                           'public': eligible_public, 'cap_aed': CAP_AED, 'tasks': TASKS,
+                           'index_revision': db.fetch_one("SELECT revision FROM research_corpus_revisions WHERE pool='public_index'"),
+                           'sources': [(doc['id'], doc['content_hash'], doc['freshness']) for doc in documents]})
+    return {'original': original, 'reply': reply.get('message'), 'area': area, 'goal': goal,
+            'basis': binding, 'blockers': blockers, 'source_mode': source_mode, 'index_only': index_only,
+            'model': permission['model'] if permission else None, 'provider': permission['provider'] if permission else None,
+            'public_scope': {'purchase': index.purchase, 'area': index.area} if index.enabled else None,
+            'purchase': index.purchase if eligible_public else '', 'category': index.category if eligible_public else '',
+            'case_allowance_aed': case['mandate'].get('operating_budget', '0'), 'cap_aed': CAP_AED}
+
+
+def project(repository, case_id, model, actor):
+    with repository.database.read_snapshot():
+        if repository.database.fetch_one('SELECT 1 FROM market_research WHERE case_id=?', (case_id,)):
+            return None
+        return _summary(repository, case_id, model, actor)
+
+
+def reply(repository, case_id, model, actor, message):
+    area = _area(message)
+    if not area:
+        raise ValueError('Include one delivery area in your reply, for example “Deliver in Abu Dhabi.”')
+    with repository.database.transaction() as connection:
+        if connection.execute('SELECT 1 FROM market_research WHERE case_id=?', (case_id,)).fetchone():
+            raise BriefConflict('Research has already started. Review the saved run.')
+        with repository.database.bind_reads(connection):
+            case = repository.require_case(case_id)
+            if case['status'] == 'stopped':
+                raise BriefConflict('This case is stopped.')
+            repository._audit(connection, case_id, actor, 'research_chat_reply', {'message': message, 'area': area})
+            return _summary(repository, case_id, model, actor)
+
+
+def approve(flow, case_id, actor, payload):
+    repository = flow.repository
+    db = repository.database
+    with db.transaction() as connection, db.bind_reads(connection):
+        started = connection.execute('SELECT status,request_key FROM market_research WHERE case_id=?', (case_id,)).fetchone()
+        request_key = 'chat-' + payload.expected_basis
+        if started and started['request_key'] == request_key:
+            return {'status': started['status'], 'idempotent': True}
+        if started:
+            raise BriefConflict('Research has already started. Review the saved run.')
+        RuntimeControl(db).require_accepting(connection)
+        setup = _summary(repository, case_id, flow.model, actor)
+        if setup['basis'] != payload.expected_basis:
+            raise BriefConflict('Your request, model or sources changed. Review the updated approval in chat.')
+        if setup['blockers'] or not setup['area']:
+            raise ValueError(setup['blockers'][0] if setup['blockers'] else 'Confirm the delivery area in chat.')
+        case = repository.require_case(case_id)
+        access = AccessService(db)
+        if not access.permits(access.get_principal(actor), 'case:control', case_id)[0]:
+            raise PermissionError('The case owner must approve this run.')
+        index_only = setup['index_only']
+        if not index_only:
+            if not payload.terms_confirmed:
+                raise ValueError('Confirm that you reviewed the OpenAI use before starting.')
+            budget = budget_view(connection, case_id)
+            if budget['needs_reconciliation'] or amount(budget['committed_aed']) != 0:
+                raise ValueError('This chat approval is for a fresh run. Review the case’s existing AI usage and limits.')
+            reason = f'Buyer approved OpenAI supplier research and evidence review for this case, up to AED {CAP_AED}.'
+            if amount(setup['case_allowance_aed']) < amount(CAP_AED):
+                repository.revise_authority(case_id, {**case['mandate'], 'operating_budget': CAP_AED},
+                                            case['completion'], reason, case['active_authority_version'],
+                                            _connection=connection)
+            ProviderDataPermissions(repository).approve(
+                case_id=case_id, provider_binding=flow.model.binding_id, tasks=list(TASKS),
+                approved_by=actor, reason=reason, hours=1, terms_confirmed=True, _connection=connection)
+            for task in TASKS:
+                require_assistance(repository, flow.model, case_id, actor=actor, task=task)
+        request = ResearchStart(goal=setup['goal'], location=setup['area'], category_group=setup['category'],
+                                specific_purchase=setup['purchase'], source_mode=setup['source_mode'],
+                                automatic_public=False, max_requests=20, minutes=30,
+                                max_cost_aed=None if index_only else CAP_AED, request_key=request_key)
+        conversation = [{'role': 'buyer', 'text': setup['original']}]
+        if setup['reply']:
+            conversation.extend([
+                {'role': 'saqr', 'text': 'Where should the suppliers deliver?'},
+                {'role': 'buyer', 'text': setup['reply']},
+            ])
+        return flow.research.start(case_id, {**request.model_dump(), '_chat_turns': conversation, '_index_only': index_only},
+                                   principal_id=actor, _connection=connection)
