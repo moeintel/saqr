@@ -57,6 +57,6 @@ def test_greetings_use_each_specialist_without_creating_cases_or_searches(client
     assert database.fetch_one('SELECT count(*) AS total FROM cases') == before
     assert database.fetch_all('SELECT id FROM index_jobs') == []
     assert database.fetch_all('SELECT id FROM outbox') == []
-    rows = database.fetch_all('SELECT case_id, requested_by, capability FROM model_calls')
+    rows = database.fetch_all('SELECT case_id, requested_by, capability, status FROM model_calls')
     assert sorted(row['capability'] for row in rows) == sorted(roles)
-    assert all((row['case_id'], row['requested_by'])==(None, actor) for row in rows)
+    assert all((row['case_id'], row['requested_by'], row['status'])==(None, actor, 'succeeded') for row in rows)

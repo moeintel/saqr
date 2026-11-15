@@ -3,13 +3,13 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import Field, StrictBool
+from pydantic import Field, StrictBool, ValidationError
 
 from saqr.contracts.goal_first import Input
 from saqr.contracts.roles import LABELS, OWNERS
 from saqr.controls.access import AccessService
 from saqr.controls.operations import RuntimeControl
-from saqr.model_service.service import ModelRequest
+from saqr.model_service.service import ModelRequest, model_attribution
 from saqr.storage.database import json_digest, json_text, read_json
 
 PROMPT_VERSION = 'specialist-chat-v1'
@@ -145,5 +145,11 @@ def turn(repository, model, actor, payload):
             'expires_at': (datetime.now(UTC) + timedelta(seconds=60)).isoformat(),
         })
     response = model.complete(request, operation_key=operation, origin='case_assistance')
-    result = SpecialistReply.model_validate(response.content)
+    attribution = model_attribution(response)
+    try:
+        result = SpecialistReply.model_validate(response.content)
+    except ValidationError as error:
+        model.record_outcome(None, attribution, 'failed', error)
+        raise ValueError('The AI reply could not be read. The request usage is saved.') from error
+    model.record_outcome(None, attribution, 'succeeded')
     return {**result.model_dump(), 'provider':response.provider, 'model':response.model_id}
