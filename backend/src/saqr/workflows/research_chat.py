@@ -32,6 +32,7 @@ class ResearchChatReply(Input):
 class ResearchChatApproval(Input):
     expected_basis: str = Field(pattern=r'^[a-f0-9]{64}$')
     terms_confirmed: StrictBool
+    saved_records_only: StrictBool = False
 
 
 def _area(text):
@@ -77,6 +78,7 @@ def _summary(repository, case_id, model, actor):
                       reviewed_sources(SupplierIndex(db), index, area, case['language'], goal))
     provider = None if index_only or mixed else assistance_status(repository, model, case_id, actor=actor, task=TASKS[0])
     permission = provider['permission_review'] if provider else None
+    saved_blocked = conflict or mixed or len(original) < 10 or len(goal) > 4000
     blockers = [b['detail'] for b in provider['blockers'] if b['code'] not in {'provider_permission', 'case_budget'}] if provider else []
     if mixed:
         blockers.append('This request matches more than one reviewed purchase. Use New research task for each purchase.')
@@ -99,6 +101,7 @@ def _summary(repository, case_id, model, actor):
             blockers.append('There is no eligible source evidence in the current index.')
     if area and _area(case['jurisdiction']) and area_conflicts(case['jurisdiction'], area):
         blockers.append('The delivery area differs from the saved case. Review the case area before searching.')
+        saved_blocked = True
     binding = json_digest({'config': config_id, 'case': source_digest(repository, case_id),
                            'provider': 'native-index' if index_only else model.binding_id, 'goal': goal, 'area': area, 'mode': source_mode,
                            'public': eligible_public, 'cap_aed': CAP_AED, 'tasks': TASKS,
@@ -106,6 +109,7 @@ def _summary(repository, case_id, model, actor):
                            'sources': [(doc['id'], doc['content_hash'], doc['freshness']) for doc in documents]})
     return {'original': original, 'reply': reply.get('message'), 'area': area, 'goal': goal,
             'basis': binding, 'blockers': blockers, 'source_mode': source_mode, 'index_only': index_only,
+            'can_check_saved': bool(area and not saved_blocked), 'explicit_source_mode': wanted,
             'model': permission['model'] if permission else None, 'provider': permission['provider'] if permission else None,
             'public_scope': {'purchase': index.purchase, 'area': index.area} if index.enabled else None,
             'purchase': index.purchase if eligible_public else '', 'category': index.category if eligible_public else '',
@@ -148,13 +152,16 @@ def approve(flow, case_id, actor, payload):
         setup = _summary(repository, case_id, flow.model, actor)
         if setup['basis'] != payload.expected_basis:
             raise BriefConflict('Your request, model or sources changed. Review the updated approval in chat.')
-        if setup['blockers'] or not setup['area']:
+        if payload.saved_records_only:
+            if not setup['can_check_saved']:
+                raise ValueError('Confirm the sourcing request and delivery area before checking saved records.')
+        elif setup['blockers'] or not setup['area']:
             raise ValueError(setup['blockers'][0] if setup['blockers'] else 'Confirm the delivery area in chat.')
         case = repository.require_case(case_id)
         access = AccessService(db)
         if not access.permits(access.get_principal(actor), 'case:control', case_id)[0]:
             raise PermissionError('The case owner must approve this run.')
-        index_only = setup['index_only']
+        index_only = setup['index_only'] or payload.saved_records_only
         if not index_only:
             if not payload.terms_confirmed:
                 raise ValueError('Confirm that you reviewed the OpenAI use before starting.')
@@ -171,8 +178,13 @@ def approve(flow, case_id, actor, payload):
                 approved_by=actor, reason=reason, hours=1, terms_confirmed=True, _connection=connection)
             for task in TASKS:
                 require_assistance(repository, flow.model, case_id, actor=actor, task=task)
+        source_mode = setup['source_mode']
+        if payload.saved_records_only:
+            source_mode = setup['explicit_source_mode'] or 'saved'
+            if source_mode == 'all':
+                source_mode = 'saved'
         request = ResearchStart(goal=setup['goal'], location=setup['area'], category_group=setup['category'],
-                                specific_purchase=setup['purchase'], source_mode=setup['source_mode'],
+                                specific_purchase=setup['purchase'], source_mode=source_mode,
                                 automatic_public=False, max_requests=20, minutes=30,
                                 max_cost_aed=None if index_only else CAP_AED, request_key=request_key)
         conversation = [{'role': 'buyer', 'text': setup['original']}]

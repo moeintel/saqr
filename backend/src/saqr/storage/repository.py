@@ -1924,6 +1924,9 @@ class CaseRepository:
                 "inbound_reply_reviewed",
                 {"message_id": message_id, "note": note, "quotation_recorded": bool(quotation)},
             )
+            if quotation:
+                from saqr.workflows.goal_runner import source_changed
+                source_changed(self, connection, case_id)
         self.wake_run(case_id)
 
     def latest_quotations(self, case_id: str) -> list[dict[str, Any]]:

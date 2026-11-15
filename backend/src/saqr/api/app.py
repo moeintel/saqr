@@ -213,7 +213,7 @@ def create_app(
             return 'cases:create', None
         if path.startswith("/api/portfolio") or path == "/api/search":
             return "cases:list", None
-        if path in {"/api/authority-template", "/api/intake/interpret"}:
+        if path in {"/api/authority-template", "/api/intake/interpret", "/api/specialists/chat"}:
             return "cases:create", None
         if path in {"/api/system-record", "/api/model-usage"}:
             return "system:read", None

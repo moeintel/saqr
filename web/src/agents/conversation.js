@@ -37,8 +37,8 @@ export const chatWorkBack = '<button type="button" class="button button-secondar
 export function renderPending(label=replyWork,stage='research',values={}) {
   return `<article class="conversation-turn specialist-message agent-thinking" role="status" aria-live="polite">${replyIdentity(stage,values)}<div class="chat-content"><div class="chat-bubble agent-typing"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>${e(label)}</strong></div></div></article>`;
 }
-export function renderChatInput({id,placeholder,disabled=false,sendDisabled=disabled,value='',minLength=3,sendLabel='Send message'}) {
-  return `<div class="chat-input-shell"><textarea id="${e(id)}" name="message" required minlength="${minLength}" maxlength="4000" rows="1" placeholder="${e(placeholder)}" ${disabled?'disabled':''}>${e(value)}</textarea><button class="chat-send" type="submit" aria-label="${e(sendLabel)}" title="${e(sendDisabled?'Resolve AI setup before sending':sendLabel)}" ${disabled||sendDisabled?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>`;
+export function renderChatInput({id,placeholder,disabled=false,sendDisabled=disabled,value='',minLength=3,maxLength=4000,sendLabel='Send message'}) {
+  return `<div class="chat-input-shell"><textarea id="${e(id)}" name="message" required minlength="${minLength}" maxlength="${maxLength}" rows="1" placeholder="${e(placeholder)}" ${disabled?'disabled':''}>${e(value)}</textarea><button class="chat-send" type="submit" aria-label="${e(sendLabel)}" title="${e(sendDisabled?'Resolve AI setup before sending':sendLabel)}" ${disabled||sendDisabled?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>`;
 }
 
 export function renderAssistanceStatus(status) {
@@ -212,4 +212,25 @@ export function renderAgentSetup(data,stage,health={},controls='') {
 
 export function renderWorkNavigation(stage) {
  return renderSheetNavigation(stage);
+}
+
+// Pre-case chat sends only typed messages. Native case actions remain explicit.
+export function specialistChatEntry(stage, {fresh=false,allowAttachments=false}={}) {
+  const name = roleLabel(stage);
+  const formId = fresh ? 'research-fresh-form' : 'agent-direct-form';
+  const inputId = fresh ? 'research-fresh-message' : 'agent-start-message';
+  const input = renderChatInput({id:inputId, placeholder:`Message ${name}…`, minLength:2,
+    maxLength:10000, sendLabel:'Reply with AI'});
+  return `<div class="specialist-entry-chat"><div class="conversation-messages specialist-entry-messages"
+      data-specialist-transcript aria-live="polite" aria-relevant="additions" hidden></div>
+    <form id="${formId}" data-agent="${e(stage)}" data-specialist-entry class="agent-form agent-composer">
+      <label for="${inputId}" class="sr-only">Message ${e(name)}</label>
+      ${fresh ? input : input.replace('name="message"', 'name="description"')}
+      <div class="specialist-entry-tools">
+        <span class="small-note">Send shares recent chat messages with the configured AI service.</span>
+        ${allowAttachments ? '<label class="goal-file-label">Attach to task<input name="files" type="file" multiple aria-label="Optional sourcing documents"></label><span class="small-note">Saved before AI</span><span data-agent-files aria-live="polite"></span>' : ''}
+        <button class="text-button" name="mode" value="case" type="submit">${stage==='research'?'Check saved records':'Save as a task'}</button>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+    </form></div>`;
 }

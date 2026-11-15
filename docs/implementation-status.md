@@ -1,5 +1,10 @@
 # Saqr implementation status
 
+## Specialist chat and source checks · 15 November 2026
+
+On local port 4363, Sourcing Lead, Supplier Intelligence, Commercial Intelligence and Supplier Engagement & Negotiation each answered the same greeting through the configured OpenAI model. The four replies recorded role and usage with zero new sourcing cases or search jobs. The same Explore workspace kept the exact buyer wording for the branded keychain request, checked the permitted saved areas, and showed a separate public-source approval. The first three approved public pages exceeded the reader's 350,000-byte HTML limit. One smaller official supplier page returned a source-linked lead for Abu Dhabi within the original collection balance. Prior requests and unresolved reservations stayed in the ledger. The disposable ISO and branded-shirt checks reused saved evidence. Supplier sending remained disabled and Cedar’s RFQ was unchanged and unsent.
+
+
 ## Explore chat · 15 November 2026
 
 The localhost buyer workspace uses a chat question for the missing delivery area on a first Explore run. The same case stores the reply and presents one approval for the reviewed data, scope and run cap. In a disposable browser copy, the cupcake case retrieved the approved bakery page and reached a stubbed model call with zero charges. On 4363, the original case is waiting for the buyer's reply and has no model calls. Cedar's RFQ remains unsent and the outbox is empty.

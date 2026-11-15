@@ -6,7 +6,7 @@ import {renderWorkingSheet,renderSheetHeader,sheetBack} from './working-sheet.js
 import {researchActionLabel} from './research.js?v=20261011-icon-placement';
 import {renderK2Brand} from '../components/k2-brand.js?v=20261011-working-sheet';
 import {tokenDigits,formatTokens} from '../components/token-counts.js';
-import {formatReply, renderPending, renderMessage, renderChatInput, renderConversationHeading, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation, renderAssistanceStatus, conversationFailure, chatAction, chatWork, chatWorkBack, renderChatChoices} from './conversation.js?v=20261011-icon-placement';
+import {formatReply, renderPending, renderMessage, renderChatInput, renderConversationHeading, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation, renderAssistanceStatus, conversationFailure, chatAction, chatWork, chatWorkBack, renderChatChoices, specialistChatEntry} from './conversation.js?v=20261011-icon-placement';
 import { agentAvatar, avatarEdit } from './personas.js?v=20261017-command-final';
 import { decisionIsStale, escapeHtml as e } from "../comparisons/table.js?v=20261009-integration-repairs";
 import {supplierThreadParams,visibleThreadSupplier} from '../engage/thread-link.js';
@@ -149,7 +149,7 @@ export function renderAgentLobby(cases,stage,values={},health={},{entry='lobby',
   const work=agentCaseWork(cases,stage);
   const attention=work.filter(record=>record.state.tone==='attention').length;
   const goalEntry=health.goal_first_entry===true;
-  const starter=goalEntry&&stage==='brief'?'':renderAgentNewConversation(stage,{goalEntry,allowAttachments:goalEntry&&!health.local_fixture_intake});
+  const starter=renderAgentNewConversation(stage,{goalEntry,allowAttachments:goalEntry&&!health.local_fixture_intake});
   const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':entry==='cases'?`${capabilityTabs(stage)}<div id="agent-new-conversation-slot" hidden></div>${renderAgentCasePicker(cases,stage)}`:`${capabilityTabs(stage)}<div id="agent-new-conversation-slot">${starter}</div>${entry==='new'?'':`<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`}`;
   return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>${work.length===1?'case':'cases'}</dt><dd>${work.length}</dd></div><div><dt>${attention===1?'needs you':'need you'}</dt><dd>${attention}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="command-agent-content" ${entry==='cases'?'aria-current="page"':''}>Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
 }
@@ -164,10 +164,22 @@ const startHelp=stage=>{
 };
 function renderAgentStartControls(stage,{allowAttachments=false,goalEntry=allowAttachments}={}) {
   const examples=`<div class="agent-starters${stage==='research'?' explore-suggestions':''}" aria-label="${stage==='research'&&goalEntry?'Send an example request':'Example requests'}">${AGENT_PROMPTS[stage].map(text=>`<button type="button" data-agent-example="${e(text)}">${e(text)}${stage==='research'&&goalEntry?' <span aria-hidden="true">↗</span>':''}</button>`).join('')}</div>`;
-  return `${stage==='research'?examples:''}<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer agent-intent-composer"><label class="sr-only" for="agent-start-message">${startQuestions[stage]}</label><div class="chat-input-shell agent-start-shell"><textarea id="agent-start-message" name="description" required minlength="${goalEntry?3:10}" maxlength="${goalEntry?10000:4000}" rows="1" placeholder="${startQuestions[stage]} Start with what you know."></textarea><button type="submit" class="chat-send" aria-label="${stage==='brief'?'Start a sourcing case':'Start '+AGENT_TASKS[stage].slice(4).toLowerCase()}" title="${goalEntry?'Save your request and open this specialist':'Send your request to this agent'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span class="sr-only">${stage==='brief'?'Start case':'Start task'}</span></button></div>${allowAttachments?`<div class="agent-start-attachments"><label class="goal-file-label">＋ Attach<input name="files" type="file" multiple aria-label="Optional sourcing documents" aria-describedby="agent-file-help"></label><span id="agent-file-help" class="small-note">Up to 8 files · 25 MB each. Saved before AI.</span><span class="agent-selected-files" data-agent-files aria-live="polite"></span></div>`:''}<p class="form-error" role="alert" hidden></p></form>${stage==='research'?'':examples}`;
+  return `<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer agent-intent-composer">
+    <label class="sr-only" for="agent-start-message">${startQuestions[stage]}</label>
+    <div class="chat-input-shell agent-start-shell"><textarea id="agent-start-message" name="description" required minlength="10" maxlength="4000" rows="1" placeholder="${startQuestions[stage]} Start with what you know."></textarea>
+      <button type="submit" class="chat-send" aria-label="Start task"><svg viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+    </div>
+    <p class="form-error" role="alert" hidden></p>
+  </form>${examples}`;
 }
 export function renderAgentNewConversation(stage,options={}) {
   if(!AGENTS.some(agent=>agent.stage===stage))return '';
+  if (options.goalEntry) return `<section class="agent-launcher agent-new-conversation agent-start-stable"
+      aria-labelledby="agent-composer-heading">
+    <header><h3 id="agent-composer-heading">${e(roleLabel(stage))} chat</h3></header>
+    ${specialistChatEntry(stage,{allowAttachments:options.allowAttachments})}
+  </section>`;
   return `<section class="agent-launcher agent-new-conversation agent-start-stable" aria-labelledby="agent-composer-heading"><header><h3 id="agent-composer-heading">${e(startQuestions[stage])}</h3>${startHelp(stage)}</header>${renderAgentStartControls(stage,options)}</section>`;
 }
 function specialistNextAction(data, stage, supplierId) {

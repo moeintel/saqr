@@ -5,6 +5,7 @@ from saqr.contracts.goal_first import AdoptCase, Answer, CloseDelegation, Confir
 from saqr.storage.goal_first import SourcingEntry
 from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace
 from saqr.workflows.goal_first import GoalPreparation
+from saqr.workflows.specialist_chat import SpecialistTurn, turn as specialist_turn
 from saqr.contracts.document_coverage import CoverageConfirmation, CoverageDraft
 from saqr.storage.document_coverage import confirm as confirm_coverage, projection as coverage_projection, save_draft as save_coverage_draft
 
@@ -57,6 +58,12 @@ def install_goal_first_routes(app):
     @app.get('/api/sourcing-capabilities')
     def capabilities():
         return {'goal_first_entry': app.state.settings.goal_first_enabled(), 'external_actions': 'disabled'}
+
+    @app.post('/api/specialists/chat')
+    def specialist_message(payload: SpecialistTurn, request: Request):
+        if not app.state.settings.goal_first_enabled():
+            raise HTTPException(status_code=409, detail='Specialist chat is unavailable.')
+        return specialist_turn(repository, app.state.flow.model, request.state.principal.id, payload)
 
     @app.post('/api/sourcing-tasks', status_code=201)
     def create(payload: SourcingCreate, request: Request):

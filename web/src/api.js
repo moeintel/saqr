@@ -169,6 +169,7 @@ export const api = {
   searchOnline: (id, body) => send(`${casePath(id)}/agents/research/chat/online`, body),
   refineOnlineSearch: (id, body) => send(`${casePath(id)}/agents/research/chat/refine`, body),
   saveOnlineLead: (id, body) => send(`${casePath(id)}/agents/research/chat/lead`, body),
+  specialistMessage: body => send('/api/specialists/chat', body),
   replyToResearchChat: (id, body) => send(`${casePath(id)}/agents/research/chat/reply`, body),
   approveResearchChat: (id, body) => send(`${casePath(id)}/agents/research/chat/start`, body),
   authorizeResearchCollection: (id, body) => send(`${casePath(id)}/agents/research/collection-jobs`, body),

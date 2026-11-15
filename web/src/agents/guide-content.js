@@ -3,7 +3,7 @@ import {roleLabel} from './roles.js';
 export const agentGuide = {
   team: {
     name: 'All four roles', title: 'One case, four specialist roles',
-    summary: 'You describe the purchase. Four specialist roles keep the requirements, supplier evidence, conversations and offers together. You make the commercial decision.',
+    summary: 'Open any of the four specialists to chat. Choose a task to start a shared sourcing case. Requirements, evidence, correspondence and offers stay together. You make the commercial decision.',
     purpose: 'You can delegate a case or begin with one specialist. Each uses the same saved case. Work can return to an earlier stage when an answer, offer or requirement changes.',
     outputs: ['A confirmed purchasing brief and clear limits.', 'Supplier options with sources, checks and unanswered questions.', 'Comparable offers and a recommendation with its limitations.'],
     method: [[roleLabel('brief'), 'Clarifies the brief and commercial strategy. With explicit delegation, selects bounded eligible work.'], [roleLabel('research'), 'Research finds candidates; the separate Qualification tool checks each confirmed condition.'], [roleLabel('comparison'), 'Checks offer terms and calculates supported commercial comparisons.'], [roleLabel('outreach'), 'Prepares controlled supplier questions and negotiations for buyer review.']],

@@ -126,7 +126,7 @@ test('feature-off direct entry preserves the legacy case and does not send when 
 
 test('optional attachments are available only when the unified entry contract is active',()=>{
  const active=renderAgentLobby([],'comparison',{}, {goal_first_entry:true});
- assert.match(active,/name="description" required minlength="3" maxlength="10000"/);
+ assert.match(active,/name="description" required minlength="2" maxlength="10000"/);
  assert.match(active,/name="files" type="file" multiple/);
  assert.match(active,/Saved before AI/);
  assert.doesNotMatch(renderAgentLobby([],'comparison',{}, {goal_first_entry:false}),/name="files" type="file"/);

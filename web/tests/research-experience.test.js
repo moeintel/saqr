@@ -69,7 +69,7 @@ test('research steps display recorded actions rather than invented reasoning or 
 });
 test('paused research with a request still finishing blocks goal edits and manual searches',()=>{
  const html=renderResearch({...data,research:{...research('paused'),actions:[{request_key:'request',kind:'model',status:'running',input:{},result:{}}]}},health);
- assert.match(html,/name="message"[^>]*disabled/);assert.match(html,/<button[^>]*disabled>Review saved records/);assert.match(html,/<button[^>]*disabled>Search available source/);assert.match(html,/Request in progress/);
+ assert.match(html,/name="message"[^>]*disabled/);assert.match(html,/<button[^>]*disabled>Review saved records/);assert.match(html,/<button[^>]*disabled>Search available source/);assert.match(html,/Research is paused. The last request is finishing./);
 });
 test('saved findings carry sources; stopped and revised findings cannot be handed off',()=>{
  const additions={findings:[{statement:'Supplier <claim>',source_id:'source'}],candidates:[{name:'Example Studio',source_id:'source',summary:'Needs current confirmation',source_type:'page'}]};
@@ -144,7 +144,7 @@ test('a partial run shows the lead and count in chat, keeping the verbatim sourc
  const [chat,work]=html.split('<aside class="agent-work-column');
  assert.match(chat,/Example Bakery/);assert.match(chat,/Source review incomplete · 12 of 14/);
  assert.match(chat,/Branded cupcakes for Abu Dhabi/);
- assert.match(chat,/id="research-fresh-form"/);assert.match(chat,/aria-label="Review new search"/);
+ assert.match(chat,/id="research-fresh-form"/);assert.match(chat,/aria-label="Reply with AI"/);
  assert.match(chat,/Explore the evidence/);
  assert.match(chat,/Start a fresh search/);
  assert.doesNotMatch(chat,/Raw source text|earlier.*charge|0\.065032/i);
@@ -170,4 +170,29 @@ test('Explore renders a reviewed choice and its exact passage for an additional 
   assert.match(html,/name="choice" value="clamp-mount" required\s+checked/);
   assert.match(html,/Desk lamps with an adjustable clamp for shared workstations/);
   assert.match(html,/data-online-lead="index_document_aabbccddeeff0011"/);
+});
+
+test('Research puts limits beside the transcript and ignores an old running row after the run finished',()=>{
+ const record=research('answer_ready',{index_only:true,report_retrieval:{pools:{
+  saved_case:{status:'zero'},internal_directory:{status:'failed'},public_index:{status:'out_of_scope'},
+ }}});
+ record.actions=[{request_key:'old-request',kind:'model',status:'running',input:{},result:{}}];
+ const [chat,work]=renderResearch({...data,goal_first:{},research:record},health).split('<aside class="agent-work-column');
+ assert.doesNotMatch(chat,/Case research limits|Research window deadline|Research is queued|last request is finishing/);
+ assert.match(chat,/Saved cases · checked, no matches/);
+ assert.match(chat,/Supplier directory · could not check/);
+ assert.match(chat,/Public supplier index · outside its reviewed coverage/);
+ assert.match(chat,/made no live web requests/);
+ assert.match(work,/id="research-run-usage"[\s\S]*Case research limits/);
+ assert.match(work,/form="research-prepare-form" name="max_requests"/);
+});
+
+test('Earlier online checks and reserved data appear under Run and usage',()=>{
+ const online={status:'completed',checks:[],sources:[],run_history:[
+  {name:'Earlier supplier',status:'partial',at:'2026-11-15T06:00:00Z',requests:2,
+   reason:'Page exceeded the read limit',reserved_bytes:350000},
+ ]};
+ const [chat,work]=renderResearch({...data,research:research('answer_ready'),research_online:online},health).split('<aside class="agent-work-column');
+ assert.doesNotMatch(chat,/Earlier supplier|Page exceeded the read limit|data usage is still reserved/);
+ assert.match(work,/id="research-run-usage"[\s\S]*Earlier supplier[\s\S]*Check incomplete[\s\S]*Page exceeded the read limit[\s\S]*Some data usage is still reserved/);
 });

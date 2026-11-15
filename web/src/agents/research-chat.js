@@ -28,10 +28,11 @@ export function renderResearchApproval(chat, values, stopped) {
   };
   const scope = chat.public_scope;
   const publicGap = scope && !chat.purchase && ['saved','all'].includes(chat.source_mode);
-  if (chat.area && chat.index_only && !chat.blockers.length) return renderMessage('research',values,`<form id="research-chat-approval" class="explore-chat-approval explore-approval-card">
+  if (chat.can_check_saved || (chat.area && chat.index_only && !chat.blockers.length)) return renderMessage('research',values,`<form id="research-chat-approval" class="explore-chat-approval explore-approval-card">
     <h3>Check saved records in ${e(chat.area)}?</h3>
     <p>I’ll check saved cases and the supplier directory first. This uses no AI or online requests.</p>
     <input type="hidden" name="basis" value="${e(chat.basis)}">
+    <input type="hidden" name="saved_records_only" value="on">
     <button type="submit" class="button button-primary">Check saved records</button>
     <p class="form-error" role="alert" hidden></p>
   </form>`,{key:'explore-approval',status:'approval'});
