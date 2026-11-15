@@ -1311,6 +1311,19 @@ def create_app(
         case_id = workflow.create_development_scenario()
         return app.state.repository.get_case_view(case_id)
 
+    def research_chat_available(case_id: str, actor: str) -> bool:
+        fixture_gate = getattr(app.state, 'local_research_available', None)
+        if fixture_gate is not None:
+            return bool(fixture_gate(case_id))
+        if resolved_auth_settings.mode != 'local' or not settings.goal_first_enabled():
+            return False
+        return bool(database.fetch_one("""SELECT 1
+            FROM sourcing_create_requests AS intake
+            JOIN cases ON cases.id=intake.case_id
+            JOIN working_briefs ON working_briefs.case_id=intake.case_id
+            WHERE intake.case_id=? AND intake.actor_id=? AND cases.data_label='user_supplied'""",
+            (case_id, actor)))
+
     @app.get("/api/cases/{case_id}")
     def get_case(case_id: str, repository: Repo, request: Request) -> dict[str, Any]:
         with repository.database.read_snapshot():
@@ -1318,24 +1331,24 @@ def create_app(
             view['ai_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id)
             actor = request.state.principal.id
             view['research_assistance'] = assistance_status(repository, flow.model, case_id, actor=actor, task='research_intake')
-            local_research = getattr(app.state, 'local_research_available', None)
-            if local_research:
-                view['local_research_available'] = local_research(case_id)
-                if view['local_research_available']:
-                    research = view['research_assistance']
-                    tasks = ['research_intake', 'research_plan', 'research_review']
-                    if research['permission_review']:
-                        research['permission_review']['tasks'] = tasks
-                    for task in tasks[1:]:
-                        status = assistance_status(repository, flow.model, case_id, actor=actor, task=task)
-                        research['can_send'] = research['can_send'] and status['can_send']
-                        for blocker in status['blockers']:
-                            if blocker not in research['blockers']:
-                                research['blockers'].append(blocker)
-                    if research['blockers']:
-                        research['label'] = research['blockers'][0]['title']
-                    view['research_chat'] = research_chat.project(repository, case_id, flow.model, actor)
-                    view['research_online'] = research_online.project(repository, view, actor)
+            available = research_chat_available(case_id, actor)
+            if available or hasattr(app.state, 'local_research_available'):
+                view['local_research_available'] = available
+            if available:
+                research = view['research_assistance']
+                tasks = ['research_intake', 'research_plan', 'research_review']
+                if research['permission_review']:
+                    research['permission_review']['tasks'] = tasks
+                for task in tasks[1:]:
+                    status = assistance_status(repository, flow.model, case_id, actor=actor, task=task)
+                    research['can_send'] = research['can_send'] and status['can_send']
+                    for blocker in status['blockers']:
+                        if blocker not in research['blockers']:
+                            research['blockers'].append(blocker)
+                if research['blockers']:
+                    research['label'] = research['blockers'][0]['title']
+                view['research_chat'] = research_chat.project(repository, case_id, flow.model, actor)
+                view['research_online'] = research_online.project(repository, view, actor)
             from saqr.workflows.goal_runner import GoalRunner
             view['goal_first'] = GoalRunner(flow).project(case_id, request.state.principal.id, view)
             if view['goal_first'] is not None:
@@ -1507,20 +1520,19 @@ def create_app(
     def run_document_agent(case_id: str, agent: AgentSelector, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
         return analyse_document(repository,workflow.model,case_id,agent,payload.model_dump())
 
-    def require_research_chat(case_id: str):
-        available = getattr(app.state, 'local_research_available', None)
-        if not available or not available(case_id):
+    def require_research_chat(case_id: str, actor: str):
+        if not research_chat_available(case_id, actor):
             raise HTTPException(status_code=404, detail='Explore chat is unavailable for this case.')
 
     @app.post('/api/cases/{case_id}/agents/research/chat/reply')
     def answer_research_chat(case_id: str, payload: research_chat.ResearchChatReply, repository: Repo, request: Request):
-        require_research_chat(case_id)
+        require_research_chat(case_id, request.state.principal.id)
         actor = request.state.principal.id
         return research_chat.reply(repository, case_id, flow.model, actor, payload.message)
 
     @app.post('/api/cases/{case_id}/agents/research/chat/start')
     def start_research_chat(case_id: str, payload: research_chat.ResearchChatApproval, background_tasks: BackgroundTasks, request: Request):
-        require_research_chat(case_id)
+        require_research_chat(case_id, request.state.principal.id)
         result = research_chat.approve(flow, case_id, request.state.principal.id, payload)
         if result['status'] in {'queued', 'running'} and not result.get('idempotent'):
             background_tasks.add_task(flow.research.drive, case_id)
@@ -1529,7 +1541,7 @@ def create_app(
     @app.post('/api/cases/{case_id}/agents/research/chat/online')
     def start_online_research(case_id: str, payload: research_online.CollectionApproval, background_tasks: BackgroundTasks,
                               repository: Repo, request: Request):
-        require_research_chat(case_id)
+        require_research_chat(case_id, request.state.principal.id)
         actor = request.state.principal.id
         collection = SupplierCollection(database, reader=getattr(app.state, 'online_collection_reader', None))
         result = research_online.start(repository, case_id, actor, payload, collection)
@@ -1539,12 +1551,12 @@ def create_app(
 
     @app.post('/api/cases/{case_id}/agents/research/chat/refine')
     def refine_online_research(case_id: str, payload: research_online.Refinement, repository: Repo, request: Request):
-        require_research_chat(case_id)
+        require_research_chat(case_id, request.state.principal.id)
         return research_online.refine(repository, case_id, request.state.principal.id, payload)
 
     @app.post('/api/cases/{case_id}/agents/research/chat/lead', status_code=201)
     def save_online_research_lead(case_id: str, payload: research_online.LeadSelection, repository: Repo, request: Request):
-        require_research_chat(case_id)
+        require_research_chat(case_id, request.state.principal.id)
         return research_online.save_lead(repository, case_id, request.state.principal.id, payload)
 
     @app.post('/api/cases/{case_id}/agents/research/prepare')
