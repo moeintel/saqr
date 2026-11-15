@@ -89,6 +89,9 @@ class ProviderDataPermissions:
 
     def require(self, request, binding, *, approval_id=None):
         if not request.case_id:
+            from saqr.workflows.specialist_chat import PROMPT_VERSION, require_permission
+            if request.prompt_version == PROMPT_VERSION:
+                return require_permission(self.repository, request, binding, approval_id=approval_id)
             raise PermissionError('External intake without a case has no recorded data-processing permission; use direct intake')
         case=self.repository.require_case(request.case_id)
         if case['data_label']=='development_fixture':

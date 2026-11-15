@@ -547,3 +547,19 @@
   #research-refine-form input[type="radio"] {inline-size:auto;margin:0}
   #research-refine-form small {color:var(--muted)}
 }
+
+.specialist-entry-messages:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  max-height: min(52vh, 380px);
+  overflow: auto;
+  padding: 12px 2px;
+}
+
+.specialist-entry-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding-top: 4px;
+}
