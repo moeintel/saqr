@@ -311,17 +311,19 @@ function renderResearchSources(data) {
   const online = data.research_online;
   const publicSources = online?.sources?.filter(source => source.id) || [];
   const checked = map ? [] : noResearchMatches(data.research, {initial: publicSources.length > 0});
-  const checkList = checked.length ? `<ul>${checked.map(line=>`<li>${e(line)}</li>`).join('')}</ul>` : '';
+  const checkItems = checked.map(line=>`<li>${e(line)}</li>`).join('');
   let savedContent = '';
   if (map) {
     savedContent = `<h3>Evidence map</h3><ul class="explore-map" aria-label="Supplier leads and their evidence">${map}</ul>`;
   } else if (publicSources.length) {
-    if (checkList) {
-      savedContent = `<details class="explore-initial-check"><summary>Initial saved-record check</summary>${checkList}</details>`;
+    if (checkItems) {
+      savedContent = `<div class="explore-initial-check"><button type="button" class="text-button"
+        data-explore-gap="research-initial-check" aria-controls="research-initial-check" aria-expanded="false">Initial saved-record check</button>
+        <ul id="research-initial-check" hidden>${checkItems}</ul></div>`;
     }
   } else {
     const empty = data.research?.report ? 'No supporting sources were saved for this run.' : 'Sources will appear here as research saves them.';
-    savedContent = `<h3>Saved sources</h3>${checkList || `<p>${empty}</p>`}`;
+    savedContent = `<h3>Saved sources</h3>${checkItems ? `<ul>${checkItems}</ul>` : `<p>${empty}</p>`}`;
   }
   return `<section id="research-sources" class="sheet-view explore-section" data-sheet-view>
     ${publicSources.length ? `<h3>Public sources</h3>

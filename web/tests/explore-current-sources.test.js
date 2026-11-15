@@ -60,7 +60,8 @@ test('successful public evidence keeps the initial checkpoint separate in Source
   const html = renderResearch({...data, research, research_online:online});
   const sources = html.split('id="research-sources"')[1].split('</section>')[0];
   assert.match(sources, /<h3>Public sources<\/h3>[\s\S]*https:\/\/printer\.example\.com/);
-  assert.match(sources, /<details class="explore-initial-check"><summary>Initial saved-record check<\/summary>[\s\S]*General supplier index: outside its configured scope/);
+  assert.match(sources, /aria-controls="research-initial-check" aria-expanded="false">Initial saved-record check<\/button>/);
+  assert.match(sources, /id="research-initial-check" hidden[\s\S]*General supplier index: outside its configured scope/);
   assert.doesNotMatch(sources, /<h3>Saved sources|does not cover this request/);
   assert.match(renderResearch({...data,research}), /Public supplier index: does not cover this request/);
 });
