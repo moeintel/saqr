@@ -148,24 +148,26 @@ function renderOnlineSources(online) {
   const evidenceOrder = source => source.sector_match?.coverage === 'full' ? 2 : Number(Boolean(source.certificate_scope));
   return [...online.sources].sort((a, b) => evidenceOrder(b) - evidenceOrder(a)).map(source => {
     const registry = source.kind === 'register';
+    const directory = source.kind === 'directory';
+    const directoryFit = source.product_mentioned ? 'Watch details in the mall directory' : 'Mall directory lead · product details unconfirmed';
     const fit = options.filter(option => source.fit?.[option.value]).map(option => option.label);
     const excerpt = 'online-evidence-' + source.id;
     const sector = source.sector_match, cert = source.certificate_scope;
     return `<li class="explore-lead-card"><div>
       <h4><a href="${e(source.url)}" target="_blank" rel="noopener noreferrer">${e(source.name)} ↗</a></h4>
-      <p class="explore-lead-fit">${registry ? e(source.scope)+' · '+e(source.reference) : fit.map(e).join(' · ') || 'Supplier describes the requested service'}</p>
+      <p class="explore-lead-fit">${registry ? e(source.scope)+' · '+e(source.reference) : directory ? directoryFit : fit.map(e).join(' · ') || 'Supplier describes the requested service'}</p>
       ${registry ? `<p>${e(source.registry_detail?.contacts.address || source.location)}</p>
         ${source.registry_detail ? renderRegistryDetails(source.registry_detail) : ''}
         <small>Listed as ${e(source.status)}. ${source.registry_detail && !sector ? 'Review the certificate for industry coverage and confirm availability with the supplier.' : !sector ? 'Confirm exact ' + e(online.scope) + ' scope and availability.' : ''}</small>`
         : `<button class="text-button explore-lead-excerpt" type="button" data-explore-gap="${e(excerpt)}"
-          aria-controls="${e(excerpt)}" aria-expanded="false">Read the supplier’s wording</button>
+          aria-controls="${e(excerpt)}" aria-expanded="false">${directory?'Read the directory listing':'Read the supplier’s wording'}</button>
           <blockquote id="${e(excerpt)}" hidden>${researchReply(source.passage)}</blockquote>`}
       ${sector&&cert?`<div class="explore-sector-evidence">
         <strong>${e(sector.label)} · IAF ${e(sector.code)} · ISO 9001:${e(cert.edition)}</strong>
         <small>${sector.coverage==='limited'?'Limited scope. Check the activities covered in the certificate.':'Full sector as listed on the certificate. Confirm the audit scope with the supplier.'} Certificate valid through ${e(cert.valid_until)}.</small>
         <a href="${e(cert.source_url+'#page='+sector.page)}" target="_blank" rel="noopener noreferrer">Read the scope on page ${e(sector.page)} ↗</a>
       </div>`:''}
-      <footer><small>${registry ? `<a href="${e(source.source_url)}" target="_blank" rel="noopener noreferrer">${e(source.source_name)} ↗</a>` : 'Supplier website'}
+      <footer><small>${registry ? `<a href="${e(source.source_url)}" target="_blank" rel="noopener noreferrer">${e(source.source_name)} ↗</a>` : directory ? e(source.source_name) : 'Supplier website'}
         · Checked ${e(shortDate(source.checked_at))}</small>
       ${online.status==='running'?'':chatAction('Review in Qualification', `data-online-lead="${e(source.id)}"`)}</footer>
     </div></li>`;
@@ -243,7 +245,7 @@ function renderExploreOnline(data,values) {
   const nextCheck = {
     'ISO 9001': 'For external certification, confirm the exact accreditation scope for your industry. For internal audit, confirm the audit scope and deliverables.',
     'branded shirts': 'Before requesting quotes, confirm the minimum order, whether the supplier can use your artwork, and delivery timing.',
-  }[online.scope];
+  }[online.scope] || (online.directory_catalogue ? 'These listings identify retailers. Ask for current stock, bulk pricing and delivery before shortlisting.' : '');
   const shortlist=available&&!checked ? '' : renderMessage('research',values,`<div class="explore-online-result"><h3>${heading}</h3>
     ${saved?`<p>Reused ${saved} current public ${saved===1?'source':'sources'} already saved in Saqr.</p>`:''}
     ${running?`<p role="status">${checked} of ${online.checks.length} sources processed. Leads appear as their evidence is saved.</p>`:''}
@@ -258,9 +260,9 @@ function renderExploreOnline(data,values) {
     <div class="chat-actions">${refinement&&!running&&online.sources.length>3?chatAction('Refine shortlist','data-shortlist-choices'):''}
       ${chatAction(industry?.selected ? 'See certificate coverage' : 'Online source details','data-agent-section="research-online-sources"')}</div></div>`,{key:'research-online-results'});
   const offer=available ? renderMessage('research',values,`<form id="research-online-form" class="explore-chat-approval explore-approval-card">
-      <h3>${online.catalogue?'Search public catalogues for':'Search online for'} ${e(online.scope)}?</h3>
+      <h3>${online.directory_catalogue?'Find retailers for':online.catalogue?'Search public catalogues for':'Search online for'} ${e(online.scope)}?</h3>
       <p>${sources?'I can check these additional public sources.':`I found no leads in the saved sources checked for ${e(online.area)}. I can check these public sources next.`}</p>
-      ${online.catalogue?'<p>Saqr reads the listed supplier catalogues and follows relevant product links on those sites. This uses no search API and sends no messages to suppliers.</p>':''}
+      ${online.directory_catalogue?'<p>I’ll check the mall’s public directory for brand-name watch retailers and follow up to four listings. Results come back here in chat. This uses Saqr’s crawler. No supplier messages are sent.</p>':online.catalogue?'<p>Saqr reads the listed supplier catalogues and follows relevant product links on those sites. This uses no search API and sends no messages to suppliers.</p>':''}
       <ul>${online.offer_sources.map(source=>`<li><a href="${e(source.url)}" target="_blank" rel="noopener noreferrer">${e(source.name)} ↗</a></li>`).join('')}</ul>
       <p class="small-note">${online.max_requests ? `Up to ${e(online.max_requests)} web requests${online.max_bytes ? ` · ${e((online.max_bytes / 1048576).toLocaleString('en', {maximumFractionDigits: 3}))} MiB` : ''} · AED ${e(online.max_cost_aed)} crawler limit`
         : `The current collection ${({bytes:'data', cost:'cost'})[online.limited_by] || 'request'} allowance is used up.`}</p>
@@ -357,7 +359,7 @@ function renderResearchSources(data) {
     ${publicSources.length ? `<h3>Public sources</h3>
       <ul class="explore-source-list">${publicSources.map(source => `<li><a href="${e(source.url)}"
         target="_blank" rel="noopener noreferrer">${e(source.name)} ↗</a>
-        <small>${source.kind==='register'?e(source.source_name):'Supplier website'}</small></li>`).join('')}</ul>` : ''}
+        <small>${source.source_name?e(source.source_name):'Supplier website'}</small></li>`).join('')}</ul>` : ''}
     ${online?.checks?.length ? chatAction('See online checks','data-agent-section="research-online-sources"') : ''}
     ${savedContent}
     ${data.research ? chatAction('Open research record','data-agent-section="research-current-work"') : ''}

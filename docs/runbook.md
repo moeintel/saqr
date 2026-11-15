@@ -348,6 +348,8 @@ Read the shortlist’s starting points for leads with current certificate eviden
 
 When the Sources panel has public results, open **Initial saved-record check** to see which inputs the first pass covered. The public source links stay visible above it.
 
+A reviewed retailer directory can be a starting point for **Search online**. The approval shows the named directory, the scope and the request limit. Saqr follows up to four listings inside the reviewed path and links them in chat and Sources. A directory listing gives a buyer a lead for Qualification. Stock, delivery and commercial terms still need evidence.
+
 Explore accepts reviewed alternative wording for configured purchases. If a request covers two such purchases, select **New research task** for each. The saved-record check runs separately, with its own sources and any later collection approval.
 
 A Release Owner can configure a shortlist question under `integrations.supplier_index.case_purchase_refinements` for a purchase with already reviewed case sources. Supply a question and two to six labeled choices with exact phrases used in the retained public sources. Validate and activate the operating configuration. A supplier with no supporting passage remains visible under **Show all leads**. The choices do not change collection permissions.

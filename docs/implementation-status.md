@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Explore Dubai watches pilot · 15 November 2026
+
+After the saved-record check, Explore can offer the Dubai Festival City Mall watches directory as a reviewed public starting point for the branded watches request. The buyer approves the named source and finite limits in chat. Saqr follows the directory links using its crawler and presents the publisher’s listings as retailer leads for Qualification.
+
 ## Chat-first Explore and catalogue discovery · 15 November 2026
 
 On local port 4363, Explore uses the Chat first layout with the navy-to-copper Agent masthead. The case title and composer stay in the conversation, and Sources and Run & usage open beside it. The brief review and details toggle were checked in the browser.

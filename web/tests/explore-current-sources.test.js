@@ -97,6 +97,24 @@ test('the saved-record result appears before the separate online approval', () =
   assert.ok(html.indexOf('id="research-online-form"')>result);
 });
 
+test('a reviewed mall directory appears as a bounded in-chat crawl and labels retailer evidence', () => {
+  const seed = 'https://mall.example/stores/watches';
+  const url = 'https://mall.example/watch-stores/Example%20Watches';
+  const scoped = {...online, scope:'branded watches', area:'Dubai', catalogue:true, directory_catalogue:true};
+  const approval = renderResearch({...data, research_online:{...scoped, status:'available', sources:[],
+    offer_sources:[{name:'Example Mall', url:seed}], offer_basis:'offer-basis', max_requests:7,
+  }});
+  assert.match(approval, /Find retailers for branded watches/);
+  assert.match(approval, /follow up to four listings/);
+  assert.ok(approval.includes(seed));
+  const html = renderResearch({...data, research_online:{...scoped, status:'completed', sources:[{
+    ...online.sources[0], url, name:'Example Watches', source_name:'Example Mall', kind:'directory',
+  }]}});
+  assert.match(html, /Mall directory lead · product details unconfirmed/);
+  assert.match(html, /Read the directory listing/);
+  assert.ok(html.includes(url));
+});
+
 test('a mixed shortlist requests only the missing public source', () => {
   const html = renderResearch({...data, research_online: {...online,
     status: 'available', offer_basis: 'offer-basis', max_requests: 3, max_bytes: 2621440, max_cost_aed: '0.028',

@@ -13,7 +13,7 @@ from saqr.integrations.search.certificate_reader import MAX_CERTIFICATE_BYTES, R
 from saqr.integrations.search.directory_reader import MAX_DIRECTORY_BYTES, directory_detail_profile, directory_profile
 from saqr.integrations.search.public_web import public_url
 from saqr.integrations.search.supplier_catalogue import (
-    CATALOGUE_BYTES, CATALOGUE_PAGES, CATALOGUE_REQUESTS, allows_catalogue_page, catalogue_links,
+    CATALOGUE_BYTES, allows_catalogue_page, catalogue_links, catalogue_pages, catalogue_requests,
 )
 from saqr.storage.database import json_digest, json_text,read_json,utc_now
 from saqr.storage.repository import new_id
@@ -47,9 +47,9 @@ class SupplierCollection:
             if profile.catalogue_paths or job.catalogue_term:
                 if (not case_source or not profile.catalogue_paths or job.catalogue_term not in profile.terms
                         or job.mode != 'source' or job.max_depth != 1 or job.max_domains != 1
-                        or job.max_pages_per_domain > CATALOGUE_PAGES or job.max_requests > CATALOGUE_REQUESTS
+                        or job.max_pages_per_domain > catalogue_pages(profile) or job.max_requests > catalogue_requests(profile)
                         or job.max_bytes > CATALOGUE_BYTES or job.seconds > 45):
-                    raise ValueError('Catalogue collection needs a reviewed topic and one bounded supplier site')
+                    raise ValueError('Catalogue collection needs a reviewed topic and one bounded public site')
             elif case_source and (job.mode != 'source' or job.max_depth or job.max_domains != 1 or job.max_pages_per_domain != 1):
                 raise ValueError('Online case collection is limited to the reviewed public page')
             if not case_source and (profile.category,profile.area,profile.language)!=(config.category,config.area,config.language):
@@ -305,7 +305,8 @@ class SupplierCollection:
                         'original_text':source.get('original_text',''),'captured_at':utc_now(),'checked_at':utc_now(),
                         'extractor':source.get('extractor','recorded-public-text-v1'),
                         'discovery':source.get('discovery',{}) if directory or directory_detail or directory_certificate else {},
-                        'supplier_name':source.get('supplier_name',''),'supplier_website':source.get('supplier_website',''),
+                        'supplier_name':source.get('supplier_name','') if not (spec.catalogue_term and profile.family == 'directory') else '',
+                        'supplier_website':source.get('supplier_website','') if not (spec.catalogue_term and profile.family == 'directory') else '',
                         'parent_url':urlrow['parent_url'],'family':profile.family if urlsplit(source['url']).hostname in profile.named_hosts else 'supplier'})
         except Exception as exc:
             error=type(exc).__name__+': '+str(exc)[:300]
@@ -348,8 +349,11 @@ class SupplierCollection:
                 if not error or (archive_partial and not str(error).startswith('Index storage')):
                     for doc in documents:
                         try:
+                            source_text = doc['text']
+                            if spec.catalogue_term and profile.family == 'directory':
+                                source_text = doc['title'] + '\n' + source_text
                             if (not spec.catalogue_term or not urlrow['depth']) and any(
-                                    marker.casefold() not in doc['text'].casefold() for marker in profile.required_markers):
+                                    marker.casefold() not in source_text.casefold() for marker in profile.required_markers):
                                 raise ValueError('Reviewed source markers changed; import quarantined')
                             document_id = self.index.publish(profile.id,doc,connection=connection,source_version=profile.version)
                             published_ids.append(document_id)
