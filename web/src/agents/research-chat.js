@@ -2,7 +2,7 @@ import { escapeHtml as e } from '../comparisons/table.js';
 import { renderChatInput, renderMessage } from './conversation.js';
 
 export async function startSavedResearch(api, id, chat, onStart = () => {}) {
-  if (!chat?.area || !chat.basis) return false;
+  if (!chat?.area || !chat.basis || chat.awaiting_event_date) return false;
   const savedOnly = chat.can_check_saved === true;
   if (!savedOnly && (chat.index_only !== true || chat.blockers?.length !== 0)) return false;
   onStart();
@@ -12,6 +12,10 @@ export async function startSavedResearch(api, id, chat, onStart = () => {}) {
 }
 
 export function researchChatTurns(chat, values) {
+  if (Array.isArray(chat.conversation)) {
+    return chat.conversation.map(({role,text}, index) => renderMessage('research', values,
+      '<p>'+e(text)+'</p>', {buyer:role==='buyer', key:'explore-intake-'+index})).join('');
+  }
   const question = renderMessage('research', values, '<p>Where should the suppliers deliver?</p>',
     {key:'explore-delivery-question'});
   return renderMessage('research', values, '<p>'+e(chat.original)+'</p>', {buyer:true,key:'explore-original'})
@@ -21,7 +25,7 @@ export function researchChatTurns(chat, values) {
 }
 
 export function renderResearchApproval(chat, values, stopped) {
-  if (stopped) return '';
+  if (stopped || chat.awaiting_event_date) return '';
   const sources = {
     public:'Saved pages in the approved public supplier index.',
     case:'Permitted evidence in this case.',
@@ -57,6 +61,9 @@ export function renderResearchApproval(chat, values, stopped) {
 }
 
 export function renderResearchSuggestions(chat, locked) {
+  if (!locked && chat.awaiting_event_date) return `<div class="explore-suggestions" role="group" aria-label="Suggested replies">
+    <button type="submit" form="research-chat-reply" name="suggestion" formnovalidate value="The event date isn’t set yet">Date isn’t set yet <span aria-hidden="true">↗</span></button>
+  </div>`;
   const area = !locked && !chat.area && chat.public_scope?.area;
   return area?`<div class="explore-suggestions" role="group" aria-label="Suggested replies">
     <button type="submit" form="research-chat-reply" name="suggestion" formnovalidate value="${e('Deliver in '+area)}">Deliver in ${e(area)} <span aria-hidden="true">↗</span></button>
@@ -68,7 +75,7 @@ export function renderResearchChat(chat, stopped, locked) {
   return `<div class="agent-composer-dock explore-chat-dock">
     <form id="research-chat-reply" class="agent-composer">
       <label class="sr-only" for="explore-chat-message">Reply to Explore</label>
-      ${renderChatInput({id:'explore-chat-message',placeholder:chat.area?'Correct the delivery area…':'Message the delivery area…',disabled:locked}).replace('maxlength="4000"','maxlength="400"')}
+      ${renderChatInput({id:'explore-chat-message',placeholder:chat.awaiting_event_date?'Enter the event date (day, month, year)…':chat.area?'Correct the delivery area…':'Message the delivery area…',disabled:locked}).replace('maxlength="4000"','maxlength="400"')}
       <p class="form-error" role="alert" hidden></p>
     </form>
   </div>`;

@@ -22,10 +22,13 @@ def supplier_questions_by_evidence(state):
 
 def confirmed_request_facts(state):
     intake=state.get('intake') or {}
-    if intake.get('goal')!=state['goal']:return []
     text='\n'.join(m['text'] for m in state.get('conversation',[]) if m['role']=='buyer')
     facts=[]
-    for detail in intake.get('known_details',[]):
+    event_date = (state.get('event') or {}).get('date')
+    details = list(intake.get('known_details', [])) if intake.get('goal') == state['goal'] else []
+    if event_date:
+        details.append({'role':'buyer_fact','label':'Event date','value':event_date,'passage':event_date})
+    for detail in details:
         if detail.get('role','unclassified')=='unclassified' or detail['passage'] not in text or detail['value'] not in detail['passage']:
             raise ValueError('Review a fresh interpretation with quoted buyer facts and supplier requirements before Start')
         if detail['role']!='supplier_requirement':

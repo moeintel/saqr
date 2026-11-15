@@ -14,6 +14,7 @@ from saqr.model_service.readiness import assistance_status, require_assistance
 from saqr.storage.database import json_digest, read_json
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.storage.working_brief import BriefConflict, workspace
+from saqr.workflows import research_event
 from saqr.workflows.research_intake import area_conflicts
 from saqr.workflows.research_online import matching_online_purchases, reviewed_online_scope
 from saqr.workflows.unified_research import infer_mode
@@ -43,6 +44,39 @@ def _area(text):
     return next(iter(choices)) if len(choices) == 1 else ''
 
 
+def _location_turns(original, reply, area):
+    turns = [{'role': 'buyer', 'text': original}]
+    if reply or not area:
+        turns.append({'role': 'saqr', 'text': 'Where should the suppliers deliver?'})
+    if reply:
+        turns.append({'role': 'buyer', 'text': reply['message']})
+    return turns
+
+
+def _event_intake(db, case_id, actor, original, reply, area):
+    conversation = _location_turns(original, reply, area)
+    date = research_event.exact_date(reply['message']) if reply else None
+    date = date or research_event.exact_date(original)
+    event = {'date': date, 'deferred': False}
+    if not area:
+        return conversation, event
+    records = db.fetch_all("""SELECT detail_json FROM audit_log WHERE case_id=? AND actor=?
+                           AND event_type='research_chat_event_date' ORDER BY rowid DESC LIMIT 8""",
+                           (case_id, actor))
+    if not date or records:
+        conversation.append({'role': 'saqr', 'text': research_event.DATE_QUESTION})
+    for row in reversed(records):
+        answer = read_json(row['detail_json'])
+        conversation.append({'role': 'buyer', 'text': answer['message']})
+        if answer['date'] or answer['deferred']:
+            event = {'date': answer['date'], 'deferred': answer['deferred']}
+            if event['deferred']:
+                conversation.append({'role': 'saqr', 'text': 'I’ll look for suppliers. We can check availability once you have a date.'})
+        else:
+            conversation.append({'role': 'saqr', 'text': 'Which date should I use? Please include the day, month and year, or tell me if it isn’t set yet.'})
+    return conversation, event
+
+
 def _scope_pattern(purchase):
     return re.compile(r'\b' + re.escape(scope_phrase(purchase).removesuffix('s')) + r's?\b')
 
@@ -56,6 +90,13 @@ def _summary(repository, case_id, model, actor):
     reply = read_json(reply['detail_json']) if reply else {}
     area = reply.get('area') or _area(original) or _area(case['jurisdiction'])
     goal = original + ('\nBuyer reply: ' + reply['message'] if reply else '')
+    event = None
+    conversation = _location_turns(original, reply, area)
+    if research_event.event_request(original):
+        conversation, event = _event_intake(db, case_id, actor, original, reply, area)
+        if event['date'] and event['date'] not in goal:
+            goal += '\nEvent date provided by buyer: ' + event['date']
+    awaiting_event_date = bool(area and event and not (event['date'] or event['deferred']))
     config_id, index = SupplierIndex(db).configuration()
     conflict = False
     try:
@@ -107,11 +148,13 @@ def _summary(repository, case_id, model, actor):
     binding = json_digest({'config': config_id, 'case': source_digest(repository, case_id),
                            'provider': 'native-index' if index_only else model.binding_id, 'goal': goal, 'area': area, 'mode': source_mode,
                            'public': eligible_public, 'cap_aed': CAP_AED, 'tasks': TASKS,
+                           **({'event': event} if event else {}),
                            'index_revision': db.fetch_one("SELECT revision FROM research_corpus_revisions WHERE pool='public_index'"),
                            'sources': [(doc['id'], doc['content_hash'], doc['freshness']) for doc in documents]})
     return {'original': original, 'reply': reply.get('message'), 'area': area, 'goal': goal,
             'basis': binding, 'blockers': blockers, 'source_mode': source_mode, 'index_only': index_only,
-            'can_check_saved': bool(area and not saved_blocked), 'explicit_source_mode': wanted,
+            'event': event, 'awaiting_event_date': awaiting_event_date, 'conversation': conversation,
+            'can_check_saved': bool(area and not saved_blocked and not awaiting_event_date), 'explicit_source_mode': wanted,
             'model': permission['model'] if permission else None, 'provider': permission['provider'] if permission else None,
             'public_scope': {'purchase': index.purchase, 'area': index.area} if index.enabled else None,
             'purchase': index.purchase if eligible_public else '', 'category': index.category if eligible_public else '',
@@ -127,8 +170,6 @@ def project(repository, case_id, model, actor):
 
 def reply(repository, case_id, model, actor, message):
     area = _area(message)
-    if not area:
-        raise ValueError('Include one delivery area in your reply, for example “Deliver in Abu Dhabi.”')
     with repository.database.transaction() as connection:
         if connection.execute('SELECT 1 FROM market_research WHERE case_id=?', (case_id,)).fetchone():
             raise BriefConflict('Research has already started. Review the saved run.')
@@ -136,7 +177,18 @@ def reply(repository, case_id, model, actor, message):
             case = repository.require_case(case_id)
             if case['status'] == 'stopped':
                 raise BriefConflict('This case is stopped.')
-            repository._audit(connection, case_id, actor, 'research_chat_reply', {'message': message, 'area': area})
+            RuntimeControl(repository.database).require_accepting(connection)
+            current = _summary(repository, case_id, model, actor)
+            date = research_event.exact_date(message) if current['awaiting_event_date'] else None
+            if current['awaiting_event_date'] and (date or not area):
+                repository._audit(connection, case_id, actor, 'research_chat_event_date', {
+                    'message': message, 'date': date,
+                    'deferred': not date and research_event.date_is_open(message),
+                })
+            elif area:
+                repository._audit(connection, case_id, actor, 'research_chat_reply', {'message': message, 'area': area})
+            else:
+                raise ValueError('Include one delivery area in your reply, for example “Deliver in Abu Dhabi.”')
             return _summary(repository, case_id, model, actor)
 
 
@@ -154,6 +206,8 @@ def approve(flow, case_id, actor, payload):
         setup = _summary(repository, case_id, flow.model, actor)
         if setup['basis'] != payload.expected_basis:
             raise BriefConflict('Your request, model or sources changed. Review the updated approval in chat.')
+        if setup['awaiting_event_date']:
+            raise BriefConflict('Reply with the event date or say it isn’t set yet.')
         if payload.saved_records_only:
             if not setup['can_check_saved']:
                 raise ValueError('Confirm the sourcing request and delivery area before checking saved records.')
@@ -189,11 +243,6 @@ def approve(flow, case_id, actor, payload):
                                 specific_purchase=setup['purchase'], source_mode=source_mode,
                                 automatic_public=False, max_requests=20, minutes=30,
                                 max_cost_aed=None if index_only else CAP_AED, request_key=request_key)
-        conversation = [{'role': 'buyer', 'text': setup['original']}]
-        if setup['reply']:
-            conversation.extend([
-                {'role': 'saqr', 'text': 'Where should the suppliers deliver?'},
-                {'role': 'buyer', 'text': setup['reply']},
-            ])
-        return flow.research.start(case_id, {**request.model_dump(), '_chat_turns': conversation, '_index_only': index_only},
+        return flow.research.start(case_id, {**request.model_dump(), '_chat_turns': setup['conversation'],
+                                             '_index_only': index_only, '_event': setup['event']},
                                    principal_id=actor, _connection=connection)
