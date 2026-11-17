@@ -6,6 +6,7 @@ import hashlib
 from html.parser import HTMLParser
 import ipaddress
 import socket
+import re
 import json
 import subprocess
 import sys
@@ -13,6 +14,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 import httpx
 import trafilatura
 from saqr.integrations.search.public_web import public_url
+from saqr.integrations.search.supplier_preview import IMAGE_TYPES, MAX_IMAGE_BYTES, photo_thumbnail
 from saqr.integrations.search.certificate_reader import (
     CERTIFICATE_EXTRACTOR, MAX_CERTIFICATE_BYTES, certificate_url_allowed, extract_certificate,
 )
@@ -115,6 +117,8 @@ class ControlledPageReader:
             if not directory or not certificate_url_allowed(url):
                 raise ValueError('Certificate reading needs a reviewed issuer document')
             byte_limit = MAX_CERTIFICATE_BYTES
+        elif kind == 'supplier_image':
+            byte_limit = MAX_IMAGE_BYTES
         else:
             byte_limit = 512000 if kind == 'robots' else 350000
         parts = urlsplit(url)
@@ -132,7 +136,9 @@ class ControlledPageReader:
         host = '[' + address + ']' if ':' in address else address
         pinned = urlunsplit((parts.scheme, host + (':' + str(parts.port) if parts.port else ''), parts.path, parts.query, ''))
         with httpx.Client(transport=self.transport, timeout=5, follow_redirects=False, trust_env=False) as client:
-            accept = 'application/pdf' if kind == 'directory_certificate' else 'text/html,text/plain'
+            accept = {
+                'directory_certificate': 'application/pdf', 'supplier_image': ','.join(IMAGE_TYPES),
+            }.get(kind, 'text/html,text/plain')
             with client.stream('GET', pinned, headers={'Host':parts.netloc, 'User-Agent':'Saqr-Research/1.0', 'Accept':accept}, extensions={'sni_hostname':parts.hostname}) as response:
                 if monotonic() >= deadline: raise ValueError('Source exceeded its total reading time')
                 if response.status_code in {301,302,303,307,308}:
@@ -140,8 +146,11 @@ class ControlledPageReader:
                     if target == url: raise ValueError('Source redirects to itself')
                     return {'sources':[], 'links':[target], 'credits':0, 'notice':'Redirect observed. Its destination requires a separate checked read.'}
                 response.raise_for_status()
+                restrictions = response.headers.get('x-robots-tag', '')
                 content_type = response.headers.get('content-type', '').split(';')[0].strip()
                 allowed = {'application/pdf'} if kind == 'directory_certificate' else {'text/html', 'text/plain', 'application/xhtml+xml'}
+                if kind == 'supplier_image':
+                    allowed = IMAGE_TYPES
                 if content_type not in allowed:
                     raise ValueError('The response has a different type from the reviewed source')
                 raw = bytearray()
@@ -150,8 +159,12 @@ class ControlledPageReader:
                     raw.extend(chunk)
                     if len(raw) > byte_limit: raise ValueError('Source exceeds the bounded reading size')
                 is_html = content_type != 'text/plain'
-                if kind != 'directory_certificate':
+                if kind not in {'directory_certificate', 'supplier_image'}:
                     original = bytes(raw).decode(response.encoding or 'utf-8', errors='replace')
+        if kind == 'supplier_image':
+            if re.search(r'\b(?:noindex|noimageindex|noai|noimageai|none)\b', restrictions, re.I):
+                raise ValueError('Publisher restricts retention of this image')
+            return {'response_bytes': len(raw), 'photo': photo_thumbnail(bytes(raw), content_type)}
         if kind == 'directory_certificate':
             source = extract_certificate(bytes(raw), url=url, **directory)
             source['discovery']['snapshot_sha256'] = hashlib.sha256(raw).hexdigest()
@@ -180,8 +193,16 @@ class ControlledPageReader:
         text = original if not is_html or kind == 'robots' else trafilatura.extract(original, url=url, output_format='txt', include_comments=False, include_tables=True, include_formatting=True, favor_recall=True)
         if kind != 'robots' and (not text or len(text) < 20): raise ValueError('Source has no useful readable text; no browser fallback was attempted')
         identity=organization_identity(original,text,url) if is_html and kind!='robots' else {}
+        if is_html and kind != 'robots':
+            from lxml import html
+            document = html.fromstring(original)
+            restrictions += ' ' + ' '.join(document.xpath(
+                '//meta[translate(@name,"ROBOTS","robots")="robots"]/@content'
+            ))
+        restricted = bool(re.search(r'\b(?:noindex|nosnippet|noai|noimageai|none)\b', restrictions, re.I))
         return {'response_bytes':len(raw),'sources':[{'url':url, 'title':page.title.strip()[:240] or parts.hostname, 'text':text, **identity,
                             'original_text':original, 'original_hash':hashlib.sha256(bytes(raw)).hexdigest(),
+                            **({'publisher_restricted': True} if restricted else {}),
                             'extractor':'trafilatura-' + version('trafilatura'), 'type':'page'}], 'links':links, 'credits':0,
                 **({'link_labels': labels} if kind == 'catalogue' else {})}
 

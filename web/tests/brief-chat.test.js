@@ -108,10 +108,12 @@ test('failed preparation advice approval reuses the saved statement without anot
   const changed=apiFor(data,fresh=>{fresh.goal_first.preparations=[{status:'pending'}];});
   await assert.rejects(completeBriefAiStep(changed,data,consent('agent_conversation')),/current preparation/);assert.deepEqual(changed.calls.map(call=>call[0]),['approval','read']);
 });
-test('one-column Brief uses a same-canvas details destination and keeps confirmation visible',()=>{
+test('Brief keeps one chat, an adjacent case panel and a same-canvas details destination',()=>{
   const data=example();data.goal_first.facts=[{id:'f',key:'ergonomic',label:'Ergonomic',value:true,role:'supplier_requirement',state:'proposed',sources:[],requirement:{mandatory:true}}];
   data.goal_first.preparations=[{status:'succeeded',created_at:'2026-10-27T12:00:00Z'}];
-  const html=renderGoalWorkspace(data);assert.doesNotMatch(html,/<aside|Reply setup|Save context|goal-research-next/);
+  const html=renderGoalWorkspace(data);
+  assert.equal((html.match(/<aside[^>]*aria-label="Case work"/g)||[]).length,1);
+  assert.doesNotMatch(html,/Reply setup|Save context|goal-research-next/);
   assert.match(html,/data-goal-action="details" aria-controls="goal-case-editor"/);
   assert.doesNotMatch(html,/<details|<summary|aria-expanded=/);
   assert.match(html,/id="goal-confirm-form"/);assert.match(html,/Confirm these requirements/);

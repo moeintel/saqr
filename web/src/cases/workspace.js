@@ -1,3 +1,4 @@
+import {renderSpecialistCaseNavigation} from '../agents/conversation.js';
 import {renderReplyOffer} from './reply-offer.js';
 import {quotedTotalChange} from './quotation-revision.js';
 import {supplierThreadParams,visibleThreadSupplier} from '../engage/thread-link.js';
@@ -15,7 +16,7 @@ import { humanClaim, sourceValidityLabel } from "../components/source-inspector.
 import { caseRoleIsWorking, renderWorkflow } from "../components/workflow-view.js?v=20261011-icon-placement";
 import { renderAuthority } from "./authority.js?v=20261017-command-final";
 import { AGENTS, renderAgentWorkspace, renderAgentHeader, renderAgentWorkLayout } from "../agents/workspace.js?v=20261017-command-final";
-import { renderResearch } from "../agents/research.js?v=20261011-icon-placement";
+import { renderResearch, renderResearchWorkspace } from "../agents/research.js?v=20261011-icon-placement";
 import { renderOutreachResearchQuestions } from "../agents/research-methods.js?v=20261009-research-methods";
 import {
   currentTitle,
@@ -60,19 +61,19 @@ function renderRoleWorkspace(data, stage, supplierId, options) {
   if (stage === "comparison") return renderAgentWorkspace(data, stage, supplierId, options);
   const agent = AGENTS.find((item) => item.stage === stage);
   if (!agent) return "";
-  const chatFirst = stage === "research" && Boolean(data.goal_first);
-  const heading = renderAgentHeader(data, stage, options.preferences, options.health, {supplierId, chatFirst});
+  if (stage === "research" && data.goal_first) {
+    const content = renderResearch(data, options.health, options.preferences);
+    return renderResearchWorkspace(data, options.health, content);
+  }
+  const heading = data.goal_first ? renderSpecialistCaseNavigation(stage,data,options.health) :
+    renderAgentHeader(data,stage,options.preferences,options.health,{supplierId});
   let work = "";
   if (stage === "brief") work = `<section class="agent-requirements-review"><header><h3>Your purchasing requirements</h3><span>Version ${data.active_requirement_version}</span></header><p>Check what suppliers must provide. Chat suggestions become requirements only when you review and save them.</p>${data.requirements?.requirements?.length?`<dl class="agent-requirement-summary">${data.requirements.requirements.map(item=>`<div><dt>${e(item.label)}<small>${item.mandatory?'Must-have':'Preference'}</small></dt><dd>${e(({lte:'At most ',gte:'At least ',contains:'Includes ',true:'Required · '}[item.operator]||'')+valueText(item.value))}${item.unit?' '+e(item.unit):''}</dd></div>`).join('')}</dl>`:'<p class="agent-requirements-empty">No purchasing requirements saved yet. Start with the conversation, then review the proposed brief here.</p>'}<p id="brief-proposal-notice" role="status"></p><section data-record-section id="agent-requirements-editor"><h3 class="record-section-heading">${data.requirements?.requirements?.length?'Review & edit requirements':'Add purchasing requirements'}</h3>${renderRequirements(data)}</section>${renderQuestionForms(data)}</section><section data-record-section id="agent-brief-drafting" class="agent-brief-drafting"><h3 class="record-section-heading">Draft the brief from your saved request</h3><form id="agent-brief-form" class="editor-section"><h3>Describe what you need</h3><label>Your purchasing need<textarea name="description" minlength="10" maxlength="10000" required rows="4">${e(data.description)}</textarea></label><button class="button button-primary" type="submit" ${data.status === "stopped" ? "disabled" : ""}>Help me build the brief</button><p class="form-error" role="alert" hidden></p></form></section>${renderK2Field(data, { surface: "brief", title: "Supplier-ready brief wording", text: data.description, hint: "Prepare clearer wording from the confirmed requirements." })}`;
-  if (stage === "research") work = renderResearch(data, options.health, options.preferences, options.priorResearchTurns);
+  if (stage === "research") work = renderResearch(data, options.health, options.preferences);
   if (stage === "qualification") work = `${supplierIntake(data)}<section class="editor-section qualification-results"><h3>Check suppliers against the requirements</h3><p>A failed mandatory condition blocks the supplier. Missing evidence stays unknown. Inspect the source beside each result.</p><button class="button button-primary" type="button" data-action="qualify" ${data.status === "stopped" || !data.requirements?.requirements?.length || !data.suppliers.length ? "disabled" : ""}>Check current suppliers</button>${!data.requirements?.requirements?.length?'<p class="agent-notice">Confirm the purchasing requirements before checking supplier fit.</p>':""}${(data.qualifications || []).some(row => row.is_stale) ? '<p class="stale-warning">Case changed. Check again before relying on these results.</p>' : ""}${(data.qualifications || []).filter(row => !row.is_stale).map((row) => `<article class="editor-section"><h4>${e(row.supplier_name)}</h4>${row.gates.map((gate) => `<p><strong>${e(gate.label)}: ${gate.status === "pass" ? "Meets requirement" : gate.status === "fail" ? "Does not meet requirement" : "Evidence needed"}</strong><br>${e(qualificationExplanation(data, gate))} ${gateSources(gate)}</p>`).join("")}<button class="text-button" type="button" data-view="suppliers" data-supplier="${e(row.supplier_id)}">Review this supplier →</button></article>`).join("") || ((data.qualifications || []).some(row => row.is_stale) ? "<p>Earlier checks remain in the saved case history. Use Check current suppliers above to assess the confirmed requirements.</p>" : "<p>No supplier assessment yet. Add a supplied candidate here or inherit one from Market Research, then check its evidence.</p>")}<button class="text-button" type="button" data-view="evidence">Add or review supporting evidence →</button></section>`;
   if (stage === "outreach") work = renderOutreachResearchQuestions(data, supplierId||data.suppliers[0]?.id) + renderOutreach(data, supplierId, options.health);
-  if (chatFirst) {
-    return `<div class="content-limit agent-workspace agent-research explore-chat-first" data-goal-workspace data-case-id="${e(data.id)}">
-      ${heading}<div class="goal-main"><div id="goal-thread-scroll">${work}</div></div></div>`;
-  }
   const focusSupplier=stage==='brief'?null:stage==='outreach'?supplierId:(supplierId||data.suppliers[0]?.id);
-  return `<div class="content-limit agent-workspace agent-${e(stage)}">${heading}${stage==='research'?work:renderAgentWorkLayout(data,stage,`<section class="agent-role-tools">${work}</section>`,options.health,focusSupplier,options.preferences)}</div>`;
+  return `<div class="content-limit agent-workspace agent-${e(stage)} specialist-chat-first">${heading}${stage==='research'?work:renderAgentWorkLayout(data,stage,`<section class="agent-role-tools">${work}</section>`,options.health,focusSupplier,options.preferences)}</div>`;
 }
 
 function supplierIntake(data) {

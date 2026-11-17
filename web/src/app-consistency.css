@@ -102,9 +102,7 @@
   /* Brief uses one quiet frame and the same readable scale throughout its work. */
   #workspace #workspace-content #sourcing-entry-workspace,
   html[data-visual-style] #workspace #workspace-content #tab-content .brief-chat-workspace .goal-main {
-    box-sizing:border-box;padding:12px 14px;border:1px solid var(--goal-line);border-radius:4px;
-    background:color-mix(in srgb,var(--goal-surface) 78%,var(--goal-paper));
-    font:400 var(--goal-copy-size)/1.6 var(--saqr-ui-font);box-shadow:none;
+    font:400 var(--goal-copy-size)/1.6 var(--saqr-ui-font);
   }
   #workspace #workspace-content #sourcing-entry-workspace .brief-entry-welcome h2 {
     font-size:calc(16px + var(--reading-step,0px)*.5);line-height:1.4;font-weight:600;
@@ -190,7 +188,7 @@
   @container specialist-area (max-width:690px) {
     #workspace #workspace-content .explore-chat-layout {grid-template-columns:minmax(0,1fr)}
   }
-  #workspace #workspace-content #tab-content .explore-chat-layout > .agent-work-column {
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-layout > .agent-work-column {
     border:1px solid var(--line);
     border-radius:8px;
     background:var(--white);
@@ -210,6 +208,13 @@
   .explore-source-list {list-style:none;margin:0 0 10px;padding:0}
   .explore-source-list > li {display:grid;justify-items:start;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
   .explore-source-list small {color:var(--muted)}
+  .explore-chat-layout a.research-source-link {
+    color:var(--ink);
+    text-decoration:underline color-mix(in srgb,currentColor 40%,transparent);
+    text-decoration-thickness:1px;
+    text-underline-offset:.23em;
+  }
+  .explore-chat-layout a.research-source-link:is(:hover,:focus-visible) {text-decoration-color:currentColor}
   .explore-initial-check {margin:10px 0;color:var(--muted)}
   .explore-utility-links {display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
   .explore-charge {padding:9px 10px;margin:10px 0;border-left:2px solid var(--agent-accent);background:var(--paper)}
@@ -222,12 +227,12 @@
 }
 
 @media screen {
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .conversation-turn {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .conversation-turn {
     align-items:end;
     gap:8px;
     margin-block:9px;
   }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-bubble {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-bubble {
     width:fit-content;
     max-width:min(100%,46ch);
     padding:7px 11px;
@@ -235,7 +240,7 @@
     border-radius:14px 14px 14px 4px;
     background:var(--paper);
   }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .buyer-message .chat-bubble {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .buyer-message .chat-bubble {
     margin-inline-start:auto;
     border:0;
     border-radius:14px 14px 4px 14px;
@@ -243,32 +248,32 @@
     color:#fff;
     white-space:pre-wrap;
   }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .explore-lead + .explore-lead {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .explore-lead + .explore-lead {
     border-top:1px solid var(--line);
     margin-top:8px;
     padding-top:8px;
   }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-bubble p:last-child {margin-bottom:0}
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .specialist-message>.reply-identity {align-self:end}
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .buyer-identity {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-bubble p:last-child {margin-bottom:0}
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .specialist-message>.reply-identity {align-self:end}
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .buyer-identity {
     position:absolute;
     inline-size:1px;
     block-size:1px;
     overflow:hidden;
     clip-path:inset(50%);
   }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-input-shell {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-input-shell {
     align-items:end;
     padding:4px;
     border:1px solid var(--line);
     border-radius:19px;
     background:var(--paper);
   }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-input-shell textarea {
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-input-shell textarea {
     border:0;
     background:transparent;
   }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, .specialist-entry-chat) .chat-send {border-radius:50%}
+  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-send {border-radius:50%}
   .explore-compose-note {margin:5px 6px 0}
   .explore-choice-card,.explore-run-note {margin:6px 0 10px 30px}
   .explore-run-note .text-button {font-size:12px}
@@ -342,7 +347,7 @@
     max-width:100%;
     padding:9px 12px;
   }
-  #workspace #workspace-content #tab-content .explore-chat-layout :is(.conversation-messages,.agent-composer-dock) {
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-layout :is(.conversation-messages,.agent-composer-dock) {
     max-width:51rem;
     padding-inline:clamp(12px,2vw,22px);
   }
@@ -438,11 +443,6 @@
 }
 
 @media screen {
-  @container specialist-area (min-width:691px) {
-    #workspace #workspace-content .explore-chat-layout:has(#research-inline-inspection[data-detail="activity"]:not([hidden])) {
-      grid-template-columns:minmax(0,1fr) clamp(305px,42%,430px);
-    }
-  }
   .research-history {padding:5px 3px 12px;line-height:1.5}
   #workspace #workspace-content #tab-content .research-history h2 {
     margin:5px 0 16px;
@@ -630,4 +630,294 @@
     gap: 5px 12px;
     padding: 5px 9px 0;
   }
+}
+
+@media screen {
+  #workspace #workspace-content .command-agent-panel .agent-open-case-slot:has(.explore-chat-first, .specialist-chat-first) {
+    padding-top: 0;
+  }
+
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    height: auto !important;
+    grid-template-rows: auto auto !important;
+    --specialist-panel-height: clamp(22rem, calc(100dvh - 31rem), 39rem);
+  }
+
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first) .explore-chat-layout
+    > :is(.specialist-conversation,.agent-work-column):not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: var(--specialist-panel-height) !important;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first) .specialist-conversation {
+    padding: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first)
+    :is(.specialist-conversation > .conversation-messages,.agent-work-column > .sheet-viewport) {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first) .specialist-conversation > .conversation-messages {
+    padding-block: 12px;
+  }
+
+  #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .specialist-conversation > .agent-composer-dock {
+    min-height: 81px;
+    padding-block: 8px;
+  }
+
+  #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .agent-composer {
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .agent-composer .chat-input-shell {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 7px;
+    padding: 4px 5px 4px 12px;
+  }
+
+  #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .chat-input-shell textarea {
+    width: 100%;
+    min-height: 31px;
+    margin: 0;
+    padding: 5px 0;
+  }
+
+  #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .explore-details-nav {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    padding: 8px 0;
+    border-top: 0;
+    background: transparent;
+  }
+
+  #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .explore-details-nav button {
+    min-height: 28px;
+    font-size: var(--agent-meta-size,11px);
+    line-height: 1.3;
+  }
+
+  @container specialist-area (max-width:690px) {
+    #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first) .explore-chat-layout > .agent-work-column {
+      height: clamp(13rem, 32vh, 22rem) !important;
+    }
+  }
+}
+
+@media screen {
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .specialist-chat-first .specialist-conversation {
+    margin: 0;
+  }
+  #workspace .specialist-chat-head h3 {
+    margin: 0;
+    font: 650 17px/1.22 var(--saqr-ui-font);
+    color: var(--ink);
+  }
+  #workspace .specialist-chat-details { padding: 12px 0; }
+  #workspace .specialist-chat-details .text-button { display: block; }
+  #workspace .specialist-case-limits { margin-block: 7px; }
+  #workspace #workspace-content #sourcing-entry-workspace { height: auto; min-height: 0; padding: 0; }
+}
+
+@media screen {
+  .research-run-panel {padding-block:4px 12px;color:var(--ink)}
+  .research-run-header,.research-run-counter,.research-run-checks li > div {
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  }
+  .research-run-header {align-items:center;flex-wrap:wrap}
+  #workspace .research-run-header h3 {margin:0;font-size:.9rem;color:var(--ink)}
+  #workspace .research-run-header .button,
+  #workspace .research-run-actions .button {padding:5px 8px;min-height:30px;font-size:.73rem}
+  .research-run-state {display:grid;gap:2px;margin-block:9px 12px;font-size:.84rem}
+  .research-run-state small {color:var(--muted);font-size:.73rem}
+  .research-run-budget {padding-block:11px 9px;border-block:1px solid var(--line);font-size:.78rem}
+  .research-run-counter strong {color:var(--ink);font-variant-numeric:tabular-nums}
+  .research-run-budget meter {display:block;width:100%;height:8px;margin-block:6px 9px;accent-color:var(--agent-accent,var(--red))}
+  .research-run-budget meter::-webkit-meter-bar {border:0;border-radius:3px;background:var(--paper)}
+  .research-run-budget meter::-webkit-meter-optimum-value {border-radius:3px;background:var(--agent-accent,var(--red))}
+  .research-run-facts {display:grid;gap:5px;margin:0}
+  .research-run-facts > div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:7px}
+  .research-run-facts dt {color:var(--muted)}
+  .research-run-facts dd {margin:0;text-align:end}
+  .research-run-facts dd small {display:block;color:var(--muted);font-size:.72rem}
+  #workspace .research-run-budget .small-note {margin:7px 0 0;font-size:.72rem}
+  .research-run-checks {margin-block-start:12px;font-size:.77rem}
+  #workspace .research-run-checks h4 {margin:0 0 3px;font-size:.79rem;color:var(--ink)}
+  .research-run-checks li > div {width:100%}
+  .research-run-checks li > div span {color:var(--muted);font-size:.72rem;text-align:end}
+  .research-run-actions {padding-block-start:2px}
+  #workspace .research-allowance-detail h2 {margin:5px 0 9px;font-size:1rem;color:var(--ink)}
+  #workspace .research-allowance-detail h3 {margin-block:12px 7px;font-size:.86rem}
+}
+
+@media screen {
+  #workspace #workspace-content #tab-content .explore-chat-layout .chat-content:has(.research-supplier-comparison) {
+    width:100%;
+    min-width:0;
+  }
+  #workspace #workspace-content #tab-content .explore-chat-layout .chat-bubble:has(> .research-supplier-comparison) {
+    width:fit-content;
+    max-width:100%;
+    padding:0;
+    border-radius:9px 9px 9px 4px;
+    background:color-mix(in srgb,var(--white) 80%,var(--paper));
+  }
+  .research-supplier-comparison {
+    width:calc(64px + var(--supplier-columns) * 144px);
+    max-width:100%;
+    font-size:.8rem;
+    line-height:1.35;
+    overflow:hidden;
+    border-radius:inherit;
+  }
+  .research-supplier-comparison .research-supplier-top {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:3px 12px;
+    padding:5px 10px;
+    border-bottom:1px solid var(--line);
+    background:color-mix(in srgb,var(--paper) 76%,var(--white));
+  }
+  html[data-visual-style] #tab-content .agent-workspace .research-supplier-top h3 {
+    margin:0;
+    font-size:.84rem;
+    line-height:1.2;
+    color:var(--ink);
+  }
+  .research-supplier-scope {
+    display:flex;
+    flex-wrap:wrap;
+    gap:3px 8px;
+    color:var(--muted);
+    font-size:.72rem;
+  }
+  .research-supplier-scope strong {margin-inline-start:3px;color:var(--ink)}
+  .research-supplier-table-scroll {
+    --data-table-inset:0px;
+    overflow-x:auto;
+  }
+  .research-supplier-comparison table.research-supplier-table {
+    width:100%;
+    min-width:calc(64px + var(--supplier-columns) * 134px);
+    margin:0;
+    table-layout:fixed;
+    border-collapse:collapse;
+    background:none;
+  }
+  .research-supplier-comparison .research-supplier-table :is(td,th) {
+    padding:5px 6px;
+    border:0;
+    background:transparent;
+    text-align:start;
+    vertical-align:top;
+    overflow-wrap:anywhere;
+  }
+  .research-supplier-table tr > :first-child {width:64px}
+  .research-supplier-comparison .research-supplier-table tr > * + * {border-inline-start:1px solid var(--line)}
+  .research-supplier-table tbody tr {border-top:1px solid var(--line)}
+  .research-supplier-table tr th {color:var(--ink);font-weight:650;font-size:.73rem}
+  .research-supplier-comparison .research-supplier-table thead th {
+    padding:6px 5px;
+    background:color-mix(in srgb,var(--paper) 74%,var(--white));
+  }
+  .research-supplier-comparison .research-supplier-table tbody th {
+    background:color-mix(in srgb,var(--paper) 53%,var(--white));
+  }
+  .research-supplier-heading {display:grid;justify-items:center;gap:5px}
+  .research-supplier-meta {display:grid;justify-items:center;gap:3px;width:100%;min-width:0;text-align:center}
+  .research-supplier-meta strong {min-width:0;color:var(--ink);font-size:.76rem;line-height:1.2}
+  .research-supplier-figure {
+    position:relative;
+    display:grid;
+    justify-items:center;
+    margin:0;
+    max-width:100%;
+  }
+  .research-supplier-figure figcaption {
+    position:absolute;
+    inset-inline-start:4px;
+    inset-block-start:4px;
+    max-inline-size:calc(100% - 8px);
+    padding:1px 2px;
+    border-radius:2px;
+    background:rgb(255 255 255 / 78%);
+    color:#656c72;
+    text-align:start;
+    font-size:.54rem;
+    font-style:italic;
+    font-weight:400;
+    line-height:1.2;
+  }
+  .research-supplier-heading .research-supplier-photo {
+    width:108px;
+    max-width:100%;
+    aspect-ratio:3 / 4;
+    padding:2px;
+    border:1px solid var(--line);
+    border-radius:5px;
+    background:#fff;
+  }
+  .research-supplier-photo img {display:block;width:100%;height:100%;object-fit:contain}
+  .research-supplier-comparison a.research-source-link {
+    color:var(--muted);
+    font-size:.72rem;
+    font-weight:500;
+  }
+  .research-supplier-figure a.research-source-link {
+    color:inherit;
+    font:inherit;
+    text-decoration:none;
+  }
+  .research-supplier-meta a.research-source-link {
+    justify-self:end;
+    display:inline-flex;
+    align-items:center;
+    min-block-size:24px;
+    padding:3px 7px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:color-mix(in srgb,var(--white) 75%,var(--paper));
+    font-size:.66rem;
+    line-height:1.2;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .research-supplier-meta a.research-source-link:is(:hover,:focus-visible) {
+    color:var(--ink);
+    background:var(--paper);
+    border-color:color-mix(in srgb,var(--muted) 55%,var(--line));
+  }
+  .research-supplier-heading a.research-source-link:focus-visible {
+    outline:2px solid var(--workspace-brand-accent,var(--red));
+    outline-offset:2px;
+  }
+  .research-supplier-table tbody td {font-size:.75rem}
+  .research-supplier-table td.research-supplier-price {font-weight:650}
+  .research-supplier-table .research-supplier-unknown {color:var(--muted)}
+  .research-supplier-comparison > footer {padding:5px 11px;border-top:1px solid var(--line)}
+  .research-supplier-comparison .research-supplier-source-note {display:flex;flex-wrap:wrap;gap:3px 10px;margin:0}
+  .research-supplier-comparison .research-supplier-more {color:var(--agent-accent,var(--red));font-size:inherit}
 }

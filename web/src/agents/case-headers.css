@@ -285,7 +285,7 @@ html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-
 
 
 /* Explore case navigation and chat heading. */
-.explore-chat-first .explore-case-nav {
+:is(.explore-chat-first,.specialist-chat-first) .explore-case-nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -294,7 +294,7 @@ html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-
   margin-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
-.explore-chat-first .explore-case-nav .capability-tabs {
+:is(.explore-chat-first,.specialist-chat-first) .explore-case-nav .capability-tabs {
   margin: 0;
   border-bottom: 0;
 }
@@ -303,8 +303,41 @@ html[data-agent-focus="true"] #workspace #workspace-content #tab-content .agent-
   flex-wrap: wrap;
   gap: 6px;
   padding-block: 4px;
+  margin-inline-start: auto;
 }
-.explore-chat-first .explore-case-actions button { min-height: 30px; padding: 4px 9px; }
-.explore-chat-first .explore-chat-head #agent-heading { padding: 0; border: 0; background: none; }
-.explore-chat-first .explore-chat-head { padding-block: 9px; }
-.explore-chat-first .explore-chat-context { display: block; margin-top: 2px; }
+:is(.explore-chat-first,.specialist-chat-first) .explore-case-actions button { min-height: 30px; padding: 4px 9px; }
+#workspace .explore-chat-layout .explore-chat-head {
+  display: grid;
+  box-sizing: border-box;
+  flex: 0 0 68px;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-content: center;
+  gap: 2px 8px;
+  min-height: 61px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 9px;
+}
+#workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-layout .explore-chat-head :is(#agent-heading,#research-entry-heading) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 650 17px/1.22 var(--saqr-ui-font);
+  color: var(--ink);
+}
+#workspace .explore-chat-head .explore-chat-context {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+#workspace .explore-chat-head .agent-context-help {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}

@@ -119,7 +119,10 @@ test('every selectable portrait resolves to a local transparent WebP asset',()=>
 test('all five case conversations keep one accessible heading and the existing composer',()=>{
  for(const {stage,name} of AGENTS){
   const html=stage==='research'?renderResearch(data,{model_configured:true}):renderAgentConversation(data,stage,{model_configured:true});
-  assert.equal(html.split(stage==='research'?'<h3 id="research-chat-title">':`<h3>${name.replaceAll("&","&amp;")} chat</h3>`).length,2);
+  const title = name.replaceAll("&","&amp;") + ' chat';
+  const heading = stage==='research' ? `<h2 id="agent-heading" tabindex="-1">${title}</h2>` : `<h3>${title}</h3>`;
+  assert.equal(html.split(heading).length,2);
+  if (stage==='research') assert.match(html, /aria-labelledby="agent-heading"/);
   assert.match(html,/texting-conversation/);
   assert.match(html,new RegExp(`aria-describedby="${stage}-conversation-help"`));
   assert.match(html,new RegExp(`id="${stage}-conversation-help" class="saved-search-hint" role="tooltip"`));

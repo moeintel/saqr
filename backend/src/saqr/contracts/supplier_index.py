@@ -132,7 +132,9 @@ class IndexControl(Strict):
     automatic_discovery: AutomaticDiscovery = Field(default_factory=AutomaticDiscovery)
     sources: list[SourceProfile] = Field(default_factory=list, max_length=100)
     approved_case_crawl: ApprovedCaseCrawl | None = None
-    case_online_sources: list[SourceProfile] = Field(default_factory=list, max_length=20)
+    case_web_pages: bool = Field(default=False, strict=True)
+    case_online_collection: bool = Field(default=False, strict=True)
+    case_online_sources: list[SourceProfile] = Field(default_factory=list, max_length=100)
     case_purchase_aliases: dict[str, list[str]] = Field(default_factory=dict, max_length=20)
     case_purchase_refinements: dict[str, ShortlistRefinement] = Field(default_factory=dict, max_length=20)
     window_source_ids: list[str] | None = Field(default=None, min_length=1, max_length=20)
@@ -143,6 +145,10 @@ class IndexControl(Strict):
     @model_serializer(mode='wrap')
     def preserve_control_bytes(self, handler):
         value = handler(self)
+        if not self.case_web_pages:
+            value.pop('case_web_pages', None)
+        if not self.case_online_collection:
+            value.pop('case_online_collection', None)
         if self.approved_case_crawl is None:
             value.pop('approved_case_crawl', None)
         return value
@@ -153,6 +159,13 @@ class IndexControl(Strict):
             raise ValueError('Live reading/collection needs a reviewed permission basis and finite budget window')
         if self.collection and any(value is None for value in (self.maintenance_budget_aed,self.request_cost_aed,self.mib_cost_aed)):
             raise ValueError('Live collection requires known resource prices and a finite maintenance budget')
+        if self.budget_window.startswith('case-public:'):
+            raise ValueError('Collection-window names cannot use the reserved case prefix')
+        if self.case_online_collection and not (self.enabled and self.collection and self.live_approved and self.case_online_sources):
+            raise ValueError('Case-funded collection requires reviewed online sources and live collection permission')
+        if self.case_web_pages and not (self.case_online_collection
+                and self.automatic_discovery.public_site_rule == 'public_sites_with_exceptions'):
+            raise ValueError('Case web pages require the reviewed public-site rule and case collection')
         if self.window_source_ids is not None:
             permitted = {profile.id for profile in [*self.sources, *self.case_online_sources]
                          if not profile.fixture and profile.permission == 'permitted'}
@@ -199,6 +212,8 @@ class SourceProfile(Strict):
     seed_urls: list[str] = Field(default_factory=list, max_length=20)
     catalogue_paths: list[str] = Field(default_factory=list, max_length=4)
     catalogue_link_alias: str | None = Field(default=None, max_length=200)
+    case_discovered: bool = False
+    comparison_image: bool = False
     allowed_hosts: list[str] = Field(default_factory=list, max_length=100)
     terms: list[str] = Field(default_factory=lambda:['photography', 'photographer', 'photo coverage'], max_length=30)
     required_markers: list[str] = Field(default_factory=list,max_length=20)
@@ -212,6 +227,10 @@ class SourceProfile(Strict):
             value.pop('catalogue_paths', None)
         if self.catalogue_link_alias is None:
             value.pop('catalogue_link_alias', None)
+        if not self.case_discovered:
+            value.pop('case_discovered', None)
+        if not self.comparison_image:
+            value.pop('comparison_image', None)
         return value
 
     @property
@@ -233,6 +252,12 @@ class SourceProfile(Strict):
 
     @model_validator(mode='after')
     def permission_recorded(self):
+        if self.case_discovered and (not self.comparison_image or not self.id.startswith('case-web-')):
+            raise ValueError('Discovered pages need their exact case-web profile')
+        if self.comparison_image and ((self.kind, self.family) != ('supplier_site', 'supplier')
+                or self.fixture or len(self.seed_urls) != 1 or self.catalogue_paths
+                or not self.seed_urls[0].startswith('https://')):
+            raise ValueError('A comparison image needs one reviewed HTTPS supplier page')
         if self.permission == 'permitted' and not self.permission_basis.strip():
             raise ValueError('Permitted sources need a recorded permission basis')
         if self.kind in {'wider_web_archive', 'automatic_wider_web'} and self.family != 'directory':

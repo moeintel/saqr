@@ -11,6 +11,7 @@ from pydantic import Field, StrictBool
 from saqr.contracts.goal_first import Input
 from saqr.contracts.supplier_index import ShortlistChoiceKey, scope_phrase as _terms
 from saqr.controls.access import AccessService
+from saqr.controls.budget import amount, budget_view, reserve, settle
 from saqr.controls.operations import RuntimeControl
 from saqr.integrations.search.certificate_reader import CERTIFICATE_EXTRACTOR, certificate_profile
 from saqr.integrations.search.directory_reader import (
@@ -20,6 +21,7 @@ from saqr.integrations.search.supplier_catalogue import (
     CATALOGUE_BYTES, allows_catalogue_page, catalogue_pages, catalogue_passage, catalogue_requests,
     directory_listing, topic_matches,
 )
+from saqr.integrations.search.supplier_preview import MAX_IMAGE_BYTES, supplier_facts
 from saqr.storage.database import json_digest, read_json
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.storage.working_brief import BriefConflict, workspace
@@ -77,6 +79,8 @@ def _byte_allowance(profile):
         return CATALOGUE_BYTES
     if directory_profile(profile):
         return BYTES_PER_DIRECTORY
+    if profile.comparison_image:
+        return BYTES_PER_SOURCE + MAX_IMAGE_BYTES
     return 2 * BYTES_PER_SOURCE if certificate_profile(profile) else BYTES_PER_SOURCE
 
 
@@ -195,17 +199,24 @@ def browser_search_available(repository, case, actor):
     return _public_checkpoint(repository.database, case, actor) is not None
 
 
-def _plan(repository, case, actor):
+def _plan(repository, case, actor, *, include_discovered=True):
     database = repository.database
     checkpoint = _public_checkpoint(database, case, actor)
     if not checkpoint:
         return None
     research, state, pools, goal = checkpoint
     report = research.get('report') or {}
-    if (research['status'] not in TERMINAL_SAVED or report.get('suppliers') or state.get('candidates')
-            or pools.get('public_index', {}).get('status') not in {'out_of_scope', 'zero'}
-            or any(pools.get(pool, {}).get('status') != 'zero' for pool in ('saved_case', 'internal_directory'))
-            or not _authorized(database, actor, case['id'])):
+    case_limits = (case.get('mandate') or {}).get('public_research')
+    if case_limits:
+        if (pools.get('public_index', {}).get('status') not in {'results', 'out_of_scope', 'zero'}
+                or any(pools.get(pool, {}).get('status') not in {'results', 'zero'}
+                       for pool in ('saved_case', 'internal_directory'))):
+            return None
+    elif (research['status'] not in TERMINAL_SAVED or report.get('suppliers') or state.get('candidates')
+          or pools.get('public_index', {}).get('status') not in {'out_of_scope', 'zero'}
+          or any(pools.get(pool, {}).get('status') != 'zero' for pool in ('saved_case', 'internal_directory'))):
+        return None
+    if not _authorized(database, actor, case['id']):
         return None
     index = SupplierIndex(database)
     config_id, config = index.configuration()
@@ -214,6 +225,9 @@ def _plan(repository, case, actor):
     area = state.get('location') or ''
     request = state.get('goal') or ''
     topic, scopes = reviewed_online_scope(index, config, area, case['language'], request)
+    if not scopes and include_discovered and config.case_web_pages:
+        from saqr.workflows.case_web_sources import plan
+        scopes = plan(database, case, actor, config_id, config, research, state, goal)
     if not scopes:
         return None
     binding = [case['id'], actor, config_id, research['request_key'], case['active_requirement_version'],
@@ -225,7 +239,11 @@ def _plan(repository, case, actor):
     directory_catalogue = bool(topic and all(profile.family == 'directory' for profile in scopes))
     return {'basis': json_digest(binding), 'config_id': config_id, 'profiles': scopes, 'area': area,
             'scope': scopes[0].purchase if directory_catalogue else topic or scopes[0].purchase,
-            'catalogue_term': topic, 'directory_catalogue': directory_catalogue}
+            'catalogue_term': topic, 'directory_catalogue': directory_catalogue,
+            'discovered': scopes[0].case_discovered,
+            'case_limits': case_limits, 'authority_version': case['active_authority_version'],
+            'requirement_version': case['active_requirement_version'],
+            'goal_versions': [goal[key] for key in ('control_version','input_version','draft_version')]}
 
 
 def _latest_event(database, case_id, actor, basis, event):
@@ -310,6 +328,31 @@ def _saved_documents(database, profiles, *, catalogue_term=None):
         if row and index.document_current(row['id'], row['content_hash'], require_current_check=True):
             saved[profile.id] = row['id']
     return saved
+
+
+def _supplier_photo(database, profile, document_id, checked_at):
+    # The image receipt must belong to this current supplier-page check.
+    if not profile.comparison_image:
+        return None
+    return database.fetch_one("""
+        SELECT asset.url, json_extract(asset.result_json, '$.photo_webp') AS thumbnail
+          FROM index_urls asset JOIN index_jobs job ON job.id=asset.job_id
+          JOIN index_urls page ON page.job_id=job.id AND page.url=asset.parent_url
+         WHERE job.source_id=? AND job.source_version=? AND job.request_key LIKE 'explore-online-%'
+           AND asset.status='inspected' AND page.status='inspected'
+           AND json_extract(asset.request_json, '$.comparison_document')=?
+           AND json_type(asset.result_json, '$.photo_webp')='text'
+           AND job.updated_at>=? AND page.url=?
+         ORDER BY job.updated_at DESC LIMIT 1
+    """, (profile.id, profile.version, document_id, checked_at, profile.seed_urls[0]))
+
+
+def _supplier_comparison(database, profile, hit):
+    comparison = supplier_facts(hit.get('original_text', ''), hit['text'])
+    photo = _supplier_photo(database, profile, hit['id'], hit['checked_at'])
+    if photo:
+        comparison['photo'] = {'url': photo['url'], 'webp': photo['thumbnail']}
+    return comparison
 
 
 def _shortlist_sources(database, profile, ids, *, choices=None, catalogue_term=None):
@@ -402,11 +445,14 @@ def _shortlist_sources(database, profile, ids, *, choices=None, catalogue_term=N
             explicit = _service_passage(hit['text'], ['certification body like ' + name], name)
             if explicit:
                 fit['certification'] = explicit
-        passage = _service_passage(hit['text'], [profile.purchase], name) or next(iter(fit.values()), '')
+        service_terms = [profile.purchase, *profile.terms] if profile.comparison_image else [profile.purchase]
+        passage = _service_passage(hit['text'], service_terms, name, purchase=profile.purchase) or next(iter(fit.values()), '')
         if passage:
             sources.append({'id': hit['id'], 'document_id': hit['id'], 'name': name, 'title': hit['title'],
                             'url': hit['url'], 'source_url': hit['url'], 'kind': 'supplier',
-                            'checked_at': hit['checked_at'], 'passage': passage, 'fit': fit})
+                            'checked_at': hit['checked_at'], 'passage': passage, 'fit': fit,
+                            'comparison': _supplier_comparison(database, profile, hit),
+                            **({'may_review': bool(hit['supplier_name'])} if profile.case_discovered else {})})
     return sources
 
 
@@ -463,13 +509,30 @@ def _industry_matches(sources, industry_code):
     return matches, unknown, absent
 
 
+def _case_funded(config, plan):
+    return config.case_online_collection and bool(plan.get('case_limits'))
+
+
 def _pending_profiles(plan, saved, config):
+    if _case_funded(config, plan):
+        # The saved checkpoint has already settled. An authorized case run
+        # checks the reviewed pages again while the prior snapshots stay visible.
+        return plan['profiles']
     return [profile for profile in plan['profiles'] if profile.id not in saved and config.window_permits(profile.id)]
 
 
 def _offer(database, plan, saved):
     _, config = SupplierIndex(database).configuration()
     profiles = _pending_profiles(plan, saved, config)
+    if _case_funded(config, plan):
+        limits = plan['case_limits']
+        demand = sum(_request_allowance(profile) for profile in profiles)
+        max_bytes = sum(_byte_allowance(profile) for profile in profiles)
+        max_cost = demand * config.request_cost_aed + max_bytes * config.mib_cost_aed / BYTES_PER_SOURCE
+        bounded = {'max_requests': min(demand, limits['max_requests']), 'max_bytes': max_bytes,
+                   'max_cost_aed': str(min(max_cost, amount(limits['max_cost_aed']))), 'limited_by': None}
+        return {'offer_basis': json_digest([plan['basis'], saved, bounded]), **bounded,
+                'offer_sources': [_profile_check(profile) for profile in profiles]}
     jobs = database.fetch_all("""
         SELECT usage_json
         FROM index_jobs WHERE budget_window=? AND json_extract(input_json, '$.fixture')=0
@@ -500,6 +563,52 @@ def _offer(database, plan, saved):
     return {'offer_basis': json_digest([plan['basis'], saved, limits]), **limits,
             'offer_sources': [_profile_check(profile) for profile in profiles]}
 
+
+
+def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
+    limits = plan['case_limits']
+    version = plan['authority_version']
+    from saqr.workflows.research_web_search import EVENT as WEB_EVENT, case_public_grant
+
+    grant = case_public_grant(connection, case_id, version, limits)
+    if grant is None:
+        return None, 'Save the case public-search limits before searching online.'
+    expiry = datetime.fromisoformat(grant['created_at']) + timedelta(minutes=limits['minutes'])
+    seconds = min(SECONDS, int((expiry - datetime.now(UTC)).total_seconds()))
+    if seconds < 20:  # Native collection minimum; never round the deadline up.
+        return None, 'The case public-search window has ended or has less than 20 seconds left.'
+    profiles = _pending_profiles(plan, saved, config)
+    requests = sum(_request_allowance(p) for p in profiles)
+    byte_bound = sum(_byte_allowance(p) for p in profiles)
+    cost = requests * config.request_cost_aed + byte_bound * config.mib_cost_aed / BYTES_PER_SOURCE
+    discovery_requests = int(plan['discovered'])
+    if not (0 < requests <= min(limits['max_requests'] - discovery_requests, offer['max_requests'])
+            and byte_bound <= offer['max_bytes']
+            and (_case_funded(config, plan) or cost <= amount(offer['max_cost_aed']))):
+        reason = ('The reviewed public sources do not fit the case request limit.'
+                  if _case_funded(config, plan) else
+                  'The reviewed public sources do not fit the case request limit or current collection window.')
+        return None, reason
+    budget = budget_view(connection, case_id)
+    if cost > amount(limits['max_cost_aed']) or (cost and (
+        cost > amount(budget['remaining_aed']) or budget['legacy_usage_unknown']
+        or any(r['status'] in {'uncertain', 'overrun'} for r in budget['reservations'])
+    )):
+        return None, 'The reviewed public sources do not fit the available case operating allowance.'
+    used_events = (EVENT, EVENT if plan['discovered'] else WEB_EVENT)
+    if connection.execute(
+        """SELECT 1 FROM audit_log WHERE case_id=? AND event_type IN (?,?)
+           AND json_extract(detail_json, '$.grant_version')=? LIMIT 1""",
+        (case_id, *used_events, grant['version']),
+    ).fetchone():
+        return None, 'The current case public-search approval has already been used.'
+    admission = {'seconds': seconds, 'cost': cost, 'grant_version': grant['version']}
+    if _case_funded(config, plan):
+        admission['case_window'] = {
+            'id': f"case-public:{case_id}:{grant['version']}",
+            'max_requests': requests, 'max_bytes': byte_bound, 'max_cost_aed': str(cost),
+        }
+    return admission, None
 
 
 def _automatic_allowed(config, case_id, actor, plan, saved, offer):
@@ -588,7 +697,7 @@ def project(repository, case, actor):
                 sources.extend(_shortlist_sources(database, profile, current, choices=choices,
                                                   catalogue_term=plan['catalogue_term']))
                 checks.append({**check, 'status': 'saved' if current else 'needs_refresh', 'published': len(current)})
-            elif not config.window_permits(profile.id):
+            elif not (_case_funded(config, plan) or config.window_permits(profile.id)):
                 checks.append({**check, 'status': 'outside_window', 'published': 0})
         sources = _attach_registry_details(sources)
         statuses = {check['status'] for check in checks}
@@ -605,7 +714,15 @@ def project(repository, case, actor):
                 result['directory_catalogue'] = True
         if status == 'available':
             result.update(offer)
-            if (_automatic_allowed(config, case['id'], actor, plan, saved, offer)
+            if plan['case_limits']:
+                with database.read_snapshot() as connection:
+                    admission, reason = _case_crawl_allowance(connection, case['id'], config, plan, saved, offer)
+                if reason:
+                    status = 'blocked'
+                    result['blocked_reason'] = reason
+                elif admission and RuntimeControl(database).control()['state'] == 'accepting':
+                    result['automatic'] = True
+            elif (_automatic_allowed(config, case['id'], actor, plan, saved, offer)
                     and RuntimeControl(database).control()['state'] == 'accepting'):
                 result['automatic'] = True
         elif approval and approval.get('automatic'):
@@ -675,6 +792,8 @@ def save_lead(repository, case_id, actor, payload):
             if prior:
                 return {'id': prior['supplier_id']}
             raise BriefConflict('The selected lead is no longer in the current shortlist.')
+        if lead.get('may_review') is False:
+            raise BriefConflict('Confirm the company identity before moving this website into Qualification.')
         detail = lead.get('registry_detail')
         detail_document = detail['document_id'] if detail else None
         sector = lead.get('sector_match')
@@ -745,31 +864,112 @@ def start(repository, case_id, actor, approval, collection):
                 raise BriefConflict('This case already approved a different set of public sources.')
             return {**prior, 'idempotent': True}
         topic = plan.get('catalogue_term')
+        _, config = SupplierIndex(database).configuration()
         saved_documents = _saved_documents(database, plan['profiles'], catalogue_term=topic)
         offer = _offer(database, plan, saved_documents)
         if offer['offer_basis'] != approval.expected_offer or not offer['offer_sources']:
             raise BriefConflict('The reviewed public scope changed. Review the latest sources in this case.')
         if not offer['max_requests']:
             raise BriefConflict('The current public collection allowance is used up. Review the limit shown in Explore.')
-        _, config = SupplierIndex(database).configuration()
-        if approval.automatic and not _automatic_allowed(config, case_id, actor, plan, saved_documents, offer):
-            raise PermissionError('This public crawl needs the buyer to approve the current scope.')
+        admission, reservation = None, None
+        if plan['case_limits']:
+            admission, reason = _case_crawl_allowance(connection, case_id, config, plan, saved_documents, offer)
+            if reason:
+                raise BriefConflict(reason)
+            if admission['cost']:
+                reservation = reserve(connection, case_id, 'public-research-' + plan['basis'],
+                                      'public_research', admission['cost'])
+        elif approval.automatic and not _automatic_allowed(config, case_id, actor, plan, saved_documents, offer):
+            raise PermissionError('Enable automatic public search in this case’s Working limits.')
+        if plan['discovered']:
+            index = SupplierIndex(database)
+            for profile in plan['profiles']:
+                existing = connection.execute('SELECT active FROM index_sources WHERE id=?', (profile.id,)).fetchone()
+                if not existing:
+                    index.save_profile(profile, actor=actor, connection=connection)
+                elif not existing['active'] or index.profile(profile.id, connection) != profile:
+                    raise PermissionError('The discovered source profile was withdrawn or changed.')
         job_refs = {
             profile.id: collection.start({
                 'source_id': profile.id, 'expected_config_id': plan['config_id'],
                 'request_key': 'explore-online-' + json_digest([plan['basis'], profile.id]),
                 'max_requests': _request_allowance(profile), 'max_bytes': _byte_allowance(profile),
                 'max_domains': 1, 'max_pages_per_domain': catalogue_pages(profile) if topic else 1,
-                'max_depth': 1 if topic else 0, 'seconds': SECONDS,
+                'max_depth': 1 if topic else 0, 'seconds': admission['seconds'] if admission else SECONDS,
                 **({'catalogue_term': topic} if topic else {}),
-            }, actor=actor, connection=connection)['id']
+            }, actor=actor, connection=connection,
+                case_window=admission.get('case_window') if admission else None)['id']
             for profile in _pending_profiles(plan, saved_documents, config)
         }
         saved = {'basis': plan['basis'], 'jobs': list(job_refs.values()), 'job_refs': job_refs,
                  'saved_documents': saved_documents, 'offer_basis': offer['offer_basis'],
-                 **({'automatic': True} if approval.automatic else {})}
+                 **({'automatic': True} if approval.automatic else {}),
+                 **({key: plan[key] for key in ('authority_version','requirement_version','goal_versions')}
+                    if admission else {}),
+                 **({'reservation': reservation, 'grant_version': admission['grant_version']} if admission else {}),
+                 **({'case_window': admission['case_window']} if admission and 'case_window' in admission else {})}
         repository._audit(connection, case_id, actor, EVENT, saved)
         return saved
+
+
+def case_job_binding(connection, job_id):
+    entry = connection.execute("""
+        SELECT log.case_id, log.actor, log.detail_json FROM audit_log AS log
+        WHERE log.event_type=? AND json_extract(log.detail_json, '$.authority_version') IS NOT NULL
+        AND EXISTS (SELECT 1 FROM json_each(log.detail_json, '$.jobs') WHERE value=?)
+    """, (EVENT, job_id)).fetchone()
+    return (entry['case_id'], entry['actor'], read_json(entry['detail_json'])) if entry else None
+
+
+def case_job_current(database, connection, binding):
+    if not binding:
+        return True
+    case_id, actor, approval = binding
+    case = connection.execute(
+        'SELECT status,active_authority_version,active_requirement_version FROM cases WHERE id=?', (case_id,),
+    ).fetchone()
+    goal = workspace(database, case_id, connection)
+    with database.bind_reads(connection):
+        return bool(case and case['status'] != 'stopped'
+                    and case['active_authority_version'] == approval['authority_version']
+                    and case['active_requirement_version'] == approval['requirement_version']
+                    and goal and goal['control_state'] == 'active' and goal['input_state'] == 'ready'
+                    and [goal[key] for key in ('control_version','input_version','draft_version')] == approval['goal_versions']
+                    and _authorized(database, actor, case_id))
+
+
+def settle_case_collection(connection, binding):
+    if not binding or not binding[2]['reservation']:
+        return
+    approval = binding[2]
+    total = Decimal(0)
+    uncertain = False
+    for ident in approval['jobs']:
+        job = connection.execute('SELECT status,lease_token,usage_json FROM index_jobs WHERE id=?', (ident,)).fetchone()
+        if not job or job['status'] not in {'completed', 'partial', 'stopped'} or job['lease_token']:
+            return
+        usage = read_json(job['usage_json'])
+        uncertain |= bool(amount(usage.get('reserved_cost_aed', '0')))
+        total += amount(usage['cost_aed'])
+    settle(connection, approval['reservation'], None if uncertain else total)
+
+
+def continue_saved_search(repository, case_id, actor, collection):
+    case = repository.get_case_view(case_id)
+    if not case['mandate'].get('public_research'):
+        return
+    online = project(repository, case, actor)
+    if not online or online['status'] != 'available' or not online.get('automatic'):
+        return
+    try:
+        approved = start(repository, case_id, actor, CollectionApproval(
+            expected_basis=online['basis'], expected_offer=online['offer_basis'], automatic=True,
+        ), collection)
+    except (BriefConflict, PermissionError):
+        # A changed case, scope or allowance is shown by the current chat projection.
+        return
+    if not approved.get('idempotent'):
+        drive(repository, case_id, actor, approved, collection)
 
 
 def drive(repository, case_id, actor, approval, collection):
@@ -783,7 +983,9 @@ def drive(repository, case_id, actor, approval, collection):
             if RuntimeControl(repository.database).control()['state'] != 'accepting':
                 return
             plan = _plan(repository, repository.get_case_view(case_id), actor)
-            if not plan or plan['basis'] != approval['basis']:
+            if not plan or plan['basis'] != approval['basis'] or (
+                'authority_version' in approval and plan['authority_version'] != approval['authority_version']
+            ):
                 collection.control(ident, 'stop', actor=actor, reason='The case or reviewed public scope changed.')
                 continue
             if datetime.now(UTC) >= datetime.fromisoformat(job['deadline']):

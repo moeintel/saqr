@@ -1,3 +1,4 @@
+import {renderSpecialistCaseNavigation} from '../src/agents/conversation.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -51,8 +52,10 @@ test('specialist case composition keeps current input and review actions using a
  assert.match(app,/renderCaseNavigation\(state.current,\{specialist:state.tab.startsWith\('agent-'\)/);
  assert.match(app,/classList.toggle\('goal-specialist-case'/);
  assert.match(app,/insertAdjacentHTML\('afterbegin',renderGoalInputSettlement/);
- assert.match(app,/data-goal-action="requirements"/);
- assert.match(app,/data-goal-action="coverage"/);
+ const actions=renderSpecialistCaseNavigation('research',{...data,documents:[{id:'doc'}]},{document_coverage_version:2});
+ assert.match(actions,/data-goal-action="requirements"[^>]*>Review the brief/);
+ assert.match(actions,/data-goal-action="coverage"[^>]*>Review document text/);
+ assert.doesNotMatch(renderSpecialistCaseNavigation('research',data,{document_coverage_version:2}),/data-goal-action="coverage"/);
  assert.doesNotMatch(app+css+consistency,/goal-case-return/);
  assert.match(css,/#tab-content.goal-specialist-case/);
  assert.match(consistency,/#tab-content.goal-specialist-case/);

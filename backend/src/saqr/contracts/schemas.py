@@ -130,6 +130,19 @@ class AcademicRunInput(StrictInput):
     random_seed: int = Field(default=42, ge=0, le=2_147_483_647)
 
 
+class PublicResearchLimits(StrictInput):
+    discover_web: bool = Field(default=False, strict=True, exclude_if=lambda value: not value)
+    max_requests: int = Field(ge=1, le=200)
+    minutes: int = Field(ge=1, le=60)
+    max_cost_aed: str
+
+    @field_validator('max_cost_aed')
+    @classmethod
+    def valid_cost(cls, value):
+        from saqr.controls.budget import amount
+        return str(amount(value))
+
+
 class MandateInput(BaseModel):
     allowed_actions: list[Literal[
         "draft_rfq", "sandbox_send", "clarify_terms", "follow_up",
@@ -148,6 +161,7 @@ class MandateInput(BaseModel):
     max_follow_ups: int = Field(default=2, ge=0, le=5)
     max_negotiation_rounds: int = Field(default=2, ge=0, le=5)
     operating_budget: str = "0"
+    public_research: PublicResearchLimits | None = Field(default=None, exclude_if=lambda value: value is None)
     purchase_authority: Literal[False] = False
 
     @field_validator('operating_budget')
@@ -155,6 +169,13 @@ class MandateInput(BaseModel):
     def valid_budget(cls, value):
         from saqr.controls.budget import amount
         return str(amount(value))
+
+    @model_validator(mode='after')
+    def public_search_fits_allowance(self):
+        from saqr.controls.budget import amount
+        if self.public_research and amount(self.public_research.max_cost_aed) > amount(self.operating_budget):
+            raise ValueError('Public search spend cannot exceed the case operating allowance')
+        return self
 
 
 class TCOComponent(StrictInput):

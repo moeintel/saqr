@@ -1,0 +1,221 @@
+"""One free-plan web search after native saved-record retrieval."""
+
+from datetime import UTC, datetime, timedelta
+import re
+
+from saqr.controls.operations import AdmissionDenied, RuntimeControl
+from saqr.integrations.search import tavily
+from saqr.storage.database import json_digest, read_json
+from saqr.storage.supplier_index import SupplierIndex
+
+EVENT = 'research_tavily_attempt'
+FINISHED = 'research_tavily_result'
+SOURCE_POOLS = ('saved_case', 'internal_directory', 'public_index')
+TIMEOUT = 12
+MONTHLY_CREDITS = 1000
+
+
+def public_query(original, area):
+    # Only a short product or service request can be sent under the case's public-search grant.
+    request = re.sub(r'^(?:(?:i|we) (?:need|want|am looking for|are looking for)|'
+                     r'(?:please )?(?:find|source)(?: me| suppliers for)?|looking for)\s+', '', original.strip(),
+                     count=1, flags=re.I)
+    request = request.rstrip('?.!').strip()
+    if not 3 <= len(request) <= 100 or len(request.split()) > 12:
+        return None
+    if not re.fullmatch(r'[^\W_][\w /+&\-]*', request) or re.search(
+        r'\b(?:aed|usd|budget|confidential|internal|private|quote|contact|'
+        r'our|my|client|account|reference|password|for|under|within|before|by)\b|\d{6}', request, re.I
+    ):
+        return None
+    from saqr.workflows.research_chat import _area
+    region = _area(area)
+    if region and not _area(request):
+        request += ' ' + region
+    return request + ' suppliers'
+
+
+def case_public_grant(connection, case_id, authority_version, limits):
+    grant = None
+    for row in connection.execute("""
+        SELECT version, created_at, json_extract(mandate_json, '$.public_research') AS policy
+        FROM authority_versions WHERE case_id=? AND version<=? ORDER BY version DESC
+    """, (case_id, authority_version)):
+        if read_json(row['policy']) != limits:
+            break
+        grant = row
+    return grant
+
+
+def web_scope(case, grant, research, goal):
+    return [grant['version'], research['request_key'], case['active_authority_version'],
+            case['active_requirement_version'],
+            [goal[k] for k in ('control_version', 'input_version', 'draft_version')]]
+
+
+def _current(repository, case, actor, connection):
+    from saqr.workflows.research_online import _authorized, _plan, _public_checkpoint
+
+    grant_limits = (case.get('mandate') or {}).get('public_research') or {}
+    if not grant_limits.get('discover_web') or grant_limits['max_requests'] < 1:
+        return None
+    db = repository.database
+    config_id, config = SupplierIndex(db).configuration(connection)
+    if not (config.enabled and config.collection and config.live_approved and config.case_online_collection):
+        return None
+    saved = _public_checkpoint(db, case, actor)
+    if not saved or not _authorized(db, actor, case['id']):
+        return None
+    research, state, pools, goal = saved
+    allowed = {'zero', 'results'}
+    if (any(pools.get(pool, {}).get('status') not in allowed for pool in SOURCE_POOLS[:2])
+            or pools.get('public_index', {}).get('status') not in allowed | {'out_of_scope'}):
+        return None
+    if (research.get('report') or {}).get('suppliers') or state.get('candidates'):
+        return None
+    if _plan(repository, case, actor, include_discovered=False):
+        return None
+    grant = case_public_grant(connection, case['id'], case['active_authority_version'], grant_limits)
+    if grant is None:
+        return None
+    expiry = datetime.fromisoformat(grant['created_at']) + timedelta(minutes=grant_limits['minutes'])
+    scope = web_scope(case, grant, research, goal)
+    return {
+        'basis': json_digest([case['id'], actor, config_id, *scope]), 'scope': scope,
+        'grant_version': grant['version'], 'expiry': expiry,
+        'query': public_query(goal['original_goal'], state.get('location', '')),
+    }
+
+
+def _events(connection, case_id, actor, basis):
+    rows = connection.execute("""
+        SELECT event_type, detail_json FROM audit_log
+        WHERE case_id=? AND actor=? AND event_type IN (?,?)
+          AND json_extract(detail_json, '$.basis')=?
+    """, (case_id, actor, EVENT, FINISHED, basis))
+    return {row['event_type']: read_json(row['detail_json']) for row in rows}
+
+
+def _historical_result(connection, case_id, actor, scope):
+    # A configuration revision can change the planning basis without changing
+    # the case. Match the original authorization/brief before showing its links.
+    finished = {
+        detail['basis']: detail for row in connection.execute("""
+            SELECT detail_json FROM audit_log
+             WHERE case_id=? AND actor=? AND event_type=?
+             ORDER BY rowid DESC
+        """, (case_id, actor, FINISHED))
+        if (detail := read_json(row['detail_json'])).get('links')
+    }
+    if not finished:
+        return None
+    for row in connection.execute("SELECT id FROM operating_config_versions WHERE status='superseded'"):
+        basis = json_digest([case_id, actor, row['id'], *scope])
+        if basis in finished:
+            return {**finished[basis], 'historical': True}
+    return None
+
+
+def _month_used(connection):
+    month = datetime.now(UTC).strftime('%Y-%m')
+    return connection.execute(
+        'SELECT COUNT(*) FROM audit_log WHERE event_type=? AND substr(created_at,1,7)=?',
+        (EVENT, month),
+    ).fetchone()[0]
+
+
+def project(repository, case, actor):
+    with repository.database.read_snapshot() as connection:
+        plan = _current(repository, case, actor, connection)
+        if not plan:
+            return None
+        events = _events(connection, case['id'], actor, plan['basis'])
+        if FINISHED in events:
+            return events[FINISHED]
+        if EVENT in events:
+            active = connection.execute('SELECT state FROM runtime_operations WHERE id=?',
+                                        (events[EVENT]['operation'],)).fetchone()
+            return {'status': 'running' if active and active['state'] == 'running' else 'interrupted'}
+        historical = _historical_result(connection, case['id'], actor, plan['scope'])
+        if historical:
+            return historical
+        if not tavily.api_key():
+            return {'status': 'setup_required'}
+        if not plan['query']:
+            return {'status': 'needs_public_terms'}
+        if plan['expiry'] <= datetime.now(UTC):
+            return {'status': 'expired'}
+        if _month_used(connection) >= MONTHLY_CREDITS:
+            return {'status': 'quota_exhausted'}
+        return None
+
+
+def run(repository, case_id, actor, *, search=None, collection=None):
+    search = search or tavily.search
+    key = tavily.api_key()
+    if not key:
+        return
+    from saqr.workflows.research_online import EVENT as COLLECTION_EVENT
+
+    database = repository.database
+    runtime = RuntimeControl(database)
+    try:
+        with database.transaction() as connection, database.bind_reads(connection):
+            plan = _current(repository, repository.get_case_view(case_id), actor, connection)
+            if not plan or not plan['query'] or plan['expiry'] <= datetime.now(UTC):
+                return
+            if connection.execute("""
+                SELECT 1 FROM audit_log WHERE case_id=? AND event_type IN (?,?)
+                  AND json_extract(detail_json, '$.grant_version')=? LIMIT 1
+            """, (case_id, EVENT, COLLECTION_EVENT, plan['grant_version'])).fetchone():
+                return
+            if _month_used(connection) >= MONTHLY_CREDITS:
+                return
+            operation = runtime.acquire(repository, kind='source', key='tavily-' + plan['basis'],
+                                        case_id=case_id, actor=actor, units=1, connection=connection)
+            repository._audit(connection, case_id, actor, EVENT, {
+                'basis': plan['basis'], 'grant_version': plan['grant_version'], 'operation': operation,
+                'request_limit': 1, 'credit_limit': 1, 'max_cost_aed': '0',
+            })
+    except AdmissionDenied:
+        return
+
+    status, attempted = 'interrupted', False
+    try:
+        runtime.guard(repository, operation)
+        with database.read_snapshot() as connection:
+            current = _current(repository, repository.get_case_view(case_id), actor, connection)
+        seconds = min(TIMEOUT, (plan['expiry'] - datetime.now(UTC)).total_seconds())
+        if not current or current['basis'] != plan['basis'] or seconds < 1:
+            return
+        attempted = True
+        try:
+            links = search(plan['query'], key=key, seconds=seconds)
+            result = {'status': 'completed' if links else 'zero', 'links': links}
+        except tavily.SearchUnavailable as exc:
+            result = {'status': 'failed', 'reason': str(exc)}
+        runtime.guard(repository, operation, publication=True)
+        with database.transaction() as connection, database.bind_reads(connection):
+            current = _current(repository, repository.get_case_view(case_id), actor, connection)
+            if (not current or current['basis'] != plan['basis'] or plan['expiry'] <= datetime.now(UTC)
+                    or runtime.control(connection)['state'] != 'accepting'):
+                return
+            repository._audit(connection, case_id, actor, FINISHED, {
+                'basis': plan['basis'], 'requests': 1, **result,
+            })
+        status = result['status']
+    except (AdmissionDenied, PermissionError, KeyError):
+        return
+    finally:
+        if status == 'interrupted' and attempted:
+            runtime.finish(operation, state='uncertain')
+        elif status == 'failed':
+            runtime.finish(operation, state='failed', units=1)
+        else:
+            runtime.finish(operation, state='cancelled' if status == 'interrupted' else 'completed',
+                           units=int(attempted))
+
+
+    if status == 'completed' and collection is not None:
+        from saqr.workflows.research_online import continue_saved_search
+        continue_saved_search(repository, case_id, actor, collection)

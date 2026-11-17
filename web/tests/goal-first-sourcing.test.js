@@ -23,7 +23,8 @@ test('canonical workspace retains one case and four role links with no live acti
   assert.equal((tools.match(/data-goal-view="agent-/g)||[]).length,4);
   assert.match(html,/Requirements not confirmed/);assert.match(tools,/Not set/);
   assert.match(html,/aria-label="Send message"/);assert.match(tools,/Add a fact or requirement/);
-  assert.doesNotMatch(html,/<aside|Reply setup|Save context/);
+  assert.equal((html.match(/<aside[^>]*aria-label="Case work"/g)||[]).length,1);
+  assert.doesNotMatch(html,/Reply setup|Save context/);
   assert.doesNotMatch(html,/<button[^>]*>Send supplier|<button[^>]*>Purchase|<button[^>]*>Award|data-goal-action="collect"/);
 });
 test('states come from backend projection and count alone cannot become ready',()=>{

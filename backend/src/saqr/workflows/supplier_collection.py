@@ -12,11 +12,13 @@ from saqr.integrations.search.common_crawl import archive_url, records
 from saqr.integrations.search.certificate_reader import MAX_CERTIFICATE_BYTES, REFERENCE, certificate_profile
 from saqr.integrations.search.directory_reader import MAX_DIRECTORY_BYTES, directory_detail_profile, directory_profile
 from saqr.integrations.search.public_web import public_url
+from saqr.integrations.search.supplier_preview import MAX_IMAGE_BYTES, product_image
 from saqr.integrations.search.supplier_catalogue import (
     CATALOGUE_BYTES, allows_catalogue_page, catalogue_links, catalogue_pages, catalogue_requests,
 )
 from saqr.storage.database import json_digest, json_text,read_json,utc_now
 from saqr.storage.repository import new_id
+from saqr.workflows.case_web_sources import admission_version, allowed_page
 from saqr.storage.supplier_index import SupplierIndex
 
 
@@ -28,7 +30,9 @@ class SupplierCollection:
         self.database=database;self.index=SupplierIndex(database)
         self.reader=reader;self.archive_fetch=archive_fetch;self.collection_fetch=collection_fetch
 
-    def start(self,payload,*,actor,connection=None):
+    def start(self,payload,*,actor,connection=None,case_window=None):
+        if case_window is not None and connection is None:
+            raise ValueError('Case collection must be admitted in the case transaction')
         job=CollectionJob.model_validate(payload)
         with (self.database.transaction() if connection is None else nullcontext(connection)) as connection:
             from saqr.controls.operations import RuntimeControl
@@ -40,10 +44,15 @@ class SupplierCollection:
             if job.archive_manifest and (not job.fixture or profile.kind!='wider_web_archive'):
                 raise ValueError('Manual archive input is supported only by legacy offline fixtures')
             if not job.fixture and (not config.enabled or not config.collection or not config.live_approved): raise ValueError('Live collection is disabled')
-            if not job.fixture and not config.window_permits(profile.id):
+            discovered_source = profile.case_discovered and allowed_page(config, profile.seed_urls[0])
+            case_source = profile in config.case_online_sources or discovered_source
+            if case_window is not None:
+                if (job.fixture or job.mode != 'source' or not config.case_online_collection
+                        or not case_source):
+                    raise PermissionError('Case collection requires a reviewed online source')
+            elif profile.case_discovered or (not job.fixture and not config.window_permits(profile.id)):
                 raise PermissionError('The current collection window does not authorize this source')
             if not job.fixture and profile.kind=='trusted_hub' and not profile.required_markers:raise ValueError('Live hub collection needs reviewed content markers to detect source changes')
-            case_source = profile in config.case_online_sources
             if profile.catalogue_paths or job.catalogue_term:
                 if (not case_source or not profile.catalogue_paths or job.catalogue_term not in profile.terms
                         or job.mode != 'source' or job.max_depth != 1 or job.max_domains != 1
@@ -82,7 +91,7 @@ class SupplierCollection:
             RuntimeControl(self.database).require_pending(actor,connection)
             ident=new_id('index_job'); now=utc_now()
             connection.execute('INSERT INTO index_jobs(id,request_key,source_id,source_version,config_id,budget_window,actor,status,input_json,usage_json,lease_token,lease_until,deadline,reason,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                (ident,job.request_key,profile.id,profile.version,config_id,config.budget_window or 'fixture',actor,'queued',json_text(job.model_dump()),
+                (ident,job.request_key,profile.id,profile.version,config_id,(case_window['id'] if case_window else config.budget_window or 'fixture'),actor,'queued',json_text(job.model_dump()),
                  json_text({'requests':0,'bytes':0,'published':0,'failures':0,'reserved_bytes':0,'elapsed_seconds':0,'cost_aed':'0','reserved_cost_aed':'0'}),None,None,later(job.seconds),'',now,now))
             for offset,url in enumerate(urls):
                 self._enqueue(connection,ident,url,'',0,job.archive_manifest[offset] if profile.kind=='wider_web_archive' else None)
@@ -113,6 +122,10 @@ class SupplierCollection:
             self.index.require_storage(connection)
             usage=read_json(row['usage_json'])
             spec={**read_json(row['input_json']),**usage.get('limits',{})}
+            from saqr.workflows.research_online import case_job_binding, settle_case_collection
+            binding = case_job_binding(connection, ident) if row['request_key'].startswith('explore-online-') else None
+            if binding and action != 'stop':
+                raise ValueError('Case public-search jobs can only be stopped from collection settings')
             if action=='increase':
                 if len(reason.strip())<10:raise ValueError('An allowance increase needs a specific reviewed reason')
                 limits={'max_requests':max_requests or spec['max_requests'],'max_bytes':max_bytes or spec['max_bytes']}
@@ -138,6 +151,7 @@ class SupplierCollection:
             connection.execute('UPDATE index_jobs SET status=?,reason=?,updated_at=? WHERE id=?',
                 ('queued' if action=='resume' else 'paused' if action=='pause' else 'stopped',reason,utc_now(),ident))
             self.index.event(connection,'collection_'+action,{'reason':reason},actor=actor,job_id=ident)
+            settle_case_collection(connection, binding)
         return self.job(ident)
 
     def step(self,ident):
@@ -159,6 +173,11 @@ class SupplierCollection:
         except PermissionError:
             self.database.execute("UPDATE index_jobs SET status='partial',reason='Saved worker account or source permission needs review' WHERE id=? AND lease_token IS NULL",(ident,))
             return self.job(ident)
+        finally:
+            if spec['request_key'].startswith('explore-online-'):
+                from saqr.workflows.research_online import case_job_binding, settle_case_collection
+                with self.database.transaction() as connection:
+                    settle_case_collection(connection, case_job_binding(connection, ident))
 
     def _step(self,ident):
         from saqr.controls.operations import RuntimeControl
@@ -178,12 +197,29 @@ class SupplierCollection:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Interrupted collection; reserved usage retained',lease_token=NULL,lease_until=NULL WHERE id=?",(ident,))
                 connection.execute("UPDATE index_urls SET status='failed',result_json=? WHERE job_id=? AND status='running'",(json_text({'error':'Interrupted safe GET; explicit review required'}),ident))
                 return self.job(ident,connection)
+            if row['request_key'].startswith('explore-online-'):
+                from saqr.workflows.research_online import case_job_binding, case_job_current
+                binding = case_job_binding(connection, ident)
+                if not case_job_current(self.database, connection, binding):
+                    connection.execute("UPDATE index_jobs SET status='stopped',reason=? WHERE id=?",
+                                       ('Case public-search authority changed', ident))
+                    return self.job(ident, connection)
+            else:
+                binding = None
+            case_window = binding[2].get('case_window') if binding else None
             config_id,config=self.index.configuration(connection)
             usage=read_json(row['usage_json']);spec=CollectionJob.model_validate({**read_json(row['input_json']),**usage.get('limits',{})})
             try:
                 profile=self.index.profile(row['source_id'],connection,version=row['source_version'])
                 if config_id!=row['config_id'] or (not spec.fixture and (not config.collection or not config.live_approved)):
                     raise ValueError('Collection configuration changed or disabled')
+                if row['budget_window'].startswith('case-public:') and (
+                    not case_window or case_window['id'] != row['budget_window']
+                    or not config.case_online_collection
+                    or not (profile in config.case_online_sources
+                            or profile.case_discovered and allowed_page(config, profile.seed_urls[0]))
+                ):
+                    raise ValueError('Case collection window is no longer authorized')
                 if profile.kind=='wider_web_archive' and not spec.fixture:
                     raise ValueError('Live manual archive jobs are retired; start automatic discovery')
                 if profile.kind=='wider_web_archive' and connection.execute("SELECT 1 FROM index_urls WHERE job_id=? AND request_json='{}' LIMIT 1",(ident,)).fetchone():
@@ -208,10 +244,20 @@ class SupplierCollection:
                 return self.job(ident,connection)
             totals=connection.execute('SELECT usage_json FROM index_jobs WHERE budget_window=? AND json_extract(input_json,\'$.fixture\')=?',(row['budget_window'],int(spec.fixture))).fetchall()
             all_usage=[read_json(r[0]) for r in totals]
-            remaining=min(spec.max_bytes-usage['bytes']-usage['reserved_bytes'],config.window_bytes-sum(u.get('bytes',0)+u.get('reserved_bytes',0) for u in all_usage))
-            limiting='elapsed time' if row['deadline']<=utc_now() else 'job request count' if usage['requests']>=spec.max_requests else 'fetched bytes' if remaining<=0 else 'maintenance-window requests' if sum(u['requests'] for u in all_usage)>=config.window_requests else None
+            window_requests = case_window['max_requests'] if case_window else config.window_requests
+            window_bytes = case_window['max_bytes'] if case_window else config.window_bytes
+            window_cost = Decimal(case_window['max_cost_aed']) if case_window else config.maintenance_budget_aed
+            remaining=min(spec.max_bytes-usage['bytes']-usage['reserved_bytes'],window_bytes-sum(u.get('bytes',0)+u.get('reserved_bytes',0) for u in all_usage))
+            limiting='elapsed time' if row['deadline']<=utc_now() else 'job request count' if usage['requests']>=spec.max_requests else 'fetched bytes' if remaining<=0 else 'collection-window requests' if sum(u['requests'] for u in all_usage)>=window_requests else None
             if limiting:
                 connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",('Collection allowance exhausted: '+limiting,ident));return self.job(ident,connection)
+            image_parent = read_json(urlrow['request_json'], {}).get('comparison_document')
+            if image_parent and (not binding or not profile.comparison_image
+                    or urlrow['parent_url'] != profile.seed_urls[0]
+                    or urlsplit(urlrow['url']).netloc != urlsplit(urlrow['parent_url']).netloc):
+                connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",
+                                   ('Comparison image is outside the reviewed source', ident))
+                return self.job(ident, connection)
             if spec.catalogue_term and urlrow['url'] not in profile.seed_urls and not allows_catalogue_page(profile, urlrow['url']):
                 connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",
                                    ('Catalogue page is outside the reviewed scope', ident))
@@ -228,6 +274,8 @@ class SupplierCollection:
             directory_detail = directory_detail_profile(profile) and profile in config.case_online_sources
             directory_certificate = certificate_profile(profile) and profile in config.case_online_sources
             page_bytes = MAX_DIRECTORY_BYTES if directory else MAX_CERTIFICATE_BYTES if directory_certificate else 350000
+            if image_parent:
+                page_bytes = MAX_IMAGE_BYTES
             required_bytes=0 if profile.kind=='wider_web_archive' else 862000 if spec.fixture else page_bytes if robots_current else 512000
             if remaining<required_bytes:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Byte allowance cannot cover the next bounded read' WHERE id=?",(ident,));return self.job(ident,connection)
@@ -235,9 +283,9 @@ class SupplierCollection:
             request_reserve=2 if spec.fixture and profile.kind!='wider_web_archive' else 1
             cost_reserve=Decimal(0) if spec.fixture else config.request_cost_aed*request_reserve+config.mib_cost_aed*Decimal(reserve)/1048576
             total_cost=sum((Decimal(u.get('cost_aed','0'))+Decimal(u.get('reserved_cost_aed','0')) for u in all_usage),Decimal(0))
-            if not spec.fixture and total_cost+cost_reserve>config.maintenance_budget_aed:
-                connection.execute("UPDATE index_jobs SET status='partial',reason='Maintenance monetary allowance exhausted' WHERE id=?",(ident,));return self.job(ident,connection)
-            if usage['requests']+request_reserve>spec.max_requests or sum(u['requests'] for u in all_usage)+request_reserve>config.window_requests:
+            if not spec.fixture and total_cost+cost_reserve>window_cost:
+                connection.execute("UPDATE index_jobs SET status='partial',reason='Collection monetary allowance exhausted' WHERE id=?",(ident,));return self.job(ident,connection)
+            if usage['requests']+request_reserve>spec.max_requests or sum(u['requests'] for u in all_usage)+request_reserve>window_requests:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Request allowance exhausted' WHERE id=?",(ident,));return self.job(ident,connection)
             usage['requests']+=request_reserve;usage['reserved_bytes']+=reserve
             usage['reserved_cost_aed']=str(Decimal(usage.get('reserved_cost_aed','0'))+cost_reserve)
@@ -245,6 +293,7 @@ class SupplierCollection:
             connection.execute("UPDATE index_urls SET status='running',attempts=attempts+1 WHERE id=?",(urlrow['id'],))
             connection.execute("UPDATE index_jobs SET status='running',lease_token=?,lease_until=?,usage_json=? WHERE id=?",(token,later(45),json_text(usage),ident))
         documents=[];links=[];error=None;fetched=0;actual_requests=1;deferred=False;archive_partial=False;bytes_known=False
+        thumbnail = None
         try:
             if profile.kind=='wider_web_archive':
                 if self.archive_fetch is None:raise ValueError('Injected legacy offline archive loader required')
@@ -275,6 +324,13 @@ class SupplierCollection:
                 if deferred:
                     actual_requests=robots_requests
                     result={'sources':[],'links':[]}
+                elif image_parent:
+                    if profile.case_discovered and not allowed_page(config, urlrow['parent_url']):
+                        raise ValueError('The supplier page no longer permits discovery')
+                    result = reader.execute('supplier_image', url=urlrow['url'])
+                    thumbnail = result.get('photo')
+                    if not thumbnail:
+                        raise ValueError('Supplier image redirected or is unavailable')
                 elif directory_certificate:
                     reference = next(marker for marker in profile.required_markers if re.fullmatch(REFERENCE, marker))
                     result = reader.execute('directory_certificate', url=urlrow['url'],
@@ -299,12 +355,21 @@ class SupplierCollection:
                     raise ValueError('Reviewed directory was not read at its recorded address')
                 bytes_known = 'response_bytes' in result
                 for source in result.get('sources',[]):
+                    if profile.case_discovered:
+                        if source.get('publisher_restricted'):
+                            raise ValueError('Publisher restricts indexing or automated use')
+                        words = set(re.findall(r'[^\W_]+', source['text'].casefold()))
+                        required = set(profile.terms[1:])
+                        if not required <= words:
+                            raise ValueError('The checked page does not cover the requested product or service')
                     if not bytes_known:
                         fetched += len(source.get('original_text',source['text']).encode())
                     documents.append({'url':source['url'],'title':source['title'],'text':source['text'],
                         'original_text':source.get('original_text',''),'captured_at':utc_now(),'checked_at':utc_now(),
                         'extractor':source.get('extractor','recorded-public-text-v1'),
-                        'discovery':source.get('discovery',{}) if directory or directory_detail or directory_certificate else {},
+                        'discovery':({'admission_version': admission_version(config, profile)}
+                                     if profile.case_discovered else source.get('discovery',{})
+                                     if directory or directory_detail or directory_certificate else {}),
                         'supplier_name':source.get('supplier_name','') if not (spec.catalogue_term and profile.family == 'directory') else '',
                         'supplier_website':source.get('supplier_website','') if not (spec.catalogue_term and profile.family == 'directory') else '',
                         'parent_url':urlrow['parent_url'],'family':profile.family if urlsplit(source['url']).hostname in profile.named_hosts else 'supplier'})
@@ -329,6 +394,9 @@ class SupplierCollection:
             admitted=current['status']=='running' and current['lease_until']>utc_now() and current['deadline']>utc_now() and active_config==row['config_id'] and (spec.fixture or active_control.collection)
             try:RuntimeControl(self.database).guard_worker_batch()
             except ValueError as exc:admitted=False;error=str(exc)
+            if binding and not case_job_current(self.database, connection, binding):
+                admitted = False
+                error = 'Case public-search authority changed'
             try:self.index.profile(profile.id,connection,version=profile.version)
             except ValueError:admitted=False
             if fetched>reserve:error='Response exceeds reserved byte allowance'
@@ -344,7 +412,7 @@ class SupplierCollection:
                 usage['cost_aed']=str(Decimal(usage.get('cost_aed','0'))+actual_cost)
             published_ids = []
             if admitted and (not error or archive_partial) and current['deadline']>utc_now():
-                try:self.index.require_storage(connection, 131072 + sum(len(json_text(d).encode())*8 for d in documents) + min(100,len(links))*16384)
+                try:self.index.require_storage(connection, 131072 + sum(len(json_text(d).encode())*8 for d in documents) + min(100,len(links))*16384 + len(thumbnail or '')*2)
                 except ValueError as exc:error=str(exc)
                 if not error or (archive_partial and not str(error).startswith('Index storage')):
                     for doc in documents:
@@ -358,6 +426,12 @@ class SupplierCollection:
                             document_id = self.index.publish(profile.id,doc,connection=connection,source_version=profile.version)
                             published_ids.append(document_id)
                             usage['published'] += 1
+                            if binding and profile.comparison_image and doc['url'] == profile.seed_urls[0]:
+                                image_url = product_image(doc['original_text'], doc['url'],
+                                                          terms=profile.terms[1:] if profile.case_discovered else ())
+                                if image_url and image_url != doc['url']:
+                                    self._enqueue(connection, ident, image_url, doc['url'], 1,
+                                                  {'comparison_document': document_id})
                         except ValueError as exc:
                             error='Source record rejected: '+str(exc)[:200];usage['failures']+=1
                     relevant=any(term.casefold() in doc['text'].casefold() for doc in documents for term in profile.terms)
@@ -376,7 +450,8 @@ class SupplierCollection:
             status='partial' if error or not admitted or current['deadline']<=utc_now() else 'queued'
             if current['status'] in {'paused','stopped'}:status=current['status']
             connection.execute('UPDATE index_urls SET status=?,result_json=? WHERE id=?',('failed' if error else 'queued' if deferred and admitted else 'inspected' if admitted else 'discarded',json_text({'error':error,'documents':len(documents),'bytes':fetched,
-                    **({'published_ids':published_ids} if published_ids else {})}),urlrow['id']))
+                    **({'published_ids':published_ids} if published_ids else {}),
+                    **({'photo_webp': thumbnail} if thumbnail and admitted and not error else {})}),urlrow['id']))
             connection.execute('UPDATE index_jobs SET status=?,reason=?,usage_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?',
                 (status,error or ('Late result retained as history; publication fenced' if not admitted else ''),json_text(usage),utc_now(),ident))
             connection.execute('UPDATE index_origins SET lease_token=NULL,lease_until=NULL WHERE origin=? AND lease_token=?',(origin_key,token))

@@ -514,3 +514,246 @@ def test_buyer_event_date_is_collected_before_saved_search(client, monkeypatch, 
     else:
         assert not state['confirmed_request_facts']
     assert not client.app.state.database.fetch_all('SELECT id FROM outbox')
+
+
+@pytest.mark.parametrize('grant_first', [True, False])
+def test_tavily_uses_case_limits_after_saved_check_without_delivery_city(client, monkeypatch, tmp_path, grant_first):
+    from saqr.workflows import research_web_search as discovery
+
+    _, actor = prepare_case(client, monkeypatch)
+    db = client.app.state.database
+    active = db.fetch_one("SELECT id, config_json FROM operating_config_versions WHERE status='active'")
+    config = read_json(active['config_json'])
+    index = config['integrations']['supplier_index']
+    profile = {**index['sources'][0], 'id': 'reviewed-case-bakery'}
+    index.update(collection=True, live_approved=True, budget_window='offline-research',
+                 permission_basis='Synthetic offline test', maintenance_budget_aed='0.03',
+                 request_cost_aed='0.001', mib_cost_aed='0.01', case_online_sources=[profile],
+                 case_online_collection=True)
+    db.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
+               (json_text(config), active['id']))
+    SupplierIndex(db).save_profile(profile, actor=actor)
+    key_file = tmp_path / 'search-key'
+    key_file.write_text('tvly-offline-test')
+    key_file.chmod(0o600)
+    monkeypatch.setenv('SAQR_TAVILY_API_KEY_FILE', str(key_file))
+
+    created = client.post('/api/sourcing-tasks', json={
+        'goal': 'i need branded t shirts', 'request_key': 'tavily-shirt-case',
+        'entry_intent': 'specialist_task', 'entry_capability': 'research',
+    }).raise_for_status().json()
+    case_id = created['id']
+    base = '/api/cases/' + case_id
+    route = base + '/agents/research/chat'
+    calls = []
+
+    def fake_search(query, *, key, seconds):
+        research = read_json(db.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',
+                                         (case_id,))['state_json'])
+        assert {'saved_case', 'internal_directory', 'public_index'} <= set(research['report_retrieval']['pools'])
+        assert db.fetch_one('SELECT 1 FROM audit_log WHERE event_type=?', (discovery.EVENT,))
+        assert key == 'tvly-offline-test' and 0 < seconds <= 12
+        calls.append(query)
+        return [{'title': 'Test printer', 'url': 'https://printer.example.org/shirts'}]
+
+    monkeypatch.setattr(discovery.tavily, 'search', fake_search)
+    def grant():
+        client.put(base+'/authority', json={
+            'expected_version': created['active_authority_version'], 'reason': 'Permit one public search',
+            'mandate': {**created['mandate'], 'public_research': {
+                'discover_web': True, 'max_requests': 1, 'minutes': 1, 'max_cost_aed': '0',
+            }},
+            'completion': created['completion'],
+        }).raise_for_status()
+
+    if grant_first:
+        grant()
+    assert calls == []
+    chat = client.post(route+'/reply', json={'message': 'Check suppliers across the UAE'}).raise_for_status().json()
+    payload = {'expected_basis': chat['basis'], 'terms_confirmed': False, 'saved_records_only': True}
+    client.post(route+'/start', json=payload).raise_for_status()
+    if not grant_first:
+        assert calls == []
+        grant()
+    client.post(route+'/start', json=payload).raise_for_status()
+    case = client.get(base).raise_for_status().json()
+    assert case['research_web_search']['status'] == 'completed', case.get('research_web_search')
+    assert case['research_web_search']['links'] == [{'title': 'Test printer', 'url': 'https://printer.example.org/shirts'}]
+    assert calls == ['branded t shirts UAE suppliers']
+    assert not case['evidence'] and not case['suppliers'] and not case['messages']
+
+
+def test_tavily_transport_only_returns_public_links():
+    import httpx
+    from saqr.integrations.search import tavily
+
+    def respond(request):
+        assert request.url == 'https://api.tavily.com/search'
+        assert request.headers['authorization'] == 'Bearer tvly-fixture-key'
+        assert read_json(request.content)['search_depth'] == 'basic'
+        assert read_json(request.content)['auto_parameters'] is False
+        return httpx.Response(200, json={'results': [
+            {'url': 'https://printer.example.org/shirts', 'title': 'Test printer', 'content': 'Discard search snippet'},
+            {'url': 'https://printer.example.org/shirts#details', 'title': 'Duplicate'},
+            {'url': 'http://127.0.0.1/private', 'title': 'Local URL'},
+        ]})
+
+    assert tavily.search('branded shirts UAE suppliers', key='tvly-fixture-key', seconds=2,
+                         transport=httpx.MockTransport(respond)) == [
+        {'title': 'Test printer', 'url': 'https://printer.example.org/shirts'},
+    ]
+
+
+@pytest.mark.parametrize('message', [
+    'i need branded t shirts for my client',
+    'i need R6 Scholar under AED 160000',
+    'call name@example.org for branded shirts',
+    'branded t shirts\nConfidential case detail',
+])
+def test_tavily_declines_requests_with_private_case_details(message):
+    from saqr.workflows.research_web_search import public_query
+
+    assert public_query(message, 'UAE') is None
+
+
+@pytest.mark.parametrize('from_discovery', [False, True])
+def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypatch, tmp_path, from_discovery):
+    _, actor = prepare_case(client, monkeypatch)
+    database = client.app.state.database
+    row = database.fetch_one("SELECT id, config_json FROM operating_config_versions WHERE status='active'")
+    config = read_json(row['config_json'])
+    index = config['integrations']['supplier_index']
+    page = 'https://mugs.example.net/mugs'
+    photo = 'https://mugs.example.net/ceramic.webp'
+    profile = dict(id='reviewed-mug-photo-test', label='Mug Studio', kind='supplier_site', family='supplier',
+                   permission='permitted', permission_basis='Offline covered source', category='Gifts',
+                   purchase='branded mugs', area='UAE', seed_urls=[page], terms=['branded mugs'],
+                   comparison_image=True)
+    index.update(collection=True, live_approved=True, budget_window='offline-comparison',
+                 permission_basis='Offline reviewed source', maintenance_budget_aed='0.03',
+                 request_cost_aed='0', mib_cost_aed='0', case_online_sources=[profile], case_online_collection=True)
+    if from_discovery:
+        from saqr.workflows.research_web_search import tavily
+        key = tmp_path/'key'
+        key.write_text('tvly-synthetic-test')
+        key.chmod(0o600)
+        monkeypatch.setenv('SAQR_TAVILY_API_KEY_FILE', str(key))
+        monkeypatch.setattr(tavily, 'search', lambda *args, **kwargs: [
+            {'url':'https://youtube.com/watch','title':'Listing'},
+            {'url':page,'title':'Custom mugs'},
+        ])
+        profile['purchase'] = 'another reviewed topic'
+        index['case_web_pages'] = True
+        index['automatic_discovery'] = {
+            'public_site_rule':'public_sites_with_exceptions',
+            'public_site_basis':'Reviewed public supplier page rule for collection test',
+        }
+    database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?', (json_text(config), row['id']))
+    SupplierIndex(database).save_profile(profile, actor=actor)
+
+    calls = []
+    class Reader:
+        def execute(self, kind, *, url, **kwargs):
+            calls.append((kind, url))
+            if kind == 'robots':
+                return {'sources': [{'text': 'User-agent: *\nAllow: /'}], 'response_bytes': 22}
+            if kind == 'supplier_image':
+                assert url == photo
+                return {'photo': 'example=', 'response_bytes': 8}
+            assert kind == 'read' and url == page
+            return {'sources': [{'url': url, 'title': 'Custom ceramic mugs',
+                     'text': 'We print branded mugs for teams and businesses.\nMinimum order starts at 12 pieces.\nWe deliver across the UAE.',
+                     'original_text': '<h1>Custom ceramic mugs</h1><meta property="og:image" content="/ceramic.webp">'}],
+                    'response_bytes': 200}
+
+    client.app.state.online_collection_reader = Reader()
+    created = client.post('/api/sourcing-tasks', json={
+        'goal': 'i need branded mugs', 'request_key': 'reviewed-photo-case',
+        'entry_intent': 'specialist_task', 'entry_capability': 'research',
+    }).raise_for_status().json()
+    base = '/api/cases/' + created['id']
+    current = client.get(base).raise_for_status().json()
+    client.put(base+'/authority', json={
+        'expected_version': current['active_authority_version'], 'reason': 'Permit one reviewed product check',
+        'mandate': {**current['mandate'], 'public_research': {'max_requests': 4 if from_discovery else 3, 'minutes': 2, 'max_cost_aed': '0',
+                          'discover_web': from_discovery}},
+        'completion': current['completion'],
+    }).raise_for_status()
+    route = base+'/agents/research/chat'
+    chat = client.post(route+'/reply', json={'message': 'Check suppliers across the UAE'}).raise_for_status().json()
+    assert not calls
+    client.post(route+'/start', json={'expected_basis': chat['basis'], 'terms_confirmed': False,
+                                    'saved_records_only': True}).raise_for_status()
+
+    current = client.get(base).raise_for_status().json()
+    online = current['research_online']
+    assert online['status'] == 'completed', online
+    lead, = online['sources']
+    assert lead['comparison'] == {'minimum': 'Minimum order: 12 pieces', 'delivery': 'We deliver across the UAE.',
+                                  'offering': 'Custom ceramic mugs', 'photo': {'url': photo, 'webp': 'example='}}
+    assert calls == [('robots', 'https://mugs.example.net/robots.txt'), ('read', page), ('supplier_image', photo)]
+    if from_discovery:
+        assert current['research_web_search']['requests'] == 1
+        hits = SupplierIndex(database).search('mugs', category='Public supplier discovery', area='UAE')
+        assert [hit['url'] for hit in hits] == [page]
+        job = database.fetch_one("SELECT usage_json FROM index_jobs WHERE source_id LIKE 'case-web-%'")
+    else:
+        job = database.fetch_one("SELECT usage_json FROM index_jobs WHERE source_id=?", (profile['id'],))
+    assert read_json(job['usage_json'])['requests'] == 3
+    assert read_json(job['usage_json'])['published'] == 1
+    assert not current['messages'] and not current['evidence']
+
+    if from_discovery:
+        for topic, expected in [('branded mugs', 'results'), ('branded lanyards', 'zero')]:
+            later_case = client.post('/api/sourcing-tasks', json={
+                'goal': f'i need {topic}', 'request_key': f'reuse-discovered-page-{expected}',
+                'entry_intent': 'specialist_task', 'entry_capability': 'research',
+            }).raise_for_status().json()
+            later_route = '/api/cases/' + later_case['id']
+            later_chat = later_route + '/agents/research/chat'
+            setup = client.post(later_chat+'/reply', json={'message':'Check suppliers across the UAE'}).raise_for_status().json()
+            client.post(later_chat+'/start', json={'expected_basis':setup['basis'], 'terms_confirmed':False,
+                                                 'saved_records_only':True}).raise_for_status()
+            later = client.get(later_route).raise_for_status().json()
+            pools = later['research']['state']['report_retrieval']['pools']
+            assert pools['public_index']['status'] == expected, pools['public_index']
+        assert len(calls) == 3
+        index['case_web_pages'] = False
+        database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
+                         (json_text(config), row['id']))
+        assert not SupplierIndex(database).search('mugs', category='Public supplier discovery', area='UAE')
+
+
+def test_comparison_minimum_belongs_to_current_product():
+    from saqr.integrations.search.supplier_preview import product_image, supplier_facts
+
+    text = ('A matte ceramic mug for printed gifts.\n- Minimum order\n- 50 pieces\n'
+            'Delivered across the UAE.\n## Related items\nMinimum order starts at 12 pieces.')
+    page = ('<h1>Matte ceramic mug</h1><meta property="og:image" content="https://tracking.example.net/mug.webp">')
+    assert supplier_facts(page, text)['minimum'] == 'Minimum order: 50 pieces'
+    assert 'area' not in supplier_facts(page, text)
+    assert product_image(page, 'https://mugs.example.net/mugs') is None
+    assert 'minimum' not in supplier_facts('', 'Minimum order 12 pieces.\nMinimum order 40 pieces.')
+
+
+
+def test_product_photo_falls_back_to_the_same_origin_gallery():
+    from saqr.integrations.search.supplier_preview import product_image
+
+    page = ('<meta property="og:image" content="/img/logo.svg">'
+            '<img alt="Enamel pins" src="https://cdn.example.org/other.webp">'
+            '<img alt="Gallery example of a pin" data-src="/images/custom-pin.avif">')
+    assert product_image(page, 'https://pins.example.net/', terms=['enamel','pins']) == (
+        'https://pins.example.net/images/custom-pin.avif')
+
+
+def test_supplier_preview_only_shows_unambiguous_unit_prices():
+    from saqr.integrations.search.supplier_preview import supplier_facts
+
+    assert supplier_facts('', 'From AED 7 per piece~~ AED 15~~')['price'] == 'From AED 7 / piece'
+    assert supplier_facts('', 'Typical budget per piece\nUnder AED 25 / piece')['price'] == 'Under AED 25 / piece'
+    assert supplier_facts('', 'AED 12.50 to 18 / unit\n## You may also like\nAED 3 per piece')['price'] == 'AED 12.50–18 / piece'
+    assert 'price' not in supplier_facts('', 'Delivery AED 25\nAED 12 per piece\nAED 15 per piece')
+    assert 'price' not in supplier_facts('', 'AED 40 to USD 50 / piece')
+    assert 'price' not in supplier_facts('', 'AED 20 to 10 per piece')
+    assert 'price' not in supplier_facts('', 'AED 70 per order')

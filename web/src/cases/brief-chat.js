@@ -2,8 +2,8 @@ import {roleLabel,ROLE_ROSTER} from '../agents/roles.js';
 import {delegationSummary} from './delegation.js';
 import {capabilityOf} from '../agents/roles.js';
 import {escapeHtml as e} from '../comparisons/table.js';
-import {renderAgentHeader,replyMetadata,renderConversationSources} from '../agents/workspace.js';
-import {formatReply,renderMessage,renderChatInput,chatAction,renderConversationHeading} from '../agents/conversation.js';
+import {replyMetadata,renderConversationSources} from '../agents/workspace.js';
+import {formatReply,renderMessage,renderChatInput,chatAction,renderConversationHeading,renderSpecialistChatFrame,renderSpecialistChatDetails,renderCaseLimitsLink,renderSpecialistCaseNavigation} from '../agents/conversation.js';
 
 const shown = value => value === null ? 'Not decided' : typeof value === 'boolean' ? (value ? 'Yes' : 'No') : typeof value === 'object' ? JSON.stringify(value) : String(value);
 const errorLine = '<p class="form-error" role="alert" hidden></p>';
@@ -216,7 +216,7 @@ export function renderBriefChat(data,status,{preferences={},health={}}={}) {
   const visibleConversations=conversations.filter(({statement,turn})=>turn||!represented.has(statement.id));
   const pending=visibleConversations.filter(({statement,turn})=>!turn&&(!prepared||Date.parse(statement.created_at)>Date.parse(preparation.created_at))).at(-1)?.statement;
   const q=Object.hasOwn(g,'next_question_id')?g.questions.find(q=>q.id===g.next_question_id):g.questions.find(q=>q.status==='open');
-  return `<div class="content-limit agent-workspace agent-brief goal-workspace brief-chat-workspace" data-goal-workspace data-case-id="${e(data.id)}">${renderAgentHeader(data,'brief',preferences,health,{inlineBrief:true})}<section class="goal-main specialist-conversation texting-conversation" aria-label="Sourcing conversation and work">${renderConversationHeading('brief')}<div id="goal-thread-scroll" class="goal-chat-thread" role="log" aria-label="Brief conversation"><div class="goal-intro"><h2 id="goal-workspace-heading" class="sr-only">Sourcing Lead conversation</h2>${stopped||paused||['partial','blocked','needs_review'].includes(status.status)?`<div class="goal-progress" role="status"><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div>`:''}</div>
+  const chat = `<section class="goal-main specialist-conversation texting-conversation" aria-label="Sourcing conversation and work">${renderConversationHeading('brief','',null,{shared:true,subtitle:[data.title||'Working brief',g.confirmed_requirement_version?'Requirements confirmed':'Requirements not confirmed'].join(' · ')})}<div id="goal-thread-scroll" class="goal-chat-thread conversation-messages" role="log" aria-label="Brief conversation"><div class="goal-intro"><h2 id="goal-workspace-heading" class="sr-only">Sourcing Lead conversation</h2>${stopped||paused||['partial','blocked','needs_review'].includes(status.status)?`<div class="goal-progress" role="status"><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div>`:''}</div>
     ${message(chatText(g.original_goal),{buyer:true,key:'goal:'+data.id})}
     ${g.input_state==='ready'&&(data.documents||[]).length?`<section class="brief-review-data" aria-label="Saved documents"><h3>Saved documents</h3><ul>${data.documents.map(d=>{const selection=g.input_manifest?.documents?.find(item=>item.id===d.id);const state=d.extraction_status==='extracted'?'Text extracted':'Text needs attention';return `<li>${e(d.filename)} · ${state}${selection?.included===false?' · Not selected for brief preparation':''}</li>`;}).join('')}</ul><p>Documents are saved to this case. AI preparation is a separate step.</p></section>`:''}
     ${priorPreparations.map(p=>`<p class="chat-caption" data-preparation-id="${e(p.id)}"><span>Earlier preparation · ${e(preparationLabels[p.status]||p.status)}</span>${preparationMetadata(p)}</p>`).join('')}
@@ -231,5 +231,8 @@ export function renderBriefChat(data,status,{preferences={},health={}}={}) {
     <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(data,turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
     ${replyPreparationSettled&&pending&&briefReplyContextReady(data)?renderBriefAiStep(data,'agent_conversation',pending):''}
     <div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
-    </div><form id="goal-chat-form" class="goal-composer agent-composer-dock"><label class="sr-only" for="goal-message">Message ${roleLabel('brief')}</label>${renderChatInput({id:'goal-message',placeholder:'Message '+roleLabel('brief')+'…',disabled:stopped||paused})}${errorLine}</form></section></div>`;
+    </div><form id="goal-chat-form" class="goal-composer agent-composer-dock"><label class="sr-only" for="goal-message">Message ${roleLabel('brief')}</label>${renderChatInput({id:'goal-message',placeholder:'Message '+roleLabel('brief')+'…',disabled:stopped||paused})}${errorLine}</form></section>`;
+  const details = renderSpecialistChatDetails(`<h3>Case work</h3>${renderCaseLimitsLink(data)}
+    <button type="button" class="text-button" data-goal-action="requirements">Review case requirements →</button>`);
+  return `<div class="content-limit agent-workspace agent-brief goal-workspace brief-chat-workspace specialist-chat-first" data-goal-workspace data-case-id="${e(data.id)}">${renderSpecialistCaseNavigation('brief',data,health)}${renderSpecialistChatFrame(chat,details)}</div>`;
 }

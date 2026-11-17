@@ -11,9 +11,9 @@ test('goal-first research explains its exact native deadline without renewing li
  const deadline='2026-10-28T23:15:00.123456+00:00',record={...data,goal_first:{},research:research('needs_detail',{deadline})};
  const html=renderResearch(record,health);
  assert.match(html,/name="max_requests"[^>]*value="12"/);assert.match(html,/name="minutes"[^>]*value="5"/);assert.match(html,/original research window continues while waiting/);
- assert.match(html,/A reply does not renew this deadline/);assert.ok(html.includes(`<time datetime="${deadline}">${deadline}</time>`));
+ assert.match(html,/A reply does not renew this deadline/);assert.ok(html.includes(`<time datetime="${deadline}">`));assert.match(html,/GST<\/time>/);
  assert.match(html,/data-research-detail="allowance"/);assert.doesNotMatch(html,/Waiting for your reply uses no research time|minutes available at last pause|5 minute trial allowance/);
- const allowance=researchAllowance(record);assert.ok(allowance.includes(`<time datetime="${deadline}">${deadline}</time>`));assert.match(allowance,/id="research-allowance-form"/);
+ const allowance=researchAllowance(record);assert.ok(allowance.includes(`<time datetime="${deadline}">`));assert.match(allowance,/GST<\/time>/);assert.match(allowance,/id="research-allowance-form"/);
  assert.match(allowance,/name="additional_minutes"/);assert.match(allowance,/Confirm allowance increase/);
  const legacy=renderResearch({...data,research:record.research},health);
  assert.match(legacy,/Waiting for your reply uses no research time/);assert.match(legacy,/5 minutes available at last pause\/checkpoint/);
@@ -32,12 +32,12 @@ test('Research interpretation headings do not duplicate mutable limit values whi
 test('goal-first deadline display uses only native timestamp bytes and leaves a missing deadline unknown',()=>{
  for(const deadline of ['2000-01-01T00:00:00+00:00','2100-01-01T00:00:00+00:00']){
   const html=renderResearch({...data,goal_first:{},research:research('needs_detail',{deadline})},health);
-  assert.ok(html.includes(`<time datetime="${deadline}">${deadline}</time>`));assert.doesNotMatch(html,/deadline has expired|deadline is open|minutes available at last pause/);
+  assert.ok(html.includes(`<time datetime="${deadline}">`));assert.match(html,/GST<\/time>/);assert.doesNotMatch(html,/deadline has expired|deadline is open|minutes available at last pause/);
  }
  const missing=renderResearch({...data,goal_first:{},research:research()},health);
  assert.match(missing,/Research window deadline: Not recorded/);
  const unsafe=renderResearch({...data,goal_first:{},research:research('needs_detail',{deadline:'<script>unsafe</script>'})},health);
- assert.doesNotMatch(unsafe,/<script>/);assert.match(unsafe,/&lt;script&gt;unsafe&lt;\/script&gt;/);
+ assert.doesNotMatch(unsafe,/<script>/);assert.match(unsafe,/Research window deadline: Not recorded/);
 });
 test('editing a goal-first plan retains initial-limit labels while the legacy summary stays unchanged',()=>{
  for(const goal of [true,false]){
@@ -144,7 +144,8 @@ test('a partial run shows the lead and count in chat, keeping the verbatim sourc
  const [chat,work]=html.split('<aside class="agent-work-column');
  assert.match(chat,/Example Bakery/);assert.match(chat,/Source review incomplete · 12 of 14/);
  assert.match(chat,/Branded cupcakes for Abu Dhabi/);
- assert.match(chat,/id="research-fresh-form"/);assert.match(chat,/aria-label="Reply with AI"/);
+ assert.match(chat,/id="research-fresh-form"[^>]*data-research-entry/);
+ assert.match(chat,/aria-label="Send message"/);assert.match(chat,/Send a new request to start another search/);
  assert.match(chat,/Explore the evidence/);
  assert.match(chat,/Start a fresh search/);
  assert.doesNotMatch(chat,/Raw source text|earlier.*charge|0\.065032/i);
