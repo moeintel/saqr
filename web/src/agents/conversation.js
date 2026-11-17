@@ -1,4 +1,4 @@
-import {roleLabel} from './roles.js';
+import {roleLabel,capabilityTabs} from './roles.js';
 import {workSymbol,renderSheetNavigation} from './working-sheet.js?v=20261011-icon-placement';
 import {badgeConnections} from './badges.js?v=20261011-icon-placement';
 import {replyIdentity,buyerIdentity} from './personas.js?v=20261017-command-final';
@@ -56,12 +56,55 @@ export function conversationFailure(turn) {
   if(error.includes('draining'))return 'AI work was paused when this message was submitted. Your message is saved.';
   return `Reply unavailable. ${notSent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
 }
-export function renderConversationHeading(stage, action='', title=null, {caseHeading=false, subtitle=''}={}) {
+export function renderConversationHelp(id, description='Your messages stay with this case. Enter sends; Shift+Enter adds a line. Suggestions remain separate from confirmed case decisions.') {
+  return `<span class="saved-search-help agent-context-help"><button type="button" class="agent-help-trigger" aria-label="About this conversation" aria-describedby="${id}">i</button><span id="${id}" class="saved-search-hint" role="tooltip">${e(description)}</span></span>`;
+}
+
+export function renderSpecialistChatFrame(chat, details) {
+  return `<div class="agent-focus-layout unified-chat-layout explore-chat-layout texting-conversation">${chat}${details}</div>`;
+}
+
+export function renderSpecialistCaseNavigation(stage, data = null, health = {}) {
+  const disabled = data ? '' : 'disabled';
+  const briefDetails = stage === 'brief' && data
+    ? '<button type="button" class="button button-secondary" data-goal-action="details" aria-controls="goal-case-editor">Case details</button>'
+    : `<button type="button" class="button button-secondary" data-view="desk" ${disabled}>Case overview</button>`;
+  const coverage = data?.documents?.length && health?.document_coverage_version === 2;
+  return `<div class="explore-case-nav">
+    ${data && stage!=='research' ? `<h2 id="agent-heading" class="sr-only" tabindex="-1">${e(roleLabel(stage))}</h2>` : ''}
+    ${capabilityTabs(stage,{caseId:data?.id})}
+    <nav class="explore-case-actions" aria-label="Case actions">
+      ${briefDetails}
+      <button type="button" class="button button-secondary" data-goal-action="requirements" ${disabled}>Review the brief</button>
+      ${coverage ? '<button type="button" class="button button-secondary" data-goal-action="coverage">Review document text</button>' : ''}
+    </nav>
+  </div>`;
+}
+
+export function renderCaseLimitsLink(data, {button = false} = {}) {
+  const label = data?.active_authority_version ? `Working limits · v${data.active_authority_version}` : 'Working limits';
+  if (!data) return '<p class="small-note">Save a case to set its working limits.</p>';
+  const target = data.goal_first ? 'data-goal-action="limits"' : 'data-view="authority"';
+  if (button) return `<button type="button" class="button button-secondary" ${target}>Working limits</button>`;
+  return `<button type="button" class="text-button specialist-case-limits" ${target}>${e(label)} →</button>`;
+}
+
+export function renderSpecialistChatDetails(body) {
+  return `<aside class="agent-work-column agent-sheet" data-chat-side-panel aria-label="Case work" tabindex="0">
+    <div class="sheet-viewport specialist-chat-details">${body}</div>
+  </aside>`;
+}
+
+export function renderConversationHeading(stage, action='', title=null, {caseHeading=false, subtitle='', shared=false}={}) {
   const id=`${stage}-conversation-help`;
+  if (shared) return `<header class="agent-conversation-head explore-chat-head specialist-chat-head">
+    <h3>${e(roleLabel(stage))} chat</h3><p class="explore-chat-context">${e(subtitle)}</p>
+    ${renderConversationHelp(id)}${action}
+  </header>`;
   const heading=caseHeading
     ? `<div><h2 id="agent-heading" tabindex="-1"><span id="research-chat-title">${e(title)}</span></h2>${subtitle?`<span class="explore-chat-context">${e(subtitle)}</span>`:''}</div>`
     : title===null?`<h3>${e(roleLabel(stage))} chat</h3>`:`<div><span>Explore / Research</span><h3 id="research-chat-title">${e(title)}</h3></div>`;
-  return `<header class="agent-conversation-head${title===null?'':' explore-chat-head'}">${heading}<span class="saved-search-help agent-context-help"><button type="button" class="agent-help-trigger" aria-label="About this conversation" aria-describedby="${id}">i</button><span id="${id}" class="saved-search-hint" role="tooltip">Your messages stay with this case. Enter sends; Shift+Enter adds a line. Suggestions remain separate from confirmed case decisions.</span></span>${action}</header>`;
+  return `<header class="agent-conversation-head${title===null?'':' explore-chat-head'}">${heading}${renderConversationHelp(id)}${action}</header>`;
 }
 export function sizeChatInput(input) {
   if(!input?.matches?.('.chat-input-shell textarea'))return;
@@ -217,22 +260,24 @@ export function renderWorkNavigation(stage) {
 }
 
 // Pre-case chat sends only typed messages. Native case actions remain explicit.
-export function specialistChatEntry(stage, {fresh=false,allowAttachments=false}={}) {
+export function specialistChatEntry(stage, {allowAttachments=false}={}) {
   const name = roleLabel(stage);
-  const formId = fresh ? 'research-fresh-form' : 'agent-direct-form';
-  const inputId = fresh ? 'research-fresh-message' : 'agent-start-message';
-  const input = renderChatInput({id:inputId, placeholder:`Message ${name}…`, minLength:2,
+  const input = renderChatInput({id:'agent-start-message', placeholder:`Message ${name}…`, minLength:2,
     maxLength:10000, sendLabel:'Reply with AI'});
-  return `<div class="specialist-entry-chat"><div class="conversation-messages specialist-entry-messages"
-      data-specialist-transcript aria-live="polite" aria-relevant="additions" hidden></div>
-    <form id="${formId}" data-agent="${e(stage)}" data-specialist-entry class="agent-form agent-composer">
-      <label for="${inputId}" class="sr-only">Message ${e(name)}</label>
-      ${fresh ? input : input.replace('name="message"', 'name="description"')}
+  return `
+    <div class="conversation-messages specialist-entry-messages" data-specialist-transcript aria-live="polite" aria-relevant="additions" hidden></div>
+    <div class="agent-composer-dock"><form id="agent-direct-form" data-agent="${e(stage)}" data-specialist-entry class="agent-form agent-composer">
+      <label for="agent-start-message" class="sr-only">Message ${e(name)}</label>
+      ${input.replace('name="message"', 'name="description"')}
       <div class="specialist-entry-tools">
         <span class="small-note">Send shares recent chat messages with the configured AI service.</span>
-        ${allowAttachments ? '<label class="goal-file-label">Attach to task<input name="files" type="file" multiple aria-label="Optional sourcing documents"></label><span class="small-note">Saved before AI</span><span data-agent-files aria-live="polite"></span>' : ''}
-        ${stage==='research'?'':'<button class="text-button" name="mode" value="case" type="submit">Save as a task</button>'}
+        ${allowAttachments ? attachmentTools() : ''}
+        <button class="text-button" name="mode" value="case" type="submit">Save as a task</button>
       </div>
       <p class="form-error" role="alert" hidden></p>
     </form></div>`;
+}
+
+export function attachmentTools() {
+  return '<label class="goal-file-label">Attach to task<input name="files" type="file" multiple aria-label="Optional sourcing documents"></label><span class="small-note">Saved before AI</span><span data-agent-files aria-live="polite"></span>';
 }

@@ -54,6 +54,10 @@ const explorePredecessors={
 };
 const retainedInputs={
   ...explorePredecessors,
+  'backend/src/saqr/workflows/unified_retrieval.py': {
+    file:'docs/history/governance/implementation/report-consistency-2026-10-22/before/backend/src/saqr/workflows/unified_retrieval.py',
+    sha256:'465a3632fbb2d1b1af8843f30f7a266855936240998b0ae89bafc287d1677017',
+  },
   'web/src/components/saved-search.js': {file:'docs/history/governance/portfolio-centre-2026-11-12/before/saved-search.js',sha256:'2ea8aaf606bede3e41b7dce288dc95b239a7aa6002a488b4fe25844f717640a1'},
   'web/tests/directory.test.js': {file:'docs/history/governance/portfolio-centre-2026-11-12/before/directory.test.js',sha256:'62ae1514087b17e7c1abe6c546ff4ebb94d623d461dfe132db223441539f4ef9'},
   // The approved sidebar rename preserves the exact test input used by dated audits.

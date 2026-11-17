@@ -1,0 +1,87 @@
+const term = text => String(text).toLowerCase().replace(/\bt[ -]+shirts?\b/g, 'shirts')
+  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+export function researchRequestGoal(message) {
+  const request = message.trim();
+  const subject = request.replace(/\s+(?:please|plz)[.!?]?$/i, '');
+  const conversational = /^(?:hi(?: there)?|hello(?: there)?|hey|how are you|good (?:morning|afternoon|evening)|thanks|thank you|yes|no|why|help|please|plz|stop|wait|retry)[.!?]*$/i;
+  if (!/[\p{L}\p{N}]/u.test(subject) || conversational.test(subject)) return '';
+  if (/^(?:which|what) (?:source|evidence) (?:supports|backs) (?:this|that|it)[.!?]*$/i.test(subject)) return '';
+  return request.length >= 10 ? request : `Find suppliers for ${subject}`;
+}
+
+export function discoveryScope(config, message, area) {
+  const requestedArea = area || (/\b(?:in|to)\s+ad[.!?]?\s*$/i.test(message) ? 'Abu Dhabi' : '');
+  const clean = ' ' + term(message) + ' ';
+  const profiles = (config?.case_online_sources ?? []).filter(profile =>
+    profile.permission === 'permitted' && !profile.fixture && (!requestedArea || profile.area === requestedArea) &&
+    [profile.purchase, ...(config.case_purchase_aliases?.[profile.purchase] ?? [])]
+      .some(phrase => term(phrase) && clean.includes(' ' + term(phrase) + ' ')));
+  const purchases = new Set(profiles.map(profile => profile.purchase));
+  const areas = new Set(profiles.map(profile => profile.area));
+  return {
+    area: requestedArea || (areas.size === 1 ? profiles[0].area : 'UAE'),
+    purchase: purchases.size === 1 ? profiles[0].purchase : '',
+  };
+}
+
+export async function prepareSavedDiscovery(api, id, chat, { remaining = () => {}, fetchIndex = fetch } = {}) {
+  if (!chat?.basis || chat.awaiting_event_date || !researchRequestGoal(chat.original)) return chat;
+  remaining();
+  const response = await fetchIndex('/api/settings/research-index');
+  const config = response.ok ? (await response.json()).configuration : null;
+  const scope = discoveryScope(config, chat.original, chat.area);
+  const needsNormalizedTopic = scope.purchase && !(' ' + chat.goal.toLowerCase() + ' ')
+    .includes(' ' + scope.purchase.toLowerCase() + ' ');
+  if (chat.area && !needsNormalizedTopic) return chat;
+  const topic = scope.purchase ? ` for ${scope.purchase}` : '';
+  const message = `Saqr discovery scope: check suppliers in ${scope.area}${topic}.` +
+    (chat.area ? '' : ' The delivery city is still undecided.');
+  remaining();
+  return api.replyToResearchChat(id, { message });
+}
+
+export async function startSavedResearch(api, id, chat, onStart = () => {}) {
+  if (!chat?.area || !chat.basis || chat.awaiting_event_date) return false;
+  const savedOnly = chat.can_check_saved === true;
+  if (!savedOnly && (chat.index_only !== true || chat.blockers?.length !== 0)) return false;
+  onStart();
+  await api.approveResearchChat(id, {expected_basis:chat.basis, terms_confirmed:false,
+    ...(savedOnly ? {saved_records_only:true} : {})});
+  return true;
+}
+
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function waitForCase(api, id, pending, remaining, timeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  let record;
+  do {
+    remaining();
+    record = await api.getCase(id);
+    if (!pending(record)) return record;
+    await pause(400);
+  } while (Date.now() < deadline);
+  return record;
+}
+
+export async function runSupplierDiscovery(api, message, key, remaining, onCase = () => {}, {fetchIndex} = {}) {
+  const goal = researchRequestGoal(message);
+  if (!goal) throw new Error('Describe the product or service you want to source.');
+  remaining();
+  const created = await api.createSourcing({
+    goal, request_key: key, entry_capability: 'research', entry_intent: 'specialist_task',
+  });
+  onCase(created.id);
+  const record = await api.getCase(created.id);
+  const setup = await prepareSavedDiscovery(api, created.id, record.research_chat, {remaining,fetchIndex});
+  if (!await startSavedResearch(api, created.id, setup, remaining)) return record;
+  const saved = await waitForCase(api, created.id,
+    result => !result.research || ['queued', 'running'].includes(result.research.status), remaining, 12000);
+  const online = saved.research_online;
+  if (online?.automatic !== true || online.status !== 'available') return saved;
+  remaining();
+  await api.searchOnline(created.id, { expected_basis: online.basis, expected_offer: online.offer_basis, automatic: true });
+  return waitForCase(api, created.id,
+    result => ['available', 'running'].includes(result.research_online?.status), remaining, 48000);
+}

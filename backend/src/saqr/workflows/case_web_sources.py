@@ -1,0 +1,113 @@
+"""Admission and planning for supplier pages returned by a case's web search."""
+import re
+from decimal import Decimal
+from urllib.parse import unquote, urlsplit
+
+from saqr.contracts.supplier_index import SourceProfile
+from saqr.integrations.search.public_web import public_url
+from saqr.storage.database import json_digest, read_json
+
+# Search results and social/marketplace listings remain discovery links.
+_EXCLUDED = {
+    'amazon.com', 'amazon.ae', 'alibaba.com', 'aliexpress.com', 'noon.com', 'ebay.com',
+    'facebook.com', 'instagram.com', 'linkedin.com', 'tiktok.com', 'youtube.com',
+    'reddit.com', 'google.com', 'bing.com', 'wikipedia.org', 'pinterest.com', 'tradeling.com',
+    'tradeindia.com', 'indiamart.com', 'made-in-china.com', 'globalsources.com',
+}
+_RESTRICTED = re.compile(r'(?:^|/)(?:cart|checkout|login|signin|register|account|admin|api|search|privacy|terms)(?:/|$)', re.I)
+
+
+def allowed_page(config, url):
+    recipe = config.automatic_discovery
+    if not (config.case_web_pages and config.case_online_collection
+            and recipe.public_site_rule == 'public_sites_with_exceptions'):
+        return False
+    try:
+        clean = public_url(url)
+        parts = urlsplit(clean)
+    except ValueError:
+        return False
+    host = parts.hostname
+    return (clean == url and parts.scheme == 'https' and parts.port is None
+            and not parts.query and not _RESTRICTED.search(unquote(parts.path))
+            and not any(host == blocked or host.endswith('.' + blocked)
+                        for blocked in _EXCLUDED | set(recipe.deny_hosts)))
+
+
+def admission_version(config, profile):
+    recipe = config.automatic_discovery
+    return json_digest([profile.id, profile.version, recipe.version,
+                        recipe.public_site_rule, recipe.public_site_basis, recipe.deny_hosts])
+
+
+def saved_product_terms(query):
+    from saqr.workflows.research_chat import _area
+    from saqr.workflows.research_web_search import public_query
+
+    request = public_query(query.splitlines()[0], '') if query.strip() else None
+    if not request:
+        return ()
+    topic = request.removesuffix(' suppliers')
+    region = _area(topic)
+    if region:
+        topic = re.sub(r'\b' + re.escape(region) + r'\b', '', topic, flags=re.I)
+    generic = {'branded', 'custom', 'customized', 'customised', 'printed', 'personalized',
+               'personalised', 'promotional', 'need', 'want', 'the', 'and'}
+    return tuple(dict.fromkeys(word for word in re.findall(r'[^\W_]{3,}', topic.casefold()) if word not in generic))
+
+def plan(database, case, actor, config_id, config, research, state, goal):
+    from saqr.workflows.research_online import BYTES_PER_SOURCE, REQUESTS_PER_SOURCE
+    from saqr.workflows.research_web_search import FINISHED, case_public_grant, public_query, web_scope
+    from saqr.integrations.search.supplier_preview import MAX_IMAGE_BYTES
+
+    limits = (case.get('mandate') or {}).get('public_research') or {}
+    if not (config.case_web_pages and limits.get('discover_web')):
+        return []
+    whole_count = min(3, (limits['max_requests'] - 1) // REQUESTS_PER_SOURCE)
+    max_unit_cost = (REQUESTS_PER_SOURCE * config.request_cost_aed
+                     + config.mib_cost_aed * Decimal(BYTES_PER_SOURCE + MAX_IMAGE_BYTES) / BYTES_PER_SOURCE)
+    if max_unit_cost:
+        whole_count = min(whole_count, int(Decimal(limits['max_cost_aed']) // max_unit_cost))
+    if whole_count < 1:
+        return []
+    with database.read_snapshot() as connection:
+        grant = case_public_grant(connection, case['id'], case['active_authority_version'], limits)
+        if not grant:
+            return []
+        basis = json_digest([case['id'], actor, config_id, *web_scope(case, grant, research, goal)])
+        row = connection.execute("""
+            SELECT detail_json FROM audit_log WHERE case_id=? AND actor=? AND event_type=?
+              AND json_extract(detail_json,'$.basis')=? AND json_extract(detail_json,'$.status')='completed'
+        """, (case['id'], actor, FINISHED, basis)).fetchone()
+        if not row:
+            return []
+        query = public_query(goal['original_goal'], '')
+        if not query:
+            return []
+        topic = query.removesuffix(' suppliers')
+        terms = list(dict.fromkeys(word for word in re.findall(r'[^\W_]+', topic.casefold()) if len(word) >= 3))
+        if not terms:
+            return []
+        profiles = []
+        origins = set()
+        for link in read_json(row['detail_json'])['links']:
+            url = link['url']
+            if not allowed_page(config, url):
+                continue
+            host = urlsplit(url).hostname.removeprefix('www.')
+            if host in origins:
+                continue
+            origins.add(host)
+            area = state['location']
+            identity = json_digest([url, topic, area, case['language'], config.automatic_discovery.version,
+                                    config.automatic_discovery.public_site_basis, config.automatic_discovery.deny_hosts])
+            profiles.append(SourceProfile(
+                id='case-web-' + identity[:32], label=host, kind='supplier_site', family='supplier',
+                area=area, language=case['language'], category='Public supplier discovery', purchase=topic,
+                seed_urls=[url], terms=[topic, *terms], permission='permitted',
+                permission_basis='Current public-site rule. Exact HTTPS page and same-origin product image subject to robots and publisher directives.',
+                comparison_image=True, case_discovered=True,
+            ))
+            if len(profiles) == whole_count:
+                break
+        return profiles

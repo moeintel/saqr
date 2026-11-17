@@ -39,7 +39,17 @@ test('New sourcing request remains visible on Command, specialist and portfolio 
  const state={page:'desk'},context={state,PORTFOLIO_PAGES:['cases','suppliers','quotations','knowledge'],inlineAgentCase:()=>false,inlinePortfolioCase:()=>false,sourcingEntryOpen:()=>false,$:node};
  vm.runInNewContext(navigation+'\nthis.render=renderNavigation;',context);
  for(const page of ['desk','case','cases','suppliers','quotations','knowledge','usage','about']){state.page=page;context.render();assert.equal(node('new-request').hidden,false);}
- assert.match(source,/new-request[^\n]*addEventListener[^\n]*openNewSourcing/);
+ assert.match(source,/new-request[^\n]*addEventListener[^\n]*openSidebarSourcing/);
+ const sidebarAction=source.slice(source.indexOf('function openSidebarSourcing()'),source.indexOf('function openNewSourcing()'));
+ const destinations=[];
+ const ctx={state:{page:'desk',deskAgent:'research',agentRosterVisible:false,health:{goal_first_entry:true}},
+   inlineAgentCase:()=>ctx.state.page==='case',openResearchDraft:()=>destinations.push('research'),openNewSourcing:()=>destinations.push('brief')};
+ vm.runInNewContext(sidebarAction+'\nthis.open=openSidebarSourcing;',ctx);
+ ctx.open();
+ Object.assign(ctx.state,{page:'case',tab:'agent-research'});ctx.open();
+ Object.assign(ctx.state,{page:'cases'});ctx.open();
+ Object.assign(ctx.state,{page:'desk',health:{goal_first_entry:false}});ctx.open();
+ assert.deepEqual(destinations,['research','research','brief','brief']);
  assert.match(source,/if\(!state.health\?\.goal_first_entry\)\{\$\('request-dialog'\)\.showModal\(\);return;\}/);
  assert.match(source,/state.deskAgent='brief';state.agentEntry='new'/);
 });

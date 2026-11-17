@@ -19,7 +19,8 @@ html[data-brief-entry=true] #workspace,html[data-brief-entry=true] #workspace-co
 body:has(#case-workspace.goal-mode:not([hidden])) #workspace {min-width:0!important}
 html:has(#case-workspace.goal-mode:not([hidden])),body:has(#case-workspace.goal-mode:not([hidden])),
 body:has(#case-workspace.goal-mode:not([hidden])) #app,html[data-brief-entry=true],html[data-brief-entry=true] body,html[data-brief-entry=true] #app {min-width:0!important}
-body:has(#case-workspace.goal-mode:not([hidden])) #workspace-content {padding:20px 26px 8px!important;min-height:0!important}
+body:has(#case-workspace.goal-mode:not([hidden])):not(:has(.agent-open-case-slot :is(.explore-chat-first,.specialist-chat-first))) #workspace-content {padding:20px 26px 8px!important;min-height:0!important}
+.agent-open-case-slot #case-workspace.goal-mode #tab-content:has(.explore-chat-first,.specialist-chat-first) {max-width:none}
 html[data-brief-entry=true] #workspace-content {padding-bottom:8px!important;min-height:0!important}
 .goal-workspace {width:100%;margin:0 auto;height:calc(100dvh - 212px);min-height:450px}
 html[data-visual-style] .editorial-v2 .agent-workspace.brief-chat-workspace {height:calc(100dvh - 212px);grid-template-rows:108px 32px minmax(0,1fr);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -194,11 +195,11 @@ html.reduced-motion .brief-work-status.is-saved {animation:none}
 }
 .agent-open-case-slot #case-workspace.goal-mode #tab-content {padding:0!important}
 html[data-visual-style] .editorial-v2 .agent-open-case-slot #tab-content .agent-workspace.brief-chat-workspace {height:100%;min-height:0;grid-template-rows:auto auto minmax(0,1fr)}
-html[data-visual-style] .agent-open-case-slot #tab-content .brief-chat-workspace .goal-main {display:flex;flex-direction:column;padding:12px 0 0;border:0;background:transparent}
+html[data-visual-style] .agent-open-case-slot #tab-content .brief-chat-workspace .goal-main {min-height:0}
 .agent-open-case-slot .brief-chat-workspace .goal-chat-thread {padding:0 8px 16px}
 .agent-open-case-slot .brief-chat-workspace .goal-composer {padding:10px 0 0}
 .agent-open-case-slot #tab-content.goal-specialist-case {display:flex;flex-direction:column}
-html[data-visual-style] .agent-open-case-slot #tab-content.goal-specialist-case>.agent-workspace {flex:1;min-height:0;height:0!important}
+html[data-visual-style] .agent-open-case-slot #tab-content.goal-specialist-case>.agent-workspace:not(.specialist-chat-first) {flex:1;min-height:0;height:0!important}
 .brief-change-counts{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px!important;color:var(--goal-muted);font-size:var(--goal-meta-size)!important}
 
 #case-workspace.goal-mode #case-journey{display:block;position:static;max-width:940px;margin:0 auto;padding:0;background:transparent;border:0}

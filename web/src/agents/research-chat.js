@@ -1,19 +1,24 @@
 import { escapeHtml as e } from '../comparisons/table.js';
 import { renderChatInput, renderMessage } from './conversation.js';
 
-export async function startSavedResearch(api, id, chat, onStart = () => {}) {
-  if (!chat?.area || !chat.basis || chat.awaiting_event_date) return false;
-  const savedOnly = chat.can_check_saved === true;
-  if (!savedOnly && (chat.index_only !== true || chat.blockers?.length !== 0)) return false;
-  onStart();
-  await api.approveResearchChat(id, {expected_basis:chat.basis, terms_confirmed:false,
-    ...(savedOnly ? {saved_records_only:true} : {})});
-  return true;
+export function deliveryAreaUndecided(message) {
+  const answer = message.toLowerCase().trim().replace(/[’']/g, '').replace(/[.!?]+$/, '');
+  return /^(?:idk(?: yet)?|i (?:do not|dont) know(?: yet)?|(?:i(?: am|m) )?not sure(?: yet)?|(?:still )?undecided|(?:delivery (?:city|area|location) )?(?:(?:is|isnt|is not) )?(?:not set|not decided|unknown)(?: yet)?|no (?:city|area|location) yet|tbd)$/.test(answer);
+}
+
+export function researchVisibleTurns(conversation) {
+  return conversation.filter((turn, index) => {
+    const scope = candidate => candidate?.role === 'buyer' &&
+      candidate.text.startsWith('Saqr discovery scope: check suppliers in ');
+    return !scope(turn) &&
+      !(turn.role !== 'buyer' && turn.text === 'Where should the suppliers deliver?' &&
+        scope(conversation[index + 1]));
+  });
 }
 
 export function researchChatTurns(chat, values) {
   if (Array.isArray(chat.conversation)) {
-    return chat.conversation.map(({role,text}, index) => renderMessage('research', values,
+    return researchVisibleTurns(chat.conversation).map(({role,text}, index) => renderMessage('research', values,
       '<p>'+e(text)+'</p>', {buyer:role==='buyer', key:'explore-intake-'+index})).join('');
   }
   const question = renderMessage('research', values, '<p>Where should the suppliers deliver?</p>',
@@ -64,19 +69,24 @@ export function renderResearchSuggestions(chat, locked) {
   if (!locked && chat.awaiting_event_date) return `<div class="explore-suggestions" role="group" aria-label="Suggested replies">
     <button type="submit" form="research-chat-reply" name="suggestion" formnovalidate value="The event date isn’t set yet">Date isn’t set yet <span aria-hidden="true">↗</span></button>
   </div>`;
-  const area = !locked && !chat.area && chat.public_scope?.area;
-  return area?`<div class="explore-suggestions" role="group" aria-label="Suggested replies">
-    <button type="submit" form="research-chat-reply" name="suggestion" formnovalidate value="${e('Deliver in '+area)}">Deliver in ${e(area)} <span aria-hidden="true">↗</span></button>
-  </div>`:'';
+  if (locked || chat.area) return '';
+  return `<div class="explore-suggestions" role="group" aria-label="Suggested replies">
+    <button type="submit" form="research-chat-reply" name="suggestion" formnovalidate
+      value="Search saved supplier records across the UAE for now. The delivery city is still undecided.">
+      Check saved records across the UAE <span aria-hidden="true">↗</span></button>
+  </div>`;
 }
 
 export function renderResearchChat(chat, stopped, locked) {
   if (stopped) return '';
   return `<div class="agent-composer-dock explore-chat-dock">
     <form id="research-chat-reply" class="agent-composer">
-      <label class="sr-only" for="explore-chat-message">Reply to Explore</label>
-      ${renderChatInput({id:'explore-chat-message',placeholder:chat.awaiting_event_date?'Enter the event date (day, month, year)…':chat.area?'Correct the delivery area…':'Message the delivery area…',disabled:locked}).replace('maxlength="4000"','maxlength="400"')}
+      <label class="sr-only" for="explore-chat-message">Message Supplier Intelligence</label>
+      ${renderChatInput({id:'explore-chat-message',placeholder:chat.awaiting_event_date?'Enter the event date (day, month, year)…':'Message Supplier Intelligence…',disabled:locked}).replace('maxlength="4000"','maxlength="400"')}
+      <p class="small-note" data-delivery-help role="status" hidden></p>
       <p class="form-error" role="alert" hidden></p>
     </form>
   </div>`;
 }
+
+export { startSavedResearch } from './research-discovery.js';

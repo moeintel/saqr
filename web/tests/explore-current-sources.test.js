@@ -88,13 +88,14 @@ test('the saved-record result appears before the separate online approval', () =
   const html = renderResearch({...data, description:goal, research, research_online:{
     ...online, scope:'cupcakes', status:'available', sources:[], offer_sources:[{name:'Example Bakery',url:'https://bakery.example/'}],
     offer_basis:'offer-basis', max_requests:1,
-  }}, {}, {}, [{role:'assistant',text:'Hi! What can I help you with?'}]);
-  const prior = html.indexOf('Hi! What can I help you with?');
-  const request = html.indexOf(goal, prior);
-  const reply = html.indexOf('Abu Dhabi</p>', request);
-  const result = html.indexOf('Saved cases · checked, no matches', reply);
-  assert.ok(prior>=0 && request>prior && reply>request && result>reply);
-  assert.ok(html.indexOf('id="research-online-form"')>result);
+  }});
+  const transcript = html.slice(html.indexOf('id="research-conversation-scroll"'));
+  const request = transcript.indexOf(goal);
+  const question = transcript.indexOf('Where should the suppliers deliver?', request);
+  const reply = transcript.indexOf('Abu Dhabi</p>', question);
+  const result = transcript.indexOf('Saved cases · checked, no matches', reply);
+  assert.ok(request>=0 && question>request && reply>question && result>reply);
+  assert.ok(transcript.indexOf('id="research-online-form"')>result);
 });
 
 test('a reviewed mall directory appears as a bounded in-chat crawl and labels retailer evidence', () => {
@@ -253,4 +254,70 @@ test('Explore asks for the date in chat without starting research or rendering a
   assert.equal(await startSavedResearch({approveResearchChat:() => assert.fail('date is still pending')}, 'event', setup), false);
   assert.equal(renderResearchApproval(setup, {}, false), '');
   assert.match(renderResearchSuggestions(setup, false), /Date isn’t set yet/);
+});
+
+test('Tavily links follow the saved check and carry no evidence handoff', () => {
+  const research = {...data.research, state:{index_only:true, location:'UAE', report_retrieval:{pools:{
+    saved_case:{status:'zero'}, internal_directory:{status:'zero'}, public_index:{status:'out_of_scope'},
+  }}}};
+  const html = renderResearch({...data, research, research_browser_search:true, research_web_search:{
+    status:'completed', requests:1, links:[{title:'Printer <example>', url:'https://printer.example.com/shirts'}],
+  }});
+  const saved = html.indexOf('Saved cases · checked, no matches');
+  assert.ok(saved >= 0 && html.indexOf('Public supplier links to check') > saved);
+  assert.match(html, /https:\/\/printer\.example\.com\/shirts[^>]+aria-label="Supplier page for Printer &lt;example&gt;">Supplier page<\/a>/);
+  assert.doesNotMatch(html, /data-online-lead=|Open web search|made no live web requests/);
+});
+
+test('real discovery links render sourced supplier portraits and facts in the Research transcript', () => {
+  const html = renderResearch({...data, research: {...data.research, state: {location: 'UAE'}},
+    research_web_search: {status: 'completed', requests: 1, links: [
+      {url: 'https://themerchlist.com/product-category/tshirts-polos/', title: 'Custom shirts'},
+      {url: 'https://tshirtsagency.com/', title: 'T-Shirt Printing Dubai'},
+      {url: 'https://www.dubaitshirtshub.com/t-shirt-factory-dubai', title: 'T Shirt Factory Dubai'},
+      {url: 'https://themerchlist.com/unrelated-product', title: 'Another product'},
+    ]},
+  });
+  assert.match(html, /class="research-supplier-comparison"/);
+  assert.match(html, /Search area <strong>UAE-wide<\/strong>/);
+  assert.equal((html.match(/research-suppliers\/[^"]+\.webp/g) || []).length, 3);
+  assert.match(html, /themerchlist\.com\/wp-content\/uploads\/2023\/04\/t-shirt-short-sleeve-with-400x400\.png[^>]+>from supplier website<\/a>/);
+  assert.match(html, /Supplier area[\s\S]*themerchlist\.com\/contact\//);
+  assert.doesNotMatch(html, /Minimum order|1 shirt advertised/);
+  assert.match(html, /Delivery coverage[\s\S]*Dubai, Sharjah and Ajman listed/);
+  assert.match(html, /More web results \(1\)[\s\S]*Another product/);
+  assert.doesNotMatch(html, /data-online-lead=/);
+});
+
+test('any checked supplier can show live comparison facts and retain its qualification action', () => {
+  const html = renderResearch({...data, research_online: {
+    ...online, sources: [{...lead, comparison: {
+      offering: 'Ceramic mug', minimum: 'Minimum order: 12 pieces',
+      price: 'AED 12.50–18 / piece',
+      delivery: 'We deliver across the UAE.',
+      photo: {url: 'https://printer.example.com/product-photo.png', webp: 'YWJjZA=='},
+    }}],
+  }});
+  assert.match(html, /class="research-supplier-comparison"/);
+  assert.match(html, /src="data:image\/webp;base64,YWJjZA=="/);
+  assert.match(html, /Listed price[\s\S]*AED 12\.50–18 \/ piece/);
+  assert.doesNotMatch(html, /Minimum order: 12 pieces/);
+  const table = html.split('class="research-supplier-table"')[1].split('</table>')[0];
+  assert.equal((table.match(/<a /g) || []).length, 2);
+  assert.match(table, /printer\.example\.com\/product-photo\.png[^>]+aria-label="Original photo from Example Printer">from supplier website<\/a>/);
+  assert.doesNotMatch(table.split('<tbody>')[1], /<a /);
+  assert.match(html, /data-online-lead="shirt-source"/);
+  assert.match(html, /Confirm with supplier/);
+});
+
+
+test('the exact mug product pages supply display prices without filling in unlisted prices', () => {
+  const html = renderResearch({...data, research_online: {
+    ...online, sources: [
+      {...lead, name: 'TakeIt', url: 'https://takeit.ae/en/products/ceramic-mug', comparison: {}},
+      {...lead, name: 'Printistan', url: 'https://printistan.ae/printing-services/mugs-printing-in-uae/', comparison: {}},
+      {...lead, name: 'Ribbon & Seal', url: 'https://ribbonandseal.com/product/matte-two-tone-ceramic-mug-350ml', comparison: {}},
+    ],
+  }});
+  assert.match(html, /Listed price[\s\S]*From AED 7 \/ piece[\s\S]*Not listed[\s\S]*Under AED 25 \/ piece/);
 });

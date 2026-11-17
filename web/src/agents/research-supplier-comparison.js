@@ -1,0 +1,126 @@
+import { escapeHtml as e } from '../comparisons/table.js';
+import { supplierCatalogue, supplierCatalogueChecked, supplierPriceSnapshots } from './research-supplier-details.js';
+
+const samePage = url => url.replace(/\/$/, '');
+const byURL = new Map(supplierCatalogue.flatMap(supplier =>
+  [supplier.product, ...supplier.discovery].map(url => [samePage(url), supplier])));
+const rows = [
+  ['area', 'Supplier area'],
+  ['offering', 'Products'],
+  ['delivery', 'Delivery coverage'],
+  ['price', 'Listed price'],
+];
+
+export function researchSourceLink(url, label, accessibleLabel) {
+  return `<a class="research-source-link" href="${e(url)}" target="_blank" rel="noopener noreferrer"${accessibleLabel ? ` aria-label="${e(accessibleLabel)}"` : ''}>${e(label)}</a>`;
+}
+
+function supplierHeader(supplier) {
+  const { photo } = supplier;
+  const image = photo?.webp && /^[A-Za-z0-9+/]+={0,2}$/.test(photo.webp)
+    ? `data:image/webp;base64,${photo.webp}`
+    : photo?.asset ? `/src/assets/research-suppliers/${photo.asset}` : '';
+  const photoSource = photo?.original || photo?.url;
+  return `<th scope="col">
+    <div class="research-supplier-heading">
+      ${image ? `<figure class="research-supplier-figure">
+        <span class="research-supplier-photo">
+          <img src="${e(image)}" width="108" height="144" alt="${e(photo.alt)}" decoding="async">
+        </span>
+        <figcaption>${/^https:\/\//i.test(photoSource || '')
+          ? researchSourceLink(photoSource, 'from supplier website', `Original photo from ${supplier.name}`)
+          : 'from supplier website'}</figcaption>
+      </figure>` : ''}
+      <div class="research-supplier-meta"><strong>${e(supplier.name)}</strong>
+        ${researchSourceLink(supplier.product, 'Supplier page', `Supplier page for ${supplier.name}`)}</div>
+    </div>
+  </th>`;
+}
+
+const priceSnapshotCutoff = Date.parse('2026-11-18T00:00:00+04:00');
+const publishedPrice = supplier => supplier.price?.[0] || (Date.parse(supplier.checkedAt) >= priceSnapshotCutoff
+  ? undefined : supplierPriceSnapshots.get(samePage(supplier.product)));
+
+function supplierFact(supplier, key) {
+  const fact = supplier[key];
+  if (key === 'price') {
+    const amount = publishedPrice(supplier);
+    const note = fact ? '' : ` title="Supplier page checked ${e(supplierCatalogueChecked)}"`;
+    return amount ? `<td class="research-supplier-price"${note}>${e(amount)}</td>`
+      : `<td class="research-supplier-unknown">${supplier.checked || supplier.photo ? 'Not listed' : 'Not checked'}</td>`;
+  }
+  if (!fact) return `<td class="research-supplier-unknown">${supplier.checked || supplier.photo ? 'Confirm with supplier' : 'Not checked'}</td>`;
+  const [value] = fact;
+  return `<td>${e(value)}</td>`;
+}
+
+function renderTable(suppliers) {
+  const visibleRows = suppliers.some(publishedPrice) ? rows : rows.filter(([key]) => key !== 'price');
+  return `<div class="research-supplier-table-scroll">
+    <table class="research-supplier-table">
+      <caption class="sr-only">Public supplier details</caption>
+      <thead><tr><th scope="col"><span class="sr-only">Supplier</span></th>${suppliers.map(supplierHeader).join('')}</tr></thead>
+      <tbody>${visibleRows.map(([key, label]) => `<tr><th scope="row">${label}</th>${suppliers.map(
+        supplier => supplierFact(supplier, key)).join('')}</tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+}
+
+function comparisonHeader(title, area, context = '') {
+  return `<header class="research-supplier-top">
+    <h3>${e(title)}</h3>
+    ${area || context ? `<div class="research-supplier-scope">
+      ${area ? `<span>Search area <strong>${e(area === 'UAE' ? 'UAE-wide' : area)}</strong></span>` : ''}
+      ${context ? `<span>${e(context)}</span>` : ''}
+    </div>` : ''}
+  </header>`;
+}
+
+export function renderInspectedSupplierComparison(sources, area) {
+  const suppliers = sources.filter(source => source.kind === 'supplier' && source.comparison)
+    .slice(0, 3).map(source => {
+      const photo = source.comparison.photo;
+      const facts = Object.fromEntries(rows.flatMap(([key, label]) =>
+        source.comparison[key] ? [[key, [source.comparison[key], label]]] : []));
+      return {
+        ...facts, product: source.url, name: source.name, checked: true, checkedAt: source.checked_at,
+        ...(photo ? {photo: {...photo, alt: `Product photo from ${source.name}`}} : {}),
+      };
+    });
+  if (!suppliers.length) return '';
+  return `<section class="research-supplier-comparison" aria-label="Supplier comparison" style="--supplier-columns:${suppliers.length}">
+    ${comparisonHeader('Supplier comparison', area)}
+    ${renderTable(suppliers)}
+  </section>`;
+}
+
+export function renderPublicSupplierComparison(links, area, historical) {
+  const reviewed = new Set();
+  const other = [];
+  for (const link of links) {
+    const supplier = byURL.get(samePage(link.url));
+    if (supplier) reviewed.add(supplier);
+    else other.push(link);
+  }
+  const suppliers = [...reviewed];
+  const extra = suppliers.length ? other : other.slice(3);
+  if (!suppliers.length) {
+    suppliers.push(...other.slice(0, 3).map(link => ({name: link.title || link.url, product: link.url})));
+  }
+  const otherLinks = extra.map(link => `<li>${researchSourceLink(link.url, link.title || link.url)}</li>`).join('');
+  const sourceNotes = suppliers.flatMap(supplier => [supplier.area, supplier.delivery]
+    .filter(fact => fact?.[2] && fact[2] !== supplier.product)
+    .map(([, label, url]) => researchSourceLink(url, `${supplier.name} · ${label}`))).join('');
+  const context = [historical ? 'Saved web results' : '',
+    reviewed.size ? 'Checked ' + supplierCatalogueChecked : ''].filter(Boolean).join(' · ');
+  return `<section class="research-supplier-comparison" aria-label="Supplier comparison" style="--supplier-columns:${suppliers.length}">
+    ${comparisonHeader(reviewed.size ? 'Supplier comparison' : 'Public supplier links to check', area, context)}
+    ${renderTable(suppliers)}
+    ${sourceNotes || otherLinks ? `<footer>
+      ${sourceNotes ? `<p class="research-supplier-source-note">${sourceNotes}</p>` : ''}
+      ${otherLinks ? `<button type="button" class="text-button research-supplier-more" data-explore-gap="research-more-web-results"
+        aria-controls="research-more-web-results" aria-expanded="false">More web results (${extra.length})</button>
+        <ul id="research-more-web-results" class="explore-source-list" hidden>${otherLinks}</ul>` : ''}
+    </footer>` : ''}
+  </section>`;
+}

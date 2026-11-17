@@ -1,5 +1,49 @@
 # Saqr implementation status
 
+## Supplier price deployment and lanyards check · 17 November 2026
+
+The backend on localhost:4363 now extracts unambiguous published unit prices from checked supplier pages. The local deployment preserved both stores and the reviewed Research settings. The saved mug case returned Ribbon & Seal’s unit price through the backend. A fresh UAE-wide lanyards case found Deluxe Printing in the saved public index. The Dubai test case `case_59bca348ab1c4ca3` completed the three saved checks before one Tavily request returned six discovery links. The case used an AED 0 cap and made no supplier page acquisition requests. Both cases recorded zero outbound messages.
+
+## Compact Research comparison · 17 November 2026
+
+The Research comparison displays published per-piece pricing when a supplier page supplies a clear amount or range. TakeIt and Ribbon & Seal have dated display values for the reviewed mug pages. Run & usage shows the research allowance alongside its own request counter and lists public web receipts separately.
+
+Option 02 groups the search area with the panel title and uses compact supplier columns with the original photos, full published area and delivery values, and one primary source link per supplier. The twelve web tests that still exercised older UI contracts now check the current headings, case details, draft and attachment restoration, saved-record sequence and separate public approval. The full web suite passed 1,246 tests.
+
+## Normal Research chat verification · 17 November 2026
+
+Fresh tasks were entered through the Research composer. The mug case checked three reviewed supplier pages and displayed three photographs with sourced delivery details. The lanyard case `case_dc3b17e7f18141c0` used one case allowance for discovery and page checks. Deluxe Printing supplied a product image, a business area and published delivery information. Two other sites did not complete review. A later chat `case_8202d6d44a844f39` retrieved the relevant indexed page without web requests. A send request without a recipient or message was blocked on the local lanyard case, and all verification cases had empty outboxes.
+
+The discovered public index now requires product terms before ranking, so generic wording cannot turn unrelated saved pages into supplier matches. The three dated snapshot assertions check the already-preserved retrieval predecessor against its original hash. Backend tests exercise current retrieval and the outgoing-send control.
+
+## Automatic public supplier pages · 17 November 2026
+
+Local case Research can automatically inspect newly discovered public supplier pages under the reviewed public-site rule. Discovery, robots, page and raster image requests share the case’s existing limits. Current accepted pages are indexed for later searches in the same area and language. Public listing sites and publisher-restricted pages remain discovery links. Only an admitted source can support later case review.
+
+The live enamel-pin case `case_988294a9f910451d` checked saved records first and then loaded a first-party PinBadges gallery photo. A second case found the indexed page with no online requests. The live run made no model calls and sent no supplier messages. Option 02 now shows sourced location and delivery as plain text and drops the minimum-order row.
+
+## Live supplier-page comparison · 17 November 2026
+
+The live branded mugs case `case_ef45b6f708004dcc` completed the saved-source checkpoint, then read three reviewed first-party product pages and their product photos. Nine native requests covered robots, pages and one photo per supplier. The case charged no model calls and recorded zero supplier sends. Option 02 showed TakeIt, Printistan and Ribbon & Seal. Published minimums were no minimum, 12 pieces and 50 pieces respectively. TakeIt had no supplier business area in the checked product page. Live display uses parsed supplier statements and media receipts for any currently permitted supplier scope. Discovery-only links remain available when no reviewed source covers a request.
+
+## Research supplier comparison · 17 November 2026
+
+The Research chat on localhost:4363 presents Tavily discovery in the Option 02 comparison. Exact matches to three manually checked supplier catalogues display product photos, their business areas, and published minimum-order and delivery details with links to the supplier pages. The local thumbnails use no case web requests. Other hits remain available in the transcript. These discovery results are for buyer review.
+
+The fresh branded T-shirt run (case `case_98b8e4761dc044c3`) completed the saved-record checks first, then returned six links from one free Tavily request. One matched the reviewed catalogue. The browser displayed that supplier’s photo and sourced fields, and showed all three portraits in the earlier live result (case `case_7f5a87df14714966`). The fresh run recorded zero model calls and zero supplier sends.
+
+## Tavily free-plan connection
+
+The candidate build connects the case’s opted-in public search to Tavily when the saved check finds no supported supplier and there is no reviewed page plan. An offline test starts with “i need branded t shirts” and no city or quantity, records the three saved checks, and verifies one bounded request for UAE leads. The result includes supplier website links for review. The free-plan connection is active on localhost:4363. The controlled live test on 17 November 2026 checked the three saved lanes, then returned six candidate links from one basic Tavily request. It used zero model calls and zero supplier sends. The Research chat showed the saved check and the live links. New sites still need current page review before they can supply case evidence.
+
+## Case-funded public collection on localhost:4363
+
+Approved cases can check matching reviewed public pages after their saved-source checkpoint. These jobs have their own case request, time and monetary allowance. The active watches maintenance window and reviewed source profiles were preserved during the local cutover. The regression suite used offline public responses to verify funding isolation, budget enforcement and the saved-first sequence. The live localhost check confirmed the setting was active and supplier sending stayed disabled. General web discovery for unreviewed sourcing scopes remains unconfigured.
+
+## Shared case limits for conversational Research
+
+Implemented in the local source: the case authority version carries an optional finite public search approval alongside the shared operating allowance and completion rules. The Research chat runs the saved-source checkpoint before bounded public collection. Supplier sends remain separately approved. Checked-in retrieval defaults and the independent benchmark protocol are unchanged. Offline verification covered saved-first dispatch, request and cost caps, expiry, revocation during a read, shared budget settlement and no outbox action. The backend suite passed 3,447 tests with two skipped; 1,249 frontend tests and the build passed. The chat layout now uses the same toolbar, message pane, composer and work panel for new tasks and saved cases across all four roles, including both Supplier Intelligence capabilities. A controlled restart switched localhost:4363 to this build. The two stores passed backup and integrity checks, and the live browser exposed the same case limits in all four roles. Desktop checks covered both sidebar modes, new tasks and saved cases. The online search sequence was verified with an offline reader, and the local supplier send endpoint returned 403.
+
 ## Explore event date and availability · 15 November 2026
 
 Explore asks the buyer for the event date in chat. Discovery can continue with the date open. The report drafts a dated supplier availability question after the buyer provides the calendar date. In the local Desert Chill trial with a test date of 10 December 2026, all 19 material statements passed text-support review. The report stayed Partial because the campus booking, date availability and total price remained unconfirmed.
@@ -18,6 +62,14 @@ The Abu Dhabi power generator trial returned zero from saved cases and the suppl
 
 On local port 4363, Sourcing Lead, Supplier Intelligence, Commercial Intelligence and Supplier Engagement & Negotiation each answered the same greeting through the configured OpenAI model. The four replies recorded role and usage with zero new sourcing cases or search jobs. The same Explore workspace kept the exact buyer wording for the branded keychain request, checked the permitted saved areas, and showed a separate public-source approval. The first three approved public pages exceeded the reader's 350,000-byte HTML limit. One smaller official supplier page returned a source-linked lead for Abu Dhabi within the original collection balance. Prior requests and unresolved reservations stayed in the ledger. The disposable ISO and branded-shirt checks reused saved evidence. Supplier sending remained disabled and Cedar’s RFQ was unchanged and unsent.
 
+
+## Supplier Intelligence chat · 17 November 2026
+
+The Research entry in Command and Dialogue now starts the native case workflow by default. Loopback browser checks submitted `mugs` as the entire request. Both ran the saved checks across the UAE and reported zero case and directory matches. The Dialogue session used one of one allowed actions. A greeting in Command remained at entry.
+
+The first Research message and saved case now use the same chat and right panel. A loopback browser check sent the branded T-shirt request with Enter and retained the active Run & usage tab, page scroll position, and both panel sizes. The Sources tab then listed the two retained supplier links.
+
+On port 4363, `mugs plz` and `branded mugs in ad` reached case-backed saved search with UAE and Abu Dhabi search scope respectively. Both returned zero saved case and directory matches. Branded T-shirts with quantity and delivery city omitted reused current public source text from 247 Uniforms and Personality Tailors, with source links in the conversation. These were browser checks of search routing and source presentation. The runs made no fresh public requests.
 
 ## Explore chat · 15 November 2026
 

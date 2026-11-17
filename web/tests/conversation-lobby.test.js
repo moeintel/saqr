@@ -362,8 +362,9 @@ test('Explore handles the missing delivery area and bounded approval in the conv
  const question=renderResearch({...data,research_chat:chat});
  assert.match(question,/Where should the suppliers deliver\?/);
  assert.match(question,/research-chat-reply/);
- assert.match(question,/aria-label="Suggested replies"[\s\S]*form="research-chat-reply" name="suggestion" formnovalidate value="Deliver in Abu Dhabi"[\s\S]*id="research-chat-reply"/);
- assert.match(question,/aria-expanded="true">Hide details/);
+ assert.match(question,/aria-label="Suggested replies"[\s\S]*form="research-chat-reply" name="suggestion" formnovalidate\s+value="Search saved supplier records across the UAE for now\. The delivery city is still undecided\."[\s\S]*id="research-chat-reply"/);
+ assert.match(question,/<aside[^>]*aria-label="Research details"/);
+ assert.match(question,/data-agent-section="research-sources" aria-current="page">Sources/);
  assert.doesNotMatch(question,/id="research-start-form"|id="research-prepare-form"|Approve &amp; search/);
  const approval=renderResearch({...data,research_chat:{...chat,area:'Abu Dhabi',reply:'Deliver in Abu Dhabi'}});
  assert.match(approval,/Deliver in Abu Dhabi/);

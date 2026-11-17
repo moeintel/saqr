@@ -9,10 +9,26 @@ export const AUTHORITY_ACTIONS = [
   ["compare_offers", "Compare current offers"],
 ];
 
+export function publicResearchFields(mandate) {
+  const limits = mandate.public_research;
+  return `<fieldset class="authority-actions">
+    <legend>Supplier Research</legend><input type="hidden" name="public_research_present" value="1">
+    <label class="checkbox-label"><input name="public_research_enabled" type="checkbox" ${limits?'checked':''}>Search reviewed public sources automatically after saved knowledge</label>
+    <label class="checkbox-label"><input name="public_research_discover_web" type="checkbox" ${limits?.discover_web?'checked':''}>Use Tavily to find public supplier pages when saved and reviewed sources leave a gap</label>
+    <p class="small-note">Tavily receives a short product or service search and the delivery area. Use a public product name in your first message.</p>
+    <div class="authority-grid">
+      <label>HTTP requests · max<input name="public_research_requests" type="number" min="1" max="200" value="${e(limits?.max_requests??20)}"></label>
+      <label>Approval window · minutes<input name="public_research_minutes" type="number" min="1" max="60" value="${e(limits?.minutes??30)}"></label>
+      <label>Public search spend · AED max<input name="public_research_cost" type="number" min="0" step="any" value="${e(limits?.max_cost_aed??'0')}"></label>
+    </div>
+    <p class="small-note">The case allowance starts when you enable or change these limits. Eligible public checks use this case’s request and spend caps. Supplier sends still need approval.</p>
+  </fieldset>`;
+}
+
 export function authorityPayload(form, caseData) {
   const data = form instanceof FormData ? form : new FormData(form);
   const named = data.get("recipient_mode") === "named";
-  const recipients = named
+  const recipients = !data.has("recipient_mode") ? (caseData.mandate.allowed_recipients || []) : named
     ? [...new Set(String(data.get("allowed_recipients") || "").split("\n").map((value) => value.trim()).filter(Boolean))]
     : [];
   if (named && recipients.length === 0) throw new Error("Enter at least one exact supplier name for the restricted recipient rule.");
@@ -27,11 +43,21 @@ export function authorityPayload(form, caseData) {
   } : null) : caseData.completion?.tco || null;
   return {
     mandate: {
-      allowed_actions: data.getAll("allowed_action"),
+      allowed_actions: data.has('limited_actions') ? [...new Set([
+        ...(caseData.mandate.allowed_actions || []).filter(action => !['draft_rfq', 'compare_offers'].includes(action)),
+        ...data.getAll("allowed_action"),
+      ])] : data.getAll("allowed_action"),
       allowed_recipients: recipients,
-      max_follow_ups: Number(data.get("max_follow_ups")),
-      max_negotiation_rounds: Number(data.get("max_negotiation_rounds")),
+      max_follow_ups: data.has("max_follow_ups") ? Number(data.get("max_follow_ups")) : caseData.mandate.max_follow_ups ?? 0,
+      max_negotiation_rounds: data.has("max_negotiation_rounds") ? Number(data.get("max_negotiation_rounds")) : caseData.mandate.max_negotiation_rounds ?? 0,
       operating_budget: data.has("operating_budget") ? String(data.get("operating_budget")) : caseData.mandate.operating_budget || "0",
+      public_research: !data.has("public_research_present") ? caseData.mandate.public_research ?? null :
+        !data.has("public_research_enabled") ? null : {
+          ...(data.has("public_research_discover_web") ? {discover_web:true} : {}),
+          max_requests: Number(data.get("public_research_requests")),
+          minutes: Number(data.get("public_research_minutes")),
+          max_cost_aed: String(data.get("public_research_cost")),
+        },
       purchase_authority: false,
     },
     completion: {
@@ -56,7 +82,7 @@ function compactAuthorityForm(caseData,id,section) {
   return `<form id="${e(id)}" novalidate><div class="badge-limit-tabs" role="group" aria-label="Working-limit sections">${tabs.map(([key,label])=>`<button type="button" data-badge-limit-tab="${key}" aria-controls="badge-limits-${key}" aria-pressed="${section===key}">${label}</button>`).join('')}</div>
     ${panel('actions',`<fieldset class="authority-actions"><legend class="sr-only">Allowed case actions</legend>${AUTHORITY_ACTIONS.map(([key,label])=>`<label class="checkbox-label" title="${e(label)}"><input type="checkbox" name="allowed_action" value="${key}" ${(m.allowed_actions||[]).includes(key)?'checked':''}>${captions[key]}</label>`).join('')}</fieldset><div class="authority-grid">${number('max_follow_ups','Follow-ups / supplier',m.max_follow_ups??0,0,5)}${number('max_negotiation_rounds','Offer rounds / supplier',m.max_negotiation_rounds??0,0,5)}</div>`)}
     ${panel('recipients',`<label>Supplier recipients · sandbox only<select name="recipient_mode"><option value="case" ${named?'':'selected'}>Any supplier in this case</option><option value="named" ${named?'selected':''}>Exact names listed below</option></select></label><label data-recipient-names ${named?'':'hidden'}>One exact supplier name per line<textarea name="allowed_recipients" rows="2" ${named?'':'disabled'}>${e((m.allowed_recipients||[]).join('\n'))}</textarea></label>`)}
-    ${panel('limits',`<div class="authority-grid">${number('minimum_qualified_suppliers','Qualified suppliers · minimum',c.minimum_qualified_suppliers??2,1,20)}${number('minimum_comparable_quotes','Comparable offers · minimum',c.minimum_comparable_quotes??2,1,20)}<label>Operating budget · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(m.operating_budget||'0')}"></label></div>`)}
+    ${panel('limits',`<div class="authority-grid">${number('minimum_qualified_suppliers','Qualified suppliers · minimum',c.minimum_qualified_suppliers??2,1,20)}${number('minimum_comparable_quotes','Comparable offers · minimum',c.minimum_comparable_quotes??2,1,20)}<label>Operating budget · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(m.operating_budget||'0')}"></label></div>${publicResearchFields(m)}`)}
     ${panel('comparison',`<div class="authority-grid">${costControl(c)}<label>Lifecycle years<input name="tco_years" type="number" min="0.001" max="100" step="any" value="${e(c.tco?.years||'')}"></label></div><label title="One component per line: key | label | annual or one_time. Each amount and currency need current supplier evidence.">Lifecycle components · optional<textarea name="tco_components" rows="2" placeholder="maintenance | Maintenance | annual">${e((c.tco?.components||[]).map(x=>`${x.key} | ${x.label} | ${x.period}`).join('\n'))}</textarea></label>`)}
     <label>Reason for change<input name="reason" required minlength="3" maxlength="500" placeholder="What changed?"></label><div class="badge-control-save"><button class="button button-primary" type="submit" ${caseData.status==='stopped'?'disabled':''}>Save v${e((caseData.active_authority_version||1)+1)}</button><span class="badge-info" tabindex="0" aria-label="About saving limits" title="Changes are versioned across this case. Older drafts and comparisons become stale; pending sends are rechecked. Buying, paying and signing remain yours.">i</span></div><p class="form-error" role="alert" hidden></p></form>`;
 }
@@ -70,7 +96,7 @@ export function renderAuthorityForm(caseData,{id='authority-form',compact=false,
   if(compact)return compactAuthorityForm(caseData,id,section);
   const mandate=caseData.mandate||{},completion=caseData.completion||{};
   const named=(mandate.allowed_recipients||[]).length>0;
-  const advanced=`        <div class="authority-grid"><label>Operating budget · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(mandate.operating_budget || '0')}"></label>${costControl(completion)}<label>Lifecycle horizon · years<input name="tco_years" type="number" min="0.001" max="100" step="any" value="${e(completion.tco?.years || '')}"></label></div>
+  const advanced=`        ${publicResearchFields(mandate)}<div class="authority-grid"><label>Operating budget · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(mandate.operating_budget || '0')}"></label>${costControl(completion)}<label>Lifecycle horizon · years<input name="tco_years" type="number" min="0.001" max="100" step="any" value="${e(completion.tco?.years || '')}"></label></div>
         <label>Lifecycle cost components · optional<textarea name="tco_components" rows="3" placeholder="maintenance | Maintenance | annual">${e((completion.tco?.components || []).map(c => `${c.key} | ${c.label} | ${c.period}`).join('\n'))}</textarea></label><p class="small-note">One component per line: key | label | annual or one_time. Every supplier needs current evidence of its amount, currency and whether it is included in the offer. Blank keeps comparison on offer totals. Lifecycle costs are undiscounted; no inflation is assumed. Preferences use the weights in Review requirements.</p>
 `;
   const savingNote=`<p class="small-note">The change is versioned. Older drafts and comparisons become stale; pending sends are rechecked and cancelled if their recorded context no longer matches. Paid work reserves the shared AED budget before execution. Missing prices or uncertain charges can block further paid work; no live provider is enabled by saving these limits.</p>`;

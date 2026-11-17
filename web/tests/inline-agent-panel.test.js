@@ -67,8 +67,8 @@ test('collapse respects navigation guards, preserves an unsent start draft and f
   let focused,rendered=0;
   const field={name:'description',value:'Unsent purchasing request',form:{id:'agent-direct-form'}};
   const scope={querySelectorAll:()=>[field],querySelector:()=>null};
-  const launcher={querySelector:s=>s==='form'?{dataset:{agent:'research'}}:null,closest:()=>scope};
-  const desk={querySelector:s=>s==='.agent-launcher'?launcher:s==='.command-specialists'?{scrollIntoView(){}}:s.startsWith('.badge-launch')?{focus:()=>focused=s}:null};
+  const form={dataset:{agent:'research'}};
+  const desk={querySelector:s=>s==='#agent-direct-form'?form:s==='#command-agent-panel'?scope:s==='.command-specialists'?{scrollIntoView(){}}:null};
   const ctx=harness({'desk-workspace':desk,'agent-roster-heading':{focus:()=>focused='heading'}},{rendered:()=>rendered++});
   vm.runInContext("let allowed=false;canNavigate=()=>allowed;showPage=page=>state.page=page;renderDeskAgent=()=>rendered();updateUrl=()=>{};this.allow=()=>allowed=true;",ctx);
   Object.assign(ctx.h.state,{page:'desk',deskAgent:'research',agentEntry:'new'});
@@ -97,9 +97,12 @@ test('the simplified start form restores its unsent request for each specialist'
   for(const {stage} of AGENTS){
     const field={name:'description',value:`Unsent ${stage} request`,form:{id:'agent-direct-form'}};
     const original=field.value,scope={querySelectorAll:()=>[field],querySelector:()=>null};
-    const launcher={querySelector:selector=>selector==='form'?{dataset:{agent:stage}}:null,closest:()=>scope};
-    const desk={querySelector:selector=>selector==='.agent-launcher'?launcher:selector==='#agent-direct-form [name="description"]'?field:null};
-    const ctx=harness({'desk-workspace':desk},{CSS:{escape:value=>value}});
+    const transcript={};
+    const form={dataset:{agent:stage},hasAttribute:name=>name==='data-specialist-entry'&&stage!=='research',
+      closest:()=>({querySelector:()=>transcript})};
+    const desk={querySelector:selector=>selector==='#command-agent-panel'?scope:
+      selector==='#agent-direct-form'?form:selector==='#agent-direct-form [name="description"]'?field:null};
+    const ctx=harness({'desk-workspace':desk,'agent-direct-form':form},{CSS:{escape:value=>value}});
     ctx.h.state.deskAgent=stage;
     vm.runInContext('saveAgentStartDraft();',ctx);
     field.value='';
@@ -113,10 +116,12 @@ test('selected attachment survives a specialist panel replacement without readin
   const file={name:'scope.txt'},original={files:[file],closest:()=>({querySelector:()=>null})};
   const field={name:'description',value:'Preserve this request',form:{id:'agent-direct-form'}};
   const scope={querySelectorAll:()=>[field],querySelector:()=>original};
-  const launcher={querySelector:s=>s==='form'?{dataset:{agent:'research'}}:null,closest:()=>scope};
+  const form={dataset:{agent:'research'},hasAttribute:()=>false};
   let restored=null;const fresh={replaceWith:node=>{restored=node;}};
-  const desk={querySelector:selector=>selector==='.agent-launcher'?launcher:selector==='#agent-direct-form input[type=file]'?fresh:selector==='#agent-direct-form [name="description"]'?field:null};
-  const ctx=harness({'desk-workspace':desk},{CSS:{escape:value=>value}});ctx.h.state.deskAgent='research';
+  const desk={querySelector:selector=>selector==='#command-agent-panel'?scope:
+    selector==='#agent-direct-form'?form:selector==='#agent-direct-form input[type=file]'?fresh:
+    selector==='#agent-direct-form [name="description"]'?field:null};
+  const ctx=harness({'desk-workspace':desk,'agent-direct-form':form},{CSS:{escape:value=>value}});ctx.h.state.deskAgent='research';
   vm.runInContext('saveAgentStartDraft();restoreAgentStartDraft();',ctx);
   assert.equal(restored,original);assert.equal(restored.files[0],file);
 });

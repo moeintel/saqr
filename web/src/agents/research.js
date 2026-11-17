@@ -1,17 +1,22 @@
-import { researchChatTurns, renderResearchApproval, renderResearchChat, renderResearchSuggestions } from './research-chat.js';
+import { researchChatTurns, researchVisibleTurns, renderResearchApproval, renderResearchChat, renderResearchSuggestions } from './research-chat.js';
 import {renderResearchReport} from './research-report.js?v=20261022-report-consistency-v1';
 import {renderWorkingSheet,sheetBack} from './working-sheet.js?v=20261011-icon-placement';
-import {formatReply as researchReply, renderPending as researchPending, renderMessage, renderChatInput, renderConversationHeading, renderAgentMethod, renderAgentSetup, renderAssistanceStatus, chatAction, renderChatChoices, specialistChatEntry} from './conversation.js?v=20261011-icon-placement';
+import {formatReply as researchReply, renderPending as researchPending, renderMessage, renderChatInput, renderConversationHelp, renderAgentMethod, renderAgentSetup, renderAssistanceStatus, chatAction, renderChatChoices, attachmentTools, renderSpecialistChatFrame, renderCaseLimitsLink, renderSpecialistCaseNavigation} from './conversation.js?v=20261011-icon-placement';
 import { escapeHtml as e } from '../comparisons/table.js?v=20261009-buyer-context-2';
 import { renderResearchMethods, renderResearchOrder } from './research-methods.js?v=20261009-research-methods';
 import {formatTokens} from '../components/token-counts.js';
+import {roleLabel} from './roles.js';
+import { renderInspectedSupplierComparison, renderPublicSupplierComparison, researchSourceLink } from './research-supplier-comparison.js';
 
 const maxInitialResearchMinutes = 60;
 const stateNames = { prepared:'Ready to review', answer_ready:'Answer ready', internal_only:'Internal records only', needs_review:'Evidence needs review', queued:'Queued', running:'Researching', paused:'Paused', limit:'Allowance reached', unavailable:'Connection needed', failed:'Action needs review', changed:'Brief changed', needs_detail:'A detail from you will help', ready_for_qualification:'Findings ready', diminishing_returns:'Partial research result', no_candidates:'No supported candidates found', stopped:'Stopped' };
 const control = (action, text, primary=false) => `<button type="button" class="button ${primary?'button-primary':'button-secondary'}" data-research-control="${action}">${text}</button>`;
-const shortDate = value => value ? new Date(value).toLocaleString('en-AE', {dateStyle:'medium',timeStyle:'short'}) : 'Date unavailable';
+const localRunTime = new Intl.DateTimeFormat('en-AE', {dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Dubai'});
+const shortDate = value => value && Number.isFinite(Date.parse(value)) ? localRunTime.format(new Date(value)) : 'Date unavailable';
+const runDeadline = value => value && Number.isFinite(Date.parse(value))
+  ? `<time datetime="${e(value)}">${e(shortDate(value))} GST</time>` : 'Not recorded';
 const researchWindowContext = data => !data.goal_first ? '' : data.research?.state
-  ? `<p class="small-note">Research window deadline: ${data.research.state.deadline?`<time datetime="${e(data.research.state.deadline)}">${e(data.research.state.deadline)}</time>`:'Not recorded'}. The original research window continues while waiting for your reply. A reply does not renew this deadline. Review the allowance before requesting more work.</p>`
+  ? `<p class="small-note">Research window deadline: ${runDeadline(data.research.state.deadline)}. The original research window continues while waiting. A reply does not renew this deadline.</p>`
   : '<p class="small-note">These initial limits apply to the case. A reply does not create a new allowance.</p>';
 
 export {formatReply as researchReply, renderPending as researchPending} from './conversation.js?v=20261011-icon-placement';
@@ -104,7 +109,7 @@ export function renderResearchChatResult(data, values={}, {offerEvidence=false}=
   }).join('');
   return renderMessage('research',values,`${rows.length===1?'':`<p>${e(summary)}</p>`}${leads}
     ${!rows.length&&coverage.length?`<ul class="explore-checked">${coverage.map(line=>`<li>${e(line)}</li>`).join('')}</ul>`:''}
-    ${!rows.length && research.state?.index_only && !data.research_online ? '<p>This run checked saved records only. It made no live web requests.</p>' : ''}
+    ${!rows.length && research.state?.index_only && !data.research_online && !data.research_web_search?.requests ? '<p>This run checked saved records only. It made no live web requests.</p>' : ''}
     ${rows.length>5?`<p>${rows.length-5} more in the research record.</p>`:''}
     ${current && report?.recommendation?.handover_available ? chatAction('Review leads for Qualification','data-agent-section="research-work-tools"',true) : ''}`,
     {key:'research-findings-'+research.request_key,metadata:current && report?.review?.status==='reviewed'?'Current source review complete':''});
@@ -137,9 +142,9 @@ function renderRegistryDetails(detail) {
     ${email?`<div><dt>Email</dt><dd>${e(email)}</dd></div>`:''}
   </dl>
   <div class="explore-registry-links">
-    <a href="${e(detail.source_url)}" target="_blank" rel="noopener noreferrer">Registry contact details ↗</a>
-    <a href="${e(map)}" target="_blank" rel="noopener noreferrer">Find listed address ↗</a>
-    <a href="${e(detail.certificate_url)}" target="_blank" rel="noopener noreferrer">Certificate and industry scope ↗</a>
+    ${researchSourceLink(detail.source_url, 'Registry contact details')}
+    ${researchSourceLink(map, 'Find listed address')}
+    ${researchSourceLink(detail.certificate_url, 'Certificate and industry scope')}
   </div>`;
 }
 
@@ -154,7 +159,7 @@ function renderOnlineSources(online) {
     const excerpt = 'online-evidence-' + source.id;
     const sector = source.sector_match, cert = source.certificate_scope;
     return `<li class="explore-lead-card"><div>
-      <h4><a href="${e(source.url)}" target="_blank" rel="noopener noreferrer">${e(source.name)} ↗</a></h4>
+      <h4>${researchSourceLink(source.url, source.name)}</h4>
       <p class="explore-lead-fit">${registry ? e(source.scope)+' · '+e(source.reference) : directory ? directoryFit : fit.map(e).join(' · ') || 'Supplier describes the requested service'}</p>
       ${registry ? `<p>${e(source.registry_detail?.contacts.address || source.location)}</p>
         ${source.registry_detail ? renderRegistryDetails(source.registry_detail) : ''}
@@ -165,11 +170,11 @@ function renderOnlineSources(online) {
       ${sector&&cert?`<div class="explore-sector-evidence">
         <strong>${e(sector.label)} · IAF ${e(sector.code)} · ISO 9001:${e(cert.edition)}</strong>
         <small>${sector.coverage==='limited'?'Limited scope. Check the activities covered in the certificate.':'Full sector as listed on the certificate. Confirm the audit scope with the supplier.'} Certificate valid through ${e(cert.valid_until)}.</small>
-        <a href="${e(cert.source_url+'#page='+sector.page)}" target="_blank" rel="noopener noreferrer">Read the scope on page ${e(sector.page)} ↗</a>
+        ${researchSourceLink(cert.source_url+'#page='+sector.page, `Read the scope on page ${sector.page}`)}
       </div>`:''}
-      <footer><small>${registry ? `<a href="${e(source.source_url)}" target="_blank" rel="noopener noreferrer">${e(source.source_name)} ↗</a>` : directory ? e(source.source_name) : 'Supplier website'}
+      <footer><small>${registry ? researchSourceLink(source.source_url, source.source_name) : directory ? e(source.source_name) : 'Supplier website'}
         · Checked ${e(shortDate(source.checked_at))}</small>
-      ${online.status==='running'?'':chatAction('Review in Qualification', `data-online-lead="${e(source.id)}"`)}</footer>
+      ${online.status==='running'||source.may_review===false?'':chatAction('Review in Qualification', `data-online-lead="${e(source.id)}"`)}</footer>
     </div></li>`;
   }).join('');
 }
@@ -231,6 +236,7 @@ function renderExploreOnline(data,values) {
   const online=data.research_online;
   if(!online)return '';
   const sources=renderOnlineSources(online);
+  const comparison=renderInspectedSupplierComparison(online.sources,online.area);
   const running=online.status==='running';
   const available=online.status==='available';
   const refinement=online.refinement;
@@ -239,6 +245,7 @@ function renderExploreOnline(data,values) {
   const sector=industry?.options.find(option=>option.code===industry.selected);
   const heading=sector?`Certificate scope · ${e(sector.label)}`:sources?(selected?e(selected.label):`${online.sources.length} public ${online.sources.length===1?'lead':'leads'} for ${e(online.area)}`):running?'Checking public sources'
     :selected?'No sourced matches for this choice'
+    :online.status==='blocked'?'Public search did not start'
     :online.status==='partial'?'Online check incomplete':'No leads from the sources checked';
   const checked=(online.checks||[]).filter(check=>!['queued','running'].includes(check.status)).length;
   const saved=(online.checks||[]).filter(check=>check.status==='saved').length;
@@ -250,6 +257,7 @@ function renderExploreOnline(data,values) {
     ${saved?`<p>Reused ${saved} current public ${saved===1?'source':'sources'} already saved in Saqr.</p>`:''}
     ${running?`<p role="status">${checked} of ${online.checks.length} sources processed. Leads appear as their evidence is saved.</p>`:''}
     ${online.status==='partial'?'<p>Some pages could not be checked. See the source details for their status.</p>':''}
+    ${online.blocked_reason?`<p>${e(online.blocked_reason)} Update the case’s Working limits to search online.</p>`:''}
     ${industry?.selected?`<p class="small-note">${online.sources.length} listed for this industry · ${industry.absent} checked without a listing · ${industry.unknown} awaiting certificate evidence.</p>`:''}
     ${renderShortlistStartingPoints(online)}
     ${selected&&!sources?'<p>The public sources checked did not support a lead for this choice. Try another option.</p>':''}
@@ -268,7 +276,7 @@ function renderExploreOnline(data,values) {
       <h3>${online.directory_catalogue?'Find retailers for':online.catalogue?'Search public catalogues for':'Search online for'} ${e(online.scope)}?</h3>
       <p>${sources?'I can check these additional public sources.':`I found no leads in the saved sources checked for ${e(online.area)}. I can check these public sources next.`}</p>
       ${online.directory_catalogue?'<p>I’ll check the mall’s public directory for brand-name watch retailers and follow up to four listings. Results come back here in chat. This uses Saqr’s crawler. No supplier messages are sent.</p>':online.catalogue?'<p>Saqr reads the listed supplier catalogues and follows relevant product links on those sites. This uses no search API and sends no messages to suppliers.</p>':''}
-      <ul>${online.offer_sources.map(source=>`<li><a href="${e(source.url)}" target="_blank" rel="noopener noreferrer">${e(source.name)} ↗</a></li>`).join('')}</ul>
+      <ul>${online.offer_sources.map(source=>`<li>${researchSourceLink(source.url, source.name)}</li>`).join('')}</ul>
       <p class="small-note">${online.max_requests ? `Up to ${e(online.max_requests)} web requests${online.max_bytes ? ` · ${e((online.max_bytes / 1048576).toLocaleString('en', {maximumFractionDigits: 3}))} MiB` : ''} · AED ${e(online.max_cost_aed)} crawler limit`
         : `The current collection ${({bytes:'data', cost:'cost'})[online.limited_by] || 'request'} allowance is used up.`}</p>
       <input type="hidden" name="basis" value="${e(online.basis)}">
@@ -276,12 +284,35 @@ function renderExploreOnline(data,values) {
       <button class="button button-primary" type="submit"${online.max_requests?'':' disabled'}>Search online</button>
       <p class="form-error" role="alert" hidden></p>
     </form>`,{key:'research-online-offer',status:'approval'}) : '';
-  return shortlist+approved+offer;
+  const comparisonTurn=comparison && !running && !available
+    ? renderMessage('research',values,comparison,{key:'research-inspected-comparison'}) : '';
+  return shortlist+approved+offer+comparisonTurn;
+}
+
+function renderWebSearch(data,values) {
+  const result = data.research_web_search;
+  if (!result || data.research_online?.sources?.length) return '';
+  const notes = {
+    running: 'Checking Tavily for public supplier pages.',
+    zero: 'Tavily returned no usable supplier links for this request.',
+    expired: 'The case’s public search window ended before Tavily could start.',
+    setup_required: 'Tavily needs a server API key before it can search.',
+    quota_exhausted: 'Saqr has reserved this month’s free Tavily allowance.',
+    needs_public_terms: 'Start the request with a short public product or service name to search Tavily.',
+    interrupted: 'The web search stopped before Saqr could save the results.',
+    failed: result.reason || 'Tavily could not complete the search.',
+  };
+  const links = result.links || [];
+  const body = links.length
+    ? renderPublicSupplierComparison(links, data.research?.state?.location, result.historical)
+    : `<p role="status">${e(notes[result.status] || '')}</p>`;
+  return renderMessage('research',values,body,{key:'research-web-search'});
 }
 
 function renderBrowserSearch(data,values) {
   const online = data.research_online;
-  if (!data.research_browser_search || online?.status === 'running'
+  if (['running','completed'].includes(data.research_web_search?.status)
+      || !data.research_browser_search || online?.status === 'running'
       || (online?.status === 'available' && online.max_requests) || online?.sources?.length) {
     return '';
   }
@@ -289,7 +320,7 @@ function renderBrowserSearch(data,values) {
     <h3>Search the public web</h3>
     <p>${online?'There’s no further in-app check available.':'Saqr has no reviewed public pages for this request.'} Open DuckDuckGo and enter public search terms. You can add a supplier you find here.</p>
     <div class="chat-actions">
-      <a class="button button-primary" href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">Open web search ↗</a>
+      <a class="button button-primary" href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">Open web search</a>
       ${chatAction('Add a supplier','data-agent-section="research-saved-tools" data-sheet-target="research-add-supplier"')}
     </div></div>`,{key:'research-browser-search'});
 }
@@ -307,9 +338,9 @@ function renderOnlineDetails(online) {
     ${sheetBack('research')}
     ${sector?`<h3>Certificate coverage · ${e(sector.label)}</h3>${groups.map(([label, sources]) => sources?.length
       ? `<h4>${e(label)}</h4><ul class="explore-source-list">${sources.map(source =>
-        `<li><a href="${e(source.url)}" target="_blank" rel="noopener noreferrer">${e(source.name)} ↗</a></li>`).join('')}</ul>` : '').join('')}`:''}
+        `<li>${researchSourceLink(source.url, source.name)}</li>`).join('')}</ul>` : '').join('')}`:''}
     <h3>Online source details</h3><ul class="explore-source-list">${online.checks.map(check=>
-      `<li><a href="${e(check.url)}" target="_blank" rel="noopener noreferrer">${e(check.name)} ↗</a>
+      `<li>${researchSourceLink(check.url, check.name)}
       <small>${e(outcomes[check.status]||check.status)} · ${e(check.published)} saved</small></li>`).join('')}</ul>
   </section>`;
 }
@@ -341,7 +372,7 @@ function renderEvidenceMap(data) {
   }).join('');
 }
 
-function renderResearchSources(data) {
+function renderResearchSources(data, id = "research-sources") {
   const map = renderEvidenceMap(data);
   const online = data.research_online;
   const publicSources = online?.sources?.filter(source => source.id) || [];
@@ -360,65 +391,146 @@ function renderResearchSources(data) {
     const empty = data.research?.report ? 'No supporting sources were saved for this run.' : 'Sources will appear here as research saves them.';
     savedContent = `<h3>Saved sources</h3>${checkItems ? `<ul>${checkItems}</ul>` : `<p>${empty}</p>`}`;
   }
-  return `<section id="research-sources" class="sheet-view explore-section" data-sheet-view>
+  return `<section id="${id}" class="sheet-view explore-section" data-sheet-view>
     ${publicSources.length ? `<h3>Public sources</h3>
-      <ul class="explore-source-list">${publicSources.map(source => `<li><a href="${e(source.url)}"
-        target="_blank" rel="noopener noreferrer">${e(source.name)} ↗</a>
+      <ul class="explore-source-list">${publicSources.map(source => `<li>${researchSourceLink(source.url, source.name)}
         <small>${source.source_name?e(source.source_name):'Supplier website'}</small></li>`).join('')}</ul>` : ''}
     ${online?.checks?.length ? chatAction('See online checks','data-agent-section="research-online-sources"') : ''}
     ${savedContent}
     ${data.research ? chatAction('Open research record','data-agent-section="research-current-work"') : ''}
-    <div class="explore-utility-links">
+    ${data.id ? `<div class="explore-utility-links">
       ${chatAction('Research tools','data-agent-section="research-work-tools"')}
       ${chatAction('Saved work','data-agent-section="research-saved-tools"')}
       ${chatAction('Setup','data-agent-section="agent-setup-controls"')}
       ${chatAction('How it works','data-agent-section="agent-method-research"')}
-    </div>
+    </div>` : ''}
   </section>`;
 }
 
-function renderOnlineRunHistory(online) {
-  if (!online?.run_history?.length) return '';
+function renderOnlineRunHistory(online, discovery) {
+  if (!online?.run_history?.length && !discovery?.requests) return '';
   const stages = {queued:'Queued',running:'Checking',completed:'Checked',partial:'Check incomplete',
     stopped:'Stopped',paused:'Paused',failed:'Check failed'};
-  return `<h4>Online checks</h4><ul class="explore-source-list">${online.run_history.map(run=>`
-    <li><strong>${e(run.name)}</strong>
-      <small>${e(stages[run.status] || run.status)} · ${e(shortDate(run.at))} · ${e(run.requests)} web requests</small>
+  const requestCount = count => Number.isInteger(count) ? `${count} web ${count === 1 ? 'request' : 'requests'}` : 'Request count unavailable';
+  return `<section class="research-run-checks"><h4>Public web activity</h4><ul class="explore-source-list">
+    ${discovery?.requests ? `<li><div><strong>Web discovery</strong><span>${e(stages[discovery.status] || discovery.status)}</span></div>
+      <small>${e(requestCount(discovery.requests))}</small></li>` : ''}
+    ${(online?.run_history || []).map(run=>`
+    <li><div><strong>${e(run.name)}</strong><span>${e(stages[run.status] || run.status)}</span></div>
+      <small>${e(shortDate(run.at))} · ${e(requestCount(run.requests))}</small>
       ${run.reason ? `<small>${e(run.reason)}</small>` : ''}
       ${run.reserved_bytes ? '<small>Some data usage is still reserved.</small>' : ''}
-    </li>`).join('')}</ul>`;
+    </li>`).join('')}</ul></section>`;
 }
-function renderResearchUsage(data, interpretationLimits) {
+function renderRunBudget(data) {
+  const run = data.research, state = run?.state, limits = state?.limits;
+  if (!limits) return '';
+  const used = run.usage?.requests, max = limits.max_requests;
+  const measured = Number.isInteger(used) && used >= 0 && Number.isInteger(max) && max > 0;
+  const deadline = Date.parse(state.deadline);
+  const ended = Number.isFinite(deadline) && deadline <= Date.now();
+  const scope = data.mandate?.public_research;
+  return `<section class="research-run-budget" aria-label="Research allowance summary">
+    <div class="research-run-counter"><span>Research requests</span><strong>${measured ? `${used} / ${max}` : 'Not recorded'}</strong></div>
+    ${measured ? `<meter aria-label="Research requests used" min="0" max="${max}" value="${Math.min(used,max)}"></meter>` : ''}
+    <dl class="research-run-facts">
+      ${state.initial_minutes == null ? '' : `<div><dt>Initial window</dt><dd>${e(state.initial_minutes)} min</dd></div>`}
+      ${data.goal_first ? `<div><dt>${ended ? 'Window ended' : 'Deadline'}</dt><dd>${runDeadline(state.deadline)}</dd></div>` : ''}
+      ${scope ? `<div><dt>Public web cap</dt><dd>${e(scope.max_requests)} requests · AED ${e(scope.max_cost_aed)}
+        ${scope.minutes == null ? '' : `<small>${e(scope.minutes)} min approval window</small>`}</dd></div>` : ''}
+    </dl>
+    ${data.goal_first && Number.isFinite(deadline) ? '<p class="small-note">Replies use the same research window.</p>' : ''}
+  </section>`;
+}
+function renderResearchUsage(data, interpretationLimits, id = "research-run-usage") {
   const research=data.research, review=research?.report?.review, budget=data.operating_budget;
   const holds=(budget?.reservations || []).filter(row=>['uncertain','overrun'].includes(row.status));
   const needsReview=holds.length || budget?.legacy_usage_unknown
     || (budget?.needs_reconciliation && !(budget.reservations || []).some(row=>row.status==='reserved'));
-  return `<section id="research-run-usage" class="sheet-view explore-section" data-sheet-view hidden>
-    <h3>Run &amp; usage</h3>
-    ${research ? `<p>${e(stateNames[research.status] || 'Saved research')}</p>` : '<p>No research run yet.</p>'}
-    ${review?.total_items ? `<p>${e(review.completed_items || 0)} of ${e(review.total_items)} statements checked</p>` : ''}
+  return `<section id="${id}" class="sheet-view explore-section research-run-panel" data-sheet-view hidden>
+    <header class="research-run-header"><h3>Run &amp; usage</h3>${data.id ? renderCaseLimitsLink(data,{button:true}) : ''}</header>
+    <div class="research-run-state"><strong>${research ? e(stateNames[research.status] || 'Saved research') : 'No research run yet'}</strong>
+      ${review?.total_items ? `<small>${e(review.completed_items || 0)} of ${e(review.total_items)} statements checked</small>` : ''}
+    </div>
     ${needsReview ? `<div class="explore-charge" role="status">
       <strong>Earlier AI charge needs review</strong>
       ${holds.map(row=>`<p>AED ${e(row.status==='overrun'?row.charged_aed:row.reserved_aed)} ${row.status==='overrun'?'recorded over the allowance':'reserved'}</p>`).join('')}
       <p>Paid work in this case is blocked until the charge is reviewed.</p>
     </div>` : ''}
     ${renderResearchAttemptUsage(data)}
-    ${interpretationLimits || (research?.state?.limits ? `<p>${e(research.usage?.requests ?? 0)} of ${e(research.state.limits.max_requests)} case requests · ${e(research.state.initial_minutes ?? 'Unknown')} initial minutes</p>${researchWindowContext(data)}` : '')}
+    ${renderRunBudget(data)}${interpretationLimits || ''}
     ${data.research_online?.status === 'running' ? '<p role="status">Checking approved public sources.</p>' : ''}
-    ${renderOnlineRunHistory(data.research_online)}
-    ${research ? `<div class="chat-actions">
+    ${renderOnlineRunHistory(data.research_online,data.research_web_search)}
+    ${research ? `<div class="chat-actions research-run-actions">
       ${data.status!=='stopped'&&['queued','running'].includes(research.status) ? control('pause','Pause research',true) : ''}
       ${chatAction('Run history','data-research-detail="activity"')}
-      ${research.state?.limits ? chatAction('Allowance','data-research-detail="allowance"') : ''}
+      ${research.state?.limits ? chatAction('Research allowance','data-research-detail="allowance"') : ''}
     </div>` : ''}
   </section>`;
 }
 
-function renderFreshSearchComposer() {
-  return `<div class="agent-composer-dock">${specialistChatEntry('research',{fresh:true})}</div>`;
+const researchEntryPending = '<div data-research-entry-pending hidden></div>';
+
+function renderResearchLayout({messages = '', composer, details, title = '', context = '', draft = false}) {
+  const prefix = draft ? 'entry-' : '';
+  const sources = prefix + 'research-sources';
+  const usage = prefix + 'research-run-usage';
+  const headingId = draft ? 'research-entry-heading' : 'agent-heading';
+
+  const chat = `<section class="research-conversation specialist-conversation" aria-labelledby="${headingId}">
+      <header class="agent-conversation-head explore-chat-head">
+        <h2 id="${headingId}" tabindex="-1">${e(roleLabel('research'))} chat</h2>
+        <p class="explore-chat-context" id="${prefix}research-chat-title">${e([title, context].filter(Boolean).join(' · ') || 'New research')}</p>
+        ${renderConversationHelp(prefix+'research-conversation-help', 'Enter sends; Shift+Enter adds a line. Sources and run details stay beside the conversation.')}
+      </header>
+      <div id="${prefix}research-conversation-scroll" class="conversation-messages" role="region" aria-label="Research conversation" tabindex="0">${messages}</div>
+      ${composer}
+    </section>`;
+  const panel = `<aside class="agent-work-column agent-sheet" id="${prefix}research-work-scroll" data-sheet-view="${sources}" data-chat-side-panel aria-label="Research details" tabindex="0">
+      <nav class="sheet-navigation explore-details-nav" aria-label="Research details sections">
+        <button type="button" data-agent-section="${sources}" aria-current="page">Sources</button>
+        <button type="button" data-agent-section="${usage}">Run &amp; usage</button>
+      </nav>
+      <div class="sheet-viewport">${details}</div>
+    </aside>`;
+  return renderSpecialistChatFrame(chat, panel);
 }
 
-export function renderResearch(data, health={}, values={}, priorTurns=[]) {
+export function renderResearchWorkspace(data, health, content) {
+  return `<div class="content-limit agent-workspace agent-research explore-chat-first"${data ? ` data-goal-workspace data-case-id="${e(data.id)}"` : ''}>
+    ${renderSpecialistCaseNavigation('research',data,health)}
+    <div class="goal-main"><div${data?' id="goal-thread-scroll"':''}>${content}</div></div>
+  </div>`;
+}
+
+export function renderResearchEntry({allowAttachments = false} = {}) {
+  const layout = renderResearchLayout({
+    draft:true,
+    messages:researchEntryPending,
+    composer:renderNewResearchComposer({allowAttachments}),
+    details:renderResearchSources({},'entry-research-sources') + renderResearchUsage({},null,'entry-research-run-usage'),
+  });
+  return renderResearchWorkspace(null,null,layout);
+}
+
+function renderNewResearchComposer({fresh=false,allowAttachments=false}={}) {
+  const inputId = fresh ? 'research-fresh-message' : 'agent-start-message';
+  const formId = fresh ? 'research-fresh-form' : 'agent-direct-form';
+  const input = renderChatInput({
+    id:inputId, placeholder:'Message Supplier Intelligence…', minLength:2, maxLength:4000,
+  });
+  return `<div class="agent-composer-dock"><form id="${formId}" class="agent-form agent-composer" data-agent="research" data-research-entry>
+    <label class="sr-only" for="${inputId}">Message Supplier Intelligence</label>
+    ${fresh ? input : input.replace('name="message"', 'name="description"')}
+    <div class="specialist-entry-tools">
+      <span class="small-note">${fresh ? 'Send a new request to start another search.' : 'Describe the product or service you need.'}</span>
+      ${allowAttachments ? attachmentTools() : ''}
+    </div>
+    <p class="form-error" role="alert" hidden></p>
+  </form></div>`;
+}
+
+export function renderResearch(data, health={}, values={}) {
   const research=data.research, state=research?.state, active=data.status!=='stopped'&&['queued','running'].includes(research?.status);
   const connected=health.search?.configured ?? Boolean(health.search?.provider && health.search.provider!=='unconfigured');
   const intakeOnly=health.local_fixture_intake===true&&data.local_research_available!==true;
@@ -452,7 +564,7 @@ export function renderResearch(data, health={}, values={}, priorTurns=[]) {
     ${data.goal_first&&state?chatAction('Review allowance','data-research-detail="allowance"'):''}
   </section>`;
   const setup=`<form id="research-start-form" class="agent-form research-plan-form"${data.goal_first?' data-research-window="goal-first"':''}><div class="research-plan-summary"><span class="eyebrow">PROPOSED RESEARCH</span><p data-research-plan-goal>${e(goal||'Add a focused research goal. Your full request remains saved in this case.')}</p><small data-research-plan-summary>${e(location||'Area still open')} · ${e(state?.depth||'standard')} depth · ${limitSummary}</small></div><label title="Optional number of distinct supplier options. Several pages from one company still count as one option.">Supplier options wanted<input name="target_supplier_count" type="number" min="1" max="100" value="${e(state?.target_supplier_count??(data.goal_first?'':5))}"></label><label>Sources to use<select name="source_mode">${[['all','All permitted sources'],['saved','Saved only'],['public','Public only'],['case','This case only'],['private','My private directory only']].map(([key,label])=>`<option value="${key}" ${key===(proposed?.source_mode||'all')?'selected':''}>${label}</option>`).join('')}</select></label><p class="small-note" data-research-mode-help>${e(researchModeHelp(proposed?.source_mode||'all'))}</p><section data-record-section id="research-search-preferences" data-area-needed="${!location&&proposed?.mode!=='overview'}" class="agent-task-details" ><h3 class="record-section-heading">Adjust goal, area or search preferences</h3><label>What are you looking for?<textarea name="goal" required minlength="10" maxlength="4000" rows="2">${e(goal)}</textarea></label><div class="agent-fields"><label>Service area · required for local suppliers<input name="location" minlength="2" maxlength="160" value="${e(location)}" placeholder="City or operating area"></label><label>Research depth<select name="depth">${[['quick','Quick'],['standard','Standard'],['deep','Deep']].map(([key,text])=>`<option value="${key}" ${key===(state?.depth||'standard')?'selected':''}>${text}</option>`).join('')}</select></label></div><div class="agent-fields"><label>Research purpose<select name="mode">${[['suppliers','Find suppliers'],['overview','Understand the market'],['company','Investigate a company']].map(([key,text])=>`<option value="${key}" ${key===(proposed?.mode||'suppliers')?'selected':''}>${text}</option>`).join('')}</select></label><label>Category<select name="category_group"><option value="">Choose if useful</option>${(health.research_categories||[]).map(name=>`<option ${name===proposed?.category_group?'selected':''}>${e(name)}</option>`).join('')}</select></label></div><label>Specific purchase<input name="specific_purchase" maxlength="240" value="${e(proposed?.specific_purchase||'')}" placeholder="For example: R6 Scholar research robot arms"></label>${location&&data.jurisdiction&&!/unconfirmed|unknown|unspecified|tbd/i.test(data.jurisdiction)?`<label class="small-note"><input name="area_override_confirmed" type="checkbox"> If I change the area, use it for this research only. Saved case area: ${e(data.jurisdiction)}.</label>`:''}<p class="small-note">A general market overview can leave the area open. Local availability needs supplier confirmation.</p></section><section data-record-section id="research-allowance-setup" class="agent-allowance-setup"><h3 class="record-section-heading">Research allowance · separate from your purchase budget</h3><p>Every search, page read and model request counts. The initial window includes source review and any re-review.</p><div class="agent-fields"><label>Maximum requests for this case<input name="max_requests" type="number" min="4" max="${state?200:40}" required value="${initialRequests}" ${state?'readonly':''}></label><label>Initial time · minutes<input name="minutes" type="number" min="1" max="${maxInitialResearchMinutes}" required value="${initialMinutes}" ${state?'readonly':''}></label></div><p class="small-note">AI input and output are capped. ${state?.price_rates?(state.price_rates.every(v=>Number(v)===0)?'Configured model/API rates are zero; local infrastructure costs remain separate.':'Configured AED rates support a cost estimate.'):'Current rates and allowances are checked before dispatch.'}</p></section><div class="agent-actions"><button type="submit" class="button button-primary" ${stopped||busy||intakeOnly||(selfServe&&!researchReady)?'disabled':''}>${connected?'Start research':'Review saved records'}</button><span class="small-note">${intakeOnly?'This workspace can save requests. Research runs are disabled.':selfServe&&!researchReady?'Review AI setup to start research.':'Requirements stay unchanged.'}</span></div><p class="form-error" role="alert" hidden></p></form>`;
-  const turns=state?.conversation||[];
+  const turns=researchVisibleTurns(state?.conversation||[]);
   const composerBlocked=busy||conversationReadOnly;
   const setupBlocked=!researchReady;
   const review=research?.report?.review;
@@ -470,18 +582,12 @@ export function renderResearch(data, health={}, values={}, priorTurns=[]) {
       ? `<div class="explore-run-note"><button class="text-button" type="button" data-agent-section="research-run-usage">Source review incomplete · ${e(review.completed_items ?? 0)} of ${e(review.total_items)} ↗</button></div>`
       : renderMessage('research',values,`<h3>${reviewStopped?'Source review stopped':e(stateNames[research.status]||'Research needs attention')}</h3>${reviewStopped?`<p>${e(review.completed_items??0)} of ${e(review.total_items)} statements checked. The saved leads are provisional.</p>`:''}${showReason?`<p>${e(research.reason)}</p>`:''}${!budgetHeld?`<p>${expired?'This run’s approval window ended.':'Your saved work and usage remain in this case.'}</p>`:''}<div class="chat-actions">${chatAction('Review the run','data-agent-section="research-run-usage"')}</div>`,{key:'research-attention-'+research.request_key+'-'+research.status,status:'failed'}) : '';
   const title=researchChatTitle(data,proposed?.specific_purchase||chat?.purchase,location||chat?.area);
-  const conversation=`<section class="research-conversation specialist-conversation" aria-labelledby="research-chat-title">
-    ${renderConversationHeading('research',
-      `<button type="button" class="button button-secondary" data-chat-work aria-controls="research-work-scroll" aria-expanded="true">Hide details</button>`,
-      title,{caseHeading:Boolean(data.goal_first),subtitle:data.goal_first?[location||chat?.area,
-        data.goal_first.confirmed_requirement_version?'Brief confirmed':'Working brief'].filter(Boolean).join(' · '):''})}
-    <div id="research-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved research conversation" tabindex="0">
-      ${priorTurns.map((turn,index)=>renderMessage('research',values,researchReply(turn.text),
-        {buyer:turn.role==='user',key:`explore-prior-${index}`})).join('')}
+  const messages=`
       ${chat?researchChatTurns(chat,values):turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):`${longGoal?renderMessage('research',values,researchReply(originalGoal),{buyer:true,label:'Your saved request',key:'research-saved-request'}):''}<div class="conversation-empty"><h3>Start with what you know.</h3><p>${longGoal?'Your full request is saved above. Write a focused instruction of up to 4,000 characters.':'Tell me what you want to research. I’ll ask only what changes the next useful step.'}</p></div>`}
       ${chat?renderResearchApproval(chat,values,stopped):''}
       ${renderResearchChatResult(data,values,{offerEvidence})}
       ${renderExploreOnline(data,values)}
+      ${renderWebSearch(data,values)}
       ${renderBrowserSearch(data,values)}
       ${!chat&&research?.status==='prepared'?renderMessage('research',values,chatAction('Review the research plan','data-agent-section="research-work-tools"',true),{key:'research-plan-next'}):''}
       ${busy?renderMessage('research',values,
@@ -490,16 +596,17 @@ export function renderResearch(data, health={}, values={}, priorTurns=[]) {
         {key:'explore-'+research.status}):''}
       ${attention}
       ${offerEvidence?renderExploreChoices():''}
+      ${freshSearch?researchEntryPending:''}
       ${chat&&!stopped?renderResearchSuggestions(chat,busy):''}
       ${freshSearch&&research?.report&&!researchLeads(data).length&&!data.research_online&&!data.research_browser_search
         ? renderExploreNextStep() : ''}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
-    </div>
-    ${chat?renderResearchChat(chat,stopped,busy):freshSearch?renderFreshSearchComposer():`<div class="agent-composer-dock">${showAssistance?renderAssistanceStatus(data.research_assistance?.blockers?{...data.research_assistance,blockers}:data.research_assistance):''}${selfServe&&searchScope&&!research?`<p class="small-note">Public index coverage: ${e(searchScope.purchase)} · ${e(searchScope.area)}. Other searches can use permitted saved records.</p>`:''} ${conversationReadOnly||reviewStopped&&(expired||budgetHeld)?`<p class="research-readonly">${conversationReadOnly?'Saved conversation · earlier findings remain available for review.':'This run is saved. A new search starts in a separate conversation.'}</p>`:`<form id="research-prepare-form" class="agent-composer">
+  `;
+  const composer=`${chat?renderResearchChat(chat,stopped,busy):freshSearch?renderNewResearchComposer({fresh:true}):`<div class="agent-composer-dock">${showAssistance?renderAssistanceStatus(data.research_assistance?.blockers?{...data.research_assistance,blockers}:data.research_assistance):''}${selfServe&&searchScope&&!research?`<p class="small-note">Public index coverage: ${e(searchScope.purchase)} · ${e(searchScope.area)}. Other searches can use permitted saved records.</p>`:''} ${conversationReadOnly||reviewStopped&&(expired||budgetHeld)?`<p class="research-readonly">${conversationReadOnly?'Saved conversation · earlier findings remain available for review.':'This run is saved. A new search starts in a separate conversation.'}</p>`:`<form id="research-prepare-form" class="agent-composer">
       <label class="sr-only" for="research-message">${turns.length?'Your reply or a correction':'What do you want to research?'}</label>
-      ${renderChatInput({id:'research-message',placeholder:'Add a detail or ask about the research…',disabled:composerBlocked,sendDisabled:composerBlocked||setupBlocked,value:!turns.length?goal:''})}
+      ${renderChatInput({id:'research-message',placeholder:'Message Supplier Intelligence…',disabled:composerBlocked,sendDisabled:composerBlocked||setupBlocked,value:!turns.length?goal:''})}
       <input name="region_suggestion" type="hidden" value="${e(health.regionSuggestion||state?.region_suggestion||'')}">
       ${intakeOnly?'<p class="small-note research-model-note">Your request is saved. This local workspace cannot run supplier research.</p>':!health.model_configured?'<p class="small-note research-model-note">AI is not connected. Set the goal and area directly in the research plan.</p>':''}<p class="form-error" role="alert" hidden></p></form>`}</div>`}
-  </section>`;
+  `;
   const requirements=data.requirements?.requirements||[];
   const matrix=state?.candidates?.length&&requirements.length?`<section class="editor-section"><h3>Evidence against the request</h3><div class="table-wrap"><table><thead><tr><th>Supplier</th><th>Requirement</th><th>What supports it</th></tr></thead><tbody>${state.candidates.flatMap(candidate=>requirements.map(requirement=>{const claim=(candidate.claims||[]).find(item=>item.claim_key===requirement.key);return `<tr><td>${e(candidate.name)}</td><td>${e(requirement.label)}${requirement.mandatory?' · required':''}</td><td>${claim?`${e(claim.statement)} <button type="button" class="text-button" data-research-source="${e(claim.source_id)}">Source →</button><small>${e(claim.evidence_state==='supplier_stated'?'Supplier statement; qualification still required':'Unverified interpretation')}</small>`:'Unknown · needs appropriate evidence'}</td></tr>`;})).join('')}</tbody></table></div></section>`:'';
   const candidates=state?.candidates||[];
@@ -515,12 +622,7 @@ export function renderResearch(data, health={}, values={}, priorTurns=[]) {
   const plan=chat?'':!research||research.status==='needs_detail'?`${outline}<section data-record-section id="research-goal-setup" class="agent-setup"><h3 class="record-section-heading">Know the details? Set the goal directly</h3>${setup}</section>`:research.status==='prepared'?`<section class="research-plan-review"><h3>Review, then start</h3>${setup}</section>`:!active?`<section data-record-section id="research-goal-setup" class="agent-setup"><h3 class="record-section-heading">Review goal or start a fresh plan</h3>${setup}</section>`:'';
   const progress=activity.length?`<section class="research-progress"><div class="research-section-top"><h3>Research steps</h3><button type="button" class="text-button" data-research-detail="activity">Full record →</button></div><ol class="research-steps">${activity.map(researchStep).join('')}</ol><p class="small-note">Actual requests and saved decisions.</p></section>`:'';
   const questions=state?.open_points?.length?`<section class="research-open-questions"><h3>What needs checking</h3>${state.open_points.map(point=>`<p><strong>${e(point.question)}</strong><small>${e({buyer:'You',supplier:'Supplier',public_source:'Further research'}[point.owner]||point.owner)} · ${e(point.next_action)}</small></p>`).join('')}</section>`:'';
-  return `<div class="agent-focus-layout unified-chat-layout explore-chat-layout texting-conversation">${conversation}<aside class="agent-work-column agent-sheet" id="research-work-scroll" data-sheet-view="research-sources" data-chat-side-panel aria-label="Research details" tabindex="0">
-    <nav class="sheet-navigation explore-details-nav" aria-label="Research details sections">
-      <button type="button" data-agent-section="research-sources" aria-current="page">Sources</button>
-      <button type="button" data-agent-section="research-run-usage">Run &amp; usage</button>
-    </nav>
-    <div class="sheet-viewport">
+  const details=`
     <section id="research-inline-inspection" class="research-inline-inspection sheet-inspection" aria-label="Source and research details" hidden><button type="button" class="sheet-back" data-research-close>← Back to details</button><div id="research-inspection-content"></div></section>
     <div id="research-work-content">${renderResearchSources(data)}${renderResearchUsage(data,!chat&&!freshSearch&&!conversationReadOnly?interpretationLimits:null)}${renderOnlineDetails(data.research_online)}<div data-research-record hidden>${renderResearchReport(research?.report)}${!research?.report&&state?.findings?.length?`<section data-record-section><h3 class="record-section-heading">Saved exact quotations</h3>${state.findings.map(f=>`<blockquote>${e(f.statement)}</blockquote>${chatAction('View source',`data-research-source="${e(f.source_id)}"`)}`).join('')}</section>`:''}${research?.report?'<section data-record-section class="research-case-controls"><h3 class="record-section-heading">Case candidate controls and action record · separate from the leads above</h3>':''}${renderWorkingSheet(data,'research',null,health).replace('</section>',renderResearchOrder(data,{compact:true})+'</section>')}${research?.report?'</section>':''}</div><section id="research-work-tools" class="sheet-view sheet-tools" data-sheet-view hidden>${sheetBack('research')}<h3>Review your research</h3>
     ${health.search?.provider==='replay'?'<p class="small-note fixture-label"><strong>Hypothetical / development replay</strong> · test responses and sources; no live research claimed.</p>':''}
@@ -535,7 +637,11 @@ export function renderResearch(data, health={}, values={}, priorTurns=[]) {
     <div class="research-resources">${state?.discovery_mode==='supplier_index'?`<section class="editor-section"><h3>Discovery coverage</h3><p>Own supplier index · trusted hubs and wider-web archives</p><p class="small-note">${e(state.index_coverage?.limitation||'Pilot coverage is limited; an indexed result needs current evidence.')}</p>${state.source_notice?`<p>${e(state.source_notice)}</p>`:''}</section>`:''}${!active?progress:''}${saved}
 <section data-record-section id="research-manual-search" class="agent-manual"><h3 class="record-section-heading">Run a specific search</h3><form id="agent-research-form" class="agent-form"><label>Search terms<textarea name="query" minlength="3" maxlength="2000" rows="2" required>${e(data.category+' suppliers '+location)}</textarea></label><p class="small-note">Uses the same case allowance. Pause active research first.</p><button class="button button-secondary" type="submit" ${busy||findingsReadOnly?'disabled':''}>Search available source</button><p class="form-error" role="alert" hidden></p></form>${(data.activity||[]).filter(a=>a.event_type==='market_search_completed').slice(0,3).map(a=>`<article><h4>${e(a.detail.query)}</h4><p>${e(a.detail.limitation||'Search excerpts remain unqualified.')}</p>${(a.detail.candidates||[]).map((c,i)=>`<div class="agent-saved-row"><div><strong>${e(c.name)}</strong><p>${e(c.passage)}</p></div><button type="button" class="text-button" data-research-result="${e(a.id)}" data-candidate-index="${i}" ${stopped||!c.passage?'disabled':''}>Add candidate with source</button></div>`).join('')}</article>`).join('')}</section>
     ${renderResearchOrder(data)}${methods}</div></section>
-    </div></div></aside></div>`;
+    </div>`;
+  return renderResearchLayout({
+    messages, composer, details, title,
+    context:data.goal_first?[location||chat?.area, data.goal_first.confirmed_requirement_version?'Brief confirmed':'Working brief'].filter(Boolean).join(' · '):'',
+  });
 }
 
 export function researchSource(data, sourceId) {
@@ -590,11 +696,12 @@ export function researchActivity(data) {
     ${renderRunCoverage(research?.state?.report_retrieval?.pools)}
     ${queries.size?`<section><h3>Search terms</h3><ol class="research-history-queries">${[...queries.keys()].map(query=>`<li>${e(query)}</li>`).join('')}</ol></section>`:''}
     ${steps.length?`<section><header class="research-history-meta"><h3>Steps</h3>${cost?`<small>${cost}</small>`:''}</header><ol class="research-history-steps">${steps.join('')}</ol></section>`:'<p>No actions recorded yet.</p>'}
+    ${renderOnlineRunHistory(data.research_online,data.research_web_search)}
     ${notices.length?`<section class="research-history-notes"><h3>Run notes</h3>${notices.map(notice=>`<p>${e(notice)}</p>`).join('')}</section>`:''}
   </div>`;
 }
 
 export function researchAllowance(data) {
   const r=data.research,l=r.state.limits;
-  return `<div class="agent-source"><h2>Research allowance</h2><p>This limits research work. Your purchase budget is separate. Earlier usage and uncertain requests remain counted.</p>${researchWindowContext(data)}<dl><div><dt>Requests</dt><dd>${r.usage.requests} / ${l.max_requests}</dd></div><div><dt>AI input/output units</dt><dd>${r.usage.model_units} / ${l.max_model_units}</dd></div><div><dt>Search credits</dt><dd>${r.usage.tool_credits} / ${l.max_tool_credits}</dd></div><div><dt>Cost</dt><dd>${r.usage.cost_aed==null?'Unavailable · AED prices need configuration':e(r.usage.cost_aed)+' AED'} · ${!r.usage.requests?'no requests made':r.usage.estimated?'includes retained estimates':'reported usage'}</dd></div></dl><p>Discovery leaves room for final evidence review. Every paid request is reserved before it starts. An in-flight request may finish after a pause. Repeated or interrupted work does not get a new free allowance.</p>${data.status==='stopped'?'':`<form id="research-allowance-form" class="agent-form"><h3>Confirm an increase</h3><p>Only confirm if you want Saqr to be allowed to do more research. This does not start it automatically.</p><label>New case request limit<input name="max_requests" type="number" min="${l.max_requests}" max="200" value="${Math.min(200,l.max_requests+8)}" required></label><label>Additional minutes<input name="additional_minutes" type="number" min="0" max="15" value="2" required></label>${r.state.price_rates?`<label>Maximum cost in AED<input name="max_cost_aed" type="number" step="0.01" min="${l.max_cost_aed||'0.01'}" max="500" value="${e(l.max_cost_aed||'')}"></label>`:''}<label>Why is more research useful?<textarea name="reason" rows="2" minlength="3" maxlength="500" required></textarea></label><button type="submit" class="button button-primary">Confirm allowance increase</button><p class="form-error" role="alert" hidden></p></form>`}</div>`;
+  return `<div class="agent-source research-allowance-detail"><h2>Research allowance</h2><p>This allowance covers research. Your purchase budget is separate.</p>${researchWindowContext(data)}<dl><div><dt>Requests</dt><dd>${r.usage.requests} / ${l.max_requests}</dd></div><div><dt>AI input/output units</dt><dd>${r.usage.model_units} / ${l.max_model_units}</dd></div><div><dt>Search credits</dt><dd>${r.usage.tool_credits} / ${l.max_tool_credits}</dd></div><div><dt>Cost</dt><dd>${r.usage.cost_aed==null?'Unavailable · AED prices need configuration':e(r.usage.cost_aed)+' AED'} · ${!r.usage.requests?'no requests made':r.usage.estimated?'includes retained estimates':'reported usage'}</dd></div></dl><p class="small-note">Earlier and uncertain requests stay counted. A request already in flight can finish after a pause.</p>${data.status==='stopped'?'':`<form id="research-allowance-form" class="agent-form"><h3>Confirm an increase</h3><p>Only confirm if you want Saqr to be allowed to do more research. This does not start it automatically.</p><label>New case request limit<input name="max_requests" type="number" min="${l.max_requests}" max="200" value="${Math.min(200,l.max_requests+8)}" required></label><label>Additional minutes<input name="additional_minutes" type="number" min="0" max="15" value="2" required></label>${r.state.price_rates?`<label>Maximum cost in AED<input name="max_cost_aed" type="number" step="0.01" min="${l.max_cost_aed||'0.01'}" max="500" value="${e(l.max_cost_aed||'')}"></label>`:''}<label>Why is more research useful?<textarea name="reason" rows="2" minlength="3" maxlength="500" required></textarea></label><button type="submit" class="button button-primary">Confirm allowance increase</button><p class="form-error" role="alert" hidden></p></form>`}</div>`;
 }

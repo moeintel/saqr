@@ -88,6 +88,11 @@ class SupplierIndex:
 
     def admission_current(self, document, profile, *, connection=None):
         binding=(document.get('discovery') or {}).get('admission_version')
+        if profile.get('case_discovered'):
+            from saqr.workflows.case_web_sources import admission_version, allowed_page
+            _, config = self.configuration(connection)
+            return bool(binding and allowed_page(config, document['url']) and binding == admission_version(
+                config, SourceProfile.model_validate(profile)))
         if not binding:return True
         try:
             current=self.public_admission(document['url'],source_id=profile['id'],source_version=profile['version'],
@@ -142,10 +147,11 @@ class SupplierIndex:
             [(document_id,supplier_id,str(offset),text) for offset,text in passages(document.text)])
         return document_id
 
-    def search(self, query, *, category, area, language='en', fixture=False, limit=8, ids=None):
+    def search(self, query, *, category, area, language='en', fixture=False, limit=8, ids=None, require_all=False):
         terms = list(dict.fromkeys(re.findall(r'[^\W_]{3,}',query.casefold())))[:32]
         if not terms: return []
-        match = ' OR '.join('"'+word+'"' for word in terms)
+        joiner = ' AND ' if require_all else ' OR '
+        match = joiner.join('"'+word+'"' for word in terms)
         restriction = ' AND d.id IN (SELECT value FROM json_each(?))' if ids is not None else ''
         with self.database.read_snapshot() as connection:
             rows = connection.execute('''WITH ranked AS MATERIALIZED (SELECT d.*,p.locator,p.text AS passage,bm25(index_passages) AS rank,
@@ -165,7 +171,10 @@ class SupplierIndex:
                 if row['id'] in seen: continue
                 seen.add(row['id'])
                 doc=read_json(row['document_json']); profile=read_json(row['profile_json'])
-                checked=doc.get('checked_at') if self.admission_current(doc,profile) else None
+                admitted = self.admission_current(doc, profile, connection=connection)
+                if profile.get('case_discovered') and not admitted:
+                    continue
+                checked = doc.get('checked_at') if admitted else None
                 age=(datetime.now(UTC)-datetime.fromisoformat(checked).replace(tzinfo=datetime.fromisoformat(checked).tzinfo or UTC)).total_seconds()/86400 if checked else None
                 hits.append({**doc,'id':row['id'],'supplier_id':row['supplier_id'], 'passage':row['passage'],'locator':row['locator'],
                     'source_id':row['source_id'],'source_version':row['source_version'],'content_hash':row['content_hash'],
@@ -205,7 +214,9 @@ class SupplierIndex:
             result=[];size=0
             for row in rows:
                 doc=read_json(row['document_json']);profile=read_json(row['profile_json'])
-                if not self.admission_current(doc,profile):
+                if not self.admission_current(doc, profile, connection=connection):
+                    if profile.get('case_discovered'):
+                        continue
                     raise ValueError('Public source admission changed; review a new investigation before vector reuse')
                 size+=len(doc['text'].encode())
                 if len(result)>=5000 or size>67108864:raise EncoderUnavailable('Permitted public inventory exceeds finite vector input allowance')

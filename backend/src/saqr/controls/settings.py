@@ -289,8 +289,8 @@ class SettingsService:
             # An activated source list replaces the prior access set atomically.
             profiles = index_config.sources + index_config.case_online_sources
             admitted_ids = {profile.id for profile in profiles}
-            for source in connection.execute('SELECT id FROM index_sources WHERE active=1').fetchall():
-                if source['id'] not in admitted_ids:
+            for source in connection.execute('SELECT id,profile_json FROM index_sources WHERE active=1').fetchall():
+                if source['id'] not in admitted_ids and not read_json(source['profile_json']).get('case_discovered'):
                     connection.execute('UPDATE index_sources SET active=0 WHERE id=?',(source['id'],))
             for profile in profiles:
                 SupplierIndex(self.database).save_profile(profile, actor=principal_id, connection=connection)

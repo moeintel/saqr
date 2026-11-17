@@ -63,7 +63,7 @@ from saqr.controls.mandate import validate_action
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
 from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
 from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer, ResearchCollectionRequest
-from saqr.workflows import research_chat, research_online
+from saqr.workflows import research_chat, research_online, research_web_search
 from saqr.contracts.supplier_index import CollectionJob, CollectionControl
 from saqr.contracts.retrieval import EmbeddingBuild, EmbeddingBuildControl
 from saqr.contracts.tender import TenderAssessment
@@ -1284,7 +1284,8 @@ def create_app(
 
     @app.put("/api/cases/{case_id}/authority")
     def revise_authority(
-        case_id: str, payload: AuthorityRevision, repository: Repo
+        case_id: str, payload: AuthorityRevision, repository: Repo, request: Request,
+        background_tasks: BackgroundTasks,
     ) -> dict[str, Any]:
         version = repository.revise_authority(
             case_id,
@@ -1293,6 +1294,12 @@ def create_app(
             payload.reason,
             payload.expected_version,
         )
+        if payload.mandate.public_research and research_chat_available(case_id, request.state.principal.id):
+            actor = request.state.principal.id
+            collection = SupplierCollection(database, reader=getattr(app.state, 'online_collection_reader', None))
+            background_tasks.add_task(research_online.continue_saved_search, repository, case_id, actor, collection)
+            if payload.mandate.public_research.discover_web:
+                background_tasks.add_task(research_web_search.run, repository, case_id, actor, collection=collection)
         return {"authority_version": version, "case": repository.get_case_view(case_id)}
 
     @app.post('/api/cases/{case_id}/operating-budget/{reservation_id}/reconcile')
@@ -1349,6 +1356,7 @@ def create_app(
                     research['label'] = research['blockers'][0]['title']
                 view['research_chat'] = research_chat.project(repository, case_id, flow.model, actor)
                 view['research_online'] = research_online.project(repository, view, actor)
+                view['research_web_search'] = research_web_search.project(repository, view, actor)
                 view['research_browser_search'] = research_online.browser_search_available(repository, view, actor)
             from saqr.workflows.goal_runner import GoalRunner
             view['goal_first'] = GoalRunner(flow).project(case_id, request.state.principal.id, view)
@@ -1536,7 +1544,14 @@ def create_app(
         require_research_chat(case_id, request.state.principal.id)
         result = research_chat.approve(flow, case_id, request.state.principal.id, payload)
         if result['status'] in {'queued', 'running'} and not result.get('idempotent'):
+            actor = request.state.principal.id
             background_tasks.add_task(flow.research.drive, case_id)
+            if flow.repository.require_case(case_id)['mandate'].get('public_research'):
+                collection = SupplierCollection(database, reader=getattr(app.state, 'online_collection_reader', None))
+                background_tasks.add_task(
+                    research_online.continue_saved_search, flow.repository, case_id, actor, collection,
+                )
+                background_tasks.add_task(research_web_search.run, flow.repository, case_id, actor, collection=collection)
         return result
 
     @app.post('/api/cases/{case_id}/agents/research/chat/online')

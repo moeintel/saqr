@@ -32,7 +32,8 @@ test('Brief creates sourcing cases while specialists keep their own task entry',
     const html=renderAgentLobby([],stage,{}, {goal_first_entry:true});
     assert.match(html,new RegExp(`data-agent-new="${stage}"`));
     assert.match(html,new RegExp(`data-agent-existing="${stage}"`));
-    assert.match(html,/id="agent-direct-form"[^>]*data-specialist-entry/);
+    assert.equal((html.match(/id="agent-direct-form"/g)||[]).length,1);
+    assert.match(html,stage==='research' ? /id="agent-direct-form"[^>]*data-research-entry/ : /id="agent-direct-form"[^>]*data-specialist-entry/);
     if(stage!=='brief')assert.doesNotMatch(html,/New sourcing case|Start a sourcing case/);
   }
   assert.match(renderAgentLobby([],'research'),/id="agent-direct-form"/);
