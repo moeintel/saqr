@@ -258,6 +258,75 @@ def test_empty_template_reports_real_missing_inputs_without_fake_rows():
     assert result['independent_labels_verified'] is result['native_permissions_verified'] is result['promoted'] is False
 
 
+def test_r6_intake_requires_abu_dhabi_and_preserves_quote_trigger():
+    data = json.loads((benchmark.HERE / 'benchmark-templates/r6-scholar/intake.json').read_text())
+    assert benchmark.check(data)['template_structurally_valid']
+    data['requests'] = [{
+        'request_id': 'r6-1', 'family_id': 'r6-family', 'near_duplicate_group': 'r6-family',
+        'split': 'dev', 'original_request': 'Source two R6 Scholar arms',
+        'location': 'Abu Dhabi', 'order_quantity': 2,
+        'delivery_and_commissioning_window': '42 days from purchase order receipt',
+    }]
+    result = benchmark.labels(data)
+    assert result['benchmark_scope'] == benchmark.R6_SCOPE
+    assert result['queries'][0]['request_context']['delivery_and_commissioning_window'] == '42 days from purchase order receipt'
+    data['requests'][0]['location'] = 'Dubai'
+    with pytest.raises(ValueError, match='Abu Dhabi scope'):
+        benchmark.labels(data)
+
+
+def test_r6_labels_cannot_run_against_the_legacy_native_snapshot(hybrid, repository):
+    case, labels = frozen(repository, hybrid)
+    labels['benchmark_scope'] = benchmark.R6_SCOPE
+    for query in labels['queries']:
+        query['request_context'] = {'location': 'Abu Dhabi'}
+    with pytest.raises(ValueError, match='Frozen index scope'):
+        native.evaluate(repository.database.path, labels, Scorer().manifest.model_dump(),
+                        case_id=case, actor=OWNER, only_method='A_current_bm25')
+    with pytest.raises(ValueError, match='Frozen index scope'):
+        benchmark.review_pack(repository.database.path, labels, OWNER, case, 41)
+
+
+def test_r6_snapshot_delivers_native_sources_to_review_and_bm25(hybrid, repository):
+    from saqr.controls.access import AccessService
+    from saqr.storage.database import json_text, read_json
+    from saqr.storage.supplier_index import SupplierIndex
+    from test_supplier_index import document, profile
+
+    db, _, _, config_id = hybrid
+    scope = benchmark.R6_SCOPE
+    index_scope = {key: scope[key] for key in ('category', 'area', 'language')}
+    index_scope['purchase'] = scope['service']
+    config = read_json(db.fetch_one('SELECT config_json FROM operating_config_versions WHERE id=?', (config_id,))['config_json'])
+    config['integrations']['supplier_index'] = index_scope
+    db.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?', (json_text(config), config_id))
+    case = repository.create_case(title='R6 Scholar fixture', description='Offline native-scope check',
+        category=scope['category'], jurisdiction=scope['area'], language=scope['language'],
+        mandate={'allowed_actions': [], 'purchase_authority': False}, completion={}, requirements=[],
+        unresolved=[], data_label='development_fixture')
+    AccessService(db).grant_case(OWNER, case, 'owner', granted_by='offline-test')
+    index = SupplierIndex(db)
+    profile(index, 'r6-hub', **index_scope)
+    index.publish('r6-hub', document(url='https://robotics.example.com/catalog', title='Fixture Robotics',
+        supplier_name='Fixture Robotics', supplier_website='https://robotics.example.com/',
+        text='Fixture Robotics supplies R6 Scholar robot arms with commissioning in Abu Dhabi.'))
+    native_id = db.fetch_one("SELECT id FROM index_documents WHERE source_id='r6-hub'")['id']
+    labels = {
+        'schema_version': 'native-reranking-v1', 'reuse_basis': 'Fictional offline test only',
+        'primary_base': 'bm25', 'split': 'dev', 'benchmark_scope': scope,
+        'sources': {native_id: {'supplier_id': 'r6-test', 'pool': 'public_index'}},
+        'queries': [{'id': 'r6', 'family_id': 'r6', 'near_duplicate_group': 'r6', 'split': 'dev',
+                     'text': 'R6 Scholar robot arms', 'request_context': {'location': 'Abu Dhabi'},
+                     'judgments': {'internal_directory': {}, 'public_index': {'r6-test': 3}}}],
+    }
+    pack, _ = benchmark.review_pack(db.path, labels, OWNER, case, 41)
+    assert [item['sources'][0]['native_source_id'] for item in pack['items']] == [native_id]
+    report = native.evaluate(db.path, labels, Scorer().manifest.model_dump(), case_id=case, actor=OWNER,
+                             only_method='A_current_bm25')
+    assert any(native_id in row['tool_native_ids'] for row in report['rows'])
+    assert report['original_snapshot_unchanged'] and not report['promoted']
+
+
 def intake():
     data=template(); data['reuse_basis']='Human permitted benchmark test input'
     data['requests']=[{'request_id':'q','original_request':'Event photography','request_origin':'actual','family_id':'family','near_duplicate_group':'duplicate','split':'dev','location':'Dubai','must_haves':['photo']}]

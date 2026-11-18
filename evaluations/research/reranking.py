@@ -28,6 +28,7 @@ from saqr.workflows.reranking import RerankingSession,prepare,source_candidates,
 from saqr.workflows.research_retrieval import select_passages
 from hybrid_search import metrics,clustered_interval,window_lexical
 from benchmark_metrics import delivery_diagnostics,comparisons
+from benchmark import label_scope, require_frozen_scope
 
 POOLS=('internal_directory','public_index')
 
@@ -46,6 +47,7 @@ def implementation_digest():
 def validate(data):
     def text(value,limit=2000):return isinstance(value,str) and bool(value.strip()) and len(value)<=limit
     if not isinstance(data,dict) or data.get('schema_version')!='native-reranking-v1' or not text(data.get('reuse_basis')):raise ValueError('Supply a permitted native-reranking-v1 label snapshot')
+    declared_scope = label_scope(data)
     try:json.dumps(data,allow_nan=False)
     except (TypeError,ValueError) as exc:raise ValueError('Use finite JSON label values') from exc
     if data.get('primary_base') not in ('bm25','hybrid'):raise ValueError('Freeze one primary base using development data')
@@ -59,6 +61,10 @@ def validate(data):
     registries=[{}, {}, {}];ids=set()
     for q in data['queries']:
         if not isinstance(q,dict) or q.get('split') not in ('dev','test') or not text(q.get('text')) or any(not text(q.get(k)) for k in ('id','family_id','near_duplicate_group')):raise ValueError('Use bounded native queries and grouped splits')
+        if 'benchmark_scope' in data:
+            context = q.get('request_context')
+            if not isinstance(context, dict) or context.get('location') != declared_scope['area']:
+                raise ValueError('Every declared benchmark query must match its request location')
         if q['id'] in ids:raise ValueError('Duplicate query ID')
         ids.add(q['id'])
         for key,registry in zip((q['family_id'],q['near_duplicate_group'],' '.join(q['text'].casefold().split())),registries,strict=True):
@@ -184,8 +190,7 @@ def evaluate(snapshot,labels,manifest,*,case_id,actor,scorer=None,embedding_mani
         db=Database(target);repo=CaseRepository(db);case=repo.require_case(case_id);directory=InternalDirectory(db,actor)
         if case['status']=='stopped' or case_id not in directory._case_ids(actor,operate=True):raise PermissionError('Use an active permitted frozen case')
         index=SupplierIndex(db);_,scope=index.configuration();fixture=case['data_label']=='development_fixture'
-        if (scope.category,scope.area,scope.language)!=('Marketing & Media','Dubai','en'):raise ValueError('Frozen scope is outside the reviewed English pilot')
-        if (case['category'],case['jurisdiction'],case['language'])!=(scope.category,scope.area,scope.language):raise ValueError('Frozen case scope needs explicit pilot confirmation')
+        require_frozen_scope(labels, scope, case)
         setup=perf_counter()
         if selected & {'C_bm25_reranked','E_hybrid_reranked'}:scorer=scorer or local_reranker(manifest,deadline=monotonic()+5)
         if selected & {'B_bm25_common','C_bm25_reranked','D_hybrid_common','E_hybrid_reranked'}:

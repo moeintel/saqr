@@ -52,7 +52,7 @@
   const pdfFilename=file=>pdfDownloadNames[file.href]||file.filename;
   const implementationPdf={href:'/api/documentation/docs/reference/fall-2026/saqr-fall-2026-final.pdf',filename:'saqr-fall-2026-final.pdf',title:'Download Fall 2026 Final Proposal · 19 A4 pages'};
   const assignmentPdf={...implementationPdf,filename:'saqr-aip-assignment-2.pdf',title:'Download AIP Assignment #2 PDF · 19 A4 pages'};
-  const aixoraPdf={href:'/src/ai-project/assets/aixora/demand-capacity/AIXORA_Capstone_Proposal.pdf?v=20261108-cover-16',filename:'AIXORA_Capstone_Proposal.pdf',title:'Download AIXORA proposal PDF · Cover + 6 A4 pages'};
+  const aixoraPdf={href:'/src/ai-project/assets/aixora/demand-capacity/AIXORA_Capstone_Proposal_AI_Compute_Economics_r2.pdf?v=20261109-pitch-r2-pdf',filename:'AIXORA_Capstone_Proposal.pdf',title:'Download AIXORA proposal PDF · Cover + 6 A4 pages'};
   const pendingDownloads=new WeakMap();
   const academicPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-academic-plan.pdf',filename:'autonomous-sourcing-academic-plan.pdf'};
   const productionPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf',filename:'autonomous-sourcing-ai-in-production-proposal.pdf'};

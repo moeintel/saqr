@@ -101,7 +101,7 @@ export function academicRunPayload(values, allowedJobs = []) {
 }
 export const architecture = {
   source: 'docs/reference/fall-2026/saqr-fall-2026-final.pdf',
-  sha256: 'd7e8c7dcddec6b6dfd86b690466e0e3560986c5c5b02ad03362e94679e21c014',
+  sha256: 'a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8',
   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
   roles: Object.entries(ROLE_CONTRACT.roles).map(([role, capabilities]) => [
     ROLE_CONTRACT.labels[role], capabilities.map(capability => ROLE_CONTRACT.capability_labels[capability]).join('; '),

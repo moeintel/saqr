@@ -1,0 +1,26 @@
+{
+  "recorded": "2026-11-17",
+  "userInstruction": "yeah update the MAAI7601 proposal and benchmark protocol to R6 Scholar too, keep the same retrieval comparisons, then continue the goal",
+  "previous": {
+    "docs/assessments/applied_nlp/proposal-draft.md": {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/proposal-draft.md",
+      "sha256": "7167e695af9ebad6281a3a6ed43e211d074a61fc23682e315c26118202e8af70"
+    },
+    "evaluations/nlp/protocol.json": {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/protocol.json",
+      "sha256": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973"
+    }
+  },
+  "approvedBenchmarkScope": {
+    "service": "R6 Scholar robot arms",
+    "category": "Research Robotics",
+    "area": "Abu Dhabi",
+    "language": "en"
+  },
+  "retrievalMethods": [
+    "BM25 common passages",
+    "hybrid BM25 + MiniLM encoder",
+    "same hybrid + TinyBERT reranker",
+    "same hybrid + MiniLM cross-encoder reranker"
+  ]
+}

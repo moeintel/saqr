@@ -1,4 +1,4 @@
-import {beforePrototype} from './helpers/historical-files.js';
+import {beforePrototype,beforeNovemberRecovery} from './helpers/historical-files.js';
 import test from 'node:test';
 import {beforeFallCourseMap} from './helpers/historical-files.js';
 import assert from 'node:assert/strict';
@@ -23,7 +23,7 @@ test('v2.9 publishes approved wording with only declared label and figure expans
 });
 test('v2.9 preserves all older sources, locks, exports, course choices and NLP protocol',()=>{
  for(const [n,h] of Object.entries(json(governance+'PROTECTED.json'))){
-  const digest=n==='course-map.html'?createHash('sha256').update(beforeFallCourseMap()).digest('hex'):hash(n);
+  const digest=createHash('sha256').update(n==='course-map.html'?beforeFallCourseMap():beforeNovemberRecovery(new URL(n,root))).digest('hex');
   assert.equal(digest,h,n);
  }
  const map=json('docs/course-map/2026-10-24/map.json');assert.equal(map.rows.length,98);

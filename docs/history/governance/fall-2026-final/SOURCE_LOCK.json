@@ -1,9 +1,9 @@
 {
-  "recorded": "2026-11-14",
+  "recorded": "2026-11-17",
   "title": "Saqr Fall 2026 Final Proposal",
-  "status": "Sole approved Saqr proposal authority. AI in Production studies fictional R6 Scholar sourcing. Submission and faculty acceptance are unconfirmed.",
+  "status": "Sole approved Saqr proposal authority. Applied NLP and AI in Production study fictional R6 Scholar sourcing in separate evaluations. Submission and faculty acceptance are unconfirmed.",
   "canonicalPath": "docs/reference/fall-2026/saqr-fall-2026-final.pdf",
-  "canonicalSha256": "d7e8c7dcddec6b6dfd86b690466e0e3560986c5c5b02ad03362e94679e21c014",
+  "canonicalSha256": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8",
   "pages": 19,
   "architectureAnnex": {
     "firstPhysicalPage": 13,
@@ -58,8 +58,29 @@
   },
   "editableSource": "docs/reference/fall-2026/source/fall-2026-final-reader/proposal.html",
   "predecessor": {
-    "pdf": "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/saqr-fall-2026-final.pdf",
-    "sourceLock": "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/SOURCE_LOCK.json",
-    "sha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1"
+    "pdf": "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/saqr-fall-2026-final.pdf",
+    "sourceLock": "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/SOURCE_LOCK.json",
+    "editableSource": "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/proposal.html",
+    "sha256": "d7e8c7dcddec6b6dfd86b690466e0e3560986c5c5b02ad03362e94679e21c014"
+  },
+  "nlpStudy": {
+    "domain": "Fictional R6 Scholar research robot arms",
+    "location": "Abu Dhabi, UAE",
+    "language": "English",
+    "retrievalArms": [
+      "BM25",
+      "Hybrid",
+      "Hybrid + TinyBERT",
+      "Hybrid + MiniLM"
+    ],
+    "requestFamilies": {
+      "development": 20,
+      "heldOut": 30,
+      "groupedParaphrasesPerFamily": 2
+    },
+    "quotationInterpretation": [
+      "Direct",
+      "Source-constrained"
+    ]
   }
 }

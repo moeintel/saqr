@@ -1,5 +1,9 @@
 # Saqr operating and recovery runbook
 
+## Recovered approved study and presentation sources
+
+The 19 November reconciliation restores previously approved R6 study preparation and AIXORA presentation assets. It grants no new runtime allowance. Use `evaluations/research/benchmark.py init` for the R6 Scholar preparation template; the earlier photography example remains explicit legacy material. Preparation does not run a model or independent study. Tests in `tests/integration/test_r6_quote_assets.py` exercise fictional quotes locally with no supplier delivery. Preserve the original Desktop checkout and private recovery bundle until reconciliation is accepted; [REVIEW.json](history/governance/branch-reconciliation-2026-11-19/REVIEW.json) records what was recovered and excluded.
+
 The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex specifies the selected MoVA serving route and its acceptance checks. Consult [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) for remaining evidence. Any integration rehearsal requires its own finite operating approval and verified source permissions.
 
 ## Set the case’s Working limits once

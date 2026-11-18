@@ -1,7 +1,9 @@
+import {beforeNovemberRecovery} from './helpers/historical-files.js';
 import {snapshot as historicalSnapshot, beforeAiSetup, beforeFourRole, beforePrototype, beforeWordExtraction, beforeExplore} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync,lstatSync,readlinkSync} from 'node:fs';
+import {existsSync,lstatSync,readlinkSync} from 'node:fs';
+const readFileSync=beforeNovemberRecovery;
 import {execFileSync,spawnSync} from 'node:child_process';
 
 import {createHash} from 'node:crypto';

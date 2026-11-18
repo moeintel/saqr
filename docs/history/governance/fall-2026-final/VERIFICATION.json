@@ -1,51 +1,36 @@
 {
+  "recorded": "2026-11-17",
   "status": "verified",
-  "origin": "http://localhost:4363",
-  "releaseRestarted": false,
-  "pdfSha256": "d7e8c7dcddec6b6dfd86b690466e0e3560986c5c5b02ad03362e94679e21c014",
-  "sourceLockSha256": "24059b817d897be73f99c7509d97bd9749d958dfc42fd842429af5faa94d09af",
-  "pdfBytes": 7483872,
-  "range": 206,
-  "case": {
-    "case": "case_565533d135c447fc",
-    "decision": "decision_e19629936d5840e0",
-    "rfq": [
-      [
-        "draft_d821f0e1b54549e4",
-        "proposed",
-        null
-      ]
-    ],
-    "counts": {
-      "outbox": 0,
-      "modelCalls": 21,
-      "outboundMessages": 0
-    },
-    "runtime": "draining"
-  },
-  "verifiedOrigins": [
-    "http://localhost:4363",
-    "http://127.0.0.1:4363"
-  ],
+  "pdfSha256": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8",
+  "sourceLockSha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33",
   "pdfPages": 19,
   "annexPhysicalPages": [
     13,
     19
   ],
   "changedContentPages": [
-    5,
-    10,
-    11,
-    13,
-    16,
-    19
+    9
   ],
+  "visualDelta": "At 85 dpi, only the revised §6.1 sentence changed. All other pages were pixel identical.",
+  "pdfTextDelta": "Only the §6.1 benchmark-domain sentence changed.",
+  "verifiedOrigins": [
+    "http://localhost:4363",
+    "http://127.0.0.1:4363"
+  ],
+  "range": 206,
+  "releaseRestarted": false,
+  "sampleRFQ": "Proposed and unsent",
+  "goal": {
+    "updatedInPlace": true,
+    "status": "blocked",
+    "existingProgressRetained": true
+  },
   "checks": {
     "documentationTestsPassed": 27,
-    "webTestsPassed": 1138,
+    "webTestsPassed": 1143,
     "webSyntax": "passed",
     "webBuild": "passed",
     "journeyMap": "passed",
-    "oldPdfAndLock": "preserved"
+    "predecessorPdfEditableSourceAndLock": "preserved"
   }
 }

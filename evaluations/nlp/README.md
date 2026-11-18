@@ -1,10 +1,10 @@
 # Applied NLP evaluation tools
 
-`protocol.json` is the adopted study definition. Real historical files, independent review and the exact served K2 revision remain pending. No real inference or held-out result has been produced by this adoption.
+`protocol.json` defines the R6 Scholar study in Abu Dhabi. Permitted source files, independent review and the exact served K2 revision remain pending. The study has yet to produce a formal result.
 
 ## Retrieval comparison
 
-Reuse `evaluations/research/benchmark_compare.py` and its existing four-way-calibration-v2 custody, candidate/passages, @8 denominators and lexical controls. The MiniLM encoder is distinct from the larger MiniLM reranker. No promotion or runtime scope change follows from a report.
+Initialize a private R6 intake with `evaluations/research/benchmark.py init --workspace /private/r6-nlp`. Then use `benchmark_compare.py` with the four-way-calibration-v2 custody rules, exact candidate passages, @8 denominators and lexical controls. The frozen case and index must match the declared Research Robotics, Abu Dhabi, English scope, with the index purchase set to `R6 Scholar robot arms`. The MiniLM encoder is distinct from the larger MiniLM reranker. No promotion or runtime scope change follows from a report.
 
 ## Condition comparison
 

@@ -17,6 +17,31 @@ import os
 
 HERE = Path(__file__).resolve().parent
 POOLS = ('internal_directory', 'public_index')
+LEGACY_SCOPE = {'service': 'event photography', 'category': 'Marketing & Media', 'area': 'Dubai', 'language': 'en'}
+R6_SCOPE = {'service': 'R6 Scholar robot arms', 'category': 'Research Robotics', 'area': 'Abu Dhabi', 'language': 'en'}
+INTAKE_SCOPES = {'dubai-photography-intake-v1': LEGACY_SCOPE, 'r6-scholar-intake-v1': R6_SCOPE}
+COMMON_REQUEST_FIELDS = ('original_request', 'request_origin', 'location', 'required_services', 'deliverables',
+                         'budget_aed', 'must_haves', 'exclusions')
+R6_REQUEST_FIELDS = ('product_model', 'delivery_required_by', 'order_quantity', 'delivery_and_commissioning_window')
+LEGACY_REQUEST_FIELDS = ('event_type', 'event_date', 'coverage_hours', 'turnaround')
+
+
+def label_scope(labels):
+    declared = labels.get('benchmark_scope', LEGACY_SCOPE)
+    if declared != LEGACY_SCOPE and declared != R6_SCOPE:
+        raise ValueError('Unknown offline benchmark scope')
+    return declared
+
+
+def require_frozen_scope(labels, index_scope, case):
+    expected = label_scope(labels)
+    dimensions = (expected['category'], expected['area'], expected['language'])
+    if (index_scope.category, index_scope.area, index_scope.language) != dimensions:
+        raise ValueError('Frozen index scope does not match the declared offline benchmark')
+    if expected == R6_SCOPE and index_scope.purchase != expected['service']:
+        raise ValueError('Frozen index purchase must match the R6 Scholar benchmark')
+    if (case['category'], case['jurisdiction'], case['language']) != dimensions:
+        raise ValueError('Frozen case scope needs explicit benchmark confirmation')
 
 
 def private_path(value):
@@ -134,9 +159,9 @@ def inventory(database):
 
 
 def check(data):
-    if data.get('schema_version') != 'dubai-photography-intake-v1': raise ValueError('Use the benchmark intake template')
-    if data.get('scope') != {'service':'event photography','category':'Marketing & Media','area':'Dubai','language':'en'}:
-        raise ValueError('Preparation is limited to the approved English Dubai event-photography pilot')
+    scope = INTAKE_SCOPES.get(data.get('schema_version'))
+    if scope is None or data.get('scope') != scope:
+        raise ValueError('Use the exact scope of a supported benchmark intake template')
     errors = []; gaps = []; registries = {}
     for kind in ('requests', 'suppliers', 'evidence', 'judgments', 'reviewers'):
         if not isinstance(data.get(kind), list) or len(data[kind]) > 10000: raise ValueError('Use bounded ' + kind + ' rows')
@@ -170,7 +195,9 @@ def check(data):
         text = ' '.join(str(request.get('search_query') or request.get('original_request', '')).casefold().split())
         if text in queries and queries[text] != request.get('split'): errors.append('Exact request split leakage')
         queries[text] = request.get('split')
-        if request.get('location') != 'Dubai': gaps.append(str(key) + ': Dubai scope requires confirmation')
+        if request.get('location') != scope['area']:
+            issues = errors if scope == R6_SCOPE else gaps
+            issues.append(f"{key}: {scope['area']} scope requires confirmation")
     for supplier in data['suppliers']:
         if not supplier.get('supplier_name'): gaps.append(str(supplier.get('supplier_id')) + ': supplier name missing')
         if supplier.get('data_class') != 'recorded': gaps.append(str(supplier.get('supplier_id')) + ': real data class unconfirmed')
@@ -218,11 +245,12 @@ def check(data):
 def labels(data):
     status = check(data)
     if status['errors']: raise ValueError('; '.join(status['errors']))
+    is_r6 = data['scope'] == R6_SCOPE
+    request_fields = R6_REQUEST_FIELDS if is_r6 else LEGACY_REQUEST_FIELDS
     sources = {e['native_source_id']: {'supplier_id': e['supplier_id'], 'pool': e['pool']} for e in data['evidence'] if e.get('native_source_id')}
     queries = []
     for request in data['requests']:
-        context = {k: request.get(k) for k in ('original_request','request_origin','event_type','location','event_date',
-            'coverage_hours','required_services','deliverables','turnaround','budget_aed','must_haves','exclusions')}
+        context = {k: request.get(k) for k in (*COMMON_REQUEST_FIELDS, *request_fields)}
         query = {'id': request['request_id'], 'text': request.get('search_query') or request.get('original_request', ''),
                  'request_context': context, 'query_confirmed': request.get('query_confirmed') is True,
                  'family_id': request.get('family_id', ''), 'near_duplicate_group': request.get('near_duplicate_group', ''),
@@ -240,6 +268,7 @@ def labels(data):
         queries.append(query)
     return {'schema_version': 'native-reranking-v1', 'reuse_basis': data.get('reuse_basis') or '',
             'primary_base': 'hybrid', 'split': 'dev', 'sources': sources, 'queries': queries,
+            **({'benchmark_scope': deepcopy(R6_SCOPE)} if is_r6 else {}),
             'label_provenance': {'independent': False, 'blinded': False, 'reviewer': '', 'synthetic': False,
                                  'notice': 'Custodian must verify and record provenance; compilation grants no authority.'}}
 
@@ -252,7 +281,9 @@ def review_pack(snapshot, label_data, actor, case_id, seed):
     from saqr.integrations.search.owned_index import SupplierIndexAdapter
     from saqr.storage.supplier_index import SupplierIndex
     from saqr.storage.vector_index import source_id
-    from reranking import FrozenWork
+    from reranking import FrozenWork, validate
+    if 'benchmark_scope' in label_data:
+        validate(label_data)
     if len(label_data.get('queries', [])) > 200: raise ValueError('Use at most 200 review requests')
     with tempfile.TemporaryDirectory(prefix='saqr-benchmark-review-') as folder:
         target = Path(folder) / 'frozen.db'; backup(snapshot, target)
@@ -260,8 +291,7 @@ def review_pack(snapshot, label_data, actor, case_id, seed):
         guard = FrozenWork(db, actor, case_id); guard.guard()
         if case['status'] == 'stopped': raise PermissionError('Use an active permitted review case')
         _, scope = SupplierIndex(db).configuration()
-        if (scope.category, scope.area, scope.language) != ('Marketing & Media', 'Dubai', 'en'): raise ValueError('Review case is outside the pilot')
-        if (case['category'],case['jurisdiction'],case['language'])!=(scope.category,scope.area,scope.language): raise ValueError('Review case scope needs explicit pilot confirmation')
+        require_frozen_scope(label_data, scope, case)
         fixture = case['data_label'] == 'development_fixture'
         inventory = {'internal_directory': directory.research_inventory(case_id=case_id, fixture=fixture, category=scope.category, area=scope.area),
                      'public_index': SupplierIndexAdapter(db, fixture=fixture).inventory()}
@@ -322,6 +352,7 @@ def apply_reviews(pack, key, draft):
 def main():
     parser = argparse.ArgumentParser(description=__doc__); commands = parser.add_subparsers(dest='command', required=True)
     p = commands.add_parser('init'); p.add_argument('--workspace', required=True)
+    p.add_argument('--study', choices=('r6-scholar', 'dubai-photography'), default='r6-scholar')
     p = commands.add_parser('check'); p.add_argument('--intake', required=True); p.add_argument('--output', required=True)
     p = commands.add_parser('labels'); p.add_argument('--intake', required=True); p.add_argument('--output', required=True)
     p = commands.add_parser('inventory'); p.add_argument('--database', required=True); p.add_argument('--output', required=True)
@@ -335,8 +366,11 @@ def main():
         dest = private_path(args.workspace)
         if dest.exists(): raise ValueError('Use a new private workspace; existing files are never overwritten')
         dest.mkdir(parents=True, mode=0o700)
+        templates = HERE / 'benchmark-templates'
+        if args.study == 'r6-scholar':
+            templates /= 'r6-scholar'
         for name in ('intake.json', 'protocol.json', 'field-guide.json'):
-            shutil.copyfile(HERE / 'benchmark-templates' / name, dest / name); (dest / name).chmod(0o600)
+            shutil.copyfile(templates / name, dest / name); (dest / name).chmod(0o600)
         print(json.dumps({'workspace': str(dest), 'state': 'empty templates; no imported data'})); return
     if args.command == 'check': report = check(load(args.intake))
     elif args.command == 'labels': report = labels(load(args.intake))

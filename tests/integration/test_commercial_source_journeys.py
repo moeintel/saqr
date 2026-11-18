@@ -40,9 +40,35 @@ def test_itemized_reply_records_exact_requirement_evidence_atomically(client):
     quote = view['quotations'][0]
     evidence = next(e for e in view['evidence'] if e['claim_key']=='sdk')
     assert evidence['scope'] == 'offer:'+quote['id'] and evidence['passage'] == clause
-    assert client.post(base+'/compare').json()['status'] == 'decision_ready'
+    decision = client.post(base+'/compare').json()
+    assert decision['status'] == 'decision_ready'
+    assert decision['comparison'][0]['total'] == '400.00'
     assert client.post(review, json=payload).status_code == 409
     assert len(repo.quotations(cid)) == 1
+
+    revised_offer = deepcopy(offer)
+    line = '4 units 125 rate 500 total'
+    total = 'Grand total 500 including tax'
+    revised_offer['lines'][0].update(unit_rate='125', quoted_total='500', source=source(line))
+    revised_offer.update(quoted_grand_total='500', total_source=source(total))
+    revised_body = '\n'.join(('AED', line, 'Tax 0% on subtotal', total, clause))
+    assert client.post(base+'/events', json={'event_id':'authored-sdk-revised-reply', 'event_type':'supplier_reply',
+        'payload':{'supplier_id':sid, 'subject':'Simulated revised offer', 'body':revised_body}}).status_code == 200
+    pending = repo.get_case_view(cid)
+    assert pending['latest_decision_package']['is_stale']
+    hold = client.post(base+'/compare').json()
+    assert hold['status'] == 'incomplete' and hold['recommendation']['commercial_action'] == 'HOLD'
+    assert any('supplier reply needs buyer review' in reason for reason in hold['comparison'][0]['unknowns'])
+
+    revised_message = next(m for m in pending['messages'] if m['status']=='needs_review')
+    accepted = client.post(base+'/messages/'+revised_message['id']+'/review',
+        json={**payload, 'quotation':{'supplier_id':sid, 'commercial':revised_offer}})
+    assert accepted.status_code == 200, accepted.text
+    current = client.post(base+'/compare').json()
+    assert current['status'] == 'decision_ready'
+    assert current['comparison'][0]['quote_revision'] == 2
+    assert current['comparison'][0]['total'] == '500.00'
+    assert current['comparison'][0]['gates'][0]['status'] == 'pass'
     assert not repo.database.fetch_all('SELECT * FROM outbox')
 
 

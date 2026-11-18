@@ -100,7 +100,11 @@ The TinyBERT audit fixes frozen evaluation time-only candidate/dependency expiry
 
 <!-- reranking-implementation-2026-10-19:end -->
 
-## Real Dubai photography benchmark tools · approved 20 October 2026
+## R6 Scholar benchmark · 17 November 2026
+
+`benchmark.py init --workspace /private/r6-nlp` creates empty R6 Scholar templates. Use the same check, snapshot, blinded review and four-way comparison commands below. The R6 label scope is bound into the development freeze. Both the case and the index must use Research Robotics, Abu Dhabi and English, and the index purchase must be `R6 Scholar robot arms`. Use an approved frozen snapshot and register permissions and independent judgments before evaluation. The metadata-only inventory command below describes the historical photography pilot.
+
+## Historical Dubai photography benchmark tools · approved 20 October 2026
 
 Use `benchmark.py` for **init → check → labels → explicit native snapshot → reviews → apply-reviews**. All preparation/intake/review/real reports live outside every Git checkout. Files are created without overwriting existing data. These commands start no application, crawl, model download, import or supplier contact. Native records/source profiles and actual case grants must already support reuse; template names/permissions grant nothing. The current inventory is a local owner metadata review, not a case-reuse authorization.
 
@@ -109,7 +113,7 @@ Use `benchmark.py` for **init → check → labels → explicit native snapshot 
 The current `reranking.py` evaluator retains its original A–E arms and adds **W_window_lexical**, using the same reviewed encoder token windows on the native permitted inventory. It does not import real evidence through the older fixture harness. Paired reports include D versus B and W, E versus D and the secondary C versus B; no post-test winner selection. Existing document-cutoff metrics stay intact. New diagnostics expose duplicate supplier slots, fully judged eligible denominators, tool/context losses and missing exact critical facts. No matches never means no suppliers exist. Missing native caches remain unavailable, not successful hybrid. Existing explicit finite `EmbeddingBuilds` work must prepare reviewed caches before the final freeze; no benchmark query builds them.
 
 ```bash
-uv run python ../evaluations/research/benchmark.py init --workspace /private/benchmark
+uv run python ../evaluations/research/benchmark.py init --study dubai-photography --workspace /private/benchmark
 uv run python ../evaluations/research/benchmark.py check --intake /private/benchmark/intake.json --output /private/benchmark/gaps.json
 uv run python ../evaluations/research/benchmark.py labels --intake /private/benchmark/intake.json --output /private/benchmark/labels-draft.json
 uv run python ../evaluations/research/benchmark.py inventory --database /path/to/current.db --output /private/inventory.json
