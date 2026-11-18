@@ -1,0 +1,3531 @@
+{
+  "date": "2026-11-19",
+  "status": "reviewed_and_validated",
+  "scope": "Compare 45 divergent local branch tips and uncommitted Desktop work with main; recover missing already-approved work without restoring superseded versions.",
+  "base_main": "be9b1de3c9edffaaaa078a34ad23e7a30ee4b9c7",
+  "recovery_branch": "codex/reconcile-preserved-work",
+  "preservation": {
+    "all_git_refs_bundle_verified": true,
+    "desktop_manifest_sha256": "7cc09740093b75a2b5b1f97691a7007dab108aa8d94c067690d3fcd0529c1a64",
+    "expanded_desktop_files": 290,
+    "all_desktop_files_archived_and_hash_verified": true,
+    "private_backup_id": "reconciliation-2026-11-19.368agane",
+    "original_checkout_untouched": true,
+    "branches_deleted_or_reset": false,
+    "force_push": false
+  },
+  "summary": {
+    "branches_reviewed": 45,
+    "branch_dispositions": {
+      "represented": 14,
+      "superseded": 20,
+      "alternative": 9,
+      "recovered": 2
+    },
+    "desktop_dispositions": {
+      "already_on_main": 124,
+      "keep_main": 56,
+      "recovered_exact": 41,
+      "recovered_selectively": 17,
+      "preserved_only": 52
+    },
+    "backend_passed": 3491,
+    "backend_skipped": 2,
+    "web_passed": 1261
+  },
+  "recovered_work": [
+    "Approved 9 November AIXORA title, summary, original deck opening, PDF and PowerPoint assets; earlier editions retained.",
+    "Approved 17 November R6 Scholar scope in §6.1, Applied NLP proposal/protocol and benchmark initializer; same four retrieval arms and separate datasets.",
+    "Fictional R6 quote fixtures and source-bound revision/stop regression checks; Brief buyer-only budget guidance."
+  ],
+  "excluded": [
+    "Superseded Explore chat/search providers and retired design alternatives.",
+    "Older Desktop files that remove current permission, original approval ID, case limits, event-date or index-first protections.",
+    "Old Assignment #2 layout/metadata replacing the later approved export, Assignment #3 or final 19-page proposal reader.",
+    "Any live service deployment/restart, acquisition, model/study execution, allowance increase, supplier contact, purchase or new PDF export."
+  ],
+  "branches": [
+    {
+      "branch": "codex/actual-sow-2026-11-03",
+      "head": "fbc011ffa259113b49932de27db65b8ca252f038",
+      "merge_base_with_reviewed_main": "12e3f0d672a8d4279f50d9c5804fc63efd7c098e",
+      "unique_commit_count": 5,
+      "changed_path_count": 113,
+      "disposition": "represented",
+      "reason": "Native allowance, saved Engage draft counting and tender scorecards are integrated through PR #106 and later main changes. Keep current reviewed Research and permission guards.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Add source-linked tender scorecards and technical-commercial ranking"
+    },
+    {
+      "branch": "codex/aixora-architecture-margins-preview",
+      "head": "0681bce037918d226cad1c4147b6ca152536288f",
+      "merge_base_with_reviewed_main": "fe2f0ed1dea6d1634222eea3a6ac30110c3c0f42",
+      "unique_commit_count": 2,
+      "changed_path_count": 11,
+      "disposition": "superseded",
+      "reason": "The later selected demand/capacity reader contains the running-header and architecture refinements. The older full files would remove the current tabs and reader sizing.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Align AIXORA decision captions and publish the matching PDF"
+    },
+    {
+      "branch": "codex/aixora-architecture-options-2026-11-07",
+      "head": "b6a95e9b638fa1c73bf302391e00bff2bb02f239",
+      "merge_base_with_reviewed_main": "1575ec848890b6266f914af14610dba2cdfa95bd",
+      "unique_commit_count": 31,
+      "changed_path_count": 25,
+      "disposition": "alternative",
+      "reason": "Architecture alternatives preceded the selected demand/capacity architecture. Preserve the preview; do not replace the adopted diagram.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Refine Classic Tower title and bottom spacing"
+    },
+    {
+      "branch": "codex/aixora-brand-sheet-2026-11-07",
+      "head": "3880aed34d42fa2b4cdcf45083b73573167c5e69",
+      "merge_base_with_reviewed_main": "579646173a56aef9b7fa68fe57b4b4aca5ed6c94",
+      "unique_commit_count": 5,
+      "changed_path_count": 6,
+      "disposition": "alternative",
+      "reason": "Exploratory Strata palettes and logo sheet. Current selected artwork is retained; this preview grants no new branding adoption.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Give Strata plates distinct colors in each palette"
+    },
+    {
+      "branch": "codex/aixora-capstone-slides",
+      "head": "58b7a58c1874f444d778b84c0d308c08afa507e1",
+      "merge_base_with_reviewed_main": "858fe267ecd7df591206bd7680709c84bdfac2f0",
+      "unique_commit_count": 1,
+      "changed_path_count": 11,
+      "disposition": "superseded",
+      "reason": "Earlier cover/header source. Main has the later demand/capacity reader and final deck; the approved 9 November pitch is recovered separately.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Match AIXORA prose and page headers to the cover"
+    },
+    {
+      "branch": "codex/aixora-compute-economics-2026-11-09",
+      "head": "60deda845c00aee9ccce87489078d804b21431bb",
+      "merge_base_with_reviewed_main": "ce7200f5c4934d8896f3f2fd34b3f7dade978004",
+      "unique_commit_count": 5,
+      "changed_path_count": 20,
+      "disposition": "recovered",
+      "reason": "Restore the five approved 9 November title, pitch, PDF and PowerPoint commits selectively. Keep current Assignment #3, tile ordering, final Fall reader and later runtime changes.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Publish the approved revised Capstone proposal PDF"
+    },
+    {
+      "branch": "codex/aixora-consultancy-2026-11-06",
+      "head": "73ef9aa16d68666b16681426a74a4fb03cb78ce6",
+      "merge_base_with_reviewed_main": "107f5d13ac6ede51127a849d2c29e896fbea3638",
+      "unique_commit_count": 2,
+      "changed_path_count": 11,
+      "disposition": "alternative",
+      "reason": "Unselected 12/14-page consultancy alternatives. The subsequent approved seven-page demand/capacity edition remains active.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Replace Atlas blend with compact 12-page Consultancy Editorial preview"
+    },
+    {
+      "branch": "codex/aixora-cover-lettermark-2026-11-07",
+      "head": "8e91bb63c65153368611adb56372d478ab283ad4",
+      "merge_base_with_reviewed_main": "194450192421d947c00046f36bd5f0309140ebcf",
+      "unique_commit_count": 5,
+      "changed_path_count": 3,
+      "disposition": "alternative",
+      "reason": "Cover/lettermark alternatives preceded the selected engraved cover. Preserve without changing active brand assets.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Tighten the cover wordmark and introduction in preview"
+    },
+    {
+      "branch": "codex/aixora-cover-typography-preview",
+      "head": "58b7a58c1874f444d778b84c0d308c08afa507e1",
+      "merge_base_with_reviewed_main": "858fe267ecd7df591206bd7680709c84bdfac2f0",
+      "unique_commit_count": 1,
+      "changed_path_count": 11,
+      "disposition": "superseded",
+      "reason": "Same tip as aixora-capstone-slides. Do not restore the obsolete pre-demand/capacity reader.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Match AIXORA prose and page headers to the cover"
+    },
+    {
+      "branch": "codex/aixora-demand-capacity-review",
+      "head": "be5e2a3fa89e0e0a9961faf0a10e746c2904adb5",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 108,
+      "changed_path_count": 418,
+      "disposition": "represented",
+      "reason": "Approved demand/capacity manuscript, six body sheets and 51-detail architecture are present on main via PR #106 and follow-ups. The 9 November pitch successor is recovered separately.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Match AIXORA prose and page headers to the cover"
+    },
+    {
+      "branch": "codex/aixora-demand-capacity-slides",
+      "head": "afecf31ba4f386ed687e8fa87d036b6738fbdd4b",
+      "merge_base_with_reviewed_main": "b4fe9b01f0265da3875cb3acff42e2eaa4f086ba",
+      "unique_commit_count": 7,
+      "changed_path_count": 8,
+      "disposition": "alternative",
+      "reason": "Edits the retired capstone-slides panel. Main deliberately uses capstone-final-slides; restoring it would reintroduce a second deck engine.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Restore the larger AIXORA cover typography"
+    },
+    {
+      "branch": "codex/aixora-editorial-continuation-2026-11-07",
+      "head": "0d66ffce64390411664ecf1ff7bd9cff6a7e5078",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 84,
+      "changed_path_count": 410,
+      "disposition": "superseded",
+      "reason": "Earlier selected opening and editorial assets were carried into later approved demand/capacity publication. Retain current source and query versions.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Version the approved AIXORA editorial assets for deployment"
+    },
+    {
+      "branch": "codex/aixora-opening-options-2026-11-07",
+      "head": "163a686f66ab4be0f46e519ed2fc6f2f80b7c9bd",
+      "merge_base_with_reviewed_main": "fa28b01389f21239870b4582f9883df0246f5fc6",
+      "unique_commit_count": 49,
+      "changed_path_count": 15,
+      "disposition": "alternative",
+      "reason": "Opening-page alternatives precede the approved demand/capacity text. Preserve as review history only.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Set the AIXORA problem statement as body text"
+    },
+    {
+      "branch": "codex/aixora-reader-toolbar-preview",
+      "head": "818f09f40b2f882f8af3f6d52b30d09dd5576018",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 103,
+      "changed_path_count": 418,
+      "disposition": "superseded",
+      "reason": "Reader toolbar and engraved-cover progression are already represented in the later adopted publication. Current toolbar and navigation remain.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Publish AIXORA toolbar and lighter proposal paper"
+    },
+    {
+      "branch": "codex/aixora-submission-review",
+      "head": "0adbb53838395782a3fd64cef58d35efc320a23a",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 107,
+      "changed_path_count": 418,
+      "disposition": "represented",
+      "reason": "The approved submission manuscript and architecture are present in the current demand/capacity reader; do not replace later tabs, pitch or document routes.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Publish the approved AIXORA submission revision"
+    },
+    {
+      "branch": "codex/aixora-vc-technical-options-2026-11-06",
+      "head": "0d5fb63fffc0642a22a0643ec01cbe0c56376907",
+      "merge_base_with_reviewed_main": "107f5d13ac6ede51127a849d2c29e896fbea3638",
+      "unique_commit_count": 3,
+      "changed_path_count": 17,
+      "disposition": "alternative",
+      "reason": "Unselected condensed editorial alternatives. Preserve separately from the adopted edition.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Add three condensed AIXORA editorial review editions"
+    },
+    {
+      "branch": "codex/capstone-card-map-2026-11-04",
+      "head": "e362967d43202ae54a3eee168b0892da2587d9d8",
+      "merge_base_with_reviewed_main": "6808ff33b8b4919ba33a7ab3b8ed0f72ea53e594",
+      "unique_commit_count": 1,
+      "changed_path_count": 13,
+      "disposition": "alternative",
+      "reason": "Earlier inference-autopilot card architecture was explicitly replaced by the supplied AIXORA proposal and later adopted map.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Build interactive responsive Capstone architecture cards"
+    },
+    {
+      "branch": "codex/capstone-icon-preview-2026-11-05",
+      "head": "1662890ce0281e2cfe3b721a9edf7ab84d5a9a2e",
+      "merge_base_with_reviewed_main": "f656cb1b6d30e57f48945bcaf68543d11bdaa3b4",
+      "unique_commit_count": 3,
+      "changed_path_count": 14,
+      "disposition": "alternative",
+      "reason": "Earlier inference-autopilot icon/arrow alternative; superseded by the approved AIXORA proposal.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Clarify Capstone arrows and open connector spacing"
+    },
+    {
+      "branch": "codex/explore-chat-first-native-catalogue",
+      "head": "5e2443b9f7ee8fdf4051297bc072ba6943b251cc",
+      "merge_base_with_reviewed_main": "e6a6f5ac8450e8fca76bce9beebfac19f979403d",
+      "unique_commit_count": 10,
+      "changed_path_count": 24,
+      "disposition": "superseded",
+      "reason": "Catalogue row/source reading survives in the newer normal Research workflow. Current Tavily discovery, supplier-page indexing, saved-first receipts and shared case limits replace this early Explore path.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Record the local Explore catalogue trial"
+    },
+    {
+      "branch": "codex/explore-keychain-chat-4363",
+      "head": "5f322f0145b57fbb4acf23ceb0132c17c1a8287f",
+      "merge_base_with_reviewed_main": "93b001d9a5b4189077d360e79eb01ce4b0688961",
+      "unique_commit_count": 2,
+      "changed_path_count": 16,
+      "disposition": "superseded",
+      "reason": "Conversational entry and Sources panel are present in current Research. Keep the current provider setup and shared case allowance, not the old keychain-only choices.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Give the Explore landing a conversation and Sources panel"
+    },
+    {
+      "branch": "codex/explore-location-chat-4363",
+      "head": "ce72a777c5632e088482ea60004d56ce67b82325",
+      "merge_base_with_reviewed_main": "93b001d9a5b4189077d360e79eb01ce4b0688961",
+      "unique_commit_count": 3,
+      "changed_path_count": 18,
+      "disposition": "superseded",
+      "reason": "Current Research accepts unknown city/quantity and keeps one layout. Earlier location steps and native state would regress the current no-city request path.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Keep uncertain locations conversational in Explore"
+    },
+    {
+      "branch": "codex/explore-nlp-review-4363",
+      "head": "49dd36de3832850735891502c59d62eabae2b7b2",
+      "merge_base_with_reviewed_main": "93b001d9a5b4189077d360e79eb01ce4b0688961",
+      "unique_commit_count": 13,
+      "changed_path_count": 42,
+      "disposition": "represented",
+      "reason": "Catalogue, reviewed directory links, event-date handling and index-first work are present in later main. Keep current late-output and shared-limit guards.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Keep ruled-out event dates open in Explore"
+    },
+    {
+      "branch": "codex/explore-online-followup-4363",
+      "head": "0d750001c3e4ebd3f9cd30bf99bb53edc7e0253e",
+      "merge_base_with_reviewed_main": "e6a6f5ac8450e8fca76bce9beebfac19f979403d",
+      "unique_commit_count": 3,
+      "changed_path_count": 19,
+      "disposition": "superseded",
+      "reason": "Earlier public-search handoff is replaced by automatic bounded Tavily/page checks. Do not restore the DuckDuckGo/Open web search fallback.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Record the local Explore cupcake verification"
+    },
+    {
+      "branch": "codex/explore-texting-handoff-4363",
+      "head": "264df689affe24d5a7f4fbcbebf05c4f0328940b",
+      "merge_base_with_reviewed_main": "e6a6f5ac8450e8fca76bce9beebfac19f979403d",
+      "unique_commit_count": 1,
+      "changed_path_count": 11,
+      "disposition": "superseded",
+      "reason": "The current Research conversation and shared composer supersede this intermediate interface. Restoring it would undo later sizing and capability wiring.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Keep Explore research in the conversation and restore message bubbles"
+    },
+    {
+      "branch": "codex/explore-web-provider-4363",
+      "head": "2a0ecbb25c3becd133d4313d2570720a5853db3b",
+      "merge_base_with_reviewed_main": "e6a6f5ac8450e8fca76bce9beebfac19f979403d",
+      "unique_commit_count": 5,
+      "changed_path_count": 24,
+      "disposition": "superseded",
+      "reason": "The experimental OpenAI web-search provider was explicitly reverted in 2213cb46. Current approved Tavily and page collector remain; no hidden provider restored.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Record the first live Explore provider search"
+    },
+    {
+      "branch": "codex/preserved-capstone-main-2026-11-15",
+      "head": "60deda845c00aee9ccce87489078d804b21431bb",
+      "merge_base_with_reviewed_main": "ce7200f5c4934d8896f3f2fd34b3f7dade978004",
+      "unique_commit_count": 5,
+      "changed_path_count": 20,
+      "disposition": "recovered",
+      "reason": "Identical tree to aixora-compute-economics-2026-11-09. Recover that approved successor once; do not merge the same source twice.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": null,
+      "tip_subject": "Publish the approved revised Capstone proposal PDF"
+    },
+    {
+      "branch": "codex/private-aixora-classic-2026-11-07",
+      "head": "4cce00afd853278eb1f9f646a432e0f681e78ca2",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 80,
+      "changed_path_count": 402,
+      "disposition": "superseded",
+      "reason": "Selected Classic architecture is retained in the later demand/capacity architecture. Preserve dated deployment evidence without treating it as a current allowance.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Adopt Control Tower Classic for AIXORA proposal page 3"
+    },
+    {
+      "branch": "codex/private-aixora-cover-2026-11-07",
+      "head": "febe4194ded9cc5f9d871e5421a9bdeeb1b06514",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 88,
+      "changed_path_count": 414,
+      "disposition": "superseded",
+      "reason": "Intermediate Fall-inspired cover precedes the selected engraved cover and 9 November pitch. Do not restore earlier cover assets as active.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Version the approved AIXORA cover entry points for 4363"
+    },
+    {
+      "branch": "codex/private-aixora-decision-2026-11-07",
+      "head": "dc90b5e74144ce24578a7b5a49611d26b57bfc93",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 81,
+      "changed_path_count": 404,
+      "disposition": "superseded",
+      "reason": "Decision Brief predecessor was superseded by the later approved opening and demand/capacity edition.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Adopt AIXORA Decision Brief on proposal page 1"
+    },
+    {
+      "branch": "codex/private-aixora-engraved-2026-11-07",
+      "head": "64554627c15c40137be1a879c16af82ea6b7e30d",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 102,
+      "changed_path_count": 417,
+      "disposition": "represented",
+      "reason": "Selected engraved-cover artwork is already present on main. The approved 9 November summary/exports are recovered without replacing the artwork.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Finalize the approved compact engraved AIXORA cover"
+    },
+    {
+      "branch": "codex/private-aixora-page-headers",
+      "head": "add8ff7e0f50773b3c796361966414e34db252cb",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 106,
+      "changed_path_count": 418,
+      "disposition": "represented",
+      "reason": "Running headers, page furniture and joint optimizer explanation are included in the later demand/capacity edition.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Explain the AIXORA optimizer and agent comparison on page 3"
+    },
+    {
+      "branch": "codex/private-aixora-pdf-download-2026-11-07",
+      "head": "2056b67e6adb9a6eaa723f8195c1464865af12b1",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 85,
+      "changed_path_count": 411,
+      "disposition": "superseded",
+      "reason": "Shared toolbar PDF control is present on main; the old download target is replaced by the approved 9 November successor.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Offer the approved AIXORA PDF through the shared download control"
+    },
+    {
+      "branch": "codex/private-aixora-reader-fit-2026-11-07",
+      "head": "765e21ef006b94fa645e70d2ab38172132b3b852",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 86,
+      "changed_path_count": 411,
+      "disposition": "represented",
+      "reason": "Main retains later reader-fit and page-navigation changes. Preserve the current final deck and document controls.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Fit AIXORA sheets to narrow readers and number the contents"
+    },
+    {
+      "branch": "codex/private-aixora-revised-opening-2026-11-07",
+      "head": "bae896d61bd750b917c14d0fc7b369df89e05a19",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 82,
+      "changed_path_count": 409,
+      "disposition": "superseded",
+      "reason": "Earlier approved opening flowed into the later demand/capacity publication; current text and revised pitch take precedence.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Adopt the approved AIXORA opening on proposal page 1"
+    },
+    {
+      "branch": "codex/private-aixora-strata-2026-11-07",
+      "head": "37d5c870987057fd5b81b081b9b90e926c073667",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 101,
+      "changed_path_count": 417,
+      "disposition": "superseded",
+      "reason": "The Strata feedback cover precedes the selected engraved cover. Current selected assets are retained.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Publish the approved AIXORA Strata feedback cover"
+    },
+    {
+      "branch": "codex/private-capstone-slides-2026-11-08",
+      "head": "43254948e16dea1b4ceed7bf52c12b6b4aaf22ad",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 113,
+      "changed_path_count": 428,
+      "disposition": "represented",
+      "reason": "Proposal/Final deck tabs and current demand/capacity paper are present on main. 9 November pitch and exports are recovered separately.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Publish approved AIXORA demand and capacity proposal"
+    },
+    {
+      "branch": "codex/private-final-ui-2026-11-03",
+      "head": "e7d50151448d2fd3f8d291df5e358165e2b07003",
+      "merge_base_with_reviewed_main": "12e3f0d672a8d4279f50d9c5804fc63efd7c098e",
+      "unique_commit_count": 20,
+      "changed_path_count": 217,
+      "disposition": "represented",
+      "reason": "Current main contains drag/keyboard tile order, topic tracking and hidden-panel pagination safeguards. Older complete UI files would regress later Assignment #3 and final proposal routes.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Guard private Assignment loading against hidden-panel pagination"
+    },
+    {
+      "branch": "codex/private-v3.1-2026-11-03",
+      "head": "5d790ee9bb916d401e92d754f5331226b6d830af",
+      "merge_base_with_reviewed_main": "d9f78127ed48ed8fc6cb5382515e4ccd11344a10",
+      "unique_commit_count": 80,
+      "changed_path_count": 393,
+      "disposition": "superseded",
+      "reason": "Master v3.1 remains exact historical authority; the final Fall 2026 PDF now owns active proposal routes. Reader-heading fixes survive in later current readers.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Record complete live reader heading and contents audit"
+    },
+    {
+      "branch": "codex/remove-openai-web-search-4363",
+      "head": "877bc4f6d25b4c8f89e136fcf21a94cb71cdb315",
+      "merge_base_with_reviewed_main": "e6a6f5ac8450e8fca76bce9beebfac19f979403d",
+      "unique_commit_count": 7,
+      "changed_path_count": 19,
+      "disposition": "represented",
+      "reason": "The removed OpenAI public-search experiment remains absent. New Tavily discovery and case-funded indexing are the current approved successors.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Record the local search-provider removal"
+    },
+    {
+      "branch": "codex/saqr-explore-header-alignment",
+      "head": "25f552360790b7df42284c05d9a2d99f6ef5c48b",
+      "merge_base_with_reviewed_main": "dde00b199e976c21474331188e4fb90aabde2638",
+      "unique_commit_count": 15,
+      "changed_path_count": 40,
+      "disposition": "superseded",
+      "reason": "Lead pagination and header/reader work have later main successors. Retain current specialist sizes, shared composer and final 19-page reader.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Apply approved SAQR proposal editorial edition"
+    },
+    {
+      "branch": "codex/saqr-fall-2026-deployment",
+      "head": "8150dfbb05393763483230817cf03a3833b273f6",
+      "merge_base_with_reviewed_main": "12e3f0d672a8d4279f50d9c5804fc63efd7c098e",
+      "unique_commit_count": 8,
+      "changed_path_count": 176,
+      "disposition": "represented",
+      "reason": "Release integration is represented by PR #106 and later main; old deployment pins grant no new restart or runtime authority.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Record the pinned deployment image and verification"
+    },
+    {
+      "branch": "codex/saqr-fall-2026-rc-2026-11-14",
+      "head": "aa9d079bdec07b2c839e70f6bed0d01c37292ddf",
+      "merge_base_with_reviewed_main": "12e3f0d672a8d4279f50d9c5804fc63efd7c098e",
+      "unique_commit_count": 12,
+      "changed_path_count": 203,
+      "disposition": "represented",
+      "reason": "Source-linked robot trial, provider-neutral blockers, offer surfacing, timezone pin and sourcing repairs are integrated by PR #106 and later hardening. Do not copy old files over newer controls.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Record the verified Saqr release candidate pin"
+    },
+    {
+      "branch": "codex/saqr-fall-editorial-publish",
+      "head": "91c2548407a1cbf6988149ed9772983cdccee98b",
+      "merge_base_with_reviewed_main": "ce7200f5c4934d8896f3f2fd34b3f7dade978004",
+      "unique_commit_count": 2,
+      "changed_path_count": 14,
+      "disposition": "superseded",
+      "reason": "Intermediate13- or 17-page proposal reader was replaced by the locked19-page Fall final PDF. Preserve earlier exports; keep current proposal routing.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Apply approved SAQR proposal editorial edition"
+    },
+    {
+      "branch": "codex/saqr-robot-buyer-trial",
+      "head": "aa52780904471dddbe2bbee76c8b9460237bf7d3",
+      "merge_base_with_reviewed_main": "12e3f0d672a8d4279f50d9c5804fc63efd7c098e",
+      "unique_commit_count": 10,
+      "changed_path_count": 181,
+      "disposition": "represented",
+      "reason": "R6 robot buyer workflow and Commercial quote/decision surfacing are integrated. Historical trial evidence does not reopen allowances.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Record the fictional robot-arm buyer trial"
+    },
+    {
+      "branch": "codex/tender-matrix-final-2026-11-03",
+      "head": "46673b44aef3ac4dc73c9fbda82723451329fcd7",
+      "merge_base_with_reviewed_main": "12e3f0d672a8d4279f50d9c5804fc63efd7c098e",
+      "unique_commit_count": 18,
+      "changed_path_count": 189,
+      "disposition": "represented",
+      "reason": "Tender scorecards, tile ordering and approved Assignment #2 export are integrated. Keep later Assignment #3/final 19-page routes and current native controls.",
+      "remote_head_at_review": null,
+      "preserved": true,
+      "main_feature_integration": "fe8c8e92 (PR #106), plus later current main changes",
+      "tip_subject": "Record live Assignment PDF download and closed upgrade verification"
+    }
+  ],
+  "desktop_files": [
+    {
+      "path": ".dockerignore",
+      "desktop_sha256": "287abea1ec522f5e94f0b88efa1dc11b8f2c5a4aaaf1663bf871d1be415b27a4",
+      "bytes": 7887,
+      "matching_main_paths": [
+        ".dockerignore"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "287abea1ec522f5e94f0b88efa1dc11b8f2c5a4aaaf1663bf871d1be415b27a4"
+    },
+    {
+      "path": ".gitignore",
+      "desktop_sha256": "bcc762b5695c3634297912ab8a8a8244ea83592d8e813494923f401372404248",
+      "bytes": 548,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "8824b28d2fbafc3408af0cd8495c104284638a7e8fbef17b505a268ab8efd6e6"
+    },
+    {
+      "path": ".ignore",
+      "desktop_sha256": "9a70913f0da712324c25c1c8420e794c63a821fb47f098e397a42cdeeb4e9941",
+      "bytes": 719,
+      "matching_main_paths": [
+        ".ignore"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "9a70913f0da712324c25c1c8420e794c63a821fb47f098e397a42cdeeb4e9941"
+    },
+    {
+      "path": "AGENTS.md",
+      "desktop_sha256": "4d55ef1dd0fbd6e324cdaa72f304e5275f68b5cbc33ed6570b513ed63d09bf77",
+      "bytes": 12353,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "a37e0b01323c01b4d10eb9a3142322941bc3bb702ea7622e44dd23cf099f728c"
+    },
+    {
+      "path": "README.md",
+      "desktop_sha256": "77010e83cce281f6a254039a1ad7d5b6d14deaec8ed3a25ab18b692f6d124549",
+      "bytes": 4173,
+      "matching_main_paths": [
+        "README.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "77010e83cce281f6a254039a1ad7d5b6d14deaec8ed3a25ab18b692f6d124549"
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "desktop_sha256": "c842cf39041ba83a0a1850f07681d61b2c0e0d605273e37a0842f45f622d8ef0",
+      "bytes": 15762,
+      "matching_main_paths": [
+        "backend/src/saqr/agents/commercial_comparison.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "c842cf39041ba83a0a1850f07681d61b2c0e0d605273e37a0842f45f622d8ef0"
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "desktop_sha256": "941952e090d177cdd81e4b0e6aa78361aeeced8e1248356c19cab5787ad5dae3",
+      "bytes": 87769,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "b713b0ba5a6229256933ad055e1f0c7dd5716336cd06d21444d71aaca8f1985e"
+    },
+    {
+      "path": "backend/src/saqr/api/documentation-files.json",
+      "desktop_sha256": "260889c5c2f14a7a86012043d939d50c8f472d95dbe98c089482b82ab94259ff",
+      "bytes": 29412,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "557d330fc154b28532e98086558913a908321fee1fbfa78e8da582f2c4e066e3"
+    },
+    {
+      "path": "backend/src/saqr/contracts/research.py",
+      "desktop_sha256": "081d2361c5b6fe06b7a3fa9120854593dba3204406027f4e6f67f25256938d98",
+      "bytes": 16890,
+      "matching_main_paths": [
+        "backend/src/saqr/contracts/research.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "081d2361c5b6fe06b7a3fa9120854593dba3204406027f4e6f67f25256938d98"
+    },
+    {
+      "path": "backend/src/saqr/contracts/schemas.py",
+      "desktop_sha256": "b138456c34d6c85aae07cef2e0b7b5818cbbd2ab6f86aa3b10191a2578aa211b",
+      "bytes": 18752,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "73107cb25b89c66e6568cfe0e76f1f62a4a52a7c38fe53403860ae42cce2bb49"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai.py",
+      "desktop_sha256": "a88841ab1537db757dc6309f3003a432f1627d24a30402c994bc27213061118a",
+      "bytes": 9316,
+      "matching_main_paths": [
+        "backend/src/saqr/model_service/providers/openai.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "a88841ab1537db757dc6309f3003a432f1627d24a30402c994bc27213061118a"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "desktop_sha256": "4389442057816934d77f50d9b24d8e8d5ebb80a84bb5c4dbc19ab1853b017588",
+      "bytes": 33444,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "e4f3617a19e7169993fe38dc98a62c4442f77632e25f0b97565b136aee74aaa5"
+    },
+    {
+      "path": "backend/src/saqr/prototype_workspace.py",
+      "desktop_sha256": "c76a4d458f9145160638ff9db0c2d2f18d4f876175b20e86fe5ce48d1f8d89f3",
+      "bytes": 16063,
+      "matching_main_paths": [
+        "backend/src/saqr/prototype_workspace.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "c76a4d458f9145160638ff9db0c2d2f18d4f876175b20e86fe5ce48d1f8d89f3"
+    },
+    {
+      "path": "backend/src/saqr/storage/engage.py",
+      "desktop_sha256": "910d6e4b3006ce09613040c691be8f8d0053d5a8c185a7bf1903ec4b99a468b5",
+      "bytes": 13058,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "2dfd343e58d3daa7425af5b1501c1f3e6afe13a7f61f74cc56fe2bbb32b8a424"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "desktop_sha256": "8c2b6dae20519bdf5c0a5d10e5119ed8f2b4bad68bb69a0196adab6d23540a0e",
+      "bytes": 120863,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "7f6f95a8abaf88b372931ec51abb3f718da8b2a8e6da6d41762e0455fe01275d"
+    },
+    {
+      "path": "backend/src/saqr/storage/working_brief.py",
+      "desktop_sha256": "c85d220ac737567f18eca30771b466c7511bc1fae8d64c4bab612192b005410f",
+      "bytes": 32990,
+      "matching_main_paths": [
+        "backend/src/saqr/storage/working_brief.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "c85d220ac737567f18eca30771b466c7511bc1fae8d64c4bab612192b005410f"
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_conversation.py",
+      "desktop_sha256": "ca0f3c2b8f8b02ba95a0782f31202e6812bb046f0d996898dec832496d03a963",
+      "bytes": 24133,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "ca0f3c2b8f8b02ba95a0782f31202e6812bb046f0d996898dec832496d03a963"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "desktop_sha256": "f91b24de258c5eb6ae111eca51586ee8e8640cc8ae533cf9bcea1f65cf618903",
+      "bytes": 55069,
+      "matching_main_paths": [
+        "backend/src/saqr/workflows/case_flow.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "f91b24de258c5eb6ae111eca51586ee8e8640cc8ae533cf9bcea1f65cf618903"
+    },
+    {
+      "path": "backend/src/saqr/workflows/document_preparation.py",
+      "desktop_sha256": "bf96fd8c176988a4c2464322ab90864363f9331a94ebc735d3cf653a6159a632",
+      "bytes": 53011,
+      "matching_main_paths": [
+        "backend/src/saqr/workflows/document_preparation.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "bf96fd8c176988a4c2464322ab90864363f9331a94ebc735d3cf653a6159a632"
+    },
+    {
+      "path": "backend/src/saqr/workflows/goal_first.py",
+      "desktop_sha256": "61c5ac49ebb070b01f9f1be5c26cda528bc6c32c39ef2d2c2039cec3a5dbc459",
+      "bytes": 20710,
+      "matching_main_paths": [
+        "backend/src/saqr/workflows/goal_first.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "61c5ac49ebb070b01f9f1be5c26cda528bc6c32c39ef2d2c2039cec3a5dbc459"
+    },
+    {
+      "path": "backend/src/saqr/workflows/goal_runner.py",
+      "desktop_sha256": "45868f15b86260b47f02e687b592c9d934415607a01567b8b8f9748be042639f",
+      "bytes": 49480,
+      "matching_main_paths": [
+        "backend/src/saqr/workflows/goal_runner.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "45868f15b86260b47f02e687b592c9d934415607a01567b8b8f9748be042639f"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "desktop_sha256": "032248018c4fd0ffee72c528aa0fb50f0541ec70ab2324fb9159597f2e6849f4",
+      "bytes": 214321,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "ba200c37f7b3dafc057d35e13317c16d996913fd7036cf0e7a3fa9a7e6237348"
+    },
+    {
+      "path": "backend/src/saqr/workflows/reply_review.py",
+      "desktop_sha256": "2c3b62dbe7371442e0616200e1e67e97c62581fc4cb97c6a9a98d4e1e5f53d6f",
+      "bytes": 3405,
+      "matching_main_paths": [
+        "backend/src/saqr/workflows/reply_review.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "2c3b62dbe7371442e0616200e1e67e97c62581fc4cb97c6a9a98d4e1e5f53d6f"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_order.py",
+      "desktop_sha256": "356d83083804f6cc900c8ab6fd880f33e608e57292a9990d26e5930e42595fb2",
+      "bytes": 37526,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "8bac0de9d9b5d1e3190d2e146ae8b91631178a57f72f0bdcc060e152d561909f"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_privacy.py",
+      "desktop_sha256": "2a998a2df7da8258d5f5e8ff5e8265813c90a3716d6d1fa5c1826a140c9f6f33",
+      "bytes": 22111,
+      "matching_main_paths": [
+        "backend/src/saqr/workflows/research_privacy.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "2a998a2df7da8258d5f5e8ff5e8265813c90a3716d6d1fa5c1826a140c9f6f33"
+    },
+    {
+      "path": "backend/src/saqr/workflows/unified_research.py",
+      "desktop_sha256": "19fa4638b55e6e27daec7903862d4a91ce1bc92f25ed69abbe23b9541cb92d5d",
+      "bytes": 16119,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "76be45ff1ccbae2fa3f92ab76e10fd423e5b4accb01b3cf7547c73f33c66d2aa"
+    },
+    {
+      "path": "course-map.html",
+      "desktop_sha256": "49c516e47f055404fd3242a4f7b1cdab18d716282978a9e821cada74cdf94fbe",
+      "bytes": 960969,
+      "matching_main_paths": [
+        "course-map.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "49c516e47f055404fd3242a4f7b1cdab18d716282978a9e821cada74cdf94fbe"
+    },
+    {
+      "path": "deploy/Dockerfile",
+      "desktop_sha256": "b7835579ca8cec6e497c97a3b14fc21f5000c0743e901cf530e9a7006e3a17b9",
+      "bytes": 3210,
+      "matching_main_paths": [
+        "deploy/Dockerfile"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "b7835579ca8cec6e497c97a3b14fc21f5000c0743e901cf530e9a7006e3a17b9"
+    },
+    {
+      "path": "deploy/requirements.lock",
+      "desktop_sha256": "4c47bfd317fdafadce9028ae374dc82c89a487da27a3aa49299544e31e7e5964",
+      "bytes": 90833,
+      "matching_main_paths": [
+        "deploy/requirements.lock"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "4c47bfd317fdafadce9028ae374dc82c89a487da27a3aa49299544e31e7e5964"
+    },
+    {
+      "path": "docs/REPOSITORY_AUTHORITY.md",
+      "desktop_sha256": "52750f13779d50c8533c44ec2870f5edb2a944488507af3294078929775b005a",
+      "bytes": 6499,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "2c109e6b7e50c8818dffecdb07b2f2ec06f2d6cbf16f95a0facb039613179089"
+    },
+    {
+      "path": "docs/architecture.md",
+      "desktop_sha256": "03de67d5f397ec5eab8f851abb5b0f4b158b772eb99f905b8e3292ba0a4cf0e3",
+      "bytes": 94732,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "10143766773681f2fbcc2b24804f9a9d61c312a701adfa02b8b25d8fcb2fe378"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/README.md",
+      "desktop_sha256": "b0b4f0a5c4d2980f39e7e620f12fab3b67bb9fef5cc93d8fac8b5631a9b534f7",
+      "bytes": 2163,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/README.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "b0b4f0a5c4d2980f39e7e620f12fab3b67bb9fef5cc93d8fac8b5631a9b534f7"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/01-source.html",
+      "desktop_sha256": "44db997646354491bec1b45e92f7facfaf363838cf0a07682fb79e7bf57c3afd",
+      "bytes": 1999,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/01-source.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "44db997646354491bec1b45e92f7facfaf363838cf0a07682fb79e7bf57c3afd"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/02-report.html",
+      "desktop_sha256": "6acf363f648f56ccaad9a4fbd5af6b23d06b87310e0e217bb4490f777ae57879",
+      "bytes": 11655,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/02-report.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "6acf363f648f56ccaad9a4fbd5af6b23d06b87310e0e217bb4490f777ae57879"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/03-architecture.html",
+      "desktop_sha256": "a8756eef5535e70a63aa28c4338b73871bdbb05e9a8fea75c41faa8e0fe8799a",
+      "bytes": 3329,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/03-architecture.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "a8756eef5535e70a63aa28c4338b73871bdbb05e9a8fea75c41faa8e0fe8799a"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/04-traceability.html",
+      "desktop_sha256": "d0109833e1eeadaea367d7849f32973bfe88384811ee87c2d17f0a457113f285",
+      "bytes": 4607,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/04-traceability.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "d0109833e1eeadaea367d7849f32973bfe88384811ee87c2d17f0a457113f285"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/05-quickstart.html",
+      "desktop_sha256": "9f2ca623d43924669393171aa3e95e2bb332d703fadd09b49c369c17777aceed",
+      "bytes": 3658,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/05-quickstart.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "9f2ca623d43924669393171aa3e95e2bb332d703fadd09b49c369c17777aceed"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/06-evidence.html",
+      "desktop_sha256": "9e0a183d7614395048a4b180614a3e39301bf4c699f4e02ffedf26863aaaff4e",
+      "bytes": 3368,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/06-evidence.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "9e0a183d7614395048a4b180614a3e39301bf4c699f4e02ffedf26863aaaff4e"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/07-demo.html",
+      "desktop_sha256": "a975b4c312ed7aef02586fa4bdff5a48b572928f893e878abf37daeb70c23adb",
+      "bytes": 2226,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/07-demo.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "a975b4c312ed7aef02586fa4bdff5a48b572928f893e878abf37daeb70c23adb"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/08-declaration.html",
+      "desktop_sha256": "fe4066455a073b7d3cf66aadd0ca7ad878827c56efceb713237d0a29bf0514b5",
+      "bytes": 1747,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/08-declaration.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "fe4066455a073b7d3cf66aadd0ca7ad878827c56efceb713237d0a29bf0514b5"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/README.txt",
+      "desktop_sha256": "54095a07d750006aec09a33ef1813c35c9c93b48120557107d71c8c73910243b",
+      "bytes": 1044,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/README.txt"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "54095a07d750006aec09a33ef1813c35c9c93b48120557107d71c8c73910243b"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/SHA256SUMS.txt",
+      "desktop_sha256": "985d0b1d2067f14ac3f315c50105c593f0635e3534e8548d0113f1788f6e70b5",
+      "bytes": 189,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/SHA256SUMS.txt"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "985d0b1d2067f14ac3f315c50105c593f0635e3534e8548d0113f1788f6e70b5"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/evidence/clean-checkout.json",
+      "desktop_sha256": "8d4bcbe19b3069ba4fdd3fcb3f2df7e6c0d7505fa94293b4cd574431a9bc0784",
+      "bytes": 1006,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/evidence/clean-checkout.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "8d4bcbe19b3069ba4fdd3fcb3f2df7e6c0d7505fa94293b4cd574431a9bc0784"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/evidence/focused-tests.xml",
+      "desktop_sha256": "ae55e8574c2979d8527aa232e5b817c47647f507d4e694cf66c3a253c880286b",
+      "bytes": 14272,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/evidence/focused-tests.xml"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "ae55e8574c2979d8527aa232e5b817c47647f507d4e694cf66c3a253c880286b"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/evidence/local-replay.json",
+      "desktop_sha256": "d5f0409a6743c182dbf357550a723fa1dde14cd53d1751b4ea992a0634b25f2f",
+      "bytes": 1064,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/evidence/local-replay.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "d5f0409a6743c182dbf357550a723fa1dde14cd53d1751b4ea992a0634b25f2f"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/evidence/photography.json",
+      "desktop_sha256": "645a787a07bf90df33ca76ff4aca5baa244af2045880d7d48a6255f91bee3e17",
+      "bytes": 1133,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/evidence/photography.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "645a787a07bf90df33ca76ff4aca5baa244af2045880d7d48a6255f91bee3e17"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/evidence/release-pin.json",
+      "desktop_sha256": "bf062b7d2f6e50653b1bb2cee434cc8aab23581a34cdd789ed946854cfd7e8fe",
+      "bytes": 2065,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/evidence/release-pin.json",
+        "docs/history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-12.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "bf062b7d2f6e50653b1bb2cee434cc8aab23581a34cdd789ed946854cfd7e8fe"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/evidence/saqr-photography-demo.mp4",
+      "desktop_sha256": "ab4df135f18d191a56964587eb32e0a0fc7c9ab1d8744061cd70ee0b75f935df",
+      "bytes": 4792015,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/evidence/saqr-photography-demo.mp4"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "ab4df135f18d191a56964587eb32e0a0fc7c9ab1d8744061cd70ee0b75f935df"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/evidence/web-tests.log",
+      "desktop_sha256": "e245b30f9913147d4377ea5b28e221f1d33b093a36969029d08bff636789556b",
+      "bytes": 270238,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/evidence/web-tests.log"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "e245b30f9913147d4377ea5b28e221f1d33b093a36969029d08bff636789556b"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/index.html",
+      "desktop_sha256": "edcbab93d6b875c94739fda3177fad79259904e86931da4e0f3d4d83078392f0",
+      "bytes": 1582,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/index.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "edcbab93d6b875c94739fda3177fad79259904e86931da4e0f3d4d83078392f0"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/narration.txt",
+      "desktop_sha256": "4cb1a1870af08535489b0075ece4f43fc696784c5942a33e51bf4a1e16a0efc1",
+      "bytes": 4494,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/narration.txt"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "4cb1a1870af08535489b0075ece4f43fc696784c5942a33e51bf4a1e16a0efc1"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/pack.css",
+      "desktop_sha256": "cc0df26a904a7da73c900d37200d8221324f1b6d31796362e976d5b1d66b6566",
+      "bytes": 2633,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/pack.css"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "cc0df26a904a7da73c900d37200d8221324f1b6d31796362e976d5b1d66b6566"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/serve-demo.py",
+      "desktop_sha256": "46fea017f1771f5d339627b17add90a24c3a619c7a0dc9ac3d6d64ac04c5964e",
+      "bytes": 2026,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/serve-demo.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "46fea017f1771f5d339627b17add90a24c3a619c7a0dc9ac3d6d64ac04c5964e"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/assignment-3/verify-demo.py",
+      "desktop_sha256": "3e5ae40943e339f433bb0c8b21d21d1ac590ed0d17b4bd606f93ffc773dd30e6",
+      "bytes": 4494,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/verify-demo.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "3e5ae40943e339f433bb0c8b21d21d1ac590ed0d17b4bd606f93ffc773dd30e6"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/methods-and-results.md",
+      "desktop_sha256": "3948990906a5269536dbdb0f47aba43fd94d5bc385f1177af073574ca09cd267",
+      "bytes": 4873,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/methods-and-results.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "3948990906a5269536dbdb0f47aba43fd94d5bc385f1177af073574ca09cd267"
+    },
+    {
+      "path": "docs/assessments/ai_in_production/requirements-checklist.md",
+      "desktop_sha256": "1c024689a0ed021a990969f243c6b51b0b24cdf25a48daf6a236fe5883f71fa6",
+      "bytes": 3829,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/requirements-checklist.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "1c024689a0ed021a990969f243c6b51b0b24cdf25a48daf6a236fe5883f71fa6"
+    },
+    {
+      "path": "docs/assessments/applied_nlp/README.md",
+      "desktop_sha256": "13e73497bd79fa9c8a3de939b982fd0447aac20aa18ae534afb390c0e72e1844",
+      "bytes": 1725,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "13e73497bd79fa9c8a3de939b982fd0447aac20aa18ae534afb390c0e72e1844"
+    },
+    {
+      "path": "docs/assessments/applied_nlp/data-card-and-annotation.md",
+      "desktop_sha256": "1306a049c0d66da0dfbd47cb45b35cb7c3be97d7d81e3f042db95941506e9648",
+      "bytes": 3909,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "1306a049c0d66da0dfbd47cb45b35cb7c3be97d7d81e3f042db95941506e9648"
+    },
+    {
+      "path": "docs/assessments/applied_nlp/demo-script.md",
+      "desktop_sha256": "630ace22d6d7df20946e51f612c7fa3b040e350d8a8102f393e29ebbcb646686",
+      "bytes": 1234,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "630ace22d6d7df20946e51f612c7fa3b040e350d8a8102f393e29ebbcb646686"
+    },
+    {
+      "path": "docs/assessments/applied_nlp/proposal-draft.md",
+      "desktop_sha256": "c690fd2e92aa78cb525f744efd1cdab96c984b6e38ea0d843bc4dc2918363f23",
+      "bytes": 5142,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "c690fd2e92aa78cb525f744efd1cdab96c984b6e38ea0d843bc4dc2918363f23"
+    },
+    {
+      "path": "docs/assessments/four-role-crosswalk.md",
+      "desktop_sha256": "e14eaeb12f622d0daa4380ae9e22bcdd08c273b80fde1a2980d0ffd605c095b7",
+      "bytes": 2155,
+      "matching_main_paths": [
+        "docs/assessments/four-role-crosswalk.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "e14eaeb12f622d0daa4380ae9e22bcdd08c273b80fde1a2980d0ffd605c095b7"
+    },
+    {
+      "path": "docs/exports/README.md",
+      "desktop_sha256": "d67e176ed41ca3eee6fd7f1a35ebd1ba96b93355370bdb786a710a0d00f6144e",
+      "bytes": 2725,
+      "matching_main_paths": [
+        "docs/exports/README.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "d67e176ed41ca3eee6fd7f1a35ebd1ba96b93355370bdb786a710a0d00f6144e"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/APPROVAL.json",
+      "desktop_sha256": "2e6a63b8754429b49bbc6f88b39cb405d0e7765397240485e02406ae8226a436",
+      "bytes": 992,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "2e6a63b8754429b49bbc6f88b39cb405d0e7765397240485e02406ae8226a436"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/VERIFICATION.json",
+      "desktop_sha256": "4a9cd553075bf8ef9ad7c78958c6f75f972a871a70bb3e851f1747e485adbf07",
+      "bytes": 1603,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "4a9cd553075bf8ef9ad7c78958c6f75f972a871a70bb3e851f1747e485adbf07"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/before/docs/assessments/applied_nlp/README.md",
+      "desktop_sha256": "09c1370dd244439b6c747904c8bc468953508dd0c4ac564badf743f89722e5fe",
+      "bytes": 1708,
+      "matching_main_paths": [
+        "docs/assessments/applied_nlp/README.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "09c1370dd244439b6c747904c8bc468953508dd0c4ac564badf743f89722e5fe"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/before/docs/assessments/applied_nlp/data-card-and-annotation.md",
+      "desktop_sha256": "9cdc38fc06f7fd638c2a5354bc6750fa4061c271e18b93c2af2637ca9e3dfdc5",
+      "bytes": 3989,
+      "matching_main_paths": [
+        "docs/assessments/applied_nlp/data-card-and-annotation.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "9cdc38fc06f7fd638c2a5354bc6750fa4061c271e18b93c2af2637ca9e3dfdc5"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/before/docs/assessments/applied_nlp/demo-script.md",
+      "desktop_sha256": "a0f28ce9f58f7372158c37391a066783d4199517f098d46e7aa6d1b46d42be64",
+      "bytes": 1204,
+      "matching_main_paths": [
+        "docs/assessments/applied_nlp/demo-script.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "a0f28ce9f58f7372158c37391a066783d4199517f098d46e7aa6d1b46d42be64"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/before/evaluations/nlp/README.md",
+      "desktop_sha256": "805e105c781423202fa30fc8dc757821a5d862e87ca81aa82ad82bd9594054d6",
+      "bytes": 4598,
+      "matching_main_paths": [
+        "evaluations/nlp/README.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "805e105c781423202fa30fc8dc757821a5d862e87ca81aa82ad82bd9594054d6"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/before/evaluations/research/README.md",
+      "desktop_sha256": "635f9d5712d0ef2399005a051b81d466e8e69d27ad2b30e1e61ea3e7127f4613",
+      "bytes": 35058,
+      "matching_main_paths": [
+        "evaluations/research/README.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "635f9d5712d0ef2399005a051b81d466e8e69d27ad2b30e1e61ea3e7127f4613"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/before/evaluations/research/benchmark.py",
+      "desktop_sha256": "6f76899671f6c5900b9a0ab2749cf1d4eab4f95194a59dd3cb4eb7797cac10ec",
+      "bytes": 27318,
+      "matching_main_paths": [
+        "evaluations/research/benchmark.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "6f76899671f6c5900b9a0ab2749cf1d4eab4f95194a59dd3cb4eb7797cac10ec"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/before/evaluations/research/reranking.py",
+      "desktop_sha256": "fca33e6587fe110bb547ac1c1876b32ef6c25b060a06cec1f8e1ffe2b62a12c1",
+      "bytes": 33974,
+      "matching_main_paths": [
+        "docs/history/reviews/2026-10-23-course-plan-self-audit/baseline/evaluations/research/reranking.py",
+        "evaluations/research/reranking.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "fca33e6587fe110bb547ac1c1876b32ef6c25b060a06cec1f8e1ffe2b62a12c1"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/before/tests/unit/test_supplier_benchmark.py",
+      "desktop_sha256": "33ab9e6367e698c89bcbaffa2463aec35e9f5b4b820148a22a93d0df8f12a831",
+      "bytes": 26516,
+      "matching_main_paths": [
+        "tests/unit/test_supplier_benchmark.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "33ab9e6367e698c89bcbaffa2463aec35e9f5b4b820148a22a93d0df8f12a831"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/proposal-draft.md",
+      "desktop_sha256": "7167e695af9ebad6281a3a6ed43e211d074a61fc23682e315c26118202e8af70",
+      "bytes": 5067,
+      "matching_main_paths": [
+        "docs/assessments/applied_nlp/proposal-draft.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "7167e695af9ebad6281a3a6ed43e211d074a61fc23682e315c26118202e8af70"
+    },
+    {
+      "path": "docs/history/governance/applied-nlp-r6-2026-11-17/protocol.json",
+      "desktop_sha256": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973",
+      "bytes": 11353,
+      "matching_main_paths": [
+        "docs/history/reviews/2026-10-24-applied-nlp-feedback/study-protocol-draft.json",
+        "evaluations/nlp/protocol.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973"
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/BROWSER-CHECK.json",
+      "desktop_sha256": "3aae2c8b36796abb8ccfd97d2f97f56e3340e2992c2992c6d55f6f054e095e05",
+      "bytes": 2328,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/HANDOFF.json",
+      "desktop_sha256": "d84312a60122b567e09bee3906703f88f08202d82421b400963d8dc0ff3e4703",
+      "bytes": 1273,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/LIVE-CHECK.json",
+      "desktop_sha256": "1861d996edde8d03463ece9f2486fd2d68f723a0a6755843ffa2619ff5c3de7e",
+      "bytes": 438,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/SCOPE.json",
+      "desktop_sha256": "37cb2bff6f36013341ea568082b1d109b7ed04f834b1be0a4fe2d54a2f1f4f0a",
+      "bytes": 2648,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/VERIFICATION.json",
+      "desktop_sha256": "79edfe4ef3a4d37b2578696d7726dafdfc53399dedebe29e385e757f82311e14",
+      "bytes": 5844,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/architecture.md.assignment-excerpt.txt",
+      "desktop_sha256": "7f9ae3804d371af7e075ea9fd9067cf9ebd803063ee10989360517b609a3ea43",
+      "bytes": 553,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/assets/assignment-2/SOURCE.json",
+      "desktop_sha256": "b2959f7840c6fe00b8009985ddea0813126b18c1f4b62a85d97c93a81bd2febb",
+      "bytes": 11343,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/assets/assignment-2/compact.css",
+      "desktop_sha256": "aa45d5421624d92757c8e3bdfdc3c960bce6c75a2b1fe3fdd427b2498d3ec8fd",
+      "bytes": 3689,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/assets/assignment-2/index.html",
+      "desktop_sha256": "c51fe95d85f10002ebb1b2f6a94b1e0985a49c3d8198396b1e3e8766b9b88760",
+      "bytes": 84090,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/assets/assignment-2/paginate.js",
+      "desktop_sha256": "2bbdd542be492e4516c4ef16afaed526275cad7937d6528301393454bc41c653",
+      "bytes": 4334,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/assets/assignment-2/saqr-assignment-2-submission.zip",
+      "desktop_sha256": "97b5521fbc6a57202605d3319a2964690c35c7a210e38dbf5f14c1f1713ed1bd",
+      "bytes": 85664,
+      "matching_main_paths": [
+        "web/src/ai-project/assets/assignment-2/saqr-assignment-2-submission.zip"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/assignment-2.css",
+      "desktop_sha256": "bceb56ee7f01a1c9a83359720916c1b0b727f42b04cedbdeb54b27c1aea84110",
+      "bytes": 2046,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/assignment-view.js",
+      "desktop_sha256": "3da298509bd2ff1b8148ad0c3c632beab4bc9f6c33959948e921b413d80486ea",
+      "bytes": 2482,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/boot.js",
+      "desktop_sha256": "fed45a0063eb7affb25918e2e820390bedde50280828b25bdce6616cafde19a0",
+      "bytes": 10758,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/index.html",
+      "desktop_sha256": "a4b0327e64e235de7cec0e46d345bf5525656ec35204f06e4189de7e25a1a24a",
+      "bytes": 3579,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/src/ai-project/project-workspace.js",
+      "desktop_sha256": "21b6102f51b90839ea3ceb9b26fb2e74cb6850401e23e5860be10c70bcaefd2e",
+      "bytes": 101797,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/before/web/tests/assignment-2.test.js",
+      "desktop_sha256": "66103be591fdb99574766ceab9c3e982914a421430fe6c740ef93365a24f8d5e",
+      "bytes": 2810,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/focused.log",
+      "desktop_sha256": "672d4a9d1fd457a2c8cdf7ff02e41632a1537aa30962eef6d46a4e84ab444ba4",
+      "bytes": 4882,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/frontend.patch",
+      "desktop_sha256": "21f32775dfcb8bb461d997f28c0c666a5cd99cb28add3e45a2fba0018e0b6f46",
+      "bytes": 555668,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/implementation-status.md.assignment-excerpt.txt",
+      "desktop_sha256": "301141a9fda199ae5d1f3125afbdc8beffccca7edbc5ead1a301a476136a5087",
+      "bytes": 619,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/live-reader-4363.png",
+      "desktop_sha256": "eb07aa9716f0357fc06e586c96ec6ff2a98e132ad64915dd1749f350fec67739",
+      "bytes": 164250,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/native-reader.png",
+      "desktop_sha256": "1cbf8fab06737c7e102217e566fe7b232be47299cea7cc208554857a4c3cc519",
+      "bytes": 147208,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/runbook.md.assignment-excerpt.txt",
+      "desktop_sha256": "d7d4fe808b28530c58649785ced0a5e18105f49216d78e0dcba1d428d0012e6e",
+      "bytes": 471,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/syntax.log",
+      "desktop_sha256": "893ae1c06804c3976bc73d9a787628a87ac9c6c4d73bf95ae9ef66b4a5a2268d",
+      "bytes": 2116,
+      "matching_main_paths": [
+        "docs/history/governance/deployed-contract-audit-2026-11-02/web-check.log",
+        "docs/history/governance/integrity-complete-core-recheck-2026-11-01/web-syntax.log",
+        "docs/history/governance/integrity-e2e-contract-audit-2026-11-01/web-check.log",
+        "docs/history/governance/integrity-final-user-journeys-2026-11-01/web-check.log",
+        "docs/history/governance/integrity-remediation-2026-11-01/verification/web-check-final-2.log",
+        "docs/history/governance/integrity-remediation-2026-11-01/verification/web-check-final-3.log",
+        "docs/history/governance/integrity-remediation-recheck-2026-11-01/verification/web-check-final-2.log",
+        "docs/history/governance/integrity-remediation-recheck-2026-11-01/verification/web-check-final-3.log",
+        "docs/history/governance/integrity-remediation-recheck-2026-11-01/verification/web-check-final.log",
+        "docs/history/governance/integrity-remediation-recheck-2026-11-01/verification/web-check.log"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-proposal-style-2026-11-03/tests.log",
+      "desktop_sha256": "eec310e1a2dec83ab2cdae451a954e9f7a94cd5a41696747b9ff5e658fd884f7",
+      "bytes": 272598,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/BROWSER-CHECK.json",
+      "desktop_sha256": "9caecb4c898ac622b409a8c826924422ff8558ef70b35dfe1c1a256072e542ae",
+      "bytes": 2048,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/SCOPE.json",
+      "desktop_sha256": "e40c953a559702fff84537265d319989499b24cc40e395806b1dc9fead12f7f1",
+      "bytes": 1916,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/VERIFICATION.json",
+      "desktop_sha256": "b9d2d0fafb1233a20f681b85e4d3bba97e3a4444142e3686f25f77166bf879c6",
+      "bytes": 3777,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/approved-scope.diff",
+      "desktop_sha256": "6a76e0ad69f0eb05f56d97f59d749ef24ca0497aac89cfb68feab2f5828e2a64",
+      "bytes": 32493,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/before/docs/architecture.md",
+      "desktop_sha256": "4a1e9633d4f2dc49219f94340e343ba993e059da1dd64bb01fdb3eafc5627f06",
+      "bytes": 87445,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/before/docs/implementation-status.md",
+      "desktop_sha256": "e65b91fa814823952fda57a931457fe060443ae42b32779bd5b4c76e15f856c4",
+      "bytes": 128090,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/before/docs/runbook.md",
+      "desktop_sha256": "9ea899480f566e7995e05c7674fbe286f5e5d77abf221afca1ca9676e1107832",
+      "bytes": 72436,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/before/web/src/ai-project/README.md",
+      "desktop_sha256": "b90346d77bf5a2a2c8710d5791b1b4d9511a0ae455e4d1bf1b35b8a863f1fd14",
+      "bytes": 7262,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/before/web/src/ai-project/boot.js",
+      "desktop_sha256": "54ab634a14cfd71da4ac40af5bfbddfb2360c80b6cffcff57d568753a6ade976",
+      "bytes": 10489,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/before/web/src/ai-project/index.html",
+      "desktop_sha256": "49014a16776918ebdb2821cf6d4e3290485508b82e516846deeae0cd456e541a",
+      "bytes": 3490,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/before/web/src/ai-project/project-workspace.js",
+      "desktop_sha256": "c7715a20a7080c2acd0c79b49161b5f98c93daf1093e628abda1d1e7115841cc",
+      "bytes": 100576,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/before/web/tests/project-reference-views.test.js",
+      "desktop_sha256": "e4b7622f3340ef062141cc9ccfd5bdc3beb9abb52da53c0fdf9384bd339b2d79",
+      "bytes": 18469,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/focused-tests.log",
+      "desktop_sha256": "dde2aeb2ecabfb652cb0dea8500d17ebe57138297e142812685f0d97ea273a5d",
+      "bytes": 4883,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-2-tile-2026-11-03/web-tests.log",
+      "desktop_sha256": "a3e6d7664d74e936ece0f1a34bbd2019d7e5a95cdd772a9f4ffc0c69efb38aed",
+      "bytes": 275129,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/HANDOFF-20261103T140441Z.json",
+      "desktop_sha256": "6790592557be25ea8be84755eb1798c0b7850b38c192ddcd7b1fc299be94c042",
+      "bytes": 1853,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/LIVE-CHECK.json",
+      "desktop_sha256": "b116a0bf3cd22d5c8ae72d62fa7b2787dce0353355dfb3c5fdd3b2af9b278d04",
+      "bytes": 1127,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/SCOPE.json",
+      "desktop_sha256": "d2922f5a18880e69514fb6e4ee91e60378f8e924e3fc0cfc4d70fa84ea066902",
+      "bytes": 1699,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/VERIFICATION.json",
+      "desktop_sha256": "5dcf6a636de126f6e5d6eacbadeceab8da8796ea2c465fd9ed86669f29c29e96",
+      "bytes": 1505,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/before/web/src/ai-project/README.md",
+      "desktop_sha256": "732e5076f44f0f4bf9321c17aaf37a0bba79ee62b866330b327d4938f80845e0",
+      "bytes": 7885,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/before/web/src/ai-project/assets/assignment-2/compact.css",
+      "desktop_sha256": "73d52b07ae98c49116369d3df7abf44c0bbe432c5f6dd234f2639ab5ce20dac5",
+      "bytes": 4985,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/before/web/src/ai-project/assignment-2.css",
+      "desktop_sha256": "1a7060bcfb1014f2e860219d4643b12092e08ad7e91d194645483ee7cb10f6df",
+      "bytes": 1717,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/before/web/src/ai-project/assignment-view.js",
+      "desktop_sha256": "af19dc89b592286c97d0a5d99fb63f1ed56aec7c2976cfec7c4a963283162835",
+      "bytes": 3391,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/before/web/src/ai-project/boot.js",
+      "desktop_sha256": "53f6a2671ad6899a7ebc7d66a71f0109e738a8a02d124a524d4caa880d3c3e49",
+      "bytes": 10765,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/before/web/src/ai-project/index.html",
+      "desktop_sha256": "068b5857e138686ec384fce2fed04498541551b29bcae7defda72e1a546401d5",
+      "bytes": 3603,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/before/web/src/ai-project/project-workspace.js",
+      "desktop_sha256": "dcee4bca8160ccf01b8d94409f8997480a2413e45389b54f4d7b8d566ef97182",
+      "bytes": 102021,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/frontend.patch",
+      "desktop_sha256": "71ab2617fdb0934b9e595dd58ea77c9bc4a01c90cbab7d16b4e434bfd61dbdf9",
+      "bytes": 17613,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/live-4363.png",
+      "desktop_sha256": "ebd9d19b26fbcf05095d9a87997793645199b9c24f29adabef340bf52d88ab5e",
+      "bytes": 192925,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/preview.png",
+      "desktop_sha256": "e784b88ecaeb8bd61e61c7a9bb07b66d77804c38f1b98f313eeb709b94300970",
+      "bytes": 152104,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/syntax.log",
+      "desktop_sha256": "893ae1c06804c3976bc73d9a787628a87ac9c6c4d73bf95ae9ef66b4a5a2268d",
+      "bytes": 2116,
+      "matching_main_paths": [
+        "docs/history/governance/deployed-contract-audit-2026-11-02/web-check.log",
+        "docs/history/governance/integrity-complete-core-recheck-2026-11-01/web-syntax.log",
+        "docs/history/governance/integrity-e2e-contract-audit-2026-11-01/web-check.log",
+        "docs/history/governance/integrity-final-user-journeys-2026-11-01/web-check.log",
+        "docs/history/governance/integrity-remediation-2026-11-01/verification/web-check-final-2.log",
+        "docs/history/governance/integrity-remediation-2026-11-01/verification/web-check-final-3.log",
+        "docs/history/governance/integrity-remediation-recheck-2026-11-01/verification/web-check-final-2.log",
+        "docs/history/governance/integrity-remediation-recheck-2026-11-01/verification/web-check-final-3.log",
+        "docs/history/governance/integrity-remediation-recheck-2026-11-01/verification/web-check-final.log",
+        "docs/history/governance/integrity-remediation-recheck-2026-11-01/verification/web-check.log"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/assignment-navigation-2026-11-03/web-tests.log",
+      "desktop_sha256": "aa73759cda1fdfc5bf064587db3db59ad5d947f40571088b951bccf696c7ed05",
+      "bytes": 272685,
+      "matching_main_paths": [],
+      "disposition": "preserved_only",
+      "reason": "Dated predecessor, proof or obsolete Assignment layout retained in the original Desktop checkout and verified full backup; no active rollback.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/APPROVAL.json",
+      "desktop_sha256": "8503a6e1eb449308a64e445c88fe27231ee7691f09cea475e1eaf4501356f2ca",
+      "bytes": 778,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/APPROVAL.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "8503a6e1eb449308a64e445c88fe27231ee7691f09cea475e1eaf4501356f2ca"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/SOURCE_LOCK.json",
+      "desktop_sha256": "1c2b7c4c7a6c3e001a3a082be5d494c5fdea2bb3071752f479d057a4372eb03e",
+      "bytes": 1808,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/SOURCE_LOCK.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "1c2b7c4c7a6c3e001a3a082be5d494c5fdea2bb3071752f479d057a4372eb03e"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/VERIFICATION.json",
+      "desktop_sha256": "761ca3ecc8d97157cbefe14f6d2b429797a3676d13f6eb1613f0370bcfd270fe",
+      "bytes": 1396,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/VERIFICATION.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "761ca3ecc8d97157cbefe14f6d2b429797a3676d13f6eb1613f0370bcfd270fe"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/saqr-fall-2026-final.pdf",
+      "desktop_sha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1",
+      "bytes": 7481576,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/2026-11-12-approved-proposal/saqr-fall-2026-final.pdf"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "b2516d50f9ba681284dafa78754e8ad86cef83aa4e8e1988d0fe4f4b9faef2f1"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/APPROVAL.json",
+      "desktop_sha256": "77a51a91d9f3683a4469d58bebeabcb3a9dc3e7661aa1a28d8a5a5cbb3dff629",
+      "bytes": 1397,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/APPROVAL.json",
+        "docs/history/governance/fall-2026-final/APPROVAL.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "77a51a91d9f3683a4469d58bebeabcb3a9dc3e7661aa1a28d8a5a5cbb3dff629"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/SOURCE_LOCK.json",
+      "desktop_sha256": "24059b817d897be73f99c7509d97bd9749d958dfc42fd842429af5faa94d09af",
+      "bytes": 2691,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/SOURCE_LOCK.json",
+        "docs/history/governance/fall-2026-final/SOURCE_LOCK.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "24059b817d897be73f99c7509d97bd9749d958dfc42fd842429af5faa94d09af"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/VERIFICATION.json",
+      "desktop_sha256": "57e8d96bf12175d8cc1f0909855ddd183ae75d770c0a24275feef4fe4296c2d8",
+      "bytes": 1051,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/VERIFICATION.json",
+        "docs/history/governance/fall-2026-final/VERIFICATION.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "57e8d96bf12175d8cc1f0909855ddd183ae75d770c0a24275feef4fe4296c2d8"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/proposal.html",
+      "desktop_sha256": "8f7d9b0cc2c4e22d85f957b3751a396bcbd952388df89106cb432a928197ad2b",
+      "bytes": 888300,
+      "matching_main_paths": [
+        "docs/reference/fall-2026/source/fall-2026-final-reader/proposal.html"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "8f7d9b0cc2c4e22d85f957b3751a396bcbd952388df89106cb432a928197ad2b"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/2026-11-14-r6-scholar/saqr-fall-2026-final.pdf",
+      "desktop_sha256": "d7e8c7dcddec6b6dfd86b690466e0e3560986c5c5b02ad03362e94679e21c014",
+      "bytes": 7483872,
+      "matching_main_paths": [
+        "docs/reference/fall-2026/saqr-fall-2026-final.pdf"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "d7e8c7dcddec6b6dfd86b690466e0e3560986c5c5b02ad03362e94679e21c014"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/APPROVAL.json",
+      "desktop_sha256": "d668bf9c506101cb4afe7bb4cc49b9b1b251fc0f59c4ea9d0eef10d3e59243ba",
+      "bytes": 963,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "d668bf9c506101cb4afe7bb4cc49b9b1b251fc0f59c4ea9d0eef10d3e59243ba"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/DEPLOYMENT_HANDOVER_2026-11-12.md",
+      "desktop_sha256": "4d4050078468a63f5ab5197851434a803310bdd3cad1403082777ab4cd2009c8",
+      "bytes": 8252,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/DEPLOYMENT_HANDOVER_2026-11-12.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "4d4050078468a63f5ab5197851434a803310bdd3cad1403082777ab4cd2009c8"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-12.json",
+      "desktop_sha256": "bf062b7d2f6e50653b1bb2cee434cc8aab23581a34cdd789ed946854cfd7e8fe",
+      "bytes": 2065,
+      "matching_main_paths": [
+        "docs/assessments/ai_in_production/assignment-3/evidence/release-pin.json",
+        "docs/history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-12.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "bf062b7d2f6e50653b1bb2cee434cc8aab23581a34cdd789ed946854cfd7e8fe"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-14.json",
+      "desktop_sha256": "6449ddca2990fde64a320f936b1e908de4e520603a31f5488aea3abece232a74",
+      "bytes": 2445,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-14.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "6449ddca2990fde64a320f936b1e908de4e520603a31f5488aea3abece232a74"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/DOCKER_LOCK_REFRESH.json",
+      "desktop_sha256": "1ee210f1d090afbc196be02891cfb65c145d1683692dfaaf49e18f16f53eac59",
+      "bytes": 2103,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/DOCKER_LOCK_REFRESH.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "1ee210f1d090afbc196be02891cfb65c145d1683692dfaaf49e18f16f53eac59"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/DOCKER_PACKAGING.json",
+      "desktop_sha256": "b4bb067cd9a2d6abec2b3f9c6038655d1cf1abfd2a7304e9a12a0b659ca4c4f7",
+      "bytes": 1990,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/DOCKER_PACKAGING.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "b4bb067cd9a2d6abec2b3f9c6038655d1cf1abfd2a7304e9a12a0b659ca4c4f7"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/ROBOT_ARM_BUYER_TRIAL_2026-11-12.md",
+      "desktop_sha256": "113ad6f396013d4822ef09ae7ce79bca45e6c4dfc0817fca1ab2c614cc57c3ff",
+      "bytes": 8523,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/ROBOT_ARM_BUYER_TRIAL_2026-11-12.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "113ad6f396013d4822ef09ae7ce79bca45e6c4dfc0817fca1ab2c614cc57c3ff"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/ROBOT_ARM_TRIAL_VERIFICATION.json",
+      "desktop_sha256": "af008a1604517769b0b901d9ae74b86f63a1e04d1acca12f351bd6cdc6ffe68e",
+      "bytes": 4615,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/ROBOT_ARM_TRIAL_VERIFICATION.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "af008a1604517769b0b901d9ae74b86f63a1e04d1acca12f351bd6cdc6ffe68e"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/SOURCE_LOCK.json",
+      "desktop_sha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33",
+      "bytes": 3266,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/VERIFICATION.json",
+      "desktop_sha256": "9f24034c643a4e8fc35dc2ff3b4dfd36b22913669c964d2d17d1cb37f5c97acd",
+      "bytes": 1005,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "9f24034c643a4e8fc35dc2ff3b4dfd36b22913669c964d2d17d1cb37f5c97acd"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/before/course-map.html.gz",
+      "desktop_sha256": "f221c7cad7e2a2353cd9bca0c52678a7f7fbd8a51afbd571bb26e5500a8379dc",
+      "bytes": 80712,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/before/course-map.html.gz"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "f221c7cad7e2a2353cd9bca0c52678a7f7fbd8a51afbd571bb26e5500a8379dc"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/before/deploy/requirements.lock.gz",
+      "desktop_sha256": "8bd865b6d9ab469d496ccfbeba5747389887c6492a18c69113675031373fc00f",
+      "bytes": 34256,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/before/deploy/requirements.lock.gz"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "8bd865b6d9ab469d496ccfbeba5747389887c6492a18c69113675031373fc00f"
+    },
+    {
+      "path": "docs/history/governance/fall-2026-final/before/tests/integration/test_research_methods.py.gz",
+      "desktop_sha256": "f35b440d738531bd3f8dc139e9edf6ce0a9efc7f2b9a702f40f85578407bb496",
+      "bytes": 3678,
+      "matching_main_paths": [
+        "docs/history/governance/fall-2026-final/before/tests/integration/test_research_methods.py.gz"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "f35b440d738531bd3f8dc139e9edf6ce0a9efc7f2b9a702f40f85578407bb496"
+    },
+    {
+      "path": "docs/history/governance/portfolio-centre-2026-11-12/before/directory.test.js",
+      "desktop_sha256": "62ae1514087b17e7c1abe6c546ff4ebb94d623d461dfe132db223441539f4ef9",
+      "bytes": 12064,
+      "matching_main_paths": [
+        "docs/history/governance/portfolio-centre-2026-11-12/before/directory.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "62ae1514087b17e7c1abe6c546ff4ebb94d623d461dfe132db223441539f4ef9"
+    },
+    {
+      "path": "docs/history/governance/portfolio-centre-2026-11-12/before/saved-search.js",
+      "desktop_sha256": "2ea8aaf606bede3e41b7dce288dc95b239a7aa6002a488b4fe25844f717640a1",
+      "bytes": 13162,
+      "matching_main_paths": [
+        "docs/history/governance/portfolio-centre-2026-11-12/before/saved-search.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "2ea8aaf606bede3e41b7dce288dc95b239a7aa6002a488b4fe25844f717640a1"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "desktop_sha256": "cc455c2b236014ab69d300f6f61ff4645ccff9d16009e1b9c77d426089edc1eb",
+      "bytes": 159674,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "eb03d20326f2dffa4362b429ccd4b434823f8e0b0290a74aecae8aab6ec79c01"
+    },
+    {
+      "path": "docs/journey-map/README.md",
+      "desktop_sha256": "92f29abbb0dc6697ed594f29dcb0a52821f2b1b9969aaf790e785de76b276a4c",
+      "bytes": 4076,
+      "matching_main_paths": [
+        "docs/journey-map/README.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "92f29abbb0dc6697ed594f29dcb0a52821f2b1b9969aaf790e785de76b276a4c"
+    },
+    {
+      "path": "docs/journey-map/SOURCE.json",
+      "desktop_sha256": "f435a7df967418a8d447648481266ed6deb7760e5852c11e130e51ff1f413130",
+      "bytes": 6741,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "da2f2252db9911aaa3b79345bbae96d80afbac47c349101c6e5ff9df8d5cee54"
+    },
+    {
+      "path": "docs/journey-map/build.py",
+      "desktop_sha256": "00f544bf9ba9f10aa7d4bb4491a40c415a3d675a195f617d7bf80bd848e76903",
+      "bytes": 19432,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "a9d57b14c64fd5619a6dc7a009aec53cfa94cf117a41e6c3878d3d4f3740ad5a"
+    },
+    {
+      "path": "docs/journey-map/content.json",
+      "desktop_sha256": "fdb4b8abf39c5ca3a28bba11889647ca75a0556a2221810dea53a85b19cd879c",
+      "bytes": 26143,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "0a13ec78b4c4ac3cf83fe3879a4849d9ceffdabd9038627b11234b0d9ace03e9"
+    },
+    {
+      "path": "docs/journey-map/index.html",
+      "desktop_sha256": "9123d7286a64acc3ca5beb1734b669680263787e0afca4c3a3967b189de131e5",
+      "bytes": 48773,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "59e0380c7e3777ae4e6836a00b932a1e2b4f59083b5f9fb31d7f910fb70e9303"
+    },
+    {
+      "path": "docs/prototype.md",
+      "desktop_sha256": "51f561426352b66f8fb735bf8d3fea511f303d71bd11762113456699a78ddab5",
+      "bytes": 8473,
+      "matching_main_paths": [
+        "docs/prototype.md"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "51f561426352b66f8fb735bf8d3fea511f303d71bd11762113456699a78ddab5"
+    },
+    {
+      "path": "docs/reference/fall-2026/saqr-fall-2026-final.pdf",
+      "desktop_sha256": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8",
+      "bytes": 7483941,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8"
+    },
+    {
+      "path": "docs/reference/fall-2026/source/fall-2026-approved-reader/cover.svg",
+      "desktop_sha256": "ff9378a7b4643b6956821365afb9905dd13b0e1c633d8925269c467181419968",
+      "bytes": 7804158,
+      "matching_main_paths": [
+        "docs/reference/fall-2026/source/fall-2026-approved-reader/cover.svg",
+        "web/src/ai-project/assets/fall-2026-approved-reader/cover.svg"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "ff9378a7b4643b6956821365afb9905dd13b0e1c633d8925269c467181419968"
+    },
+    {
+      "path": "docs/reference/fall-2026/source/fall-2026-final-reader/proposal.html",
+      "desktop_sha256": "b195ca302e335208a25d652c0ce860a5b3a676bd5f3962f478e558f23975b39b",
+      "bytes": 888334,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "b195ca302e335208a25d652c0ce860a5b3a676bd5f3962f478e558f23975b39b"
+    },
+    {
+      "path": "docs/reference/fall-2026/source/fall-2026-final-reader/publication.css",
+      "desktop_sha256": "5635655013606d796b7cd90aa3a5f034593ad1c6c0517bf6a94d94f1eb9bf13e",
+      "bytes": 388237,
+      "matching_main_paths": [
+        "docs/reference/fall-2026/source/fall-2026-final-reader/publication.css",
+        "web/src/ai-project/assets/fall-2026-final-reader/publication.css"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "5635655013606d796b7cd90aa3a5f034593ad1c6c0517bf6a94d94f1eb9bf13e"
+    },
+    {
+      "path": "docs/reference/fall-2026/source/fall-2026-final-reader/reader.js",
+      "desktop_sha256": "9b7ab82ce4c4d4de816f2e6b9cd9e8d85e8044b46afbb0ce40ed6c11d971fe61",
+      "bytes": 787,
+      "matching_main_paths": [
+        "docs/reference/fall-2026/source/fall-2026-final-reader/reader.js",
+        "web/src/ai-project/assets/fall-2026-approved-reader/reader.js",
+        "web/src/ai-project/assets/fall-2026-final-reader/reader.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "9b7ab82ce4c4d4de816f2e6b9cd9e8d85e8044b46afbb0ce40ed6c11d971fe61"
+    },
+    {
+      "path": "docs/reference/fall-2026/source/master-2026-11-09-reader/saqr-running-mark.svg",
+      "desktop_sha256": "6af97a39355722b8819d1a3654ee6193ef6deb3d7d88edb2205fb86e4642c231",
+      "bytes": 779145,
+      "matching_main_paths": [
+        "docs/reference/fall-2026/source/master-2026-11-09-reader/saqr-running-mark.svg",
+        "web/src/ai-project/assets/master-2026-11-09-reader/saqr-running-mark.svg"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "6af97a39355722b8819d1a3654ee6193ef6deb3d7d88edb2205fb86e4642c231"
+    },
+    {
+      "path": "docs/runbook.md",
+      "desktop_sha256": "ad1f385026dc4a02636d6014afa6f4fb9885a859dfdb2156cb1ffb173856c900",
+      "bytes": 78068,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "598bc327a279446b86d1bf5840f7cd9cec3a2802025b078805b006b9fc886330"
+    },
+    {
+      "path": "evaluations/nlp/README.md",
+      "desktop_sha256": "f04988dd7a8ccc853aac27726fdeddabcf16fe52100cf0e9eb974aa86596d0d7",
+      "bytes": 4825,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "f04988dd7a8ccc853aac27726fdeddabcf16fe52100cf0e9eb974aa86596d0d7"
+    },
+    {
+      "path": "evaluations/nlp/protocol.json",
+      "desktop_sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8",
+      "bytes": 11355,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
+    },
+    {
+      "path": "evaluations/research/README.md",
+      "desktop_sha256": "c642f5f3a800bf79b222a632d16ef66ff6ab5a546ed404fbfe573448646595f4",
+      "bytes": 35685,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "c642f5f3a800bf79b222a632d16ef66ff6ab5a546ed404fbfe573448646595f4"
+    },
+    {
+      "path": "evaluations/research/benchmark-templates/r6-scholar/field-guide.json",
+      "desktop_sha256": "5ee9e936f81f4418d7b37fbd284ec2a47ff22aa8e5768df491bbf6c4218e83af",
+      "bytes": 5670,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "5ee9e936f81f4418d7b37fbd284ec2a47ff22aa8e5768df491bbf6c4218e83af"
+    },
+    {
+      "path": "evaluations/research/benchmark-templates/r6-scholar/intake.json",
+      "desktop_sha256": "48943958900b16645ab378bdfaea4053e55abece8b3a0c6a42693faca1f33dc5",
+      "bytes": 545,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "48943958900b16645ab378bdfaea4053e55abece8b3a0c6a42693faca1f33dc5"
+    },
+    {
+      "path": "evaluations/research/benchmark-templates/r6-scholar/protocol.json",
+      "desktop_sha256": "40ad131b3a3244fc23ef72f8b0e8cc284b8a402b2e6d9e9dc628f2e6d1660ed1",
+      "bytes": 2299,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "40ad131b3a3244fc23ef72f8b0e8cc284b8a402b2e6d9e9dc628f2e6d1660ed1"
+    },
+    {
+      "path": "evaluations/research/benchmark.py",
+      "desktop_sha256": "9bd01b9d1a26969f2a358008eb1213afa08183fa43d1661e684428c1ed8e2584",
+      "bytes": 28903,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "9bd01b9d1a26969f2a358008eb1213afa08183fa43d1661e684428c1ed8e2584"
+    },
+    {
+      "path": "evaluations/research/reranking.py",
+      "desktop_sha256": "a088e6213479e304c581e5897f1962c33f6ea38215874db494aa8db7b497ac17",
+      "bytes": 34057,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "a088e6213479e304c581e5897f1962c33f6ea38215874db494aa8db7b497ac17"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/README.md",
+      "desktop_sha256": "f4ee88c5425270b2a6a4c731375feefc653012a7ba0937b373d79680259c23d0",
+      "bytes": 1394,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "f4ee88c5425270b2a6a4c731375feefc653012a7ba0937b373d79680259c23d0"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/amber-01.png",
+      "desktop_sha256": "cdf3f47e836eaa67d6bb0ba36e6bd1fe584448ed45905e55d782f2236740a51b",
+      "bytes": 139041,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "cdf3f47e836eaa67d6bb0ba36e6bd1fe584448ed45905e55d782f2236740a51b"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/amber-01.txt",
+      "desktop_sha256": "6ad4c365464663ad3cf12e5056549a1f52547027651febeb8ca447520a8e1369",
+      "bytes": 580,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "6ad4c365464663ad3cf12e5056549a1f52547027651febeb8ca447520a8e1369"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/cedar-01.png",
+      "desktop_sha256": "c661871d39cce3be974cfa5be8d519ed47d5da5c80e537c6b292902936b4179a",
+      "bytes": 133861,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "c661871d39cce3be974cfa5be8d519ed47d5da5c80e537c6b292902936b4179a"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/cedar-01.txt",
+      "desktop_sha256": "4be8690e429391203f8a78253627ae4fc9e9e503a81664949c12013b210786a8",
+      "bytes": 551,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "4be8690e429391203f8a78253627ae4fc9e9e503a81664949c12013b210786a8"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/dune-01.png",
+      "desktop_sha256": "3e5298f0915f293c1353b597d17ca42eecee6640127ef4eac957d0c431176f58",
+      "bytes": 132876,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "3e5298f0915f293c1353b597d17ca42eecee6640127ef4eac957d0c431176f58"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/dune-01.txt",
+      "desktop_sha256": "1a1eace1caa58dc649ec35cd772fcb10b052ba3f23e01958f12378473e6c0d6f",
+      "bytes": 594,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "1a1eace1caa58dc649ec35cd772fcb10b052ba3f23e01958f12378473e6c0d6f"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/falcon-01.png",
+      "desktop_sha256": "131543563d6d6d5f25a5a18545b60f9a1b6b4a98e9362e722511f17407b78edd",
+      "bytes": 133545,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "131543563d6d6d5f25a5a18545b60f9a1b6b4a98e9362e722511f17407b78edd"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/falcon-01.txt",
+      "desktop_sha256": "89d7eda99fb722848d22407305a4adee4baee22f95e229cc57f82969cb056b2d",
+      "bytes": 551,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "89d7eda99fb722848d22407305a4adee4baee22f95e229cc57f82969cb056b2d"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/falcon-02.png",
+      "desktop_sha256": "abd585ae3ba75fc326059058d925254de07205f0228bddcb9f1b3d2706a83f84",
+      "bytes": 134738,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "abd585ae3ba75fc326059058d925254de07205f0228bddcb9f1b3d2706a83f84"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/falcon-02.txt",
+      "desktop_sha256": "215238965fa306d0278d3ee477091fb80ce5401d97cca9fc3bb6604785c7d548",
+      "bytes": 578,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "215238965fa306d0278d3ee477091fb80ce5401d97cca9fc3bb6604785c7d548"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/assets/manifest.json",
+      "desktop_sha256": "eb20f7a1fa61dd73924d7bdf36e68dc5ba23cd5c42fa668b9e8f29989dc86ca3",
+      "bytes": 1406,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "eb20f7a1fa61dd73924d7bdf36e68dc5ba23cd5c42fa668b9e8f29989dc86ca3"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/quotes.json",
+      "desktop_sha256": "c277f34fbeb218070c555dc893d6ad875363c11e557ec4ea1f3efb4eda085079",
+      "bytes": 1437,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "c277f34fbeb218070c555dc893d6ad875363c11e557ec4ea1f3efb4eda085079"
+    },
+    {
+      "path": "tests/fixtures/fall-2026-r6-quotes/render.py",
+      "desktop_sha256": "235658521568cddd1672eabc2a57be818710712c7b645a85bcbd48a0decee9b8",
+      "bytes": 5344,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "235658521568cddd1672eabc2a57be818710712c7b645a85bcbd48a0decee9b8"
+    },
+    {
+      "path": "tests/integration/test_commercial_source_journeys.py",
+      "desktop_sha256": "f1c72319b21c48d71fdb35b1420787ca038789de66f1e64c2c273ba98afa33c9",
+      "bytes": 15710,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "f1c72319b21c48d71fdb35b1420787ca038789de66f1e64c2c273ba98afa33c9"
+    },
+    {
+      "path": "tests/integration/test_complete_source_review.py",
+      "desktop_sha256": "9829f84cf2ce729f107b5bf6af588606c6a59e0556ff12eb34c2951c2bebeded",
+      "bytes": 9528,
+      "matching_main_paths": [
+        "tests/integration/test_complete_source_review.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "9829f84cf2ce729f107b5bf6af588606c6a59e0556ff12eb34c2951c2bebeded"
+    },
+    {
+      "path": "tests/integration/test_documentation_navigation.py",
+      "desktop_sha256": "ee05417734b167ad6ddc7feb8f18d04614040e38a0dc9adc288298e7de8597ea",
+      "bytes": 21816,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "ee05417734b167ad6ddc7feb8f18d04614040e38a0dc9adc288298e7de8597ea"
+    },
+    {
+      "path": "tests/integration/test_engage_inbox.py",
+      "desktop_sha256": "d24ff0d40b760ed676e8e6c74db873eb46de7b059ad38572125412d03d83e1c3",
+      "bytes": 6993,
+      "matching_main_paths": [
+        "tests/integration/test_engage_inbox.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "d24ff0d40b760ed676e8e6c74db873eb46de7b059ad38572125412d03d83e1c3"
+    },
+    {
+      "path": "tests/integration/test_goal_first_workflow.py",
+      "desktop_sha256": "cd7655ef787c5a2f3c8f8882484245ea5e3d5b6ff3d1cbf5e15f4b5ee9397c33",
+      "bytes": 16782,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "6d715ae9ab5a67f90c9ee1df438355d8560b9e3d729d71a7bf6964129f52e6e1"
+    },
+    {
+      "path": "tests/integration/test_goal_research_deadline.py",
+      "desktop_sha256": "3f6dfb2be202a031a9eed0655aaec783e236ee958ec1c447ea934f17f464b10d",
+      "bytes": 6681,
+      "matching_main_paths": [
+        "tests/integration/test_goal_research_deadline.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "3f6dfb2be202a031a9eed0655aaec783e236ee958ec1c447ea934f17f464b10d"
+    },
+    {
+      "path": "tests/integration/test_integration_repairs.py",
+      "desktop_sha256": "52264939aca2e8180b7634c4201507bd8c1d4033b96e90018180e7ebf0407418",
+      "bytes": 14925,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "52264939aca2e8180b7634c4201507bd8c1d4033b96e90018180e7ebf0407418"
+    },
+    {
+      "path": "tests/integration/test_integrity_recheck.py",
+      "desktop_sha256": "06b6dfd19594c9f854289ef21fd06ba1e6f1b0a71c76875ec31ae630744c3f4f",
+      "bytes": 6687,
+      "matching_main_paths": [
+        "tests/integration/test_integrity_recheck.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "06b6dfd19594c9f854289ef21fd06ba1e6f1b0a71c76875ec31ae630744c3f4f"
+    },
+    {
+      "path": "tests/integration/test_prototype_unified.py",
+      "desktop_sha256": "8050b10bbc0b6821223f47b139028e7c126edac9ee893ff86843ed4f313792b5",
+      "bytes": 10887,
+      "matching_main_paths": [
+        "tests/integration/test_prototype_unified.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "8050b10bbc0b6821223f47b139028e7c126edac9ee893ff86843ed4f313792b5"
+    },
+    {
+      "path": "tests/integration/test_prototype_workspace.py",
+      "desktop_sha256": "cbccb498a514bcdd6a60743273dc60e1b3cc4598e16ecd1918d9988f6df5e29e",
+      "bytes": 11105,
+      "matching_main_paths": [
+        "tests/integration/test_prototype_workspace.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "cbccb498a514bcdd6a60743273dc60e1b3cc4598e16ecd1918d9988f6df5e29e"
+    },
+    {
+      "path": "tests/integration/test_r6_quote_assets.py",
+      "desktop_sha256": "418952a9ed66c2d7f18fbb62e74f6418e28339169e6b5b12707d3ebf4681759e",
+      "bytes": 10767,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "418952a9ed66c2d7f18fbb62e74f6418e28339169e6b5b12707d3ebf4681759e"
+    },
+    {
+      "path": "tests/integration/test_request_candidate_contract.py",
+      "desktop_sha256": "fd74ac7cfbb7aa076fd266b12a36659317674a3f468c21b4c0ea63df3b56838c",
+      "bytes": 20939,
+      "matching_main_paths": [
+        "tests/integration/test_request_candidate_contract.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "fd74ac7cfbb7aa076fd266b12a36659317674a3f468c21b4c0ea63df3b56838c"
+    },
+    {
+      "path": "tests/integration/test_research_methods.py",
+      "desktop_sha256": "4d9e24ed0343fdefc33868dc149623f32ab2430c80559d4da708b330b0538157",
+      "bytes": 14214,
+      "matching_main_paths": [
+        "tests/integration/test_research_methods.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "4d9e24ed0343fdefc33868dc149623f32ab2430c80559d4da708b330b0538157"
+    },
+    {
+      "path": "tests/integration/test_short_openai_brief.py",
+      "desktop_sha256": "d70c9f152208381cd4fdb89cdf521442acc555e6cde425ec63ac29946f431b6e",
+      "bytes": 15887,
+      "matching_main_paths": [
+        "tests/integration/test_short_openai_brief.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "d70c9f152208381cd4fdb89cdf521442acc555e6cde425ec63ac29946f431b6e"
+    },
+    {
+      "path": "tests/integration/test_supplier_confirmation_rationale.py",
+      "desktop_sha256": "022a781b7dd275807c6936bc9110c297a760b0cf6fc0d16bedeb7cdde36ec0c2",
+      "bytes": 2828,
+      "matching_main_paths": [
+        "tests/integration/test_supplier_confirmation_rationale.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "022a781b7dd275807c6936bc9110c297a760b0cf6fc0d16bedeb7cdde36ec0c2"
+    },
+    {
+      "path": "tests/integration/test_supplier_specific_questions.py",
+      "desktop_sha256": "3d66ed9e1db365b1a24742f38824dd4f3a3fc61dd9cd97e93d849eb78c2c9c57",
+      "bytes": 4546,
+      "matching_main_paths": [
+        "tests/integration/test_supplier_specific_questions.py"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "3d66ed9e1db365b1a24742f38824dd4f3a3fc61dd9cd97e93d849eb78c2c9c57"
+    },
+    {
+      "path": "tests/unit/test_supplier_benchmark.py",
+      "desktop_sha256": "5e1d5b09d51bc6de1e0f0f8f4a656ec85076e75bb67a699a9596375c15638a18",
+      "bytes": 30865,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "5e1d5b09d51bc6de1e0f0f8f4a656ec85076e75bb67a699a9596375c15638a18"
+    },
+    {
+      "path": "web/src/agents/case-headers.css",
+      "desktop_sha256": "3f3166f260c5a792a7de8d61cc46c2b5800c3725daba456566db8b1c18f94231",
+      "bytes": 8119,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "0e5179e42124a0f4f37fa623dad32e090a2035a9187ab526a0e2fd3137821386"
+    },
+    {
+      "path": "web/src/agents/conversation.js",
+      "desktop_sha256": "294ecdb2be41acd9df3e98ab65bb97faf3fb2918bcb3cb490916bdeade7b68d7",
+      "bytes": 17975,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "697a0274bccd39b2a3a26cf3c36bbd3165836d5b36408d1b411d94a7d7e353e8"
+    },
+    {
+      "path": "web/src/agents/guide-content.js",
+      "desktop_sha256": "4e254dfb6fbf634970f80ef4e19d2cddf42e5a211eb49a704ad5c87d1a8acc87",
+      "bytes": 41717,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "5103a832156931658077373ea17166178a394a989cdad4676e4a808060e5d5f4"
+    },
+    {
+      "path": "web/src/agents/research-discovery.js",
+      "desktop_sha256": "686b716d2c74c3d58b7208568c2821f14ae0ad00408e5a5855be08a1a311c029",
+      "bytes": 4573,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "04a4c4e3f1b4bfc2c6e7a36deaddef4de96d0e65f45a137ce4453a32d91fce33"
+    },
+    {
+      "path": "web/src/agents/research.js",
+      "desktop_sha256": "7818a6179a6a284aa7b0e3170e3e3a9226ab4127262516bf3467f78452160264",
+      "bytes": 35418,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "d8979da75ae88d774e266804f2228ac97afb5246218f47aa9196f795df4bdf12"
+    },
+    {
+      "path": "web/src/agents/roles.js",
+      "desktop_sha256": "a3ea5732239717cdf682d09a2a4f9f52d37679f13e3b67da129590c877bd7c45",
+      "bytes": 1623,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "c48185c2f294c9011c99a146a94b0067d4e90d4335404d233812ce8ea142b304"
+    },
+    {
+      "path": "web/src/agents/working-sheet.js",
+      "desktop_sha256": "ada2cf16b796ca7e39dcedf50d6ea9b3ca82e53fc6b59fdd26c2c60e163fb0bf",
+      "bytes": 14803,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "694063d7df783dcb92ba9e87eb3631c09735dd330edda27f7ea7e1edbeb2f6da"
+    },
+    {
+      "path": "web/src/agents/workspace.js",
+      "desktop_sha256": "ae12d374e39668df845f5f71a2b8a85a9026151a0beeadcd0f09c6e584cca4dd",
+      "bytes": 52034,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "3a0ba5b98b5cf6ec9de26dda84f3fdfcadd04a39afd6090334c6d2f00ea11fec"
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "desktop_sha256": "4ae403f09312d077d53f0309180f5fc2acf2c047ccc10c0e6eaf8ada0f408561",
+      "bytes": 405804,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "dc3516febd5a518839e9e46d6132ef07fc201e4f0306ac033040f0e807c5d17d"
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "desktop_sha256": "aad097ff81c2e30befaf55cc2adbda68c0182e7c1b51d4c3eaa2d151d4b4e404",
+      "bytes": 34587,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "d3b2a076b9543dcdf4514cd59b605c41a77b15a012c8a55019aca9bb52659394"
+    },
+    {
+      "path": "web/src/ai-project/README.md",
+      "desktop_sha256": "4455fa2b4bfc22ec37a59dbbce3b7c9cc57fc7d788b0ed6f2ffb0469d752abc1",
+      "bytes": 7876,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "a2d69acd6178657d1032e3fee97a29b56501e22e81c5c9766c51c3551aa3db90"
+    },
+    {
+      "path": "web/src/ai-project/assets/assignment-2/SOURCE.json",
+      "desktop_sha256": "0c47e16b2548a643a22a716835133cc2b54659d191d46b84bc9f8dd73193e3f3",
+      "bytes": 11464,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "a1096847da0e4d05f3f52c9b531c158c274caeeef307b3d35deca9fedb7b2109"
+    },
+    {
+      "path": "web/src/ai-project/assets/assignment-2/compact.css",
+      "desktop_sha256": "af50d17bc40499bb8249f924a1737598de06ae1647a07841a6526b187957a7c3",
+      "bytes": 5053,
+      "matching_main_paths": [
+        "web/src/ai-project/assets/assignment-2/compact.css"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "af50d17bc40499bb8249f924a1737598de06ae1647a07841a6526b187957a7c3"
+    },
+    {
+      "path": "web/src/ai-project/assets/assignment-2/fonts/Cinzel-Variable.ttf",
+      "desktop_sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34",
+      "bytes": 125468,
+      "matching_main_paths": [
+        "web/src/ai-project/assets/assignment-2/fonts/Cinzel-Variable.ttf",
+        "web/src/assets/fonts/Cinzel-Variable.ttf"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34"
+    },
+    {
+      "path": "web/src/ai-project/assets/assignment-2/fonts/Inter-Regular.ttf",
+      "desktop_sha256": "9e4223ce0f9a60c245aba0fd015627a5561d5cf7ef78acd3b637e0d2b8b98e2e",
+      "bytes": 341956,
+      "matching_main_paths": [
+        "docs/history/reviews/2026-10-08-settings-redesign/assets/Inter-Regular.ttf",
+        "docs/history/reviews/2026-10-09-market-research-experience/assets/Inter-Regular.ttf",
+        "docs/history/reviews/2026-10-10-logo-proposals/assets/Inter-Regular.ttf",
+        "docs/history/reviews/2026-10-10-market-research-foundation/settings-preview/assets/fonts/Inter-Regular.ttf",
+        "web/src/ai-project/assets/assignment-2/fonts/Inter-Regular.ttf",
+        "web/src/assets/fonts/Inter-Regular.ttf"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "9e4223ce0f9a60c245aba0fd015627a5561d5cf7ef78acd3b637e0d2b8b98e2e"
+    },
+    {
+      "path": "web/src/ai-project/assets/assignment-2/index.html",
+      "desktop_sha256": "c51fe95d85f10002ebb1b2f6a94b1e0985a49c3d8198396b1e3e8766b9b88760",
+      "bytes": 84090,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "a29dd64d2593e85d9d739b40c8acd1844331b7b4ede669bfb45bdd4f35400079"
+    },
+    {
+      "path": "web/src/ai-project/assets/assignment-2/paginate.js",
+      "desktop_sha256": "e836764965917c11e555c1d19965fcfa4bf3f4dfd179ce70df072682716ba308",
+      "bytes": 4777,
+      "matching_main_paths": [
+        "web/src/ai-project/assets/assignment-2/paginate.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "e836764965917c11e555c1d19965fcfa4bf3f4dfd179ce70df072682716ba308"
+    },
+    {
+      "path": "web/src/ai-project/assets/assignment-2/saqr-assignment-2-submission.zip",
+      "desktop_sha256": "97b5521fbc6a57202605d3319a2964690c35c7a210e38dbf5f14c1f1713ed1bd",
+      "bytes": 85664,
+      "matching_main_paths": [
+        "web/src/ai-project/assets/assignment-2/saqr-assignment-2-submission.zip"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "97b5521fbc6a57202605d3319a2964690c35c7a210e38dbf5f14c1f1713ed1bd"
+    },
+    {
+      "path": "web/src/ai-project/assets/course-map/content.json",
+      "desktop_sha256": "5616529131ffd62e470ebf0661b63d14ee3c278ab63055fd157d2736b1a6d917",
+      "bytes": 1026554,
+      "matching_main_paths": [
+        "web/src/ai-project/assets/course-map/content.json"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "5616529131ffd62e470ebf0661b63d14ee3c278ab63055fd157d2736b1a6d917"
+    },
+    {
+      "path": "web/src/ai-project/assignment-2.css",
+      "desktop_sha256": "b4575bbc31200884789602a8b98598c1c0226146077336c0ef5f4e948e94687a",
+      "bytes": 2077,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "f5ef36b60d5e3552ae3964a18e269c7779d298c12c7cf127d00c20163279311a"
+    },
+    {
+      "path": "web/src/ai-project/assignment-view.js",
+      "desktop_sha256": "e7ece7e9d0151ce1ed621b78e65a7da9a82bd67c3f159f1bf6ab21953f2b8799",
+      "bytes": 3939,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "a95b1f488bf2094d55f722e960f76a231a37e115be4d9d24829e17525d8e4e54"
+    },
+    {
+      "path": "web/src/ai-project/boot.js",
+      "desktop_sha256": "2f0db79022493746438161f70a96f93c823fac95f80e6224f46fe8e0e71af7bb",
+      "bytes": 10766,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "5b21089ffe50e7d84f8a7cd2e194905f2cad5b6218f00166969685e92bbb96af"
+    },
+    {
+      "path": "web/src/ai-project/index.html",
+      "desktop_sha256": "150c75a4067a6fbc272bd075d2bd3c32d19361b4dc3c439c54838a6a38521b29",
+      "bytes": 3655,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "627f5b0a8ac50492c5c3ed182ac3d3e1a078f3cea0de14e2b11bc4c2cf38c611"
+    },
+    {
+      "path": "web/src/ai-project/project-body.css",
+      "desktop_sha256": "29523c751a1f255f65ea99732f99b1137444df50b0c123e7918bf9eb3f9f4f08",
+      "bytes": 72742,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "a8975c41e6cf61007ceff9a8d6d550df4320f9a2f12bc64cee54332ec71a30f4"
+    },
+    {
+      "path": "web/src/ai-project/project-data.js",
+      "desktop_sha256": "0cea08d139c931a5c4e058776cb98d9983af7506f3cbff6ad1a9cdf821a5e20d",
+      "bytes": 2167776,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "03672de6075a39f9f10dd77d18ba940d0f8738db08b6a21adcf8fda26b3545fb"
+    },
+    {
+      "path": "web/src/ai-project/project-presentation.js",
+      "desktop_sha256": "7197fcc5e94ce977ce14b38fb5977ace225b37fdaa38abacfe6533cc6845c452",
+      "bytes": 35257,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "7378e29cd6efe1c9fa4a734c6c07c215b79354cc423856001d5846556ce52ca1"
+    },
+    {
+      "path": "web/src/ai-project/project-workspace.js",
+      "desktop_sha256": "aae98b9d1eb2febb13ba3d9bc0c89444d205a3247b7cb5b26eb48b3f6cf2c210",
+      "bytes": 101905,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "41432b5fb4d3940cae72f0e9fee3f97392ac74cbd642873f308e3c8afd244236"
+    },
+    {
+      "path": "web/src/api.js",
+      "desktop_sha256": "f45f0d72d8c60d2db90d99881e50f9cc7996a4d894dbc36f79424f7098d3b83f",
+      "bytes": 13109,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "97cae8b881ca20ab3ef8224ed71bd96daa4e74875626b16a0e48111b5f8c0cac"
+    },
+    {
+      "path": "web/src/app.js",
+      "desktop_sha256": "eac7c2fcd9f907a77596a6b59bb6847fdfb0739f8fcb585e350e83d12b13531c",
+      "bytes": 242058,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "3bb5a2e2c35d3ab424b2670919eb3e1cd65cb9da576da3c1b0451755217f4fc4"
+    },
+    {
+      "path": "web/src/assets/portfolio-centre.webp",
+      "desktop_sha256": "6503e3f758c696fa6de518b6042ce0af291218bb9a2c6402e04db23fb74ad773",
+      "bytes": 178380,
+      "matching_main_paths": [
+        "web/src/assets/portfolio-centre.webp"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "6503e3f758c696fa6de518b6042ce0af291218bb9a2c6402e04db23fb74ad773"
+    },
+    {
+      "path": "web/src/assets/portfolio-knowledge-panorama.webp",
+      "desktop_sha256": "508fcc58555d8b6534fbd728508ca2a565949a4b0755d26a2af06a5a97eb7b65",
+      "bytes": 133626,
+      "matching_main_paths": [
+        "web/src/assets/portfolio-knowledge-panorama.webp"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "508fcc58555d8b6534fbd728508ca2a565949a4b0755d26a2af06a5a97eb7b65"
+    },
+    {
+      "path": "web/src/assets/portfolio-knowledge.webp",
+      "desktop_sha256": "6ee085d7a0b36157a15c15130f8c73685531380fe188413fe6e2944ee1e326b2",
+      "bytes": 172610,
+      "matching_main_paths": [
+        "web/src/assets/portfolio-knowledge.webp"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "6ee085d7a0b36157a15c15130f8c73685531380fe188413fe6e2944ee1e326b2"
+    },
+    {
+      "path": "web/src/assets/portfolio-quotations-panorama.webp",
+      "desktop_sha256": "6289b3e3f1aecb5724b329907fc8cfe42f1576efdcc5f4c127b4b806340d749c",
+      "bytes": 143570,
+      "matching_main_paths": [
+        "web/src/assets/portfolio-quotations-panorama.webp"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "6289b3e3f1aecb5724b329907fc8cfe42f1576efdcc5f4c127b4b806340d749c"
+    },
+    {
+      "path": "web/src/assets/portfolio-quotations.webp",
+      "desktop_sha256": "91bab2ee672411326580558258d76d3cf71c687d9f46f04a1a111ed12e908973",
+      "bytes": 77004,
+      "matching_main_paths": [
+        "web/src/assets/portfolio-quotations.webp"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "91bab2ee672411326580558258d76d3cf71c687d9f46f04a1a111ed12e908973"
+    },
+    {
+      "path": "web/src/assets/portfolio-suppliers-panorama.webp",
+      "desktop_sha256": "1a8938b9a7160c9ed888e2effa17e3098b3e9ede4cc0883a269110b0645b91ba",
+      "bytes": 180466,
+      "matching_main_paths": [
+        "web/src/assets/portfolio-suppliers-panorama.webp"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "1a8938b9a7160c9ed888e2effa17e3098b3e9ede4cc0883a269110b0645b91ba"
+    },
+    {
+      "path": "web/src/assets/portfolio-suppliers.webp",
+      "desktop_sha256": "d043b98ba282311bce27ae85e582eb59ed17b968ed3343a7cedf679ab91b602a",
+      "bytes": 116114,
+      "matching_main_paths": [
+        "web/src/assets/portfolio-suppliers.webp"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "d043b98ba282311bce27ae85e582eb59ed17b968ed3343a7cedf679ab91b602a"
+    },
+    {
+      "path": "web/src/cases/brief-chat.js",
+      "desktop_sha256": "92edd850ebdd4e573e7728e1b0693e8ee2b757d1a9d848e39e8ed1d25e85ee4c",
+      "bytes": 35704,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "6334196dc5a1fda5e017e0277622a22d17d4cb3635482f303d4df66837a3a070"
+    },
+    {
+      "path": "web/src/cases/desk.js",
+      "desktop_sha256": "c7a8284e9ee0e03a4c7caea31a04d909da8b86212ddb8b28fbfcdd19b29dd13b",
+      "bytes": 39208,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "30294e9b54f42c9d89fd88da129b7a22c324ab8084e5761cfaf73eb4854683a1"
+    },
+    {
+      "path": "web/src/cases/presentation.js",
+      "desktop_sha256": "c1eda706d293cae68b0d93e288771b2a897eb23fb5ffed48879a04bd8badad37",
+      "bytes": 13922,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "0d4729d490cf2d71bd28dbb7bc4fec16a05fe0a7892d78f806fa384d9c7cdb53"
+    },
+    {
+      "path": "web/src/cases/reply-offer.js",
+      "desktop_sha256": "4ad7e2948519588a9f4f1dd9c27d735e38daf57f8ba2d40f13f1e829a9beaa91",
+      "bytes": 7274,
+      "matching_main_paths": [
+        "web/src/cases/reply-offer.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "4ad7e2948519588a9f4f1dd9c27d735e38daf57f8ba2d40f13f1e829a9beaa91"
+    },
+    {
+      "path": "web/src/cases/workspace.js",
+      "desktop_sha256": "0276904c0aeb3e06b5946fa04407a8c097aadb1f1affebd7c5e551815a41975a",
+      "bytes": 56271,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "69502754d1b8127940284eda8c77fc525bac5780f6115874a7105af4eef3383b"
+    },
+    {
+      "path": "web/src/comparisons/table.js",
+      "desktop_sha256": "8437e41510463708ed8c04d07716b534797e0257d443eaede360a6368ea82f15",
+      "bytes": 14463,
+      "matching_main_paths": [
+        "web/src/comparisons/table.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "8437e41510463708ed8c04d07716b534797e0257d443eaede360a6368ea82f15"
+    },
+    {
+      "path": "web/src/components/k2-action.js",
+      "desktop_sha256": "bf28ea2ff792ff1556443c6568dbbf00ac253e391b4e102aee450ea14b1f3a5a",
+      "bytes": 5927,
+      "matching_main_paths": [
+        "web/src/components/k2-action.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "bf28ea2ff792ff1556443c6568dbbf00ac253e391b4e102aee450ea14b1f3a5a"
+    },
+    {
+      "path": "web/src/components/saved-search.js",
+      "desktop_sha256": "0b7df770489d25be9fcfbfb6a45467da93947d143a3d35525e8e2e01c64a37e7",
+      "bytes": 13696,
+      "matching_main_paths": [
+        "web/src/components/saved-search.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "0b7df770489d25be9fcfbfb6a45467da93947d143a3d35525e8e2e01c64a37e7"
+    },
+    {
+      "path": "web/src/components/workspace-shell.js",
+      "desktop_sha256": "d3f50c4c8df0f8eaa39d2b48538e766ae71d8f5dd9c454beba845dc24fdefbd0",
+      "bytes": 13745,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "d24214dc3ad1e7e2f853cb7bec7e2785e848dca951a30a9e5e0543bc84285f80"
+    },
+    {
+      "path": "web/src/directory.js",
+      "desktop_sha256": "89f995b83a31d4832a6d79a6eadd846a0944f361fc3344e4033233d9d3a21fb5",
+      "bytes": 21390,
+      "matching_main_paths": [
+        "web/src/directory.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "89f995b83a31d4832a6d79a6eadd846a0944f361fc3344e4033233d9d3a21fb5"
+    },
+    {
+      "path": "web/src/engage/inbox.css",
+      "desktop_sha256": "ea8b7039fd7079c9938daf2d50d35f440e6d925d4cdd06c7cdb18c2d5c0ba39e",
+      "bytes": 9832,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "f9ea0c0c1a55470890e201361f0f0d3fa89c6fbcd4a690a177ff308397a44d35"
+    },
+    {
+      "path": "web/src/engage/inbox.js",
+      "desktop_sha256": "2d29bec95fb745f133f9910606fa8585f45867ff0a662195cbe3ae3e3792993a",
+      "bytes": 26001,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "650c6b2378d6d55cb1769c60b07ca3ce1b79f3476f76de945adcddab0f6f5003"
+    },
+    {
+      "path": "web/src/index.html",
+      "desktop_sha256": "99062423b24923e114b41037fd27efa18314fac6c59efdb96fda346710429c19",
+      "bytes": 14993,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "004ed7edb2c27e1a21531085518cb0e5fb89a85c6e77e664b6918636bf4616b1"
+    },
+    {
+      "path": "web/src/portfolio-centre.css",
+      "desktop_sha256": "052d69956135ee3aea063ff1e9a04aec8a061ffbf573e32e4de3985dc47ff979",
+      "bytes": 17132,
+      "matching_main_paths": [
+        "web/src/portfolio-centre.css"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "052d69956135ee3aea063ff1e9a04aec8a061ffbf573e32e4de3985dc47ff979"
+    },
+    {
+      "path": "web/src/portfolio-table.js",
+      "desktop_sha256": "a2386df2693816350fc8e0b59c7beb78e9583b88d4f96711fd03d20d71786074",
+      "bytes": 2023,
+      "matching_main_paths": [
+        "web/src/portfolio-table.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "a2386df2693816350fc8e0b59c7beb78e9583b88d4f96711fd03d20d71786074"
+    },
+    {
+      "path": "web/src/portfolio.js",
+      "desktop_sha256": "558c34c208c84471495cbea480076d99a83c9e39eff3f45b5631e3abd70b1ad2",
+      "bytes": 19772,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "74f3c86c95a02d2516f6d7646ac0c57264b64876c7badf2dec0ae67facb15515"
+    },
+    {
+      "path": "web/src/settings-center.js",
+      "desktop_sha256": "7d7d8f75d83559bac8a8dac8becd242361c56447401c8246d8ceabae021bd412",
+      "bytes": 67985,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "8682104a2101cce8018260f4474e0423e20ddc5aff1ef3719593a3e1f384e6bf"
+    },
+    {
+      "path": "web/src/settings-definition.js",
+      "desktop_sha256": "2e3b0b338a304646e0d46f146d01a4ad8768c02223b82fa4c67e120086a51651",
+      "bytes": 10859,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "2e3b0b338a304646e0d46f146d01a4ad8768c02223b82fa4c67e120086a51651"
+    },
+    {
+      "path": "web/tests/agent-badges.test.js",
+      "desktop_sha256": "d1e290675363ea892d99f6cc62db6ae8163a9a2f449cc8217aee45b13f3491d6",
+      "bytes": 29713,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "c83d4c78611081c5d418cd8c3b0f861d52bc879d4bb09ebac0bfa338462fc598"
+    },
+    {
+      "path": "web/tests/agent-orbit.test.js",
+      "desktop_sha256": "33ca46db0637b2c4589ff6ec46ca1950ea4c3b91ccb9ee182df18eb34d225225",
+      "bytes": 26081,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "7f45cdab5e339eb5656b375b9fe8ad3715411e93162f256a53da85c903ad7baf"
+    },
+    {
+      "path": "web/tests/agent-workspaces.test.js",
+      "desktop_sha256": "2f0b5d42c8ec946fe21aae9587bedb53c9e634efc116d55f5242fe4b1f6c64e5",
+      "bytes": 21599,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "f811fe05cff391be4b2e692944c4cfe7a4ec4d6a7e08e4fe6e45d10517b2316a"
+    },
+    {
+      "path": "web/tests/ai-project-copy.test.js",
+      "desktop_sha256": "8848b4e8c4a63fa43c6ae2b9c3cfcd596c2ffcad426d2cfdfc58d77f9713e148",
+      "bytes": 11303,
+      "matching_main_paths": [
+        "web/tests/ai-project-copy.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "8848b4e8c4a63fa43c6ae2b9c3cfcd596c2ffcad426d2cfdfc58d77f9713e148"
+    },
+    {
+      "path": "web/tests/assignment-2.test.js",
+      "desktop_sha256": "66103be591fdb99574766ceab9c3e982914a421430fe6c740ef93365a24f8d5e",
+      "bytes": 2810,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "14586fa1556deb082aba13db5197675599f6ca604c429ffc615987791e419244"
+    },
+    {
+      "path": "web/tests/browser-comments.test.js",
+      "desktop_sha256": "104ce1926024782f9d42da7578a2ba67cbf7c875e23fcad565ca9e0e1e2a823a",
+      "bytes": 4997,
+      "matching_main_paths": [
+        "web/tests/browser-comments.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "104ce1926024782f9d42da7578a2ba67cbf7c875e23fcad565ca9e0e1e2a823a"
+    },
+    {
+      "path": "web/tests/buyer-workspace.test.js",
+      "desktop_sha256": "1970bb9d456e1ead6d8cc5a03120111b6ac3e9ccc05a602aae4da03b7233b784",
+      "bytes": 32233,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "638c275205d71dda02195158cec1e44d5b8754ca20e5466ba1106d88540ded3d"
+    },
+    {
+      "path": "web/tests/command-search.test.js",
+      "desktop_sha256": "63153916d1d1a50ee58e514d56b3048dd6e19daa8f443b012adaee876d2071bc",
+      "bytes": 19227,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "432861586f0a8dee19df59c8a95b5c0a0aff2cd869901457afc92de712c45efd"
+    },
+    {
+      "path": "web/tests/directory.test.js",
+      "desktop_sha256": "75305637be275d850324ae4c3392ba8abcab88d5d497d02e1ff0088554ea6e49",
+      "bytes": 12519,
+      "matching_main_paths": [
+        "web/tests/directory.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "75305637be275d850324ae4c3392ba8abcab88d5d497d02e1ff0088554ea6e49"
+    },
+    {
+      "path": "web/tests/documentation-navigation.test.js",
+      "desktop_sha256": "81ee31cccdbf1259c1a0eea37eb304bd66da68ef168ab54da6fa533bbb8ff3fe",
+      "bytes": 4339,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "a81c9badfe3779aa2100b7ec8715035c36495c95ea3f68c3f0aa5b4dbf06b74f"
+    },
+    {
+      "path": "web/tests/engage-inbox.test.js",
+      "desktop_sha256": "d0fed27b407183daa4878c1dac6c56009e80fe93439cee441ec0555ae42d076b",
+      "bytes": 5113,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "13821af48e0141f1804b14d73f209021303b1bbc43fac6f4d9af773491b3c7fa"
+    },
+    {
+      "path": "web/tests/four-role-board.test.js",
+      "desktop_sha256": "327a33480855e78f4db647d5594a2ae07f34bb77491c271a3978f71fabee6bd4",
+      "bytes": 4857,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "be1000974aaee7f443850519c725e9074ff8070ecc5803c918eed04d8a7df96d"
+    },
+    {
+      "path": "web/tests/helpers/historical-files.js",
+      "desktop_sha256": "33c1f25194ed3063b2f88714536bc37bb9f5b5f535c6629759e5491e8b894140",
+      "bytes": 28719,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "b3a34357d4586e1c8381c28abcf11abc92fe2b6456a877b50256ac9d0a7594ff"
+    },
+    {
+      "path": "web/tests/icon-application.test.js",
+      "desktop_sha256": "dca0b6c30c5a6b7286479c383634fdefd61980f35d27bb25a66b2e0de5f3b685",
+      "bytes": 4941,
+      "matching_main_paths": [
+        "web/tests/icon-application.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "dca0b6c30c5a6b7286479c383634fdefd61980f35d27bb25a66b2e0de5f3b685"
+    },
+    {
+      "path": "web/tests/integration-repairs.test.js",
+      "desktop_sha256": "ef4254765698b3f79da48d682d2447dba12b872b0efaac9956ca3d8c54ce0d1c",
+      "bytes": 4967,
+      "matching_main_paths": [
+        "web/tests/integration-repairs.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "ef4254765698b3f79da48d682d2447dba12b872b0efaac9956ca3d8c54ce0d1c"
+    },
+    {
+      "path": "web/tests/integrity-recheck.test.js",
+      "desktop_sha256": "53731db18e967500a61c3248b28c8cd12a3000355236c03c78efbe0a14fd68dc",
+      "bytes": 1288,
+      "matching_main_paths": [
+        "web/tests/integrity-recheck.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "53731db18e967500a61c3248b28c8cd12a3000355236c03c78efbe0a14fd68dc"
+    },
+    {
+      "path": "web/tests/integrity-remediation.test.js",
+      "desktop_sha256": "d5a0711dd8367862aeb1359d4e635e8ae8f834d1f58df61b9a9a6e3cd9cb38b6",
+      "bytes": 7955,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "ebb2eae1b79e78e267fbd8c1e924767acc1f7c99f2fb84b673a86d74f385d4dd"
+    },
+    {
+      "path": "web/tests/master-editorial-publication.test.js",
+      "desktop_sha256": "9d8065105a2675ff870c90b9b79e176bdae803f1b044d76d4dc05d7e689677e8",
+      "bytes": 7011,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "f570225f8829ded8b93820886d962c3b7c5b9c1aa0e24897a464ad769ebba652"
+    },
+    {
+      "path": "web/tests/master-map-alignment.test.js",
+      "desktop_sha256": "5b5c0bbfca2d029c78ab8d777bc1e7cf346b6cf62f4c2a20a8f218fea5649a63",
+      "bytes": 23216,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "0d73dcd71fcb02e01979ec24eaffca4807cb14fbb5e37b8c551612bb87344eb9"
+    },
+    {
+      "path": "web/tests/master-v29-publication.test.js",
+      "desktop_sha256": "667018fd38aa3b255b49e8cc4e2c6cb9a87d9eb94a1de27a52039f81933420bd",
+      "bytes": 7233,
+      "matching_main_paths": [],
+      "disposition": "recovered_selectively",
+      "reason": "Recover only the approved study/presentation content; retain later main metadata, navigation, guards and dated predecessor checks.",
+      "reconciled_sha256": "dbbd44158263e3c6cf22b85dd1f3e741a021ce70d383e3785cbc2298edbdc694"
+    },
+    {
+      "path": "web/tests/nlp-feedback-adoption.test.js",
+      "desktop_sha256": "4e7e6db2b30d6a71913ac794d50719e44f54ecba8c22108e522b199a8265896a",
+      "bytes": 4793,
+      "matching_main_paths": [],
+      "disposition": "recovered_exact",
+      "reason": "Recover the missing approved source or fixture bytes; keep current controls elsewhere.",
+      "reconciled_sha256": "4e7e6db2b30d6a71913ac794d50719e44f54ecba8c22108e522b199a8265896a"
+    },
+    {
+      "path": "web/tests/portfolio-inline.test.js",
+      "desktop_sha256": "d48e8956d4eff8a49b4b9a41725c991233a1f1cdc41a25f5d3dd81cdc7059868",
+      "bytes": 7442,
+      "matching_main_paths": [
+        "web/tests/portfolio-inline.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "d48e8956d4eff8a49b4b9a41725c991233a1f1cdc41a25f5d3dd81cdc7059868"
+    },
+    {
+      "path": "web/tests/portfolio-row-cues.test.js",
+      "desktop_sha256": "af06a3d987c85b07bc0ea9913eab3d36f38e028ed5bae9e73ecdf98976df976f",
+      "bytes": 3446,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "a8bc55d19ca1620dc3892c4dd303f2b366df21cd6f0617f8dfe66d6ea8ddae18"
+    },
+    {
+      "path": "web/tests/project-reference-views.test.js",
+      "desktop_sha256": "d0d648744139dd0b9050a2c709af53160878c66b06822ef30c0e8f198d87a785",
+      "bytes": 18782,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "64642468ff28384dd529028a9149573f18a0578a220cee8a6791d7d19472c50d"
+    },
+    {
+      "path": "web/tests/research-discovery.test.js",
+      "desktop_sha256": "4f23b8378ad21aa675d7454f067c721434447726cf0dbeca9b5b07330cfde827",
+      "bytes": 3530,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": null
+    },
+    {
+      "path": "web/tests/research-experience.test.js",
+      "desktop_sha256": "c1cf4e4ca9271f8bf84773873585a01f7882984fefe65e744f31d524a873a0a2",
+      "bytes": 13573,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "f78cd28bbf29e9371b3fdaebbdf77881aef720defa6b6c3d6553cbfac1515ea3"
+    },
+    {
+      "path": "web/tests/settings-experience.test.js",
+      "desktop_sha256": "76f0de7cf8af00b84cde6d95056a07d70f1e41a3f02162b852995fb646c19a5d",
+      "bytes": 17826,
+      "matching_main_paths": [
+        "web/tests/settings-experience.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "76f0de7cf8af00b84cde6d95056a07d70f1e41a3f02162b852995fb646c19a5d"
+    },
+    {
+      "path": "web/tests/tender-scoring.test.js",
+      "desktop_sha256": "0504f452e76f52b664e74f50301aea8bb36542a8ae78af35e8a84446c6a8aaf2",
+      "bytes": 7299,
+      "matching_main_paths": [
+        "web/tests/tender-scoring.test.js"
+      ],
+      "disposition": "already_on_main",
+      "reason": "Exact content already exists on main, at the same path or its preserved History location.",
+      "reconciled_sha256": "0504f452e76f52b664e74f50301aea8bb36542a8ae78af35e8a84446c6a8aaf2"
+    },
+    {
+      "path": "web/tests/visible-sections.test.js",
+      "desktop_sha256": "89d03e588c3e943f440c89bc10981fa99a65c03db945e52fb8ebaf48013e6735",
+      "bytes": 3034,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "6d7fd681d5ed973e1522fde026488d1d3a24607b1dd65cd9f05088789b3c9460"
+    },
+    {
+      "path": "web/tests/working-sheet.test.js",
+      "desktop_sha256": "c949d9362d7b56b787cd625f4d4505b3f6f817ea88b8f867de09c18415d030b8",
+      "bytes": 12159,
+      "matching_main_paths": [],
+      "disposition": "keep_main",
+      "reason": "Main contains the later selected implementation or stricter controls. Desktop differences would regress current behavior or represent superseded metadata/layout.",
+      "reconciled_sha256": "50c8e12aeade09fe74edaeedbc5e213a80e33300b2b4ddaf189952a9213a1e07"
+    }
+  ],
+  "verification": "VERIFICATION.json"
+}

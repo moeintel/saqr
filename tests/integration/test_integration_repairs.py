@@ -100,6 +100,29 @@ def test_qualification_does_not_accept_expired_or_contradicted_evidence(reposito
         CaseFlow(repository).qualify_case(case)
 
 
+def test_reply_after_buyer_stop_is_recorded_without_resuming_case(repository, monkeypatch):
+    case = create_case(repository)
+    supplier = repository.add_supplier(case, name="Synthetic reply supplier", website=None)
+    require_supplier = repository.require_supplier
+
+    def stop_after_supplier_read(case_id, supplier_id):
+        record = require_supplier(case_id, supplier_id)
+        repository.stop_case(case, "Buyer stopped before the reply was saved")
+        return record
+
+    monkeypatch.setattr(repository, "require_supplier", stop_after_supplier_read)
+    reply = CaseFlow(repository).process_event(
+        case, event_id="reply-after-stop", event_type="supplier_reply",
+        payload={"supplier_id": supplier, "body": "Synthetic supplier clarification."},
+    )
+
+    assert reply["outcome"] == "recorded_after_stop"
+    view = repository.get_case_view(case)
+    assert view["status"] == "stopped"
+    assert view["messages"][0]["status"] == "needs_review"
+    assert not repository.database.fetch_all("SELECT * FROM outbox")
+
+
 def test_empty_mandatory_checks_do_not_claim_qualification(repository):
     from saqr.agents.qualification import qualification_row
     case = create_case(repository)

@@ -6,7 +6,7 @@ Actual historical files and independent reviewer participation were deferred by 
 
 Combine permitted historical requests/quotations and public supplier service pages/catalogues. Record original document identity, revision, date (including unknown), source class, permission basis and allowed receiving model IDs. Confidential data require source-specific permission for the model provider. Private inputs, captures, gold, reviews and reports stay outside every Git checkout. Declaration fields do not certify permissions.
 
-The existing retrieval benchmark covers English Dubai event photography and two native pools (directory/public). The declared academic/default scope is Abu Dhabi; the separately approved local research trial serves Dubai. Runtime research also includes saved-case retrieval. The older benchmark cannot validate that third pool. Historical quotations outside the declared study stratum need separate reporting; never silently broaden scope.
+The R6 Scholar benchmark covers English-language robot-arm sourcing for delivery and commissioning in Abu Dhabi across the directory and public index. Each frozen snapshot must carry the same native case and index scope. Saved-case retrieval belongs to runtime research and requires separate verification. Report quotations outside the study scope separately.
 
 ## Inventory and split
 

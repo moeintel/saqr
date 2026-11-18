@@ -602,7 +602,7 @@
           {
             "heading": "Motivation and objectives",
             "paragraphs": [
-              "I will evaluate and complete Saqr’s existing component for matching procurement requests to supplier evidence and reading quotation conditions. The initial retrieval study uses the existing English-language Dubai event-photography benchmark. A quotation may promise delivery within ten days only after the buyer selects the photographs; the system must preserve that condition.",
+              "I will evaluate and complete Saqr’s existing component for matching procurement requests to supplier evidence and reading quotation conditions. The initial retrieval study uses English-language R6 Scholar robot-arm sourcing requests and supplier evidence for Abu Dhabi. A quotation may promise commissioning within 42 days of purchase order receipt. The interpretation must retain that trigger.",
               "The study asks whether meaning-based search and reranking improve supplier retrieval, and whether requiring supporting passages improves quotation interpretation. It reuses the sourcing application rather than building a separate system for a fixed dataset."
             ]
           },
@@ -617,7 +617,7 @@
             "paragraphs": [
               "BM25 provides word search. The existing sentence-transformers/all-MiniLM-L6-v2 encoder adds meaning-based search, and Xenova/ms-marco-TinyBERT-L-2-v2 reorders the retrieved passages. TinyBERT already runs locally. The existing offline comparison also retains Xenova/ms-marco-MiniLM-L-6-v2 as a larger reranker; this is distinct from the MiniLM encoder.",
               "The local configuration names IFM/K2-Horizon-375B-A23B; its exact served revision must be recorded before experiments. I will reuse Saqr’s request and quotation contracts. Code copies explicit commercial tables and checks arithmetic; K2 reviews ambiguities and extracts terms from prose. Table parsing will not be presented as model extraction.",
-              "Data will combine permitted historical requests and quotations with public supplier service pages and catalogues. Historical quotation cases must match the declared study scope or be reported separately. Sources retain their dates, origins and use restrictions. Directory records provide starting evidence, not relevance labels. Confidential records require permission for the receiving model provider.",
+              "Data will combine permitted R6 Scholar requests and quotations with public supplier documentation and catalogues. The NLP dataset is separate from the Production episodes. Historical quotation cases must match the declared study scope or be reported separately. Sources retain their dates, origins and use restrictions. Directory records provide starting evidence, not relevance labels. Confidential records require permission for the receiving model provider.",
               "The retrieval target remains 50 independently judged request families: 20 development and 30 held out, with two grouped paraphrases each. This does not mean that 50 historical quotation cases are available. Reviewers will label supplier relevance and quotation conditions before seeing system outputs. Related cases, threads and revisions stay together; future replies remain hidden at earlier decision points. Actual source counts, extraction sample size and reviewer participation must be recorded before test execution."
             ]
           },

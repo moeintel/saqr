@@ -1,0 +1,47 @@
+{
+  "recorded": "2026-11-17",
+  "status": "verified",
+  "benchmarks": {
+    "scope": {
+      "service": "R6 Scholar robot arms",
+      "category": "Research Robotics",
+      "area": "Abu Dhabi",
+      "language": "en"
+    },
+    "fourRetrievalArmsPreserved": [
+      "BM25 common passages",
+      "hybrid BM25 + MiniLM encoder",
+      "same hybrid + TinyBERT reranker",
+      "same hybrid + MiniLM cross-encoder reranker"
+    ],
+    "r6NativeFixtureReviewAndBm25Passed": true,
+    "legacyScopeRejectsR6Labels": true,
+    "actualInputsRegistered": {
+      "requests": 0,
+      "suppliers": 0,
+      "evidence": 0,
+      "judgments": 0,
+      "reviewers": 0
+    },
+    "pinnedModelEngineeringExercise": {
+      "scope": "Private synthetic engineering exercise with four authored requests and four fictional suppliers",
+      "independently_judged": false,
+      "four_arms_completed": true,
+      "development_families": 2,
+      "procedural_test_families": 2,
+      "no_match_query": "payload",
+      "negative_finding": "Public index ranking regression in the procedural split",
+      "network_calls": 0,
+      "language_model_calls": 0,
+      "reports": {
+        "report-dev.json": "722a7ea49d9f7829f32ee2b00fc9638c98a4b9b95f37517487a3397eb5427ede",
+        "freeze.json": "f0c46b8bb3094a2d6e83e2ea55a19ad079a2e58ce4a238fa8e97498babe53da2",
+        "report-procedural.json": "76d584194545a1efe2879e4320d1338f1386215c63af7bc2bb46300c8a5192bb"
+      }
+    }
+  },
+  "webTestsPassed": 1144,
+  "offlineTestsPassed": 102,
+  "servedAt": "http://localhost:4363",
+  "previousPdf": "October edition retained"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cedar-01", "supplier": "Cedar Automation Lab", "revision": 1,
+    "unit_price": 65000, "freight": 2000, "installation": 5000, "training": 2000,
+    "payload_kg": 5, "reach_mm": 920, "sdk": "ROS 2 Jazzy SDK", "delivery_days": 35,
+    "expected_total_aed": "145950.00"
+  },
+  {
+    "id": "falcon-01", "supplier": "Falcon Lab Robotics", "revision": 1,
+    "unit_price": 68000, "freight": 2200, "installation": 4800, "training": 2000,
+    "payload_kg": 6, "reach_mm": 930, "sdk": "ROS 2 Jazzy SDK", "delivery_days": 38,
+    "expected_total_aed": "152250.00"
+  },
+  {
+    "id": "falcon-02", "supplier": "Falcon Lab Robotics", "revision": 2, "replaces": "falcon-01",
+    "unit_price": 75000, "freight": 3000, "installation": 6000, "training": 2000,
+    "payload_kg": 6, "reach_mm": 930, "sdk": "ROS 2 Jazzy SDK", "delivery_days": 38,
+    "expected_total_aed": "169050.00"
+  },
+  {
+    "id": "dune-01", "supplier": "Dune Motion Lab", "revision": 1,
+    "unit_price": 59000, "freight": null, "installation": 5200, "training": 2200,
+    "payload_kg": 5, "reach_mm": 910, "sdk": null, "delivery_days": 41,
+    "expected_total_aed": null
+  },
+  {
+    "id": "amber-01", "supplier": "Amber Bench Systems", "revision": 1,
+    "unit_price": 59500, "freight": 2200, "installation": 4600, "training": 2200,
+    "payload_kg": 5, "reach_mm": 900, "sdk": "ROS 2 Humble SDK", "delivery_days": 36,
+    "expected_total_aed": "134400.00"
+  }
+]

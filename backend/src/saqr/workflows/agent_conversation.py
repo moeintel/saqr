@@ -24,7 +24,13 @@ class ReplyWithheld(ValueError):
 
 
 ROLE_GUIDANCE = {
-    'brief': 'Help define the need even when no requirements are confirmed. Do not treat brief drafting as supplier qualification. Ask the next one or two details that materially shape the brief, then build on the answer.',
+    'brief': (
+        'Help define the need even when no requirements are confirmed. Do not treat brief drafting as supplier qualification. '
+        'Ask the next one or two details that materially shape the brief, then build on the answer. '
+        'Treat purchase budgets and internal spending ceilings as buyer-only context. '
+        'When summarizing a brief, put the ceiling in a separate Buyer only section. '
+        'Exclude the ceiling from mandatory supplier requirements, specifications, and all supplier-facing wording.'
+    ),
     'qualification': 'Explain current requirement checks and the evidence needed. Distinguish recorded pass/fail/unknown from advice; do not infer a pass from a conversation.',
     'outreach': 'Help formulate a focused supplier question or editable message from known facts. Leave unresolved scope and commercial terms explicit.',
     'comparison': 'Explain recorded offer facts, deterministic figures and unresolved conditions. If no offer is available, guide the buyer to supply it without inventing prices or terms.',

@@ -1,5 +1,5 @@
 {
-  "status": "Adopted bounded NLP study protocol; real data and independent reviewer deferred by Moe. No held-out execution or runtime promotion.",
+  "status": "Adopted R6 Scholar NLP benchmark protocol. Permitted inputs, independent judgments and held-out execution remain pending.",
   "questions": [
     {
       "question": "Does hybrid retrieval find more relevant suppliers than word search?",
@@ -24,13 +24,17 @@
     }
   ],
   "geography": {
-    "existing_runtime_scope": "config/current-scope.json declares event photography in Abu Dhabi, UAE.",
-    "existing_offline_retrieval_scope": "The existing supplier-index pilot/four-way benchmark is Dubai event photography.",
-    "proposal_choice": "Reuse the offline Dubai benchmark; this does not change the app’s Abu Dhabi scope.",
+    "benchmark_scope": {
+      "service": "R6 Scholar robot arms",
+      "category": "Research Robotics",
+      "area": "Abu Dhabi",
+      "language": "en"
+    },
+    "proposal_choice": "English-language R6 Scholar sourcing and quotation evidence for delivery and commissioning in Abu Dhabi, UAE. NLP and Production retain separate datasets and protocols.",
     "restriction": "No pooled city/category claim. Historical quotations outside the declared stratum are separate; if matching data are unavailable, revise the proposed scope explicitly before labelling/freezing, never silently broaden it."
   },
   "data": {
-    "user_direction": "Both historical procurement records and public supplier sources.",
+    "user_direction": "Permitted R6 Scholar procurement records and supplier evidence for Abu Dhabi.",
     "not_established": [
       "specific permitted case inventory",
       "historical quotation count",
@@ -46,10 +50,10 @@
     },
     "extraction_target": "Pending actual permitted inventory and annotation pilot; declare independent family count and precision/power limitations before sealing. Do not borrow the retrieval count or the forty-episode Production target.",
     "ground_truth": "Human grades 0..3 per request/supplier in each eligible collection. Gold quotation clauses and their affected terms are labelled from sources, independently of system output. Keep pre-adjudication labels and decisions.",
-    "directory": "616 imported supplier records remain Needs review; they are neither 616 relevant event photographers nor independent judgments.",
+    "directory": "Directory entries can supply evidence after native scope and permission checks. Independent reviewers supply relevance judgments.",
     "splits": "Group request families, paraphrases, quotation/reply chains, source revisions and near duplicates. Separate suppliers/templates where practicable, disclose overlap; prevent answer leakage and future-message leakage. Independent public-source requests must not be reverse-written from model results.",
     "judging": "Primary annotator and an independent reviewer/custodian must be named and their access recorded; no LLM self-review substitutes for independent labels. Full eligible-pool judgments are required for the existing recall claim. Unknown judgments block the complete comparison.",
-    "deferred_by_user": "Moe answered later on 24 October 2026 for the actual historical files and independent reviewer."
+    "deferred_by_user": "The R6 source inventory and independent reviewer have yet to be confirmed."
   },
   "retrieval": {
     "four_arms": [

@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-19",
+  "status": "passed",
+  "backend": {
+    "collected": 3493,
+    "passed": 3491,
+    "skipped": 2,
+    "files": 216,
+    "exhaustive_disjoint_shards": 4,
+    "shards": [
+      {
+        "shard": 0,
+        "passed": 874,
+        "skipped": 0,
+        "log_sha256": "7dbcb712ba6e06d18de491a25c735e684bdd0728f9a10cc32416e86f48f9de67"
+      },
+      {
+        "shard": 1,
+        "passed": 873,
+        "skipped": 0,
+        "log_sha256": "64108b05677ec09a50763c75e6ee6891702445b00fb94539a04f5a4579bc2c84"
+      },
+      {
+        "shard": 2,
+        "passed": 871,
+        "skipped": 2,
+        "log_sha256": "1d37f47c78585b62e2f5529660005acba64e1027a28a7f33616a19b27b688174"
+      },
+      {
+        "shard": 3,
+        "passed": 873,
+        "skipped": 0,
+        "log_sha256": "3bcb9c259f8a6d94d9d74af5e01fc86571bc9f50043999c17f3350919e0b3819"
+      }
+    ],
+    "command": "python -m pytest -q (all216 collected test files, four disjoint shards)",
+    "environment": "Existing dependency environment, explicit PYTHONPATH pointing to this reconciliation source. No dependencies or private runtime copied."
+  },
+  "web": {
+    "tests": 1261,
+    "passed": 1261,
+    "failed": 0,
+    "check": "passed",
+    "build": "passed"
+  },
+  "journey_generator_check": "passed",
+  "git_diff_check": "passed",
+  "asset_checks": "ASSET_CHECKS.json",
+  "preservation_checks": "PRESERVATION_CHECKS.json",
+  "browser_preview": {
+    "isolated_static_preview": true,
+    "approved_capstone_cover_visible": true,
+    "original_deck_opening_visible": true,
+    "pdf_and_powerpoint_targets_present": true,
+    "runtime_session_not_used": true
+  },
+  "scope_limits": [
+    "Software checks only; no independent research result or faculty acceptance.",
+    "No actual model call, collection, supplier contact, purchase, runtime restart or deployment.",
+    "No new PDF/PPTX generated; exact previously approved assets restored."
+  ]
+}

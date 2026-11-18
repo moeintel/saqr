@@ -1,10 +1,12 @@
-import {renderAixoraCover,strataInitial,strataLetters} from './assets/aixora/cover-preview.js?v=20261108-cover-typography';
+import {renderAixoraCover,strataInitial,strataLetters} from './assets/aixora/cover-preview.js?v=20261109-pitch-r2';
+import {aixoraSummary} from './assets/aixora/approved-summary-r2.js';
 import {aixoraDocument} from './assets/aixora/demand-capacity/document.js';
 import {aixoraLayout} from './assets/aixora/layout.js?v=20261106-editorial';
 import {aixoraInvestment as aixoraNote} from './assets/aixora/demand-capacity/investment-note.js';
 import {classicArchitectureHtml,classicArchitectureTitle} from './assets/aixora/demand-capacity/classic-architecture.js';
 import {revisedOpeningHtml} from './assets/aixora/demand-capacity/revised-opening.js';
 export {aixoraDocument,aixoraLayout};
+
 export {aixoraNote};
 const proposalGuide=[
   {title:'Problem',description:'Background, motivation, hypotheses and research question'},
@@ -42,7 +44,7 @@ export function mountCapstoneView(root){
   if(!host)return {activate(){}};
   const shadow=host.attachShadow({mode:'open'}),owner=host.ownerDocument;
   const pages=owner.createElement('main');pages.className='sheets aixora-pages aixora-investment investment';pages.setAttribute('aria-label','AIXORA capstone proposal');
-  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css?v=20261108-submission-review','assets/aixora/revised-opening.css?v=20261108-cover-typography','assets/aixora/proposal-editorial.css?v=20261108-cover-typography','assets/aixora/cover-preview.css?v=20261108-cover-typography','assets/aixora/demand-capacity/layout.css?v=20261108-cover-16'].map(path=>{
+  const styled=Promise.all(['assets/aixora/investment-note.css?v=20261107-investment','assets/aixora/submission-polish.css?v=20261107-annotations','assets/aixora/classic-architecture.css?v=20261108-submission-review','assets/aixora/revised-opening.css?v=20261108-cover-typography','assets/aixora/proposal-editorial.css?v=20261108-cover-typography','assets/aixora/cover-preview.css?v=20261109-compute-economics','assets/aixora/demand-capacity/layout.css?v=20261108-cover-16'].map(path=>{
     const link=owner.createElement('link');link.rel='stylesheet';link.href=new URL(path,import.meta.url).href;
     const ready=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});shadow.append(link);return ready;
   }));
@@ -96,7 +98,7 @@ export function mountCapstoneView(root){
       const body=page.querySelector('.page-body'),bound=body.getBoundingClientRect();
       for(const e of body.querySelectorAll('*')){const r=e.getBoundingClientRect();if(r.width&&r.height&&(r.left<bound.left-1||r.right>bound.right+1||r.top<bound.top-1||r.bottom>bound.bottom+1))errors.push(page.id);}
     }
-    pages.insertAdjacentHTML('afterbegin',renderAixoraCover(aixoraDocument));
+    pages.insertAdjacentHTML('afterbegin',renderAixoraCover(aixoraDocument,aixoraSummary));
     host.dataset.pageCount=String(aixoraNote.pages.length);host.dataset.edition=aixoraNote.name;host.dataset.layoutErrors=JSON.stringify([...new Set(errors)]);
     if(errors.length)throw new Error('AIXORA content exceeds its page bounds: '+[...new Set(errors)].join(', '));
   }
@@ -112,7 +114,7 @@ export function mountCapstoneView(root){
       paginate();loaded=true;fit();root._proposalReader?.refresh();
     }catch(error){
       host.dataset.layoutErrors=JSON.stringify([String(error.message)]);
-      const notice=owner.createElement('p');notice.setAttribute('role','status');notice.textContent='AIXORA could not be laid out. You can use the PDF download below.';if(!pages.children.length)pages.append(notice);else pages.prepend(notice);
+      const notice=owner.createElement('p');notice.setAttribute('role','status');notice.textContent='AIXORA could not be laid out. The proposal PDF is available below.';if(!pages.children.length)pages.append(notice);else pages.prepend(notice);
     }finally{pending=false;}
   }
   const resize=new ResizeObserver(fit);resize.observe(host);

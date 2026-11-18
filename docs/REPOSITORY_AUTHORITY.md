@@ -33,6 +33,10 @@ On 8 November 2026, the user approved the [AIXORA demand and capacity revision](
 
 
 
+On 9 November, the user approved the revised **AI Compute Economics** pitch, cover, seven-page PDF and PowerPoint. The recovered [approval records](history/governance/aixora-compute-economics-2026-11-09/APPROVAL.md) and [pitch export record](history/governance/aixora-compute-economics-2026-11-09/PITCH_R2_EXPORT.md) bind those exact assets. Capstone now serves that approved successor; prior editions remain exact. No new PDF was generated during recovery.
+
+On 17 November, the user approved replacing Dubai event photography in §6.1 and the separate Applied NLP proposal/protocol with **R6 Scholar robot-arm sourcing in Abu Dhabi**. The [approval](history/governance/applied-nlp-r6-2026-11-17/APPROVAL.json) preserves the previous proposal/protocol. BM25, hybrid and both reranking comparisons remain unchanged. The final proposal lock binds the approved successor and its complete 14 November predecessor. Independent studies remain unrun; neither fixture tests nor this recovery establish research results.
+
 New implementation evidence belongs in [Implementation status](implementation-status.md) and the methods/results records. Any proposal revision requires its own approval and a successor source lock. Design approval is required before generating a new export.
 
 ## Runtime authority

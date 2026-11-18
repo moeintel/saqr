@@ -83,8 +83,9 @@ def test_final_proposal_reader_serves_the_locked_pdf_and_all_annex_pages(tmp_pat
         assert len(pdf.pages) == lock["pages"] == 19
         pages = [" ".join(normalize("NFKC", page.extract_text()).split()) for page in pdf.pages]
         assert "two fictional R6 Scholar research robot arms" in pages[4]
-        assert "Dubai event photography" in pages[8]
-        assert all("photograph" not in text.casefold() for index, text in enumerate(pages) if index != 8)
+        assert "R6 Scholar robot-arm sourcing and supplier evidence for Abu Dhabi" in pages[8]
+        assert all("photograph" not in text.casefold() for text in pages)
+        assert all(arm in pages[8] for arm in ("BM25", "Hybrid search", "TinyBERT", "MiniLM"))
         assert all(f"A–{folio} / A–7" in pages[11 + folio] for folio in range(1, 8))
         assert "Source two R6 Scholar arms in Abu Dhabi." in pages[15]
         assert "40 episodes: 12 development, eight validation and 20 held out" in pages[9]

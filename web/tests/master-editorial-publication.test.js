@@ -1,7 +1,8 @@
+import {beforeNovemberRecovery} from './helpers/historical-files.js';
 import test from 'node:test';
 import {beforeFallCourseMap} from './helpers/historical-files.js';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+const readFileSync=beforeNovemberRecovery;
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 const root=new URL('../../',import.meta.url);

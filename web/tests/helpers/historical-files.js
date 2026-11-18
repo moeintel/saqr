@@ -22,8 +22,19 @@ const fourRoleBefore=JSON.parse(gunzipSync(fourRolePacked)).files;
 const integrityPacked=readFileSync(new URL('docs/history/governance/integrity-remediation-2026-11-01/PREDECESSORS.json.gz',root));
 assert.equal(hash(integrityPacked),'b10c049eeab7cdf2907f21f37550554b1a541d57a514cea183841dbc6df9fc03','exact pre-remediation archive');
 const integrityBefore=JSON.parse(gunzipSync(integrityPacked)).files;
+// Approved November recovery preserves exact pre-recovery bytes for dated assertions.
+const novemberPacked=readFileSync(new URL('docs/history/governance/branch-reconciliation-2026-11-19/PREDECESSORS.json.gz',root));
+assert.equal(hash(novemberPacked),'29c4a7d9529f3a42ebb6fe057e845fc48dbc5e9d09e15e2445d56b1b29310746','exact November recovery predecessors');
+const novemberBefore=JSON.parse(gunzipSync(novemberPacked)).files;
+export function beforeNovemberRecovery(path,...options){
+ const key=relative(fileURLToPath(root),path instanceof URL?fileURLToPath(path):resolve(path)).split('\\').join('/');
+ const entry=novemberBefore[key];
+ if(!entry)return readFileSync(path,...options);
+ const bytes=Buffer.from(entry.base64,'base64');assert.equal(hash(bytes),entry.sha256,key+' exact pre-recovery input');
+ const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
+}
 const readBeforeFourRole=(path,key,options)=>{
- const entry=fourRoleBefore[key]||integrityBefore[key];if(!entry)return readFileSync(path,...options);
+ const entry=fourRoleBefore[key]||integrityBefore[key]||novemberBefore[key];if(!entry)return readFileSync(path,...options);
  const bytes=Buffer.from(entry.base64,'base64');assert.equal(hash(bytes),entry.sha256,key+' exact four-role predecessor');
  const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
 };

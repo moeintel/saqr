@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {createHash} from 'node:crypto';
+import {readFileSync as readCurrent} from 'node:fs';
 
 import vm from 'node:vm';
 const readFileSync=historicalSnapshot('readBeforeCourseRuntime');
@@ -52,4 +53,20 @@ test('approved NLP text, preview, protocol and both PDF copies agree',()=>{
   assert.equal(pdf.pages,2);assert.equal(pdf.body_paragraphs_verified,12);assert.equal(pdf.headings_verified,5);
   for(const name of ['docs/exports/autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf','web/src/ai-project/proposal-pdfs/harness-executive-control-nlp.pdf'])assert.equal(hash(read(name)),pdf.sha256);
   assert.deepEqual(json('evaluations/nlp/protocol.json'),json('docs/reviews/2026-10-24-applied-nlp-feedback/study-protocol-draft.json'));
+});
+
+test('the current MAAI7601 reader, proposal and protocol agree on the R6 scope',()=>{
+  const current=name=>readCurrent(new URL(name,root),'utf8');
+  const proposal=JSON.parse(current(project)).proposal.editorial.nlpSubmission;
+  const markdown=current('docs/assessments/applied_nlp/proposal-draft.md');
+  const protocol=JSON.parse(current('evaluations/nlp/protocol.json'));
+  const context=vm.createContext({window:{}});
+  vm.runInContext(current('web/src/ai-project/project-data.js'),context);
+  const idea=context.window.MAAI_PROJECTS.ideas.find(p=>p.slug==='harness-executive-control'&&p.collection==='current');
+  assert.deepEqual(JSON.parse(JSON.stringify(idea.proposal.editorial.nlpSubmission)),proposal);
+  for(const section of proposal.sections)for(const p of section.paragraphs)assert.ok(markdown.includes(p));
+  assert.match(markdown,/R6 Scholar.*Abu Dhabi/);
+  assert.doesNotMatch(markdown,/Dubai event.photography/i);
+  assert.equal(protocol.geography.benchmark_scope.service,'R6 Scholar robot arms');
+  assert.deepEqual(protocol.retrieval,json('evaluations/nlp/protocol.json').retrieval);
 });

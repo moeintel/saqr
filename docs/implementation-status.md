@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Preserved-work reconciliation · 19 November 2026
+
+The 45 divergent local branch tips and all 290 expanded Desktop changes were reviewed against main at `be9b1de3`. The missing approved 9 November AIXORA pitch/export successor and 17 November R6 Scholar study pack were recovered without replacing current application code. The R6 quotation pack is fictional software-test evidence: it checks buyer-only budget, source review, separate qualification and comparable-offer gates, and HOLD after an over-budget revision. It is not independent research or a completed §6.1/§7 trial. Exact branch/file dispositions and final verification are recorded in [REVIEW.json](history/governance/branch-reconciliation-2026-11-19/REVIEW.json). Original Desktop changes and branch tips remain preserved. No live operation or new export was performed.
+
 ## Al-Nafees saved-first rerun and offer-price basis · 19 November 2026
 
 Fresh case `case_1a115e8f392b4400` was submitted as “I need branded mugs” through normal Research with no quantity or city. Its initial saved checkpoint returned Al-Nafees among six leads from eight public-index records before public discovery; directory and saved-case pools returned no matches. A single ten-request, five-minute AED 0 grant then covered one discovery request and six supplier-page/media requests. Half Price Print was newly indexed; Wah Gifts and Farbe were rechecked. Farbe supplied a photo. Wah Gifts returned an unusable image, while Half Price Print's declared image URL did not meet the existing query-free media rule. These checks were not retried and the overall result remains partial.
