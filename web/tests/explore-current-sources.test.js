@@ -265,6 +265,8 @@ test('Tavily links follow the saved check and carry no evidence handoff', () => 
   }});
   const saved = html.indexOf('Saved cases · checked, no matches');
   assert.ok(saved >= 0 && html.indexOf('Public supplier links to check') > saved);
+  assert.match(html, /class="research-supplier-table"/);
+  assert.match(html, /class="research-supplier-search-title" title="Printer &lt;example&gt;"/);
   assert.match(html, /https:\/\/printer\.example\.com\/shirts[^>]+aria-label="Supplier page for Printer &lt;example&gt;">Supplier page<\/a>/);
   assert.doesNotMatch(html, /data-online-lead=|Open web search|made no live web requests/);
 });
