@@ -199,6 +199,10 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     if(known)known.hidden=unknown;if(question)question.hidden=!unknown;
   }
   editor.addEventListener('change',event=>{if(['role','unknown'].includes(event.target.name))updateFactFields();});
+  editor.addEventListener('invalid', event => {
+    const section = event.target.closest('[data-limits-section]')?.dataset.limitsSection;
+    if (section) event.target.form.elements.limits_section.value = section;
+  }, true);
   editor.addEventListener('click',async event=>{
     event.stopPropagation();
     if(event.target.closest('[data-coverage-save]')){
