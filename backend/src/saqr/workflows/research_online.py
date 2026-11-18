@@ -368,6 +368,19 @@ def _saved_documents(database, profiles, *, catalogue_term=None, require_compari
     return saved
 
 
+def reviewed_saved_supplier_ids(index, config, area, language, query):
+    from saqr.workflows.case_web_sources import eligible_supplier_page
+
+    profiles = [profile for profile in reviewed_sources(index, config, area, language, query)
+                if eligible_supplier_page(config, profile)]
+    saved = _saved_documents(index.database, profiles)
+    by_category = {}
+    for profile in profiles:
+        if document_id := saved.get(profile.id):
+            by_category.setdefault(profile.category, []).append(document_id)
+    return by_category
+
+
 def _supplier_photo(database, profile, document_id, checked_at):
     # The image receipt must belong to this current supplier-page check.
     if not profile.comparison_image:

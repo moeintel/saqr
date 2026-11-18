@@ -38,6 +38,12 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
         discovered_scope = (bool(index_control and index_control.case_web_pages and hasattr(flow.search, 'sources'))
                             and case['data_label'] == 'user_supplied' and bool(state.get('location')))
         topic_terms = set(saved_product_terms(query)) if discovered_scope and not pilot_match else set()
+        reviewed = {}
+        if discovered_scope and not pilot_match and index_control.case_zero_cost_pages and topic_terms:
+            from saqr.workflows.research_online import reviewed_saved_supplier_ids
+
+            reviewed = reviewed_saved_supplier_ids(flow.search.index, index_control, state['location'],
+                                                  case['language'], query)
         # Resolve all native universes first. Screening cannot partially filter
         # one channel or pool before discovering another is unavailable.
         for pool in ('saved_case','internal_directory','public_index'):
@@ -57,6 +63,9 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
                     hits = flow.search.index.inventory(category='Public supplier discovery',
                                                        area=state['location'], language=case['language']) if topic_terms else []
                     relevant = [hit for hit in hits if topic_terms <= set(re.findall(r'[^\W_]{3,}', hit['text'].casefold()))]
+                    for category, ids in reviewed.items():
+                        relevant.extend(flow.search.index.inventory(category=category, area=state['location'],
+                                                                    language=case['language'], ids=ids))
                     inventories[pool] = flow.search.sources(relevant)
                 else:inventories[pool]=flow.search.inventory()
             except EncoderUnavailable as exc:
@@ -76,7 +85,13 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
                 hits = flow.search.index.search(' '.join(sorted(topic_terms)), category='Public supplier discovery',
                     area=state['location'], language=case['language'], limit=20, require_all=True,
                     ids=[source['index_document_id'] for source in eligible])
-                base = flow.search.sources(hits, full_text=False)
+                eligible_ids = {source['index_document_id'] for source in eligible}
+                for category, ids in reviewed.items():
+                    hits.extend(flow.search.index.search(' '.join(sorted(topic_terms)), category=category,
+                        area=state['location'], language=case['language'], limit=20,
+                        ids=[ident for ident in ids if ident in eligible_ids]))
+                hits.sort(key=lambda hit: (hit['rank'], hit['id']))
+                base = flow.search.sources(hits[:20], full_text=False)
             else:
                 external=flow.search.execute('search',query=query,case_id=case_id,limit=20,full_text=True,
                     ids=[s['index_document_id'] for s in eligible] if filtering else None)
