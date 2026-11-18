@@ -628,6 +628,19 @@
     min-height: 32px;
   }
 
+  .research-chat-ai {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 3px;
+  }
+
+  .research-chat-ai input {
+    inline-size: auto;
+    margin: 0;
+  }
+
   .specialist-entry-tools {
     display: flex;
     align-items: center;

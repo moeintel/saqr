@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {renderResearch, renderResearchEntry} from '../src/agents/research.js';
-import {researchIntakeReply, researchRequestGoal, runSupplierDiscovery} from '../src/agents/research-discovery.js';
+import {researchIntakeReply, researchRequestGoal, resolveResearchMessage, runSupplierDiscovery} from '../src/agents/research-discovery.js';
 import {badgeConnections} from '../src/agents/badges.js';
 import {renderAgentHeader, renderSpecialistSearch} from '../src/agents/workspace.js';
 import {renderResearchApproval, renderResearchSuggestions, startSavedResearch} from '../src/agents/research-chat.js';
@@ -329,7 +329,6 @@ test('the exact mug product pages supply display prices without filling in unlis
 
 test('greetings and incomplete greetings stay in chat without starting discovery', async () => {
   assert.equal(researchIntakeReply('Hi!'), 'Hi! What would you like to source?');
-  assert.equal(researchIntakeReply('hi hohh'), 'What product or service would you like me to find?');
   const calls = [];
   const api = {createSourcing: (...args) => calls.push(args)};
   const wellbeing = ['how r u', 'How are you doing?', 'Hi, how r u today?', 'how’s it going'];
@@ -342,9 +341,9 @@ test('greetings and incomplete greetings stay in chat without starting discovery
 });
 
 test('real sourcing requests still work without quantity or location', () => {
-  for (const message of ['i need branded t shirts', 'hi, i need branded t shirts', 'hi-vis jackets', 'mugs', 'how can I find branded mugs?']) {
+  for (const message of ['i need branded t shirts', 'hi, i need branded t shirts', 'looking for high-visibility jackets', 'find suppliers for mugs', 'where can I find branded mugs?', 'can you source mugs', 'search suppliers for packaging', 'where can I buy mugs?', 'I need to order 500 USB drives']) {
     assert.equal(researchIntakeReply(message), null);
-    assert.ok(researchRequestGoal(message));
+    assert.ok(researchRequestGoal(message), message);
   }
 });
 
@@ -370,4 +369,36 @@ test('a contact follow-up reads the current case without becoming a sourcing goa
   assert.match(reply,/Print Studio.*No email or phone in the saved source/);
   assert.equal(researchRequestGoal(message),'');
   assert.ok(researchRequestGoal('find an email marketing agency'));
+});
+
+
+test('Research keeps unrelated questions and casual replies out of supplier discovery', async () => {
+  const conversation = [
+    'thanks so much', 'nice, thanks', 'hey there', 'what’s up', 'good evening',
+    'I had a long day', 'tell me a joke', 'what is the capital of France?',
+    'find the capital of France', 'I need help with my budget', 'can you compare those options?',
+    'what do you do?', 'do you have any ideas?', 'find me a recipe for cake',
+    'I want to watch a movie', 'I need some sleep', 'I want you to explain hybrid retrieval',
+  ];
+  for (const message of conversation) {
+    assert.equal(researchRequestGoal(message), '', message);
+    const turn = await resolveResearchMessage(message);
+    assert.ok(turn.reply && !turn.goal, message);
+  }
+});
+
+test('AI conversation and suggested topics cannot start a supplier search automatically', async () => {
+  let sent = [];
+  const ask = async text => {
+    sent.push(text);
+    return {intent: text === 'mugs' ? 'sourcing' : 'conversation', reply: 'Example AI reply'};
+  };
+  assert.deepEqual(await resolveResearchMessage('tell me a joke', {ask}),
+    {reply:'Example AI reply', suggestion:''});
+  assert.deepEqual(await resolveResearchMessage('mugs', {ask}),
+    {reply:'Example AI reply', suggestion:'mugs'});
+  assert.equal((await resolveResearchMessage('mugs')).suggestion, 'mugs');
+  assert.equal((await resolveResearchMessage('i need branded t shirts', {ask})).goal,
+    'i need branded t shirts');
+  assert.deepEqual(sent, ['tell me a joke', 'mugs']);
 });
