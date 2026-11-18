@@ -50,6 +50,8 @@ Approved cases can check matching reviewed public pages after their saved-source
 
 ## Shared case limits for conversational Research
 
+Research supports reviewed direct supplier pages scoped to one case and buyer at AED 0. The case ledger retains the original request, byte and time limits and reports checked evidence only after publication checks.
+
 Implemented in the local source: the case authority version carries an optional finite public search approval alongside the shared operating allowance and completion rules. The Research chat runs the saved-source checkpoint before bounded public collection. Supplier sends remain separately approved. Checked-in retrieval defaults and the independent benchmark protocol are unchanged. Offline verification covered saved-first dispatch, request and cost caps, expiry, revocation during a read, shared budget settlement and no outbox action. The backend suite passed 3,447 tests with two skipped; 1,249 frontend tests and the build passed. The chat layout now uses the same toolbar, message pane, composer and work panel for new tasks and saved cases across all four roles, including both Supplier Intelligence capabilities. A controlled restart switched localhost:4363 to this build. The two stores passed backup and integrity checks, and the live browser exposed the same case limits in all four roles. Desktop checks covered both sidebar modes, new tasks and saved cases. The online search sequence was verified with an offline reader, and the local supplier send endpoint returned 403.
 
 ## Explore event date and availability · 15 November 2026

@@ -100,6 +100,7 @@ def matching_online_purchases(config, area, language, goal):
         return set()
     request = ' ' + _terms(goal) + ' '
     purchases = {source.purchase for source in config.case_online_sources
+                 if not config.direct_case_pages or source.id not in config.direct_case_pages.source_ids
                  if source.area.casefold() == area.casefold() and source.language == language
                  and source.permission == 'permitted' and not source.fixture and not source.catalogue_paths}
     return {purchase for purchase in purchases
@@ -113,6 +114,8 @@ def reviewed_sources(index, config, area, language, goal):
         return []
     scopes = []
     for source in config.case_online_sources:
+        if config.direct_case_pages and source.id in config.direct_case_pages.source_ids:
+            continue
         if (source.catalogue_paths or source.area.casefold() != area.casefold() or source.language != language
                 or source.permission != 'permitted' or source.fixture):
             continue
@@ -224,7 +227,31 @@ def _plan(repository, case, actor, *, include_discovered=True):
         return None
     area = state.get('location') or ''
     request = state.get('goal') or ''
-    topic, scopes = reviewed_online_scope(index, config, area, case['language'], request)
+    direct = config.direct_case_scope(case['id'], actor)
+    if direct:
+        # The reviewed URLs belong to this case and apply only to its matching request.
+        from saqr.workflows.case_web_sources import allowed_page
+
+        if not case_limits:
+            return None
+        topic = None
+        scopes = []
+        for profile in config.case_online_sources:
+            if profile.id not in direct.source_ids:
+                continue
+            if (profile.area.casefold() != area.casefold() or profile.language != case['language']
+                    or not topic_matches(profile.purchase, request) or not allowed_page(config, profile.seed_urls[0])):
+                return None
+            try:
+                if index.profile(profile.id, version=profile.version) != profile:
+                    return None
+            except ValueError:
+                return None
+            scopes.append(profile)
+        if len(scopes) != len(direct.source_ids):
+            return None
+    else:
+        topic, scopes = reviewed_online_scope(index, config, area, case['language'], request)
     if not scopes and include_discovered and config.case_web_pages:
         from saqr.workflows.case_web_sources import plan
         scopes = plan(database, case, actor, config_id, config, research, state, goal)
@@ -235,12 +262,14 @@ def _plan(repository, case, actor, *, include_discovered=True):
                [(source.id, source.version) for source in scopes]]
     if topic:
         binding.append(topic)
+    if direct:
+        binding.append('direct-page-photo-v2')
     # The reviewed source profile supplies the public scope. No case text enters collection.
     directory_catalogue = bool(topic and all(profile.family == 'directory' for profile in scopes))
     return {'basis': json_digest(binding), 'config_id': config_id, 'profiles': scopes, 'area': area,
             'scope': scopes[0].purchase if directory_catalogue else topic or scopes[0].purchase,
             'catalogue_term': topic, 'directory_catalogue': directory_catalogue,
-            'discovered': scopes[0].case_discovered,
+            'discovered': scopes[0].case_discovered, 'direct': bool(direct),
             'case_limits': case_limits, 'authority_version': case['active_authority_version'],
             'requirement_version': case['active_requirement_version'],
             'goal_versions': [goal[key] for key in ('control_version','input_version','draft_version')]}
@@ -288,7 +317,7 @@ def _published_ids(database, job_id):
     return sorted({ident for row in rows for ident in read_json(row['result_json'], {}).get('published_ids', [])})
 
 
-def _saved_documents(database, profiles, *, catalogue_term=None):
+def _saved_documents(database, profiles, *, catalogue_term=None, require_comparison_photo=False):
     """Find current public snapshots with completed, scoped crawler receipts."""
     index = SupplierIndex(database)
     saved = {}
@@ -312,7 +341,7 @@ def _saved_documents(database, profiles, *, catalogue_term=None):
                 saved[profile.id] = document_ids if profile.family == 'directory' else document_ids[0]
             continue
         row = database.fetch_one("""
-            SELECT d.id, d.content_hash
+            SELECT d.id, d.content_hash, json_extract(d.document_json, '$.checked_at') AS checked_at
             FROM index_documents d
             WHERE d.source_id=? AND d.source_version=? AND d.url=?
               AND d.fixture=0 AND d.archived=0 AND d.current=1
@@ -326,6 +355,10 @@ def _saved_documents(database, profiles, *, catalogue_term=None):
             ORDER BY d.created_at DESC, d.id LIMIT 1
             """, (profile.id, profile.version, profile.seed_urls[0]))
         if row and index.document_current(row['id'], row['content_hash'], require_current_check=True):
+            if require_comparison_photo and profile.comparison_image and not _supplier_photo(
+                database, profile, row['id'], row['checked_at'],
+            ):
+                continue
             saved[profile.id] = row['id']
     return saved
 
@@ -514,6 +547,8 @@ def _case_funded(config, plan):
 
 
 def _pending_profiles(plan, saved, config):
+    if plan['direct']:
+        return [profile for profile in plan['profiles'] if profile.id not in saved]
     if _case_funded(config, plan):
         # The saved checkpoint has already settled. An authorized case run
         # checks the reviewed pages again while the prior snapshots stay visible.
@@ -528,7 +563,8 @@ def _offer(database, plan, saved):
         limits = plan['case_limits']
         demand = sum(_request_allowance(profile) for profile in profiles)
         max_bytes = sum(_byte_allowance(profile) for profile in profiles)
-        max_cost = demand * config.request_cost_aed + max_bytes * config.mib_cost_aed / BYTES_PER_SOURCE
+        max_cost = (Decimal(0) if plan.get('direct') else
+                    demand * config.request_cost_aed + max_bytes * config.mib_cost_aed / BYTES_PER_SOURCE)
         bounded = {'max_requests': min(demand, limits['max_requests']), 'max_bytes': max_bytes,
                    'max_cost_aed': str(min(max_cost, amount(limits['max_cost_aed']))), 'limited_by': None}
         return {'offer_basis': json_digest([plan['basis'], saved, bounded]), **bounded,
@@ -580,7 +616,8 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
     profiles = _pending_profiles(plan, saved, config)
     requests = sum(_request_allowance(p) for p in profiles)
     byte_bound = sum(_byte_allowance(p) for p in profiles)
-    cost = requests * config.request_cost_aed + byte_bound * config.mib_cost_aed / BYTES_PER_SOURCE
+    cost = (Decimal(0) if plan.get('direct') else
+            requests * config.request_cost_aed + byte_bound * config.mib_cost_aed / BYTES_PER_SOURCE)
     discovery_requests = int(plan['discovered'])
     if not (0 < requests <= min(limits['max_requests'] - discovery_requests, offer['max_requests'])
             and byte_bound <= offer['max_bytes']
@@ -607,6 +644,7 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
         admission['case_window'] = {
             'id': f"case-public:{case_id}:{grant['version']}",
             'max_requests': requests, 'max_bytes': byte_bound, 'max_cost_aed': str(cost),
+            **({'direct': True} if plan.get('direct') else {}),
         }
     return admission, None
 
@@ -676,7 +714,8 @@ def project(repository, case, actor):
             jobs = {profile_id: collection.job(ident) for profile_id, ident in job_refs.items()}
             offer = {}
         else:
-            saved = _saved_documents(database, profiles, catalogue_term=plan['catalogue_term'])
+            saved = _saved_documents(database, profiles, catalogue_term=plan['catalogue_term'],
+                                     require_comparison_photo=plan['direct'])
             jobs = {}
             offer = _offer(database, plan, saved)
         sources, checks = [], []
@@ -865,7 +904,8 @@ def start(repository, case_id, actor, approval, collection):
             return {**prior, 'idempotent': True}
         topic = plan.get('catalogue_term')
         _, config = SupplierIndex(database).configuration()
-        saved_documents = _saved_documents(database, plan['profiles'], catalogue_term=topic)
+        saved_documents = _saved_documents(database, plan['profiles'], catalogue_term=topic,
+                                          require_comparison_photo=plan['direct'])
         offer = _offer(database, plan, saved_documents)
         if offer['offer_basis'] != approval.expected_offer or not offer['offer_sources']:
             raise BriefConflict('The reviewed public scope changed. Review the latest sources in this case.')

@@ -3,7 +3,9 @@ from datetime import UTC, datetime
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
-from saqr.contracts.supplier_index import IndexControl, PublicDocument, SourceProfile
+from saqr.contracts.supplier_index import (
+    DIRECT_SUPPLIER_PAGE_BYTES, PUBLIC_DOCUMENT_BYTES, IndexControl, PublicDocument, SourceProfile,
+)
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 from saqr.workflows.research_retrieval import passages
@@ -107,6 +109,13 @@ class SupplierIndex:
                 return self.publish(source_id,document,connection=owned,source_version=source_version)
         self.require_storage(connection, 131072 + len(json_text(document.model_dump()).encode()) * 8)
         profile = self.profile(source_id,connection,version=source_version)
+        if len(document.original_text) > PUBLIC_DOCUMENT_BYTES:
+            _, config = self.configuration(connection)
+            direct = config.direct_case_pages
+            if (len(document.original_text.encode()) > DIRECT_SUPPLIER_PAGE_BYTES
+                    or not direct or source_id not in direct.source_ids
+                    or profile.fixture or document.archived or profile.seed_urls != [document.url]):
+                raise ValueError('Original page exceeds its source allowance')
         now = datetime.now(UTC)
         for value in [document.captured_at,document.checked_at]:
             if value and datetime.fromisoformat(value).replace(tzinfo=datetime.fromisoformat(value).tzinfo or UTC) > now:
