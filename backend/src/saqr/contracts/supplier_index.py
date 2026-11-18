@@ -115,6 +115,12 @@ class ApprovedCaseCrawl(Strict):
     max_cost_aed: Decimal = Field(ge=0, le=1000, allow_inf_nan=False)
 
 
+class DirectCasePages(Strict):
+    case_id: str = Field(pattern=r'^case_[a-f0-9]{16}$')
+    actor_id: str = Field(min_length=3, max_length=120)
+    source_ids: list[str] = Field(min_length=1, max_length=3)
+
+
 class IndexControl(Strict):
     enabled: bool = False
     public_read: bool = False
@@ -132,6 +138,7 @@ class IndexControl(Strict):
     automatic_discovery: AutomaticDiscovery = Field(default_factory=AutomaticDiscovery)
     sources: list[SourceProfile] = Field(default_factory=list, max_length=100)
     approved_case_crawl: ApprovedCaseCrawl | None = None
+    direct_case_pages: DirectCasePages | None = None
     case_web_pages: bool = Field(default=False, strict=True)
     case_online_collection: bool = Field(default=False, strict=True)
     case_online_sources: list[SourceProfile] = Field(default_factory=list, max_length=100)
@@ -145,6 +152,8 @@ class IndexControl(Strict):
     @model_serializer(mode='wrap')
     def preserve_control_bytes(self, handler):
         value = handler(self)
+        if self.direct_case_pages is None:
+            value.pop('direct_case_pages', None)
         if not self.case_web_pages:
             value.pop('case_web_pages', None)
         if not self.case_online_collection:
@@ -152,6 +161,10 @@ class IndexControl(Strict):
         if self.approved_case_crawl is None:
             value.pop('approved_case_crawl', None)
         return value
+
+    def direct_case_scope(self, case_id, actor):
+        scope = self.direct_case_pages
+        return scope if scope and self.case_web_pages and (case_id, actor) == (scope.case_id, scope.actor_id) else None
 
     @model_validator(mode='after')
     def review_live(self):
@@ -166,6 +179,15 @@ class IndexControl(Strict):
         if self.case_web_pages and not (self.case_online_collection
                 and self.automatic_discovery.public_site_rule == 'public_sites_with_exceptions'):
             raise ValueError('Case web pages require the reviewed public-site rule and case collection')
+        if direct := self.direct_case_pages:
+            from urllib.parse import urlsplit
+            sources = {p.id for p in self.case_online_sources
+                       if p.kind == 'supplier_site' and p.family == 'supplier' and not p.fixture
+                       and p.permission == 'permitted' and not p.catalogue_paths and len(p.seed_urls) == 1
+                       and urlsplit(p.seed_urls[0]).scheme == 'https'}
+            chosen = set(direct.source_ids)
+            if not self.case_web_pages or chosen - sources or len(chosen) != len(direct.source_ids):
+                raise ValueError('Direct case reads require exact reviewed HTTPS supplier pages')
         if self.window_source_ids is not None:
             permitted = {profile.id for profile in [*self.sources, *self.case_online_sources]
                          if not profile.fixture and profile.permission == 'permitted'}
@@ -286,11 +308,15 @@ class PublicFact(Strict):
     valid_until: str | None = None
 
 
+PUBLIC_DOCUMENT_BYTES = 350_000
+DIRECT_SUPPLIER_PAGE_BYTES = 512_000
+
+
 class PublicDocument(Strict):
     url: str = Field(max_length=2000)
     title: str = Field(min_length=1, max_length=240)
     text: str = Field(min_length=20, max_length=350000)
-    original_text: str = Field(default='', max_length=350000)
+    original_text: str = Field(default='', max_length=DIRECT_SUPPLIER_PAGE_BYTES)
     captured_at: str
     checked_at: str | None = None
     supplier_name: str = Field(default='', max_length=200)

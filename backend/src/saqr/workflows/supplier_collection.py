@@ -12,6 +12,7 @@ from saqr.integrations.search.common_crawl import archive_url, records
 from saqr.integrations.search.certificate_reader import MAX_CERTIFICATE_BYTES, REFERENCE, certificate_profile
 from saqr.integrations.search.directory_reader import MAX_DIRECTORY_BYTES, directory_detail_profile, directory_profile
 from saqr.integrations.search.public_web import public_url
+from saqr.integrations.search.reader import DIRECT_SUPPLIER_PAGE_BYTES
 from saqr.integrations.search.supplier_preview import MAX_IMAGE_BYTES, product_image
 from saqr.integrations.search.supplier_catalogue import (
     CATALOGUE_BYTES, allows_catalogue_page, catalogue_links, catalogue_pages, catalogue_requests,
@@ -46,6 +47,12 @@ class SupplierCollection:
             if not job.fixture and (not config.enabled or not config.collection or not config.live_approved): raise ValueError('Live collection is disabled')
             discovered_source = profile.case_discovered and allowed_page(config, profile.seed_urls[0])
             case_source = profile in config.case_online_sources or discovered_source
+            if config.direct_case_pages and profile.id in config.direct_case_pages.source_ids:
+                scope = config.direct_case_pages
+                if (not case_window or not case_window.get('direct') or scope.actor_id != actor
+                        or not case_window['id'].startswith(f'case-public:{scope.case_id}:')
+                        or not allowed_page(config, profile.seed_urls[0])):
+                    raise PermissionError('Direct supplier page is outside its reviewed case')
             if case_window is not None:
                 if (job.fixture or job.mode != 'source' or not config.case_online_collection
                         or not case_source):
@@ -220,6 +227,12 @@ class SupplierCollection:
                             or profile.case_discovered and allowed_page(config, profile.seed_urls[0]))
                 ):
                     raise ValueError('Case collection window is no longer authorized')
+                direct = bool(case_window and case_window.get('direct'))
+                if direct:
+                    scope = config.direct_case_scope(binding[0], binding[1])
+                    if (not scope or profile.id not in scope.source_ids
+                            or not allowed_page(config, profile.seed_urls[0])):
+                        raise ValueError('Direct supplier page is outside its reviewed case')
                 if profile.kind=='wider_web_archive' and not spec.fixture:
                     raise ValueError('Live manual archive jobs are retired; start automatic discovery')
                 if profile.kind=='wider_web_archive' and connection.execute("SELECT 1 FROM index_urls WHERE job_id=? AND request_json='{}' LIMIT 1",(ident,)).fetchone():
@@ -274,6 +287,8 @@ class SupplierCollection:
             directory_detail = directory_detail_profile(profile) and profile in config.case_online_sources
             directory_certificate = certificate_profile(profile) and profile in config.case_online_sources
             page_bytes = MAX_DIRECTORY_BYTES if directory else MAX_CERTIFICATE_BYTES if directory_certificate else 350000
+            if direct:
+                page_bytes = DIRECT_SUPPLIER_PAGE_BYTES
             if image_parent:
                 page_bytes = MAX_IMAGE_BYTES
             required_bytes=0 if profile.kind=='wider_web_archive' else 862000 if spec.fixture else page_bytes if robots_current else 512000
@@ -281,7 +296,7 @@ class SupplierCollection:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Byte allowance cannot cover the next bounded read' WHERE id=?",(ident,));return self.job(ident,connection)
             reserve=min(remaining,8388608 if profile.kind=='wider_web_archive' else required_bytes)
             request_reserve=2 if spec.fixture and profile.kind!='wider_web_archive' else 1
-            cost_reserve=Decimal(0) if spec.fixture else config.request_cost_aed*request_reserve+config.mib_cost_aed*Decimal(reserve)/1048576
+            cost_reserve=Decimal(0) if spec.fixture or direct else config.request_cost_aed*request_reserve+config.mib_cost_aed*Decimal(reserve)/1048576
             total_cost=sum((Decimal(u.get('cost_aed','0'))+Decimal(u.get('reserved_cost_aed','0')) for u in all_usage),Decimal(0))
             if not spec.fixture and total_cost+cost_reserve>window_cost:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Collection monetary allowance exhausted' WHERE id=?",(ident,));return self.job(ident,connection)
@@ -328,9 +343,11 @@ class SupplierCollection:
                     if profile.case_discovered and not allowed_page(config, urlrow['parent_url']):
                         raise ValueError('The supplier page no longer permits discovery')
                     result = reader.execute('supplier_image', url=urlrow['url'])
+                    bytes_known = 'response_bytes' in result
                     thumbnail = result.get('photo')
                     if not thumbnail:
-                        raise ValueError('Supplier image redirected or is unavailable')
+                        fetched += result.get('response_bytes', 0)
+                        raise ValueError(result.get('photo_error') or 'Supplier image redirected or is unavailable')
                 elif directory_certificate:
                     reference = next(marker for marker in profile.required_markers if re.fullmatch(REFERENCE, marker))
                     result = reader.execute('directory_certificate', url=urlrow['url'],
@@ -343,8 +360,13 @@ class SupplierCollection:
                         scope['name'] = profile.label
                     result = reader.execute('directory_detail' if directory_detail else 'directory',
                                             url=urlrow['url'], directory=scope)
-                else:result=reader.execute('catalogue' if spec.catalogue_term and not urlrow['depth'] else 'read',
-                                           url=urlrow['url'])
+                else:
+                    kind = 'read'
+                    if direct:
+                        kind = 'direct_supplier_page'
+                    elif spec.catalogue_term and not urlrow['depth']:
+                        kind = 'catalogue'
+                    result = reader.execute(kind, url=urlrow['url'])
                 fetched += result.get('response_bytes', 0)
                 links=result.get('links',[])
                 if spec.catalogue_term:
@@ -355,9 +377,9 @@ class SupplierCollection:
                     raise ValueError('Reviewed directory was not read at its recorded address')
                 bytes_known = 'response_bytes' in result
                 for source in result.get('sources',[]):
+                    if (profile.case_discovered or direct) and source.get('publisher_restricted'):
+                        raise ValueError('Publisher restricts indexing or automated use')
                     if profile.case_discovered:
-                        if source.get('publisher_restricted'):
-                            raise ValueError('Publisher restricts indexing or automated use')
                         words = set(re.findall(r'[^\W_]+', source['text'].casefold()))
                         required = set(profile.terms[1:])
                         if not required <= words:
@@ -408,7 +430,7 @@ class SupplierCollection:
                 usage['reserved_bytes']-=reserve;usage['bytes']+=fetched
                 usage['requests']-=request_reserve-actual_requests
                 usage['reserved_cost_aed']=str(Decimal(usage.get('reserved_cost_aed','0'))-cost_reserve)
-                actual_cost=Decimal(0) if spec.fixture else config.request_cost_aed*actual_requests+config.mib_cost_aed*Decimal(fetched)/1048576
+                actual_cost=Decimal(0) if spec.fixture or direct else config.request_cost_aed*actual_requests+config.mib_cost_aed*Decimal(fetched)/1048576
                 usage['cost_aed']=str(Decimal(usage.get('cost_aed','0'))+actual_cost)
             published_ids = []
             if admitted and (not error or archive_partial) and current['deadline']>utc_now():
@@ -428,7 +450,7 @@ class SupplierCollection:
                             usage['published'] += 1
                             if binding and profile.comparison_image and doc['url'] == profile.seed_urls[0]:
                                 image_url = product_image(doc['original_text'], doc['url'],
-                                                          terms=profile.terms[1:] if profile.case_discovered else ())
+                                                          terms=profile.terms if direct else (profile.terms[1:] if profile.case_discovered else ()))
                                 if image_url and image_url != doc['url']:
                                     self._enqueue(connection, ident, image_url, doc['url'], 1,
                                                   {'comparison_document': document_id})

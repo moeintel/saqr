@@ -1,3 +1,4 @@
+from decimal import Decimal
 """Buyer-owned conversational research approval, tested without network access."""
 from time import monotonic, sleep
 
@@ -627,15 +628,17 @@ def test_small_talk_has_no_public_or_saved_product_query(message):
     assert saved_product_terms(message) == ()
 
 
-@pytest.mark.parametrize('from_discovery', [False, True])
-def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypatch, tmp_path, from_discovery):
+@pytest.mark.parametrize('mode', ['reviewed', 'discovery', 'direct'])
+def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypatch, tmp_path, mode):
+    from_discovery = mode == 'discovery'
     _, actor = prepare_case(client, monkeypatch)
     database = client.app.state.database
     row = database.fetch_one("SELECT id, config_json FROM operating_config_versions WHERE status='active'")
     config = read_json(row['config_json'])
     index = config['integrations']['supplier_index']
     page = 'https://mugs.example.net/mugs'
-    photo = 'https://mugs.example.net/ceramic.webp'
+    photo = ('https://mugs.example.net/Branded%20Mugs.webp' if mode == 'direct'
+             else 'https://mugs.example.net/ceramic.webp')
     profile = dict(id='reviewed-mug-photo-test', label='Mug Studio', kind='supplier_site', family='supplier',
                    permission='permitted', permission_basis='Offline covered source', category='Gifts',
                    purchase='branded mugs', area='UAE', seed_urls=[page], terms=['branded mugs'],
@@ -671,11 +674,21 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
             if kind == 'supplier_image':
                 assert url == photo
                 return {'photo': 'example=', 'response_bytes': 8}
-            assert kind == 'read' and url == page
+            assert kind == ('direct_supplier_page' if mode == 'direct' else 'read') and url == page
+            markup = '<h1>Custom ceramic mugs</h1>'
+            if mode == 'direct':
+                markup += (
+                    '<img src="/Branded Mugs.webp" alt="Branded mugs">'
+                    '<script type="application/ld+json">{"@type":"Product","name":"Custom ceramic mugs",'
+                    '"offers":{"@type":"Offer","priceCurrency":"AED","price":"45.00"}}</script>'
+                    + '<!--' + 'x' * 360_000 + '-->'
+                )
+            else:
+                markup += '<meta property="og:image" content="/ceramic.webp">'
             return {'sources': [{'url': url, 'title': 'Custom ceramic mugs',
                      'text': 'See how we print branded mugs for teams and businesses.\nMinimum order starts at 12 pieces.\nWe deliver across the UAE.',
-                     'original_text': '<h1>Custom ceramic mugs</h1><meta property="og:image" content="/ceramic.webp">'}],
-                    'response_bytes': 200}
+                     'original_text': markup}],
+                    'response_bytes': len(markup.encode())}
 
     client.app.state.online_collection_reader = Reader()
     created = client.post('/api/sourcing-tasks', json={
@@ -684,6 +697,15 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
     }).raise_for_status().json()
     base = '/api/cases/' + created['id']
     current = client.get(base).raise_for_status().json()
+    if mode == 'direct':
+        index.update(case_web_pages=True, request_cost_aed='0.001', mib_cost_aed='0.01',
+                     direct_case_pages={'case_id': created['id'], 'actor_id': actor, 'source_ids': [profile['id']]})
+        index['automatic_discovery'] = {
+            'public_site_rule': 'public_sites_with_exceptions',
+            'public_site_basis': 'Reviewed scope for direct supplier pages',
+        }
+        database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
+                         (json_text(config), row['id']))
     client.put(base+'/authority', json={
         'expected_version': current['active_authority_version'], 'reason': 'Permit one reviewed product check',
         'mandate': {**current['mandate'], 'public_research': {'max_requests': 4 if from_discovery else 3, 'minutes': 2, 'max_cost_aed': '0',
@@ -700,9 +722,13 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
     online = current['research_online']
     assert online['status'] == 'completed', online
     lead, = online['sources']
-    assert lead['comparison'] == {'minimum': 'Minimum order: 12 pieces', 'delivery': 'We deliver across the UAE.',
-                                  'offering': 'Custom ceramic mugs', 'photo': {'url': photo, 'webp': 'example='}}
-    assert calls == [('robots', 'https://mugs.example.net/robots.txt'), ('read', page), ('supplier_image', photo)]
+    expected = {'minimum': 'Minimum order: 12 pieces', 'delivery': 'We deliver across the UAE.',
+                'offering': 'Custom ceramic mugs', 'photo': {'url': photo, 'webp': 'example='}}
+    if mode == 'direct':
+        expected['price'] = 'AED 45.00 / piece'
+    assert lead['comparison'] == expected
+    kind = 'direct_supplier_page' if mode == 'direct' else 'read'
+    assert calls == [('robots', 'https://mugs.example.net/robots.txt'), (kind, page), ('supplier_image', photo)]
     if from_discovery:
         assert current['research_web_search']['requests'] == 1
         hits = SupplierIndex(database).search('mugs', category='Public supplier discovery', area='UAE')
@@ -710,8 +736,13 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
         job = database.fetch_one("SELECT usage_json FROM index_jobs WHERE source_id LIKE 'case-web-%'")
     else:
         job = database.fetch_one("SELECT usage_json FROM index_jobs WHERE source_id=?", (profile['id'],))
-    assert read_json(job['usage_json'])['requests'] == 3
-    assert read_json(job['usage_json'])['published'] == 1
+    usage = read_json(job['usage_json'])
+    assert usage['requests'] == 3
+    assert usage['published'] == 1
+    if mode == 'direct':
+        assert Decimal(usage['cost_aed']) == Decimal(usage['reserved_cost_aed']) == 0
+        assert current['mandate']['public_research']['max_cost_aed'] == '0'
+        assert current['research_web_search'] is None
     assert not current['messages'] and not current['evidence']
 
     if from_discovery:
@@ -747,6 +778,18 @@ def test_comparison_minimum_belongs_to_current_product():
     assert product_image(page, 'https://mugs.example.net/mugs') is None
     assert 'minimum' not in supplier_facts('', 'Minimum order 12 pieces.\nMinimum order 40 pieces.')
 
+
+
+def test_supplier_comparison_reads_labeled_public_address_and_delivery():
+    from saqr.integrations.search.supplier_preview import supplier_facts
+
+    page = """<h1>Wire Shelving</h1>
+        <footer><p>We Deliver in</p><p><b>UAE:</b> Abu Dhabi, Dubai<br>Oman</p>
+        <p>© Supplier Factory UAE</p></footer>
+        <p>Address: Ajman Industrial Area 2</p>"""
+    facts = supplier_facts(page, '© Supplier Factory UAE')
+    assert facts['area'] == 'Address: Ajman Industrial Area 2'
+    assert facts['delivery'] == 'We Deliver in UAE: Abu Dhabi, Dubai'
 
 
 def test_product_photo_falls_back_to_the_same_origin_gallery():

@@ -13,6 +13,7 @@ import sys
 from urllib.parse import urljoin, urlsplit, urlunsplit
 import httpx
 import trafilatura
+from saqr.contracts.supplier_index import DIRECT_SUPPLIER_PAGE_BYTES
 from saqr.integrations.search.public_web import public_url
 from saqr.integrations.search.supplier_preview import IMAGE_TYPES, MAX_IMAGE_BYTES, photo_thumbnail
 from saqr.integrations.search.certificate_reader import (
@@ -119,6 +120,8 @@ class ControlledPageReader:
             byte_limit = MAX_CERTIFICATE_BYTES
         elif kind == 'supplier_image':
             byte_limit = MAX_IMAGE_BYTES
+        elif kind == 'direct_supplier_page':
+            byte_limit = DIRECT_SUPPLIER_PAGE_BYTES
         else:
             byte_limit = 512000 if kind == 'robots' else 350000
         parts = urlsplit(url)
@@ -163,8 +166,12 @@ class ControlledPageReader:
                     original = bytes(raw).decode(response.encoding or 'utf-8', errors='replace')
         if kind == 'supplier_image':
             if re.search(r'\b(?:noindex|noimageindex|noai|noimageai|none)\b', restrictions, re.I):
-                raise ValueError('Publisher restricts retention of this image')
-            return {'response_bytes': len(raw), 'photo': photo_thumbnail(bytes(raw), content_type)}
+                return {'response_bytes': len(raw), 'photo_error': 'Publisher restricts retention of this image'}
+            try:
+                photo = photo_thumbnail(bytes(raw), content_type)
+            except (OSError, ValueError):
+                return {'response_bytes': len(raw), 'photo_error': 'Supplier response was not a usable product image'}
+            return {'response_bytes': len(raw), 'photo': photo}
         if kind == 'directory_certificate':
             source = extract_certificate(bytes(raw), url=url, **directory)
             source['discovery']['snapshot_sha256'] = hashlib.sha256(raw).hexdigest()

@@ -4,7 +4,7 @@ from decimal import Decimal
 from io import BytesIO
 import json
 import re
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 
 from lxml import html
 from PIL import Image
@@ -81,14 +81,19 @@ def product_image(original, page_url, *, terms=()):
                         '//meta[@name="twitter:image"]/@content')
     details = []
     if terms:
-        topic = {word.removesuffix('s') for word in terms if len(word) >= 4 and word != 'custom'}
-        for image in page.xpath('//img[@alt]')[:100]:
-            label = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', image.get('alt').casefold())}
-            if label & topic:
-                url = image.get('data-src') or image.get('data-lazy-src') or image.get('src')
-                if url and re.search(r'\.(?:avif|jpe?g|png|webp)$', url, re.I):
-                    details.append(url)
-    for candidate in [*product[:3], *list(_declared_product_images(page))[:6], *details, *shared[:3]]:
+        topic = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', ' '.join(terms).casefold())
+                 if len(word) >= 4 and word != 'custom'}
+        for image in page.xpath('//img[@src or @data-src or @data-lazy-src]')[:100]:
+            url = image.get('data-src') or image.get('data-lazy-src') or image.get('src')
+            if not url:
+                continue
+            label = (image.get('alt', '') + ' ' + url).casefold().replace('%20', ' ')
+            words = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', label)}
+            if words & topic and re.search(r'\.(?:avif|jpe?g|png|webp)(?:#|$)', url, re.I):
+                details.append((len(words & topic), url))
+    details.sort(key=lambda item: -item[0])
+    for candidate in [*product[:3], *list(_declared_product_images(page))[:6],
+                      *(url for _, url in details), *shared[:3]]:
         try:
             url = public_url(urljoin(page_url, candidate))
         except ValueError:
@@ -97,7 +102,7 @@ def product_image(original, page_url, *, terms=()):
         if (parts.scheme == 'https' and parts.netloc == urlsplit(page_url).netloc
                 and not parts.query and len(url) <= 1000 and not parts.path.lower().endswith('.svg')
                 and not re.search(r'(?:^|[/_-])(?:logo|favicon|sprite|icon|placeholder)[./_-]', parts.path, re.I)):
-            return url
+            return urlunsplit(parts._replace(path=quote(parts.path, safe='/%:@!$&\'()*+,;=-._~')))
     return None
 
 
@@ -105,7 +110,9 @@ def photo_thumbnail(raw, content_type):
     expected = IMAGE_TYPES.get(content_type)
     if not expected or len(raw) > MAX_IMAGE_BYTES:
         raise ValueError('Image is outside the permitted raster types or byte limit')
-    with Image.open(BytesIO(raw), formats=[expected]) as image:
+    # The declared media type must be a supported raster. Some sites serve
+    # another supported encoding at the same URL.
+    with Image.open(BytesIO(raw), formats=list(IMAGE_TYPES.values())) as image:
         if image.width * image.height > 12_000_000 or min(image.size) < 48 or getattr(image, 'is_animated', False):
             raise ValueError('Image is outside the permitted thumbnail dimensions')
         image.thumbnail((240, 320))
@@ -150,6 +157,23 @@ def _unit_price(sentences):
     return next(iter(prices)) if len(prices) == 1 else None
 
 
+def _structured_price(page, title):
+    prices = set()
+    for product in _json_ld_nodes(page):
+        if (product.get('@type') != 'Product' or not isinstance(product.get('name'), str)
+                or _clean(product['name']).casefold() != title.casefold()):
+            continue
+        offers = product.get('offers', [])
+        for offer in offers if isinstance(offers, list) else [offers]:
+            if not isinstance(offer, dict) or offer.get('@type') != 'Offer':
+                continue
+            currency, price = offer.get('priceCurrency'), str(offer.get('price'))
+            if (isinstance(currency, str) and currency in {'AED', 'USD', 'EUR', 'GBP'}
+                    and re.fullmatch(_AMOUNT, price)):
+                prices.add(f'{currency} {price} / piece')
+    return next(iter(prices)) if len(prices) == 1 else None
+
+
 def _published_contacts(page):
     channels = {
         'email': ('mailto:', r'[A-Za-z0-9.!_+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}'),
@@ -173,7 +197,7 @@ def _published_contacts(page):
 def supplier_facts(original, text):
     """Use statements from one fetched page, leaving unstated or mixed values open."""
     sentences = list(_sentences(text))
-    statements = [s for s in sentences if 8 <= len(s) <= 210]
+    statements = [s for s in sentences if 8 <= len(s) <= 210 and '©' not in s]
     facts = {}
     if price := _unit_price(sentences):
         facts['price'] = price
@@ -208,6 +232,32 @@ def supplier_facts(original, text):
             title = _clean(headings[0].text_content())
             if 5 <= len(title) <= 110:
                 facts['offering'] = title
+                if 'price' not in facts and (price := _structured_price(page, title)):
+                    facts['price'] = price
+        nodes = page.xpath(
+            '//address | //footer//li | //footer//p | //details/p | '
+            '//p[starts-with(normalize-space(.), "Address")] | '
+            '//li[starts-with(normalize-space(.), "P.O.Box")]'
+        )
+        for node in nodes[:160]:
+            statement = _clean(node.text_content())
+            if re.fullmatch(r'(?:we )?deliver(?:y)? (?:in|to|across)', statement, re.I):
+                sibling = node.getnext()
+                if sibling is not None and sibling.tag == 'p':
+                    fragments = [sibling.text or '']
+                    for child in sibling:
+                        if child.tag == 'br':
+                            break
+                        fragments.extend([child.text_content(), child.tail or ''])
+                    statement = _clean(statement + ' ' + ''.join(fragments))
+            if not 8 <= len(statement) <= 210 or not _PLACE.search(statement) or '©' in statement:
+                continue
+            if _DELIVERY.search(statement) and (_COVERAGE.search(statement)
+                    or re.match(r'(?:we )?deliver(?:y)? in\b', statement, re.I)):
+                facts.setdefault('delivery', statement)
+            elif (node.tag == 'address' or re.match(r'(?:address\s*:|p\.?\s*o\.?\s*box\b)', statement, re.I)
+                  or (_AREA.search(statement) and not _DELIVERY.search(statement))):
+                facts.setdefault('area', statement)
         if contacts := _published_contacts(page):
             facts['contact'] = contacts
         postal = _postal_address(page)
