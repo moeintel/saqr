@@ -21,6 +21,7 @@ function supplierHeader(supplier) {
     ? `data:image/webp;base64,${photo.webp}`
     : photo?.asset ? `/src/assets/research-suppliers/${photo.asset}` : '';
   const photoSource = photo?.original || photo?.url;
+  const searchTitle = supplier.searchResult ? ` class="research-supplier-search-title" title="${e(supplier.name)}"` : '';
   return `<th scope="col">
     <div class="research-supplier-heading">
       ${image ? `<figure class="research-supplier-figure">
@@ -31,7 +32,7 @@ function supplierHeader(supplier) {
           ? researchSourceLink(photoSource, 'from supplier website', `Original photo from ${supplier.name}`)
           : 'from supplier website'}</figcaption>
       </figure>` : ''}
-      <div class="research-supplier-meta"><strong>${e(supplier.name)}</strong>
+      <div class="research-supplier-meta"><strong${searchTitle}>${e(supplier.name)}</strong>
         ${researchSourceLink(supplier.product, 'Supplier page', `Supplier page for ${supplier.name}`)}</div>
     </div>
   </th>`;
@@ -105,7 +106,7 @@ export function renderPublicSupplierComparison(links, area, historical) {
   const suppliers = [...reviewed];
   const extra = suppliers.length ? other : other.slice(3);
   if (!suppliers.length) {
-    suppliers.push(...other.slice(0, 3).map(link => ({name: link.title || link.url, product: link.url})));
+    suppliers.push(...other.slice(0, 3).map(link => ({name: link.title || link.url, product: link.url, searchResult: true})));
   }
   const otherLinks = extra.map(link => `<li>${researchSourceLink(link.url, link.title || link.url)}</li>`).join('');
   const sourceNotes = suppliers.flatMap(supplier => [supplier.area, supplier.delivery]

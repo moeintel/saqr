@@ -849,6 +849,14 @@
   .research-supplier-heading {display:grid;justify-items:center;gap:5px}
   .research-supplier-meta {display:grid;justify-items:center;gap:3px;width:100%;min-width:0;text-align:center}
   .research-supplier-meta strong {min-width:0;color:var(--ink);font-size:.76rem;line-height:1.2}
+  .research-supplier-meta .research-supplier-search-title {
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    align-content:center;
+    min-block-size:2.4em;
+    overflow:hidden;
+  }
   .research-supplier-figure {
     position:relative;
     display:grid;
