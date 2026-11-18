@@ -13,7 +13,7 @@ import sys
 from urllib.parse import urljoin, urlsplit, urlunsplit
 import httpx
 import trafilatura
-from saqr.contracts.supplier_index import DIRECT_SUPPLIER_PAGE_BYTES
+from saqr.contracts.supplier_index import DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES, ROBOTS_PAGE_BYTES
 from saqr.integrations.search.public_web import public_url
 from saqr.integrations.search.supplier_preview import IMAGE_TYPES, MAX_IMAGE_BYTES, photo_thumbnail
 from saqr.integrations.search.certificate_reader import (
@@ -83,14 +83,18 @@ class ControlledPageReader:
     def __init__(self, transport=None, resolver=socket.getaddrinfo):
         self.transport, self.resolver = transport, resolver
 
-    def execute(self, kind, *, url, directory=None, **_):
+    def execute(self, kind, *, url, directory=None, max_bytes=None, **_):
         # Real DNS and transport run in a killable process. Injected test transports
         # stay in-process; they cannot establish real network deadline guarantees.
         if self.transport is None and self.resolver is socket.getaddrinfo:
             process = subprocess.Popen([sys.executable, '-m', 'saqr.integrations.search.reader', kind],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             try:
-                payload = {'url': public_url(url), 'directory': directory} if directory else {'url': public_url(url)}
+                payload = {'url': public_url(url)}
+                if directory:
+                    payload['directory'] = directory
+                if max_bytes is not None:
+                    payload['max_bytes'] = max_bytes
                 output, _ = process.communicate(json.dumps(payload).encode(), timeout=20)
             except subprocess.TimeoutExpired:
                 process.kill(); process.communicate()
@@ -102,10 +106,14 @@ class ControlledPageReader:
                     response.raise_for_status()
                 raise ValueError(result['error'])
             return result
-        return self._execute(kind, url=url, directory=directory)
+        return self._execute(kind, url=url, directory=directory, max_bytes=max_bytes)
 
-    def _execute(self, kind, *, url, directory=None):
+    def _execute(self, kind, *, url, directory=None, max_bytes=None):
         url = public_url(url)
+        if max_bytes is not None and (
+            kind != 'direct_supplier_page' or max_bytes not in (DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES)
+        ):
+            raise ValueError('Page size allowance applies only to an admitted supplier page')
         if kind == 'directory':
             if url != DIRECTORY_URL or not directory:
                 raise ValueError('Directory reading needs the reviewed source and scope')
@@ -121,9 +129,9 @@ class ControlledPageReader:
         elif kind == 'supplier_image':
             byte_limit = MAX_IMAGE_BYTES
         elif kind == 'direct_supplier_page':
-            byte_limit = DIRECT_SUPPLIER_PAGE_BYTES
+            byte_limit = max_bytes if max_bytes is not None else DIRECT_SUPPLIER_PAGE_BYTES
         else:
-            byte_limit = 512000 if kind == 'robots' else 350000
+            byte_limit = ROBOTS_PAGE_BYTES if kind == 'robots' else 350000
         parts = urlsplit(url)
         deadline = monotonic() + 20
         lookup = _DNS.submit(self.resolver, parts.hostname, parts.port or (443 if parts.scheme == 'https' else 80), type=socket.SOCK_STREAM)
@@ -360,7 +368,10 @@ if __name__ == '__main__':
             diagnostics=[]
             result={'documents':list(records(base64.b64decode(data['body'],validate=True),terms=data['terms'],expected=data['expected'],include_links=True,diagnostics=diagnostics))}
             if data.get('diagnostics'):result['diagnostics']=diagnostics
-        else:result=ControlledPageReader()._execute(mode,url=data['url'],directory=data.get('directory'))
+        else:
+            result = ControlledPageReader()._execute(
+                mode, url=data['url'], directory=data.get('directory'), max_bytes=data.get('max_bytes'),
+            )
     except Exception as exc:
         response=getattr(exc,'response',None)
         result={'error':type(exc).__name__+': '+str(exc)[:300], 'status':getattr(response,'status_code',None),

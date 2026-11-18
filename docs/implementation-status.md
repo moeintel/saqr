@@ -1,5 +1,12 @@
 # Saqr implementation status
 
+## Larger supplier pages · 18 November 2026
+
+New eligible AED 0 page checks reserve up to 4 MiB of HTML plus separate robots and image bounds. The request count and original deadline still govern each case. A supplier's own HTML description can supply a missing catalogue description when it directly covers the request.
+
+Fresh branded mug cases checked saved records before discovery. Fluid Branding's 736,508-byte page and Jasani's 815,066-byte page entered the public index and were retrieved by a mug search. Jasani needed the description extraction repair after the size fix. All runs recorded AED 0 and no supplier sends. Jasani's checked page supplied no usable preview photo.
+
+
 ## Supplier price deployment and lanyards check · 17 November 2026
 
 The backend on localhost:4363 now extracts unambiguous published unit prices from checked supplier pages. The local deployment preserved both stores and the reviewed Research settings. The saved mug case returned Ribbon & Seal’s unit price through the backend. A fresh UAE-wide lanyards case found Deluxe Printing in the saved public index. The Dubai test case `case_59bca348ab1c4ca3` completed the three saved checks before one Tavily request returned six discovery links. The case used an AED 0 cap and made no supplier page acquisition requests. Both cases recorded zero outbound messages.

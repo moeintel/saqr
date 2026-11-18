@@ -695,7 +695,7 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
                     '<img src="/Branded Mugs.webp" alt="Branded mugs">'
                     '<script type="application/ld+json">{"@type":"Product","name":"Custom ceramic mugs",'
                     '"offers":{"@type":"Offer","priceCurrency":"AED","price":"45.00"}}</script>'
-                    + '<!--' + 'x' * 360_000 + '-->'
+                    + '<!--' + 'x' * 600_000 + '-->'
                 )
             else:
                 markup += '<meta property="og:image" content="/ceramic.webp">'
@@ -806,8 +806,11 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
                     return {'photo': 'example=', 'response_bytes': 8}
                 assert kind == 'direct_supplier_page' and url == new_page
                 return {'sources': [{'url': url, 'title': 'Another ceramic mug supplier',
-                                     'text': 'We produce branded mugs for teams and deliver across the UAE.',
-                                     'original_text': '<img src="/Branded Mugs.webp" alt="Branded mugs">'}],
+                                     'text': 'Delivery is available for teams across the UAE.',
+                                     'original_text': (
+                                         '<meta name="description" content="Shop our custom printed mugs and tumblers.">'
+                                         '<img src="/Branded Mugs.webp" alt="Branded mugs">'
+                                     )}],
                         'response_bytes': 120}
 
             key = tmp_path/'expansion-key'
@@ -856,6 +859,19 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
         database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
                          (json_text(config), row['id']))
         assert not SupplierIndex(database).search('mugs', category='Public supplier discovery', area='UAE')
+
+
+def test_discovered_page_requires_product_and_customization_evidence():
+    from saqr.workflows.case_web_sources import discovery_source_text
+
+    terms = ('branded', 'mugs')
+    assert discovery_source_text({'text': 'Custom printed mug catalogue.'}, terms)
+    assert discovery_source_text({'text': 'Custom branding for bottles.'}, terms) is None
+    assert discovery_source_text({'text': 'Plain mugs in three colours.'}, terms) is None
+    body = 'Ready stock and delivery across the UAE.'
+    description = 'Shop our custom printed mugs and tumblers.'
+    page = f'<meta name="description" content="{description}">'
+    assert discovery_source_text({'text': body, 'original_text': page}, terms) == description + '\n' + body
 
 
 def test_comparison_minimum_belongs_to_current_product():
