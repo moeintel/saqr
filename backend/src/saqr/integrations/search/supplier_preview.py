@@ -182,7 +182,9 @@ def _structured_price(page, title):
             currency, price = offer.get('priceCurrency'), str(offer.get('price'))
             if (isinstance(currency, str) and currency in {'AED', 'USD', 'EUR', 'GBP'}
                     and re.fullmatch(_AMOUNT, price)):
-                prices.add(f'{currency} {price} / piece')
+                # A Product Offer may price a pack or selected variant. Its
+                # numeric price alone does not establish a per-piece basis.
+                prices.add(f'{currency} {price} (listed offer)')
     return next(iter(prices)) if len(prices) == 1 else None
 
 

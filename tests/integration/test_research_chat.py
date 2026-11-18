@@ -746,7 +746,7 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
     expected = {'minimum': 'Minimum order: 12 pieces', 'delivery': 'We deliver across the UAE.',
                 'offering': 'Custom ceramic mugs', 'photo': {'url': photo, 'webp': 'example='}}
     if large_page:
-        expected['price'] = 'AED 45.00 / piece'
+        expected['price'] = 'AED 45.00 (listed offer)'
     assert lead['comparison'] == expected
     kind = 'direct_supplier_page' if large_page else 'read'
     assert calls == [('robots', 'https://mugs.example.net/robots.txt'), (kind, page), ('supplier_image', photo)]
