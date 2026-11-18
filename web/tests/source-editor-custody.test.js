@@ -1,3 +1,4 @@
+import {workingLimitsPanel} from './helpers/working-limits-panel.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -114,10 +115,11 @@ function brief(t,{onSourceIntent=()=>{}}={}){
     brief_assistance:{can_send:false,blockers:[{code:'provider_permission'}],permission_review:{provider:'fixture',model:'fixture',can_approve:true,source_digest:'a'.repeat(64),provider_binding:'b'.repeat(64)}}};
   const thread={hidden:false,scrollTop:70,scrollHeight:800,clientHeight:200,after(){}},nav={setAttribute(){},removeAttribute(){}},back={setAttribute(){}};
   const main={dataset:{},querySelector:s=>s==='#goal-thread-scroll'?thread:s==='#goal-chat-form'?chat:null,querySelectorAll:()=>[chat,form].filter(Boolean),closest:()=>({querySelector:()=>nav})};
+  const limits=workingLimitsPanel(()=>[chat,form].filter(Boolean));
   const editor={hidden:true,setAttribute(){},addEventListener(){},focus(){},closest:()=>main,contains:node=>node===form,
     get innerHTML(){return content;},set innerHTML(value){content=value;const id=/<form id="([^"]+)"/.exec(value)?.[1];form=id?{id,elements:{role:{value:'supplier_requirement'},unknown:{checked:false},reason:{value:''},terms:{checked:false}}}:null;},
-    querySelector(s){return s==='form'?form:s==='#goal-fact-form'?(form?.id==='goal-fact-form'?form:null):s==='header [data-goal-editor-close]'?back:s==='input:not([type=hidden])'?{focus(){}}:null;},querySelectorAll:()=>[]};
-  globalThis.document={activeElement:{isConnected:true,focus(){}},createElement:()=>editor,querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-action="details"]'?nav:null};
+    querySelector(s){return s==='form'?form:s==='#goal-fact-form'?(form?.id==='goal-fact-form'?form:null):s==='#working-limits-heading'?{focus(){}}:s==='header [data-goal-editor-close]'?back:s==='input:not([type=hidden])'?{focus(){}}:null;},querySelectorAll:()=>[]};
+  globalThis.document={activeElement:{isConnected:true,focus(){}},createElement:()=>editor,querySelector:s=>s==='#tab-content [data-chat-side-panel]'?limits.pane:s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-action="details"]'?nav:null};
   globalThis.window={scrollY:300,scrollTo(){}};
   const controller=bindGoalFirst({api:new Proxy({},{get(){throw Error('Reading status cannot dispatch native work');}}),getCase:()=>data,isBusy:()=>false,isDirty:()=>dirty,notice:message=>notices.push(message),onSourceIntent,onEditing:value=>{if(value)dirty=true;}});
   const click=action=>controller.click({target:{closest:selector=>selector==='[data-goal-conflict]'?null:{dataset:{goalAction:action}}}});

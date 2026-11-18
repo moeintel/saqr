@@ -309,7 +309,7 @@ function renderWebSearch(data,values) {
   return renderMessage('research',values,body,{key:'research-web-search'});
 }
 
-function renderPublicSearchNextStep(data, values) {
+function renderPublicSearchNextStep(data) {
   const online = data.research_online;
   const discovery = data.research_web_search;
   if (discovery || !data.research_browser_search || online?.sources?.length
@@ -319,15 +319,12 @@ function renderPublicSearchNextStep(data, values) {
   const limits = data.mandate?.public_research;
   const canSetLimits = data.id && data.goal_first && data.local_research_available && !limits?.discover_web
     && data.status !== 'stopped';
-  return renderMessage('research', values, `<div class="explore-chat-approval explore-approval-card">
-    <h3>Public supplier research</h3>
+  return `<div class="research-public-next">
     <p>${canSetLimits
-      ? 'Set the public-search limits for this case. Saqr will continue here from the saved checks.'
+      ? 'Review Working limits above to continue with public sources.'
       : 'There’s no further public supplier check available for this request.'}</p>
-    <div class="chat-actions">
-      ${canSetLimits ? chatAction('Set public-search limits', 'data-goal-action="limits"', true) : ''}
-      ${chatAction('Add a supplier', 'data-agent-section="research-saved-tools" data-sheet-target="research-add-supplier"')}
-    </div></div>`, {key:'research-public-next-step'});
+    ${chatAction('Add a supplier', 'data-agent-section="research-saved-tools" data-sheet-target="research-add-supplier"')}
+  </div>`;
 }
 
 function renderOnlineDetails(online) {
@@ -402,6 +399,7 @@ function renderResearchSources(data, id = "research-sources") {
         <small>${source.source_name?e(source.source_name):'Supplier website'}</small></li>`).join('')}</ul>` : ''}
     ${online?.checks?.length ? chatAction('See online checks','data-agent-section="research-online-sources"') : ''}
     ${savedContent}
+    ${renderPublicSearchNextStep(data)}
     ${data.research ? chatAction('Open research record','data-agent-section="research-current-work"') : ''}
     ${data.id ? `<div class="explore-utility-links">
       ${chatAction('Research tools','data-agent-section="research-work-tools"')}
@@ -453,7 +451,7 @@ function renderResearchUsage(data, interpretationLimits, id = "research-run-usag
   const needsReview=holds.length || budget?.legacy_usage_unknown
     || (budget?.needs_reconciliation && !(budget.reservations || []).some(row=>row.status==='reserved'));
   return `<section id="${id}" class="sheet-view explore-section research-run-panel" data-sheet-view hidden>
-    <header class="research-run-header"><h3>Run &amp; usage</h3>${data.id ? renderCaseLimitsLink(data,{button:true}) : ''}</header>
+    <header class="research-run-header"><h3>Run &amp; usage</h3></header>
     <div class="research-run-state"><strong>${research ? e(stateNames[research.status] || 'Saved research') : 'No research run yet'}</strong>
       ${review?.total_items ? `<small>${e(review.completed_items || 0)} of ${e(review.total_items)} statements checked</small>` : ''}
     </div>
@@ -476,7 +474,7 @@ function renderResearchUsage(data, interpretationLimits, id = "research-run-usag
 
 const researchEntryMessages = '<div data-research-intake-replies role="status"></div><div data-research-entry-pending hidden></div>';
 
-function renderResearchLayout({messages = '', composer, details, title = '', context = '', draft = false}) {
+function renderResearchLayout({messages = '', composer, details, title = '', context = '', draft = false, data = null}) {
   const prefix = draft ? 'entry-' : '';
   const sources = prefix + 'research-sources';
   const usage = prefix + 'research-run-usage';
@@ -492,9 +490,10 @@ function renderResearchLayout({messages = '', composer, details, title = '', con
       ${composer}
     </section>`;
   const panel = `<aside class="agent-work-column agent-sheet" id="${prefix}research-work-scroll" data-sheet-view="${sources}" data-chat-side-panel aria-label="Research details" tabindex="0">
-      <nav class="sheet-navigation explore-details-nav" aria-label="Research details sections">
+      <nav class="sheet-navigation explore-details-nav${data ? ' has-working-limits' : ''}" aria-label="Research details sections">
         <button type="button" data-agent-section="${sources}" aria-current="page">Sources</button>
         <button type="button" data-agent-section="${usage}">Run &amp; usage</button>
+        ${data ? renderCaseLimitsLink(data,{tab:true}) : ''}
       </nav>
       <div class="sheet-viewport">${details}</div>
     </aside>`;
@@ -597,7 +596,6 @@ export function renderResearch(data, health={}, values={}) {
       ${renderResearchChatResult(data,values,{offerEvidence})}
       ${renderExploreOnline(data,values)}
       ${renderWebSearch(data,values)}
-      ${renderPublicSearchNextStep(data,values)}
       ${!chat&&research?.status==='prepared'?renderMessage('research',values,chatAction('Review the research plan','data-agent-section="research-work-tools"',true),{key:'research-plan-next'}):''}
       ${busy?renderMessage('research',values,
         settling?'<p>Research is paused. The last request is finishing.</p>':
@@ -648,7 +646,7 @@ export function renderResearch(data, health={}, values={}) {
     ${renderResearchOrder(data)}${methods}</div></section>
     </div>`;
   return renderResearchLayout({
-    messages, composer, details, title,
+    messages, composer, details, title, data,
     context:data.goal_first?[location||chat?.area, data.goal_first.confirmed_requirement_version?'Brief confirmed':'Working brief'].filter(Boolean).join(' · '):'',
   });
 }

@@ -1,3 +1,4 @@
+import {workingLimitsPanel} from './helpers/working-limits-panel.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -64,10 +65,11 @@ function canvas(t){
   const trigger={isConnected:true,focus(){focused++;}},back={setAttribute(){}},form={},composer={hidden:false,draft};
   const thread={hidden:false,scrollTop:91,scrollHeight:800,clientHeight:200,after(node){this.editor=node;}};
   const nav={setAttribute(){},removeAttribute(){}},main={dataset:{},querySelector:s=>s==='#goal-thread-scroll'?thread:s==='#goal-chat-form'?composer:null,querySelectorAll:()=>[composer,form],closest:()=>({querySelector:()=>nav})};
+  const limits=workingLimitsPanel(()=>[composer,form]);
   const editor={hidden:true,innerHTML:'',setAttribute(){},addEventListener(){},focus(){editorFocused++;},getBoundingClientRect:()=>({top:420}),contains:node=>node===form,closest:()=>main,
-    querySelector(s){return s==='form'?(this.innerHTML.includes('<form')?form:null):s==='header [data-goal-editor-close]'?back:null;}};
+    querySelector(s){return s==='form'?(this.innerHTML.includes('<form')?form:null):s==='#working-limits-heading'?{focus(){}}:s==='header [data-goal-editor-close]'?back:null;}};
   const window={scrollY:1100,scrollTo(_x,y){this.scrollY=y;pageCalls.push(y);}};
-  globalThis.document={activeElement:trigger,createElement:()=>editor,querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='#workspace-header'?{getBoundingClientRect:()=>({bottom:114})}:s==='[data-goal-action="details"]'?nav:null};globalThis.window=window;
+  globalThis.document={activeElement:trigger,createElement:()=>editor,querySelector:s=>s==='#tab-content [data-chat-side-panel]'?limits.pane:s==='[data-goal-workspace] .goal-main'?main:s==='#workspace-header'?{getBoundingClientRect:()=>({bottom:114})}:s==='[data-goal-action="details"]'?nav:null};globalThis.window=window;
   const controller=bindGoalFirst({api:new Proxy({},{get(){throw Error('Source inspection cannot dispatch a native action');}}),getCase:()=>data,isBusy:()=>false,isDirty:()=>dirty,notice:message=>notices.push(message),onEditing:value=>holds.push(value)});
   return {controller,data,notices,pageCalls,holds,files,draft,trigger,back,thread,composer,editor,main,window,focused:()=>focused,editorFocused:()=>editorFocused,setDirty:value=>dirty=value};
 }

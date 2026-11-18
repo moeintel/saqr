@@ -4,7 +4,7 @@ The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page
 
 ## Set the case’s Working limits once
 
-In Research, open **Run & usage → Working limits** to review the shared case controls. The sidebar shows research requests, the original window in Gulf Standard Time, and public web receipts. **Run history** opens the recorded checks. **Research allowance** opens the separate reviewed increase form.
+In Research, open **Working limits** in the right panel to review the shared case controls beside the conversation. Use **Run & usage** to view recorded work. The sidebar shows research requests, the original window in Gulf Standard Time, and public web receipts. **Run history** opens the recorded checks. **Research allowance** opens the separate reviewed increase form.
 
 Open the saved case’s **Working limits**. Set the shared operating allowance, permitted work and comparison targets. Under **Supplier Research**, enable automatic checks for reviewed public sources and set the HTTP request, minutes and AED caps. The window starts when you save a new or changed public-search approval. Send the Research request in the same case: Saqr checks saved records first, then any reviewed public sources that fit the allowance. A missing, blocked or incomplete public check remains visible. Saving the limits does not approve sending a supplier message. When case-funded collection is enabled in the operating configuration, the case checks the matching reviewed pages under its own finite allowance. The maintenance window stays available for the work it was opened for. Cases without a matching reviewed public source show that coverage gap.
 
