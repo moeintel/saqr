@@ -10,6 +10,10 @@ The Research comparison displays published per-piece pricing when a supplier pag
 
 Option 02 groups the search area with the panel title and uses compact supplier columns with the original photos, full published area and delivery values, and one primary source link per supplier. The twelve web tests that still exercised older UI contracts now check the current headings, case details, draft and attachment restoration, saved-record sequence and separate public approval. The full web suite passed 1,246 tests.
 
+## Research chat intake
+
+New Research tasks and completed Research chats handle greetings in the transcript before creating a case. A sourcing request still enters the existing saved-first workflow. Focused regression tests cover harmless greetings, unclear greeting text, sourcing requests without quantity or city, and both composer views.
+
 ## Normal Research chat verification · 17 November 2026
 
 Fresh tasks were entered through the Research composer. The mug case checked three reviewed supplier pages and displayed three photographs with sourced delivery details. The lanyard case `case_dc3b17e7f18141c0` used one case allowance for discovery and page checks. Deluxe Printing supplied a product image, a business area and published delivery information. Two other sites did not complete review. A later chat `case_8202d6d44a844f39` retrieved the relevant indexed page without web requests. A send request without a recipient or message was blocked on the local lanyard case, and all verification cases had empty outboxes.

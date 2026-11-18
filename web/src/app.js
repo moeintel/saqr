@@ -25,7 +25,7 @@ import { api, setAuthenticationHandler, invalidateAuthentication } from "./api.j
 import { mountAuthGate, signOut, removePrivateOverlays } from './auth.js?v=20261020-local-login';
 import { researchSource, researchActivity, researchAllowance, researchPending, syncResearchPlan } from "./agents/research.js?v=20261011-icon-placement";
 import { deliveryAreaUndecided } from "./agents/research-chat.js";
-import { prepareSavedDiscovery, researchRequestGoal, startSavedResearch } from "./agents/research-discovery.js";
+import { prepareSavedDiscovery, researchIntakeReply, researchRequestGoal, startSavedResearch } from "./agents/research-discovery.js";
 import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob, renderAdvisorySource, renderSpecialistSearch } from "./agents/workspace.js?v=20261017-command-final";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
 import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261108-descriptive-headings";
@@ -130,6 +130,7 @@ const savePreference = (key, value) => {
   catch { preferenceWarning = "Could not save this preference. It will last for this session only."; return false; }
 };
 function directoryDefaults(){return {kind:'Suppliers',query:'',offset:0,items:[],loaded:false,loading:false,review:'all',pageSize:50,sort:'updated',direction:'desc',dataClass:'recorded',summary:null,total:null,editing:null,notice:'',error:'',template:null,history:null};}
+const researchIntakeTurns = new Map();
 const state = {
   agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, specialistChats: {}, researchHandoff: null, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, healthRecoveryPending:false, cases: [], current: null, page: "about", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
@@ -169,6 +170,7 @@ let aiSetup;
 let workspaceAi;
 let engageInbox;
 function clearAuthenticatedScreen() {
+  researchIntakeTurns.clear();
   engageInbox?.stop();
   parkSourcingEntry();
   goalFirst?.clear();
@@ -731,6 +733,7 @@ function showAgentSelectedFiles(input) {
 function restoreAgentStartDraft() {
   const form=$('agent-direct-form');
   if(form?.hasAttribute('data-specialist-entry'))specialistTranscript(form);
+  if(form?.hasAttribute('data-research-entry'))renderResearchIntakeTurns(form.closest('.explore-chat-layout'), null);
   const query=$('agent-conversation-search');
   if(query){query.value=state.agentConversationQueries[state.deskAgent]||'';filterAgentConversations(query);}
   if(!form)return;
@@ -804,14 +807,39 @@ function specialistTranscript(form) {
   return chat;
 }
 
+function renderResearchIntakeTurns(root, caseId) {
+  const transcript = root?.querySelector('[data-research-intake-replies]');
+  if (!transcript) return null;
+  const values = state.preferences?.values;
+  transcript.innerHTML = (researchIntakeTurns.get(caseId) || []).map(({message, reply}) =>
+    renderMessage('research', values, formatReply(message), {buyer:true}) +
+    renderMessage('research', values, formatReply(reply))
+  ).join('');
+  return transcript;
+}
+
 async function startResearchRequest(form, button, message, files=[]) {
   if (state.busy) return;
+  const caseId = form.id === 'research-fresh-form' ? state.current.id : null;
+  const layout = form.closest('.explore-chat-layout');
+  const reply = researchIntakeReply(message);
+  if (reply) {
+    const turns = researchIntakeTurns.get(caseId) || [];
+    researchIntakeTurns.set(caseId, [...turns.slice(-3), {message, reply}]);
+    const transcript = renderResearchIntakeTurns(layout, caseId);
+    transcript.parentElement.scrollTop = transcript.parentElement.scrollHeight;
+    form.querySelector('.form-error').hidden = true;
+    const field = form.elements.message || form.elements.description;
+    field.value = '';
+    markComposerUnsaved(form);
+    sizeChatInput(field);
+    field.focus({preventScroll:true});
+    return;
+  }
   let savedCaseId;
   await mutation(button, form, async () => {
     const goal = researchRequestGoal(message);
-    if (!goal) throw new Error('Describe the product or service you want to source.');
     if (goal.length > 4000) throw new Error('Keep your research request under 4,000 characters.');
-    const layout = form.closest('.explore-chat-layout');
     const viewport = researchViewport(layout);
     const pending = layout.querySelector('[data-research-entry-pending]');
     const values = state.preferences?.values;
@@ -824,6 +852,7 @@ async function startResearchRequest(form, button, message, files=[]) {
         savedCaseId = id;
         state.researchHandoff = {id,...viewport};
       });
+      if (savedCaseId) researchIntakeTurns.delete(caseId);
       if (form.id==='agent-direct-form' && state.page==='case') {
         delete state.agentStartDrafts.research;
       }
@@ -1461,6 +1490,7 @@ function renderCase() {
   if(state.current.goal_first&&['desk','agent-brief'].includes(state.tab))$('tab-content').setAttribute('aria-labelledby','goal-workspace-heading');
   $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values,
     health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+  if (state.tab === 'agent-research') renderResearchIntakeTurns($('tab-content'), state.current.id);
   const researchPane=$('research-work-scroll');
   if(researchPane&&state.researchHandoff?.id===state.current.id) {
     openWorkSection(researchPane,state.researchHandoff.section,{focus:false});
@@ -3090,8 +3120,8 @@ async function checkSavedResearch(id, setup) {
 }
 
 async function contentSubmit(event) {
-  if(state.current?.goal_first&&await goalFirst.submit(event))return;
   event.preventDefault();
+  if(state.current?.goal_first&&await goalFirst.submit(event))return;
   const form = event.target; const data = new FormData(form); const id = state.current.id;
   if(form.id==='research-online-form') {
     await mutation(event.submitter,form,async()=>{
