@@ -10,6 +10,10 @@ The Research comparison displays published per-piece pricing when a supplier pag
 
 Option 02 groups the search area with the panel title and uses compact supplier columns with the original photos, full published area and delivery values, and one primary source link per supplier. The twelve web tests that still exercised older UI contracts now check the current headings, case details, draft and attachment restoration, saved-record sequence and separate public approval. The full web suite passed 1,246 tests.
 
+## Research follow-ups and public search
+
+The Research chat keeps supplier contact questions in the current case, shows why a supplier photo is missing and links directly to Working limits when public research needs a case allowance. Desktop specialist workspaces use 80% of the previous width and the shared chat panels are 15% taller.
+
 ## Research chat intake
 
 New Research tasks and completed Research chats handle greetings in the transcript before creating a case. A sourcing request still enters the existing saved-first workflow. Focused regression tests cover harmless greetings, unclear greeting text, sourcing requests without quantity or city, and both composer views.

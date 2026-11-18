@@ -822,7 +822,7 @@ async function startResearchRequest(form, button, message, files=[]) {
   if (state.busy) return;
   const caseId = form.id === 'research-fresh-form' ? state.current.id : null;
   const layout = form.closest('.explore-chat-layout');
-  const reply = researchIntakeReply(message);
+  const reply = researchIntakeReply(message, caseId ? state.current : null);
   if (reply) {
     const turns = researchIntakeTurns.get(caseId) || [];
     researchIntakeTurns.set(caseId, [...turns.slice(-3), {message, reply}]);

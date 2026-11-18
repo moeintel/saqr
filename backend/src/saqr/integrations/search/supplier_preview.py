@@ -43,23 +43,52 @@ def _clean(value):
     return ' '.join(value.split())
 
 
+def _json_ld_nodes(page):
+    for script in page.xpath('//script[@type="application/ld+json"]/text()')[:16]:
+        try:
+            pending = [json.loads(script)]
+        except (ValueError, RecursionError):
+            continue
+        while pending:
+            value = pending.pop()
+            if isinstance(value, list):
+                pending.extend(value)
+            elif isinstance(value, dict):
+                yield value
+                pending.extend(value.values())
+
+
+def _declared_product_images(page):
+    for node in _json_ld_nodes(page):
+        kind = node.get('@type')
+        if kind != 'Product' and not (isinstance(kind, list) and 'Product' in kind):
+            continue
+        images = node.get('image')
+        for image in (images if isinstance(images, list) else [images])[:3]:
+            if isinstance(image, dict):
+                image = image.get('contentUrl') or image.get('url')
+            if isinstance(image, str):
+                yield image
+
+
 def product_image(original, page_url, *, terms=()):
     """Use the page's declared image. Cross-origin assets need their own admission."""
     if not original:
         return None
     page = html.fromstring(original)
     product = page.xpath('//meta[@itemprop="image"]/@content | //img[@itemprop="image"]/@src')
-    shared = page.xpath('//meta[@property="og:image"]/@content')
+    shared = page.xpath('//meta[@property="og:image"]/@content | '
+                        '//meta[@name="twitter:image"]/@content')
     details = []
     if terms:
         topic = {word.removesuffix('s') for word in terms if len(word) >= 4 and word != 'custom'}
         for image in page.xpath('//img[@alt]')[:100]:
             label = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', image.get('alt').casefold())}
             if label & topic:
-                url = image.get('data-src') or image.get('src')
+                url = image.get('data-src') or image.get('data-lazy-src') or image.get('src')
                 if url and re.search(r'\.(?:avif|jpe?g|png|webp)$', url, re.I):
                     details.append(url)
-    for candidate in [*product[:3], *shared[:2], *details]:
+    for candidate in [*product[:3], *list(_declared_product_images(page))[:6], *details, *shared[:3]]:
         try:
             url = public_url(urljoin(page_url, candidate))
         except ValueError:
@@ -95,23 +124,12 @@ def _sentences(text):
 
 def _postal_address(page):
     addresses = []
-    for script in page.xpath('//script[@type="application/ld+json"]/text()')[:16]:
-        try:
-            pending = [json.loads(script)]
-        except (ValueError, RecursionError):
-            continue
-        while pending:
-            value = pending.pop()
-            if isinstance(value, list):
-                pending.extend(value)
-            if not isinstance(value, dict):
-                continue
-            if value.get('@type') == 'PostalAddress':
-                parts = [value.get('streetAddress'), value.get('addressLocality')]
-                parts = [_clean(part) for part in parts if isinstance(part, str) and _clean(part)]
-                if parts:
-                    addresses.append(', '.join(dict.fromkeys(parts)))
-            pending.extend(value.values())
+    for node in _json_ld_nodes(page):
+        if node.get('@type') == 'PostalAddress':
+            parts = [node.get('streetAddress'), node.get('addressLocality')]
+            parts = [_clean(part) for part in parts if isinstance(part, str) and _clean(part)]
+            if parts:
+                addresses.append(', '.join(dict.fromkeys(parts)))
     addresses = list(dict.fromkeys(addresses))
     return addresses[0] if len(addresses) == 1 and len(addresses[0]) <= 130 else None
 
@@ -130,6 +148,26 @@ def _unit_price(sentences):
         amount = f'{lower}–{upper}' if upper else lower
         prices.add(f'{prefix}{currency} {amount} / piece')
     return next(iter(prices)) if len(prices) == 1 else None
+
+
+def _published_contacts(page):
+    channels = {
+        'email': ('mailto:', r'[A-Za-z0-9.!_+%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}'),
+        'phone': ('tel:', r'\+?[0-9][0-9 ().-]{5,22}[0-9]'),
+    }
+    contacts = {}
+    tagged = page.xpath('//a[@href]/@href')[:2000]
+    for channel, (prefix, pattern) in channels.items():
+        values = {}
+        for link in tagged:
+            if link.casefold().startswith(prefix):
+                value = link[len(prefix):].partition('?')[0].strip()
+                if len(value) <= 120 and re.fullmatch(pattern, value):
+                    key = re.sub(r'\D', '', value) if channel == 'phone' else value.casefold()
+                    values.setdefault(key, value)
+        if len(values) == 1:
+            contacts[channel] = next(iter(values.values()))
+    return contacts
 
 
 def supplier_facts(original, text):
@@ -170,6 +208,8 @@ def supplier_facts(original, text):
             title = _clean(headings[0].text_content())
             if 5 <= len(title) <= 110:
                 facts['offering'] = title
+        if contacts := _published_contacts(page):
+            facts['contact'] = contacts
         postal = _postal_address(page)
         if postal:
             facts['area'] = postal

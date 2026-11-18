@@ -151,11 +151,13 @@ test('a completed saved check outside the reviewed scope offers standalone brows
   }};
   const input = {...data, description:'Find heavy-duty storage bins', research};
   const html = renderResearch({...input, research_browser_search:true});
-  assert.ok(html.indexOf('Search the public web') > html.indexOf('Saved cases · checked, no matches'));
-  assert.match(html, /href="https:\/\/duckduckgo\.com\/" target="_blank" rel="noopener noreferrer"/);
-  assert.doesNotMatch(html, /id="research-online-form"/);
-  assert.doesNotMatch(renderResearch(input), /Open web search/);
-  assert.doesNotMatch(renderResearch({...input, research_browser_search:true, research_online:online}), /Open web search/);
+  assert.ok(html.indexOf('Public supplier research') > html.indexOf('Saved cases · checked, no matches'));
+  assert.doesNotMatch(html, /duckduckgo|id="research-online-form"/i);
+  assert.doesNotMatch(renderResearch(input), /Public supplier research/);
+  assert.doesNotMatch(renderResearch({...input, research_browser_search:true, research_online:online}), /Public supplier research/);
+  const caseView = {...input, id:'case', goal_first:{}, local_research_available:true, research_browser_search:true};
+  assert.match(renderResearch(caseView), /data-goal-action="limits">Set public-search limits<\/button>/);
+  assert.doesNotMatch(renderResearch({...caseView, mandate:{public_research:{discover_web:true}}}), /Set public-search limits/);
 });
 
 test('an exhausted cost allowance explains why the online check is disabled', () => {
@@ -352,4 +354,18 @@ test('new and completed Research conversations share an inline reply region', ()
     assert.match(html, /data-research-entry-pending/);
     assert.match(html, /data-research-entry>/);
   }
+});
+
+
+test('a contact follow-up reads the current case without becoming a sourcing goal', () => {
+  const current = {research_online:{sources:[
+    {kind:'supplier',name:'Mug Studio',comparison:{contact:{email:'sales@example.com'}}},
+    {kind:'supplier',name:'Print Studio'},
+  ]}};
+  const message = 'whats their cintact';
+  const reply = researchIntakeReply(message,current);
+  assert.match(reply,/Mug Studio.*sales@example.com/);
+  assert.match(reply,/Print Studio.*No email or phone in the saved source/);
+  assert.equal(researchRequestGoal(message),'');
+  assert.ok(researchRequestGoal('find an email marketing agency'));
 });

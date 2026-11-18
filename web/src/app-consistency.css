@@ -21,7 +21,12 @@
   #workspace #workspace-content .settings-redesign { --settings-font:var(--saqr-ui-font); }
 
   /* Tabs, specialist header and content share the parent column edges. */
-  #workspace #workspace-content #command-agent-panel { width:100%;max-width:none;margin-inline:0; }
+  #workspace #workspace-content #command-agent-panel { width:100%;max-width:none;margin-inline:auto; }
+  @media (min-width:1100px) {
+    #workspace #workspace-content .agent-orbit-viewport[data-agent-view=workspace] > #command-agent-panel {
+      width:80%;
+    }
+  }
   #workspace #workspace-content #command-agent-panel .agent-lobby-masthead { position:static;top:auto;z-index:auto; }
   #workspace #workspace-content .agent-conversation-lobby {
     --agent-portrait-width:80px;--agent-portrait-height:94px;
@@ -645,7 +650,7 @@
     padding: 0;
     height: auto !important;
     grid-template-rows: auto auto !important;
-    --specialist-panel-height: clamp(22rem, calc(100dvh - 31rem), 39rem);
+    --specialist-panel-height: calc(clamp(22rem, calc(100dvh - 31rem), 39rem) * 1.15);
   }
 
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first) .explore-chat-layout
@@ -887,6 +892,13 @@
     border:1px solid var(--line);
     border-radius:5px;
     background:#fff;
+  }
+  .research-supplier-photo-state {
+    display:block;
+    color:var(--muted);
+    font-size:.7rem;
+    font-weight:500;
+    text-align:center;
   }
   .research-supplier-photo img {display:block;width:100%;height:100%;object-fit:contain}
   .research-supplier-comparison a.research-source-link {

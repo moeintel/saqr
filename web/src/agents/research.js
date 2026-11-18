@@ -309,20 +309,25 @@ function renderWebSearch(data,values) {
   return renderMessage('research',values,body,{key:'research-web-search'});
 }
 
-function renderBrowserSearch(data,values) {
+function renderPublicSearchNextStep(data, values) {
   const online = data.research_online;
-  if (['running','completed'].includes(data.research_web_search?.status)
-      || !data.research_browser_search || online?.status === 'running'
-      || (online?.status === 'available' && online.max_requests) || online?.sources?.length) {
+  const discovery = data.research_web_search;
+  if (discovery || !data.research_browser_search || online?.sources?.length
+      || online?.status === 'running' || (online?.status === 'available' && online.max_requests)) {
     return '';
   }
-  return renderMessage('research',values,`<div class="explore-chat-approval explore-approval-card">
-    <h3>Search the public web</h3>
-    <p>${online?'There’s no further in-app check available.':'Saqr has no reviewed public pages for this request.'} Open DuckDuckGo and enter public search terms. You can add a supplier you find here.</p>
+  const limits = data.mandate?.public_research;
+  const canSetLimits = data.id && data.goal_first && data.local_research_available && !limits?.discover_web
+    && data.status !== 'stopped';
+  return renderMessage('research', values, `<div class="explore-chat-approval explore-approval-card">
+    <h3>Public supplier research</h3>
+    <p>${canSetLimits
+      ? 'Set the public-search limits for this case. Saqr will continue here from the saved checks.'
+      : 'There’s no further public supplier check available for this request.'}</p>
     <div class="chat-actions">
-      <a class="button button-primary" href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">Open web search</a>
-      ${chatAction('Add a supplier','data-agent-section="research-saved-tools" data-sheet-target="research-add-supplier"')}
-    </div></div>`,{key:'research-browser-search'});
+      ${canSetLimits ? chatAction('Set public-search limits', 'data-goal-action="limits"', true) : ''}
+      ${chatAction('Add a supplier', 'data-agent-section="research-saved-tools" data-sheet-target="research-add-supplier"')}
+    </div></div>`, {key:'research-public-next-step'});
 }
 
 function renderOnlineDetails(online) {
@@ -523,7 +528,7 @@ function renderNewResearchComposer({fresh=false,allowAttachments=false}={}) {
     <label class="sr-only" for="${inputId}">Message Supplier Intelligence</label>
     ${fresh ? input : input.replace('name="message"', 'name="description"')}
     <div class="specialist-entry-tools">
-      <span class="small-note">${fresh ? 'Send a new request to start another search.' : 'Describe the product or service you need.'}</span>
+      <span class="small-note">${fresh ? 'Ask about these suppliers or enter a new sourcing request.' : 'Describe the product or service you need.'}</span>
       ${allowAttachments ? attachmentTools() : ''}
     </div>
     <p class="form-error" role="alert" hidden></p>
@@ -588,7 +593,7 @@ export function renderResearch(data, health={}, values={}) {
       ${renderResearchChatResult(data,values,{offerEvidence})}
       ${renderExploreOnline(data,values)}
       ${renderWebSearch(data,values)}
-      ${renderBrowserSearch(data,values)}
+      ${renderPublicSearchNextStep(data,values)}
       ${!chat&&research?.status==='prepared'?renderMessage('research',values,chatAction('Review the research plan','data-agent-section="research-work-tools"',true),{key:'research-plan-next'}):''}
       ${busy?renderMessage('research',values,
         settling?'<p>Research is paused. The last request is finishing.</p>':

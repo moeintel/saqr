@@ -31,7 +31,7 @@ function supplierHeader(supplier) {
         <figcaption>${/^https:\/\//i.test(photoSource || '')
           ? researchSourceLink(photoSource, 'from supplier website', `Original photo from ${supplier.name}`)
           : 'from supplier website'}</figcaption>
-      </figure>` : ''}
+      </figure>` : `<span class="research-supplier-photo-state">${supplier.checked ? 'Photo unavailable from checked page' : 'Supplier page awaiting review'}</span>`}
       <div class="research-supplier-meta"><strong${searchTitle}>${e(supplier.name)}</strong>
         ${researchSourceLink(supplier.product, 'Supplier page', `Supplier page for ${supplier.name}`)}</div>
     </div>
