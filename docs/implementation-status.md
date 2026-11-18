@@ -1,5 +1,13 @@
 # Saqr implementation status
 
+## Al-Nafees saved-first rerun and offer-price basis · 19 November 2026
+
+Fresh case `case_1a115e8f392b4400` was submitted as “I need branded mugs” through normal Research with no quantity or city. Its initial saved checkpoint returned Al-Nafees among six leads from eight public-index records before public discovery; directory and saved-case pools returned no matches. A single ten-request, five-minute AED 0 grant then covered one discovery request and six supplier-page/media requests. Half Price Print was newly indexed; Wah Gifts and Farbe were rechecked. Farbe supplied a photo. Wah Gifts returned an unusable image, while Half Price Print's declared image URL did not meet the existing query-free media rule. These checks were not retried and the overall result remains partial.
+
+The test exposed a price-basis error: Half Price Print's structured Product Offer reported AED 200.0, while its page also had a ten-piece variant. A structured offer amount alone no longer receives a per-piece label. It is displayed as a listed offer; explicit published per-piece wording still takes precedence. The correction reuses the retained page snapshot and changes no acquisition permission, original grant or quotation-scoring input. The case recorded no supplier messages or outbox entries.
+
+The corrected display was verified in the same live case without new acquisition or a renewed allowance. All 44 focused tests passed; the complete backend suite passed 3,479 tests with two skips. These checks establish functional behavior only.
+
 ## New supplier indexing and bounded redirects · 18 November 2026
 
 The earlier zero-page attempt read a supplier's redirect response but did not enqueue its canonical destination. It marked the entry inspected without publishing evidence. New case supplier-page jobs now admit at most two same-origin HTTPS redirects as separately counted requests, preserve the exact entry/canonical chain and bind any photo to its native published page. Empty reads remain incomplete. Saved public supplier domains can be excluded from the single subsequent discovery request to seek additional suppliers.

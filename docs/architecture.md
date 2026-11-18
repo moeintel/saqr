@@ -10,6 +10,8 @@ The shared sidebar presents **Fall 2026 Project** (five document tiles) and **Ca
 
 Research surfaces the recorded research allowance and public web receipts in Run & usage. Working limits opens in the adjacent work panel and leaves the conversation in view. Site and discovery request counts retain their native units. The comparison can show explicit published per-piece pricing from a checked supplier page. These display values stay outside quotation intake and commercial scoring.
 
+A structured Product Offer amount is shown as a listed offer, without an inferred per-piece basis. Only explicit supplier unit-price wording establishes that display unit; pack and variant amounts are not divided or relabelled.
+
 The Research details header groups Sources, Run & usage and Working limits beside the conversation. Both panels share the Connections type scale and keep their existing frame dimensions. Compact saved-match rows retain native source references, review status and expandable open points; the full research record remains available.
 
 Completed Research chats answer supplier contact questions from the current case. Contact channels come from unambiguous links on checked supplier pages or a reviewed registry entry. Comparison photos use the existing checked image receipt, with declared product images and labeled lazy-loaded images eligible under the same source rules. Discovery-only links identify their review status. When a case needs a public search allowance, Sources points to Working limits in the same panel.

@@ -88,7 +88,7 @@ def test_canonical_supplier_page_is_indexed_with_its_photo_and_reused(client,mon
     lead,=current['research_online']['sources']
     assert lead['url']==canonical
     assert lead['comparison']['photo']=={'url':photo,'webp':'offline-photo='}
-    assert lead['comparison']['price']=='AED 12.50 / piece'
+    assert lead['comparison']['price']=='AED 12.50 (listed offer)'
     assert 'Dubai' in lead['comparison']['area']
     assert 'UAE' in lead['comparison']['delivery']
     database=client.app.state.database
