@@ -81,12 +81,12 @@ export function renderSpecialistCaseNavigation(stage, data = null, health = {}) 
   </div>`;
 }
 
-export function renderCaseLimitsLink(data, {button = false} = {}) {
-  const label = data?.active_authority_version ? `Working limits · v${data.active_authority_version}` : 'Working limits';
+export function renderCaseLimitsLink(data, {tab = false} = {}) {
   if (!data) return '<p class="small-note">Save a case to set its working limits.</p>';
-  const target = data.goal_first ? 'data-goal-action="limits"' : 'data-view="authority"';
-  if (button) return `<button type="button" class="button button-secondary" ${target}>Working limits</button>`;
-  return `<button type="button" class="text-button specialist-case-limits" ${target}>${e(label)} →</button>`;
+  const target = data.goal_first
+    ? 'data-goal-action="limits" aria-controls="goal-case-editor" aria-expanded="false"'
+    : 'data-view="authority"';
+  return `<button id="specialist-case-limits" type="button" class="${tab ? 'side-limits-tab' : 'text-button specialist-case-limits'}" ${target}>Working limits</button>`;
 }
 
 export function renderSpecialistChatDetails(body) {

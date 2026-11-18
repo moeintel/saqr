@@ -1,7 +1,7 @@
-import {delegationReview,delegationPayload,delegationSummary} from './delegation.js';
+import {delegationReview,delegationPayload} from './delegation.js';
 import {renderBriefChat,renderBriefDetails,renderSharedRequirementReview,renderBriefAiStep,completeBriefAiStep,updateRequirementReview,confirmationIsCurrent,briefReplyContextReady} from './brief-chat.js';
 import {escapeHtml as e} from '../comparisons/table.js';
-import {authorityPayload, publicResearchFields} from './authority.js';
+import {authorityPayload, renderWorkingLimitsForm} from './authority.js';
 import {renderDocumentCoverage,coverageDecisions} from './document-coverage.js';
 
 const key = () => crypto.randomUUID();
@@ -59,6 +59,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
   editor.id='goal-case-editor';
   editor.className='goal-dialog goal-inline-editor';editor.hidden=true;editor.tabIndex=-1;editor.setAttribute('role','region');editor.setAttribute('aria-label','Sourcing case details');
   let editorReturn=null,editorOwnsDirty=false,editorScroll=null;
+  let limitsPanel = null;
   function showEditor(inChat=false,focus=true){
     const main=document.querySelector('[data-goal-workspace] .goal-main');
     if(!main)return;
@@ -85,6 +86,20 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
   function closeEditor(){
     if(editor.hidden)return;
     onSourceIntent();
+    if(limitsPanel){
+      const {pane,viewport,nav,trigger,top}=limitsPanel;
+      limitsPanel=null;
+      editor.hidden=true;
+      delete viewport.dataset.limitsOpen;
+      if(nav)nav.inert=false;
+      trigger?.setAttribute('aria-expanded','false');
+      for(const form of pane.closest('.unified-chat-layout').querySelectorAll('form'))form.inert=false;
+      viewport.scrollTop=top;
+      onClean?.();
+      editorOwnsDirty=false;
+      if(trigger?.isConnected)trigger.focus({preventScroll:true});
+      return;
+    }
     const main=editor.closest('.goal-main'),thread=main?.querySelector('#goal-thread-scroll'),composer=main?.querySelector('#goal-chat-form');
     editor.hidden=true;if(thread)thread.hidden=false;if(composer)composer.hidden=false;
     if(main)main.dataset.goalView='chat';
@@ -205,7 +220,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
       editFact(null,{kind:'document',id:segment.document_id,page:segment.page,passage:quote});return;
     }
     if(event.target.closest('[data-goal-conflict]')){try{await reviewConflict(event.target.closest('form'));}catch(error){fail(error,editor);}return;}
-    if(event.target.closest('[data-goal-editor-close]')){closeEditor();return;}
+    if(event.target.closest('[data-goal-editor-close]')){if(!limitsPanel||!isBusy())closeEditor();return;}
     if(event.target.closest('button[data-goal-action],button[data-goal-view],button[data-goal-fact],button[data-goal-source]')){await click(event);return;}
     if(event.target.closest('[data-goal-remove-fact]')){
       const data=editorBasis||current(),g=data.goal_first,facts=patchFacts(g).filter(f=>f.id!==activeFact.id);
@@ -316,9 +331,34 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     });return true;
   }
   function reviewLimits(){
-    const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;
-    editorBasis=structuredClone(data);activeFact=null;
-    editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p>${publicResearchFields(data.mandate)}<label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??2}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??2}"></label><input type="hidden" name="limited_actions" value="1"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>${delegationSummary(data)}<button type="button" class="text-button" data-goal-action="delegate">Review case delegation →</button>`;showEditor();return true;
+    const data=current();
+    if(!data?.goal_first||isBusy?.()||isDirty?.())return false;
+    const pane=document.querySelector('#tab-content [data-chat-side-panel]');
+    const viewport=pane?.querySelector('.sheet-viewport');
+    if(!viewport)return false;
+    if(!editor.hidden)closeEditor();
+    const trigger=pane.querySelector('[data-goal-action="limits"]');
+    const nav=pane.querySelector('.sheet-navigation');
+    limitsPanel={pane,viewport,nav,trigger,top:viewport.scrollTop};
+    editorBasis=structuredClone(data);
+    activeFact=null;
+    editor.className='goal-dialog goal-inline-editor working-limits-editor';
+    editor.innerHTML=renderWorkingLimitsForm(data);
+    viewport.append(editor);
+    viewport.dataset.limitsOpen='';
+    viewport.scrollTop=0;
+    pane.hidden=false;
+    editor.hidden=false;
+    if(nav)nav.inert=true;
+    trigger?.setAttribute('aria-expanded','true');
+    editorOwnsDirty=true;
+    for(const form of pane.closest('.unified-chat-layout').querySelectorAll('form')){
+      if(!editor.contains(form))form.inert=true;
+    }
+    onSourceIntent();
+    onEditing?.(true);
+    editor.querySelector('#working-limits-heading').focus({preventScroll:true});
+    return true;
   }
   function reviewDelegation(){
     const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;

@@ -12,7 +12,7 @@ Option 02 groups the search area with the panel title and uses compact supplier 
 
 ## Research follow-ups and public search
 
-The Research chat keeps supplier contact questions in the current case, shows why a supplier photo is missing and links directly to Working limits when public research needs a case allowance. Desktop specialist workspaces use 80% of the previous width and the shared chat panels are 15% taller.
+The Research chat keeps supplier contact questions in the current case, shows why a supplier photo is missing and shows the public research allowance prompt in Sources. Working limits opens a compact editor in the right panel with the conversation visible. Desktop specialist workspaces use 80% of the previous width and the shared chat panels are 15% taller.
 
 ## Research chat intake
 

@@ -1,3 +1,4 @@
+import {workingLimitsPanel} from './helpers/working-limits-panel.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -115,7 +116,7 @@ test('Brief keeps one chat, an adjacent case panel and a same-canvas details des
   assert.equal((html.match(/<aside[^>]*aria-label="Case work"/g)||[]).length,1);
   assert.doesNotMatch(html,/Reply setup|Save context|goal-research-next/);
   assert.match(html,/data-goal-action="details" aria-controls="goal-case-editor"/);
-  assert.doesNotMatch(html,/<details|<summary|aria-expanded=/);
+  assert.doesNotMatch(html,/<details|<summary/);
   assert.match(html,/id="goal-confirm-form"/);assert.match(html,/Confirm these requirements/);
   assert.equal((html.match(/id="goal-chat-form"/g)||[]).length,1);
 });
@@ -342,14 +343,15 @@ function fixedView(t,{dirty=false,api:providedApi,refresh=async()=>{},onWork=()=
   const thread={hidden:false,scrollTop:37,scrollHeight:600,clientHeight:120,after(node){mounts.push(node);}};
   const main={dataset:{},querySelector:s=>s==='#goal-thread-scroll'?thread:s==='#goal-chat-form'?composer:null,
     querySelectorAll:()=>[chatForm,editorForm],closest:()=>({querySelector:()=>nav})};
+  const limits=workingLimitsPanel(()=>[chatForm,editorForm]);
   const editor={hidden:true,innerHTML:'',setAttribute(){},addEventListener(type,listener){listeners[type]=listener;},focus(){},
-    querySelector(s){return s==='form'?this.innerHTML.includes('<form')?editorForm:null:s==='header [data-goal-editor-close]'?back:s==='input:not([type=hidden])'?{focus(){}}:null;},
+    querySelector(s){return s==='form'?this.innerHTML.includes('<form')?editorForm:null:s==='#working-limits-heading'?{focus(){}}:s==='header [data-goal-editor-close]'?back:s==='input:not([type=hidden])'?{focus(){}}:null;},
     contains:form=>form===editorForm,closest:()=>main};
   globalThis.document={activeElement:{isConnected:true,focus(){restored++;}},createElement:()=>editor,
-    querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-workspace] #goal-chat-form'?composer:s==='[data-goal-action="details"]'?nav:null};
+    querySelector:s=>s==='#tab-content [data-chat-side-panel]'?limits.pane:s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-workspace] #goal-chat-form'?composer:s==='[data-goal-action="details"]'?nav:null};
   const data=example(),controller=bindGoalFirst({api:providedApi||new Proxy({},{get(){throw new Error('View navigation cannot dispatch a native action');}}),getCase:()=>data,
     openCase:async(...args)=>navigations.push(args),refresh,onWork,isDirty:()=>dirty,isBusy:()=>false,notice:message=>notices.push(message),run:async(_button,_form,operation)=>operation(),onEditing:value=>holds.push(value),onClean:()=>cleaned++});
-  return {data,controller,thread,composer,composerError,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,notices,navigations,listeners,setDirty:value=>dirty=value,restored:()=>restored,cleaned:()=>cleaned};
+  return {data,controller,thread,composer,composerError,draft,files,editor,limits,editorForm,chatForm,main,nav,back,holds,mounts,notices,navigations,listeners,setDirty:value=>dirty=value,restored:()=>restored,cleaned:()=>cleaned};
 }
 
 // Minimal native closest semantics for these tag/attribute delegation selectors.
@@ -421,11 +423,13 @@ test('case details replace the chat view and restore the same unsent input, file
   assert.equal(view.draft.value,'An unsent follow-up');assert.equal(view.restored(),1);
 });
 
-test('editing in the fixed details view retains the existing form hold until returning to chat',t=>{
+test('editing working limits holds chat writes while keeping the conversation and composer visible',t=>{
   const view=fixedView(t);assert.equal(view.controller.reviewLimits(),true);
   assert.equal(view.chatForm.inert,true);assert.equal(view.editorForm.inert,undefined);assert.deepEqual(view.holds,[true]);
-  assert.equal(view.composer.hidden,true);assert.match(view.editor.innerHTML,/Save reviewed limits/);
+  assert.equal(view.limits.viewport.editor,view.editor);assert.equal(view.composer.hidden,false);assert.equal(view.thread.hidden,false);
+  assert.equal(view.thread.scrollTop,37);assert.match(view.editor.innerHTML,/Save reviewed limits/);
   view.controller.closeEditor();assert.equal(view.chatForm.inert,false);assert.equal(view.cleaned(),1);assert.equal(view.composer.hidden,false);
+  assert.equal(view.limits.viewport.scrollTop,17);assert.equal(view.limits.nav.inert,false);
 });
 
 test('required approval and confirmation notes, errors, history and team use visible sections',()=>{
@@ -434,7 +438,7 @@ test('required approval and confirmation notes, errors, history and team use vis
   assert.match(approval,/name="reason"[\s\S]*required/);assert.match(approval,/reviewed this service’s terms/);
   assert.match(details,/Your sourcing team/);assert.match(details,/Case history/);
   for(const html of [approval,details,renderGoalWorkspace(data)])assert.doesNotMatch(html,/<details|<summary/);
-  const source=readFileSync(new URL('../src/cases/goal-first.js',import.meta.url),'utf8');assert.doesNotMatch(source,/<details|<summary|aria-expanded/);
+  const source=readFileSync(new URL('../src/cases/goal-first.js',import.meta.url),'utf8');assert.doesNotMatch(source,/<details|<summary/);
 });
 
 test('reviewing another preparation cannot hide an unsent chat edit or start native work',async t=>{

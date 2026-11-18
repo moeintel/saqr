@@ -144,20 +144,27 @@ test('a mixed shortlist requests only the missing public source', () => {
   assert.doesNotMatch(form, /Example Printer/);
 });
 
-test('a completed saved check outside the reviewed scope offers standalone browser search', () => {
+test('Research offers Working limits from the right panel after saved checks', () => {
   const research = {...data.research, state:{index_only:true, location:'Abu Dhabi',
     report_retrieval:{pools:{saved_case:{status:'zero'}, internal_directory:{status:'zero'},
       public_index:{status:'out_of_scope'}}},
   }};
-  const input = {...data, description:'Find heavy-duty storage bins', research};
+  const input = {...data, id:'case', goal_first:{}, local_research_available:true,
+    description:'Find heavy-duty storage bins', research};
   const html = renderResearch({...input, research_browser_search:true});
-  assert.ok(html.indexOf('Public supplier research') > html.indexOf('Saved cases · checked, no matches'));
+  const panelIndex = html.indexOf('<aside');
+  assert.ok(panelIndex > 0);
+  const chat = html.slice(0, panelIndex);
+  const panel = html.slice(panelIndex);
+  assert.match(chat, /Saved cases · checked, no matches/);
+  assert.doesNotMatch(chat, /data-goal-action="limits"|public-next/);
+  assert.match(panel, /data-goal-action="limits"[^>]*>Working limits<\/button>/);
+  assert.match(panel, /Review Working limits above to continue with public sources/);
+  assert.match(panel, /data-sheet-target="research-add-supplier"/);
   assert.doesNotMatch(html, /duckduckgo|id="research-online-form"/i);
-  assert.doesNotMatch(renderResearch(input), /Public supplier research/);
-  assert.doesNotMatch(renderResearch({...input, research_browser_search:true, research_online:online}), /Public supplier research/);
-  const caseView = {...input, id:'case', goal_first:{}, local_research_available:true, research_browser_search:true};
-  assert.match(renderResearch(caseView), /data-goal-action="limits">Set public-search limits<\/button>/);
-  assert.doesNotMatch(renderResearch({...caseView, mandate:{public_research:{discover_web:true}}}), /Set public-search limits/);
+  assert.doesNotMatch(renderResearch(input), /research-public-next/);
+  assert.doesNotMatch(renderResearch({...input, research_browser_search:true, research_online:online}), /research-public-next/);
+  assert.doesNotMatch(renderResearch({...input, research_browser_search:true, mandate:{public_research:{discover_web:true}}}), /Review Working limits above/);
 });
 
 test('an exhausted cost allowance explains why the online check is disabled', () => {

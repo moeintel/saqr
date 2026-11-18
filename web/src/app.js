@@ -116,7 +116,9 @@ function setGoalBusy(value){
   tab.inert=false;tab.setAttribute('aria-busy',String(Boolean(value&&state.current?.goal_first)));
   if(!state.current?.goal_first)return;
   const editor=tab.querySelector('.goal-inline-editor:not([hidden])'),editing=Boolean(editor?.querySelector('form'));
-  for(const form of tab.querySelectorAll('[data-goal-workspace] form, #research-chat-reply'))form.inert=Boolean(value||editing&&!editor.contains(form));
+  for(const form of tab.querySelectorAll('[data-goal-workspace] form, #research-chat-reply, #goal-limits-form')){
+    form.inert=Boolean(value||editing&&!editor.contains(form));
+  }
   for(const suggestion of tab.querySelectorAll('button[form="research-chat-reply"]'))suggestion.disabled=Boolean(value||editing);
   if(value)currentBriefWork().begin(state.current.id);
   briefWork?.sync();
