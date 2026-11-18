@@ -358,7 +358,7 @@ For an event request, enter the day, month and year or select **Date isn’t set
 
 After a completed saved check misses, Explore starts the named public crawl when the case has automatic approval and the full approved limits are available. The chat names the source as the check starts and Run & usage records the requests. Other cases use **Search online** to approve the reviewed pages.
 
-For a completed saved check that allows public research, **Open web search** is available when Explore lacks an in-app check. This opens a blank DuckDuckGo search in the browser. Enter public search terms there. To bring a candidate back to the current case, choose **Add a supplier**.
+After a saved check, use **Set public-search limits** in the chat if this case still needs a public-search allowance. Saqr continues in the same case within the approved limits. Ask for supplier contact details in that chat to see any email or phone published on a checked page.
 
 Read the shortlist’s starting points for leads with current certificate evidence or coverage across the available options. Choose an option above the supplier cards and select **Update shortlist** to focus the list using the saved sources. Use **Refine shortlist** to return to the choices from the end of a longer list. **Review in Qualification** adds the selected lead to the same case and opens its source excerpts. The research area can remain visible while you confirm the purchasing requirements and review the evidence.
 

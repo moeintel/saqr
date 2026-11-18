@@ -757,3 +757,26 @@ def test_supplier_preview_only_shows_unambiguous_unit_prices():
     assert 'price' not in supplier_facts('', 'AED 40 to USD 50 / piece')
     assert 'price' not in supplier_facts('', 'AED 20 to 10 per piece')
     assert 'price' not in supplier_facts('', 'AED 70 per order')
+
+
+def test_product_json_ld_precedes_share_image_and_remains_same_origin():
+    from saqr.integrations.search.supplier_preview import product_image
+
+    page = """<head><meta property="og:image" content="/share.png">
+    <script type="application/ld+json">
+    {"@graph":[{"@type":"Product","image":["https://elsewhere.example/one.png",
+        {"@type":"ImageObject","contentUrl":"/product.jpg"}]}]}
+    </script></head>"""
+    assert product_image(page, 'https://mugs.example.net/mugs') == 'https://mugs.example.net/product.jpg'
+
+
+def test_checked_supplier_page_only_projects_unambiguous_contact_links():
+    from saqr.integrations.search.supplier_preview import supplier_facts
+
+    page = """<a href="mailto:sales@example.net?subject=Mugs">Email</a>
+    <a href="tel:+971 50 123 4567">Call</a><a href="tel:+971501234567">Phone</a>"""
+    assert supplier_facts(page, '')['contact'] == {
+        'email': 'sales@example.net', 'phone': '+971 50 123 4567',
+    }
+    other = '<a href="mailto:billing@example.net">Billing</a>'
+    assert supplier_facts(page + other, '')['contact'] == {'phone': '+971 50 123 4567'}

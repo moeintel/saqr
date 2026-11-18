@@ -6,8 +6,22 @@ const sourcingCue = /^(?:please\s+)?(?:(?:i|we)\s+(?:need|want|am looking for|ar
 const conversation = /^(?:how are you|good (?:morning|afternoon|evening)|thanks|thank you|yes|no|why|help|please|plz|stop|wait|retry)[.!?]*$/i;
 const evidenceQuestion = /^(?:which|what) (?:source|evidence) (?:supports|backs) (?:this|that|it)[.!?]*$/i;
 
-export function researchIntakeReply(message) {
+const contactQuestion = /^(?:(?:what(?:'s| is| are|s)|show me|give me|can you (?:show me|give me)|where (?:can i find|is))\s+)?(?:(?:their|its|the supplier(?:'s|s')?)\s+)?(?:(?:contact|cintact)(?:\s+(?:details|info(?:rmation)?|number))?|email(?: address)?|phone(?: number)?|whatsapp(?: number)?)[\s.!?]*$/i;
+const contactMethod = /^how (?:can|do) i (?:contact|reach) (?:them|it|the supplier)[\s.!?]*$/i;
+
+export function researchIntakeReply(message, record) {
   const subject = message.trim().replace(/\s+(?:please|plz)[.!?]?$/i, '');
+  if (contactQuestion.test(subject) || contactMethod.test(subject)) {
+    if (!record) return 'Open a saved Research case to check the suppliers and their contact details.';
+    const sources = (record.research_online?.sources || []).filter(source => ['supplier','register'].includes(source.kind));
+    if (!sources.length) return 'There are no checked supplier contact details in this case yet. Use the sources in this chat to review any leads.';
+    return sources.slice(0, 6).map(source => {
+      const contact = source.comparison?.contact || source.registry_detail?.contacts;
+      const details = [contact?.email, contact?.phone].filter(Boolean);
+      return details.length ? `- **${source.name}** · ${details.join(' · ')}`
+        : `- **${source.name}** · No email or phone in the saved source. Open its supplier page or registry entry.`;
+    }).join('\n');
+  }
   if (evidenceQuestion.test(subject)) return 'Which supplier or result would you like to check?';
   const salutation = subject.match(greeting);
   if (salutation) {
