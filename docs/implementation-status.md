@@ -16,7 +16,7 @@ The Research chat keeps supplier contact questions in the current case, shows wh
 
 ## Research chat intake
 
-New Research tasks and completed Research chats handle greetings in the transcript before creating a case. A sourcing request still enters the existing saved-first workflow. Focused regression tests cover harmless greetings, unclear greeting text, sourcing requests without quantity or city, and both composer views.
+New Research tasks and completed Research chats handle greetings in the transcript before creating a case. A sourcing request still enters the existing saved-first workflow. Focused regression tests cover short check-ins such as “how r u”, unclear greeting text, sourcing requests without quantity or city, and both composer views. A saved-index regression confirms that a legacy case created from that check-in returns no public hits, even when a supplier page contains “how”.
 
 ## Normal Research chat verification · 17 November 2026
 

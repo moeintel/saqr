@@ -616,6 +616,15 @@ def test_tavily_declines_requests_with_private_case_details(message):
     assert public_query(message, 'UAE') is None
 
 
+@pytest.mark.parametrize('message', ['how r u', 'how are you doing', 'Find suppliers for how r u'])
+def test_small_talk_has_no_public_or_saved_product_query(message):
+    from saqr.workflows.case_web_sources import saved_product_terms
+    from saqr.workflows.research_web_search import public_query
+
+    assert public_query(message, 'UAE') is None
+    assert saved_product_terms(message) == ()
+
+
 @pytest.mark.parametrize('from_discovery', [False, True])
 def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypatch, tmp_path, from_discovery):
     _, actor = prepare_case(client, monkeypatch)
@@ -662,7 +671,7 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
                 return {'photo': 'example=', 'response_bytes': 8}
             assert kind == 'read' and url == page
             return {'sources': [{'url': url, 'title': 'Custom ceramic mugs',
-                     'text': 'We print branded mugs for teams and businesses.\nMinimum order starts at 12 pieces.\nWe deliver across the UAE.',
+                     'text': 'See how we print branded mugs for teams and businesses.\nMinimum order starts at 12 pieces.\nWe deliver across the UAE.',
                      'original_text': '<h1>Custom ceramic mugs</h1><meta property="og:image" content="/ceramic.webp">'}],
                     'response_bytes': 200}
 
@@ -704,9 +713,10 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
     assert not current['messages'] and not current['evidence']
 
     if from_discovery:
-        for topic, expected in [('branded mugs', 'results'), ('branded lanyards', 'zero')]:
+        for goal, expected in [('i need branded mugs', 'results'), ('i need branded lanyards', 'zero'),
+                               ('Find suppliers for how r u', 'zero')]:
             later_case = client.post('/api/sourcing-tasks', json={
-                'goal': f'i need {topic}', 'request_key': f'reuse-discovered-page-{expected}',
+                'goal': goal, 'request_key': f'reuse-discovered-page-{goal}',
                 'entry_intent': 'specialist_task', 'entry_capability': 'research',
             }).raise_for_status().json()
             later_route = '/api/cases/' + later_case['id']

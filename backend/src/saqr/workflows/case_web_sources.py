@@ -40,6 +40,20 @@ def admission_version(config, profile):
                         recipe.public_site_rule, recipe.public_site_basis, recipe.deny_hosts])
 
 
+_GENERIC_PRODUCT_TERMS = {
+    'branded', 'custom', 'customized', 'customised', 'printed', 'personalized', 'personalised',
+    'promotional', 'need', 'want', 'the', 'and', 'supplier', 'suppliers', 'vendor', 'vendors',
+    'find', 'source', 'search', 'looking', 'please', 'how', 'are', 'you', 'your', 'what',
+    'hello', 'hey', 'there', 'doing', 'going', 'today', 'thanks', 'thank', 'have', 'been',
+}
+
+
+def product_terms(topic):
+    return tuple(dict.fromkeys(
+        word for word in re.findall(r'[^\W_]{3,}', topic.casefold()) if word not in _GENERIC_PRODUCT_TERMS
+    ))
+
+
 def saved_product_terms(query):
     from saqr.workflows.research_chat import _area
     from saqr.workflows.research_web_search import public_query
@@ -51,9 +65,7 @@ def saved_product_terms(query):
     region = _area(topic)
     if region:
         topic = re.sub(r'\b' + re.escape(region) + r'\b', '', topic, flags=re.I)
-    generic = {'branded', 'custom', 'customized', 'customised', 'printed', 'personalized',
-               'personalised', 'promotional', 'need', 'want', 'the', 'and'}
-    return tuple(dict.fromkeys(word for word in re.findall(r'[^\W_]{3,}', topic.casefold()) if word not in generic))
+    return product_terms(topic)
 
 def plan(database, case, actor, config_id, config, research, state, goal):
     from saqr.workflows.research_online import BYTES_PER_SOURCE, REQUESTS_PER_SOURCE

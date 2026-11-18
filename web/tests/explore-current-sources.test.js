@@ -332,7 +332,9 @@ test('greetings and incomplete greetings stay in chat without starting discovery
   assert.equal(researchIntakeReply('hi hohh'), 'What product or service would you like me to find?');
   const calls = [];
   const api = {createSourcing: (...args) => calls.push(args)};
-  for (const message of ['hi', 'hi hohh', 'hey, can you find', 'hello there!']) {
+  const wellbeing = ['how r u', 'How are you doing?', 'Hi, how r u today?', 'how’s it going'];
+  for (const message of wellbeing) assert.match(researchIntakeReply(message), /I’m doing well/);
+  for (const message of ['hi', 'hi hohh', 'hey, can you find', 'hello there!', ...wellbeing]) {
     assert.equal(researchRequestGoal(message), '');
     await assert.rejects(runSupplierDiscovery(api, message, 'request', () => calls.push('limits')));
   }
@@ -340,7 +342,7 @@ test('greetings and incomplete greetings stay in chat without starting discovery
 });
 
 test('real sourcing requests still work without quantity or location', () => {
-  for (const message of ['i need branded t shirts', 'hi, i need branded t shirts', 'hi-vis jackets', 'mugs']) {
+  for (const message of ['i need branded t shirts', 'hi, i need branded t shirts', 'hi-vis jackets', 'mugs', 'how can I find branded mugs?']) {
     assert.equal(researchIntakeReply(message), null);
     assert.ok(researchRequestGoal(message));
   }

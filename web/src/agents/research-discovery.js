@@ -2,8 +2,9 @@ const term = text => String(text).toLowerCase().replace(/\bt[ -]+shirts?\b/g, 's
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 const greeting = /^(?:hi|hello|hey)(?: there)?(?:[.!?,]+|\s+|$)/i;
+const wellbeing = /^(?:how (?:are|r) (?:you|u)(?: doing| today| this (?:morning|afternoon|evening))?|how (?:have you been|(?:is|s) it going)|how's it going|how's your day going|what(?:'s| is|s) up)[.!?]*$/i;
 const sourcingCue = /^(?:please\s+)?(?:(?:i|we)\s+(?:need|want|am looking for|are looking for)|(?:(?:can|could|would) you\s+)?(?:find|source|search for|look for|recommend)|where can i (?:find|buy))\s+[\p{L}\p{N}]/iu;
-const conversation = /^(?:how are you|good (?:morning|afternoon|evening)|thanks|thank you|yes|no|why|help|please|plz|stop|wait|retry)[.!?]*$/i;
+const conversation = /^(?:good (?:morning|afternoon|evening)|thanks|thank you|yes|no|why|help|please|plz|stop|wait|retry)[.!?]*$/i;
 const evidenceQuestion = /^(?:which|what) (?:source|evidence) (?:supports|backs) (?:this|that|it)[.!?]*$/i;
 
 const contactQuestion = /^(?:(?:what(?:'s| is| are|s)|show me|give me|can you (?:show me|give me)|where (?:can i find|is))\s+)?(?:(?:their|its|the supplier(?:'s|s')?)\s+)?(?:(?:contact|cintact)(?:\s+(?:details|info(?:rmation)?|number))?|email(?: address)?|phone(?: number)?|whatsapp(?: number)?)[\s.!?]*$/i;
@@ -24,8 +25,11 @@ export function researchIntakeReply(message, record) {
   }
   if (evidenceQuestion.test(subject)) return 'Which supplier or result would you like to check?';
   const salutation = subject.match(greeting);
+  const rest = salutation ? subject.slice(salutation[0].length).trim() : subject;
+  if (wellbeing.test(rest.replace(/’/g, "'").replace(/\s+/g, ' '))) {
+    return 'I’m doing well, thanks. What would you like to source?';
+  }
   if (salutation) {
-    const rest = subject.slice(salutation[0].length).trim();
     if (!rest) return 'Hi! What would you like to source?';
     if (!sourcingCue.test(rest)) return 'What product or service would you like me to find?';
   }
