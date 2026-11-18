@@ -13,6 +13,7 @@ from saqr.integrations.search.public_web import public_url
 
 # Bound the image before decoding and retain only a small raster thumbnail.
 MAX_IMAGE_BYTES = 512_000
+CASE_IMAGE_BYTES = 2 * 1024 * 1024
 IMAGE_TYPES = {'image/jpeg': 'JPEG', 'image/png': 'PNG', 'image/webp': 'WEBP', 'image/avif': 'AVIF'}
 _QUANTITY = r'(\d[\d,]*)\s*(?:pieces?|pcs\.?|units?|items?)\b'
 _MINIMUM = re.compile(
@@ -82,14 +83,25 @@ def product_image(original, page_url, *, terms=()):
     details = []
     if terms:
         topic = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', ' '.join(terms).casefold())
-                 if len(word) >= 4 and word != 'custom'}
+                 if len(word) >= 4 and word not in {'custom','branded','printed','promotional','personalized','personalised'}}
         for image in page.xpath('//img[@src or @data-src or @data-lazy-src]')[:100]:
             url = image.get('data-src') or image.get('data-lazy-src') or image.get('src')
             if not url:
                 continue
+            width=image.get('width',''); height=image.get('height','')
+            if width.isdecimal() and height.isdecimal() and int(height)>0 and (
+                min(int(width),int(height))<48 or int(width)/int(height)>2.5
+            ):
+                continue
             label = (image.get('alt', '') + ' ' + url).casefold().replace('%20', ' ')
             words = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', label)}
             if words & topic and re.search(r'\.(?:avif|jpe?g|png|webp)(?:#|$)', url, re.I):
+                variants=[]
+                for part in (image.get('data-lazy-srcset') or image.get('srcset') or '').split(',')[:12]:
+                    match=re.fullmatch(r'\s*(\S+)\s+(\d+)w\s*',part)
+                    if match and 160<=int(match[2])<=640:
+                        variants.append((abs(int(match[2])-320),match[1]))
+                details.extend((len(words & topic),variant) for _,variant in sorted(variants))
                 details.append((len(words & topic), url))
     details.sort(key=lambda item: -item[0])
     for candidate in [*product[:3], *list(_declared_product_images(page))[:6],
@@ -106,9 +118,9 @@ def product_image(original, page_url, *, terms=()):
     return None
 
 
-def photo_thumbnail(raw, content_type):
+def photo_thumbnail(raw, content_type, *, max_bytes=MAX_IMAGE_BYTES):
     expected = IMAGE_TYPES.get(content_type)
-    if not expected or len(raw) > MAX_IMAGE_BYTES:
+    if not expected or max_bytes not in (MAX_IMAGE_BYTES,CASE_IMAGE_BYTES) or len(raw) > max_bytes:
         raise ValueError('Image is outside the permitted raster types or byte limit')
     # The declared media type must be a supported raster. Some sites serve
     # another supported encoding at the same URL.

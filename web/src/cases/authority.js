@@ -14,7 +14,7 @@ export function publicResearchFields(mandate, {compact = false} = {}) {
   return `<fieldset class="authority-actions">
     <legend${compact ? ' class="sr-only"' : ''}>Supplier Research</legend><input type="hidden" name="public_research_present" value="1">
     <label class="checkbox-label"><input name="public_research_enabled" type="checkbox" ${limits?'checked':''}>${compact ? 'Check reviewed public sources after saved records' : 'Search reviewed public sources automatically after saved knowledge'}</label>
-    <label class="checkbox-label"><input name="public_research_discover_web" type="checkbox" ${limits?.discover_web?'checked':''}>${compact ? 'Use Tavily if more sources are needed' : 'Use Tavily to find public supplier pages when saved and reviewed sources leave a gap'}</label>
+    <label class="checkbox-label"><input name="public_research_discover_web" type="checkbox" title="Sends public search terms, the delivery area and up to 12 known public supplier domains to Tavily. Known domains are excluded to find new suppliers." ${limits?.discover_web?'checked':''}>${compact ? 'Use Tavily if more sources are needed' : 'Use Tavily to find public supplier pages when saved and reviewed sources leave a gap'}</label>
     ${compact ? '' : '<p class="small-note">Tavily receives a short product or service search and the delivery area. Use a public product name in your first message.</p>'}
     <div class="authority-grid">
       <label>${compact ? 'Requests' : 'HTTP requests · max'}<input name="public_research_requests" type="number" min="1" max="200" value="${e(limits?.max_requests??20)}"></label>

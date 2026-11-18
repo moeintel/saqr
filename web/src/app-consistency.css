@@ -1342,4 +1342,14 @@
   #workspace #workspace-content .explore-chat-first .explore-source-list a.research-source-link:is(:hover,:focus-visible) {
     color: var(--workspace-brand-accent);
   }
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first
+    .research-supplier-figure figcaption a.research-source-link {
+    font: inherit;
+    line-height: inherit;
+  }
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first
+    .research-supplier-meta a.research-source-link {
+    font-size: .66rem;
+    line-height: 1.2;
+  }
 }

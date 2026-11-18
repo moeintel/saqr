@@ -15,6 +15,23 @@ _EXCLUDED = {
     'tradeindia.com', 'indiamart.com', 'made-in-china.com', 'globalsources.com',
 }
 _RESTRICTED = re.compile(r'(?:^|/)(?:cart|checkout|login|signin|register|account|admin|api|search|privacy|terms)(?:/|$)', re.I)
+PAGE_REDIRECTS = 2
+
+
+def supplier_page_url(profile, url, chain=()):
+    """A canonical page stays on the exact reviewed HTTPS origin and retains its entry URL."""
+    if url in profile.seed_urls and not chain:
+        return True
+    if (not isinstance(chain, (list, tuple)) or not 2 <= len(chain) <= PAGE_REDIRECTS + 1
+            or any(not isinstance(item, str) for item in chain)
+            or chain[0] not in profile.seed_urls or chain[-1] != url or len(set(chain)) != len(chain)):
+        return False
+    origin = urlsplit(chain[0])
+    try:
+        return all(public_url(item) == item and urlsplit(item).scheme == 'https'
+                   and urlsplit(item).netloc == origin.netloc for item in chain)
+    except ValueError:
+        return False
 
 
 def allowed_page(config, url):

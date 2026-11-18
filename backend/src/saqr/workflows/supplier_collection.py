@@ -12,14 +12,14 @@ from saqr.integrations.search.common_crawl import archive_url, records
 from saqr.integrations.search.certificate_reader import MAX_CERTIFICATE_BYTES, REFERENCE, certificate_profile
 from saqr.integrations.search.directory_reader import MAX_DIRECTORY_BYTES, directory_detail_profile, directory_profile
 from saqr.integrations.search.public_web import public_url
-from saqr.integrations.search.supplier_preview import MAX_IMAGE_BYTES, product_image
+from saqr.integrations.search.supplier_preview import CASE_IMAGE_BYTES, MAX_IMAGE_BYTES, product_image
 from saqr.integrations.search.supplier_catalogue import (
     CATALOGUE_BYTES, allows_catalogue_page, catalogue_links, catalogue_pages, catalogue_requests,
 )
 from saqr.storage.database import json_digest, json_text,read_json,utc_now
 from saqr.storage.repository import new_id
 from saqr.workflows.case_web_sources import (
-    admission_version, allowed_page, discovery_source_text, eligible_supplier_page, zero_cost_case_pages,
+    admission_version, allowed_page, discovery_source_text, eligible_supplier_page, supplier_page_url, zero_cost_case_pages,
 )
 from saqr.storage.supplier_index import SupplierIndex
 
@@ -244,10 +244,14 @@ class SupplierCollection:
                 ):
                     raise ValueError('Zero-cost collection needs an eligible public supplier page')
                 supplier_page_bytes = None
+                supplier_image_bytes = MAX_IMAGE_BYTES
                 if direct or free_pages:
                     supplier_page_bytes = case_window.get('supplier_page_bytes', DIRECT_SUPPLIER_PAGE_BYTES)
                     if supplier_page_bytes not in (DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES):
                         raise ValueError('Invalid supplier page size allowance')
+                    supplier_image_bytes = case_window.get('supplier_image_bytes', MAX_IMAGE_BYTES)
+                    if supplier_image_bytes not in (MAX_IMAGE_BYTES,CASE_IMAGE_BYTES):
+                        raise ValueError('Invalid supplier image size allowance')
                 if profile.kind=='wider_web_archive' and not spec.fixture:
                     raise ValueError('Live manual archive jobs are retired; start automatic discovery')
                 if profile.kind=='wider_web_archive' and connection.execute("SELECT 1 FROM index_urls WHERE job_id=? AND request_json='{}' LIMIT 1",(ident,)).fetchone():
@@ -266,6 +270,14 @@ class SupplierCollection:
                     reason=f'Collection incomplete: {incomplete} failed or discarded work items; no runnable work remains' if incomplete else 'Bounded admitted queue inspected'
                     connection.execute('UPDATE index_jobs SET status=?,reason=?,updated_at=? WHERE id=?',(status,reason,utc_now(),ident))
                 return self.job(ident,connection)
+            request_data = read_json(urlrow['request_json'])
+            if supplier_page_bytes and not request_data.get('comparison_document') and (
+                not allowed_page(config, urlrow['url']) or not supplier_page_url(
+                    profile, urlrow['url'], request_data.get('page_redirect_chain', ()))
+            ):
+                connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",
+                                   ('Supplier page is outside its admitted redirect chain', ident))
+                return self.job(ident, connection)
             try:self.index.require_storage(connection, 1179648)
             except ValueError as exc:
                 connection.execute("UPDATE index_jobs SET status='partial',reason=?,updated_at=? WHERE id=?",(str(exc),utc_now(),ident))
@@ -280,8 +292,15 @@ class SupplierCollection:
             if limiting:
                 connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",('Collection allowance exhausted: '+limiting,ident));return self.job(ident,connection)
             image_parent = read_json(urlrow['request_json'], {}).get('comparison_document')
+            image_page = connection.execute("""
+                SELECT d.document_json FROM index_documents d JOIN index_urls p
+                  ON p.job_id=? AND p.url=d.url AND p.status='inspected'
+                WHERE d.id=? AND d.source_id=? AND d.source_version=? AND d.url=?
+                  AND d.id IN (SELECT value FROM json_each(p.result_json, '$.published_ids'))
+            """, (ident, image_parent, profile.id, profile.version, urlrow['parent_url'])).fetchone() if image_parent else None
+            image_chain = read_json(image_page['document_json']).get('discovery', {}).get('page_redirect_chain', ()) if image_page else ()
             if image_parent and (not binding or not profile.comparison_image
-                    or urlrow['parent_url'] != profile.seed_urls[0]
+                    or not image_page or not supplier_page_url(profile, urlrow['parent_url'], image_chain)
                     or urlsplit(urlrow['url']).netloc != urlsplit(urlrow['parent_url']).netloc):
                 connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",
                                    ('Comparison image is outside the reviewed source', ident))
@@ -305,7 +324,7 @@ class SupplierCollection:
             if supplier_page_bytes is not None:
                 page_bytes = supplier_page_bytes
             if image_parent:
-                page_bytes = MAX_IMAGE_BYTES
+                page_bytes = supplier_image_bytes
             required_bytes=0 if profile.kind=='wider_web_archive' else 862000 if spec.fixture else page_bytes if robots_current else ROBOTS_PAGE_BYTES
             if remaining<required_bytes:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Byte allowance cannot cover the next bounded read' WHERE id=?",(ident,));return self.job(ident,connection)
@@ -324,6 +343,8 @@ class SupplierCollection:
             connection.execute("UPDATE index_jobs SET status='running',lease_token=?,lease_until=?,usage_json=? WHERE id=?",(token,later(45),json_text(usage),ident))
         documents=[];links=[];error=None;fetched=0;actual_requests=1;deferred=False;archive_partial=False;bytes_known=False
         thumbnail = None
+        redirect = None
+        page_chain = read_json(urlrow['request_json']).get('page_redirect_chain', ())
         try:
             if profile.kind=='wider_web_archive':
                 if self.archive_fetch is None:raise ValueError('Injected legacy offline archive loader required')
@@ -357,7 +378,8 @@ class SupplierCollection:
                 elif image_parent:
                     if profile.case_discovered and not allowed_page(config, urlrow['parent_url']):
                         raise ValueError('The supplier page no longer permits discovery')
-                    result = reader.execute('supplier_image', url=urlrow['url'])
+                    result = reader.execute('supplier_image', url=urlrow['url'],
+                        **({'max_bytes':supplier_image_bytes} if supplier_image_bytes!=MAX_IMAGE_BYTES else {}))
                     bytes_known = 'response_bytes' in result
                     thumbnail = result.get('photo')
                     if not thumbnail:
@@ -385,6 +407,17 @@ class SupplierCollection:
                         result = reader.execute(kind, url=urlrow['url'])
                 fetched += result.get('response_bytes', 0)
                 links=result.get('links',[])
+                if not deferred and not image_parent and (direct or free_pages):
+                    if not supplier_page_url(profile, urlrow['url'], page_chain):
+                        raise ValueError('Supplier page is outside its admitted redirect chain')
+                    if target := result.get('redirect_url'):
+                        chain = [*(page_chain or [urlrow['url']]), target]
+                        if (not binding or len(chain)-1 > case_window.get('page_redirects', 0)
+                                or not supplier_page_url(profile, target, chain) or not allowed_page(config, target)):
+                            raise ValueError('Supplier page redirect is outside its permitted origin or hop limit')
+                        redirect = {'url': target, 'chain': chain}
+                    elif not result.get('sources'):
+                        raise ValueError('Supplier page returned no readable evidence')
                 if spec.catalogue_term:
                     if not deferred and not result.get('sources'):
                         raise ValueError('Reviewed catalogue address did not return a readable page')
@@ -405,9 +438,10 @@ class SupplierCollection:
                     documents.append({'url':source['url'],'title':source['title'],'text':source_text,
                         'original_text':source.get('original_text',''),'captured_at':utc_now(),'checked_at':utc_now(),
                         'extractor':source.get('extractor','recorded-public-text-v1'),
-                        'discovery':({'admission_version': admission_version(config, profile)}
+                        'discovery':({**({'page_redirect_chain': list(page_chain)} if page_chain else {}),
+                                      **({'admission_version': admission_version(config, profile)}
                                      if profile.case_discovered else source.get('discovery',{})
-                                     if directory or directory_detail or directory_certificate else {}),
+                                     if directory or directory_detail or directory_certificate else {})}),
                         'supplier_name':source.get('supplier_name','') if not (spec.catalogue_term and profile.family == 'directory') else '',
                         'supplier_website':source.get('supplier_website','') if not (spec.catalogue_term and profile.family == 'directory') else '',
                         'parent_url':urlrow['parent_url'],'family':profile.family if urlsplit(source['url']).hostname in profile.named_hosts else 'supplier'})
@@ -453,6 +487,9 @@ class SupplierCollection:
                 try:self.index.require_storage(connection, 131072 + sum(len(json_text(d).encode())*8 for d in documents) + min(100,len(links))*16384 + len(thumbnail or '')*2)
                 except ValueError as exc:error=str(exc)
                 if not error or (archive_partial and not str(error).startswith('Index storage')):
+                    if redirect:
+                        self._enqueue(connection, ident, redirect['url'], urlrow['url'], urlrow['depth'],
+                                      {'page_redirect_chain': redirect['chain']})
                     for doc in documents:
                         try:
                             source_text = doc['text']
@@ -465,7 +502,8 @@ class SupplierCollection:
                                                              reviewed_case_page=direct or free_pages)
                             published_ids.append(document_id)
                             usage['published'] += 1
-                            if binding and profile.comparison_image and doc['url'] == profile.seed_urls[0]:
+                            if binding and profile.comparison_image and supplier_page_url(
+                                    profile, doc['url'], doc['discovery'].get('page_redirect_chain', ())):
                                 terms = profile.terms[1:] if profile.case_discovered else ()
                                 if direct or (free_pages and not profile.case_discovered):
                                     terms = profile.terms
@@ -492,6 +530,7 @@ class SupplierCollection:
             if current['status'] in {'paused','stopped'}:status=current['status']
             connection.execute('UPDATE index_urls SET status=?,result_json=? WHERE id=?',('failed' if error else 'queued' if deferred and admitted else 'inspected' if admitted else 'discarded',json_text({'error':error,'documents':len(documents),'bytes':fetched,
                     **({'published_ids':published_ids} if published_ids else {}),
+                    **({'redirect_url':redirect['url'], 'page_redirect_chain':redirect['chain']} if redirect else {}),
                     **({'photo_webp': thumbnail} if thumbnail and admitted and not error else {})}),urlrow['id']))
             connection.execute('UPDATE index_jobs SET status=?,reason=?,usage_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?',
                 (status,error or ('Late result retained as history; publication fenced' if not admitted else ''),json_text(usage),utc_now(),ident))

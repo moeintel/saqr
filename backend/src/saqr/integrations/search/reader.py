@@ -15,7 +15,7 @@ import httpx
 import trafilatura
 from saqr.contracts.supplier_index import DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES, ROBOTS_PAGE_BYTES
 from saqr.integrations.search.public_web import public_url
-from saqr.integrations.search.supplier_preview import IMAGE_TYPES, MAX_IMAGE_BYTES, photo_thumbnail
+from saqr.integrations.search.supplier_preview import CASE_IMAGE_BYTES, IMAGE_TYPES, MAX_IMAGE_BYTES, photo_thumbnail
 from saqr.integrations.search.certificate_reader import (
     CERTIFICATE_EXTRACTOR, MAX_CERTIFICATE_BYTES, certificate_url_allowed, extract_certificate,
 )
@@ -110,8 +110,9 @@ class ControlledPageReader:
 
     def _execute(self, kind, *, url, directory=None, max_bytes=None):
         url = public_url(url)
-        if max_bytes is not None and (
-            kind != 'direct_supplier_page' or max_bytes not in (DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES)
+        if max_bytes is not None and not (
+            kind == 'direct_supplier_page' and max_bytes in (DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES)
+            or kind == 'supplier_image' and max_bytes in (MAX_IMAGE_BYTES, CASE_IMAGE_BYTES)
         ):
             raise ValueError('Page size allowance applies only to an admitted supplier page')
         if kind == 'directory':
@@ -127,7 +128,7 @@ class ControlledPageReader:
                 raise ValueError('Certificate reading needs a reviewed issuer document')
             byte_limit = MAX_CERTIFICATE_BYTES
         elif kind == 'supplier_image':
-            byte_limit = MAX_IMAGE_BYTES
+            byte_limit = max_bytes if max_bytes is not None else MAX_IMAGE_BYTES
         elif kind == 'direct_supplier_page':
             byte_limit = max_bytes if max_bytes is not None else DIRECT_SUPPLIER_PAGE_BYTES
         else:
@@ -155,7 +156,8 @@ class ControlledPageReader:
                 if response.status_code in {301,302,303,307,308}:
                     target = public_url(urljoin(url, response.headers.get('location', '')))
                     if target == url: raise ValueError('Source redirects to itself')
-                    return {'sources':[], 'links':[target], 'credits':0, 'notice':'Redirect observed. Its destination requires a separate checked read.'}
+                    return {'sources':[], 'links':[target], 'redirect_url':target, 'response_bytes':0,
+                            'credits':0, 'notice':'Redirect observed. Its destination requires a separate checked read.'}
                 response.raise_for_status()
                 restrictions = response.headers.get('x-robots-tag', '')
                 content_type = response.headers.get('content-type', '').split(';')[0].strip()
@@ -176,7 +178,7 @@ class ControlledPageReader:
             if re.search(r'\b(?:noindex|noimageindex|noai|noimageai|none)\b', restrictions, re.I):
                 return {'response_bytes': len(raw), 'photo_error': 'Publisher restricts retention of this image'}
             try:
-                photo = photo_thumbnail(bytes(raw), content_type)
+                photo = photo_thumbnail(bytes(raw), content_type, max_bytes=byte_limit)
             except (OSError, ValueError):
                 return {'response_bytes': len(raw), 'photo_error': 'Supplier response was not a usable product image'}
             return {'response_bytes': len(raw), 'photo': photo}
