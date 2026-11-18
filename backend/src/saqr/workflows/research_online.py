@@ -231,6 +231,9 @@ def _plan(repository, case, actor, *, include_discovered=True):
 
     direct = config.direct_case_scope(case['id'], actor)
     free_pages = zero_cost_case_pages(config, case_limits) and not direct
+    reviewed_urls = ()
+    binding = [case['id'], actor, config_id, research['request_key'], case['active_requirement_version'],
+               goal['control_version'], goal['input_version'], goal['draft_version']]
     if direct:
         # The reviewed URLs belong to this case and apply only to its matching request.
         if not case_limits:
@@ -257,14 +260,22 @@ def _plan(repository, case, actor, *, include_discovered=True):
             topic = None
             scopes = [p for p in scopes if eligible_supplier_page(config, p)]
             scopes = scopes[:min(3, case_limits['max_requests'] // REQUESTS_PER_SOURCE)]
+            if (scopes and case_limits.get('discover_web') and case_limits['max_requests'] > REQUESTS_PER_SOURCE
+                    and pools['public_index']['status'] == 'results'):
+                from saqr.workflows.research_web_search import public_query
+
+                reviewed_basis = json_digest([*binding, [(p.id, p.version) for p in scopes]])
+                if (public_query(goal['original_goal'], area)
+                        and not _latest_event(database, case['id'], actor, reviewed_basis, EVENT)):
+                    reviewed_urls = tuple(profile.seed_urls[0] for profile in scopes)
+                    scopes = []
     if not scopes and include_discovered and config.case_web_pages:
         from saqr.workflows.case_web_sources import plan
-        scopes = plan(database, case, actor, config_id, config, research, state, goal)
+        scopes = plan(database, case, actor, config_id, config, research, state, goal,
+                      exclude_urls=reviewed_urls)
     if not scopes:
         return None
-    binding = [case['id'], actor, config_id, research['request_key'], case['active_requirement_version'],
-               goal['control_version'], goal['input_version'], goal['draft_version'],
-               [(source.id, source.version) for source in scopes]]
+    binding.append([(source.id, source.version) for source in scopes])
     if topic:
         binding.append(topic)
     if direct:

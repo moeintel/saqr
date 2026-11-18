@@ -77,7 +77,14 @@ def saved_product_terms(query):
         topic = re.sub(r'\b' + re.escape(region) + r'\b', '', topic, flags=re.I)
     return product_terms(topic)
 
-def plan(database, case, actor, config_id, config, research, state, goal):
+def _supplier_host(url):
+    try:
+        return (urlsplit(url).hostname or '').removeprefix('www.')
+    except ValueError:
+        return ''
+
+
+def plan(database, case, actor, config_id, config, research, state, goal, *, exclude_urls=()):
     from saqr.workflows.research_online import BYTES_PER_SOURCE, REQUESTS_PER_SOURCE
     from saqr.workflows.research_web_search import FINISHED, case_public_grant, public_query, web_scope
     from saqr.integrations.search.supplier_preview import MAX_IMAGE_BYTES
@@ -111,12 +118,15 @@ def plan(database, case, actor, config_id, config, research, state, goal):
         if not terms:
             return []
         profiles = []
-        origins = set()
+        origins = {_supplier_host(url) for url in exclude_urls}
+        if zero_cost_case_pages(config, limits):
+            origins.update(_supplier_host(source['url']) for source in state.get('sources', [])
+                           if source.get('index_document_id') and source.get('url'))
         for link in read_json(row['detail_json'])['links']:
             url = link['url']
             if not allowed_page(config, url):
                 continue
-            host = urlsplit(url).hostname.removeprefix('www.')
+            host = _supplier_host(url)
             if host in origins:
                 continue
             origins.add(host)
