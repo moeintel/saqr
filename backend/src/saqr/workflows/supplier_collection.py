@@ -459,8 +459,10 @@ class SupplierCollection:
                             published_ids.append(document_id)
                             usage['published'] += 1
                             if binding and profile.comparison_image and doc['url'] == profile.seed_urls[0]:
-                                image_url = product_image(doc['original_text'], doc['url'],
-                                                          terms=profile.terms if direct else (profile.terms[1:] if profile.case_discovered else ()))
+                                terms = profile.terms[1:] if profile.case_discovered else ()
+                                if direct or (free_pages and not profile.case_discovered):
+                                    terms = profile.terms
+                                image_url = product_image(doc['original_text'], doc['url'], terms=terms)
                                 if image_url and image_url != doc['url']:
                                     self._enqueue(connection, ident, image_url, doc['url'], 1,
                                                   {'comparison_document': document_id})

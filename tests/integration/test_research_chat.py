@@ -628,10 +628,10 @@ def test_small_talk_has_no_public_or_saved_product_query(message):
     assert saved_product_terms(message) == ()
 
 
-@pytest.mark.parametrize('mode', ['reviewed', 'discovery', 'direct', 'zero_cost_discovery', 'zero_cost_links_only'])
+@pytest.mark.parametrize('mode', ['reviewed', 'discovery', 'direct', 'zero_cost_discovery', 'zero_cost_links_only', 'zero_cost_reviewed'])
 def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypatch, tmp_path, mode):
     from_discovery = mode in {'discovery', 'zero_cost_discovery', 'zero_cost_links_only'}
-    zero_cost = mode in {'zero_cost_discovery', 'zero_cost_links_only'}
+    zero_cost = mode in {'zero_cost_discovery', 'zero_cost_links_only', 'zero_cost_reviewed'}
     large_page = zero_cost or mode == 'direct'
     _, actor = prepare_case(client, monkeypatch)
     database = client.app.state.database
@@ -669,6 +669,11 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
             'public_site_rule':'public_sites_with_exceptions',
             'public_site_basis':'Reviewed public supplier page rule for collection test',
         }
+    if zero_cost and not from_discovery:
+        index.update(case_web_pages=True, automatic_discovery={
+            'public_site_rule': 'public_sites_with_exceptions',
+            'public_site_basis': 'Reviewed public supplier page rule for collection test',
+        })
     if zero_cost:
         index.update(case_zero_cost_pages=True, request_cost_aed='0.001', mib_cost_aed='0.01')
     database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?', (json_text(config), row['id']))
@@ -761,6 +766,33 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
         assert (current['research_web_search'] is None) == (not from_discovery)
     assert not current['messages'] and not current['evidence']
     assert not database.fetch_one('SELECT 1 FROM outbox')
+
+    if mode == 'zero_cost_reviewed':
+        fresh_id = client.post('/api/sourcing-tasks', json={
+            'goal': 'I need branded mugs', 'request_key': 'second-reviewed-mugs-case',
+            'entry_intent': 'specialist_task', 'entry_capability': 'research',
+        }).raise_for_status().json()['id']
+        fresh_base = '/api/cases/' + fresh_id
+        fresh_chat = fresh_base + '/agents/research/chat'
+        setup = client.post(fresh_chat+'/reply', json={'message': 'Check suppliers across the UAE'}).raise_for_status().json()
+        client.post(fresh_chat+'/start', json={'expected_basis': setup['basis'], 'terms_confirmed': False,
+                                             'saved_records_only': True}).raise_for_status()
+        fresh = client.get(fresh_base).raise_for_status().json()
+        research = database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?', (fresh_id,))
+        receipt = read_json(research['state_json'])['report_retrieval']
+        assert receipt['pools']['public_index']['status'] == 'results'
+        assert receipt['context_selection'] == [lead['document_id']]
+        assert len(calls) == 3
+        client.put(fresh_base+'/authority', json={
+            'expected_version': fresh['active_authority_version'], 'reason': 'Recheck saved source at AED 0',
+            'mandate': {**fresh['mandate'], 'public_research': {'max_requests': 3, 'minutes': 2, 'max_cost_aed': '0'}},
+            'completion': fresh['completion'],
+        }).raise_for_status()
+        fresh = client.get(fresh_base).raise_for_status().json()
+        assert fresh['research_online']['status'] == 'completed'
+        assert calls.count(('direct_supplier_page', page)) == 2
+        assert fresh['operating_budget']['committed_aed'] == '0'
+        assert not database.fetch_one('SELECT 1 FROM outbox')
 
     if from_discovery:
         for goal, expected in [('i need branded mugs', 'results'), ('i need branded lanyards', 'zero'),
