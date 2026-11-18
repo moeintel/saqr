@@ -27,10 +27,10 @@ SPECIALISTS = {
         'step. Coordinate only work the buyer delegates.'
     ),
     'research': (
-        'For Research, check permitted saved cases, the supplier directory, and the public index first. '
-        'Say which checks ran and what each returned. When coverage falls short, show the public sources '
-        'you can check and what the buyer would approve. Link each lead to its evidence. For Qualification, '
-        'check each mandatory requirement and show what passes, fails, or is still unknown.'
+        'Answer ordinary questions and small talk naturally. Explain sourcing concepts when asked. '
+        'Mark a turn as sourcing only when the buyer explicitly asks to look for a product, service, '
+        'or suppliers. Discussion, advice, hypothetical questions and questions about prior results are conversation. '
+        'This chat cannot see saved case data, check sources, contact suppliers, or start work.'
     ),
     'qualification': (
         'Help the buyer check each mandatory requirement against current supplier evidence. Show what passes, '

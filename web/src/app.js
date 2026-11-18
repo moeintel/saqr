@@ -25,7 +25,7 @@ import { api, setAuthenticationHandler, invalidateAuthentication } from "./api.j
 import { mountAuthGate, signOut, removePrivateOverlays } from './auth.js?v=20261020-local-login';
 import { researchSource, researchActivity, researchAllowance, researchPending, syncResearchPlan } from "./agents/research.js?v=20261011-icon-placement";
 import { deliveryAreaUndecided } from "./agents/research-chat.js";
-import { prepareSavedDiscovery, researchIntakeReply, researchRequestGoal, startSavedResearch } from "./agents/research-discovery.js";
+import { prepareSavedDiscovery, researchRequestGoal, resolveResearchMessage, startSavedResearch } from "./agents/research-discovery.js";
 import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob, renderAdvisorySource, renderSpecialistSearch } from "./agents/workspace.js?v=20261017-command-final";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
 import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261108-descriptive-headings";
@@ -131,6 +131,7 @@ const savePreference = (key, value) => {
 };
 function directoryDefaults(){return {kind:'Suppliers',query:'',offset:0,items:[],loaded:false,loading:false,review:'all',pageSize:50,sort:'updated',direction:'desc',dataClass:'recorded',summary:null,total:null,editing:null,notice:'',error:'',template:null,history:null};}
 const researchIntakeTurns = new Map();
+let researchChatAiEnabled = false;
 const state = {
   agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, specialistChats: {}, researchHandoff: null, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, healthRecoveryPending:false, cases: [], current: null, page: "about", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
@@ -171,6 +172,7 @@ let workspaceAi;
 let engageInbox;
 function clearAuthenticatedScreen() {
   researchIntakeTurns.clear();
+  researchChatAiEnabled = false;
   engageInbox?.stop();
   parkSourcingEntry();
   goalFirst?.clear();
@@ -423,6 +425,9 @@ function renderNavigation() {
 
 function bindAgentPersonas() {
   document.addEventListener('keydown',event=>sendOnEnter(event,state.busy));
+  document.addEventListener('change', event => {
+    if (event.target.matches('[data-research-chat-ai]')) researchChatAiEnabled = event.target.checked;
+  });
   const dialog=$('agent-persona-dialog');
   document.addEventListener('click',async event=>{
     const opener=event.target.closest('[data-agent-persona]');
@@ -810,40 +815,65 @@ function specialistTranscript(form) {
 function renderResearchIntakeTurns(root, caseId) {
   const transcript = root?.querySelector('[data-research-intake-replies]');
   if (!transcript) return null;
+  const ai = root.querySelector('[data-research-chat-ai]');
+  if (ai) ai.checked = researchChatAiEnabled;
   const values = state.preferences?.values;
-  transcript.innerHTML = (researchIntakeTurns.get(caseId) || []).map(({message, reply}) =>
-    renderMessage('research', values, formatReply(message), {buyer:true}) +
-    renderMessage('research', values, formatReply(reply))
-  ).join('');
+  const form = root.querySelector('[data-research-entry]');
+  const turns = researchIntakeTurns.get(caseId) || [];
+  transcript.innerHTML = turns.map(({message, reply, suggestion}, index) => {
+    const action = suggestion && form && index === turns.length - 1
+      ? `<div class="chat-actions"><button type="submit" form="${form.id}" value="confirm-research-topic"
+          class="button button-secondary" formnovalidate>Search suppliers</button></div>` : '';
+    return renderMessage('research', values, formatReply(message), {buyer:true}) +
+      renderMessage('research', values, formatReply(reply) + action);
+  }).join('');
   return transcript;
+}
+
+function finishResearchReply(form, layout, caseId, message, result) {
+  const turns = researchIntakeTurns.get(caseId) || [];
+  researchIntakeTurns.set(caseId, [...turns.slice(-3), {message, ...result}]);
+  const transcript = renderResearchIntakeTurns(layout, caseId);
+  transcript.parentElement.scrollTop = transcript.parentElement.scrollHeight;
+  form.querySelector('.form-error').hidden = true;
+  const field = form.elements.message || form.elements.description;
+  field.value = '';
+  markComposerUnsaved(form);
+  sizeChatInput(field);
+  field.focus({preventScroll:true});
 }
 
 async function startResearchRequest(form, button, message, files=[]) {
   if (state.busy) return;
   const caseId = form.id === 'research-fresh-form' ? state.current.id : null;
   const layout = form.closest('.explore-chat-layout');
-  const reply = researchIntakeReply(message, caseId ? state.current : null);
-  if (reply) {
-    const turns = researchIntakeTurns.get(caseId) || [];
-    researchIntakeTurns.set(caseId, [...turns.slice(-3), {message, reply}]);
-    const transcript = renderResearchIntakeTurns(layout, caseId);
-    transcript.parentElement.scrollTop = transcript.parentElement.scrollHeight;
-    form.querySelector('.form-error').hidden = true;
-    const field = form.elements.message || form.elements.description;
-    field.value = '';
-    markComposerUnsaved(form);
-    sizeChatInput(field);
-    field.focus({preventScroll:true});
+  const record = caseId ? state.current : null;
+  const confirmed = button?.value === 'confirm-research-topic'
+    ? researchIntakeTurns.get(caseId)?.at(-1)?.suggestion : '';
+  if (button?.value === 'confirm-research-topic' && !confirmed) return;
+  const goal = confirmed ? `Find suppliers for ${confirmed}` : researchRequestGoal(message);
+  if (!goal) {
+    const ask = researchChatAiEnabled && state.health?.model_configured === true
+      ? text => api.specialistMessage({capability:'research', message:text, history:[],
+          request_key:crypto.randomUUID(), terms_confirmed:true})
+      : undefined;
+    if (!ask) {
+      finishResearchReply(form, layout, caseId, message, await resolveResearchMessage(message, {record}));
+      return;
+    }
+    await mutation(button, form, async () => {
+      const result = await resolveResearchMessage(message, {record, ask});
+      if (form.isConnected) finishResearchReply(form, layout, caseId, message, result);
+    });
     return;
   }
   let savedCaseId;
   await mutation(button, form, async () => {
-    const goal = researchRequestGoal(message);
     if (goal.length > 4000) throw new Error('Keep your research request under 4,000 characters.');
     const viewport = researchViewport(layout);
     const pending = layout.querySelector('[data-research-entry-pending]');
     const values = state.preferences?.values;
-    pending.innerHTML = renderMessage('research',values,formatReply(message),{buyer:true}) +
+    pending.innerHTML = renderMessage('research',values,formatReply(confirmed || message),{buyer:true}) +
       renderPending('Starting research…','research',values);
     pending.hidden = false;
     pending.parentElement.scrollTop = pending.parentElement.scrollHeight;

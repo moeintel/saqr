@@ -581,6 +581,8 @@ def test_tavily_uses_case_limits_after_saved_check_without_delivery_city(client,
     assert case['research_web_search']['links'] == [{'title': 'Test printer', 'url': 'https://printer.example.org/shirts'}]
     assert calls == ['branded t shirts UAE suppliers']
     assert not case['evidence'] and not case['suppliers'] and not case['messages']
+    assert case['research_web_search']['requests'] == 1
+    assert not db.fetch_all('SELECT id FROM outbox')
 
 
 def test_tavily_transport_only_returns_public_links():

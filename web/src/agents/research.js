@@ -532,7 +532,11 @@ function renderNewResearchComposer({fresh=false,allowAttachments=false}={}) {
       ${allowAttachments ? attachmentTools() : ''}
     </div>
     <p class="form-error" role="alert" hidden></p>
-  </form></div>`;
+  </form>
+    <label class="small-note research-chat-ai"><input type="checkbox" data-research-chat-ai> AI chat
+      <span>Shares the message you type with the configured AI service.</span>
+    </label>
+  </div>`;
 }
 
 export function renderResearch(data, health={}, values={}) {

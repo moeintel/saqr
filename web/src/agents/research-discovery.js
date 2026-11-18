@@ -3,8 +3,12 @@ const term = text => String(text).toLowerCase().replace(/\bt[ -]+shirts?\b/g, 's
 
 const greeting = /^(?:hi|hello|hey)(?: there)?(?:[.!?,]+|\s+|$)/i;
 const wellbeing = /^(?:how (?:are|r) (?:you|u)(?: doing| today| this (?:morning|afternoon|evening))?|how (?:have you been|(?:is|s) it going)|how's it going|how's your day going|what(?:'s| is|s) up)[.!?]*$/i;
-const sourcingCue = /^(?:please\s+)?(?:(?:i|we)\s+(?:need|want|am looking for|are looking for)|(?:(?:can|could|would) you\s+)?(?:find|source|search for|look for|recommend)|where can i (?:find|buy))\s+[\p{L}\p{N}]/iu;
-const conversation = /^(?:good (?:morning|afternoon|evening)|thanks|thank you|yes|no|why|help|please|plz|stop|wait|retry)[.!?]*$/i;
+const sourcingCue = /^(?:please\s+)?(?:(?:(?:i|we)\s+(?:need|want)(?:\s+to\s+(?:buy|source|order))?|(?:i(?:'m| am)|we(?:'re| are))\s+looking for|looking for)\s+|(?:(?:can|could|would) you\s+)?(?:find|source|look for|search(?: suppliers? for| for))\s+(?:me\s+)?|where can i (?:find|buy)\s+|(?:(?:can|could|would) you\s+)?(?:show me|recommend|give me)\s+(?=(?:a\s+)?(?:suppliers?|vendors?)\b))/iu;
+const genericRequest = /^(?:help\b|advice\b|information\b|to\b|you\b|out\b|(?:a\s+|some\s+)?(?:joke|recipe|break|sleep|rest)\b|something\b|(?:a\s+)?(?:suppliers?|vendors?)(?:\s*[.!?]*$|\s+(?:near me|anywhere|in the uae)\s*[.!?]*$))/i;
+const supplierScope = /\b(?:suppliers?|vendors?|manufacturers?|distributors?|agencies|agency|branded|custom|wholesale|in bulk|quotation|quotes)\b/i;
+const discussion = /^(?:what|why|how|when|where|who|which|tell|explain|do|does|is|are|can|could|would|should|may|will|have|thanks?|please|okay|ok|nice|cool|great|good|stop|wait|show|about)\b/i;
+const acknowledgement = /^(?:thanks(?: so much| a lot)?|thank you(?: so much)?|(?:ok|okay|nice|cool|great|sounds good|got it|awesome|perfect)(?:[,. ]+(?:thanks|thank you))?)[.!?]*$/i;
+const conversation = /^(?:good (?:morning|afternoon|evening)|yes|no|why|help|please|plz|stop|wait|retry)[.!?]*$/i;
 const evidenceQuestion = /^(?:which|what) (?:source|evidence) (?:supports|backs) (?:this|that|it)[.!?]*$/i;
 
 const contactQuestion = /^(?:(?:what(?:'s| is| are|s)|show me|give me|can you (?:show me|give me)|where (?:can i find|is))\s+)?(?:(?:their|its|the supplier(?:'s|s')?)\s+)?(?:(?:contact|cintact)(?:\s+(?:details|info(?:rmation)?|number))?|email(?: address)?|phone(?: number)?|whatsapp(?: number)?)[\s.!?]*$/i;
@@ -29,10 +33,8 @@ export function researchIntakeReply(message, record) {
   if (wellbeing.test(rest.replace(/’/g, "'").replace(/\s+/g, ' '))) {
     return 'I’m doing well, thanks. What would you like to source?';
   }
-  if (salutation) {
-    if (!rest) return 'Hi! What would you like to source?';
-    if (!sourcingCue.test(rest)) return 'What product or service would you like me to find?';
-  }
+  if (acknowledgement.test(rest)) return 'You’re welcome. I’m here if you’d like to continue.';
+  if (salutation && !rest) return 'Hi! What would you like to source?';
   if (!/[\p{L}\p{N}]/u.test(subject) || conversation.test(subject)) {
     return 'What product or service would you like me to find?';
   }
@@ -40,10 +42,38 @@ export function researchIntakeReply(message, record) {
 }
 
 export function researchRequestGoal(message) {
-  const request = message.trim();
-  if (researchIntakeReply(request)) return '';
-  const subject = request.replace(/\s+(?:please|plz)[.!?]?$/i, '');
-  return request.length >= 10 ? request : `Find suppliers for ${subject}`;
+  if (researchIntakeReply(message)) return '';
+  const request = message.trim().replace(/’/g, "'").replace(/\s+(?:please|plz)[.!?]?$/i, '');
+  const afterGreeting = request.replace(greeting, '').trimStart();
+  const cue = afterGreeting.match(sourcingCue);
+  if (!cue) return '';
+  const remaining = afterGreeting.slice(cue[0].length);
+  const sourcingWords = /\b(?:need|want|looking for|buy|source|suppliers?)\b/i;
+  if (!sourcingWords.test(cue[0]) && !supplierScope.test(remaining)) return '';
+  const topic = remaining
+    .replace(/^(?:a\s+)?(?:suppliers?|vendors?)\s+(?:for|of|who (?:sell|make))\s+/i, '').trim();
+  if (!/\p{L}/u.test(topic) || genericRequest.test(topic)) return '';
+  return afterGreeting === request && /^(?:i|we) (?:need|want)\s/i.test(request)
+    ? request
+    : `Find suppliers for ${topic}`;
+}
+
+export async function resolveResearchMessage(message, {record, ask} = {}) {
+  const reply = researchIntakeReply(message, record);
+  if (reply) return {reply};
+  const goal = researchRequestGoal(message);
+  if (goal) return {goal};
+  if (ask && message.length <= 1200) {
+    const result = await ask(message);
+    return {reply: result.reply, suggestion: result.intent === 'sourcing' ? message : ''};
+  }
+  const topic = message.trim();
+  const bare = /^[\p{L}\p{N}][\p{L}\p{N} &+/-]*$/u.test(topic)
+    && topic.split(/\s+/).length <= 5 && !discussion.test(topic) && !greeting.test(topic);
+  return {
+    reply: bare ? 'Would you like me to search suppliers for this?' : 'You can turn on AI chat to ask a question, or tell me what product or service you want me to find.',
+    suggestion: bare ? topic : '',
+  };
 }
 
 export function discoveryScope(config, message, area) {
@@ -62,7 +92,7 @@ export function discoveryScope(config, message, area) {
 }
 
 export async function prepareSavedDiscovery(api, id, chat, { remaining = () => {}, fetchIndex = fetch } = {}) {
-  if (!chat?.basis || chat.awaiting_event_date || !researchRequestGoal(chat.original)) return chat;
+  if (!chat?.basis || chat.awaiting_event_date || !chat.original?.trim() || researchIntakeReply(chat.original)) return chat;
   remaining();
   const response = await fetchIndex('/api/settings/research-index');
   const config = response.ok ? (await response.json()).configuration : null;
