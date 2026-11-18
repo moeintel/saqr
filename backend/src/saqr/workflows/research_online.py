@@ -227,11 +227,12 @@ def _plan(repository, case, actor, *, include_discovered=True):
         return None
     area = state.get('location') or ''
     request = state.get('goal') or ''
+    from saqr.workflows.case_web_sources import allowed_page, eligible_supplier_page, zero_cost_case_pages
+
     direct = config.direct_case_scope(case['id'], actor)
+    free_pages = zero_cost_case_pages(config, case_limits) and not direct
     if direct:
         # The reviewed URLs belong to this case and apply only to its matching request.
-        from saqr.workflows.case_web_sources import allowed_page
-
         if not case_limits:
             return None
         topic = None
@@ -252,6 +253,10 @@ def _plan(repository, case, actor, *, include_discovered=True):
             return None
     else:
         topic, scopes = reviewed_online_scope(index, config, area, case['language'], request)
+        if free_pages:
+            topic = None
+            scopes = [p for p in scopes if eligible_supplier_page(config, p)]
+            scopes = scopes[:min(3, case_limits['max_requests'] // REQUESTS_PER_SOURCE)]
     if not scopes and include_discovered and config.case_web_pages:
         from saqr.workflows.case_web_sources import plan
         scopes = plan(database, case, actor, config_id, config, research, state, goal)
@@ -269,7 +274,7 @@ def _plan(repository, case, actor, *, include_discovered=True):
     return {'basis': json_digest(binding), 'config_id': config_id, 'profiles': scopes, 'area': area,
             'scope': scopes[0].purchase if directory_catalogue else topic or scopes[0].purchase,
             'catalogue_term': topic, 'directory_catalogue': directory_catalogue,
-            'discovered': scopes[0].case_discovered, 'direct': bool(direct),
+            'discovered': scopes[0].case_discovered, 'direct': bool(direct), 'zero_cost_pages': bool(free_pages),
             'case_limits': case_limits, 'authority_version': case['active_authority_version'],
             'requirement_version': case['active_requirement_version'],
             'goal_versions': [goal[key] for key in ('control_version','input_version','draft_version')]}
@@ -547,7 +552,7 @@ def _case_funded(config, plan):
 
 
 def _pending_profiles(plan, saved, config):
-    if plan['direct']:
+    if plan.get('direct'):
         return [profile for profile in plan['profiles'] if profile.id not in saved]
     if _case_funded(config, plan):
         # The saved checkpoint has already settled. An authorized case run
@@ -563,7 +568,7 @@ def _offer(database, plan, saved):
         limits = plan['case_limits']
         demand = sum(_request_allowance(profile) for profile in profiles)
         max_bytes = sum(_byte_allowance(profile) for profile in profiles)
-        max_cost = (Decimal(0) if plan.get('direct') else
+        max_cost = (Decimal(0) if plan.get('direct') or plan.get('zero_cost_pages') else
                     demand * config.request_cost_aed + max_bytes * config.mib_cost_aed / BYTES_PER_SOURCE)
         bounded = {'max_requests': min(demand, limits['max_requests']), 'max_bytes': max_bytes,
                    'max_cost_aed': str(min(max_cost, amount(limits['max_cost_aed']))), 'limited_by': None}
@@ -616,7 +621,7 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
     profiles = _pending_profiles(plan, saved, config)
     requests = sum(_request_allowance(p) for p in profiles)
     byte_bound = sum(_byte_allowance(p) for p in profiles)
-    cost = (Decimal(0) if plan.get('direct') else
+    cost = (Decimal(0) if plan.get('direct') or plan.get('zero_cost_pages') else
             requests * config.request_cost_aed + byte_bound * config.mib_cost_aed / BYTES_PER_SOURCE)
     discovery_requests = int(plan['discovered'])
     if not (0 < requests <= min(limits['max_requests'] - discovery_requests, offer['max_requests'])
@@ -645,6 +650,7 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
             'id': f"case-public:{case_id}:{grant['version']}",
             'max_requests': requests, 'max_bytes': byte_bound, 'max_cost_aed': str(cost),
             **({'direct': True} if plan.get('direct') else {}),
+            **({'zero_cost_pages': True} if plan.get('zero_cost_pages') else {}),
         }
     return admission, None
 
@@ -715,7 +721,7 @@ def project(repository, case, actor):
             offer = {}
         else:
             saved = _saved_documents(database, profiles, catalogue_term=plan['catalogue_term'],
-                                     require_comparison_photo=plan['direct'])
+                                     require_comparison_photo=plan.get('direct', False))
             jobs = {}
             offer = _offer(database, plan, saved)
         sources, checks = [], []
@@ -905,7 +911,7 @@ def start(repository, case_id, actor, approval, collection):
         topic = plan.get('catalogue_term')
         _, config = SupplierIndex(database).configuration()
         saved_documents = _saved_documents(database, plan['profiles'], catalogue_term=topic,
-                                          require_comparison_photo=plan['direct'])
+                                          require_comparison_photo=plan.get('direct', False))
         offer = _offer(database, plan, saved_documents)
         if offer['offer_basis'] != approval.expected_offer or not offer['offer_sources']:
             raise BriefConflict('The reviewed public scope changed. Review the latest sources in this case.')

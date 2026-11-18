@@ -140,6 +140,7 @@ class IndexControl(Strict):
     approved_case_crawl: ApprovedCaseCrawl | None = None
     direct_case_pages: DirectCasePages | None = None
     case_web_pages: bool = Field(default=False, strict=True)
+    case_zero_cost_pages: bool = Field(default=False, strict=True)
     case_online_collection: bool = Field(default=False, strict=True)
     case_online_sources: list[SourceProfile] = Field(default_factory=list, max_length=100)
     case_purchase_aliases: dict[str, list[str]] = Field(default_factory=dict, max_length=20)
@@ -156,6 +157,8 @@ class IndexControl(Strict):
             value.pop('direct_case_pages', None)
         if not self.case_web_pages:
             value.pop('case_web_pages', None)
+        if not self.case_zero_cost_pages:
+            value.pop('case_zero_cost_pages', None)
         if not self.case_online_collection:
             value.pop('case_online_collection', None)
         if self.approved_case_crawl is None:
@@ -179,6 +182,8 @@ class IndexControl(Strict):
         if self.case_web_pages and not (self.case_online_collection
                 and self.automatic_discovery.public_site_rule == 'public_sites_with_exceptions'):
             raise ValueError('Case web pages require the reviewed public-site rule and case collection')
+        if self.case_zero_cost_pages and not self.case_web_pages:
+            raise ValueError('Zero-cost case pages require the reviewed public-site rule')
         if direct := self.direct_case_pages:
             from urllib.parse import urlsplit
             sources = {p.id for p in self.case_online_sources

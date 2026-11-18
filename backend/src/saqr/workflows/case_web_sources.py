@@ -34,6 +34,16 @@ def allowed_page(config, url):
                         for blocked in _EXCLUDED | set(recipe.deny_hosts)))
 
 
+def zero_cost_case_pages(config, limits):
+    return bool(config.case_zero_cost_pages and limits and Decimal(limits['max_cost_aed']) == 0)
+
+
+def eligible_supplier_page(config, profile):
+    return (profile.kind == 'supplier_site' and profile.family == 'supplier'
+            and profile.permission == 'permitted' and not profile.fixture and not profile.catalogue_paths
+            and len(profile.seed_urls) == 1 and allowed_page(config, profile.seed_urls[0]))
+
+
 def admission_version(config, profile):
     recipe = config.automatic_discovery
     return json_digest([profile.id, profile.version, recipe.version,
@@ -78,7 +88,7 @@ def plan(database, case, actor, config_id, config, research, state, goal):
     whole_count = min(3, (limits['max_requests'] - 1) // REQUESTS_PER_SOURCE)
     max_unit_cost = (REQUESTS_PER_SOURCE * config.request_cost_aed
                      + config.mib_cost_aed * Decimal(BYTES_PER_SOURCE + MAX_IMAGE_BYTES) / BYTES_PER_SOURCE)
-    if max_unit_cost:
+    if max_unit_cost and not zero_cost_case_pages(config, limits):
         whole_count = min(whole_count, int(Decimal(limits['max_cost_aed']) // max_unit_cost))
     if whole_count < 1:
         return []
