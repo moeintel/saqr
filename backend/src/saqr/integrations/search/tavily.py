@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -38,13 +39,13 @@ def api_key():
     return key if key.startswith('tvly-') and 10 <= len(key) <= 256 and key.isprintable() else None
 
 
-def search(query, *, key, seconds, transport=None):
+def search(query, *, key, seconds, transport=None, exclude_domains=()):
     if transport is not None:
-        return _request(query, key=key, seconds=seconds, transport=transport)
+        return _request(query, key=key, seconds=seconds, transport=transport, exclude_domains=exclude_domains)
     try:
         result = subprocess.run(
             [sys.executable, '-m', 'saqr.integrations.search.tavily'],
-            input=json.dumps({'query': query, 'seconds': seconds}), text=True,
+            input=json.dumps({'query': query, 'seconds': seconds, 'exclude_domains': exclude_domains}), text=True,
             capture_output=True, timeout=seconds, check=True,
             env={name: os.environ[name] for name in ('SAQR_TAVILY_API_KEY_FILE', 'PYTHONPATH')
                  if name in os.environ},
@@ -59,13 +60,24 @@ def search(query, *, key, seconds, transport=None):
     return value['links']
 
 
-def _request(query, *, key, seconds, transport=None):
+def _request(query, *, key, seconds, transport=None, exclude_domains=()):
     deadline = monotonic() + seconds
     options = {
         'query': query, 'search_depth': 'basic', 'auto_parameters': False,
         'max_results': MAX_RESULTS, 'include_answer': False, 'include_raw_content': False,
         'include_usage': True,
     }
+    if not isinstance(exclude_domains, (list, tuple)) or len(exclude_domains)>12:
+        raise SearchUnavailable('Invalid public supplier domain exclusions.')
+    for domain in exclude_domains:
+        if not isinstance(domain,str) or len(domain)>253 or not re.fullmatch(r'[a-z0-9.-]+',domain):
+            raise SearchUnavailable('Invalid public supplier domain exclusion.')
+        try:
+            public_url('https://'+domain+'/')
+        except ValueError:
+            raise SearchUnavailable('Invalid public supplier domain exclusion.') from None
+    if exclude_domains:
+        options['exclude_domains']=list(exclude_domains)
     try:
         with httpx.Client(transport=transport, timeout=min(5, seconds), follow_redirects=False,
                           trust_env=False) as client:
@@ -110,11 +122,12 @@ def _request(query, *, key, seconds, transport=None):
 
 if __name__ == '__main__':
     try:
-        args = json.loads(sys.stdin.read(1024))
+        args = json.loads(sys.stdin.read(4096))
         key = api_key()
         if not key:
             raise SearchUnavailable('Tavily needs a server API key.')
-        output = {'links': _request(args['query'], key=key, seconds=args['seconds'])}
+        output = {'links': _request(args['query'], key=key, seconds=args['seconds'],
+                                    exclude_domains=args.get('exclude_domains',()))}
     except SearchUnavailable as exc:
         output = {'error': str(exc)}
     sys.stdout.write(json.dumps(output))

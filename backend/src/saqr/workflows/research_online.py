@@ -21,11 +21,12 @@ from saqr.integrations.search.supplier_catalogue import (
     CATALOGUE_BYTES, allows_catalogue_page, catalogue_pages, catalogue_passage, catalogue_requests,
     directory_listing, topic_matches,
 )
-from saqr.integrations.search.supplier_preview import MAX_IMAGE_BYTES, supplier_facts
+from saqr.integrations.search.supplier_preview import CASE_IMAGE_BYTES, MAX_IMAGE_BYTES, supplier_facts
 from saqr.storage.database import json_digest, read_json
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.storage.working_brief import BriefConflict, workspace
 from saqr.workflows.supplier_collection import SupplierCollection
+from saqr.workflows.case_web_sources import PAGE_REDIRECTS
 from saqr.workflows.unified_research import infer_mode
 
 REQUESTS_PER_SOURCE = 3
@@ -74,9 +75,9 @@ class LeadSelection(Approval):
     lead_id: str = Field(pattern=r'^(index_document_[a-f0-9]{16}|[a-f0-9]{64})$')
 
 
-def _byte_allowance(profile, *, supplier_page_bytes=None):
+def _byte_allowance(profile, *, supplier_page_bytes=None, supplier_image_bytes=MAX_IMAGE_BYTES):
     if supplier_page_bytes is not None:
-        image_bytes = MAX_IMAGE_BYTES if profile.comparison_image else 0
+        image_bytes = supplier_image_bytes if profile.comparison_image else 0
         return ROBOTS_PAGE_BYTES + supplier_page_bytes + image_bytes
     if profile.catalogue_paths:
         return CATALOGUE_BYTES
@@ -87,8 +88,8 @@ def _byte_allowance(profile, *, supplier_page_bytes=None):
     return 2 * BYTES_PER_SOURCE if certificate_profile(profile) else BYTES_PER_SOURCE
 
 
-def _request_allowance(profile):
-    return catalogue_requests(profile) if profile.catalogue_paths else REQUESTS_PER_SOURCE
+def _request_allowance(profile, redirects=0):
+    return catalogue_requests(profile) if profile.catalogue_paths else REQUESTS_PER_SOURCE + redirects
 
 
 def _authorized(database, actor, case_id):
@@ -290,6 +291,8 @@ def _plan(repository, case, actor, *, include_discovered=True):
             'catalogue_term': topic, 'directory_catalogue': directory_catalogue,
             'discovered': scopes[0].case_discovered, 'direct': bool(direct), 'zero_cost_pages': bool(free_pages),
             'supplier_page_bytes': LARGE_SUPPLIER_PAGE_BYTES if direct or free_pages else None,
+            'supplier_image_bytes': CASE_IMAGE_BYTES if direct or free_pages else MAX_IMAGE_BYTES,
+            'page_redirects': PAGE_REDIRECTS if direct or free_pages else 0,
             'case_limits': case_limits, 'authority_version': case['active_authority_version'],
             'requirement_version': case['active_requirement_version'],
             'goal_versions': [goal[key] for key in ('control_version','input_version','draft_version')]}
@@ -363,7 +366,8 @@ def _saved_documents(database, profiles, *, catalogue_term=None, require_compari
         row = database.fetch_one("""
             SELECT d.id, d.content_hash, json_extract(d.document_json, '$.checked_at') AS checked_at
             FROM index_documents d
-            WHERE d.source_id=? AND d.source_version=? AND d.url=?
+            WHERE d.source_id=? AND d.source_version=?
+              AND (d.url=? OR json_extract(d.document_json, '$.discovery.page_redirect_chain[0]')=?)
               AND d.fixture=0 AND d.archived=0 AND d.current=1
               AND EXISTS (
                 SELECT 1 FROM index_jobs j JOIN index_urls u ON u.job_id=j.id
@@ -373,7 +377,7 @@ def _saved_documents(database, profiles, *, catalogue_term=None, require_compari
                   AND d.id IN (SELECT value FROM json_each(u.result_json, '$.published_ids'))
               )
             ORDER BY d.created_at DESC, d.id LIMIT 1
-            """, (profile.id, profile.version, profile.seed_urls[0]))
+            """, (profile.id, profile.version, profile.seed_urls[0], profile.seed_urls[0]))
         if row and index.document_current(row['id'], row['content_hash'], require_current_check=True):
             if require_comparison_photo and profile.comparison_image and not _supplier_photo(
                 database, profile, row['id'], row['checked_at'],
@@ -408,9 +412,10 @@ def _supplier_photo(database, profile, document_id, checked_at):
            AND asset.status='inspected' AND page.status='inspected'
            AND json_extract(asset.request_json, '$.comparison_document')=?
            AND json_type(asset.result_json, '$.photo_webp')='text'
-           AND job.updated_at>=? AND page.url=?
+           AND job.updated_at>=?
+           AND ? IN (SELECT value FROM json_each(page.result_json, '$.published_ids'))
          ORDER BY job.updated_at DESC LIMIT 1
-    """, (profile.id, profile.version, document_id, checked_at, profile.seed_urls[0]))
+    """, (profile.id, profile.version, document_id, checked_at, document_id))
 
 
 def _supplier_comparison(database, profile, hit):
@@ -594,12 +599,13 @@ def _offer(database, plan, saved):
     profiles = _pending_profiles(plan, saved, config)
     if _case_funded(config, plan):
         limits = plan['case_limits']
-        demand = sum(_request_allowance(profile) for profile in profiles)
-        max_bytes = sum(_byte_allowance(profile, supplier_page_bytes=plan.get('supplier_page_bytes'))
+        demand = sum(_request_allowance(profile, plan.get('page_redirects', 0)) for profile in profiles)
+        max_bytes = sum(_byte_allowance(profile, supplier_page_bytes=plan.get('supplier_page_bytes'),
+                                        supplier_image_bytes=plan.get('supplier_image_bytes',MAX_IMAGE_BYTES))
                         for profile in profiles)
         max_cost = (Decimal(0) if plan.get('direct') or plan.get('zero_cost_pages') else
                     demand * config.request_cost_aed + max_bytes * config.mib_cost_aed / BYTES_PER_SOURCE)
-        bounded = {'max_requests': min(demand, limits['max_requests']), 'max_bytes': max_bytes,
+        bounded = {'max_requests': min(demand, limits['max_requests']-int(plan['discovered'])), 'max_bytes': max_bytes,
                    'max_cost_aed': str(min(max_cost, amount(limits['max_cost_aed']))), 'limited_by': None}
         return {'offer_basis': json_digest([plan['basis'], saved, bounded]), **bounded,
                 'offer_sources': [_profile_check(profile) for profile in profiles]}
@@ -648,12 +654,14 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
     if seconds < 20:  # Native collection minimum; never round the deadline up.
         return None, 'The case public-search window has ended or has less than 20 seconds left.'
     profiles = _pending_profiles(plan, saved, config)
-    requests = sum(_request_allowance(p) for p in profiles)
+    discovery_requests = int(plan['discovered'])
+    requests = min(sum(_request_allowance(p, plan.get('page_redirects', 0)) for p in profiles),
+                   limits['max_requests'] - discovery_requests, offer['max_requests'])
     supplier_page_bytes = plan.get('supplier_page_bytes')
-    byte_bound = sum(_byte_allowance(p, supplier_page_bytes=supplier_page_bytes) for p in profiles)
+    byte_bound = sum(_byte_allowance(p, supplier_page_bytes=supplier_page_bytes,
+                                    supplier_image_bytes=plan.get('supplier_image_bytes',MAX_IMAGE_BYTES)) for p in profiles)
     cost = (Decimal(0) if plan.get('direct') or plan.get('zero_cost_pages') else
             requests * config.request_cost_aed + byte_bound * config.mib_cost_aed / BYTES_PER_SOURCE)
-    discovery_requests = int(plan['discovered'])
     if not (0 < requests <= min(limits['max_requests'] - discovery_requests, offer['max_requests'])
             and byte_bound <= offer['max_bytes']
             and (_case_funded(config, plan) or cost <= amount(offer['max_cost_aed']))):
@@ -680,6 +688,8 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
             'id': f"case-public:{case_id}:{grant['version']}",
             'max_requests': requests, 'max_bytes': byte_bound, 'max_cost_aed': str(cost),
             **({'supplier_page_bytes': supplier_page_bytes} if supplier_page_bytes else {}),
+            **({'supplier_image_bytes': plan['supplier_image_bytes']} if plan.get('supplier_image_bytes') else {}),
+            **({'page_redirects': plan['page_redirects']} if plan.get('page_redirects') else {}),
             **({'direct': True} if plan.get('direct') else {}),
             **({'zero_cost_pages': True} if plan.get('zero_cost_pages') else {}),
         }
@@ -725,6 +735,12 @@ def _run_history(database, case_id, actor):
             reason = 'Page exceeded the read limit'
         elif 'timeout' in row['reason'].casefold() or 'reading time' in row['reason'].casefold():
             reason = 'Page timed out'
+        elif 'redirect' in row['reason'].casefold():
+            reason = 'Redirect could not be checked within the supplier-page scope'
+        elif 'no readable evidence' in row['reason'].casefold():
+            reason = 'Page returned no readable supplier evidence'
+        elif 'publisher restricts' in row['reason'].casefold():
+            reason = 'Publisher restricts automated indexing'
         history.append({
             'name': row['name'], 'status': row['status'], 'at': row['created_at'], 'reason': reason,
             'requests': usage.get('requests', 0), 'bytes': usage.get('bytes', 0),
@@ -970,8 +986,11 @@ def start(repository, case_id, actor, approval, collection):
             profile.id: collection.start({
                 'source_id': profile.id, 'expected_config_id': plan['config_id'],
                 'request_key': 'explore-online-' + json_digest([plan['basis'], profile.id]),
-                'max_requests': _request_allowance(profile),
-                'max_bytes': _byte_allowance(profile, supplier_page_bytes=plan.get('supplier_page_bytes')),
+                'max_requests': min(_request_allowance(profile, plan.get('page_redirects', 0)),
+                                    admission['case_window']['max_requests']) if admission and admission.get('case_window')
+                                else _request_allowance(profile),
+                'max_bytes': _byte_allowance(profile, supplier_page_bytes=plan.get('supplier_page_bytes'),
+                                             supplier_image_bytes=plan.get('supplier_image_bytes',MAX_IMAGE_BYTES)),
                 'max_domains': 1, 'max_pages_per_domain': catalogue_pages(profile) if topic else 1,
                 'max_depth': 1 if topic else 0, 'seconds': admission['seconds'] if admission else SECONDS,
                 **({'catalogue_term': topic} if topic else {}),

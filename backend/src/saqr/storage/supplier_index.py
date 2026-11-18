@@ -91,10 +91,13 @@ class SupplierIndex:
     def admission_current(self, document, profile, *, connection=None):
         binding=(document.get('discovery') or {}).get('admission_version')
         if profile.get('case_discovered'):
-            from saqr.workflows.case_web_sources import admission_version, allowed_page
+            from saqr.workflows.case_web_sources import admission_version, allowed_page, supplier_page_url
             _, config = self.configuration(connection)
-            return bool(binding and allowed_page(config, document['url']) and binding == admission_version(
-                config, SourceProfile.model_validate(profile)))
+            source = SourceProfile.model_validate(profile)
+            chain = (document.get('discovery') or {}).get('page_redirect_chain', ())
+            return bool(binding and supplier_page_url(source, document['url'], chain)
+                        and all(allowed_page(config, url) for url in (chain or [document['url']]))
+                        and binding == admission_version(config, source))
         if not binding:return True
         try:
             current=self.public_admission(document['url'],source_id=profile['id'],source_version=profile['version'],
@@ -112,12 +115,13 @@ class SupplierIndex:
         profile = self.profile(source_id,connection,version=source_version)
         if len(document.original_text) > PUBLIC_DOCUMENT_BYTES:
             _, config = self.configuration(connection)
-            from saqr.workflows.case_web_sources import eligible_supplier_page
+            from saqr.workflows.case_web_sources import eligible_supplier_page, supplier_page_url
             named_sources = config.direct_case_pages.source_ids if config.direct_case_pages else ()
             if (len(document.original_text.encode()) > LARGE_SUPPLIER_PAGE_BYTES
                     or not reviewed_case_page or not eligible_supplier_page(config, profile)
                     or not (source_id in named_sources or config.case_zero_cost_pages)
-                    or document.archived or profile.seed_urls != [document.url]):
+                    or document.archived or not supplier_page_url(
+                        profile, document.url, document.discovery.get('page_redirect_chain', ()))):
                 raise ValueError('Original page exceeds its source allowance')
         now = datetime.now(UTC)
         for value in [document.captured_at,document.checked_at]:

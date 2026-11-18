@@ -2,6 +2,7 @@
 
 from datetime import UTC, datetime, timedelta
 import re
+from urllib.parse import urlsplit
 
 from saqr.controls.operations import AdmissionDenied, RuntimeControl
 from saqr.integrations.search import tavily
@@ -86,10 +87,21 @@ def _current(repository, case, actor, connection):
         return None
     expiry = datetime.fromisoformat(grant['created_at']) + timedelta(minutes=grant_limits['minutes'])
     scope = web_scope(case, grant, research, goal)
+    from saqr.workflows.case_web_sources import allowed_page
+    excluded_domains = set()
+    for source in state.get('sources', []):
+        document_id=source.get('index_document_id')
+        public=connection.execute('SELECT url FROM index_documents WHERE id=? AND fixture=0 AND current=1',
+                                  (document_id,)).fetchone() if document_id else None
+        if public and allowed_page(config, public['url']):
+            host=urlsplit(public['url']).hostname.encode('idna').decode('ascii').removeprefix('www.')
+            if re.fullmatch(r'[a-z0-9.-]+',host):
+                excluded_domains.add(host)
     return {
         'basis': json_digest([case['id'], actor, config_id, *scope]), 'scope': scope,
         'grant_version': grant['version'], 'expiry': expiry,
         'query': public_query(goal['original_goal'], state.get('location', '')),
+        'exclude_domains': sorted(excluded_domains)[:12],
     }
 
 
@@ -182,6 +194,7 @@ def run(repository, case_id, actor, *, search=None, collection=None):
             repository._audit(connection, case_id, actor, EVENT, {
                 'basis': plan['basis'], 'grant_version': plan['grant_version'], 'operation': operation,
                 'request_limit': 1, 'credit_limit': 1, 'max_cost_aed': '0',
+                'exclude_domains': plan['exclude_domains'],
             })
     except AdmissionDenied:
         return
@@ -196,7 +209,8 @@ def run(repository, case_id, actor, *, search=None, collection=None):
             return
         attempted = True
         try:
-            links = search(plan['query'], key=key, seconds=seconds)
+            links = search(plan['query'], key=key, seconds=seconds,
+                           **({'exclude_domains':plan['exclude_domains']} if plan['exclude_domains'] else {}))
             result = {'status': 'completed' if links else 'zero', 'links': links}
         except tavily.SearchUnavailable as exc:
             result = {'status': 'failed', 'reason': str(exc)}

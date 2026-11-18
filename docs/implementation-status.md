@@ -1,5 +1,15 @@
 # Saqr implementation status
 
+## New supplier indexing and bounded redirects · 18 November 2026
+
+The earlier zero-page attempt read a supplier's redirect response but did not enqueue its canonical destination. It marked the entry inspected without publishing evidence. New case supplier-page jobs now admit at most two same-origin HTTPS redirects as separately counted requests, preserve the exact entry/canonical chain and bind any photo to its native published page. Empty reads remain incomplete. Saved public supplier domains can be excluded from the single subsequent discovery request to seek additional suppliers.
+
+Fresh branded-mug case `case_6bf1c6998c764b93` retrieved Fluid Branding, Jasani and four other saved public leads before online discovery. It then indexed new pages from Wah Gifts, Merchlist and Al Shamsi. The Merchlist trailing-slash redirect was followed and its canonical page published. The run used all ten permitted requests at AED 0. Al Shamsi supplied a photo; the two other image checks exceeded their original 512,000-byte bounds, which remain recorded without retry or allowance reset.
+
+After the image repair, fresh case `case_48f25ccc490741c3` retrieved the newly indexed Merchlist and Al Shamsi pages in its saved checkpoint before discovery. New jobs prefer page-declared product thumbnails over wide banners and allow one supported raster photo up to 2 MiB, retaining the pixel limit and original background. This run indexed Al-Nafees's canonical mug page with its original product photo, Ajman address, published UAE delivery wording and AED 10.00 per-piece price. Jasani was rechecked with no usable page-declared photo; a directory result failed its evidence check. The overall result is partial, with two available supplier sources. It used eight of ten requests in the original five-minute window at AED 0. Both cases recorded zero supplier messages and outbox entries.
+
+The normal Research UI displayed the sourced comparison and kept limits in the details panel. Redirect, native publication/reuse, request-cap, empty-read, discovery exclusion and image-bound regressions passed. The complete backend suite passed 3,477 tests with two skips; web checks, all 1,259 web tests and the production build passed. These are functional checks, not independent supplier qualification or retrieval-quality results. Retrieval methods and proposal bytes are unchanged.
+
 ## Research panel consistency and saved mug matches · 18 November 2026
 
 The Research conversation and details panel use the Connections text scale: 16 px headings, 12 px body and 11 px secondary text. Sources, Run & usage and Working limits stay in one navigation row. Saved suppliers retain their source and open-point controls in compact rows, with the original conversation and panel dimensions preserved.
