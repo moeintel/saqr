@@ -32,6 +32,30 @@ const online = {
     options: [{value: 'printing', label: 'Printing', count: 1}]},
 };
 
+test('every saved match keeps its source and open-point controls in the side panel', () => {
+  const candidates = Array.from({length:7}, (_,i)=>({name:`Supplier ${i}`,source_id:`source-${i}`,
+    status:'Public lead — needs evidence review',gaps:[`Check scope ${i}`]}));
+  const html = renderResearch({...data,research:{...data.research,state:{candidates,
+    sources:candidates.map((row,i)=>({id:row.source_id,title:`Catalogue ${i}`}))}}});
+  const panel = html.slice(html.indexOf('<aside'));
+  assert.match(panel, /Saved matches[\s\S]*<span>7<\/span>/);
+  for(let i=0;i<7;i++) {
+    assert.ok(panel.includes(`Supplier ${i}`));
+    assert.ok(panel.includes(`data-research-source="source-${i}"`));
+    assert.ok(panel.includes(`aria-controls="explore-gaps-${i}"`));
+    assert.ok(panel.includes(`id="explore-gaps-${i}" hidden`));
+    assert.ok(panel.includes(`Check scope ${i}`));
+  }
+});
+
+test('an empty online check does not imply that existing saved matches disappeared', () => {
+  const html=renderResearch({...data,research:{...data.research,state:{candidates:[{name:'Saved mug supplier'}]}},
+    research_online:{status:'completed',area:'UAE',sources:[],checks:[]}});
+  assert.match(html,/Saved mug supplier/);
+  assert.match(html,/No additional supplier pages saved/);
+  assert.doesNotMatch(html,/No leads from the sources checked/);
+});
+
 test('the submitted chat can start a local-only checkpoint with the exact current basis', async () => {
   const calls = [];
   const api = {approveResearchChat: async (...args) => calls.push(args)};
