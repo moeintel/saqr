@@ -628,10 +628,10 @@ def test_small_talk_has_no_public_or_saved_product_query(message):
     assert saved_product_terms(message) == ()
 
 
-@pytest.mark.parametrize('mode', ['reviewed', 'discovery', 'direct', 'zero_cost_discovery', 'zero_cost_links_only', 'zero_cost_reviewed'])
+@pytest.mark.parametrize('mode', ['reviewed', 'discovery', 'direct', 'zero_cost_discovery', 'zero_cost_links_only', 'zero_cost_reviewed', 'zero_cost_expansion'])
 def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypatch, tmp_path, mode):
     from_discovery = mode in {'discovery', 'zero_cost_discovery', 'zero_cost_links_only'}
-    zero_cost = mode in {'zero_cost_discovery', 'zero_cost_links_only', 'zero_cost_reviewed'}
+    zero_cost = mode in {'zero_cost_discovery', 'zero_cost_links_only', 'zero_cost_reviewed', 'zero_cost_expansion'}
     large_page = zero_cost or mode == 'direct'
     _, actor = prepare_case(client, monkeypatch)
     database = client.app.state.database
@@ -767,7 +767,7 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
     assert not current['messages'] and not current['evidence']
     assert not database.fetch_one('SELECT 1 FROM outbox')
 
-    if mode == 'zero_cost_reviewed':
+    if mode in {'zero_cost_reviewed', 'zero_cost_expansion'}:
         fresh_id = client.post('/api/sourcing-tasks', json={
             'goal': 'I need branded mugs', 'request_key': 'second-reviewed-mugs-case',
             'entry_intent': 'specialist_task', 'entry_capability': 'research',
@@ -783,14 +783,55 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
         assert receipt['pools']['public_index']['status'] == 'results'
         assert receipt['context_selection'] == [lead['document_id']]
         assert len(calls) == 3
+        limits = {'max_requests': 3, 'minutes': 2, 'max_cost_aed': '0'}
+        if mode == 'zero_cost_expansion':
+            from saqr.workflows.research_web_search import tavily
+
+            new_host = 'https://new-mugs.example.net'
+            new_page = new_host + '/mugs'
+            new_photo = new_host + '/Branded%20Mugs.webp'
+
+            def discover(*args, **kwargs):
+                assert len(calls) == 3
+                return [{'url': page, 'title': 'Known supplier'},
+                        {'url': 'https://www.mugs.example.net/other', 'title': 'Same supplier'},
+                        {'url': new_page, 'title': 'New supplier'}]
+
+            def read_new(kind, *, url, **kwargs):
+                calls.append((kind, url))
+                if kind == 'robots':
+                    return {'sources': [{'text': 'User-agent: *\nAllow: /'}], 'response_bytes': 22}
+                if kind == 'supplier_image':
+                    assert url == new_photo
+                    return {'photo': 'example=', 'response_bytes': 8}
+                assert kind == 'direct_supplier_page' and url == new_page
+                return {'sources': [{'url': url, 'title': 'Another ceramic mug supplier',
+                                     'text': 'We produce branded mugs for teams and deliver across the UAE.',
+                                     'original_text': '<img src="/Branded Mugs.webp" alt="Branded mugs">'}],
+                        'response_bytes': 120}
+
+            key = tmp_path/'expansion-key'
+            key.write_text('tvly-synthetic-test')
+            key.chmod(0o600)
+            monkeypatch.setenv('SAQR_TAVILY_API_KEY_FILE', str(key))
+            monkeypatch.setattr(tavily, 'search', discover)
+            monkeypatch.setattr(client.app.state.online_collection_reader, 'execute', read_new)
+            limits.update(max_requests=4, discover_web=True)
         client.put(fresh_base+'/authority', json={
-            'expected_version': fresh['active_authority_version'], 'reason': 'Recheck saved source at AED 0',
-            'mandate': {**fresh['mandate'], 'public_research': {'max_requests': 3, 'minutes': 2, 'max_cost_aed': '0'}},
+            'expected_version': fresh['active_authority_version'], 'reason': 'Check suppliers at AED 0',
+            'mandate': {**fresh['mandate'], 'public_research': limits},
             'completion': fresh['completion'],
         }).raise_for_status()
         fresh = client.get(fresh_base).raise_for_status().json()
         assert fresh['research_online']['status'] == 'completed'
-        assert calls.count(('direct_supplier_page', page)) == 2
+        if mode == 'zero_cost_expansion':
+            assert fresh['research_web_search']['requests'] == 1
+            assert calls[3:] == [('robots', new_host + '/robots.txt'), ('direct_supplier_page', new_page),
+                                 ('supplier_image', new_photo)]
+            hits = SupplierIndex(database).search('mugs', category='Public supplier discovery', area='UAE')
+            assert [hit['url'] for hit in hits] == [new_page]
+        else:
+            assert calls.count(('direct_supplier_page', page)) == 2
         assert fresh['operating_budget']['committed_aed'] == '0'
         assert not database.fetch_one('SELECT 1 FROM outbox')
 
