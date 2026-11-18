@@ -28,7 +28,11 @@ def public_query(original, area):
         r'our|my|client|account|reference|password|for|under|within|before|by)\b|\d{6}', request, re.I
     ):
         return None
+    from saqr.workflows.case_web_sources import product_terms
     from saqr.workflows.research_chat import _area
+
+    if not product_terms(request):
+        return None
     region = _area(area)
     if region and not _area(request):
         request += ' ' + region
