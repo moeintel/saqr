@@ -64,6 +64,43 @@ def product_terms(topic):
     ))
 
 
+_CUSTOMIZATION = {
+    'brand', 'branded', 'branding', 'custom', 'customised', 'customized',
+    'personalised', 'personalized', 'printed', 'printing', 'logo',
+}
+
+
+def _covers_discovery_terms(text, terms):
+    words = set(re.findall(r'[^\W_]+', text.casefold()))
+    for term in terms:
+        if term in words:
+            continue
+        if term in _CUSTOMIZATION and words & _CUSTOMIZATION:
+            continue
+        singular = term.removesuffix('s')
+        if len(singular) >= 3 and not term.endswith('ss') and {singular, singular + 's'} & words:
+            continue
+        return False
+    return True
+
+
+def discovery_source_text(source, terms):
+    text = source['text']
+    if _covers_discovery_terms(text, terms):
+        return text
+    original = source.get('original_text')
+    if original:
+        from lxml import html
+
+        page = html.fromstring(original)
+        description = page.find('.//meta[@name="description"]')
+        if description is not None:
+            content = description.get('content', '').strip()
+            if 30 <= len(content) <= 500 and _covers_discovery_terms(content, terms):
+                return content + '\n' + text
+    return None
+
+
 def saved_product_terms(query):
     from saqr.workflows.research_chat import _area
     from saqr.workflows.research_web_search import public_query

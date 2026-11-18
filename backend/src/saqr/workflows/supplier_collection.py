@@ -7,19 +7,20 @@ import re
 from decimal import Decimal
 from urllib.parse import urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
-from saqr.contracts.supplier_index import CollectionJob
+from saqr.contracts.supplier_index import CollectionJob, DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES, ROBOTS_PAGE_BYTES
 from saqr.integrations.search.common_crawl import archive_url, records
 from saqr.integrations.search.certificate_reader import MAX_CERTIFICATE_BYTES, REFERENCE, certificate_profile
 from saqr.integrations.search.directory_reader import MAX_DIRECTORY_BYTES, directory_detail_profile, directory_profile
 from saqr.integrations.search.public_web import public_url
-from saqr.integrations.search.reader import DIRECT_SUPPLIER_PAGE_BYTES
 from saqr.integrations.search.supplier_preview import MAX_IMAGE_BYTES, product_image
 from saqr.integrations.search.supplier_catalogue import (
     CATALOGUE_BYTES, allows_catalogue_page, catalogue_links, catalogue_pages, catalogue_requests,
 )
 from saqr.storage.database import json_digest, json_text,read_json,utc_now
 from saqr.storage.repository import new_id
-from saqr.workflows.case_web_sources import admission_version, allowed_page, eligible_supplier_page, zero_cost_case_pages
+from saqr.workflows.case_web_sources import (
+    admission_version, allowed_page, discovery_source_text, eligible_supplier_page, zero_cost_case_pages,
+)
 from saqr.storage.supplier_index import SupplierIndex
 
 
@@ -242,6 +243,11 @@ class SupplierCollection:
                     not zero_cost_case_pages(config, case_window) or not eligible_supplier_page(config, profile)
                 ):
                     raise ValueError('Zero-cost collection needs an eligible public supplier page')
+                supplier_page_bytes = None
+                if direct or free_pages:
+                    supplier_page_bytes = case_window.get('supplier_page_bytes', DIRECT_SUPPLIER_PAGE_BYTES)
+                    if supplier_page_bytes not in (DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES):
+                        raise ValueError('Invalid supplier page size allowance')
                 if profile.kind=='wider_web_archive' and not spec.fixture:
                     raise ValueError('Live manual archive jobs are retired; start automatic discovery')
                 if profile.kind=='wider_web_archive' and connection.execute("SELECT 1 FROM index_urls WHERE job_id=? AND request_json='{}' LIMIT 1",(ident,)).fetchone():
@@ -296,11 +302,11 @@ class SupplierCollection:
             directory_detail = directory_detail_profile(profile) and profile in config.case_online_sources
             directory_certificate = certificate_profile(profile) and profile in config.case_online_sources
             page_bytes = MAX_DIRECTORY_BYTES if directory else MAX_CERTIFICATE_BYTES if directory_certificate else 350000
-            if direct or free_pages:
-                page_bytes = DIRECT_SUPPLIER_PAGE_BYTES
+            if supplier_page_bytes is not None:
+                page_bytes = supplier_page_bytes
             if image_parent:
                 page_bytes = MAX_IMAGE_BYTES
-            required_bytes=0 if profile.kind=='wider_web_archive' else 862000 if spec.fixture else page_bytes if robots_current else 512000
+            required_bytes=0 if profile.kind=='wider_web_archive' else 862000 if spec.fixture else page_bytes if robots_current else ROBOTS_PAGE_BYTES
             if remaining<required_bytes:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Byte allowance cannot cover the next bounded read' WHERE id=?",(ident,));return self.job(ident,connection)
             reserve=min(remaining,8388608 if profile.kind=='wider_web_archive' else required_bytes)
@@ -371,11 +377,12 @@ class SupplierCollection:
                                             url=urlrow['url'], directory=scope)
                 else:
                     kind = 'read'
-                    if direct or free_pages:
-                        kind = 'direct_supplier_page'
-                    elif spec.catalogue_term and not urlrow['depth']:
-                        kind = 'catalogue'
-                    result = reader.execute(kind, url=urlrow['url'])
+                    if supplier_page_bytes is not None:
+                        result = reader.execute('direct_supplier_page', url=urlrow['url'], max_bytes=supplier_page_bytes)
+                    else:
+                        if spec.catalogue_term and not urlrow['depth']:
+                            kind = 'catalogue'
+                        result = reader.execute(kind, url=urlrow['url'])
                 fetched += result.get('response_bytes', 0)
                 links=result.get('links',[])
                 if spec.catalogue_term:
@@ -388,14 +395,14 @@ class SupplierCollection:
                 for source in result.get('sources',[]):
                     if (profile.case_discovered or direct or free_pages) and source.get('publisher_restricted'):
                         raise ValueError('Publisher restricts indexing or automated use')
+                    source_text = source['text']
                     if profile.case_discovered:
-                        words = set(re.findall(r'[^\W_]+', source['text'].casefold()))
-                        required = set(profile.terms[1:])
-                        if not required <= words:
+                        source_text = discovery_source_text(source, profile.terms[1:])
+                        if source_text is None:
                             raise ValueError('The checked page does not cover the requested product or service')
                     if not bytes_known:
                         fetched += len(source.get('original_text',source['text']).encode())
-                    documents.append({'url':source['url'],'title':source['title'],'text':source['text'],
+                    documents.append({'url':source['url'],'title':source['title'],'text':source_text,
                         'original_text':source.get('original_text',''),'captured_at':utc_now(),'checked_at':utc_now(),
                         'extractor':source.get('extractor','recorded-public-text-v1'),
                         'discovery':({'admission_version': admission_version(config, profile)}

@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 from pydantic import Field, StrictBool
 
 from saqr.contracts.goal_first import Input
-from saqr.contracts.supplier_index import ShortlistChoiceKey, scope_phrase as _terms
+from saqr.contracts.supplier_index import LARGE_SUPPLIER_PAGE_BYTES, ROBOTS_PAGE_BYTES, ShortlistChoiceKey, scope_phrase as _terms
 from saqr.controls.access import AccessService
 from saqr.controls.budget import amount, budget_view, reserve, settle
 from saqr.controls.operations import RuntimeControl
@@ -74,7 +74,10 @@ class LeadSelection(Approval):
     lead_id: str = Field(pattern=r'^(index_document_[a-f0-9]{16}|[a-f0-9]{64})$')
 
 
-def _byte_allowance(profile):
+def _byte_allowance(profile, *, supplier_page_bytes=None):
+    if supplier_page_bytes is not None:
+        image_bytes = MAX_IMAGE_BYTES if profile.comparison_image else 0
+        return ROBOTS_PAGE_BYTES + supplier_page_bytes + image_bytes
     if profile.catalogue_paths:
         return CATALOGUE_BYTES
     if directory_profile(profile):
@@ -286,6 +289,7 @@ def _plan(repository, case, actor, *, include_discovered=True):
             'scope': scopes[0].purchase if directory_catalogue else topic or scopes[0].purchase,
             'catalogue_term': topic, 'directory_catalogue': directory_catalogue,
             'discovered': scopes[0].case_discovered, 'direct': bool(direct), 'zero_cost_pages': bool(free_pages),
+            'supplier_page_bytes': LARGE_SUPPLIER_PAGE_BYTES if direct or free_pages else None,
             'case_limits': case_limits, 'authority_version': case['active_authority_version'],
             'requirement_version': case['active_requirement_version'],
             'goal_versions': [goal[key] for key in ('control_version','input_version','draft_version')]}
@@ -591,7 +595,8 @@ def _offer(database, plan, saved):
     if _case_funded(config, plan):
         limits = plan['case_limits']
         demand = sum(_request_allowance(profile) for profile in profiles)
-        max_bytes = sum(_byte_allowance(profile) for profile in profiles)
+        max_bytes = sum(_byte_allowance(profile, supplier_page_bytes=plan.get('supplier_page_bytes'))
+                        for profile in profiles)
         max_cost = (Decimal(0) if plan.get('direct') or plan.get('zero_cost_pages') else
                     demand * config.request_cost_aed + max_bytes * config.mib_cost_aed / BYTES_PER_SOURCE)
         bounded = {'max_requests': min(demand, limits['max_requests']), 'max_bytes': max_bytes,
@@ -644,7 +649,8 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
         return None, 'The case public-search window has ended or has less than 20 seconds left.'
     profiles = _pending_profiles(plan, saved, config)
     requests = sum(_request_allowance(p) for p in profiles)
-    byte_bound = sum(_byte_allowance(p) for p in profiles)
+    supplier_page_bytes = plan.get('supplier_page_bytes')
+    byte_bound = sum(_byte_allowance(p, supplier_page_bytes=supplier_page_bytes) for p in profiles)
     cost = (Decimal(0) if plan.get('direct') or plan.get('zero_cost_pages') else
             requests * config.request_cost_aed + byte_bound * config.mib_cost_aed / BYTES_PER_SOURCE)
     discovery_requests = int(plan['discovered'])
@@ -673,6 +679,7 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
         admission['case_window'] = {
             'id': f"case-public:{case_id}:{grant['version']}",
             'max_requests': requests, 'max_bytes': byte_bound, 'max_cost_aed': str(cost),
+            **({'supplier_page_bytes': supplier_page_bytes} if supplier_page_bytes else {}),
             **({'direct': True} if plan.get('direct') else {}),
             **({'zero_cost_pages': True} if plan.get('zero_cost_pages') else {}),
         }
@@ -963,7 +970,8 @@ def start(repository, case_id, actor, approval, collection):
             profile.id: collection.start({
                 'source_id': profile.id, 'expected_config_id': plan['config_id'],
                 'request_key': 'explore-online-' + json_digest([plan['basis'], profile.id]),
-                'max_requests': _request_allowance(profile), 'max_bytes': _byte_allowance(profile),
+                'max_requests': _request_allowance(profile),
+                'max_bytes': _byte_allowance(profile, supplier_page_bytes=plan.get('supplier_page_bytes')),
                 'max_domains': 1, 'max_pages_per_domain': catalogue_pages(profile) if topic else 1,
                 'max_depth': 1 if topic else 0, 'seconds': admission['seconds'] if admission else SECONDS,
                 **({'catalogue_term': topic} if topic else {}),

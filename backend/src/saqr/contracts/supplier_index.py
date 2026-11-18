@@ -315,13 +315,15 @@ class PublicFact(Strict):
 
 PUBLIC_DOCUMENT_BYTES = 350_000
 DIRECT_SUPPLIER_PAGE_BYTES = 512_000
+LARGE_SUPPLIER_PAGE_BYTES = 4 * 1024 * 1024
+ROBOTS_PAGE_BYTES = 512_000
 
 
 class PublicDocument(Strict):
     url: str = Field(max_length=2000)
     title: str = Field(min_length=1, max_length=240)
     text: str = Field(min_length=20, max_length=350000)
-    original_text: str = Field(default='', max_length=DIRECT_SUPPLIER_PAGE_BYTES)
+    original_text: str = Field(default='', max_length=LARGE_SUPPLIER_PAGE_BYTES)
     captured_at: str
     checked_at: str | None = None
     supplier_name: str = Field(default='', max_length=200)

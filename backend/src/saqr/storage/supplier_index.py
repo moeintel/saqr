@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 from saqr.contracts.supplier_index import (
-    DIRECT_SUPPLIER_PAGE_BYTES, PUBLIC_DOCUMENT_BYTES, IndexControl, PublicDocument, SourceProfile,
+    LARGE_SUPPLIER_PAGE_BYTES, PUBLIC_DOCUMENT_BYTES, IndexControl, PublicDocument, SourceProfile,
 )
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
@@ -114,7 +114,7 @@ class SupplierIndex:
             _, config = self.configuration(connection)
             from saqr.workflows.case_web_sources import eligible_supplier_page
             named_sources = config.direct_case_pages.source_ids if config.direct_case_pages else ()
-            if (len(document.original_text.encode()) > DIRECT_SUPPLIER_PAGE_BYTES
+            if (len(document.original_text.encode()) > LARGE_SUPPLIER_PAGE_BYTES
                     or not reviewed_case_page or not eligible_supplier_page(config, profile)
                     or not (source_id in named_sources or config.case_zero_cost_pages)
                     or document.archived or profile.seed_urls != [document.url]):
