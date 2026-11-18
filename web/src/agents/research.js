@@ -12,9 +12,10 @@ const maxInitialResearchMinutes = 60;
 const stateNames = { prepared:'Ready to review', answer_ready:'Answer ready', internal_only:'Internal records only', needs_review:'Evidence needs review', queued:'Queued', running:'Researching', paused:'Paused', limit:'Allowance reached', unavailable:'Connection needed', failed:'Action needs review', changed:'Brief changed', needs_detail:'A detail from you will help', ready_for_qualification:'Findings ready', diminishing_returns:'Partial research result', no_candidates:'No supported candidates found', stopped:'Stopped' };
 const control = (action, text, primary=false) => `<button type="button" class="button ${primary?'button-primary':'button-secondary'}" data-research-control="${action}">${text}</button>`;
 const localRunTime = new Intl.DateTimeFormat('en-AE', {dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Dubai'});
+const compactRunTime = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Dubai'});
 const shortDate = value => value && Number.isFinite(Date.parse(value)) ? localRunTime.format(new Date(value)) : 'Date unavailable';
-const runDeadline = value => value && Number.isFinite(Date.parse(value))
-  ? `<time datetime="${e(value)}">${e(shortDate(value))} GST</time>` : 'Not recorded';
+const runDeadline = (value,compact=false) => value && Number.isFinite(Date.parse(value))
+  ? `<time datetime="${e(value)}"${compact?` title="${e(shortDate(value))} GST" aria-label="${e(shortDate(value))} GST"`:''}>${e(compact?compactRunTime.format(new Date(value)):shortDate(value))} GST</time>` : 'Not recorded';
 const researchWindowContext = data => !data.goal_first ? '' : data.research?.state
   ? `<p class="small-note">Research window deadline: ${runDeadline(data.research.state.deadline)}. The original research window continues while waiting. A reply does not renew this deadline.</p>`
   : '<p class="small-note">These initial limits apply to the case. A reply does not create a new allowance.</p>';
@@ -101,16 +102,18 @@ export function renderResearchChatResult(data, values={}, {offerEvidence=false}=
       : coverage.length
         ? `The saved records checked didn’t support a supplier lead${where}.`
         : `I have no supported supplier lead${where}. See the run details for which checks finished.`;
-  const leads = rows.slice(0,5).map(row => {
+  const leads = rows.map(row => {
     const line = current && row.summary_review_status === 'reviewed' && row.proposed_summary?.length <= 300
       ? row.proposed_summary
-      : 'A saved source matched this search. Supplier fit still needs checking.';
-    return `<div class="explore-lead"><p><strong>${e(row.name)}</strong></p><p>${e(line)}</p>${!offerEvidence && row.source_id ? chatAction('View source',`data-research-source="${e(row.source_id)}"`) : ''}</div>`;
+      : '';
+    return `<li class="explore-lead"><strong>${e(row.name)}</strong>${line ? `<p>${e(line)}</p>` : ''}
+      ${!offerEvidence && row.source_id ? chatAction('View source',`data-research-source="${e(row.source_id)}"`) : ''}</li>`;
   }).join('');
-  return renderMessage('research',values,`${rows.length===1?'':`<p>${e(summary)}</p>`}${leads}
+  const pendingReview = rows.length && rows.some(row => !(current && row.summary_review_status === 'reviewed'));
+  return renderMessage('research',values,`<p>${e(summary)}</p>${rows.length ? `<ul class="research-saved-leads">${leads}</ul>` : ''}
+    ${pendingReview ? '<p class="small-note">Saved matches still need a supplier-fit review.</p>' : ''}
     ${!rows.length&&coverage.length?`<ul class="explore-checked">${coverage.map(line=>`<li>${e(line)}</li>`).join('')}</ul>`:''}
     ${!rows.length && research.state?.index_only && !data.research_online && !data.research_web_search?.requests ? '<p>This run checked saved records only. It made no live web requests.</p>' : ''}
-    ${rows.length>5?`<p>${rows.length-5} more in the research record.</p>`:''}
     ${current && report?.recommendation?.handover_available ? chatAction('Review leads for Qualification','data-agent-section="research-work-tools"',true) : ''}`,
     {key:'research-findings-'+research.request_key,metadata:current && report?.review?.status==='reviewed'?'Current source review complete':''});
 }
@@ -246,7 +249,8 @@ function renderExploreOnline(data,values) {
   const heading=sector?`Certificate scope · ${e(sector.label)}`:sources?(selected?e(selected.label):`${online.sources.length} public ${online.sources.length===1?'lead':'leads'} for ${e(online.area)}`):running?'Checking public sources'
     :selected?'No sourced matches for this choice'
     :online.status==='blocked'?'Public search did not start'
-    :online.status==='partial'?'Online check incomplete':'No leads from the sources checked';
+    :online.status==='partial'?'Online check incomplete'
+    :researchLeads(data).length?'No additional supplier pages saved':'No supplier pages saved from this online check';
   const checked=(online.checks||[]).filter(check=>!['queued','running'].includes(check.status)).length;
   const saved=(online.checks||[]).filter(check=>check.status==='saved').length;
   const nextCheck = {
@@ -354,22 +358,23 @@ function researchChatTitle(data, purchase, location) {
 
 function renderEvidenceMap(data) {
   const savedSources = new Map((data.research?.state?.sources || []).map(source => [source.id,source]));
-  return researchLeads(data).slice(0,5).map((row,index) => {
+  return researchLeads(data).map((row,index) => {
     const sources = [...new Set([row.source_id,...(row.evidence_sources || []).map(source => source.source_id)])]
       .map(id => savedSources.get(id)).filter(Boolean);
     const gaps = (row.gaps || []).filter(Boolean);
     const gapId = `explore-gaps-${index}`;
+    const status = (row.status || 'Saved lead').replace('Public lead — needs evidence review', 'Review pending');
     return `<li class="explore-map-lead">
-      <div class="explore-map-root"><strong>${e(row.name)}</strong><small>${e(row.status || 'Saved lead')}</small></div>
+      <div class="explore-map-root"><strong>${e(row.name)}</strong><small>${e(status)}</small></div>
       <ul class="explore-map-branches">
-        ${sources.map(source => `<li><button type="button" class="explore-map-node" data-research-source="${e(source.id)}">
-          <strong>${sources.length===1?'Saved source':e(source.title || 'Saved source')}</strong>
-          <small>${e(source.type==='page'?'Saved webpage':'Saved evidence')}</small>
+        ${sources.map(source => `<li><button type="button" class="explore-map-node" data-research-source="${e(source.id)}" aria-label="View source${sources.length===1?'':': '+e(source.title || 'Saved source')}">
+          <strong>${sources.length===1?'Source':e(source.title || 'Source')}</strong>
         </button></li>`).join('')}
-        ${gaps.length ? `<li><button type="button" class="explore-map-node" data-explore-gap="${gapId}" aria-controls="${gapId}" aria-expanded="false">
-          <strong>Still to check</strong><small>${gaps.length} ${gaps.length===1?'open point':'open points'}</small>
-        </button><ul class="explore-map-gaps" id="${gapId}" hidden>${gaps.map(gap=>`<li>${e(gap)}</li>`).join('')}</ul></li>` : ''}
+        ${gaps.length ? `<li class="explore-map-gap-action"><button type="button" class="explore-map-node" data-explore-gap="${gapId}" aria-controls="${gapId}" aria-expanded="false" aria-label="${gaps.length} ${gaps.length===1?'point':'points'} to check">
+          <strong>${gaps.length} open</strong>
+        </button></li>` : ''}
       </ul>
+      ${gaps.length ? `<ul class="explore-map-gaps" id="${gapId}" hidden>${gaps.map(gap=>`<li>${e(gap)}</li>`).join('')}</ul>` : ''}
     </li>`;
   }).join('');
 }
@@ -380,9 +385,17 @@ function renderResearchSources(data, id = "research-sources") {
   const publicSources = online?.sources?.filter(source => source.id) || [];
   const checked = savedRecordChecks(data.research);
   const checkItems = checked.map(line=>`<li>${e(line)}</li>`).join('');
+  const compactCheckItems = checked.map(line=>{
+    const [label,outcome] = line.split(' · ');
+    const summary = (outcome || '').replace(/^checked, /,'').replace(/^(\d+) matching (records?)$/,'$1 $2');
+    return `<li title="${e(line)}"><span>${e(label)}</span><small>${e(summary)}</small></li>`;
+  }).join('');
   let savedContent = '';
   if (map) {
-    savedContent = `<h3>Evidence map</h3><ul class="explore-map" aria-label="Supplier leads and their evidence">${map}</ul>${checkItems ? `<h3>Saved-record checks</h3><ul>${checkItems}</ul>` : ''}`;
+    savedContent = `<div class="research-panel-section"><header class="research-panel-heading"><h3>Saved matches</h3>
+      <span>${researchLeads(data).length}</span></header>
+      <ul class="explore-map" aria-label="Supplier leads and their evidence">${map}</ul></div>
+      ${checkItems ? `<div class="research-panel-section"><h3>Saved-record checks</h3><ul class="research-check-list">${compactCheckItems}</ul></div>` : ''}`;
   } else if (publicSources.length) {
     if (checkItems) {
       savedContent = `<div class="explore-initial-check"><button type="button" class="text-button"
@@ -394,13 +407,15 @@ function renderResearchSources(data, id = "research-sources") {
     savedContent = `<h3>Saved sources</h3>${checkItems ? `<ul>${checkItems}</ul>` : `<p>${empty}</p>`}`;
   }
   return `<section id="${id}" class="sheet-view explore-section" data-sheet-view>
-    ${publicSources.length ? `<h3>Public sources</h3>
+    ${publicSources.length ? `<div class="research-panel-section"><header class="research-panel-heading"><h3>Public sources</h3><span>${publicSources.length}</span></header>
       <ul class="explore-source-list">${publicSources.map(source => `<li>${researchSourceLink(source.url, source.name)}
-        <small>${source.source_name?e(source.source_name):'Supplier website'}</small></li>`).join('')}</ul>` : ''}
-    ${online?.checks?.length ? chatAction('See online checks','data-agent-section="research-online-sources"') : ''}
+        <small>${source.source_name?e(source.source_name):'Checked supplier website'}</small></li>`).join('')}</ul></div>` : ''}
     ${savedContent}
     ${renderPublicSearchNextStep(data)}
-    ${data.research ? chatAction('Open research record','data-agent-section="research-current-work"') : ''}
+    ${online?.checks?.length || data.research ? `<div class="research-panel-actions">
+      ${online?.checks?.length ? chatAction('Online checks','data-agent-section="research-online-sources" aria-label="See online checks"') : ''}
+      ${data.research ? chatAction('Research record','data-agent-section="research-current-work" aria-label="Open research record"') : ''}
+    </div>` : ''}
     ${data.id ? `<div class="explore-utility-links">
       ${chatAction('Research tools','data-agent-section="research-work-tools"')}
       ${chatAction('Saved work','data-agent-section="research-saved-tools"')}
@@ -438,7 +453,7 @@ function renderRunBudget(data) {
     ${measured ? `<meter aria-label="Research requests used" min="0" max="${max}" value="${Math.min(used,max)}"></meter>` : ''}
     <dl class="research-run-facts">
       ${state.initial_minutes == null ? '' : `<div><dt>Initial window</dt><dd>${e(state.initial_minutes)} min</dd></div>`}
-      ${data.goal_first ? `<div><dt>${ended ? 'Window ended' : 'Deadline'}</dt><dd>${runDeadline(state.deadline)}</dd></div>` : ''}
+      ${data.goal_first ? `<div><dt>${ended ? 'Window ended' : 'Deadline'}</dt><dd>${runDeadline(state.deadline,true)}</dd></div>` : ''}
       ${scope ? `<div><dt>Public web cap</dt><dd>${e(scope.max_requests)} requests · AED ${e(scope.max_cost_aed)}
         ${scope.minutes == null ? '' : `<small>${e(scope.minutes)} min approval window</small>`}</dd></div>` : ''}
     </dl>
@@ -490,11 +505,12 @@ function renderResearchLayout({messages = '', composer, details, title = '', con
       ${composer}
     </section>`;
   const panel = `<aside class="agent-work-column agent-sheet" id="${prefix}research-work-scroll" data-sheet-view="${sources}" data-chat-side-panel aria-label="Research details" tabindex="0">
+      <header class="research-details-head"><h2>Research details</h2>
       <nav class="sheet-navigation explore-details-nav${data ? ' has-working-limits' : ''}" aria-label="Research details sections">
         <button type="button" data-agent-section="${sources}" aria-current="page">Sources</button>
         <button type="button" data-agent-section="${usage}">Run &amp; usage</button>
         ${data ? renderCaseLimitsLink(data,{tab:true}) : ''}
-      </nav>
+      </nav></header>
       <div class="sheet-viewport">${details}</div>
     </aside>`;
   return renderSpecialistChatFrame(chat, panel);

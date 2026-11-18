@@ -60,6 +60,8 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
   editor.className='goal-dialog goal-inline-editor';editor.hidden=true;editor.tabIndex=-1;editor.setAttribute('role','region');editor.setAttribute('aria-label','Sourcing case details');
   let editorReturn=null,editorOwnsDirty=false,editorScroll=null;
   let limitsPanel = null;
+  const limitsSignature = () => JSON.stringify(Array.from(editor.querySelector('form')?.elements || [])
+    .filter(field=>field.name).map(field=>[field.name,/^(checkbox|radio)$/.test(field.type)?field.checked:field.value]));
   function showEditor(inChat=false,focus=true){
     const main=document.querySelector('[data-goal-workspace] .goal-main');
     if(!main)return;
@@ -348,12 +350,13 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     activeFact=null;
     editor.className='goal-dialog goal-inline-editor working-limits-editor';
     editor.innerHTML=renderWorkingLimitsForm(data);
+    limitsPanel.signature=limitsSignature();
     viewport.append(editor);
     viewport.dataset.limitsOpen='';
     viewport.scrollTop=0;
     pane.hidden=false;
     editor.hidden=false;
-    if(nav)nav.inert=true;
+    if(nav)nav.inert=false;
     trigger?.setAttribute('aria-expanded','true');
     editorOwnsDirty=true;
     for(const form of pane.closest('.unified-chat-layout').querySelectorAll('form')){
@@ -378,6 +381,12 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
   }
   async function click(event){
     if(event.target.closest('[data-goal-conflict]')){await reviewConflict(event.target.closest('form'));return true;}
+    const section=event.target.closest('button[data-agent-section]');
+    if(limitsPanel&&section?.dataset.agentSection&&section.closest('.sheet-navigation')===limitsPanel.nav){
+      if(limitsSignature()!==limitsPanel.signature){notice('Save or close your changed working limits before switching panels.');return true;}
+      closeEditor();
+      return false;
+    }
     const button=event.target.closest('button[data-goal-action],button[data-goal-view],button[data-goal-fact],button[data-goal-source],button[data-goal-proposal],button[data-goal-reply]');if(!button)return false;
     const data=current(),g=data.goal_first;
     if(button.dataset.goalAction==='ai-status'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing AI status.');return true;}

@@ -1,5 +1,13 @@
 # Saqr implementation status
 
+## Research panel consistency and saved mug matches · 18 November 2026
+
+The Research conversation and details panel use the Connections text scale: 16 px headings, 12 px body and 11 px secondary text. Sources, Run & usage and Working limits stay in one navigation row. Saved suppliers retain their source and open-point controls in compact rows, with the original conversation and panel dimensions preserved.
+
+Switching a details tab closes an unchanged limits form. Changed fields remain mounted with a visible save-or-close notice, so tab navigation cannot silently discard edits or change the case grant.
+
+Fresh branded-mug case `case_5b567ada49874e12` returned Fluid Branding and Jasani in its saved public-index matches before online discovery. The saved checkpoint returned seven records; the report presented six saved leads. The internal directory and saved-case pools returned no matches. A 10-request, five-minute public grant at AED 0 then covered one discovery request and one supplier-page request. No additional supplier page was indexed by this online attempt. The case recorded no supplier messages or outbox entries.
+
 ## Larger supplier pages · 18 November 2026
 
 New eligible AED 0 page checks reserve up to 4 MiB of HTML plus separate robots and image bounds. The request count and original deadline still govern each case. A supplier's own HTML description can supply a missing catalogue description when it directly covers the request.

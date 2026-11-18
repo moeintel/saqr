@@ -432,6 +432,26 @@ test('editing working limits holds chat writes while keeping the conversation an
   assert.equal(view.limits.viewport.scrollTop,17);assert.equal(view.limits.nav.inert,false);
 });
 
+test('Research tabs close unchanged working limits and release the same chat draft',async t=>{
+  const view=fixedView(t);view.editorForm.elements=[{name:'reason',type:'text',value:''}];
+  assert.equal(view.controller.reviewLimits(),true);assert.equal(view.limits.nav.inert,false);
+  const section={dataset:{agentSection:'research-sources'},closest:()=>view.limits.nav};
+  const handled=await view.controller.click({target:{closest:s=>s==='button[data-agent-section]'?section:null}});
+  assert.equal(handled,false);assert.equal(view.editor.hidden,true);assert.equal(view.chatForm.inert,false);
+  assert.equal(view.draft.value,'An unsent follow-up');assert.equal(view.cleaned(),1);
+});
+
+for(const type of ['text','checkbox'])test(`Research tabs preserve an unsaved ${type} limit change`,async t=>{
+  const view=fixedView(t),field={name:type==='text'?'reason':'research_public',type,value:'',checked:false};
+  view.editorForm.elements=[field];view.controller.reviewLimits();
+  if(type==='text')field.value='An unsaved change';else field.checked=true;
+  const section={dataset:{agentSection:'research-run-usage'},closest:()=>view.limits.nav};
+  const handled=await view.controller.click({target:{closest:s=>s==='button[data-agent-section]'?section:null}});
+  assert.equal(handled,true);assert.equal(view.editor.hidden,false);assert.equal(view.chatForm.inert,true);
+  assert.equal(view.cleaned(),0);assert.match(view.notices[0],/Save or close your changed working limits/);
+  assert.equal(type==='text'?field.value:field.checked,type==='text'?'An unsaved change':true);
+});
+
 test('required approval and confirmation notes, errors, history and team use visible sections',()=>{
   const data=example();data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
   const approval=renderBriefAiStep(data,'intake'),details=renderBriefDetails(data,{label:'Saved',detail:''});
