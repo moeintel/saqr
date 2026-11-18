@@ -977,86 +977,116 @@
   }
   #workspace .research-public-next p { margin: 0 0 6px; }
 
-  #workspace #workspace-content .agent-work-column > .sheet-viewport[data-limits-open] {
-    overflow: hidden !important;
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first)
+    .explore-chat-layout > .agent-work-column:has(.sheet-viewport[data-limits-open]) {
+    height: auto !important;
+    min-height: var(--specialist-panel-height);
+    max-height: none;
+  }
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first)
+    .agent-work-column > .sheet-viewport[data-limits-open] {
+    overflow: visible !important;
+    scrollbar-gutter: auto;
   }
   .sheet-viewport[data-limits-open] > :not(.working-limits-editor) { display: none !important; }
   #workspace #workspace-content .sheet-viewport > .working-limits-editor {
-    height: 100%;
     padding: 0;
     background: transparent;
     color: var(--ink);
   }
-  #workspace .working-limits-editor form {
+  #workspace #goal-limits-form {
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    height: 100%;
-    gap: 0;
+    gap: 8px;
     margin: 0;
     padding: 0;
   }
-  #workspace .working-limits-editor .working-limits-heading {
+  #workspace #goal-limits-form .working-limits-heading {
     align-items: start;
-    padding-block: 8px;
+    padding-block: 3px 0;
     margin: 0;
-    border-bottom: 1px solid var(--line);
+  }
+  #workspace #goal-limits-form h2 {
+    font-size: .87rem !important;
+    line-height: 1.25;
   }
   #workspace .working-limits-heading .icon-button {
-    min-width: 28px;
-    min-height: 28px;
+    min-width: 24px;
+    min-height: 24px;
     padding: 0;
+    font-size: .95rem;
     line-height: 1;
   }
   #workspace .working-limits-heading p,
   #workspace .working-limits-body p {
     margin: 2px 0 0;
     color: var(--muted);
-    font-size: .73rem;
-    line-height: 1.4;
+    font-size: .675rem;
+    line-height: 1.35;
   }
-  #workspace .working-limits-body {
-    min-height: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
-    padding-block: 10px;
-    padding-inline-end: 4px;
+  #workspace #goal-limits-form .working-limits-switch {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 3px;
+    margin: 0;
+    padding: 2px;
+    min-inline-size: 0;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--paper);
   }
+  #workspace .working-limits-switch label { position: relative; margin: 0; }
+  #workspace .working-limits-switch span {
+    display: block;
+    padding: 3px 2px;
+    text-align: center;
+    color: var(--muted);
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  #workspace .working-limits-switch :checked + span {
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 650;
+  }
+  #workspace .working-limits-switch :focus-visible + span {
+    outline: 2px solid var(--red);
+    outline-offset: -2px;
+  }
+  #goal-limits-form:has([value=research]:checked) [data-limits-section="case"],
+  #goal-limits-form:has([value=case]:checked) [data-limits-section="research"] { display: none !important; }
   #workspace .working-limits-body fieldset {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 7px;
+    gap: 6px;
     min-inline-size: 0;
-    padding: 0 0 10px;
-    margin: 0 0 10px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  #workspace .working-limits-body legend {
     padding: 0;
-    margin-bottom: 6px;
-    font-size: .84rem;
-    font-weight: 650;
+    margin: 0;
+    border: 0;
   }
-  #workspace .working-limits-body label {
+  #workspace #goal-limits-form label {
     display: grid;
     align-content: start;
-    gap: 4px;
+    gap: 3px;
     min-width: 0;
     margin: 0;
-    font-size: .76rem;
+    font-size: .69rem;
     line-height: 1.35;
   }
-  #workspace .working-limits-body .checkbox-label {
+  #workspace #goal-limits-form .checkbox-label {
     width: 100%;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
-    gap: 7px;
+    gap: 6px;
   }
-  #workspace .working-limits-body .checkbox-label input { margin: 1px 0 0; }
+  #workspace #goal-limits-form input[type=checkbox] {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+  }
   #workspace .working-limits-body :is(.authority-grid,.working-limits-targets) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    gap: 5px;
     margin: 0;
   }
   #workspace .working-limits-body .working-limits-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1064,22 +1094,23 @@
     grid-template-rows: 1fr auto;
   }
   #workspace .working-limits-targets > label:first-child { grid-column: 1 / -1; }
-  #workspace .working-limits-body input:not([type=checkbox]) {
+  #workspace #goal-limits-form :is(input[type=number],input[name=reason]) {
     box-sizing: border-box;
-    min-height: 32px;
+    min-height: 26px;
     margin: 0;
-    padding: 5px 7px;
+    padding: 4px 5px;
     background: var(--white);
     border-color: var(--line);
     color: var(--ink);
   }
-  #workspace .working-limits-editor footer {
+  #workspace #goal-limits-form footer {
     display: grid;
     justify-items: end;
-    gap: 4px;
-    padding-top: 8px;
+    gap: 5px;
+    padding-top: 7px;
     border-top: 1px solid var(--line);
   }
-  #workspace .working-limits-editor footer .button { padding: 6px 10px; min-height: 32px; font-size: .76rem; }
-  #workspace .working-limits-editor footer .form-error { justify-self: stretch; margin: 0; font-size: .76rem; }
+  #workspace #goal-limits-form footer label { justify-self: stretch; }
+  #workspace #goal-limits-form footer .button { padding: 5px 8px; min-height: 27px; font-size: .69rem; }
+  #workspace #goal-limits-form footer .form-error { justify-self: stretch; margin: 0; font-size: .7rem; }
 }

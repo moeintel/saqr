@@ -12,17 +12,17 @@ export const AUTHORITY_ACTIONS = [
 export function publicResearchFields(mandate, {compact = false} = {}) {
   const limits = mandate.public_research;
   return `<fieldset class="authority-actions">
-    <legend>Supplier Research</legend><input type="hidden" name="public_research_present" value="1">
+    <legend${compact ? ' class="sr-only"' : ''}>Supplier Research</legend><input type="hidden" name="public_research_present" value="1">
     <label class="checkbox-label"><input name="public_research_enabled" type="checkbox" ${limits?'checked':''}>${compact ? 'Check reviewed public sources after saved records' : 'Search reviewed public sources automatically after saved knowledge'}</label>
-    <label class="checkbox-label"><input name="public_research_discover_web" type="checkbox" ${limits?.discover_web?'checked':''}>${compact ? 'Use Tavily when saved and reviewed sources fall short' : 'Use Tavily to find public supplier pages when saved and reviewed sources leave a gap'}</label>
+    <label class="checkbox-label"><input name="public_research_discover_web" type="checkbox" ${limits?.discover_web?'checked':''}>${compact ? 'Use Tavily if more sources are needed' : 'Use Tavily to find public supplier pages when saved and reviewed sources leave a gap'}</label>
     ${compact ? '' : '<p class="small-note">Tavily receives a short product or service search and the delivery area. Use a public product name in your first message.</p>'}
     <div class="authority-grid">
       <label>${compact ? 'Requests' : 'HTTP requests · max'}<input name="public_research_requests" type="number" min="1" max="200" value="${e(limits?.max_requests??20)}"></label>
       <label>${compact ? 'Minutes' : 'Approval window · minutes'}<input name="public_research_minutes" type="number" min="1" max="60" value="${e(limits?.minutes??30)}"></label>
-      <label>${compact ? 'Max. AED' : 'Public search spend · AED max'}<input name="public_research_cost" type="number" min="0" step="any" value="${e(limits?.max_cost_aed??'0')}"></label>
+      <label>${compact ? 'Spend (AED)' : 'Public search spend · AED max'}<input name="public_research_cost" type="number" min="0" step="any" value="${e(limits?.max_cost_aed??'0')}"></label>
     </div>
     <p class="small-note">${compact
-      ? 'Tavily receives the public search terms and delivery area. The approval window starts when you save new or changed research limits.'
+      ? 'Tavily receives the search terms and delivery area. The timer starts when these search limits change.'
       : 'The case allowance starts when you enable or change these limits. Eligible public checks use this case’s request and spend caps. Supplier sends still need approval.'}</p>
   </fieldset>`;
 }
@@ -36,10 +36,15 @@ export function renderWorkingLimitsForm(data) {
         <p>Applies to this case · v${e(data.active_authority_version || 1)}</p></div>
       <button type="button" class="icon-button" data-goal-editor-close aria-label="Close working limits">×</button>
     </header>
+    <fieldset class="working-limits-switch">
+      <legend class="sr-only">Limits to review</legend>
+      <label><input class="sr-only" type="radio" name="limits_section" value="research" checked><span>Research</span></label>
+      <label><input class="sr-only" type="radio" name="limits_section" value="case"><span>Case work</span></label>
+    </fieldset>
     <div class="working-limits-body">
-      ${publicResearchFields(mandate, {compact:true})}
-      <fieldset>
-        <legend>Case work</legend>
+      <div data-limits-section="research">${publicResearchFields(mandate, {compact:true})}</div>
+      <fieldset data-limits-section="case">
+        <legend class="sr-only">Case work</legend>
         <input type="hidden" name="limited_actions" value="1">
         <label class="checkbox-label"><input name="allowed_action" type="checkbox" value="draft_rfq" ${actions.includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label>
         <label class="checkbox-label"><input name="allowed_action" type="checkbox" value="compare_offers" ${actions.includes('compare_offers')?'checked':''}>Compare offers</label>
@@ -48,11 +53,11 @@ export function renderWorkingLimitsForm(data) {
           <label>Qualified suppliers<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${e(completion.minimum_qualified_suppliers ?? 2)}"></label>
           <label>Comparable offers<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${e(completion.minimum_comparable_quotes ?? 2)}"></label>
         </div>
-        <p class="small-note">These targets guide case work. Supplier messages require separate approval.</p>
+        <p class="small-note">Supplier messages require separate approval.</p>
       </fieldset>
-      <label class="working-limits-reason">Reason for the change<input name="reason" required minlength="3" maxlength="500"></label>
     </div>
     <footer>
+      <label>Reason for the change<input name="reason" required minlength="3" maxlength="500"></label>
       <p class="form-error" role="alert" hidden></p>
       <button class="button button-primary" type="submit">Save reviewed limits</button>
     </footer>
