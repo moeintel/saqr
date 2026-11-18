@@ -19,7 +19,7 @@ from saqr.integrations.search.supplier_catalogue import (
 )
 from saqr.storage.database import json_digest, json_text,read_json,utc_now
 from saqr.storage.repository import new_id
-from saqr.workflows.case_web_sources import admission_version, allowed_page
+from saqr.workflows.case_web_sources import admission_version, allowed_page, eligible_supplier_page, zero_cost_case_pages
 from saqr.storage.supplier_index import SupplierIndex
 
 
@@ -54,6 +54,10 @@ class SupplierCollection:
                         or not allowed_page(config, profile.seed_urls[0])):
                     raise PermissionError('Direct supplier page is outside its reviewed case')
             if case_window is not None:
+                if case_window.get('zero_cost_pages') and (
+                    not zero_cost_case_pages(config, case_window) or not eligible_supplier_page(config, profile)
+                ):
+                    raise PermissionError('Zero-cost collection needs an eligible public supplier page')
                 if (job.fixture or job.mode != 'source' or not config.case_online_collection
                         or not case_source):
                     raise PermissionError('Case collection requires a reviewed online source')
@@ -233,6 +237,11 @@ class SupplierCollection:
                     if (not scope or profile.id not in scope.source_ids
                             or not allowed_page(config, profile.seed_urls[0])):
                         raise ValueError('Direct supplier page is outside its reviewed case')
+                free_pages = bool(case_window and case_window.get('zero_cost_pages'))
+                if free_pages and (
+                    not zero_cost_case_pages(config, case_window) or not eligible_supplier_page(config, profile)
+                ):
+                    raise ValueError('Zero-cost collection needs an eligible public supplier page')
                 if profile.kind=='wider_web_archive' and not spec.fixture:
                     raise ValueError('Live manual archive jobs are retired; start automatic discovery')
                 if profile.kind=='wider_web_archive' and connection.execute("SELECT 1 FROM index_urls WHERE job_id=? AND request_json='{}' LIMIT 1",(ident,)).fetchone():
@@ -287,7 +296,7 @@ class SupplierCollection:
             directory_detail = directory_detail_profile(profile) and profile in config.case_online_sources
             directory_certificate = certificate_profile(profile) and profile in config.case_online_sources
             page_bytes = MAX_DIRECTORY_BYTES if directory else MAX_CERTIFICATE_BYTES if directory_certificate else 350000
-            if direct:
+            if direct or free_pages:
                 page_bytes = DIRECT_SUPPLIER_PAGE_BYTES
             if image_parent:
                 page_bytes = MAX_IMAGE_BYTES
@@ -296,7 +305,7 @@ class SupplierCollection:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Byte allowance cannot cover the next bounded read' WHERE id=?",(ident,));return self.job(ident,connection)
             reserve=min(remaining,8388608 if profile.kind=='wider_web_archive' else required_bytes)
             request_reserve=2 if spec.fixture and profile.kind!='wider_web_archive' else 1
-            cost_reserve=Decimal(0) if spec.fixture or direct else config.request_cost_aed*request_reserve+config.mib_cost_aed*Decimal(reserve)/1048576
+            cost_reserve=Decimal(0) if spec.fixture or direct or free_pages else config.request_cost_aed*request_reserve+config.mib_cost_aed*Decimal(reserve)/1048576
             total_cost=sum((Decimal(u.get('cost_aed','0'))+Decimal(u.get('reserved_cost_aed','0')) for u in all_usage),Decimal(0))
             if not spec.fixture and total_cost+cost_reserve>window_cost:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Collection monetary allowance exhausted' WHERE id=?",(ident,));return self.job(ident,connection)
@@ -362,7 +371,7 @@ class SupplierCollection:
                                             url=urlrow['url'], directory=scope)
                 else:
                     kind = 'read'
-                    if direct:
+                    if direct or free_pages:
                         kind = 'direct_supplier_page'
                     elif spec.catalogue_term and not urlrow['depth']:
                         kind = 'catalogue'
@@ -377,7 +386,7 @@ class SupplierCollection:
                     raise ValueError('Reviewed directory was not read at its recorded address')
                 bytes_known = 'response_bytes' in result
                 for source in result.get('sources',[]):
-                    if (profile.case_discovered or direct) and source.get('publisher_restricted'):
+                    if (profile.case_discovered or direct or free_pages) and source.get('publisher_restricted'):
                         raise ValueError('Publisher restricts indexing or automated use')
                     if profile.case_discovered:
                         words = set(re.findall(r'[^\W_]+', source['text'].casefold()))
@@ -430,7 +439,7 @@ class SupplierCollection:
                 usage['reserved_bytes']-=reserve;usage['bytes']+=fetched
                 usage['requests']-=request_reserve-actual_requests
                 usage['reserved_cost_aed']=str(Decimal(usage.get('reserved_cost_aed','0'))-cost_reserve)
-                actual_cost=Decimal(0) if spec.fixture or direct else config.request_cost_aed*actual_requests+config.mib_cost_aed*Decimal(fetched)/1048576
+                actual_cost=Decimal(0) if spec.fixture or direct or free_pages else config.request_cost_aed*actual_requests+config.mib_cost_aed*Decimal(fetched)/1048576
                 usage['cost_aed']=str(Decimal(usage.get('cost_aed','0'))+actual_cost)
             published_ids = []
             if admitted and (not error or archive_partial) and current['deadline']>utc_now():
@@ -445,7 +454,8 @@ class SupplierCollection:
                             if (not spec.catalogue_term or not urlrow['depth']) and any(
                                     marker.casefold() not in source_text.casefold() for marker in profile.required_markers):
                                 raise ValueError('Reviewed source markers changed; import quarantined')
-                            document_id = self.index.publish(profile.id,doc,connection=connection,source_version=profile.version)
+                            document_id = self.index.publish(profile.id,doc,connection=connection,source_version=profile.version,
+                                                             reviewed_case_page=direct or free_pages)
                             published_ids.append(document_id)
                             usage['published'] += 1
                             if binding and profile.comparison_image and doc['url'] == profile.seed_urls[0]:

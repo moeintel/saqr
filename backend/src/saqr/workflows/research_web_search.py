@@ -75,7 +75,9 @@ def _current(repository, case, actor, connection):
     if (any(pools.get(pool, {}).get('status') not in allowed for pool in SOURCE_POOLS[:2])
             or pools.get('public_index', {}).get('status') not in allowed | {'out_of_scope'}):
         return None
-    if (research.get('report') or {}).get('suppliers') or state.get('candidates'):
+    from saqr.workflows.case_web_sources import zero_cost_case_pages
+    if (not zero_cost_case_pages(config, grant_limits)
+            and ((research.get('report') or {}).get('suppliers') or state.get('candidates'))):
         return None
     if _plan(repository, case, actor, include_discovered=False):
         return None

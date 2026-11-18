@@ -628,16 +628,18 @@ def test_small_talk_has_no_public_or_saved_product_query(message):
     assert saved_product_terms(message) == ()
 
 
-@pytest.mark.parametrize('mode', ['reviewed', 'discovery', 'direct'])
+@pytest.mark.parametrize('mode', ['reviewed', 'discovery', 'direct', 'zero_cost_discovery', 'zero_cost_links_only'])
 def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypatch, tmp_path, mode):
-    from_discovery = mode == 'discovery'
+    from_discovery = mode in {'discovery', 'zero_cost_discovery', 'zero_cost_links_only'}
+    zero_cost = mode in {'zero_cost_discovery', 'zero_cost_links_only'}
+    large_page = zero_cost or mode == 'direct'
     _, actor = prepare_case(client, monkeypatch)
     database = client.app.state.database
     row = database.fetch_one("SELECT id, config_json FROM operating_config_versions WHERE status='active'")
     config = read_json(row['config_json'])
     index = config['integrations']['supplier_index']
     page = 'https://mugs.example.net/mugs'
-    photo = ('https://mugs.example.net/Branded%20Mugs.webp' if mode == 'direct'
+    photo = ('https://mugs.example.net/Branded%20Mugs.webp' if large_page
              else 'https://mugs.example.net/ceramic.webp')
     profile = dict(id='reviewed-mug-photo-test', label='Mug Studio', kind='supplier_site', family='supplier',
                    permission='permitted', permission_basis='Offline covered source', category='Gifts',
@@ -652,16 +654,23 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
         key.write_text('tvly-synthetic-test')
         key.chmod(0o600)
         monkeypatch.setenv('SAQR_TAVILY_API_KEY_FILE', str(key))
-        monkeypatch.setattr(tavily, 'search', lambda *args, **kwargs: [
-            {'url':'https://youtube.com/watch','title':'Listing'},
-            {'url':page,'title':'Custom mugs'},
-        ])
+        def search(*args, **kwargs):
+            record = database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?', (created['id'],))
+            pools = read_json(record['state_json'])['report_retrieval']['pools']
+            assert {'saved_case', 'internal_directory', 'public_index'} <= pools.keys()
+            assert not calls
+            return [{'url': 'https://youtube.com/watch', 'title': 'Listing'},
+                    {'url': page, 'title': 'Custom mugs'}]
+
+        monkeypatch.setattr(tavily, 'search', search)
         profile['purchase'] = 'another reviewed topic'
         index['case_web_pages'] = True
         index['automatic_discovery'] = {
             'public_site_rule':'public_sites_with_exceptions',
             'public_site_basis':'Reviewed public supplier page rule for collection test',
         }
+    if zero_cost:
+        index.update(case_zero_cost_pages=True, request_cost_aed='0.001', mib_cost_aed='0.01')
     database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?', (json_text(config), row['id']))
     SupplierIndex(database).save_profile(profile, actor=actor)
 
@@ -674,9 +683,9 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
             if kind == 'supplier_image':
                 assert url == photo
                 return {'photo': 'example=', 'response_bytes': 8}
-            assert kind == ('direct_supplier_page' if mode == 'direct' else 'read') and url == page
+            assert kind == ('direct_supplier_page' if large_page else 'read') and url == page
             markup = '<h1>Custom ceramic mugs</h1>'
-            if mode == 'direct':
+            if large_page:
                 markup += (
                     '<img src="/Branded Mugs.webp" alt="Branded mugs">'
                     '<script type="application/ld+json">{"@type":"Product","name":"Custom ceramic mugs",'
@@ -706,9 +715,10 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
         }
         database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
                          (json_text(config), row['id']))
+    max_requests = 4 if from_discovery and mode != 'zero_cost_links_only' else 3
     client.put(base+'/authority', json={
         'expected_version': current['active_authority_version'], 'reason': 'Permit one reviewed product check',
-        'mandate': {**current['mandate'], 'public_research': {'max_requests': 4 if from_discovery else 3, 'minutes': 2, 'max_cost_aed': '0',
+        'mandate': {**current['mandate'], 'public_research': {'max_requests': max_requests, 'minutes': 2, 'max_cost_aed': '0',
                           'discover_web': from_discovery}},
         'completion': current['completion'],
     }).raise_for_status()
@@ -720,14 +730,20 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
 
     current = client.get(base).raise_for_status().json()
     online = current['research_online']
+    if mode == 'zero_cost_links_only':
+        assert online is None
+        assert not calls and not database.fetch_one('SELECT 1 FROM index_jobs')
+        assert current['research_web_search']['requests'] == 1
+        assert not database.fetch_one('SELECT 1 FROM outbox')
+        return
     assert online['status'] == 'completed', online
     lead, = online['sources']
     expected = {'minimum': 'Minimum order: 12 pieces', 'delivery': 'We deliver across the UAE.',
                 'offering': 'Custom ceramic mugs', 'photo': {'url': photo, 'webp': 'example='}}
-    if mode == 'direct':
+    if large_page:
         expected['price'] = 'AED 45.00 / piece'
     assert lead['comparison'] == expected
-    kind = 'direct_supplier_page' if mode == 'direct' else 'read'
+    kind = 'direct_supplier_page' if large_page else 'read'
     assert calls == [('robots', 'https://mugs.example.net/robots.txt'), (kind, page), ('supplier_image', photo)]
     if from_discovery:
         assert current['research_web_search']['requests'] == 1
@@ -739,11 +755,12 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
     usage = read_json(job['usage_json'])
     assert usage['requests'] == 3
     assert usage['published'] == 1
-    if mode == 'direct':
+    if large_page:
         assert Decimal(usage['cost_aed']) == Decimal(usage['reserved_cost_aed']) == 0
         assert current['mandate']['public_research']['max_cost_aed'] == '0'
-        assert current['research_web_search'] is None
+        assert (current['research_web_search'] is None) == (not from_discovery)
     assert not current['messages'] and not current['evidence']
+    assert not database.fetch_one('SELECT 1 FROM outbox')
 
     if from_discovery:
         for goal, expected in [('i need branded mugs', 'results'), ('i need branded lanyards', 'zero'),
@@ -762,6 +779,7 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
             assert pools['public_index']['status'] == expected, pools['public_index']
         assert len(calls) == 3
         index['case_web_pages'] = False
+        index['case_zero_cost_pages'] = False
         database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
                          (json_text(config), row['id']))
         assert not SupplierIndex(database).search('mugs', category='Public supplier discovery', area='UAE')

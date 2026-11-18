@@ -102,19 +102,22 @@ class SupplierIndex:
             return bool(current and current['admission_version']==binding)
         except ValueError:return False
 
-    def publish(self, source_id, document, *, connection=None, source_version=None):
+    def publish(self, source_id, document, *, connection=None, source_version=None, reviewed_case_page=False):
         document = PublicDocument.model_validate(document)
         if connection is None:
             with self.database.transaction() as owned:
-                return self.publish(source_id,document,connection=owned,source_version=source_version)
+                return self.publish(source_id,document,connection=owned,source_version=source_version,
+                                    reviewed_case_page=reviewed_case_page)
         self.require_storage(connection, 131072 + len(json_text(document.model_dump()).encode()) * 8)
         profile = self.profile(source_id,connection,version=source_version)
         if len(document.original_text) > PUBLIC_DOCUMENT_BYTES:
             _, config = self.configuration(connection)
-            direct = config.direct_case_pages
+            from saqr.workflows.case_web_sources import eligible_supplier_page
+            named_sources = config.direct_case_pages.source_ids if config.direct_case_pages else ()
             if (len(document.original_text.encode()) > DIRECT_SUPPLIER_PAGE_BYTES
-                    or not direct or source_id not in direct.source_ids
-                    or profile.fixture or document.archived or profile.seed_urls != [document.url]):
+                    or not reviewed_case_page or not eligible_supplier_page(config, profile)
+                    or not (source_id in named_sources or config.case_zero_cost_pages)
+                    or document.archived or profile.seed_urls != [document.url]):
                 raise ValueError('Original page exceeds its source allowance')
         now = datetime.now(UTC)
         for value in [document.captured_at,document.checked_at]:
