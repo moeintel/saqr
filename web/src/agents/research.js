@@ -469,7 +469,7 @@ function renderResearchUsage(data, interpretationLimits, id = "research-run-usag
   </section>`;
 }
 
-const researchEntryPending = '<div data-research-entry-pending hidden></div>';
+const researchEntryMessages = '<div data-research-intake-replies role="status"></div><div data-research-entry-pending hidden></div>';
 
 function renderResearchLayout({messages = '', composer, details, title = '', context = '', draft = false}) {
   const prefix = draft ? 'entry-' : '';
@@ -506,7 +506,7 @@ export function renderResearchWorkspace(data, health, content) {
 export function renderResearchEntry({allowAttachments = false} = {}) {
   const layout = renderResearchLayout({
     draft:true,
-    messages:researchEntryPending,
+    messages:researchEntryMessages,
     composer:renderNewResearchComposer({allowAttachments}),
     details:renderResearchSources({},'entry-research-sources') + renderResearchUsage({},null,'entry-research-run-usage'),
   });
@@ -596,7 +596,7 @@ export function renderResearch(data, health={}, values={}) {
         {key:'explore-'+research.status}):''}
       ${attention}
       ${offerEvidence?renderExploreChoices():''}
-      ${freshSearch?researchEntryPending:''}
+      ${freshSearch?researchEntryMessages:''}
       ${chat&&!stopped?renderResearchSuggestions(chat,busy):''}
       ${freshSearch&&research?.report&&!researchLeads(data).length&&!data.research_online&&!data.research_browser_search
         ? renderExploreNextStep() : ''}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>

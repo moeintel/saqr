@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import {renderResearch} from '../src/agents/research.js';
+import {renderResearch, renderResearchEntry} from '../src/agents/research.js';
+import {researchIntakeReply, researchRequestGoal, runSupplierDiscovery} from '../src/agents/research-discovery.js';
 import {badgeConnections} from '../src/agents/badges.js';
 import {renderAgentHeader, renderSpecialistSearch} from '../src/agents/workspace.js';
 import {renderResearchApproval, renderResearchSuggestions, startSavedResearch} from '../src/agents/research-chat.js';
@@ -322,4 +323,33 @@ test('the exact mug product pages supply display prices without filling in unlis
     ],
   }});
   assert.match(html, /Listed price[\s\S]*From AED 7 \/ piece[\s\S]*Not listed[\s\S]*Under AED 25 \/ piece/);
+});
+
+test('greetings and incomplete greetings stay in chat without starting discovery', async () => {
+  assert.equal(researchIntakeReply('Hi!'), 'Hi! What would you like to source?');
+  assert.equal(researchIntakeReply('hi hohh'), 'What product or service would you like me to find?');
+  const calls = [];
+  const api = {createSourcing: (...args) => calls.push(args)};
+  for (const message of ['hi', 'hi hohh', 'hey, can you find', 'hello there!']) {
+    assert.equal(researchRequestGoal(message), '');
+    await assert.rejects(runSupplierDiscovery(api, message, 'request', () => calls.push('limits')));
+  }
+  assert.deepEqual(calls, []);
+});
+
+test('real sourcing requests still work without quantity or location', () => {
+  for (const message of ['i need branded t shirts', 'hi, i need branded t shirts', 'hi-vis jackets', 'mugs']) {
+    assert.equal(researchIntakeReply(message), null);
+    assert.ok(researchRequestGoal(message));
+  }
+});
+
+test('new and completed Research conversations share an inline reply region', () => {
+  const entry = renderResearchEntry();
+  const completed = renderResearch({...data, local_research_available: true}, {goal_first_entry: true});
+  for (const html of [entry, completed]) {
+    assert.match(html, /data-research-intake-replies role="status"/);
+    assert.match(html, /data-research-entry-pending/);
+    assert.match(html, /data-research-entry>/);
+  }
 });

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 import {sendOnEnter,renderPending} from '../src/agents/conversation.js';
 import {agentAvatar,avatarEdit,replyIdentity} from '../src/agents/personas.js';
 import {renderAgentConversation,renderAgentHeader,AGENTS} from '../src/agents/workspace.js';
@@ -15,6 +16,27 @@ function key(changes={},formId='agent-conversation-form') {
 }
 test('Enter submits every chat composer once through the existing validated submit path',()=>{
  for(const id of ['agent-direct-form','agent-conversation-form','research-prepare-form','goal-start-form','goal-chat-form']){const k=key({},id);assert.equal(sendOnEnter(k.event),true);assert.deepEqual(k.result(),{sent:1,prevented:1});}
+});
+test('saved Research Enter submission prevents native navigation before async routing', async () => {
+ const app = readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ const source = app.replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+ const context = vm.createContext({window:{},document:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],FormData});
+ vm.runInContext(source + `
+   state.current = {id:'saved-case',goal_first:{}};
+   goalFirst = {submit:async () => false};
+   startResearchRequest = async (_form,_button,message) => {this.researchMessage = message;};
+   this.submit = contentSubmit;
+ `, context);
+ const submitEvent = new Event('submit',{cancelable:true});
+ const form = {id:'research-fresh-form'};
+ Object.defineProperties(submitEvent,{target:{value:form},submitter:{value:{}}});
+ context.FormData = class {
+   get(name) { assert.equal(name,'message'); return 'hi'; }
+ };
+ const submission = context.submit(submitEvent);
+ assert.equal(submitEvent.defaultPrevented,true);
+ await submission;
+ assert.equal(context.researchMessage,'hi');
 });
 test('newline, input composition, shortcuts, non-chat fields and held Enter do not send',()=>{
  for(const changes of [{shiftKey:true},{isComposing:true},{keyCode:229},{ctrlKey:true},{metaKey:true},{repeat:true},{key:'a'}]){const k=key(changes);sendOnEnter(k.event);assert.equal(k.result().sent,0);}

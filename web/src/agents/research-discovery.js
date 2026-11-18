@@ -1,12 +1,30 @@
 const term = text => String(text).toLowerCase().replace(/\bt[ -]+shirts?\b/g, 'shirts')
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
+const greeting = /^(?:hi|hello|hey)(?: there)?(?:[.!?,]+|\s+|$)/i;
+const sourcingCue = /^(?:please\s+)?(?:(?:i|we)\s+(?:need|want|am looking for|are looking for)|(?:(?:can|could|would) you\s+)?(?:find|source|search for|look for|recommend)|where can i (?:find|buy))\s+[\p{L}\p{N}]/iu;
+const conversation = /^(?:how are you|good (?:morning|afternoon|evening)|thanks|thank you|yes|no|why|help|please|plz|stop|wait|retry)[.!?]*$/i;
+const evidenceQuestion = /^(?:which|what) (?:source|evidence) (?:supports|backs) (?:this|that|it)[.!?]*$/i;
+
+export function researchIntakeReply(message) {
+  const subject = message.trim().replace(/\s+(?:please|plz)[.!?]?$/i, '');
+  if (evidenceQuestion.test(subject)) return 'Which supplier or result would you like to check?';
+  const salutation = subject.match(greeting);
+  if (salutation) {
+    const rest = subject.slice(salutation[0].length).trim();
+    if (!rest) return 'Hi! What would you like to source?';
+    if (!sourcingCue.test(rest)) return 'What product or service would you like me to find?';
+  }
+  if (!/[\p{L}\p{N}]/u.test(subject) || conversation.test(subject)) {
+    return 'What product or service would you like me to find?';
+  }
+  return null;
+}
+
 export function researchRequestGoal(message) {
   const request = message.trim();
+  if (researchIntakeReply(request)) return '';
   const subject = request.replace(/\s+(?:please|plz)[.!?]?$/i, '');
-  const conversational = /^(?:hi(?: there)?|hello(?: there)?|hey|how are you|good (?:morning|afternoon|evening)|thanks|thank you|yes|no|why|help|please|plz|stop|wait|retry)[.!?]*$/i;
-  if (!/[\p{L}\p{N}]/u.test(subject) || conversational.test(subject)) return '';
-  if (/^(?:which|what) (?:source|evidence) (?:supports|backs) (?:this|that|it)[.!?]*$/i.test(subject)) return '';
   return request.length >= 10 ? request : `Find suppliers for ${subject}`;
 }
 
