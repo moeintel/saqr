@@ -611,3 +611,7 @@ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-
 .explore-chat-approval details p { margin: .4rem 0; }
 .explore-chat-consent { display: flex; align-items: baseline; gap: .45rem; }
 .explore-chat-dock .agent-composer > .button-secondary { justify-self: start; margin-top: .45rem; }
+
+/* Owner-private draft chats use the same compact details panel. */
+[data-research-recent]{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+[data-research-recent] .button{font:inherit;text-align:left;white-space:normal;padding:7px 9px}

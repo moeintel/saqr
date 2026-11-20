@@ -31,6 +31,18 @@ function casePublicSearch(online) {
   };
 }
 
+function caseSavedSearch(record) {
+  if (!record) return null;
+  const research=record.research, pools=research?.state?.report_retrieval?.pools;
+  const checked=pools&&['saved_case','internal_directory','public_index'].every(key=>['zero','results'].includes(pools[key]?.status));
+  const state=['queued','running'].includes(research?.status) ? 'Checking saved knowledge'
+    : research?.is_stale||research?.state?.draft_changed ? 'Saved check needs review'
+    : checked ? 'Saved knowledge checked' : pools ? 'Saved check recorded' : 'Research not started';
+  const area=research?.state?.location||record.research_chat?.area;
+  return {title:'Supplier research',short:'Index',state,tone:'limited',
+    scope:area?`Search area · ${area}`:'Search area open',text:'Sources and Run & usage show this case’s recorded checks and remaining limits.'};
+}
+
 // These are setup signals, never connectivity tests or permission grants.
 export function badgeConnections(health = {}, stage=null) {
   const setup = (value) => value === true ? 'Configured' : value === false ? 'Not set up' : 'Status unavailable';
@@ -42,7 +54,7 @@ export function badgeConnections(health = {}, stage=null) {
   const mailbox = health.mailbox === 'sandbox' ? 'Test only' : 'Status unavailable';
   return {
     model: { title: 'AI assistance', short: 'AI', state: ai?.label || health.execution_blocker?.title || (health.model_configured===true?'Provider set up':setup(health.model_configured)), tone: ai?.can_send===true?'connected':'limited', text: ai?.blockers?.[0]?.detail || health.execution_blocker?.detail || (health.model_configured===false?'No AI provider is connected. You can save your request for later.':'Open the case to check current AI permission and allowance.') },
-    search: casePublicSearch(health.research_online) || (local ? {
+    search: casePublicSearch(health.research_online) || caseSavedSearch(health.research_case) || (local ? {
       title: 'Supplier index', short: 'Index', tone: 'limited',
       state: search.configured ? (search.mode==='fixture_index'?'Local demo only':'Local index only') : 'Disabled',
       scope,

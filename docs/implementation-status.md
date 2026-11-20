@@ -1,5 +1,13 @@
 # Saqr implementation status
 
+## Research conversation continuity · 20 November 2026
+
+The confirmed baseline still had two Research paths: browser-only intake turns and the saved case transcript. Case creation deleted the intake turns, and conversational AI requests received empty history. The repair adds owner-private native conversation storage, atomic case attachment, explicit history paging and resumable unattached chats. The same composer remains available before, during and after case research. Casual replies use the shared configured assistant; native scope answers and checked contacts remain native workflow actions. Source-derived contact replies are excluded from language-model history.
+
+After attachment, AI chat records the case ID and consumes the case operating budget; it retains the original per-reply bounds. A Buyer can retain their own history without receiving AI data-processing authority. Case-linked writes require current operating access, and rights are checked again at publication. Pending/failed turns and usage survive; duplicate messages do not replay. Connections shows the active case's recorded Research checks rather than an unrelated pilot label. Source collection, retrieval methods, original windows and supplier-send approval are unchanged. The earlier two pre-case model receipts did not retain the original plaintext, so this repair does not claim recovery of that discarded conversation.
+
+Validation and deployment state are recorded in [the continuity review](history/governance/research-conversation-continuity-2026-11-20/REVIEW.json). Checks exercise software behavior with offline responses, not independent sourcing quality or new live authority.
+
 ## User-confirmed workspace recovery · 20 November 2026
 
 The earlier checkout repair below proved equality with Git main, but did not reproduce the approved running app. Its working 4363 build contained uncommitted served-only UI changes and used a different saved store/provider bootstrap. After reviewing an isolated read-only reconstruction, the user confirmed: “Yes, this is the baseline.” The source label recorded by the old launcher was not proof of the bytes it served.

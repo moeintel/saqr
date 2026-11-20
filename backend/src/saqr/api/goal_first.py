@@ -5,7 +5,7 @@ from saqr.contracts.goal_first import AdoptCase, Answer, CloseDelegation, Confir
 from saqr.storage.goal_first import SourcingEntry
 from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace
 from saqr.workflows.goal_first import GoalPreparation
-from saqr.workflows.specialist_chat import SpecialistTurn, turn as specialist_turn
+from saqr.workflows.specialist_chat import Specialist, SpecialistTurn, turn as specialist_turn
 from saqr.contracts.document_coverage import CoverageConfirmation, CoverageDraft
 from saqr.storage.document_coverage import confirm as confirm_coverage, projection as coverage_projection, save_draft as save_coverage_draft
 
@@ -65,6 +65,16 @@ def install_goal_first_routes(app):
             raise HTTPException(status_code=409, detail='Specialist chat is unavailable.')
         return specialist_turn(repository, app.state.flow.model, request.state.principal.id, payload)
 
+    @app.get('/api/specialists/conversations/{conversation_id}')
+    def specialist_conversation(conversation_id: str, request: Request, before: str | None = None):
+        from saqr.storage.specialist_conversations import SpecialistConversations
+        return SpecialistConversations(repository).project(request.state.principal.id, conversation_id, before=before)
+
+    @app.get('/api/specialists/conversations')
+    def specialist_drafts(request: Request, capability: Specialist = 'research', before: str | None = None):
+        from saqr.storage.specialist_conversations import SpecialistConversations
+        return SpecialistConversations(repository).recent(request.state.principal.id, capability, before)
+
     @app.post('/api/sourcing-tasks', status_code=201)
     def create(payload: SourcingCreate, request: Request):
         if not app.state.settings.goal_first_enabled():
@@ -77,6 +87,8 @@ def install_goal_first_routes(app):
         )
         view = repository.get_case_view(ident)
         view['goal_first'] = SourcingEntry(repository).projection(ident)
+        from saqr.storage.specialist_conversations import SpecialistConversations
+        view['specialist_chats'] = SpecialistConversations(repository).for_case(request.state.principal.id, ident)
         return view
 
     @app.get('/api/cases/{case_id}/working-brief')

@@ -12,7 +12,8 @@ from saqr.controls.operations import RuntimeControl
 from saqr.model_service.service import ModelRequest, model_attribution
 from saqr.storage.database import json_digest, json_text, read_json
 
-PROMPT_VERSION = 'specialist-chat-v1'
+LEGACY_PROMPT_VERSION = 'specialist-chat-v1'
+PROMPT_VERSION = 'specialist-chat-v2'
 EVENT = 'specialist_message_approved'
 MAX_OUTPUT_TOKENS = 256
 TIMEOUT_SECONDS = 25
@@ -60,6 +61,9 @@ class SpecialistTurn(Input):
     message: str = Field(min_length=2, max_length=1200)
     request_key: str = Field(pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
     terms_confirmed: StrictBool
+    conversation_id: str | None = Field(default=None, pattern=r'^conversation_[a-f0-9]{16}$')
+    case_id: str | None = Field(default=None, pattern=r'^case_[a-f0-9]{16}$')
+    use_model: StrictBool = True
 
 
 class SpecialistReply(Input):
@@ -79,7 +83,8 @@ def _digest(request, provider):
 
 
 def require_permission(repository, request, provider, *, approval_id=None):
-    if (request.case_id or request.prompt_version != PROMPT_VERSION
+    if (request.prompt_version not in {PROMPT_VERSION, LEGACY_PROMPT_VERSION}
+            or (request.prompt_version == LEGACY_PROMPT_VERSION and request.case_id)
             or request.task != 'agent_conversation' or request.capability not in SPECIALISTS
             or not request.requested_by or not request.operation_key
             or not 1 <= request.max_output_tokens <= MAX_OUTPUT_TOKENS
@@ -90,17 +95,25 @@ def require_permission(repository, request, provider, *, approval_id=None):
     if not AccessService(repository.database).permits(principal, 'data:approve')[0]:
         raise PermissionError('The current account cannot approve AI conversation')
     row = repository.database.fetch_one("""SELECT id,detail_json FROM audit_log
-        WHERE case_id IS NULL AND actor=? AND event_type=?
+        WHERE case_id IS ? AND actor=? AND event_type=?
         AND json_extract(detail_json,'$.operation')=?""",
-        (request.requested_by, EVENT, request.operation_key))
+        (request.case_id, request.requested_by, EVENT, request.operation_key))
     if row and approval_id in (None, row['id']):
         saved = read_json(row['detail_json'])
+        if request.prompt_version == PROMPT_VERSION:
+            from saqr.storage.specialist_conversations import SpecialistConversations
+            thread = SpecialistConversations(repository).owned(request.requested_by, saved['conversation_id'], capability=request.capability)
+            if thread['case_id'] != request.case_id:
+                raise PermissionError('The conversation case changed before dispatch.')
+            if request.case_id:
+                from saqr.controls.operations import actor_for
+                actor_for(repository, request.case_id, request.requested_by)
         if saved['digest'] == _digest(request, provider) and datetime.fromisoformat(saved['expires_at']) > datetime.now(UTC):
             return {'id':row['id'], 'source_digest':saved['digest']}
     raise PermissionError('This exact specialist message has no current model-processing permission')
 
 
-def turn(repository, model, actor, payload):
+def _language_turn(repository, model, actor, payload):
     if not payload.terms_confirmed:
         raise PermissionError('Review where your message goes before sending it to AI')
     access = AccessService(repository.database)
@@ -130,18 +143,19 @@ def turn(repository, model, actor, payload):
         raise ValueError('This chat turn is too long. Shorten the current message.')
     request = ModelRequest(
         task='agent_conversation', capability=capability, prompt=prompt,
-        response_schema=SpecialistReply.model_json_schema(), requested_by=actor,
+        response_schema=SpecialistReply.model_json_schema(), requested_by=actor, case_id=payload.case_id,
         operation_key=operation, prompt_version=PROMPT_VERSION,
         timeout_seconds=TIMEOUT_SECONDS, max_output_tokens=MAX_OUTPUT_TOKENS,
     )
     database = repository.database
     with database.transaction() as connection:
         RuntimeControl(database).require_accepting(connection)
-        if connection.execute("""SELECT 1 FROM audit_log WHERE case_id IS NULL AND actor=? AND event_type=?
-            AND json_extract(detail_json,'$.operation')=?""", (actor, EVENT, operation)).fetchone():
+        if connection.execute("""SELECT 1 FROM audit_log WHERE case_id IS ? AND actor=? AND event_type=?
+            AND json_extract(detail_json,'$.operation')=?""", (payload.case_id, actor, EVENT, operation)).fetchone():
             raise ValueError('This message was already submitted. Check usage before sending again.')
-        repository._audit(connection, None, actor, EVENT, {
+        repository._audit(connection, payload.case_id, actor, EVENT, {
             'operation': operation, 'digest': _digest(request, model.binding_id),
+            'conversation_id': payload.conversation_id,
             'expires_at': (datetime.now(UTC) + timedelta(seconds=60)).isoformat(),
         })
     response = model.complete(request, operation_key=operation, origin='case_assistance')
@@ -149,7 +163,100 @@ def turn(repository, model, actor, payload):
     try:
         result = SpecialistReply.model_validate(response.content)
     except ValidationError as error:
-        model.record_outcome(None, attribution, 'failed', error)
+        model.record_outcome(payload.case_id, attribution, 'failed', error)
         raise ValueError('The AI reply could not be read. The request usage is saved.') from error
-    model.record_outcome(None, attribution, 'succeeded')
-    return {**result.model_dump(), 'provider':response.provider, 'model':response.model_id}
+    model.record_outcome(payload.case_id, attribution, 'succeeded')
+    return {**result.model_dump(), 'provider':response.provider, 'model':response.model_id,
+            'model_call_id':attribution.get('attempt_id')}
+
+
+def turn(repository, model, actor, payload):
+    """Keep the same owner-private conversation through local case creation."""
+    from saqr.storage.specialist_conversations import SpecialistConversations
+    RuntimeControl(repository.database).require_accepting()
+    if payload.use_model and not payload.terms_confirmed:
+        raise PermissionError('Review where your message goes before sending it to AI')
+    chats = SpecialistConversations(repository)
+    ident, turn_id, history = chats.begin(actor, payload.capability, payload.message, payload.request_key,
+                                         payload.conversation_id, payload.case_id)
+    if not payload.conversation_id and not payload.case_id:
+        history = [message.model_dump() for message in payload.history]
+    try:
+        thread = chats.owned(actor, ident)
+        setup = _scope_reply(repository, model, actor, thread, payload.message)
+        contextual = None if setup else _contact_reply(repository, actor, thread, payload.message)
+        if setup:
+            result = {'intent':'sourcing', 'reply':None, 'research_setup':setup,
+                      'provider':'local', 'model':None, 'shareable':False}
+        elif contextual is not None:
+            result = {'intent':'conversation', 'reply':contextual, 'provider':'local', 'model':None, 'shareable':False}
+        elif payload.use_model:
+            if any(len(item['text']) > 1200 for item in history):
+                raise ValueError('The saved request exceeds this chat’s context bound. Its full text is retained; use the native Research tools for that request.')
+            result = _language_turn(repository, model, actor,
+                payload.model_copy(update={'conversation_id':ident, 'case_id':thread['case_id'],
+                    'history': [ChatMessage.model_validate(item) for item in history]}))
+        else:
+            import re
+            text = payload.message.casefold().strip(' .!?')
+            greeting = re.match(r'(?:hi|hello|hey)\b|how (?:are|r) (?:you|u)\b', text)
+            acknowledgement = re.fullmatch(r'thanks|thank you|ok|okay|got it', text)
+            reply = ('Hi! What would you like to talk about or source?' if greeting else
+                     'You’re welcome. We can continue here.' if acknowledgement else
+                     'Your message is saved in this conversation. Connect the AI service for a conversational reply, '
+                     'or describe the product or service you want to source.')
+            result = {'intent': 'conversation', 'reply': reply, 'provider': 'local', 'model': None}
+        def check_contact():
+            if _contact_reply(repository, actor, thread, payload.message) != contextual:
+                raise ValueError('The checked contacts changed before publication. Ask again using the current sources.')
+        chats.finish(actor, ident, turn_id, result,
+                     local=not payload.use_model or contextual is not None or setup is not None,
+                     publish_check=check_contact if contextual is not None else None)
+        return {**result, 'conversation': chats.project(actor, ident)}
+    except Exception as error:
+        chats.fail(ident, turn_id, error)
+        try:
+            error.conversation = chats.project(actor, ident)
+        except PermissionError:
+            pass  # A revoked owner must not receive the failed transcript either.
+        raise
+
+
+def _scope_reply(repository, model, actor, thread, message):
+    """A native pending question can consume a valid answer without hijacking small talk."""
+    if thread['capability'] != 'research' or not thread['case_id']:
+        return None
+    from saqr.workflows import research_chat, research_event
+    current = research_chat.project(repository, thread['case_id'], model, actor)
+    if not current:
+        return None
+    date_answer = current['awaiting_event_date'] and (
+        research_event.exact_date(message) or research_event.date_is_open(message))
+    area_answer = not current['area'] and research_chat._area(message)
+    if date_answer or area_answer:
+        return research_chat.reply(repository, thread['case_id'], model, actor, message, require_current_actor=True)
+    return None
+
+
+def _contact_reply(repository, actor, thread, message):
+    """Read checked native contacts locally; never copy source records into model chat history."""
+    import re
+    if thread['capability'] != 'research' or not re.search(r'\b(?:contacts?|cintact|email|phone|whatsapp)\b', message, re.I):
+        return None
+    # Advice about contacting is ordinary conversation. Only a direct details question reads records.
+    if not re.fullmatch(r"(?:what(?:s| is| are|'s)|show me|give me|can you (?:show|give) me|how (?:can|do) i (?:contact|reach))?\s*(?:(?:their|its|them|the supplier(?:s|'s)?)\s*)?(?:contacts?|cintact|email|phone|whatsapp)?(?:\s+(?:details|info|information|address|number))?[?.! ]*", message.strip(), re.I):
+        return None
+    if not thread['case_id']:
+        return 'Tell me which suppliers you mean, or open their saved Research case.'
+    from saqr.workflows import research_online
+    view = repository.get_case_view(thread['case_id'])
+    online = research_online.project(repository, view, actor)
+    sources = [source for source in (online or {}).get('sources', []) if source['kind'] in {'supplier','register'}]
+    if not sources:
+        return 'There are no checked supplier contacts in this case yet. The sources and any required next step are in Research details.'
+    lines=[]
+    for source in sources[:6]:
+        contact = (source.get('comparison') or {}).get('contact') or (source.get('registry_detail') or {}).get('contacts') or {}
+        details = ' · '.join(str(contact[key]) for key in ('email','phone') if contact.get(key))
+        lines.append(f"- {source['name']} · {details or 'No email or phone in the checked page. Use Supplier page in the comparison.'}")
+    return '\n'.join(lines)

@@ -145,7 +145,7 @@ test('a partial run shows the lead and count in chat, keeping the verbatim sourc
  assert.match(chat,/Example Bakery/);assert.match(chat,/Source review incomplete · 12 of 14/);
  assert.match(chat,/Branded cupcakes for Abu Dhabi/);
  assert.match(chat,/id="research-fresh-form"[^>]*data-research-entry/);
- assert.match(chat,/aria-label="Send message"/);assert.match(chat,/Ask about these suppliers or enter a new sourcing request/);
+ assert.match(chat,/aria-label="Send message"/);assert.match(chat,/Continue this conversation/);
  assert.match(chat,/Explore the evidence/);
  assert.match(chat,/Start a fresh search/);
  assert.doesNotMatch(chat,/Raw source text|earlier.*charge|0\.065032/i);

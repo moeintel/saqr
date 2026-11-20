@@ -14,14 +14,17 @@ class BuyerModel(AccountedModelService):
         return None
 
     def complete(self, request, *, operation_key, origin='case_assistance', reservation_id=None):
-        from saqr.workflows.specialist_chat import PROMPT_VERSION
-        if (not request.case_id and request.prompt_version == PROMPT_VERSION
+        from saqr.workflows.specialist_chat import PROMPT_VERSION, LEGACY_PROMPT_VERSION
+        if (not request.case_id and request.prompt_version in {PROMPT_VERSION, LEGACY_PROMPT_VERSION}
                 and request.requested_by == ACTOR and request.task == 'agent_conversation'):
             return super().complete(request, operation_key=operation_key, origin=origin,
                                     reservation_id=reservation_id)
         if not request.case_id or self.execution_blocker(case_id=request.case_id, task=request.task):
             raise ModelUnavailable('This local AI connection is available for buyer-created cases.',
                                    attribution={'not_sent': True})
+        if request.prompt_version == PROMPT_VERSION and request.task == 'agent_conversation':
+            return super().complete(request, operation_key=operation_key, origin=origin,
+                                    reservation_id=reservation_id)
         if request.task == 'agent_conversation' and request.capability not in {'brief', 'qualification', 'comparison'}:
             raise ModelUnavailable('Use the Engage supplier thread to review replies and save drafts.',
                                    attribution={'not_sent': True})

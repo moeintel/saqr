@@ -41,7 +41,7 @@ async function request(path, options = {}) {
       : typeof payload?.detail === "string"
         ? payload.detail
         : `Request failed (${response.status}).`;
-    throw Object.assign(new Error(detail), {status: response.status, code: payload?.code, aiAssistance: payload?.ai_assistance});
+    throw Object.assign(new Error(detail), {status: response.status, code: payload?.code, aiAssistance: payload?.ai_assistance, conversation:payload?.conversation});
   }
   return payload;
 }
@@ -170,6 +170,8 @@ export const api = {
   refineOnlineSearch: (id, body) => send(`${casePath(id)}/agents/research/chat/refine`, body),
   saveOnlineLead: (id, body) => send(`${casePath(id)}/agents/research/chat/lead`, body),
   specialistMessage: body => send('/api/specialists/chat', body),
+  specialistConversation: (id,before=null) => request(queryPath(`/api/specialists/conversations/${encodeURIComponent(id)}`,{before})),
+  specialistConversations: (before=null) => request(queryPath('/api/specialists/conversations',{capability:'research',before})),
   replyToResearchChat: (id, body) => send(`${casePath(id)}/agents/research/chat/reply`, body),
   approveResearchChat: (id, body) => send(`${casePath(id)}/agents/research/chat/start`, body),
   authorizeResearchCollection: (id, body) => send(`${casePath(id)}/agents/research/collection-jobs`, body),

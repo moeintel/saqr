@@ -261,8 +261,8 @@ class AccountedModelService:
                 exc.attribution = {**unsent, **getattr(exc, 'attribution', {})}
                 raise
             return self._recorded(request, operation_key=operation_key, origin=origin, reservation=reservation_id)
-        from saqr.workflows.specialist_chat import PROMPT_VERSION, MAX_MESSAGE_COST_AED
-        if request.case_id is None and request.prompt_version == PROMPT_VERSION:
+        from saqr.workflows.specialist_chat import PROMPT_VERSION, LEGACY_PROMPT_VERSION, MAX_MESSAGE_COST_AED
+        if request.prompt_version in {PROMPT_VERSION, LEGACY_PROMPT_VERSION}:
             if self.kind == 'live':
                 try:
                     maximum = request_cost(request, configured_prices())
@@ -270,7 +270,8 @@ class AccountedModelService:
                     raise ModelUnavailable(str(exc), attribution=unsent) from exc
                 if maximum > MAX_MESSAGE_COST_AED:
                     raise ModelUnavailable('This reply exceeds the approved specialist chat limit', attribution=unsent)
-            return self._recorded(request, operation_key=operation_key, origin=origin)
+            if request.case_id is None:
+                return self._recorded(request, operation_key=operation_key, origin=origin)
         return _with_budget(self, request, repository=self.repository, operation_key=operation_key)
 
     def _validate(self, request, operation_key):
