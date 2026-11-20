@@ -16,6 +16,11 @@ class SourcingEntry:
 
     def create(self, payload, actor, *, local_fixture_intake=False):
         payload = SourcingCreate.model_validate(payload).model_dump(mode='json')
+        # Older creation receipts keep their exact original fingerprint.
+        if not payload['retain_conversation']:
+            payload.pop('retain_conversation')
+        if payload['conversation_id'] is None:
+            payload.pop('conversation_id')
         digest = json_digest(payload)
         with self.database.transaction() as con:
             actor = actor_for(self.repository, explicit=actor)
@@ -35,6 +40,13 @@ class SourcingEntry:
                 return old['case_id']
             if local_fixture_intake and con.execute('SELECT state FROM runtime_control WHERE id=1').fetchone()['state'] != 'accepting':
                 raise AdmissionDenied('The local workspace is paused. Keep your wording and try again after it resumes.')
+            conversation_id = payload.get('conversation_id')
+            if conversation_id:
+                from saqr.storage.specialist_conversations import SpecialistConversations
+                thread = SpecialistConversations(self.repository).owned(actor, conversation_id,
+                    capability=payload['entry_capability'], connection=con)
+                if thread['case_id']:
+                    raise BriefConflict('Continue this conversation in its saved case instead of creating a second case.')
             goal = payload['goal']
             from saqr.contracts.roles import OWNERS
             # These empty legacy storage fields are compatibility placeholders, never facts.
@@ -46,6 +58,16 @@ class SourcingEntry:
                 completion={}, requirements=[], unresolved=[], entry_agent=OWNERS[payload['entry_capability']],
                 entry_capability=payload['entry_capability'], _connection=con)
             AccessService(self.database).grant_case(actor, case_id, 'owner', granted_by=actor, connection=con)
+            if payload.get('retain_conversation'):
+                from saqr.storage.specialist_conversations import SpecialistConversations
+                chats = SpecialistConversations(self.repository)
+                conversation_id = conversation_id or chats.create(con, actor, payload['entry_capability'])
+                chats.attach(con, actor, conversation_id, case_id, payload['entry_capability'])
+                from saqr.storage.repository import new_id
+                con.execute('''INSERT INTO specialist_chat_turns
+                    (id,conversation_id,case_context_id,request_key,message,intent,status,created_at)
+                    VALUES (?,?,?,?,?,'sourcing','local',?)''',
+                    (new_id('chat_turn'), conversation_id, case_id, payload['request_key'], goal, utc_now()))
             self.brief.initialize(con, case_id, goal, actor)
             con.execute('UPDATE working_briefs SET initial_attachment_count=?,input_state=? WHERE case_id=?',
                         (payload['initial_attachment_count'], 'awaiting_inputs' if payload['has_initial_attachments'] else 'ready', case_id))

@@ -158,12 +158,12 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     }
     return results;
   }
-  async function start(goal,files=[],stage=null,intent='brief_only',source='entry',beforeOpen){
+  async function start(goal,files=[],stage=null,intent='brief_only',source='entry',beforeOpen,conversation={}){
     if(files.length>8||[...files].some(file=>file.size>25*1024*1024))throw new Error('Choose up to 8 documents, no larger than 25 MB each.');
-    const signature=JSON.stringify([goal,intent,stage,[...files].map(f=>[f.name,f.size,f.lastModified])]);
+    const signature=JSON.stringify([goal,intent,stage,[...files].map(f=>[f.name,f.size,f.lastModified]),conversation]);
     if(entrySignature!==signature){if(savedId)throw new Error('The previous case is saved. Open it to finish its inputs before starting another.');startKey=key();entrySignature=signature;}
     onWork('Saving your first message');
-    const created=await api.createSourcing({goal,entry_capability:stage||'brief',entry_intent:stage&&stage!=='brief'?'specialist_task':intent,request_key:startKey,has_initial_attachments:files.length>0,initial_attachment_count:files.length});
+    const created=await api.createSourcing({goal,entry_capability:stage||'brief',entry_intent:stage&&stage!=='brief'?'specialist_task':intent,request_key:startKey,has_initial_attachments:files.length>0,initial_attachment_count:files.length,...conversation});
     savedId=created.id;onWork('Case saved · opening your conversation',created.id);
     beforeOpen?.(created.id);
     await openCase(created.id,stage?`agent-${stage}`:'agent-brief',false,null,null,{deferCaseList:stage==='research'});

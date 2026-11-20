@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-20",
+  "base": "093de34cfde5596f037b692dc88f3d9a863ba5e1",
+  "authorization": "User requested a fundamental fix for disappearing casual chat and split Research panels, preserving existing work.",
+  "scope": [
+    "Durable owner-private conversation and atomic native case attachment",
+    "One Research composer before and after case save",
+    "Native saved history, explicit paging and recent unattached chats",
+    "Native pending-scope answers and local checked-contact replies",
+    "Case-bound AI accounting and retained failures without automatic retry",
+    "Affected current architecture, runbook, status, native guide and Settings help"
+  ],
+  "excluded": [
+    "Proposal, branding and architecture style locks",
+    "Retrieval method or default changes",
+    "New collection or model allowance",
+    "Supplier dispatch, purchases and private external sharing",
+    "Reconstruction of plaintext discarded by the old browser-only chat"
+  ],
+  "preservation": "The confirmed baseline remains in the base Git commit. Development and browser validation use an isolated checkout and disposable data; no user store is used for tests.",
+  "migration": "039_specialist_conversations adds two tables; existing records, permissions, limits and usage are not rewritten.",
+  "verification": {
+    "focused_backend": "51 passed, including buyer-only storage without AI data-approval authority",
+    "web": "1267 passed; syntax and production build passed",
+    "browser": "Earlier casual messages remain after native case save. Frame bounds and page scroll identical before/after. Offline disposable app only.",
+    "full_backend": "Four isolated file groups running; groups 1 and 2 passed (877; 875 plus two skips).",
+    "migration_rehearsal": {
+      "original_tables": 111,
+      "unchanged_existing_tables": 111,
+      "cases_retained": 117,
+      "new_tables": [
+        "specialist_chat_turns",
+        "specialist_conversations"
+      ]
+    },
+    "browser_frame_before_after": {
+      "x": 351.5,
+      "y": 43.1875,
+      "width": 786,
+      "height": 414.796875,
+      "page_scroll_y": 428.5
+    }
+  },
+  "deployment": "Not yet promoted to the running workspace. Controlled backup and owner exit required."
+}

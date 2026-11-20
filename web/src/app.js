@@ -1,3 +1,4 @@
+import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
 import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js';
 import {createEngageInbox} from './engage/inbox.js';
 import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261108-fit-canvas-r5';
@@ -25,7 +26,7 @@ import { api, setAuthenticationHandler, invalidateAuthentication } from "./api.j
 import { mountAuthGate, signOut, removePrivateOverlays } from './auth.js?v=20261020-local-login';
 import { researchSource, researchActivity, researchAllowance, researchPending, syncResearchPlan } from "./agents/research.js?v=20261011-icon-placement";
 import { deliveryAreaUndecided } from "./agents/research-chat.js";
-import { prepareSavedDiscovery, researchRequestGoal, resolveResearchMessage, startSavedResearch } from "./agents/research-discovery.js";
+import { prepareSavedDiscovery, researchRequestGoal, startSavedResearch } from "./agents/research-discovery.js";
 import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob, renderAdvisorySource, renderSpecialistSearch } from "./agents/workspace.js?v=20261017-command-final";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
 import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261108-descriptive-headings";
@@ -132,8 +133,8 @@ const savePreference = (key, value) => {
   catch { preferenceWarning = "Could not save this preference. It will last for this session only."; return false; }
 };
 function directoryDefaults(){return {kind:'Suppliers',query:'',offset:0,items:[],loaded:false,loading:false,review:'all',pageSize:50,sort:'updated',direction:'desc',dataClass:'recorded',summary:null,total:null,editing:null,notice:'',error:'',template:null,history:null};}
-const researchIntakeTurns = new Map();
-let researchChatAiEnabled = false;
+let researchDraftConversation = null;
+let researchConversationLoad = 0;
 const state = {
   agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, specialistChats: {}, researchHandoff: null, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, healthRecoveryPending:false, cases: [], current: null, page: "about", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
@@ -173,8 +174,8 @@ let aiSetup;
 let workspaceAi;
 let engageInbox;
 function clearAuthenticatedScreen() {
-  researchIntakeTurns.clear();
-  researchChatAiEnabled = false;
+  researchDraftConversation = null;
+  researchConversationLoad += 1;
   engageInbox?.stop();
   parkSourcingEntry();
   goalFirst?.clear();
@@ -427,9 +428,6 @@ function renderNavigation() {
 
 function bindAgentPersonas() {
   document.addEventListener('keydown',event=>sendOnEnter(event,state.busy));
-  document.addEventListener('change', event => {
-    if (event.target.matches('[data-research-chat-ai]')) researchChatAiEnabled = event.target.checked;
-  });
   const dialog=$('agent-persona-dialog');
   document.addEventListener('click',async event=>{
     const opener=event.target.closest('[data-agent-persona]');
@@ -740,7 +738,7 @@ function showAgentSelectedFiles(input) {
 function restoreAgentStartDraft() {
   const form=$('agent-direct-form');
   if(form?.hasAttribute('data-specialist-entry'))specialistTranscript(form);
-  if(form?.hasAttribute('data-research-entry'))renderResearchIntakeTurns(form.closest('.explore-chat-layout'), null);
+  if(form?.hasAttribute('data-research-entry')){renderResearchIntakeTurns(form.closest('.explore-chat-layout'), null);void restoreResearchConversation(form.closest('.explore-chat-layout'));}
   const query=$('agent-conversation-search');
   if(query){query.value=state.agentConversationQueries[state.deskAgent]||'';filterAgentConversations(query);}
   if(!form)return;
@@ -775,13 +773,15 @@ function focusResearchComposer(viewport) {
   }
 }
 function openResearchDraft() {
-  if (state.busy) return;
-  if ($('agent-start-message')?.closest('[data-research-entry]') && state.agentEntry==='new') {
-    focusResearchComposer();
-    return;
-  }
-  return openAgentConversations('research',{entry:'new'});
+  if(state.busy||!canNavigate())return;
+  researchDraftConversation=null;researchConversationLoad+=1;
+  delete state.agentStartDrafts.research;
+  try{window.sessionStorage.removeItem('saqr.researchConversation:'+state.session.principal.id);}catch{}
+  const pending=openAgentConversations('research',{entry:'new',resetDraft:true});
+  delete state.agentStartDrafts.research;
+  return pending;
 }
+
 function focusAgentWorkspace({reveal=false}={}) {
   const panel=$('command-agent-panel');
   const target=panel?.closest?.('.agent-orbit-viewport[data-agent-view=workspace]')||panel;
@@ -814,89 +814,132 @@ function specialistTranscript(form) {
   return chat;
 }
 
+function renderRecentResearchChats(page) {
+  return page.conversations.map(thread=>`<button class="button button-secondary" type="button" data-research-resume="${escape(thread.id)}">${escape(thread.title)}</button>`).join('')+
+    (page.next_before?`<button class="button button-secondary" type="button" data-research-more="${escape(page.next_before)}">Earlier chats</button>`:'');
+}
+function researchConversation(caseId=null) {
+  return caseId ? state.current?.id===caseId ? state.current.specialist_chats?.research : null : researchDraftConversation;
+}
+function rememberResearchConversation(thread) {
+  if(thread.case_id && state.current?.id===thread.case_id) {
+    state.current.specialist_chats ??= {};
+    state.current.specialist_chats.research=thread;
+  } else if(!thread.case_id) researchDraftConversation=thread;
+  try {
+    const key='saqr.researchConversation:'+state.session.principal.id;
+    if(thread.case_id) window.sessionStorage.removeItem(key);
+    else window.sessionStorage.setItem(key,thread.id);
+  } catch { /* Native Recent chats remains available without browser storage. */ }
+}
+async function restoreResearchConversation(root) {
+  const epoch=++researchConversationLoad;
+  try {
+    let ident=researchDraftConversation?.id;
+    if(!ident)try{ident=window.sessionStorage.getItem('saqr.researchConversation:'+state.session.principal.id);}catch{}
+    if(ident) {
+      const thread=await api.specialistConversation(ident);
+      if(epoch!==researchConversationLoad||!root.isConnected)return;
+      if(thread.case_id){await openCase(thread.case_id,'agent-research',false);return;}
+      researchDraftConversation=thread;
+      renderResearchIntakeTurns(root,null);
+    }
+    const recent=await api.specialistConversations();
+    if(epoch!==researchConversationLoad||!root.isConnected)return;
+    const slot=root.querySelector('[data-research-recent]');
+    if(slot)slot.innerHTML=renderRecentResearchChats(recent)||'<p class="small-note">Your conversations are saved here from the first message.</p>';
+  } catch(error) {
+    if(epoch!==researchConversationLoad||!root.isConnected)return;
+    const slot=root.querySelector('[data-research-recent]');
+    if(slot)slot.textContent='Conversation history could not be loaded. '+error.message;
+  }
+}
 function renderResearchIntakeTurns(root, caseId) {
   const transcript = root?.querySelector('[data-research-intake-replies]');
   if (!transcript) return null;
-  const ai = root.querySelector('[data-research-chat-ai]');
-  if (ai) ai.checked = researchChatAiEnabled;
-  const values = state.preferences?.values;
-  const form = root.querySelector('[data-research-entry]');
-  const turns = researchIntakeTurns.get(caseId) || [];
-  transcript.innerHTML = turns.map(({message, reply, suggestion}, index) => {
-    const action = suggestion && form && index === turns.length - 1
-      ? `<div class="chat-actions"><button type="submit" form="${form.id}" value="confirm-research-topic"
-          class="button button-secondary" formnovalidate>Search suppliers</button></div>` : '';
-    return renderMessage('research', values, formatReply(message), {buyer:true}) +
-      renderMessage('research', values, formatReply(reply) + action);
-  }).join('');
+  const thread=researchConversation(caseId), values=state.preferences?.values;
+  const before=root.querySelector('[data-research-history="before"]');
+  if(before)before.innerHTML=renderResearchHistory(thread,values,{phase:'before'});
+  transcript.innerHTML=renderResearchHistory(thread,values,{phase:caseId?'after':'all',formId:caseId?'research-fresh-form':'agent-direct-form'});
   return transcript;
 }
-
-function finishResearchReply(form, layout, caseId, message, result) {
-  const turns = researchIntakeTurns.get(caseId) || [];
-  researchIntakeTurns.set(caseId, [...turns.slice(-3), {message, ...result}]);
-  const transcript = renderResearchIntakeTurns(layout, caseId);
-  transcript.parentElement.scrollTop = transcript.parentElement.scrollHeight;
-  form.querySelector('.form-error').hidden = true;
-  const field = form.elements.message || form.elements.description;
-  field.value = '';
-  markComposerUnsaved(form);
-  sizeChatInput(field);
-  field.focus({preventScroll:true});
+function finishResearchReply(form, layout, caseId, result) {
+  rememberResearchConversation(result.conversation);
+  const scroll=layout.querySelector('.conversation-messages'),top=scroll.scrollTop;
+  const follow=scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<64;
+  renderResearchIntakeTurns(layout,caseId);
+  scroll.scrollTop=follow?scroll.scrollHeight:top;
+  form.querySelector('.form-error').hidden=true;
+  const field=form.elements.message||form.elements.description;
+  if(field.value.trim()===result.conversation.turns.at(-1)?.message)field.value='';
+  markComposerUnsaved(form);sizeChatInput(field);
+  if(form.contains(document.activeElement)||document.activeElement===document.body)field.focus({preventScroll:true});
 }
 
 async function startResearchRequest(form, button, message, files=[]) {
-  if (state.busy) return;
-  const caseId = form.id === 'research-fresh-form' ? state.current.id : null;
-  const layout = form.closest('.explore-chat-layout');
-  const record = caseId ? state.current : null;
-  const confirmed = button?.value === 'confirm-research-topic'
-    ? researchIntakeTurns.get(caseId)?.at(-1)?.suggestion : '';
-  if (button?.value === 'confirm-research-topic' && !confirmed) return;
-  const goal = confirmed ? `Find suppliers for ${confirmed}` : researchRequestGoal(message);
-  if (!goal) {
-    const ask = researchChatAiEnabled && state.health?.model_configured === true
-      ? text => api.specialistMessage({capability:'research', message:text, history:[],
-          request_key:crypto.randomUUID(), terms_confirmed:true})
-      : undefined;
-    if (!ask) {
-      finishResearchReply(form, layout, caseId, message, await resolveResearchMessage(message, {record}));
-      return;
-    }
-    await mutation(button, form, async () => {
-      const result = await resolveResearchMessage(message, {record, ask});
-      if (form.isConnected) finishResearchReply(form, layout, caseId, message, result);
+  if(state.busy)return;
+  researchConversationLoad+=1;
+  const caseId=form.id==='research-fresh-form'?state.current.id:null;
+  const layout=form.closest('.explore-chat-layout'), record=caseId?state.current:null;
+  const thread=researchConversation(caseId);
+  const confirmed=button?.value==='confirm-research-topic'?thread?.turns.at(-1):null;
+  if(button?.value==='confirm-research-topic'&&!confirmed)return;
+  // Keep the exact buyer wording. The native workflow owns scope and search authority.
+  const goal=confirmed?.message|| (researchRequestGoal(message)?message:'');
+  if(!goal) {
+    await mutation(button,form,async()=>{
+      const pending=layout.querySelector('[data-research-entry-pending]');
+      pending.innerHTML=renderMessage('research',state.preferences?.values,formatReply(message),{buyer:true})+renderPending('Replying…','research',state.preferences?.values);
+      pending.hidden=false;
+      try {
+        if(form.dataset.chatMessage!==message){form.dataset.chatMessage=message;form.dataset.chatRequest=crypto.randomUUID();}
+        const result=await api.specialistMessage({capability:'research',message,
+          conversation_id:thread?.id||null,case_id:caseId,request_key:form.dataset.chatRequest,
+          terms_confirmed:true,use_model:state.health?.model_configured===true});
+        if(form.isConnected){finishResearchReply(form,layout,caseId,result);delete form.dataset.chatRequest;delete form.dataset.chatMessage;}
+        if(result.research_setup&&caseId){await checkSavedResearch(caseId,result.research_setup);await refreshCurrent({deferCaseList:true});}
+      } catch(error) {
+        if(error.conversation&&form.isConnected){
+          finishResearchReply(form,layout,caseId,error);
+          if(caseId)await refreshCurrent({deferCaseList:true});
+        }
+        if(/case operating budget|approved specialist chat limit/i.test(error.message))error.message='AI reply paused. Review the operating allowance in Working limits on the right. Your message is saved.';
+        throw error;
+      } finally {pending.hidden=true;pending.replaceChildren();}
+    },{conversation:true});
+    return;
+  }
+  if(caseId) {
+    await mutation(button,form,async()=>{
+      if(record.research_chat) {
+        const setup=await api.replyToResearchChat(caseId,{message:goal});
+        await checkSavedResearch(caseId,setup);
+      } else {
+        const saved=record.research?.state;
+        await api.prepareResearch(caseId,{message:goal,region_suggestion:'',
+          max_requests:saved?.limits?.max_requests??20,minutes:saved?.initial_minutes??30,request_key:crypto.randomUUID()});
+      }
+      form.elements.message.value='';delete form.dataset.unsaved;
+      await refreshCurrent({deferCaseList:true});
     });
     return;
   }
   let savedCaseId;
-  await mutation(button, form, async () => {
-    if (goal.length > 4000) throw new Error('Keep your research request under 4,000 characters.');
-    const viewport = researchViewport(layout);
-    const pending = layout.querySelector('[data-research-entry-pending]');
-    const values = state.preferences?.values;
-    pending.innerHTML = renderMessage('research',values,formatReply(confirmed || message),{buyer:true}) +
-      renderPending('Starting research…','research',values);
-    pending.hidden = false;
-    pending.parentElement.scrollTop = pending.parentElement.scrollHeight;
+  await mutation(button,form,async()=>{
+    if(goal.length>4000)throw new Error('Keep your research request under 4,000 characters.');
+    const viewport=researchViewport(layout),pending=layout.querySelector('[data-research-entry-pending]');
+    pending.innerHTML=renderMessage('research',state.preferences?.values,formatReply(goal),{buyer:true})+renderPending('Checking saved knowledge…','research',state.preferences?.values);
+    pending.hidden=false;
     try {
       await goalFirst.start(goal,files,'research','specialist_task','specialist',id=>{
-        savedCaseId = id;
-        state.researchHandoff = {id,...viewport};
-      });
-      if (savedCaseId) researchIntakeTurns.delete(caseId);
-      if (form.id==='agent-direct-form' && state.page==='case') {
-        delete state.agentStartDrafts.research;
-      }
-    } finally {
-      pending.hidden = true;
-      pending.replaceChildren();
-    }
+        savedCaseId=id;state.researchHandoff={id,...viewport};
+      },{retain_conversation:true,...(thread?.id?{conversation_id:thread.id}:{})});
+      if(savedCaseId){researchDraftConversation=null;try{window.sessionStorage.removeItem('saqr.researchConversation:'+state.session.principal.id);}catch{}}
+      if(form.id==='agent-direct-form'&&state.page==='case')delete state.agentStartDrafts.research;
+    } finally {pending.hidden=true;pending.replaceChildren();}
   });
-  if (form.isConnected) (form.elements.message||form.elements.description)?.focus({preventScroll:true});
-  else if (savedCaseId&&state.current?.id===savedCaseId&&state.tab==='agent-research'&&document.activeElement===document.body) {
-    focusResearchComposer();
-  }
+  if(form.isConnected)(form.elements.message||form.elements.description)?.focus({preventScroll:true});
+  else if(savedCaseId&&state.current?.id===savedCaseId&&state.tab==='agent-research'&&document.activeElement===document.body)focusResearchComposer();
 }
 
 async function specialistIntake(form, button, message, files=[]) {
@@ -1026,10 +1069,10 @@ async function showAgentRoster() {
   $('agent-roster-heading')?.focus({preventScroll:true});
   if(!transition)desk.querySelector('.command-specialists')?.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
 }
-async function openAgentConversations(stage,{reveal=false,entry='lobby'}={}) {
+async function openAgentConversations(stage,{reveal=false,entry='lobby',resetDraft=false}={}) {
   if(!canNavigate())return;
   const viewport = stage==='research'&&stage===state.deskAgent&&entry==='new' ? researchViewport() : null;
-  saveAgentStartDraft();const epoch=++state.openEpoch;
+  saveAgentStartDraft();if(resetDraft)delete state.agentStartDrafts[stage];const epoch=++state.openEpoch;
   const transition=stage!==state.deskAgent?await foldAgentWorkspace({target:stage}):null;
   try {
     if(epoch!==state.openEpoch)return;
@@ -2626,7 +2669,7 @@ function captureView() {
   const active = document.activeElement;
   return {
     scrollY: window.scrollY,
-    conversationDrafts: ['agent-conversation-form','research-prepare-form','research-chat-reply','research-fresh-form'].map(id=>$(id)).filter(form=>form?.elements?.message).map(form=>({id:form.id,message:form.elements.message.value,requestKey:form.dataset.requestKey,unsaved:form.dataset.unsaved,otherDirty:composerOtherEdits(form)||Boolean(state.dirty&&(!composerEdits.has(form)||composerEdits.get(form).epoch!==state.editEpoch||composerEdits.get(form).otherDirty)),limits:Object.fromEntries(['max_requests','minutes'].filter(name=>form.elements[name]).map(name=>[name,form.elements[name].value]))})),
+    conversationDrafts: ['agent-conversation-form','research-prepare-form','research-chat-reply','research-fresh-form'].map(id=>$(id)).filter(form=>form?.elements?.message).map(form=>({id:form.id,message:form.elements.message.value,requestKey:form.dataset.requestKey,chatRequest:form.dataset.chatRequest,chatMessage:form.dataset.chatMessage,unsaved:form.dataset.unsaved,otherDirty:composerOtherEdits(form)||Boolean(state.dirty&&(!composerEdits.has(form)||composerEdits.get(form).epoch!==state.editEpoch||composerEdits.get(form).otherDirty)),limits:Object.fromEntries(['max_requests','minutes'].filter(name=>form.elements[name]).map(name=>[name,form.elements[name].value]))})),
     researchScroll: $('research-conversation-scroll') ? {
       top:$('research-conversation-scroll').scrollTop,
       bottom:$('research-conversation-scroll').scrollHeight-$('research-conversation-scroll').scrollTop-$('research-conversation-scroll').clientHeight<48,
@@ -2656,6 +2699,7 @@ function restoreView(view) {
     const form=$(draft.id);if(!form)continue;form.elements.message.value=draft.message;
     for(const [name,value] of Object.entries(draft.limits||{}))if(form.elements[name])form.elements[name].value=value;
     if(draft.requestKey)form.dataset.requestKey=draft.requestKey;
+    if(draft.chatRequest){form.dataset.chatRequest=draft.chatRequest;form.dataset.chatMessage=draft.chatMessage;}
     if(draft.unsaved)adoptComposerDraft(form,draft.otherDirty);sizeChatInput(form.elements.message);
   }
   for(const node of $("tab-content").querySelectorAll("[data-research-select]")) node.checked = view.researchSelected?.includes(node.dataset.researchSelect) || false;
@@ -2726,7 +2770,7 @@ async function refreshAiSetup() {
   return true;
 }
 function aiSetupViewVersion(){return `${state.openEpoch}:${state.editEpoch}:${sourceReadIntent}:${state.tab}`;}
-async function mutation(button, container, operation) {
+async function mutation(button, container, operation, {conversation=false}={}) {
   if (state.busy) return;
   const unsaved = [...$("tab-content").querySelectorAll('[data-unsaved="true"]')];
   if (state.page === "case" && unsaved.some((node) => node !== container && !container?.contains(node))) {
@@ -2734,8 +2778,8 @@ async function mutation(button, container, operation) {
     return;
   }
   state.busy = true;
-  if(state.current?.goal_first)setGoalBusy(true);
-  const controls = [...$("tab-content").querySelectorAll("button,input,select,textarea")].map((node) => [node, node.disabled]);
+  if(state.current?.goal_first&&!conversation)setGoalBusy(true);
+  const controls = [...(conversation?container:$("tab-content")).querySelectorAll(conversation?"button":"button,input,select,textarea")].map((node) => [node, node.disabled]);
   controls.forEach(([node]) => { node.disabled = true; });
   const old = button?.textContent, chatSend=button?.classList?.contains('chat-send');
   if (button) { button.disabled = true; if(!chatSend)button.textContent = "Working…"; }
@@ -2757,11 +2801,12 @@ async function mutation(button, container, operation) {
     }
     if(state.current?.goal_first)briefWork?.fail();
     if(container?.id==='goal-chat-form'&&container.isConnected===false)container=$('goal-chat-form');
+    if(conversation&&container?.id&&container.isConnected===false)container=$(container.id)||container;
     showError(error, container);
   }
   finally {
     state.busy = false;
-    if(state.current?.goal_first)setGoalBusy(false);
+    if(state.current?.goal_first&&!conversation)setGoalBusy(false);
     if(!operationFailed&&state.current?.goal_first&&['goal-chat-form','goal-ai-form','goal-ai-editor-form'].includes(container?.id)) {
       const next=$('goal-ai-form')?.querySelector('input[name="terms"]')||$('goal-message');
       next?.focus({preventScroll:true});
@@ -2772,7 +2817,7 @@ async function mutation(button, container, operation) {
     if (button?.isConnected) { button.disabled = controls.find(([node])=>node===button)?.[1]??false; if(!chatSend)button.textContent = old; }
     if(['agent-conversation-form','research-prepare-form','research-chat-reply','research-fresh-form'].includes(container?.id)) {
       const composer=document.querySelector(`#${container.id} textarea[name="message"]`);
-      if(composer&&!composer.disabled)composer.focus({preventScroll:true});
+      if(composer&&!composer.disabled&&(!conversation||container.contains(document.activeElement)||document.activeElement===document.body))composer.focus({preventScroll:true});
     }
   }
 }
@@ -3187,7 +3232,7 @@ async function contentSubmit(event) {
     return;
   }
   if(form.id==='research-fresh-form') {
-    const message=String(data.get('message')||'').trim();
+    const message=event.submitter?.name==='suggestion'?event.submitter.value:String(data.get('message')||'').trim();
     await startResearchRequest(form,event.submitter||form.querySelector('button[type="submit"]'),message);
     return;
   }
@@ -3405,6 +3450,34 @@ function bindEvents() {
     onError:()=>toast('The requested action could not finish. Your saved work is retained.'),
   });
   document.addEventListener("click", handleSidebarControl);
+  document.addEventListener('click',async event=>{
+    const button=event.target.closest('[data-research-earlier],[data-research-resume],[data-research-more]');
+    if(!button||state.busy)return;
+    try {
+      button.disabled=true;
+      if(button.dataset.researchMore){
+        const page=await api.specialistConversations(button.dataset.researchMore);
+        if(button.isConnected)button.outerHTML=renderRecentResearchChats(page);
+      } else if(button.dataset.researchResume) {
+        if(!canNavigate())return;
+        const thread=await api.specialistConversation(button.dataset.researchResume);
+        if(thread.case_id){await openCase(thread.case_id,'agent-research',false);return;}
+        rememberResearchConversation(thread);
+        delete state.agentStartDrafts.research;
+        await openAgentConversations('research',{entry:'new',resetDraft:true});
+        delete state.agentStartDrafts.research;
+      } else {
+        const layout=button.closest('.explore-chat-layout'),caseId=state.page==='case'?state.current?.id:null;
+        const current=researchConversation(caseId),scroll=layout.querySelector('.conversation-messages');
+        const oldHeight=scroll.scrollHeight,top=scroll.scrollTop;
+        const page=await api.specialistConversation(current.id,current.earlier_before);
+        if(!button.isConnected)return;
+        rememberResearchConversation(mergeResearchHistory(current,page));
+        renderResearchIntakeTurns(layout,caseId);
+        scroll.scrollTop=top+scroll.scrollHeight-oldHeight;
+      }
+    } catch(error){showError(error);} finally {if(button.isConnected)button.disabled=false;}
+  });
   window.matchMedia?.("(prefers-color-scheme: dark)")?.addEventListener?.("change", () => queueMicrotask(syncWorkspaceAppearance));
   // Routine explanations use the same hover, focus and Escape behavior throughout the workspace.
   $("workspace-content").addEventListener('keydown',event=>{

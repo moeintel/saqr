@@ -8,6 +8,8 @@ import {formatTokens} from '../components/token-counts.js';
 import {roleLabel} from './roles.js';
 import { renderInspectedSupplierComparison, renderPublicSupplierComparison, researchSourceLink } from './research-supplier-comparison.js';
 
+import {renderResearchHistory} from './research-conversation.js';
+
 const maxInitialResearchMinutes = 60;
 const stateNames = { prepared:'Ready to review', answer_ready:'Answer ready', internal_only:'Internal records only', needs_review:'Evidence needs review', queued:'Queued', running:'Researching', paused:'Paused', limit:'Allowance reached', unavailable:'Connection needed', failed:'Action needs review', changed:'Brief changed', needs_detail:'A detail from you will help', ready_for_qualification:'Findings ready', diminishing_returns:'Partial research result', no_candidates:'No supported candidates found', stopped:'Stopped' };
 const control = (action, text, primary=false) => `<button type="button" class="button ${primary?'button-primary':'button-secondary'}" data-research-control="${action}">${text}</button>`;
@@ -411,6 +413,7 @@ function renderResearchSources(data, id = "research-sources") {
       <ul class="explore-source-list">${publicSources.map(source => `<li>${researchSourceLink(source.url, source.name)}
         <small>${source.source_name?e(source.source_name):'Checked supplier website'}</small></li>`).join('')}</ul></div>` : ''}
     ${savedContent}
+    ${!data.id?'<div class="research-panel-section"><h3>Recent chats</h3><div data-research-recent></div></div>':''}
     ${renderPublicSearchNextStep(data)}
     ${online?.checks?.length || data.research ? `<div class="research-panel-actions">
       ${online?.checks?.length ? chatAction('Online checks','data-agent-section="research-online-sources" aria-label="See online checks"') : ''}
@@ -543,14 +546,12 @@ function renderNewResearchComposer({fresh=false,allowAttachments=false}={}) {
     <label class="sr-only" for="${inputId}">Message Supplier Intelligence</label>
     ${fresh ? input : input.replace('name="message"', 'name="description"')}
     <div class="specialist-entry-tools">
-      <span class="small-note">${fresh ? 'Ask about these suppliers or enter a new sourcing request.' : 'Describe the product or service you need.'}</span>
+      <span class="small-note">${fresh ? 'Continue this conversation. New research task starts a separate purchase.' : 'Talk here, or describe what you need to source.'}</span>
       ${allowAttachments ? attachmentTools() : ''}
     </div>
     <p class="form-error" role="alert" hidden></p>
   </form>
-    <label class="small-note research-chat-ai"><input type="checkbox" data-research-chat-ai> AI chat
-      <span>Shares the message you type with the configured AI service.</span>
-    </label>
+    <p class="small-note research-chat-notice">Send shares your message and recent conversation with the configured AI service.</p>
   </div>`;
 }
 
@@ -607,7 +608,8 @@ export function renderResearch(data, health={}, values={}) {
       : renderMessage('research',values,`<h3>${reviewStopped?'Source review stopped':e(stateNames[research.status]||'Research needs attention')}</h3>${reviewStopped?`<p>${e(review.completed_items??0)} of ${e(review.total_items)} statements checked. The saved leads are provisional.</p>`:''}${showReason?`<p>${e(research.reason)}</p>`:''}${!budgetHeld?`<p>${expired?'This run’s approval window ended.':'Your saved work and usage remain in this case.'}</p>`:''}<div class="chat-actions">${chatAction('Review the run','data-agent-section="research-run-usage"')}</div>`,{key:'research-attention-'+research.request_key+'-'+research.status,status:'failed'}) : '';
   const title=researchChatTitle(data,proposed?.specific_purchase||chat?.purchase,location||chat?.area);
   const messages=`
-      ${chat?researchChatTurns(chat,values):turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):`${longGoal?renderMessage('research',values,researchReply(originalGoal),{buyer:true,label:'Your saved request',key:'research-saved-request'}):''}<div class="conversation-empty"><h3>Start with what you know.</h3><p>${longGoal?'Your full request is saved above. Write a focused instruction of up to 4,000 characters.':'Tell me what you want to research. I’ll ask only what changes the next useful step.'}</p></div>`}
+      <div data-research-history="before">${renderResearchHistory(data.specialist_chats?.research,values,{phase:'before'})}</div>
+      ${chat?researchChatTurns(chat,values):turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):`${originalGoal?renderMessage('research',values,researchReply(originalGoal),{buyer:true,label:'Your saved request',key:'research-saved-request'}):''}<div class="conversation-empty"><h3>Start with what you know.</h3><p>${longGoal?'Your full request is saved above. Write a focused instruction of up to 4,000 characters.':'Tell me what you want to research. I’ll ask only what changes the next useful step.'}</p></div>`}
       ${chat?renderResearchApproval(chat,values,stopped):''}
       ${renderResearchChatResult(data,values,{offerEvidence})}
       ${renderExploreOnline(data,values)}
@@ -619,12 +621,12 @@ export function renderResearch(data, health={}, values={}) {
         {key:'explore-'+research.status}):''}
       ${attention}
       ${offerEvidence?renderExploreChoices():''}
-      ${freshSearch?researchEntryMessages:''}
-      ${chat&&!stopped?renderResearchSuggestions(chat,busy):''}
+      <div data-research-intake-replies role="status" data-research-history="after">${renderResearchHistory(data.specialist_chats?.research,values,{phase:'after'})}</div><div data-research-entry-pending hidden></div>
+      ${chat&&!stopped?renderResearchSuggestions(chat,busy).replaceAll('form="research-chat-reply"',data.goal_first?'form="research-fresh-form"':'form="research-chat-reply"'):''}
       ${freshSearch&&research?.report&&!researchLeads(data).length&&!data.research_online&&!data.research_browser_search
         ? renderExploreNextStep() : ''}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
   `;
-  const composer=`${chat?renderResearchChat(chat,stopped,busy):freshSearch?renderNewResearchComposer({fresh:true}):`<div class="agent-composer-dock">${showAssistance?renderAssistanceStatus(data.research_assistance?.blockers?{...data.research_assistance,blockers}:data.research_assistance):''}${selfServe&&searchScope&&!research?`<p class="small-note">Public index coverage: ${e(searchScope.purchase)} · ${e(searchScope.area)}. Other searches can use permitted saved records.</p>`:''} ${conversationReadOnly||reviewStopped&&(expired||budgetHeld)?`<p class="research-readonly">${conversationReadOnly?'Saved conversation · earlier findings remain available for review.':'This run is saved. A new search starts in a separate conversation.'}</p>`:`<form id="research-prepare-form" class="agent-composer">
+  const composer=`${data.goal_first&&!stopped?renderNewResearchComposer({fresh:true}):chat?renderResearchChat(chat,stopped,busy):freshSearch?renderNewResearchComposer({fresh:true}):`<div class="agent-composer-dock">${showAssistance?renderAssistanceStatus(data.research_assistance?.blockers?{...data.research_assistance,blockers}:data.research_assistance):''}${selfServe&&searchScope&&!research?`<p class="small-note">Public index coverage: ${e(searchScope.purchase)} · ${e(searchScope.area)}. Other searches can use permitted saved records.</p>`:''} ${conversationReadOnly||reviewStopped&&(expired||budgetHeld)?`<p class="research-readonly">${conversationReadOnly?'Saved conversation · earlier findings remain available for review.':'This run is saved. A new search starts in a separate conversation.'}</p>`:`<form id="research-prepare-form" class="agent-composer">
       <label class="sr-only" for="research-message">${turns.length?'Your reply or a correction':'What do you want to research?'}</label>
       ${renderChatInput({id:'research-message',placeholder:'Message Supplier Intelligence…',disabled:composerBlocked,sendDisabled:composerBlocked||setupBlocked,value:!turns.length?goal:''})}
       <input name="region_suggestion" type="hidden" value="${e(health.regionSuggestion||state?.region_suggestion||'')}">

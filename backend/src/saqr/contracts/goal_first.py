@@ -66,9 +66,13 @@ class SourcingCreate(Input):
     initial_attachment_count: int = Field(default=0, ge=0, le=8)
     entry_intent: Literal['brief_only', 'specialist_task', 'lead_requested'] = 'brief_only'
     entry_capability: Literal['brief', 'research', 'qualification', 'comparison', 'outreach'] = 'brief'
+    retain_conversation: bool = False
+    conversation_id: str | None = Field(default=None, pattern=r'^conversation_[a-f0-9]{16}$')
 
     @model_validator(mode='after')
     def file_count(self):
+        if self.conversation_id and not self.retain_conversation:
+            raise ValueError('Retain the conversation when attaching its sourcing case')
         if self.entry_intent != 'specialist_task' and self.entry_capability != 'brief':
             raise ValueError('Choose independent specialist use for a specialist entry')
         if self.has_initial_attachments != (self.initial_attachment_count > 0):

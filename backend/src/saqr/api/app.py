@@ -441,7 +441,8 @@ def create_app(
     async def invalid_transition(_request: Any, exc: ValueError):
         from fastapi.responses import JSONResponse
 
-        return JSONResponse(status_code=409, content={"detail": str(exc)})
+        return JSONResponse(status_code=409, content={"detail": str(exc),
+            **({'conversation':exc.conversation} if hasattr(exc,'conversation') else {})})
 
     from saqr.model_service.readiness import AssistanceBlocked, assistance_status
 
@@ -451,7 +452,8 @@ def create_app(
 
     @app.exception_handler(ModelUnavailable)
     async def model_unavailable(_request: Any, exc: ModelUnavailable):
-        return JSONResponse(status_code=503, content={"detail": str(exc)})
+        return JSONResponse(status_code=503, content={"detail": str(exc),
+            **({'conversation':exc.conversation} if hasattr(exc,'conversation') else {})})
 
     from saqr.controls.operations import AdmissionDenied, RuntimeControl
 
@@ -1345,6 +1347,8 @@ def create_app(
             view = repository.get_case_view(case_id)
             view['ai_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id)
             actor = request.state.principal.id
+            from saqr.storage.specialist_conversations import SpecialistConversations
+            view['specialist_chats'] = SpecialistConversations(repository).for_case(actor, case_id)
             view['research_assistance'] = assistance_status(repository, flow.model, case_id, actor=actor, task='research_intake')
             available = research_chat_available(case_id, actor)
             if available or hasattr(app.state, 'local_research_available'):
