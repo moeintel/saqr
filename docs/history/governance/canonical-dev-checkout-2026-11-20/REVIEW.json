@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-20",
+  "status": "software_and_preservation_verified",
+  "approval": "User: fix radically rootly, following the diagnosis that just dev launched the preserved old Desktop checkout.",
+  "before": {
+    "desktop_branch": "codex/actual-sow-2026-11-03",
+    "desktop_commit": "fbc011ffa259113b49932de27db65b8ca252f038",
+    "canonical_main_in_another_worktree": "4c0b40ac384e49225b5d6bc7123ce5504bd1a999"
+  },
+  "after": {
+    "normal_development_checkout": "Desktop Saqr repository",
+    "source_base": "4c0b40ac384e49225b5d6bc7123ce5504bd1a999",
+    "launcher": "Display checkout, branch and revision; reject an occupied port before launching API or worker."
+  },
+  "preservation": {
+    "desktop_files_archived_and_hash_verified": 290,
+    "local_stash_retained": true,
+    "all_refs_bundle_verified": true,
+    "previously_ignored_assignment_artifacts_backed_up": 2,
+    "native_database_tables_backed_up_and_verified": 108,
+    "native_runtime_files_backed_up": 779,
+    "native_environment_unchanged": true,
+    "private_runtime_material_committed": false,
+    "former_4363_stores": "Retained separately, stopped; not imported into native development.",
+    "original_desktop_branch_head_unchanged": true
+  },
+  "affected_representations": [
+    "Desktop Git checkout and local worktree attachment",
+    "Justfile launcher and focused regression tests",
+    "README, architecture, runbook and implementation status",
+    "Exact predecessor launcher and historical audit input mapping"
+  ],
+  "exclusions": [
+    "No proposal, brand, product layout or specialist behavior change.",
+    "No Settings or native team-guide change: runtime controls are unchanged.",
+    "No case import, permission promotion, admission resume, allowance reset or reconciliation.",
+    "No model request, online source acquisition, supplier send, purchase or PDF export."
+  ],
+  "verification": {
+    "focused_backend_passed": 5,
+    "full_backend_passed": 3493,
+    "full_backend_skipped": 2,
+    "web_check": "passed",
+    "web_tests_passed": 1261,
+    "web_build": "passed",
+    "occupied_port_rejected_before_service_start": true,
+    "existing_listener_preserved": true,
+    "runtime_source_files_matching_main_base": 889,
+    "protected_native_tables_unchanged": 105,
+    "native_environment_unchanged": true,
+    "native_database_integrity": "ok",
+    "native_database_foreign_keys": "ok",
+    "browser": "Refreshed normal 4310 Command and Research; current navigation, shared chat and right details panel visible.",
+    "runtime_admission": "Remained draining; no resume or case allowance reset.",
+    "former_4363": "Remains stopped.",
+    "supplier_actions_started": 0,
+    "model_requests_started": 0,
+    "online_acquisition_started": 0
+  }
+}

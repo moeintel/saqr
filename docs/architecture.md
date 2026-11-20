@@ -1,5 +1,9 @@
 # Saqr architecture
 
+## Local development source
+
+The development launcher runs the source in its own checkout and uses that checkout's ignored environment and database paths. It displays the path, branch and commit at startup and in status, and rejects an occupied development port before launching services. The 20 November repair places merged main in the normal Desktop checkout; preserved demo stores and their permissions remain separate. No source checkout or startup action grants runtime admission, research allowance or supplier-send authority.
+
 ## Approved document and study recovery · 19 November 2026
 
 The branch reconciliation restores the approved 9 November AIXORA pitch/export assets and the 17 November R6 Scholar study scope, including its benchmark initializer and source-bound fictional quote fixtures. Current normal Research, shared case limits, four-role contract, Model Service permission checks and supplier-send approval are retained from main. Brief also regains its approved buyer-only budget instruction; the prompt keeps the ceiling separate from supplier requirements and supplier-facing wording. The R6 benchmark keeps BM25, hybrid and both local reranker arms; no model or study is executed by this recovery. See the [reconciliation record](history/governance/branch-reconciliation-2026-11-19/REVIEW.json).
