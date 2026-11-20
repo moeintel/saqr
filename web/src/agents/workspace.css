@@ -62,7 +62,6 @@ html[data-visual-style] .editorial-v2 .command-agent>b{font-size:calc(10px + var
 /* Research keeps its existing paid-work controls and conversation, in the same frame. */
 html[data-visual-style] .editorial-v2 .research-conversation{padding:18px;border-radius:10px}
 html[data-visual-style] .editorial-v2 .research-conversation>p{line-height:1.7}
-html[data-visual-style] .editorial-v2 .research-conversation form textarea{min-height:88px;border-radius:8px}
 html[data-visual-style] .editorial-v2 .agent-setup>form{margin-top:16px}
 html[data-visual-style] .editorial-v2 .agent-persona-dialog button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 html[data-visual-style] .editorial-v2 :is(.agent-landing,.agent-workspace,.agent-new-conversation) .agent-composer{display:block;grid-template-columns:none;align-items:initial}
@@ -71,13 +70,7 @@ html[data-visual-style] .editorial-v2 .agent-welcome .avatar-hero{margin:0 0 13p
 html[data-visual-style] .editorial-v2 .agent-composer-footer .button{font-size:calc(11px + var(--reading-step,0px)*.5);width:auto;min-width:110px;white-space:nowrap;min-height:34px;padding:8px 13px}
 html[data-visual-style] .editorial-v2 .agent-task-details .record-section-heading{display:block;font-size:calc(10px + var(--reading-step,0px)*.5);font-weight:400}
 html[data-visual-style] .editorial-v2 .research-conversation{padding:0;background:transparent;border:0;margin:0 0 22px;max-width:none}
-.research-conversation .conversation-messages>.buyer-message{margin-top:8px;margin-bottom:20px}
-.research-conversation .conversation-messages>.specialist-message{margin-bottom:18px}
-.research-conversation .conversation-messages :is(.buyer-message,.specialist-message)>span{display:block;font-size:calc(10px + var(--reading-step,0px));color:var(--muted);font-weight:600;margin-bottom:6px}
-.research-conversation .conversation-messages p{font-size:calc(12px + var(--reading-step,0px));line-height:1.75;white-space:pre-wrap;margin:0}
 .research-understood{color:var(--muted);font-size:calc(10px + var(--reading-step,0px));line-height:1.6;margin:0 0 7px}
-.research-conversation .agent-composer{margin-top:16px!important}
-html[data-visual-style] .editorial-v2 .research-conversation form textarea{min-height:72px}
 html[data-visual-style] .editorial-v2 .research-plan-form{display:block}
 .research-plan-summary p{line-height:1.7;margin:8px 0}
 .research-plan-summary small{color:var(--muted);font-size:calc(11px + var(--reading-step,0px))}
@@ -215,7 +208,7 @@ html[data-visual-style] #tab-content .agent-workspace .agent-brief-strip>span{ov
 html[data-visual-style] #tab-content .agent-workspace .agent-brief-strip button{flex:none;font-size:calc(10px + var(--reading-step,0px)*.5)}
 .agent-focus-layout{display:grid;grid-template-columns:minmax(0,74fr) minmax(0,26fr);gap:24px;min-height:0;overflow:hidden;padding-top:14px}
 html[data-visual-style] .editorial-v2 .agent-workspace .specialist-conversation{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;height:100%;margin:0;padding:0;border:0;background:transparent}
-html[data-visual-style] #tab-content .agent-workspace :is(#research-conversation-scroll,#agent-conversation-scroll){max-height:none;overflow-y:auto;min-height:0;scrollbar-width:thin;padding:4px 12px 12px 0;outline-offset:-2px}
+html[data-visual-style] #tab-content .agent-workspace :is(#research-conversation-scroll,#agent-conversation-scroll){max-height:none;overflow-y:auto;min-height:0;scrollbar-width:thin;outline-offset:-2px}
 .agent-composer-dock{padding-top:12px;min-height:0}
 .research-model-note,.research-readonly{padding:0 15px 10px;font-size:11px}
 .agent-work-column{min-height:0;overflow:auto;scrollbar-width:thin;border-left:1px solid var(--line);padding:0 6px 10px 26px;outline-offset:-2px}
@@ -424,20 +417,7 @@ html[data-visual-style] .editorial-v2 .command-agent-panel .agent-open-case-slot
 html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .specialist-conversation{grid-template-rows:auto minmax(0,1fr) auto;box-sizing:border-box;padding:12px 14px 10px;border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:4px;background:color-mix(in srgb,var(--white) 78%,var(--paper))}
 .agent-open-case-slot .agent-conversation-head{display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:36px;padding:0 0 8px;border-bottom:1px solid var(--line)}
 html[data-visual-style] .agent-open-case-slot #tab-content .agent-conversation-head h3{font:600 var(--agent-heading-size)/1.4 SaqrIntroSans,Arial,sans-serif;letter-spacing:-.015em;margin:0;color:var(--ink)}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .conversation-messages{padding:12px 10px 12px 0}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .conversation-turn{align-items:flex-start;gap:8px;margin-bottom:16px}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .conversation-turn>.reply-identity{align-self:flex-start;width:22px;height:26px;margin:0}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .conversation-turn :is(.reply-avatar,.reply-avatar img){width:22px;height:26px}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .chat-content{max-width:calc(100% - 30px)}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .buyer-message .chat-content{max-width:88%}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .chat-bubble{border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .buyer-message .chat-bubble{padding:8px 10px;border:0;border-left:2px solid color-mix(in srgb,var(--agent-accent) 35%,var(--line));border-radius:3px;background:color-mix(in srgb,var(--agent-accent) 5%,transparent);color:var(--ink)}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .chat-bubble :is(p,li){font-size:var(--agent-text-size);line-height:1.6;margin-bottom:8px}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .chat-bubble :is(small,.chat-sources button){font-size:var(--agent-meta-size)}
 html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .chat-caption{font-size:var(--agent-meta-size);margin:6px 0 0}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .chat-input-shell{border-radius:6px;padding:6px 7px 6px 11px;background:var(--agent-surface);box-shadow:none}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .chat-input-shell textarea{font-size:var(--agent-text-size)}
-html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .chat-send{border-radius:4px}
 html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .agent-composer-footer>span{font-size:var(--agent-meta-size)}
 html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .agent-work-column.agent-sheet{border:0;border-radius:0;padding:12px 0 10px;background:transparent;box-shadow:none}
 .agent-open-case-slot .agent-sheet .sheet-heading{box-sizing:border-box;min-height:36px;padding:0 0 8px;background:transparent}

@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Shared message presentation · 20 November 2026
+
+Specialist chat entry missed the saved-case message-row styles, and the buyer content width left an artificial right-hand gap. One shared stylesheet now owns message rows, side avatars, bubbles, typography and the composer for new and saved conversations. The conflicting screen-specific rules were removed; native supplier comparison cards retain their own layout. Connections always retains its search-area row, avoiding a header-height change when the first case gains a scope.
+
+An admitted Enter or Send moves the typed message into the pending conversation immediately. A failed save restores the original wording without replacing a newer draft. New validated language replies reveal progressively; reduced motion shows the complete reply immediately. Reopening saved history does not replay the effect. This is a presentation of the validated answer, not a change to provider streaming, source review or completion authority. Case storage, retrieval, budgets, permissions and supplier-send approval are unchanged. Verification is recorded in [the message presentation review](history/governance/message-presentation-2026-11-20/REVIEW.json).
+
 ## Research conversation continuity · 20 November 2026
 
 The confirmed baseline still had two Research paths: browser-only intake turns and the saved case transcript. Case creation deleted the intake turns, and conversational AI requests received empty history. The repair adds owner-private native conversation storage, atomic case attachment, explicit history paging and resumable unattached chats. The same composer remains available before, during and after case research. Casual replies use the shared configured assistant; native scope answers and checked contacts remain native workflow actions. Source-derived contact replies are excluded from language-model history.

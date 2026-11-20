@@ -35,7 +35,8 @@ export function renderChatChoices(label, choices) {
 export const chatWork = (label='Work & sources') => chatAction(label,'data-chat-work');
 export const chatWorkBack = '<button type="button" class="button button-secondary" data-chat-back>← Back to chat</button>';
 export function renderPending(label=replyWork,stage='research',values={}) {
-  return `<article class="conversation-turn specialist-message agent-thinking" role="status" aria-live="polite">${replyIdentity(stage,values)}<div class="chat-content"><div class="chat-bubble agent-typing"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>${e(label)}</strong></div></div></article>`;
+  const routine=/^(Replying…|Preparing a reply)$/.test(label);
+  return `<article class="conversation-turn specialist-message agent-thinking" role="status" aria-live="polite">${replyIdentity(stage,values)}<div class="chat-content"><div class="chat-bubble agent-typing"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>${routine?`<span class="sr-only">${e(label)}</span>`:''}</div>${routine?'':`<div class="chat-caption">${e(label)}</div>`}</div></article>`;
 }
 export function renderChatInput({id,placeholder,disabled=false,sendDisabled=disabled,value='',minLength=3,maxLength=4000,sendLabel='Send message'}) {
   return `<div class="chat-input-shell"><textarea id="${e(id)}" name="message" required minlength="${minLength}" maxlength="${maxLength}" rows="1" placeholder="${e(placeholder)}" ${disabled?'disabled':''}>${e(value)}</textarea><button class="chat-send" type="submit" aria-label="${e(sendLabel)}" title="${e(sendDisabled?'Resolve AI setup before sending':sendLabel)}" ${disabled||sendDisabled?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>`;
@@ -111,12 +112,58 @@ export function sizeChatInput(input) {
   input.style.height='auto';
   input.style.height=`${Math.min(input.scrollHeight,132)}px`;
 }
+// Move an admitted message out of the composer before waiting for the server.
+// A failed save can restore it, but never replace a newer unsent draft.
+export function takeChatDraft(form, message) {
+  const field=form?.elements?.message||form?.elements?.description;
+  const value=field?.value;
+  const cleared=typeof value==='string'&&value.trim()===message.trim();
+  if(cleared){field.value='';sizeChatInput(field);delete form.dataset.unsaved;}
+  return {field,value,cleared};
+}
+export function restoreChatDraft(draft, form) {
+  if(!draft?.cleared||!draft.field?.isConnected||draft.field.value)return false;
+  draft.field.value=draft.value;sizeChatInput(draft.field);form.dataset.unsaved='true';
+  return true;
+}
+
+// Reveal only validated reply prose. Native cards, source controls and saved
+// history remain intact; no tokens from an unvalidated response are published.
+export function revealReply(prose, {onProgress=()=>{}}={}) {
+  const doc=prose?.ownerDocument, view=doc?.defaultView;
+  if(!prose||!view?.requestAnimationFrame||doc.documentElement.classList.contains('reduced-motion')||view.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  const walker=doc.createTreeWalker(prose,4),parts=[];
+  for(let node=walker.nextNode();node;node=walker.nextNode())parts.push({node,chars:Array.from(node.data)});
+  const length=parts.reduce((sum,part)=>sum+part.chars.length,0);
+  if(!length)return;
+  const duration=Math.min(1800,Math.max(250,length*5));let start;
+  const draw=count=>{for(const part of parts){const take=Math.min(count,part.chars.length);part.node.data=part.chars.slice(0,take).join('');count-=take;}};
+  draw(0);prose.setAttribute('aria-busy','true');prose.dataset.revealing='true';onProgress();
+  const finish=()=>{draw(length);prose.removeAttribute('aria-busy');delete prose.dataset.revealing;onProgress();};
+  const frame=time=>{
+    if(!prose.isConnected){finish();return;}
+    start??=time;
+    const count=Math.min(length,Math.max(1,Math.ceil(length*(time-start)/duration)));
+    draw(count);onProgress();
+    if(count===length){finish();return;}
+    view.requestAnimationFrame(frame);
+  };
+  view.requestAnimationFrame(frame);
+}
 // A refresh must never replay the saved history's entrance animation.
 export function markMessageArrivals(pane,previous=null) {
   if(!pane)return null;
   const messages=[...pane.querySelectorAll('[data-message-key]')];
   const keys=new Set(messages.map(node=>node.dataset.messageKey));
-  if(previous)messages.forEach(node=>{if(!previous.has(node.dataset.messageKey)&&!node.classList?.contains('buyer-message'))node.dataset.messageArrival='true';});
+  if(previous)messages.forEach(node=>{if(!previous.has(node.dataset.messageKey)&&!node.classList?.contains('buyer-message')){
+    node.dataset.messageArrival='true';
+    let following=pane.scrollHeight-pane.scrollTop-pane.clientHeight<64,programmaticTop=pane.scrollTop,first=true;
+    revealReply(node.querySelector?.('[data-reply-prose]'),{onProgress:()=>{
+      if(!first&&Math.abs(pane.scrollTop-programmaticTop)>2)following=false;
+      first=false;
+      if(following){pane.scrollTop=pane.scrollHeight;programmaticTop=pane.scrollTop;}
+    }});
+  }});
   return keys;
 }
 // Only conversation composers use Enter-to-send; other document fields remain multiline.

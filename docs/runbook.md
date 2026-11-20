@@ -1,5 +1,9 @@
 # Saqr operating and recovery runbook
 
+## Conversation presentation · 20 November 2026
+
+Enter sends; Shift+Enter adds a line. An admitted message leaves the composer immediately and appears beside the buyer avatar while the reply is pending. Failed saves restore the draft without replacing newer wording. New validated language replies reveal progressively; reduced-motion preferences show them immediately. Opening or refreshing saved history displays its complete text. Supplier result cards and source controls remain directly usable. The shared message styles live in `web/src/agents/conversation.css`; keep frame and result-card styles separate rather than adding entry/case overrides. This frontend change needs no data migration, new permission or service restart.
+
 ## Recovered approved study and presentation sources
 
 The 19 November reconciliation restores previously approved R6 study preparation and AIXORA presentation assets. It grants no new runtime allowance. Use `evaluations/research/benchmark.py init` for the R6 Scholar preparation template; the earlier photography example remains explicit legacy material. Preparation does not run a model or independent study. Tests in `tests/integration/test_r6_quote_assets.py` exercise fictional quotes locally with no supplier delivery. Preserve the original Desktop checkout and private recovery bundle until reconciliation is accepted; [REVIEW.json](history/governance/branch-reconciliation-2026-11-19/REVIEW.json) records what was recovered and excluded.
