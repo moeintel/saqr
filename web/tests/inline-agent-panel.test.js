@@ -6,6 +6,7 @@ import {readFileSync} from 'node:fs';
 import {AGENTS,renderAgentPanel} from '../src/agents/workspace.js';
 import {renderSourcingDesk,sourcingDeskHeading} from '../src/cases/desk.js';
 import {workspaceHeading} from '../src/components/workspace-shell.js';
+import {markMessageArrivals} from '../src/agents/conversation.js';
 
 const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
 function harness(nodes={},extra={}) {
@@ -97,12 +98,12 @@ test('the simplified start form restores its unsent request for each specialist'
   for(const {stage} of AGENTS){
     const field={name:'description',value:`Unsent ${stage} request`,form:{id:'agent-direct-form'}};
     const original=field.value,scope={querySelectorAll:()=>[field],querySelector:()=>null};
-    const transcript={};
+    const transcript={querySelectorAll:()=>[]};
     const form={dataset:{agent:stage},hasAttribute:name=>name==='data-specialist-entry'&&stage!=='research',
       closest:()=>({querySelector:()=>transcript})};
     const desk={querySelector:selector=>selector==='#command-agent-panel'?scope:
       selector==='#agent-direct-form'?form:selector==='#agent-direct-form [name="description"]'?field:null};
-    const ctx=harness({'desk-workspace':desk,'agent-direct-form':form},{CSS:{escape:value=>value}});
+    const ctx=harness({'desk-workspace':desk,'agent-direct-form':form},{CSS:{escape:value=>value},markMessageArrivals});
     ctx.h.state.deskAgent=stage;
     vm.runInContext('saveAgentStartDraft();',ctx);
     field.value='';

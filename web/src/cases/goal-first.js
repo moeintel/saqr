@@ -3,6 +3,7 @@ import {renderBriefChat,renderBriefDetails,renderSharedRequirementReview,renderB
 import {escapeHtml as e} from '../comparisons/table.js';
 import {authorityPayload, renderWorkingLimitsForm} from './authority.js';
 import {renderDocumentCoverage,coverageDecisions} from './document-coverage.js';
+import {takeChatDraft,restoreChatDraft,renderMessage,renderPending,formatReply} from '../agents/conversation.js';
 
 const key = () => crypto.randomUUID();
 const names = {edit_brief:'Edit brief',parse_attachment:'Read attachment',summarize_attachment:'Summarize attachment',lookup_records:'Check saved records',explore_records:'Explore saved records',check_availability:'Check availability',check_affordability:'Check affordability',qualify_supplier:'Check supplier fit',draft_outreach:'Prepare outreach',compare_offers:'Compare offers',save_candidates:'Save reviewed candidates'};
@@ -54,7 +55,7 @@ export function renderGoalWorkspace(data,options={}) {
   return renderBriefChat(data,goalStatus(data),options);
 }
 
-export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,isBusy,isDirty,setBusy,onClean,onCreated,onEditing,onWork=()=>{},onSourceIntent=()=>{},onResearchReady=()=>{}}) {
+export function bindGoalFirst({api,getCase,getPreferences=()=>({}),openCase,refresh,run,notice,onError,isBusy,isDirty,setBusy,onClean,onCreated,onEditing,onWork=()=>{},onSourceIntent=()=>{},onResearchReady=()=>{}}) {
   const editor=document.createElement('section');
   editor.id='goal-case-editor';
   editor.className='goal-dialog goal-inline-editor';editor.hidden=true;editor.tabIndex=-1;editor.setAttribute('role','region');editor.setAttribute('aria-label','Sourcing case details');
@@ -317,10 +318,15 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
 
       }else if(form.id==='goal-chat-form'){
         const message=String(values.get('message')).trim();
+        const draft=takeChatDraft(form,message),pending=document.querySelector('#brief-message-pending');
+        if(pending){const preferences=getPreferences();pending.innerHTML=renderMessage('brief',preferences,formatReply(message),{buyer:true})+renderPending('Replying…','brief',preferences);pending.hidden=false;const thread=pending.closest('.conversation-messages');if(thread)thread.scrollTop=thread.scrollHeight;}
         onWork('Saving your message',data.id);
-        const saved=await api.goalStatement(data.id,{...base,request_key:rk+':context',message});
+        let saved;
+        try{saved=await api.goalStatement(data.id,{...base,request_key:rk+':context',message});}
+        catch(error){restoreChatDraft(draft,form);throw error;}
+        finally{if(pending){pending.hidden=true;pending.replaceChildren();}}
         // Show the durable outgoing bubble before awaiting the specialist.
-        // A failed save leaves the composer untouched; a failed reply keeps it
+        // A failed save restores the draft; a failed reply keeps it
         // in the conversation and never triggers another automatic request.
         clean(form);form.reset?.();await refresh();
         onWork('Message saved · checking AI availability',data.id);

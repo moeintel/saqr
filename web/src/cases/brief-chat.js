@@ -46,7 +46,7 @@ function reviewedOutcome(outcome,onWork,caseId) {
   return outcome;
 }
 function replyBody(data,turn) {
-  if(!turn.error)return chatText(turn.reply||'Reply pending. Your message is saved.')+(!['pending','failed'].includes(turn.status)?renderConversationSources(data,turn.source_ids||[]):'');
+  if(!turn.error)return (turn.reply?`<div data-reply-prose>${chatText(turn.reply)}</div>`:chatText('Reply pending. Your message is saved.'))+(!['pending','failed'].includes(turn.status)?renderConversationSources(data,turn.source_ids||[]):'');
   const invalid=/invalid JSON|invalid reply/i.test(turn.error);
   return `<p>${invalid?'The AI reply could not be read safely.':'This reply did not complete.'} Your message and confirmed requirements are saved.</p><section class="brief-review-data"><h4>What happened?</h4><p>${e(turn.error)}</p><p>No answer was applied and no retry starts automatically. Any unknown usage remains recorded.</p></section>`;
 }
@@ -230,7 +230,7 @@ export function renderBriefChat(data,status,{preferences={},health={}}={}) {
     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
     <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(data,turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
     ${replyPreparationSettled&&pending&&briefReplyContextReady(data)?renderBriefAiStep(data,'agent_conversation',pending):''}
-    <div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
+    <div id="brief-message-pending" hidden></div><div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
     </div><form id="goal-chat-form" class="goal-composer agent-composer-dock"><label class="sr-only" for="goal-message">Message ${roleLabel('brief')}</label>${renderChatInput({id:'goal-message',placeholder:'Message '+roleLabel('brief')+'…',disabled:stopped||paused})}${errorLine}</form></section>`;
   const details = renderSpecialistChatDetails(`<h3>Case work</h3>${renderCaseLimitsLink(data)}
     <button type="button" class="text-button" data-goal-action="requirements">Review case requirements →</button>`);

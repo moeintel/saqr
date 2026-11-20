@@ -1,5 +1,7 @@
 # Saqr architecture
 
+The shared conversation renderer and `web/src/agents/conversation.css` own message delivery presentation for specialist entry and saved cases. Admitted submissions clear the composer immediately, retain the outgoing bubble during the request and restore failed saves without replacing newer drafts. Only validated reply prose reveals progressively; original formatting, native result cards and source controls remain intact. Motion preferences suppress the reveal, and saved history never replays it. This changes no model transport, retrieval method, case authority or accounting.
+
 ## Local development source
 
 The development launcher identifies its checkout, revision and selected private workspace. The explicit `SAQR_LOCAL_BUYER_WORKSPACE` selection opens the user-confirmed 116-case store through `api.local_workspace`, the normal `create_app`, shared `CaseFlow` and `AccountedModelService`. Editable `web/src` supplies the restored served-only UI fixes; no private release or launcher is imported. Both loopback hostnames select this one app/database. The separate 50-case native store is retained, not mixed into it.

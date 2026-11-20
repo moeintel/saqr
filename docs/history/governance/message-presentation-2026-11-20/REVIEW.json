@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-20",
+  "base": "ba5cf59102da59f3d6caa7a4ee5fa17263555dda",
+  "authorization": "User requested immediate Enter delivery, progressive reply presentation, equal message spacing and side avatars, followed by explicit fundamental cleanup without residual conflicting paths.",
+  "scope": [
+    "One shared specialist-message stylesheet for new tasks and saved cases; remove conflicting row, bubble, avatar, composer and transcript-padding rules",
+    "Immediate outgoing message presentation with safe draft restoration and preservation of newer wording",
+    "Progressive validated reply prose, reduced motion and complete saved-history display",
+    "Consistent Connections search-area row so first-case scope does not resize the header",
+    "Focused regressions and synchronized architecture, status, runbook, native guide and Settings help"
+  ],
+  "excluded": [
+    "Provider transport, source acquisition and retrieval methods",
+    "Case schema, grants, limits, accounting or supplier-send authority",
+    "Proposal, branding, exports and locked sources",
+    "Publication of unvalidated model output or simulated private reasoning"
+  ],
+  "preservation": "Frontend-only change. Existing case and conversation storage, result-card layouts, original supplier photos, sources and operating controls remain in place. No data migration or backend restart is required.",
+  "verification": {
+    "web": "1275 tests passed; syntax and production build passed",
+    "native": "42 focused native conversation and documentation-navigation checks passed; backend source is unchanged",
+    "immediate_send": "Browser showed an empty composer and the outgoing message plus typing indicator before the offline reply returned",
+    "progressive_reply": "Browser samples recorded validated reply lengths 28, 68, 106 and 146 while revealing; complete native reply remains saved",
+    "drafts": "Focused checks cover exact failed-save restoration, newer and identical-text drafts, disconnected fields, disabled/invalid input, multiline and composition handling",
+    "layout": "Entry and saved-case frame bounds and page scroll were identical after the search-area row repair; side avatars and equal 16px transcript padding verified",
+    "frame_before_after": {
+      "x": 351.5,
+      "y": 42.8828125,
+      "width": 786,
+      "height": 414.796875,
+      "page_scroll_y": 433.5
+    },
+    "external_effects": "Disposable offline workspace with non-loopback connections blocked. No live model, web collection or supplier requests were made for these checks."
+  }
+}

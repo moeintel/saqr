@@ -5,7 +5,7 @@
     --saqr-form-size:calc(13px + var(--reading-step,0px)*.5);
   }
 
-  #workspace #workspace-content :is(input,select,textarea) {
+  #workspace #workspace-content :is(input,select,textarea):not(.chat-input-shell textarea) {
     font-family:var(--saqr-ui-font)!important;
     font-size:var(--saqr-form-size)!important;
     line-height:1.5!important;
@@ -149,20 +149,10 @@
     width:100%; box-sizing:border-box; padding:0 0 10px; background:var(--white);
     border:1px solid var(--line); border-radius:8px; min-height:23rem;
   }
-  #workspace #workspace-content :is(.unified-chat-layout,.brief-chat-workspace) :is(.conversation-messages,.goal-chat-thread,.agent-composer-dock) {
-    box-sizing:border-box; max-width:48rem; width:100%; margin-inline:auto; padding-inline:clamp(12px,3vw,26px);
-  }
+
   #workspace #workspace-content .agent-conversation-head { padding:10px clamp(12px,3vw,22px); gap:8px; }
   .agent-conversation-head [data-chat-work] { margin-inline-start:auto; }
-  #workspace #workspace-content :is(.unified-chat-layout,.brief-chat-workspace) .conversation-turn {
-    margin-block:12px; gap:10px;
-  }
-  #workspace #workspace-content :is(.unified-chat-layout,.brief-chat-workspace) .chat-bubble {
-    line-height:1.55; overflow-wrap:anywhere; padding:4px 0;
-  }
-  #workspace #workspace-content :is(.unified-chat-layout,.brief-chat-workspace) .buyer-message .chat-bubble {
-    background:var(--paper); border:1px solid var(--line); border-radius:10px 10px 3px 10px; padding:9px 12px;
-  }
+
   .chat-bubble h3 { font-size:1.05rem; line-height:1.35; margin:0 0 6px; }
   .chat-bubble .chat-result { padding:9px 0; border-top:1px solid var(--line); }
   .chat-result > p,.chat-bubble .explore-chat-approval > p { margin:3px 0 8px; }
@@ -232,52 +222,13 @@
 }
 
 @media screen {
-  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .conversation-turn {
-    align-items:end;
-    gap:8px;
-    margin-block:9px;
-  }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-bubble {
-    width:fit-content;
-    max-width:min(100%,46ch);
-    padding:7px 11px;
-    border:1px solid var(--line);
-    border-radius:14px 14px 14px 4px;
-    background:var(--paper);
-  }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .buyer-message .chat-bubble {
-    margin-inline-start:auto;
-    border:0;
-    border-radius:14px 14px 4px 14px;
-    background:var(--workspace-brand-accent);
-    color:#fff;
-    white-space:pre-wrap;
-  }
+
   #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .explore-lead + .explore-lead {
     border-top:1px solid var(--line);
     margin-top:8px;
     padding-top:8px;
   }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-bubble p:last-child {margin-bottom:0}
-  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .specialist-message>.reply-identity {align-self:end}
-  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .buyer-identity {
-    position:absolute;
-    inline-size:1px;
-    block-size:1px;
-    overflow:hidden;
-    clip-path:inset(50%);
-  }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-input-shell {
-    align-items:end;
-    padding:4px;
-    border:1px solid var(--line);
-    border-radius:19px;
-    background:var(--paper);
-  }
-  #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-input-shell textarea {
-    border:0;
-    background:transparent;
-  }
+
   #workspace #workspace-content :is(#tab-content .texting-conversation, #agent-new-conversation-slot .texting-conversation, .specialist-entry-chat) .chat-send {border-radius:50%}
   .explore-compose-note {margin:5px 6px 0}
   .explore-choice-card,.explore-run-note {margin:6px 0 10px 30px}
@@ -352,10 +303,7 @@
     max-width:100%;
     padding:9px 12px;
   }
-  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-layout :is(.conversation-messages,.agent-composer-dock) {
-    max-width:51rem;
-    padding-inline:clamp(12px,2vw,22px);
-  }
+
   #workspace #workspace-content #tab-content .explore-chat-layout .explore-chat-approval {
     display:block;
   }
@@ -572,62 +520,6 @@
     padding: 8px 2px 14px;
   }
 
-  .specialist-entry-chat .conversation-turn {
-    display: flex;
-    min-width: 0;
-  }
-
-  .specialist-entry-chat .buyer-message {
-    justify-content: flex-end;
-  }
-
-  .specialist-entry-chat .chat-content {
-    min-width: 0;
-    max-width: min(100% - 35px, 54ch);
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
-
-  .specialist-entry-chat .chat-bubble > :first-child { margin-top: 0; }
-  .specialist-entry-chat .reply-identity {
-    flex: 0 0 27px;
-    font-size: 0;
-    line-height: 0;
-  }
-  .specialist-entry-chat .reply-avatar,
-  .specialist-entry-chat .reply-avatar img {
-    width: 27px;
-    height: 33px;
-  }
-
-  #workspace #workspace-content .specialist-entry-chat .agent-composer {
-    border: 0;
-    background: transparent;
-    padding: 0;
-  }
-
-  #workspace #workspace-content .specialist-entry-chat .chat-input-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 7px;
-    padding: 4px 5px 4px 12px;
-  }
-
-  .specialist-entry-chat .chat-input-shell textarea {
-    width: 100%;
-    min-width: 0;
-    min-height: 31px;
-    margin: 0;
-    padding: 5px 0;
-  }
-
-  .specialist-entry-chat .chat-send {
-    display: grid;
-    place-items: center;
-    min-width: 32px;
-    min-height: 32px;
-  }
-
   .research-chat-ai {
     display: flex;
     align-items: center;
@@ -690,7 +582,7 @@
     max-height: none;
     overflow: auto !important;
     overscroll-behavior: contain;
-    scrollbar-gutter: stable;
+    scrollbar-gutter: stable both-edges;
   }
 
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) :is(.explore-chat-first,.specialist-chat-first) .specialist-conversation > .conversation-messages {
@@ -700,26 +592,6 @@
   #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .specialist-conversation > .agent-composer-dock {
     min-height: 81px;
     padding-block: 8px;
-  }
-
-  #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .agent-composer {
-    border: 0;
-    padding: 0;
-    background: transparent;
-  }
-
-  #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .agent-composer .chat-input-shell {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) auto;
-    gap: 7px;
-    padding: 4px 5px 4px 12px;
-  }
-
-  #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .chat-input-shell textarea {
-    width: 100%;
-    min-height: 31px;
-    margin: 0;
-    padding: 5px 0;
   }
 
   #workspace #workspace-content :is(.explore-chat-first,.specialist-chat-first) .explore-details-nav {

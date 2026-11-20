@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {takeChatDraft,restoreChatDraft} from '../src/agents/conversation.js';
 import {renderResearch,renderResearchEntry} from '../src/agents/research.js';
 import {renderResearchHistory,mergeResearchHistory} from '../src/agents/research-conversation.js';
 const thread={id:'conversation_0123456789abcdef',case_id:'case',earlier_before:null,turns:[
@@ -38,12 +39,12 @@ test('saved history escapes markup, distinguishes failed and pending turns, and 
 test('the actual Research submit keeps native identity and canonical history after a reply',async()=>{
   const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
   const sent=[];const pending={hidden:true,innerHTML:'',replaceChildren(){}};
-  const layout={querySelector:()=>pending};
+  const layout={querySelector:()=>pending};pending.scrollHeight=100;
   const form={id:'agent-direct-form',dataset:{},isConnected:true,closest:()=>layout};
   const context=vm.createContext({window:{},document:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],
-    crypto:{randomUUID:()=> 'request'},researchRequestGoal:()=>'',formatReply:text=>text,renderMessage:()=>'',renderPending:()=>'',
+    crypto:{randomUUID:()=> 'request'},researchRequestGoal:()=>'',formatReply:text=>text,renderMessage:()=>'',renderPending:()=>'',takeChatDraft,restoreChatDraft,
     api:{specialistMessage:async body=>{sent.push(body);return {conversation:thread};}}});
-  vm.runInContext(source+`\nstate.health={model_configured:true};researchDraftConversation={id:'native-id',turns:[]};mutation=async(_b,_f,fn)=>fn();finishResearchReply=(_f,_l,_c,result)=>{this.saved=result.conversation;};this.submit=startResearchRequest;`,context);
+  vm.runInContext(source+`\nstate.health={model_configured:true};researchDraftConversation={id:'native-id',turns:[]};mutation=async(_b,_f,fn)=>fn();markComposerUnsaved=()=>{};finishResearchReply=(_f,_l,_c,result)=>{this.saved=result.conversation;};this.submit=startResearchRequest;`,context);
   await context.submit(form,null,'Explain BM25');
   assert.equal(sent.length,1);assert.equal(sent[0].conversation_id,'native-id');assert.equal(sent[0].use_model,true);
   assert.equal('history' in sent[0],false);assert.equal(context.saved.id,thread.id);
@@ -52,11 +53,11 @@ test('the actual Research submit keeps native identity and canonical history aft
 test('a completed reply preserves a newer draft and does not steal focus from the details panel',()=>{
   const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
   const field={value:'A newer unsent message',focus:()=>assert.fail('Do not steal details focus')};
-  const scroll={scrollTop:90,scrollHeight:1000,clientHeight:200};
+  const scroll={scrollTop:90,scrollHeight:1000,clientHeight:200,querySelectorAll:()=>[]};
   const form={elements:{message:field},querySelector:()=>({hidden:true}),contains:()=>false};
   const context=vm.createContext({window:{},document:{activeElement:{},body:{}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[]});
-  vm.runInContext(source+'\nrememberResearchConversation=()=>{};renderResearchIntakeTurns=()=>{};markComposerUnsaved=()=>{};sizeChatInput=()=>{};this.finish=finishResearchReply;',context);
-  context.finish(form,{querySelector:()=>scroll},'case',{conversation:thread});
+  vm.runInContext(source+'\nrememberResearchConversation=()=>{};renderResearchIntakeTurns=()=>{};markComposerUnsaved=()=>{};markMessageArrivals=()=>{};sizeChatInput=()=>{};this.finish=finishResearchReply;',context);
+  context.finish(form,{querySelector:()=>scroll},'case',{conversation:{...thread,turns:[...thread.turns,{message:field.value}]}});
   assert.equal(field.value,'A newer unsent message');assert.equal(scroll.scrollTop,90);
 });
 
