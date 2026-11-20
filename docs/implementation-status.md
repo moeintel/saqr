@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Canonical development checkout · 20 November 2026
+
+The normal Desktop `just dev` had launched the preserved 3 November branch while the final merged source was in a separate worktree. The approved correction archives all 290 Desktop edits, retains a Git stash and verified repository bundle, and preserves the native database, receipts, documents, mailbox and ignored environment. The normal Desktop checkout now uses merged main. The former 4363 demo stores remain separate and stopped; their cases and trial permissions are not imported into development.
+
+The launcher now prints its checkout path, branch and commit and rejects an occupied development port before starting either service. This closes the misleading health-check path where another server could answer during startup. Runtime drain, permissions, original case limits and supplier approval controls are unchanged. Verification is recorded in [the checkout repair record](history/governance/canonical-dev-checkout-2026-11-20/REVIEW.json). The five focused launcher/recovery checks, all 3,493 backend tests (two skips), web syntax checks, all 1,261 web tests and the production build passed. Normal browser verification showed the current Command and Research interface on port 4310; protected native data and the existing runtime pause were retained.
+
 ## Preserved-work reconciliation · 19 November 2026
 
 The 45 divergent local branch tips and all 290 expanded Desktop changes were reviewed against main at `be9b1de3`. The missing approved 9 November AIXORA pitch/export successor and 17 November R6 Scholar study pack were recovered without replacing current application code. The R6 quotation pack is fictional software-test evidence: it checks buyer-only budget, source review, separate qualification and comparable-offer gates, and HOLD after an over-budget revision. It is not independent research or a completed §6.1/§7 trial. Exact branch/file dispositions and final verification are recorded in [REVIEW.json](history/governance/branch-reconciliation-2026-11-19/REVIEW.json). Original Desktop changes and branch tips remain preserved. No live operation or new export was performed.

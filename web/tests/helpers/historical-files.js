@@ -65,6 +65,9 @@ const explorePredecessors={
 };
 const retainedInputs={
   ...explorePredecessors,
+  // Dated cleanup audits retain the exact launcher before checkout identification.
+  'justfile': {file:'docs/history/governance/canonical-dev-checkout-2026-11-20/before/Justfile',sha256:'ab803718bf02b8678a9f130105a56a8ae27156afeb349aaf5cdc6263aa475e64'},
+  'Justfile': {file:'docs/history/governance/canonical-dev-checkout-2026-11-20/before/Justfile',sha256:'ab803718bf02b8678a9f130105a56a8ae27156afeb349aaf5cdc6263aa475e64'},
   'backend/src/saqr/workflows/unified_retrieval.py': {
     file:'docs/history/governance/implementation/report-consistency-2026-10-22/before/backend/src/saqr/workflows/unified_retrieval.py',
     sha256:'465a3632fbb2d1b1af8843f30f7a266855936240998b0ae89bafc287d1677017',

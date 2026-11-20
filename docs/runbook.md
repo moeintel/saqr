@@ -115,6 +115,10 @@ AI Project → **06 AIP Assignment #2** opens the read-only architecture documen
 
 From the repository root, `just setup` prepares the environment and `just dev` starts API plus ordinary case worker. It loads the ignored root `.env`; direct backend commands do not. Open `http://127.0.0.1:4310`.
 
+The 20 November checkout repair makes the existing Desktop repository the development checkout for merged main. Its previous edits remain in a verified private archive and Git stash; its native database and `.env` stay in place. The former 4363 demo stores remain separate private backups. No demo data or trial permission is imported into development.
+
+`just dev` and `just status` display the actual checkout path, branch and commit. Before starting either service, the launcher uses `lsof` to reject an occupied port 4310. Stop the existing server from its owning checkout before trying another checkout; an API health response alone cannot identify the intended source. Changing a Git branch or launching a server does not resume a drained workspace or renew case limits.
+
 `GET /api/health` reports API health and identity configuration. It does not prove model availability, research-worker capacity, source readiness, durable drain or production readiness. The launcher must say API health passed, not that the whole system is ready.
 
 `Ctrl+C` in that launcher or `just stop` stops its two managed services. It does not supervise other separately launched worker modes or prove cancellation of an already dispatched remote request.

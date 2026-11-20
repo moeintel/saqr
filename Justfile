@@ -20,6 +20,25 @@ dev:
     stop_file="$run_dir/stop.requested"
     mkdir -p "$run_dir"
 
+    echo "Checkout: $root"
+    branch="$(git -C "$root" branch --show-current)"
+    revision="$(git -C "$root" rev-parse --short HEAD)"
+    echo "Revision: ${branch:-detached} @ $revision"
+
+    require_free_port() {
+        local port="$1" listener
+        if ! command -v lsof >/dev/null 2>&1; then
+            echo "Install lsof to check the development port before starting Saqr." >&2
+            return 1
+        fi
+        listener="$(lsof -nP -iTCP:"$port" -sTCP:LISTEN 2>/dev/null || true)"
+        if [[ -n "$listener" ]]; then
+            echo "Port $port is already in use. Stop its server from the owning checkout first." >&2
+            printf '%s\n' "$listener" >&2
+            return 1
+        fi
+    }
+
     pid_matches() {
         local pid="$1"
         local expected="$2"
@@ -46,6 +65,7 @@ dev:
 
     refuse_duplicate "$api_pid_file" "saqr-api" "API"
     refuse_duplicate "$worker_pid_file" "saqr-worker" "worker"
+    require_free_port 4310
     rm -f "$stop_file"
 
     api_pid=""
@@ -181,6 +201,11 @@ status:
 
     root="{{ justfile_directory() }}"
     run_dir="$root/var/run"
+
+    echo "Checkout: $root"
+    branch="$(git -C "$root" branch --show-current)"
+    revision="$(git -C "$root" rev-parse --short HEAD)"
+    echo "Revision: ${branch:-detached} @ $revision"
 
     report() {
         local file="$1"

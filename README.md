@@ -33,6 +33,8 @@ just dev
 
 Open `http://127.0.0.1:4310`. `just dev` starts the API and ordinary case worker; it does **not** supervise research, collection or retrieval worker modes. API health is not complete service readiness. Use the [runbook](docs/runbook.md) for modes, identity and recovery. Do not restart an existing approved local trial to apply documentation.
 
+Run it from the checkout you intend to develop. Both `just dev` and `just status` print the checkout path, branch and commit. Startup refuses an occupied port 4310 before launching either service. Merging code does not transfer another checkout's ignored `.env`, database or saved cases.
+
 The local demo and the AI in Production study source two fictional R6 Scholar research robot arms for delivery and commissioning in Abu Dhabi. The [Fall 2026 Final Proposal](docs/reference/fall-2026/saqr-fall-2026-final.pdf) defines the study. Settings reports the instance's configured operating scope and permissions.
 
 ## Verify
