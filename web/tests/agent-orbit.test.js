@@ -146,7 +146,7 @@ test('live selected specialist drives the falcon after tab changes, pointer exit
  }finally{globalThis.ResizeObserver=previous;globalThis.MutationObserver=previousSelectionObserver;}
 });
 test('four-role badge order keeps steps, original role captions and actionable saved figures',()=>{
- const steps=['Lead','Explore','Compare','Engage'];
+ const steps=['Lead','Explore','Engage','Compare'];
  for(const [index,agent] of agentPortfolio([]).entries()){
   const html=renderAgentBadge(agent),work=badgeWork(agent);
   assert.match(html,new RegExp(`>${steps[index]}</h2>`));
@@ -168,7 +168,7 @@ test('keyboard order follows Lead, intelligence tools and Engagement around the 
  assert.ok(nodes[1].cx<nodes[2].cx&&nodes[2].cx<nodes[3].cx);
  const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
  const keyboardOrder=[...html.matchAll(/class="staff-badge(?: is-working)?"[^>]*data-agent-stage="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(keyboardOrder,['brief','research','comparison','outreach']);
+ assert.deepEqual(keyboardOrder,['brief','research','outreach','comparison']);
  assert.deepEqual([...html.matchAll(/<b>(\d\d)<\/b>/g)].map(m=>m[1]),['01','02','03','04']);
 });
 
@@ -187,7 +187,7 @@ test('the orbit hosts the mounted specialist inside its own frame without duplic
 
 
 test('connector geometry follows live badge bounds between the falcon and the compact rail',()=>{
- const geometry=orbitGeometry(),stages=['brief','research','comparison','outreach'];
+ const geometry=orbitGeometry(),stages=['brief','research','outreach','comparison'];
  const attributes=()=>({values:{},setAttribute(key,value){this.values[key]=value;}});
  const routes=geometry.nodes.map((node,i)=>{const lines=Array.from({length:3},attributes),borders=Array.from({length:3},attributes),port=attributes();return{dataset:{role:String(i+1)},lines,borders,port,querySelectorAll:s=>s==='path'?lines:borders,querySelector:()=>port};});
  const svg={...attributes(),style:{},querySelectorAll:()=>routes};let dx=0,dy=0;
@@ -234,7 +234,7 @@ test('the transition has one falcon ring and keeps the four current routes',()=>
 
 test('both handoff badges retain hover lighting while only one connector is focused',()=>{
  const toggleSet=()=>{const values=new Set();return{values,toggle(key,on){on?values.add(key):values.delete(key);}};};
- const stages=['brief','research','comparison','outreach'];
+ const stages=['brief','research','outreach','comparison'];
  const badges=stages.map(stage=>({dataset:{agentStage:stage},classList:toggleSet()}));
  const routes=stages.map((_,i)=>({dataset:{role:String(i+1)},classList:toggleSet()}));
  const board={classList:toggleSet(),style:{setProperty(){}},querySelectorAll:selector=>selector==='.staff-badge'?badges:routes};

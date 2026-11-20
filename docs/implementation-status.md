@@ -1,6 +1,16 @@
 # Saqr implementation status
 
-## Canonical development checkout · 20 November 2026
+## User-confirmed workspace recovery · 20 November 2026
+
+The earlier checkout repair below proved equality with Git main, but did not reproduce the approved running app. Its working 4363 build contained uncommitted served-only UI changes and used a different saved store/provider bootstrap. After reviewing an isolated read-only reconstruction, the user confirmed: “Yes, this is the baseline.” The source label recorded by the old launcher was not proof of the bytes it served.
+
+The confirmed build’s 11 differing existing UI files are restored into editable source, including Engage before Compare, the stable Research entry canvas and its animation exclusion. Earlier Capstone presentation selection is restored; all newer approved exports and their exact sources remain preserved. R6 study preparation, the retrieval comparison methods, current commercial controls and buyer-only Brief budget remain intact. No proposal or export was regenerated.
+
+The selected local copy preserves all 111 tables and 272 retained files from the closed 116-case workspace. The separate 50-case native store and one-case alternate store remain preserved. One explicit ignored workspace selection now makes normal `just dev` open that data with the standard API/shared workflows, existing actor/model boundaries and no workers. Both loopback hostnames use the same store. Startup preserves draining, expired windows, usage and unknowns; supplier sends remain blocked. No live provider, web collection or supplier contact is part of this recovery.
+
+[The recovery record](history/governance/confirmed-workspace-recovery-2026-11-20/REVIEW.json) owns exact validation and exclusions. The earlier checkout report remains evidence of its narrower source/launcher checks, not proof that it matched the confirmed workspace.
+
+## Earlier checkout repair · 20 November 2026 · superseded baseline claim
 
 The normal Desktop `just dev` had launched the preserved 3 November branch while the final merged source was in a separate worktree. The approved correction archives all 290 Desktop edits, retains a Git stash and verified repository bundle, and preserves the native database, receipts, documents, mailbox and ignored environment. The normal Desktop checkout now uses merged main. The former 4363 demo stores remain separate and stopped; their cases and trial permissions are not imported into development.
 

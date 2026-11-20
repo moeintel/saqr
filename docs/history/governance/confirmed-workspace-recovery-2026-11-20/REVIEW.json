@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-20",
+  "authorization": "User reviewed the isolated actual served workspace and confirmed: Yes, this is the baseline",
+  "base_commit": "ecc988e1f7ec1ea4df69715f385a0ef99751637e",
+  "cause": [
+    "Git main did not contain the actual served-only Research canvas, animation and Engage-before-Compare fixes.",
+    "Normal development opened the separate native 50-case store, while the confirmed app used a 116-case store and a private bootstrap.",
+    "The old launcher commit label did not identify the bytes it actually served."
+  ],
+  "restored_ui": {
+    "web/src/ai-project/boot.js": {
+      "sha256": "9ef1486126dc7e58ff3c753a51a961fde66c532f0ed5e308b144782b2841a8b7",
+      "bytes": 16527,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/ai-project/index.html": {
+      "sha256": "15ffc12136d2bf42c2a776a56541412a8dee5a1b91944d6ed73a2e258c6af763",
+      "bytes": 4057,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/ai-project/capstone.js": {
+      "sha256": "59a1e9a435dba1d679b4ecd812c0789917a35d8cedd4321c9d8886defe0fd17a",
+      "bytes": 8378,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/ai-project/project-workspace.js": {
+      "sha256": "7b78a1d44c764fdef3ac917ad91d303d027674fbd2d393ad8b7a1a90da42ec5d",
+      "bytes": 110900,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/ai-project/README.md": {
+      "sha256": "38252b89e024cb96f9fffa1ca8847f7d84a8475b079957d8cc4d8feafc1530e2",
+      "bytes": 3121,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/ai-project/capstone-full-slides.js": {
+      "sha256": "56197af56c10ac2dcafa971450ffdf5782b1ed1e76d470b8bb7aeb6d1b1c3ee7",
+      "bytes": 16524,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/agents/roles.js": {
+      "sha256": "a3ea5732239717cdf682d09a2a4f9f52d37679f13e3b67da129590c877bd7c45",
+      "bytes": 1623,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/agents/orbit.css": {
+      "sha256": "9201d210d79fbccbf5e53627830955d6fe27d869132334d7b2c54f55f5b4e74c",
+      "bytes": 56280,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/components/workspace-shell.css": {
+      "sha256": "2d3f3bb6af138cfef592258a979959c1319ea74ae80990e4d87b9813865fb05f",
+      "bytes": 19204,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/ai-project/assets/aixora/cover-preview.js": {
+      "sha256": "f0e39c1c902bb74c1d74bc38b6bdcf2454853d339fcaae700846777454802ab0",
+      "bytes": 3376,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    },
+    "web/src/ai-project/assets/aixora/cover-preview.css": {
+      "sha256": "b8749752c88c612211c939e64a1f7f34069f4cff40c5e5abe1258276be3ebc76",
+      "bytes": 5302,
+      "source": "Actual preserved 4363 served build, confirmed by Moe on 20 November 2026."
+    }
+  },
+  "preservation": {
+    "ui_predecessors": {
+      "file": "PREDECESSORS.json.gz",
+      "sha256": "961df479c091624ce35e70d65e6d01c8981eb931e3e2fd06e850a38d69ce84c4"
+    },
+    "runtime_predecessors": {
+      "file": "RUNTIME_PREDECESSORS.json.gz",
+      "sha256": "ce796605b605b7ce3b6ecf358de8ec47b8312a8474d1fbc2594859d3acb0ed05"
+    },
+    "selected_store": {
+      "cases": 116,
+      "tables": 111,
+      "retained_files": 272,
+      "initial_copy_verified_exact": true
+    },
+    "separate_stores_retained": [
+      "native 50-case store",
+      "one-case alternate store",
+      "original closed 116-case store"
+    ],
+    "prior_edits_refs_and_backups_retained": true,
+    "approved_proposal_export_sources_unchanged": true
+  },
+  "runtime": {
+    "selection": "SAQR_LOCAL_BUYER_WORKSPACE points to ignored var/confirmed-workspace",
+    "api": "normal create_app and shared CaseFlow, native Model Service, authentication/access/CSRF before additional local policy",
+    "ui": "editable web/src, never a private frozen release",
+    "hosts": "localhost:4310 and 127.0.0.1:4310 use one app/store",
+    "workers_started": 0,
+    "supplier_sends": "blocked, including operator",
+    "model": "existing approved local Luna connection; provider imports remain inside model_service",
+    "credentials": "existing owner-only private file references; no secret values committed or new credential created",
+    "startup": "draining required, no config activation, no resume, no renewed allowance",
+    "ordinary_native_mode": "unchanged when explicit workspace selection is absent",
+    "manual_controls": "Native same-origin Release Owner pause/resume is available without the hidden launcher header; startup remains draining, policy changes remain operator-only, no allowances are granted."
+  },
+  "presentation_selection": "Restore the confirmed earlier Capstone presentation; retain all later approved source, PDF and PowerPoint editions. No proposal revision/export generation.",
+  "validation": {
+    "backend": "Full isolated suite in progress",
+    "web": "Syntax checks, 1261 tests and production build passed",
+    "focused": "25 local workspace and Model Service tests passed",
+    "first_start_preservation": "All original tables unchanged except normal principal last-seen timestamp",
+    "browser": "Saved mugs comparison inspected on normal just dev at approved viewport",
+    "external_requests": 0,
+    "supplier_contacts": 0,
+    "source_build_parity": "All 696 web source files match build; 11 restored existing UI files match confirmed served bytes",
+    "new_research_geometry": {
+      "viewport": [
+        1374,
+        1095
+      ],
+      "frame": [
+        351.8984375,
+        211,
+        879.1953125,
+        994.2265625
+      ],
+      "new_and_saved_equal": true,
+      "new_case_saved": false,
+      "model_or_web_dispatch": false
+    },
+    "native_controls": "23 selected-workspace and native runtime-control tests passed after the pause/resume normalization; no external calls"
+  },
+  "synchronization": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "web/src/agents/guide-content.js"
+  ],
+  "excluded": [
+    "no mixed case identities or copied grants between different workspaces",
+    "no reset of usage, uncertain reservations or original deadlines",
+    "no new model/web trial or collection",
+    "no supplier send or purchase",
+    "no canonical proposal/method change",
+    "no GPU deployment or independent quality claim"
+  ]
+}

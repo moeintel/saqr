@@ -24,9 +24,13 @@ test('historical binary reads are independent and preserve both encoding forms',
   assert.equal(Buffer.from(read(path,'utf8')).toString(),read(path).toString());
 });
 
-test('unmodified paths keep native reads while unknown historical cuts fail',()=>{
+test('native reads and exact changed-worker predecessors survive while unknown historical cuts fail',()=>{
+  const unchanged=new URL('backend/src/saqr/__init__.py',root);
+  assert.deepEqual(snapshot('readBeforeSourceTruthReconciliation')(unchanged),readFileSync(unchanged));
   const path=new URL('backend/src/saqr/worker.py',root);
-  assert.deepEqual(snapshot('readBeforeSourceTruthReconciliation')(path),readFileSync(path));
+  // Worker now has an explicit workspace guard; verify its retained predecessor instead.
+  const prior=gunzipSync(readFileSync(new URL('docs/history/governance/confirmed-workspace-recovery-2026-11-20/before/backend/src/saqr/worker.py.gz',root)));
+  assert.deepEqual(snapshot('readBeforeSourceTruthReconciliation')(path),prior);
   assert.throws(()=>snapshot('unrecorded-cut'),/Unknown historical snapshot/);
   const transport=new URL('backend/src/saqr/model_service/providers/transport.py',root);
   assert.equal(hash(snapshot('readBeforeWholeSystemCleanup')(transport)),'9cdbba42049d2369059a6c7b7668292468b9ac6ff0a7e620ee66940943db6873');

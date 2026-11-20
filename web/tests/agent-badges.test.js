@@ -241,7 +241,7 @@ test('printed cards have one workspace action, ordered identity and escaped curr
   const agent=workExample('comparison','needs_buyer');agent.current.step.detail='Check <offer> & terms';
   const html=renderAgentBadge(agent,{},'Compare costs');
   assert.equal((html.match(/data-desk-agent=/g)||[]).length,1);
-  assert.match(html,/<b>03<\/b>/);
+  assert.match(html,/<b>04<\/b>/);
   assert.match(html,/title="Compare costs"/);
   assert.match(html,/Check &lt;offer&gt; &amp; terms/);
   assert.match(renderAgentContext(agent),/Saved 10 Oct, 14:30 UAE/);
@@ -408,7 +408,7 @@ test('editable working limits reuse the existing versioned form, keeping purchas
  assert.match(renderBadgeAuthorityEditor(null),/Working limits are unavailable/);
  const chooser=renderBadgeAutonomyPopout(agentPortfolio(cases)[0],{cases,caseId:'saved-case'});
  assert.match(chooser,/value="saved-case" selected/);assert.match(chooser,/Photography &lt;brief&gt;/);
- assert.deepEqual(['brief','research','outreach','qualification','comparison'].map(agentDisplayNumber),[1,2,4,2,3]);
+ assert.deepEqual(['brief','research','outreach','qualification','comparison'].map(agentDisplayNumber),[1,2,3,2,4]);
 });
 
 test('compact working limits retain all fields across four fixed sections without nested disclosure',()=>{

@@ -64,6 +64,8 @@ const explorePredecessors={
   'backend/src/saqr/integrations/search/reader.py': {file:'docs/history/governance/explore-4363/before/backend/src/saqr/integrations/search/reader.py.gz',sha256:'988883bc9ee2d153061b04d116a9b94775b475c2bcbc3b88cd8e4277c2ad9768',gzip:true},
 };
 const retainedInputs={
+  // Confirmed workspace bootstrap extends the worker; dated audits retain its exact input.
+  'backend/src/saqr/worker.py': {file:'docs/history/governance/confirmed-workspace-recovery-2026-11-20/before/backend/src/saqr/worker.py.gz',sha256:'ca681fd4dc1e968f30e21ff323ffcd4edc23f65c742ce40b57433f4cc60541f7',gzip:true},
   ...explorePredecessors,
   // Dated cleanup audits retain the exact launcher before checkout identification.
   'justfile': {file:'docs/history/governance/canonical-dev-checkout-2026-11-20/before/Justfile',sha256:'ab803718bf02b8678a9f130105a56a8ae27156afeb349aaf5cdc6263aa475e64'},

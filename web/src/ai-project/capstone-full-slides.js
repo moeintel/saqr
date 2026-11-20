@@ -1,10 +1,9 @@
-import {aixoraSummary} from './assets/aixora/approved-summary-r2.js';
 import {escapeHtml as esc} from '../comparisons/table.js';
 import {aixoraNote} from './capstone.js?v=20261108-full-proposal';
 import {strataInitial, strataLetters} from './assets/aixora/cover-preview.js?v=20261108-cover-typography';
 import {bindCapstoneSlides, renderCapstoneSlides} from './capstone-slides.js?v=20261108-full-proposal';
 
-export const finalDeckPowerPoint = new URL('./assets/aixora/AIXORA_AI_Compute_Economics.pptx?v=20261109-pitch-r2',import.meta.url).href;
+export const finalDeckPowerPoint = new URL('./assets/aixora/AIXORA_Final_Deck.pptx',import.meta.url).href;
 const finalSelection = [
   ['slides', 0],
   ['slides', 1],
@@ -30,15 +29,22 @@ const slides = [
     label: 'Why AIXORA?',
     layout: 'opening',
     title: 'Before buying more compute, are we making the best use of what we have?',
-    slogan: aixoraSummary.subtitle,
     body: `
+      <p class="talk-lead">AI workloads are changing. So is the demand for compute.</p>
+      <ol class="talk-evolution" aria-label="Evolution of AI workloads">
+        <li>Machine learning</li><li>Generative AI</li><li>Agentic AI</li>
+      </ol>
       <dl class="talk-credits">
         <div><dt>Proposed by</dt><dd>Mohammad Abu Jafar</dd></div>
         <div><dt>Program</dt><dd>MAAI Class of 2027<br>MBZUAI</dd></div>
         <div><dt>Supervisor</dt><dd>Prof. Manzoor Khan</dd></div>
       </dl>
       <figure class="talk-cover-art">${image('cover-engraved-relief.png')}</figure>`,
-    notes: aixoraSummary.paragraphs.join('\n\n'),
+    notes: `AI has evolved from traditional machine learning to generative AI and now agentic systems. All of this is increasing demand for computing power.
+
+Coming from finance and operations, I look at this through demand, supply, capacity and value for money.
+
+Before buying more compute, are we making the best use of what we already have? That's what motivated AIXORA.`,
   },
   {
     label: 'The problem',
@@ -196,7 +202,7 @@ function renderSlide(slide,index) {
     <div class="talk-slide talk-${slide.layout}">
       <header class="talk-header">
         <span class="talk-mark" role="img" aria-label="AIXORA">${wordmark}</span>
-        <p class="talk-label">${esc(slide.slogan ?? slide.label)}</p>
+        <p class="talk-label">${esc(slide.label)}</p>
       </header>
       <h2>${esc(slide.title)}</h2>
       <div class="talk-body">${slide.body}</div>
@@ -217,6 +223,7 @@ function applyBriefOpening(deck) {
   stage.firstElementChild.outerHTML = renderSlide(opening,0);
   const cover = stage.firstElementChild.querySelector('.talk-opening');
   cover.classList.add('talk-opening-brief');
+  cover.querySelectorAll('.talk-lead, .talk-evolution').forEach(element=>element.remove());
   deck.querySelector('select option').textContent = '1 / '+opening.label;
   deck.querySelector('[data-aixora-notes] p').textContent = opening.notes;
   deck.querySelector('[data-aixora-slide-notes]').content.firstElementChild.textContent = opening.notes;
@@ -258,7 +265,7 @@ export function mountFinalCapstoneSlides(host) {
   if (host.shadowRoot) return;
   const document = host.ownerDocument;
   const shadow = host.attachShadow({mode:'open'});
-  for (const path of ['capstone-slides.css?v=20261108-final-capstone', 'capstone-full-slides.css?v=20261109-opening-question']) {
+  for (const path of ['capstone-slides.css?v=20261108-final-capstone', 'capstone-full-slides.css?v=20261108-deck-toolbar']) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = new URL(path,import.meta.url).href;

@@ -79,7 +79,7 @@ test('project destinations keep native panels and group the assignments in the s
   assert.equal(downloads.length,section==='assignment-3'?0:2);
   for(const [,attributes,body] of downloads){
    assert.match(body,/<svg[^>]*class="project-download-artwork"[^>]*aria-hidden="true"/);
-   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : ['nlp-proposal','appendix','assignment-2'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>Final PDF<\/span>/);
+   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : section==='nlp-proposal' ? /<span data-pdf-label>OCTOBER PDF<\/span>/ : ['appendix','assignment-2'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>Final PDF<\/span>/);
    assert.match(attributes,/data-pdf-filename="[^"<>]+\.(?:pdf|pptx)"/);
   }
   if(section==='assignment-3') assert.match(html,/href="\/api\/documentation\/docs\/assessments\/ai_in_production\/assignment-3\/index\.html"/);

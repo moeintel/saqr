@@ -1,5 +1,3 @@
-import {escapeHtml as esc} from '../../../comparisons/table.js';
-
 const motifs = [
   ['Profile<br>workloads', '<path d="M3 18h18M4 13l4-4 4 3 7-7"/><circle cx="19" cy="5" r="1.5"/>'],
   ['Evaluate<br>resources', '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01m4-10h6m-6 10h6"/>'],
@@ -21,11 +19,9 @@ export const strataLetters = `<svg class="cover-strata-letters" viewBox="0 0 218
   <path transform="translate(-16)" d="M203 7h12l19 52h-11l-4-12h-20l-4 12h-11Zm-.5 31h13l-6.5-20Z"/>
 </svg>`;
 
-export function renderAixoraCover(documentSource, summary) {
+export function renderAixoraCover(documentSource) {
   const artwork = new URL('./cover-engraved-relief.png', import.meta.url).href;
-  const introduction = summary
-    ? summary.paragraphs.map(esc).join('</p><p>')
-    : documentSource.headerHtml
+  const introduction = documentSource.headerHtml
     .replace('decision-making, predictive intelligence, and', 'decision-making and')
     .replace(' Through ', '</p><p>Through ');
   return `<article class="aixora-cover" aria-labelledby="aixora-cover-title">
@@ -37,8 +33,7 @@ export function renderAixoraCover(documentSource, summary) {
       <img src="${artwork}" width="793" height="1983" alt="Three flowing engraved fields and a straight resource pattern meet along a copper seam, then settle into a shared grid.">
     </figure>
     <div class="cover-copy">
-      <h2 id="aixora-cover-title" aria-label="${summary ? esc(summary.title) : 'AIXORA'}">${strataInitial}${strataLetters}</h2>
-      ${summary ? '<p class="cover-subtitle" aria-hidden="true">'+esc(summary.subtitle)+'</p>' : ''}
+      <h2 id="aixora-cover-title" aria-label="AIXORA">${strataInitial}${strataLetters}</h2>
       <div class="cover-introduction"><p>${introduction}</p></div>
     </div>
     <ul class="cover-motifs">${motifs.map(([label,drawing])=>'<li>'+icon(drawing)+'<span>'+label+'</span></li>').join('')}</ul>
