@@ -380,6 +380,14 @@ def create_app(
 
         request.state.principal = principal
         request.state.permission = permission
+        local_policy = getattr(app.state, 'local_workspace_policy', None)
+        if local_policy is not None:
+            local_block = local_policy(request)
+            if local_block is not None:
+                access.audit(principal=principal, method=request.method, path=path,
+                             action=permission, resource_id=case_id, allowed=False,
+                             reason='Confirmed local workspace boundary')
+                return local_block
         from saqr.api.goal_first import guarded_goal_action
         goal_block = guarded_goal_action(database, request.method, path)
         if goal_block:
@@ -1828,7 +1836,9 @@ def run() -> None:
     import uvicorn
 
     from saqr.controls.shutdown import shutdown_handler
-    app=create_app()
+    from saqr.api.local_workspace import SELECTION, create_local_workspace
+    selected = os.getenv(SELECTION)
+    app = create_local_workspace(selected) if selected else create_app()
     _stopping,stop=shutdown_handler(app.state.repository.database)
     class DrainingServer(uvicorn.Server):
         def handle_exit(self,sig,frame):

@@ -31,9 +31,9 @@ just setup
 just dev
 ```
 
-Open `http://127.0.0.1:4310`. `just dev` starts the API and ordinary case worker; it does **not** supervise research, collection or retrieval worker modes. API health is not complete service readiness. Use the [runbook](docs/runbook.md) for modes, identity and recovery. Do not restart an existing approved local trial to apply documentation.
+Open `http://localhost:4310`. The ignored `.env` explicitly selects the user-confirmed buyer workspace through `SAQR_LOCAL_BUYER_WORKSPACE`. In that mode `just dev` runs the normal API from editable sources with no background workers. Both loopback hostnames open the same saved store. Without that selection, the ordinary native API/case-worker mode remains available; research, collection and retrieval workers are never supervised by this launcher. API health is not complete service readiness. Use the [runbook](docs/runbook.md) for modes, identity and recovery. Do not restart an existing approved local trial to apply documentation.
 
-Run it from the checkout you intend to develop. Both `just dev` and `just status` print the checkout path, branch and commit. Startup refuses an occupied port 4310 before launching either service. Merging code does not transfer another checkout's ignored `.env`, database or saved cases.
+Run it from the checkout you intend to develop. Both `just dev` and `just status` print the checkout path, branch, commit and selected workspace. Startup refuses an occupied port 4310 before launching either service. Merging code does not transfer another checkout's ignored `.env`, database or saved cases. The confirmed 116-case store is selected locally; the separate native store remains preserved. Startup keeps the existing pause, limits and usage. See the [confirmed recovery record](docs/history/governance/confirmed-workspace-recovery-2026-11-20/REVIEW.json).
 
 The local demo and the AI in Production study source two fictional R6 Scholar research robot arms for delivery and commissioning in Abu Dhabi. The [Fall 2026 Final Proposal](docs/reference/fall-2026/saqr-fall-2026-final.pdf) defines the study. Settings reports the instance's configured operating scope and permissions.
 

@@ -8,7 +8,7 @@ default:
 setup:
     cd backend && uv sync --all-extras
 
-# Run the API and durable-workflow worker together. Press Ctrl+C to stop both.
+# Run the selected workspace from editable sources. Press Ctrl+C to stop.
 dev:
     #!/usr/bin/env bash
     set -Eeuo pipefail
@@ -24,6 +24,14 @@ dev:
     branch="$(git -C "$root" branch --show-current)"
     revision="$(git -C "$root" rev-parse --short HEAD)"
     echo "Revision: ${branch:-detached} @ $revision"
+    buyer_workspace="${SAQR_LOCAL_BUYER_WORKSPACE:-}"
+    if [[ -n "$buyer_workspace" ]]; then
+        echo "Workspace: $buyer_workspace (confirmed local buyer store)"
+        echo "Web source: $root/web/src"
+        echo "Background workers: disabled for this workspace"
+    else
+        echo "Workspace: ${SAQR_DATABASE_PATH:-$root/var/saqr.db} (native store)"
+    fi
 
     require_free_port() {
         local port="$1" listener
@@ -102,24 +110,26 @@ dev:
     api_pid=$!
     printf '%s\n' "$api_pid" > "$api_pid_file"
 
-    (
-        cd "$root"
-        exec uv run --project "$root/backend" saqr-worker
-    ) &
-    worker_pid=$!
-    printf '%s\n' "$worker_pid" > "$worker_pid_file"
+    if [[ -z "$buyer_workspace" ]]; then
+        (
+            cd "$root"
+            exec uv run --project "$root/backend" saqr-worker
+        ) &
+        worker_pid=$!
+        printf '%s\n' "$worker_pid" > "$worker_pid_file"
+    fi
 
-    echo "Starting Saqr API and worker..."
+    echo "Starting Saqr development workspace..."
     ready=0
     for _ in {1..40}; do
         if curl -fsS http://127.0.0.1:4310/api/health >/dev/null 2>&1; then
             echo "API health passed: http://127.0.0.1:4310/?view=desk"
-            echo "API + case worker started; research readiness is not checked."
+            echo "Selected workspace started; research readiness is not checked."
             echo "Press Ctrl+C here, or run 'just stop' elsewhere."
             ready=1
             break
         fi
-        if ! kill -0 "$api_pid" 2>/dev/null || ! kill -0 "$worker_pid" 2>/dev/null; then
+        if ! kill -0 "$api_pid" 2>/dev/null || { [[ -n "$worker_pid" ]] && ! kill -0 "$worker_pid" 2>/dev/null; }; then
             echo "Saqr failed to start. Review the process output above." >&2
             exit 1
         fi
@@ -130,7 +140,7 @@ dev:
         exit 1
     fi
 
-    while kill -0 "$api_pid" 2>/dev/null && kill -0 "$worker_pid" 2>/dev/null; do
+    while kill -0 "$api_pid" 2>/dev/null && { [[ -z "$worker_pid" ]] || kill -0 "$worker_pid" 2>/dev/null; }; do
         sleep 1
     done
     if [[ -f "$stop_file" ]]; then
@@ -206,6 +216,12 @@ status:
     branch="$(git -C "$root" branch --show-current)"
     revision="$(git -C "$root" rev-parse --short HEAD)"
     echo "Revision: ${branch:-detached} @ $revision"
+    if [[ -n "${SAQR_LOCAL_BUYER_WORKSPACE:-}" ]]; then
+        echo "Workspace: $SAQR_LOCAL_BUYER_WORKSPACE (confirmed local buyer store)"
+        echo "Background workers: disabled for this workspace"
+    else
+        echo "Workspace: ${SAQR_DATABASE_PATH:-$root/var/saqr.db} (native store)"
+    fi
 
     report() {
         local file="$1"

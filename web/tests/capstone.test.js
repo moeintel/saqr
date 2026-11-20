@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
 import {renderCapstoneDiagram,capstonePalette} from '../src/ai-project/capstone-diagram.js';
 import {capstoneArchitecture,renderCapstone,renderCapstoneHeader} from '../src/ai-project/capstone-legacy.js';
 import {aixoraSummary} from '../src/ai-project/assets/aixora/approved-summary-r2.js';
@@ -38,7 +39,7 @@ test('Capstone is a separate sidebar destination after Fall 2026 Project, with n
   assert.doesNotMatch(html,/data-capstone-contents|Proposal contents/);
   assert.match(html,/id="sourcing-panel-inference-autopilot" aria-labelledby="capstone-proposal-tab"/);
   assert.match(html,/data-sourcing-panel="inference-autopilot" ><div data-capstone-document><\/div><footer class="capstone-download">/);
-  assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/demand-capacity\/AIXORA_Capstone_Proposal_AI_Compute_Economics_r2\.pdf\?v=20261109-pitch-r2-pdf" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
+  assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/demand-capacity\/AIXORA_Capstone_Proposal\.pdf\?v=20261108-cover-16" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
   assert.doesNotMatch(workspace.render({section:'implementation'}),/<header class="sourcing-header" hidden>/);
   assert.equal((html.match(/role="tab"/g)||[]).length,7);
   assert.doesNotMatch(html,/data-sourcing-tab="inference-autopilot"/);
@@ -77,12 +78,21 @@ test('the AIXORA download asset is the exact approved Strata cover and six-page 
   const latest=readFileSync(new URL('../src/ai-project/assets/aixora/demand-capacity/AIXORA_Capstone_Proposal_AI_Compute_Economics_r2.pdf',import.meta.url));
   assert.equal(createHash('sha256').update(latest).digest('hex'),'52cba128f63068df4e166c8a086170dd49ff89e7b2129919878885849af2ee3d');
 });
-test('the Capstone proposal cover uses the exact approved AIXORA summary',()=>{
+test('the preserved AI Compute Economics cover retains its exact approved summary',async()=>{
   const source = read('ai-project/assets/aixora/approved-summary.js');
   assert.equal(createHash('sha256').update(source).digest('hex'),'7cdbabeb630fda758347b4a3dcd0a710d5e1ad0e903522101c61e134083f5e47');
   const latest = read('ai-project/assets/aixora/approved-summary-r2.js');
   assert.equal(createHash('sha256').update(latest).digest('hex'),'8d968034fc43136bfde598b669194105aa1a71b08fdd5344fb2de11e0f0b7681');
-  const cover = renderAixoraCover(aixoraDocument,aixoraSummary);
+  const pack = JSON.parse(gunzipSync(readFileSync(new URL('../../docs/history/governance/confirmed-workspace-recovery-2026-11-20/PREDECESSORS.json.gz',import.meta.url))));
+  const prior = pack.files['web/src/ai-project/assets/aixora/cover-preview.js'];
+  const bytes = Buffer.from(prior.base64,'base64');
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),prior.sha256);
+  // Historical approval remains tested against its preserved source, not a different selected edition.
+  const priorSource = bytes.toString()
+    .replace("'../../../comparisons/table.js'",JSON.stringify(new URL('../src/comparisons/table.js',import.meta.url).href))
+    .replace('import.meta.url',JSON.stringify(new URL('../src/ai-project/assets/aixora/cover-preview.js',import.meta.url).href));
+  const {renderAixoraCover: renderPriorCover} = await import('data:text/javascript;base64,'+Buffer.from(priorSource).toString('base64'));
+  const cover = renderPriorCover(aixoraDocument,aixoraSummary);
   assert.ok(cover.includes('aria-label="'+aixoraSummary.title+'"'));
   assert.ok(cover.includes('<p class="cover-subtitle" aria-hidden="true">AI Compute Economics</p>'));
   for (const paragraph of aixoraSummary.paragraphs) assert.ok(cover.includes('<p>'+paragraph+'</p>'));

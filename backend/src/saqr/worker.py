@@ -17,7 +17,14 @@ from saqr.workflows.case_flow import CaseFlow
 ROOT = Path(__file__).parents[3]
 
 
+def _require_worker_workspace():
+    from saqr.controls.local_workspace import SELECTION
+    if os.getenv(SELECTION):
+        raise RuntimeError('Background workers are disabled for the confirmed local buyer workspace.')
+
+
 def _open_flow() -> CaseFlow:
+    _require_worker_workspace()
     database = Database(os.getenv("SAQR_DATABASE_PATH", ROOT / "var" / "saqr.db"))
     database.migrate()
     repository = CaseRepository(database)
@@ -46,6 +53,7 @@ def run() -> None:
 
 
 def _run() -> None:
+    _require_worker_workspace()
     parser = argparse.ArgumentParser(description="Run the Saqr durable-workflow worker")
     parser.add_argument("--once", action="store_true", help="Process current work then exit")
     parser.add_argument('--mode', choices=['cases','collection','retrieval','research'], default='cases')

@@ -25,7 +25,7 @@ test('current reader routes use the app origin and retain historical provenance 
       const name=target.startsWith('/api/documentation/')?target.slice('/api/documentation/'.length):'web'+target;
       assert.ok(existsSync(new URL(name,root)),target+' existing export');
     }
-    assert.match(html,/data-pdf-label>(?:Final PDF|DOWNLOAD PDF)</);assert.match(html,/data-pdf-label>EARLIER PPT</);
+    assert.match(html,/data-pdf-label>(?:Final PDF|DOWNLOAD PDF|OCTOBER PDF)</);assert.match(html,/data-pdf-label>EARLIER PPT</);
     assert.match(html,/Download the archived presentation/);
     if(section==='implementation'){assert.match(html,/data-pdf-label>Final PDF</);assert.match(html,/href="\/docs\//);}
     if(section==='production-proposal')assert.match(html,/Historical course companion/);

@@ -21,7 +21,7 @@
 .agent-orbit-viewport[data-agent-view=roster]>.command-agent-panel{display:none}
 .agent-orbit-viewport>.command-agent-panel{margin:0 auto;border:0}
 @keyframes agent-canvas-reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .agent-orbit-viewport[data-agent-view=workspace]>.command-agent-panel{animation:agent-canvas-reveal .72s cubic-bezier(.16,1,.3,1) both!important}}
+@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .agent-orbit-viewport[data-agent-view=workspace]>.command-agent-panel:not([data-agent-stage="research"]){animation:agent-canvas-reveal .72s cubic-bezier(.16,1,.3,1) both!important}}
 .agent-orbit{--orbit-scale:1;--active-color:#957e5c;position:relative;width:968px;height:calc(var(--orbit-height)*var(--orbit-scale));font-family:SaqrIntroSans,Arial,sans-serif}
 /* Badges use their own role; the falcon uses the currently focused connector. */
 .agent-orbit,.agent-orbit .staff-badge{--agent-active-ink:color-mix(in srgb,color-mix(in srgb,var(--role-base,var(--active-color)) 80%,var(--ink)) 90%,#fffdf7)}
