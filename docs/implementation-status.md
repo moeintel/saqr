@@ -8,7 +8,7 @@ The confirmed build’s 11 differing existing UI files are restored into editabl
 
 The selected local copy preserves all 111 tables and 272 retained files from the closed 116-case workspace. The separate 50-case native store and one-case alternate store remain preserved. One explicit ignored workspace selection now makes normal `just dev` open that data with the standard API/shared workflows, existing actor/model boundaries and no workers. Both loopback hostnames use the same store. Startup preserves draining, expired windows, usage and unknowns; supplier sends remain blocked. No live provider, web collection or supplier contact is part of this recovery.
 
-[The recovery record](history/governance/confirmed-workspace-recovery-2026-11-20/REVIEW.json) owns exact validation and exclusions. The earlier checkout report remains evidence of its narrower source/launcher checks, not proof that it matched the confirmed workspace.
+[The recovery record](history/governance/confirmed-workspace-recovery-2026-11-20/REVIEW.json) owns exact validation and exclusions. The full isolated backend suite passed 3,498 tests with two skips. Web syntax checks, all 1,261 web tests and the production build passed. The subsequent targeted local-workspace and native control checks cover normal Release Owner pause/resume without a hidden launcher header. These are software checks, not independent sourcing-quality or study results. The earlier checkout report remains evidence of its narrower source/launcher checks, not proof that it matched the confirmed workspace.
 
 ## Earlier checkout repair · 20 November 2026 · superseded baseline claim
 

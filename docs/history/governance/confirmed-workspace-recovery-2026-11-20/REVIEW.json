@@ -85,7 +85,9 @@
       "original closed 116-case store"
     ],
     "prior_edits_refs_and_backups_retained": true,
-    "approved_proposal_export_sources_unchanged": true
+    "approved_proposal_export_sources_unchanged": true,
+    "original_branch_and_tag_refs_missing": 0,
+    "local_branches_preserved": 151
   },
   "runtime": {
     "selection": "SAQR_LOCAL_BUYER_WORKSPACE points to ignored var/confirmed-workspace",
@@ -102,9 +104,14 @@
   },
   "presentation_selection": "Restore the confirmed earlier Capstone presentation; retain all later approved source, PDF and PowerPoint editions. No proposal revision/export generation.",
   "validation": {
-    "backend": "Full isolated suite in progress",
+    "backend": {
+      "passed": 3498,
+      "skipped": 2,
+      "duration_seconds": 1351.78,
+      "external_network": "disabled in isolated tests"
+    },
     "web": "Syntax checks, 1261 tests and production build passed",
-    "focused": "25 local workspace and Model Service tests passed",
+    "focused": "43 selected-workspace, Model Service and native runtime-control tests passed on final source",
     "first_start_preservation": "All original tables unchanged except normal principal last-seen timestamp",
     "browser": "Saved mugs comparison inspected on normal just dev at approved viewport",
     "external_requests": 0,
@@ -125,7 +132,15 @@
       "new_case_saved": false,
       "model_or_web_dispatch": false
     },
-    "native_controls": "23 selected-workspace and native runtime-control tests passed after the pause/resume normalization; no external calls"
+    "native_controls": "23 selected-workspace and native runtime-control tests passed after the pause/resume normalization; no external calls",
+    "pre_merge_data": {
+      "cases": 116,
+      "tables_compared": 111,
+      "unchanged_tables": 110,
+      "only_changed_table": "principals (normal last-seen timestamp)",
+      "model_calls_added": 0,
+      "indexed_pages_added": 0
+    }
   },
   "synchronization": [
     "README.md",
@@ -142,5 +157,6 @@
     "no supplier send or purchase",
     "no canonical proposal/method change",
     "no GPU deployment or independent quality claim"
-  ]
+  ],
+  "status": "Source recovery verified; private workspace selection is local configuration, not a committed dataset or live-operation approval."
 }
