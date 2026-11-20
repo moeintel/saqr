@@ -105,6 +105,9 @@ def require_permission(repository, request, provider, *, approval_id=None):
             thread = SpecialistConversations(repository).owned(request.requested_by, saved['conversation_id'], capability=request.capability)
             if thread['case_id'] != request.case_id:
                 raise PermissionError('The conversation case changed before dispatch.')
+            if request.case_id:
+                from saqr.controls.operations import actor_for
+                actor_for(repository, request.case_id, request.requested_by)
         if saved['digest'] == _digest(request, provider) and datetime.fromisoformat(saved['expires_at']) > datetime.now(UTC):
             return {'id':row['id'], 'source_digest':saved['digest']}
     raise PermissionError('This exact specialist message has no current model-processing permission')
@@ -231,7 +234,7 @@ def _scope_reply(repository, model, actor, thread, message):
         research_event.exact_date(message) or research_event.date_is_open(message))
     area_answer = not current['area'] and research_chat._area(message)
     if date_answer or area_answer:
-        return research_chat.reply(repository, thread['case_id'], model, actor, message)
+        return research_chat.reply(repository, thread['case_id'], model, actor, message, require_current_actor=True)
     return None
 
 

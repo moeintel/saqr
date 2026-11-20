@@ -136,8 +136,8 @@ function renderSpecialistConnection(key, connection) {
   return `<li${key==='search'?' data-specialist-search':''}><span>${renderFamilyIcon(icon,{size:24})}</span><div><strong>${e(connection.title)}</strong><small data-connection-state="${connection.tone}">${e(connection.state)}</small>${connection.scope?`<small>${e(connection.scope)}</small>`:''}</div></li>`;
 }
 
-export function renderSpecialistSearch(health, researchOnline) {
-  return renderSpecialistConnection('search',badgeConnections({...health,research_online:researchOnline},'research').search);
+export function renderSpecialistSearch(health, researchOnline, record=null) {
+  return renderSpecialistConnection('search',badgeConnections({...health,research_online:researchOnline,research_case:record},'research').search);
 }
 
 function renderSpecialistConnections(stage,health={}) {

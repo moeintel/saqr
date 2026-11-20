@@ -136,6 +136,8 @@ class SpecialistConversations:
                 if case_id and not existing:
                     self.attach(con, actor, ident, case_id, capability)
                 thread = self.owned(actor, ident, capability=capability, connection=con)
+            if thread['case_id'] and not access.permits(access.get_principal(actor), 'case:operate', thread['case_id'])[0]:
+                raise PermissionError('Current case operating access is required to continue this conversation.')
             if con.execute('SELECT 1 FROM specialist_chat_turns WHERE conversation_id=? AND request_key=?',
                            (ident, request_key)).fetchone():
                 raise BriefConflict('This message is already saved. Reopen the conversation instead of sending it again.')
@@ -150,8 +152,10 @@ class SpecialistConversations:
 
     def finish(self, actor, ident, turn_id, result, *, local=False, publish_check=None):
         with self.database.transaction() as con, self.database.bind_reads(con):
-            self.owned(actor, ident, connection=con)
+            thread = self.owned(actor, ident, connection=con)
             access = AccessService(self.database)
+            if thread['case_id'] and not access.permits(access.get_principal(actor), 'case:operate', thread['case_id'])[0]:
+                raise PermissionError('Current case operating access is required to publish this reply.')
             if not local and not access.permits(access.get_principal(actor), 'data:approve')[0]:
                 raise PermissionError('Current data-processing permission is required to publish an AI reply.')
             if publish_check is not None:

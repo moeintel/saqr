@@ -235,3 +235,24 @@ def test_buyer_can_retain_chat_and_attach_case_without_ai_processing_authority(c
         turn(repo,client.app.state.flow.model,buyer.id,SpecialistTurn.model_validate({**body,
             'request_key':str(uuid4()),'conversation_id':thread,'terms_confirmed':True,'use_model':True}))
     assert repo.database.fetch_all('SELECT * FROM model_calls')==[]
+
+
+def test_case_viewer_cannot_use_chat_to_mutate_scope_or_spend_case_allowance(client):
+    actor=enable(client);repo=client.app.state.repository;view,_=case(client)
+    thread=view['specialist_chats']['research']['id'];store=SpecialistConversations(repo)
+    before=store.project(actor,thread)
+    AccessService(repo.database).grant_case(actor,view['id'],'view',granted_by=actor)
+    denied=chat(client,'Deliver in Abu Dhabi',thread,case_id=view['id'])
+    assert denied.status_code==403,denied.text
+    assert store.project(actor,thread)==before
+    assert not repo.database.fetch_all("SELECT id FROM audit_log WHERE event_type='research_chat_reply'")
+    assert not repo.database.fetch_all('SELECT * FROM budget_reservations')
+
+
+def test_late_case_operating_revocation_withholds_model_reply(client,monkeypatch):
+    actor=enable(client);repo=client.app.state.repository;view,_=case(client)
+    offline_model(client,monkeypatch,reply=lambda:AccessService(repo.database).grant_case(actor,view['id'],'view',granted_by=actor))
+    result=chat(client,'Explain sourcing',view['specialist_chats']['research']['id'],case_id=view['id'],terms_confirmed=True,use_model=True)
+    assert result.status_code in {403,503},result.text
+    assert 'We can keep talking here' not in result.text
+    assert repo.database.fetch_one('SELECT status FROM specialist_chat_turns ORDER BY rowid DESC LIMIT 1')['status']=='failed'

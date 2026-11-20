@@ -8,6 +8,7 @@
     "Native saved history, explicit paging and recent unattached chats",
     "Native pending-scope answers and local checked-contact replies",
     "Case-bound AI accounting and retained failures without automatic retry",
+    "Current case status in Connections instead of an unrelated global pilot label",
     "Affected current architecture, runbook, status, native guide and Settings help"
   ],
   "excluded": [
@@ -20,10 +21,11 @@
   "preservation": "The confirmed baseline remains in the base Git commit. Development and browser validation use an isolated checkout and disposable data; no user store is used for tests.",
   "migration": "039_specialist_conversations adds two tables; existing records, permissions, limits and usage are not rewritten.",
   "verification": {
-    "focused_backend": "51 passed, including buyer-only storage without AI data-approval authority",
-    "web": "1267 passed; syntax and production build passed",
+    "focused_backend": "53 passed after final permission guards, including buyer-only history storage, case-operating rights and late revocation",
+    "web": "1268 passed; syntax and production build passed",
     "browser": "Earlier casual messages remain after native case save. Frame bounds and page scroll identical before/after. Offline disposable app only.",
-    "full_backend": "Four isolated file groups running; groups 1 and 2 passed (877; 875 plus two skips).",
+    "full_backend": "All 218 collected test files passed in four isolated file groups: 880, 877, 875 plus two skips, and 877; 3509 passed in total. Three additional permission regressions and the final native guards passed in the subsequent focused 53-check run.",
+    "navigation": "All 27 documentation navigation checks passed after rebuilding the changed guide assets.",
     "migration_rehearsal": {
       "original_tables": 111,
       "unchanged_existing_tables": 111,
@@ -41,5 +43,5 @@
       "page_scroll_y": 428.5
     }
   },
-  "deployment": "Not yet promoted to the running workspace. Controlled backup and owner exit required."
+  "deployment": "Reviewed candidate for controlled local promotion: drain, verify prior-owner exit, take a private coordinated backup, apply additive migration 039, then restart the same selected workspace with dispatch still closed. This record does not claim live model or supplier validation."
 }

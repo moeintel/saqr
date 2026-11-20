@@ -530,6 +530,7 @@ function agentCaseHealth(stage) {
     ...state.health,
     ai_assistance: stage === 'research' ? active?.research_assistance : active?.ai_assistance,
     research_online: stage === 'research' ? active?.research_online : null,
+    research_case: stage === 'research' ? active : null,
   };
 }
 
@@ -1535,7 +1536,7 @@ function startApprovedCrawl(caseId, online) {
 function renderCase() {
   if (state.tab === 'agent-research' && inlineAgentCase()) {
     const status = $('command-agent-panel')?.querySelector('[data-specialist-search]');
-    if (status) status.outerHTML = renderSpecialistSearch(state.health, state.current.research_online);
+    if (status) status.outerHTML = renderSpecialistSearch(state.health, state.current.research_online, state.current);
   }
   const previousThread=$('goal-thread-scroll');
   const previousGoal=previousThread?{caseId:previousThread.closest('[data-case-id]').dataset.caseId,top:previousThread.scrollTop,atEnd:previousThread.scrollHeight-previousThread.scrollTop-previousThread.clientHeight<30}:null;

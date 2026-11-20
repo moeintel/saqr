@@ -168,12 +168,15 @@ def project(repository, case_id, model, actor):
         return _summary(repository, case_id, model, actor)
 
 
-def reply(repository, case_id, model, actor, message):
+def reply(repository, case_id, model, actor, message, *, require_current_actor=False):
     area = _area(message)
     with repository.database.transaction() as connection:
         if connection.execute('SELECT 1 FROM market_research WHERE case_id=?', (case_id,)).fetchone():
             raise BriefConflict('Research has already started. Review the saved run.')
         with repository.database.bind_reads(connection):
+            if require_current_actor:
+                from saqr.controls.operations import actor_for
+                actor_for(repository, case_id, actor)
             case = repository.require_case(case_id)
             if case['status'] == 'stopped':
                 raise BriefConflict('This case is stopped.')

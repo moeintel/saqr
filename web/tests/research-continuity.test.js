@@ -71,3 +71,14 @@ test('ordinary reply admission locks Send while the composer and sources remain 
   await context.mutate(send,form,async()=>{assert.equal(send.disabled,true);assert.equal(other.disabled,false);assert.equal(field.disabled,false);},{conversation:true});
   assert.equal(send.disabled,false);
 });
+
+test('the active case connections show its own saved check instead of the global pilot',async()=>{
+  const {renderSpecialistSearch}=await import('../src/agents/workspace.js');
+  const health={search:{configured:true,mode:'local_index',scope:{purchase:'Branded cupcakes',area:'Abu Dhabi'}}};
+  const pools=Object.fromEntries(['saved_case','internal_directory','public_index'].map(key=>[key,{status:'zero'}]));
+  const current={...record,research:{status:'diminishing_returns',state:{location:'Dubai',report_retrieval:{pools}}}};
+  const html=renderSpecialistSearch(health,null,current);
+  assert.match(html,/Saved knowledge checked/);assert.match(html,/Search area · Dubai/);assert.doesNotMatch(html,/cupcakes|Abu Dhabi/);
+  const denied=renderSpecialistSearch(health,null,{...current,research:{...current.research,state:{...current.research.state,report_retrieval:{pools:{...pools,public_index:{status:'denied'}}}}}});
+  assert.match(denied,/Saved check recorded/);assert.doesNotMatch(denied,/Saved knowledge checked/);
+});
