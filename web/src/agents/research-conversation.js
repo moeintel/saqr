@@ -1,4 +1,6 @@
 import {formatReply, renderMessage} from './conversation.js';
+import {renderResearchEvidence} from './research-evidence.js';
+import {escapeHtml as e} from '../comparisons/table.js';
 
 // The server owns history. Its positions wrap the native Research result.
 export function renderResearchHistory(thread, values={}, {phase='all', formId='research-fresh-form'}={}) {
@@ -12,7 +14,12 @@ export function renderResearchHistory(thread, values={}, {phase='all', formId='r
   return earlier+turns.map(turn => {
     const action=turn.id===thread.turns.at(-1)?.id&&turn.intent==='sourcing'&&!thread.case_id
       ? `<div class="chat-actions"><button class="button button-secondary" type="submit" form="${formId}" value="confirm-research-topic" formnovalidate>Continue research</button></div>` : '';
-    const reply=turn.reply?`<div data-reply-prose>${formatReply(turn.reply)}</div>`+action:turn.status==='pending'
+    const structured=turn.case_context_id===thread.case_id&&turn.content?.case_id===thread.case_id
+      ?renderResearchEvidence(turn.content,turn.id):'';
+    const legacy=turn.status==='local'&&turn.shareable===false&&turn.reply?.length>1500&&/^Source: https:\/\//m.test(turn.reply);
+    const reply=turn.reply?(structured|| (legacy
+      ? `<section class="research-saved-prose"><button type="button" class="text-button" data-explore-gap="research-legacy-${e(turn.id)}" aria-controls="research-legacy-${e(turn.id)}" aria-expanded="false">Earlier saved comparison <span>Read original reply</span></button><div id="research-legacy-${e(turn.id)}" hidden>${formatReply(turn.reply)}</div></section>`
+      : `<div data-reply-prose>${formatReply(turn.reply)}</div>`))+action:turn.status==='pending'
       ? '<p>Reply pending. Your message is saved; no second request was sent.</p>'
       : /case operating budget|approved specialist chat limit/i.test(turn.error||'')
         ? '<p>AI reply paused by the operating allowance. Review Working limits and Run &amp; usage in the right panel. Your message is saved.</p>'

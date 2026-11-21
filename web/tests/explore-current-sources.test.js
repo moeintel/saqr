@@ -94,7 +94,7 @@ test('successful public evidence keeps the initial checkpoint separate in Source
   }}}};
   const html = renderResearch({...data, research, research_online:online});
   const sources = html.split('id="research-sources"')[1].split('</section>')[0];
-  assert.match(sources, /<h3>Public sources<\/h3>[\s\S]*https:\/\/printer\.example\.com/);
+  assert.match(sources, /1 checked page[\s\S]*Example Printer[\s\S]*data-research-online-source="shirt-source"/);
   assert.match(sources, /aria-controls="research-initial-check" aria-expanded="false">Initial saved-record check<\/button>/);
   assert.match(sources, /id="research-initial-check" hidden[\s\S]*Public supplier index · outside its reviewed coverage/);
   assert.doesNotMatch(sources, /<h3>Saved sources|does not cover this request/);
@@ -350,12 +350,12 @@ test('any checked supplier can show live comparison facts and retain its qualifi
   assert.match(html, /src="data:image\/webp;base64,YWJjZA=="/);
   assert.match(html, /Listed price[\s\S]*AED 12\.50–18 \/ piece/);
   assert.doesNotMatch(html, /Minimum order: 12 pieces/);
-  const table = html.split('class="research-supplier-table"')[1].split('</table>')[0];
+  const table = html.split('class="research-supplier-card-grid"')[1].split('</article>')[0];
   assert.equal((table.match(/<a /g) || []).length, 2);
   assert.match(table, /printer\.example\.com\/product-photo\.png[^>]+aria-label="Original photo from Example Printer">from supplier website<\/a>/);
-  assert.doesNotMatch(table.split('<tbody>')[1], /<a /);
+  assert.doesNotMatch(table.split('<dl')[1], /<a /);
   assert.match(html, /data-online-lead="shirt-source"/);
-  assert.match(html, /Confirm with supplier/);
+  assert.match(html, /Unconfirmed/);
 });
 
 

@@ -1,6 +1,6 @@
 """Owner-private chat history. Linking a case creates no sourcing authority."""
 from saqr.controls.access import AccessService
-from saqr.storage.database import utc_now
+from saqr.storage.database import utc_now, json_text, read_json
 from saqr.storage.repository import new_id
 from saqr.storage.working_brief import BriefConflict
 
@@ -47,11 +47,16 @@ class SpecialistConversations:
                 if not row:
                     raise ValueError('The earlier-message cursor does not belong to this conversation.')
                 marker = row['position']
-            rows = self.database.fetch_all('''SELECT id,case_context_id,message,reply,intent,status,model_call_id,error,created_at
+            rows = self.database.fetch_all('''SELECT id,case_context_id,message,reply,intent,status,model_call_id,error,created_at,shareable,reply_content_json
                 FROM specialist_chat_turns WHERE conversation_id=? AND (? IS NULL OR rowid<?)
                 ORDER BY rowid DESC LIMIT 51''', (ident, marker, marker))
             more = len(rows) > 50
             turns = list(reversed(rows[:50]))
+            for turn in turns:
+                content = read_json(turn.pop('reply_content_json'))
+                turn['shareable'] = bool(turn['shareable'])
+                if content:
+                    turn['content'] = content
             result = {**thread, 'turns': turns, 'earlier_before': turns[0]['id'] if more else None}
         with self.database.read_snapshot(fresh=True):
             current = self.owned(actor, ident)
@@ -160,11 +165,19 @@ class SpecialistConversations:
                 raise PermissionError('Current data-processing permission is required to publish an AI reply.')
             if publish_check is not None:
                 publish_check()
+            content = result.get('content') or {}
+            if content and (not local or result.get('shareable', True)
+                            or thread['capability'] != 'research'
+                            or content.get('case_id') != thread['case_id']
+                            or content.get('type') != 'research_evidence' or content.get('version') != 1):
+                raise ValueError('Structured Research evidence must remain local in its exact case.')
+            if len(json_text(content).encode()) > 524288:
+                raise ValueError('The saved evidence reply exceeds its local content bound. Inspect the native sources.')
             changed = con.execute('''UPDATE specialist_chat_turns
-                SET reply=?,intent=?,status=?,model_call_id=?,shareable=?
+                SET reply=?,intent=?,status=?,model_call_id=?,shareable=?,reply_content_json=?
                 WHERE id=? AND conversation_id=? AND status='pending' ''',
                 (result['reply'], result['intent'], 'local' if local else 'succeeded',
-                 result.get('model_call_id'), int(result.get('shareable', True)), turn_id, ident)).rowcount
+                 result.get('model_call_id'), int(result.get('shareable', True)), json_text(content), turn_id, ident)).rowcount
             if changed != 1:
                 raise BriefConflict('This reply no longer matches its saved pending message.')
             if result.get('search_subject') is not None:

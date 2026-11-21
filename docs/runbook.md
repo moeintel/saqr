@@ -16,6 +16,14 @@ Migration `039_specialist_conversations` adds owner-private conversations and tu
 
 The old browser-only pre-case messages were not retained by the former app. Existing model receipts contain fingerprints, not their plaintext. Preserve those receipts; do not invent or reconstruct a transcript from them. This upgrade prevents future loss and does not claim to recover text already discarded.
 
+## Structured Research replies · 22 November 2026
+
+Migration `040_research_reply_content` adds a default-empty JSON field to saved turns. It preserves every earlier column and text. Use the same drain, owner-exit, consistent private backup and disposable migration rehearsal as above. The migration grants no new work or allowance. Current source handles predecessor replies without replaying them.
+
+Ask “why those suppliers?” after a local comparison in the same conversation. The answer uses that answer’s exact source references and the current permitted evidence. Contacts, price and delivery follow-ups use the same native path at AED 0, without new web or model requests. Changed support is labeled and withheld; no substitute supplier is silently inserted. Unrelated conversation and new sourcing needs retain their existing paths. AI work must be accepting; this local path requires no paid-model allowance.
+
+Use **Source** to inspect the saved reference in the right panel while retaining the chat. **Saved knowledge** expands the initial checks and saved matches; **Run & usage** distinguishes recorded public HTTP requests, the public spend cap and the original research allowance. Working limits retains the same values and window. **Read original reply** expands historical long comparisons. Missing facts, failed turns and incomplete checks remain visible. Supplier page buttons open the actual supplier site; reading contacts sends nothing.
+
 ## Set the case’s Working limits once
 
 In Research, open **Working limits** in the right panel to review the shared case controls beside the conversation. Switch between **Research** and **Case work**. Both sections save together. Use **Run & usage** to view recorded work. The sidebar shows research requests, the original window in Gulf Standard Time, and public web receipts. **Run history** opens the recorded checks. **Research allowance** opens the separate reviewed increase form.

@@ -15,14 +15,14 @@ export function researchSourceLink(url, label, accessibleLabel) {
   return `<a class="research-source-link" href="${e(url)}" target="_blank" rel="noopener noreferrer"${accessibleLabel ? ` aria-label="${e(accessibleLabel)}"` : ''}>${e(label)}</a>`;
 }
 
-function supplierHeader(supplier) {
+function supplierHeader(supplier, tag='th') {
   const { photo } = supplier;
   const image = photo?.webp && /^[A-Za-z0-9+/]+={0,2}$/.test(photo.webp)
     ? `data:image/webp;base64,${photo.webp}`
     : photo?.asset ? `/src/assets/research-suppliers/${photo.asset}` : '';
   const photoSource = photo?.original || photo?.url;
   const searchTitle = supplier.searchResult ? ' class="research-supplier-search-title"' : '';
-  return `<th scope="col">
+  return `<${tag}${tag==='th'?' scope="col"':''}>
     <div class="research-supplier-heading">
       ${supplier.item ? `<span class="research-supplier-item">${e(supplier.item)}</span>` : ''}
       ${image ? `<figure class="research-supplier-figure">
@@ -36,7 +36,7 @@ function supplierHeader(supplier) {
       <div class="research-supplier-meta"><strong${searchTitle} title="${e(supplier.name)}">${e(supplier.name)}</strong>
         ${supplier.product ? researchSourceLink(supplier.product, 'Supplier page', `Supplier page for ${supplier.name}`) : ''}</div>
     </div>
-  </th>`;
+  </${tag}>`;
 }
 
 const priceSnapshotCutoff = Date.parse('2026-11-18T00:00:00+04:00');
@@ -61,11 +61,26 @@ function renderTable(suppliers) {
   return `<div class="research-supplier-table-scroll">
     <table class="research-supplier-table">
       <caption class="sr-only">Public supplier details</caption>
-      <thead><tr><th scope="col"><span class="sr-only">Supplier</span></th>${suppliers.map(supplierHeader).join('')}</tr></thead>
+      <thead><tr><th scope="col"><span class="sr-only">Supplier</span></th>${suppliers.map(supplier=>supplierHeader(supplier)).join('')}</tr></thead>
       <tbody>${visibleRows.map(([key, label]) => `<tr><th scope="row">${label}</th>${suppliers.map(
         supplier => supplierFact(supplier, key)).join('')}</tr>`).join('')}</tbody>
     </table>
   </div>`;
+}
+
+function renderInspectedCards(suppliers,groupIndex) {
+  return `<div class="research-supplier-card-grid" aria-label="Public supplier details">${suppliers.map((supplier,supplierIndex)=>{
+    const facts=[['area','Area'],['delivery','Delivery'],['price','Listed price']];
+    const productId=`research-product-${groupIndex}-${supplierIndex}-${encodeURIComponent(supplier.product||supplier.item||'missing')}`;
+    return `<article class="research-supplier-card">${supplierHeader(supplier,'header')}
+      <dl class="research-supplier-card-facts">${facts.map(([key,label])=>{
+        const value=key==='price'?publishedPrice(supplier):supplier[key]?.[0];
+        const unknown=key==='price'?'Not listed':'Unconfirmed';
+        return `<div${!value?' class="research-supplier-unknown"':''}><dt>${label}</dt><dd>${value?`<span class="research-supplier-fact" tabindex="0" title="${e(value)}" aria-label="${e(value)}">${e(value)}</span>`:unknown}</dd></div>`;
+      }).join('')}</dl>${supplier.offering?`<div class="research-supplier-product"><button class="text-button" type="button" data-explore-gap="${e(productId)}" aria-controls="${e(productId)}" aria-expanded="false">Product details</button><p id="${e(productId)}" hidden>${e(supplier.offering[0])}</p></div>`:''}
+      ${supplier.reviewId?`<button type="button" class="research-supplier-review" data-online-lead="${e(supplier.reviewId)}">Review fit</button>`:''}
+    </article>`;
+  }).join('')}</div>`;
 }
 
 function comparisonHeader(title, area, context = '') {
@@ -92,6 +107,7 @@ export function renderInspectedSupplierComparison(sources, area, requestedItems 
         source.comparison[key] ? [[key, [source.comparison[key], label]]] : []));
       return {
         ...facts, product: source.url, name: source.name, checked: Boolean(source.url), checkedAt: source.checked_at,
+        reviewId:source.may_review===false?null:source.id,
         ...(items.length > 1 ? {item: source.item} : {}),
         ...(photo ? {photo: {...photo, alt: `Product photo from ${source.name}`}} : {}),
       };
@@ -101,7 +117,7 @@ export function renderInspectedSupplierComparison(sources, area, requestedItems 
     const group=suppliers.slice(index*3,index*3+3);
     return `<section class="research-supplier-comparison" aria-label="Supplier comparison" style="--supplier-columns:${group.length}">
       ${comparisonHeader('Supplier comparison', area)}
-      ${renderTable(group)}
+      ${renderInspectedCards(group,index)}
     </section>`;
   }).join('');
 }

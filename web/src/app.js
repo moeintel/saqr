@@ -1,4 +1,5 @@
 import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
+import {researchEvidenceSource,currentResearchSource} from './agents/research-evidence.js';
 import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js';
 import {createEngageInbox} from './engage/inbox.js';
 import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261108-fit-canvas-r5';
@@ -2706,6 +2707,9 @@ function captureView() {
       workTop:workScroll('research-work-scroll').scrollTop,
       section:$('research-work-scroll').dataset?.sheetView,
       openGaps:[...($('tab-content').querySelectorAll?.('[data-explore-gap][aria-expanded="true"]') || [])].map(button=>button.dataset.exploreGap),
+      evidenceTurn:$('research-inline-inspection').dataset.evidenceTurn,
+      evidenceSource:$('research-inline-inspection').dataset.evidenceSource,
+      onlineSource:$('research-inline-inspection').dataset.onlineSource,
       source:$('research-inline-inspection').dataset.source,
       detail:$('research-inline-inspection').dataset.detail,
     } : null,
@@ -2746,7 +2750,13 @@ function restoreView(view) {
       }
     }
     conversation.scrollTop=saved.bottom?conversation.scrollHeight:saved.top;
-    if((saved.source||saved.detail) && ($('research-inline-inspection').hidden || $('research-inline-inspection').dataset.source!==(saved.source||'') || $('research-inline-inspection').dataset.detail!==(saved.detail||''))) openResearchInspection(saved.source,saved.detail,false);
+    if(saved.evidenceTurn&&saved.evidenceSource){
+      const turn=state.current.specialist_chats?.research?.turns.find(turn=>turn.id===saved.evidenceTurn);
+      if(turn?.content?.case_id===state.current.id)openResearchEvidenceInspection(researchEvidenceSource(turn.content,saved.evidenceSource),{turn:saved.evidenceTurn,source:saved.evidenceSource},null,false);
+    }else if(saved.onlineSource){
+      const source=state.current.research_online?.sources.find(source=>source.id===saved.onlineSource);
+      openResearchEvidenceInspection(source?currentResearchSource(source):'<h2>Source unavailable</h2><p>The current source support changed.</p>',{online:saved.onlineSource},null,false);
+    }else if((saved.source||saved.detail) && ($('research-inline-inspection').hidden || $('research-inline-inspection').dataset.source!==(saved.source||'') || $('research-inline-inspection').dataset.detail!==(saved.detail||''))) openResearchInspection(saved.source,saved.detail,false);
     if(!saved.workOpen)showChatWork($('research-work-scroll'),false,{focus:false});
     workScroll('research-work-scroll').scrollTop=saved.workTop;
   }
@@ -2961,14 +2971,15 @@ function clearResearchPending() {
   for(const [node,hidden] of researchPendingCaptions)if(node.isConnected)node.hidden=hidden;
   researchPendingCaptions=[];
 }
-function openResearchInspection(source, detail, focus=true, trigger=null) {
+function openResearchInspection(source, detail, focus=true, trigger=null, html=null) {
   const panel=$('research-inline-inspection');if(!panel)return false;
   if(focus){sourceReadIntent+=1;researchSourceTrigger=trigger;}
   if(focus)researchReturnChat=$('research-work-scroll')?.hidden===true;
   panel.dataset.source=source||'';panel.dataset.detail=detail||'';
+  delete panel.dataset.evidenceTurn;delete panel.dataset.evidenceSource;delete panel.dataset.onlineSource;
   if(focus){researchReturnTop=workScroll('research-work-scroll').scrollTop;researchReturnPageY=window.scrollY;}
   showChatWork($('research-work-scroll'),true,{focus:false});
-  $('research-inspection-content').innerHTML=source?researchSource(state.current,source):detail==='allowance'?researchAllowance(state.current):researchActivity(state.current);
+  $('research-inspection-content').innerHTML=html??(source?researchSource(state.current,source):detail==='allowance'?researchAllowance(state.current):researchActivity(state.current));
   $('research-work-content').hidden=true;panel.hidden=false;
   if(focus) {
     workScroll('research-work-scroll').scrollTop=0;
@@ -2980,15 +2991,23 @@ function openResearchInspection(source, detail, focus=true, trigger=null) {
   }
   return true;
 }
+function openResearchEvidenceInspection(html,reference,trigger,focus=true) {
+  if(!openResearchInspection(null,'evidence',focus,trigger,html)){openSource(html,trigger,focus);return;}
+  const panel=$('research-inline-inspection');
+  if(reference.turn){panel.dataset.evidenceTurn=reference.turn;panel.dataset.evidenceSource=reference.source;}
+  if(reference.online)panel.dataset.onlineSource=reference.online;
+}
 function closeResearchInspection() {
   sourceReadIntent+=1;
   const panel=$('research-inline-inspection'),source=panel.dataset.source,detail=panel.dataset.detail;
+  const evidenceTurn=panel.dataset.evidenceTurn,evidenceSource=panel.dataset.evidenceSource,onlineSource=panel.dataset.onlineSource;
   panel.hidden=true;delete panel.dataset.source;delete panel.dataset.detail;$('research-work-content').hidden=false;
+  delete panel.dataset.evidenceTurn;delete panel.dataset.evidenceSource;delete panel.dataset.onlineSource;
   const work=$('research-work-scroll');
   if(!work?.hasAttribute?.('data-chat-side-panel')&&researchReturnChat)showChatWork(work,false,{focus:false});
   workScroll('research-work-scroll').scrollTop=researchReturnTop;
   window.scrollTo(0,researchReturnPageY);
-  const selector=source?`[data-research-source="${CSS.escape(source)}"]`:`[data-research-detail="${CSS.escape(detail)}"]`;
+  const selector=evidenceTurn?`[data-research-evidence-turn="${CSS.escape(evidenceTurn)}"][data-research-evidence-source="${CSS.escape(evidenceSource)}"]`:onlineSource?`[data-research-online-source="${CSS.escape(onlineSource)}"]`:source?`[data-research-source="${CSS.escape(source)}"]`:`[data-research-detail="${CSS.escape(detail)}"]`;
   const trigger=typeof researchSourceTrigger!=='undefined'&&researchSourceTrigger?.isConnected?researchSourceTrigger:$('tab-content').querySelector(selector);
   researchSourceTrigger=null;
   trigger?.focus({preventScroll:true});
@@ -2998,7 +3017,7 @@ function showAgentSection(pane,section,{targetId}={}) {
   showChatWork(pane,true,{focus:false});
   const research=pane.id==='research-work-scroll';
   const inspection=$(research?'research-inline-inspection':'agent-inline-inspection');
-  if(inspection){inspection.hidden=true;delete inspection.dataset.source;delete inspection.dataset.detail;}
+  if(inspection){inspection.hidden=true;delete inspection.dataset.source;delete inspection.dataset.detail;delete inspection.dataset.evidenceTurn;delete inspection.dataset.evidenceSource;delete inspection.dataset.onlineSource;}
   $(research?'research-work-content':'agent-work-content').hidden=false;
   openWorkSection(pane,section,{targetId});
 }
@@ -3061,6 +3080,17 @@ async function contentClick(event) {
   }
   if(button.dataset.agentSourceClose!==undefined){closeAgentSource();return;}
   if(button.dataset.researchSource) {if(!openResearchInspection(button.dataset.researchSource,null,true,button))openSource(researchSource(state.current,button.dataset.researchSource),button);return;}
+  if(button.dataset.researchEvidenceSource) {
+    const turn=state.current.specialist_chats?.research?.turns.find(turn=>turn.id===button.dataset.researchEvidenceTurn);
+    if(turn?.case_context_id===state.current.id&&turn.content?.case_id===state.current.id)
+      openResearchEvidenceInspection(researchEvidenceSource(turn.content,button.dataset.researchEvidenceSource),{turn:turn.id,source:button.dataset.researchEvidenceSource},button);
+    return;
+  }
+  if(button.dataset.researchOnlineSource) {
+    const source=state.current.research_online?.sources.find(source=>source.id===button.dataset.researchOnlineSource);
+    if(source)openResearchEvidenceInspection(currentResearchSource(source),{online:source.id},button);
+    return;
+  }
   if(button.dataset.researchDetail) {if(!openResearchInspection(null,button.dataset.researchDetail,true,button))openSource(button.dataset.researchDetail==='allowance'?researchAllowance(state.current):researchActivity(state.current),button);return;}
   if(button.dataset.researchClose!==undefined) {closeResearchInspection();return;}
   if(button.dataset.researchCollection) {

@@ -27,7 +27,7 @@ function casePublicSearch(online, record) {
   if (!state) return null;
   return {
     title: 'Supplier research', short: 'Index', state, tone: 'limited',
-    scope: [online.scope, online.area].filter(Boolean).join(' · '),
+    scope: [(record?.research_web_search?.items||[]).length>1?`${record.research_web_search.items.length} requested items`:online.scope, online.area].filter(Boolean).join(' · '),
     text: 'See the current case’s source checks and any web request approval in Explore.',
   };
 }
