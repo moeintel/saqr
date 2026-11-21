@@ -4,7 +4,7 @@ from decimal import Decimal
 from io import BytesIO
 import json
 import re
-from urllib.parse import quote, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, urljoin, urlsplit, urlunsplit
 
 from lxml import html
 from PIL import Image
@@ -72,6 +72,23 @@ def _declared_product_images(page):
                 yield image
 
 
+def _image_query_allowed(query):
+    """Only public cache/rendition parameters; never credentials, redirects or arbitrary values."""
+    if not query:
+        return True
+    if len(query) > 240:
+        return False
+    try:
+        pairs = parse_qsl(query, strict_parsing=True, max_num_fields=6)
+    except ValueError:
+        return False
+    return bool(pairs) and all(
+        not re.search(r'token|auth|secret|signature|credential|session|password|access|key', key)
+        and re.fullmatch(r'(?:v|ver|version|unique|w|h|width|height|q|quality|fit|format|fm|auto|'
+                     r'[a-z][a-z0-9_]{0,24}_(?:media|cache|version))', key)
+        and re.fullmatch(r'[A-Za-z0-9._,-]{1,96}', value) for key, value in pairs)
+
+
 def product_image(original, page_url, *, terms=()):
     """Use the page's declared image. Cross-origin assets need their own admission."""
     if not original:
@@ -80,7 +97,7 @@ def product_image(original, page_url, *, terms=()):
     product = page.xpath('//meta[@itemprop="image"]/@content | //img[@itemprop="image"]/@src')
     shared = page.xpath('//meta[@property="og:image"]/@content | '
                         '//meta[@name="twitter:image"]/@content')
-    details = []
+    details, topic = [], set()
     if terms:
         topic = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', ' '.join(terms).casefold())
                  if len(word) >= 4 and word not in {'custom','branded','printed','promotional','personalized','personalised'}}
@@ -93,9 +110,9 @@ def product_image(original, page_url, *, terms=()):
                 min(int(width),int(height))<48 or int(width)/int(height)>2.5
             ):
                 continue
-            label = (image.get('alt', '') + ' ' + url).casefold().replace('%20', ' ')
+            label = (image.get('alt', '') + ' ' + urlsplit(url).path).casefold().replace('%20', ' ')
             words = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', label)}
-            if words & topic and re.search(r'\.(?:avif|jpe?g|png|webp)(?:#|$)', url, re.I):
+            if words & topic:
                 variants=[]
                 for part in (image.get('data-lazy-srcset') or image.get('srcset') or '').split(',')[:12]:
                     match=re.fullmatch(r'\s*(\S+)\s+(\d+)w\s*',part)
@@ -111,9 +128,11 @@ def product_image(original, page_url, *, terms=()):
         except ValueError:
             continue
         parts = urlsplit(url)
+        product_words = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', parts.path.casefold())}
+        unrelated = re.search(r'(?:^|[/_-])(?:logo|favicon|sprite|icon|placeholder)[./_-]', parts.path, re.I)
         if (parts.scheme == 'https' and parts.netloc == urlsplit(page_url).netloc
-                and not parts.query and len(url) <= 1000 and not parts.path.lower().endswith('.svg')
-                and not re.search(r'(?:^|[/_-])(?:logo|favicon|sprite|icon|placeholder)[./_-]', parts.path, re.I)):
+                and _image_query_allowed(parts.query) and len(url) <= 1000 and not parts.path.lower().endswith('.svg')
+                and (not unrelated or topic & product_words)):
             return urlunsplit(parts._replace(path=quote(parts.path, safe='/%:@!$&\'()*+,;=-._~')))
     return None
 

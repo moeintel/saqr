@@ -56,7 +56,8 @@ def test_per_item_saved_first_search_collection_photos_and_shared_cap(client, mo
         assert pools['public_index']['status'] == expected_saved
         searched.append(query)
         item = next(word for word in ('cupcakes','pens','shirts') if word in query)
-        return [{'title': 'Synthetic '+item, 'url': f'https://{item}{len(searched)//4}.example.net/{item}'}]
+        version = 0 if item == 'pens' else len(searched)//4
+        return [{'title': 'Synthetic '+item, 'url': f'https://{item}{version}.example.net/{item}'}]
 
     class Reader:
         def execute(self, kind, *, url, **_):
@@ -91,7 +92,8 @@ def test_per_item_saved_first_search_collection_photos_and_shared_cap(client, mo
         assert result['research_web_search']['status']=='insufficient_requests'
         assert not searched and not reads
         return
-    assert searched==['branded cupcakes UAE suppliers','branded pens UAE suppliers','branded shirts UAE suppliers']
+    assert searched==['branded cupcakes UAE custom logo suppliers','branded pens UAE custom logo suppliers',
+                      'branded shirts UAE custom logo suppliers']
     assert result['research_web_search']['requests']==3
     assert result['research_online']['status']=='completed',result['research_online']
     sources=result['research_online']['sources']
@@ -105,6 +107,9 @@ def test_per_item_saved_first_search_collection_photos_and_shared_cap(client, mo
     assert not database.fetch_all('SELECT * FROM outbox')
     assert len(result['specialist_chats'])==1
     # A later case must find each item in the saved index before any new online call.
+    # Simulate a retained page whose original image result is unavailable.
+    database.execute("UPDATE index_urls SET result_json=json_remove(result_json,'$.photo_webp') WHERE url=?",
+                     ('https://pens0.example.net/pens.webp',))
     expected_saved='results'
     later=buying_case(client,monkeypatch);current_id=later['id'];base='/api/cases/'+current_id
     setup=client.post(base+'/agents/research/chat/reply',json={'message':'Check suppliers across the UAE'}).raise_for_status().json()
@@ -115,4 +120,7 @@ def test_per_item_saved_first_search_collection_photos_and_shared_cap(client, mo
     assert len(receipt['context_selection'])==3
     grant(client.get(base).json(),base)
     assert len(searched)==6
+    assert reads.count(('direct_supplier_page','https://pens0.example.net/pens')) == 2
+    later=client.get(base).raise_for_status().json()
+    assert all(source['comparison'].get('photo') for source in later['research_online']['sources'])
     assert not database.fetch_all('SELECT * FROM outbox')
