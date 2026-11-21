@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-21",
+  "scope": "Match separate requested items inside one normal Research case and conversation, search saved knowledge before bounded online discovery at AED 0, and display actual supplier photos and supported facts without supplier contact.",
+  "changes": [
+    "A native-validated plan supports up to six ordered literal item spans from the same original buying request; a shared customization prefix supplies public query context.",
+    "Saved retrieval matches each item separately with current source rights before web planning; one page need not supply every item in a mixed request.",
+    "Each item query is separately reserved and counted; page, robots, redirect and media requests share the same finite case request/cost/deadline limits. Candidate admission rotates across items.",
+    "Checked source records retain item identity. Comparisons select a photo-bearing source for each item and preserve explicit missing-item and unknown-fact states.",
+    "Research language planning uses a 512-token output envelope; other specialist conversations retain 256. The 25-second and AED 0.01 per-reply bounds remain.",
+    "Safe first-party image rendition parameters and extensionless raster URLs can be checked through the existing bounded transport. Authentication parameters, foreign origins, unsupported media and oversized images remain rejected.",
+    "Brand customization search vocabulary avoids interpreting requested branded apparel as fashion brands. Exact dispatched queries remain in native receipts.",
+    "Compact fact previews retain full source wording on hover and keyboard focus. Supplier labels avoid mid-word splitting beside subtle page buttons; original image backgrounds remain intact.",
+    "Delivery coverage requires explicit published delivery or shipping geography, rather than unrelated marketing text or unanswered questions."
+  ],
+  "affected_representations": [
+    "native Research language contract and successful-turn audit",
+    "saved public retrieval",
+    "web search and page/image planning",
+    "online source records and comparison UI",
+    "Settings",
+    "native Research guide",
+    "architecture",
+    "runbook",
+    "implementation status",
+    "focused tests"
+  ],
+  "live_result": {
+    "entry": "hey, then I have upcoming events and we need urgent branded cupcakes, pens, and shirts.",
+    "one_case": true,
+    "one_conversation": true,
+    "greeting_language": "English",
+    "city_and_quantity": "Unspecified; public discovery UAE-wide",
+    "saved_pools": [
+      "saved cases",
+      "supplier directory",
+      "public supplier index"
+    ],
+    "saved_matches_before_online": [
+      "mtc.ae",
+      "www.steigens.com",
+      "houseofcakes-dubai.com",
+      "farbe.ae"
+    ],
+    "public_limits": {
+      "requests": 20,
+      "minutes": 5,
+      "max_cost_aed": "0"
+    },
+    "approval": "One saved right-panel case grant; no repeated item/site approval",
+    "web_discovery_requests": 3,
+    "page_and_media_requests": 16,
+    "total_public_requests": 19,
+    "public_collection_cost_aed": "0",
+    "checked_public_leads": 4,
+    "index_documents_published": 4,
+    "comparison": [
+      {
+        "item": "branded cupcakes",
+        "supplier": "House of Cakes",
+        "page": "https://houseofcakes-dubai.com/p/cupcakes-with-company-logo/",
+        "photo_loaded": true,
+        "area": "International City Phase(2), Dubai",
+        "delivery": "We deliver everywhere within UAE.",
+        "price": "AED 30.00 (listed offer; no per-piece inference)"
+      },
+      {
+        "item": "branded pens",
+        "supplier": "We Five Advertising",
+        "page": "https://wefiveprints.com/pens/",
+        "photo_loaded": true,
+        "area": "Ajman Industrial 1, Ajman",
+        "delivery": "Nationwide Delivery Service",
+        "price": "Not listed"
+      },
+      {
+        "item": "branded shirts",
+        "supplier": "Merchlist",
+        "page": "https://themerchlist.com/product-category/tshirts-polos/",
+        "photo_loaded": true,
+        "area": "in5 Design, Dubai Design District, Dubai",
+        "delivery": "Not established by checked page",
+        "price": "Not listed"
+      }
+    ],
+    "additional_checked_lead": "Notebook Advertising LLC; pens",
+    "partial_failure": "dreamydelightsbysidra.com: two requests, no published document; reserved byte usage preserved. The overall result remains Partial.",
+    "photo_verification": "All three comparison images loaded with positive 240 x 240 natural dimensions, opacity 1 and object-fit contain; original compositions/backgrounds are preserved inside vertical frames.",
+    "supplier_outbox_before": 0,
+    "supplier_outbox_after": 0,
+    "viewport": [
+      1160,
+      1095
+    ],
+    "case_save_shift_px": 0,
+    "limits_save_shift_px": 0,
+    "layout_proof": "Normal Research screenshot retained privately; original transcript survives reload after merged-server restart."
+  },
+  "verification": {
+    "backend": "3566 passed, 2 skipped, 9 warnings; complete active tests directory, four isolated workers, 373.56 seconds",
+    "web": "1294 passed, zero failures; syntax checks and production build passed",
+    "focused": "Item plan validation, per-item saved-first retrieval and query/page accounting, insufficient shared allowance, conversation continuity, image URL policy, cached-photo recovery and delivery evidence tests passed."
+  },
+  "preserved_failures": [
+    "The first live item plan exceeded its old output envelope before any case/search; failed response and reported usage remain retained.",
+    "The next deliberate test kept one case but had blocked first-party image parameters and apparel search ambiguity. Those original jobs, failures, usage and deadlines are retained.",
+    "The final deliberately fresh case has three actual photos and one additional failed candidate. No attempt was silently retried and no allowance was reset."
+  ],
+  "authority_and_exclusions": [
+    "No supplier contact, purchase, external private sharing, qualification or production-readiness claim.",
+    "AED 0 describes public discovery and page/media collection; language replies retain their separately accounted finite model bounds.",
+    "No source rights, robots, canonical identity, access, accounting, publication, image size or original deadline bypass.",
+    "No proposal, branding, locked-source or other specialist-role change.",
+    "Selected confirmed workspace and private pre-test backup preserved; no databases, keys, private transcript identifiers or runtime data committed.",
+    "Automatic continuation requires the current saved native case grant; exhausted/expired/denied limits remain binding. Starting the local server remains paused by design."
+  ]
+}
