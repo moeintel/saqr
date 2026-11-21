@@ -88,10 +88,10 @@ def _image_query_allowed(query):
         and re.fullmatch(r'[A-Za-z0-9._,-]{1,96}', value) for key, value in pairs)
 
 
-def product_image(original, page_url, *, terms=()):
-    """Use the page's declared image. Cross-origin assets need their own admission."""
+def product_images(original, page_url, *, terms=()):
+    """At most two distinct page images, under the same first-party admission."""
     if not original:
-        return None
+        return []
     page = html.fromstring(original)
     product = page.xpath('//meta[@itemprop="image"]/@content | //img[@itemprop="image"]/@src')
     shared = page.xpath('//meta[@property="og:image"]/@content | '
@@ -120,6 +120,7 @@ def product_image(original, page_url, *, terms=()):
                 details.extend((len(words & topic),variant) for _,variant in sorted(variants))
                 details.append((len(words & topic), url))
     details.sort(key=lambda item: -item[0])
+    images, names = [], set()
     for candidate in [*product[:3], *list(_declared_product_images(page))[:6],
                       *(url for _, url in details), *shared[:3]]:
         try:
@@ -132,8 +133,18 @@ def product_image(original, page_url, *, terms=()):
         if (parts.scheme == 'https' and parts.netloc == urlsplit(page_url).netloc
                 and _image_query_allowed(parts.query) and len(url) <= 1000 and not parts.path.lower().endswith('.svg')
                 and (not unrelated or topic & product_words)):
-            return urlunsplit(parts._replace(path=quote(parts.path, safe='/%:@!$&\'()*+,;=-._~')))
-    return None
+            clean = urlunsplit(parts._replace(path=quote(parts.path, safe='/%:@!$&\'()*+,;=-._~')))
+            name = parts.path.rsplit('/', 1)[-1].casefold()
+            if clean not in images and name not in names:
+                images.append(clean)
+                names.add(name)
+                if len(images) == 2:
+                    break
+    return images
+
+
+def product_image(original, page_url, *, terms=()):
+    return next(iter(product_images(original, page_url, terms=terms)), None)
 
 
 def photo_thumbnail(raw, content_type, *, max_bytes=MAX_IMAGE_BYTES):

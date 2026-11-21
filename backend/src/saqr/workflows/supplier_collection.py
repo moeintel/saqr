@@ -12,7 +12,7 @@ from saqr.integrations.search.common_crawl import archive_url, records
 from saqr.integrations.search.certificate_reader import MAX_CERTIFICATE_BYTES, REFERENCE, certificate_profile
 from saqr.integrations.search.directory_reader import MAX_DIRECTORY_BYTES, directory_detail_profile, directory_profile
 from saqr.integrations.search.public_web import public_url
-from saqr.integrations.search.supplier_preview import CASE_IMAGE_BYTES, MAX_IMAGE_BYTES, product_image
+from saqr.integrations.search.supplier_preview import CASE_IMAGE_BYTES, MAX_IMAGE_BYTES, product_images
 from saqr.integrations.search.supplier_catalogue import (
     CATALOGUE_BYTES, allows_catalogue_page, catalogue_links, catalogue_pages, catalogue_requests,
 )
@@ -343,6 +343,7 @@ class SupplierCollection:
             connection.execute("UPDATE index_jobs SET status='running',lease_token=?,lease_until=?,usage_json=? WHERE id=?",(token,later(45),json_text(usage),ident))
         documents=[];links=[];error=None;fetched=0;actual_requests=1;deferred=False;archive_partial=False;bytes_known=False
         thumbnail = None
+        alternate_image = None
         redirect = None
         page_chain = read_json(urlrow['request_json']).get('page_redirect_chain', ())
         try:
@@ -384,6 +385,8 @@ class SupplierCollection:
                     thumbnail = result.get('photo')
                     if not thumbnail:
                         fetched += result.get('response_bytes', 0)
+                        if result.get('photo_alternative_allowed'):
+                            alternate_image = request_data.get('comparison_alternative')
                         raise ValueError(result.get('photo_error') or 'Supplier image redirected or is unavailable')
                 elif directory_certificate:
                     reference = next(marker for marker in profile.required_markers if re.fullmatch(REFERENCE, marker))
@@ -507,10 +510,11 @@ class SupplierCollection:
                                 terms = profile.terms[1:] if profile.case_discovered else ()
                                 if direct or (free_pages and not profile.case_discovered):
                                     terms = profile.terms
-                                image_url = product_image(doc['original_text'], doc['url'], terms=terms)
-                                if image_url and image_url != doc['url']:
-                                    self._enqueue(connection, ident, image_url, doc['url'], 1,
-                                                  {'comparison_document': document_id})
+                                images = product_images(doc['original_text'], doc['url'], terms=terms)
+                                if images and images[0] != doc['url']:
+                                    self._enqueue(connection, ident, images[0], doc['url'], 1,
+                                                  {'comparison_document': document_id,
+                                                   **({'comparison_alternative': images[1]} if len(images)>1 else {})})
                         except ValueError as exc:
                             error='Source record rejected: '+str(exc)[:200];usage['failures']+=1
                     relevant=any(term.casefold() in doc['text'].casefold() for doc in documents for term in profile.terms)
@@ -526,7 +530,14 @@ class SupplierCollection:
                                 # archive payloads are never relabelled as current pages.
                                 if profile.kind!='wider_web_archive':self._enqueue(connection,ident,target,urlrow['url'],urlrow['depth']+1)
                             except ValueError:continue
+            # A decoding failure permits one different, already declared image. The failed
+            # item stays failed; robots, admission, spacing and all original caps still apply.
+            if alternate_image and admitted and current['deadline']>utc_now():
+                self._enqueue(connection, ident, alternate_image, urlrow['parent_url'], 1,
+                              {'comparison_document': image_parent})
             status='partial' if error or not admitted or current['deadline']<=utc_now() else 'queued'
+            if alternate_image and admitted and current['deadline']>utc_now():
+                status='queued'
             if current['status'] in {'paused','stopped'}:status=current['status']
             connection.execute('UPDATE index_urls SET status=?,result_json=? WHERE id=?',('failed' if error else 'queued' if deferred and admitted else 'inspected' if admitted else 'discarded',json_text({'error':error,'documents':len(documents),'bytes':fetched,
                     **({'published_ids':published_ids} if published_ids else {}),
