@@ -106,6 +106,19 @@ def test_per_item_saved_first_search_collection_photos_and_shared_cap(client, mo
     assert len(reads)+len(searched)==12 <= requests
     assert not database.fetch_all('SELECT * FROM outbox')
     assert len(result['specialist_chats'])==1
+    # The normal follow-up reads these exact current pages, even with a zero paid-AI
+    # budget. It neither reruns acquisition nor treats public leads as qualified.
+    old_reads, old_searches = list(reads), list(searched)
+    thread = result['specialist_chats']['research']['id']
+    answer = chat(client, 'which supplier is best for each item?', thread, case_id=current_id).raise_for_status().json()
+    assert answer['provider'] == 'local' and answer['shareable'] is False
+    assert answer['conversation']['id'] == thread
+    for item in ('branded cupcakes', 'branded pens', 'branded shirts'):
+        assert f'**{item}**' in answer['reply']
+    assert answer['reply'].count('From AED 12 / piece') == 3
+    assert 'not a proven best supplier' in answer['reply']
+    assert reads == old_reads and searched == old_searches
+    assert not database.fetch_all('SELECT * FROM outbox')
     # A later case must find each item in the saved index before any new online call.
     # Simulate a retained page whose original image result is unavailable.
     database.execute("UPDATE index_urls SET result_json=json_remove(result_json,'$.photo_webp') WHERE url=?",

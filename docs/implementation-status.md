@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Local saved-evidence comparisons · 21 November 2026
+
+The normal Research question “which supplier is best for each item?” stayed in its case/conversation but entered the typed-only language path. The native paid-AI budget of AED 0 blocked it before dispatch; the failed turn remains retained. The approved correction adds a local comparison of current checked supplier pages, grouped by the same bound item plan. It copies products, area, delivery, listed prices and exact page/check references, preserves unknowns and explicitly declines to infer a qualified winner or comparative price/speed from public pages alone.
+
+The reply uses no paid model allowance, provider request, new search, collection or supplier message. Current native source/access checks and an immutable support digest are repeated before publication. Source-derived wording stays out of later model history. Other questions, new sourcing needs and action requests keep their existing paths. The previous source and original failed turn are preserved. All 43 focused checks, 3,589 full backend tests (two skips), 1,294 web tests, syntax checks and the production build pass. The normal same-case live retest follows the source upgrade. [Scope and verification record](history/governance/research-evidence-reply-2026-11-21/REVIEW.json). No independent supplier-quality claim follows.
+
 ## Per-item Research in one case · 21 November 2026
 
 The previous live trial rejected individual supplier pages because it required the complete mixed product list on every page. The approved correction retains one case/chat and introduces a validated literal item plan. Saved public retrieval matches each item before bounded web discovery. Each web query is counted separately, and all page, redirect and image requests use the same case cap and original deadline at AED 0 where permitted. The compact comparison labels item coverage and chooses a real checked photo per item; missing facts remain explicit. Supplier sends remain buyer-controlled and disabled in the local workspace.

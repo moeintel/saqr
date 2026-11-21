@@ -211,12 +211,12 @@ def turn(repository, model, actor, payload):
     try:
         thread = chats.owned(actor, ident)
         setup = _scope_reply(repository, model, actor, thread, payload.message)
-        contextual = None if setup else _contact_reply(repository, actor, thread, payload.message)
+        contextual = None if setup else _saved_evidence_reply(repository, actor, thread, payload.message)
         if setup:
             result = {'intent':'sourcing', 'reply':None, 'research_setup':setup,
                       'provider':'local', 'model':None, 'shareable':False}
         elif contextual is not None:
-            result = {'intent':'conversation', 'reply':contextual, 'provider':'local', 'model':None, 'shareable':False}
+            result = {'intent':'conversation', 'reply':contextual['reply'], 'provider':'local', 'model':None, 'shareable':False}
         elif payload.use_model:
             if any(len(item['text']) > 1200 for item in history):
                 raise ValueError('The saved request exceeds this chat’s context bound. Its full text is retained; use the native Research tools for that request.')
@@ -233,12 +233,12 @@ def turn(repository, model, actor, payload):
                      'Your message is saved in this conversation. Connect the AI service for a conversational reply, '
                      'or describe the product or service you want to source.')
             result = {'intent': 'conversation', 'reply': reply, 'provider': 'local', 'model': None}
-        def check_contact():
-            if _contact_reply(repository, actor, thread, payload.message) != contextual:
-                raise ValueError('The checked contacts changed before publication. Ask again using the current sources.')
+        def check_evidence():
+            if _saved_evidence_reply(repository, actor, thread, payload.message) != contextual:
+                raise ValueError('The checked supplier evidence changed before publication. Ask again using the current sources.')
         chats.finish(actor, ident, turn_id, result,
                      local=not payload.use_model or contextual is not None or setup is not None,
-                     publish_check=check_contact if contextual is not None else None)
+                     publish_check=check_evidence if contextual is not None else None)
         return {**result, 'conversation': chats.project(actor, ident)}
     except Exception as error:
         chats.fail(ident, turn_id, error)
@@ -263,6 +263,14 @@ def _scope_reply(repository, model, actor, thread, message):
     if date_answer or area_answer:
         return research_chat.reply(repository, thread['case_id'], model, actor, message, require_current_actor=True)
     return None
+
+
+def _saved_evidence_reply(repository, actor, thread, message):
+    contacts = _contact_reply(repository, actor, thread, message)
+    if contacts is not None:
+        return {'reply': contacts}
+    from saqr.workflows.research_evidence_reply import reply
+    return reply(repository, actor, thread, message)
 
 
 def _contact_reply(repository, actor, thread, message):
