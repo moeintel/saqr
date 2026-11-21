@@ -24,6 +24,7 @@ function supplierHeader(supplier) {
   const searchTitle = supplier.searchResult ? ` class="research-supplier-search-title" title="${e(supplier.name)}"` : '';
   return `<th scope="col">
     <div class="research-supplier-heading">
+      ${supplier.item ? `<span class="research-supplier-item">${e(supplier.item)}</span>` : ''}
       ${image ? `<figure class="research-supplier-figure">
         <span class="research-supplier-photo">
           <img src="${e(image)}" width="108" height="144" alt="${e(photo.alt)}" decoding="async">
@@ -31,15 +32,15 @@ function supplierHeader(supplier) {
         <figcaption>${/^https:\/\//i.test(photoSource || '')
           ? researchSourceLink(photoSource, 'from supplier website', `Original photo from ${supplier.name}`)
           : 'from supplier website'}</figcaption>
-      </figure>` : `<span class="research-supplier-photo-state">${supplier.checked ? 'Photo unavailable from checked page' : 'Supplier page awaiting review'}</span>`}
+      </figure>` : `<span class="research-supplier-photo-state">${!supplier.product ? 'No checked page for this item' : supplier.checked ? 'Photo unavailable from checked page' : 'Supplier page awaiting review'}</span>`}
       <div class="research-supplier-meta"><strong${searchTitle}>${e(supplier.name)}</strong>
-        ${researchSourceLink(supplier.product, 'Supplier page', `Supplier page for ${supplier.name}`)}</div>
+        ${supplier.product ? researchSourceLink(supplier.product, 'Supplier page', `Supplier page for ${supplier.name}`) : ''}</div>
     </div>
   </th>`;
 }
 
 const priceSnapshotCutoff = Date.parse('2026-11-18T00:00:00+04:00');
-const publishedPrice = supplier => supplier.price?.[0] || (Date.parse(supplier.checkedAt) >= priceSnapshotCutoff
+const publishedPrice = supplier => supplier.price?.[0] || (!supplier.product || Date.parse(supplier.checkedAt) >= priceSnapshotCutoff
   ? undefined : supplierPriceSnapshots.get(samePage(supplier.product)));
 
 function supplierFact(supplier, key) {
@@ -77,22 +78,32 @@ function comparisonHeader(title, area, context = '') {
   </header>`;
 }
 
-export function renderInspectedSupplierComparison(sources, area) {
-  const suppliers = sources.filter(source => source.kind === 'supplier' && source.comparison)
-    .slice(0, 3).map(source => {
+export function renderInspectedSupplierComparison(sources, area, requestedItems = []) {
+  const checked = sources.filter(source => source.kind === 'supplier' && source.comparison);
+  const items = requestedItems.length > 1 ? requestedItems : [...new Set(checked.map(source => source.item).filter(Boolean))];
+  const selected = items.length > 1 ? items.map(item => {
+    const matches = checked.filter(source => source.item === item);
+    return matches.find(source => source.comparison.photo) || matches[0]
+      || {item,name:'No checked supplier yet',comparison:{}};
+  }) : checked.slice(0, 3);
+  const suppliers = selected.map(source => {
       const photo = source.comparison.photo;
       const facts = Object.fromEntries(rows.flatMap(([key, label]) =>
         source.comparison[key] ? [[key, [source.comparison[key], label]]] : []));
       return {
-        ...facts, product: source.url, name: source.name, checked: true, checkedAt: source.checked_at,
+        ...facts, product: source.url, name: source.name, checked: Boolean(source.url), checkedAt: source.checked_at,
+        ...(items.length > 1 ? {item: source.item} : {}),
         ...(photo ? {photo: {...photo, alt: `Product photo from ${source.name}`}} : {}),
       };
     });
   if (!suppliers.length) return '';
-  return `<section class="research-supplier-comparison" aria-label="Supplier comparison" style="--supplier-columns:${suppliers.length}">
-    ${comparisonHeader('Supplier comparison', area)}
-    ${renderTable(suppliers)}
-  </section>`;
+  return Array.from({length:Math.ceil(suppliers.length/3)},(_,index)=>{
+    const group=suppliers.slice(index*3,index*3+3);
+    return `<section class="research-supplier-comparison" aria-label="Supplier comparison" style="--supplier-columns:${group.length}">
+      ${comparisonHeader('Supplier comparison', area)}
+      ${renderTable(group)}
+    </section>`;
+  }).join('');
 }
 
 export function renderPublicSupplierComparison(links, area, historical) {

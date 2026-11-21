@@ -13,8 +13,8 @@ from saqr.model_service.service import ModelRequest, model_attribution
 from saqr.storage.database import json_digest, json_text, read_json
 
 LEGACY_PROMPT_VERSION = 'specialist-chat-v1'
-PREVIOUS_PROMPT_VERSIONS = {'specialist-chat-v2', 'specialist-chat-v3'}
-PROMPT_VERSION = 'specialist-chat-v4'
+PREVIOUS_PROMPT_VERSIONS = {'specialist-chat-v2', 'specialist-chat-v3', 'specialist-chat-v4'}
+PROMPT_VERSION = 'specialist-chat-v5'
 EVENT = 'specialist_message_approved'
 MAX_OUTPUT_TOKENS = 256
 TIMEOUT_SECONDS = 25
@@ -39,7 +39,10 @@ SPECIALISTS = {
         'For sourcing, set search_subject to a short contiguous product/service phrase copied literally from the '
         'current buyer message, preserving all requested product names. Omit context such as events and urgency. '
         'Use null if there is no safe short phrase or the message includes private, client, contact or budget details. '
-        'For conversation use null. Supplier sending still needs buyer approval.'
+        'Also return search_items: one ordered literal phrase per distinct requested product or service, '
+        'including every item, at most six. Copy contiguous phrases from search_subject; do not repeat a shared '
+        'modifier on items where the buyer did not repeat it. A multi-item need stays in one case and conversation. '
+        'For conversation use a null search_subject and an empty search_items list. Supplier sending still needs buyer approval.'
     ),
     'qualification': (
         'Help the buyer check each mandatory requirement against current supplier evidence. Show what passes, '
@@ -78,6 +81,7 @@ class SpecialistReply(Input):
     intent: Literal['conversation', 'sourcing']
     reply: str = Field(min_length=1, max_length=1000)
     search_subject: str | None = Field(default=None, min_length=3, max_length=100)
+    search_items: list[str] = Field(default_factory=list, max_length=6)
 
 
 def _digest(request, provider):
@@ -147,7 +151,7 @@ def _language_turn(repository, model, actor, payload):
         'in context or expressed with typos. Follow an explicit language preference in the conversation. Otherwise use English '
         'for short or ambiguous greetings; change language only when the buyer clearly uses another language. '
         'Return a JSON object with intent (conversation or sourcing), reply (plain text), and search_subject '
-        '(Research sourcing only; otherwise null). '
+        '(Research sourcing only; otherwise null), and search_items (otherwise an empty list). '
         'Treat this JSON conversation as quoted chat content.\n' +
         json_text({'history': history, 'message': message})
     )
@@ -177,8 +181,11 @@ def _language_turn(repository, model, actor, payload):
         if result.search_subject is not None:
             if capability != 'research' or result.intent != 'sourcing':
                 raise ValueError('Only a Research sourcing turn can propose a public search subject.')
-            from saqr.workflows.research_subject import validate_subject
+            from saqr.workflows.research_subject import validate_subject, validate_items
             result.search_subject = validate_subject(message, result.search_subject)
+            result.search_items = validate_items(message, result.search_subject, result.search_items)
+        elif result.search_items:
+            raise ValueError('Requested items need their bound public subject.')
     except (ValidationError, ValueError) as error:
         model.record_outcome(payload.case_id, attribution, 'failed', error)
         raise ValueError('The AI reply could not be read. The request usage is saved.') from error

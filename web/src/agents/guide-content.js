@@ -47,7 +47,7 @@ export const agentGuide = {
   },
   research: {
     name: roleLabel('research'), title: roleLabel('research'),
-    summary: 'Talk naturally or state a buying need. Research keeps one conversation, checks saved knowledge first, then uses eligible public sources within the case limits set on the right.',
+    summary: 'Talk naturally or state a buying need. Research keeps one case and conversation, matches each requested item in saved knowledge first, then checks eligible public pages within the shared case limits on the right. Supplier photos and listed facts stay tied to their checked pages.',
     purpose: 'Starts with a separately confirmed research scope and searches accessible saved cases, the private directory and saved public sources. For an event, Explore asks the buyer for the date first. If it is not set, discovery can continue with availability open. It keeps supplier statements, historical records and its interpretation distinct.',
     outputs: ['Candidate suppliers with exact supporting passages.', 'Requirement-by-requirement findings and unresolved facts.', 'Questions for the buyer or supplier, plus a clear research outcome.'],
     method: [['Confirm the research scope', 'Freeze what the investigation is allowed to examine and its fixed limits.'], ['Search saved sources first', 'Check current access, source dates and relevance before selecting evidence.'], ['Investigate gaps', 'Use a suitable source for each question. Further public collection requires separate review and approval.'], ['Review the findings', 'Check every material final statement against its exact evidence. A complete review can still return a partial answer.']],

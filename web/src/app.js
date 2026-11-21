@@ -890,7 +890,7 @@ async function startResearchRequest(form, button, message, files=[]) {
   const confirmed=button?.value==='confirm-research-topic'?thread?.turns.at(-1):null;
   if(button?.value==='confirm-research-topic'&&!confirmed)return;
   // Keep the exact buyer wording. The native workflow owns scope and search authority.
-  let goal=confirmed?.message|| (researchRequestGoal(message)?message:'');
+  let goal=confirmed?.message|| (!state.health?.model_configured&&researchRequestGoal(message)?message:'');
   if(!goal) {
     await mutation(button,form,async()=>{
       const pending=layout.querySelector('[data-research-entry-pending]');

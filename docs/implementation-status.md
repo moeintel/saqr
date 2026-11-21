@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Per-item Research in one case · 21 November 2026
+
+The previous live trial rejected individual supplier pages because it required the complete mixed product list on every page. The approved correction retains one case/chat and introduces a validated literal item plan. Saved public retrieval matches each item before bounded web discovery. Each web query is counted separately, and all page, redirect and image requests use the same case cap and original deadline at AED 0 where permitted. The compact comparison labels item coverage and chooses a real checked photo per item; missing facts remain explicit. Supplier sends remain buyer-controlled and disabled in the local workspace.
+
+Focused native tests prove three separately matched and indexed items with photos, area, delivery and listed prices, saved reuse before subsequent online discovery, and no dispatch when the shared cap cannot fit the item searches. Live trial and full-suite results will be recorded after completion. Earlier trials, usage and failed pages are preserved.
+
 ## Live Research buying-need correction · 21 November 2026
 
 A normal live Research trial answered “hey” in English, then classified the buyer’s urgent branded cupcakes, pens and shirts need as conversation and asked whether to start. No case or search started. A separate read-only check showed the full contextual sentence also failed the short public-query gate. These original turns and their accounted usage remain preserved.

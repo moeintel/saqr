@@ -522,7 +522,7 @@ def _shortlist_sources(database, profile, ids, *, choices=None, catalogue_term=N
             sources.append({'id': hit['id'], 'document_id': hit['id'], 'name': name, 'title': hit['title'],
                             'url': hit['url'], 'source_url': hit['url'], 'kind': 'supplier',
                             'checked_at': hit['checked_at'], 'passage': passage, 'fit': fit,
-                            'comparison': _supplier_comparison(database, profile, hit),
+                            'comparison': _supplier_comparison(database, profile, hit), 'item': profile.purchase,
                             **({'may_review': bool(hit['supplier_name'])} if profile.case_discovered else {})})
     return sources
 
@@ -654,7 +654,10 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
     if seconds < 20:  # Native collection minimum; never round the deadline up.
         return None, 'The case public-search window has ended or has less than 20 seconds left.'
     profiles = _pending_profiles(plan, saved, config)
-    discovery_requests = int(plan['discovered'])
+    discovery_requests = connection.execute("""SELECT COALESCE(SUM(
+        COALESCE(json_extract(detail_json,'$.request_limit'),1)),0) FROM audit_log
+        WHERE case_id=? AND event_type=? AND json_extract(detail_json,'$.grant_version')=?""",
+        (case_id, WEB_EVENT, grant['version'])).fetchone()[0]
     requests = min(sum(_request_allowance(p, plan.get('page_redirects', 0)) for p in profiles),
                    limits['max_requests'] - discovery_requests, offer['max_requests'])
     supplier_page_bytes = plan.get('supplier_page_bytes')

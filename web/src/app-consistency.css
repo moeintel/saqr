@@ -732,6 +732,7 @@
     background:color-mix(in srgb,var(--paper) 53%,var(--white));
   }
   .research-supplier-heading {display:grid;justify-items:center;gap:5px}
+  .research-supplier-item {font-size:.64rem;line-height:1.25;font-weight:650;color:var(--muted);text-align:center}
   .research-supplier-meta {display:grid;justify-items:center;gap:3px;width:100%;min-width:0;text-align:center}
   .research-supplier-meta strong {min-width:0;color:var(--ink);font-size:.76rem;line-height:1.2}
   .research-supplier-meta .research-supplier-search-title {

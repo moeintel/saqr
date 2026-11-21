@@ -1,4 +1,4 @@
-"""One free-plan web search after native saved-record retrieval."""
+"""Finite item searches after the native saved-record checkpoint."""
 
 from datetime import UTC, datetime, timedelta
 import re
@@ -52,10 +52,11 @@ def case_public_grant(connection, case_id, authority_version, limits):
     return grant
 
 
-def web_scope(case, grant, research, goal):
+def web_scope(case, grant, research, goal, *, items=()):
     return [grant['version'], research['request_key'], case['active_authority_version'],
             case['active_requirement_version'],
-            [goal[k] for k in ('control_version', 'input_version', 'draft_version')]]
+            [goal[k] for k in ('control_version', 'input_version', 'draft_version')],
+            *([{'items': list(items)}] if len(items) > 1 else [])]
 
 
 def _current(repository, case, actor, connection):
@@ -77,7 +78,7 @@ def _current(repository, case, actor, connection):
             or pools.get('public_index', {}).get('status') not in allowed | {'out_of_scope'}):
         return None
     from saqr.workflows.case_web_sources import zero_cost_case_pages
-    from saqr.workflows.research_subject import case_subject
+    from saqr.workflows.research_subject import case_items
     if (not zero_cost_case_pages(config, grant_limits)
             and ((research.get('report') or {}).get('suppliers') or state.get('candidates'))):
         return None
@@ -87,7 +88,8 @@ def _current(repository, case, actor, connection):
     if grant is None:
         return None
     expiry = datetime.fromisoformat(grant['created_at']) + timedelta(minutes=grant_limits['minutes'])
-    scope = web_scope(case, grant, research, goal)
+    items = case_items(connection, case['id'], goal['original_goal'])
+    scope = web_scope(case, grant, research, goal, items=items)
     from saqr.workflows.case_web_sources import allowed_page
     excluded_domains = set()
     for source in state.get('sources', []):
@@ -98,11 +100,14 @@ def _current(repository, case, actor, connection):
             host=urlsplit(public['url']).hostname.encode('idna').decode('ascii').removeprefix('www.')
             if re.fullmatch(r'[a-z0-9.-]+',host):
                 excluded_domains.add(host)
+    queries = [public_query(item, state.get('location', '')) for item in items]
     return {
         'basis': json_digest([case['id'], actor, config_id, *scope]), 'scope': scope,
         'grant_version': grant['version'], 'expiry': expiry,
-        'query': public_query(case_subject(connection, case['id'], goal['original_goal']), state.get('location', '')),
-        'exclude_domains': sorted(excluded_domains)[:12],
+        'query': queries[0] if all(queries) else None,
+        'items': [{'item': item, 'query': query} for item, query in zip(items, queries, strict=True)],
+        'max_requests': grant_limits['max_requests'],
+        'exclude_domains': sorted(excluded_domains)[:12] if len(items) == 1 else [],
     }
 
 
@@ -138,7 +143,7 @@ def _historical_result(connection, case_id, actor, scope):
 def _month_used(connection):
     month = datetime.now(UTC).strftime('%Y-%m')
     return connection.execute(
-        'SELECT COUNT(*) FROM audit_log WHERE event_type=? AND substr(created_at,1,7)=?',
+        "SELECT COALESCE(SUM(COALESCE(json_extract(detail_json,'$.credit_limit'),1)),0) FROM audit_log WHERE event_type=? AND substr(created_at,1,7)=?",
         (EVENT, month),
     ).fetchone()[0]
 
@@ -162,9 +167,11 @@ def project(repository, case, actor):
             return {'status': 'setup_required'}
         if not plan['query']:
             return {'status': 'needs_public_terms'}
+        if len(plan['items']) > plan['max_requests']:
+            return {'status': 'insufficient_requests'}
         if plan['expiry'] <= datetime.now(UTC):
             return {'status': 'expired'}
-        if _month_used(connection) >= MONTHLY_CREDITS:
+        if _month_used(connection) + len(plan['items']) > MONTHLY_CREDITS:
             return {'status': 'quota_exhausted'}
         return None
 
@@ -181,40 +188,54 @@ def run(repository, case_id, actor, *, search=None, collection=None):
     try:
         with database.transaction() as connection, database.bind_reads(connection):
             plan = _current(repository, repository.get_case_view(case_id), actor, connection)
-            if not plan or not plan['query'] or plan['expiry'] <= datetime.now(UTC):
+            if (not plan or not plan['query'] or plan['expiry'] <= datetime.now(UTC)
+                    or len(plan['items']) > plan['max_requests']):
                 return
             if connection.execute("""
                 SELECT 1 FROM audit_log WHERE case_id=? AND event_type IN (?,?)
                   AND json_extract(detail_json, '$.grant_version')=? LIMIT 1
             """, (case_id, EVENT, COLLECTION_EVENT, plan['grant_version'])).fetchone():
                 return
-            if _month_used(connection) >= MONTHLY_CREDITS:
+            if _month_used(connection) + len(plan['items']) > MONTHLY_CREDITS:
                 return
             operation = runtime.acquire(repository, kind='source', key='tavily-' + plan['basis'],
-                                        case_id=case_id, actor=actor, units=1, connection=connection)
+                                        case_id=case_id, actor=actor, units=len(plan['items']), connection=connection)
             repository._audit(connection, case_id, actor, EVENT, {
                 'basis': plan['basis'], 'grant_version': plan['grant_version'], 'operation': operation,
-                'request_limit': 1, 'credit_limit': 1, 'max_cost_aed': '0',
+                'request_limit': len(plan['items']), 'credit_limit': len(plan['items']), 'max_cost_aed': '0',
                 'exclude_domains': plan['exclude_domains'],
+                **({'items': [entry['item'] for entry in plan['items']]} if len(plan['items']) > 1 else {}),
             })
     except AdmissionDenied:
         return
 
-    status, attempted = 'interrupted', False
+    status, attempted = 'interrupted', 0
     try:
-        runtime.guard(repository, operation)
-        with database.read_snapshot() as connection:
-            current = _current(repository, repository.get_case_view(case_id), actor, connection)
-        seconds = min(TIMEOUT, (plan['expiry'] - datetime.now(UTC)).total_seconds())
-        if not current or current['basis'] != plan['basis'] or seconds < 1:
-            return
-        attempted = True
-        try:
-            links = search(plan['query'], key=key, seconds=seconds,
-                           **({'exclude_domains':plan['exclude_domains']} if plan['exclude_domains'] else {}))
-            result = {'status': 'completed' if links else 'zero', 'links': links}
-        except tavily.SearchUnavailable as exc:
-            result = {'status': 'failed', 'reason': str(exc)}
+        results, links = [], []
+        multiple = len(plan['items']) > 1
+        for entry in plan['items']:
+            runtime.guard(repository, operation)
+            with database.read_snapshot() as connection:
+                current = _current(repository, repository.get_case_view(case_id), actor, connection)
+            seconds = min(TIMEOUT, (plan['expiry'] - datetime.now(UTC)).total_seconds())
+            if not current or current['basis'] != plan['basis'] or seconds < 1:
+                return
+            attempted += 1
+            try:
+                found = search(entry['query'], key=key, seconds=seconds,
+                    **({'exclude_domains':plan['exclude_domains']} if plan['exclude_domains'] else {}))
+                results.append({'item': entry['item'], 'status': 'completed' if found else 'zero',
+                                'requests': 1, 'links': found})
+                links.extend([{**link, 'item': entry['item']} for link in found] if multiple else found)
+            except tavily.SearchUnavailable as exc:
+                results.append({'item': entry['item'], 'status': 'failed', 'requests': 1, 'reason': str(exc)})
+        failed = any(item['status'] == 'failed' for item in results)
+        result = {'status': 'partial' if failed and links else 'failed' if failed else 'completed' if links else 'zero',
+                  'links': links}
+        if multiple:
+            result['items'] = results
+        elif failed:
+            result['reason'] = results[0]['reason']
         runtime.guard(repository, operation, publication=True)
         with database.transaction() as connection, database.bind_reads(connection):
             current = _current(repository, repository.get_case_view(case_id), actor, connection)
@@ -222,7 +243,7 @@ def run(repository, case_id, actor, *, search=None, collection=None):
                     or runtime.control(connection)['state'] != 'accepting'):
                 return
             repository._audit(connection, case_id, actor, FINISHED, {
-                'basis': plan['basis'], 'requests': 1, **result,
+                'basis': plan['basis'], 'requests': attempted, **result,
             })
         status = result['status']
     except (AdmissionDenied, PermissionError, KeyError):
@@ -231,12 +252,12 @@ def run(repository, case_id, actor, *, search=None, collection=None):
         if status == 'interrupted' and attempted:
             runtime.finish(operation, state='uncertain')
         elif status == 'failed':
-            runtime.finish(operation, state='failed', units=1)
+            runtime.finish(operation, state='failed', units=attempted)
         else:
             runtime.finish(operation, state='cancelled' if status == 'interrupted' else 'completed',
-                           units=int(attempted))
+                           units=attempted)
 
 
-    if status == 'completed' and collection is not None:
+    if status in {'completed', 'partial'} and collection is not None:
         from saqr.workflows.research_online import continue_saved_search
         continue_saved_search(repository, case_id, actor, collection)
