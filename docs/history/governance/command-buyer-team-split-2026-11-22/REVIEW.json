@@ -11,7 +11,8 @@
   "affected": [
     "Command layout CSS and reveal target",
     "Existing reveal and reading-order tests",
-    "Architecture, runbook and implementation status"
+    "Architecture, runbook and implementation status",
+    "Conversation-header contextual help anchored inward for narrow desktop panels"
   ],
   "excluded": [
     "Case/chat data, Research defaults or model calls",
@@ -25,6 +26,26 @@
       "syntax": "passed",
       "build": "passed"
     },
-    "normal_ui": "pending"
+    "normal_ui": {
+      "source": "Normal Command on port 4310 from merged main; no alternate server or runtime restart.",
+      "desktop": "1536 \u00d7 1095, expanded and collapsed sidebar modes; approximately 1:2 buyer/team width ratio with aligned column tops.",
+      "widths_open_expanded": {
+        "buyer_px": 412.328125,
+        "team_px": 824.671875
+      },
+      "all_roles": "Lead, Supplier Intelligence, Supplier Engagement & Negotiation and Commercial Intelligence each opened beneath the four agent controls. All four controls and all six existing buyer actions stayed visible.",
+      "return": "Return to Command restored the full roster alongside Buyer actions; reopening Research preserved the split.",
+      "narrow_desktop": "1160 \u00d7 1095, both sidebar modes: no horizontal page overflow after the conversation-header help correction. Hover/focus help remains visible inside the chat bounds.",
+      "found_and_corrected": "The first narrow check exposed an existing off-panel conversation-help tooltip. The successor anchors it inward instead of clipping or hiding page content.",
+      "default_restored": "Temporary viewport override reset; actual 1280 \u00d7 720 default retained both columns, all four agent controls, one Research conversation and no horizontal overflow.",
+      "preservation": {
+        "cases_delta": 0,
+        "authority_versions_delta": 0,
+        "model_calls_delta": 0,
+        "index_jobs_delta": 0,
+        "supplier_outbox_delta": 0
+      },
+      "claim_limit": "Presentation and navigation verification only. No new sourcing, model request, supplier contact or changed case authority."
+    }
   }
 }
