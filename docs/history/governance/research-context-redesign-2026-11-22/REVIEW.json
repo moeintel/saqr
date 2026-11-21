@@ -30,7 +30,10 @@
     "web_build": "passed",
     "migration_rehearsal": "112 existing native tables; all previous cells preserved, integrity and foreign keys passed",
     "restored_native_followup": "3 original items, 4 exact prior checked sources, no changed support; no external call",
-    "full_backend": "running",
+    "full_backend": {
+      "passed": 3605,
+      "skipped": 2
+    },
     "normal_live_ui": "pending merged-source verification"
   }
 }
