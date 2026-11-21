@@ -566,7 +566,7 @@ function renderNewResearchComposer({fresh=false,allowAttachments=false}={}) {
     </div>
     <p class="form-error" role="alert" hidden></p>
   </form>
-    <p class="small-note research-chat-notice">Send shares your message and recent conversation with the configured AI service.</p>
+    <p class="small-note research-chat-notice">AI replies share your message and recent chat. Saved-evidence answers stay local.</p>
   </div>`;
 }
 

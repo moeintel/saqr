@@ -25,7 +25,7 @@ test('new, unfinished and finished cases keep the same composer and explicit sha
   const states=[renderResearchEntry(),renderResearch(record,{}),renderResearch({...record,research:{status:'running',usage:{requests:0},state:{goal:'flags',location:'UAE',limits:{max_requests:20},sources:[],candidates:[],findings:[]},actions:[]}},{}),renderResearch({...record,research:{status:'diminishing_returns',usage:{requests:0},state:{goal:'flags',location:'UAE',limits:{max_requests:20},sources:[],candidates:[],findings:[]},actions:[]}}, {})];
   for(const html of states){
     assert.equal((html.match(/class="chat-input-shell"/g)||[]).length,1);
-    assert.match(html,/Send shares your message and recent conversation with the configured AI service/);
+    assert.match(html,/AI replies share your message and recent chat\. Saved-evidence answers stay local/);
     assert.match(html,/class="research-conversation specialist-conversation"/);
   }
 });
