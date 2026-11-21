@@ -1,6 +1,3 @@
-const term = text => String(text).toLowerCase().replace(/\bt[ -]+shirts?\b/g, 'shirts')
-  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-
 const greeting = /^(?:hi|hello|hey)(?: there)?(?:[.!?,]+|\s+|$)/i;
 const wellbeing = /^(?:how (?:are|r) (?:you|u)(?: doing| today| this (?:morning|afternoon|evening))?|how (?:have you been|(?:is|s) it going)|how's it going|how's your day going|what(?:'s| is|s) up)[.!?]*$/i;
 const sourcingCue = /^(?:please\s+)?(?:(?:(?:i|we)\s+(?:need|want)(?:\s+to\s+(?:buy|source|order))?|(?:i(?:'m| am)|we(?:'re| are))\s+looking for|looking for)\s+|(?:(?:can|could|would) you\s+)?(?:find|source|look for|search(?: suppliers? for| for))\s+(?:me\s+)?|where can i (?:find|buy)\s+|(?:(?:can|could|would) you\s+)?(?:show me|recommend|give me)\s+(?=(?:a\s+)?(?:suppliers?|vendors?)\b))/iu;
@@ -76,33 +73,17 @@ export async function resolveResearchMessage(message, {record, ask} = {}) {
   };
 }
 
-export function discoveryScope(config, message, area) {
+export function discoveryScope(_config, message, area) {
   const requestedArea = area || (/\b(?:in|to)\s+ad[.!?]?\s*$/i.test(message) ? 'Abu Dhabi' : '');
-  const clean = ' ' + term(message) + ' ';
-  const profiles = (config?.case_online_sources ?? []).filter(profile =>
-    profile.permission === 'permitted' && !profile.fixture && (!requestedArea || profile.area === requestedArea) &&
-    [profile.purchase, ...(config.case_purchase_aliases?.[profile.purchase] ?? [])]
-      .some(phrase => term(phrase) && clean.includes(' ' + term(phrase) + ' ')));
-  const purchases = new Set(profiles.map(profile => profile.purchase));
-  const areas = new Set(profiles.map(profile => profile.area));
-  return {
-    area: requestedArea || (areas.size === 1 ? profiles[0].area : 'UAE'),
-    purchase: purchases.size === 1 ? profiles[0].purchase : '',
-  };
+  // Supplier coverage is not buyer intent: never infer delivery or narrow a list from a pilot profile.
+  return {area: requestedArea || 'UAE', purchase: ''};
 }
 
-export async function prepareSavedDiscovery(api, id, chat, { remaining = () => {}, fetchIndex = fetch } = {}) {
+export async function prepareSavedDiscovery(api, id, chat, { remaining = () => {} } = {}) {
   if (!chat?.basis || chat.awaiting_event_date || !chat.original?.trim() || researchIntakeReply(chat.original)) return chat;
-  remaining();
-  const response = await fetchIndex('/api/settings/research-index');
-  const config = response.ok ? (await response.json()).configuration : null;
-  const scope = discoveryScope(config, chat.original, chat.area);
-  const needsNormalizedTopic = scope.purchase && !(' ' + chat.goal.toLowerCase() + ' ')
-    .includes(' ' + scope.purchase.toLowerCase() + ' ');
-  if (chat.area && !needsNormalizedTopic) return chat;
-  const topic = scope.purchase ? ` for ${scope.purchase}` : '';
-  const message = `Saqr discovery scope: check suppliers in ${scope.area}${topic}.` +
-    (chat.area ? '' : ' The delivery city is still undecided.');
+  if (chat.area) return chat;
+  const scope = discoveryScope(null, chat.original, chat.area);
+  const message = `Saqr discovery scope: check suppliers in ${scope.area}. The delivery city is still undecided.`;
   remaining();
   return api.replyToResearchChat(id, { message });
 }
