@@ -606,6 +606,7 @@ export function renderResearch(data, health={}, values={}) {
   const blockers=(data.research_assistance?.blockers || []).filter(b=>b.code!=='budget_uncertain');
   const showAssistance=!freshSearch&&!researchReady&&!busy&&!expired&&(!budgetHeld||blockers.length>0);
   const offerEvidence = freshSearch && researchLeads(data).length > 0;
+  const comparisonShown = data.goal_first && data.research_online?.sources?.some(source=>source.kind==='supplier'&&source.comparison);
   const showReason=!budgetHeld||!/(usage|charge|spend|budget)/i.test(research?.reason||'');
   const attention=['needs_review','failed','limit','unavailable','changed','paused','stopped'].includes(research?.status)&&research?.reason
     ? reviewStopped && offerEvidence
@@ -625,7 +626,7 @@ export function renderResearch(data, health={}, values={}) {
           research.status==='queued'?'<p>Research is queued.</p>':'<p>I’m checking the available evidence. Results appear here as they’re saved.</p>',
         {key:'explore-'+research.status}):''}
       ${attention}
-      ${offerEvidence?renderExploreChoices():''}
+      ${offerEvidence&&!comparisonShown?renderExploreChoices():''}
       <div data-research-intake-replies role="status" data-research-history="after">${renderResearchHistory(data.specialist_chats?.research,values,{phase:'after'})}</div><div data-research-entry-pending hidden></div>
       ${chat&&!stopped?renderResearchSuggestions(chat,busy).replaceAll('form="research-chat-reply"',data.goal_first?'form="research-fresh-form"':'form="research-chat-reply"'):''}
       ${freshSearch&&research?.report&&!researchLeads(data).length&&!data.research_online&&!data.research_browser_search

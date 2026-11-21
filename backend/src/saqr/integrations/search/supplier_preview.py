@@ -22,7 +22,6 @@ _MINIMUM = re.compile(
     rf'|\border(?:s)? from {_QUANTITY}', re.I,
 )
 _DELIVERY = re.compile(r'\b(?:deliver(?:s|ed|y|ies)?|ships?|shipping|courier)\b', re.I)
-_COVERAGE = re.compile(r'\b(?:to|across|throughout|within|anywhere in|available in)\b|\b(?:worldwide|nationwide)\b', re.I)
 _AREA = re.compile(r'\b(?:showroom|studio|office|factory|warehouse|shop|store|located|based)\b', re.I)
 _PLACE = re.compile(
     r'\b(?:Dubai|Abu Dhabi|Al Ain|Sharjah|Ajman|Fujairah|Ras Al Khaimah|Umm Al Quwain|'
@@ -227,6 +226,21 @@ def _published_contacts(page):
     return contacts
 
 
+def _delivery_coverage(statement):
+    if statement.rstrip().endswith('?'):
+        return False
+    place = '(?:' + _PLACE.pattern + r'|\b(?:worldwide|nationwide)\b)'
+    for match in _DELIVERY.finditer(statement):
+        tail = statement[match.end():match.end()+120]
+        if re.search(r'^.{0,50}?\b(?:to|in|across|throughout|within|anywhere in)\b.{0,50}?'
+                     + place, tail, re.I) or re.search(r'^.{0,40}?\b(?:worldwide|nationwide)\b', tail, re.I):
+            return True
+        if re.search(place + r'(?:[-\s]+(?:wide|next.day|same.day|express))?[-\s]*$',
+                     statement[:match.start()], re.I):
+            return True
+    return False
+
+
 def supplier_facts(original, text):
     """Use statements from one fetched page, leaving unstated or mixed values open."""
     sentences = list(_sentences(text))
@@ -247,9 +261,7 @@ def supplier_facts(original, text):
         elif len(quantities) == 1 and not no_minimum:
             facts['minimum'] = f'Minimum order: {next(iter(quantities))} pieces'
     for statement in statements:
-        if ('delivery' not in facts and not statement.endswith('?') and _DELIVERY.search(statement)
-                and _COVERAGE.search(statement) and (_PLACE.search(statement)
-                    or re.search(r'\b(?:worldwide|nationwide)\b', statement, re.I))):
+        if 'delivery' not in facts and not statement.endswith('?') and _delivery_coverage(statement):
             facts['delivery'] = statement
         # The supplier's address is distinct from advertised delivery coverage.
         if ('area' not in facts and not statement.endswith('?') and _AREA.search(statement)
@@ -285,8 +297,7 @@ def supplier_facts(original, text):
                     statement = _clean(statement + ' ' + ''.join(fragments))
             if not 8 <= len(statement) <= 210 or not _PLACE.search(statement) or '©' in statement:
                 continue
-            if _DELIVERY.search(statement) and (_COVERAGE.search(statement)
-                    or re.match(r'(?:we )?deliver(?:y)? in\b', statement, re.I)):
+            if _delivery_coverage(statement):
                 facts.setdefault('delivery', statement)
             elif (node.tag == 'address' or re.match(r'(?:address\s*:|p\.?\s*o\.?\s*box\b)', statement, re.I)
                   or (_AREA.search(statement) and not _DELIVERY.search(statement))):
