@@ -117,10 +117,10 @@ test('each live agent dashboard retains its task controls, examples and saved-ca
     assert.match(continuation,/data-case="stopped"/);assert.match(continuation,/Review saved case/);
     assert.equal((continuation.match(/data-case="case"/g)||[]).length,1);
   }
-  assert.match(renderAgentPanel([],'research'),/Return to Command/);
+  assert.match(renderAgentPanel([],'research'),/class="command-workspace-heading"/);
   assert.doesNotMatch(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);
   assert.match(renderAgentPanel([],'research',{},true),/command-agent-context/);
-  assert.match(renderAgentPanel([],'research'),/data-desk-agent="all" aria-label="Return to Command"/);
+  assert.doesNotMatch(renderAgentPanel([],'research'),/Return to Command|Close workspace|command-agent-panel-head/);
 });
 
 test('the saved shared frame retains every role tool and conversation controls', () => {

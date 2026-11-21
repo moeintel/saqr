@@ -64,7 +64,7 @@ test('Command presents one set of four specialists before the map in visual and 
     }
     if (view.agent) {
       assert.match(aboveMap, new RegExp(`data-focus-agent="${view.agent}"`));
-      assert.match(aboveMap, /aria-label="Return to Command"/);
+      assert.match(aboveMap, /class="command-workspace-heading"/);assert.doesNotMatch(aboveMap,/aria-label="Return to Command"/);
     }
     assert.match(aboveMap, /class="command-map-heading"[\s\S]*data-action="expand-map"/);
     assert.match(html.slice(0,specialists), /data-action="all-cases"/);
@@ -373,7 +373,7 @@ test('focused research keeps a stable composer above visible saved conversations
  assert.match(fresh,/agent-direct-form/);assert.match(fresh,/aria-label="Example requests"/);
  const inCase=renderSourcingDesk(cases,{agent:'research',mode:'recorded',agentCase:true,launchCases:cases});
  assert.match(inCase,/agent-conversation-lobby/);assert.match(inCase,/id="agent-open-case-slot"/);assert.doesNotMatch(inCase,/agent-direct-form/);
- assert.match(inCase,/data-agent-conversations="research"/);
+ assert.match(inCase,/data-agent-existing="research"/);
 });
 
 test('plug opens a local popout with its count and setup states, without navigation controls',()=>{

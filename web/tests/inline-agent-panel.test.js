@@ -15,21 +15,21 @@ function harness(nodes={},extra={}) {
   return ctx;
 }
 
-test('each agent opens beneath the retained overview with one close action and no modal shell',()=>{
+test('each agent opens beneath the retained overview with a section heading and no duplicate toolbar',()=>{
   for(const {stage} of AGENTS){
     const html=renderSourcingDesk([],{agent:stage});
     assert.match(html,/class="agent-orbit-viewport" data-agent-layout="persistent" data-agent-view="roster"/);
     assert.ok(html.indexOf('class="agent-orbit-viewport"')<html.indexOf('id="command-agent-panel"'));
     assert.match(html,/id="agent-transition-announcement"[\s\S]*?<\/span><\/section>\s*<\/div>\s*<section id="command-agent-panel"/);
     assert.ok(html.indexOf('id="command-agent-panel"')<html.indexOf('class="command-dashboard"'));
+    assert.equal((html.match(/class="badge-launch"[^>]*aria-expanded="true"[^>]*aria-label="Close /g)||[]).length,1);
     for(const [caseOpen,entry,expected] of [[false,'lobby','lobby'],[false,'new','new'],[true,'lobby','case']]){
       const panel=renderAgentPanel([],stage,{},caseOpen,entry);
       assert.match(panel,new RegExp(`data-entry="${expected}"`));
-      assert.equal((panel.match(/aria-label="Return to Command"/g)||[]).length,1);
+      assert.match(panel,/<header class="command-workspace-heading"><h2 class="command-section-title">Specialist workspace<\/h2><\/header><div class="command-workspace-body">/);
       assert.doesNotMatch(panel,/<dialog|aria-modal|role="dialog"/);
-      assert.match(panel,/aria-label="Close specialist workspace"/);assert.match(panel,/> Close workspace<\/button>/);
-      if(caseOpen)assert.match(panel,new RegExp(`data-agent-conversations="${stage}"`));
-      else assert.match(panel,/data-agent-roster/);
+      assert.doesNotMatch(panel,/command-agent-panel-head|Return to Command|Close workspace|← Your work/);
+      assert.match(panel,new RegExp(`data-agent-existing="${stage}"`));
       if(!caseOpen){assert.equal((panel.match(/id="agent-direct-form"/g)||[]).length,1);assert.match(panel,/aria-controls="agent-start-message"/);assert.doesNotMatch(panel,/Close new conversation/);}
     }
   }
@@ -488,7 +488,7 @@ test('explicit capability switching inside an existing case keeps its identity',
 
 test('persistent overview never folds, preserves the mounted case and only scrolls on explicit reveal',async()=>{
  let scrolled=0,focused=0;
- const frame={dataset:{agentLayout:'persistent',agentView:'roster'}};
+ const frame={dataset:{agentLayout:'persistent',agentView:'roster'},getBoundingClientRect:()=>({top:141})};
  const panel={hidden:false,getBoundingClientRect:()=>({top:900,bottom:1700}),closest:()=>null,scrollIntoView:()=>scrolled++,animate:()=>{throw Error('The retained overview must not fold');}};
  const desk={querySelector:()=>frame,querySelectorAll:()=>[]};
  const ctx=harness({'desk-workspace':desk,'command-agent-panel':panel,'agent-start-heading':{focus:()=>focused++},'workspace-header':{getBoundingClientRect:()=>({bottom:100})}}, {window:{innerHeight:800}});
@@ -500,6 +500,12 @@ test('persistent overview never folds, preserves the mounted case and only scrol
  ctx.h.state.agentRosterVisible=false;ctx.h.syncAgentCanvas();assert.equal(panel.hidden,false);
  ctx.h.focusAgentWorkspace();assert.equal(scrolled,0);assert.equal(focused,1);
  ctx.h.focusAgentWorkspace({reveal:true});assert.equal(scrolled,1);
+ ctx.h.state.current={id:'same-case'};panel.draft='Keep this draft';
+ await ctx.h.activateAgentWorkspace('research','badge');
+ assert.equal(ctx.h.state.agentRosterVisible,true);assert.equal(panel.hidden,true);
+ await ctx.h.activateAgentWorkspace('research','badge');
+ assert.equal(ctx.h.state.agentRosterVisible,false);assert.equal(panel.hidden,false);
+ assert.equal(ctx.h.state.current.id,'same-case');assert.equal(panel.draft,'Keep this draft');
 });
 
 test('persistent handoff retains the full board and case while original visual cues run 30% faster',async()=>{

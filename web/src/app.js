@@ -1092,7 +1092,9 @@ function syncAgentCanvas() {
     const selected=ownerOf(button.dataset.deskAgent)===ownerOf(state.deskAgent);
     const name=AGENTS.find(agent=>agent.stage===button.dataset.deskAgent).name;
     button.setAttribute('aria-current',String(selected&&expanded));
-    button.setAttribute('aria-label',`${selected?(expanded?'Current':'Resume'):'Open'} ${name} workspace`);
+    const persistent=frame?.dataset.agentLayout==='persistent';
+    button.setAttribute('aria-label',`${selected?(expanded?(persistent?'Close':'Current'):'Resume'):'Open'} ${name} workspace`);
+    if(persistent)button.setAttribute('aria-expanded',String(selected&&expanded));
   }
 }
 async function showAgentRoster() {
@@ -1341,8 +1343,9 @@ async function activateAgentWorkspace(stage,source) {
   // An open case keeps its context when another specialist is selected.
   const retainedCase=inlineAgentCase()&&$('desk-workspace')?.querySelector('.agent-orbit-viewport')?.dataset?.agentLayout==='persistent';
   if(source==='badge'&&state.deskMode==='recorded'&&(!state.agentRosterVisible||retainedCase)&&AGENTS.some(agent=>agent.stage===state.deskAgent))source='strip';
-  // Role cards resume their current tool; explicit capability tabs must select it.
+  // Role cards toggle the current workspace; capability tabs select their tool.
   if(stage===state.deskAgent||(source!=='switcher'&&ownerOf(stage)===ownerOf(state.deskAgent))) {
+    if(!state.agentRosterVisible&&source==='strip'&&$('desk-workspace')?.querySelector('.agent-orbit-viewport')?.dataset.agentLayout==='persistent')return showAgentRoster();
     if(state.agentRosterVisible){const transition=await foldAgentWorkspace({target:stage});try{state.agentRosterVisible=false;syncAgentCanvas();await transition?.open();focusAgentWorkspace({reveal:!transition&&$('desk-workspace')?.querySelector('.agent-orbit-viewport')?.dataset.agentLayout!=='persistent'});}finally{transition?.cancel();}return;}
     if(source==='map')focusAgentWorkspace({reveal:true});
     return;
@@ -3728,8 +3731,6 @@ function bindEvents() {
       if(pane)openWorkSection(pane,control.dataset.agentSection);
       return;
     }
-    if(control.dataset.agentConversations) {await openAgentConversations(control.dataset.agentConversations);return;}
-    if(control.hasAttribute('data-agent-roster')) {await showAgentRoster();return;}
     if(control.dataset.agentNew) {
       if(control.dataset.agentNew==='brief'&&state.health?.goal_first_entry){openNewSourcing();return;}
       if(control.dataset.agentNew==='research'&&state.health?.goal_first_entry){await openResearchDraft();return;}

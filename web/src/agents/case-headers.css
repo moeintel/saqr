@@ -52,17 +52,13 @@ html[data-agent-focus="true"]:not(:has(#desk-workspace:not([hidden]) [data-agent
 html[data-agent-focus="true"] #workspace #workspace-content .agent-orbit-viewport[data-agent-view="workspace"] {
   padding-block: 4px;
 }
-html[data-agent-focus="true"] #workspace #workspace-content #command-agent-panel {
+html[data-agent-focus="true"] #workspace #workspace-content #command-agent-panel .command-workspace-body {
   padding: 7px 9px 12px;
 }
 /* The masthead shares the same three surfaces across all specialist workspaces. */
 html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-masthead {
   background: var(--specialist-header-base);
   border-radius: 5px;
-}
-html[data-agent-focus="true"] #workspace #workspace-content .agent-lobby-masthead > .command-agent-panel-head {
-  min-height: 27px;
-  padding-inline: 10px;
 }
 html[data-agent-focus="true"] #workspace #workspace-content .agent-conversation-lobby {
   --agent-portrait-width: clamp(88px, 17cqi, 158px);
@@ -195,7 +191,7 @@ html[data-agent-focus="true"][data-visual-style] #workspace #workspace-content #
 
 /* Style only the actions immediately around the specialist and open case. */
 html[data-agent-focus="true"] #workspace #command-agent-panel
-  :is(.command-agent-panel-head button, button.agent-existing-trigger, .agent-desk-connections header > button, .agent-brief-strip button, .specialist-requirements button[data-goal-action="requirements"], .specialist-requirements button[data-goal-action="coverage"]) {
+  :is(button.agent-existing-trigger, .agent-desk-connections header > button, .agent-brief-strip button, .specialist-requirements button[data-goal-action="requirements"], .specialist-requirements button[data-goal-action="coverage"]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -210,7 +206,7 @@ html[data-agent-focus="true"] #workspace #command-agent-panel
   text-decoration: none;
 }
 html[data-agent-focus="true"] #workspace #command-agent-panel
-  :is(.command-agent-panel-head button, button.agent-existing-trigger, .agent-desk-connections header > button, .specialist-requirements button[data-goal-action="requirements"], .specialist-requirements button[data-goal-action="coverage"]):is(:hover,:focus-visible) {
+  :is(button.agent-existing-trigger, .agent-desk-connections header > button, .specialist-requirements button[data-goal-action="requirements"], .specialist-requirements button[data-goal-action="coverage"]):is(:hover,:focus-visible) {
   border-color: var(--specialist-header-trim);
   background: var(--specialist-header-case);
   text-decoration: none;
@@ -235,14 +231,9 @@ html[data-agent-focus="true"] #workspace #command-agent-panel
   filter: brightness(.9);
 }
 html[data-agent-focus="true"] #workspace #command-agent-panel
-  :is(.command-agent-panel-head button, button.agent-existing-trigger, .agent-desk-connections header > button, .agent-brief-strip button, .specialist-requirements button):focus-visible {
+  :is(button.agent-existing-trigger, .agent-desk-connections header > button, .agent-brief-strip button, .specialist-requirements button):focus-visible {
   outline: 2px solid var(--specialist-header-trim);
   outline-offset: 2px;
-}
-html[data-agent-focus="true"] #workspace #command-agent-panel .command-agent-panel-head {
-  flex-wrap: wrap;
-  gap: 4px;
-  padding-block: 3px;
 }
 html[data-agent-focus="true"] #workspace #command-agent-panel .agent-brief-strip {
   padding-inline: 10px 7px;
