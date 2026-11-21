@@ -418,10 +418,12 @@ function renderResearchSources(data, id = "research-sources") {
   }
   const sourceGroups=new Map();
   for(const source of publicSources){const label=source.item||online.scope||'Checked sources';if(!sourceGroups.has(label))sourceGroups.set(label,[]);sourceGroups.get(label).push(source);}
+  const itemOrder=data.research_web_search?.items||[];
+  const groupOrder=item=>{const position=itemOrder.indexOf(item);return position<0?Number.MAX_SAFE_INTEGER:position;};
   const incomplete=(online?.checks||[]).filter(check=>!['completed','saved'].includes(check.status)).length;
   return `<section id="${id}" class="sheet-view explore-section" data-sheet-view>
     ${publicSources.length ? `<div class="research-source-state"><strong>${publicSources.length} checked ${publicSources.every(source=>source.kind==='supplier')?(publicSources.length===1?'page':'pages'):(publicSources.length===1?'reference':'references')}</strong>${incomplete?`<span>${incomplete} ${incomplete===1?'check':'checks'} incomplete</span>`:''}</div>
-      ${[...sourceGroups].map(([item,sources])=>`<div class="research-source-group"><h3>${e(item)} <span>${sources.length}</span></h3><ul>${sources.map(source=>`<li><div><strong>${e(source.name)}</strong><small>${e(source.comparison?.area||source.source_name||'Checked public page')}</small></div><button type="button" data-research-online-source="${e(source.id)}" aria-label="View saved source for ${e(source.name)}">Source</button></li>`).join('')}</ul></div>`).join('')}` : ''}
+      ${[...sourceGroups].sort(([left],[right])=>groupOrder(left)-groupOrder(right)).map(([item,sources])=>`<div class="research-source-group"><h3>${e(item)} <span>${sources.length}</span></h3><ul>${sources.map(source=>`<li><div><strong>${e(source.name)}</strong><small>${e(source.comparison?.area||source.source_name||'Checked public page')}</small></div><button type="button" data-research-online-source="${e(source.id)}" aria-label="View saved source for ${e(source.name)}">Source</button></li>`).join('')}</ul></div>`).join('')}` : ''}
     ${publicSources.length&&savedContent?`<div class="research-saved-disclosure"><button type="button" class="text-button" data-explore-gap="${id}-saved" aria-expanded="false" aria-controls="${id}-saved">Saved knowledge <span>${researchLeads(data).length} matches</span></button><div id="${id}-saved" hidden>${savedContent}</div></div>`:savedContent}
     ${!data.id?'<div class="research-panel-section"><h3>Recent chats</h3><div data-research-recent></div></div>':''}
     ${renderPublicSearchNextStep(data)}
