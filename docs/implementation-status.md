@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Local startup after an unclean exit · 21 November 2026
+
+The stopped confirmed workspace retained `accepting` after its owner exited. Its factory then refused startup before the API shutdown handler could be installed. The API also lacked a terminal hang-up handler. The local startup guard now holds an OS lock for the selected API, checks prior execution-owner proofs inside the native control transaction and closes dispatch before opening the factory. A live owner or missing active-owner proof prevents takeover. Interrupted operations, leases, charges, receipts, limits and case data are not reconciled or reset. A terminal hang-up follows the native finite shutdown path; failed startup still leaves the selected workspace paused.
+
+The 117-case store was privately backed up and closed through the existing OS-owner shutdown control, with no active work or held prior owners. The source change needs no migration or new permission. Functional checks use disposable stores and offline responses; [the startup repair review](history/governance/local-startup-repair-2026-11-21/REVIEW.json) records validation. No provider, collection, supplier-contact or target-host readiness claim follows.
+
 ## Shared message presentation · 20 November 2026
 
 Specialist chat entry missed the saved-case message-row styles, and the buyer content width left an artificial right-hand gap. One shared stylesheet now owns message rows, side avatars, bubbles, typography and the composer for new and saved conversations. The conflicting screen-specific rules were removed; native supplier comparison cards retain their own layout. Connections always retains its search-area row, avoiding a header-height change when the first case gains a scope.
