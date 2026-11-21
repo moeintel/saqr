@@ -309,6 +309,8 @@ Before a case exists, the original bounded per-message allowance applies. After 
 
 Current `specialist-chat-v4` treats a stated present buying need as sourcing without a separate start question. Research can propose one short public product phrase copied from that same buyer message. Native validation requires a contiguous literal phrase, the existing public-query gate and no private/context markers that would bypass that gate. The successful turn retains a digest-bound audit hint; public discovery reads it only through the Research conversation currently attached to the case and its exact unchanged original goal. The full buyer request stays intact. This hint changes neither confirmed requirements nor authority and starts no extra model call or unaccounted search. V1–v3 records retain their original history and permissions without replay.
 
+The entry adapter does not infer buyer location or narrow the requested products from reviewed supplier profiles. With no stated area it records broad UAE discovery and leaves delivery city undecided. Supplier coverage remains a source restriction rather than a buyer fact.
+
 Goal-first Research language intake checks native actor, settled inputs, case controls, accounting and the original finite window without requiring an already-confirmed discovery scope or index receipt. Confirmed scope and index-first evidence remain prerequisites for actual record exploration. Prepare preserves the original absolute deadline and clips stale remaining time. Only the existing explicit Increase action can grant additional minutes; it clips elapsed balance, adds exactly the reviewed interval and does not send or reset usage. Legacy Research chat renewal is unchanged.
 
 ## Prototype workflow alignment · 31 October 2026
