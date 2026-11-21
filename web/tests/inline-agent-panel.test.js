@@ -189,9 +189,9 @@ test('workspace reveal scrolls once when needed, respects reduced motion and kee
   assert.equal(moves.length,3,'a saved conversation reveals its composer when the canvas is below the viewport');
 });
 
-test('opening a workspace reveals the condensed badge row and workspace together',()=>{
+test('opening a workspace reveals buyer actions, all agent controls and the workspace together',()=>{
  const moves=[],canvas={getBoundingClientRect:()=>({top:800,bottom:1500}),scrollIntoView:options=>moves.push(options)};
- const panel={closest:selector=>{assert.equal(selector,'.agent-orbit-viewport[data-agent-view=workspace]');return canvas;},scrollIntoView:()=>{throw Error('Do not scroll past the badges');}};
+ const panel={closest:selector=>{assert.equal(selector,'.command-entry');return canvas;},scrollIntoView:()=>{throw Error('Do not scroll past buyer actions or agent controls');}};
  const ctx=harness({'command-agent-panel':panel,'workspace-header':{getBoundingClientRect:()=>({bottom:117})}},{window:{innerHeight:1100}});
  ctx.h.focusAgentWorkspace({reveal:true});
  assert.equal(moves.length,1);assert.equal(moves[0].block,'start');
