@@ -28,7 +28,7 @@ def case(client, thread=None, key=None):
     return result.json(),body
 
 
-def offline_model(client, monkeypatch, reply=None, *, intent='conversation'):
+def offline_model(client, monkeypatch, reply=None, *, intent='conversation', search_subject=None):
     sent=[]
     for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):
         monkeypatch.setenv(key,'0')
@@ -38,7 +38,7 @@ def offline_model(client, monkeypatch, reply=None, *, intent='conversation'):
     def exchange(request, **_):
         payload=json.loads(request.data);sent.append(payload)
         if reply:reply()
-        content=json.dumps({'intent':intent,'reply':'We can keep talking here.'})
+        content=json.dumps({'intent':intent,'reply':'We can keep talking here.', 'search_subject':search_subject})
         return Response(json.dumps({'model':'offline-chat','choices':[{'index':0,'message':{'content':content},'finish_reason':'stop'}],
             'usage':{'prompt_tokens':40,'completion_tokens':20,'total_tokens':60}}).encode())
     monkeypatch.setattr(transport,'urlopen',exchange)
@@ -47,7 +47,7 @@ def offline_model(client, monkeypatch, reply=None, *, intent='conversation'):
 
 
 def test_semantic_sourcing_keeps_its_original_thread_and_exact_buyer_request(client,monkeypatch):
-    enable(client);sent=offline_model(client,monkeypatch,intent='sourcing')
+    enable(client);sent=offline_model(client,monkeypatch,intent='sourcing',search_subject='branded cupcakes, pens, and hsirts')
     first=chat(client,'hey*').raise_for_status().json()
     ident=first['conversation']['id']
     wording='i have upcoming events and we need urgent branded cupcakes, pens, and hsirts'
@@ -69,7 +69,29 @@ def test_semantic_sourcing_keeps_its_original_thread_and_exact_buyer_request(cli
     assert 'application continues into native Research' in prompt
     assert 'short or ambiguous greetings' in prompt
     assert 'cannot see saved case data' not in prompt
-    assert db.fetch_one('SELECT prompt_version FROM model_calls')['prompt_version']=='specialist-chat-v3'
+    assert 'A stated present buying need is sourcing' in prompt
+    assert 'Do not ask whether to start' in prompt
+    assert db.fetch_one('SELECT prompt_version FROM model_calls')['prompt_version']=='specialist-chat-v4'
+    from saqr.workflows.research_subject import case_subject
+    from saqr.workflows.research_web_search import public_query
+    with db.read_snapshot() as con:
+        assert case_subject(con,saved['id'],wording)=='branded cupcakes pens and hsirts'
+        assert public_query(case_subject(con,saved['id'],wording),'UAE')=='branded cupcakes pens and hsirts UAE suppliers'
+        assert case_subject(con,saved['id'],'Different goal')=='Different goal'
+        assert case_subject(con,'case_0000000000000000',wording)==wording
+
+
+@pytest.mark.parametrize('subject,intent', [('invented laptops','sourcing'),('branded mugs','conversation')])
+def test_invalid_model_subject_fails_without_case_or_public_work(client,monkeypatch,subject,intent):
+    enable(client);offline_model(client,monkeypatch,intent=intent,search_subject=subject)
+    response=chat(client,'Our event needs branded mugs',terms_confirmed=True,use_model=True)
+    assert response.status_code==409,response.text
+    db=client.app.state.database
+    assert db.fetch_one('SELECT status FROM specialist_chat_turns')['status']=='failed'
+    assert db.fetch_one('SELECT status FROM model_calls')['status']=='failed'
+    assert not db.fetch_all('SELECT * FROM cases')
+    assert not db.fetch_all('SELECT * FROM outbox')
+    assert not db.fetch_all("SELECT * FROM audit_log WHERE event_type='research_public_subject'")
 
 
 def test_runtime_search_summary_reports_setup_without_granting_online_work(client):
