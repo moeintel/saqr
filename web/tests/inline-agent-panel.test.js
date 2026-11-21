@@ -501,3 +501,13 @@ test('persistent overview never folds, preserves the mounted case and only scrol
  ctx.h.focusAgentWorkspace();assert.equal(scrolled,0);assert.equal(focused,1);
  ctx.h.focusAgentWorkspace({reveal:true});assert.equal(scrolled,1);
 });
+
+test('choosing another role after closing the persistent workspace keeps the current case',async()=>{
+ const frame={dataset:{agentLayout:'persistent',agentView:'roster'}};
+ const calls=[];
+ const ctx=harness({'desk-workspace':{querySelector:()=>frame}},{recordOpen:(id,tab)=>calls.push([id,tab])});
+ vm.runInContext('openCase=(id,tab)=>{recordOpen(id,tab);return Promise.resolve();};openAgentConversations=()=>{throw Error("A retained case must not open a new intake");};',ctx);
+ Object.assign(ctx.h.state,{page:'case',tab:'agent-research',current:{id:'existing-case'},deskMode:'recorded',deskAgent:'research',agentRosterVisible:true});
+ await ctx.h.activateAgentWorkspace('comparison','badge');
+ assert.deepEqual(calls,[['existing-case','agent-comparison']]);
+});
