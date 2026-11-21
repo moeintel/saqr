@@ -57,10 +57,11 @@
 .agent-orbit-viewport[data-agent-transfer=center]:not([data-transfer-destination=none]) .hub-destination-layer{opacity:.55}
 .agent-orbit-viewport[data-agent-transfer=outward]:not([data-transfer-destination=none]) .hub-destination-layer{opacity:.9}
 /* Explicitly opt this handoff into motion; the desktop shell resets transitions. */
+.agent-orbit-viewport[data-agent-layout=persistent]{--agent-motion-scale:.7}
 @media(prefers-reduced-motion:no-preference){
- html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .hub-destination-layer{transition:opacity .88s cubic-bezier(.22,1,.36,1)!important}
- html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .team-center{transition:border-color .88s ease!important}
- html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .team-center .hub-seal::after{transition:opacity .68s ease,color .92s ease!important}
+ html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .hub-destination-layer{transition:opacity calc(.88s * var(--agent-motion-scale,1)) cubic-bezier(.22,1,.36,1)!important}
+ html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .team-center{transition:border-color calc(.88s * var(--agent-motion-scale,1)) ease!important}
+ html:not(.reduced-motion)[data-visual-style][data-appearance] .agent-orbit-viewport[data-agent-motion] .team-center .hub-seal::after{transition:opacity calc(.68s * var(--agent-motion-scale,1)) ease,color calc(.92s * var(--agent-motion-scale,1)) ease!important}
 }
 .agent-orbit-viewport[data-transfer-destination=brief]{--destination-color:var(--role-brief)}
 .agent-orbit-viewport[data-transfer-destination=research]{--destination-color:var(--role-research)}
@@ -68,7 +69,7 @@
 .agent-orbit-viewport[data-transfer-destination=outreach]{--destination-color:var(--role-outreach)}
 .agent-orbit-viewport[data-transfer-destination=comparison]{--destination-color:var(--role-comparison)}
 @keyframes agent-transfer-ring{to{transform:rotate(270deg)}}
-@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .agent-orbit-viewport[data-agent-motion] .hub-transition-ring{animation:agent-transfer-ring 1.28s linear infinite!important}}
+@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .agent-orbit-viewport[data-agent-motion] .hub-transition-ring{animation:agent-transfer-ring calc(1.28s * var(--agent-motion-scale,1)) linear infinite!important}}
 .agent-orbit.has-focus .team-center{border-color:color-mix(in srgb,var(--active-color) 35%,var(--orbit-paper));background:radial-gradient(circle at 28% 18%,color-mix(in srgb,var(--agent-active-ink) 3%,color-mix(in srgb,var(--orbit-paper) 85%,var(--white))),color-mix(in srgb,var(--agent-active-ink) 3%,var(--orbit-paper)) 63%,color-mix(in srgb,var(--agent-active-ink) 5%,var(--orbit-paper)))}
 .agent-orbit .hub-seal{position:absolute;left:50%;top:50%;width:74px;height:62px;transform:translate(-50%,-50%) scale(1.35);z-index:0;filter:drop-shadow(-.45px -.65px .35px color-mix(in srgb,var(--ink) 35%,transparent)) drop-shadow(.55px .85px .3px color-mix(in srgb,var(--white) 90%,transparent))}
 .agent-orbit .hub-seal::before,.agent-orbit .hub-seal::after{left:-8.6px;top:-16.4px;width:91.2px;height:91.2px}
@@ -282,6 +283,16 @@ html[data-visual-style][data-appearance] .editorial-v2 .command-home>.command-ma
   inline-size:1px;
   background:linear-gradient(transparent,var(--command-section-rule) 16% 84%,transparent);
   pointer-events:none;
+}
+.command-home[data-search-active=false]>.command-entry>.command-buyer-actions.command-topbar::before{
+  inset-block:2px 0;
+  inset-inline-start:auto;
+  inset-inline-end:calc(-12px * var(--team-tools-scale));
+  background:linear-gradient(var(--command-section-rule),var(--command-section-rule)) center / 1px calc(100% - 12px) no-repeat;
+}
+.command-home[data-search-active=false]>.command-entry>.command-buyer-actions.command-topbar::after{
+  content:"";position:absolute;inset-inline-end:calc(-12px * var(--team-tools-scale) - 2px);inset-block-start:0;
+  inline-size:5px;block-size:5px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--saqr-logo-mark) 45%,var(--paper));transform:rotate(45deg);pointer-events:none;
 }
 .command-home>.command-map-heading::before{
   content:"";

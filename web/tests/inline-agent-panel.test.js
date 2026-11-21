@@ -502,6 +502,48 @@ test('persistent overview never folds, preserves the mounted case and only scrol
  ctx.h.focusAgentWorkspace({reveal:true});assert.equal(scrolled,1);
 });
 
+test('persistent handoff retains the full board and case while original visual cues run 30% faster',async()=>{
+ for(const destination of AGENTS){
+  const steps=[],properties=new Map(),draft={value:'Keep this text'},label={textContent:''},announcement={textContent:''};
+  const animate=name=>(frames,options)=>{steps.push({name,frames,options,view:frame.dataset.agentView});return{finished:Promise.resolve(),cancel(){}};};
+  const feedback={hidden:true,style:{setProperty:(k,v)=>properties.set(k,v),removeProperty:k=>properties.delete(k)},querySelector:s=>s==='.hub-transition-label'?label:{animate:animate('ring')},animate:animate('feedback')};
+  const route={querySelectorAll:()=>[{getTotalLength:()=>240,animate:animate('route')}],querySelector:()=>({animate:animate('port')})};
+  const board={querySelector:s=>s.startsWith('.orbit-route')?route:null};
+  const frame={dataset:{agentLayout:'persistent',agentView:'roster'},style:{overflow:'visible'},inert:false,querySelector:s=>s==='.agent-orbit'?board:feedback,querySelectorAll:()=>[],getBoundingClientRect:()=>({top:900,height:460}),animate:()=>{throw Error('Board must not move');},scrollIntoView:()=>{throw Error('Switch must not scroll');}};
+  const panel={hidden:false,draft,animate:animate('outgoing'),querySelectorAll:()=>[]};
+  const nodes={'desk-workspace':{querySelector:()=>frame,querySelectorAll:()=>[]},'command-agent-panel':panel,'agent-transition-announcement':announcement};
+  const ctx=harness(nodes,{getComputedStyle:()=>({})});
+  Object.assign(ctx.h.state,{deskAgent:destination.stage==='brief'?'research':'brief',deskMode:'recorded',current:{id:'saved-case'}});
+  const transition=await ctx.h.foldAgentWorkspace({target:destination.stage});
+  assert.equal(frame.dataset.agentView,'roster');assert.equal(frame.inert,true);assert.equal(frame.style.overflow,'visible');
+  assert.equal(steps.find(s=>s.name==='outgoing').options.duration,360*.7);
+  assert.equal(steps.filter(s=>s.name==='route').length,2);
+  assert.ok(steps.filter(s=>s.name==='route').every(s=>s.options.duration===880*.7));
+  assert.equal(steps.find(s=>s.name==='ring').options.duration,192*.7);
+  const arrival=steps.filter(s=>s.name==='port').at(-1);assert.equal(arrival.options.delay,656*.7);assert.equal(arrival.options.duration,224*.7);
+  nodes['command-agent-panel']={draft,animate:animate('incoming'),querySelectorAll:()=>[{animate:animate('outline')}]};
+  await transition.open();transition.cancel();
+  assert.equal(steps.find(s=>s.name==='incoming').options.duration,700);assert.equal(steps.find(s=>s.name==='outline').options.duration,700);
+  assert.equal(steps.find(s=>s.name==='feedback').options.delay+steps.find(s=>s.name==='feedback').options.duration,700);
+  assert.ok(steps.every(s=>s.view==='roster'));assert.equal(ctx.h.state.current.id,'saved-case');assert.equal(nodes['command-agent-panel'].draft,draft);
+  assert.equal(frame.inert,false);assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(announcement.textContent,'');assert.equal(properties.size,0);
+  const cancelled=await ctx.h.foldAgentWorkspace({target:destination.stage});cancelled.cancel();
+  assert.equal(frame.inert,false);assert.equal(frame.dataset.agentMotion,undefined);assert.equal(feedback.hidden,true);
+  steps.length=0;ctx.h.state.reducedMotion=true;assert.equal(await ctx.h.foldAgentWorkspace({target:destination.stage}),undefined);assert.equal(steps.length,0);
+ }
+});
+
+test('a persistent visual interruption releases every navigation and feedback state',async()=>{
+ let cancelled=0;
+ const feedback={hidden:true,style:{setProperty(){},removeProperty(){}},querySelector:()=>({textContent:''})};
+ const frame={dataset:{agentLayout:'persistent',agentView:'roster'},style:{overflow:'visible'},querySelector:s=>s==='.agent-orbit'?{querySelector:()=>null}:feedback,querySelectorAll:()=>[],getBoundingClientRect:()=>({top:100}),animate(){}};
+ const panel={hidden:false,animate:()=>({finished:Promise.reject(Error('Interrupted')),cancel:()=>cancelled++})};
+ const ctx=harness({'desk-workspace':{querySelector:()=>frame,querySelectorAll:()=>[]},'command-agent-panel':panel});
+ Object.assign(ctx.h.state,{deskMode:'recorded',deskAgent:'research'});
+ assert.equal(await ctx.h.foldAgentWorkspace({target:'brief'}),undefined);
+ assert.equal(frame.dataset.agentView,'roster');assert.equal(frame.dataset.agentMotion,undefined);assert.equal(frame.inert,false);assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(cancelled,1);
+});
+
 test('choosing another role after closing the persistent workspace keeps the current case',async()=>{
  const frame={dataset:{agentLayout:'persistent',agentView:'roster'}};
  const calls=[];
