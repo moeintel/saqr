@@ -4,6 +4,7 @@ from copy import deepcopy
 import pytest
 
 from saqr.controls.access import AccessService
+from saqr.storage.database import json_text
 from saqr.workflows import research_online
 from saqr.workflows.research_evidence_reply import reply
 from test_goal_first_intake import enable
@@ -151,3 +152,85 @@ def test_older_single_scope_uses_its_native_bound_scope_without_guessing_an_item
     assert answer.status_code == 200, answer.text
     assert '**Branded flags**' in answer.json()['reply'] and 'FlagPrinter' in answer.json()['reply']
     assert 'NotForThisScope' not in answer.json()['reply']
+
+
+@pytest.mark.parametrize('question,purpose', [
+    ('why those suppliers?', 'rationale'), ('What evidence supports them?', 'rationale'),
+    ('Why did you include these options?', 'rationale'), ('what are their prices?', 'price'),
+    ('where do they deliver?', 'delivery'), ('whats their contact', 'contacts'),
+    ('How do those options compare?', 'comparison'),
+])
+def test_contextual_evidence_questions_keep_exact_thread_sources_and_zero_external_work(client, monkeypatch, question, purpose):
+    _, view, thread, sources = setup(client, monkeypatch)
+    first = chat(client, 'which supplier is best for each item?', thread, case_id=view['id']).raise_for_status().json()
+    prior = first['conversation']['turns'][-1]
+    database = client.app.state.database
+    before = {table: database.fetch_all('SELECT * FROM ' + table) for table in ('model_calls','index_jobs','outbox','cases')}
+    # A newer page not in the preceding answer cannot silently enter its follow-up.
+    sources.append(source('branded pens', 'NewNotReferenced', price='AED 999'))
+    response = chat(client, question, thread, case_id=view['id'], use_model=True, terms_confirmed=True)
+    assert response.status_code == 200, response.text
+    result = response.json(); turn = result['conversation']['turns'][-1]
+    assert result['provider'] == 'local' and result['shareable'] is False
+    assert result['conversation']['id'] == thread and result['conversation']['case_id'] == view['id']
+    assert turn['content']['purpose'] == purpose and turn['content']['context_turn_id'] == prior['id']
+    assert turn['content']['case_id'] == view['id'] and not turn['content']['support_changed']
+    assert 'NewNotReferenced' not in result['reply']
+    names = [row['name'] for group in turn['content']['groups'] for row in group['sources']]
+    assert names == ['Bakery','Printer','Stationer','Apparel']
+    assert all(database.fetch_all('SELECT * FROM ' + table) == rows for table, rows in before.items())
+    assert database.fetch_one('SELECT reply_content_json FROM specialist_chat_turns WHERE id=?', (turn['id'],))['reply_content_json'] == json_text(turn['content'])
+
+
+@pytest.mark.parametrize('change', ['removed','identity','price','item'])
+def test_followup_withholds_changed_support_without_replacement(client, monkeypatch, change):
+    _, view, thread, sources = setup(client, monkeypatch)
+    chat(client, 'Compare these suppliers', thread, case_id=view['id']).raise_for_status()
+    if change == 'removed':
+        sources.pop(0)
+    elif change == 'identity':
+        sources[0]['document_id'] = 'replacement-document'
+    elif change == 'item':
+        sources[0]['item'] = 'branded pens'
+    else:
+        sources[0]['comparison']['price'] = 'AED 999'
+    sources.append(source('branded cupcakes', 'Replacement'))
+    response = chat(client, 'why those suppliers?', thread, case_id=view['id']).raise_for_status().json()
+    content = response['conversation']['turns'][-1]['content']
+    assert content['support_changed'] is True
+    assert content['groups'][0]['sources'] == []
+    assert 'Some support from the earlier answer changed' in response['reply']
+    for name in ('Bakery','Replacement','AED 999'):
+        assert name not in response['reply']
+
+
+def test_legacy_comparison_uses_exact_saved_url_and_check_time(client, monkeypatch):
+    _, view, thread, sources = setup(client, monkeypatch)
+    first = chat(client, 'Compare these suppliers', thread, case_id=view['id']).raise_for_status().json()
+    database = client.app.state.database
+    database.execute("UPDATE specialist_chat_turns SET reply_content_json='{}' WHERE id=?", (first['conversation']['turns'][-1]['id'],))
+    sources.append(source('branded shirts','LaterPage'))
+    answer = chat(client, 'why those suppliers?', thread, case_id=view['id']).raise_for_status().json()
+    assert 'LaterPage' not in answer['reply'] and 'Bakery' in answer['reply']
+
+
+@pytest.mark.parametrize('content', [
+    {'type':'research_evidence','version':1,'case_id':'foreign','groups':[]},
+    {'type':'research_evidence','version':1,'groups':[{'sources':[{'id':'Bakery'}]}]},
+])
+def test_invalid_saved_context_fails_closed(client, monkeypatch, content):
+    _, view, thread, _ = setup(client, monkeypatch)
+    first = chat(client, 'Compare these suppliers', thread, case_id=view['id']).raise_for_status().json()
+    if 'case_id' not in content: content = {**content,'case_id':view['id']}
+    client.app.state.database.execute('UPDATE specialist_chat_turns SET reply_content_json=? WHERE id=?',
+        (json_text(content), first['conversation']['turns'][-1]['id']))
+    response = chat(client, 'why those suppliers?', thread, case_id=view['id'])
+    assert response.status_code == 409, response.text
+    assert response.json()['conversation']['turns'][-1]['reply'] is None
+
+
+def test_bare_pronoun_after_unrelated_model_reply_has_no_native_referent(client, monkeypatch):
+    actor, view, thread, _ = setup(client, monkeypatch)
+    offline_model(client, monkeypatch)
+    chat(client, 'Tell me about films', thread, case_id=view['id'], use_model=True, terms_confirmed=True).raise_for_status()
+    assert reply(client.app.state.repository, actor, {'id':thread,'case_id':view['id'],'capability':'research'}, 'why those?') is None

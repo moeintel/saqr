@@ -112,6 +112,8 @@ export function renderResearchChatResult(data, values={}, {offerEvidence=false}=
       ${!offerEvidence && row.source_id ? chatAction('View source',`data-research-source="${e(row.source_id)}"`) : ''}</li>`;
   }).join('');
   const pendingReview = rows.length && rows.some(row => !(current && row.summary_review_status === 'reviewed'));
+  if(data.goal_first&&data.research_online?.sources?.some(source=>source.comparison)&&!report?.recommendation?.handover_available)
+    return renderMessage('research',values,`<div class="research-saved-check"><p>${e(summary)}</p>${chatAction('Saved knowledge','data-agent-section="research-sources"')}</div>`,{key:'research-findings-'+research.request_key});
   return renderMessage('research',values,`<p>${e(summary)}</p>${rows.length ? `<ul class="research-saved-leads">${leads}</ul>` : ''}
     ${pendingReview ? '<p class="small-note">Saved matches still need a supplier-fit review.</p>' : ''}
     ${!rows.length&&coverage.length?`<ul class="explore-checked">${coverage.map(line=>`<li>${e(line)}</li>`).join('')}</ul>`:''}
@@ -249,6 +251,7 @@ function renderExploreOnline(data,values) {
   const selected=refinement?.options.find(option=>option.value===refinement.choice && option.value!=='all');
   const industry=online.industry;
   const sector=industry?.options.find(option=>option.code===industry.selected);
+  const compact=Boolean(comparison&&!running&&!available&&!refinement&&!industry?.selected&&online.sources.every(source=>source.kind==='supplier'));
   const heading=sector?`Certificate scope · ${e(sector.label)}`:sources?(selected?e(selected.label):`${online.sources.length} public ${online.sources.length===1?'lead':'leads'} for ${e(online.area)}`):running?'Checking public sources'
     :selected?'No sourced matches for this choice'
     :online.status==='blocked'?'Public search did not start'
@@ -260,7 +263,7 @@ function renderExploreOnline(data,values) {
     'ISO 9001': 'For external certification, confirm the exact accreditation scope for your industry. For internal audit, confirm the audit scope and deliverables.',
     'branded shirts': 'Before requesting quotes, confirm the minimum order, whether the supplier can use your artwork, and delivery timing.',
   }[online.scope] || (online.directory_catalogue ? 'These listings identify retailers. Ask for current stock, bulk pricing and delivery before shortlisting.' : '');
-  const shortlist=available&&!checked ? '' : renderMessage('research',values,`<div class="explore-online-result"><h3>${heading}</h3>
+  const shortlist=compact||available&&!checked ? '' : renderMessage('research',values,`<div class="explore-online-result"><h3>${heading}</h3>
     ${saved?`<p>Reused ${saved} current public ${saved===1?'source':'sources'} already saved in Saqr.</p>`:''}
     ${running?`<p role="status">${checked} of ${online.checks.length} sources processed. Leads appear as their evidence is saved.</p>`:''}
     ${online.status==='partial'?'<p>Some pages could not be checked. See the source details for their status.</p>':''}
@@ -292,7 +295,7 @@ function renderExploreOnline(data,values) {
       <p class="form-error" role="alert" hidden></p>
     </form>`,{key:'research-online-offer',status:'approval'}) : '';
   const comparisonTurn=comparison && !running && !available
-    ? renderMessage('research',values,comparison,{key:'research-inspected-comparison'}) : '';
+    ? renderMessage('research',values,`${compact?`<div class="research-shortlist-status"><strong>${online.sources.length} checked pages</strong>${online.status==='partial'?'<button type="button" class="text-button" data-agent-section="research-run-usage">Some checks incomplete</button>':''}</div>`:''}${comparison}`,{key:'research-inspected-comparison'}) : '';
   return shortlist+approved+offer+comparisonTurn;
 }
 
@@ -413,23 +416,25 @@ function renderResearchSources(data, id = "research-sources") {
     const empty = data.research?.report ? 'No supporting sources were saved for this run.' : 'Sources will appear here as research saves them.';
     savedContent = `<h3>Saved sources</h3>${checkItems ? `<ul>${checkItems}</ul>` : `<p>${empty}</p>`}`;
   }
+  const sourceGroups=new Map();
+  for(const source of publicSources){const label=source.item||online.scope||'Checked sources';if(!sourceGroups.has(label))sourceGroups.set(label,[]);sourceGroups.get(label).push(source);}
+  const incomplete=(online?.checks||[]).filter(check=>!['completed','saved'].includes(check.status)).length;
   return `<section id="${id}" class="sheet-view explore-section" data-sheet-view>
-    ${publicSources.length ? `<div class="research-panel-section"><header class="research-panel-heading"><h3>Public sources</h3><span>${publicSources.length}</span></header>
-      <ul class="explore-source-list">${publicSources.map(source => `<li>${researchSourceLink(source.url, source.name)}
-        <small>${source.source_name?e(source.source_name):'Checked supplier website'}</small></li>`).join('')}</ul></div>` : ''}
-    ${savedContent}
+    ${publicSources.length ? `<div class="research-source-state"><strong>${publicSources.length} checked ${publicSources.every(source=>source.kind==='supplier')?(publicSources.length===1?'page':'pages'):(publicSources.length===1?'reference':'references')}</strong>${incomplete?`<span>${incomplete} ${incomplete===1?'check':'checks'} incomplete</span>`:''}</div>
+      ${[...sourceGroups].map(([item,sources])=>`<div class="research-source-group"><h3>${e(item)} <span>${sources.length}</span></h3><ul>${sources.map(source=>`<li><div><strong>${e(source.name)}</strong><small>${e(source.comparison?.area||source.source_name||'Checked public page')}</small></div><button type="button" data-research-online-source="${e(source.id)}" aria-label="View saved source for ${e(source.name)}">Source</button></li>`).join('')}</ul></div>`).join('')}` : ''}
+    ${publicSources.length&&savedContent?`<div class="research-saved-disclosure"><button type="button" class="text-button" data-explore-gap="${id}-saved" aria-expanded="false" aria-controls="${id}-saved">Saved knowledge <span>${researchLeads(data).length} matches</span></button><div id="${id}-saved" hidden>${savedContent}</div></div>`:savedContent}
     ${!data.id?'<div class="research-panel-section"><h3>Recent chats</h3><div data-research-recent></div></div>':''}
     ${renderPublicSearchNextStep(data)}
     ${online?.checks?.length || data.research ? `<div class="research-panel-actions">
       ${online?.checks?.length ? chatAction('Online checks','data-agent-section="research-online-sources" aria-label="See online checks"') : ''}
       ${data.research ? chatAction('Research record','data-agent-section="research-current-work" aria-label="Open research record"') : ''}
     </div>` : ''}
-    ${data.id ? `<div class="explore-utility-links">
+    ${data.id ? `<div class="research-tools-disclosure"><button class="text-button" type="button" data-explore-gap="${id}-tools" aria-controls="${id}-tools" aria-expanded="false">Research tools &amp; setup</button><div class="explore-utility-links" id="${id}-tools" hidden>
       ${chatAction('Research tools','data-agent-section="research-work-tools"')}
       ${chatAction('Saved work','data-agent-section="research-saved-tools"')}
       ${chatAction('Setup','data-agent-section="agent-setup-controls"')}
       ${chatAction('How it works','data-agent-section="agent-method-research"')}
-    </div>` : ''}
+    </div></div><p class="research-source-boundary">A checked page supports its listed facts. Supplier qualification stays open.</p>` : ''}
   </section>`;
 }
 
@@ -465,7 +470,7 @@ function renderRunBudget(data) {
       ${scope ? `<div><dt>Public web cap</dt><dd>${e(scope.max_requests)} requests · AED ${e(scope.max_cost_aed)}
         ${scope.minutes == null ? '' : `<small>${e(scope.minutes)} min approval window</small>`}</dd></div>` : ''}
     </dl>
-    ${data.goal_first && Number.isFinite(deadline) ? '<p class="small-note">Replies use the same research window.</p>' : ''}
+    ${data.goal_first && Number.isFinite(deadline) ? '<p class="small-note">New research uses this window. Saved-evidence answers stay local.</p>' : ''}
   </section>`;
 }
 function renderResearchUsage(data, interpretationLimits, id = "research-run-usage") {
@@ -473,11 +478,16 @@ function renderResearchUsage(data, interpretationLimits, id = "research-run-usag
   const holds=(budget?.reservations || []).filter(row=>['uncertain','overrun'].includes(row.status));
   const needsReview=holds.length || budget?.legacy_usage_unknown
     || (budget?.needs_reconciliation && !(budget.reservations || []).some(row=>row.status==='reserved'));
+  const publicRuns=data.research_online?.run_history||[];
+  const measuredPublic=publicRuns.length&&publicRuns.every(run=>Number.isInteger(run.requests))&&Number.isInteger(data.research_web_search?.requests||0);
+  const publicUsed=measuredPublic?publicRuns.reduce((sum,run)=>sum+run.requests, data.research_web_search?.requests||0):null;
+  const publicCap=data.mandate?.public_research;
   return `<section id="${id}" class="sheet-view explore-section research-run-panel" data-sheet-view hidden>
     <header class="research-run-header"><h3>Run &amp; usage</h3></header>
     <div class="research-run-state"><strong>${research ? e(stateNames[research.status] || 'Saved research') : 'No research run yet'}</strong>
       ${review?.total_items ? `<small>${e(review.completed_items || 0)} of ${e(review.total_items)} statements checked</small>` : ''}
     </div>
+    ${publicCap?`<div class="research-public-metrics"><div><strong>${publicUsed==null?'—':publicUsed}</strong><span>Recorded public requests<small>Current cap ${e(publicCap.max_requests)}</small></span></div><div><strong>AED ${e(publicCap.max_cost_aed)}</strong><span>Public spend cap</span></div></div>`:''}
     ${needsReview ? `<div class="explore-charge" role="status">
       <strong>Earlier AI charge needs review</strong>
       ${holds.map(row=>`<p>AED ${e(row.status==='overrun'?row.charged_aed:row.reserved_aed)} ${row.status==='overrun'?'recorded over the allowance':'reserved'}</p>`).join('')}

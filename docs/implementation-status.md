@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Contextual Research replies and presentation · 22 November 2026
+
+The exact “why those suppliers?” follow-up reached the paid language path and was blocked before dispatch by the case’s AED 0 operating budget. The failed turn is preserved. The buyer approved an editable redesign and local context correction. New saved-evidence replies retain structured item groups and exact source references; rationale, contacts, prices, delivery and comparison follow-ups resolve that prior native answer before checking current support. Changed support is withheld explicitly. Original text remains retained, and source-derived replies remain excluded from later model history.
+
+The updated presentation groups evidence by item, keeps original supplier photos and backgrounds, and places source inspection, saved checks, activity and limits beside the chat. The outer workspace geometry stays unchanged. The additive migration rehearsal preserved all previous cells across 112 native tables with integrity and foreign-key checks passing. The restored native conversation resolved its three items and four prior checked sources without external work. All 1,297 web tests, syntax checks and build pass. Full backend and merged-source browser verification are in progress. [Approved scope and verification record](history/governance/research-context-redesign-2026-11-22/REVIEW.json). These functional checks establish no supplier qualification or independent research quality.
+
 ## Local saved-evidence comparisons · 21 November 2026
 
 The normal Research question “which supplier is best for each item?” stayed in its case/conversation but entered the typed-only language path. The native paid-AI budget of AED 0 blocked it before dispatch; the failed turn remains retained. The approved correction adds a local comparison of current checked supplier pages, grouped by the same bound item plan. It copies products, area, delivery, listed prices and exact page/check references, preserves unknowns and explicitly declines to infer a qualified winner or comparative price/speed from public pages alone.

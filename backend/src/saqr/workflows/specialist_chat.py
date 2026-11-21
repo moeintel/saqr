@@ -216,7 +216,8 @@ def turn(repository, model, actor, payload):
             result = {'intent':'sourcing', 'reply':None, 'research_setup':setup,
                       'provider':'local', 'model':None, 'shareable':False}
         elif contextual is not None:
-            result = {'intent':'conversation', 'reply':contextual['reply'], 'provider':'local', 'model':None, 'shareable':False}
+            result = {'intent':'conversation', 'reply':contextual['reply'], 'provider':'local', 'model':None,
+                      'shareable':False, **({'content':contextual['content']} if contextual.get('content') else {})}
         elif payload.use_model:
             if any(len(item['text']) > 1200 for item in history):
                 raise ValueError('The saved request exceeds this chat’s context bound. Its full text is retained; use the native Research tools for that request.')
@@ -266,32 +267,5 @@ def _scope_reply(repository, model, actor, thread, message):
 
 
 def _saved_evidence_reply(repository, actor, thread, message):
-    contacts = _contact_reply(repository, actor, thread, message)
-    if contacts is not None:
-        return {'reply': contacts}
     from saqr.workflows.research_evidence_reply import reply
     return reply(repository, actor, thread, message)
-
-
-def _contact_reply(repository, actor, thread, message):
-    """Read checked native contacts locally; never copy source records into model chat history."""
-    import re
-    if thread['capability'] != 'research' or not re.search(r'\b(?:contacts?|cintact|email|phone|whatsapp)\b', message, re.I):
-        return None
-    # Advice about contacting is ordinary conversation. Only a direct details question reads records.
-    if not re.fullmatch(r"(?:what(?:s| is| are|'s)|show me|give me|can you (?:show|give) me|how (?:can|do) i (?:contact|reach))?\s*(?:(?:their|its|them|the supplier(?:s|'s)?)\s*)?(?:contacts?|cintact|email|phone|whatsapp)?(?:\s+(?:details|info|information|address|number))?[?.! ]*", message.strip(), re.I):
-        return None
-    if not thread['case_id']:
-        return 'Tell me which suppliers you mean, or open their saved Research case.'
-    from saqr.workflows import research_online
-    view = repository.get_case_view(thread['case_id'])
-    online = research_online.project(repository, view, actor)
-    sources = [source for source in (online or {}).get('sources', []) if source['kind'] in {'supplier','register'}]
-    if not sources:
-        return 'There are no checked supplier contacts in this case yet. The sources and any required next step are in Research details.'
-    lines=[]
-    for source in sources[:6]:
-        contact = (source.get('comparison') or {}).get('contact') or (source.get('registry_detail') or {}).get('contacts') or {}
-        details = ' · '.join(str(contact[key]) for key in ('email','phone') if contact.get(key))
-        lines.append(f"- {source['name']} · {details or 'No email or phone in the checked page. Use Supplier page in the comparison.'}")
-    return '\n'.join(lines)
