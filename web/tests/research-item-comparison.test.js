@@ -14,4 +14,5 @@ test('the comparison gives each item a column and prefers its real checked photo
   assert.doesNotMatch(html,/>plain</);
   for(const item of ['cupcakes','pens','shirts'])assert.match(html,new RegExp('research-supplier-item">'+item));
   assert.match(html,/from supplier website/);assert.match(html,/AED 12/);assert.match(html,/Across UAE/);
+  assert.match(html,/class="research-supplier-fact" tabindex="0" title="Across UAE" aria-label="Across UAE"/);
 });

@@ -21,7 +21,7 @@ function supplierHeader(supplier) {
     ? `data:image/webp;base64,${photo.webp}`
     : photo?.asset ? `/src/assets/research-suppliers/${photo.asset}` : '';
   const photoSource = photo?.original || photo?.url;
-  const searchTitle = supplier.searchResult ? ` class="research-supplier-search-title" title="${e(supplier.name)}"` : '';
+  const searchTitle = supplier.searchResult ? ' class="research-supplier-search-title"' : '';
   return `<th scope="col">
     <div class="research-supplier-heading">
       ${supplier.item ? `<span class="research-supplier-item">${e(supplier.item)}</span>` : ''}
@@ -33,7 +33,7 @@ function supplierHeader(supplier) {
           ? researchSourceLink(photoSource, 'from supplier website', `Original photo from ${supplier.name}`)
           : 'from supplier website'}</figcaption>
       </figure>` : `<span class="research-supplier-photo-state">${!supplier.product ? 'No checked page for this item' : supplier.checked ? 'Photo unavailable from checked page' : 'Supplier page awaiting review'}</span>`}
-      <div class="research-supplier-meta"><strong${searchTitle}>${e(supplier.name)}</strong>
+      <div class="research-supplier-meta"><strong${searchTitle} title="${e(supplier.name)}">${e(supplier.name)}</strong>
         ${supplier.product ? researchSourceLink(supplier.product, 'Supplier page', `Supplier page for ${supplier.name}`) : ''}</div>
     </div>
   </th>`;
@@ -48,12 +48,12 @@ function supplierFact(supplier, key) {
   if (key === 'price') {
     const amount = publishedPrice(supplier);
     const note = fact ? '' : ` title="Supplier page checked ${e(supplierCatalogueChecked)}"`;
-    return amount ? `<td class="research-supplier-price"${note}>${e(amount)}</td>`
+    return amount ? `<td class="research-supplier-price"${note}><span class="research-supplier-fact" tabindex="0" title="${e(amount)}" aria-label="${e(amount)}">${e(amount)}</span></td>`
       : `<td class="research-supplier-unknown">${supplier.checked || supplier.photo ? 'Not listed' : 'Not checked'}</td>`;
   }
   if (!fact) return `<td class="research-supplier-unknown">${supplier.checked || supplier.photo ? 'Confirm with supplier' : 'Not checked'}</td>`;
   const [value] = fact;
-  return `<td>${e(value)}</td>`;
+  return `<td><span class="research-supplier-fact" tabindex="0" title="${e(value)}" aria-label="${e(value)}">${e(value)}</span></td>`;
 }
 
 function renderTable(suppliers) {
