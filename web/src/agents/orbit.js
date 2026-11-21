@@ -131,6 +131,31 @@ export function fitCommandCasePreview(viewport){
  });
  list.style.flex='';
 }
+// Keep the buyer preview above the visible agent canvas bottom; never crop a row.
+export function fitCommandBuyerActions(viewport){
+ const entry=viewport.closest?.('.command-entry'),body=entry?.querySelector?.('.command-buyer-list');
+ if(body?.dataset?.totalActions===undefined||entry.closest?.('.command-home')?.dataset.searchActive==='true')return;
+ const rows=[...body.querySelectorAll('.command-buyer-row')],count=body.querySelector('[data-buyer-count]');
+ if(!rows.length||!count)return;
+ const panel=viewport.querySelector('.command-agent-panel');
+ const anchors=viewport.dataset.agentView==='workspace'&&panel?[panel]:[...viewport.querySelectorAll('.staff-badge')];
+ const bottoms=anchors.map(node=>node.getBoundingClientRect().bottom).filter(Number.isFinite);
+ if(!bottoms.length)return;
+ const zoom=body.currentCSSZoom||1,top=body.parentElement?.getBoundingClientRect().top;
+ const edge=Math.min(Math.max(...bottoms)-8*zoom,(top??Infinity)+360*zoom),total=Number(body.dataset.totalActions);
+ rows.forEach(row=>{row.hidden=false;});
+ const fullBottom=rows.at(-1).getBoundingClientRect().bottom;
+ count.hidden=total===rows.length&&fullBottom<=edge-1;
+ const allowance=edge-(count.hidden?0:count.getBoundingClientRect().height)-1;
+ let cursor=rows[0].getBoundingClientRect().top,visible=0,full=false;
+ for(const row of rows){
+  full=full||cursor+row.getBoundingClientRect().height>allowance;
+  if(full&&row.contains(entry.ownerDocument?.activeElement))entry.querySelector('[data-action="all-cases"]')?.focus({preventScroll:true});
+  row.hidden=full;
+  if(!full){cursor+=row.getBoundingClientRect().height;visible++;}
+ }
+ count.textContent=`${visible} of ${total} cases with an action`;
+}
 export function layoutAgentOrbit(viewport){
  const board=viewport?.querySelector('.agent-orbit');
  if(!board||!viewport.clientWidth)return;
@@ -161,6 +186,7 @@ export function layoutAgentOrbit(viewport){
  const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;}
  syncAgentNetwork(viewport);
  fitCommandCasePreview(viewport);
+ fitCommandBuyerActions(viewport);
 }
 export function mountAgentOrbit(scope){
  const viewport=scope.querySelector('.agent-orbit-viewport');
@@ -175,6 +201,8 @@ export function mountAgentOrbit(scope){
  observer.observe(viewport);
  const caseRail=viewport.closest?.('.command-entry')?.querySelector?.('.command-case-rail');
  if(caseRail)observer.observe(caseRail);
+ const buyerRail=viewport.closest?.('.command-entry')?.querySelector?.('.command-buyer-actions');
+ if(buyerRail)observer.observe(buyerRail);
  const focusRole=stage=>{
   const forced=viewport.dataset?.agentMotion?viewport.dataset.transferAgent:null;
   focusAgentNetwork(viewport,forced==='none'?null:forced||stage);

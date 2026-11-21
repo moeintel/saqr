@@ -1,0 +1,30 @@
+{
+  "approval": "Buyer requested a smaller Buyer actions panel bounded by the agent panel bottom, then a fresh branded mugs request in normal Research: keep buyer actions and all four agents visible, no chat jumping, saved knowledge first then online at AED 0 within case limits, no supplier contact.",
+  "previous_revision": "8ec81ad1",
+  "before": "The one-third buyer column could extend below the closed agent canvas and used no height-aware whole-row fit.",
+  "after": [
+    "Compact left quarter / right three-quarters layout with reduced buyer row spacing.",
+    "Buyer preview is at most 360 authored pixels, fits complete rows above the visual agent/workspace bottom with an eight-pixel gap, preserves all action records and shows the exact visible/total count.",
+    "Buyer rail and all four workspace agent controls remain anchored below the page header during page scrolling.",
+    "Existing new-case Research defaults and saved-first online workflow remain unchanged."
+  ],
+  "affected": [
+    "Command rendering/count metadata",
+    "Existing agent canvas resize/row-fit lifecycle and focus safety",
+    "Command CSS and focused row-fit tests",
+    "Architecture, runbook and implementation status"
+  ],
+  "excluded": [
+    "Supplier contact, sending, purchase or new paid AI authority",
+    "Case/source history rewriting, allowance renewal or existing-case backfill",
+    "Branding, exports or backend behavior changes"
+  ],
+  "verification": {
+    "web": {
+      "tests": 1300,
+      "syntax": "passed",
+      "build": "passed"
+    },
+    "fresh_normal_mugs": "pending"
+  }
+}
