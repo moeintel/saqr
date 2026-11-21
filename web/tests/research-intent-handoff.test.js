@@ -60,9 +60,9 @@ test('a newer unsent draft survives semantic handoff into the saved case',async(
   await h.context.submit(h.form,null,'Our office is expanding and we will need shelving');
   assert.equal(h.nextField.value,'Also keep the delivery flexible');
 });
-test('a direct sourcing request uses the same native entry without an extra model turn',async()=>{
+test('a direct sourcing request uses the same language interpretation and native entry',async()=>{
   const h=harness('sourcing');await h.context.submit(h.form,null,'I need branded mugs');
-  assert.equal(h.sent.length,0);assert.equal(h.opened.length,1);
+  assert.equal(h.sent.length,1);assert.equal(h.opened.length,1);
   assert.equal(h.opened[0].conversation.conversation_id,'same-thread');
 });
 test('a sourcing turn already attached to the native request is not duplicated in earlier chat',()=>{

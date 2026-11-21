@@ -28,7 +28,7 @@ def case(client, thread=None, key=None):
     return result.json(),body
 
 
-def offline_model(client, monkeypatch, reply=None, *, intent='conversation', search_subject=None):
+def offline_model(client, monkeypatch, reply=None, *, intent='conversation', search_subject=None, search_items=None):
     sent=[]
     for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):
         monkeypatch.setenv(key,'0')
@@ -38,7 +38,8 @@ def offline_model(client, monkeypatch, reply=None, *, intent='conversation', sea
     def exchange(request, **_):
         payload=json.loads(request.data);sent.append(payload)
         if reply:reply()
-        content=json.dumps({'intent':intent,'reply':'We can keep talking here.', 'search_subject':search_subject})
+        content=json.dumps({'intent':intent,'reply':'We can keep talking here.', 'search_subject':search_subject,
+                            'search_items':search_items or []})
         return Response(json.dumps({'model':'offline-chat','choices':[{'index':0,'message':{'content':content},'finish_reason':'stop'}],
             'usage':{'prompt_tokens':40,'completion_tokens':20,'total_tokens':60}}).encode())
     monkeypatch.setattr(transport,'urlopen',exchange)
@@ -71,7 +72,7 @@ def test_semantic_sourcing_keeps_its_original_thread_and_exact_buyer_request(cli
     assert 'cannot see saved case data' not in prompt
     assert 'A stated present buying need is sourcing' in prompt
     assert 'Do not ask whether to start' in prompt
-    assert db.fetch_one('SELECT prompt_version FROM model_calls')['prompt_version']=='specialist-chat-v4'
+    assert db.fetch_one('SELECT prompt_version FROM model_calls')['prompt_version']=='specialist-chat-v5'
     from saqr.workflows.research_subject import case_subject
     from saqr.workflows.research_web_search import public_query
     with db.read_snapshot() as con:

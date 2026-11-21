@@ -1,6 +1,6 @@
 import pytest
 
-from saqr.workflows.research_subject import validate_subject
+from saqr.workflows.research_subject import validate_subject, validate_items
 
 
 @pytest.mark.parametrize('message,subject,expected', [
@@ -26,3 +26,18 @@ def test_subject_is_a_short_literal_public_phrase(message,subject,expected):
 def test_subject_cannot_invent_or_bypass_public_query_privacy(message,subject):
     with pytest.raises(ValueError):
         validate_subject(message,subject)
+
+
+def test_item_plan_preserves_the_complete_literal_product_list():
+    original='We urgently need branded cupcakes, pens, and shirts.'
+    assert validate_items(original,'branded cupcakes pens and shirts',['branded cupcakes','pens','shirts']) == [
+        'branded cupcakes','pens','shirts']
+
+
+@pytest.mark.parametrize('items', [
+    ['branded cupcakes','pens'], ['branded cupcakes','laptops','shirts'],
+    ['shirts','pens','branded cupcakes'], ['branded cupcakes','pens','pens','shirts'],
+])
+def test_item_plan_rejects_dropped_invented_reordered_and_duplicate_items(items):
+    with pytest.raises(ValueError):
+        validate_items('We need branded cupcakes, pens, and shirts.','branded cupcakes pens and shirts',items)

@@ -98,6 +98,9 @@ def _summary(repository, case_id, model, actor):
             goal += '\nEvent date provided by buyer: ' + event['date']
     awaiting_event_date = bool(area and event and not (event['date'] or event['deferred']))
     config_id, index = SupplierIndex(db).configuration()
+    from saqr.workflows.research_subject import case_items
+    with db.read_snapshot() as connection:
+        per_item = len(case_items(connection, case_id, original)) > 1
     conflict = False
     try:
         wanted = infer_mode(goal)
@@ -107,7 +110,7 @@ def _summary(repository, case_id, model, actor):
     source_mode = wanted or 'all'
     scope = _scope_pattern(index.purchase) if index.purchase else None
     request = scope_phrase(goal)
-    in_scope = index.enabled and bool(area) and area != 'UAE' and not area_conflicts(index.area, area) and (
+    in_scope = not per_item and index.enabled and bool(area) and area != 'UAE' and not area_conflicts(index.area, area) and (
         scope is not None and scope.search(request) is not None and case['language'] == index.language)
     eligible_public = in_scope and source_mode in {'all', 'saved', 'public'}
     if eligible_public and not wanted and not re.search(r'\b(private|internal|saved|our suppliers)\b', goal, re.I):
@@ -116,7 +119,7 @@ def _summary(repository, case_id, model, actor):
     online_purchases = matching_online_purchases(
         index, area, case['language'], scope.sub(' ', request) if eligible_public else request)
     combined_purchases = online_purchases | ({index.purchase} if eligible_public else set())
-    mixed = len(combined_purchases) > 1 and source_mode in {'all', 'public'}
+    mixed = len(combined_purchases) > 1 and source_mode in {'all', 'public'} and not per_item
     _, reviewed = reviewed_online_scope(SupplierIndex(db), index, area, case['language'], goal)
     index_only = bool(not mixed and not eligible_public and source_mode in {'all', 'saved'} and reviewed)
     provider = None if index_only or mixed else assistance_status(repository, model, case_id, actor=actor, task=TASKS[0])

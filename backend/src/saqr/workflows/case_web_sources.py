@@ -146,45 +146,55 @@ def plan(database, case, actor, config_id, config, research, state, goal, *, exc
     limits = (case.get('mandate') or {}).get('public_research') or {}
     if not (config.case_web_pages and limits.get('discover_web')):
         return []
-    whole_count = min(3, (limits['max_requests'] - 1) // REQUESTS_PER_SOURCE)
-    max_unit_cost = (REQUESTS_PER_SOURCE * config.request_cost_aed
-                     + config.mib_cost_aed * Decimal(BYTES_PER_SOURCE + MAX_IMAGE_BYTES) / BYTES_PER_SOURCE)
-    if max_unit_cost and not zero_cost_case_pages(config, limits):
-        whole_count = min(whole_count, int(Decimal(limits['max_cost_aed']) // max_unit_cost))
-    if whole_count < 1:
-        return []
     with database.read_snapshot() as connection:
+        from saqr.workflows.research_subject import case_items
+        items = case_items(connection, case['id'], goal['original_goal'])
         grant = case_public_grant(connection, case['id'], case['active_authority_version'], limits)
         if not grant:
             return []
-        basis = json_digest([case['id'], actor, config_id, *web_scope(case, grant, research, goal)])
+        basis = json_digest([case['id'], actor, config_id, *web_scope(case, grant, research, goal, items=items)])
         row = connection.execute("""
             SELECT detail_json FROM audit_log WHERE case_id=? AND actor=? AND event_type=?
-              AND json_extract(detail_json,'$.basis')=? AND json_extract(detail_json,'$.status')='completed'
+              AND json_extract(detail_json,'$.basis')=?
+              AND json_extract(detail_json,'$.status') IN ('completed','partial')
         """, (case['id'], actor, FINISHED, basis)).fetchone()
         if not row:
             return []
-        from saqr.workflows.research_subject import case_subject
-        query = public_query(case_subject(connection, case['id'], goal['original_goal']), '')
-        if not query:
+        result = read_json(row['detail_json'])
+        whole_count = min(3 if len(items) == 1 else 6,
+                          (limits['max_requests'] - result['requests']) // REQUESTS_PER_SOURCE)
+        max_unit_cost = (REQUESTS_PER_SOURCE * config.request_cost_aed
+            + config.mib_cost_aed * Decimal(BYTES_PER_SOURCE + MAX_IMAGE_BYTES) / BYTES_PER_SOURCE)
+        if max_unit_cost and not zero_cost_case_pages(config, limits):
+            whole_count = min(whole_count, int(Decimal(limits['max_cost_aed']) // max_unit_cost))
+        if whole_count < 1:
             return []
-        topic = query.removesuffix(' suppliers')
-        terms = list(dict.fromkeys(word for word in re.findall(r'[^\W_]+', topic.casefold()) if len(word) >= 3))
-        if not terms:
-            return []
-        profiles = []
-        origins = {_supplier_host(url) for url in exclude_urls}
-        if zero_cost_case_pages(config, limits):
-            origins.update(_supplier_host(source['url']) for source in state.get('sources', [])
-                           if source.get('index_document_id') and source.get('url'))
-        for link in read_json(row['detail_json'])['links']:
+        groups = []
+        for item in items:
+            query = public_query(item, '')
+            if not query:
+                return []
+            topic = query.removesuffix(' suppliers')
+            links = [link for link in result['links'] if len(items) == 1 or link.get('item') == item]
+            groups.append((topic, links))
+        # One candidate per item first, then additional already-admitted search links.
+        candidates = [(topic, links[rank]) for rank in range(6) for topic, links in groups if rank < len(links)]
+        profiles, origins = [], set()
+        excluded = {_supplier_host(url) for url in exclude_urls}
+        if len(items) == 1 and zero_cost_case_pages(config, limits):
+            excluded.update(_supplier_host(source['url']) for source in state.get('sources', [])
+                            if source.get('index_document_id') and source.get('url'))
+        for topic, link in candidates:
             url = link['url']
             if not allowed_page(config, url):
                 continue
             host = _supplier_host(url)
-            if host in origins:
+            if host in excluded or (topic, host) in origins:
                 continue
-            origins.add(host)
+            origins.add((topic, host))
+            terms = list(dict.fromkeys(word for word in re.findall(r'[^\W_]+', topic.casefold()) if len(word) >= 3))
+            if not terms:
+                continue
             area = state['location']
             identity = json_digest([url, topic, area, case['language'], config.automatic_discovery.version,
                                     config.automatic_discovery.public_site_basis, config.automatic_discovery.deny_hosts])

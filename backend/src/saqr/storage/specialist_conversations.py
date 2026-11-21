@@ -169,13 +169,14 @@ class SpecialistConversations:
                 raise BriefConflict('This reply no longer matches its saved pending message.')
             if result.get('search_subject') is not None:
                 from saqr.storage.database import json_digest
-                from saqr.workflows.research_subject import EVENT, validate_subject
+                from saqr.workflows.research_subject import EVENT, validate_subject, validate_items
                 if thread['capability'] != 'research' or result['intent'] != 'sourcing' or local:
                     raise ValueError('A public search subject requires a successful Research language turn.')
                 message = con.execute('SELECT message FROM specialist_chat_turns WHERE id=?', (turn_id,)).fetchone()['message']
                 subject = validate_subject(message, result['search_subject'])
+                items = validate_items(message, subject, result.get('search_items', []))
                 self.repository._audit(con, thread['case_id'], actor, EVENT,
-                    {'turn_id': turn_id, 'message_digest': json_digest(message), 'subject': subject})
+                    {'turn_id': turn_id, 'message_digest': json_digest(message), 'subject': subject, 'items': items})
             con.execute('UPDATE specialist_conversations SET updated_at=? WHERE id=?', (utc_now(), ident))
 
     def fail(self, ident, turn_id, error):

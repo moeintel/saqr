@@ -20,13 +20,23 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
     from saqr.model_service.embeddings import EncoderUnavailable
     from saqr.workflows.research_requirements import RequirementScreen, enabled, current
     db=flow.database;begin=monotonic();stamp=utc_now()
+    entry_query = query == state['goal'] and not state.get('specific_purchase')
     query=(state.get('specific_purchase') or query) if query==state['goal'] else query
     external={'links':[],'credits':0};rows={};channels={};statuses={};inventories={};inventory_errors={}
     screen=None
-    with db.read_snapshot(timeout=.05):
+    with db.read_snapshot(timeout=.05) as connection:
         context=order.binding(db,state);case=flow.repository.require_case(case_id);actor=state.get('directory_actor_id')
         directory=InternalDirectory(db,actor)
         if not actor or case_id not in directory._case_ids(actor,operate=True):raise PermissionError('Research operator access changed')
+        items = [query]
+        if entry_query:
+            from saqr.storage.working_brief import workspace
+            from saqr.workflows.research_subject import case_items
+            goal = workspace(db, case_id)
+            if goal:
+                items = case_items(connection, case_id, goal['original_goal'])
+                if len(items) > 1:
+                    query = ' '.join(items)
         _,control=configuration(db);scope=directory_scope(case,state)
         deadline=begin+control.query_deadline_ms/1000
         _,index_control=flow.search.index.configuration() if hasattr(flow.search,'index') else ('',None)
@@ -37,13 +47,17 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
         pilot_match = bool(supported and (not purchase or purchase == ' '.join(index_control.purchase.casefold().split())))
         discovered_scope = (bool(index_control and index_control.case_web_pages and hasattr(flow.search, 'sources'))
                             and case['data_label'] == 'user_supplied' and bool(state.get('location')))
-        topic_terms = set(saved_product_terms(query)) if discovered_scope and not pilot_match else set()
+        term_groups = [saved_product_terms(item) for item in items] if discovered_scope and not pilot_match else []
+        term_groups = [terms for terms in term_groups if terms]
+        topic_terms = set(word for group in term_groups for word in group)
         reviewed = {}
         if discovered_scope and not pilot_match and index_control.case_zero_cost_pages and topic_terms:
             from saqr.workflows.research_online import reviewed_saved_supplier_ids
 
-            reviewed = reviewed_saved_supplier_ids(flow.search.index, index_control, state['location'],
-                                                  case['language'], query)
+            for item in items:
+                for category, ids in reviewed_saved_supplier_ids(flow.search.index, index_control, state['location'],
+                                                                case['language'], item).items():
+                    reviewed.setdefault(category, set()).update(ids)
         # Resolve all native universes first. Screening cannot partially filter
         # one channel or pool before discovering another is unavailable.
         for pool in ('saved_case','internal_directory','public_index'):
@@ -62,11 +76,12 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
                 elif not pilot_match and discovered_scope:
                     hits = flow.search.index.inventory(category='Public supplier discovery',
                                                        area=state['location'], language=case['language']) if topic_terms else []
-                    relevant = [hit for hit in hits if topic_terms <= set(re.findall(r'[^\W_]{3,}', hit['text'].casefold()))]
+                    from saqr.workflows.case_web_sources import _covers_discovery_terms
+                    relevant = [hit for hit in hits if any(_covers_discovery_terms(hit['text'], group) for group in term_groups)]
                     for category, ids in reviewed.items():
                         relevant.extend(flow.search.index.inventory(category=category, area=state['location'],
                                                                     language=case['language'], ids=ids))
-                    inventories[pool] = flow.search.sources(relevant)
+                    inventories[pool] = flow.search.sources(list({hit['id']:hit for hit in relevant}.values()))
                 else:inventories[pool]=flow.search.inventory()
             except EncoderUnavailable as exc:
                 inventories[pool]=[];inventory_errors[pool]=str(exc)
@@ -82,14 +97,21 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
                 base=directory.research_sources(case_id,query,limit=20,meaningful_leads=True,**scope,
                     ids=[s['directory_record_id'] for s in eligible] if filtering else None)
             elif not pilot_match and discovered_scope:
-                hits = flow.search.index.search(' '.join(sorted(topic_terms)), category='Public supplier discovery',
-                    area=state['location'], language=case['language'], limit=20, require_all=True,
-                    ids=[source['index_document_id'] for source in eligible])
                 eligible_ids = {source['index_document_id'] for source in eligible}
-                for category, ids in reviewed.items():
-                    hits.extend(flow.search.index.search(' '.join(sorted(topic_terms)), category=category,
-                        area=state['location'], language=case['language'], limit=20,
-                        ids=[ident for ident in ids if ident in eligible_ids]))
+                hits_by_id = {}
+                for position, group in enumerate(term_groups):
+                    quota = 20 // len(term_groups) + int(position < 20 % len(term_groups))
+                    item_hits = {}
+                    categories = {'Public supplier discovery': eligible_ids, **reviewed}
+                    for category, ids in categories.items():
+                        found = flow.search.index.search(' '.join(group), category=category,
+                            area=state['location'], language=case['language'], limit=quota-len(item_hits),
+                            require_all=category == 'Public supplier discovery', ids=sorted(set(ids) & eligible_ids))
+                        item_hits.update((hit['id'],hit) for hit in found)
+                        if len(item_hits) >= quota:
+                            break
+                    hits_by_id.update(item_hits)
+                hits = list(hits_by_id.values())
                 hits.sort(key=lambda hit: (hit['rank'], hit['id']))
                 base = flow.search.sources(hits[:20], full_text=False)
             else:

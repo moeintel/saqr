@@ -241,7 +241,8 @@ function renderExploreOnline(data,values) {
   const online=data.research_online;
   if(!online)return '';
   const sources=renderOnlineSources(online);
-  const comparison=renderInspectedSupplierComparison(online.sources,online.area);
+  const comparison=renderInspectedSupplierComparison(online.sources,online.area,
+    (data.research_web_search?.items || []).map(entry=>entry.item));
   const running=online.status==='running';
   const available=online.status==='available';
   const refinement=online.refinement;
@@ -305,6 +306,7 @@ function renderWebSearch(data,values) {
     setup_required: 'Tavily needs a server API key before it can search.',
     quota_exhausted: 'Saqr has reserved this month’s free Tavily allowance.',
     needs_public_terms: 'Start the request with a short public product or service name to search Tavily.',
+    insufficient_requests: 'The case request cap cannot cover one search per item. Review Working limits on the right.',
     interrupted: 'The web search stopped before Saqr could save the results.',
     failed: result.reason || 'Tavily could not complete the search.',
   };
