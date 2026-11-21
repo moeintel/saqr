@@ -98,7 +98,7 @@ export function renderResearchChatResult(data, values={}, {offerEvidence=false}=
   const area = report?.request?.area || research.state?.location;
   const where = area ? ` for ${area}` : '';
   const summary = rows.length
-    ? `I found ${rows.length} possible suppliers${where}.`
+    ? `I found ${rows.length} possible supplier${rows.length === 1 ? '' : 's'}${where}.`
     : publicIndexOutOfScope(research)
       ? `The saved public index didn’t cover this request${where}. Here’s what the saved records returned.`
       : coverage.length

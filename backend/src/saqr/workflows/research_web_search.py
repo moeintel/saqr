@@ -101,6 +101,12 @@ def _current(repository, case, actor, connection):
             if re.fullmatch(r'[a-z0-9.-]+',host):
                 excluded_domains.add(host)
     queries = [public_query(item, state.get('location', '')) for item in items]
+    if len(items) > 1:
+        # Disambiguate business customization from fashion brands. This is query vocabulary,
+        # not a confirmed printing method or supplier fact.
+        queries = [query.removesuffix(' suppliers') + ' custom logo suppliers'
+                   if query and re.match(r'^(?:branded|custom\w*|printed|promotional|personal\w*)\b', item)
+                   else query for item, query in zip(items, queries, strict=True)]
     return {
         'basis': json_digest([case['id'], actor, config_id, *scope]), 'scope': scope,
         'grant_version': grant['version'], 'expiry': expiry,
@@ -204,6 +210,7 @@ def run(repository, case_id, actor, *, search=None, collection=None):
                 'basis': plan['basis'], 'grant_version': plan['grant_version'], 'operation': operation,
                 'request_limit': len(plan['items']), 'credit_limit': len(plan['items']), 'max_cost_aed': '0',
                 'exclude_domains': plan['exclude_domains'],
+                **({'queries': [entry['query'] for entry in plan['items']]} if len(plan['items']) > 1 else {}),
                 **({'items': [entry['item'] for entry in plan['items']]} if len(plan['items']) > 1 else {}),
             })
     except AdmissionDenied:

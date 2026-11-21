@@ -771,7 +771,7 @@ def project(repository, case, actor):
             offer = {}
         else:
             saved = _saved_documents(database, profiles, catalogue_term=plan['catalogue_term'],
-                                     require_comparison_photo=plan.get('direct', False))
+                                     require_comparison_photo=bool(plan.get('direct') or plan.get('zero_cost_pages')))
             jobs = {}
             offer = _offer(database, plan, saved)
         sources, checks = [], []
@@ -961,7 +961,7 @@ def start(repository, case_id, actor, approval, collection):
         topic = plan.get('catalogue_term')
         _, config = SupplierIndex(database).configuration()
         saved_documents = _saved_documents(database, plan['profiles'], catalogue_term=topic,
-                                          require_comparison_photo=plan.get('direct', False))
+                                          require_comparison_photo=bool(plan.get('direct') or plan.get('zero_cost_pages')))
         offer = _offer(database, plan, saved_documents)
         if offer['offer_basis'] != approval.expected_offer or not offer['offer_sources']:
             raise BriefConflict('The reviewed public scope changed. Review the latest sources in this case.')
