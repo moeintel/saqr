@@ -456,7 +456,7 @@ html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .age
 #workspace-content .agent-context-help>button:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 #workspace-content .agent-context-help .saved-search-hint{left:-6px;right:auto;top:calc(100% + 6px);bottom:auto;width:260px;padding:9px 11px;font:400 var(--agent-meta-size)/1.6 SaqrIntroSans,Arial,sans-serif;box-shadow:0 5px 16px color-mix(in srgb,var(--ink) 9%,transparent)}
 #workspace-content .agent-context-help:after{content:'';position:absolute;top:100%;left:0;right:0;height:7px}
-#workspace-content .agent-desk-connections .agent-context-help .saved-search-hint{left:auto;right:0}
+#workspace-content :is(.agent-desk-connections,.agent-conversation-head) .agent-context-help .saved-search-hint{left:auto;right:0}
 #workspace-content .agent-saved-cases .agent-context-help .saved-search-hint{top:auto;bottom:calc(100% + 6px)}
 #workspace-content .agent-saved-cases .agent-context-help:after{top:auto;bottom:100%}
 
