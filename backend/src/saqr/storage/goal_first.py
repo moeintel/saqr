@@ -1,6 +1,6 @@
 """New-entry adapter and recoverable selected-input settlement."""
 from saqr.contracts.roles import CAPABILITY_SQL
-from saqr.contracts.goal_first import SettleInputs, SourcingCreate
+from saqr.contracts.goal_first import RESEARCH_DEFAULTS_VERSION, SettleInputs, SourcingCreate, default_public_research
 from saqr.controls.access import AccessService
 from saqr.controls.operations import AdmissionDenied, actor_for
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
@@ -50,11 +50,14 @@ class SourcingEntry:
             goal = payload['goal']
             from saqr.contracts.roles import OWNERS
             # These empty legacy storage fields are compatibility placeholders, never facts.
-            # Native authority is explicitly non-executable; there are no inferred completion targets.
+            # Public Research has the approved finite zero-spend defaults. Other
+            # specialist actions, paid AI, supplier sends and completion stay unset.
+            research_limits = default_public_research()
             case_id = self.repository.create_case(title=' '.join(goal.split()[:12])[:180],
                 description=goal, category='', jurisdiction='', language=payload['language'],
                 mandate={'allowed_actions': [], 'allowed_recipients': [], 'max_follow_ups': 0,
-                         'max_negotiation_rounds': 0, 'operating_budget': '0', 'purchase_authority': False},
+                         'max_negotiation_rounds': 0, 'operating_budget': '0', 'purchase_authority': False,
+                         'public_research': research_limits},
                 completion={}, requirements=[], unresolved=[], entry_agent=OWNERS[payload['entry_capability']],
                 entry_capability=payload['entry_capability'], _connection=con)
             AccessService(self.database).grant_case(actor, case_id, 'owner', granted_by=actor, connection=con)
@@ -75,7 +78,8 @@ class SourcingEntry:
                         (actor, payload['request_key'], digest, case_id, utc_now()))
             self.repository._audit(con, case_id, actor, 'sourcing_goal_saved',
                                    {'mode': 'goal_first_v1', 'entry_intent': payload['entry_intent'],
-                                    'initial_attachment_count': payload['initial_attachment_count'], 'authority': 'unconfigured'})
+                                    'initial_attachment_count': payload['initial_attachment_count'], 'authority': 'research_only',
+                                    'research_defaults': {'version': RESEARCH_DEFAULTS_VERSION, 'limits': research_limits}})
         return case_id
 
     def settle(self, case_id, payload, actor):
@@ -119,7 +123,8 @@ class SourcingEntry:
         from saqr.storage.document_coverage import status as coverage_status
         with self.database.read_snapshot() as con:
             state['document_coverage'] = coverage_status(con, case_id)
-        state['authority_state'] = 'configured' if case['active_authority_version'] > 1 else 'unconfigured'
+        state['authority_state'] = ('configured' if case['active_authority_version'] > 1 else
+                                    'research_only' if case['mandate'].get('public_research') else 'unconfigured')
         state['category'] = case['category'] or None
         state['jurisdiction'] = case['jurisdiction'] or None
         entry = self.database.fetch_one("SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='sourcing_goal_saved' ORDER BY rowid LIMIT 1", (case_id,))

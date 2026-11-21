@@ -75,18 +75,16 @@ def test_per_item_saved_first_search_collection_photos_and_shared_cap(client, mo
     monkeypatch.setattr(tavily,'search',search)
     client.app.state.online_collection_reader=Reader()
     case=buying_case(client,monkeypatch);current_id=case['id'];base='/api/cases/'+current_id
+    if requests==2:
+        client.put(base+'/authority',json={'expected_version':case['active_authority_version'],
+            'reason':'Deliberately restrict the shared cap below the item count',
+            'mandate':{**case['mandate'],'public_research':{'discover_web':True,'max_requests':2,
+                        'minutes':5,'max_cost_aed':'0'}},'completion':case['completion']}).raise_for_status()
+    else:
+        assert case['mandate']['public_research']=={'discover_web':True,'max_requests':20,'minutes':30,'max_cost_aed':'0'}
     setup=client.post(base+'/agents/research/chat/reply',json={'message':'Check suppliers across the UAE'}).raise_for_status().json()
     client.post(base+'/agents/research/chat/start',json={'expected_basis':setup['basis'],
                 'terms_confirmed':False,'saved_records_only':True}).raise_for_status()
-    assert not searched and not reads
-
-    def grant(case, base):
-        client.put(base+'/authority',json={'expected_version':case['active_authority_version'],
-            'reason':'One shared per-item public research allowance',
-            'mandate':{**case['mandate'],'public_research':{'discover_web':True,'max_requests':requests,
-                        'minutes':5,'max_cost_aed':'0'}},'completion':case['completion']}).raise_for_status()
-
-    grant(client.get(base).json(),base)
     result=client.get(base).raise_for_status().json()
     if requests==2:
         assert result['research_web_search']['status']=='insufficient_requests'
@@ -131,7 +129,6 @@ def test_per_item_saved_first_search_collection_photos_and_shared_cap(client, mo
     receipt=client.get(base).json()['research']['state']['report_retrieval']
     assert receipt['pools']['public_index']['status']=='results'
     assert len(receipt['context_selection'])==3
-    grant(client.get(base).json(),base)
     assert len(searched)==6
     assert reads.count(('direct_supplier_page','https://pens0.example.net/pens')) == 2
     later=client.get(base).raise_for_status().json()

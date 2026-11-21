@@ -143,9 +143,7 @@ def test_new_search_excludes_only_checked_public_suppliers_after_saved_matches(c
         'terms_confirmed':False,'saved_records_only':True}).raise_for_status()
     current=client.get(base).raise_for_status().json()
     assert current['research']['report']['suppliers'][0]['name']=='Mug Studio'
-    client.put(base+'/authority',json={'expected_version':current['active_authority_version'],
-        'reason':'Find additional public suppliers after the saved checkpoint',
-        'mandate':{**current['mandate'],'public_research':{'discover_web':True,'max_requests':10,'minutes':2,'max_cost_aed':'0'}},
-        'completion':current['completion']}).raise_for_status()
+    assert current['active_authority_version']==1
+    assert current['mandate']['public_research']=={'discover_web':True,'max_requests':20,'minutes':30,'max_cost_aed':'0'}
     assert calls==[['mugs.example.net']]
     assert not client.app.state.database.fetch_one('SELECT 1 FROM outbox')

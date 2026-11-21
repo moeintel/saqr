@@ -18,6 +18,17 @@ from test_goal_first_intake import enable
 ORIGINAL = 'suupliers who cell branded cupcake'
 
 
+def without_default_research(client, case_id):
+    """Explicit buyer opt-out for scenarios testing a later manual grant."""
+    base = '/api/cases/' + case_id
+    current = client.get(base).raise_for_status().json()
+    client.put(base+'/authority',json={'expected_version':current['active_authority_version'],
+        'reason':'Offline scenario starts with public Research disabled',
+        'mandate':{**current['mandate'],'public_research':None},
+        'completion':current['completion']}).raise_for_status()
+    return client.get(base).raise_for_status().json()
+
+
 def prepare_case(client, monkeypatch):
     actor = enable(client)
     database = client.app.state.database
@@ -417,6 +428,7 @@ def test_catalogue_search_discovers_only_in_scope_pages_after_saved_check(client
         )
         database.execute('UPDATE operating_config_versions SET config_json=? WHERE id=?',
                          (json_text(config), active['id']))
+    created = without_default_research(client,created['id'])
     base = '/api/cases/' + created['id']
     route = base + '/agents/research/chat'
     assert client.get(base).raise_for_status().json().get('research_online') is None
@@ -543,6 +555,7 @@ def test_tavily_uses_case_limits_after_saved_check_without_delivery_city(client,
         'goal': 'i need branded t shirts', 'request_key': 'tavily-shirt-case',
         'entry_intent': 'specialist_task', 'entry_capability': 'research',
     }).raise_for_status().json()
+    created = without_default_research(client,created['id'])
     case_id = created['id']
     base = '/api/cases/' + case_id
     route = base + '/agents/research/chat'
@@ -709,6 +722,7 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
         'goal': 'i need branded mugs', 'request_key': 'reviewed-photo-case',
         'entry_intent': 'specialist_task', 'entry_capability': 'research',
     }).raise_for_status().json()
+    created = without_default_research(client,created['id'])
     base = '/api/cases/' + created['id']
     current = client.get(base).raise_for_status().json()
     if mode == 'direct':
@@ -772,6 +786,7 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
             'goal': 'I need branded mugs', 'request_key': 'second-reviewed-mugs-case',
             'entry_intent': 'specialist_task', 'entry_capability': 'research',
         }).raise_for_status().json()['id']
+        without_default_research(client,fresh_id)
         fresh_base = '/api/cases/' + fresh_id
         fresh_chat = fresh_base + '/agents/research/chat'
         setup = client.post(fresh_chat+'/reply', json={'message': 'Check suppliers across the UAE'}).raise_for_status().json()
@@ -845,6 +860,7 @@ def test_reviewed_comparison_photo_uses_one_budgeted_checkpoint(client, monkeypa
                 'goal': goal, 'request_key': f'reuse-discovered-page-{goal}',
                 'entry_intent': 'specialist_task', 'entry_capability': 'research',
             }).raise_for_status().json()
+            later_case = without_default_research(client,later_case['id'])
             later_route = '/api/cases/' + later_case['id']
             later_chat = later_route + '/agents/research/chat'
             setup = client.post(later_chat+'/reply', json={'message':'Check suppliers across the UAE'}).raise_for_status().json()

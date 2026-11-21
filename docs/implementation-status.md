@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## New-case Research defaults · 22 November 2026
+
+The refreshed presentation worked in a previously configured case, but a fresh RTX request exposed a separate creation gap: new native cases had no public Research mandate, so only saved knowledge ran. Earlier UI verification did not cover that new-case path. The buyer approved automatic finite Research defaults for new cases: 20 aggregate HTTP requests, 30 minutes from creation and AED 0 public spend.
+
+The original case transaction now records that versioned policy in authority v1 and the creation audit for every Lead/specialist entry. A Research request checks saved cases, directory and public index before eligible discovery and supplier page/media checks, without another limits save or per-site prompt. Other actions, paid AI, supplier sends, purchases and delegation remain separate. Existing cases, explicit opt-outs, source permissions, original deadlines, usage and creation-replay identities remain intact. No migration or backfill is introduced. All 3,614 backend tests pass with two skips; all 1,299 web tests, syntax checks and build pass. [Scope and verification record](history/governance/new-case-research-defaults-2026-11-22/REVIEW.json).
+
 ## Contextual Research replies and presentation · 22 November 2026
 
 The exact “why those suppliers?” follow-up reached the paid language path and was blocked before dispatch by the case’s AED 0 operating budget. The failed turn is preserved. The buyer approved an editable redesign and local context correction. New saved-evidence replies retain structured item groups and exact source references; rationale, contacts, prices, delivery and comparison follow-ups resolve that prior native answer before checking current support. Changed support is withheld explicitly. Original text remains retained, and source-derived replies remain excluded from later model history.

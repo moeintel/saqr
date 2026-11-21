@@ -1,0 +1,47 @@
+{
+  "approval": "Buyer explicitly requested automatic default Research limits for all new cases, saved knowledge first then online at AED 0 without another approval, and a fresh RTX GPU test in normal Research. Supplier contact excluded.",
+  "previous_revision": "15f29f8e",
+  "before": "A newly created native case had no public Research mandate. The prior presentation test used an older configured case and did not establish new-case online continuation.",
+  "approved_after": [
+    "Every new native Lead/specialist case atomically records public discovery enabled, 20 aggregate HTTP requests, 30 minutes from case creation and AED 0 public acquisition spend in authority v1.",
+    "The existing saved-first pipeline continues to eligible discovery and page/media checks using that grant, with no separate limits save or per-site prompt.",
+    "The same mandate is shared by all roles. Creation alone starts no Research, model call or supplier action.",
+    "Original creation receipts are idempotent. Reopening or replay never renews the window or restores a disabled grant. Existing cases remain unchanged."
+  ],
+  "affected_representations": [
+    "Native new-case contract and atomic storage",
+    "Research-only authority label",
+    "Native Research guide and Settings help",
+    "Architecture, runbook and implementation status",
+    "Focused regression and full-suite tests"
+  ],
+  "excluded": [
+    "Legacy explicit case-creation contracts and existing case backfill",
+    "Supplier messages, purchases, wider deployment or new paid AI/data authority",
+    "Changes to source permissions, shared admission, accounting or free-provider quotas",
+    "Deletion or rewriting of earlier cases, turns, limits, source records or usage",
+    "Workspace geometry, branding, locked proposals and exports"
+  ],
+  "verification": {
+    "focused_native": {
+      "passed": 453
+    },
+    "new_default_pipeline_scenarios": {
+      "passed": 47,
+      "scope": "Includes new-case atomicity across all five capabilities, creation replay/opt-out/expiry, saved-first then online with and without saved matches, per-item request cap and no supplier sending."
+    },
+    "web_tests": 1299,
+    "web_syntax": "passed",
+    "web_build": "passed",
+    "full_backend": {
+      "passed": 3614,
+      "skipped": 2
+    },
+    "normal_live_rtx": "pending controlled restart from merged main",
+    "corrected_full_run_regressions": {
+      "passed": 9,
+      "scope": "Automatic saved-match discovery needs no redundant grant; priced collection remains blocked by the new AED 0 policy; current built guide matches editable source."
+    }
+  },
+  "claim_limit": "Functional software and native runtime checks do not establish supplier qualification, independent sourcing quality or production readiness. AED 0 applies to public Research; conversational AI keeps separate accounting."
+}

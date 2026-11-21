@@ -108,6 +108,17 @@ def test_normal_local_buyer_can_start_reviewed_explore_without_fixture_gate(clie
 
     local.local_operator(database,'moe',enabled=True)
     current = client.get(base).raise_for_status().json()
+    # A new zero-spend grant cannot admit this fixture's priced collection.
+    assert current['mandate']['public_research']['max_cost_aed'] == '0'
+    assert current['research_online']['status'] == 'blocked'
+    # Continue the original manual-source approval/role-revocation scenario.
+    client.put(base+'/authority',headers=headers,json={
+        'expected_version':current['active_authority_version'],
+        'reason':'Explicit opt-out before the security test reviews a separate source offer',
+        'mandate':{**current['mandate'],'public_research':None},
+        'completion':current['completion'],
+    }).raise_for_status()
+    current = client.get(base).raise_for_status().json()
     assert current['research_online']['status'] == 'available'
     assert current['research_online']['offer_sources'][0]['url'] == profile['seed_urls'][0]
     assert not database.fetch_all('SELECT id FROM index_jobs')

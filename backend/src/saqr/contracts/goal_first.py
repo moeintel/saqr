@@ -4,9 +4,16 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator, model_validator
 
-from saqr.contracts.schemas import RequirementInput
+from saqr.contracts.schemas import PublicResearchLimits, RequirementInput
 
 MAX_WORKING_FACTS = 512
+RESEARCH_DEFAULTS_VERSION = 'new-case-public-research-v1'
+
+
+def default_public_research():
+    """Buyer-approved finite defaults for a newly created sourcing case only."""
+    return PublicResearchLimits(discover_web=True, max_requests=20, minutes=30,
+                                max_cost_aed='0').model_dump(mode='json')
 
 Action = Literal['edit_brief', 'parse_attachment', 'summarize_attachment', 'lookup_records', 'explore_records',
                  'check_availability', 'check_affordability', 'qualify_supplier',
