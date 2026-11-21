@@ -35,7 +35,7 @@
     "focused": "43 passed; native current source pages, zero paid budget, no collection, changed/revoked support and excluded model history",
     "web": "1294 passed; syntax and production build passed",
     "backend": "3589 passed, 2 skipped, 10 warnings; complete active tests directory, four workers, 417.43 seconds",
-    "live": "Pending normal same-case test after final merge"
+    "live": "The exact question was deliberately submitted again through normal Research after merged-main restart. It succeeded locally in the original case and conversation; the original failed turn and earlier contact reply remain preserved."
   },
   "test_execution_note": "The first broad backend run was deliberately stopped after 593 passes when review identified an older single-scope compatibility case. A focused regression covers that correction; the full final run uses the corrected source.",
   "excluded": [
@@ -45,5 +45,35 @@
     "No model/provider/credential change or private external sharing",
     "No private database or transcript identifiers committed"
   ],
-  "claims": "Software behavior and the observed local trial only; no independent supplier-quality or production-readiness claim."
+  "claims": "Software behavior and the observed local trial only; no independent supplier-quality or production-readiness claim.",
+  "live_result": {
+    "question": "which supplier is best for each item?",
+    "one_case_and_conversation": true,
+    "existing_case_and_conversation_counts_unchanged": true,
+    "native_reply_status": "local",
+    "reply_shared_with_later_model_history": false,
+    "paid_ai_budget_aed": "0",
+    "model_calls_delta": 0,
+    "index_jobs_delta": 0,
+    "supplier_outbox": 0,
+    "authority_version_unchanged": true,
+    "all_checked_supplier_pages_cited": true,
+    "facts_checked": "Every presented product, area, delivery and listed-price value matches the current native source projection.",
+    "shortlist": {
+      "branded cupcakes": [
+        "House of Cakes"
+      ],
+      "branded pens": [
+        "We Five Advertising",
+        "Notebook Advertising LLC"
+      ],
+      "branded shirts": [
+        "Merchlist"
+      ]
+    },
+    "price": "House of Cakes: AED 30.00 listed offer, with no per-piece inference. Other checked pages list no price.",
+    "unknowns": "Merchlist delivery is not established. Comparative quality, cheapest price and fastest delivery remain unproven.",
+    "ai_work": "On at the buyer’s explicit request; the local reply needs no paid-AI allowance.",
+    "preserved_history": "The original failed question remains a failed turn; the approved retest is a new successful local turn, without replaying the failed request."
+  }
 }
