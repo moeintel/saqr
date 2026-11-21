@@ -26,6 +26,10 @@ Use **Source** to inspect the saved reference in the right panel while retaining
 
 ## Set the case’s Working limits once
 
+New native sourcing cases already have public Research enabled at **20 HTTP requests / 30 minutes / AED 0**. Enter the buying need in normal Research: saved knowledge runs first, then eligible online discovery and page/media checks continue in the same case/chat. No separate limits save or website approval is needed. Limits are shared across the four roles and remain inspectable in the right panel. Creating a Lead or other specialist case records these limits but does not start Research by itself.
+
+The 30-minute window starts with the original case authority. Reopening, refreshing and replaying creation do not renew it. A buyer can change or disable the grant in Working limits; the defaults are never reapplied to an existing case. Older cases keep their original limits, including an absent or disabled grant. Explicit saved-only/private-only requests, denied source permissions, free-quota exhaustion, pause/stop and expired windows still block HTTP work. Supplier sending requires its own approval; paid conversational AI retains separate accounting.
+
 In Research, open **Working limits** in the right panel to review the shared case controls beside the conversation. Switch between **Research** and **Case work**. Both sections save together. Use **Run & usage** to view recorded work. The sidebar shows research requests, the original window in Gulf Standard Time, and public web receipts. **Run history** opens the recorded checks. **Research allowance** opens the separate reviewed increase form.
 
 In **Sources**, each saved match shows its review status. Select **Source** to inspect its retained evidence or the open-point count to expand the remaining checks. The saved-record check reports public index, directory and saved-case outcomes separately. Records returned are not a count of qualified suppliers.

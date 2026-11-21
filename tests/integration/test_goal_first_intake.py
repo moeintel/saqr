@@ -40,13 +40,13 @@ def test_feature_off_by_default_and_existing_cases_remain_legacy(client):
     assert client.app.state.database.fetch_all('SELECT * FROM working_briefs') == []
 
 
-def test_meaningful_goal_saves_without_invented_facts_authority_or_model_call(client):
+def test_meaningful_goal_saves_with_only_default_research_authority_and_no_model_call(client):
     enable(client); view = create(client)
     state = view['goal_first']
     assert state['original_goal'] == 'Buy two GPUs in Abu Dhabi'
     assert state['category'] is None and state['jurisdiction'] is None
     assert state['confirmed_requirement_version'] is None
-    assert state['authority_state'] == 'unconfigured'
+    assert state['authority_state'] == 'research_only'
     assert view['requirements']['requirements'] == []
     assert view['mandate']['allowed_actions'] == []
     assert view['mandate']['operating_budget'] == '0'

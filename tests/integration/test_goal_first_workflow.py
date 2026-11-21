@@ -232,7 +232,7 @@ def test_context_projection_and_readiness_share_budget_alias_without_promoting_a
     assert current['purchase_budget_aed'] == '1500'
     assert state['confirmed_requirements_current'] is False
     assert current['goal_first']['confirmed_requirement_version'] is None
-    assert current['goal_first']['authority_state'] == 'unconfigured'
+    assert current['goal_first']['authority_state'] == 'research_only'
     assert repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (ident,)) == []
 
 

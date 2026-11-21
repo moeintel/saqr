@@ -26,6 +26,10 @@ The shared sidebar keeps **Fall 2026 Project** and **Capstone** (**AIXORA**) sep
 
 ## Case working limits in conversation
 
+New cases created through the native sourcing entry (Lead or any specialist) receive the buyer-approved `new-case-public-research-v1` policy atomically with the original authority version: public discovery enabled, 20 aggregate HTTP requests, 30 minutes from case creation, AED 0 public spend. This is permission for bounded public Research, not an instruction to execute it at creation. A real Research request still completes the saved-case, directory and public-index checkpoint before eligible online discovery and page/media checks. Existing source permissions, actor rights, shared admission and free-provider quotas remain binding. Saved-only/private-only instructions still prohibit online work. No extra limits save or site approval is inserted for an admitted new request.
+
+All roles read that same case mandate. Supplier sends, purchases, paid model/data approvals, completion targets and delegation remain separately unset. The initial authority is displayed as Research only. The policy version and exact limits are retained in the creation audit; reopening or replaying the creation command does not renew the window or restore a buyer-disabled grant. Existing cases and explicit legacy case-creation contracts are not backfilled. Typed conversational AI keeps its separate accounting; the AED 0 default applies to public discovery and page/media acquisition.
+
 Research surfaces the recorded research allowance and public web receipts in Run & usage. Working limits opens in the adjacent work panel and leaves the conversation in view. Site and discovery request counts retain their native units. The comparison can show explicit published per-piece pricing from a checked supplier page. These display values stay outside quotation intake and commercial scoring.
 
 A structured Product Offer amount is shown as a listed offer, without an inferred per-piece basis. Only explicit supplier unit-price wording establishes that display unit; pack and variant amounts are not divided or relabelled.

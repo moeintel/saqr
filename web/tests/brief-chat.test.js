@@ -663,3 +663,12 @@ test('reply transport failure targets the current composer after the outgoing bu
   await ctx.mutate(null,old,async()=>{throw Error('Connection lost');});
   assert.equal(reported.target,live);assert.equal(reported.error.message,'Connection lost');assert.equal(failed,true);
 });
+
+
+test('a new case describes its public-only default authority without implying broader delegation',()=>{
+  const data=example();data.goal_first.authority_state='research_only';
+  const html=renderBriefDetails(data,{label:'Saved',detail:''});
+  assert.match(html,/<dt>Authority<\/dt><dd>Research only<\/dd>/);
+  assert.doesNotMatch(html,/>research_only</);
+  assert.match(html,/Review case delegation/);
+});
