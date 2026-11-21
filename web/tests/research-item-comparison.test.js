@@ -21,7 +21,7 @@ test('the comparison gives each item a column and prefers its real checked photo
 
 test('the right Sources panel follows the same native item plan as chat',()=>{
   const html=renderResearch({id:'case-one',description:'Cupcakes, pens and shirts',suppliers:[],evidence:[],documents:[],
-    requirements:{requirements:[]},research_web_search:{items:['cupcakes','pens','shirts']},
+    requirements:{requirements:[]},research_web_search:{items:[{item:'cupcakes'},{item:'pens'},{item:'shirts'}]},
     research_online:{status:'completed',area:'UAE',sources:['pens','shirts','cupcakes'].map(item=>({
       id:item,name:item+' supplier',item,kind:'supplier',url:'https://'+item+'.example',comparison:{offering:item}})),checks:[]}});
   const panel=html.slice(html.indexOf('id="research-sources"'));
