@@ -1494,23 +1494,22 @@ html[data-appearance="dark"] #workspace-content .search-freshness.warning { colo
 #workspace-content .saved-search-root [data-search-more],
 #workspace-content .saved-search-root [data-search-retry] { padding:10px 14px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; }
 
-/* The roster and its active workspace share one left column throughout motion.
-   Saved-record search results alone use the full reading width. */
+/* Recorded Command keeps buyer actions on the left and the team/workspace on
+   the right. Scenario cases retain their separate compact reference rail. */
 #workspace-content .command-entry{--team-tools-width:200px;--team-tools-scale:1;width:100%;max-width:1100px;margin-inline:auto;min-width:0}
 #workspace-content .command-entry>.command-specialists{min-width:0;container-type:inline-size;container-name:specialist-area}
 #workspace-content .command-entry:has(.agent-orbit-viewport){display:grid;grid-template-columns:minmax(0,1fr) calc(var(--team-tools-width) * var(--team-tools-scale));column-gap:calc(24px * var(--team-tools-scale));align-items:start}
 #workspace-content .command-entry:has(.agent-orbit-viewport)>.command-specialists{grid-column:1;grid-row:1}
 #workspace-content .command-entry:has(.agent-orbit-viewport)>.command-specialists>.command-panel-head{zoom:var(--team-tools-scale)}
 #workspace-content .command-entry:has(.agent-orbit-viewport)>.command-topbar{grid-column:2;grid-row:1;width:var(--team-tools-width);zoom:var(--team-tools-scale);grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0}
-#workspace-content .command-entry:has(>.command-buyer-actions){grid-template-columns:minmax(0,1fr)}
-#workspace-content .command-entry:has(>.command-buyer-actions)>.command-specialists{grid-row:2}
+#workspace-content .command-entry:has(>.command-buyer-actions){grid-template-columns:minmax(0,1fr) minmax(0,2fr);max-width:none;margin-inline:0;scroll-margin-top:calc(var(--workspace-header-height,117px) + 14px)}
+#workspace-content .command-entry:has(>.command-buyer-actions)>.command-specialists{grid-column:2;grid-row:1}
 #workspace-content .command-entry:has(.agent-orbit-viewport)>.command-buyer-actions.command-topbar{
   grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);gap:0;
-  width:100%;zoom:1;margin:0 0 16px;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:5px
+  width:100%;zoom:1;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:5px
 }
-#workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view="workspace"])>.command-buyer-actions:not(:has([data-search-workspace]:not([hidden]))){display:none}
 #workspace-content .command-buyer-heading{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px 0}
-#workspace-content .command-buyer-heading h2{margin:0;font-size:calc(16px + var(--reading-step,0px)*.5);color:var(--ink)}
+#workspace-content .command-buyer-heading h2{margin:0;font-size:calc(14px + var(--reading-step,0px)*.5);color:var(--ink)}
 #workspace-content .command-topbar.command-buyer-actions #command-saved-search{padding:6px 12px 8px;max-width:520px}
 #workspace-content .command-topbar.command-buyer-actions .portfolio-search>div:not(.saved-search-label){flex-wrap:nowrap}
 #workspace-content .command-topbar.command-buyer-actions .portfolio-search input{flex:1 1 auto;min-width:0;padding-inline-end:9px}
@@ -1520,7 +1519,8 @@ html[data-appearance="dark"] #workspace-content .search-freshness.warning { colo
 #workspace-content .command-buyer-actions .portfolio-search>div:not(.saved-search-label){grid-column:1;grid-row:1}
 #workspace-content .command-buyer-list ul{list-style:none;margin:0;padding:0}
 #workspace-content .command-buyer-list>p,#workspace-content .command-buyer-list>small{display:block;margin:0;padding:7px 12px;color:var(--muted);border-top:1px solid var(--line)}
-#workspace-content .command-buyer-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,auto) minmax(140px,auto);gap:8px 13px;align-items:center;padding:6px 12px;border-top:1px solid var(--line)}
+#workspace-content .command-buyer-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line)}
+#workspace-content .command-buyer-row .command-buyer-case{grid-column:1/-1}
 #workspace-content .command-buyer-case{display:flex;align-items:baseline;gap:10px;min-width:0;color:var(--ink)}
 #workspace-content .command-buyer-case>span{flex:none;color:var(--muted);font:11px/1.4 ui-monospace,monospace}
 #workspace-content .command-buyer-case strong{font-weight:650;white-space:normal;overflow-wrap:anywhere}

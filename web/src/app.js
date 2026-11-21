@@ -786,7 +786,7 @@ function openResearchDraft() {
 
 function focusAgentWorkspace({reveal=false}={}) {
   const panel=$('command-agent-panel');
-  const target=panel?.closest?.('.agent-orbit-viewport[data-agent-view=workspace]')||panel;
+  const target=panel?.closest?.('.command-entry')||panel?.closest?.('.agent-orbit-viewport[data-agent-view=workspace]')||panel;
   const rect=target?.getBoundingClientRect();
   const top=rect?.top;
   const headerBottom=$('workspace-header')?.getBoundingClientRect().bottom||0;
@@ -1256,8 +1256,9 @@ async function foldAgentWorkspace({target=null}={}) {
     if(ring)await play(ring,[{opacity:.7},{opacity:1,offset:.5},{opacity:.7}],{duration:192,easing:'ease-in-out',fill:'both'});
     if(target){frame.dataset.agentTransfer='outward';frame.dataset.transferAgent=target;focusAgentNetwork(frame,target);await illuminate(target,true);}
   };
-  const bounds=frame.getBoundingClientRect(),headerBottom=$('workspace-header')?.getBoundingClientRect().bottom||0;
-  if(bounds.top<headerBottom||bounds.top>window.innerHeight/2)frame.scrollIntoView({block:'start',behavior:'smooth'});
+  const scrollTarget=frame.closest?.('.command-entry')||frame;
+  const bounds=scrollTarget.getBoundingClientRect(),headerBottom=$('workspace-header')?.getBoundingClientRect().bottom||0;
+  if(bounds.top<headerBottom||bounds.top>window.innerHeight/2)scrollTarget.scrollIntoView({block:'start',behavior:'smooth'});
   frame.inert=true;frame.style.overflow='hidden';frame.dataset.agentMotion='closing';frame.dataset.transferAgent=previousAgent||'none';frame.dataset.transferSource=previousAgent||'none';frame.dataset.transferDestination=target||'none';focusAgentNetwork(frame,previousAgent);
   frame.ariaBusy='true';
   if(feedback){feedback.style.setProperty('--opening-color',`var(--role-${target||previousAgent})`);feedback.hidden=false;}

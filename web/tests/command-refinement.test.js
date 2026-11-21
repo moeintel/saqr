@@ -20,7 +20,7 @@ test('first visit keeps four direct agents and one empty action list',()=>{
   assert.doesNotMatch(html,/Create your first case|command-onboarding|Source and assignment details/);
 });
 
-test('buyer actions escape complete case names and sit above the specialists',()=>{
+test('buyer actions retain complete case names before the specialists in reading order',()=>{
  const records=[item({id:'first',title:'Event <script> & dinner',replies_needing_review:1}),item({id:'idle'})];
  const html=renderSourcingDesk(records),list=html.match(/<ul id="command-current-cases"[\s\S]*?<\/ul>/)[0];
  assert.match(list,/data-case="first" data-command-handoff/);

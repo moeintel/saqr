@@ -1,0 +1,30 @@
+{
+  "approval": "Buyer requested a smaller left-aligned Buyer actions panel, specialists in the right two-thirds, and agent workspaces below the agents without hiding either section.",
+  "previous_revision": "172631d4",
+  "before": "Buyer actions occupied a full row and was explicitly hidden when an agent workspace opened.",
+  "after": [
+    "Recorded Command uses the available shared shell width, with buyer actions/search in the left third and specialists/workspace in the right two-thirds.",
+    "Buyer rows retain complete saved titles, statuses and existing review actions in a compact two-line layout.",
+    "The existing four agent controls remain above the opened workspace. Buyer actions is no longer hidden on open.",
+    "Workspace reveal scrolls the shared entry instead of only the agent column."
+  ],
+  "affected": [
+    "Command layout CSS and reveal target",
+    "Existing reveal and reading-order tests",
+    "Architecture, runbook and implementation status"
+  ],
+  "excluded": [
+    "Case/chat data, Research defaults or model calls",
+    "Supplier messaging, collection, purchases or provider permissions",
+    "Branding, portraits, exports and unrelated navigation",
+    "Illustrative scenario rail design"
+  ],
+  "verification": {
+    "web": {
+      "passed": 1299,
+      "syntax": "passed",
+      "build": "passed"
+    },
+    "normal_ui": "pending"
+  }
+}

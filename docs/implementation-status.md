@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Command buyer/team split · 22 November 2026
+
+The buyer requested a smaller, left-aligned Buyer actions panel and the specialist canvas in the right two-thirds, with both still available when an agent opens. The prior full-width buyer list and workspace-only hiding rule are replaced by one persistent two-column layout. Buyer rows retain complete titles, status and the existing review action. The existing four agents still condense into their workspace controls above the opened panel; no chat, native case, source permission, Research default or supplier action changes. Revealing an agent targets the shared entry so it does not scroll past the buyer column. [Scope and verification](history/governance/command-buyer-team-split-2026-11-22/REVIEW.json).
+
 ## New-case Research defaults · 22 November 2026
 
 The refreshed presentation worked in a previously configured case, but a fresh RTX request exposed a separate creation gap: new native cases had no public Research mandate, so only saved knowledge ran. Earlier UI verification did not cover that new-case path. The buyer approved automatic finite Research defaults for new cases: 20 aggregate HTTP requests, 30 minutes from creation and AED 0 public spend.
