@@ -1,5 +1,5 @@
 """Failed native checks retain their receipts while admitted alternatives use the same window."""
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import httpx
 import pytest
@@ -49,9 +49,10 @@ def test_alternatives_keep_the_original_case_window_and_failed_receipt(client, m
     history=result['research_online']['run_history']
     assert len(history)==len(jobs), 'A replacement receipt must not duplicate prior usage in Run & usage'
     assert sum(row['requests'] for row in history)==sum(read_json(job['usage_json'])['requests'] for job in jobs)
-    if jobs[3:]:
-        assert max(datetime.fromisoformat(job['deadline']) for job in jobs[3:]) <= min(
-            datetime.fromisoformat(job['deadline']) for job in jobs[:3])
+    grant=db.fetch_one('SELECT created_at FROM authority_versions WHERE case_id=? AND version=1',(view['id'],))
+    expiry=datetime.fromisoformat(grant['created_at'])+timedelta(minutes=30)
+    assert all(datetime.fromisoformat(job['deadline'])<=expiry for job in jobs)
+    assert all(read_json(job['input_json'])['seconds']<=45 for job in jobs)
     assert db.fetch_one("SELECT 1 FROM index_urls WHERE status='failed'")
     if failure=='rate_limit':
         origin=db.fetch_one("SELECT next_at FROM index_origins WHERE origin='live:https://mugs0.example.net'")

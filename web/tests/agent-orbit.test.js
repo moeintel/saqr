@@ -345,3 +345,15 @@ test('buyer preview fits complete rows above the agent bottom, reports the remai
  frame.dataset.agentView='workspace';fitCommandBuyerActions(frame);assert.ok(rows.every(r=>!r.hidden),'the mounted panel is the lower bound while open');assert.equal(sticky,'79px','sticky threshold starts directly beneath the agent strip');assert.equal(offset,'120px','buyer top aligns with the opened panel beneath the agent controls');assert.equal(clearance,'56px','sticky containment excludes the lower margins and retains the eight-pixel gap');
  frame.dataset.agentView='roster';searchActive='true';rows[0].hidden=true;fitCommandBuyerActions(frame);assert.equal(rows[0].hidden,true,'search presentation is left untouched');
 });
+
+test('buyer fitting measures the rail after hidden rows move its sticky boundary',()=>{
+ const railTop=()=>rows.some(row=>row.hidden)?100:0;
+ const rows=Array.from({length:6},(_,i)=>({hidden:true,contains:()=>false,getBoundingClientRect:()=>({top:railTop()+80+i*61,bottom:railTop()+80+(i+1)*61,height:61})}));
+ const count={hidden:false,textContent:'',getBoundingClientRect:()=>({height:24})};
+ const body={dataset:{totalActions:'9'},currentCSSZoom:1,parentElement:{style:{removeProperty(){}},getBoundingClientRect:()=>({top:railTop()})},querySelectorAll:()=>rows,querySelector:()=>count};
+ const entry={closest:()=>({dataset:{searchActive:'false'}}),querySelector:()=>body};
+ const frame={dataset:{agentView:'roster'},closest:()=>entry,querySelector:()=>null,querySelectorAll:()=>[{getBoundingClientRect:()=>({bottom:2000})}]};
+ fitCommandBuyerActions(frame);
+ assert.equal(rows.filter(row=>!row.hidden).length,4);
+ assert.equal(count.textContent,'4 of 9 actions');
+});

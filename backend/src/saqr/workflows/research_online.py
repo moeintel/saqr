@@ -1101,7 +1101,7 @@ def continue_saved_search(repository, case_id, actor, collection):
         drive(repository, case_id, actor, approved, collection)
 
 
-def _replacement(repository, case_id, actor, approval, collection, deadline):
+def _replacement(repository, case_id, actor, approval, collection):
     """Use another admitted result, never retry a failed site or renew its window."""
     database = repository.database
     with database.transaction() as connection, database.bind_reads(connection):
@@ -1131,7 +1131,12 @@ def _replacement(repository, case_id, actor, approval, collection, deadline):
         byte_bound = _byte_allowance(profile, supplier_page_bytes=plan['supplier_page_bytes'],
                                      supplier_image_bytes=plan['supplier_image_bytes']) if profile else 0
         remaining_bytes = window['max_bytes'] - sum(row['bytes'] + row.get('reserved_bytes', 0) for row in usage)
-        seconds = int((deadline - datetime.now(UTC)).total_seconds())
+        from saqr.workflows.research_web_search import case_public_grant
+        grant = case_public_grant(connection, case_id, plan['authority_version'], plan['case_limits'])
+        if not grant or grant['version'] != current.get('grant_version'):
+            return None
+        expiry = datetime.fromisoformat(grant['created_at']) + timedelta(minutes=plan['case_limits']['minutes'])
+        seconds = min(SECONDS, int((expiry - datetime.now(UTC)).total_seconds()))
         if not profile or requests < REQUESTS_PER_SOURCE or remaining_bytes < byte_bound or seconds < 20:
             return None
         ident = collection.start({
@@ -1151,7 +1156,6 @@ def drive(repository, case_id, actor, approval, collection):
     pending = list(approval['jobs'])
     if not pending:
         return
-    deadline = min(datetime.fromisoformat(collection.job(ident)['deadline']) for ident in pending)
     while pending:
         remaining = []
         for ident in pending:
@@ -1174,7 +1178,7 @@ def drive(repository, case_id, actor, approval, collection):
                 remaining.append(ident)
         pending = remaining
         if not pending:
-            replacement = _replacement(repository, case_id, actor, approval, collection, deadline)
+            replacement = _replacement(repository, case_id, actor, approval, collection)
             if replacement:
                 pending = [ident for ident in replacement['jobs'] if ident not in approval['jobs']]
                 approval = replacement
