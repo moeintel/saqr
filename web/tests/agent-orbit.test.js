@@ -327,15 +327,15 @@ test('case frame aligns both fleet edges, fits whole rows and restores them afte
  assert.equal(body.getBoundingClientRect().top,fleetTop);
 });
 
-test('buyer panel aligns to the roster bottom and fits complete rows through resizing',()=>{
- let bottom=400,total='9',searchActive='false',focused=0,rowHeight=61,height;
- const rows=Array.from({length:6},(_,i)=>({hidden:false,contains(node){return node===this;},getBoundingClientRect:()=>({top:100+i*rowHeight,bottom:100+(i+1)*rowHeight,height:rowHeight})}));
+test('buyer surface aligns to Lead and fleet edges without drift and fits complete rows through resizing',()=>{
+ let top=50,bottom=400,total='9',searchActive='false',focused=0,rowHeight=61,height,offset=0;
+ const rows=Array.from({length:6},(_,i)=>({hidden:false,contains(node){return node===this;},getBoundingClientRect:()=>({top:100+offset*body.currentCSSZoom+i*rowHeight,bottom:100+offset*body.currentCSSZoom+(i+1)*rowHeight,height:rowHeight})}));
  const count={hidden:false,textContent:'',getBoundingClientRect:()=>({height:24})};
  const rail={style:{setProperty:(key,value)=>{assert.equal(key,'--buyer-panel-height');height=value;}},getBoundingClientRect:()=>({top:20})};
- const surface={getBoundingClientRect:()=>({bottom}),querySelector:s=>s==='[data-buyer-count]'?count:{getBoundingClientRect:()=>({height:35})}};
+ const surface={style:{getPropertyValue:()=>String(offset),setProperty:(key,value)=>{assert.equal(key,'--buyer-body-offset');offset=parseFloat(value);}},getBoundingClientRect:()=>({top:50+offset*body.currentCSSZoom,bottom}),querySelector:s=>s==='[data-buyer-count]'?count:{getBoundingClientRect:()=>({height:35})}};
  const body={dataset:{get totalActions(){return total;}},currentCSSZoom:1,querySelectorAll:()=>rows,querySelector:()=>count};
  const entry={ownerDocument:{activeElement:null},closest:()=>({dataset:{searchActive}}),querySelector:s=>s==='.command-buyer-list'?body:s==='.command-buyer-actions'?rail:s==='.command-buyer-body'?surface:{focus:o=>{assert.equal(o.preventScroll,true);focused++;}}};
- const frame={dataset:{agentView:'roster',agentLayout:'persistent'},closest:()=>entry,querySelectorAll:()=>[{getBoundingClientRect:()=>({bottom})}]};
+ const frame={dataset:{agentView:'roster',agentLayout:'persistent'},closest:()=>entry,querySelectorAll:()=>[{dataset:{agentStage:'brief'},getBoundingClientRect:()=>({top,bottom})}]};
  fitCommandBuyerActions(frame);
  assert.equal(height,'380px');assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,false,true,true]);assert.equal(count.textContent,'4 of 9 actions');
  entry.ownerDocument.activeElement=rows[2];bottom=280;fitCommandBuyerActions(frame);
@@ -343,5 +343,11 @@ test('buyer panel aligns to the roster bottom and fits complete rows through res
  bottom=600;rowHeight=40;total='6';fitCommandBuyerActions(frame);
  assert.equal(height,'580px');assert.ok(rows.every(r=>!r.hidden));assert.equal(count.hidden,true);
  bottom=370;fitCommandBuyerActions(frame);assert.equal(rows.filter(r=>!r.hidden).length,5);assert.equal(count.hidden,false,'reserve the register footer before hiding the remainder count');
+ for(const zoom of [1,.75,1.2,1]){
+  body.currentCSSZoom=zoom;top=80;fitCommandBuyerActions(frame);fitCommandBuyerActions(frame);
+  assert.equal(surface.getBoundingClientRect().top,top,'repeat fitting and reading scales keep the surface on the Lead top');
+  assert.equal(parseFloat(height)*zoom+20,bottom,'the buyer bottom remains on the fleet bottom');
+  assert.ok(rows.filter(r=>!r.hidden).every(r=>r.getBoundingClientRect().bottom<bottom-35));
+ }
  searchActive='true';rows[0].hidden=true;fitCommandBuyerActions(frame);assert.equal(rows[0].hidden,true);
 });

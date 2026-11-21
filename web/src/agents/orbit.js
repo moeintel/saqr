@@ -131,15 +131,21 @@ export function fitCommandCasePreview(viewport){
  });
  list.style.flex='';
 }
-// The buyer panel shares the full roster's heading and last card edge in both states.
+// Headings share an edge; the buyer surface shares the Lead's top and fleet bottom.
 export function fitCommandBuyerActions(viewport){
  const entry=viewport.closest?.('.command-entry'),body=entry?.querySelector?.('.command-buyer-list');
  if(body?.dataset?.totalActions===undefined||entry.closest?.('.command-home')?.dataset.searchActive==='true')return;
  const rail=entry.querySelector('.command-buyer-actions'),surface=entry.querySelector('.command-buyer-body');
- const bottoms=[...viewport.querySelectorAll('.staff-badge')].map(node=>node.getBoundingClientRect().bottom).filter(Number.isFinite);
+ const badges=[...viewport.querySelectorAll('.staff-badge')],bottoms=badges.map(node=>node.getBoundingClientRect().bottom).filter(Number.isFinite);
  if(!rail||!surface||!bottoms.length)return;
  const rows=[...body.querySelectorAll('.command-buyer-row')],count=surface.querySelector('[data-buyer-count]');
  const zoom=body.currentCSSZoom||1;
+ const lead=badges.find(node=>node.dataset.agentStage==='brief');
+ if(lead){
+  const offset=Number.parseFloat(surface.style.getPropertyValue('--buyer-body-offset'))||0;
+  const naturalTop=surface.getBoundingClientRect().top-offset*zoom;
+  surface.style.setProperty('--buyer-body-offset',`${Math.max(0,(lead.getBoundingClientRect().top-naturalTop)/zoom)}px`);
+ }
  rail.style.setProperty('--buyer-panel-height',`${Math.max(0,(Math.max(...bottoms)-rail.getBoundingClientRect().top)/zoom)}px`);
  if(!rows.length||!count)return;
  rows.forEach(row=>{row.hidden=false;});

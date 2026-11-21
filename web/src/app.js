@@ -1146,7 +1146,8 @@ async function collapseAgentWorkspace() {
 async function foldAgentWorkspace({target=null}={}) {
   const frame=$('desk-workspace')?.querySelector('.agent-orbit-viewport');
   const panel=$('command-agent-panel');
-  if(!frame||frame.dataset.agentLayout==='persistent'||!['workspace','roster'].includes(frame.dataset.agentView)||!panel?.animate||!frame.animate||motionIsReduced())return;
+  if(!frame||!['workspace','roster'].includes(frame.dataset.agentView)||!panel?.animate||!frame.animate||motionIsReduced())return;
+  const persistent=frame.dataset.agentLayout==='persistent';
   const board=frame.querySelector('.agent-orbit');
   const nodes=[...frame.querySelectorAll('.orbit-node')];
   const layer=board.querySelector('.orbit-layer');
@@ -1163,13 +1164,14 @@ async function foldAgentWorkspace({target=null}={}) {
   };
   const opening=destination?openingLines[ownerOf(destination.stage)]:'Returning to all agents…';
   const animations=[];
-  const previousAgent=frame.dataset.agentView==='workspace'?(ownerOf(state.deskAgent)==='supplier_intelligence'?'research':state.deskAgent):null;
+  const previousAgent=(persistent?!panel.hidden:frame.dataset.agentView==='workspace')?(ownerOf(state.deskAgent)==='supplier_intelligence'?'research':state.deskAgent):null;
   target=ownerOf(target)==='supplier_intelligence'?'research':target;
   const overflow=frame.style.overflow,layerLeft=layer?.style.left,layerTop=layer?.style.top;
   let networkFrame=0;
   const capture=()=>({height:frame.getBoundingClientRect().height,rects:nodes.map(node=>node.getBoundingClientRect()),network:captureAgentNetwork(frame)});
   const play=(node,frames,options)=>{
-    const animation=node.animate(frames,options);animations.push(animation);return animation.finished;
+    const speed=persistent?.7:1;
+    const animation=node.animate(frames,{...options,duration:options.duration*speed,...(options.delay===undefined?{}:{delay:options.delay*speed})});animations.push(animation);return animation.finished;
   };
   const clear=()=>{cancelAnimationFrame(networkFrame);networkFrame=0;for(const animation of animations.splice(0))animation.cancel();};
   const release=()=>{
@@ -1268,14 +1270,34 @@ async function foldAgentWorkspace({target=null}={}) {
   };
   const scrollTarget=frame.closest?.('.command-entry')||frame;
   const bounds=scrollTarget.getBoundingClientRect(),headerBottom=$('workspace-header')?.getBoundingClientRect().bottom||0;
-  if(bounds.top<headerBottom||bounds.top>window.innerHeight/2)scrollTarget.scrollIntoView({block:'start',behavior:'smooth'});
-  frame.inert=true;frame.style.overflow='hidden';frame.dataset.agentMotion='closing';frame.dataset.transferAgent=previousAgent||'none';frame.dataset.transferSource=previousAgent||'none';frame.dataset.transferDestination=target||'none';focusAgentNetwork(frame,previousAgent);
+  if(!persistent&&(bounds.top<headerBottom||bounds.top>window.innerHeight/2))scrollTarget.scrollIntoView({block:'start',behavior:'smooth'});
+  frame.inert=true;if(!persistent)frame.style.overflow='hidden';frame.dataset.agentMotion='closing';frame.dataset.transferAgent=previousAgent||'none';frame.dataset.transferSource=previousAgent||'none';frame.dataset.transferDestination=target||'none';focusAgentNetwork(frame,previousAgent);
   frame.ariaBusy='true';
   if(feedback){feedback.style.setProperty('--opening-color',`var(--role-${target||previousAgent})`);feedback.hidden=false;}
   if(label)label.textContent=opening;
   if(announcement)announcement.textContent=opening;
   syncAgentNetwork(frame);
   try {
+    if(persistent){
+      // Retain the authored board. Its route, falcon and sheet cues share the
+      // original handoff lifecycle, at 70% timing, without folding the cards.
+      if(previousAgent)await play(panel,[{opacity:1},{opacity:0}],{duration:360,easing:'ease-out',fill:'both'});
+      frame.dataset.agentMotion='returning';await transfer();
+      return {cancel:release,async open(){
+        clear();frame.dataset.agentMotion='opening';
+        try{
+          if(motionIsReduced())return;
+          const incoming=$('command-agent-panel');
+          layoutAgentOrbit(frame);
+          const waits=[play(incoming,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:1000,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'})];
+          for(const stroke of incoming.querySelectorAll('.agent-panel-outline-light'))waits.push(play(stroke,[{strokeDashoffset:1,opacity:.7},{strokeDashoffset:0,opacity:.58}],{duration:1000,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}));
+          if(feedback)waits.push(play(feedback,[{opacity:1},{opacity:0}],{duration:140,delay:860,easing:'ease-out',fill:'both'}));
+          await Promise.all(waits);
+        }catch{
+          // A cancelled visual cue must leave the selected case usable.
+        }finally{release();}
+      }};
+    }
     if(frame.dataset.agentView==='workspace') {
       await play(panel,[{opacity:1,transform:'translate(0,0)',clipPath:'inset(0)'},{opacity:0,transform:'translate(-16px,-4px)',clipPath:'inset(0 0 8% 0)'}],{duration:360,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
       const compact=capture();
