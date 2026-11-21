@@ -72,7 +72,7 @@ def test_semantic_sourcing_keeps_its_original_thread_and_exact_buyer_request(cli
     assert 'cannot see saved case data' not in prompt
     assert 'A stated present buying need is sourcing' in prompt
     assert 'Do not ask whether to start' in prompt
-    assert db.fetch_one('SELECT prompt_version FROM model_calls')['prompt_version']=='specialist-chat-v5'
+    assert db.fetch_one('SELECT prompt_version FROM model_calls')['prompt_version']=='specialist-chat-v6'
     from saqr.workflows.research_subject import case_subject
     from saqr.workflows.research_web_search import public_query
     with db.read_snapshot() as con:

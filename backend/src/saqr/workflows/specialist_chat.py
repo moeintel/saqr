@@ -13,10 +13,11 @@ from saqr.model_service.service import ModelRequest, model_attribution
 from saqr.storage.database import json_digest, json_text, read_json
 
 LEGACY_PROMPT_VERSION = 'specialist-chat-v1'
-PREVIOUS_PROMPT_VERSIONS = {'specialist-chat-v2', 'specialist-chat-v3', 'specialist-chat-v4'}
-PROMPT_VERSION = 'specialist-chat-v5'
+PREVIOUS_PROMPT_VERSIONS = {'specialist-chat-v2', 'specialist-chat-v3', 'specialist-chat-v4', 'specialist-chat-v5'}
+PROMPT_VERSION = 'specialist-chat-v6'
 EVENT = 'specialist_message_approved'
 MAX_OUTPUT_TOKENS = 256
+RESEARCH_OUTPUT_TOKENS = 512
 TIMEOUT_SECONDS = 25
 MAX_MESSAGE_COST_AED = Decimal('0.01')
 
@@ -100,7 +101,8 @@ def require_permission(repository, request, provider, *, approval_id=None):
             or (request.prompt_version == LEGACY_PROMPT_VERSION and request.case_id)
             or request.task != 'agent_conversation' or request.capability not in SPECIALISTS
             or not request.requested_by or not request.operation_key
-            or not 1 <= request.max_output_tokens <= MAX_OUTPUT_TOKENS
+            or not 1 <= request.max_output_tokens <= (RESEARCH_OUTPUT_TOKENS
+                if request.prompt_version == PROMPT_VERSION and request.capability == 'research' else MAX_OUTPUT_TOKENS)
             or not request.timeout_seconds or request.timeout_seconds > TIMEOUT_SECONDS
             or len(request.prompt.encode()) > 6800):
         raise PermissionError('This request has no pre-case specialist chat permission')
@@ -161,7 +163,8 @@ def _language_turn(repository, model, actor, payload):
         task='agent_conversation', capability=capability, prompt=prompt,
         response_schema=SpecialistReply.model_json_schema(), requested_by=actor, case_id=payload.case_id,
         operation_key=operation, prompt_version=PROMPT_VERSION,
-        timeout_seconds=TIMEOUT_SECONDS, max_output_tokens=MAX_OUTPUT_TOKENS,
+        timeout_seconds=TIMEOUT_SECONDS,
+        max_output_tokens=RESEARCH_OUTPUT_TOKENS if capability == 'research' else MAX_OUTPUT_TOKENS,
     )
     database = repository.database
     with database.transaction() as connection:

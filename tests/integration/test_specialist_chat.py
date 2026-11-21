@@ -52,6 +52,7 @@ def test_greetings_use_each_specialist_without_creating_cases_or_searches(client
         assert result.json()['reply'].startswith('Hi!')
         assert sent[-1]['messages'][1]['content'].startswith(f'You are {name},')
         assert sent[-1]['store'] is False
+        assert sent[-1]['max_completion_tokens'] == (512 if stage == 'research' else 256)
         assert client.post(route, json={**body, 'terms_confirmed': True}).status_code==409
     assert len(sent) == 4
     assert database.fetch_one('SELECT count(*) AS total FROM cases') == before
