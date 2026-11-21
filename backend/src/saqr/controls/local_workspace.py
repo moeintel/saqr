@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import shlex
 import stat
+from contextlib import contextmanager
 
 SELECTION = 'SAQR_LOCAL_BUYER_WORKSPACE'
 ACTOR = 'principal_development_owner'
@@ -54,6 +55,43 @@ def credential_from_env(path: Path, name: str) -> str:
     if len(assignments) != 1:
         raise ValueError('The existing local credential must be configured exactly once.')
     return assignments[0]
+
+
+@contextmanager
+def local_api_session(directory):
+    """Own one selected API; recover only to paused, never settle or resume work."""
+    import fcntl
+    from saqr.controls.operations import RuntimeControl
+    from saqr.model_service.lifecycle import execution_owner
+    from saqr.storage.database import Database
+    directory = Path(directory).resolve(strict=True)
+    path = directory / 'case.db'
+    if not path.is_file():
+        raise ValueError('The selected workspace database is missing; refusing an empty replacement.')
+    lock_path = directory / 'api-owner.lock'
+    fd = os.open(lock_path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ValueError('The workspace API lock must be an owner-only regular file.')
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError('Another API still owns this workspace. Stop it before restarting.') from None
+        current = lock_path.stat(follow_symlinks=False)
+        if (info.st_dev, info.st_ino) != (current.st_dev, current.st_ino):
+            raise RuntimeError('Workspace API ownership changed during startup.')
+        database = Database(path)
+        runtime = RuntimeControl(database)
+        owner = execution_owner(path)
+        runtime.request_shutdown(owner, require_exited_owners=True)
+        try:
+            yield
+        finally:
+            if runtime.control()['state'] != 'draining':
+                runtime.request_shutdown(owner)
+    finally:
+        os.close(fd)
 
 
 def buyer_case(database, case_id):

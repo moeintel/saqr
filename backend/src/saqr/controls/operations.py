@@ -274,15 +274,35 @@ class RuntimeControl:
             if owner_has_exited(self.database.path, row['owner_id']):
                 self.finish(row['id'], state='uncertain')
 
-    def request_shutdown(self, owner):
-        """OS process shutdown closes dispatch; this grants no API/user role."""
+    def request_shutdown(self, owner, *, require_exited_owners=False):
+        """Close dispatch for OS shutdown or verified local restart; grant no role."""
         from saqr.model_service.lifecycle import execution_owner
         if owner != execution_owner(self.database.path):
             raise PermissionError('Only this process may record its OS shutdown')
         with self.database.transaction(timeout=1) as con:
-            self.control(con)
+            control = self.control(con)
+            if require_exited_owners:
+                from saqr.model_service.lifecycle import owner_has_exited
+                from saqr.model_service.receipts import AccountingUnavailable
+                previous = {path.stem for path in (self.database.path.resolve().parent /
+                            'model-usage-receipts' / 'owners').glob('*.lock')}
+                previous.update(row[0] for row in con.execute(
+                    "SELECT owner_id FROM runtime_operations WHERE state IN ('running','uncertain')"))
+                for prior in previous - {owner}:
+                    if prior is None:
+                        raise AdmissionDenied('Previous workspace ownership cannot be verified. Review recovery before restarting.')
+                    try:
+                        exited = owner_has_exited(self.database.path, prior)
+                    except AccountingUnavailable as error:
+                        raise AdmissionDenied('Previous workspace ownership cannot be verified. Review recovery before restarting.') from error
+                    if not exited:
+                        raise AdmissionDenied('Another process still owns this workspace. Stop it before restarting.')
+                if control['state'] == 'draining':
+                    return
+            reason = ('Local startup after verified owner exit' if require_exited_owners else 'OS shutdown')
+            reason += ': preserve receipts and reservations; explicit Release Owner resume required'
             con.execute("UPDATE runtime_control SET state='draining',version=version+1,changed_by=?,reason=?,updated_at=? WHERE id=1",
-                        (owner,'OS shutdown: preserve receipts and reservations; explicit Release Owner resume required',timestamp()))
+                        (owner,reason,timestamp()))
 
     def set_draining(self, *, actor, reason, expected_version):
         self.authorize(actor)

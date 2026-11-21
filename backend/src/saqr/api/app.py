@@ -1838,15 +1838,27 @@ def create_app(
 def run() -> None:
     """Start the local Saqr API and buyer workspace."""
     import uvicorn
+    import signal
+    from contextlib import nullcontext
 
     from saqr.controls.shutdown import shutdown_handler
     from saqr.api.local_workspace import SELECTION, create_local_workspace
+    from saqr.controls.local_workspace import local_api_session
     selected = os.getenv(SELECTION)
-    app = create_local_workspace(selected) if selected else create_app()
-    _stopping,stop=shutdown_handler(app.state.repository.database)
-    class DrainingServer(uvicorn.Server):
-        def handle_exit(self,sig,frame):
-            stop(sig,frame)
-            super().handle_exit(sig,frame)
-    DrainingServer(uvicorn.Config(app,host='127.0.0.1',port=4310,reload=False,proxy_headers=False,
-                                 timeout_graceful_shutdown=30)).run()
+    with local_api_session(selected) if selected else nullcontext():
+        app = create_local_workspace(selected) if selected else create_app()
+        _stopping,stop=shutdown_handler(app.state.repository.database)
+        class DrainingServer(uvicorn.Server):
+            def handle_exit(self,sig,frame):
+                stop(sig,frame)
+                super().handle_exit(sig,frame)
+        server = DrainingServer(uvicorn.Config(app,host='127.0.0.1',port=4310,reload=False,proxy_headers=False,
+                                             timeout_graceful_shutdown=30))
+        def hangup(sig, frame):
+            stop(sig, frame)
+            server.should_exit = True
+        previous_hup = signal.signal(signal.SIGHUP, hangup)
+        try:
+            server.run()
+        finally:
+            signal.signal(signal.SIGHUP, previous_hup)

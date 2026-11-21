@@ -1,5 +1,7 @@
 # Saqr architecture
 
+The selected local buyer API holds one OS ownership lock per workspace. Before opening its factory, native startup verifies earlier execution-owner locks and active-operation owner references, then closes dispatch in the same native control transaction. A stale accepting flag after a proven owner exit therefore opens paused, while live or unverifiable ownership remains blocked. The API handles terminal hang-up as a finite native shutdown. These paths preserve interrupted work and accounting; only the existing Release Owner control can reopen dispatch, subject to current recovery checks.
+
 The shared conversation renderer and `web/src/agents/conversation.css` own message delivery presentation for specialist entry and saved cases. Admitted submissions clear the composer immediately, retain the outgoing bubble during the request and restore failed saves without replacing newer drafts. Only validated reply prose reveals progressively; original formatting, native result cards and source controls remain intact. Motion preferences suppress the reveal, and saved history never replays it. This changes no model transport, retrieval method, case authority or accounting.
 
 ## Local development source
