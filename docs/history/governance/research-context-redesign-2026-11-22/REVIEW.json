@@ -25,7 +25,7 @@
     "deletion or rewriting of historical turns, native evidence or accounting"
   ],
   "verification": {
-    "web_tests": 1297,
+    "web_tests": 1298,
     "web_syntax": "passed",
     "web_build": "passed",
     "migration_rehearsal": "112 existing native tables; all previous cells preserved, integrity and foreign keys passed",
@@ -34,6 +34,20 @@
       "passed": 3605,
       "skipped": 2
     },
-    "normal_live_ui": "pending merged-source verification"
+    "normal_live_ui": {
+      "followup": "The exact why those suppliers question succeeded locally in the original case and conversation; the original failed turn remains retained.",
+      "context": "Three original items and four exact prior checked supplier sources; every displayed fact matched the current native projection.",
+      "no_new_external_work": {
+        "model_calls_delta": 0,
+        "index_jobs_delta": 0,
+        "supplier_outbox_delta": 0
+      },
+      "preservation": "All previous native cells were preserved through the stopped migration. All original chat turns and authority/usage/source records remain unchanged after the new local turn.",
+      "presentation": "One chat; item order aligned in both panels; original three cached supplier photos loaded with contain and opacity 1. Source inspection and Working limits stayed in the right panel.",
+      "scroll": "A visible Source click retained both conversation scroll position and outer page scroll position exactly. The outer frame retained its dimensions.",
+      "sidebars": "Expanded and collapsed sidebar modes checked with one conversation region and no horizontal page overflow.",
+      "limits": "Existing v2 limits remained 20 requests, five minutes, AED 0; no save or renewal occurred. Paid-AI budget remained AED 0; AI work On by explicit buyer request.",
+      "claim_limit": "These are functional software checks, not supplier qualification or independent sourcing-quality evidence."
+    }
   }
 }
