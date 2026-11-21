@@ -279,6 +279,25 @@ def _plan(repository, case, actor, *, include_discovered=True):
                       exclude_urls=reviewed_urls)
     if not scopes:
         return None
+    if scopes[0].case_discovered:
+        # An upgrade must not replace a previously admitted plan or hide its results.
+        prior = database.fetch_one("""SELECT detail_json FROM audit_log WHERE case_id=? AND actor=?
+            AND event_type=? AND json_extract(detail_json,'$.authority_version')=?
+            AND json_extract(detail_json,'$.requirement_version')=?
+            AND json_extract(detail_json,'$.goal_versions[0]')=?
+            AND json_extract(detail_json,'$.goal_versions[1]')=?
+            AND json_extract(detail_json,'$.goal_versions[2]')=? ORDER BY rowid DESC LIMIT 1""",
+            (case['id'], actor, EVENT, case['active_authority_version'], case['active_requirement_version'],
+             *(goal[key] for key in ('control_version','input_version','draft_version'))))
+        if prior:
+            recorded = read_json(prior['detail_json'])
+            pairs = recorded.get('planned_sources')
+            if pairs is None:
+                pairs = [[row['source_id'], row['source_version']] for ident in recorded['jobs']
+                         if (row := database.fetch_one('SELECT source_id,source_version FROM index_jobs WHERE id=?', (ident,)))]
+            current = {(profile.id, profile.version):profile for profile in scopes}
+            if pairs and all(tuple(pair) in current for pair in pairs):
+                scopes = [current[tuple(pair)] for pair in pairs]
     binding.append([(source.id, source.version) for source in scopes])
     if topic:
         binding.append(topic)
@@ -721,14 +740,16 @@ def _run_history(database, case_id, actor):
             SELECT detail_json, created_at, rowid FROM audit_log
             WHERE case_id=? AND actor=? AND event_type=?
             ORDER BY rowid DESC LIMIT 4
-        )
+        ), attempts AS (
         SELECT recent.created_at, j.status, j.reason, j.usage_json,
-               json_extract(s.profile_json, '$.label') AS name
+               json_extract(s.profile_json, '$.label') AS name,
+               recent.rowid AS run_order, selected.key AS source_order,
+               ROW_NUMBER() OVER (PARTITION BY j.id ORDER BY recent.rowid DESC) AS receipt_rank
         FROM recent
         JOIN json_each(recent.detail_json, '$.jobs') selected
         JOIN index_jobs j ON j.id=selected.value AND j.actor=?
         JOIN index_sources s ON s.id=j.source_id AND s.version=j.source_version
-        ORDER BY recent.rowid DESC, selected.key
+        ) SELECT * FROM attempts WHERE receipt_rank=1 ORDER BY run_order DESC, source_order
         """, (case_id, actor, EVENT, actor))
     history = []
     for row in rows:
@@ -744,6 +765,10 @@ def _run_history(database, case_id, actor):
             reason = 'Page returned no readable supplier evidence'
         elif 'publisher restricts' in row['reason'].casefold():
             reason = 'Publisher restricts automated indexing'
+        elif '429' in row['reason']:
+            reason = 'Site rate-limited this check'
+        elif 'supplier image rejected' in row['reason'].casefold():
+            reason = 'Supplier photo failed image validation'
         history.append({
             'name': row['name'], 'status': row['status'], 'at': row['created_at'], 'reason': reason,
             'requests': usage.get('requests', 0), 'bytes': usage.get('bytes', 0),
@@ -999,9 +1024,13 @@ def start(repository, case_id, actor, approval, collection):
                 **({'catalogue_term': topic} if topic else {}),
             }, actor=actor, connection=connection,
                 case_window=admission.get('case_window') if admission else None)['id']
-            for profile in _pending_profiles(plan, saved_documents, config)
+            for profile in (_pending_profiles(plan, saved_documents, config)[:3]
+                            if plan['discovered'] and plan['zero_cost_pages']
+                            and len({profile.purchase for profile in plan['profiles']}) == 1
+                            else _pending_profiles(plan, saved_documents, config))
         }
         saved = {'basis': plan['basis'], 'jobs': list(job_refs.values()), 'job_refs': job_refs,
+                 'planned_sources': [[profile.id, profile.version] for profile in plan['profiles']],
                  'saved_documents': saved_documents, 'offer_basis': offer['offer_basis'],
                  **({'automatic': True} if approval.automatic else {}),
                  **({key: plan[key] for key in ('authority_version','requirement_version','goal_versions')}
@@ -1072,8 +1101,57 @@ def continue_saved_search(repository, case_id, actor, collection):
         drive(repository, case_id, actor, approved, collection)
 
 
+def _replacement(repository, case_id, actor, approval, collection, deadline):
+    """Use another admitted result, never retry a failed site or renew its window."""
+    database = repository.database
+    with database.transaction() as connection, database.bind_reads(connection):
+        RuntimeControl(database).require_accepting(connection)
+        plan = _plan(repository, repository.get_case_view(case_id), actor)
+        if (not plan or not plan['discovered'] or not plan['zero_cost_pages']
+                or plan['basis'] != approval['basis'] or plan['authority_version'] != approval.get('authority_version')
+                or len({profile.purchase for profile in plan['profiles']}) != 1
+                or not _authorized(database, actor, case_id)):
+            return None
+        current = _latest_event(database, case_id, actor, plan['basis'], EVENT)
+        if not current or current['jobs'] != approval['jobs'] or not current.get('case_window'):
+            return None
+        refs = current['job_refs']
+        jobs = [collection.job(ident, connection) for ident in current['jobs']]
+        if any(job['status'] not in {'completed', 'partial'} for job in jobs):
+            return None
+        sources = [source for profile in plan['profiles'] if profile.id in refs
+                   for source in _read_sources(database, collection.job(refs[profile.id], connection), profile)]
+        if sum(bool(source.get('comparison', {}).get('photo')) for source in sources) >= 3:
+            return None
+        profile = next((profile for profile in plan['profiles'] if profile.id not in refs), None)
+        window = current['case_window']
+        usage = [read_json(row['usage_json']) for row in connection.execute(
+            'SELECT usage_json FROM index_jobs WHERE budget_window=?', (window['id'],))]
+        requests = window['max_requests'] - sum(row['requests'] for row in usage)
+        byte_bound = _byte_allowance(profile, supplier_page_bytes=plan['supplier_page_bytes'],
+                                     supplier_image_bytes=plan['supplier_image_bytes']) if profile else 0
+        remaining_bytes = window['max_bytes'] - sum(row['bytes'] + row.get('reserved_bytes', 0) for row in usage)
+        seconds = int((deadline - datetime.now(UTC)).total_seconds())
+        if not profile or requests < REQUESTS_PER_SOURCE or remaining_bytes < byte_bound or seconds < 20:
+            return None
+        ident = collection.start({
+            'source_id': profile.id, 'expected_config_id': plan['config_id'],
+            'request_key': 'explore-online-' + json_digest([plan['basis'], profile.id]),
+            'max_requests': min(_request_allowance(profile, plan['page_redirects']), requests),
+            'max_bytes': byte_bound, 'max_domains': 1, 'max_pages_per_domain': 1, 'max_depth': 0,
+            'seconds': seconds,
+        }, actor=actor, connection=connection, case_window=window)['id']
+        updated = {**current, 'jobs': [*current['jobs'], ident], 'job_refs': {**refs, profile.id: ident},
+                   'replacement_source': profile.id}
+        repository._audit(connection, case_id, actor, EVENT, updated)
+        return updated
+
+
 def drive(repository, case_id, actor, approval, collection):
     pending = list(approval['jobs'])
+    if not pending:
+        return
+    deadline = min(datetime.fromisoformat(collection.job(ident)['deadline']) for ident in pending)
     while pending:
         remaining = []
         for ident in pending:
@@ -1095,5 +1173,10 @@ def drive(repository, case_id, actor, approval, collection):
             if job['status'] in {'queued', 'running'}:
                 remaining.append(ident)
         pending = remaining
+        if not pending:
+            replacement = _replacement(repository, case_id, actor, approval, collection, deadline)
+            if replacement:
+                pending = [ident for ident in replacement['jobs'] if ident not in approval['jobs']]
+                approval = replacement
         if pending:
             sleep(.4)

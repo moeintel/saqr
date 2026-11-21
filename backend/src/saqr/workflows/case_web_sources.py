@@ -161,7 +161,7 @@ def plan(database, case, actor, config_id, config, research, state, goal, *, exc
         if not row:
             return []
         result = read_json(row['detail_json'])
-        whole_count = min(3 if len(items) == 1 else 6,
+        whole_count = min(6,
                           (limits['max_requests'] - result['requests']) // REQUESTS_PER_SOURCE)
         max_unit_cost = (REQUESTS_PER_SOURCE * config.request_cost_aed
             + config.mib_cost_aed * Decimal(BYTES_PER_SOURCE + MAX_IMAGE_BYTES) / BYTES_PER_SOURCE)

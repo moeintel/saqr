@@ -141,14 +141,20 @@ export function fitCommandBuyerActions(viewport){
  const anchors=viewport.dataset.agentView==='workspace'&&panel?[panel]:[...viewport.querySelectorAll('.staff-badge')];
  const bottoms=anchors.map(node=>node.getBoundingClientRect().bottom).filter(Number.isFinite);
  if(!bottoms.length)return;
- const zoom=body.currentCSSZoom||1,rail=body.parentElement,top=rail?.getBoundingClientRect().top;
+ const zoom=body.currentCSSZoom||1,rail=body.parentElement;
  const anchorBottom=Math.max(...bottoms),team=viewport.closest?.('.command-specialists'),teamBounds=team?.getBoundingClientRect?.();
  // Sticky containment includes the team's lower margins; reserve them plus the gap.
  if(viewport.dataset.agentView==='workspace'){
+  const entryBounds=entry.getBoundingClientRect?.(),panelBounds=panel?.getBoundingClientRect?.();
+  rail?.style?.setProperty('--buyer-start-offset',`${Math.max(0,((panelBounds?.top??0)-(entryBounds?.top??0))/zoom)}px`);
   const margin=teamBounds&&typeof getComputedStyle==='function'?Number.parseFloat(getComputedStyle(team).marginBottom)||0:0;
   const end=teamBounds?teamBounds.bottom+margin*zoom:entry.getBoundingClientRect?.().bottom??anchorBottom;
   rail?.style?.setProperty('--buyer-bottom-clearance',`${Math.max(8,(end-anchorBottom)/zoom+8)}px`);
- }else rail?.style?.removeProperty?.('--buyer-bottom-clearance');
+ }else{
+  rail?.style?.removeProperty?.('--buyer-start-offset');
+  rail?.style?.removeProperty?.('--buyer-bottom-clearance');
+ }
+ const top=rail?.getBoundingClientRect().top;
  const edge=Math.min(anchorBottom-8*zoom,(top??Infinity)+360*zoom),total=Number(body.dataset.totalActions);
  rows.forEach(row=>{row.hidden=false;});
  const fullBottom=rows.at(-1).getBoundingClientRect().bottom;
@@ -161,7 +167,7 @@ export function fitCommandBuyerActions(viewport){
   row.hidden=full;
   if(!full){cursor+=row.getBoundingClientRect().height;visible++;}
  }
- count.textContent=`${visible} of ${total} cases with an action`;
+ count.textContent=`${visible} of ${total} actions`;
 }
 export function layoutAgentOrbit(viewport){
  const board=viewport?.querySelector('.agent-orbit');

@@ -604,11 +604,11 @@ function renderBuyerActions(cases, savedSearch, error) {
   const preview=[...attention.slice(0,ready.length?5:6),...ready].slice(0,6);
   const rows=preview.map(({item,kind,state,label:action})=>`
     <li class="command-buyer-row">
-      <div class="command-buyer-case"><span>${escape(item.display_reference||item.id.slice(-8).toUpperCase())}</span><strong>${escape(currentTitle(item))}</strong></div>
-      <span class="command-buyer-state" data-kind="${kind}">${escape(state)}</span>
-      <button type="button" class="text-button command-buyer-action" data-case="${escape(item.id)}" data-command-handoff aria-label="${escape(action)}: ${escape(currentTitle(item))}">${escape(action)} <span aria-hidden="true">→</span></button>
+      <div class="command-buyer-case"><strong title="${escape(currentTitle(item))}">${escape(currentTitle(item))}</strong></div>
+      <span class="command-buyer-state" data-kind="${kind}" title="${escape(state)}"><span class="command-buyer-reference">${escape(item.display_reference||item.id.slice(-8).toUpperCase())}</span> · ${escape(({reply:'Supplier reply',brief:'Brief',decision:'Decision',exception:'Needs attention'})[kind]||state)}</span>
+      <button type="button" class="text-button command-buyer-action" data-case="${escape(item.id)}" data-command-handoff aria-label="${escape(action)}: ${escape(currentTitle(item))}">Review <span aria-hidden="true">→</span></button>
     </li>`).join('');
-  const count=`<small data-buyer-count ${actions.length>preview.length?'':'hidden'}>${preview.length} of ${actions.length} cases with an action</small>`;
+  const count=`<small data-buyer-count ${actions.length>preview.length?'':'hidden'}>${preview.length} of ${actions.length} actions</small>`;
   return `<section class="command-buyer-actions command-topbar" aria-labelledby="command-cases-heading">
     <header class="command-buyer-heading"><h2 id="command-cases-heading">Buyer actions</h2><button class="text-button" type="button" data-action="all-cases">All cases <span aria-hidden="true">↗</span></button></header>
     ${savedSearch}

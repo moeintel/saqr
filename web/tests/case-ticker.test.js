@@ -71,7 +71,7 @@ test('Command prioritizes buyer actions and preserves access to the full registe
  assert.match(list,/Review the brief/);
  assert.match(list,/data-case="ready"[^>]+Review decision/);
  assert.doesNotMatch(list,/data-case="stopped"/);
- assert.match(html,/6 of 12 cases with an action/);
+ assert.match(html,/6 of 12 actions/);
  assert.match(html,/data-action="all-cases">All cases/);
  const scenario=renderSourcingDesk([],{mode:'scenario'}),scenarioList=scenario.match(/id="command-current-cases"[\s\S]*?<\/nav>/)[0];
  assert.equal((scenarioList.match(/data-desk-case="scenario-/g)||[]).length,10);

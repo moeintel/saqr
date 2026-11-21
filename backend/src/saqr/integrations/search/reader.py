@@ -179,8 +179,10 @@ class ControlledPageReader:
                 return {'response_bytes': len(raw), 'photo_error': 'Publisher restricts retention of this image'}
             try:
                 photo = photo_thumbnail(bytes(raw), content_type, max_bytes=byte_limit)
-            except (OSError, ValueError):
-                return {'response_bytes': len(raw), 'photo_error': 'Supplier response was not a usable product image'}
+            except (OSError, ValueError) as exc:
+                reason = str(exc) if isinstance(exc, ValueError) else 'Image could not be decoded'
+                return {'response_bytes': len(raw), 'photo_error': 'Supplier image rejected: ' + reason[:160],
+                        'photo_alternative_allowed': True}
             return {'response_bytes': len(raw), 'photo': photo}
         if kind == 'directory_certificate':
             source = extract_certificate(bytes(raw), url=url, **directory)

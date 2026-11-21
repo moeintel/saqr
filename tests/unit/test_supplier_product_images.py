@@ -42,3 +42,14 @@ def test_general_production_marketing_is_not_delivery_coverage():
           'one point of contact.')
     assert 'delivery' not in supplier_facts('',text)
     assert 'delivery' not in supplier_facts('<footer><p>Do you deliver across UAE?</p></footer>','')
+
+
+def test_image_alternative_is_distinct_bounded_and_still_first_party():
+    from saqr.integrations.search.supplier_preview import product_images
+    page = ('<img alt="Branded mugs" src="/uploads/mugs.jpg">'
+            '<img alt="Branded mugs" src="/storage/mugs.jpg">'
+            '<img alt="Ceramic mugs" src="https://cdn.example/mugs.webp">'
+            '<img alt="Ceramic mugs" src="/ceramic-mugs.webp">'
+            '<img alt="Coffee mugs" src="/coffee-mugs.webp">')
+    assert product_images(page,'https://supplier.example/mugs',terms=['mugs']) == [
+        'https://supplier.example/uploads/mugs.jpg','https://supplier.example/ceramic-mugs.webp']
