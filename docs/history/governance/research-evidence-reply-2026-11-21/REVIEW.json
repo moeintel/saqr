@@ -34,7 +34,7 @@
   "verification": {
     "focused": "43 passed; native current source pages, zero paid budget, no collection, changed/revoked support and excluded model history",
     "web": "1294 passed; syntax and production build passed",
-    "backend": "Pending complete final suite",
+    "backend": "3589 passed, 2 skipped, 10 warnings; complete active tests directory, four workers, 417.43 seconds",
     "live": "Pending normal same-case test after final merge"
   },
   "test_execution_note": "The first broad backend run was deliberately stopped after 593 passes when review identified an older single-scope compatibility case. A focused regression covers that correction; the full final run uses the corrected source.",
