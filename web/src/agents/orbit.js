@@ -141,8 +141,15 @@ export function fitCommandBuyerActions(viewport){
  const anchors=viewport.dataset.agentView==='workspace'&&panel?[panel]:[...viewport.querySelectorAll('.staff-badge')];
  const bottoms=anchors.map(node=>node.getBoundingClientRect().bottom).filter(Number.isFinite);
  if(!bottoms.length)return;
- const zoom=body.currentCSSZoom||1,top=body.parentElement?.getBoundingClientRect().top;
- const edge=Math.min(Math.max(...bottoms)-8*zoom,(top??Infinity)+360*zoom),total=Number(body.dataset.totalActions);
+ const zoom=body.currentCSSZoom||1,rail=body.parentElement,top=rail?.getBoundingClientRect().top;
+ const anchorBottom=Math.max(...bottoms),team=viewport.closest?.('.command-specialists'),teamBounds=team?.getBoundingClientRect?.();
+ // Sticky containment includes the team's lower margins; reserve them plus the gap.
+ if(viewport.dataset.agentView==='workspace'){
+  const margin=teamBounds&&typeof getComputedStyle==='function'?Number.parseFloat(getComputedStyle(team).marginBottom)||0:0;
+  const end=teamBounds?teamBounds.bottom+margin*zoom:entry.getBoundingClientRect?.().bottom??anchorBottom;
+  rail?.style?.setProperty('--buyer-bottom-clearance',`${Math.max(8,(end-anchorBottom)/zoom+8)}px`);
+ }else rail?.style?.removeProperty?.('--buyer-bottom-clearance');
+ const edge=Math.min(anchorBottom-8*zoom,(top??Infinity)+360*zoom),total=Number(body.dataset.totalActions);
  rows.forEach(row=>{row.hidden=false;});
  const fullBottom=rows.at(-1).getBoundingClientRect().bottom;
  count.hidden=total===rows.length&&fullBottom<=edge-1;
