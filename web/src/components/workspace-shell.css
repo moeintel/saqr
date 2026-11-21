@@ -136,7 +136,8 @@
 @media screen {
   #app.workspace-frame {container-type:inline-size}
   #app.workspace-frame:not(.project-frame):has(
-    :is(#secondary-workspace,#introduction-workspace,#case-workspace):not([hidden]),
+    :is(#secondary-workspace,#introduction-workspace):not([hidden]),
+    #workspace-content > #case-workspace:not([hidden]),
     #desk-workspace:not([hidden]) .agent-orbit-viewport[data-agent-view="workspace"]
       #agent-new-conversation-slot:not([hidden]) .explore-chat-first
   ) {--workspace-canvas-width:1040px}

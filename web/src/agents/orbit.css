@@ -261,8 +261,8 @@ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .age
 .agent-orbit svg,.agent-orbit svg *{pointer-events:none!important}
 
 /* Existing badge inspectors remain reachable inside the inline workspace. */
-html[data-agent-focus=true] .command-specialists:has(>.agent-orbit-viewport) .command-agent-panel:has(.workspace-inspector:not([hidden]))>#command-agent-content{display:none}
-html[data-agent-focus=true] .command-specialists:has(>.agent-orbit-viewport) .workspace-support:has(.workspace-inspector:not([hidden])){display:grid;max-height:calc(100% - 27px);overflow:auto;align-content:start}
+html[data-agent-focus=true] .command-home:has(.agent-orbit-viewport) .command-agent-panel:has(.workspace-inspector:not([hidden]))>#command-agent-content{display:none}
+html[data-agent-focus=true] .command-home:has(.agent-orbit-viewport) .workspace-support:has(.workspace-inspector:not([hidden])){display:grid;max-height:calc(100% - 27px);overflow:auto;align-content:start}
 
 /* Keep the section heading close to the final aligned specialist board. */
 .command-specialists>.command-panel-head{max-width:1100px;margin-inline:auto;margin-bottom:6px;padding-bottom:4px;align-items:center;gap:16px}

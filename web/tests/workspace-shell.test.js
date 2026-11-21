@@ -29,7 +29,7 @@ test('one persistent header owns all global controls, with content actions retai
  assert.equal((shell.match(/data-workspace-theme/g)||[]).length,1);
  for(const content of [renderSourcingDesk([]),renderIntroduction(),renderUsageWorkspace({roles:['buyer']}),renderSettingsCenter({section:'appearance'}),...['cases','suppliers','quotations','knowledge'].map(p=>renderPortfolioWorkspace(p))])assert.doesNotMatch(content,/data-workspace-theme|data-workspace-profile|<h1/);
  for(const path of ['index.html','ai-project/index.html']){const html=read(path);assert.equal((html.match(/id="workspace-header"/g)||[]).length,1);assert.equal((html.match(/id="workspace-navigation"/g)||[]).length,1);assert.match(html,/workspace-shell.css/);}
- assert.match(renderSourcingDesk([]),/<h2 id="command-cases-heading">Buyer actions<\/h2>/);
+ assert.match(renderSourcingDesk([]),/<h2 class="command-section-title" id="command-cases-heading">Buyer actions<\/h2>/);
 });
 test('both workspace shells share the Strata display font for titles and section headings',()=>{
  const stylesheets=['index.html','ai-project/index.html'].map(path=>read(path).match(/href="([^"]+workspace-shell\.css[^"]*)"/)?.[1]);
