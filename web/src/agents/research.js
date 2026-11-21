@@ -278,7 +278,7 @@ function renderExploreOnline(data,values) {
     <p role="status" data-approved-crawl-status>Checking ${e(online.offer_sources.map(source=>source.name).join(', '))} within your approved limit.</p>
     <p class="small-note">Up to ${e(online.max_requests)} web requests · ${e(online.max_bytes / 1048576)} MiB</p>
   </div>`,{key:'research-online-auto'}) : '';
-  const offer=available && !autoStart ? renderMessage('research',values,`<form id="research-online-form" class="explore-chat-approval explore-approval-card">
+  const offer=available && !autoStart && !data.goal_first ? renderMessage('research',values,`<form id="research-online-form" class="explore-chat-approval explore-approval-card">
       <h3>${online.directory_catalogue?'Find retailers for':online.catalogue?'Search public catalogues for':'Search online for'} ${e(online.scope)}?</h3>
       <p>${sources?'I can check these additional public sources.':`I found no leads in the saved sources checked for ${e(online.area)}. I can check these public sources next.`}</p>
       ${online.directory_catalogue?'<p>I’ll check the mall’s public directory for brand-name watch retailers and follow up to four listings. Results come back here in chat. This uses Saqr’s crawler. No supplier messages are sent.</p>':online.catalogue?'<p>Saqr reads the listed supplier catalogues and follows relevant product links on those sites. This uses no search API and sends no messages to suppliers.</p>':''}
@@ -318,6 +318,9 @@ function renderWebSearch(data,values) {
 function renderPublicSearchNextStep(data) {
   const online = data.research_online;
   const discovery = data.research_web_search;
+  if(data.goal_first&&online?.status==='available'&&online.automatic!==true){
+    return '<div class="research-public-next"><p>Online checks are waiting for current case limits. Review Working limits above.</p></div>';
+  }
   if (discovery || !data.research_browser_search || online?.sources?.length
       || online?.status === 'running' || (online?.status === 'available' && online.max_requests)) {
     return '';

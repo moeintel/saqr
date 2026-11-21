@@ -1,5 +1,13 @@
 # Saqr implementation status
 
+## Unified Research intent and workspace audit · 21 November 2026
+
+The language model correctly recognized an indirect sourcing request, but the interface treated its result only as a suggested topic. Validated sourcing intent now continues through the same existing native case-opening path as a direct request. Exact wording and the owner-private conversation persist; an attached sourcing request renders once. Failed saves retain the conversation for explicit continuation. Casual intent opens no case or search. The language prompt no longer describes Research as a separate chat-only product; ambiguous greetings default to English and explicit language preferences take precedence. Original recorded replies remain preserved.
+
+Connections reports actual online setup and current case checks instead of repeating the global cupcake pilot. The specialist panel shares the roster width; chat height, supplier comparison presentation and right-side controls remain. Normal goal-first cases keep missing online limits in the right panel instead of showing the legacy online approval form in chat. Native source/permission/expiry/accounting gates and buyer-controlled supplier sending remain binding.
+
+The normal development launcher verifies published main against origin/main, fast-forwards only a clean main checkout and refuses unmerged, dirty, unpublished or unverifiable source without overwriting work. Existing runtime selection and ownership/shutdown controls remain. [Scope, audit checks and verification](history/governance/research-entry-audit-2026-11-21/REVIEW.json).
+
 ## Local startup after an unclean exit · 21 November 2026
 
 The stopped confirmed workspace retained `accepting` after its owner exited. Its factory then refused startup before the API shutdown handler could be installed. The API also lacked a terminal hang-up handler. The local startup guard now holds an OS lock for the selected API, checks prior execution-owner proofs inside the native control transaction and closes dispatch before opening the factory. A live owner or missing active-owner proof prevents takeover. Interrupted operations, leases, charges, receipts, limits and case data are not reconciled or reset. A terminal hang-up follows the native finite shutdown path; failed startup still leaves the selected workspace paused.

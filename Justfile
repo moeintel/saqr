@@ -20,18 +20,7 @@ dev:
     stop_file="$run_dir/stop.requested"
     mkdir -p "$run_dir"
 
-    echo "Checkout: $root"
-    branch="$(git -C "$root" branch --show-current)"
-    revision="$(git -C "$root" rev-parse --short HEAD)"
-    echo "Revision: ${branch:-detached} @ $revision"
     buyer_workspace="${SAQR_LOCAL_BUYER_WORKSPACE:-}"
-    if [[ -n "$buyer_workspace" ]]; then
-        echo "Workspace: $buyer_workspace (confirmed local buyer store)"
-        echo "Web source: $root/web/src"
-        echo "Background workers: disabled for this workspace"
-    else
-        echo "Workspace: ${SAQR_DATABASE_PATH:-$root/var/saqr.db} (native store)"
-    fi
 
     require_free_port() {
         local port="$1" listener
@@ -74,6 +63,16 @@ dev:
     refuse_duplicate "$api_pid_file" "saqr-api" "API"
     refuse_duplicate "$worker_pid_file" "saqr-worker" "worker"
     require_free_port 4310
+    python3 "$root/scripts/dev_source.py"
+    echo "Checkout: $root"
+    echo "Revision: main @ $(git -C "$root" rev-parse --short HEAD) (verified origin/main)"
+    if [[ -n "$buyer_workspace" ]]; then
+        echo "Workspace: $buyer_workspace (confirmed local buyer store)"
+        echo "Web source: $root/web/src"
+        echo "Background workers: disabled for this workspace"
+    else
+        echo "Workspace: ${SAQR_DATABASE_PATH:-$root/var/saqr.db} (native store)"
+    fi
     rm -f "$stop_file"
 
     api_pid=""

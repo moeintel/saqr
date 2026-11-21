@@ -689,11 +689,14 @@ def create_app(
             "configured": not isinstance(flow.search, DisabledSearchAdapter),
         }
         if isinstance(flow.search, SupplierIndexAdapter):
+            from saqr.integrations.search.tavily import api_key
             _, config = flow.search.index.configuration()
             search.update(
                 configured=config.enabled or flow.search.fixture,
                 mode="fixture_index" if flow.search.fixture else "local_index",
                 scope={"purchase": config.purchase, "area": config.area},
+                public_pages_enabled=config.case_online_collection,
+                web_discovery_configured=config.case_web_pages and api_key() is not None,
             )
         return {
             "status": "ok",

@@ -22,11 +22,6 @@
 
   /* Tabs, specialist header and content share the parent column edges. */
   #workspace #workspace-content #command-agent-panel { width:100%;max-width:none;margin-inline:auto; }
-  @media (min-width:1100px) {
-    #workspace #workspace-content .agent-orbit-viewport[data-agent-view=workspace] > #command-agent-panel {
-      width:80%;
-    }
-  }
   #workspace #workspace-content #command-agent-panel .agent-lobby-masthead { position:static;top:auto;z-index:auto; }
   #workspace #workspace-content .agent-conversation-lobby {
     --agent-portrait-width:80px;--agent-portrait-height:94px;

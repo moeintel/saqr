@@ -15,10 +15,11 @@ const limits = {
   comparison: { can: 'Reads offers, checks figures and identifies missing terms.', buyer: 'You choose the supplier. Awards, purchases, payments and signatures stay yours.', actions: ['compare_offers'] },
 };
 
-function casePublicSearch(online) {
+function casePublicSearch(online, record) {
   if (!online) return null;
   const state = {
-    available: online.max_requests ? 'Public check available' : 'Collection allowance used',
+    available: record?.goal_first&&online.automatic!==true ? 'Case limits need review'
+      : online.max_requests ? 'Public check available' : 'Collection allowance used',
     running: 'Checking public sources',
     completed: 'Public sources checked',
     partial: 'Public check incomplete',
@@ -50,15 +51,15 @@ export function badgeConnections(health = {}, stage=null) {
   const ai=stage==='research'&&readiness?.blockers?.[0]?.code==='budget_uncertain' ? null : readiness;
   const search=health.search;
   const local=['local_index','fixture_index'].includes(search?.mode);
-  const scope=[search?.scope?.purchase,search?.scope?.area].filter(Boolean).join(' · ');
   const mailbox = health.mailbox === 'sandbox' ? 'Test only' : 'Status unavailable';
   return {
     model: { title: 'AI assistance', short: 'AI', state: ai?.label || health.execution_blocker?.title || (health.model_configured===true?'Provider set up':setup(health.model_configured)), tone: ai?.can_send===true?'connected':'limited', text: ai?.blockers?.[0]?.detail || health.execution_blocker?.detail || (health.model_configured===false?'No AI provider is connected. You can save your request for later.':'Open the case to check current AI permission and allowance.') },
-    search: casePublicSearch(health.research_online) || caseSavedSearch(health.research_case) || (local ? {
-      title: 'Supplier index', short: 'Index', tone: 'limited',
-      state: search.configured ? (search.mode==='fixture_index'?'Local demo only':'Local index only') : 'Disabled',
-      scope,
-      text: 'Search is limited to retained index records. Live web search is off.',
+    search: casePublicSearch(health.research_online,health.research_case) || caseSavedSearch(health.research_case) || (local ? {
+      title: 'Supplier research', short: 'Index', tone: 'limited',
+      state: search.configured ? (search.mode==='fixture_index'?'Local demo only':'Saved knowledge first') : 'Disabled',
+      scope: search.mode==='fixture_index'?'Recorded fixtures only':search.web_discovery_configured
+        ? 'Online · within case limits' : search.public_pages_enabled ? 'Supplier pages · within case limits' : 'Online setup required',
+      text: 'Research checks saved cases, the supplier directory and the public index first. Online discovery and page checks require current setup, permissions and case limits. The configured pilot topic is not the scope of a new conversation.',
     } : search?.provider==='replay' ? {
       title: 'Search replay', short: 'Replay', state: 'Recorded results only', tone: 'limited',
       text: 'Development replay uses recorded responses. Live web search is off.',

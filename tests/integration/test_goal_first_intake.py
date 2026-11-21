@@ -367,7 +367,8 @@ def test_local_fixture_intake_saves_text_without_dispatch(tmp_path):
         _, config = app.state.flow.search.index.configuration()
         assert status['local_fixture_intake'] is True
         assert status['search'] == {'configured': True, 'provider': 'supplier_index', 'mode': 'fixture_index',
-                                    'scope': {'purchase': config.purchase, 'area': config.area}}
+                                    'scope': {'purchase': config.purchase, 'area': config.area},
+                                    'public_pages_enabled': False, 'web_discovery_configured': False}
         payload = {'goal': 'Find suppliers for branded cupcakes', 'request_key': 'cupcakes',
                    'entry_intent': 'specialist_task', 'entry_capability': 'research'}
         response = local.post('/api/sourcing-tasks', json={**payload, 'has_initial_attachments': True,
