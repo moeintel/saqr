@@ -418,7 +418,7 @@ function renderResearchSources(data, id = "research-sources") {
   }
   const sourceGroups=new Map();
   for(const source of publicSources){const label=source.item||online.scope||'Checked sources';if(!sourceGroups.has(label))sourceGroups.set(label,[]);sourceGroups.get(label).push(source);}
-  const itemOrder=data.research_web_search?.items||[];
+  const itemOrder=(data.research_web_search?.items||[]).map(entry=>entry.item);
   const groupOrder=item=>{const position=itemOrder.indexOf(item);return position<0?Number.MAX_SAFE_INTEGER:position;};
   const incomplete=(online?.checks||[]).filter(check=>!['completed','saved'].includes(check.status)).length;
   return `<section id="${id}" class="sheet-view explore-section" data-sheet-view>
