@@ -608,11 +608,11 @@ function renderBuyerActions(cases, savedSearch, error) {
       <span class="command-buyer-state" data-kind="${kind}">${escape(state)}</span>
       <button type="button" class="text-button command-buyer-action" data-case="${escape(item.id)}" data-command-handoff aria-label="${escape(action)}: ${escape(currentTitle(item))}">${escape(action)} <span aria-hidden="true">→</span></button>
     </li>`).join('');
-  const count=actions.length>preview.length?`<small>${preview.length} of ${actions.length} cases with an action</small>`:'';
+  const count=`<small data-buyer-count ${actions.length>preview.length?'':'hidden'}>${preview.length} of ${actions.length} cases with an action</small>`;
   return `<section class="command-buyer-actions command-topbar" aria-labelledby="command-cases-heading">
     <header class="command-buyer-heading"><h2 id="command-cases-heading">Buyer actions</h2><button class="text-button" type="button" data-action="all-cases">All cases <span aria-hidden="true">↗</span></button></header>
     ${savedSearch}
-    <div class="command-buyer-list">${rows?`<ul id="command-current-cases" aria-label="Cases with buyer actions">${rows}</ul>${count}`:
+    <div class="command-buyer-list" data-total-actions="${actions.length}">${rows?`<ul id="command-current-cases" aria-label="Cases with buyer actions">${rows}</ul>${count}`:
       `<p>${error?'Saved cases unavailable. Retry loading above.':cases.length?'No buyer actions are pending.':'No saved cases yet.'}</p>`}</div>
   </section>`;
 }
