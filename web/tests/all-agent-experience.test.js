@@ -17,7 +17,7 @@ test('every specialist has a clear workspace method and a native architecture de
   const guideGroup=agent.stage==='comparison'?'commercial':agent.stage==='qualification'?'research':agent.stage;
   assert.ok(settings.includes(`agent=${guideGroup}&amp;mode=architecture`));
  }
- assert.match(renderAgentPanel([],'brief'),/class="agent-command-back"[^>]*data-desk-agent="all"/);assert.match(renderAgentPanel([],'brief'),/agent-back-icon/);assert.match(renderAgentPanel([],'brief'),/Return to Command/);
+ assert.match(renderAgentPanel([],'brief'),/class="command-workspace-heading"/);assert.doesNotMatch(renderAgentPanel([],'brief'),/agent-command-back|agent-back-icon|Return to Command/);
  assert.doesNotMatch(renderSettingsCenter({section:'architecture',roles:['buyer'],personal:{values:{}}}),/agent-guide-title/);
 });
 test('formatted replies remain inert and support short paragraphs, emphasis and numbered questions',()=>{

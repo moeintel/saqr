@@ -262,8 +262,8 @@ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .age
 .agent-orbit svg,.agent-orbit svg *{pointer-events:none!important}
 
 /* Existing badge inspectors remain reachable inside the inline workspace. */
-html[data-agent-focus=true] .command-home:has(.agent-orbit-viewport) .command-agent-panel:has(.workspace-inspector:not([hidden]))>#command-agent-content{display:none}
-html[data-agent-focus=true] .command-home:has(.agent-orbit-viewport) .workspace-support:has(.workspace-inspector:not([hidden])){display:grid;max-height:calc(100% - 27px);overflow:auto;align-content:start}
+html[data-agent-focus=true] .command-home:has(.agent-orbit-viewport) .command-agent-panel:has(.workspace-inspector:not([hidden]))>.command-workspace-body>#command-agent-content{display:none}
+html[data-agent-focus=true] .command-home:has(.agent-orbit-viewport) .workspace-support:has(.workspace-inspector:not([hidden])){display:grid;align-content:start}
 
 /* Keep the section heading close to the final aligned specialist board. */
 .command-specialists>.command-panel-head{max-width:1100px;margin-inline:auto;margin-bottom:6px;padding-bottom:4px;align-items:center;gap:16px}
@@ -287,11 +287,11 @@ html[data-visual-style][data-appearance] .editorial-v2 .command-home>.command-ma
 .command-home[data-search-active=false]>.command-entry>.command-buyer-actions.command-topbar::before{
   inset-block:2px 0;
   inset-inline-start:auto;
-  inset-inline-end:calc(-12px * var(--team-tools-scale));
+  inset-inline-end:calc(var(--command-column-gap) * var(--team-tools-scale) / -2);
   background:linear-gradient(var(--command-section-rule),var(--command-section-rule)) center / 1px calc(100% - 12px) no-repeat;
 }
 .command-home[data-search-active=false]>.command-entry>.command-buyer-actions.command-topbar::after{
-  content:"";position:absolute;inset-inline-end:calc(-12px * var(--team-tools-scale) - 2px);inset-block-start:0;
+  content:"";position:absolute;inset-inline-end:calc(var(--command-column-gap) * var(--team-tools-scale) / -2 - 2px);inset-block-start:0;
   inline-size:5px;block-size:5px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--saqr-logo-mark) 45%,var(--paper));transform:rotate(45deg);pointer-events:none;
 }
 .command-home>.command-map-heading::before{

@@ -51,7 +51,7 @@ test('inline agent panel reuses the saved case host without a second launcher',(
  const html=renderSourcingDesk([],{agent:'research',agentCase:true});
  assert.match(html,/id="agent-open-case-slot" class="agent-open-case-slot"><\/div>/);
  assert.doesNotMatch(html,/agent-direct-form/);
- assert.match(html,/Return to Command/);
+ assert.match(html,/class="command-workspace-heading"/);
  assert.match(renderAgentPanel([],'all'),/hidden/);
  const themed=renderAgentPanel([],'brief',{agent_personas:{brief:'gen-2'}});
  assert.match(themed,/saqr-reem-workspace-v2.webp/);

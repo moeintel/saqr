@@ -163,9 +163,9 @@ const savedWorkTarget=(agent,unavailable=false)=>agent.current?.item?.id&&!unava
  ? `data-case="${e(agent.current.item.id)}" data-view="agent-${agent.stage}"`
  : `data-agent-existing="${agent.stage}"`;
 
-export function renderAgentBadge(agent,{preferences={},health={},selected=false,unavailable=false,figuresUnavailable=unavailable,detail=null,record=null}={},job=''){
+export function renderAgentBadge(agent,{preferences={},health={},selected=false,toggle=false,unavailable=false,figuresUnavailable=unavailable,detail=null,record=null}={},job=''){
  const work=badgeWork(agent,unavailable),connection=badgeConnectionSummary(agent.stage,health);
- const open=`data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-current="${selected}"`;
+ const open=`data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-current="${selected}"${toggle?` aria-expanded="${selected}"`: ''}`;
  const stamp=agent.current?.step.updated_at||agent.current?.item.updated_at;
  const mode=modeName(work.mode);
  const index=stages.indexOf(agent.stage),step=({brief:"Lead",research:"Explore",comparison:"Compare",outreach:"Engage"})[agent.stage];
@@ -177,7 +177,7 @@ export function renderAgentBadge(agent,{preferences={},health={},selected=false,
  <div class="badge-detail-row"><button type="button" class="badge-work" ${savedWorkTarget(agent,unavailable)} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" data-badge-popout="autonomy" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span></span></button></div>
  <div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" data-badge-popout="connections" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div>
  <span class="badge-rail-state">${statusIcon(work.label)}<span>${e(work.label)}</span></span>
- <button type="button" class="badge-launch" ${open} aria-label="${selected?'Current':'Open'} ${e(agent.name)} workspace"></button></article>`;
+ <button type="button" class="badge-launch" ${open} aria-label="${selected?(toggle?'Close':'Current'):'Open'} ${e(agent.name)} workspace"></button></article>`;
 }
 
 const modeName=mode=>mode===null?'Set per case':mode===0?'Paused':mode===1?'Prepare only':'Within limits';

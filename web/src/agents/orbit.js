@@ -134,10 +134,15 @@ export function fitCommandCasePreview(viewport){
 // Headings share an edge; the buyer surface shares the Lead's top and fleet bottom.
 export function fitCommandBuyerActions(viewport){
  const entry=viewport.closest?.('.command-entry'),body=entry?.querySelector?.('.command-buyer-list');
- if(body?.dataset?.totalActions===undefined||entry.closest?.('.command-home')?.dataset.searchActive==='true')return;
+ if(body?.dataset?.totalActions===undefined)return;
  const rail=entry.querySelector('.command-buyer-actions'),surface=entry.querySelector('.command-buyer-body');
+ if(!rail||!surface)return;
+ // Scale the authored card as a unit rather than squeezing its controls and rows.
+ const railZoom=rail.currentCSSZoom||1,availableWidth=rail.getBoundingClientRect().width/railZoom||rail.clientWidth;
+ if(availableWidth&&surface.offsetWidth)surface.style.setProperty('--buyer-scale',String(availableWidth/surface.offsetWidth));
+ if(entry.closest?.('.command-home')?.dataset.searchActive==='true')return;
  const badges=[...viewport.querySelectorAll('.staff-badge')],bottoms=badges.map(node=>node.getBoundingClientRect().bottom).filter(Number.isFinite);
- if(!rail||!surface||!bottoms.length)return;
+ if(!bottoms.length)return;
  const rows=[...body.querySelectorAll('.command-buyer-row')],count=surface.querySelector('[data-buyer-count]');
  const zoom=body.currentCSSZoom||1;
  const lead=badges.find(node=>node.dataset.agentStage==='brief');
@@ -146,7 +151,7 @@ export function fitCommandBuyerActions(viewport){
   const naturalTop=surface.getBoundingClientRect().top-offset*zoom;
   surface.style.setProperty('--buyer-body-offset',`${Math.max(0,(lead.getBoundingClientRect().top-naturalTop)/zoom)}px`);
  }
- rail.style.setProperty('--buyer-panel-height',`${Math.max(0,(Math.max(...bottoms)-rail.getBoundingClientRect().top)/zoom)}px`);
+ rail.style.setProperty('--buyer-panel-height',`${Math.max(0,(Math.max(...bottoms)-rail.getBoundingClientRect().top)/railZoom)}px`);
  if(!rows.length||!count)return;
  rows.forEach(row=>{row.hidden=false;});
  const total=Number(body.dataset.totalActions),edge=surface.getBoundingClientRect().bottom-1;
@@ -167,7 +172,8 @@ export function layoutAgentOrbit(viewport){
  if(!board||!viewport.clientWidth)return;
  // Equal half-perimeters start together at the top centre and meet at the bottom.
  // Reuse the canvas resize lifecycle so the outline follows growing workspace content.
- const panel=viewport.closest?.('.command-home')?.querySelector?.('.command-agent-panel')||viewport.querySelector('.command-agent-panel');
+ const workspace=viewport.closest?.('.command-home')?.querySelector?.('.command-agent-panel')||viewport.querySelector('.command-agent-panel');
+ const panel=workspace?.querySelector?.('.command-workspace-body')||workspace;
  if(panel?.clientWidth>14&&panel.clientHeight>14){
   const mid=panel.clientWidth/2,bottom=panel.clientHeight-1;
   for(const path of panel.querySelectorAll('.agent-panel-outline-light')){

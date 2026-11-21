@@ -4,11 +4,12 @@ import {fitCommandBuyerActions,fitCommandCasePreview,orbitGeometry,renderAgentOr
 import {agentPortfolio,renderSourcingDesk} from '../src/cases/desk.js';
 import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
 
-test('workspace outline traces equal opposite sides and follows panel resizing',()=>{
+test('workspace outline follows the framed body below its section heading and resizes symmetrically',()=>{
  const paths=['left','right'].map(side=>({dataset:{outlineSide:side},setAttribute(key,value){this[key]=value;}}));
  const panel={clientWidth:876,clientHeight:509,querySelectorAll:()=>paths};
  const board={dataset:{},style:{setProperty(){}},querySelector:()=>null,querySelectorAll:()=>[]};
- const frame={clientWidth:876,querySelector:selector=>selector==='.command-agent-panel'?panel:board};
+ const workspace={clientWidth:1200,clientHeight:1600,querySelector:selector=>{assert.equal(selector,'.command-workspace-body');return panel;}};
+ const frame={clientWidth:876,querySelector:selector=>selector==='.command-agent-panel'?workspace:board};
  for(const [width,height] of [[876,509],[340,620],[1100,940],[876,700]]){
   panel.clientWidth=width;panel.clientHeight=height;frame.clientWidth=width;layoutAgentOrbit(frame);
   const [left,right]=paths.map(p=>p.d.match(/[\d.]+/g).map(Number));
@@ -328,11 +329,11 @@ test('case frame aligns both fleet edges, fits whole rows and restores them afte
 });
 
 test('buyer surface aligns to Lead and fleet edges without drift and fits complete rows through resizing',()=>{
- let top=50,bottom=400,total='9',searchActive='false',focused=0,rowHeight=61,height,offset=0;
+ let top=50,bottom=400,total='9',searchActive='false',focused=0,rowHeight=61,height,offset=0,compositionScale=1;
  const rows=Array.from({length:6},(_,i)=>({hidden:false,contains(node){return node===this;},getBoundingClientRect:()=>({top:100+offset*body.currentCSSZoom+i*rowHeight,bottom:100+offset*body.currentCSSZoom+(i+1)*rowHeight,height:rowHeight})}));
  const count={hidden:false,textContent:'',getBoundingClientRect:()=>({height:24})};
- const rail={style:{setProperty:(key,value)=>{assert.equal(key,'--buyer-panel-height');height=value;}},getBoundingClientRect:()=>({top:20})};
- const surface={style:{getPropertyValue:()=>String(offset),setProperty:(key,value)=>{assert.equal(key,'--buyer-body-offset');offset=parseFloat(value);}},getBoundingClientRect:()=>({top:50+offset*body.currentCSSZoom,bottom}),querySelector:s=>s==='[data-buyer-count]'?count:{getBoundingClientRect:()=>({height:35})}};
+ const rail={clientWidth:260,style:{setProperty:(key,value)=>{assert.equal(key,'--buyer-panel-height');height=value;}},getBoundingClientRect:()=>({top:20})};
+ const surface={offsetWidth:260,style:{getPropertyValue:()=>String(offset),setProperty:(key,value)=>{if(key==='--buyer-scale')compositionScale=Number(value);else{assert.equal(key,'--buyer-body-offset');offset=parseFloat(value);}}},getBoundingClientRect:()=>({top:50+offset*body.currentCSSZoom,bottom}),querySelector:s=>s==='[data-buyer-count]'?count:{getBoundingClientRect:()=>({height:35})}};
  const body={dataset:{get totalActions(){return total;}},currentCSSZoom:1,querySelectorAll:()=>rows,querySelector:()=>count};
  const entry={ownerDocument:{activeElement:null},closest:()=>({dataset:{searchActive}}),querySelector:s=>s==='.command-buyer-list'?body:s==='.command-buyer-actions'?rail:s==='.command-buyer-body'?surface:{focus:o=>{assert.equal(o.preventScroll,true);focused++;}}};
  const frame={dataset:{agentView:'roster',agentLayout:'persistent'},closest:()=>entry,querySelectorAll:()=>[{dataset:{agentStage:'brief'},getBoundingClientRect:()=>({top,bottom})}]};
@@ -344,10 +345,18 @@ test('buyer surface aligns to Lead and fleet edges without drift and fits comple
  assert.equal(height,'580px');assert.ok(rows.every(r=>!r.hidden));assert.equal(count.hidden,true);
  bottom=370;fitCommandBuyerActions(frame);assert.equal(rows.filter(r=>!r.hidden).length,5);assert.equal(count.hidden,false,'reserve the register footer before hiding the remainder count');
  for(const zoom of [1,.75,1.2,1]){
-  body.currentCSSZoom=zoom;top=80;fitCommandBuyerActions(frame);fitCommandBuyerActions(frame);
+  body.currentCSSZoom=zoom;rail.clientWidth=260*zoom;top=80;fitCommandBuyerActions(frame);fitCommandBuyerActions(frame);
   assert.equal(surface.getBoundingClientRect().top,top,'repeat fitting and reading scales keep the surface on the Lead top');
-  assert.equal(parseFloat(height)*zoom+20,bottom,'the buyer bottom remains on the fleet bottom');
+  assert.equal(parseFloat(height)+20,bottom,'surface zoom never changes the outer fleet-height measurement');
+  assert.equal(compositionScale,zoom,'the whole authored card follows its available column width');
   assert.ok(rows.filter(r=>!r.hidden).every(r=>r.getBoundingClientRect().bottom<bottom-35));
  }
- searchActive='true';rows[0].hidden=true;fitCommandBuyerActions(frame);assert.equal(rows[0].hidden,true);
+ rail.getBoundingClientRect=()=>({top:20,width:260.25});fitCommandBuyerActions(frame);
+ assert.equal(compositionScale,260.25/260,'fractional columns fit without rounding the card past their edge');
+ rail.currentCSSZoom=.8;body.currentCSSZoom=.8;rail.getBoundingClientRect=()=>({top:20,width:208});fitCommandBuyerActions(frame);
+ assert.equal(compositionScale,1,'an inherited workspace zoom is excluded from the local card fit');
+ assert.equal(parseFloat(height)*.8+20,bottom);assert.equal(surface.getBoundingClientRect().top,top);
+ rail.currentCSSZoom=1;
+ searchActive='true';rows[0].hidden=true;rail.getBoundingClientRect=()=>({top:20,width:182});fitCommandBuyerActions(frame);
+ assert.equal(rows[0].hidden,true);assert.equal(compositionScale,.7,'saved-search mode retains proportional fitting without clipping its result rows');
 });
