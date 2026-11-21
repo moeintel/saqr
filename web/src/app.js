@@ -886,11 +886,11 @@ async function startResearchRequest(form, button, message, files=[]) {
   researchConversationLoad+=1;
   const caseId=form.id==='research-fresh-form'?state.current.id:null;
   const layout=form.closest('.explore-chat-layout'), record=caseId?state.current:null;
-  const thread=researchConversation(caseId);
+  let thread=researchConversation(caseId);
   const confirmed=button?.value==='confirm-research-topic'?thread?.turns.at(-1):null;
   if(button?.value==='confirm-research-topic'&&!confirmed)return;
   // Keep the exact buyer wording. The native workflow owns scope and search authority.
-  const goal=confirmed?.message|| (researchRequestGoal(message)?message:'');
+  let goal=confirmed?.message|| (researchRequestGoal(message)?message:'');
   if(!goal) {
     await mutation(button,form,async()=>{
       const pending=layout.querySelector('[data-research-entry-pending]');
@@ -903,7 +903,14 @@ async function startResearchRequest(form, button, message, files=[]) {
         const result=await api.specialistMessage({capability:'research',message,
           conversation_id:thread?.id||null,case_id:caseId,request_key:form.dataset.chatRequest,
           terms_confirmed:true,use_model:state.health?.model_configured===true});
-        if(form.isConnected){finishResearchReply(form,layout,caseId,result);delete form.dataset.chatRequest;delete form.dataset.chatMessage;}
+        if(form.isConnected){
+          if(result.intent==='sourcing'&&!result.research_setup){
+            rememberResearchConversation(result.conversation);
+            thread=result.conversation;
+            goal=message;
+          } else finishResearchReply(form,layout,caseId,result);
+          delete form.dataset.chatRequest;delete form.dataset.chatMessage;
+        }
         if(result.research_setup&&caseId){await checkSavedResearch(caseId,result.research_setup);await refreshCurrent({deferCaseList:true});}
       } catch(error) {
         if(error.conversation&&form.isConnected){
@@ -914,7 +921,7 @@ async function startResearchRequest(form, button, message, files=[]) {
         throw error;
       } finally {pending.hidden=true;pending.replaceChildren();}
     },{conversation:true});
-    return;
+    if(!goal)return;
   }
   if(caseId) {
     await mutation(button,form,async()=>{
@@ -938,6 +945,8 @@ async function startResearchRequest(form, button, message, files=[]) {
     return;
   }
   let savedCaseId;
+  const field=form.elements.message||form.elements.description;
+  const nextDraft=field?.value&&field.value!==message?field.value:'';
   await mutation(button,form,async()=>{
     if(goal.length>4000)throw new Error('Keep your research request under 4,000 characters.');
     const viewport=researchViewport(layout),pending=layout.querySelector('[data-research-entry-pending]');
@@ -951,7 +960,14 @@ async function startResearchRequest(form, button, message, files=[]) {
       },{retain_conversation:true,...(thread?.id?{conversation_id:thread.id}:{})});
       if(savedCaseId){researchDraftConversation=null;try{window.sessionStorage.removeItem('saqr.researchConversation:'+state.session.principal.id);}catch{}}
       if(form.id==='agent-direct-form'&&state.page==='case')delete state.agentStartDrafts.research;
-    } catch(error){if(!savedCaseId)restoreChatDraft(draft,form);throw error;}
+      if(nextDraft&&savedCaseId===state.current?.id){
+        const next=document.querySelector('#research-fresh-form textarea');
+        if(next&&!next.value){next.value=nextDraft;markComposerUnsaved(next.form);sizeChatInput(next);}
+      }
+    } catch(error){
+      if(!savedCaseId){restoreChatDraft(draft,form);renderResearchIntakeTurns(layout,null);}
+      throw error;
+    }
     finally {pending.hidden=true;pending.replaceChildren();}
   });
   if(form.isConnected)(form.elements.message||form.elements.description)?.focus({preventScroll:true});

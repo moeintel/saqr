@@ -155,6 +155,18 @@ test('Explore shows the approved automatic crawl after the saved check without a
   assert.doesNotMatch(html, /id="research-online-form"|Review public source list/);
 });
 
+test('normal Research keeps missing public limits in the right panel instead of another chat approval',()=>{
+  const current={...data,goal_first:{},local_research_available:true,research_online:{...online,
+    status:'available',automatic:false,sources:[],max_requests:3,max_bytes:1048576,max_cost_aed:'0',
+    offer_sources:[{name:'Example Printer',url:lead.url}]}};
+  const html=renderResearch(current);
+  const chat=html.slice(0,html.indexOf('<aside class="agent-work-column'));
+  assert.doesNotMatch(chat,/id="research-online-form"|Search online for|Review Working limits above/);
+  assert.match(html,/Online checks are waiting for current case limits/);
+  const state=badgeConnections({research_online:current.research_online,research_case:current},'research');
+  assert.equal(state.search.state,'Case limits need review');
+});
+
 test('a mixed shortlist requests only the missing public source', () => {
   const html = renderResearch({...data, research_online: {...online,
     status: 'available', offer_basis: 'offer-basis', max_requests: 3, max_bytes: 2621440, max_cost_aed: '0.028',
@@ -279,7 +291,7 @@ test('the case research status takes precedence over the general supplier index 
     assert.ok(row.includes(expected));
     assert.doesNotMatch(row, /Branded cupcakes|Local index only/);
   }
-  assert.match(renderSpecialistSearch(health), /Local index only/);
+  assert.match(renderSpecialistSearch(health), /Saved knowledge first/);
 });
 
 

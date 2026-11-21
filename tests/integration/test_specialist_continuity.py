@@ -28,7 +28,7 @@ def case(client, thread=None, key=None):
     return result.json(),body
 
 
-def offline_model(client, monkeypatch, reply=None):
+def offline_model(client, monkeypatch, reply=None, *, intent='conversation'):
     sent=[]
     for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):
         monkeypatch.setenv(key,'0')
@@ -38,12 +38,49 @@ def offline_model(client, monkeypatch, reply=None):
     def exchange(request, **_):
         payload=json.loads(request.data);sent.append(payload)
         if reply:reply()
-        content=json.dumps({'intent':'conversation','reply':'We can keep talking here.'})
+        content=json.dumps({'intent':intent,'reply':'We can keep talking here.'})
         return Response(json.dumps({'model':'offline-chat','choices':[{'index':0,'message':{'content':content},'finish_reason':'stop'}],
             'usage':{'prompt_tokens':40,'completion_tokens':20,'total_tokens':60}}).encode())
     monkeypatch.setattr(transport,'urlopen',exchange)
     client.app.state.flow.model=AccountedModelService(client.app.state.repository,OpenAIProvider(base_url='https://api.openai.com',api_key='offline'))
     return sent
+
+
+def test_semantic_sourcing_keeps_its_original_thread_and_exact_buyer_request(client,monkeypatch):
+    enable(client);sent=offline_model(client,monkeypatch,intent='sourcing')
+    first=chat(client,'hey*').raise_for_status().json()
+    ident=first['conversation']['id']
+    wording='i have upcoming events and we need urgent branded cupcakes, pens, and hsirts'
+    result=chat(client,wording,ident,terms_confirmed=True,use_model=True).raise_for_status().json()
+    assert result['intent']=='sourcing' and result['conversation']['id']==ident
+    db=client.app.state.database
+    assert db.fetch_all('SELECT * FROM cases')==[]
+    payload={'goal':wording,'entry_capability':'research','entry_intent':'specialist_task',
+             'request_key':str(uuid4()),'retain_conversation':True,'conversation_id':ident}
+    saved=client.post('/api/sourcing-tasks',json=payload).raise_for_status().json()
+    thread=saved['specialist_chats']['research']
+    assert thread['id']==ident and thread['case_id']==saved['id']
+    assert saved['description']==wording
+    assert [turn['message'] for turn in thread['turns']][:2]==['hey*',wording]
+    assert len(db.fetch_all('SELECT * FROM specialist_conversations'))==1
+    assert saved['mandate']['allowed_actions']==[] and saved['mandate']['operating_budget']=='0'
+    assert not db.fetch_all('SELECT * FROM outbox')
+    prompt=sent[0]['messages'][1]['content']
+    assert 'application continues into native Research' in prompt
+    assert 'short or ambiguous greetings' in prompt
+    assert 'cannot see saved case data' not in prompt
+    assert db.fetch_one('SELECT prompt_version FROM model_calls')['prompt_version']=='specialist-chat-v3'
+
+
+def test_runtime_search_summary_reports_setup_without_granting_online_work(client):
+    from saqr.integrations.search.owned_index import SupplierIndexAdapter
+    enable(client);db=client.app.state.database
+    client.app.state.flow.search=SupplierIndexAdapter(db)
+    result=client.get('/api/runtime-status').raise_for_status().json()['search']
+    assert result['public_pages_enabled'] is False
+    assert result['web_discovery_configured'] is False
+    assert not db.fetch_all('SELECT * FROM index_jobs')
+    assert not db.fetch_all('SELECT * FROM outbox')
 
 
 def test_chat_case_refresh_keeps_the_exact_conversation_without_granting_work(client):

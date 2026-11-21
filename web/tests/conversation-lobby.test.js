@@ -335,7 +335,8 @@ test('Explore distinguishes text intake and local fixture coverage from AI and l
   search:{provider:'supplier_index',configured:true,mode:'fixture_index',scope:{purchase:'Research robot arms',area:'Abu Dhabi'}}};
  const lobby=renderAgentLobby([],'research',{},health);
  assert.match(lobby,/AI assistance[\s\S]*Not set up/);
- assert.match(lobby,/Supplier index[\s\S]*Local demo only[\s\S]*Research robot arms · Abu Dhabi/);
+ assert.match(lobby,/Supplier research[\s\S]*Local demo only[\s\S]*Recorded fixtures only/);
+ assert.doesNotMatch(lobby,/Research robot arms · Abu Dhabi/);
  assert.doesNotMatch(lobby,/Web search|type="file"/);
  const research=renderResearch({...data,research_assistance:{can_send:false}},health);
  assert.match(research,/type="submit" class="button button-primary" disabled>Start research/);

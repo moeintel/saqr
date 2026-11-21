@@ -129,11 +129,13 @@ This selected mode starts the API only. Direct background-worker startup is refu
 
 The native 50-case `var/saqr.db`, environment settings and data remain preserved. Removing the explicit workspace selection intentionally returns to that separate native mode, which starts API plus ordinary case worker; it is not a way to migrate cases or permissions. Stop the managed services before changing selection. Keep the verified private recovery copies and original closed stores; never overwrite a newer ledger from an older backup. [Confirmed recovery record](history/governance/confirmed-workspace-recovery-2026-11-20/REVIEW.json).
 
-`just dev` and `just status` display the actual checkout path, branch, commit and selected workspace. Before starting either service, the launcher uses `lsof` to reject an occupied port 4310. Stop the existing server from its owning checkout before trying another checkout; an API health response alone cannot identify the intended source. Changing a Git branch or launching a server does not resume a drained workspace or renew case limits.
+`just dev` first requires a clean main checkout, fetches origin/main and applies only a fast-forward. A different branch, local edits, unpublished/divergent commits, failed fetch or verification timeout stops startup without replacing work. It never changes the selected runtime directory or resets native state. `just dev` and `just status` display the actual checkout path, branch, commit and selected workspace. Before starting either service, the launcher uses `lsof` to reject an occupied port 4310. Stop the existing server from its owning checkout before trying another checkout; an API health response alone cannot identify the intended source. Changing a Git branch or launching a server does not resume a drained workspace or renew case limits.
 
 `GET /api/health` reports API health and identity configuration. It does not prove model availability, research-worker capacity, source readiness, durable drain or production readiness. The launcher must say API health passed, not that the whole system is ready.
 
 `Ctrl+C` in that launcher or `just stop` stops its two managed services. It does not supervise other separately launched worker modes or prove cancellation of an already dispatched remote request.
+
+Research continues one saved conversation when a sourcing intent is recognized. Native saved checks run first; current case limits govern eligible online follow-up. Review missing or expired limits in the right panel. Historical unattached requests are never replayed on page load; Continue research explicitly resumes their handoff. Supplier messages still require separate buyer approval.
 
 ## Worker modes
 
