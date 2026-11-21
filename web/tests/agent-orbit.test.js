@@ -327,33 +327,21 @@ test('case frame aligns both fleet edges, fits whole rows and restores them afte
  assert.equal(body.getBoundingClientRect().top,fleetTop);
 });
 
-test('buyer preview fits complete rows above the agent bottom, reports the remainder and restores rows',()=>{
- let bottom=400,total='9',searchActive='false',focused=0,rowHeight=61,clearance,offset,sticky;
+test('buyer panel aligns to the roster bottom and fits complete rows through resizing',()=>{
+ let bottom=400,total='9',searchActive='false',focused=0,rowHeight=61,height;
  const rows=Array.from({length:6},(_,i)=>({hidden:false,contains(node){return node===this;},getBoundingClientRect:()=>({top:100+i*rowHeight,bottom:100+(i+1)*rowHeight,height:rowHeight})}));
  const count={hidden:false,textContent:'',getBoundingClientRect:()=>({height:24})};
- const body={dataset:{get totalActions(){return total;}},currentCSSZoom:1,parentElement:{style:{setProperty:(key,value)=>{if(key==='--buyer-bottom-clearance')clearance=value;if(key==='--buyer-start-offset')offset=value;if(key==='--buyer-sticky-offset')sticky=value;},removeProperty:()=>{clearance=null;}},getBoundingClientRect:()=>({top:20})},querySelectorAll:()=>rows,querySelector:()=>count};
- const entry={getBoundingClientRect:()=>({top:20,bottom:1048}),ownerDocument:{activeElement:null},closest:()=>({dataset:{searchActive}}),querySelector:s=>s==='.command-buyer-list'?body:{focus:o=>{assert.equal(o.preventScroll,true);focused++;}}};
- const frame={dataset:{agentView:'roster'},closest:()=>entry,querySelectorAll:()=>[{getBoundingClientRect:()=>({bottom})}],querySelector:selector=>({getBoundingClientRect:()=>selector==='.agent-orbit'?{height:79}:{top:140,bottom:1000}})};
+ const rail={style:{setProperty:(key,value)=>{assert.equal(key,'--buyer-panel-height');height=value;}},getBoundingClientRect:()=>({top:20})};
+ const surface={getBoundingClientRect:()=>({bottom}),querySelector:s=>s==='[data-buyer-count]'?count:{getBoundingClientRect:()=>({height:35})}};
+ const body={dataset:{get totalActions(){return total;}},currentCSSZoom:1,querySelectorAll:()=>rows,querySelector:()=>count};
+ const entry={ownerDocument:{activeElement:null},closest:()=>({dataset:{searchActive}}),querySelector:s=>s==='.command-buyer-list'?body:s==='.command-buyer-actions'?rail:s==='.command-buyer-body'?surface:{focus:o=>{assert.equal(o.preventScroll,true);focused++;}}};
+ const frame={dataset:{agentView:'roster',agentLayout:'persistent'},closest:()=>entry,querySelectorAll:()=>[{getBoundingClientRect:()=>({bottom})}]};
  fitCommandBuyerActions(frame);
- assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,false,true,true]);assert.equal(count.textContent,'4 of 9 actions');assert.equal(count.hidden,false);
+ assert.equal(height,'380px');assert.deepEqual(rows.map(r=>r.hidden),[false,false,false,false,true,true]);assert.equal(count.textContent,'4 of 9 actions');
  entry.ownerDocument.activeElement=rows[2];bottom=280;fitCommandBuyerActions(frame);
- assert.deepEqual(rows.map(r=>r.hidden),[false,false,true,true,true,true]);assert.equal(focused,1);assert.equal(count.textContent,'2 of 9 actions');
- bottom=600;fitCommandBuyerActions(frame);assert.equal(rows.filter(r=>!r.hidden).length,4,'an open or taller canvas never stretches the compact preview past 360px');
- rowHeight=40;fitCommandBuyerActions(frame);assert.ok(rows.every(r=>!r.hidden));assert.equal(count.textContent,'6 of 9 actions');
- total='6';fitCommandBuyerActions(frame);assert.equal(count.hidden,true,'no remainder label when every action fits');
- bottom=150;fitCommandBuyerActions(frame);assert.ok(rows.every(r=>r.hidden));assert.equal(count.hidden,false);assert.equal(count.textContent,'0 of 6 actions');
- frame.dataset.agentView='workspace';fitCommandBuyerActions(frame);assert.ok(rows.every(r=>!r.hidden),'the mounted panel is the lower bound while open');assert.equal(sticky,'79px','sticky threshold starts directly beneath the agent strip');assert.equal(offset,'120px','buyer top aligns with the opened panel beneath the agent controls');assert.equal(clearance,'56px','sticky containment excludes the lower margins and retains the eight-pixel gap');
- frame.dataset.agentView='roster';searchActive='true';rows[0].hidden=true;fitCommandBuyerActions(frame);assert.equal(rows[0].hidden,true,'search presentation is left untouched');
-});
-
-test('buyer fitting measures the rail after hidden rows move its sticky boundary',()=>{
- const railTop=()=>rows.some(row=>row.hidden)?100:0;
- const rows=Array.from({length:6},(_,i)=>({hidden:true,contains:()=>false,getBoundingClientRect:()=>({top:railTop()+80+i*61,bottom:railTop()+80+(i+1)*61,height:61})}));
- const count={hidden:false,textContent:'',getBoundingClientRect:()=>({height:24})};
- const body={dataset:{totalActions:'9'},currentCSSZoom:1,parentElement:{style:{removeProperty(){}},getBoundingClientRect:()=>({top:railTop()})},querySelectorAll:()=>rows,querySelector:()=>count};
- const entry={closest:()=>({dataset:{searchActive:'false'}}),querySelector:()=>body};
- const frame={dataset:{agentView:'roster'},closest:()=>entry,querySelector:()=>null,querySelectorAll:()=>[{getBoundingClientRect:()=>({bottom:2000})}]};
- fitCommandBuyerActions(frame);
- assert.equal(rows.filter(row=>!row.hidden).length,4);
- assert.equal(count.textContent,'4 of 9 actions');
+ assert.equal(height,'260px');assert.deepEqual(rows.map(r=>r.hidden),[false,false,true,true,true,true]);assert.equal(focused,1);
+ bottom=600;rowHeight=40;total='6';fitCommandBuyerActions(frame);
+ assert.equal(height,'580px');assert.ok(rows.every(r=>!r.hidden));assert.equal(count.hidden,true);
+ bottom=370;fitCommandBuyerActions(frame);assert.equal(rows.filter(r=>!r.hidden).length,5);assert.equal(count.hidden,false,'reserve the register footer before hiding the remainder count');
+ searchActive='true';rows[0].hidden=true;fitCommandBuyerActions(frame);assert.equal(rows[0].hidden,true);
 });

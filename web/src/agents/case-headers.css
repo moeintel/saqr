@@ -29,24 +29,24 @@ html[data-agent-focus="true"][data-appearance="dark"] {
   --specialist-header-title-ink: #f5efe4;
   --specialist-header-button-fill: var(--specialist-header-role);
 }
-html[data-agent-focus="true"] #workspace #workspace-header {
+html[data-agent-focus="true"]:not(:has(#desk-workspace:not([hidden]) [data-agent-layout="persistent"])) #workspace #workspace-header {
   min-height: 0;
   padding: 9px 20px 8px;
   align-items: center;
 }
-html[data-agent-focus="true"] #workspace #workspace-eyebrow {
+html[data-agent-focus="true"]:not(:has(#desk-workspace:not([hidden]) [data-agent-layout="persistent"])) #workspace #workspace-eyebrow {
   margin-bottom: 2px;
 }
-html[data-agent-focus="true"] #workspace #workspace-title {
+html[data-agent-focus="true"]:not(:has(#desk-workspace:not([hidden]) [data-agent-layout="persistent"])) #workspace #workspace-title {
   font-size: calc(22px + var(--frame-step, 0px));
 }
-html[data-agent-focus="true"] #workspace #workspace-description {
+html[data-agent-focus="true"]:not(:has(#desk-workspace:not([hidden]) [data-agent-layout="persistent"])) #workspace #workspace-description {
   margin-top: 2px;
 }
-html[data-agent-focus="true"] #workspace #workspace-header-controls {
+html[data-agent-focus="true"]:not(:has(#desk-workspace:not([hidden]) [data-agent-layout="persistent"])) #workspace #workspace-header-controls {
   margin-top: 0;
 }
-html[data-agent-focus="true"] body #workspace #workspace-content {
+html[data-agent-focus="true"]:not(:has(#desk-workspace:not([hidden]) [data-agent-layout="persistent"])) body #workspace #workspace-content {
   padding: 9px 18px 8px !important;
 }
 html[data-agent-focus="true"] #workspace #workspace-content .agent-orbit-viewport[data-agent-view="workspace"] {

@@ -610,10 +610,10 @@ function renderBuyerActions(cases, savedSearch, error) {
     </li>`).join('');
   const count=`<small data-buyer-count ${actions.length>preview.length?'':'hidden'}>${preview.length} of ${actions.length} actions</small>`;
   return `<section class="command-buyer-actions command-topbar" aria-labelledby="command-cases-heading">
-    <header class="command-buyer-heading"><h2 id="command-cases-heading">Buyer actions</h2><button class="text-button" type="button" data-action="all-cases">All cases <span aria-hidden="true">↗</span></button></header>
-    ${savedSearch}
-    <div class="command-buyer-list" data-total-actions="${actions.length}">${rows?`<ul id="command-current-cases" aria-label="Cases with buyer actions">${rows}</ul>${count}`:
-      `<p>${error?'Saved cases unavailable. Retry loading above.':cases.length?'No buyer actions are pending.':'No saved cases yet.'}</p>`}</div>
+    <header class="command-buyer-heading"><h2 class="command-section-title" id="command-cases-heading">Buyer actions</h2></header>
+    <div class="command-buyer-body">${savedSearch}
+    <div class="command-buyer-list" data-total-actions="${actions.length}">${rows?`<ul id="command-current-cases" aria-label="Cases with buyer actions">${rows}</ul>`:
+      `<p>${error?'Saved cases unavailable. Retry loading above.':cases.length?'No buyer actions are pending.':'No saved cases yet.'}</p>`}</div><footer class="command-buyer-footer">${count}<button class="text-button" type="button" data-action="all-cases">All cases <span aria-hidden="true">↗</span></button></footer></div>
   </section>`;
 }
 
@@ -648,7 +648,8 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
     ${renderSavedSearch(options.searchState || {query:"",scope:searchDefaults(),status:"idle",groups:[]}, "command-search-input")}
   </section>` : "";
 
-  const specialistPanel = options.mode === "recorded" ? renderAgentPanel((options.launchCases || sourceCases).map(item => ({...item, title: currentTitle(item)})), options.agent, options.preferences, options.agentCase, options.agentEntry, options.health) : `<section id="command-agent-details" class="badge-details" aria-live="polite" ${options.agentDetail ? "" : "hidden"}>${renderAgentBadgeDetails(options.agentDetail, {agents, cases: [], health: options.health, healthAt: options.healthAt, error: options.healthError, unavailable, records:options.badgeRecords})}</section>`;
+  const expanded=options.mode === 'recorded' && agents.some(agent=>agent.role===ownerOf(options.agent)) && !options.agentRoster;
+  const specialistPanel = options.mode === "recorded" ? renderAgentPanel((options.launchCases || sourceCases).map(item => ({...item, title: currentTitle(item)})), options.agent, options.preferences, options.agentCase, options.agentEntry, options.health, {expanded}) : `<section id="command-agent-details" class="badge-details" aria-live="polite" ${options.agentDetail ? "" : "hidden"}>${renderAgentBadgeDetails(options.agentDetail, {agents, cases: [], health: options.health, healthAt: options.healthAt, error: options.healthError, unavailable, records:options.badgeRecords})}</section>`;
 
   return `<section class="command-home" data-search-active="${Boolean(normalizeSearchQuery(options.searchState?.query))}" data-command-mode="${options.mode}" data-selected-agent="${options.agent}" aria-label="Sourcing command">
 
@@ -661,8 +662,9 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
       <nav class="command-current-list" id="command-current-cases" aria-label="Saved sourcing cases">${currentCases.markup}</nav>
       <footer><button class="text-button" data-action="all-cases" type="button" aria-label="View all cases">${typeof currentCases.count === "number" && currentCases.count > 0 ? `View all ${currentCases.count} cases` : "All cases"} <span aria-hidden="true">↗</span></button></footer>
     </section></div></aside>`:renderBuyerActions(actionCases,savedSearch,options.loadError)}
-    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Four sourcing agents"><header class="command-panel-head"><div><h2 class="command-section-title" id="agent-roster-heading" tabindex="-1">Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: ownerOf(options.agent) === agent.role && options.mode === "recorded" && !options.agentRoster, unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])), {panel:specialistPanel,expanded:options.mode === "recorded" && agents.some(agent=>agent.role===ownerOf(options.agent)) && !options.agentRoster})}</section>
+    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Four sourcing agents"><header class="command-panel-head"><div><h2 class="command-section-title" id="agent-roster-heading" tabindex="-1">Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: ownerOf(options.agent) === agent.role && options.mode === "recorded" && !options.agentRoster, unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])), {panel:options.mode==='recorded'?'':specialistPanel,expanded,persistent:options.mode==='recorded'})}</section>
     </div>
+    ${options.mode==='recorded'?specialistPanel:''}
     <header class="command-map-heading"><h2 class="command-section-title">Your sourcing landscape</h2>${renderMapControls("compact")}</header>
     <div class="command-dashboard"><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
       <div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents, "compact", options.preferences)}</div>

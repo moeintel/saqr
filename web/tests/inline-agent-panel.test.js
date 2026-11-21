@@ -15,19 +15,19 @@ function harness(nodes={},extra={}) {
   return ctx;
 }
 
-test('each agent expands inside the shared agents canvas with one collapse action and no modal shell',()=>{
+test('each agent opens beneath the retained overview with one close action and no modal shell',()=>{
   for(const {stage} of AGENTS){
     const html=renderSourcingDesk([],{agent:stage});
-    assert.match(html,/class="agent-orbit-viewport" data-agent-view="workspace"/);
+    assert.match(html,/class="agent-orbit-viewport" data-agent-layout="persistent" data-agent-view="roster"/);
     assert.ok(html.indexOf('class="agent-orbit-viewport"')<html.indexOf('id="command-agent-panel"'));
-    assert.match(html,/id="command-agent-panel"/);
+    assert.match(html,/id="agent-transition-announcement"[\s\S]*?<\/span><\/section>\s*<\/div>\s*<section id="command-agent-panel"/);
     assert.ok(html.indexOf('id="command-agent-panel"')<html.indexOf('class="command-dashboard"'));
     for(const [caseOpen,entry,expected] of [[false,'lobby','lobby'],[false,'new','new'],[true,'lobby','case']]){
       const panel=renderAgentPanel([],stage,{},caseOpen,entry);
       assert.match(panel,new RegExp(`data-entry="${expected}"`));
       assert.equal((panel.match(/aria-label="Return to Command"/g)||[]).length,1);
       assert.doesNotMatch(panel,/<dialog|aria-modal|role="dialog"/);
-      assert.match(panel,/aria-label="Show full four-role board"/);assert.match(panel,/> Full agents view<\/button>/);
+      assert.match(panel,/aria-label="Close specialist workspace"/);assert.match(panel,/> Close workspace<\/button>/);
       if(caseOpen)assert.match(panel,new RegExp(`data-agent-conversations="${stage}"`));
       else assert.match(panel,/data-agent-roster/);
       if(!caseOpen){assert.equal((panel.match(/id="agent-direct-form"/g)||[]).length,1);assert.match(panel,/aria-controls="agent-start-message"/);assert.doesNotMatch(panel,/Close new conversation/);}
@@ -411,12 +411,12 @@ test('resuming a specialist from the roster preserves the mounted draft, selecte
 test('the canvas keeps the selected role while revealing the roster and never opens an empty scenario workspace',()=>{
  for(const {stage} of AGENTS){
   const html=renderSourcingDesk([],{agent:stage,agentRoster:true});
-  assert.match(html,/class="agent-orbit-viewport" data-agent-view="roster"/);
+  assert.match(html,/class="agent-orbit-viewport"[^>]*data-agent-view="roster"/);
   assert.ok(html.includes(`data-agent-stage="${stage}" data-entry="lobby"`));
   assert.equal((html.match(/id="command-agent-panel"/g)||[]).length,1);
   assert.equal((html.match(/class="badge-launch"[^>]*aria-expanded="true"/g)||[]).length,0);
  }
- assert.match(renderSourcingDesk([],{agent:'research',mode:'scenario'}),/class="agent-orbit-viewport" data-agent-view="roster"/);
+ assert.match(renderSourcingDesk([],{agent:'research',mode:'scenario'}),/class="agent-orbit-viewport"[^>]*data-agent-view="roster"/);
 });
 
 
@@ -483,4 +483,21 @@ test('explicit capability switching inside an existing case keeps its identity',
  await ctx.h.activateAgentWorkspace('qualification','switcher');
  assert.equal(calls.length,1);assert.equal(calls[0][0],'retained-case');assert.equal(calls[0][1],'agent-qualification');
  assert.equal(ctx.h.state.current.id,'retained-case');
+});
+
+
+test('persistent overview never folds, preserves the mounted case and only scrolls on explicit reveal',async()=>{
+ let scrolled=0,focused=0;
+ const frame={dataset:{agentLayout:'persistent',agentView:'roster'}};
+ const panel={hidden:false,getBoundingClientRect:()=>({top:900,bottom:1700}),closest:()=>null,scrollIntoView:()=>scrolled++,animate:()=>{throw Error('The retained overview must not fold');}};
+ const desk={querySelector:()=>frame,querySelectorAll:()=>[]};
+ const ctx=harness({'desk-workspace':desk,'command-agent-panel':panel,'agent-start-heading':{focus:()=>focused++},'workspace-header':{getBoundingClientRect:()=>({bottom:100})}}, {window:{innerHeight:800}});
+ vm.runInContext('syncSourcingEntry=()=>{};',ctx);
+ Object.assign(ctx.h.state,{page:'desk',deskMode:'recorded',deskAgent:'research',agentRosterVisible:false});
+ ctx.h.syncAgentCanvas();assert.equal(frame.dataset.agentView,'roster');assert.equal(panel.hidden,false);
+ assert.equal(await ctx.h.foldAgentWorkspace({target:'comparison'}),undefined);
+ ctx.h.state.agentRosterVisible=true;ctx.h.syncAgentCanvas();assert.equal(panel.hidden,true);
+ ctx.h.state.agentRosterVisible=false;ctx.h.syncAgentCanvas();assert.equal(panel.hidden,false);
+ ctx.h.focusAgentWorkspace();assert.equal(scrolled,0);assert.equal(focused,1);
+ ctx.h.focusAgentWorkspace({reveal:true});assert.equal(scrolled,1);
 });

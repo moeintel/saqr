@@ -38,11 +38,11 @@ function renderLayer(){
  }).join('');
  return `<svg class="orbit-network" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${drawing}</svg><div class="orbit-layer" data-orbit-layout="compact"><div class="team-center" style="left:${centerX-hubSize/2}px;top:${centerY-hubSize/2}px;width:${hubSize}px;height:${hubSize}px" aria-hidden="true"><span class="hub-destination-layer"></span><span class="hub-seal"></span><span class="team-word">Saqr</span></div></div>`;
 }
-export function renderAgentOrbit(badges,{panel='',expanded=false}={}){
+export function renderAgentOrbit(badges,{panel='',expanded=false,persistent=false}={}){
  const geometry=orbitGeometry();
  // Feedback outlives both the seal fade and panel replacement during the handoff.
  const feedback=`<div class="hub-transition-feedback" style="left:${geometry.centerX}px;top:${geometry.centerY}px;width:${geometry.hubSize}px;height:${geometry.hubSize}px" aria-hidden="true" hidden><svg class="hub-transition-ring" viewBox="0 0 100 100" fill="none"><circle class="hub-ring-track" cx="50" cy="50" r="47"/><circle class="hub-ring-arc" cx="50" cy="50" r="47"/></svg><span class="hub-transition-label"></span></div>`;
- return `<div class="agent-orbit-viewport" data-agent-view="${expanded?'workspace':'roster'}">${feedback}<div class="agent-orbit" style="--orbit-height:${geometry.height}px">${renderLayer()}<div class="staff-grid">${readingOrder.map(i=>`<div class="orbit-node" style="--node-x:${geometry.nodes[i].x}px;--node-y:${geometry.nodes[i].y}px;--node-width:${geometry.nodes[i].w}px">${badges[i]}</div>`).join('')}</div></div>${panel}</div><span id="agent-transition-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>`;
+ return `<div class="agent-orbit-viewport" ${persistent?'data-agent-layout="persistent" ':''}data-agent-view="${expanded&&!persistent?'workspace':'roster'}">${feedback}<div class="agent-orbit" style="--orbit-height:${geometry.height}px">${renderLayer()}<div class="staff-grid">${readingOrder.map(i=>`<div class="orbit-node" style="--node-x:${geometry.nodes[i].x}px;--node-y:${geometry.nodes[i].y}px;--node-width:${geometry.nodes[i].w}px">${badges[i]}</div>`).join('')}</div></div>${panel}</div><span id="agent-transition-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>`;
 }
 // The same four routes follow the live badge bounds in both canvas layouts.
 export function captureAgentNetwork(viewport) {
@@ -131,39 +131,22 @@ export function fitCommandCasePreview(viewport){
  });
  list.style.flex='';
 }
-// Keep the buyer preview above the visible agent canvas bottom; never crop a row.
+// The buyer panel shares the full roster's heading and last card edge in both states.
 export function fitCommandBuyerActions(viewport){
  const entry=viewport.closest?.('.command-entry'),body=entry?.querySelector?.('.command-buyer-list');
  if(body?.dataset?.totalActions===undefined||entry.closest?.('.command-home')?.dataset.searchActive==='true')return;
- const rows=[...body.querySelectorAll('.command-buyer-row')],count=body.querySelector('[data-buyer-count]');
+ const rail=entry.querySelector('.command-buyer-actions'),surface=entry.querySelector('.command-buyer-body');
+ const bottoms=[...viewport.querySelectorAll('.staff-badge')].map(node=>node.getBoundingClientRect().bottom).filter(Number.isFinite);
+ if(!rail||!surface||!bottoms.length)return;
+ const rows=[...body.querySelectorAll('.command-buyer-row')],count=surface.querySelector('[data-buyer-count]');
+ const zoom=body.currentCSSZoom||1;
+ rail.style.setProperty('--buyer-panel-height',`${Math.max(0,(Math.max(...bottoms)-rail.getBoundingClientRect().top)/zoom)}px`);
  if(!rows.length||!count)return;
- const panel=viewport.querySelector('.command-agent-panel');
- const anchors=viewport.dataset.agentView==='workspace'&&panel?[panel]:[...viewport.querySelectorAll('.staff-badge')];
- const bottoms=anchors.map(node=>node.getBoundingClientRect().bottom).filter(Number.isFinite);
- if(!bottoms.length)return;
- const zoom=body.currentCSSZoom||1,rail=body.parentElement;
- const anchorBottom=Math.max(...bottoms),team=viewport.closest?.('.command-specialists'),teamBounds=team?.getBoundingClientRect?.();
- // Sticky containment includes the team's lower margins; reserve them plus the gap.
- if(viewport.dataset.agentView==='workspace'){
-  const entryBounds=entry.getBoundingClientRect?.(),panelBounds=panel?.getBoundingClientRect?.();
-  rail?.style?.setProperty('--buyer-start-offset',`${Math.max(0,((panelBounds?.top??0)-(entryBounds?.top??0))/zoom)}px`);
-  rail?.style?.setProperty('--buyer-sticky-offset',`${(viewport.querySelector('.agent-orbit')?.getBoundingClientRect().height||0)/zoom}px`);
-  const margin=teamBounds&&typeof getComputedStyle==='function'?Number.parseFloat(getComputedStyle(team).marginBottom)||0:0;
-  const end=teamBounds?teamBounds.bottom+margin*zoom:entry.getBoundingClientRect?.().bottom??anchorBottom;
-  rail?.style?.setProperty('--buyer-bottom-clearance',`${Math.max(8,(end-anchorBottom)/zoom+8)}px`);
- }else{
-  rail?.style?.removeProperty?.('--buyer-start-offset');
-  rail?.style?.removeProperty?.('--buyer-sticky-offset');
-  rail?.style?.removeProperty?.('--buyer-bottom-clearance');
- }
- // Revealing rows can move a sticky rail at its container's lower boundary.
- // Measure after that layout change so row fitting uses one consistent geometry.
  rows.forEach(row=>{row.hidden=false;});
- const top=rail?.getBoundingClientRect().top;
- const edge=Math.min(anchorBottom-8*zoom,(top??Infinity)+360*zoom),total=Number(body.dataset.totalActions);
- const fullBottom=rows.at(-1).getBoundingClientRect().bottom;
- count.hidden=total===rows.length&&fullBottom<=edge-1;
- const allowance=edge-(count.hidden?0:count.getBoundingClientRect().height)-1;
+ const total=Number(body.dataset.totalActions),edge=surface.getBoundingClientRect().bottom-1;
+ const footer=surface.querySelector('.command-buyer-footer');
+ const allowance=edge-footer.getBoundingClientRect().height;
+ count.hidden=total===rows.length&&rows.at(-1).getBoundingClientRect().bottom<=allowance;
  let cursor=rows[0].getBoundingClientRect().top,visible=0,full=false;
  for(const row of rows){
   full=full||cursor+row.getBoundingClientRect().height>allowance;
@@ -178,7 +161,7 @@ export function layoutAgentOrbit(viewport){
  if(!board||!viewport.clientWidth)return;
  // Equal half-perimeters start together at the top centre and meet at the bottom.
  // Reuse the canvas resize lifecycle so the outline follows growing workspace content.
- const panel=viewport.querySelector('.command-agent-panel');
+ const panel=viewport.closest?.('.command-home')?.querySelector?.('.command-agent-panel')||viewport.querySelector('.command-agent-panel');
  if(panel?.clientWidth>14&&panel.clientHeight>14){
   const mid=panel.clientWidth/2,bottom=panel.clientHeight-1;
   for(const path of panel.querySelectorAll('.agent-panel-outline-light')){
@@ -216,6 +199,9 @@ export function mountAgentOrbit(scope){
  // A resize deferred during motion must still settle after the handoff.
  layoutObserver?.observe(viewport,{attributes:true,attributeFilter:['data-agent-motion']});
  observer.observe(viewport);
+ // The workspace is a sibling and may be replaced when another role opens.
+ // Its containing scope remains stable and reports subsequent height changes.
+ if(viewport.dataset?.agentLayout==='persistent')observer.observe(scope);
  const caseRail=viewport.closest?.('.command-entry')?.querySelector?.('.command-case-rail');
  if(caseRail)observer.observe(caseRail);
  const buyerRail=viewport.closest?.('.command-entry')?.querySelector?.('.command-buyer-actions');

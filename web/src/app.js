@@ -786,12 +786,13 @@ function openResearchDraft() {
 
 function focusAgentWorkspace({reveal=false}={}) {
   const panel=$('command-agent-panel');
+  const persistent=$('desk-workspace')?.querySelector('.agent-orbit-viewport')?.dataset.agentLayout==='persistent';
   const target=panel?.closest?.('.command-entry')||panel?.closest?.('.agent-orbit-viewport[data-agent-view=workspace]')||panel;
   const rect=target?.getBoundingClientRect();
   const top=rect?.top;
   const headerBottom=$('workspace-header')?.getBoundingClientRect().bottom||0;
   const revealWholeCase=inlineAgentCase()&&state.tab!=='agent-research'&&rect?.bottom>window.innerHeight;
-  if(panel&&(reveal||top<headerBottom||top>window.innerHeight/2||revealWholeCase)) {
+  if(panel&&(reveal||(!persistent&&(top<headerBottom||top>window.innerHeight/2||revealWholeCase)))) {
     target.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
   }
   $(sourcingEntryOpen()?'goal-input':inlineAgentCase() ? "agent-heading" : state.agentEntry==='cases' ? 'agent-existing-case-search' : state.agentEntry==='new' ? "agent-start-message" : "agent-start-heading")?.focus({preventScroll:true});
@@ -1082,7 +1083,11 @@ function syncAgentCanvas() {
   const desk=$('desk-workspace');
   const expanded=state.deskMode==='recorded'&&AGENTS.some(agent=>agent.stage===state.deskAgent)&&!state.agentRosterVisible;
   const frame=desk.querySelector('.agent-orbit-viewport');
-  if(frame){frame.dataset.agentView=expanded?'workspace':'roster';if(!frame.dataset.agentMotion)layoutAgentOrbit(frame);}
+  if(frame){
+    frame.dataset.agentView=frame.dataset.agentLayout==='persistent'?'roster':expanded?'workspace':'roster';
+    if(frame.dataset.agentLayout==='persistent'&&$('command-agent-panel'))$('command-agent-panel').hidden=!expanded;
+    if(!frame.dataset.agentMotion)layoutAgentOrbit(frame);
+  }
   for(const button of desk.querySelectorAll('.staff-badge [data-desk-agent]')) {
     const selected=ownerOf(button.dataset.deskAgent)===ownerOf(state.deskAgent);
     const name=AGENTS.find(agent=>agent.stage===button.dataset.deskAgent).name;
@@ -1097,7 +1102,11 @@ async function showAgentRoster() {
   state.agentRosterVisible=true;transition?.cancel();syncAgentCanvas();
   const desk=$('desk-workspace');
   $('agent-roster-heading')?.focus({preventScroll:true});
-  if(!transition)desk.querySelector('.command-specialists')?.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+  if(!transition){
+    const persistent=desk.querySelector('.agent-orbit-viewport')?.dataset?.agentLayout==='persistent';
+    const overview=desk.querySelector(persistent?'.command-entry':'.command-specialists');
+    if(!persistent||overview?.getBoundingClientRect().top<($('workspace-header')?.getBoundingClientRect().bottom||0))overview?.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+  }
 }
 async function openAgentConversations(stage,{reveal=false,entry='lobby',resetDraft=false}={}) {
   if(!canNavigate())return;
@@ -1130,13 +1139,14 @@ async function collapseAgentWorkspace() {
   const searchActive=$('desk-workspace').querySelector('.command-home')?.dataset.searchActive==='true';
   const focusTarget=searchActive?$('command-search-input'):$('agent-roster-heading');
   focusTarget?.focus({preventScroll:true});
-  const section=searchActive?$('command-saved-search'):$('desk-workspace').querySelector('.command-specialists');
-  if(!transition||searchActive)section?.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+  const persistent=$('desk-workspace').querySelector('.agent-orbit-viewport')?.dataset?.agentLayout==='persistent';
+  const section=searchActive?$('command-saved-search'):$('desk-workspace').querySelector(persistent?'.command-entry':'.command-specialists');
+  if((!transition||searchActive)&&(!persistent||searchActive||section?.getBoundingClientRect().top<($('workspace-header')?.getBoundingClientRect().bottom||0)))section?.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
 }
 async function foldAgentWorkspace({target=null}={}) {
   const frame=$('desk-workspace')?.querySelector('.agent-orbit-viewport');
   const panel=$('command-agent-panel');
-  if(!frame||!['workspace','roster'].includes(frame.dataset.agentView)||!panel?.animate||!frame.animate||motionIsReduced())return;
+  if(!frame||frame.dataset.agentLayout==='persistent'||!['workspace','roster'].includes(frame.dataset.agentView)||!panel?.animate||!frame.animate||motionIsReduced())return;
   const board=frame.querySelector('.agent-orbit');
   const nodes=[...frame.querySelectorAll('.orbit-node')];
   const layer=board.querySelector('.orbit-layer');
@@ -1306,15 +1316,15 @@ async function foldAgentWorkspace({target=null}={}) {
 }
 async function activateAgentWorkspace(stage,source) {
   if(stage==='all')return collapseAgentWorkspace();
-  // Condensed badges switch the mounted workspace like its specialist navigation.
+  // An open case keeps its context when another specialist is selected.
   if(source==='badge'&&state.deskMode==='recorded'&&!state.agentRosterVisible&&AGENTS.some(agent=>agent.stage===state.deskAgent))source='strip';
   // Role cards resume their current tool; explicit capability tabs must select it.
   if(stage===state.deskAgent||(source!=='switcher'&&ownerOf(stage)===ownerOf(state.deskAgent))) {
-    if(state.agentRosterVisible){const transition=await foldAgentWorkspace({target:stage});try{state.agentRosterVisible=false;syncAgentCanvas();await transition?.open();focusAgentWorkspace({reveal:!transition});}finally{transition?.cancel();}return;}
+    if(state.agentRosterVisible){const transition=await foldAgentWorkspace({target:stage});try{state.agentRosterVisible=false;syncAgentCanvas();await transition?.open();focusAgentWorkspace({reveal:!transition&&$('desk-workspace')?.querySelector('.agent-orbit-viewport')?.dataset.agentLayout!=='persistent'});}finally{transition?.cancel();}return;}
     if(source==='map')focusAgentWorkspace({reveal:true});
     return;
   }
-  if(source==='badge')return openAgentConversations(stage,{reveal:true});
+  if(source==='badge')return openAgentConversations(stage,{reveal:$('desk-workspace')?.querySelector('.agent-orbit-viewport')?.dataset.agentLayout!=='persistent'});
   if(inlineAgentCase())return openCase(state.current.id,`agent-${stage}`).catch(showError);
   if(!canNavigate())return;
   saveAgentStartDraft();const epoch=++state.openEpoch;
