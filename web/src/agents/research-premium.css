@@ -32,13 +32,13 @@
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-evidence-facts dd {margin:0;font-size:12px;line-height:1.5;color:var(--ink)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first p.research-evidence-gaps {font-size:11px;line-height:1.5;color:var(--gold,#89651f);margin:6px 0}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first :is(p.research-evidence-boundary,p.research-evidence-change) {padding:9px 11px;margin:9px 0 0;border-inline-start:2px solid var(--gold,#89651f);background:color-mix(in srgb,var(--paper) 85%,var(--white));color:var(--muted);font-size:11px;line-height:1.5}
-  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-saved-prose>button {display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink);font-size:12px;cursor:pointer}
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-saved-prose>button {text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink);font-size:12px;cursor:pointer}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-saved-prose>button span {font-size:11px;color:var(--muted)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-saved-prose>div:not([hidden]) {margin-top:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first :is(.research-saved-check,.research-shortlist-status) {display:flex;align-items:center;justify-content:space-between;gap:12px}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-saved-check p {margin:0;font-size:12px}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-shortlist-status {margin:0 0 9px;font-size:12px}
-  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-shortlist-status button {font-size:11px;color:var(--gold,#89651f)}
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-shortlist-status button {text-decoration:none;font-size:11px;color:var(--gold,#89651f)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-supplier-comparison {background:transparent;border:0;border-radius:0;max-width:520px;margin:0}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-supplier-top {padding:0 0 9px;background:transparent;border-bottom:0}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-supplier-card-grid {display:grid;grid-template-columns:repeat(var(--supplier-columns),minmax(0,1fr));gap:8px}
@@ -54,7 +54,7 @@
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-supplier-card-facts dd {font-size:11.5px;line-height:1.4;margin:0;color:var(--ink)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-supplier-card-facts .research-supplier-unknown dd {color:var(--gold,#89651f)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-supplier-product {margin-top:8px;font-size:11px;color:var(--muted)}
-  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-supplier-product>button {cursor:pointer}
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-supplier-product>button {cursor:pointer;text-decoration:none;color:var(--muted);padding:2px 0;min-height:22px;border:0;background:transparent}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-supplier-product p {font-size:11px;line-height:1.4;margin-top:6px}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-source-state {display:flex;justify-content:space-between;gap:10px;padding:0 0 13px;border-bottom:1px solid var(--line);margin-bottom:15px;font-size:11px}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-source-state strong {font-size:13px;color:var(--ink);font-weight:650}
@@ -70,7 +70,7 @@
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-saved-disclosure>button {display:flex;align-items:center;justify-content:space-between;width:100%;padding:3px 0;font-size:12px;color:var(--ink);text-decoration:none}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-saved-disclosure>button span {font-size:11px;color:var(--muted)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-tools-disclosure {margin-top:15px;color:var(--muted);font-size:11px}
-  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-tools-disclosure>button {cursor:pointer}
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-tools-disclosure>button {cursor:pointer;text-decoration:none;color:var(--muted)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first p.research-source-boundary {font-size:11px;line-height:1.5;color:var(--muted);margin:15px 0 0}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-public-metrics {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 18px}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-public-metrics>div {padding:11px 0;border-block:1px solid var(--line)}
