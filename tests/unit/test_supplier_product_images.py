@@ -53,3 +53,25 @@ def test_image_alternative_is_distinct_bounded_and_still_first_party():
             '<img alt="Coffee mugs" src="/coffee-mugs.webp">')
     assert product_images(page,'https://supplier.example/mugs',terms=['mugs']) == [
         'https://supplier.example/uploads/mugs.jpg','https://supplier.example/ceramic-mugs.webp']
+
+
+def test_large_original_jpeg_downsamples_before_decoding_and_keeps_its_background():
+    import base64
+    from io import BytesIO
+    from PIL import Image
+    from saqr.integrations.search.supplier_preview import CASE_IMAGE_BYTES, photo_thumbnail
+    raw=BytesIO();Image.new('RGB',(4000,4000),(242,236,224)).save(raw,format='JPEG')
+    assert len(raw.getvalue())<CASE_IMAGE_BYTES
+    with pytest.raises(ValueError,match='dimensions'):
+        photo_thumbnail(raw.getvalue(),'image/jpeg')
+    encoded=photo_thumbnail(raw.getvalue(),'image/jpeg',max_bytes=CASE_IMAGE_BYTES)
+    with Image.open(BytesIO(base64.b64decode(encoded))) as photo:
+        assert photo.size==(240,240)
+        assert all(abs(a-b)<=4 for a,b in zip(photo.getpixel((0,0)),(242,236,224)))
+    oversized=bytearray(raw.getvalue());frame=oversized.index(b'\xff\xc0')
+    oversized[frame+5:frame+9]=(8000).to_bytes(2,'big')+(8001).to_bytes(2,'big')
+    with pytest.raises(ValueError,match='dimensions'):
+        photo_thumbnail(bytes(oversized),'image/jpeg',max_bytes=CASE_IMAGE_BYTES)
+    png=BytesIO();Image.new('RGB',(4000,4000)).save(png,format='PNG')
+    with pytest.raises(ValueError,match='dimensions'):
+        photo_thumbnail(png.getvalue(),'image/png',max_bytes=CASE_IMAGE_BYTES)

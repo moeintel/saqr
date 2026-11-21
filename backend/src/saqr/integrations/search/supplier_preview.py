@@ -154,8 +154,14 @@ def photo_thumbnail(raw, content_type, *, max_bytes=MAX_IMAGE_BYTES):
     # The declared media type must be a supported raster. Some sites serve
     # another supported encoding at the same URL.
     with Image.open(BytesIO(raw), formats=list(IMAGE_TYPES.values())) as image:
+        original_size = image.size
+        if (max_bytes == CASE_IMAGE_BYTES and image.format == 'JPEG'
+                and 12_000_000 < image.width * image.height <= 64_000_000):
+            # JPEG can downsample during decoding, without allocating its full
+            # poster-sized raster. Other encodings keep the original pixel cap.
+            image.draft('RGB', (240, 320))
         if image.width * image.height > 12_000_000 or min(image.size) < 48 or getattr(image, 'is_animated', False):
-            raise ValueError('Image is outside the permitted thumbnail dimensions')
+            raise ValueError(f'Image is outside the permitted thumbnail dimensions ({original_size[0]}×{original_size[1]})')
         image.thumbnail((240, 320))
         out = BytesIO()
         image.convert('RGBA' if 'A' in image.mode else 'RGB').save(out, format='WEBP', quality=78)

@@ -156,9 +156,11 @@ export function fitCommandBuyerActions(viewport){
   rail?.style?.removeProperty?.('--buyer-sticky-offset');
   rail?.style?.removeProperty?.('--buyer-bottom-clearance');
  }
+ // Revealing rows can move a sticky rail at its container's lower boundary.
+ // Measure after that layout change so row fitting uses one consistent geometry.
+ rows.forEach(row=>{row.hidden=false;});
  const top=rail?.getBoundingClientRect().top;
  const edge=Math.min(anchorBottom-8*zoom,(top??Infinity)+360*zoom),total=Number(body.dataset.totalActions);
- rows.forEach(row=>{row.hidden=false;});
  const fullBottom=rows.at(-1).getBoundingClientRect().bottom;
  count.hidden=total===rows.length&&fullBottom<=edge-1;
  const allowance=edge-(count.hidden?0:count.getBoundingClientRect().height)-1;
