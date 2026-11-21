@@ -1317,7 +1317,8 @@ async function foldAgentWorkspace({target=null}={}) {
 async function activateAgentWorkspace(stage,source) {
   if(stage==='all')return collapseAgentWorkspace();
   // An open case keeps its context when another specialist is selected.
-  if(source==='badge'&&state.deskMode==='recorded'&&!state.agentRosterVisible&&AGENTS.some(agent=>agent.stage===state.deskAgent))source='strip';
+  const retainedCase=inlineAgentCase()&&$('desk-workspace')?.querySelector('.agent-orbit-viewport')?.dataset?.agentLayout==='persistent';
+  if(source==='badge'&&state.deskMode==='recorded'&&(!state.agentRosterVisible||retainedCase)&&AGENTS.some(agent=>agent.stage===state.deskAgent))source='strip';
   // Role cards resume their current tool; explicit capability tabs must select it.
   if(stage===state.deskAgent||(source!=='switcher'&&ownerOf(stage)===ownerOf(state.deskAgent))) {
     if(state.agentRosterVisible){const transition=await foldAgentWorkspace({target:stage});try{state.agentRosterVisible=false;syncAgentCanvas();await transition?.open();focusAgentWorkspace({reveal:!transition&&$('desk-workspace')?.querySelector('.agent-orbit-viewport')?.dataset.agentLayout!=='persistent'});}finally{transition?.cancel();}return;}
