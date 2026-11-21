@@ -25,6 +25,61 @@
       "syntax": "passed",
       "build": "passed"
     },
-    "fresh_normal_mugs": "pending"
+    "fresh_normal_mugs": {
+      "source": "Normal Research on port 4310: New research task, typed i need branded mugs, Enter. No quantity or city supplied.",
+      "authority": "Original authority v1: 20 aggregate public HTTP requests / 30 minutes from creation / AED 0 public spend. No limits save, site prompt or temporary collection window.",
+      "saved_first": {
+        "public_index_records": 8,
+        "possible_leads": 6,
+        "directory": "zero",
+        "saved_cases": "zero",
+        "checkpoint_precedes_discovery": "native audit order verified"
+      },
+      "online": {
+        "discovery_requests": 1,
+        "page_media_requests": 7,
+        "public_http_total": 8,
+        "public_cost_aed": "0",
+        "published_index_pages": 2,
+        "supported_online_leads": 1,
+        "result": "Partial"
+      },
+      "partial_reasons": [
+        "Half Price Print returned HTTP 429; original failed read and reserved bytes retained, no retry.",
+        "Wah Gifts supplied an unusable product image; missing image, delivery and listed price stayed explicit.",
+        "The completed directory-page publication is a saved page, not a qualified supplier."
+      ],
+      "layout": {
+        "desktop": "1536 \u00d7 1095",
+        "buyer_width_px": 309.25,
+        "buyer_height_px": 300.546875,
+        "preview": "3 of 7 actions; complete rows and All cases retained",
+        "chat_rect_px": {
+          "width": 620.828125,
+          "height": 524.953125
+        },
+        "panel_width_px": 927.75,
+        "case_save_and_online_page_shift_px": 0,
+        "case_save_and_online_chat_rect_shift_px": 0,
+        "visible_agent_controls": 4,
+        "conversation_regions": 1,
+        "composer_cleared": true,
+        "run_usage_click_page_and_chat_shift_px": 0
+      },
+      "boundary": "The first lower-scroll check exposed 48 px of grid lower spacing. Measured sticky clearance now reserves that spacing plus the gap; the recheck showed exactly 8 px between buyer bottom and agent-panel bottom.",
+      "resize": "1160 \u00d7 1095 expanded and collapsed sidebars: buyer stayed within the panel, all four agent controls remained visible, no horizontal overflow. Temporary viewport override and expanded sidebar restored.",
+      "continuity": "Same fresh case/conversation throughout; no collection or model replay on reload/resize. Original protected case, authority, chat, model-call and job rows remained unchanged.",
+      "supplier_outbox": 0,
+      "ai_accounting": {
+        "case_model_calls": 0,
+        "separate_pre_case_typed_intake_calls": 1,
+        "input_units": 681,
+        "output_units": 52,
+        "usage_state": "reported",
+        "legacy_cost_field": null,
+        "note": "Public Research cost is AED 0; the existing typed-intake AI path retains its separate native accounting. No new paid AI allowance or provider-data approval."
+      },
+      "claim_limit": "Functional software and UI evidence only. The Partial source result is not supplier qualification or independent sourcing quality."
+    }
   }
 }
