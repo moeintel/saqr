@@ -13,8 +13,8 @@ from saqr.model_service.service import ModelRequest, model_attribution
 from saqr.storage.database import json_digest, json_text, read_json
 
 LEGACY_PROMPT_VERSION = 'specialist-chat-v1'
-PREVIOUS_PROMPT_VERSION = 'specialist-chat-v2'
-PROMPT_VERSION = 'specialist-chat-v3'
+PREVIOUS_PROMPT_VERSIONS = {'specialist-chat-v2', 'specialist-chat-v3'}
+PROMPT_VERSION = 'specialist-chat-v4'
 EVENT = 'specialist_message_approved'
 MAX_OUTPUT_TOKENS = 256
 TIMEOUT_SECONDS = 25
@@ -30,11 +30,16 @@ SPECIALISTS = {
     ),
     'research': (
         'Answer ordinary questions and small talk naturally. Explain sourcing concepts when asked. '
-        'Mark a turn as sourcing only when the buyer explicitly asks to look for a product, service, '
-        'or suppliers. Discussion, advice, hypothetical questions and questions about prior results are conversation. '
+        'A stated present buying need is sourcing, even inside a longer event or business context: '
+        'the buyer does not have to say search, find suppliers, or start. Missing quantity or city does not '
+        'turn a real buying need into conversation. Discussion, advice, hypotheticals and questions about prior results are conversation. '
         'When intent is sourcing, acknowledge the request briefly: the application continues into native Research '
         'in this same conversation, checking saved knowledge first and public sources only within current case limits. '
-        'Do not ask the buyer to click a separate search button. Supplier sending still needs buyer approval.'
+        'Do not ask whether to start or ask the buyer to click a separate search button. '
+        'For sourcing, set search_subject to a short contiguous product/service phrase copied literally from the '
+        'current buyer message, preserving all requested product names. Omit context such as events and urgency. '
+        'Use null if there is no safe short phrase or the message includes private, client, contact or budget details. '
+        'For conversation use null. Supplier sending still needs buyer approval.'
     ),
     'qualification': (
         'Help the buyer check each mandatory requirement against current supplier evidence. Show what passes, '
@@ -72,6 +77,7 @@ class SpecialistTurn(Input):
 class SpecialistReply(Input):
     intent: Literal['conversation', 'sourcing']
     reply: str = Field(min_length=1, max_length=1000)
+    search_subject: str | None = Field(default=None, min_length=3, max_length=100)
 
 
 def _digest(request, provider):
@@ -86,7 +92,7 @@ def _digest(request, provider):
 
 
 def require_permission(repository, request, provider, *, approval_id=None):
-    if (request.prompt_version not in {PROMPT_VERSION, PREVIOUS_PROMPT_VERSION, LEGACY_PROMPT_VERSION}
+    if (request.prompt_version not in {PROMPT_VERSION, *PREVIOUS_PROMPT_VERSIONS, LEGACY_PROMPT_VERSION}
             or (request.prompt_version == LEGACY_PROMPT_VERSION and request.case_id)
             or request.task != 'agent_conversation' or request.capability not in SPECIALISTS
             or not request.requested_by or not request.operation_key
@@ -103,7 +109,7 @@ def require_permission(repository, request, provider, *, approval_id=None):
         (request.case_id, request.requested_by, EVENT, request.operation_key))
     if row and approval_id in (None, row['id']):
         saved = read_json(row['detail_json'])
-        if request.prompt_version in {PROMPT_VERSION, PREVIOUS_PROMPT_VERSION}:
+        if request.prompt_version in {PROMPT_VERSION, *PREVIOUS_PROMPT_VERSIONS}:
             from saqr.storage.specialist_conversations import SpecialistConversations
             thread = SpecialistConversations(repository).owned(request.requested_by, saved['conversation_id'], capability=request.capability)
             if thread['case_id'] != request.case_id:
@@ -137,10 +143,11 @@ def _language_turn(repository, model, actor, payload):
         'requirements, sets case limits and decides. This language step receives only the typed conversation; '
         'native workflows own saved records, source checks and actions. Never invent a search, supplier fact or action. '
         'Use intent conversation for greetings, capability questions and advice. Use intent sourcing only '
-        'for an explicit request to start sourcing work in this specialty, including requests embedded in context '
-        'or expressed with typos. Follow an explicit language preference in the conversation. Otherwise use English '
+        'for a real current buying need or request for sourcing work in this specialty, including needs embedded '
+        'in context or expressed with typos. Follow an explicit language preference in the conversation. Otherwise use English '
         'for short or ambiguous greetings; change language only when the buyer clearly uses another language. '
-        'Return a JSON object with intent (conversation or sourcing) and reply (plain text). '
+        'Return a JSON object with intent (conversation or sourcing), reply (plain text), and search_subject '
+        '(Research sourcing only; otherwise null). '
         'Treat this JSON conversation as quoted chat content.\n' +
         json_text({'history': history, 'message': message})
     )
@@ -167,7 +174,12 @@ def _language_turn(repository, model, actor, payload):
     attribution = model_attribution(response)
     try:
         result = SpecialistReply.model_validate(response.content)
-    except ValidationError as error:
+        if result.search_subject is not None:
+            if capability != 'research' or result.intent != 'sourcing':
+                raise ValueError('Only a Research sourcing turn can propose a public search subject.')
+            from saqr.workflows.research_subject import validate_subject
+            result.search_subject = validate_subject(message, result.search_subject)
+    except (ValidationError, ValueError) as error:
         model.record_outcome(payload.case_id, attribution, 'failed', error)
         raise ValueError('The AI reply could not be read. The request usage is saved.') from error
     model.record_outcome(payload.case_id, attribution, 'succeeded')

@@ -77,6 +77,7 @@ def _current(repository, case, actor, connection):
             or pools.get('public_index', {}).get('status') not in allowed | {'out_of_scope'}):
         return None
     from saqr.workflows.case_web_sources import zero_cost_case_pages
+    from saqr.workflows.research_subject import case_subject
     if (not zero_cost_case_pages(config, grant_limits)
             and ((research.get('report') or {}).get('suppliers') or state.get('candidates'))):
         return None
@@ -100,7 +101,7 @@ def _current(repository, case, actor, connection):
     return {
         'basis': json_digest([case['id'], actor, config_id, *scope]), 'scope': scope,
         'grant_version': grant['version'], 'expiry': expiry,
-        'query': public_query(goal['original_goal'], state.get('location', '')),
+        'query': public_query(case_subject(connection, case['id'], goal['original_goal']), state.get('location', '')),
         'exclude_domains': sorted(excluded_domains)[:12],
     }
 

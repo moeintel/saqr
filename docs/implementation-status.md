@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Live Research buying-need correction · 21 November 2026
+
+A normal live Research trial answered “hey” in English, then classified the buyer’s urgent branded cupcakes, pens and shirts need as conversation and asked whether to start. No case or search started. A separate read-only check showed the full contextual sentence also failed the short public-query gate. These original turns and their accounted usage remain preserved.
+
+The bounded correction makes a stated present buying need sourcing and permits a short literal product phrase from that exact message. Native validation, successful-turn ownership, current case attachment and the unchanged goal digest bind the hint before the existing public-query gate. The original request, saved-first checks, request/time/AED caps, source permissions and supplier approval remain unchanged. Live retest and software verification are recorded below when complete; this change alone does not establish supplier quality or production readiness.
+
 ## Unified Research intent and workspace audit · 21 November 2026
 
 The language model correctly recognized an indirect sourcing request, but the interface treated its result only as a suggested topic. Validated sourcing intent now continues through the same existing native case-opening path as a direct request. Exact wording and the owner-private conversation persist; an attached sourcing request renders once. Failed saves retain the conversation for explicit continuation. Casual intent opens no case or search. The language prompt no longer describes Research as a separate chat-only product; ambiguous greetings default to English and explicit language preferences take precedence. Original recorded replies remain preserved.

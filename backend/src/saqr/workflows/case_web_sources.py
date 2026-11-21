@@ -164,7 +164,8 @@ def plan(database, case, actor, config_id, config, research, state, goal, *, exc
         """, (case['id'], actor, FINISHED, basis)).fetchone()
         if not row:
             return []
-        query = public_query(goal['original_goal'], '')
+        from saqr.workflows.research_subject import case_subject
+        query = public_query(case_subject(connection, case['id'], goal['original_goal']), '')
         if not query:
             return []
         topic = query.removesuffix(' suppliers')
