@@ -39,6 +39,21 @@ test('Compact Signature has one broad Lead beside the falcon and three equal ali
  assert.ok(Math.abs(nodes[3].x+nodes[3].w-nodes[0].x-nodes[0].w)<1e-9,'Lead and last specialist share the right edge');
  assert.ok(Math.abs((nodes[2].x-nodes[1].x)-(nodes[3].x-nodes[2].x))<1e-9);
 });
+test('native compact overview is twenty percent shorter with unchanged widths and clear card/hub bounds',()=>{
+ for(const size of [1.4,1.74,2.3]){
+  const before=orbitGeometry(size),after=orbitGeometry(size,.8);
+  assert.ok(Math.abs(after.height/before.height-.8)<1e-12);
+  assert.equal(after.hubSize,before.hubSize*.8);
+  after.nodes.forEach((node,i)=>{const old=before.nodes[i];assert.equal(node.x,old.x);assert.equal(node.w,old.w);assert.ok(Math.abs(node.y-old.y*.8)<1e-10);assert.equal(node.h,old.h*.8);});
+  const intersects=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+  const hub={x:after.centerX-after.hubSize/2,y:after.centerY-after.hubSize/2,w:after.hubSize,h:after.hubSize};
+  assert.ok(hub.y>=0);
+  for(const [i,node] of after.nodes.entries()){assert.ok(!intersects(node,hub));assert.ok(node.y+node.h<=after.height);for(const other of after.nodes.slice(i+1))assert.ok(!intersects(node,other));}
+ }
+ const native=renderSourcingDesk([],{agent:'research'});assert.match(native,/--orbit-density:0.8/);
+ assert.doesNotMatch(renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a))),/--orbit-density:0.8/);
+});
+
 test('final Compact has one live badge set and one connection per specialist',()=>{
  const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
  assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length,4);
@@ -191,14 +206,14 @@ test('connector geometry follows live badge bounds between the falcon and the co
  const geometry=orbitGeometry(),stages=['brief','research','outreach','comparison'];
  const attributes=()=>({values:{},setAttribute(key,value){this.values[key]=value;}});
  const routes=geometry.nodes.map((node,i)=>{const lines=Array.from({length:3},attributes),borders=Array.from({length:3},attributes),port=attributes();return{dataset:{role:String(i+1)},lines,borders,port,querySelectorAll:s=>s==='path'?lines:borders,querySelector:()=>port};});
- const svg={...attributes(),style:{},querySelectorAll:()=>routes};let dx=0,dy=0;
- const board={getBoundingClientRect:()=>({left:11,top:21,bottom:453}),querySelector:selector=>{
+ const svg={...attributes(),style:{},querySelectorAll:()=>routes};let dx=0,dy=0,fit=1;
+ const board={getBoundingClientRect:()=>({left:10+fit,top:20+fit,bottom:20+433*fit}),querySelector:selector=>{
   if(selector==='.orbit-network')return svg;
   const stage=selector.match(/data-agent-stage="([^"]+)"/)?.[1],n=geometry.nodes[stages.indexOf(stage)];
-  return n?{getBoundingClientRect:()=>({left:11+n.x+dx,top:21+n.y+dy,right:11+n.x+n.w+dx,bottom:21+n.y+n.h+dy,width:n.w,height:n.h})}:null;
+  return n?{getBoundingClientRect:()=>({left:10+(1+n.x+dx)*fit,top:20+(1+n.y+dy)*fit,right:10+(1+n.x+n.w+dx)*fit,bottom:20+(1+n.y+n.h+dy)*fit,width:n.w*fit,height:n.h*fit})}:null;
  }};
  const feedback={style:{setProperty(name,value){this[name]=value;}}};
- const frame={dataset:{agentView:'roster'},clientWidth:968,clientHeight:geometry.height,clientLeft:1,clientTop:1,getBoundingClientRect:()=>({left:10,top:20}),querySelector:s=>s==='.agent-orbit'?board:s==='.hub-transition-feedback'?feedback:null};
+ const frame={dataset:{agentView:'roster'},clientWidth:968,clientHeight:geometry.height,clientLeft:1,clientTop:1,getBoundingClientRect:()=>({left:10,top:20,width:frame.clientWidth*fit}),querySelector:s=>s==='.agent-orbit'?board:s==='.hub-transition-feedback'?feedback:null};
  const full=captureAgentNetwork(frame);syncAgentNetwork(frame);
  assert.equal(feedback.style.top,`${geometry.centerY}px`);assert.equal(feedback.style.transform,'translate(-50%,-50%) scale(1)');
  assert.equal(feedback.style.left,`${geometry.centerX}px`,'feedback follows the left-hand falcon');
@@ -218,6 +233,18 @@ test('connector geometry follows live badge bounds between the falcon and the co
  assert.equal(feedback.style.top,`${geometry.centerY*.75}px`);assert.equal(feedback.style.transform,'translate(-50%,-50%) scale(0.75)','feedback stays aligned at narrower desktop widths');
  assert.equal(feedback.style.left,`${geometry.centerX*.75}px`);
  assert.equal(feedback.style['--opening-space-left'],`${geometry.centerX}px`,'label bounds use the same scaled coordinate space as the falcon');
+ frame.clientWidth=968;frame.dataset.agentView='roster';dx=0;dy=0;syncAgentNetwork(frame);
+ const numbers=path=>path.match(/-?\d+(?:\.\d+)?/g).map(Number);
+ const paths=routes.map(route=>numbers(route.lines[0].values.d));
+ for(const factor of [.6,.91,1.2,1]){
+  fit=factor;syncAgentNetwork(frame);
+  routes.forEach((route,i)=>{
+   numbers(route.lines[0].values.d).forEach((value,j)=>assert.ok(Math.abs(value-paths[i][j])<1e-8,'page zoom leaves authored connector coordinates invariant'));
+   for(const key of ['x','y','width','height'])assert.ok(Math.abs(Number(route.borders[0].values[key])-({x:geometry.nodes[i].x,y:geometry.nodes[i].y,width:geometry.nodes[i].w,height:geometry.nodes[i].h})[key])<1e-8);
+  });
+  frame.dataset.agentView='workspace';assert.ok(Math.abs(captureAgentNetwork(frame).starts[0].y-431)<1e-8);frame.dataset.agentView='roster';
+ }
+
 });
 
 test('the transition has one falcon ring and keeps the four current routes',()=>{

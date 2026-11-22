@@ -127,7 +127,7 @@
   .project-frame .workspace-controls-notice{font:400 12px/1.5 Inter,Arial,sans-serif;color:var(--frame-muted)}
 }
 @media screen{body.editorial-v2,body.global-view,#app.workspace-frame{min-width:0}}
-/* Authored compositions fit as a unit. Fluid workspaces use their own layout. */
+/* Working pages share one authored canvas and fit as a complete page. */
 @property --workspace-fit {
   syntax:"<number>";
   inherits:true;
@@ -135,15 +135,12 @@
 }
 @media screen {
   #app.workspace-frame {container-type:inline-size}
-  #app.workspace-frame:not(.project-frame):has(
-    :is(#secondary-workspace,#introduction-workspace):not([hidden]),
-    #workspace-content > #case-workspace:not([hidden]),
-    #desk-workspace:not([hidden]) .agent-orbit-viewport[data-agent-view="workspace"]
-      #agent-new-conversation-slot:not([hidden]) .explore-chat-first
-  ) {--workspace-canvas-width:1040px}
+  #app.workspace-frame:not(.project-frame) {--workspace-canvas-width:1040px;--workspace-section-gap:32px}
   #app.workspace-frame > #workspace {
     container:workspace-layout / inline-size;
+    inline-size:var(--workspace-canvas-width,100%);
     min-inline-size:var(--workspace-canvas-width,0px);
+    justify-self:center;
     --workspace-fit:clamp(0.01,(100cqi - var(--sidebar-width)) / var(--workspace-canvas-width,1px),1);
     zoom:var(--workspace-fit);
   }

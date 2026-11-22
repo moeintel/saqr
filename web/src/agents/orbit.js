@@ -7,31 +7,31 @@ const canonicalStage=stage=>ROLE_ROSTER.find(role=>role.role===ownerOf(stage))?.
 const colors=stages.map(stage=>`var(--role-${stage})`);
 // Reading order is presentation only; specialist identities and case workflow stay unchanged.
 const readingOrder=stages.map((_,index)=>index);
-export function orbitGeometry(cardScale=scale){
+export function orbitGeometry(cardScale=scale,density=1){
  cardScale=Math.min(cardScale,maxCardScale);
- const w=156*cardScale,h=108*cardScale,leadWidth=324*cardScale;
+ const w=156*cardScale,h=108*cardScale*density,leadWidth=324*cardScale;
  // Spread the row only when larger reading sizes need its minimum 24px gaps.
  const step=Math.max(260,w+24),centers=[0,1,2].map(i=>8+w/2+i*step);
- const leadY=20,rowY=leadY+h+64,centerX=centers[0],centerY=leadY+h/2;
+ const leadY=20*density,rowY=leadY+h+64*density,centerX=centers[0],centerY=leadY+h/2;
  const rects=[{x:centers[2]+w/2-leadWidth,y:leadY,w:leadWidth,h},...centers.map(cx=>({x:cx-w/2,y:rowY,w,h}))];
  const nodes=rects.map((node,i)=>({...node,i,cx:node.x+node.w/2,cy:node.y+node.h/2}));
  // Balance the rail between the Lead bottom and the three equal top ports.
- const railY=(leadY+h+rowY-portGap)/2;
- return{nodes,hubSize,centerX,centerY,railY,height:rowY+h+24,cardScale};
+ const railY=(leadY+h+rowY-portGap*density)/2;
+ return{nodes,hubSize:hubSize*density,centerX,centerY,railY,height:rowY+h+24*density,cardScale,density};
 }
 function cardPort(rect,index,padding){
  return index===0?{x:rect.x-padding,y:rect.y+rect.h/2}:{x:rect.x+rect.w/2,y:rect.y-padding};
 }
-const geometryFor=viewport=>orbitGeometry(Number(viewport.querySelector('.agent-orbit')?.dataset?.orbitCardScale)||scale);
+const geometryFor=viewport=>orbitGeometry(Number(viewport.querySelector('.agent-orbit')?.dataset?.orbitCardScale)||scale,viewport.dataset?.agentLayout==='persistent'?.8:1);
 function sealStarts(center,radius){
  return stages.map((_,i)=>i===0?{x:center.x+radius,y:center.y}:{x:center.x,y:center.y+radius});
 }
 const routePoints=(p,q,index,railY)=>index===0?[p,p,q,q]:[p,{x:p.x,y:railY},{x:q.x,y:railY},q];
 const routePath=points=>points.map((p,i)=>`${i?'L':'M'}${p.x} ${p.y}`).join(' ');
-function renderLayer(){
- const {nodes,height,centerX,centerY,hubSize,railY}=orbitGeometry(),center={x:centerX,y:centerY};
+function renderLayer(geometry){
+ const {nodes,height,centerX,centerY,hubSize,railY}=geometry,center={x:centerX,y:centerY};
  const starts=sealStarts(center,hubSize/2),drawing=nodes.map(n=>{
-  const p=starts[n.i],q=cardPort(n,n.i,portGap),path=routePath(routePoints(p,q,n.i,railY));
+  const p=starts[n.i],q=cardPort(n,n.i,portGap*(n.i?geometry.density:1)),path=routePath(routePoints(p,q,n.i,railY));
   const route=`data-role="${n.i+1}" style="--route-color:${colors[n.i]}"`;
   const border=kind=>`<rect class="badge-border ${kind}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${10*scale}"/>`;
   return `<g class="orbit-route" ${route}><path class="connection" d="${path}"/><path class="connection-glow" d="${path}"/><path class="connection-light" d="${path}"/>${['connection','connection-glow','connection-light'].map(border).join('')}<rect class="port" x="${q.x-1.8}" y="${q.y-1.8}" width="3.6" height="3.6" transform="rotate(45 ${q.x} ${q.y})"/></g>`;
@@ -39,18 +39,19 @@ function renderLayer(){
  return `<svg class="orbit-network" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${drawing}</svg><div class="orbit-layer" data-orbit-layout="compact"><div class="team-center" style="left:${centerX-hubSize/2}px;top:${centerY-hubSize/2}px;width:${hubSize}px;height:${hubSize}px" aria-hidden="true"><span class="hub-destination-layer"></span><span class="hub-seal"></span><span class="team-word">Saqr</span></div></div>`;
 }
 export function renderAgentOrbit(badges,{panel='',expanded=false,persistent=false}={}){
- const geometry=orbitGeometry();
+ const geometry=orbitGeometry(scale,persistent?.8:1);
  // Feedback outlives both the seal fade and panel replacement during the handoff.
  const feedback=`<div class="hub-transition-feedback" style="left:${geometry.centerX}px;top:${geometry.centerY}px;width:${geometry.hubSize}px;height:${geometry.hubSize}px" aria-hidden="true" hidden><svg class="hub-transition-ring" viewBox="0 0 100 100" fill="none"><circle class="hub-ring-track" cx="50" cy="50" r="47"/><circle class="hub-ring-arc" cx="50" cy="50" r="47"/></svg><span class="hub-transition-label"></span></div>`;
- return `<div class="agent-orbit-viewport" ${persistent?'data-agent-layout="persistent" ':''}data-agent-view="${expanded&&!persistent?'workspace':'roster'}">${feedback}<div class="agent-orbit" style="--orbit-height:${geometry.height}px">${renderLayer()}<div class="staff-grid">${readingOrder.map(i=>`<div class="orbit-node" style="--node-x:${geometry.nodes[i].x}px;--node-y:${geometry.nodes[i].y}px;--node-width:${geometry.nodes[i].w}px">${badges[i]}</div>`).join('')}</div></div>${panel}</div><span id="agent-transition-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>`;
+ return `<div class="agent-orbit-viewport" ${persistent?'data-agent-layout="persistent" ':''}data-agent-view="${expanded&&!persistent?'workspace':'roster'}">${feedback}<div class="agent-orbit" style="--orbit-height:${geometry.height}px;--orbit-density:${geometry.density}">${renderLayer(geometry)}<div class="staff-grid">${readingOrder.map(i=>`<div class="orbit-node" style="--node-x:${geometry.nodes[i].x}px;--node-y:${geometry.nodes[i].y}px;--node-width:${geometry.nodes[i].w}px">${badges[i]}</div>`).join('')}</div></div>${panel}</div><span id="agent-transition-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>`;
 }
 // The same four routes follow the live badge bounds in both canvas layouts.
 export function captureAgentNetwork(viewport) {
  const board=viewport.querySelector('.agent-orbit'),bounds=viewport.getBoundingClientRect();
- const origin={x:bounds.left+(viewport.clientLeft||0),y:bounds.top+(viewport.clientTop||0)};
+ const fit=bounds.width/viewport.clientWidth||1;
+ const origin={x:bounds.left+(viewport.clientLeft||0)*fit,y:bounds.top+(viewport.clientTop||0)*fit};
  const zoom=viewport.clientWidth/width,geometry=geometryFor(viewport),{hubSize,centerX,centerY}=geometry;
  const center={x:centerX*zoom,y:centerY*zoom},radius=hubSize*zoom/2;
- const rail=board.getBoundingClientRect().bottom-origin.y-1;
+ const rail=(board.getBoundingClientRect().bottom-origin.y)/fit-1;
  const view=viewport.dataset.agentView;
  const starts=sealStarts(center,radius).map(point=>view==='workspace'?{x:viewport.clientWidth/2,y:rail}:point);
  return{view,starts};
@@ -59,8 +60,9 @@ export function syncAgentNetwork(viewport,motion=null) {
  const board=viewport?.querySelector('.agent-orbit'),svg=board?.querySelector('.orbit-network');
  if(!svg)return;
  const bounds=viewport.getBoundingClientRect(),boardBounds=board.getBoundingClientRect();
- const ox=bounds.left+(viewport.clientLeft||0),oy=bounds.top+(viewport.clientTop||0);
- svg.style.left=`${ox-boardBounds.left}px`;svg.style.top=`${oy-boardBounds.top}px`;
+ const fit=bounds.width/viewport.clientWidth||1;
+ const ox=bounds.left+(viewport.clientLeft||0)*fit,oy=bounds.top+(viewport.clientTop||0)*fit;
+ svg.style.left=`${(ox-boardBounds.left)/fit}px`;svg.style.top=`${(oy-boardBounds.top)/fit}px`;
  svg.style.width=`${viewport.clientWidth}px`;svg.style.height=`${viewport.clientHeight}px`;
  svg.setAttribute('viewBox',`0 0 ${viewport.clientWidth} ${viewport.clientHeight}`);
  const from=motion?.from||captureAgentNetwork(viewport),to=motion?.to||from,t=motion?.progress??1;
@@ -76,9 +78,11 @@ export function syncAgentNetwork(viewport,motion=null) {
  for(const route of svg.querySelectorAll('.orbit-route')) {
   const i=Number(route.dataset.role)-1,badge=board.querySelector(`.staff-badge[data-agent-stage="${stages[i]}"]`);
   if(!badge)continue;
-  const rect=badge.getBoundingClientRect(),p=point(from.starts[i],to.starts[i]);
-  const compact={x:rect.left+rect.width/2-ox,y:rect.bottom-oy+3};
-  const full=cardPort({x:rect.left-ox,y:rect.top-oy,w:rect.width,h:rect.height},i,portGap*zoom);
+  const measured=badge.getBoundingClientRect(),p=point(from.starts[i],to.starts[i]);
+  // Native bounds are screen pixels; the SVG and its paths use authored page units.
+  const rect={left:(measured.left-ox)/fit,top:(measured.top-oy)/fit,width:measured.width/fit,height:measured.height/fit};
+  const compact={x:rect.left+rect.width/2,y:rect.top+rect.height+3};
+  const full=cardPort({x:rect.left,y:rect.top,w:rect.width,h:rect.height},i,portGap*zoom*(i?geometry.density:1));
   const q={x:compact.x+(full.x-compact.x)*roster,y:compact.y+(full.y-compact.y)*roster};
   // Flatten the two elbows as the board folds into the existing workspace rail.
   const points=routePoints(p,q,i,geometry.railY*zoom).map((bend,j)=>{
@@ -87,7 +91,7 @@ export function syncAgentNetwork(viewport,motion=null) {
   });
   const path=routePath(points);
   for(const line of route.querySelectorAll('path'))line.setAttribute('d',path);
-  for(const border of route.querySelectorAll('.badge-border'))for(const [key,value]of Object.entries({x:rect.left-ox,y:rect.top-oy,width:rect.width,height:rect.height,rx:10*zoom}))border.setAttribute(key,String(value));
+  for(const border of route.querySelectorAll('.badge-border'))for(const [key,value]of Object.entries({x:rect.left,y:rect.top,width:rect.width,height:rect.height,rx:10*zoom}))border.setAttribute(key,String(value));
   const port=route.querySelector('.port');port.setAttribute('x',String(q.x-1.8));port.setAttribute('y',String(q.y-1.8));port.setAttribute('transform',`rotate(45 ${q.x} ${q.y})`);
  }
 }
@@ -187,15 +191,15 @@ export function layoutAgentOrbit(viewport){
  const zoom=viewport.clientWidth/width;
  const reading=typeof document==='undefined'?0:Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-step'))||0;
  // Keep badge text readable at smaller desktop widths and honor saved reading size.
- const geometry=orbitGeometry(scale*Math.max(1,1/zoom)*(1+reading/20)),cardScale=geometry.cardScale;
- board.style.setProperty('--orbit-scale',String(zoom));board.style.setProperty('--badge-scale',String(cardScale));board.style.setProperty('--orbit-height',`${geometry.height}px`);
+ const geometry=orbitGeometry(scale*Math.max(1,1/zoom)*(1+reading/20),viewport.dataset?.agentLayout==='persistent'?.8:1),cardScale=geometry.cardScale;
+ board.style.setProperty('--orbit-scale',String(zoom));board.style.setProperty('--orbit-density',String(geometry.density));board.style.setProperty('--badge-scale',String(cardScale));board.style.setProperty('--orbit-height',`${geometry.height}px`);
  if(board.dataset)board.dataset.orbitCardScale=String(cardScale);
  for(const [i,node] of [...board.querySelectorAll('.orbit-node')].entries()){
   const point=geometry.nodes[i];if(!point)continue;
   node.style?.setProperty('--node-x',`${point.x}px`);node.style?.setProperty('--node-y',`${point.y}px`);
   node.style?.setProperty('--node-width',`${point.w}px`);
  }
- const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;}
+ const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;center.style.width=`${geometry.hubSize}px`;center.style.height=`${geometry.hubSize}px`;}
  syncAgentNetwork(viewport);
  fitCommandCasePreview(viewport);
  fitCommandBuyerActions(viewport);
