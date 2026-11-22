@@ -123,8 +123,12 @@ test('compact workspace information keeps native status and actions in a labelle
  }
 });
 
-test('the shared screen canvas fits authored layouts and leaves Command fluid',()=>{
+test('all working pages use the same fixed canvas and proportional fit',()=>{
  const css=read('components/workspace-shell.css');
+ assert.match(css,/#app\.workspace-frame:not\(\.project-frame\) \{--workspace-canvas-width:1040px;--workspace-section-gap:32px\}/);
+ assert.match(css,/inline-size:var\(--workspace-canvas-width,100%\)/);
+ assert.match(css,/justify-self:center/);
+ assert.doesNotMatch(css,/#app\.workspace-frame:not\(\.project-frame\):has/);
  assert.match(css,/min-inline-size:var\(--workspace-canvas-width,0px\)/);
  assert.match(css,/--workspace-fit:clamp\(0.01,\(100cqi - var\(--sidebar-width\)\) \/ var\(--workspace-canvas-width,1px\),1\)/);
  assert.match(css,/zoom:var\(--workspace-fit\)/);
