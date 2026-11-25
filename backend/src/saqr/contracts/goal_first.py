@@ -43,9 +43,9 @@ def brief_context(facts):
     result = {}
     for name, keys in CONTEXT_KEYS.items():
         matches = [f for f in facts if f['key'].casefold() in keys and f['role'] != 'research_instruction']
-        values = {json.dumps(f['value'], sort_keys=True, allow_nan=False) for f in matches}
+        values = {json.dumps([f['value'], f.get('value_type'), f.get('currency'), f.get('unit')], sort_keys=True, allow_nan=False) for f in matches}
         known = bool(matches) and all(
-            f['state'] != 'unknown' and type(f['value']) in (str, int, float)
+            f['state'] != 'unknown' and (f.get('value_type') != 'money' or f.get('currency') is not None) and type(f['value']) in (str, int, float)
             and (name != 'research_area' or isinstance(f['value'], str))
             and (not isinstance(f['value'], str) or
                  bool(f['value'].strip()) and f['value'].strip().casefold() not in UNKNOWN_VALUES)
@@ -53,6 +53,8 @@ def brief_context(facts):
         status = 'conflict' if len(values) > 1 else 'known' if known else 'unknown'
         result[name] = {'status': status, 'value': matches[0]['value'] if status == 'known' else None,
                         'fact_ids': [f['id'] for f in matches]}
+        if matches and matches[0].get('value_type') == 'money':
+            result[name].update(value_type='money', currency=matches[0].get('currency'), unit=matches[0].get('unit'))
     return result
 
 
@@ -166,6 +168,18 @@ class Source(Input):
 
 
 class Fact(Input):
+    @model_validator(mode='before')
+    @classmethod
+    def exact_money_input(cls, value):
+        if isinstance(value, dict) and value.get('value_type') == 'money':
+            from saqr.contracts.money import decimal_string, currency_code
+            if value.get('value') is not None: decimal_string(value['value'])
+            currency_code(value.get('currency'))
+        return value
+
+    value_type: Literal['money'] | None = Field(default=None, exclude_if=lambda value: value is None)
+    currency: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    unit: str | None = Field(default=None, max_length=100, exclude_if=lambda value: value is None)
     id: str | None = Field(default=None, min_length=3, max_length=160)
     key: str = Field(min_length=1, max_length=80, pattern=r'^[a-zA-Z0-9_.-]+$')
     label: str = Field(min_length=1, max_length=160)
@@ -200,7 +214,17 @@ class Fact(Input):
             raise ValueError('Unknown facts need null; proposed facts need a value')
         if self.state == 'proposed':
             require_known_value(self.value)
+        if self.value_type == 'money':
+            from saqr.contracts.money import decimal_string, currency_code
+            if self.value is not None: decimal_string(self.value)
+            self.currency = currency_code(self.currency)
+        elif self.currency is not None:
+            raise ValueError('Currency requires an explicit Money fact')
         if self.requirement:
+            if (self.value_type == 'money' or self.requirement.value_type == 'money') and (
+                    self.value_type != self.requirement.value_type or self.currency != self.requirement.currency
+                    or self.unit != self.requirement.unit):
+                raise ValueError('Fact and requirement monetary type, currency and basis must agree')
             if self.requirement.operator == 'true' and self.value is not True:
                 raise ValueError('Required true conditions need Boolean true')
             if (self.role != 'supplier_requirement' or self.state == 'unknown'
@@ -234,10 +258,28 @@ class DraftPatch(Command):
 
 
 class Answer(Command):
+    @model_validator(mode='before')
+    @classmethod
+    def exact_money_input(cls, value):
+        if isinstance(value, dict) and value.get('value_type') == 'money':
+            from saqr.contracts.money import decimal_string, currency_code
+            if value.get('value') is not None: decimal_string(value['value'])
+            currency_code(value.get('currency'))
+        return value
+
+    value_type: Literal['money'] | None = Field(default=None, exclude_if=lambda value: value is None)
+    currency: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    unit: str | None = Field(default=None, max_length=100, exclude_if=lambda value: value is None)
     expected_question_version: int = Field(ge=1)
     answer: str = Field(min_length=1, max_length=2000)
     value: JsonValue = None
     defer: bool = False
+
+    @model_validator(mode='after')
+    def known_answer(self):
+        if not self.defer:
+            require_known_value(self.value if 'value' in self.model_fields_set else self.answer)
+        return self
 
 
 class ConfirmationProposal(Command):

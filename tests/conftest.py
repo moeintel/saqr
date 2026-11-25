@@ -26,7 +26,7 @@ def client(app_paths: dict[str, Path]) -> TestClient:
         mailbox_path=app_paths["mailbox"],
         web_path=app_paths["web"],
     )
-    return TestClient(app)
+    return TestClient(app, headers={"X-Saqr-Money-Contract":"decimal-v1"})
 
 
 @pytest.fixture

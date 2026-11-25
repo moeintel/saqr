@@ -2634,6 +2634,7 @@ form .checkbox-label {
   border-top: 1px solid var(--line);
 }
 .quote-delta ul { padding: 0; list-style: none; }
+.quote-delta li > span { min-width: 0; overflow-wrap: anywhere; }
 .quote-delta li {
   display: flex;
   justify-content: space-between;

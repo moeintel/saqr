@@ -1,6 +1,7 @@
 """Admission and planning for supplier pages returned by a case's web search."""
 import re
 from decimal import Decimal
+from saqr.controls.budget import operating_amount,collection_charge,exact_multiply,OperatingAccountingError
 from urllib.parse import unquote, urlsplit
 
 from saqr.contracts.supplier_index import SourceProfile
@@ -52,7 +53,7 @@ def allowed_page(config, url):
 
 
 def zero_cost_case_pages(config, limits):
-    return bool(config.case_zero_cost_pages and limits and Decimal(limits['max_cost_aed']) == 0)
+    return bool(config.case_zero_cost_pages and limits and operating_amount(limits['max_cost_aed'],derived=True).is_zero())
 
 
 def eligible_supplier_page(config, profile):
@@ -163,10 +164,13 @@ def plan(database, case, actor, config_id, config, research, state, goal, *, exc
         result = read_json(row['detail_json'])
         whole_count = min(6,
                           (limits['max_requests'] - result['requests']) // REQUESTS_PER_SOURCE)
-        max_unit_cost = (REQUESTS_PER_SOURCE * config.request_cost_aed
-            + config.mib_cost_aed * Decimal(BYTES_PER_SOURCE + MAX_IMAGE_BYTES) / BYTES_PER_SOURCE)
-        if max_unit_cost and not zero_cost_case_pages(config, limits):
-            whole_count = min(whole_count, int(Decimal(limits['max_cost_aed']) // max_unit_cost))
+        try:
+            config.require_operating_prices()
+            max_unit_cost=collection_charge(config.request_cost_aed,config.mib_cost_aed,REQUESTS_PER_SOURCE,BYTES_PER_SOURCE+MAX_IMAGE_BYTES)
+            if max_unit_cost and not zero_cost_case_pages(config,limits):
+                limit=operating_amount(limits['max_cost_aed'],derived=True)
+                whole_count=max(n for n in range(whole_count+1) if exact_multiply(max_unit_cost,n)<=limit)
+        except OperatingAccountingError:return []
         if whole_count < 1:
             return []
         groups = []

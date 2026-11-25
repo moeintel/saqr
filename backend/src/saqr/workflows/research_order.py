@@ -61,7 +61,8 @@ def conditions(repository, case_id, state):
         items.append({'key':'req:'+r['key'],'text':r.get('label') or r['key'],'mandatory':bool(r.get('mandatory')),
             **({'expected':r['value'], 'unit':r.get('unit'), 'operator':r.get('operator','equals'),
                 'value_type':r.get('value_type'), 'tolerance':r.get('tolerance'),
-                'valid_until':r.get('valid_until')} if state.get('unified') and 'value' in r else {})})
+                'valid_until':r.get('valid_until')} if state.get('unified') and 'value' in r else {}),
+            **({'currency':r.get('currency')} if state.get('unified') and r.get('value_type')=='money' and 'value' in r else {})})
     intake=state.get('intake') or {}
     # A direct goal edit must not inherit assertions from a different interpretation.
     if intake.get('goal')==state['goal']:
@@ -217,10 +218,13 @@ def complete_supplier_questions(state, conditions):
             keys=condition_keys(state,key)
             if any(q.get('requirement_key') in keys for q in questions):continue
             label=condition['text'];value=condition.get('expected')
-            if value is not None and str(value).casefold() not in label.casefold():
+            monetary=condition.get('value_type')=='money'
+            if value is not None and (monetary or str(value).casefold() not in label.casefold()):
+                currency=(condition.get('currency') or 'currency unknown')+' ' if monetary else ''
+                unit=(' / ' if monetary else ' ')+condition['unit'] if condition.get('unit') else ''
                 comparison={'gte':'at least ','lte':'at most ','equals':'exactly ','contains':'contains ','true':'required '}.get(condition.get('operator'),'')
-                label+=' ('+comparison+str(value)+(' '+condition['unit'] if condition.get('unit') else '')
-                if condition.get('tolerance') is not None:label+='; absolute tolerance '+str(condition['tolerance'])+(' '+condition['unit'] if condition.get('unit') else '')
+                label+=' ('+comparison+currency+str(value)+unit
+                if condition.get('tolerance') is not None:label+='; absolute tolerance '+str(condition['tolerance'])+('' if monetary else unit)
                 label+=')'
             question=(f'Can you confirm {label} for the requested purchase?' if by_evidence
                       else f'Can you confirm this requirement for the requested event: {label}?')

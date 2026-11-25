@@ -10,6 +10,154 @@ from saqr.storage.directory import InternalDirectory
 from saqr.controls.access import AccessService
 from saqr.storage.repository import CaseRepository
 
+
+MONEY_HEADERS = ('Unit Price', 'Delivery Charge', 'Tax Amount', 'Other Charges', 'Quoted Total')
+
+
+def monetary_offer(reference='STRICT-OFFER', **fields):
+    return {'kind':'Offers', 'data_label':'development_fixture', 'fields':{
+        'Offer Record ID':reference, 'Supplier ID':'STRICT-SUPPLIER',
+        'Item or Service':'Fictional research equipment', 'Scope and Deliverables':'Hardware only',
+        'Currency':'AED', 'Access Scope':'Restricted', **fields}}
+
+
+def directory_write_state(db):
+    # Access audits record authorization attempts, not successful record saves.
+    return {table:db.fetch_all(f'SELECT * FROM {table} ORDER BY 1') for table in (
+        'directory_records','directory_versions','directory_grants','directory_references',
+        'directory_passages','audit_log','working_brief_commands')}
+
+
+@pytest.mark.parametrize('header', MONEY_HEADERS)
+@pytest.mark.parametrize('literal', ['9007199254740993.01','5','5.25','0','-1.25'])
+def test_directory_money_rejects_json_numbers_before_create_or_update(client,header,literal):
+    db=client.app.state.database
+    payload=monetary_offer(**{header:literal,'Quantity':2})
+    raw=json.dumps(payload).replace(json.dumps(literal),literal)
+    before=directory_write_state(db)
+    response=client.post('/api/directory/records',content=raw,headers={'Content-Type':'application/json'})
+    assert response.status_code==422,response.text
+    assert directory_write_state(db)==before
+    response=client.post('/api/directory/records',json=payload)
+    assert response.status_code==201,response.text
+    saved=response.json()
+    assert saved['fields'][header]==literal and saved['fields']['Quantity']=='2'
+    before=directory_write_state(db)
+    update={**payload,'expected_version':saved['version']}
+    raw=json.dumps(update).replace(json.dumps(literal),literal)
+    response=client.put('/api/directory/records/'+saved['id'],content=raw,headers={'Content-Type':'application/json'})
+    assert response.status_code==422,response.text
+    assert directory_write_state(db)==before
+    assert client.get('/api/directory/records/'+saved['id']).json()==saved
+
+
+@pytest.mark.parametrize('header', MONEY_HEADERS)
+@pytest.mark.parametrize('value', [5,5.25,Decimal('5.25'),True])
+def test_direct_directory_save_cannot_coerce_numeric_money(directory,header,value):
+    before=directory_write_state(directory.database)
+    with pytest.raises(ValueError):directory.save(monetary_offer(**{header:value}))
+    assert directory_write_state(directory.database)==before
+
+
+@pytest.mark.parametrize('value', ['9007199254740993.01','0.0000000000000000000000001','9'*100,'-0.00','.5','1.',' 5.00 '])
+def test_directory_money_preserves_existing_exact_string_contract(directory,value):
+    record=directory.save(monetary_offer(**{'Unit Price':value,'Quantity':2}))
+    assert Decimal(record['fields']['Unit Price'])==Decimal(value)
+    assert record['fields']['Quantity']=='2'
+    old=directory.versions(record['id'])
+    changed=directory.save({**monetary_offer(**{'Unit Price':value,'Quantity':2,'Notes':'Reviewed unchanged price'}),
+        'expected_version':record['version']},record['id'])
+    assert changed['version']==2 and changed['fields']['Unit Price']==record['fields']['Unit Price']
+    assert directory.versions(record['id'])['items'][-1]==old['items'][0]
+
+
+@pytest.mark.parametrize('value', ['1e9','NaN','Infinity','9'*101,True,{},[]])
+def test_invalid_directory_money_is_atomic(directory,value):
+    before=directory_write_state(directory.database)
+    with pytest.raises(ValueError):directory.save(monetary_offer(**{'Unit Price':value}))
+    assert directory_write_state(directory.database)==before
+
+
+def test_directory_unrelated_partial_writes_and_missing_money_do_not_gain_authority(client):
+    db=client.app.state.database
+    response=client.post('/api/directory/records',json=monetary_offer(**{'Unit Price':None,'Quantity':3}))
+    assert response.status_code==201,response.text
+    saved=response.json();before=directory_write_state(db)
+    assert saved['fields']['Unit Price'] is None and saved['fields']['Quantity']=='3'
+    response=client.put('/api/directory/records/'+saved['id'],json={
+        'kind':'Offers','data_label':'development_fixture','expected_version':1,'fields':{'Notes':'Partial edit'}})
+    assert response.status_code==422,response.text
+    assert client.patch('/api/directory/records/'+saved['id'],json={'fields':{'Unit Price':5}}).status_code==405
+    assert directory_write_state(db)==before
+    assert db.fetch_all('SELECT * FROM model_calls')==[] and db.fetch_all('SELECT * FROM outbox')==[]
+
+
+def test_private_import_cannot_bypass_directory_monetary_admission(directory):
+    before=directory_write_state(directory.database)
+    for value in [5,'5']:
+        with pytest.raises(ValueError):directory.import_private_batch(
+            [monetary_offer(**{'Unit Price':value})],source_sha256='a'*64)
+        assert directory_write_state(directory.database)==before
+
+
+def test_directory_financial_schema_is_string_only_without_changing_nonfinancial_fields():
+    schema=FIELD_MODELS['Offers'].model_json_schema(by_alias=True)['properties']
+    for header in MONEY_HEADERS:
+        assert {entry['type'] for entry in schema[header]['anyOf']}=={'string','null'}
+    assert {entry['type'] for entry in schema['Quantity']['anyOf']}=={'number','string','null'}
+    assert sum(len(model.model_fields) for model in FIELD_MODELS.values())==157
+    native=FIELD_MODELS['Capabilities'].model_validate({'Capability ID':'CAP-NUMBER',
+        'Supplier ID':'STRICT-SUPPLIER','Capability Type':'Capacity','Statement':'Two units',
+        'Capacity Value':2.5})
+    assert native.capacity_value==Decimal('2.5')
+
+
+def test_legacy_directory_numbers_remain_readable_without_silent_rewrite(directory):
+    db=directory.database
+    saved=directory.save(monetary_offer(**{'Unit Price':'5.25'}))
+    fields=saved['fields'];fields['Unit Price']=5.25
+    db.execute('UPDATE directory_records SET payload_json=? WHERE id=?',(json.dumps(fields),saved['id']))
+    row=db.fetch_one('SELECT snapshot_json FROM directory_versions WHERE record_id=?',(saved['id'],))
+    snapshot=json.loads(row['snapshot_json']);snapshot['fields']['Unit Price']=5.25
+    db.execute('UPDATE directory_versions SET snapshot_json=? WHERE record_id=?',(json.dumps(snapshot),saved['id']))
+    before=directory_write_state(db)
+    assert directory.get(saved['id'])['fields']['Unit Price']==5.25
+    assert directory.versions(saved['id'])['items'][0]['snapshot']['fields']['Unit Price']==5.25
+    with pytest.raises(ValueError):directory.save({**monetary_offer(**fields),'expected_version':1},saved['id'])
+    assert directory_write_state(db)==before
+
+
+def test_exact_directory_price_does_not_grant_another_owner_access(directory):
+    saved=directory.save(monetary_offer(**{'Unit Price':'9007199254740993.01'}))
+    reader=other(directory.database)
+    before=directory_write_state(directory.database)
+    with pytest.raises(PermissionError):reader.get(saved['id'])
+    with pytest.raises(PermissionError):reader.save({**monetary_offer(**{'Unit Price':'1'}),
+        'expected_version':1},saved['id'])
+    assert directory_write_state(directory.database)==before
+
+
+def test_strict_directory_money_keeps_original_quote_currency_and_amount_binding(directory):
+    from saqr.contracts.schemas import QuotationInput
+    from saqr.controls.operations import acting_as
+    original=case(directory,'Fictional strict directory quote')
+    repo=CaseRepository(directory.database)
+    supplier=repo.add_supplier(original,name='Fictional native supplier',website=None)
+    with acting_as(OWNER):
+        quote,_revision=repo.add_quotation(original,QuotationInput(supplier_id=supplier,currency='USD',
+            unit_price='5.25',quantity=2,delivery_charge='0',lead_time_days=1,
+            minimum_order_quantity=1,valid_until='2099-12-31').model_dump())
+    payload={**monetary_offer(**{'Unit Price':'5.25','Currency':'USD','Quantity':2}),
+        'data_label':'user_supplied','source_quotation_id':quote}
+    before=directory_write_state(directory.database)
+    for fields in [{'Currency':'AED'},{'Unit Price':'5.26'}]:
+        with pytest.raises(ValueError,match='differs from the linked original quotation'):
+            directory.save({**payload,'fields':{**payload['fields'],**fields}})
+        assert directory_write_state(directory.database)==before
+    saved=directory.save(payload)
+    assert saved['source_quotation_id']==quote
+    assert saved['fields']['Currency']=='USD' and saved['fields']['Unit Price']=='5.25'
+
 OWNER='principal_development_owner'
 
 @pytest.fixture
@@ -600,3 +748,207 @@ def test_supplier_sort_http_contract_and_bounds(client):
     assert client.get('/api/directory/records',params={'kind':'Suppliers','sort':'number','direction':'asc','limit':100}).status_code==200
     for params in [{'sort':'name; DROP TABLE directory_records'}, {'direction':'sideways'}, {'limit':101}, {'limit':0}]:
         assert client.get('/api/directory/records',params={'kind':'Suppliers',**params}).status_code==422
+
+
+def historical_directory_money(directory, header, value, payload=None):
+    """Construct an old record without changing any user's saved data."""
+    saved=directory.save(payload or monetary_offer(**{header:'5.25'}))
+    fields={**saved['fields'],header:value}
+    db=directory.database
+    db.execute('UPDATE directory_records SET payload_json=? WHERE id=?',(json.dumps(fields),saved['id']))
+    row=db.fetch_one('SELECT snapshot_json FROM directory_versions WHERE record_id=?',(saved['id'],))
+    snapshot=json.loads(row['snapshot_json']);snapshot['fields']=fields
+    db.execute('UPDATE directory_versions SET snapshot_json=? WHERE record_id=?',(json.dumps(snapshot),saved['id']))
+    return directory.get(saved['id'])
+
+
+@pytest.mark.parametrize('header',MONEY_HEADERS)
+@pytest.mark.parametrize('literal',['0.0000001','-0.0000000','0.'+'0'*97+'1','-0.0000001'])
+def test_directory_plain_money_survives_api_serialization_and_next_edit(client,header,literal):
+    payload=monetary_offer(**{header:literal})
+    response=client.post('/api/directory/records',json=payload)
+    assert response.status_code==201,response.text
+    saved=response.json()
+    assert saved['fields'][header]==literal
+    assert 'e' not in saved['fields'][header].lower()
+    response=client.put('/api/directory/records/'+saved['id'],json={**payload,
+        'expected_version':1,'fields':{**saved['fields'],'Notes':'A legitimate later edit'}})
+    assert response.status_code==200,response.text
+    assert response.json()['fields'][header]==literal
+    assert client.get('/api/directory/records/'+saved['id']).json()['fields'][header]==literal
+
+
+@pytest.mark.parametrize('header',MONEY_HEADERS)
+@pytest.mark.parametrize('original',[5,5.25,9007199254740994.0,'1E-7','-0E-7','1E-98'])
+def test_omitted_legacy_money_carries_raw_type_without_promotion(directory,header,original):
+    saved=historical_directory_money(directory,header,original)
+    assert saved['legacy_money_fields']==[header]
+    history=directory.versions(saved['id'])['items']
+    fields={k:v for k,v in saved['fields'].items() if k!=header}
+    changed=directory.save({'kind':'Offers','data_label':saved['data_label'],
+        'expected_version':1,'fields':{**fields,'Notes':'Only this note changed'}},saved['id'])
+    assert changed['version']==2 and changed['legacy_money_fields']==[header]
+    assert changed['fields'][header]==original and type(changed['fields'][header]) is type(original)
+    versions=directory.versions(saved['id'])['items']
+    assert versions[-1]==history[0]
+    assert versions[0]['snapshot']['legacy_money_fields']==[header]
+    assert versions[0]['snapshot']['fields'][header]==original
+    assert type(versions[0]['snapshot']['fields'][header]) is type(original)
+    before=directory_write_state(directory.database)
+    with pytest.raises(ValueError,match='changed'):
+        directory.save({'kind':'Offers','data_label':saved['data_label'],
+            'expected_version':1,'fields':fields},saved['id'])
+    assert directory_write_state(directory.database)==before
+
+
+@pytest.mark.parametrize('header',MONEY_HEADERS)
+@pytest.mark.parametrize('replacement',['5.25',None])
+def test_legacy_price_echo_or_clear_needs_reviewed_source(client,header,replacement):
+    assert client.get('/api/directory/template').status_code==200
+    directory=InternalDirectory(client.app.state.database,OWNER)
+    saved=historical_directory_money(directory,header,5.25)
+    before=directory_write_state(directory.database)
+    response=client.put('/api/directory/records/'+saved['id'],json={'kind':'Offers',
+        'data_label':saved['data_label'],'expected_version':1,
+        'fields':{**saved['fields'],header:replacement,'Notes':'Unrelated browser edit'}})
+    assert response.status_code==409,response.text
+    assert directory_write_state(directory.database)==before
+
+
+def directory_correction_source(client,text='Quantity: 2 units. Unit price USD 5.25 per unit.'):
+    def checked(r,status=200):
+        assert r.status_code==status,r.text
+        return r.json()
+    case=checked(client.post('/api/cases',json={'title':'Fictional directory correction',
+        'description':'Offline source integrity regression','category':'test','jurisdiction':'UAE','language':'en',
+        'requirements':[{'key':'quantity','label':'Quantity','value':2,'operator':'equals','mandatory':True}],
+        'mandate':{'allowed_actions':[],'purchase_authority':False},'completion':{}}),201)['id']
+    supplier=checked(client.post(f'/api/cases/{case}/suppliers',json={
+        'name':'Fictional correction supplier','website':'https://correction.invalid/'}),201)['id']
+    parent=checked(client.post('/api/directory/records',json={'kind':'Suppliers','fields':{
+        'Supplier ID':'CORRECTION-SUP','Supplier Name':'Fictional correction supplier',
+        'Products or Services':'Equipment','Website':'https://correction.invalid/','Access Scope':'Restricted'}}),201)
+    doc=checked(client.post(f'/api/cases/{case}/documents',params={'agent':'comparison','supplier_id':supplier},
+        files={'file':('fictional-price.txt',text.encode(),'text/plain')}),201)
+    terms={'supplier_id':supplier,'currency':'USD','unit_price':'5.25','quantity':2,'valid_until':'2099-12-31'}
+    evidence=checked(client.post(f'/api/cases/{case}/evidence',json={'supplier_id':supplier,
+        'document_id':doc['id'],'claim_key':'quotation','claim_type':'commercial_terms','value':terms,
+        'evidence_status':'supplier_stated','source_label':'Fictional retained price','passage':text,'scope':'quotation'}),201)
+    quote=checked(client.post(f'/api/cases/{case}/quotations',json={**terms,'source_evidence_id':evidence['id']}),201)
+    payload={'kind':'Offers','case_id':case,'fields':{'Offer Record ID':'CORRECTION-OFFER',
+        'Supplier ID':parent['reference'],'Item or Service':'Equipment','Scope and Deliverables':'Two equipment units',
+        'Currency':'USD','Unit':'unit','Quantity':2,'Unit Price':'5.25','Access Scope':'Restricted'}}
+    return payload,{**quote,'case_id':case,'supplier_id':supplier},doc,evidence
+
+
+def test_explicit_legacy_correction_uses_current_bound_source_and_retains_history(client):
+    payload,quote,doc,evidence=directory_correction_source(client)
+    directory=InternalDirectory(client.app.state.database,OWNER)
+    saved=historical_directory_money(directory,'Unit Price',5.25,payload)
+    response=client.put('/api/directory/records/'+saved['id'],json={**payload,'expected_version':1,
+        'source_quotation_id':quote['id']})
+    assert response.status_code==200,response.text
+    corrected=response.json()
+    assert corrected['fields']['Unit Price']=='5.25' and not corrected.get('legacy_money_fields')
+    versions=directory.versions(saved['id'])['items']
+    assert versions[0]['snapshot']['monetary_correction']=={
+        'fields':['Unit Price'],'source_quotation_id':quote['id'],'quotation_revision':1,'previous_version':1}
+    assert type(versions[-1]['snapshot']['fields']['Unit Price']) is float
+    assert corrected['source_quotation_id']==quote['id']
+    assert directory.database.fetch_all('SELECT * FROM model_calls')==[]
+    assert directory.database.fetch_all('SELECT * FROM outbox')==[]
+
+
+@pytest.mark.parametrize('corruption',['price','currency','basis','source_text','source_status','source_revision','case','supplier'])
+def test_legacy_correction_rejects_unverified_or_changed_binding_atomically(client,corruption):
+    payload,quote,doc,evidence=directory_correction_source(client)
+    directory=InternalDirectory(client.app.state.database,OWNER);db=directory.database
+    saved=historical_directory_money(directory,'Unit Price',5.25,payload)
+    update={**payload,'expected_version':1,'source_quotation_id':quote['id'],'fields':dict(payload['fields'])}
+    if corruption=='price':update['fields']['Unit Price']='5.26'
+    if corruption=='currency':update['fields']['Currency']='AED'
+    if corruption=='basis':update['fields']['Unit']='hour'
+    if corruption=='source_text':
+        text='From USD 5.25 per unit.'
+        db.execute('UPDATE documents SET extracted_text=?,pages_json=? WHERE id=?',
+            (text,json.dumps([{'page':1,'text':text}]),doc['id']))
+        db.execute('UPDATE evidence SET passage=? WHERE id=?',(text,evidence['id']))
+    if corruption=='source_status':db.execute("UPDATE evidence SET evidence_status='superseded' WHERE id=?",(evidence['id'],))
+    if corruption=='source_revision':
+        from saqr.contracts.schemas import QuotationInput
+        from saqr.controls.operations import acting_as
+        with acting_as(OWNER):CaseRepository(db).add_quotation(quote['case_id'],QuotationInput(
+            supplier_id=quote['supplier_id'],currency='USD',unit_price='5.25',quantity=2).model_dump())
+    if corruption=='case':update['case_id']=None
+    if corruption=='supplier':update['fields']['Supplier ID']='UNRESOLVED-SUPPLIER'
+    before=directory_write_state(db)
+    response=client.put('/api/directory/records/'+saved['id'],json=update)
+    assert response.status_code in {403,409},response.text
+    assert directory_write_state(db)==before
+
+
+@pytest.mark.parametrize('changed',[
+    {'Currency':'USD'},{'Unit':'hour'},{'Quantity':3},{'Scope and Deliverables':'Different scope'}])
+def test_carried_legacy_money_cannot_be_reinterpreted_by_context_edits(directory,changed):
+    saved=historical_directory_money(directory,'Unit Price',5.25)
+    fields={k:v for k,v in saved['fields'].items() if k!='Unit Price'}
+    before=directory_write_state(directory.database)
+    with pytest.raises(ValueError,match='legacy'):
+        directory.save({'kind':'Offers','data_label':saved['data_label'],'expected_version':1,
+            'fields':{**fields,**changed}},saved['id'])
+    assert directory_write_state(directory.database)==before
+
+
+def test_known_delivery_conflict_rejects_but_unknown_tax_does_not_become_inferred(directory):
+    from saqr.contracts.schemas import QuotationInput
+    from saqr.controls.operations import acting_as
+    ident=case(directory);repo=CaseRepository(directory.database)
+    supplier=repo.add_supplier(ident,name='Fictional source supplier',website=None)
+    with acting_as(OWNER):
+        quote,_=repo.add_quotation(ident,QuotationInput(supplier_id=supplier,currency='USD',
+            unit_price='5',quantity=2,delivery_charge='2').model_dump())
+    payload={**monetary_offer(**{'Currency':'USD','Unit Price':'5','Delivery Charge':'999'}),
+        'data_label':'user_supplied','source_quotation_id':quote}
+    before=directory_write_state(directory.database)
+    with pytest.raises(ValueError,match='differs from the linked original quotation'):directory.save(payload)
+    assert directory_write_state(directory.database)==before
+    payload['fields'].update({'Delivery Charge':'2','Tax Amount':'999','Other Charges':'777','Quoted Total':'42'})
+    saved=directory.save(payload)
+    assert saved['unstated_money_fields']==['Tax Amount','Other Charges','Quoted Total']
+    assert saved['fields']['Tax Amount']=='999' and saved['fields']['Quoted Total']=='42'
+    assert not directory.database.fetch_all('SELECT * FROM directory_passages WHERE record_id=?',(saved['id'],))
+
+
+def test_old_client_quote_echo_cannot_claim_a_new_review(client):
+    payload,quote,doc,evidence=directory_correction_source(client)
+    directory=InternalDirectory(client.app.state.database,OWNER)
+    payload={**payload,'source_quotation_id':quote['id']}
+    saved=historical_directory_money(directory,'Unit Price',5.25,payload)
+    before=directory_write_state(directory.database)
+    response=client.put('/api/directory/records/'+saved['id'],json={**payload,
+        'expected_version':1,'fields':{**payload['fields'],'Notes':'Only notes changed'}})
+    assert response.status_code==409,response.text
+    assert directory_write_state(directory.database)==before
+    fields={k:v for k,v in saved['fields'].items() if k!='Unit Price'}
+    response=client.put('/api/directory/records/'+saved['id'],json={**payload,
+        'expected_version':1,'fields':{**fields,'Notes':'Safe explicit carry'}})
+    assert response.status_code==200,response.text
+    assert type(response.json()['fields']['Unit Price']) is float
+    assert response.json()['legacy_money_fields']==['Unit Price']
+
+
+def test_legacy_carry_and_correction_do_not_bypass_source_rights(client):
+    payload,quote,doc,evidence=directory_correction_source(client)
+    directory=InternalDirectory(client.app.state.database,OWNER);db=directory.database
+    saved=historical_directory_money(directory,'Unit Price',5.25,payload)
+    reader=other(db)
+    before=directory_write_state(db)
+    with pytest.raises(PermissionError):reader.save({**payload,'expected_version':1,
+        'source_quotation_id':quote['id']},saved['id'])
+    assert directory_write_state(db)==before
+    db.execute('DELETE FROM case_access WHERE principal_id=? AND case_id=?',(OWNER,payload['case_id']))
+    before=directory_write_state(db)
+    response=client.put('/api/directory/records/'+saved['id'],json={**payload,
+        'expected_version':1,'source_quotation_id':quote['id']})
+    assert response.status_code==403,response.text
+    assert directory_write_state(db)==before

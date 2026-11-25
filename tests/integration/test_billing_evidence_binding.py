@@ -102,7 +102,7 @@ def test_exact_invoice_settles_money_without_rewriting_unknown_model_observation
     assert repository.database.fetch_one("SELECT id FROM audit_log WHERE event_type='budget_reconciled'")
 
 
-@pytest.mark.parametrize('value', ['0.1 AED', 'AED 0.1', '0.10', 0.1])
+@pytest.mark.parametrize('value', ['0.1 AED', 'AED 0.1', '0.10'])
 def test_existing_reviewed_invoice_amounts_remain_supported(repository, value):
     case = create_case(repository); reservation, _model = held(repository, case)
     source = evidence(repository, case, value)
@@ -110,7 +110,7 @@ def test_existing_reviewed_invoice_amounts_remain_supported(repository, value):
     assert repository.database.fetch_one('SELECT status FROM budget_reservations WHERE id=?', (reservation,))['status'] == 'settled'
 
 
-@pytest.mark.parametrize('value', ['0 AED', 0, '0.2 AED', 'USD 0.1', float('inf')])
+@pytest.mark.parametrize('value', ['0 AED', 0, 0.1, '0.2 AED', 'USD 0.1', float('inf')])
 def test_scalar_invoice_amount_cannot_be_changed_or_taken_from_another_currency(repository, value):
     case = create_case(repository); reservation, _model = held(repository, case)
     source = evidence(repository, case, value); before = unchanged(repository)

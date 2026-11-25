@@ -1584,7 +1584,20 @@ class CaseRepository:
 
     def add_evidence(self, case_id: str, record: dict[str, Any]) -> str:
         self.require_case(case_id)
-        with self.database.transaction() as connection:
+        with self.database.transaction() as connection, self.database.bind_reads(connection):
+            raw = record.get('value')
+            if isinstance(raw, dict) and raw.get('value_type') == 'money':
+                from saqr.contracts.money import MoneyError
+                from saqr.language.matching.facts import bound_value
+                version = self.require_case(case_id)['active_requirement_version']
+                rule = next((r for v in self.requirement_versions(case_id) if v['version'] == version
+                             for r in v['requirements'] if r['key'] == record['claim_key']), None)
+                if not rule or rule.get('value_type') != 'money' or any(
+                        raw.get(key) != rule.get(key) for key in ('currency', 'unit')):
+                    raise MoneyError('Money evidence must match the current selected requirement currency and basis')
+                quote = next((q for q in self.quotations(case_id) if q['id'] == raw.get('subject_ref')), None) if raw.get('subject_kind') == 'offer' else None
+                bound_value(record, case_id=case_id, requirement_version=version, quote=quote,
+                            source_context=self.money_source_context(case_id, record))
             evidence_id = self._add_evidence(connection, case_id, record)
         self.wake_run(case_id)
         return evidence_id
@@ -1688,6 +1701,315 @@ class CaseRepository:
                 (case_id,),
             )
         return [self._decode_json_fields(row, "value_json") for row in rows]
+
+    @staticmethod
+    def reconciled_money_document_text(document, passage, page=None):
+        """Reconcile retained document representations without repairing either.
+
+        Callers resolve native rights and identities in their existing snapshot.
+        Only whitespace may differ; governing text retains original page content.
+        """
+        if (not document or document['extraction_status'] != 'extracted'
+                or not isinstance(document['extracted_text'], str)
+                or not document['extracted_text'].strip()
+                or not isinstance(passage, str) or not passage.strip()):
+            return None
+        try:
+            pages = read_json(document['pages_json'], [])
+        except (TypeError, ValueError):
+            return None
+        if (not isinstance(pages, list) or not pages
+                or any(not isinstance(p, dict) or not isinstance(p.get('text'), str)
+                       or type(p.get('page')) not in (int, str) or not str(p['page']).strip() for p in pages)
+                or len({str(p['page']) for p in pages}) != len(pages)):
+            return None
+        selected = [p for p in pages if page is None or str(p['page']) == str(page)]
+        text = '\n\n'.join(p['text'] for p in pages)
+        whole_document = page is None and passage.split() == text.split()
+        if (page is not None and len(selected) != 1
+                or not whole_document and (not any(passage in p['text'] for p in selected)
+                    or sum(p['text'].count(passage) for p in pages) != 1)):
+            return None
+        if text.split() != document['extracted_text'].split():
+            return None
+        return text
+
+    def retained_financial_source(self, case_id, record, *, quote=None, as_of=None):
+        """Resolve an existing document or audited inbound quote, without attestations."""
+        self.require_case(case_id)
+        supplier_id = record.get('supplier_id')
+        if not supplier_id:
+            return None
+        self.require_supplier(case_id, supplier_id)
+        if record.get('case_id', case_id) != case_id:
+            return None
+        context = dict(case_id=case_id, supplier_id=supplier_id,
+                       quotation_id=None, source_evidence_id=None, document_id=None, message_id=None, pages=None)
+
+        def document_text(ident):
+            doc = self.database.fetch_one('SELECT * FROM documents WHERE id=? AND case_id=? AND supplier_id=?',
+                                          (ident, case_id, supplier_id))
+            text = self.reconciled_money_document_text(doc, record.get('passage'), record.get('page'))
+            if text is None:
+                return None
+            context['document_id'] = ident
+            context['pages'] = read_json(doc['pages_json'])
+            return text
+
+        if quote:
+            if quote['case_id'] != case_id or quote['supplier_id'] != supplier_id:
+                return None
+            context['quotation_id'] = quote['id']
+            source = self.database.fetch_one('SELECT * FROM evidence WHERE id=? AND case_id=? AND supplier_id=?',
+                                              (quote['source_evidence_id'], case_id, supplier_id))
+            if (not source or source['evidence_status'] not in {'supported', 'supplier_stated'}
+                    or expired(source.get('valid_until'), as_of=as_of)):
+                return None
+            context['source_evidence_id'] = source['id']
+            if record.get('document_id') and record['document_id'] != source.get('document_id'):
+                return None
+            if source.get('document_id'):
+                text = document_text(source['document_id'])
+            else:
+                audits = [read_json(row['detail_json']) for row in self.database.fetch_all(
+                    "SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='quotation_recorded'", (case_id,))]
+                if any(not isinstance(a, dict) for a in audits):
+                    return None
+                origins = [a for a in audits if a.get('quotation_id') == quote['id']]
+                if (len(origins) != 1 or origins[0].get('supplier_id') != supplier_id
+                        or type(origins[0].get('revision')) is not int or origins[0]['revision'] != quote['revision']
+                        or not isinstance(origins[0].get('source_message_id'), str) or not origins[0]['source_message_id']):
+                    return None
+                message = self.database.fetch_one(
+                    "SELECT * FROM messages WHERE id=? AND case_id=? AND supplier_id=? AND direction='inbound' AND status='reviewed'",
+                    (origins[0]['source_message_id'], case_id, supplier_id))
+                if not message or not isinstance(message['body'], str) or source['passage'] != message['body']:
+                    return None
+                context['message_id'] = message['id']
+                text = message['body']
+                context['pages'] = [{'page':1, 'text':text}]
+        elif record.get('document_id'):
+            text = document_text(record['document_id'])
+        else:
+            return None
+        if not text or not record.get('passage') or (text.count(record['passage']) != 1
+                and text.split() != record['passage'].split()):
+            return None
+        return {**context, 'text':text}
+
+    def money_source_context(self, case_id, record, *, as_of=None):
+        """Typed Money binding over the same native origin used by commercial evidence."""
+        case = self.require_case(case_id)
+        raw = record.get('value')
+        if (not isinstance(raw, dict) or raw.get('value_type') != 'money'
+                or raw.get('case_id') != case_id
+                or type(raw.get('requirement_version')) is not int
+                or raw['requirement_version'] != case['active_requirement_version']):
+            return None
+        quote = None
+        if raw.get('subject_kind') == 'offer':
+            quote = self.database.fetch_one('SELECT * FROM quotations WHERE id=? AND case_id=? AND supplier_id=?',
+                (raw.get('subject_ref'), case_id, record.get('supplier_id')))
+            if not quote or not isinstance(raw.get('currency'), str) or raw['currency'].upper() != quote['currency']:
+                return None
+        origin = self.retained_financial_source(case_id, record, quote=quote, as_of=as_of)
+        if origin:
+            # Keep the established typed Money context/fingerprint representation.
+            return {key:value for key,value in {**origin, 'requirement_version':case['active_requirement_version']}.items() if key != 'pages'}
+        return None
+
+    def financial_source_contexts(self, case_id, *, as_of=None):
+        """Current native origins for generic commercial financial use, never DTO attestations.
+
+        Retained generic numbers and missing origins remain readable, without
+        gaining financial authority. Documents use the same complete-representation
+        reconciliation as typed Money. Message origins require the native quote audit.
+        """
+        from saqr.contracts.commercial import CommercialOffer
+        from saqr.contracts.money import selected_amount
+        from saqr.language.extraction.commercial import validate_sources
+        from saqr.agents.commercial_analysis import verified_offer_source
+        from saqr.integrations.documents.parser import extract_pages, extract_text
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from pypdf.errors import PdfReadError
+        from zipfile import BadZipFile
+        from xml.etree.ElementTree import ParseError
+        self.require_result_read(case_id)
+        case = self.require_case(case_id)
+        components = {c['key']:c for c in (case['completion'].get('tco') or {}).get('components', [])}
+        as_of = as_of or clock()
+        result = {}
+        checked_documents = {}
+
+        def original_matches(origin):
+            ident = origin.get('document_id')
+            if not ident:
+                return bool(origin.get('message_id'))  # Full reviewed native body, already audit-bound.
+            if ident in checked_documents:
+                return checked_documents[ident]
+            checked_documents[ident] = False
+            doc = self.database.fetch_one('SELECT * FROM documents WHERE id=? AND case_id=?', (ident, case_id))
+            try:
+                source = Path(doc['storage_path'])
+                if source.is_symlink() or source.resolve().parent.name != case_id or not source.name.startswith(ident+'-'):
+                    return False
+                with source.open('rb') as stream:
+                    raw = stream.read(25*1024*1024+1)
+                if len(raw) > 25*1024*1024 or hashlib.sha256(raw).hexdigest() != doc['sha256']:
+                    return False
+                # Parse the exact hash-bound bytes, not a file that can change
+                # between hashing and extraction. The private scratch copy is
+                # removed; no retained source or extraction is rewritten.
+                with TemporaryDirectory(prefix='saqr-financial-source-') as folder:
+                    snapshot = Path(folder)/('source'+source.suffix)
+                    snapshot.write_bytes(raw)
+                    snapshot.chmod(0o600)
+                    pages = extract_pages(snapshot, doc['media_type'])
+                    text = '\n\n'.join(p['text'] for p in pages) if source.suffix.lower()=='.xlsx' else extract_text(snapshot, doc['media_type'])
+                retained = read_json(doc['pages_json'], [])
+                if (text.split() != doc['extracted_text'].split() or len(pages) != len(retained)
+                        or any(str(a['page']) != str(b['page']) or a['text'].split() != b['text'].split()
+                               or a.get('rows', []) != b.get('rows', [])
+                               for a,b in zip(pages,retained))):
+                    return False
+                checked_documents[ident] = True
+            except (OSError, ValueError, TypeError, KeyError, EOFError, IndexError, PdfReadError, BadZipFile, ParseError):
+                return False
+            return True
+
+        with self.database.read_snapshot():
+            quotes = self.latest_quotations(case_id)
+            quotation_history = self.quotations(case_id)
+            evidence = self.evidence(case_id)
+            requirements = next((v['requirements'] for v in self.requirement_versions(case_id)
+                                 if v['version'] == case['active_requirement_version']), [])
+            # Ordinary quotations and document assessments need the same complete
+            # originals as benchmarks. An absent optional benchmark never removes
+            # the ordinary quotation's source/applicability boundary.
+            for doc in self.database.fetch_all('SELECT * FROM documents WHERE case_id=? AND supplier_id IS NOT NULL', (case_id,)):
+                origin = self.retained_financial_source(case_id, dict(case_id=case_id,
+                    supplier_id=doc['supplier_id'], document_id=doc['id'], passage=doc['extracted_text']))
+                if origin and original_matches(origin):
+                    result[doc['id']] = {**origin, 'requirements':requirements,
+                        'supplier_name':self.require_supplier(case_id, doc['supplier_id'])['name']}
+            for quote in quotation_history:
+                source = next((e for e in evidence if e['id'] == quote.get('source_evidence_id')), None)
+                origin = self.retained_financial_source(case_id, source, quote=quote, as_of=as_of) if source else None
+                if origin and original_matches(origin):
+                    result[quote['id']] = {**origin,
+                        'validity_timezone':(quote.get('terms') or {}).get('validity_timezone'),
+                        'requirements':requirements,
+                        'supplier_name':self.require_supplier(case_id, quote['supplier_id'])['name']}
+            for row in evidence:
+                if row['claim_type'] != 'commercial_benchmark' and row['claim_key'] not in components:
+                    continue
+                supplier = row.get('supplier_id')
+                if (not supplier or row['evidence_status'] not in {'supported', 'supplier_stated'}
+                        or expired(row.get('valid_until'), as_of=as_of)):
+                    continue
+                self.require_supplier(case_id, supplier)
+                is_cost = row['claim_type'] != 'commercial_benchmark'
+                origins = [q for q in (quotes if is_cost else quotation_history) if q['supplier_id'] == supplier
+                    and (row['scope'] == 'offer:'+q['id'] or row.get('document_id') and
+                         any(e['id'] == q.get('source_evidence_id') and e.get('document_id') == row['document_id']
+                             for e in evidence))]
+                if row['scope'].startswith('offer:'):
+                    origins = [q for q in origins if row['scope'] == 'offer:'+q['id']]
+                quote = origins[0] if len(origins) == 1 else None
+                if row['scope'] not in {'case', 'company'} and not (quote and row['scope'] == 'offer:'+quote['id']):
+                    continue
+                if is_cost and (not quote or row['scope'] != 'offer:'+quote['id']):
+                    continue  # Cost inclusion and applicability bind the current offer version.
+                if is_cost:
+                    base_source = next((e for e in self.evidence(case_id, supplier) if e['id'] == quote.get('source_evidence_id')), None)
+                    base_origin = self.retained_financial_source(case_id, base_source, quote=quote, as_of=as_of) if base_source else None
+                    if not base_origin or not original_matches(base_origin) or not quote.get('commercial') or quotation_validity(quote, as_of=as_of)['status'] in {'expired','unresolved'}:
+                        continue
+                    try:
+                        base_offer = CommercialOffer.model_validate(quote['commercial'])
+                        validate_sources(base_offer, base_origin['pages'])
+                        verified_offer_source(base_offer, base_origin, as_of=as_of)
+                    except (ValueError, TypeError, ArithmeticError):
+                        continue
+                # A separately retained cost document is its own native source,
+                # while the existing offer scope binds its financial subject.
+                separate_cost = is_cost and row.get('document_id') and not any(
+                    e['id'] == quote.get('source_evidence_id') and e.get('document_id') == row['document_id']
+                    for e in self.evidence(case_id, supplier))
+                origin = self.retained_financial_source(case_id, row, quote=None if separate_cost else quote, as_of=as_of)
+                if not origin or not original_matches(origin):
+                    continue
+                text, pages = origin['text'], origin['pages']
+                context = dict(**origin, evidence_id=row['id'],
+                    version=row['version'],
+                    quotation_revision=quote['revision'] if quote else None,
+                    subject_quotation_id=quote['id'] if is_cost else None,
+                    observed_at=None, observed_clause=None, valid_until=None, costs={}, offer=None)
+                try:
+                    dates = re.findall(r'^(Observed at|Quotation date|Issued at): ([^\n]+)$', text, re.M)
+                    if len(dates) != 1:
+                        continue
+                    observed = datetime.fromisoformat(dates[0][1])
+                    if observed.tzinfo is None and not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', dates[0][1]):
+                        continue  # Do not infer a source timezone from upload/record time.
+                    context['observed_at'] = observed.replace(tzinfo=observed.tzinfo or UTC).isoformat()
+                    context['observed_clause'] = dates[0][0]+': '+dates[0][1]
+                    if quote and not separate_cost and quote.get('commercial'):
+                        source = next((e for e in self.evidence(case_id, supplier) if e['id'] == quote.get('source_evidence_id')), None)
+                        if (not source or source['evidence_status'] not in {'supported', 'supplier_stated'}
+                                or expired(source.get('valid_until'), as_of=as_of)):
+                            continue
+                        offer = CommercialOffer.model_validate(quote['commercial'])
+                        validate_sources(offer, pages)
+                        validity = quotation_validity(quote, as_of=as_of)
+                        if validity['status'] in {'expired','unresolved'}:
+                            continue
+                        context.update(offer=offer.model_dump(), quotation_id=quote['id'],
+                            source_evidence_id=source['id'], valid_until=validity['effective_valid_until'])
+                    else:
+                        # Closed complete cost declarations. Every retained clause
+                        # must be a declared component or explicit date; no tail,
+                        # condition, alternative price or unknown prose is discarded.
+                        for clause in text.splitlines():
+                            if clause == context['observed_clause'] or not clause.strip():
+                                continue
+                            if clause.startswith('Valid until: '):
+                                if context['valid_until'] is not None:
+                                    raise ValueError('conflicting expiry')
+                                until = datetime.fromisoformat(clause.removeprefix('Valid until: '))
+                                if until.tzinfo is None:
+                                    raise ValueError('the source expiry timezone is unresolved')
+                                context['valid_until'] = until.replace(tzinfo=until.tzinfo or UTC).isoformat()
+                                continue
+                            found = []
+                            for key, component in components.items():
+                                match = re.fullmatch(re.escape(component['label'])+r': (.+); (included in quotation|additional to quotation)(?: for ([0-9]+(?:\.[0-9]+)?) years)?\.', clause)
+                                if match:
+                                    value, currency, basis = selected_amount(match[1], operators=('equals',), buyer=False)
+                                    period = 'annual' if (basis or '').casefold() in {'year','years'} else 'one_time' if basis is None else None
+                                    if period != component['period'] or key in context['costs']:
+                                        raise ValueError('ambiguous cost period or component')
+                                    included = match[2]=='included in quotation'
+                                    if not included and any(item.description.strip().casefold() == component['label'].strip().casefold()
+                                            for item in [*base_offer.lines, *base_offer.charges]):
+                                        raise ValueError('the declared additional component is already represented in the quotation')
+                                    years = (case['completion'].get('tco') or {}).get('years')
+                                    from decimal import Decimal
+                                    matches_horizon = match[3] is not None and Decimal(match[3]) == Decimal(str(years))
+                                    if (period == 'annual' and included and not matches_horizon
+                                            or match[3] and (not included or period != 'annual' or not matches_horizon)):
+                                        raise ValueError('included annual cost needs the complete declared horizon')
+                                    found.append((key,dict(amount=value,currency=currency,period=period,
+                                        included_in_offer=included, coverage_years=years if match[3] else None)))
+                            if len(found) != 1:
+                                raise ValueError('complete cost source has an unsupported clause')
+                            context['costs'][found[0][0]] = found[0][1]
+                    result[row['id']] = context
+                except (ValueError, TypeError, ArithmeticError):
+                    continue  # Documentary history remains; unresolved is never zero.
+        self.require_result_read(case_id)
+        return result
 
     def add_quotation(self, case_id: str, record: dict[str, Any], *, analysis_id: str | None = None, review_note: str = "") -> tuple[str, int]:
         if self.require_case(case_id)["status"] == "stopped":
@@ -1794,7 +2116,8 @@ class CaseRepository:
                 if reviewed['offer'] != record['commercial']:
                     reviewed['original_offer'] = reviewed['offer']
                 reviewed['offer'] = record['commercial']
-                reviewed['assessment'] = analyse_offer(offer, self.evidence(case_id))
+                financial_sources = self.financial_source_contexts(case_id)
+                reviewed['assessment'] = analyse_offer(offer, self.evidence(case_id), financial_source_contexts=financial_sources, source_context=financial_sources.get(quotation_id, {}))
                 connection.execute("UPDATE agent_analyses SET status='recorded',recorded_at=?,quotation_id=?,body_json=? WHERE id=?",(now,quotation_id,json_text(reviewed),analysis_id))
                 self._audit(connection,case_id,ROLE_GUIDANCE_LABELS['comparison'],'commercial_extraction_recorded',{'analysis_id':analysis_id,'quotation_id':quotation_id,'review_note':review_note})
             connection.execute(
@@ -2102,6 +2425,22 @@ class CaseRepository:
                 (case_id, supplier_id, supplier_id),
             ),
         }
+        if (any(isinstance(row.get('value'), dict) and row['value'].get('value_type') == 'money' for row in evidence)
+                or any(rule.get('value_type') == 'money' for version in self.requirement_versions(case_id)
+                       if version['version'] == case['active_requirement_version'] for rule in version['requirements'])):
+            inputs['commercial_controls_revision'] = '2026-11-23-exact-money-source-controls-r9'
+            inputs['money_sources'] = sorted((row['id'], json_digest(self.money_source_context(case_id, row, as_of=as_of)))
+                for row in evidence if isinstance(row.get('value'), dict) and row['value'].get('value_type') == 'money')
+        if case['completion'].get('tco') or any(e['claim_type'] == 'commercial_benchmark' for e in evidence):
+            inputs['commercial_controls_revision'] = '2026-11-25-native-commercial-evidence-r11'
+            inputs['generic_financial_sources'] = json_digest(self.financial_source_contexts(case_id, as_of=as_of))
+            cost_keys = {c['key'] for c in (case['completion'].get('tco') or {}).get('components', [])}
+            inputs['generic_financial_evidence'] = json_digest([e for e in evidence
+                if e['claim_type'] == 'commercial_benchmark' or e['claim_key'] in cost_keys])
+        if any(quote.get('commercial') for quote in quotes):
+            inputs['commercial_controls_revision'] = '2026-11-25-ordinary-quotation-applicability-r16'
+            inputs['quotation_source_contexts'] = json_digest(self.financial_source_contexts(case_id, as_of=as_of))
+            inputs['quotation_payloads'] = json_digest(quotes)
         # Never revive old work when an amendment restores the same authority values.
         if case["active_authority_version"] > 1:
             inputs["authority_version"] = case["active_authority_version"]

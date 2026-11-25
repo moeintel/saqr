@@ -1,5 +1,13 @@
 # Local container deployment
 
+## R5 candidate financial-write compatibility · 24 November 2026
+
+**Source candidate, pending final acceptance; no deployment authorized.** A fully received data-only Brief function frame remains terminal under its existing declared provider contract; unrelated tool frames, fragments and nonterminal usage remain held. The [architecture](../docs/architecture.md#r5-operating-accounting-candidate--24-november-2026), [status](../docs/implementation-status.md#r5-operating-accounting-candidate--24-november-2026) and [runbook](../docs/runbook.md#r5-operating-accounting-candidate--24-november-2026) define one `operating-aed-exact-v1` contract. New financial authority is an exact ASCII string (4,096 raw characters; 512 normalized digits; input exponent ±1,000,000); exact operations are bounded to 512 working digits and exponent ±1,000,128. Original role limits remain, with no universal Research/collection rate floor. Research retains one final six-place ceiling. Over-limit results are unsupported/HOLD, never zero or rounded authority.
+
+Existing transactions/audit/state bind each attempt to original case, policy digest and rates. Receipts, unknown charges and exact overruns survive interruption/restart. Historical unsupported raw configuration stays inspectable but cannot initiate paid work. No schema, migration, dependency, model configuration, repricing or frozen-asset change is part of this candidate.
+
+After successor Money or operating-policy writes, the recovery boundary is **successor-capable inspection and reviewed lossless roll-forward only**. An old binary must not write the upgraded financial store, even with provider dispatch disabled. Keep coordinated DB/receipt/owner-proof backups; never overwrite later charges with an older backup. Earlier rollback rehearsal records below retain their historical scope and do not authorize old writable code against successor data. A source-only checkpoint establishes no deployment, historical-data cleanliness or live-action permission.
+
 Build once from the repository root, then select that exact local image for both
 services. Compose refuses to start without `SAQR_IMAGE` and never pulls or builds
 an unverified replacement.
@@ -57,8 +65,8 @@ must confirm the actual API and worker binding, FTS5, migration 030, offline tes
 and identical Compose image IDs. These are local checks; OIDC/TLS and any external
 activation remain separate release work.
 
-Safe rollback uses the previous source on the patched runtime with model dispatch
-disabled. Retain the upgraded database and receipt directory so new reported and
+The earlier pre-successor rehearsal used previous source on the patched runtime
+with model dispatch disabled; the current R5 financial-write restriction above supersedes that procedure for successor data. Retain the upgraded database and receipt directory so new reported and
 unknown calls survive. Never overwrite new usage history with an older backup.
 
 
@@ -74,9 +82,9 @@ polling recovers only indexed unfinished work. Rebuild and validate the changed
 image, then select its exact immutable ID for both services as above.
 
 Drain both old writers before the current migrations. Historical open rows without owner
-metadata need explicit quiesced review; a timestamp is not sufficient. Safe rollback
-retains upgraded DB/receipts/ownership proof and disables model dispatch on the
-patched runtime. Previous code does not provide the new lifecycle protection, so
+metadata need explicit quiesced review; a timestamp is not sufficient. Current recovery
+retains upgraded DB/receipts/ownership proof on successor-capable code with dispatch
+disabled. Previous code does not provide successor financial/lifecycle protection;
 repair forward before re-enabling model work.
 
 

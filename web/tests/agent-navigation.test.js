@@ -11,6 +11,64 @@ function harness(nodes={},extra={}){
 }
 function parent(){return {children:[],append(node){node.parentElement?.children.splice(node.parentElement.children.indexOf(node),1);this.children.push(node);node.parentElement=this;}};}
 
+// Execute the application's real listener and guard; history traversal is queued as in a browser.
+function historyHarness({page='case',index=3,accept=false,busy=false,directoryBusy=false}={}){
+ const confirmations=[],moves=[],routes=[],pending=[],listeners={};
+ const draft={value:'Exact unsent amount AED 9007199254740993.01',files:[{name:'retained.txt'}]};
+ const location={href:'http://localhost/?case=same-case&view=agent-research'};
+ let cursor=index;
+ const window={scrollTo(){},addEventListener:(name,listener)=>{listeners[name]=listener;},confirm:message=>{confirmations.push(message);return accept;}};
+ const history={state:{saqrIndex:index},go:delta=>{moves.push(delta);pending.push(cursor+delta);},forward:()=>{moves.push(1);pending.push(cursor+1);}};
+ const c=harness({'settings-dialog':{open:false}},{window,history,location,URL,URLSearchParams,routes});
+ vm.runInContext(`toast=()=>{};shouldShowIntroduction=()=>false;
+  openCaseLocation=params=>routes.push(['case',params.get('case'),params.get('view')]);
+  openUsage=()=>routes.push(['usage']);openPortfolio=page=>routes.push([page]);
+  openEngage=()=>routes.push(['engage']);openSettings=()=>routes.push(['settings']);
+  applyDeskParams=()=>{};openDesk=()=>routes.push(['desk']);
+  resolveSettingsRoute=()=>({workspace:'personal',section:'preferences'});`,c);
+ Object.assign(c.h.state,{page,current:{id:'same-case'},tab:'agent-research',dirty:true,busy,directory:{busy:directoryBusy},draft});
+ const begin=source.indexOf('  window.addEventListener("popstate"');
+ const end=source.indexOf('  window.addEventListener("beforeunload"',begin);
+ assert.ok(begin>=0&&end>begin,'test must execute the current application history listener');
+ vm.runInContext(source.slice(begin,end),c);
+ function deliver(target,url=`http://localhost/?entry=${target}`){cursor=target;location.href=url;listeners.popstate({state:{saqrIndex:target}});}
+ function settle(){for(let count=0;pending.length;count++){assert.ok(count<5,'history recovery must terminate');const target=pending.shift();deliver(target,target===index?'http://localhost/?case=same-case&view=agent-research':undefined);}}
+ return {c,draft,location,confirmations,moves,routes,deliver,settle,get cursor(){return cursor;}};
+}
+
+test('rejected indexed Back and Forward restore the same case, draft and URL once on every workspace',()=>{
+ for(const page of ['case','settings','desk','engage','cases','suppliers','knowledge','usage'])for(const delta of [-2,-1,1,2]){
+  const h=historyHarness({page});h.deliver(3+delta);h.settle();
+  assert.deepEqual(h.moves,[-delta],`${page}: recover the exact traversal direction and distance`);
+  assert.equal(h.confirmations.length,1,'the recovery event must not prompt again');
+  assert.equal(h.cursor,3);assert.equal(h.location.href,'http://localhost/?case=same-case&view=agent-research');
+  assert.equal(h.c.h.state.page,page);assert.equal(h.c.h.state.current.id,'same-case');
+  assert.equal(h.c.h.state.tab,'agent-research');assert.equal(h.c.h.state.dirty,true);
+  assert.equal(h.c.h.state.draft,h.draft);assert.equal(h.draft.value,'Exact unsent amount AED 9007199254740993.01');
+  assert.equal(h.draft.files[0].name,'retained.txt');assert.deepEqual(h.routes,[]);
+ }
+});
+
+test('busy case and directory operations recover history without asking to discard or opening a destination',()=>{
+ for(const guard of [{busy:true},{directoryBusy:true}])for(const delta of [-1,1]){
+  const h=historyHarness(guard);h.deliver(3+delta);h.settle();
+  assert.deepEqual(h.moves,[-delta]);assert.deepEqual(h.confirmations,[]);assert.deepEqual(h.routes,[]);
+  assert.equal(h.c.h.state.dirty,true);assert.equal(h.c.h.state.draft,h.draft);
+ }
+});
+
+test('accepted sequential history uses the existing destinations and index after a rejected transition',()=>{
+ const h=historyHarness({accept:true});
+ const destinations=[...AGENTS.map(({stage})=>[`?case=same-case&view=agent-${stage}`,['case','same-case',`agent-${stage}`]]),
+  ['?view=usage',['usage']],['?view=cases',['cases']],['?view=engage',['engage']],['?view=settings',['settings']],['?view=desk',['desk']]];
+ let index=3;
+ for(const [query,expected] of destinations){h.deliver(++index,`http://localhost/${query}`);assert.deepEqual(Array.from(h.routes.at(-1)),expected);}
+ assert.deepEqual(h.moves,[]);assert.equal(h.confirmations.length,destinations.length);
+ // A later busy rejection must restore the most recently accepted index, not the initial one.
+ h.c.h.state.busy=true;h.deliver(index-2);h.settle();assert.deepEqual(h.moves,[2]);assert.equal(h.cursor,index);
+ assert.equal(h.confirmations.length,destinations.length);
+});
+
 test('the same first-message node and selected files survive panel replacement and agent/history navigation',()=>{
  const home=parent(),slot=parent(),desk={hidden:false},input={value:'Unsent office chair request'},files=[{name:'brief.txt'}];
  const host={childElementCount:1,input,files};home.append(host);

@@ -237,6 +237,7 @@ def test_online_offer_binds_remaining_settled_and_reserved_collection_limits(rep
     stamp = datetime.now(UTC).isoformat()
 
     def add_job(ident, fixture, usage):
+        usage={'cost_aed':'0','reserved_cost_aed':'0',**usage}
         db.execute("""INSERT INTO index_jobs (id,request_key,source_id,source_version,config_id,budget_window,
             actor,status,input_json,usage_json,deadline,reason,created_at,updated_at)
             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",

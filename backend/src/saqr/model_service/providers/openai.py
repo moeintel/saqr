@@ -134,7 +134,7 @@ class OpenAIProvider(OpenAICompatibleProvider):
         }
         from saqr.workflows.goal_first import SHORT_BRIEF_VERSIONS
         packet = request.prompt_version in SHORT_BRIEF_VERSIONS | {
-            'document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11'}
+            'document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11', 'document-brief-packet-v13-exact-money-spans'}
         research_intake = self._research_intake_schema_request(request)
         research_review = request.task == 'research_review' and request.prompt_version in KEYED_RESEARCH_REVIEW_VERSIONS
         research_draft = request.task == 'research_plan' and request.prompt_version in FLAT_RESEARCH_DRAFT_VERSIONS

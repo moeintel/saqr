@@ -232,7 +232,7 @@ def activate_research(database, username, config, *, expected_config_id, reason)
     if not 20<=len(reason.strip())<=1000:raise ValueError('Record the explicit research activation reason (20–1000 characters).')
     active=database.fetch_one("SELECT id,config_json FROM operating_config_versions WHERE status='active' ORDER BY rowid DESC LIMIT 1")
     if not active or active['id']!=expected_config_id:raise ValueError('Active configuration changed; review a fresh activation')
-    previous=OperatingConfigInput.model_validate(json.loads(active['config_json']))
+    previous=OperatingConfigInput.model_validate(json.loads(active['config_json']),context={'historical_read':True})
     candidate=OperatingConfigInput.model_validate(config)
     old,new=previous.model_dump(mode='json'),candidate.model_dump(mode='json')
     for value in (old,new):
@@ -283,7 +283,7 @@ def activate_goal_first(database, username, enabled, *, expected_config_id, reas
     with database.read_snapshot() as con:
         active=con.execute("SELECT id,config_json FROM operating_config_versions WHERE status='active' ORDER BY rowid DESC LIMIT 1").fetchone()
         if not active or active['id']!=expected_config_id:raise ValueError('Active configuration changed; review a fresh activation')
-        previous=OperatingConfigInput.model_validate(json.loads(active['config_json']))
+        previous=OperatingConfigInput.model_validate(json.loads(active['config_json']),context={'historical_read':True})
         candidate=previous.model_copy(update={'goal_first_entry':enabled})
         require_goal_first_activation(database,row['id'],previous,candidate,con)
     service=SettingsService(database,previous.operating_scope.model_dump(),previous.session_minutes)

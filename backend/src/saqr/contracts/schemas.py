@@ -139,8 +139,8 @@ class PublicResearchLimits(StrictInput):
     @field_validator('max_cost_aed')
     @classmethod
     def valid_cost(cls, value):
-        from saqr.controls.budget import amount
-        return str(amount(value))
+        from saqr.controls.budget import operating_amount
+        return str(operating_amount(value,common=True))
 
 
 class MandateInput(BaseModel):
@@ -167,13 +167,13 @@ class MandateInput(BaseModel):
     @field_validator('operating_budget')
     @classmethod
     def valid_budget(cls, value):
-        from saqr.controls.budget import amount
-        return str(amount(value))
+        from saqr.controls.budget import operating_amount
+        return str(operating_amount(value,common=True))
 
     @model_validator(mode='after')
     def public_search_fits_allowance(self):
-        from saqr.controls.budget import amount
-        if self.public_research and amount(self.public_research.max_cost_aed) > amount(self.operating_budget):
+        from saqr.controls.budget import operating_amount
+        if self.public_research and operating_amount(self.public_research.max_cost_aed) > operating_amount(self.operating_budget,common=True):
             raise ValueError('Public search spend cannot exceed the case operating allowance')
         return self
 
@@ -234,8 +234,9 @@ class RequirementInput(BaseModel):
     operator: Literal["equals", "lte", "gte", "contains", "true"] = "equals"
     unit: str | None = None
     weight: float | None = Field(default=None, gt=0, le=1000, allow_inf_nan=False)
-    value_type: Literal['text','number','boolean'] | None = None
-    tolerance: float | None = Field(default=None, ge=0, le=1e9, allow_inf_nan=False)
+    value_type: Literal['text','number','boolean','money'] | None = None
+    currency: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    tolerance: float | str | None = None
     source_evidence_id: str | None = Field(default=None, max_length=160)
     source_note: str | None = Field(default=None, max_length=500)
     valid_until: str | None = None
@@ -251,6 +252,15 @@ class RequirementInput(BaseModel):
     @model_validator(mode='after')
     def typed_value(self):
         from decimal import Decimal
+        from saqr.contracts.money import monetary_requirement
+        if self.value_type == 'money':
+            monetary_requirement(self.model_dump())
+            self.currency = self.currency.upper()
+            return self
+        if self.currency is not None:
+            raise ValueError('Currency requires an explicit Money value')
+        if self.tolerance is not None and (isinstance(self.tolerance, bool) or not isinstance(self.tolerance, (int, float)) or not Decimal(str(self.tolerance)).is_finite() or not 0 <= self.tolerance <= 1e9):
+            raise ValueError('An ordinary numeric tolerance must be finite and between zero and one billion')
         if self.operator == 'true' and self.value is not True:
             raise ValueError('A Required rule needs Boolean true; use Equals for a false condition')
         if self.value_type == 'boolean' and not isinstance(self.value,bool):
@@ -276,6 +286,8 @@ class IntakeInterpretationInput(BaseModel):
 
 
 class IntakeQuestion(BaseModel):
+    value_type: Literal['text','number','boolean','money'] | None = Field(default=None, exclude_if=lambda value: value is None)
+    currency: str | None = Field(default=None, exclude_if=lambda value: value is None)
     key: str = Field(min_length=1, max_length=80)
     label: str = Field(min_length=1, max_length=160)
     question: str = Field(min_length=3, max_length=500)
@@ -362,8 +374,8 @@ class BudgetReconciliationInput(StrictInput):
     @field_validator('actual_aed')
     @classmethod
     def valid_actual(cls, value):
-        from saqr.controls.budget import amount
-        return str(amount(value))
+        from saqr.controls.budget import operating_amount
+        return str(operating_amount(value,derived=True))
 
 
 class SupplierInput(BaseModel):
@@ -376,6 +388,16 @@ class SupplierInput(BaseModel):
 
 
 class EvidenceInput(BaseModel):
+    @model_validator(mode='after')
+    def exact_money(self):
+        if isinstance(self.value, dict) and self.value.get('value_type') == 'money':
+            from saqr.contracts.money import decimal_string, currency_code, source_amount
+            decimal_string(self.value.get('value'))
+            self.value['currency'] = currency_code(self.value.get('currency'), required=True)
+            if not source_amount(self.value['value'], self.value['currency'], self.value.get('unit'), self.passage):
+                raise ValueError('Money evidence must retain the exact amount, currency and basis from its passage')
+        return self
+
     supplier_id: str | None = None
     document_id: str | None = None
     claim_key: str = Field(min_length=1, max_length=100)

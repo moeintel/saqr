@@ -205,8 +205,12 @@ def test_collection_and_cache_batches_share_the_accounts_model_limit(repository,
 def test_summary_revalidates_modern_offer_citations_against_current_source(repository):
     case=CaseFlow(repository).create_development_scenario()
     modern=next(q for q in repository.quotations(case) if q.get('commercial'))
+    # This reader control specifically exercises an existing legacy passage
+    # without a document. Current demo positives now retain a native original.
+    repository.database.execute('UPDATE evidence SET document_id=NULL WHERE id=?',(modern['source_evidence_id'],))
     source=repository.database.fetch_one('SELECT * FROM evidence WHERE id=?',(modern['source_evidence_id'],))
     assert source['document_id'] is None
+    assert CaseFlow(repository).compare_case(case)['recommendation']['supplier_id'] is None
     first=next(q for q in source_summary(repository,case)['offers'] if q['id']==modern['id'])
     assert not any('no longer match' in issue for issue in first['issues'])
     repository.database.execute('UPDATE evidence SET passage=?,version=version+1 WHERE id=?',('Different current source; old quoted terms are absent.',source['id']))

@@ -60,10 +60,10 @@ def test_native_v15_preflight_permission_and_receipt_fingerprint_bind_high_once(
     result=prepare(client,case['id']);assert result.json()['status']=='succeeded',result.text
     assert len(sent)==len(checked)==1
     request=checked[0];body,timeout=sent[0]
-    assert request.prompt_version=='goal-first-brief-v15' and request.reasoning_effort=='high'
+    assert request.prompt_version=='goal-first-brief-v22-exact-money' and request.reasoning_effort=='high'
     assert body['chat_template_kwargs']=={'reasoning_effort':'high'} and body['max_tokens']==32768 and timeout==120
     model=client.app.state.flow.model;row=repo.database.fetch_one('SELECT * FROM model_calls')
-    assert row['prompt_version']=='goal-first-brief-v15' and row['usage_state']=='reported' and row['usage_receipt_sha256']
+    assert row['prompt_version']=='goal-first-brief-v22-exact-money' and row['usage_state']=='reported' and row['usage_receipt_sha256']
     assert row['request_fingerprint']==json_digest([model.binding_id,body])
     original_high=deepcopy(body);original_high['chat_template_kwargs']={'reasoning_effort':'medium'}
     assert row['request_fingerprint']!=json_digest([model.binding_id,original_high])

@@ -3,17 +3,17 @@ import {renderTenderMatrix} from './tender.js';
 const money = (value, currency) =>
   value == null
     ? "Unknown"
-    : !/^[A-Za-z]{3}$/.test(currency || "") ? `${Number(value).toLocaleString("en-AE")} · currency unknown` : new Intl.NumberFormat("en-AE", {
+    : !/^[A-Za-z]{3}$/.test(currency || "") ? `${new Intl.NumberFormat("en-AE").format(value)} · currency unknown` : new Intl.NumberFormat("en-AE", {
         style: "currency",
         currency: currency,
         maximumFractionDigits: 2,
-      }).format(Number(value));
+      }).format(value);
 
 function purchaseBudget(row, stale) {
   const check = row.purchase_budget;
   if (!check || stale) return '';
   const text = check.status === 'unverified' ? 'Budget check needs a verified all-in AED total'
-    : Number(check.difference) === 0 ? 'At the purchase cap'
+    : /^[+-]?(?:0+(?:\.0*)?|\.0+)(?:e[+-]?\d+)?$/i.test(String(check.difference)) ? 'At the purchase cap'
     : `${money(check.difference, 'AED')} ${check.status === 'over_budget' ? 'over budget' : 'under budget'}`;
   return `<small>${escapeHtml(text)} · cap ${money(check.limit, 'AED')}</small>`;
 }

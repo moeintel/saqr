@@ -1,7 +1,8 @@
 """Bounded inputs for one case's supplier investigation."""
 from decimal import Decimal
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field, model_serializer
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, field_validator
+from saqr.controls.budget import operating_amount
 from saqr.contracts.supplier_index import CollectionJob
 from saqr.contracts.goal_first import MAX_WORKING_FACTS
 
@@ -28,6 +29,11 @@ class ResearchStart(BaseModel):
     max_requests: int = Field(default=12, ge=4, le=200)
     minutes: int = Field(default=5, ge=1, le=MAX_INITIAL_RESEARCH_MINUTES)
     max_cost_aed: Decimal | None = Field(default=None, gt=0, le=100)
+
+    @field_validator('max_cost_aed',mode='before')
+    @classmethod
+    def exact_cost(cls,value):
+        return None if value is None else operating_amount(value,internal=True)
 
 
 class ResearchPrepare(BaseModel):
@@ -66,6 +72,11 @@ class ResearchControl(BaseModel):
     max_requests: int | None = Field(default=None, ge=4, le=200)
     additional_minutes: int = Field(default=0, ge=0, le=15)
     max_cost_aed: Decimal | None = Field(default=None, gt=0, le=500)
+
+    @field_validator('max_cost_aed',mode='before')
+    @classmethod
+    def exact_cost(cls,value):
+        return None if value is None else operating_amount(value,internal=True)
 
 
 class ResearchClaim(BaseModel):

@@ -3,7 +3,24 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from typing import Annotated, Any, Literal
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PlainSerializer, TypeAdapter, field_validator, model_validator
+
+MONEY_NAMES = ('unit_price', 'delivery_charge', 'tax_amount', 'other_charges', 'quoted_total')
+
+
+def _money_text(value):
+    if type(value) is not str:
+        raise ValueError('Directory monetary amounts require an exact decimal string; JSON numbers are not accepted')
+    if len(value) > 100 or 'e' in value.lower():
+        raise ValueError('Use a plain decimal value of at most 100 characters')
+    return value
+
+
+# Keep the existing Decimal storage/limits and valid string syntax. The raw
+# input type is checked before Decimal coercion in both API and native saves.
+DirectoryAmount = Annotated[Decimal, Field(allow_inf_nan=False),
+    BeforeValidator(_money_text, json_schema_input_type=str),
+    PlainSerializer(lambda value: format(value, 'f'), return_type=str, when_used='json')]
 
 class DirectoryFields(BaseModel):
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
@@ -20,7 +37,7 @@ class DirectoryFields(BaseModel):
             if field.is_required() and isinstance(item,str) and not item.strip():raise ValueError("Required text cannot be blank")
             if item == "" and field.annotation != str: result[selected] = None
             if isinstance(item, bool) and "Decimal" in str(field.annotation): raise ValueError("Numeric data cannot be a boolean")
-            if "Decimal" in str(field.annotation) and item not in (None, ""):
+            if key not in MONEY_NAMES and "Decimal" in str(field.annotation) and item not in (None, ""):
                 text = str(item)
                 if len(text) > 100 or "e" in text.lower(): raise ValueError("Use a plain decimal value of at most 100 characters")
         return result
@@ -30,9 +47,6 @@ class DirectoryFields(BaseModel):
         for name in ("capacity_value", "quantity"):
             value = getattr(self, name, None)
             if value is not None and (not value.is_finite() or value < 0): raise ValueError("Capacity and quantity must be finite and nonnegative")
-        for name in ("unit_price", "delivery_charge", "tax_amount", "other_charges", "quoted_total"):
-            value = getattr(self, name, None)
-            if value is not None and not value.is_finite(): raise ValueError("Amounts must be finite")
         start, end = getattr(self, "valid_from", None), getattr(self, "valid_until", None)
         if start and end and start > end: raise ValueError("Validity ends before it starts")
         return self
@@ -161,11 +175,11 @@ class OffersFields(DirectoryFields):
     quantity: Decimal | None = Field(default=None, alias='Quantity')
     unit: str | None = Field(default=None, alias='Unit', max_length=10000)
     currency: str | None = Field(default=None, alias='Currency', max_length=10000)
-    unit_price: Decimal | None = Field(default=None, alias='Unit Price')
-    delivery_charge: Decimal | None = Field(default=None, alias='Delivery Charge')
-    tax_amount: Decimal | None = Field(default=None, alias='Tax Amount')
-    other_charges: Decimal | None = Field(default=None, alias='Other Charges')
-    quoted_total: Decimal | None = Field(default=None, alias='Quoted Total')
+    unit_price: DirectoryAmount | None = Field(default=None, alias='Unit Price')
+    delivery_charge: DirectoryAmount | None = Field(default=None, alias='Delivery Charge')
+    tax_amount: DirectoryAmount | None = Field(default=None, alias='Tax Amount')
+    other_charges: DirectoryAmount | None = Field(default=None, alias='Other Charges')
+    quoted_total: DirectoryAmount | None = Field(default=None, alias='Quoted Total')
     price_includes_or_excludes: str | None = Field(default=None, alias='Price Includes or Excludes', max_length=10000)
     payment_terms: str | None = Field(default=None, alias='Payment Terms', max_length=10000)
     lead_time_or_schedule: str | None = Field(default=None, alias='Lead Time or Schedule', max_length=10000)
@@ -219,6 +233,24 @@ class KnowledgeFields(DirectoryFields):
     case_reference: str | None = Field(default=None, alias='Case Reference', max_length=160)
     replaces_knowledge_id: str | None = Field(default=None, alias='Replaces Knowledge ID', max_length=160)
     notes: str | None = Field(default=None, alias='Notes', max_length=10000)
+
+MONEY_COLUMNS = {name: OffersFields.model_fields[name].alias for name in MONEY_NAMES}
+_DIRECTORY_AMOUNT = TypeAdapter(DirectoryAmount)
+
+
+def legacy_money_fields(fields):
+    """Identify retained values that cannot be admitted as new exact Money."""
+    legacy = []
+    for alias in MONEY_COLUMNS.values():
+        value = fields.get(alias)
+        if value is None:
+            continue
+        try:
+            _DIRECTORY_AMOUNT.validate_python(value)
+        except (ValueError, TypeError):
+            legacy.append(alias)
+    return legacy
+
 
 FIELD_MODELS = {'Suppliers': SuppliersFields, 'Evidence': EvidenceFields, 'Capabilities': CapabilitiesFields, 'Contacts': ContactsFields, 'Checks': ChecksFields, 'Offers': OffersFields, 'Delivery': DeliveryFields, 'Knowledge': KnowledgeFields}
 

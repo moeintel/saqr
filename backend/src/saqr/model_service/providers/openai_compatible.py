@@ -192,10 +192,10 @@ class OpenAICompatibleProvider:
         return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v13','goal-first-brief-v14'}
 
     def _buffered_brief_preparation_request(self, request):
-        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15','document-brief-packet-v1'}
+        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15', 'goal-first-brief-v22-exact-money','document-brief-packet-v1'}
 
     def _document_packet_request(self, request):
-        return request.task=='intake' and request.capability=='brief' and request.prompt_version in {'document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11'} and bool(getattr(self,'research_protocol',{}))
+        return request.task=='intake' and request.capability=='brief' and request.prompt_version in {'document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11', 'document-brief-packet-v12-exact-money', 'document-brief-packet-v13-exact-money-spans'} and bool(getattr(self,'research_protocol',{}))
 
     def _observed_brief_preparation_request(self, request):
         return self._buffered_brief_preparation_request(request) or self._document_packet_request(request)
@@ -224,7 +224,7 @@ class OpenAICompatibleProvider:
 
     def _brief_json_request(self, request):
         return bool(self.research_protocol) and request.capability == 'brief' and (
-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15','document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11'} or
+            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15', 'goal-first-brief-v22-exact-money','document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11', 'document-brief-packet-v12-exact-money', 'document-brief-packet-v13-exact-money-spans'} or
             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'})
 
     def _brief_records_request(self, request):

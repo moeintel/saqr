@@ -3,7 +3,8 @@ from __future__ import annotations
 
 
 from saqr.agents.commercial_analysis import analyse_offer
-from saqr.language.extraction.commercial import extract_offer
+from saqr.language.extraction.commercial import extract_offer, validate_sources
+from saqr.contracts.commercial import CommercialOffer
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 
@@ -20,6 +21,23 @@ def get_analysis(repository, case_id, analysis_id):
     row['body'] = read_json(row.pop('body_json'))
     row['model'] = read_json(row.pop('model_json'))
     row['is_stale'] = row['context_fingerprint'] != repository.context_fingerprint(case_id)
+    if not row['is_stale'] and capability_of(row) == 'comparison':
+        # Before any quotation is recorded, case freshness deliberately retains
+        # its existing nonfinancial/typed-Money identity. Re-evaluate this saved
+        # assessment through the shared source rule instead of changing every
+        # supplier-document qualification fingerprint or rewriting its body.
+        sources = repository.financial_source_contexts(case_id)
+        context = sources.get(row['document_id'])
+        try:
+            offer = CommercialOffer.model_validate(row['body']['offer'])
+            if not context:
+                raise ValueError('The complete original is no longer verified')
+            validate_sources(offer, context['pages'])
+            current = analyse_offer(offer, repository.evidence(case_id),
+                financial_source_contexts=sources, source_context=context)
+            row['is_stale'] = current != row['body']['assessment']
+        except (ValueError, TypeError, KeyError):
+            row['is_stale'] = True
     repository.require_result_read(case_id)
     return project(row)
 
@@ -99,7 +117,8 @@ def analyse_document(repository, model, case_id, agent, payload):
                     'agent':agent, 'not_sent':True, 'prompt_version':'commercial-extraction-v1'}
             _record_model_call(repository, case_id, attribution, 'failed', str(exc), model=model)
             raise
-        body = {'offer':offer.model_dump(),'assessment':analyse_offer(offer,repository.evidence(case_id))}
+        financial_sources = repository.financial_source_contexts(case_id)
+        body = {'offer':offer.model_dump(),'assessment':analyse_offer(offer,repository.evidence(case_id), financial_source_contexts=financial_sources, source_context=financial_sources.get(document['id'], {}))}
         now, analysis_id = utc_now(),new_id('analysis')
         # Preserve the configured attempt separately from a local table fallback.
         if attribution.get('failed_attempt'):
@@ -108,7 +127,9 @@ def analyse_document(repository, model, case_id, agent, payload):
             'fallback' if attribution['provider'] == 'deterministic_table_extraction' else 'succeeded', model=model)
         with repository.database.transaction() as connection, repository.database.bind_reads(connection):
             repository.require_result_publication(case_id, connection)
-            if connection.execute('SELECT status FROM cases WHERE id=?',(case_id,)).fetchone()[0] == 'stopped' or fingerprint != repository.context_fingerprint(case_id):
+            if (connection.execute('SELECT status FROM cases WHERE id=?',(case_id,)).fetchone()[0] == 'stopped'
+                    or fingerprint != repository.context_fingerprint(case_id)
+                    or financial_sources != repository.financial_source_contexts(case_id)):
                 raise ValueError('Case changed during analysis. Run the agent with current inputs.')
             existing = connection.execute('SELECT * FROM agent_analyses WHERE case_id=? AND request_key=?',(case_id,payload['request_key'])).fetchone()
             if existing:

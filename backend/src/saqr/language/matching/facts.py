@@ -5,6 +5,7 @@ import json
 import re
 
 from saqr.domain.models import GateStatus
+from saqr.contracts.money import MoneyError, decimal_string, currency_code, identity, source_amount
 from saqr.language.matching.gates import evaluate_gate
 
 
@@ -43,11 +44,15 @@ def value_signature(value, unit=None):
 
 
 def unknown_gate(requirement, reason, evidence_ids=(), *, as_of=None):
+    if requirement.get('value_type') == 'money':
+        reason += f"; expected {requirement.get('operator','equals')} {requirement.get('currency') or 'currency unresolved'} {requirement.get('value')}" + (f" / {requirement['unit']}" if requirement.get('unit') else '')
+        if requirement.get('tolerance') is not None:
+            reason += f"; absolute tolerance {requirement['tolerance']}"
     gate = evaluate_gate(requirement, None, next(iter(evidence_ids), None), as_of=as_of)
     return replace(gate, explanation=reason, evidence_ids=list(evidence_ids), resolution_reason=reason)
 
 
-def bound_value(row, *, case_id, requirement_version, quote=None):
+def bound_value(row, *, case_id, requirement_version, quote=None, source_context=None):
     """Resolve only the existing narrow native structured-evidence vocabulary."""
     raw, scope = row.get('value'), row.get('scope', 'case')
     if not isinstance(raw, dict):
@@ -55,6 +60,10 @@ def bound_value(row, *, case_id, requirement_version, quote=None):
             raise ValueError('Evidence needs an explicit subject/context binding')
         return raw, None
     allowed = {'value', 'unit', 'subject_kind', 'subject_ref', 'case_id', 'requirement_version'}
+    if raw.get('value_type') == 'money':
+        allowed |= {'value_type', 'currency'}
+        decimal_string(raw.get('value'), usable=True)
+        currency_code(raw.get('currency'), required=True)
     if set(raw) - allowed or not {'value', 'subject_kind', 'subject_ref'} <= raw.keys():
         raise ValueError('Evidence needs a supported scalar fact and exact context')
     if raw.get('unit') is not None and not isinstance(raw['unit'], str):
@@ -74,6 +83,17 @@ def bound_value(row, *, case_id, requirement_version, quote=None):
             valid = False  # Item facts need a confirmed item mapping, never a supplier-wide guess.
     if not valid:
         raise ValueError('Evidence subject, case or requirement version does not match')
+    if raw.get('value_type') == 'money':
+        if (not source_context or not isinstance(source_context.get('text'), str) or not source_context['text']
+                or source_context.get('case_id') != case_id
+                or source_context.get('supplier_id') != row.get('supplier_id')
+                or source_context.get('requirement_version') != requirement_version
+                or (raw.get('subject_kind') == 'offer' and
+                    (not quote or source_context.get('quotation_id') != quote['id']
+                     or source_context.get('source_evidence_id') != quote.get('source_evidence_id')))
+                or not source_amount(raw['value'], raw['currency'], raw.get('unit'), row.get('passage', ''),
+                                     source=source_context.get('text'))):
+            raise MoneyError('The exact source amount, currency and basis are not supported')
     return raw['value'], raw.get('unit')
 
 
@@ -85,7 +105,19 @@ def combine_gates(requirement, candidates, *, as_of=None):
     reasons = list(dict.fromkeys(reason for _row, _value, _unit, reason in candidates if reason))
     if reasons:
         return unknown_gate(requirement, '; '.join(reasons), ids, as_of=as_of)
-    signatures = {value_signature(value, unit) for _row, value, unit, _reason in candidates}
+    if requirement.get('value_type') == 'money':
+        try:
+            signatures = set()
+            for row, value, unit, _reason in candidates:
+                raw = row.get('value')
+                if not isinstance(raw, dict) or raw.get('value_type') != 'money' or currency_code(raw.get('currency'), required=True) != currency_code(requirement.get('currency'), required=True):
+                    raise ValueError('Evidence currency is missing or different; no conversion is assumed')
+                decimal_string(value, usable=True)
+                signatures.add((identity(value), raw['currency'], unit_name(unit)))
+        except ValueError as exc:
+            return unknown_gate(requirement, str(exc), ids, as_of=as_of)
+    else:
+        signatures = {value_signature(value, unit) for _row, value, unit, _reason in candidates}
     if len(signatures) != 1:
         return unknown_gate(requirement, 'Current evidence conflicts; review or explicitly supersede the conflicting claims', ids, as_of=as_of)
     _row, value, unit, _reason = candidates[0]

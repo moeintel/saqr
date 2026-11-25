@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal, InvalidOperation, ROUND_CEILING
+from decimal import Decimal, InvalidOperation
 import hashlib
 import os
 from urllib.parse import urlsplit
@@ -26,6 +26,8 @@ from saqr.model_service.service import (
 )
 from saqr.integrations.search.replay import ReplaySearchAdapter
 from saqr.controls.budget import reserve as reserve_budget, settle as settle_budget, budget_view
+from saqr.controls.budget import (operating_amount, exact_sum, exact_difference, research_charge,
+    policy_binding, reservation_policy, OperatingAccountingError)
 from saqr.storage.database import json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 from saqr.workflows.research_methods import directory_scope, prepare_records, ready_supported, refresh_answers, save_questions, source_state, company_website, research_item_id, evidence_packet, evidence_reference, review_fingerprint, final_review_items, review_is_current, merge_research_updates, protect_snapshot, without_passages, REVIEW_PROMPT_VERSION, report_review_enabled
@@ -96,7 +98,7 @@ def decode_candidate_quotes(candidates, state, *, keyed=False, flat=False):
 def rates():
     values = ['0'] + [os.getenv(key) for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION')]
     if not all(values[1:]): return None
-    try: parsed = [Decimal(value) for value in values]
+    try: parsed = [operating_amount(value) for value in values]
     except InvalidOperation as exc: raise ValueError('Research prices must be valid AED amounts') from exc
     if any(not value.is_finite() or value < 0 for value in parsed):
         raise ValueError('Research prices must be finite, nonnegative AED rates')
@@ -105,9 +107,14 @@ def rates():
 
 def usage(connection, case_id):
     rows = connection.execute('SELECT * FROM research_actions WHERE case_id=?', (case_id,)).fetchall()
-    return {'requests': len(rows), 'model_units': sum(row['charged_units'] for row in rows),
+    try:
+        total=str(exact_sum(operating_amount(row['cost_aed'],derived=True) for row in rows)) if all(row['cost_aed'] is not None for row in rows) else None
+        error=None
+    except OperatingAccountingError as exc:total=None;error=exc.code
+    return {'accounting_status':'unsupported' if error else 'unknown' if total is None else 'supported','accounting_error':error,
+            'requests': len(rows), 'model_units': sum(row['charged_units'] for row in rows),
             'tool_credits': sum(row['charged_credits'] for row in rows),
-            'cost_aed': str(sum((Decimal(row['cost_aed']) for row in rows if row['cost_aed'] is not None), Decimal(0))) if all(row['cost_aed'] is not None for row in rows) else None,
+            'cost_aed': total,
             'estimated': any(row['usage_state'] != 'reported' for row in rows)}
 
 
@@ -115,6 +122,12 @@ def research_view(repository, case_id):
     row = repository.database.fetch_one('SELECT * FROM market_research WHERE case_id=?', (case_id,))
     if not row: return None
     row['state'] = read_json(row.pop('state_json'), {})
+    try:
+        prices=row['state'].get('price_rates')
+        parsed=[operating_amount(v) for v in prices] if isinstance(prices,list) and len(prices)==3 else None
+        row['price_rates_zero']=all(v.is_zero() for v in parsed) if parsed is not None else None
+        row['rate_accounting_status']='supported' if row['price_rates_zero'] is not None else 'unknown'
+    except OperatingAccountingError:row['price_rates_zero']=None;row['rate_accounting_status']='unsupported'
     refresh_answers(repository, case_id, row['state'])
     if row['state'].get('directory_invalidated'):
         row['state']={key:row['state'][key] for key in ('limits','remaining_seconds','deadline','requirement_version','directory_actor_id') if key in row['state']}
@@ -344,6 +357,9 @@ class ResearchFlow:
             raise ValueError('Describe the research goal and confirm the delivery area')
         price = rates()
         money = payload.get('max_cost_aed')
+        if money is not None:
+            money=operating_amount(money,internal=True)
+            if not 0<money<=100:raise ValueError('Research start needs a positive AED limit at most100')
         if money is not None and price is None:
             raise ValueError('Money limits need configured AED prices. Use the visible request and time limits until prices are configured.')
         now = utc_now()
@@ -410,7 +426,7 @@ class ResearchFlow:
                     previous={key:previous[key] for key in ('limits','remaining_seconds','initial_minutes') if key in previous}
             limits = previous.get('limits') or {'max_requests': payload['max_requests'], 'max_model_units': payload['max_requests'] * self.model_units_per_request,
                                                'max_tool_credits': payload['max_requests'] * 2, 'max_cost_aed': str(money) if money is not None else None}
-            if prior and (payload['max_requests'] > limits['max_requests'] or (money is not None and (limits['max_cost_aed'] is None or Decimal(str(money)) > Decimal(limits['max_cost_aed'])))):
+            if prior and (payload['max_requests'] > limits['max_requests'] or (money is not None and (limits['max_cost_aed'] is None or operating_amount(money,internal=True) > operating_amount(limits['max_cost_aed'])))):
                 raise ValueError('Use Review allowance to explicitly increase this case limit. Starting again does not reset spending.')
             remaining = previous.get('remaining_seconds', payload['minutes'] * 60)
             state = {'goal': goal, 'location': location, 'depth': payload['depth'], 'limits': limits,
@@ -420,6 +436,7 @@ class ResearchFlow:
                      'supplier_questions': previous.get('supplier_questions', []) if prior and prior['requirement_version'] == case['active_requirement_version'] else [],
                      'scope': ('public_index_and_read' if self.reader else 'public_index_only') if getattr(self.search,'local',False) else 'internal_only' if isinstance(self.search, DisabledSearchAdapter) else 'offline_replay',
                      'pending': None, 'price_rates': [str(value) for value in price] if price else None,
+                     'operating_policy':policy_binding(price or (),rounding='research-ceiling-six'),
                      'provisional': not bool(self.repository.requirement_versions(case_id)[-1]['requirements']),
                      'mode': mode, 'source_mode':source_mode, 'target_supplier_count':payload.get('target_supplier_count'), 'language':case['language'], 'category_group': payload.get('category_group') or previous.get('category_group') or case['category'],
                      'specific_purchase': payload.get('specific_purchase', previous.get('specific_purchase','')),
@@ -515,8 +532,10 @@ class ResearchFlow:
                 if requests < limits['max_requests']: raise ValueError('The request allowance cannot be reduced here')
                 money = payload.get('max_cost_aed')
                 if money is not None:
+                    money=operating_amount(money,internal=True)
+                    if not 0<money<=500:raise ValueError('Research increase needs a positive AED limit at most500')
                     if state['price_rates'] is None: raise ValueError('Configure prices before setting a money limit')
-                    if limits['max_cost_aed'] is not None and money < Decimal(limits['max_cost_aed']): raise ValueError('The money allowance cannot be reduced here')
+                    if limits['max_cost_aed'] is not None and money < operating_amount(limits['max_cost_aed']): raise ValueError('The money allowance cannot be reduced here')
                     limits['max_cost_aed'] = str(money)
                 limits.update(max_requests=requests, max_model_units=requests * self.model_units_per_request, max_tool_credits=requests * 2)
                 additional = payload.get('additional_minutes', 0) * 60
@@ -757,7 +776,7 @@ class ResearchFlow:
                 reported_units = (response.input_units, response.output_units)
                 if any(n is not None and not valid_usage_count(n) for n in reported_units):
                     raise ValueError('Invalid reported model usage')
-                if all(n is not None for n in reported_units):
+                if all(n is not None for n in reported_units) and (self.model.kind=='replay' or response.finish_reason in {'stop','length'}):
                     actual_units = response.input_units + response.output_units
                     usage_state = 'reported'
                 cost = self._cost(state, credits=0, input_units=response.input_units if response.input_units is not None else units - request.max_output_tokens,
@@ -1044,7 +1063,8 @@ class ResearchFlow:
             budget_row = connection.execute('SELECT budget_reservation_id FROM research_actions WHERE id=?', (action_id,)).fetchone()
             if budget_row and budget_row['budget_reservation_id']:
                 free = self.model.kind == "replay" if kind == 'model' else (kind=='search' and order_rules.applies(state)) or (kind=='search' and isinstance(self.search,DisabledSearchAdapter) and bool(state.get('directory_actor_id'))) or getattr(self.search, 'local', False) or isinstance(self.search, ReplaySearchAdapter) or (kind in {'read','map'} and self.reader is not None)
-                settle_budget(connection, budget_row['budget_reservation_id'], '0' if free else cost if usage_state == 'reported' else None)
+                settle_budget(connection, budget_row['budget_reservation_id'], '0' if free else cost if usage_state == 'reported' else None,
+                              binding=policy_binding() if free else state.get('operating_policy'),error=state.get('accounting_error') if not free else None)
             retained=read_json(connection.execute('SELECT result_json FROM research_actions WHERE id=?',(action_id,)).fetchone()[0],{})
             if 'local_reranking_usage' in retained:result['local_reranking_usage']=retained['local_reranking_usage']
             connection.execute('UPDATE research_actions SET status=?,result_json=?,charged_units=?,charged_credits=?,cost_aed=?,usage_state=?,finished_at=? WHERE id=?',
@@ -1180,10 +1200,14 @@ class ResearchFlow:
                 exhausted |= (totals['requests'] + 1 + closure['requests'] > limits['max_requests']
                     or totals['model_units'] + units + closure['model_units'] > limits['max_model_units']
                     or remaining < request_seconds + closure.get('seconds',self.model_timeout_seconds * closure['requests']))
-            if limits.get('max_cost_aed') is not None:
-                exhausted |= cost is None or totals['cost_aed'] is None or Decimal(totals['cost_aed']) + Decimal(cost) > Decimal(limits['max_cost_aed'])
-                if closure:
-                    exhausted |= closure['cost_aed'] is None or Decimal(totals['cost_aed'] or '0') + Decimal(cost or '0') + Decimal(closure['cost_aed'] or '0') > Decimal(limits['max_cost_aed'])
+            try:
+                if totals['accounting_status']=='unsupported':raise OperatingAccountingError(totals['accounting_error'])
+                if limits.get('max_cost_aed') is not None:
+                    exhausted |= cost is None or totals['cost_aed'] is None or exact_sum([totals['cost_aed'],cost]) > operating_amount(limits['max_cost_aed'])
+                    if closure:
+                        exhausted |= closure['cost_aed'] is None or exact_sum([totals['cost_aed'],cost,closure['cost_aed']]) > operating_amount(limits['max_cost_aed'])
+            except OperatingAccountingError as exc:
+                latest['accounting_error']=exc.code;exhausted=True
             if exhausted:
                 latest['remaining_seconds'] = max(0, remaining)
                 message=('No evidence correction ran because the remaining allowance must also cover final review. Saved leads and unresolved conditions remain available.'
@@ -1197,9 +1221,14 @@ class ResearchFlow:
             try:
                 if not free and cost is None:
                     raise ValueError('Paid research requires known AED prices and a shared case operating budget')
-                if not free and closure and Decimal(cost) + Decimal(closure['cost_aed'] or '0') > Decimal(budget_view(connection, case_id)['remaining_aed']):
+                if not free and (latest.get('operating_policy')!=state.get('operating_policy') or state.get('operating_policy')!=policy_binding(state.get('price_rates') or (),rounding='research-ceiling-six')):
+                    raise OperatingAccountingError('original_research_policy_mismatch')
+                shared=budget_view(connection,case_id)
+                if not free and shared['accounting_status']!='supported':raise OperatingAccountingError('original_case_accounting_unavailable')
+                if not free and closure and exact_sum([cost,closure['cost_aed']]) > operating_amount(shared['remaining_aed'],derived=True):
                     raise ValueError('The shared operating budget has insufficient room for discovery and final evidence review')
-                reservation = reserve_budget(connection, case_id, action_id, 'research_' + kind, '0' if free else cost)
+                reservation = reserve_budget(connection, case_id, action_id, 'research_' + kind, '0' if free else cost,
+                                             binding=policy_binding() if free else state['operating_policy'])
             except ValueError as exc:
                 latest['remaining_seconds']=min(latest['remaining_seconds'],max(0,(datetime.fromisoformat(latest['deadline'])-datetime.now(UTC)).total_seconds()))
                 connection.execute("UPDATE market_research SET status='limit',reason=?,state_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=? AND lease_token=?", (str(exc),json_text(latest),utc_now(),case_id,token))
@@ -1287,7 +1316,7 @@ class ResearchFlow:
             'model_units': max(0, limits['max_model_units'] - totals['model_units']),
             'tool_credits': max(0, limits['max_tool_credits'] - totals['tool_credits']),
             'seconds': max(0, (datetime.fromisoformat(state['deadline']) - datetime.now(UTC)).total_seconds()),
-            'cost_aed': str(max(Decimal(0), Decimal(limits['max_cost_aed']) - Decimal(totals['cost_aed'])))
+            'cost_aed': str(max(Decimal(0),exact_difference(limits['max_cost_aed'],totals['cost_aed'])))
                 if limits.get('max_cost_aed') is not None and totals['cost_aed'] is not None else None,
             'shared_remaining_aed': shared['remaining_aed'], 'closure_reserve': self._closure_allowance(state,case_id=case_id)}
 
@@ -1567,8 +1596,11 @@ class ResearchFlow:
                        for k in ('request_fingerprint', 'usage_receipt_sha256'))):
             return None
         try:
-            if any(not Decimal(value).is_finite() or Decimal(value) < 0 for value in price):
-                return None
+            with self.database.read_snapshot() as connection:
+                reservation=connection.execute('SELECT * FROM budget_reservations WHERE id=?',(reservation_id,)).fetchone()
+                if not reservation or reservation_policy(connection,reservation)!=state.get('operating_policy'):
+                    return None
+            if state.get('operating_policy')!=policy_binding(price,rounding='research-ceiling-six'):return None
             cost = self._cost(state, input_units=observed[0], output_units=observed[1])
         except (InvalidOperation, TypeError, ValueError):
             return None
@@ -1577,8 +1609,11 @@ class ResearchFlow:
     def _cost(self, state, *, credits=0, input_units=0, output_units=0):
         price = state.get('price_rates')
         if not price: return None
-        tool, model_in, model_out = map(Decimal, price)
-        return str((tool * credits + model_cost_aed(model_in, model_out, input_units, output_units)).quantize(Decimal('.000001'), rounding=ROUND_CEILING))
+        try:
+            return str(research_charge(*price,credits,input_units,output_units))
+        except OperatingAccountingError as exc:
+            state['accounting_error']=exc.code
+            return None
 
     def _draft_context_limit(self):
         limit = self.model.research_protocol.get('draft_prompt_bytes', 25000)

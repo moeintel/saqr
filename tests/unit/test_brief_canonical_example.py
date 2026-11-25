@@ -127,7 +127,7 @@ def test_native_prompt_keeps_all_prior_instructions_and_an_unchanged_actual_sour
     previous=next(k.value.left.value for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name)
         and n.func.id=='ModelRequest' for k in n.keywords if k.arg=='prompt')
     r=captured[0];prefix,packet=r.prompt.rsplit('\n',1)
-    assert r.prompt_version=='goal-first-brief-v15' and prefix==previous.rstrip('\n')+' '+goal_first.FORMAT_EXAMPLE_GUIDANCE
+    assert r.prompt_version=='goal-first-brief-v22-exact-money' and prefix.replace('Represent monetary amounts as value_type money, exact plain decimal strings and explicit currency, with literal unit/basis. Never use JSON numbers for money. Unknown currency remains unresolved. ', '')==previous.rstrip('\n')+' '+goal_first.FORMAT_EXAMPLE_GUIDANCE
     context=json.loads(packet);assert set(context)=={'sources','working_facts'}
     assert context['sources']==[{'kind':'goal','id':case['id'],'passage':case['description'],'page':None}]
     assert 'format-example' not in packet and 'reusable storage crates' not in packet
@@ -157,7 +157,7 @@ def test_current_native_canonical_proposal_requires_actual_provenance_and_preser
     assert (result.json()['status']=='succeeded')==(defect is None),result.text
     assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
     row=repo.database.fetch_one('SELECT * FROM model_calls');op=repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model'");budget=repo.database.fetch_one('SELECT * FROM budget_reservations')
-    assert row['prompt_version']=='goal-first-brief-v15' and row['input_units']==63 and row['output_units']==41
+    assert row['prompt_version']=='goal-first-brief-v22-exact-money' and row['input_units']==63 and row['output_units']==41
     assert row['usage_state']=='reported' and row['usage_receipt_sha256']
     assert row['request_fingerprint']==json_digest([model.binding_id,sent[0][0]])
     assert op['reserved_units']==len(checked[0].prompt.encode())+len(json_text(checked[0].response_schema).encode())+2048+32768

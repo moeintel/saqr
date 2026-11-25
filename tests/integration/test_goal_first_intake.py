@@ -361,7 +361,7 @@ def test_local_fixture_intake_saves_text_without_dispatch(tmp_path):
                      mailbox_path=tmp_path / 'mailbox', local_fixture_intake=True,
                      auth_settings=AuthSettings(environment='development', mode='development'))
     app.state.flow.search = SupplierIndexAdapter(app.state.database, fixture=True)
-    with TestClient(app) as local:
+    with TestClient(app, headers={"X-Saqr-Money-Contract":"decimal-v1"}) as local:
         enable(local)
         status = local.get('/api/runtime-status').json()
         _, config = app.state.flow.search.index.configuration()

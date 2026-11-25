@@ -3,7 +3,8 @@ from __future__ import annotations
 import re
 from typing import Annotated, Literal
 from decimal import Decimal
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, model_serializer, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator, model_serializer, StringConstraints
+from saqr.controls.budget import operating_amount, OperatingAccountingError
 from saqr.integrations.search.public_web import public_url
 
 
@@ -114,6 +115,11 @@ class ApprovedCaseCrawl(Strict):
     budget_window: str = Field(min_length=1, max_length=100)
     max_cost_aed: Decimal = Field(ge=0, le=1000, allow_inf_nan=False)
 
+    @field_validator('max_cost_aed',mode='before')
+    @classmethod
+    def exact_cost(cls,value,info):
+        return value if (info.context or {}).get('historical_read') else operating_amount(value,internal=True)
+
 
 class DirectCasePages(Strict):
     case_id: str = Field(pattern=r'^case_[a-f0-9]{16}$')
@@ -122,6 +128,32 @@ class DirectCasePages(Strict):
 
 
 class IndexControl(Strict):
+    _operating_raw: dict = PrivateAttr(default_factory=dict)
+
+    @model_validator(mode='wrap')
+    @classmethod
+    def retain_historical_money(cls,value,handler,info):
+        result=handler(value)
+        if (info.context or {}).get('historical_read') and isinstance(value,dict):
+            result._operating_raw={k:value[k] for k in ('maintenance_budget_aed','request_cost_aed','mib_cost_aed','approved_case_crawl') if k in value}
+        return result
+
+    @field_validator('maintenance_budget_aed','request_cost_aed','mib_cost_aed',mode='before')
+    @classmethod
+    def exact_cost(cls,value,info):
+        if value is None or (info.context or {}).get('historical_read'):return value
+        return operating_amount(value,internal=True)
+
+    def require_operating_prices(self):
+        # Internal read context retains original JSON types. Typed Decimal
+        # coercion is never evidence that historical numeric money was exact.
+        for name in ('maintenance_budget_aed','request_cost_aed','mib_cost_aed'):
+            value=self._operating_raw.get(name,getattr(self,name))
+            if value is None:raise OperatingAccountingError('collection_prices_missing')
+            operating_amount(value,internal=name not in self._operating_raw)
+        raw=self._operating_raw.get('approved_case_crawl')
+        if raw is not None:operating_amount(raw['max_cost_aed'])
+
     enabled: bool = False
     public_read: bool = False
     collection: bool = False
@@ -153,6 +185,7 @@ class IndexControl(Strict):
     @model_serializer(mode='wrap')
     def preserve_control_bytes(self, handler):
         value = handler(self)
+        value.update(self._operating_raw)
         if self.direct_case_pages is None:
             value.pop('direct_case_pages', None)
         if not self.case_web_pages:

@@ -1,6 +1,7 @@
 """One collection HTTP attempt: reserve, dispatch, settle; never reset usage."""
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from saqr.controls.budget import (exact_sum,exact_difference,collection_charge,policy_binding,OperatingAccountingError)
 import hashlib
 import json
 import os
@@ -29,6 +30,10 @@ class CollectionRequests:
             raise ValueError('Collection request lease or deadline changed')
         if config_id!=row['config_id'] or (not spec.fixture and (not config.enabled or not config.collection or not config.live_approved or not config.automatic_discovery.enabled)):
             raise ValueError('Collection configuration changed or disabled')
+        if not spec.fixture:
+            config.require_operating_prices()
+            if read_json(row['state_json']).get('operating_policy')!=policy_binding([config.request_cost_aed,config.mib_cost_aed]):
+                raise OperatingAccountingError('original_collection_policy_mismatch')
         return spec, config
 
     def perform(self, job_id, work_id, token, payload):
@@ -63,21 +68,26 @@ class CollectionRequests:
             existing=connection.execute('SELECT * FROM index_origins WHERE origin=?',(origin_key,)).fetchone()
             if existing and (existing['next_at']>utc_now() or (existing['lease_until'] and existing['lease_until']>utc_now())):
                 raise WaitingForOrigin(existing['next_at'])
-            cost=Decimal(0) if spec.fixture else config.request_cost_aed+config.mib_cost_aed*Decimal(cap)/1048576
-            total=sum((Decimal(u.get('cost_aed','0'))+Decimal(u.get('reserved_cost_aed','0')) for u in all_usage),Decimal(0))
-            if not spec.fixture and total+cost>config.maintenance_budget_aed:raise ValueError('Collection monetary allowance exhausted')
+            pricing=policy_binding() if spec.fixture else read_json(row['state_json'])['operating_policy']
+            if any(u.get('accounting_error') for u in all_usage):raise OperatingAccountingError('held_collection_accounting')
+            if any(u.get('accounting_overrun') for u in all_usage):raise OperatingAccountingError('collection_overrun_review_required')
+            cost=Decimal(0) if spec.fixture else collection_charge(*pricing['rates'],1,cap)
+            total=exact_sum(v for u in all_usage for v in (u.get('cost_aed'),u.get('reserved_cost_aed')))
+            if not spec.fixture and exact_sum([total,cost])>config.maintenance_budget_aed:raise ValueError('Collection monetary allowance exhausted')
+            next_reserved=str(exact_sum([usage.get('reserved_cost_aed','0'),cost]))
             usage['requests']+=1;usage['reserved_bytes']+=cap
-            usage['reserved_cost_aed']=str(Decimal(usage.get('reserved_cost_aed','0'))+cost)
+            usage['reserved_cost_aed']=next_reserved
             used['reserved_bytes']+=cap;used['requests']+=1
             connection.execute('UPDATE index_jobs SET usage_json=? WHERE id=?',(json_text(usage),job_id))
             connection.execute('UPDATE index_urls SET attempts=attempts+1 WHERE id=?',(work_id,))
             attempt=connection.execute('SELECT attempts FROM index_urls WHERE id=?',(work_id,)).fetchone()[0]
             request_id=new_id('index_request')
             connection.execute('INSERT INTO index_requests VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                (request_id,job_id,work_id,attempt,payload['kind'],json_text(payload),json_text({'bytes':cap,'cost_aed':str(cost),'stage':stage}),'{}','running',0,token,row['config_id'],utc_now(),None))
+                (request_id,job_id,work_id,attempt,payload['kind'],json_text(payload),json_text({'bytes':cap,'cost_aed':str(cost),'stage':stage,'operating_policy':pricing}),'{}','running',0,token,row['config_id'],utc_now(),None))
             until=(datetime.now(UTC)+timedelta(seconds=45)).isoformat()
             next_at=utc_now() if spec.fixture else (datetime.now(UTC)+timedelta(seconds=2)).isoformat()
             connection.execute('INSERT INTO index_origins(origin,next_at,lease_token,lease_until) VALUES (?,?,?,?) ON CONFLICT(origin) DO UPDATE SET next_at=excluded.next_at,lease_token=excluded.lease_token,lease_until=excluded.lease_until',(origin_key,next_at,token,until))
+        body=None
         try:
             if self.fetch is not None:result=self.fetch(payload)
             else:
@@ -87,25 +97,38 @@ class CollectionRequests:
             if not isinstance(body,bytes) or len(body)>cap:raise ValueError('Response exceeded reserved bytes')
             headers={str(k).lower():str(v)[:2000] for k,v in result.get('headers',{}).items() if str(k).lower() in {'content-type','content-range','etag','last-modified','location','retry-after','content-encoding'}}
             result={**result,'headers':headers}
-        except Exception:
+        except Exception as exc:
             with self.database.transaction() as connection:
-                connection.execute("UPDATE index_requests SET status='uncertain',completed_at=? WHERE id=?",(utc_now(),request_id))
+                receipt={'error':type(exc).__name__}
+                if isinstance(body,bytes):receipt['observed_bytes']=len(body)
+                connection.execute("UPDATE index_requests SET charged_json=?,status='uncertain',completed_at=? WHERE id=?",(json_text(receipt),utc_now(),request_id))
                 connection.execute('UPDATE index_origins SET lease_token=NULL,lease_until=NULL WHERE origin=? AND lease_token=?',(origin_key,token))
             raise
         with self.database.transaction() as connection:
             current=dict(connection.execute('SELECT * FROM index_jobs WHERE id=?',(job_id,)).fetchone())
             usage=read_json(current['usage_json']);used=usage['stages'][stage]
-            usage['reserved_bytes']-=cap;usage['bytes']+=len(body);used['reserved_bytes']-=cap;used['bytes']+=len(body)
-            usage['reserved_cost_aed']=str(Decimal(usage['reserved_cost_aed'])-cost)
-            charged=Decimal(0) if spec.fixture else config.request_cost_aed+config.mib_cost_aed*Decimal(len(body))/1048576
-            usage['cost_aed']=str(Decimal(usage.get('cost_aed','0'))+charged)
+            accounting_error=None
+            try:
+                original=read_json(connection.execute('SELECT reserved_json FROM index_requests WHERE id=?',(request_id,)).fetchone()[0])
+                if original.get('operating_policy')!=pricing:raise OperatingAccountingError('original_collection_policy_mismatch')
+                charged=Decimal(0) if spec.fixture else collection_charge(*pricing['rates'],1,len(body))
+                reserved=exact_difference(usage['reserved_cost_aed'],cost)
+                if reserved<0:raise OperatingAccountingError('reservation_underflow')
+                total_charged=exact_sum([usage.get('cost_aed','0'),charged])
+            except OperatingAccountingError as exc:
+                accounting_error=exc;usage['accounting_error']=exc.code
+                connection.execute("UPDATE index_requests SET charged_json=?,status='uncertain',completed_at=? WHERE id=?",(json_text({'bytes':len(body),'requests':1,'status':result['status'],'accounting_error':exc.code}),utc_now(),request_id))
+            else:
+                usage['reserved_bytes']-=cap;usage['bytes']+=len(body);used['reserved_bytes']-=cap;used['bytes']+=len(body)
+                usage['reserved_cost_aed']=str(reserved)
+                usage['cost_aed']=str(total_charged)
+                connection.execute("UPDATE index_requests SET charged_json=?,status='received',usage_known=1,completed_at=? WHERE id=?",(json_text({'bytes':len(body),'cost_aed':str(charged),'status':result['status'],'operating_policy':pricing}),utc_now(),request_id))
             connection.execute('UPDATE index_jobs SET usage_json=? WHERE id=?',(json_text(usage),job_id))
-            connection.execute("UPDATE index_requests SET charged_json=?,status='received',usage_known=1,completed_at=? WHERE id=?",(json_text({'bytes':len(body),'cost_aed':str(charged),'status':result['status']}),utc_now(),request_id))
             connection.execute('UPDATE index_origins SET lease_token=NULL,lease_until=NULL WHERE origin=? AND lease_token=?',(origin_key,token))
             # Charging survives cancellation; caching/publication cannot bypass admission.
             try:self.admitted(connection,current,token)
             except ValueError as exc:admission_error=exc
-            else:admission_error=None
+            else:admission_error=accounting_error
         if admission_error:raise admission_error
         return result
 

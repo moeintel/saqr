@@ -11,7 +11,7 @@ from pydantic import Field, StrictBool
 from saqr.contracts.goal_first import Input
 from saqr.contracts.supplier_index import LARGE_SUPPLIER_PAGE_BYTES, ROBOTS_PAGE_BYTES, ShortlistChoiceKey, scope_phrase as _terms
 from saqr.controls.access import AccessService
-from saqr.controls.budget import amount, budget_view, reserve, settle
+from saqr.controls.budget import (operating_amount,exact_sum,exact_difference,collection_charge,policy_binding,reservation_policy,OperatingAccountingError,budget_view,reserve,settle)
 from saqr.controls.operations import RuntimeControl
 from saqr.integrations.search.certificate_reader import CERTIFICATE_EXTRACTOR, certificate_profile
 from saqr.integrations.search.directory_reader import (
@@ -615,6 +615,7 @@ def _pending_profiles(plan, saved, config):
 
 def _offer(database, plan, saved):
     _, config = SupplierIndex(database).configuration()
+    config.require_operating_prices()
     profiles = _pending_profiles(plan, saved, config)
     if _case_funded(config, plan):
         limits = plan['case_limits']
@@ -623,9 +624,9 @@ def _offer(database, plan, saved):
                                         supplier_image_bytes=plan.get('supplier_image_bytes',MAX_IMAGE_BYTES))
                         for profile in profiles)
         max_cost = (Decimal(0) if plan.get('direct') or plan.get('zero_cost_pages') else
-                    demand * config.request_cost_aed + max_bytes * config.mib_cost_aed / BYTES_PER_SOURCE)
+                    collection_charge(config.request_cost_aed,config.mib_cost_aed,demand,max_bytes))
         bounded = {'max_requests': min(demand, limits['max_requests']-int(plan['discovered'])), 'max_bytes': max_bytes,
-                   'max_cost_aed': str(min(max_cost, amount(limits['max_cost_aed']))), 'limited_by': None}
+                   'max_cost_aed': str(min(max_cost, operating_amount(limits['max_cost_aed'],derived=True))), 'limited_by': None}
         return {'offer_basis': json_digest([plan['basis'], saved, bounded]), **bounded,
                 'offer_sources': [_profile_check(profile) for profile in profiles]}
     jobs = database.fetch_all("""
@@ -636,13 +637,13 @@ def _offer(database, plan, saved):
     remaining_requests = max(0, config.window_requests - sum(row.get('requests', 0) for row in usage))
     remaining_bytes = max(0, config.window_bytes - sum(
         row.get('bytes', 0) + row.get('reserved_bytes', 0) for row in usage))
-    committed = sum((Decimal(row.get('cost_aed', '0')) + Decimal(row.get('reserved_cost_aed', '0'))
-                     for row in usage), Decimal(0))
-    remaining_cost = max(Decimal(0), config.maintenance_budget_aed - committed)
+    if any(row.get('accounting_error') for row in usage):raise OperatingAccountingError('held_collection_accounting')
+    if any(row.get('accounting_overrun') for row in usage):raise OperatingAccountingError('collection_overrun_review_required')
+    committed=exact_sum(value for row in usage for value in (row.get('cost_aed'),row.get('reserved_cost_aed')))
+    remaining_cost=max(Decimal(0),exact_difference(config.maintenance_budget_aed,committed))
     max_requests = min(sum(_request_allowance(profile) for profile in profiles), remaining_requests)
     max_bytes = min(sum(_byte_allowance(profile) for profile in profiles), remaining_bytes)
-    max_cost = min(remaining_cost, max_requests * config.request_cost_aed
-                   + max_bytes * config.mib_cost_aed / BYTES_PER_SOURCE)
+    max_cost = min(remaining_cost, collection_charge(config.request_cost_aed,config.mib_cost_aed,max_requests,max_bytes))
     limited_by = None
     if not remaining_requests:
         limited_by = 'requests'
@@ -682,21 +683,25 @@ def _case_crawl_allowance(connection, case_id, config, plan, saved, offer):
     supplier_page_bytes = plan.get('supplier_page_bytes')
     byte_bound = sum(_byte_allowance(p, supplier_page_bytes=supplier_page_bytes,
                                     supplier_image_bytes=plan.get('supplier_image_bytes',MAX_IMAGE_BYTES)) for p in profiles)
-    cost = (Decimal(0) if plan.get('direct') or plan.get('zero_cost_pages') else
-            requests * config.request_cost_aed + byte_bound * config.mib_cost_aed / BYTES_PER_SOURCE)
-    if not (0 < requests <= min(limits['max_requests'] - discovery_requests, offer['max_requests'])
-            and byte_bound <= offer['max_bytes']
-            and (_case_funded(config, plan) or cost <= amount(offer['max_cost_aed']))):
-        reason = ('The reviewed public sources do not fit the case request limit.'
-                  if _case_funded(config, plan) else
-                  'The reviewed public sources do not fit the case request limit or current collection window.')
-        return None, reason
-    budget = budget_view(connection, case_id)
-    if cost > amount(limits['max_cost_aed']) or (cost and (
-        cost > amount(budget['remaining_aed']) or budget['legacy_usage_unknown']
-        or any(r['status'] in {'uncertain', 'overrun'} for r in budget['reservations'])
-    )):
-        return None, 'The reviewed public sources do not fit the available case operating allowance.'
+    try:
+        config.require_operating_prices()
+        cost = (Decimal(0) if plan.get('direct') or plan.get('zero_cost_pages') else
+                collection_charge(config.request_cost_aed,config.mib_cost_aed,requests,byte_bound))
+        if not (0 < requests <= min(limits['max_requests'] - discovery_requests, offer['max_requests'])
+                and byte_bound <= offer['max_bytes']
+                and (_case_funded(config, plan) or cost <= operating_amount(offer['max_cost_aed'],derived=True))):
+            reason = ('The reviewed public sources do not fit the case request limit.'
+                      if _case_funded(config, plan) else
+                      'The reviewed public sources do not fit the case request limit or current collection window.')
+            return None, reason
+        budget = budget_view(connection, case_id)
+        if budget['accounting_status']!='supported':return None,'Accounting unavailable — review required before public collection.'
+        if cost > operating_amount(limits['max_cost_aed'],derived=True) or (cost and (
+            cost > operating_amount(budget['remaining_aed'],derived=True) or budget['legacy_usage_unknown']
+            or any(r['status'] in {'uncertain', 'overrun'} for r in budget['reservations'])
+        )):
+            return None, 'The reviewed public sources do not fit the available case operating allowance.'
+    except OperatingAccountingError as exc:return None,str(exc)
     used_events = (EVENT, EVENT if plan['discovered'] else WEB_EVENT)
     if connection.execute(
         """SELECT 1 FROM audit_log WHERE case_id=? AND event_type IN (?,?)
@@ -728,10 +733,11 @@ def _automatic_allowed(config, case_id, actor, plan, saved, offer):
     source, = pending
     request_limit = _request_allowance(source)
     byte_limit = _byte_allowance(source)
-    cost_bound = request_limit * config.request_cost_aed + byte_limit * config.mib_cost_aed / BYTES_PER_SOURCE
+    config.require_operating_prices()
+    cost_bound=collection_charge(config.request_cost_aed,config.mib_cost_aed,request_limit,byte_limit)
     return ((source.id, source.version) == (approval.source_id, approval.source_version)
             and offer['max_requests'] == request_limit and offer['max_bytes'] == byte_limit
-            and Decimal(offer['max_cost_aed']) == cost_bound <= approval.max_cost_aed)
+            and operating_amount(offer['max_cost_aed'],derived=True) == cost_bound <= approval.max_cost_aed)
 
 
 def _run_history(database, case_id, actor):
@@ -798,7 +804,8 @@ def project(repository, case, actor):
             saved = _saved_documents(database, profiles, catalogue_term=plan['catalogue_term'],
                                      require_comparison_photo=bool(plan.get('direct') or plan.get('zero_cost_pages')))
             jobs = {}
-            offer = _offer(database, plan, saved)
+            try:offer = _offer(database, plan, saved)
+            except OperatingAccountingError as exc:offer={'accounting_error':exc.code}
         sources, checks = [], []
         for profile in profiles:
             check = _profile_check(profile)
@@ -828,6 +835,12 @@ def project(repository, case, actor):
         else:
             status = 'completed' if statuses <= {'saved', 'completed'} else 'partial'
         result = {key: plan[key] for key in ('basis', 'area', 'scope')}
+        if offer.get('accounting_error'):
+            status='blocked'
+            overrun=offer['accounting_error']=='collection_overrun_review_required'
+            result.update(accounting_status='overrun' if overrun else 'unsupported',
+                          blocked_reason='Known collection overrun — review required before further paid collection.' if overrun else 'Accounting unavailable — review required.',
+                          accounting_error=offer['accounting_error'])
         if plan['catalogue_term']:
             result['catalogue'] = True
             if plan['directory_catalogue']:
@@ -999,7 +1012,7 @@ def start(repository, case_id, actor, approval, collection):
                 raise BriefConflict(reason)
             if admission['cost']:
                 reservation = reserve(connection, case_id, 'public-research-' + plan['basis'],
-                                      'public_research', admission['cost'])
+                                      'public_research', admission['cost'],binding=policy_binding([config.request_cost_aed,config.mib_cost_aed]))
         elif approval.automatic and not _automatic_allowed(config, case_id, actor, plan, saved_documents, offer):
             raise PermissionError('Enable automatic public search in this case’s Working limits.')
         if plan['discovered']:
@@ -1071,16 +1084,22 @@ def settle_case_collection(connection, binding):
     if not binding or not binding[2]['reservation']:
         return
     approval = binding[2]
-    total = Decimal(0)
-    uncertain = False
-    for ident in approval['jobs']:
-        job = connection.execute('SELECT status,lease_token,usage_json FROM index_jobs WHERE id=?', (ident,)).fetchone()
-        if not job or job['status'] not in {'completed', 'partial', 'stopped'} or job['lease_token']:
-            return
-        usage = read_json(job['usage_json'])
-        uncertain |= bool(amount(usage.get('reserved_cost_aed', '0')))
-        total += amount(usage['cost_aed'])
-    settle(connection, approval['reservation'], None if uncertain else total)
+    values=[];uncertain=False;error=None
+    try:
+        reservation=connection.execute('SELECT * FROM budget_reservations WHERE id=?',(approval['reservation'],)).fetchone()
+        if not reservation:raise OperatingAccountingError('missing_collection_reservation')
+        original=reservation_policy(connection,reservation)
+        for ident in approval['jobs']:
+            job=connection.execute('SELECT status,lease_token,usage_json,state_json FROM index_jobs WHERE id=?',(ident,)).fetchone()
+            if not job or job['status'] not in {'completed','partial','stopped'} or job['lease_token']:return
+            usage=read_json(job['usage_json'])
+            if usage.get('accounting_error') or read_json(job['state_json'],{}).get('operating_policy')!=original:
+                raise OperatingAccountingError('original_collection_accounting_unavailable')
+            uncertain |= bool(operating_amount(usage.get('reserved_cost_aed'),derived=True))
+            values.append(operating_amount(usage.get('cost_aed'),derived=True))
+        total=exact_sum(values)
+    except OperatingAccountingError as exc:total=None;error=exc.code;original=None
+    settle(connection,approval['reservation'],None if uncertain else total,binding=original,error=error)
 
 
 def continue_saved_search(repository, case_id, actor, collection):

@@ -4,6 +4,7 @@ from decimal import Decimal
 import pytest
 from unit.test_tender_scoring import policy
 from unit.test_commercial_controls import reviewed_terms
+from integration.test_integrity_remediation import record_offer
 
 
 def prepare(client):
@@ -21,8 +22,7 @@ def prepare(client):
         quote=dict(supplier_id=sid,revision=1,currency='AED',unit_price=price,quantity=1,delivery_charge='0',source_evidence_id='temporary')
         source=dict(id='temporary',supplier_id=sid,claim_key='quotation',value={},evidence_status='supplier_stated')
         reviewed_terms([quote],[source])
-        eid=repo.add_evidence(cid,dict(supplier_id=sid,claim_key='quotation',claim_type='commercial_terms',value={},evidence_status='supplier_stated',source_label='Authored priced offer',passage=source['passage'],scope='quotation'))
-        qid,_=repo.add_quotation(cid,dict(supplier_id=sid,currency='AED',commercial=quote['commercial'],source_evidence_id=eid))
+        qid,_=record_offer(repo,cid,sid,quote['commercial'],source['passage'])
         suppliers.append((sid,qid,proof))
     return repo,cid,'/api/cases/'+cid,suppliers
 

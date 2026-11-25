@@ -10,7 +10,7 @@ from saqr.model_service.readiness import assistance_status
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.goal_first import SourcingEntry
 from saqr.storage.repository import new_id
-from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace
+from saqr.storage.working_brief import purchase_budget_aed, BriefConflict, WorkingBrief, workspace
 from saqr.workflows.action_readiness import SUPPORTED, evaluate_action
 from saqr.workflows import research_order
 from saqr.workflows.research_policy import POLICY_VERSION
@@ -115,14 +115,14 @@ def snapshot(repository, case_id, actor, *, model=None, research_state=None, vie
                                   and research.get('remaining_seconds', 0) > 0
                                   and totals['requests'] < research['limits']['max_requests']),
         source_policy_current=bool(research.get('source_policy', {}).get('version') == POLICY_VERSION),
-        research_accounting_ready=not (budget['legacy_usage_unknown'] or any(r['status'] in {'uncertain', 'overrun'} for r in budget['reservations'])),
+        research_accounting_ready=budget['accounting_status']=='supported' and not (budget['legacy_usage_unknown'] or any(r['status'] in {'uncertain', 'overrun'} for r in budget['reservations'])),
         confirmed_requirements_current=bool(requirements and brief['confirmed_requirement_version'] == case['active_requirement_version']),
         supplier_available=bool(repository.suppliers(case_id)), quotations_available=quotations_available,
         draft_authority=validate_action(action_type='draft_rfq', mandate=case['mandate']).allowed,
         clarification_authority=validate_action(action_type='clarify_terms', mandate=case['mandate']).allowed,
         compare_authority=bool(case['completion'] and validate_action(action_type='compare_offers', mandate=case['mandate']).allowed),
         confirmed_date=any(f['state'] == 'confirmed' and f['key'] in {'date', 'event_date', 'delivery_date', 'required_timing'} for f in facts),
-        purchase_budget_known=brief['context_fields']['purchase_budget']['status'] == 'known',
+        purchase_budget_known=purchase_budget_aed(repository, case_id) is not None,
         availability_evidence=False, affordability_evidence=affordability_evidence,
         basis_versions={'draft': brief['draft_version'], 'requirements': brief['confirmed_requirement_version'],
                         'native_requirements': case['active_requirement_version'], 'authority': case['active_authority_version'],

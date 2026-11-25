@@ -6,7 +6,7 @@ import time
 import os
 import re
 from dataclasses import dataclass, replace
-from decimal import InvalidOperation
+from decimal import Decimal, InvalidOperation
 from typing import Any
 
 
@@ -66,9 +66,12 @@ class ModelUnavailable(RuntimeError):
 class UnavailableModelService:
     """Honest default when no runtime model credential is configured."""
 
+    def __init__(self, reason=None):
+        self.reason=reason
+
     def complete(self, request: ModelRequest) -> ModelResponse:
         raise ModelUnavailable(
-            "No runtime model is configured. Set SAQR_MODEL_BASE_URL, SAQR_MODEL_API_KEY and SAQR_MODEL_ID."
+            self.reason or "No runtime model is configured. Set SAQR_MODEL_BASE_URL, SAQR_MODEL_API_KEY and SAQR_MODEL_ID."
         )
 
 
@@ -99,26 +102,37 @@ def valid_usage_count(value: Any) -> bool:
     return valid_count(value)
 
 
+
+def terminal_model_usage(model,request,observed,*,received):
+    """A received data-only Brief function is complete at its declared frame."""
+    if observed.get('finish_reason') in {'stop','length'}:return True
+    from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+    return bool(received and observed.get('finish_reason')=='tool_calls'
+                and isinstance(model._provider,OpenAICompatibleProvider)
+                and model._provider._brief_preparation_tool_request(request))
+
+
 def incomplete_brief_tool_attempt(call):
     """Observed tool-response counts are not final without terminal completion."""
     from saqr.contracts.roles import capability_of
     return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
         and (call['model_id'].casefold().startswith('ifm/k2-horizon') or call['model_id'] in {'gpt-6.1-sol','gpt-6-luna'}) and capability_of(call)=='brief'
-        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15','goal-first-brief-v16-passages','goal-first-brief-v17-order-delivery','goal-first-brief-v18-native-delivery','goal-first-brief-v19-text-spans','goal-first-brief-v20-native-budget','goal-first-brief-v21-numeric-spans',
-                                                               'document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11'}
+        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15', 'goal-first-brief-v22-exact-money','goal-first-brief-v16-passages','goal-first-brief-v17-order-delivery','goal-first-brief-v18-native-delivery','goal-first-brief-v19-text-spans','goal-first-brief-v20-native-budget','goal-first-brief-v21-numeric-spans', 'goal-first-brief-v23-exact-money-spans',
+                                                               'document-brief-packet-v1','document-brief-packet-v2','document-brief-packet-v3','document-brief-packet-v4','document-brief-packet-v5','document-brief-packet-v6','document-brief-packet-v7','document-brief-packet-v8','document-brief-packet-v9','document-brief-packet-v10','document-brief-packet-v11', 'document-brief-packet-v12-exact-money', 'document-brief-packet-v13-exact-money-spans'}
         and call['provider_outcome']!='response')
 
 
 def model_cost_aed(input_rate, output_rate, input_units, output_units):
     """Calculate exact AED cost; the caller owns rounding and settlement policy."""
-    return (input_rate * input_units + output_rate * output_units) / 1_000_000
+    from saqr.controls.budget import model_charge
+    return model_charge(input_rate,output_rate,input_units,output_units)
 
 
-def configured_prices():
+def configured_prices(*, research=False):
     """Unknown prices are a setup problem, never an invented free allowance."""
-    from saqr.controls.budget import amount
+    from saqr.controls.budget import operating_amount
     try:
-        return tuple(amount(os.environ[key]) for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION'))
+        return tuple(operating_amount(os.environ[key],common=not research) for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION'))
     except (KeyError, ValueError, InvalidOperation):
         raise ValueError('AI input and output prices need setup. Ask the workspace administrator to record the current prices.') from None
 
@@ -161,6 +175,9 @@ class AccountedModelService:
             return bool(self._fault) or (self.receipts.path / '.blocked').exists()
         except OSError:
             return True
+
+    def operating_prices(self):
+        return configured_prices()
 
     def execution_blocker(self, *, case_id=None, task=None):
         """Optional local execution restriction; ordinary case controls stay native.
@@ -254,9 +271,27 @@ class AccountedModelService:
             raise ModelUnavailable('Unknown model-work origin', attribution=unsent)
         if origin == 'market_research':
             try:
-                row = self.repository.database.fetch_one('SELECT case_id,operation_key FROM budget_reservations WHERE id=?', (reservation_id,))
+                row = self.repository.database.fetch_one('SELECT * FROM budget_reservations WHERE id=?', (reservation_id,))
                 if self.kind not in {'replay','unavailable'} and (not row or row['case_id'] != request.case_id or row['operation_key'] != operation_key):
                     raise ModelUnavailable('Research requires its existing case reservation')
+                if self.kind=='live':
+                    from saqr.controls.budget import reservation_policy, policy_binding
+                    from saqr.workflows.market_research import ACTIVE
+                    from saqr.storage.database import read_json, utc_now
+                    with self.repository.database.read_snapshot() as connection:
+                        original=reservation_policy(connection,row)
+                        action=connection.execute('SELECT * FROM research_actions WHERE id=? AND case_id=? AND budget_reservation_id=?',
+                            (operation_key,request.case_id,reservation_id)).fetchone()
+                        research=connection.execute('SELECT * FROM market_research WHERE case_id=?',(request.case_id,)).fetchone()
+                        state=read_json(research['state_json']) if research else {}
+                        if (not action or action['kind']!='model' or action['status']!='running'
+                                or not research or research['status'] not in ACTIVE
+                                or not research['lease_until'] or research['lease_until']<=utc_now()
+                                or len(original['rates'])!=3 or original['rounding']!='research-ceiling-six'
+                                or state.get('operating_policy')!=original
+                                or policy_binding(state.get('price_rates') or (),rounding='research-ceiling-six')!=original):
+                            raise ModelUnavailable('Research requires its original active action, policy and prices')
+                    if row['status']!='reserved':raise ModelUnavailable('The original Research reservation is no longer available')
             except Exception as exc:
                 exc.attribution = {**unsent, **getattr(exc, 'attribution', {})}
                 raise
@@ -265,7 +300,7 @@ class AccountedModelService:
         if request.prompt_version in {PROMPT_VERSION, LEGACY_PROMPT_VERSION}:
             if self.kind == 'live':
                 try:
-                    maximum = request_cost(request, configured_prices())
+                    maximum = request_cost(request, self.operating_prices())
                 except ValueError as exc:
                     raise ModelUnavailable(str(exc), attribution=unsent) from exc
                 if maximum > MAX_MESSAGE_COST_AED:
@@ -494,7 +529,7 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
                 exc.attribution.setdefault('cost', '0')
             raise
     from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
-    from saqr.controls.budget import amount, reserve, settle
+    from saqr.controls.budget import reserve, settle, policy_binding, OperatingAccountingError, budget_view
     from saqr.storage.database import json_text
     try:
         if repository and request.retry_of:
@@ -503,7 +538,7 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
         if model.kind != 'live' or not repository or not request.case_id or not operation_key:
             raise ValueError('A case, operation key and supported provider are required')
         try:
-            prices = configured_prices()
+            prices = model.operating_prices()
         except ValueError as exc:
             raise ModelUnavailable(str(exc), attribution={'not_sent': True, 'input_units': 0, 'output_units': 0, 'cost': '0',
                 'model_id': model.model_id, 'agent': request.agent, 'capability': request.capability, 'task': request.task,
@@ -512,9 +547,12 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
         # tokenized input. Output is bounded by the actual provider request.
         input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
         maximum = request_cost(request, prices)
+        binding=policy_binding(prices)
         from saqr.controls.operations import RuntimeControl
         with repository.database.transaction() as connection:
-            reservation = reserve(connection, request.case_id, operation_key, request.task, maximum)
+            if budget_view(connection,request.case_id)['accounting_status']!='supported':
+                raise OperatingAccountingError('original_case_accounting_unavailable')
+            reservation = reserve(connection, request.case_id, operation_key, request.task, maximum,binding=binding)
             operation = RuntimeControl(repository.database).acquire(repository,kind='model',key=operation_key,
                 case_id=request.case_id,actor=request.requested_by,units=input_bound+request.max_output_tokens,connection=connection)
     except (ValueError, KeyError, InvalidOperation) as exc:
@@ -536,10 +574,14 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
     try:
         response = model._recorded(request, operation_key=operation_key, reservation=reservation, admitted_operation=operation)
         units = (response.input_units, response.output_units)
-        known = all(valid_usage_count(n) for n in units)
-        actual = model_cost_aed(prices[0], prices[1], *units) if known else None
+        known = all(valid_usage_count(n) for n in units) and terminal_model_usage(model,request,vars(response),received=True)
+        accounting_error=None
+        try:actual = model_cost_aed(prices[0], prices[1], *units) if known else None
+        except OperatingAccountingError as exc:actual=None;accounting_error=exc.code
         with repository.database.transaction() as connection:
-            settle(connection, reservation, actual)
+            settle(connection, reservation, actual,binding=binding,error=accounting_error)
+        if accounting_error:
+            raise ModelUnavailable('The returned usage is retained but its exact charge is unsupported; the reservation remains held')
         if known and (units[0] > input_bound or units[1] > request.max_output_tokens):
             repository.database.execute("UPDATE budget_reservations SET status='overrun' WHERE id=?", (reservation,))
             raise ModelUnavailable('Reported model usage exceeded its reserved bound; review provider configuration before continuing')
@@ -553,12 +595,19 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
         try:
             with repository.database.transaction() as connection:
                 observed=(attribution.get('input_units'),attribution.get('output_units'))
-                actual=0 if attribution.get('not_sent') else model_cost_aed(prices[0],prices[1],*observed) if all(valid_usage_count(n) for n in observed) else None
+                not_sent=(attribution.get('not_sent') is True and all(v in (None,0) and not isinstance(v,bool) for v in observed)
+                    and not any(attribution.get(k) for k in ('provider_request_id','provider_response_id')))
+                terminal=attribution.get('provider_outcome')=='response' and terminal_model_usage(model,request,attribution,received=True)
+                accounting_error=None
+                try:actual=Decimal('0') if not_sent else model_cost_aed(prices[0],prices[1],*observed) if terminal and all(valid_usage_count(n) for n in observed) else None
+                except OperatingAccountingError as error:actual=None;accounting_error=error.code
                 if (isinstance(model._provider,OpenAICompatibleProvider) and (model._provider._brief_preparation_tool_request(request) or model._provider._observed_brief_preparation_request(request)) and not attribution.get('not_sent')
                         and attribution.get('provider_outcome')!='response'):
                     actual=None
-                settle(connection, reservation, actual)
-            if attribution.get('not_sent'):
+                if isinstance(exc,AccountingUnavailable) or model.accounting_blocked:
+                    actual=None
+                settle(connection, reservation, actual,binding=binding,error=accounting_error)
+            if not_sent:
                 from saqr.controls.operations import RuntimeControl
                 RuntimeControl(repository.database).finish(operation,state='failed',units=0)
         except Exception as settlement_error:

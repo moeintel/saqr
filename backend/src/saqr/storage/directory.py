@@ -12,7 +12,7 @@ import json
 import re
 from pydantic import TypeAdapter
 
-from saqr.contracts.directory import DirectoryInput, FIELD_MODELS
+from saqr.contracts.directory import DirectoryInput, FIELD_MODELS, MONEY_COLUMNS, legacy_money_fields
 from saqr.controls.access import ROLE_PERMISSIONS
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import CaseRepository, new_id, normalize_identity, supplier_website
@@ -23,6 +23,14 @@ REFERENCE_KINDS={'Evidence ID':'Evidence','Agreement Evidence ID':'Evidence','Ou
  'Replaces Evidence ID':'Evidence','Replaces Check ID':'Checks','Replaces Knowledge ID':'Knowledge'}
 SEARCH_KINDS=('Suppliers','Evidence','Capabilities','Knowledge')
 SUPPLIER_SORT_FIELDS={'updated','number','name','categories','city','country','website','review'}
+
+
+def quotation_money(quote):
+    """Only explicit native equivalents; no tax, fee or total calculation."""
+    commercial=read_json(quote['commercial_json'],{}) or {}
+    return {'Unit Price':quote['unit_price'],'Delivery Charge':quote['delivery_charge'],
+            'Tax Amount':None,'Other Charges':None,
+            'Quoted Total':commercial.get('quoted_grand_total')}
 
 def supplier_browse_values(fields,reference):
     # Display provenance only; never infer a category or change canonical fields.
@@ -95,8 +103,8 @@ class InternalDirectory:
     def _view(self,row,refs=None,*,superseded=False):
         origin=None
         for table,key in (('evidence',row['source_evidence_id']),('quotations',row['source_quotation_id'])):
-            if key:origin=self.database.fetch_one(f'SELECT case_id,supplier_id FROM {table} WHERE id=?',(key,))
-        return {'id':row['id'],'kind':row['kind'],'reference':row['reference'],'supplier_id':row['supplier_id'],
+            if key:origin=self.database.fetch_one(f'SELECT * FROM {table} WHERE id=?',(key,))
+        result={'id':row['id'],'kind':row['kind'],'reference':row['reference'],'supplier_id':row['supplier_id'],
             'owner_id':row['owner_id'],'origin_case_id':origin['case_id'] if origin else None,'origin_supplier_id':origin['supplier_id'] if origin else None,'data_label':row['data_label'],'fields':read_json(row['payload_json']),
             'version':row['version'],'archived':bool(row['archived']),'access_scope':row['access_scope'],
             'permission_resolved':bool(row['permission_resolved']),'superseded':superseded,'unresolved':read_json(row['unresolved_json']),
@@ -105,6 +113,14 @@ class InternalDirectory:
             'principal_ids':[r['principal_id'] for r in self.database.fetch_all('SELECT principal_id FROM directory_grants WHERE record_id=? ORDER BY principal_id',(row['id'],))],
             'created_at':row['created_at'],'updated_at':row['updated_at'],
             'qualification_notice':'Directory relationships and checks do not qualify a supplier for a case.'}
+        if row['kind']=='Offers':
+            legacy=legacy_money_fields(result['fields'])
+            if legacy:result['legacy_money_fields']=legacy
+            if origin and row['source_quotation_id']:
+                unstated=[alias for alias,value in quotation_money(origin).items()
+                          if value is None and result['fields'].get(alias) is not None]
+                if unstated:result['unstated_money_fields']=unstated
+        return result
 
     def get(self,record_id,*,browse=False):
         with self.database.read_snapshot():
@@ -189,7 +205,7 @@ class InternalDirectory:
         typed=TypeAdapter(DirectoryInput).validate_python(payload)
         fields=typed.fields.model_dump(mode='json',by_alias=True)
         reference=fields[next(iter(FIELD_MODELS[typed.kind].model_fields.values())).alias]
-        with (self.database.transaction() if _connection is None else nullcontext(_connection)) as c:
+        with (self.database.transaction() if _connection is None else nullcontext(_connection)) as c, self.database.bind_reads(c):
             if 'directory:write' not in self._permissions(self.principal_id):raise PermissionError('Directory writing is not permitted')
             records,grants,refs=self._all();old=records.get(record_id) if record_id else None
             if record_id and (not old or old['owner_id']!=self.principal_id or not self._readable(record_id,self.principal_id,records,grants,refs)):
@@ -200,6 +216,22 @@ class InternalDirectory:
             if not old and typed.expected_version:raise ValueError('A new record starts at version zero')
             if not old and c.execute('SELECT id FROM directory_records WHERE owner_id=? AND kind=? AND reference=? AND data_label=?',
                     (self.principal_id,typed.kind,reference,typed.data_label)).fetchone():raise ValueError('This preparation ID already exists for this record type')
+            corrections=[];carried=[]
+            if old and typed.kind=='Offers':
+                previous=read_json(old['payload_json'])
+                submitted={MONEY_COLUMNS[name] for name in typed.fields.model_fields_set if name in MONEY_COLUMNS}
+                for alias in legacy_money_fields(previous):
+                    if alias in submitted:
+                        if fields[alias] is None:raise ValueError('A legacy monetary value needs a reviewed exact replacement, not clearing or a numeric echo')
+                        corrections.append(alias)
+                    else:
+                        fields[alias]=previous[alias]
+                        carried.append(alias)
+                if carried:
+                    for alias in ('Currency','Unit','Quantity','Item or Service','Scope and Deliverables','Price Includes or Excludes','Revision'):
+                        before,after=previous.get(alias),fields.get(alias)
+                        same=(Decimal(str(before))==Decimal(str(after))) if alias=='Quantity' and before is not None and after is not None else before==after
+                        if not same:raise ValueError('Review the legacy monetary values before changing their currency, basis, scope or revision')
             for source_key in ('source_evidence_id','source_quotation_id'):
                 if old and old[source_key] and getattr(typed,source_key)!=old[source_key]:raise ValueError('Original source binding is immutable; create a corrected replacement')
             unresolved=[];links={};parent=None
@@ -247,6 +279,7 @@ class InternalDirectory:
             if case_id:
                 case=c.execute('SELECT data_label FROM cases WHERE id=?',(case_id,)).fetchone()
                 if (case['data_label']=='development_fixture')!=(typed.data_label=='development_fixture'):raise ValueError('Case and directory data class differ')
+            quotation=None
             for table,key,required_kind in (('evidence',typed.source_evidence_id,'Evidence'),('quotations',typed.source_quotation_id,'Offers')):
                 if not key:continue
                 if typed.kind!=required_kind:raise ValueError('Original case references need their matching record type')
@@ -266,10 +299,45 @@ class InternalDirectory:
                     observed=fields.get('Observed or Captured Date')
                     if observed and observed!=(source['observed_at'] or '')[:10]:raise ValueError('The observation date must match the original source; unknown stays unknown')
                 if table=='quotations':
-                    for alias,key_name in (('Currency','currency'),('Unit Price','unit_price'),('Quantity','quantity'),('Revision','revision')):
+                    quotation=source
+                    for alias,key_name in (('Currency','currency'),('Unit Price','unit_price'),('Delivery Charge','delivery_charge'),('Quantity','quantity'),('Revision','revision')):
                         if fields.get(alias) is not None and source[key_name] is not None:
                             left,right=(str(fields[alias]),str(source[key_name])) if alias in {'Currency','Revision'} else (Decimal(str(fields[alias])),Decimal(str(source[key_name])))
                             if left!=right:raise ValueError('The directory offer differs from the linked original quotation')
+            if corrections:
+                from saqr.contracts.money import source_amount
+                from saqr.domain.validity import quotation_validity
+                # Existing clients echo text inputs on every full update. An
+                # unchanged old source link is not an explicit price review.
+                if old['source_quotation_id']:
+                    raise ValueError('Keep the legacy value omitted and unverified; its original source binding is immutable. Create a corrected replacement record for a new quotation.')
+                if (not quotation or not parent or case_id!=quotation['case_id']
+                        or not fields.get('Currency') or fields['Currency']!=quotation['currency']):
+                    raise ValueError('A legacy monetary correction needs its reviewed original quotation, currency, supplier and case')
+                latest=c.execute('SELECT id FROM quotations WHERE case_id=? AND supplier_id=? ORDER BY revision DESC LIMIT 1',
+                    (quotation['case_id'],quotation['supplier_id'])).fetchone()
+                quote={**dict(quotation),'commercial':read_json(quotation['commercial_json'],{})}
+                if latest['id']!=quotation['id'] or quotation_validity(quote)['status'] in {'expired','unresolved'}:
+                    raise ValueError('Review the current quotation revision before correcting legacy money')
+                evidence=c.execute('SELECT * FROM evidence WHERE id=? AND case_id=? AND supplier_id=?',
+                    (quotation['source_evidence_id'],quotation['case_id'],quotation['supplier_id'])).fetchone()
+                if not evidence:raise ValueError('A legacy monetary correction needs retained quotation source evidence')
+                repository=CaseRepository(self.database)
+                version=repository.require_case(quotation['case_id'])['active_requirement_version']
+                equivalents=quotation_money(quotation)
+                for alias in corrections:
+                    value=fields[alias];basis=fields.get('Unit') if alias=='Unit Price' else None
+                    if alias=='Unit Price' and not basis:
+                        raise ValueError('A reviewed unit-price replacement needs its explicit pricing basis')
+                    if equivalents[alias] is None or Decimal(value)!=Decimal(str(equivalents[alias])):
+                        raise ValueError('The quotation does not explicitly state this exact replacement amount')
+                    record={'supplier_id':quotation['supplier_id'],'passage':evidence['passage'],'page':evidence['page'],
+                        'value':{'value_type':'money','value':value,'currency':fields['Currency'],
+                            'case_id':quotation['case_id'],'requirement_version':version,
+                            'subject_kind':'offer','subject_ref':quotation['id']}}
+                    context=repository.money_source_context(quotation['case_id'],record)
+                    if not context or not source_amount(value,fields['Currency'],basis,evidence['passage'],source=context['text']):
+                        raise ValueError('The complete retained quotation source does not verify this replacement currency, amount and basis')
             scope=fields.get('Access Scope') or 'Unspecified'
             principals=set(typed.principal_ids)
             labels=fields.get('Allowed Users or Groups') or ''
@@ -302,6 +370,9 @@ class InternalDirectory:
                 c.executemany('INSERT INTO directory_passages VALUES (?,?,?)',[(ident,str(pos),text) for pos,text in passages(text)])
             snapshot={'fields':fields,'data_label':typed.data_label,'references':links,'principal_ids':sorted(principals),'case_id':case_id,
                 'source_evidence_id':typed.source_evidence_id,'source_quotation_id':typed.source_quotation_id,'archived':False,'unresolved':unresolved}
+            if carried:snapshot['legacy_money_fields']=carried
+            if corrections:snapshot['monetary_correction']={'fields':corrections,'source_quotation_id':quotation['id'],
+                'quotation_revision':quotation['revision'],'previous_version':old['version']}
             c.execute('INSERT INTO directory_versions VALUES (?,?,?,?,?)',(ident,version,json_text(snapshot),self.principal_id,now))
         return self.get(ident)
 

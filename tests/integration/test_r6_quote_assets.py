@@ -48,7 +48,7 @@ def prepare_case(client):
         for key, label, value, op, unit in REQUIREMENTS
     ]
     facts.append(dict(key="purchase_budget", label="Buyer budget", role="buyer_fact",
-                      value=160000, origin="buyer_statement", sources=citation))
+                      value="160000", value_type="money", currency="AED", origin="buyer_statement", sources=citation))
     patch = check(client.patch(base + "/working-brief", json={
         "request_key": "r6-asset-brief", "expected_draft_version": 1, "facts": facts,
     }))

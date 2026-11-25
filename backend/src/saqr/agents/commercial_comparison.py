@@ -5,6 +5,7 @@ from __future__ import annotations
 from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
 
 from decimal import Decimal, InvalidOperation
+from saqr.contracts.money import admitted, financial_context, MoneyPrecision
 from typing import Any
 
 from saqr.domain.models import GateResult, GateStatus, QuoteValue, SupplierComparison
@@ -42,6 +43,8 @@ def compare(
     unreviewed_supplier_ids: set[str] | None = None,
     buyer_questions: list[str] | None = None,
     source_pages_by_document: dict[str, list[dict]] | None = None,
+    money_source_contexts: dict[str, dict | None] | None = None,
+    financial_source_contexts: dict[str, dict] | None = None,
     completion: dict | None = None,
     document_review_incomplete: bool = False,
     case_id: str | None = None,
@@ -54,6 +57,8 @@ def compare(
     as_of = as_of or clock()
     commercial_results: dict[str, dict] = {}
     metrics = {}
+    unresolved_lifecycle = False
+    unresolved_applicability = False
     completion = completion or {}
     policy = TenderPolicy.model_validate(completion['tender_scoring']).model_dump() if completion.get('tender_scoring') else None
     for supplier in suppliers:
@@ -62,7 +67,8 @@ def compare(
         )
         quote_source = next((item for item in evidence if quote and item["id"] == quote.get("source_evidence_id")), None)
         fact_context = dict(case_id=case_id, requirement_version=requirement_version,
-                            source_pages_by_document=source_pages_by_document, as_of=as_of)
+                            source_pages_by_document=source_pages_by_document,
+                            money_source_contexts=money_source_contexts, as_of=as_of)
         gates, current_quote_source = evidence_gates(requirements, supplier["id"], evidence, quote, **fact_context)
         if document_review_incomplete:
             gates.append(GateResult('document:coverage', 'Selected extracted text review', GateStatus.UNKNOWN,
@@ -97,7 +103,20 @@ def compare(
             except (ValueError, TypeError) as exc:
                 source_error = 'Quotation facts do not match the retained source fields or clauses; review the original document: ' + str(exc)
                 unknowns.append(source_error)
-            analysis = analyse_offer(offer, evidence, as_of=as_of, validity=quotation_validity(quote, as_of=as_of))
+            context = (financial_source_contexts or {}).get(quote.get('id'))
+            if source_error:
+                context = {}
+            elif context is None:
+                # Pure engine callers supply their full source pages. Native
+                # publication requires repository-resolved original authority.
+                context = {} if case_id is not None else {'pages':pages,
+                    'validity_timezone':(quote.get('terms') or {}).get('validity_timezone')}
+            analysis = analyse_offer(offer, evidence, as_of=as_of, validity=quotation_validity(quote, as_of=as_of), financial_source_contexts=financial_source_contexts, source_context=context)
+            applicability = any(flag['code'] == 'price_applicability_unresolved' for flag in analysis['flags'])
+            if applicability and all(gate.status is GateStatus.PASS for gate in gates):
+                unresolved_applicability = True
+            if applicability:
+                analysis = {**analysis, 'conditional_total':None}
             if source_error:
                 analysis = {**analysis, 'conditional_total': None, 'commercial_action': 'HOLD',
                             'unknowns': [source_error, *analysis['unknowns']]}
@@ -161,8 +180,14 @@ def compare(
         unknowns.extend(
             gate.label for gate in gates if gate.status is GateStatus.UNKNOWN
         )
-        tco, tco_unknowns = lifecycle_cost(completion.get("tco"), supplier["id"], evidence, quote_value.total if quote_value else None, quote_value.currency if quote_value else None, as_of=as_of)
+        try:
+            with financial_context():
+                tco, tco_unknowns = lifecycle_cost(completion.get("tco"), supplier["id"], evidence, quote_value.total if quote_value else None, quote_value.currency if quote_value else None, as_of=as_of, financial_source_contexts=financial_source_contexts)
+        except MoneyPrecision as exc:
+            tco, tco_unknowns = None, [str(exc)]
         unknowns.extend(tco_unknowns)
+        if tco_unknowns and quote_value and all(gate.status is GateStatus.PASS for gate in gates):
+            unresolved_lifecycle = True
         budget = None
         if purchase_budget_aed is not None:
             analysis = commercial_results.get(supplier["id"])
@@ -178,12 +203,17 @@ def compare(
                 budget = {'status': 'unverified', 'limit': str(cap), 'difference': None}
                 unknowns.append('The purchase cap needs a current, verified all-in AED total.')
             else:
-                difference = cap - verified_total
-                over = difference < 0
-                budget = {'status': 'over_budget' if over else 'within_budget', 'limit': str(cap),
-                          'difference': str(abs(difference))}
-                if over:
-                    unknowns.append('The verified offer exceeds the buyer’s purchase cap.')
+                try:
+                    with financial_context():
+                        difference = admitted(cap) - admitted(verified_total)
+                        over = difference < 0
+                        budget = {'status': 'over_budget' if over else 'within_budget', 'limit': str(cap),
+                                  'difference': str(abs(difference))}
+                    if over:
+                        unknowns.append('The verified offer exceeds the buyer’s purchase cap.')
+                except MoneyPrecision as exc:
+                    budget = {'status':'unverified', 'limit':str(cap), 'difference':None}
+                    unknowns.append(str(exc))
         metrics[supplier["id"]] = {"preferences":preferences, "tco":tco, "tender":tender,
                                   "purchase_budget":budget, "cost":Decimal(tco["total"]) if tco and tco["total"] is not None else quote_value.total if quote_value else None}
         eligible = (
@@ -206,7 +236,14 @@ def compare(
             )
         )
 
-    eligible_rows = rank_tender(rows, metrics, policy) if policy else rank(rows, metrics, completion.get("price_weight", 1))
+    if unresolved_applicability:
+        for row in rows:
+            if row.eligible:
+                row.eligible = False
+                row.unknowns.append('Case price comparability remains unresolved; clarify the governing quotation before using this offer in a recommendation.')
+    # An unknown required lifecycle component must not change the cost-normalization
+    # pool and thereby rank another supplier as the supported cheapest option.
+    eligible_rows = [] if unresolved_lifecycle or unresolved_applicability else rank_tender(rows, metrics, policy) if policy else rank(rows, metrics, completion.get("price_weight", 1))
     minimum_qualified_suppliers = (int(completion.get('minimum_qualified_suppliers', 2))
                                    if minimum_qualified_suppliers is None else minimum_qualified_suppliers)
     qualified_count = len({row.supplier_id for row in rows if row.gates
@@ -217,6 +254,10 @@ def compare(
         shortfalls.append(f'Only {qualified_count} currently qualified supplier(s); {minimum_qualified_suppliers} required.')
     if comparable_count < minimum_comparable_quotes:
         shortfalls.append(f'Only {comparable_count} fully comparable eligible offer(s); {minimum_comparable_quotes} required.')
+    if unresolved_lifecycle:
+        shortfalls.append('Required lifecycle-cost evidence remains unresolved; buyer review is required before a cost-based recommendation.')
+    if unresolved_applicability:
+        shortfalls.append('Quotation price applicability remains unresolved; buyer clarification is required before comparing or recommending prices.')
     counts = {'qualified_supplier_count': qualified_count, 'comparable_offer_count': comparable_count,
               'minimum_qualified_suppliers': minimum_qualified_suppliers,
               'minimum_comparable_quotes': minimum_comparable_quotes, 'shortfalls': shortfalls}

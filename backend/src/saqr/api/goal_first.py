@@ -1,5 +1,8 @@
 """Goal-first routes use native authentication, case rights and command validation."""
 from fastapi import BackgroundTasks, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
+from saqr.contracts.money import HEADER as MONEY_HEADER, VERSION as MONEY_VERSION, require_version, project as project_money
 
 from saqr.contracts.goal_first import AdoptCase, Answer, CloseDelegation, Confirm, ConfirmationProposal, DraftPatch, Prepare, SettleInputs, SourcingCreate, Statement, GoalControl, ResearchScope, PreparationRecovery, DelegateCase
 from saqr.storage.goal_first import SourcingEntry
@@ -68,12 +71,12 @@ def install_goal_first_routes(app):
     @app.get('/api/specialists/conversations/{conversation_id}')
     def specialist_conversation(conversation_id: str, request: Request, before: str | None = None):
         from saqr.storage.specialist_conversations import SpecialistConversations
-        return SpecialistConversations(repository).project(request.state.principal.id, conversation_id, before=before)
+        return project_money(SpecialistConversations(repository).project(request.state.principal.id, conversation_id, before=before), request.headers.get(MONEY_HEADER))
 
     @app.get('/api/specialists/conversations')
     def specialist_drafts(request: Request, capability: Specialist = 'research', before: str | None = None):
         from saqr.storage.specialist_conversations import SpecialistConversations
-        return SpecialistConversations(repository).recent(request.state.principal.id, capability, before)
+        return project_money(SpecialistConversations(repository).recent(request.state.principal.id, capability, before), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/sourcing-tasks', status_code=201)
     def create(payload: SourcingCreate, request: Request):
@@ -89,80 +92,86 @@ def install_goal_first_routes(app):
         view['goal_first'] = SourcingEntry(repository).projection(ident)
         from saqr.storage.specialist_conversations import SpecialistConversations
         view['specialist_chats'] = SpecialistConversations(repository).for_case(request.state.principal.id, ident)
-        return view
+        return project_money(view, request.headers.get(MONEY_HEADER))
 
     @app.get('/api/cases/{case_id}/working-brief')
     def projection(case_id: str, request: Request):
-        return GoalRunner(app.state.flow).project(case_id, request.state.principal.id)
+        return project_money(GoalRunner(app.state.flow).project(case_id, request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.get('/api/cases/{case_id}/working-brief/document-coverage')
     def document_coverage(case_id: str, request: Request):
-        return coverage_projection(repository, case_id, request.state.principal.id)
+        return project_money(coverage_projection(repository, case_id, request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/document-coverage')
     def review_document_coverage(case_id: str, payload: CoverageConfirmation, request: Request):
-        return confirm_coverage(repository, case_id, payload, request.state.principal.id)
+        return project_money(confirm_coverage(repository, case_id, payload, request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.put('/api/cases/{case_id}/working-brief/document-coverage')
     def save_document_review_progress(case_id: str, payload: CoverageDraft, request: Request):
-        return save_coverage_draft(repository, case_id, payload, request.state.principal.id)
+        return project_money(save_coverage_draft(repository, case_id, payload, request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.patch('/api/cases/{case_id}/working-brief')
-    def patch(case_id: str, payload: DraftPatch, request: Request, background: BackgroundTasks):
-        return kick(background, case_id, WorkingBrief(repository).patch(case_id, payload, request.state.principal.id))
+    def patch(case_id: str, payload: dict, request: Request, background: BackgroundTasks):
+        try:
+            result = WorkingBrief(repository).patch(case_id, payload, request.state.principal.id, _precondition=lambda:require_version(request.headers.get(MONEY_HEADER)))
+        except ValidationError as exc:
+            raise RequestValidationError([{**error, 'loc':('body',*error['loc'])} for error in exc.errors()]) from exc
+        return project_money(kick(background, case_id, result), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/statements')
     def statement(case_id: str, payload: Statement, request: Request, background: BackgroundTasks):
-        return kick(background, case_id, WorkingBrief(repository).statement(case_id, payload, request.state.principal.id))
+        return project_money(kick(background, case_id, WorkingBrief(repository).statement(case_id, payload, request.state.principal.id)), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/questions/{question_id}/answer')
     def answer(case_id: str, question_id: str, payload: Answer, request: Request, background: BackgroundTasks):
-        return kick(background, case_id, WorkingBrief(repository).answer(case_id, question_id, payload, request.state.principal.id))
+        return project_money(kick(background, case_id, WorkingBrief(repository).answer(case_id, question_id, payload, request.state.principal.id, _precondition=lambda:require_version(request.headers.get(MONEY_HEADER)))), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/decisions')
     def decision(case_id: str, payload: ConfirmationProposal, request: Request):
-        return WorkingBrief(repository).propose_confirmation(case_id, payload, request.state.principal.id)
+        return project_money(WorkingBrief(repository).propose_confirmation(case_id, payload, request.state.principal.id, _precondition=lambda:require_version(request.headers.get(MONEY_HEADER))), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/confirm')
     def confirm(case_id: str, payload: Confirm, request: Request, background: BackgroundTasks):
-        return kick(background, case_id, WorkingBrief(repository).confirm(case_id, payload, request.state.principal.id))
+        return project_money(kick(background, case_id, WorkingBrief(repository).confirm(case_id, payload, request.state.principal.id, _precondition=lambda:require_version(request.headers.get(MONEY_HEADER)))), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/inputs/finalize')
     def finalize(case_id: str, payload: SettleInputs, request: Request, background: BackgroundTasks):
-        return kick(background, case_id, SourcingEntry(repository).settle(case_id, payload, request.state.principal.id))
+        return project_money(kick(background, case_id, SourcingEntry(repository).settle(case_id, payload, request.state.principal.id)), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/prepare')
     def prepare(case_id: str, payload: Prepare, request: Request, background: BackgroundTasks):
-        return kick(background, case_id, GoalPreparation(repository, app.state.flow.model).prepare(case_id, payload, request.state.principal.id))
+        return project_money(kick(background, case_id, GoalPreparation(repository, app.state.flow.model).prepare(case_id, payload, request.state.principal.id, **({} if request.headers.get(MONEY_HEADER) == MONEY_VERSION else {'_precondition':lambda:require_version(request.headers.get(MONEY_HEADER))}))), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/control')
     def control(case_id: str, payload: GoalControl, request: Request, background: BackgroundTasks):
-        return kick(background, case_id, GoalRunner(app.state.flow).control(case_id, payload, request.state.principal.id))
+        if payload.action != 'pause':
+            require_version(request.headers.get(MONEY_HEADER))
+        return project_money(kick(background, case_id, GoalRunner(app.state.flow).control(case_id, payload, request.state.principal.id)), request.headers.get(MONEY_HEADER), safety=True)
 
     @app.post('/api/cases/{case_id}/working-brief/research-scope')
     def scope(case_id: str, payload: ResearchScope, request: Request, background: BackgroundTasks):
         result = GoalRunner(app.state.flow).scope(case_id, payload, request.state.principal.id)
         if payload.execution == 'independent':
             background.add_task(app.state.flow.research.drive, case_id)
-            return result
-        return kick(background, case_id, result)
+            return project_money(result, request.headers.get(MONEY_HEADER))
+        return project_money(kick(background, case_id, result), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/delegate')
     def delegate(case_id: str, payload: DelegateCase, request: Request, background: BackgroundTasks):
         from saqr.workflows.coordination import delegate as delegate_case
-        return kick(background, case_id, delegate_case(repository, case_id, payload, request.state.principal.id))
+        return project_money(kick(background, case_id, delegate_case(repository, case_id, payload, request.state.principal.id)), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/adopt')
     def adopt(case_id: str, payload: AdoptCase, request: Request):
         if not app.state.settings.goal_first_enabled():
             raise HTTPException(status_code=409, detail='Goal-first entry is not active.')
-        return WorkingBrief(repository).adopt(case_id, payload, request.state.principal.id)
+        return project_money(WorkingBrief(repository).adopt(case_id, payload, request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/close-delegation')
     def close_delegation(case_id: str, payload: CloseDelegation, request: Request, background: BackgroundTasks):
         from saqr.workflows.coordination import close
-        return kick(background, case_id, close(repository, case_id, payload, request.state.principal.id))
+        return project_money(kick(background, case_id, close(repository, case_id, payload, request.state.principal.id)), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/working-brief/recover-preparation')
     def recover_preparation(case_id: str, payload: PreparationRecovery, request: Request, background: BackgroundTasks):
-        return kick(background, case_id, GoalRunner(app.state.flow).recover_preparation(case_id, payload, request.state.principal.id))
+        return project_money(kick(background, case_id, GoalRunner(app.state.flow).recover_preparation(case_id, payload, request.state.principal.id)), request.headers.get(MONEY_HEADER), safety=True)

@@ -71,7 +71,15 @@ def packet(repository, case_id, parent, snapshot, options, *, model_binding):
         terms = [{'kind': term.kind, 'text': term.text, 'percent': term.percent,
                   'trigger': term.trigger, 'source': term.source.model_dump()} for term in offer.conditions]
         from saqr.agents.commercial_analysis import analyse_offer
-        analysis = analyse_offer(offer.model_copy(update={'observations': [], 'unresolved': [], 'buyer_assumptions': None}), [])
+        source_context = repository.financial_source_contexts(case_id).get(quote['id'], {})
+        analysis = analyse_offer(offer.model_copy(update={'observations': [], 'unresolved': [], 'buyer_assumptions': None}), [], source_context=source_context)
+        # Complete unparsed source text is visible in the native Commercial
+        # assessment, not a new disclosure lane into the anonymized Lead packet.
+        # Retain its deterministic HOLD without forwarding arbitrary source tails.
+        unresolved = 'Price applicability unresolved; inspect the complete original quotation in Commercial Intelligence.'
+        analysis['unknowns'] = [unresolved if text.startswith('Price applicability unresolved:') else text for text in analysis['unknowns']]
+        analysis['questions'] = [unresolved if text.startswith('Price applicability unresolved:') else text for text in analysis['questions']]
+        analysis['flags'] = [{**flag, 'text':unresolved, 'source':None} if flag['code']=='price_applicability_unresolved' else flag for flag in analysis['flags']]
         # Never import inferred prose from another model as evidence. This is the
         # existing deterministic calculation over the fully source-validated offer.
         observations[token + '_terms'] = 'Supplier-stated conditions: ' + json_text(terms)

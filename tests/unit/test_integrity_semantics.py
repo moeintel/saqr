@@ -56,16 +56,23 @@ def test_multi_line_quantity_is_not_summed_and_duration_unit_is_not_quantity_uni
 def test_tco_conflict_is_not_silently_selected():
     scope = {'years': 2, 'components': [{'key': 'maintenance', 'label': 'Maintenance', 'period': 'annual'}]}
     row = dict(id='one', supplier_id='supplier', claim_key='maintenance', evidence_status='supported',
+               case_id='unit-case', scope='offer:unit-offer', observed_at='2026-01-01T00:00:00+00:00',
                value=dict(amount='20', currency='AED', period='annual', included_in_offer=False))
     other = deepcopy(row); other['id'] = 'two'; other['value']['amount'] = '80'
+    # This arithmetic unit test injects reviewed native contexts. API journeys
+    # independently prove reconstruction; a bare generic record has no cost authority.
+    contexts={r['id']:dict(evidence_id=r['id'],case_id=r['case_id'],supplier_id=r['supplier_id'],
+        version=1,subject_quotation_id='unit-offer',observed_at=r['observed_at'],
+        costs={'maintenance':deepcopy(r['value'])}) for r in (row,other)}
     from decimal import Decimal
-    result, unknowns = lifecycle_cost(scope, 'supplier', [row, other], Decimal('100'), 'AED')
+    result, unknowns = lifecycle_cost(scope, 'supplier', [row, other], Decimal('100'), 'AED', financial_source_contexts=contexts)
     assert result['total'] is None and 'conflicts' in unknowns[0]
     other['evidence_status'] = 'superseded'
-    result, unknowns = lifecycle_cost(scope, 'supplier', [row, other], Decimal('100'), 'AED')
+    result, unknowns = lifecycle_cost(scope, 'supplier', [row, other], Decimal('100'), 'AED', financial_source_contexts=contexts)
     assert result['total'] == '140' and not unknowns
     other['evidence_status'] = 'supported'; other['value']['amount'] = '20.00'
-    result, unknowns = lifecycle_cost(scope, 'supplier', [row, other], Decimal('100'), 'AED')
+    contexts['two']['costs']['maintenance']['amount']='20.00'
+    result, unknowns = lifecycle_cost(scope, 'supplier', [row, other], Decimal('100'), 'AED', financial_source_contexts=contexts)
     assert result['total'] == '140' and not unknowns
     assert result['components'][0]['evidence_ids'] == ['one', 'two']
 

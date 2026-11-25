@@ -7,7 +7,7 @@ from saqr.contracts.goal_first import Input
 from saqr.contracts.research import ResearchStart
 from saqr.contracts.supplier_index import scope_phrase
 from saqr.controls.access import AccessService
-from saqr.controls.budget import amount, budget_view
+from saqr.controls.budget import operating_amount, budget_view
 from saqr.controls.operations import RuntimeControl
 from saqr.controls.provider_data import ProviderDataPermissions, source_digest
 from saqr.model_service.readiness import assistance_status, require_assistance
@@ -228,10 +228,10 @@ def approve(flow, case_id, actor, payload):
             if not payload.terms_confirmed:
                 raise ValueError('Confirm that you reviewed the OpenAI use before starting.')
             budget = budget_view(connection, case_id)
-            if budget['needs_reconciliation'] or amount(budget['committed_aed']) != 0:
+            if budget['accounting_status']!='supported' or budget['needs_reconciliation'] or operating_amount(budget['committed_aed'],derived=True) != 0:
                 raise ValueError('This chat approval is for a fresh run. Review the case’s existing AI usage and limits.')
             reason = f'Buyer approved OpenAI supplier research and evidence review for this case, up to AED {CAP_AED}.'
-            if amount(setup['case_allowance_aed']) < amount(CAP_AED):
+            if operating_amount(setup['case_allowance_aed']) < operating_amount(CAP_AED):
                 repository.revise_authority(case_id, {**case['mandate'], 'operating_budget': CAP_AED},
                                             case['completion'], reason, case['active_authority_version'],
                                             _connection=connection)

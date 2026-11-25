@@ -21,6 +21,9 @@ from pydantic import ValidationError
 from saqr.agents.outreach_negotiation import draft_clarification
 from saqr.evidence.reuse import find_reusable_knowledge
 from saqr.evidence.academic import AcademicRegistry
+from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
+from saqr.contracts.money import HEADER as MONEY_HEADER, VERSION as MONEY_VERSION, MoneyError, require_version, project as project_money, restore_legacy_values
 from saqr.contracts.schemas import (
     AcademicDatasetDecisionInput,
     AcademicDatasetInput,
@@ -388,6 +391,14 @@ def create_app(
                              action=permission, resource_id=case_id, allowed=False,
                              reason='Confirmed local workspace boundary')
                 return local_block
+        # Validate clients before any new financial write or model admission. Native
+        # working-brief commands enforce this after matching saved command receipts.
+        unsafe = request.method not in {'GET','HEAD','OPTIONS'}
+        financial = path.startswith('/api/cases') or path in {'/api/intake/interpret','/api/sourcing-tasks','/api/demo'}
+        receipt_routes = path.endswith(('/working-brief','/working-brief/decisions','/working-brief/confirm','/working-brief/prepare')) or '/working-brief/questions/' in path
+        safety = path.endswith(('/stop','/working-brief/control','/working-brief/recover-preparation','/agents/research/control')) or '/operating-budget/' in path
+        if unsafe and financial and not receipt_routes and not safety and request.headers.get(MONEY_HEADER) != MONEY_VERSION:
+            return JSONResponse(status_code=409, content={'code':'money_contract_required', 'detail':'Upgrade this client to the exact monetary contract before continuing.'})
         from saqr.api.goal_first import guarded_goal_action
         goal_block = guarded_goal_action(database, request.method, path)
         if goal_block:
@@ -417,6 +428,7 @@ def create_app(
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
         if request.url.path.startswith('/api/'):
             response.headers['Cache-Control']='no-store'
+            response.headers[MONEY_HEADER] = MONEY_VERSION
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; "
             "form-action 'self'; object-src 'none'; script-src 'self'; "
@@ -441,7 +453,8 @@ def create_app(
     async def invalid_transition(_request: Any, exc: ValueError):
         from fastapi.responses import JSONResponse
 
-        return JSONResponse(status_code=409, content={"detail": str(exc),
+        return JSONResponse(status_code=exc.status if isinstance(exc, MoneyError) else 409, content={"detail": str(exc),
+            **({'code':exc.code} if isinstance(exc, MoneyError) else {}),
             **({'conversation':exc.conversation} if hasattr(exc,'conversation') else {})})
 
     from saqr.model_service.readiness import AssistanceBlocked, assistance_status
@@ -509,10 +522,10 @@ def create_app(
     @app.post('/api/cases/{case_id}/provider-data')
     def approve_provider_data(case_id: str, payload: dict[str,Any], request: Request, repository: Repo):
         from saqr.controls.provider_data import ProviderDataPermissions
-        return ProviderDataPermissions(repository).approve(case_id=case_id,provider_binding=flow.model.binding_id,
+        return project_money(ProviderDataPermissions(repository).approve(case_id=case_id,provider_binding=flow.model.binding_id,
             tasks=payload.get('tasks'),approved_by=request.state.principal.id,reason=payload.get('reason'),
             hours=payload.get('hours',24),terms_confirmed=payload.get('terms_confirmed',False),
-            expected_source_digest=payload.get('expected_source_digest'), expected_provider_binding=payload.get('expected_provider_binding'))
+            expected_source_digest=payload.get('expected_source_digest'), expected_provider_binding=payload.get('expected_provider_binding')), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/provider-data/{approval_id}/revoke')
     def revoke_provider_data(case_id: str, approval_id: str, request: Request, repository: Repo):
@@ -521,7 +534,7 @@ def create_app(
         row=database.fetch_one('SELECT case_id FROM provider_data_approvals WHERE id=?',(approval_id,))
         if not row or row['case_id']!=case_id:raise KeyError('Permission record not found in this case')
         ProviderDataPermissions(repository).revoke(approval_id,request.state.principal.id)
-        return {'status':'revoked'}
+        return project_money({'status':'revoked'}, request.headers.get(MONEY_HEADER))
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
@@ -563,7 +576,7 @@ def create_app(
 
     @app.put('/api/directory/records/{record_id}')
     def update_directory_record(record_id: str,payload: DirectoryInput,request: Request):
-        return InternalDirectory(database,request.state.principal.id).save(payload.model_dump(mode='json',by_alias=True),record_id)
+        return InternalDirectory(database,request.state.principal.id).save(payload.model_dump(mode='json',by_alias=True,exclude_unset=True),record_id)
 
     @app.post('/api/directory/records/{record_id}/archive')
     def archive_directory_record(record_id: str,request: Request,expected_version: int=Query(ge=1)):
@@ -577,8 +590,8 @@ def create_app(
     @app.post('/api/cases/{case_id}/directory/{record_id}/link')
     def link_directory_supplier(case_id: str,record_id: str,request: Request,
                                 expected_version: int=Query(ge=1),identity_reviewed: bool=False):
-        return InternalDirectory(database,request.state.principal.id).link_supplier(record_id,case_id,
-            expected_version=expected_version,identity_reviewed=identity_reviewed)
+        return project_money(InternalDirectory(database,request.state.principal.id).link_supplier(record_id,case_id,
+            expected_version=expected_version,identity_reviewed=identity_reviewed), request.headers.get(MONEY_HEADER))
 
     @app.get("/api/auth/status")
     def auth_status(request: Request) -> dict[str, Any]:
@@ -1026,17 +1039,17 @@ def create_app(
         return FileResponse(path,media_type=asset['media_type'],headers={'Cache-Control':'private, max-age=3600','X-Content-Type-Options':'nosniff'})
 
     @app.put('/api/cases/{case_id}/category')
-    def assign_case_category(case_id: str, payload: CategoryAssignment, repository: Repo):
-        return repository.assign_category(case_id,payload.category_id,payload.expected_version)
+    def assign_case_category(request: Request, case_id: str, payload: CategoryAssignment, repository: Repo):
+        return project_money(repository.assign_category(case_id,payload.category_id,payload.expected_version), request.headers.get(MONEY_HEADER))
 
     @app.put('/api/cases/{case_id}/suppliers/{supplier_id}/logo')
-    def assign_supplier_logo(case_id: str, supplier_id: str, payload: LogoAssignment, repository: Repo):
-        return repository.assign_logo(case_id,supplier_id,payload.logo_asset_id,payload.expected_version)
+    def assign_supplier_logo(request: Request, case_id: str, supplier_id: str, payload: LogoAssignment, repository: Repo):
+        return project_money(repository.assign_logo(case_id,supplier_id,payload.logo_asset_id,payload.expected_version), request.headers.get(MONEY_HEADER))
 
     @app.get("/api/cases")
-    def list_cases(repository: Repo) -> list[dict[str, Any]]:
+    def list_cases(request: Request, repository: Repo) -> list[dict[str, Any]]:
         with repository.database.read_snapshot():
-            return repository.list_cases()
+            return project_money(repository.list_cases(), request.headers.get(MONEY_HEADER))
 
     def checked_portfolio(repository: CaseRepository, call: Any) -> dict[str, Any]:
         try:
@@ -1046,7 +1059,7 @@ def create_app(
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     @app.get("/api/portfolio", response_model=PortfolioResponse)
-    def portfolio(
+    def portfolio(request: Request,
         repository: Repo,
         data_class: DataClass = "recorded",
         region: Region | None = None,
@@ -1058,13 +1071,13 @@ def create_app(
         limit: int = Query(default=50, ge=1, le=100),
         cursor: str | None = None,
     ) -> dict[str, Any]:
-        return checked_portfolio(repository, lambda: repository.portfolio(
+        return project_money(checked_portfolio(repository, lambda: repository.portfolio(
             data_class=data_class, region=region, stage=stage, state=state,
             q=q, case_id=case_id, category_id=category_id, limit=limit, cursor=cursor,
-        ))
+        )), request.headers.get(MONEY_HEADER))
 
     @app.get("/api/portfolio/suppliers", response_model=PortfolioResponse)
-    def portfolio_suppliers(
+    def portfolio_suppliers(request: Request,
         repository: Repo,
         data_class: DataClass = "recorded",
         region: Region | None = None,
@@ -1076,13 +1089,13 @@ def create_app(
         limit: int = Query(default=50, ge=1, le=100),
         cursor: str | None = None,
     ) -> dict[str, Any]:
-        return checked_portfolio(repository, lambda: repository.portfolio_suppliers(
+        return project_money(checked_portfolio(repository, lambda: repository.portfolio_suppliers(
             data_class=data_class, region=region, stage=stage, state=state,
             q=q, case_id=case_id, category_id=category_id, limit=limit, cursor=cursor,
-        ))
+        )), request.headers.get(MONEY_HEADER))
 
     @app.get("/api/portfolio/quotations", response_model=PortfolioResponse)
-    def portfolio_quotations(
+    def portfolio_quotations(request: Request,
         repository: Repo,
         data_class: DataClass = "recorded",
         region: Region | None = None,
@@ -1094,11 +1107,11 @@ def create_app(
         limit: int = Query(default=50, ge=1, le=100),
         cursor: str | None = None,
     ) -> dict[str, Any]:
-        return checked_portfolio(repository, lambda: repository.portfolio_quotations(
+        return project_money(checked_portfolio(repository, lambda: repository.portfolio_quotations(
             data_class=data_class, region=region, stage=stage, state=state,
             q=q, case_id=case_id, category_id=category_id,
             limit=limit, cursor=cursor,
-        ))
+        )), request.headers.get(MONEY_HEADER))
 
     @app.get("/api/portfolio/engage", response_model=PortfolioResponse)
     def engage_inbox(
@@ -1113,26 +1126,26 @@ def create_app(
             principal = request.state.principal
             visible = access.allowed_case_ids(principal, "case:view")
             writable = access.allowed_case_ids(principal, "case:operate")
-            return inbox(repository.scoped(visible), writable, data_class=data_class,
-                         folder=folder, q=q, limit=limit, cursor=cursor)
+            return project_money(inbox(repository.scoped(visible), writable, data_class=data_class,
+                         folder=folder, q=q, limit=limit, cursor=cursor), request.headers.get(MONEY_HEADER))
 
-        return checked_portfolio(repository, read)
+        return project_money(checked_portfolio(repository, read), request.headers.get(MONEY_HEADER))
 
     @app.get("/api/portfolio/activity", response_model=PortfolioResponse)
-    def portfolio_activity(
+    def portfolio_activity(request: Request,
         repository: Repo,
         data_class: DataClass = "recorded",
         case_id: str | None = None,
         limit: int = Query(default=50, ge=1, le=100),
         cursor: str | None = None,
     ) -> dict[str, Any]:
-        return checked_portfolio(repository, lambda: repository.portfolio_activity(
+        return project_money(checked_portfolio(repository, lambda: repository.portfolio_activity(
             data_class=data_class, case_id=case_id,
             limit=limit, cursor=cursor,
-        ))
+        )), request.headers.get(MONEY_HEADER))
 
     @app.get("/api/portfolio/knowledge", response_model=PortfolioResponse)
-    def portfolio_knowledge(
+    def portfolio_knowledge(request: Request,
         repository: Repo,
         data_class: DataClass = "recorded",
         region: Region | None = None,
@@ -1144,10 +1157,10 @@ def create_app(
         limit: int = Query(default=50, ge=1, le=100),
         cursor: str | None = None,
     ) -> dict[str, Any]:
-        return checked_portfolio(repository, lambda: repository.portfolio_knowledge(
+        return project_money(checked_portfolio(repository, lambda: repository.portfolio_knowledge(
             data_class=data_class, region=region, stage=stage, state=state,
             q=q, case_id=case_id, category_id=category_id, limit=limit, cursor=cursor,
-        ))
+        )), request.headers.get(MONEY_HEADER))
 
     @app.get("/api/search", response_model=PortfolioSearchResponse)
     def portfolio_search(
@@ -1181,8 +1194,8 @@ def create_app(
         }
 
     @app.get("/api/system-record")
-    def system_record(repository: Repo, case_id: str | None = None) -> dict[str, Any]:
-        return repository.system_record(case_id)
+    def system_record(request: Request, repository: Repo, case_id: str | None = None) -> dict[str, Any]:
+        return project_money(repository.system_record(case_id), request.headers.get(MONEY_HEADER))
 
     @app.get('/api/model-usage')
     def model_usage(request: Request, repository: Repo,
@@ -1280,7 +1293,7 @@ def create_app(
     def interpret_intake(
         payload: IntakeInterpretationInput, workflow: Flow, request: Request
     ) -> dict[str, Any]:
-        return workflow.interpret_request(payload.model_dump(), requested_by=request.state.principal.id)
+        return project_money(workflow.interpret_request(payload.model_dump(), requested_by=request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases", status_code=201)
     def create_case(
@@ -1293,7 +1306,7 @@ def create_app(
             "owner",
             granted_by=request.state.principal.id,
         )
-        return app.state.repository.get_case_view(case_id)
+        return project_money(app.state.repository.get_case_view(case_id), request.headers.get(MONEY_HEADER))
 
     @app.put("/api/cases/{case_id}/authority")
     def revise_authority(
@@ -1313,23 +1326,23 @@ def create_app(
             background_tasks.add_task(research_online.continue_saved_search, repository, case_id, actor, collection)
             if payload.mandate.public_research.discover_web:
                 background_tasks.add_task(research_web_search.run, repository, case_id, actor, collection=collection)
-        return {"authority_version": version, "case": repository.get_case_view(case_id)}
+        return project_money({"authority_version": version, "case": repository.get_case_view(case_id)}, request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/operating-budget/{reservation_id}/reconcile')
-    def reconcile_budget(case_id: str, reservation_id: str, payload: BudgetReconciliationInput, repository: Repo):
+    def reconcile_budget(request: Request, case_id: str, reservation_id: str, payload: BudgetReconciliationInput, repository: Repo):
         from saqr.controls.budget import reconcile, reconcile_legacy
         if reservation_id == 'legacy':
             reconcile_legacy(repository,case_id,payload.actual_aed,payload.billing_evidence_id,payload.note)
         else:
             reconcile(repository,case_id,reservation_id,payload.actual_aed,payload.billing_evidence_id,payload.note)
-        return repository.get_case_view(case_id)['operating_budget']
+        return project_money(repository.get_case_view(case_id)['operating_budget'], request.headers.get(MONEY_HEADER))
 
     @app.post("/api/demo", status_code=201)
     def create_demo(
         request: Request, workflow: Flow, repository: Repo
     ) -> dict[str, Any]:
-        case_id = workflow.create_development_scenario()
-        return app.state.repository.get_case_view(case_id)
+        case_id = workflow.create_development_scenario(documents_path=app.state.documents)
+        return project_money(app.state.repository.get_case_view(case_id), request.headers.get(MONEY_HEADER))
 
     def research_chat_available(case_id: str, actor: str) -> bool:
         fixture_gate = getattr(app.state, 'local_research_available', None)
@@ -1385,7 +1398,7 @@ def create_app(
                 if view['lead_assistance'].get('permission_review'):
                     view['lead_assistance']['permission_review']['tasks'] = ['lead_decision', 'lead_review']
                 view['brief_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='intake')
-            return view
+            return project_money(view, request.headers.get(MONEY_HEADER))
 
     @app.get("/api/cases/{case_id}/engage/{supplier_id}")
     def engage_thread(case_id: str, supplier_id: str, repository: Repo, request: Request):
@@ -1396,25 +1409,32 @@ def create_app(
             can_write = access.permits(request.state.principal, "case:operate", case_id)[0]
             result = thread(repository, case_id, supplier_id, can_write=can_write)
             repository.require_result_read(case_id)
-            return result
+            return project_money(result, request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/engage/{supplier_id}/draft", status_code=201)
-    def engage_reply_draft(case_id: str, supplier_id: str, payload: EngageDraftInput, repository: Repo):
+    def engage_reply_draft(request: Request, case_id: str, supplier_id: str, payload: EngageDraftInput, repository: Repo):
         from saqr.storage.engage import save_reply_draft
 
-        return save_reply_draft(repository, case_id, supplier_id, **payload.model_dump())
+        return project_money(save_reply_draft(repository, case_id, supplier_id, **payload.model_dump()), request.headers.get(MONEY_HEADER))
 
     @app.patch("/api/cases/{case_id}/engage/{supplier_id}/draft/{draft_id}")
-    def engage_edit_draft(case_id: str, supplier_id: str, draft_id: str,
+    def engage_edit_draft(request: Request, case_id: str, supplier_id: str, draft_id: str,
                           payload: EngageDraftEdit, repository: Repo):
         from saqr.storage.engage import edit_reply_draft
 
-        return edit_reply_draft(repository, case_id, supplier_id, draft_id, **payload.model_dump())
+        return project_money(edit_reply_draft(repository, case_id, supplier_id, draft_id, **payload.model_dump()), request.headers.get(MONEY_HEADER))
 
     @app.put("/api/cases/{case_id}/requirements")
-    def revise_requirements(
-        case_id: str, payload: RequirementRevision, repository: Repo
+    def revise_requirements(request: Request,
+        case_id: str, payload: dict[str, Any], repository: Repo
     ) -> dict[str, Any]:
+        current = repository.requirement_versions(case_id)
+        if current and payload.get('expected_version') == repository.require_case(case_id)['active_requirement_version']:
+            payload = {**payload, 'requirements':restore_legacy_values(payload.get('requirements', []), current[-1]['requirements'])}
+        try:
+            payload = RequirementRevision.model_validate(payload)
+        except ValidationError as exc:
+            raise RequestValidationError([{**error, 'loc':('body',*error['loc'])} for error in exc.errors()]) from exc
         version = repository.revise_requirements(
             case_id,
             [item.model_dump() for item in payload.requirements],
@@ -1422,7 +1442,7 @@ def create_app(
             payload.correction_note,
             payload.expected_version,
         )
-        return {"version": version, "case": repository.get_case_view(case_id)}
+        return project_money({"version": version, "case": repository.get_case_view(case_id)}, request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/documents", status_code=201)
     async def upload_document(
@@ -1482,11 +1502,11 @@ def create_app(
                             or role_identity(prior) != (agent, capability) or prior['supplier_id'] != supplier_id):
                         from saqr.storage.working_brief import BriefConflict
                         raise BriefConflict('This upload key belongs to a different file or destination')
-                    return {'id': prior['id'], 'filename': prior['filename'], 'sha256': prior['sha256'],
+                    return project_money({'id': prior['id'], 'filename': prior['filename'], 'sha256': prior['sha256'],
                             'extraction_status': prior['extraction_status'], 'text_preview': prior['extracted_text'][:800],
                             'agent': prior['agent'], 'capability': prior['capability'], 'role_contract_version': prior['role_contract_version'],
                             'owner_role': role_identity(prior)[0], 'effective_capability': capability_of(prior),
-                            'supplier_id': prior['supplier_id'], 'page_count': len(read_json(prior['pages_json'], []))}
+                            'supplier_id': prior['supplier_id'], 'page_count': len(read_json(prior['pages_json'], []))}, request.headers.get(MONEY_HEADER))
             con.execute(
             """INSERT INTO documents(
                 id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id,upload_request_key,role_contract_version,capability
@@ -1512,7 +1532,7 @@ def create_app(
                 con.execute("UPDATE working_briefs SET input_state='awaiting_inputs',input_version=input_version+1,updated_at=? WHERE case_id=?", (utc_now(), case_id))
         if not goal_state:
             repository.wake_run(case_id)
-        return {
+        return project_money({
             "id": document_id,
             "filename": file.filename,
             "sha256": digest.hexdigest(),
@@ -1520,7 +1540,7 @@ def create_app(
             "text_preview": text[:800],
             "agent": agent, "capability": capability, "role_contract_version": VERSION,
             "owner_role": agent, "effective_capability": capability, "supplier_id": supplier_id, "page_count": len(pages),
-        }
+        }, request.headers.get(MONEY_HEADER))
 
     @app.get("/api/cases/{case_id}/documents/{document_id}")
     def read_document(
@@ -1537,12 +1557,12 @@ def create_app(
         return project_role(row)
 
     @app.post("/api/cases/{case_id}/agents/{agent}/conversation")
-    def agent_conversation(case_id: str, agent: AgentSelector, payload: AgentConversationInput, repository: Repo, workflow: Flow):
-        return converse(repository, workflow.model, case_id, agent, payload.model_dump())
+    def agent_conversation(request: Request, case_id: str, agent: AgentSelector, payload: AgentConversationInput, repository: Repo, workflow: Flow):
+        return project_money(converse(repository, workflow.model, case_id, agent, payload.model_dump()), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/{agent}/analyses', status_code=201)
-    def run_document_agent(case_id: str, agent: AgentSelector, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
-        return analyse_document(repository,workflow.model,case_id,agent,payload.model_dump())
+    def run_document_agent(request: Request, case_id: str, agent: AgentSelector, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
+        return project_money(analyse_document(repository,workflow.model,case_id,agent,payload.model_dump()), request.headers.get(MONEY_HEADER))
 
     def require_research_chat(case_id: str, actor: str):
         if not research_chat_available(case_id, actor):
@@ -1552,7 +1572,7 @@ def create_app(
     def answer_research_chat(case_id: str, payload: research_chat.ResearchChatReply, repository: Repo, request: Request):
         require_research_chat(case_id, request.state.principal.id)
         actor = request.state.principal.id
-        return research_chat.reply(repository, case_id, flow.model, actor, payload.message)
+        return project_money(research_chat.reply(repository, case_id, flow.model, actor, payload.message), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/chat/start')
     def start_research_chat(case_id: str, payload: research_chat.ResearchChatApproval, background_tasks: BackgroundTasks, request: Request):
@@ -1567,7 +1587,7 @@ def create_app(
                     research_online.continue_saved_search, flow.repository, case_id, actor, collection,
                 )
                 background_tasks.add_task(research_web_search.run, flow.repository, case_id, actor, collection=collection)
-        return result
+        return project_money(result, request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/chat/online')
     def start_online_research(case_id: str, payload: research_online.CollectionApproval, background_tasks: BackgroundTasks,
@@ -1578,21 +1598,21 @@ def create_app(
         result = research_online.start(repository, case_id, actor, payload, collection)
         if not result.get('idempotent'):
             background_tasks.add_task(research_online.drive, repository, case_id, actor, result, collection)
-        return {'status': 'accepted'}
+        return project_money({'status': 'accepted'}, request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/chat/refine')
     def refine_online_research(case_id: str, payload: research_online.Refinement, repository: Repo, request: Request):
         require_research_chat(case_id, request.state.principal.id)
-        return research_online.refine(repository, case_id, request.state.principal.id, payload)
+        return project_money(research_online.refine(repository, case_id, request.state.principal.id, payload), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/chat/lead', status_code=201)
     def save_online_research_lead(case_id: str, payload: research_online.LeadSelection, repository: Repo, request: Request):
         require_research_chat(case_id, request.state.principal.id)
-        return research_online.save_lead(repository, case_id, request.state.principal.id, payload)
+        return project_money(research_online.save_lead(repository, case_id, request.state.principal.id, payload), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/prepare')
     def prepare_research(case_id: str, payload: ResearchPrepare, workflow: Flow, request: Request):
-        return workflow.research.prepare(case_id, payload.model_dump(), principal_id=request.state.principal.id)
+        return project_money(workflow.research.prepare(case_id, payload.model_dump(), principal_id=request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/start')
     def start_research(case_id: str, payload: ResearchStart, background_tasks: BackgroundTasks, workflow: Flow, request: Request):
@@ -1608,39 +1628,39 @@ def create_app(
         result = workflow.research.start(case_id, body, principal_id=request.state.principal.id)
         if result['status'] in {'queued', 'running'}:
             background_tasks.add_task(workflow.research.drive, case_id)
-        return result
+        return project_money(result, request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/control')
-    def control_research(case_id: str, payload: ResearchControl, background_tasks: BackgroundTasks, workflow: Flow):
+    def control_research(request: Request, case_id: str, payload: ResearchControl, background_tasks: BackgroundTasks, workflow: Flow):
         result = workflow.research.control(case_id, payload.model_dump())
         if payload.action == 'resume' and result['status'] in {'queued', 'running'}:
             background_tasks.add_task(workflow.research.drive, case_id)
-        return result
+        return project_money(result, request.headers.get(MONEY_HEADER), safety=True)
 
     @app.post('/api/cases/{case_id}/agents/research/candidates', status_code=201)
-    def save_research_candidate(case_id: str, payload: ResearchCandidate, workflow: Flow):
-        return workflow.research.save_candidate(case_id, source_id=payload.source_id, name=payload.name, website=payload.website, passage=payload.passage, handoff_to=payload.handoff_to, expected_review_fingerprint=payload.expected_review_fingerprint)
+    def save_research_candidate(request: Request, case_id: str, payload: ResearchCandidate, workflow: Flow):
+        return project_money(workflow.research.save_candidate(case_id, source_id=payload.source_id, name=payload.name, website=payload.website, passage=payload.passage, handoff_to=payload.handoff_to, expected_review_fingerprint=payload.expected_review_fingerprint), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/search')
     def search_suppliers(case_id: str, payload: ResearchSearchInput, workflow: Flow, request: Request):
-        return workflow.research.manual_search(case_id, payload.query, principal_id=request.state.principal.id)
+        return project_money(workflow.research.manual_search(case_id, payload.query, principal_id=request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/collection-jobs',status_code=201)
     def authorize_research_collection(case_id: str,payload: ResearchCollectionRequest,workflow: Flow,request: Request):
         from saqr.workflows.research_order import authorize_collection
-        return authorize_collection(workflow.research,case_id,payload,request.state.principal.id)
+        return project_money(authorize_collection(workflow.research,case_id,payload,request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/research/questions/{question_id}/answer')
-    def record_research_answer(case_id: str, question_id: str, payload: ResearchAnswer, repository: Repo):
+    def record_research_answer(request: Request, case_id: str, question_id: str, payload: ResearchAnswer, repository: Repo):
         from saqr.workflows.research_methods import record_answer
-        return record_answer(repository, case_id, question_id, payload.evidence_id)
+        return project_money(record_answer(repository, case_id, question_id, payload.evidence_id), request.headers.get(MONEY_HEADER))
 
     @app.get('/api/cases/{case_id}/agent-analyses/{analysis_id}')
-    def read_agent_analysis(case_id: str, analysis_id: str, repository: Repo):
-        return get_analysis(repository,case_id,analysis_id)
+    def read_agent_analysis(request: Request, case_id: str, analysis_id: str, repository: Repo):
+        return project_money(get_analysis(repository,case_id,analysis_id), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agent-analyses/{analysis_id}/record',status_code=201)
-    def record_agent_offer(case_id: str, analysis_id: str, payload: RecordCommercialInput, repository: Repo, workflow: Flow):
+    def record_agent_offer(request: Request, case_id: str, analysis_id: str, payload: RecordCommercialInput, repository: Repo, workflow: Flow):
         analysis = get_analysis(repository,case_id,analysis_id)
         if capability_of(analysis) != 'comparison':
             raise ValueError('Only a Commercial Intelligence offer analysis can record a quotation')
@@ -1656,26 +1676,26 @@ def create_app(
                 comparison = {'status': 'needs_refresh', 'reason': str(exc)}
         view = repository.get_case_view(case_id)
         repository.require_result_read(case_id)
-        return {'id':quote_id,'revision':revision,'case':view, 'comparison_refresh':comparison}
+        return project_money({'id':quote_id,'revision':revision,'case':view, 'comparison_refresh':comparison}, request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/suppliers", status_code=201)
-    def add_supplier(
+    def add_supplier(request: Request,
         case_id: str, payload: SupplierInput, repository: Repo
     ) -> dict[str, Any]:
         supplier_id = repository.add_supplier(case_id, **payload.model_dump())
-        return repository.require_supplier(case_id, supplier_id)
+        return project_money(repository.require_supplier(case_id, supplier_id), request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/evidence", status_code=201)
-    def add_evidence(
+    def add_evidence(request: Request,
         case_id: str, payload: EvidenceInput, repository: Repo
     ) -> dict[str, Any]:
         evidence_id = repository.add_evidence(case_id, payload.model_dump())
-        return next(
+        return project_money(next(
             item for item in repository.evidence(case_id) if item["id"] == evidence_id
-        )
+        ), request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/quotations", status_code=201)
-    def add_quotation(
+    def add_quotation(request: Request,
         case_id: str, payload: QuotationInput, repository: Repo
     ) -> dict[str, Any]:
         if not payload.source_evidence_id:
@@ -1686,14 +1706,14 @@ def create_app(
         quote_id, revision = repository.add_quotation(case_id, payload.model_dump())
         view = repository.get_case_view(case_id)
         repository.require_result_read(case_id)
-        return {
+        return project_money({
             "id": quote_id,
             "revision": revision,
             "case": view,
-        }
+        }, request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/messages", status_code=202)
-    def send_sandbox_message(
+    def send_sandbox_message(request: Request,
         case_id: str, payload: MessageInput, repository: Repo, workflow: Flow
     ) -> dict[str, Any]:
         intent_key = workflow.queue_message(
@@ -1709,10 +1729,10 @@ def create_app(
             "SELECT status,provider_id,last_error FROM outbox WHERE intent_key=?",
             (intent_key,),
         )
-        return {"intent_key": intent_key, "delivery": result}
+        return project_money({"intent_key": intent_key, "delivery": result}, request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/messages/{message_id}/review")
-    def review_inbound_message(
+    def review_inbound_message(request: Request,
         case_id: str,
         message_id: str,
         payload: MessageReviewInput,
@@ -1729,86 +1749,86 @@ def create_app(
             requirement_evidence=[row.model_dump() for row in payload.requirement_evidence],
         )
         background.add_task(workflow.advance, case_id)
-        return repository.get_case_view(case_id)
+        return project_money(repository.get_case_view(case_id), request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/continue", status_code=202)
-    def continue_case(
+    def continue_case(request: Request,
         case_id: str, background: BackgroundTasks, workflow: Flow
     ) -> dict[str, Any]:
         run = workflow.enqueue(case_id)
         background.add_task(workflow.advance, case_id)
-        return run
+        return project_money(run, request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/drafts", status_code=201)
-    def generate_draft(
+    def generate_draft(request: Request,
         case_id: str, payload: DraftInput, workflow: Flow
     ) -> dict[str, Any]:
-        return workflow.generate_draft(case_id, payload.model_dump())
+        return project_money(workflow.generate_draft(case_id, payload.model_dump()), request.headers.get(MONEY_HEADER))
 
     @app.patch("/api/cases/{case_id}/drafts/{draft_id}")
-    def update_draft(
+    def update_draft(request: Request,
         case_id: str, draft_id: str, payload: DraftUpdate, repository: Repo
     ) -> dict[str, Any]:
-        return repository.update_draft(case_id, draft_id, payload.action, payload.body)
+        return project_money(repository.update_draft(case_id, draft_id, payload.action, payload.body), request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/questions/{question_id}/resolve")
-    def resolve_question(
+    def resolve_question(request: Request,
         case_id: str, question_id: str, payload: QuestionResolution, repository: Repo
     ) -> dict[str, Any]:
         repository.resolve_question(case_id, question_id, payload.answer)
-        return repository.get_case_view(case_id)
+        return project_money(repository.get_case_view(case_id), request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/clarification-draft")
-    def clarification_draft(
+    def clarification_draft(request: Request,
         case_id: str, supplier_id: str, missing: list[str], repository: Repo
     ) -> dict[str, Any]:
         case = repository.require_case(case_id)
         supplier = repository.require_supplier(case_id, supplier_id)
-        return draft_clarification(case, supplier, missing)
+        return project_money(draft_clarification(case, supplier, missing), request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/events")
-    def process_event(
+    def process_event(request: Request,
         case_id: str, payload: EventInput, background: BackgroundTasks, workflow: Flow
     ) -> dict[str, Any]:
         result = workflow.process_event(case_id, **payload.model_dump())
         background.add_task(workflow.advance, case_id)
-        return result
+        return project_money(result, request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/controller")
-    def run_controller(
+    def run_controller(request: Request,
         case_id: str, workflow: Flow, supplier_id: str | None = None
     ) -> dict[str, Any]:
-        return workflow.assess_and_control(case_id, supplier_id=supplier_id)
+        return project_money(workflow.assess_and_control(case_id, supplier_id=supplier_id), request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/qualify")
-    def qualify_case(case_id: str, workflow: Flow) -> dict[str, Any]:
-        return workflow.qualify_case(case_id)
+    def qualify_case(request: Request, case_id: str, workflow: Flow) -> dict[str, Any]:
+        return project_money(workflow.qualify_case(case_id), request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/compare")
-    def compare_case(case_id: str, workflow: Flow) -> dict[str, Any]:
+    def compare_case(request: Request, case_id: str, workflow: Flow) -> dict[str, Any]:
         try:
-            return workflow.compare_case(case_id)
+            return project_money(workflow.compare_case(case_id), request.headers.get(MONEY_HEADER))
         except ValueError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     @app.post('/api/cases/{case_id}/tender-assessments', status_code=201)
     def record_tender_assessment(case_id: str, payload: TenderAssessment, request: Request, repository: Repo):
         from saqr.storage.tender_scoring import record
-        return record(repository, case_id, payload, request.state.principal.id)
+        return project_money(record(repository, case_id, payload, request.state.principal.id), request.headers.get(MONEY_HEADER))
 
     @app.get("/api/cases/{case_id}/knowledge")
     def reusable_knowledge(case_id: str, repository: Repo, request: Request) -> dict[str, Any]:
-        return {
+        return project_money({
             "case_id": case_id,
             "candidates": find_reusable_knowledge(repository, case_id),
             "internal_records": InternalDirectory(database,request.state.principal.id).research_sources(case_id,repository.require_case(case_id)["title"]),
             "rule": "Candidates require a current-source, freshness and request-condition check before use.",
-        }
+        }, request.headers.get(MONEY_HEADER))
 
     @app.post("/api/cases/{case_id}/stop")
-    def stop_case(case_id: str, payload: StopInput, repository: Repo) -> dict[str, Any]:
+    def stop_case(request: Request, case_id: str, payload: StopInput, repository: Repo) -> dict[str, Any]:
         repository.stop_case(case_id, payload.reason)
-        return repository.get_case_view(case_id)
+        return project_money(repository.get_case_view(case_id), request.headers.get(MONEY_HEADER), safety=True)
 
     @app.post("/api/recovery/run")
     def run_recovery(repository: Repo) -> dict[str, Any]:

@@ -66,13 +66,19 @@ def test_native_rfq_uses_supported_wire_and_keeps_reported_failure_cost(tmp_path
 
 
 def test_research_reported_usage_settles_global_envelope_before_native_caller_settlement(tmp_path, monkeypatch):
-    from saqr.controls.budget import reserve, settle
+    from saqr.controls.budget import reserve, settle, policy_binding
+    from saqr.storage.database import json_text,utc_now
+    from datetime import datetime,UTC,timedelta
     app, manifest, sent = configured(tmp_path, monkeypatch)
     repo = app.state.repository; case = manifest['cases']['research']
     request = ModelRequest('research_plan', 'Constructed research input', {'type': 'object'},
                            case_id=case, agent='research')
     with repo.database.transaction() as con:
-        reservation = reserve(con, case, 'research-proof', 'research_plan', '0.1')
+        original=policy_binding(['0','1','2'],rounding='research-ceiling-six')
+        reservation = reserve(con, case, 'research-proof', 'research_plan', '0.1',binding=original)
+        con.execute('INSERT INTO market_research(case_id,request_key,requirement_version,status,reason,state_json,lease_token,lease_until,created_at,updated_at) VALUES (?,?,1,?,?,?,?,?,?,?)',
+            (case,'research-proof','running','Authored native caller',json_text({'price_rates':['0','1','2'],'operating_policy':original}),'fixture',(datetime.now(UTC)+timedelta(minutes=1)).isoformat(),utc_now(),utc_now()))
+        con.execute("INSERT INTO research_actions(id,case_id,request_key,kind,status,input_json,started_at,budget_reservation_id) VALUES (?,?,?,'model','running','{}',?,?)",('research-proof',case,'research-proof',utc_now(),reservation))
     with app.state.prototype.validation_scope(), acting_as(manifest['actor']):
         result = app.state.flow.model.complete(request, operation_key='research-proof',
                                                origin='market_research', reservation_id=reservation)
@@ -80,7 +86,7 @@ def test_research_reported_usage_settles_global_envelope_before_native_caller_se
     assert app.state.prototype.snapshot()['unsettled_requests'] == 0
     assert Decimal(app.state.prototype.snapshot()['charged_aed']) == Decimal('0.000055')
     with repo.database.transaction() as con:
-        settle(con, reservation, '0.000055')
+        settle(con, reservation, '0.000055',binding=original)
     assert len(sent) == 1
 
 

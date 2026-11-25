@@ -89,7 +89,7 @@ def test_native_preparation_checks_and_reserves_its_exact_bound_once(client, mon
     assert len(sent) == len(checked) == 1
     body, timeout = sent[0]
     request = checked[0]
-    assert request.prompt_version == 'goal-first-brief-v15'
+    assert request.prompt_version == 'goal-first-brief-v22-exact-money'
     assert request.max_output_tokens == body['max_tokens'] == expected
     assert timeout == request.timeout_seconds == 120
     effort = 'high' if expected == 32768 else 'low'
@@ -120,7 +120,7 @@ def test_length_failure_keeps_terminal_reported_usage_and_never_replays(client, 
     result = prepare(client, case['id'])
     assert result.status_code == 200 and result.json()['status'] == 'fallback'
     row = repo.database.fetch_one('SELECT * FROM model_calls')
-    assert row['prompt_version'] == 'goal-first-brief-v15' and row['status'] == 'failed'
+    assert row['prompt_version'] == 'goal-first-brief-v22-exact-money' and row['status'] == 'failed'
     assert row['input_units'] == 1512 and row['output_units'] == row['reasoning_units'] == 32768
     assert row['provider_total_units'] == 34280 and row['finish_reason'] == 'length'
     assert row['usage_state'] == 'reported' and row['usage_receipt_sha256']
@@ -139,7 +139,7 @@ def test_invalid_v6_json_keeps_native_usage_receipt_and_original_goal_without_re
     result = prepare(client, case['id'])
     assert result.status_code == 200 and result.json()['status'] == 'fallback'
     row = repo.database.fetch_one('SELECT * FROM model_calls')
-    assert row['prompt_version'] == 'goal-first-brief-v15' and row['status'] == 'failed'
+    assert row['prompt_version'] == 'goal-first-brief-v22-exact-money' and row['status'] == 'failed'
     assert row['input_units'] == 19 and row['output_units'] == 31 and row['provider_total_units'] == 50
     assert row['finish_reason'] == 'stop' and row['usage_state'] == 'reported' and row['usage_receipt_sha256']
     state = WorkingBrief(repo).projection(case['id'])

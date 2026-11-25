@@ -106,7 +106,7 @@ def test_fresh_robot_brief_proposes_and_buyer_confirms_exact_source_bound_requir
     assert [(facts[label]['requirement']['value'], facts[label]['requirement']['unit'])
             for label in ('Payload', 'Reach', 'Warranty', 'Delivery time')] == [(5, 'kg'), (900, 'mm'), (24, 'months'), (42, 'calendar days')]
     budget = facts['Purchase budget']
-    assert (budget['key'], budget['role'], budget['value'], budget['requirement']) == ('purchase_budget', 'buyer_fact', 160000, None)
+    assert (budget['key'], budget['role'], budget['value'], budget['requirement']) == ('purchase_budget', 'buyer_fact', '160000', None)
     assert budget['sources'][0]['passage'] == 'Our all-in purchase budget is AED 160,000.'
     assert facts['Delivery area']['value'] == 'Abu Dhabi'
     assert facts['Model']['value'] == 'R6 Scholar'
@@ -134,7 +134,7 @@ def test_fresh_robot_brief_proposes_and_buyer_confirms_exact_source_bound_requir
 def test_short_brief_reports_invalid_aed_budget_separately(client, monkeypatch, phrase, operator):
     def respond(packet, schema):
         selection = numeric(packet, phrase, 'Buyer budget', operator)
-        selection.update(role='buyer_fact', context_key='purchase_budget')
+        selection.update(role='buyer_fact', context_key='purchase_budget', value_type='money')
         content = {'facts': [selection]}
         schema.validate(content)
         return content, 'stop'
@@ -166,7 +166,7 @@ def test_numeric_span_error_identifies_selection_and_quotes_its_source(client, m
 
 
 @pytest.mark.parametrize('passage, expected', [
-    ('Procurement budget: 160,000.25 AED.', 160000.25),
+    ('Procurement budget: 160,000.25 AED.', '160000.25'),
     ('Our purchase budget is AED 160,00.', None),
     ('Our purchase budget is AED 160,000 before tax.', None),
     ('Our purchase budget is AED 160,000–170,000.', None),
@@ -180,7 +180,12 @@ def test_native_budget_only_uses_a_single_exact_original_aed_amount(passage, exp
                {'kind': 'statement', 'id': 'later', 'page': None, 'passage': 'Our purchase budget is AED 42.'}]
     units = passage_units({'sources': sources, 'start': 0, 'text': ''}, all_sources=True)
     budget = explicit_brief_selections(units)[2]
-    assert (budget['number'] if budget else None) == expected
+    if budget:
+        from saqr.contracts.money import selected_amount
+        actual=selected_amount(units[budget['start_ref']]['passage'])[0]
+        assert budget['value_type']=='money' and budget['number'] is None
+    else:actual=None
+    assert actual == expected
 
 
 @pytest.mark.parametrize('defect', [None, 'unknown_ref', 'out_of_range', 'reverse_span', 'missing_endpoint',

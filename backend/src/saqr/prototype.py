@@ -10,11 +10,12 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from threading import RLock
 
+from saqr.controls.budget import (operating_amount,exact_sum,policy_binding,OperatingAccountingError)
 from saqr.controls.provider_data import source_digest
 from saqr.model_service.service import (AccountedModelService, ModelUnavailable,
                                         configured_prices, request_cost, model_cost_aed,
-                                        valid_usage_count)
-from saqr.storage.database import utc_now, json_digest
+                                        valid_usage_count,terminal_model_usage)
+from saqr.storage.database import utc_now, json_digest, json_text, read_json
 
 
 def validation_prices():
@@ -42,11 +43,13 @@ class PrototypeAllowance:
                 reserved_aed TEXT NOT NULL, charged_aed TEXT, status TEXT NOT NULL, created_at TEXT NOT NULL)''')
 
     def arm_once(self, *, limit_aed='10', max_requests=60, minutes=45):
-        if not Decimal('0') < Decimal(limit_aed) <= Decimal('10') or not 1 <= max_requests <= 60 or not 1 <= minutes <= 45:
+        limit=operating_amount(limit_aed)
+        if not Decimal('0') < limit <= Decimal('10') or not 1 <= max_requests <= 60 or not 1 <= minutes <= 45:
             raise ValueError('Invalid finite prototype allowance')
         with self.db.transaction() as con:
             con.execute('INSERT INTO prototype_run(id,deadline,limit_aed,max_requests) VALUES (1,?,?,?)',
-                        ((datetime.now(UTC) + timedelta(minutes=minutes)).isoformat(), limit_aed, max_requests))
+                        ((datetime.now(UTC) + timedelta(minutes=minutes)).isoformat(), str(limit), max_requests))
+            con.execute('INSERT INTO prototype_inputs VALUES (?,?)',('@operating_cost_policy',json_text(policy_binding())))
 
     def approve_synthetic_inputs(self, case_id):
         if self.repository.require_case(case_id)['data_label'] != 'development_fixture':
@@ -74,16 +77,32 @@ class PrototypeAllowance:
     def snapshot(self):
         run = self.db.fetch_one('SELECT * FROM prototype_run WHERE id=1')
         attempts = self.db.fetch_all('SELECT * FROM prototype_attempts ORDER BY rowid')
-        charged = sum((Decimal(row['charged_aed'] or '0') for row in attempts), Decimal(0))
-        reserved = sum((Decimal(row['reserved_aed']) for row in attempts if row['status'] != 'settled'), Decimal(0))
+        error=None
+        try:
+            if run:
+                original=self.db.fetch_one("SELECT digest FROM prototype_inputs WHERE case_id='@operating_cost_policy'")
+                if not original or read_json(original['digest'])!=policy_binding():
+                    raise OperatingAccountingError('original_prototype_policy_mismatch')
+                operating_amount(run['limit_aed'])
+            failed_keys={r['operation_key'] for r in attempts if r['status']=='uncertain'}
+            for event in self.db.fetch_all("SELECT detail_json FROM audit_log WHERE event_type='prototype_operating_accounting_held'"):
+                detail=read_json(event['detail_json'])
+                if detail.get('operation_key') in failed_keys:raise OperatingAccountingError(detail['error'])
+            charged=exact_sum(operating_amount(row['charged_aed'],derived=True) for row in attempts if row['charged_aed'] is not None)
+            reserved=exact_sum(operating_amount(row['reserved_aed'],derived=True) for row in attempts if row['status']!='settled')
+            committed=exact_sum(operating_amount(row['charged_aed'],derived=True) if row['status']=='settled'
+                                else max(operating_amount(row['reserved_aed'],derived=True),operating_amount(row['charged_aed'],derived=True) if row['charged_aed'] is not None else Decimal(0)) for row in attempts)
+        except OperatingAccountingError as exc:charged=reserved=committed=None;error=exc.code
         reason = ('Not armed' if not run else 'Stopped' if run['stopped'] else
                   'Allowance expired' if datetime.now(UTC) >= datetime.fromisoformat(run['deadline']) else
+                  'Accounting unavailable — review required' if error else
                   'Unsettled request needs review' if any(row['status'] in {'uncertain','overrun'} for row in attempts) else
                   'AI request pending' if any(row['status'] != 'settled' for row in attempts) else
                   'Request limit reached' if len(attempts) >= run['max_requests'] else
-                  'Cost limit reached' if charged >= Decimal(run['limit_aed']) else 'Ready')
+                  'Cost limit reached' if committed >= operating_amount(run['limit_aed']) else 'Ready')
         return {'label': 'Synthetic prototype · real AI · simulated suppliers', 'status': reason,
-                'charged_aed': str(charged), 'reserved_aed': str(reserved),
+                'known_charged_aed':str(charged) if charged is not None else None,'charged_aed':str(charged) if charged is not None and all(r['charged_aed'] is not None for r in attempts) else None,'reserved_aed':str(reserved) if reserved is not None else None,
+                'committed_aed':str(committed) if committed is not None else None,'accounting_status':'unsupported' if error else 'unknown' if any(row['charged_aed'] is None for row in attempts) else 'supported','accounting_error':error,
                 'requests': len(attempts), 'unsettled_requests': sum(row['status'] != 'settled' for row in attempts),
                 'pending_requests': sum(row['status'] == 'pending' for row in attempts),
                 'limits': run, 'attempts': attempts}
@@ -97,6 +116,10 @@ class PrototypeModelService(AccountedModelService):
     def __init__(self, repository, provider, allowance):
         super().__init__(repository, provider)
         self.allowance = allowance
+        self._original_prices=ContextVar('prototype_original_prices',default=None)
+
+    def operating_prices(self):
+        return self._original_prices.get() or super().operating_prices()
 
     def execution_blocker(self, *, case_id=None, task=None):
         state = self.allowance.snapshot()['status']
@@ -136,16 +159,23 @@ class PrototypeModelService(AccountedModelService):
             request = replace(request, timeout_seconds=min(request.timeout_seconds or self.timeout_seconds, remaining))
             prices = validation_prices()
             bound = request_cost(request, prices)
-            if Decimal(state['charged_aed']) + bound > Decimal(state['limits']['limit_aed']):
+            if exact_sum([state['committed_aed'],bound]) > operating_amount(state['limits']['limit_aed']):
                 raise ModelUnavailable('The remaining prototype budget cannot cover this bounded request')
-            self.allowance.db.execute('INSERT INTO prototype_attempts VALUES (?,?,?,?,NULL,?,?)',
-                (operation_key, request.case_id, request.task, str(bound), 'pending', utc_now()))
+            binding=policy_binding(prices)
+            with self.allowance.db.transaction() as connection:
+                connection.execute('INSERT INTO prototype_attempts VALUES (?,?,?,?,NULL,?,?)',
+                    (operation_key,request.case_id,request.task,str(bound),'pending',utc_now()))
+                self.repository._audit(connection,request.case_id,'system','prototype_operating_cost_bound',
+                    {'operation_key':operation_key,'case_id':request.case_id,'binding':binding})
+            price_token=self._original_prices.set(prices)
             try:
                 result = super().complete(request, operation_key=operation_key, origin=origin,
                                           reservation_id=reservation_id)
             except Exception as exc:
                 observed = getattr(exc, 'attribution', {})
-                cost = self._observed_cost(observed, prices)
+                accounting_error=None
+                try:cost = self._observed_cost(observed, prices,request)
+                except OperatingAccountingError as error:cost=None;accounting_error=error.code
                 native = self.allowance.db.fetch_one(
                     'SELECT status,charged_aed FROM budget_reservations WHERE id=? AND case_id=? AND operation_key=?',
                     (observed.get('budget_reservation_id'), request.case_id, operation_key))
@@ -153,7 +183,7 @@ class PrototypeModelService(AccountedModelService):
                     # Research settles its own reservation after this exception
                     # returns. Complete reported usage can settle the global
                     # envelope now; partial receipts and overruns cannot.
-                    research_terminal = origin == 'market_research' and native['status'] == 'reserved' and (
+                    research_terminal = not self.accounting_blocked and origin == 'market_research' and native['status'] == 'reserved' and (
                         observed.get('not_sent') is True or (
                             observed.get('provider_outcome') == 'response'
                             and observed.get('finish_reason') in {'stop','length'}
@@ -163,29 +193,42 @@ class PrototypeModelService(AccountedModelService):
                     elif not research_terminal:
                         cost = None
                 # Unknown charges retain their entire reservation and block reuse.
-                self._settle(operation_key, cost)
+                self._settle(operation_key, cost,binding=binding,error=accounting_error)
                 raise
+            finally:
+                self._original_prices.reset(price_token)
             # Research owns its native reservation and settles after this call.
             # Its response therefore need not contain cost_aed. Reported counts
             # still settle the global envelope at the same frozen request rates.
-            self._settle(operation_key, self._observed_cost(vars(result), prices))
+            accounting_error=None
+            try:cost=self._observed_cost(vars(result),prices,request,received=True)
+            except OperatingAccountingError as error:cost=None;accounting_error=error.code
+            self._settle(operation_key,cost,binding=binding,error=accounting_error)
             return result
 
-    @staticmethod
-    def _observed_cost(observed, prices):
+    def _observed_cost(self,observed, prices,request,*,received=False):
         if observed.get('not_sent') is True:
-            return '0'
-        if observed.get('cost_aed') is not None:
-            return observed['cost_aed']
+            counts=(observed.get('input_units'),observed.get('output_units'))
+            if all(v in (None,0) and not isinstance(v,bool) for v in counts) and not any(observed.get(k) for k in ('provider_request_id','provider_response_id')):return '0'
+            return None
+        if self.kind!='replay' and not terminal_model_usage(self,request,observed,received=received or observed.get('provider_outcome')=='response'):return None
         units = observed.get('input_units'), observed.get('output_units')
         return str(model_cost_aed(prices[0], prices[1], *units)) if all(valid_usage_count(n) for n in units) else None
 
-    def _settle(self, key, cost):
-        if cost is not None:
-            value = Decimal(cost)
-            if value.is_finite() and value >= 0:
-                row = self.allowance.db.fetch_one('SELECT reserved_aed FROM prototype_attempts WHERE operation_key=?', (key,))
-                status = 'settled' if value <= Decimal(row['reserved_aed']) else 'overrun'
-                self.allowance.db.execute('UPDATE prototype_attempts SET charged_aed=?,status=? WHERE operation_key=?', (str(value), status, key))
+    def _settle(self,key,cost,*,binding,error=None):
+        with self.allowance.db.transaction() as connection:
+            row=connection.execute('SELECT * FROM prototype_attempts WHERE operation_key=?',(key,)).fetchone()
+            if not row or row['status']!='pending':return
+            try:
+                if error:raise OperatingAccountingError(error)
+                records=[read_json(r[0]) for r in connection.execute("SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='prototype_operating_cost_bound' AND json_extract(detail_json,'$.operation_key')=?",(row['case_id'],key))]
+                if len(records)!=1 or records[0].get('binding')!=binding or records[0].get('case_id')!=row['case_id']:
+                    raise OperatingAccountingError('original_prototype_policy_mismatch')
+                value=operating_amount(cost,internal=True,derived=True)
+                status='settled' if value<=operating_amount(row['reserved_aed'],derived=True) else 'overrun'
+            except OperatingAccountingError as exc:
+                if cost is not None or error:
+                    self.repository._audit(connection,row['case_id'],'system','prototype_operating_accounting_held',{'operation_key':key,'error':exc.code})
+                connection.execute("UPDATE prototype_attempts SET status='uncertain' WHERE operation_key=?",(key,))
                 return
-        self.allowance.db.execute("UPDATE prototype_attempts SET status='uncertain' WHERE operation_key=?", (key,))
+            connection.execute('UPDATE prototype_attempts SET charged_aed=?,status=? WHERE operation_key=?',(str(value),status,key))

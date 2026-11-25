@@ -3,6 +3,7 @@ from decimal import Decimal, InvalidOperation
 import re
 
 from saqr.language.extraction.commercial import source_blocks
+from saqr.contracts.money import decimal_string, source_amount
 
 
 def record_requirement_evidence(repository, connection, case_id, message, quote_id, version, rows):
@@ -21,13 +22,17 @@ def record_requirement_evidence(repository, connection, case_id, message, quote_
         seen.add(key)
         label = requirement['label']
         passage = row['passage'].strip()
-        value = row['value'].strip()
+        value = row['value'] if requirement.get('value_type') == 'money' else row['value'].strip()
         if passage not in passages or not value:
             raise ValueError(f'{label}: copy a complete line or sentence from this reply and enter its stated value.')
         if re.search(r"\b(?:no|not|without|excluded|optional|unconfirmed|unavailable|TBD|if|unless)\b|n['’]t\b|subject to|to be confirmed", passage, re.I):
             raise ValueError(f'{label}: the passage is conditional or negative. Leave this fact unconfirmed.')
         unit = requirement.get('unit')
-        if requirement.get('value_type') == 'number' or requirement['operator'] in {'gte', 'lte'}:
+        if requirement.get('value_type') == 'money':
+            decimal_string(value, usable=True)
+            if not source_amount(value, requirement.get('currency'), unit, passage, source=message['body']):
+                raise ValueError(f'{label}: retain the exact amount, stated currency and basis from this reply.')
+        elif requirement.get('value_type') == 'number' or requirement['operator'] in {'gte', 'lte'}:
             pattern = r'(?<![\w.+,−-])([+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?!\w|[.,]\d)'
             suffix = r'\s+' + re.escape(unit) + r'(?!\w)' if unit else ''
             try:
@@ -50,7 +55,8 @@ def record_requirement_evidence(repository, connection, case_id, message, quote_
         repository._add_evidence(connection, case_id, {
             'supplier_id': message['supplier_id'], 'claim_key': key, 'claim_type': 'commercial_terms',
             'value': {'value': value, 'unit': unit, 'subject_kind': 'offer', 'subject_ref': quote_id,
-                      'case_id': case_id, 'requirement_version': version},
+                      'case_id': case_id, 'requirement_version': version,
+                      **({'value_type':'money', 'currency':requirement['currency']} if requirement.get('value_type') == 'money' else {})},
             'evidence_status': 'supplier_stated', 'source_label': message['subject'][:200],
             'passage': passage, 'page': '1', 'scope': 'offer:' + quote_id,
         })

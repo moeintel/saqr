@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from saqr.agents.qualification import evidence_gates, expired
 from saqr.controls.budget import amount
+from saqr.agents.commercial_analysis import lifecycle_observation
 
 
 def preference_scores(requirements, supplier_id, evidence, quote, **context):
@@ -23,7 +24,7 @@ def preference_scores(requirements, supplier_id, evidence, quote, **context):
     return scores, unknowns
 
 
-def lifecycle_cost(scope, supplier_id, evidence, total, currency, *, as_of=None):
+def lifecycle_cost(scope, supplier_id, evidence, total, currency, *, as_of=None, financial_source_contexts=None):
     if not scope:
         return None, []
     from saqr.language.matching.facts import value_signature
@@ -37,20 +38,21 @@ def lifecycle_cost(scope, supplier_id, evidence, total, currency, *, as_of=None)
         try:
             if not candidates or any(row['evidence_status'] not in {'supported','supplier_stated'} for row in candidates):
                 raise ValueError('current source required')
-            if any(row.get('scope', 'case') not in {'case', 'company'} for row in candidates):
-                raise ValueError('explicit applicable cost scope required')
+            if any(row.get('scope') != 'offer:'+((financial_source_contexts or {}).get(row['id'], {}).get('subject_quotation_id') or '') for row in candidates):
+                raise ValueError('explicit current offer-bound cost scope required')
             signatures = set()
             for row in candidates:
                 fact = row.get('value')
                 if not isinstance(fact, dict):
                     raise ValueError('a structured cost fact is required')
-                normalized = {**fact, 'amount': str(amount(fact.get('amount')).normalize())}
+                verified = lifecycle_observation(row, financial_source_contexts, component, years=scope['years'], as_of=as_of)
+                normalized = {**fact, 'amount': str(amount(verified).normalize())}
                 signatures.add(value_signature(normalized))
             if len(signatures) != 1:
                 raise ValueError('current cost evidence conflicts; review or explicitly supersede it')
             if not isinstance(value, dict) or value.get('currency') != currency or value.get('period') != component['period'] or not isinstance(value.get('included_in_offer'), bool):
                 raise ValueError('currency, period and inclusion must be explicit')
-            cost = amount(value.get('amount'))
+            cost = amount(lifecycle_observation(source, financial_source_contexts, component, years=scope['years'], as_of=as_of))
             multiplier = Decimal(str(scope['years'])) if component['period'] == 'annual' else Decimal(1)
             increment = Decimal(0) if value['included_in_offer'] else cost * multiplier
             addition += increment
