@@ -1,12 +1,14 @@
 # Repository authority
 
+**Current post-merge authority:** [Closeout status and exact publication identities](refactor-closeout.json) records the completed bounded acceptance and merged source. Dated checkpoint, candidate and pending-publication statements below retain their event-time meaning; they are not the current gate status. This C01–C06 correction remains a local candidate pending user acceptance.
+
 This repository is the active source for Saqr code, configuration, tests, current editable documentation and controlled proposal copies. The academic StudyBook repository retains historical/course material; it is not the active Saqr codebase.
 
 ## Which source answers which question?
 
 | Question | Authority |
 |---|---|
-| What is the approved product/research proposal? | [v0.10 successor source](reference/fall-2026-successor-v0.10/proposal.txt), [successor source/adoption lock](governance/fall-2026-successor-v0.10/SOURCE_LOCK.json); original locked PDF and frozen methods preserved |
+| What is the current editorial/product proposal? | [v0.10 successor source](reference/fall-2026-successor-v0.10/proposal.txt), [successor source/adoption lock](governance/fall-2026-successor-v0.10/SOURCE_LOCK.json); original locked PDF and frozen methods preserved |
 | What does the current implementation do? | `backend/src/`, `web/src/`, migrations and active configuration; [architecture](architecture.md) explains them |
 | What has actually been measured? | [Implementation status](implementation-status.md), linked immutable/datable result records and test logs |
 | How do the courses map to Saqr, and what remains? | [Course map](../course-map.html) is the main 98-topic entry; the [audited plan](reviews/2026-10-23-course-plan-self-audit/plan.html) defines the work and the [latest execution record](reviews/2026-10-24-course-runtime-completion/index.html) reports progress. Saved choices remain preserved. |

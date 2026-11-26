@@ -65,7 +65,14 @@ export function mountAssignmentView(root,{proposal=false}={}) {
         const sourceNotes=source.querySelector('.proposal-source-notes');
         if(sourceNotes)shadow.append(sourceNotes);
         for(const link of shadow.querySelectorAll('a[href]')){
-          if(!link.getAttribute('href').startsWith('#'))link.href=new URL(link.getAttribute('href'),url).href;
+          // Only the publication furniture follows later closeout authority.
+          // Approved manuscript blocks and immutable reader assets stay exact.
+          if(link.closest('[aria-label="Current editorial authority"],.proposal-source-notes')
+              && !link.closest('[data-source-id]')
+              && link.getAttribute('href')==='/api/documentation/docs/exports/fall-2026-successor-v0.10/EXPORT.json'){
+            link.href='/api/documentation/docs/refactor-closeout.json';
+            link.textContent='Current closeout and publication records';
+          } else if(!link.getAttribute('href').startsWith('#'))link.href=new URL(link.getAttribute('href'),url).href;
         }
         for(const image of pages.querySelectorAll('img[src]'))image.src=new URL(image.getAttribute('src'),url).href;
         shadow.addEventListener('click',event=>{

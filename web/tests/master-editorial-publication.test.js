@@ -1,3 +1,4 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import {beforeNovemberRecovery} from './helpers/historical-files.js';
 import test from 'node:test';
 import {beforeFallCourseMap} from './helpers/historical-files.js';
@@ -33,9 +34,9 @@ test('published v2.8 preserves the exact approved adaa8c76 wording, with only pu
  assert.equal(published,approved.replace('# Saqr Master Proposal — proposed editorial revision','# Saqr Master Proposal').replace('**Review status:** Editorial draft for Abu Jafar’s approval, based on Master v2.7 (24 October 2026). The approved source and lock remain unchanged. Submission, faculty acceptance and live release are unconfirmed.','**Reference version:** 2.8 · 25 October 2026.\n\n**Approval status:** Editorial revision approved by Abu Jafar in patch adaa8c76. Master v2.7 and all earlier sources and locks remain unchanged. Submission, faculty acceptance and live release are unconfirmed.').replace('This draft grants no operational or spending authority.','This revision grants no operational or spending authority.'));
 });
 
-test('earlier sources, locks, exports, assessment protocols and the entire course map remain byte-exact',()=>{
+test('v2.8 protected evidence and academic sources remain byte-exact; current checklist labels have separate tests',()=>{
  for(const [name,digest] of Object.entries(json(gov+'PROTECTED.json'))){
-  const bytes=name==='course-map.html'?beforeFallCourseMap():readFileSync(new URL(name,root));assert.equal(hash(bytes),digest,name);
+  const bytes=name==='course-map.html'?beforeFallCourseMap():name==='docs/assessments/applied_nlp/requirements-checklist.md'?historicalSnapshot('readBeforeCourseAudit')(new URL(name,root)):readFileSync(new URL(name,root));assert.equal(hash(bytes),digest,name);
  }
  assert.equal(json('docs/course-map/2026-10-24/map.json').rows.length,98);
 });

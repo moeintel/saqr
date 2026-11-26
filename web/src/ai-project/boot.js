@@ -57,7 +57,10 @@ function mountSectionDownload(section) {
     download.download = pdf.filename;
     download.title = pdf.title || pdf.label;
     download.setAttribute('aria-label', pdf.label);
-    download.innerHTML = renderFamilyIcon('download', {size:16}) + '<span>Download PDF</span>';
+    download.innerHTML = renderFamilyIcon('download', {size:16});
+    const label = document.createElement('span');
+    label.textContent = pdf.visibleLabel || 'Download PDF';
+    download.append(label);
     controls.prepend(download);
     return;
   }

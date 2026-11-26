@@ -74,7 +74,7 @@
       : project()?.proposalDownloads.find(item => item.track === 'nlp');
     if (!file) return null;
     const [, , label] = tabs.find(([id]) => id === section);
-    return {href:file.href, filename:pdfFilename(file), label:`Download ${label} PDF`,title:file.title};
+    return {href:file.href, filename:pdfFilename(file), ...(section==='nlp-proposal' ? {visibleLabel:'Historical October PDF',label:'Download historical October Applied NLP PDF',title:'Historical October photography proposal PDF; the current R6 proposal is in the reader. No approved current R6 PDF exists.'} : {label:`Download ${label} PDF`,title:file.title})};
   }
   function currentEditionLabel() {
     return 'Fall 2026 successor v0.10 · 26 pages · Submission and faculty acceptance unconfirmed';

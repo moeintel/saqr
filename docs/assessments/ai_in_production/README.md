@@ -1,12 +1,12 @@
 # AI in Production package
 
-**Single active proposal and main intended submission:** approved [Fall 2026 Final Proposal](../../reference/fall-2026/saqr-fall-2026-final.pdf), 19 pages including Architecture Deliverable Annex A–1 through A–7. Submission and faculty acceptance remain unconfirmed.
+**Current editorial/product proposal:** adopted [Fall 2026 successor v0.10](../../reference/fall-2026-successor-v0.10/proposal.txt), with the [26-page publication](../../reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf) and seven annexes. [Current closeout status](../../refactor-closeout.json) distinguishes completed software/publication acceptance from research admission. The [original locked 19-page proposal](../../reference/fall-2026/saqr-fall-2026-final.pdf) and its independently governed frozen academic methods remain preserved. Submission and faculty acceptance remain unconfirmed.
 
 AI in Production studies two fictional R6 Scholar research robot arms with delivery and commissioning in Abu Dhabi. The semester endpoint is an unsent RFQ and a buyer-reviewed decision package. The former eleven-section course companion is preserved in [History](../../history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md).
 
 ## Use these files
 
-- [Assignment 3 implementation and validation pack](assignment-3/index.html) contains the eight deliverables, the pinned release, and reproduction evidence.
+- [Assignment 3 implementation and validation pack](assignment-3/index.html) preserves the eight deliverables, its historical pinned release and edition-specific reproduction evidence; it is not a verification of the current merged software.
 
 - [Requirements checklist](requirements-checklist.md) maps the final proposal and annex directly to the eleven supplied requirements.
 - [Methods and results](methods-and-results.md) separates the old zero-model replay from the later real-model functional result.

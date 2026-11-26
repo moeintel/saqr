@@ -395,3 +395,32 @@ def test_current_architecture_guide_preserves_prior_bytes_and_serves_current_sou
             assert response.status_code == 200
             assert response.content == current.read_bytes()
             assert response.headers['content-type'].split(';')[0] == 'text/javascript'
+
+
+def test_current_closeout_projection_binds_completed_gates_without_rewriting_event_receipts(tmp_path):
+    with _reader(tmp_path) as client:
+        response = client.get('/api/documentation/docs/refactor-closeout.json')
+        assert response.status_code == 200
+        status = response.json()
+        assert status['release_gates'] == {'G-A':'COMPLETE','Gate09':'COMPLETE','G-F':'COMPLETE','G-C':'NO-GO','G-D':'NO-GO','G-LIVE':'NO-GO'}
+        assert status['accepted_software']['main_commit'] == '023eee74604645966c9115948aa8fbf453d86629'
+        assert status['correction_candidate']['status'].endswith('USER FINAL ACCEPTANCE PENDING')
+        for artifact in [*status['historical_event_records'].values(), *[status['current_editorial_publication'][k] for k in ('manuscript','pdf','reader','export')]]:
+            assert sha256((ROOT / artifact['path']).read_bytes()).hexdigest() == artifact['sha256']
+        export = client.get('/api/documentation/' + status['current_editorial_publication']['export']['path']).json()
+        assert 'FINAL G-F ACCEPTANCE PENDING' in export['status']
+        assert export['publication_pdf']['sha256'] == status['current_editorial_publication']['pdf']['sha256']
+        lock = client.get('/api/documentation/' + status['historical_event_records']['source_lock']['path']).json()
+        assert lock['PDF'] is None  # Truthful original adoption-event metadata remains preserved.
+
+
+def test_recovered_assignment_verification_is_exact_historical_evidence_and_no_archive_broadening(tmp_path):
+    path = 'docs/history/governance/assignment-2-proposal-style-2026-11-03/VERIFICATION.json'
+    with _reader(tmp_path) as client:
+        response = client.get('/api/documentation/' + path)
+        assert response.status_code == 200
+        assert sha256(response.content).hexdigest() == '79edfe4ef3a4d37b2578696d7726dafdfc53399dedebe29e385e757f82311e14'
+        assert response.json()['page_count'] == 14
+        # These raw historical archive URLs are not current publication destinations.
+        for candidate in ('/docs/reviews/2026-10-19-reranking-plan/index.html', '/docs/reviews/2026-10-20-master-evidence-feasibility/index.html'):
+            assert client.get(candidate).status_code == 404

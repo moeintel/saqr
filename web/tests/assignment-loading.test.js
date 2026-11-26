@@ -34,3 +34,24 @@ test('native tab selection commits visibility before lazy panel activation',()=>
   });
   assert.deepEqual(calls,['visible','mount']);
 });
+
+test('both native readers route only publication furniture to current closeout authority',async()=>{
+  const exportUrl='/api/documentation/docs/exports/fall-2026-successor-v0.10/EXPORT.json';
+  for(const proposal of [false,true]){
+    const makeLink=(href,furniture,block=false)=>({href,textContent:'original text',getAttribute:()=>href,
+      closest:selector=>selector==='[data-source-id]'?block:furniture});
+    const links=[makeLink(exportUrl,true),makeLink(exportUrl,true),makeLink(exportUrl,true,true),makeLink('#source-b001',false),makeLink('/api/documentation/original.pdf',false)];
+    const panel={hidden:false},pages={children:Array(26),querySelector:s=>s==='#proposal-cover'?{}:null,querySelectorAll:()=>[]};
+    const shadow={replaceChildren(css){queueMicrotask(()=>css.onload());},append(){},querySelectorAll:()=>links,querySelector:()=>pages,addEventListener(){}};
+    const host={dataset:{},shadowRoot:shadow,closest:()=>panel,replaceChildren(){},dispatchEvent(){}};
+    const sourceDocument={querySelector:s=>s==='.sheets'?pages:{},querySelectorAll:()=>[]};
+    const context=vm.createContext({prepared:false,loaded:false,pending:false,host,sectionId:proposal?'implementation':'assignment-2',proposal,
+      URL,queueMicrotask,CustomEvent:class {},renderContents(){},jump(){},fetch:async()=>({ok:true,text:async()=>''}),DOMParser:class {parseFromString(){return sourceDocument;}},document:{createElement:()=>({})}});
+    vm.runInContext(source.slice(start,end).replaceAll('import.meta.url',"'http://saqr.local/assignment-view.js'"),context);
+    await vm.runInContext(`activate('${proposal?'implementation':'assignment-2'}')`,context);
+    assert.equal(host.dataset.pageCount,'26');
+    for(const link of links.slice(0,2)){assert.equal(link.href,'/api/documentation/docs/refactor-closeout.json');assert.equal(link.textContent,'Current closeout and publication records');}
+    assert.equal(links[2].href,'http://saqr.local'+exportUrl);assert.equal(links[2].textContent,'original text');
+    assert.equal(links[3].href,'#source-b001');assert.equal(links[4].href,'http://saqr.local/api/documentation/original.pdf');
+  }
+});

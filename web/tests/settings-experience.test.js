@@ -207,3 +207,13 @@ test('the new configuration field stays hidden against a pre-upgrade backend',()
   assert.doesNotMatch(renderSettingsDialog('configuration',{administration:admin}),/name="goal_first_entry"/);
   assert.match(renderSettingsDialog('configuration',{administration:admin,goalFirstSupported:true}),/name="goal_first_entry"/);
 });
+
+test('Research help distinguishes current IFM streaming/high intake from retained legacy profiles',()=>{
+  const html=renderSettingsDialog('configuration',{administration:admin});
+  assert.match(html,/Current IFM Research uses streamed delivery/);
+  assert.match(html,/current intake remains 60 seconds, high effort and 32768 output tokens/);
+  assert.match(html,/draft\/review use low effort/);
+  assert.match(html,/Retained legacy intake versions keep their declared effort profiles/);
+  assert.match(html,/128,000 bytes/);assert.match(html,/64,000-byte/);
+  assert.doesNotMatch(html,/IFM research uses buffered chat|intake remains 60 seconds, low effort/);
+});
