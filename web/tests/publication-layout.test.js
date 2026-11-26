@@ -27,11 +27,11 @@ test('the restored covers retain the original composition and all six diagram so
   for(const name of names)assert.equal(sha(read(assets+'diagrams/'+name)),sha(read('docs/design/manzoor-feedback-2026-11-03/figures/assignment/'+name)));
 });
 
-test('current publication downloads are sealed to the verified portable package',()=>{
+test('historical publication bundles remain sealed and the current loader opens the successor',()=>{
   const record=json('docs/exports/reference-v3.1-r2/EXPORT.json'),checks=json('docs/exports/reference-v3.1-r2/CHECKS.json');
   assert.equal(checks.status,'passed');assert.equal(checks.bundle_relative_references_resolve,true);
   for(const item of [record.bundle,record.source_bundle])assert.equal(sha(read(item.path)),item.sha256);
   const loader=read('web/src/ai-project/assignment-view.js').toString();
   assert.doesNotMatch(loader,/publication-v3\.1-r3\/paginate\.js/);
-  assert.match(loader,/fall-2026-final-reader\/proposal\.html/);
+  assert.match(loader,/fall-2026-v0\.10-reader\/proposal\.html/);
 });

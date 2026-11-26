@@ -115,8 +115,15 @@ test('the approved reader keeps delivery and conclusion on the same closing page
   const route = 'fall-2026-approved-reader/proposal.html';
   const proposal = read(base+'assets/'+route).toString();
   const finalRoute = 'fall-2026-final-reader/proposal.html';
-  assert.ok(read(base+'assignment-view.js').toString().includes(finalRoute));
-  assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+finalRoute));
+  const currentRoute = 'fall-2026-v0.10-reader/proposal.html';
+  assert.ok(read(base+'assignment-view.js').toString().includes(currentRoute));
+  assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+currentRoute));
+  const current = read(base+'assets/'+currentRoute).toString();
+  assert.equal([...current.matchAll(/<article class="sheet\b/g)].length, 26);
+  assert.equal(new Set([...current.matchAll(/data-source-id="([^"]+)"/g)].map(match => match[1])).size, 483);
+  assert.match(current, /id="proposal-cover"/);
+  assert.match(current, /class="preview-index"/);
+  assert.doesNotMatch(current, /ADOPTED SOURCE \/ DESIGN REVIEW/);
   const final = read(base+'assets/'+finalRoute).toString();
   assert.equal([...final.matchAll(/<article class="sheet\b/g)].length, 19);
   assert.match(final, /id="annex-7"/);

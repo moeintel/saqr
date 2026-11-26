@@ -1,0 +1,83 @@
+{
+  "status": "ADOPTED — CURRENT EDITORIAL WORDING SOURCE ONLY",
+  "title": "Saqr Fall2026 successor r1 v0.10",
+  "sourcePath": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+  "sourceSha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+  "baselineSourceManifest": "503028cedc7a28e9e5e4b18cccf100e530555811f093dee08af8753c424c4274",
+  "predecessorLock": "docs/governance/fall-2026-final/SOURCE_LOCK.json",
+  "predecessorPdfSha256": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8",
+  "approvalRecord": "docs/governance/fall-2026-successor-v0.10/APPROVAL.json",
+  "approval": {
+    "record": "docs/governance/fall-2026-successor-v0.10/APPROVAL.json",
+    "sha256": "727bb6d23046e00e657abb4d7c28da682edc18b40dad2071e792ca95eb82669b",
+    "authority": "Explicit user authorization in the identified Codex conversation",
+    "approvedAt": "2026-11-25T17:01:53.000Z",
+    "scope": "Editorial wording only; no research changes, execution or publication",
+    "authorizationIds": [
+      "G09-EDITORIAL",
+      "G09-D1"
+    ],
+    "timeSemantics": "approvedAt is the source-platform turn-start timestamp for final bounded package authorization G09-D1; editorialSourceApprovedAt is the corresponding original wording-approval timestamp. Separate message-authored timestamps are not exposed."
+  },
+  "facultyAcceptance": "unconfirmed",
+  "PDF": null,
+  "PDF_status": "not generated; independent design/export approval required",
+  "annexes": [
+    {
+      "annex": "A–1",
+      "sha256": "16ff101c28b92c2ec90aa6b334988a607bc134b2675a349fea114de24a23f573",
+      "byte_identical": true,
+      "end_boundary": "Architecture Deliverable Annex A–2"
+    },
+    {
+      "annex": "A–2",
+      "sha256": "a9be53c7c703150b2dbc4b04ff6bdc1e97b9ee3670204767dee186f5dac56b97",
+      "byte_identical": true,
+      "end_boundary": "Architecture Deliverable Annex A–3"
+    },
+    {
+      "annex": "A–3",
+      "sha256": "82524a97b6b6097cad5a3354ade6d7a591baa683c53b9091389c0556a9e96506",
+      "byte_identical": true,
+      "end_boundary": "Architecture Deliverable Annex A–4"
+    },
+    {
+      "annex": "A–4",
+      "sha256": "896cadc672287b7f744f9d3e1949be419ff78bf25cae818b264c174bc898fdd1",
+      "byte_identical": true,
+      "end_boundary": "Architecture Deliverable Annex A–5"
+    },
+    {
+      "annex": "A–5",
+      "sha256": "26cd798ea7047a78b3dc1f06756e92033b792c09b67a869ed8a3d1f0d8bf7450",
+      "byte_identical": true,
+      "end_boundary": "Architecture Deliverable Annex A–6"
+    },
+    {
+      "annex": "A–6",
+      "sha256": "14fd9491589b44ce6d85f13c5e7bf0bb1e2ba9f294f2c75ae967861655c73bb8",
+      "byte_identical": true,
+      "end_boundary": "Architecture Deliverable Annex A–7"
+    },
+    {
+      "annex": "A–7",
+      "sha256": "670450e2062fd05852e7448a70545dcb777edfd7edf223a372987d6095bea613",
+      "byte_identical": true,
+      "end_boundary": "SUCCESSOR SOURCE AND DECISION NOTES"
+    }
+  ],
+  "PC01_PC09": [
+    "proposal-changelog.json",
+    "v0.9-proposal-changelog.json",
+    "proposal-editorial-delta.json"
+  ],
+  "academicMethodsChanged": false,
+  "annexBoundaryNote": "Prior A–7 custody used end-of-manuscript and therefore included post-annex successor/owner notes. Gate09 measures the actual A–7 up to SUCCESSOR SOURCE AND DECISION NOTES. All actual annex bytes are unchanged; only separately headed post-annex owner decisions change. The earlier wider hash/record remains preserved, not rewritten.",
+  "acceptedOfflineSoftware": {
+    "commit": "c3c8b5a0d6375ff558c65ef46f765d53012d76c0",
+    "sourceManifest": "503028cedc7a28e9e5e4b18cccf100e530555811f093dee08af8753c424c4274",
+    "scope": "User-accepted bounded offline core; completed single local source-only checkpoint",
+    "acceptanceEvidenceSha256": "aa7597479c430a3607b044437975045a1a6e8608dda35993fdc912c7163a8df0",
+    "doesNotGrant": "Editorial adoption, independent research, publication or operating permission"
+  }
+}

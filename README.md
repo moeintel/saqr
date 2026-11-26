@@ -6,7 +6,7 @@
 
 | Main document | Source | Use |
 |---|---|---|
-| Main proposal | [Saqr Fall 2026 Final Proposal](docs/reference/fall-2026/saqr-fall-2026-final.pdf) | Sole approved proposal, including the seven-page Architecture Deliverable Annex. |
+| Main proposal source | [Saqr Fall 2026 successor r1 v0.10](docs/reference/fall-2026-successor-v0.10/proposal.txt) | Adopted editorial source; [native reader](web/src/ai-project/assets/fall-2026-v0.10-reader/proposal.html), [PDF](docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf) and [publication record](docs/exports/fall-2026-successor-v0.10/EXPORT.json) identify its authorized physical projection. Original PDF/frozen methods remain preserved; submission and faculty acceptance are unconfirmed. |
 | Implementation status | [docs/implementation-status.md](docs/implementation-status.md) | What is built, measured and still missing. |
 | Architecture | [docs/architecture.md](docs/architecture.md) | How the current implementation works. |
 | Runbook | [docs/runbook.md](docs/runbook.md) | Operate, stop, recover and upgrade within authority. |
@@ -35,7 +35,7 @@ Open `http://localhost:4310`. The ignored `.env` explicitly selects the user-con
 
 Run it from the checkout you intend to develop. Both `just dev` and `just status` print the checkout path, branch, commit and selected workspace. Startup refuses an occupied port 4310 before launching either service. Merging code does not transfer another checkout's ignored `.env`, database or saved cases. The confirmed 116-case store is selected locally; the separate native store remains preserved. Startup keeps the existing pause, limits and usage. See the [confirmed recovery record](docs/history/governance/confirmed-workspace-recovery-2026-11-20/REVIEW.json).
 
-The local demo and the AI in Production study source two fictional R6 Scholar research robot arms for delivery and commissioning in Abu Dhabi. The [Fall 2026 Final Proposal](docs/reference/fall-2026/saqr-fall-2026-final.pdf) defines the study. Settings reports the instance's configured operating scope and permissions.
+The local demo and the AI in Production study source two fictional R6 Scholar research robot arms for delivery and commissioning in Abu Dhabi. The [successor proposal source](docs/reference/fall-2026-successor-v0.10/proposal.txt) discloses current implementation; the [original locked proposal](docs/reference/fall-2026/saqr-fall-2026-final.pdf) and separate frozen academic protocols retain their exact study methods. Settings reports the instance's configured operating scope and permissions.
 
 ## Verify
 
