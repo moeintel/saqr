@@ -1,5 +1,7 @@
 # Saqr architecture
 
+**Current post-merge authority:** [Closeout status and exact publication identities](refactor-closeout.json) records the completed bounded acceptance and merged source. Dated checkpoint, candidate and pending-publication statements below retain their event-time meaning; they are not the current gate status. This C01–C06 correction remains a local candidate pending user acceptance.
+
 ## v0.10 publication projection and retained authority
 
 The [adopted manuscript](reference/fall-2026-successor-v0.10/proposal.txt) remains byte-identical. The [publication record](exports/fall-2026-successor-v0.10/EXPORT.json) binds its native reader, exact PDF, actual page count and explicit publication receipt. Pre-adoption statements and dated candidate sections remain historical; the later acceptance/source/publication records govern their distinct scopes. The original 19-page PDF and frozen academic methods remain unchanged. This source/publication alignment grants no runtime cutover, study, supplier or institutional operating authority. A running older asset/catalog instance remains unpromoted until separately authorized.

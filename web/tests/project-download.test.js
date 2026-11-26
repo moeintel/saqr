@@ -24,7 +24,7 @@ function harness(){
   vm.runInContext(source,context);
   const click=()=>context.window.testDownload({target:{closest:()=>button}});
   const settle=(index,text='%PDF-1.7')=>requests[index].resolve({ok:true,arrayBuffer:async()=>new TextEncoder().encode(text).buffer});
-  return {button,label,status,requests,downloads,click,settle,switchTo:panel=>context.window.testContext(root,panel)};
+  return {assignmentDownload:context.window.MAAI_PROJECT_WORKSPACE.assignmentDownload,button,label,status,requests,downloads,click,settle,switchTo:panel=>context.window.testContext(root,panel)};
 }
 
 test('late Assignment download retains its filename and cannot overwrite another tab controls',async()=>{
@@ -45,4 +45,39 @@ test('invalid PDF keeps a visible retry state; retry downloads the same document
   assert.match(h.label.textContent,/Retry/);assert.equal(h.button.disabled,false);
   pending=h.click();h.settle(1);await pending;
   assert.deepEqual(h.downloads,['assignment.pdf']);assert.equal(h.status.textContent,'PDF download started.');
+});
+
+test('NLP toolbar exposes the real historical PDF edition without changing current proposal downloads',()=>{
+  const h=harness(),pdf=h.assignmentDownload('nlp-proposal');
+  assert.equal(pdf.visibleLabel,'Historical October PDF');
+  assert.equal(pdf.label,'Download historical October Applied NLP PDF');
+  assert.match(pdf.title,/October photography/);assert.match(pdf.title,/No approved current R6 PDF exists/);
+  assert.match(pdf.href,/harness-executive-control-nlp\.pdf$/);
+  const boot=readFileSync(new URL('../src/ai-project/boot.js',import.meta.url),'utf8');
+  const start=boot.indexOf('function mountSectionDownload(section)'),end=boot.indexOf('function controlsNotice(',start);
+  let actual,oldRemoved=0;
+  const controls={querySelector:()=>({remove(){oldRemoved++;}}),prepend(anchor){actual=anchor;}};
+  const context=vm.createContext({workspace:{assignmentDownload:h.assignmentDownload},controlsHost:{querySelector:()=>controls},
+    document:{createElement:tag=>({tag,attributes:{},children:[],setAttribute(k,v){this.attributes[k]=v;},append(node){this.children.push(node);}})},renderFamilyIcon:()=>'<svg></svg>'});
+  vm.runInContext(boot.slice(start,end),context);
+  vm.runInContext("mountSectionDownload('nlp-proposal')",context);
+  assert.equal(actual.children[0].textContent,'Historical October PDF');
+  assert.equal(actual.attributes['aria-label'],pdf.label);assert.equal(actual.title,pdf.title);
+  assert.equal(actual.href,pdf.href);assert.equal(actual.download,pdf.filename);
+  for(const section of ['implementation','assignment-2']){
+    vm.runInContext(`mountSectionDownload('${section}')`,context);
+    assert.equal(actual.children[0].textContent,'Download PDF');
+    assert.match(actual.href,/fall-2026-successor-v0\.10\/saqr-fall-2026-v0\.10\.pdf$/);
+    assert.doesNotMatch(actual.title,/October/);
+  }
+  assert.equal(oldRemoved,3);
+});
+
+test('current NLP checklist preserves the R6 source and distinguishes missing approved export',()=>{
+  const checklist=readFileSync(new URL('../../docs/assessments/applied_nlp/requirements-checklist.md',import.meta.url),'utf8');
+  assert.match(checklist,/Adopted 17 November R6 proposal and native reader/);
+  assert.match(checklist,/October photography PDF is historical/);
+  assert.match(checklist,/No approved current R6 PDF exists/);
+  assert.match(checklist,/four official headings|five official headings/i);
+  assert.match(checklist,/Four-way retrieval/);
 });

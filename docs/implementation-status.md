@@ -1,5 +1,7 @@
 # Saqr implementation status
 
+**Current post-merge authority:** [Closeout status and exact publication identities](refactor-closeout.json) records the completed bounded acceptance and merged source. Dated checkpoint, candidate and pending-publication statements below retain their event-time meaning; they are not the current gate status. This C01–C06 correction remains a local candidate pending user acceptance.
+
 ## v0.10 publication projection and retained authority
 
 The [adopted manuscript](reference/fall-2026-successor-v0.10/proposal.txt) remains byte-identical. The [publication record](exports/fall-2026-successor-v0.10/EXPORT.json) binds its native reader, exact PDF, actual page count and explicit publication receipt. Pre-adoption statements and dated candidate sections remain historical; the later acceptance/source/publication records govern their distinct scopes. The original 19-page PDF and frozen academic methods remain unchanged. This source/publication alignment grants no runtime cutover, study, supplier or institutional operating authority. A running older asset/catalog instance remains unpromoted until separately authorized.
@@ -438,6 +440,8 @@ The local 4363 release was upgraded after a checked SQLite, document, mailbox an
 ## Assignment 2 compact reader · 3 November 2026
 
 The separate technical architecture now has a 14-page editable preview, reduced from the 19-page export by tighter spacing, column allocation and pagination, with required prose, table rows and all six diagrams preserved. AI Project has a sixth **Assignment 2** tile with a native scoped reader and local evidence link. Verification is recorded in the [bounded UI/layout record](history/governance/assignment-2-proposal-style-2026-11-03/VERIFICATION.json). The user-authorized handoff integrated these reader assets into the existing private app on **127.0.0.1:4363**, preserving the other agent’s scoring release and private state. Both tiles, all 14 pages and annex navigation were browser-verified there. No revised PDF, proposal modification or new AI/source/supplier activity is included.
+
+Historical citation custody: the linked 3 November Assignment #2 verification was recovered byte-for-byte from retained Git commit `c1e4a1622c65f4b1d543b38403c4659878d0c69a` at the same history path, SHA-256 `79edfe4ef3a4d37b2578696d7726dafdfc53399dedebe29e385e757f82311e14`. It verifies the historical 14-page edition, not the current v0.10 publication; recovery creates no new verification or release approval.
 
 
 ## Proportional desktop layout · 8 November 2026
@@ -1063,7 +1067,7 @@ The historical [five-role acceptance matrix](reviews/2026-10-23-whole-system-aud
 ## Authority and scope
 
 - Proposal: **Saqr Fall 2026 Final Proposal**, including the architecture annex. Submission and faculty acceptance remain unconfirmed.
-- Production: the Fall 2026 final PDF is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the proposal and annex. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
+- Production: the adopted v0.10 manuscript and 26-page publication are current editorial/product authority; the original Fall 2026 final PDF retains its frozen academic scope. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the proposal and annex. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
 - Featured local demo: two fictional R6 Scholar research robot arms, with delivery and commissioning in Abu Dhabi. The formal study scope is in the locked proposal. The separately governed discovery pilot has its own configured coverage.
 - Local retrieval: hybrid and TinyBERT were enabled by separate trial approval. Checked-in examples remain BM25/off. Independent promotion is pending.
 - The 616 private Needs review suppliers and 2,414 imported records/grants were unchanged in the last trial. No new crawling, messages, purchases or executed handover occurred in it.

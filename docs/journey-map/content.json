@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "Saqr — technical sourcing journey",
-  "date": "2026-11-03",
+  "date": "2026-11-26",
   "audience": "Faculty and technical reviewers",
   "role_flow": [
     "lead",
@@ -24,7 +24,7 @@
       "features": [
         [
           "Brief and versioned requirements",
-          "Persist the original goal, selected documents, source-linked proposed facts, buyer context and unknowns. The buyer confirms supplier conditions through version-bound commands."
+          "Persist the original goal, selected documents, source-linked proposed facts, buyer context and unknowns. The buyer confirms supplier conditions through version-bound commands. Exact Money keeps amount, currency, basis, operator and tolerance together; missing currency remains unresolved."
         ],
         [
           "Finite coordination",
@@ -92,6 +92,10 @@
         [
           "Refresh and handoff",
           "Publish admitted source records to the index; explicitly refresh/re-query research. Every admitted collection item needs inspection. Changed findings invalidate review. Partial findings and supplier-only questions remain visible; reviewed publication rechecks current rights and versions atomically."
+        ],
+        [
+          "Money screening boundary",
+          "Expected currency is a read-only case/requirement/version-bound annotation. Research Money screening remains Unknown with exclusion_applied=false; buyer currency never establishes supplier currency."
         ]
       ],
       "boundary": "A new index timestamp is not a source observation date. Local ranking, source counts and a successful review do not prove supplier truth or independent quality. Unknown buyer details block dependent claims, not all saved-record exploration.",
@@ -101,7 +105,8 @@
         "backend/src/saqr/workflows/hybrid_retrieval.py",
         "backend/src/saqr/workflows/reranking.py",
         "backend/src/saqr/workflows/supplier_collection.py",
-        "backend/src/saqr/storage/supplier_index.py"
+        "backend/src/saqr/storage/supplier_index.py",
+        "backend/src/saqr/workflows/research_requirements.py"
       ]
     },
     "qualification": {
@@ -115,7 +120,7 @@
         ],
         [
           "Exact provenance and meaning",
-          "Retain requirement keys, supplier identity, source/evidence references, full conditions, quantity, unit, scope and applicable validity. Buyer requirements do not establish supplier capability."
+          "Retain requirement keys, supplier identity, source/evidence references, full conditions, quantity, unit, scope and applicable validity. Buyer requirements do not establish supplier capability. Money requires the governing retained original, not a cropped excerpt; unsupported source conditions or precision remain Unknown."
         ],
         [
           "Current publication",
@@ -131,7 +136,10 @@
         "backend/src/saqr/contracts/agent_roles.json",
         "backend/src/saqr/agents/qualification.py",
         "backend/src/saqr/workflows/case_flow.py",
-        "backend/src/saqr/storage/document_coverage.py"
+        "backend/src/saqr/storage/document_coverage.py",
+        "backend/src/saqr/contracts/money.py",
+        "backend/src/saqr/language/matching/facts.py",
+        "backend/src/saqr/storage/repository.py"
       ]
     },
     "supplier_engagement": {
@@ -167,11 +175,11 @@
       "features": [
         [
           "Source-bound offer extraction",
-          "Retain full text and revisions. Validate quantities, units, scope, currencies, charges, conditions and validity/expiry. Conflicts require explicit review/supersession; no fuzzy numeric repair or implicit currency conversion."
+          "Retain full text and revisions. Validate quantities, units, scope, currencies, charges, conditions and validity/expiry. Conflicts require explicit review/supersession; no fuzzy numeric repair or implicit currency conversion. Complete retained document or audited-message authority also governs ordinary quotation applicability; unresolved conditions cannot authorize the displayed price."
         ],
         [
           "Deterministic comparison",
-          "Use exact decimal arithmetic for supported quantities, rates, applicable charges and stated tax. Missing costs stay unknown. Mandatory gates precede preferences and commercial ranking."
+          "Use exact decimal arithmetic for supported quantities, rates, applicable charges and stated tax. Missing costs stay unknown. Mandatory gates precede preferences and commercial ranking. Unresolved mandatory lifecycle or applicability costs block a supported recommendation; ranking cannot bypass the hold. Existing formulas and intended final cent rounding remain separate from exact input/presentation."
         ],
         [
           "Optional reviewed tender matrix",
@@ -183,7 +191,7 @@
         ],
         [
           "Fresh recommendation basis",
-          "Bind results to current requirements, evidence, permissions and evaluation time. Changed sources, replies, requirements, rights or time-only expiry invalidate dependent packages. Quoted, accepted and paid prices remain distinct."
+          "Bind results to current requirements, evidence, permissions and evaluation time. Changed sources, replies, requirements, rights or time-only expiry invalidate dependent packages. Quoted, negotiated, contracted and paid prices remain distinct."
         ]
       ],
       "boundary": "Return a supported comparison or an explained incomplete/HOLD outcome. A cheap offer, advisory reply or saved package cannot authorize an award or prove realized savings.",
@@ -232,16 +240,20 @@
       "body": "The private directory retains 157 fields across eight contracts, with native case/directory rights and controlled imports; broad ERP integration is outside the initial scope. SQLite and protected source files retain identities, documents, exact passages/source dates, evidence, requirement/authority versions, messages/outbox, offer revisions, decisions and usage. Material changes invalidate dependent work; original and superseded records remain inspectable.",
       "sources": [
         "backend/src/saqr/storage/repository.py",
-        "backend/src/saqr/storage/database.py"
+        "backend/src/saqr/storage/database.py",
+        "backend/src/saqr/storage/directory.py"
       ]
     },
     {
       "title": "One shared Model Service",
-      "body": "AccountedModelService separates language interpretation/drafting/review from deterministic controls. Reserve before transport; validate typed output and exact source identities. Metadata-only durable receipts preserve known/unknown usage. One configured runtime model is the initial design; optional local encoders/scorers share replaceable boundaries. The local reference IFM/K2-Horizon-375B-A23B configuration does not prove served revision, licence, suitability or capacity.",
+      "body": "AccountedModelService separates language interpretation/drafting/review from deterministic controls. Reserve before transport; validate typed output and exact source identities. Metadata-only durable receipts preserve known/unknown usage. Optional local encoders/scorers share replaceable boundaries. The configured IFM/K2-Horizon-375B-A23B reference is not an attested served revision or evidence of capacity. The separately approved Production target is MoVA 36B in BF16 on two same-host A100 80 GB GPUs through Dynamo/vLLM; hardware, integration and measured serving remain unverified. The Applied NLP model requirement and frozen methods remain independently governed.",
       "sources": [
         "backend/src/saqr/model_service/service.py",
         "backend/src/saqr/model_service/reranking.py",
-        "backend/src/saqr/controls/provider_data.py"
+        "backend/src/saqr/controls/provider_data.py",
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "docs/assessments/applied_nlp/proposal-draft.md",
+        "docs/reference/fall-2026-successor-v0.10/proposal.txt"
       ]
     },
     {
@@ -264,27 +276,43 @@
     },
     {
       "title": "Baseline retrieval envelope",
-      "body": "Master §B.3 preserves 20 candidates/channel, RRF60, eight records/pool, six tool sources, five default model passages and a 25 KiB prompt limit. These count records, not suppliers; separate task-specific Brief/advisory envelopes do not remove retrieval/source gates. Public/private caches are separate. Optional unavailable, stale, partial or corrupt vector/scorer paths fall back per pool with visible reasons; permission changes stop work. No startup/query downloads or hidden hosted vector service.",
+      "body": "The historical Master §B.3 records the baseline retrieval envelope. Current code retains 20 candidates/channel, RRF60, eight records/pool, six tool sources and five default model passages; these count records, not suppliers. Current IFM Research uses high-effort intake and streamed delivery, 128,000-byte supplier draft/correction prompts and a 64,000-byte direct-review envelope; bounded section/joint review and other providers retain their existing 25,000-byte envelopes. These task-specific limits do not waive evidence or source gates. Public/private caches stay separate. Unavailable, stale, partial or corrupt vector/scorer paths use whole-pool keyword fallback with visible reasons; permission changes stop work. No startup/query downloads or hidden hosted vector service.",
       "sources": [
         "backend/src/saqr/workflows/hybrid_retrieval.py",
         "backend/src/saqr/workflows/reranking.py",
-        "backend/src/saqr/storage/vector_index.py"
+        "backend/src/saqr/storage/vector_index.py",
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "backend/src/saqr/workflows/market_research.py"
       ]
     },
     {
       "title": "Workers, accounting and recovery",
-      "body": "The API and case worker share persistent state. Explicit research, finite collection and retrieval modes have separate ownership; collection/retrieval branch before constructing case/model/mailbox services. Preserve original deadlines, leases, usage and failed/uncertain attempts. Drain every relevant writer and prove owner exit before a consistent application backup; rehearse restoration on an isolated copy. Reconciliation never implies automatic resend, allowance reset or rollback over newer accounting.",
+      "body": "The API and case worker share persistent state. Explicit research, finite collection and retrieval modes have separate ownership; collection/retrieval branch before constructing case/model/mailbox services. Preserve original deadlines, leases, usage and failed/uncertain attempts. Drain every relevant writer and prove owner exit before a consistent application backup; rehearse restoration on an isolated copy. Reconciliation never implies automatic resend, allowance reset or rollback over newer accounting. R5 operating AED uses its own exact policy and six-place ceiling for model charges, not commercial cent rounding. Missing/invalid usage stays reserved; an old writable binary cannot safely resume after successor monetary/accounting writes. Use successor-capable inspection and lossless roll-forward, never historical repricing.",
       "sources": [
         "backend/src/saqr/worker.py",
         "backend/src/saqr/controls/shutdown.py",
-        "backend/src/saqr/model_service/service.py"
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/controls/budget.py",
+        "backend/src/saqr/storage/model_usage.py"
+      ]
+    },
+    {
+      "title": "Exact financial meaning and bounded source authority",
+      "body": "Money carries exact decimal-string amount, currency, basis, operator and tolerance across supported input, API, Brief, evidence and display paths. Missing currency stays unresolved. Document Money admits at most 100 characters and 28 meaningful digits for supported native use; unsupported precision fails to Unknown/HOLD, never rounded admission. Governing complete original context, case/supplier/subject/version/permission bindings and the Money-specific controls fingerprint are rechecked at admission and evaluation. Cropped prices, hidden conditions and mismatched retained representations have no financial authority. Existing AED total purchase-cap proof and its two-decimal guard remain distinct. Directory financial strings, commercial arithmetic/final cents and the separate operating-AED policy are different finite domains. Existing offers/history do not implement future commodity or pricing intelligence.",
+      "sources": [
+        "backend/src/saqr/contracts/money.py",
+        "backend/src/saqr/storage/working_brief.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/storage/directory.py",
+        "backend/src/saqr/agents/commercial_analysis.py",
+        "backend/src/saqr/controls/budget.py"
       ]
     }
   ],
   "evidence": [
     [
-      "Implemented/local engineering evidence",
-      "Phase 1 is a desktop service, initially focused on Marketing & Media with bounded event-photography rehearsals; menu availability does not validate fourteen markets. Persistent cases, controlled specialist capabilities, source/authority/accounting guards, deterministic commercial controls, sandbox/manual exchange paths and executable study adapters have local engineering evidence. Exact dated results are owned by Implementation status."
+      "Accepted bounded offline software",
+      "Main 023eee74604645966c9115948aa8fbf453d86629 includes accepted Gate08 checkpoint c3c8b5a0d6375ff558c65ef46f765d53012d76c0 and the Gate09/G-F publication. The demonstrated P1, R1, Directory, R5, B1/B2, C1 and navigation corrections have bounded engineering acceptance. Earlier Marketing/Media and event-photography rehearsals remain historical trials, not validation of fourteen markets, supplier truth or current independent research. This post-merge-r2 explainer is a local correction candidate pending user acceptance."
     ],
     [
       "Optional and gated",
@@ -301,6 +329,10 @@
     [
       "Separate assessments and later work",
       "Applied NLP retains its own adopted proposal/protocol, data/label custody and independent evaluation. The 98-topic course map is preserved. Live Outlook engagement and approved notices, tested knowledge reuse and separately resourced specialization/training are Phase 2. GPU serving experiments need their own approved finite resources. Submission and faculty acceptance are unconfirmed."
+    ],
+    [
+      "Current publication and independent gates",
+      "The adopted v0.10 manuscript and final 26-page PDF are current editorial/product publication. The original 19-page PDF, seven annexes and independently frozen methods remain preserved. G-A, Gate09 and G-F are complete within their accepted scopes; G-C, G-D and G-LIVE remain NO-GO. F33 real-data inventory and F47/F48 commodity/pricing foundations are not started; F25/F49 and live supplier autonomy remain future scope. Current closeout status links exact source/export identities; immutable pending receipts retain their event-time meaning."
     ]
   ],
   "crosswalk": [
@@ -321,6 +353,10 @@
       ],
       "sources": [
         "backend/src/saqr/contracts/agent_roles.json"
+      ],
+      "current_sections": [
+        "3.2 Four roles and five capabilities",
+        "4.1 Core architecture"
       ]
     },
     {
@@ -335,6 +371,10 @@
       "sources": [
         "backend/src/saqr/storage/working_brief.py",
         "backend/src/saqr/storage/document_coverage.py"
+      ],
+      "current_sections": [
+        "4.1 Core architecture",
+        "8. Security, Authority and Data Protection"
       ]
     },
     {
@@ -348,6 +388,9 @@
       "sources": [
         "backend/src/saqr/workflows/research_order.py",
         "backend/src/saqr/storage/supplier_index.py"
+      ],
+      "current_sections": [
+        "4.3 NLP and evidence retrieval"
       ]
     },
     {
@@ -362,6 +405,10 @@
       "sources": [
         "backend/src/saqr/workflows/supplier_collection.py",
         "backend/src/saqr/worker.py"
+      ],
+      "current_sections": [
+        "4.3 NLP and evidence retrieval",
+        "8. Security, Authority and Data Protection"
       ]
     },
     {
@@ -376,6 +423,9 @@
       "sources": [
         "backend/src/saqr/workflows/hybrid_retrieval.py",
         "backend/src/saqr/workflows/reranking.py"
+      ],
+      "current_sections": [
+        "4.3 NLP and evidence retrieval"
       ]
     },
     {
@@ -391,6 +441,10 @@
       "sources": [
         "backend/src/saqr/workflows/research_methods.py",
         "backend/src/saqr/workflows/case_flow.py"
+      ],
+      "current_sections": [
+        "4.3 NLP and evidence retrieval",
+        "8. Security, Authority and Data Protection"
       ]
     },
     {
@@ -404,6 +458,10 @@
       ],
       "sources": [
         "backend/src/saqr/agents/qualification.py"
+      ],
+      "current_sections": [
+        "3.2 Four roles and five capabilities",
+        "7.2 Key acceptance requirements"
       ]
     },
     {
@@ -420,6 +478,10 @@
         "backend/src/saqr/workflows/lead_decision.py",
         "backend/src/saqr/workflows/coordination_acc.py",
         "backend/src/saqr/context/controller.py"
+      ],
+      "current_sections": [
+        "4.1 Core architecture",
+        "6.2 B. AI in Production | MAAI7501"
       ]
     },
     {
@@ -435,6 +497,9 @@
       "sources": [
         "backend/src/saqr/workflows/outbox.py",
         "backend/src/saqr/integrations/mailbox/sandbox.py"
+      ],
+      "current_sections": [
+        "5.1 Autonomous supplier engagement"
       ]
     },
     {
@@ -448,7 +513,14 @@
       ],
       "sources": [
         "backend/src/saqr/language/extraction/commercial.py",
-        "backend/src/saqr/agents/commercial_comparison.py"
+        "backend/src/saqr/agents/commercial_comparison.py",
+        "backend/src/saqr/contracts/money.py",
+        "backend/src/saqr/storage/working_brief.py",
+        "backend/src/saqr/controls/budget.py"
+      ],
+      "current_sections": [
+        "3.2 Four roles and five capabilities",
+        "7.2 Key acceptance requirements"
       ]
     },
     {
@@ -463,6 +535,9 @@
       "sources": [
         "backend/src/saqr/controls/mandate.py",
         "backend/src/saqr/workflows/action_readiness.py"
+      ],
+      "current_sections": [
+        "8. Security, Authority and Data Protection"
       ]
     },
     {
@@ -481,6 +556,10 @@
       "sources": [
         "backend/src/saqr/model_service/service.py",
         "backend/src/saqr/controls/provider_data.py"
+      ],
+      "current_sections": [
+        "4.4 Model serving",
+        "8. Security, Authority and Data Protection"
       ]
     },
     {
@@ -496,6 +575,10 @@
       "sources": [
         "backend/src/saqr/storage/database.py",
         "backend/src/saqr/controls/shutdown.py"
+      ],
+      "current_sections": [
+        "4.1 Core architecture",
+        "8. Security, Authority and Data Protection"
       ]
     },
     {
@@ -509,7 +592,12 @@
         "buyer"
       ],
       "sources": [
-        "docs/implementation-status.md"
+        "docs/implementation-status.md",
+        "docs/refactor-closeout.json"
+      ],
+      "current_sections": [
+        "6. Academic Research Design",
+        "7. Success Measures and Current Evidence"
       ]
     },
     {
@@ -525,6 +613,10 @@
       "sources": [
         "docs/runbook.md",
         "docs/implementation-status.md"
+      ],
+      "current_sections": [
+        "4.4 Model serving",
+        "9.1 Research budget"
       ]
     },
     {
@@ -540,7 +632,13 @@
         "docs/assessments/applied_nlp/proposal-draft.md",
         "evaluations/nlp/protocol.json",
         "course-map.html"
+      ],
+      "current_sections": [
+        "6.1 A. Applied NLP | MAAI7601",
+        "6.2 B. AI in Production | MAAI7501"
       ]
     }
-  ]
+  ],
+  "edition": "post-merge-r2",
+  "accepted_baseline": "023eee74604645966c9115948aa8fbf453d86629"
 }

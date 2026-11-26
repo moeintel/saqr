@@ -2,7 +2,7 @@
 
 | Requirement or choice | Current evidence | Remaining evidence |
 |---|---|---|
-| One PDF with 1–2 main pages; five official headings in order | Adopted proposal and synchronized two-page A4 copies | Exact LMS-graded file and final submission remain unverified |
+| One PDF with 1–2 main pages; five official headings in order | Adopted 17 November R6 proposal and native reader; the preserved two-page October photography PDF is historical | No approved current R6 PDF exists; a new export needs separate approval. Exact LMS-graded file and final submission remain unverified |
 | Explicit models, data and reusable component | Four-way retrieval, configured IFM/K2-Horizon-375B-A23B, permitted historical/public sources, new-request input path | Served revision/attestation, actual permitted inventory |
 | Retrieval quality | Frozen supplier recall@8 and nDCG@8 protocol; existing native comparison tools | Independent full-pool relevance grades and sealed held-out run |
 | Condition understanding | Same-model optional-citation projection, one-to-one human matches, family F1 and source diagnostics | Actual extraction sample/target, independent guide pilot and labels |

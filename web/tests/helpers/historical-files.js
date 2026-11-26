@@ -76,6 +76,8 @@ const explorePredecessors={
   'backend/src/saqr/integrations/search/reader.py': {file:'docs/history/governance/explore-4363/before/backend/src/saqr/integrations/search/reader.py.gz',sha256:'988883bc9ee2d153061b04d116a9b94775b475c2bcbc3b88cd8e4277c2ad9768',gzip:true},
 };
 const retainedInputs={
+  // C04 changes export identification only; dated adoption tests retain original checklist bytes.
+  'docs/assessments/applied_nlp/requirements-checklist.md': {file:'web/tests/fixtures/post-merge-nlp-checklist-predecessor.md.gz',sha256:'a461c516df08c361f70a84e2b885010ab9f4d39eb5f5f346a295f1eaa827fa44',gzip:true},
   // Only dated deployment-guide assertions retain the pre-R5 exact bytes.
   'deploy/README.md': {file:'web/tests/fixtures/r5-deploy-readme-predecessor.md.gz',sha256:'63554fde6b894fe2924de3021b07fbc5e016591d74cbbe317cb83c55f0343f89',gzip:true},
   // R5 changes the live reader; dated evidence retains its original exact bytes.

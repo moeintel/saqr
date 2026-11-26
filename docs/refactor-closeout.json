@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "recorded_on": "2026-11-26",
+  "kind": "Current post-merge status projection; not a replacement approval or research protocol",
+  "accepted_software": {
+    "main_commit": "023eee74604645966c9115948aa8fbf453d86629",
+    "tree": "4760d3c406f13e379f70a3eb7ecb758d5c4625c4",
+    "pull_request": "https://github.com/moeintel/saqr/pull/169",
+    "integration_commit": "47f671210fcf49da1e2f03a893fb218b11b412a3",
+    "gate08_checkpoint": "c3c8b5a0d6375ff558c65ef46f765d53012d76c0",
+    "source_test_manifest": "503028cedc7a28e9e5e4b18cccf100e530555811f093dee08af8753c424c4274",
+    "scope": "User-accepted bounded offline core and completed controlled Git integration; no operational or academic acceptance"
+  },
+  "release_gates": {
+    "G-A": "COMPLETE",
+    "Gate09": "COMPLETE",
+    "G-F": "COMPLETE",
+    "G-C": "NO-GO",
+    "G-D": "NO-GO",
+    "G-LIVE": "NO-GO"
+  },
+  "closeout_authority": {
+    "decision": "SAQR | Final Refactor Closure, Git Push and Merge, section 6; reaffirmed in Post-Merge Consistency Corrections C01–C06",
+    "source_request_sha256": "f7a1efcb82fdc57d698794d4efa5dae50f69a4aeb025f48ab652868f3d59a227",
+    "decision_text": "Only after successful integration and verification: Record G-A, Gate 09 and G-F as COMPLETE within their approved scopes. Preserve G-C, G-D and G-LIVE as NO-GO.",
+    "scope": "G-F completed local publication synchronization, followed by verified merge. No faculty endorsement, remote deployment or live-operation permission. No exact message-authored timestamp is asserted."
+  },
+  "current_editorial_publication": {
+    "version": "v0.10",
+    "pages": 26,
+    "source_blocks": 483,
+    "main_sections": 10,
+    "annexes": 7,
+    "manuscript": {
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+    },
+    "pdf": {
+      "path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf",
+      "sha256": "0cca10997285251f687c3697c8dfcd2645b3564c5c4a061f193c1725e2e9e4ef"
+    },
+    "reader": {
+      "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/proposal.html",
+      "sha256": "ee8cff0dcb3634861d4f6c2030a461b8888ceb9280c4b6361a9f0391b944ba6b"
+    },
+    "export": {
+      "path": "docs/exports/fall-2026-successor-v0.10/EXPORT.json",
+      "sha256": "bbef2559206ca6f2f630e5686c3cf46de963e866356f6aaa4473a389d5bf05c0"
+    }
+  },
+  "historical_event_records": {
+    "source_lock": {
+      "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+      "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb"
+    },
+    "adoption": {
+      "path": "docs/governance/fall-2026-successor-v0.10/APPROVAL.json",
+      "sha256": "727bb6d23046e00e657abb4d7c28da682edc18b40dad2071e792ca95eb82669b"
+    },
+    "publication_authorization": {
+      "path": "docs/governance/fall-2026-successor-v0.10/PUBLICATION_APPROVAL.json",
+      "sha256": "cbc7bf2c77085ee3d1579322c96f437461a4595e1e432ab14b8344dbdcd4c84d"
+    },
+    "original_pdf": {
+      "path": "docs/reference/fall-2026/saqr-fall-2026-final.pdf",
+      "sha256": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8"
+    }
+  },
+  "event_record_semantics": "Immutable adoption, publication and export records retain genuine pending event-time statuses and original hashes. This later status projection records the completed acceptance/integration; it does not rewrite those events or the manuscript.",
+  "correction_candidate": {
+    "scope": "C01–C06 current-facing consistency corrections only",
+    "status": "LOCAL CANDIDATE — USER FINAL ACCEPTANCE PENDING",
+    "accepted_core_changed": false,
+    "meaning": "The accepted main identity above is the predecessor software baseline, not a claim that this uncommitted documentation/UI correction candidate is accepted."
+  },
+  "preserved_limits": [
+    "Independent Applied NLP and Production admission/results remain unaccepted; frozen methods retain separate authority",
+    "Model/GPU access and institutional operations unverified",
+    "F33 real-data inventory and F47/F48 commodity/pricing foundations not started; F25/F49 and live supplier autonomy future scope",
+    "Original 19-page academic source preserved; manuscript historical preparation wording is not current publication status",
+    "No deployment, supplier contact, academic execution, migration or Git promotion follows from this projection"
+  ]
+}

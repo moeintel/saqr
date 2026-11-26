@@ -9,7 +9,10 @@ import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PROPOSAL_LOCK = 'docs/governance/fall-2026-final/SOURCE_LOCK.json'
+PROPOSAL_LOCK = 'docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json'
+ORIGINAL_LOCK = 'docs/governance/fall-2026-final/SOURCE_LOCK.json'
+EXPORT = 'docs/exports/fall-2026-successor-v0.10/EXPORT.json'
+CLOSEOUT = 'docs/refactor-closeout.json'
 MASTER_LOCK = 'docs/governance/reference-v3.1/SOURCE_LOCK.json'
 ROLE_CONTRACT = 'backend/src/saqr/contracts/agent_roles.json'
 STYLE_LOCK = 'docs/design/architecture-style/STYLE_LOCK.json'
@@ -30,7 +33,26 @@ def sources(items):
 def prepare():
     data = json.loads((HERE / 'content.json').read_text(encoding='utf-8'))
     proposal = json.loads((ROOT / PROPOSAL_LOCK).read_text(encoding='utf-8'))
-    assert digest(ROOT / proposal['canonicalPath']) == proposal['canonicalSha256'], 'The approved final PDF bytes changed'
+    assert digest(ROOT / proposal['sourcePath']) == proposal['sourceSha256'], 'The adopted manuscript bytes changed'
+    original = json.loads((ROOT / ORIGINAL_LOCK).read_text(encoding='utf-8'))
+    assert digest(ROOT / original['canonicalPath']) == original['canonicalSha256'], 'The approved final PDF bytes changed'
+    export = json.loads((ROOT / EXPORT).read_text(encoding='utf-8'))
+    assert export['wording_source']['sha256'] == proposal['sourceSha256']
+    publication = export['publication_pdf']
+    assert publication['pages'] == 26 and digest(ROOT / publication['path']) == publication['sha256'], 'Publication identity changed'
+    assert digest(ROOT / proposal['approvalRecord']) == proposal['approval']['sha256'], 'Adoption receipt changed'
+    closeout = json.loads((ROOT / CLOSEOUT).read_text(encoding='utf-8'))
+    assert closeout['accepted_software']['main_commit'] == data['accepted_baseline']
+    assert closeout['current_editorial_publication']['export']['sha256'] == digest(ROOT / EXPORT)
+    assert closeout['release_gates'] == {'G-A':'COMPLETE','Gate09':'COMPLETE','G-F':'COMPLETE','G-C':'NO-GO','G-D':'NO-GO','G-LIVE':'NO-GO'}
+    review = json.loads((HERE / 'SEMANTIC_REVIEW.json').read_text(encoding='utf-8'))
+    assert review['baseline'] == data['accepted_baseline'] and review['edition'] == data['edition']
+    predecessor = json.loads((ROOT / review['predecessor']).read_text(encoding='utf-8'))
+    assert digest(ROOT / predecessor['archive']) == predecessor['sha256'], 'Predecessor custody changed'
+    assert len(review['stale_references_reviewed']) == len({r['path'] for r in review['stale_references_reviewed']}) == 20
+    for row in review['stale_references_reviewed']:
+        assert digest(ROOT / row['path']) == row['successor_source_sha256'], 'Review stale: ' + row['path']
+    current_headings = set((ROOT / proposal['sourcePath']).read_text(encoding='utf-8').splitlines())
     lock = json.loads((ROOT / MASTER_LOCK).read_text(encoding='utf-8'))
     roles = json.loads((ROOT / ROLE_CONTRACT).read_text(encoding='utf-8'))
     style = json.loads((ROOT / STYLE_LOCK).read_text(encoding='utf-8'))
@@ -51,20 +73,21 @@ def prepare():
     assert data['nodes']['buyer']['owner'] is None
     assert roles['roles']['supplier_intelligence'] == ['research', 'qualification']
     headings = {line.lstrip('# ').strip() for line in master_path.read_text(encoding='utf-8').splitlines() if line.startswith('#')}
-    paths = {PROPOSAL_LOCK, proposal['canonicalPath'], MASTER_LOCK, ROLE_CONTRACT, STYLE_LOCK, lock['canonicalPath'], 'docs/architecture.md',
+    paths = {PROPOSAL_LOCK, proposal['sourcePath'], proposal['approvalRecord'], ORIGINAL_LOCK, original['canonicalPath'], EXPORT, publication['path'], CLOSEOUT, review['predecessor'], predecessor['archive'], MASTER_LOCK, ROLE_CONTRACT, STYLE_LOCK, lock['canonicalPath'], 'docs/architecture.md',
              'docs/implementation-status.md', 'docs/runbook.md'}
     for node in list(data['nodes'].values()) + data['contracts'] + data['crosswalk']:
         paths.update(node['sources'])
     for row in data['crosswalk']:
         assert set(row['nodes']) <= set(data['nodes'])
         assert set(row['sections']) <= headings, row['sections']
+        assert row['current_sections'] and set(row['current_sections']) <= current_headings, row['current_sections']
     for p in paths:
         assert (ROOT / p).is_file(), f'Missing source: {p}'
     public_text = json.dumps(data)
     for private in ('/Users/', '127.0.0.1', 'OPENAI_API_KEY', 'sk-proj-'):
         assert private not in public_text, f'Private/runtime material: {private}'
     assert not re.search(r'\b(?:case|document|supplier)_[0-9a-f]{16,}\b', public_text), 'Private record identifier'
-    return data, proposal, lock, roles, paths
+    return data, proposal, original, export, lock, roles, paths
 
 
 def make_svg(labels):
@@ -135,7 +158,7 @@ def make_svg(labels):
     text(132,1697,'Offer terms → source validation → eligibility gates → exact cost arithmetic → comparison',21)
     text(132,1732,'Quantity × rate + applicable charges / stated tax; preserve scope, currency and validity.',20)
     text(132,1765,'Qualified-supplier minimum and comparable-offer minimum remain independent.',20)
-    text(132,1799,'Missing terms → Incomplete / HOLD. Quoted, accepted and paid amounts stay distinct.',18,'#6d6b67')
+    text(132,1799,'Missing terms → HOLD. Quoted, negotiated, contracted and paid prices stay distinct.',18,'#6d6b67')
     add('</g>');arrow('M96 1710H57V1440H96');text(35,1580,'Unresolved supplier terms → Engagement',14,'#6d6b67',400,'middle','transform="rotate(-90 35 1580)"')
     arrow('M620 1824V1860')
     button('buyer','Buyer decision and return paths');rect(140,1872,960,145,'#89651f')
@@ -162,21 +185,27 @@ def make_svg(labels):
 
 
 def outputs():
-    data,proposal,lock,roles,paths=prepare();svg=make_svg(roles['labels'])
-    pdf = escaped('../../' + proposal['canonicalPath'])
+    data,proposal,original,export,lock,roles,paths=prepare();svg=make_svg(roles['labels'])
+    pdf = escaped('../../' + export['publication_pdf']['path'])
+    manuscript = escaped('../../' + proposal['sourcePath'])
+    original_pdf = escaped('../../' + original['canonicalPath'])
     role_nav=''.join(f'<a href="#{k}" data-select="{k}">{escaped(roles["labels"][k])}</a>' for k in data['role_flow'])
     contracts=''.join(f'<article class="contract"><h3>{escaped(x["title"])}</h3><p>{escaped(x["body"])}</p>{sources(x["sources"])}</article>' for x in data['contracts'])
-    cross=''.join('<tr><th scope="row">'+escaped(x['topic'])+'</th><td>'+ '<br>'.join(f'<a href="../reference/{Path(lock["canonicalPath"]).name}#{anchor(s)}">{escaped(s)}</a>' for s in x['sections'])+'</td><td>'+sources(x['sources'])+'</td></tr>' for x in data['crosswalk'])
+    cross=''.join('<tr><th scope="row">'+escaped(x['topic'])+'</th><td>'+ '<br>'.join(f'<a href="{manuscript}">{escaped(s)}</a>' for s in x['current_sections'])+'</td><td>'+ '<br>'.join(f'<a href="../reference/{Path(lock["canonicalPath"]).name}#{anchor(s)}">{escaped(s)}</a>' for s in x['sections'])+'</td><td>'+sources(x['sources'])+'</td></tr>' for x in data['crosswalk'])
     evidence=''.join(f'<article><h3>{escaped(t)}</h3><p>{escaped(b)}</p></article>' for t,b in data['evidence'])
     embedded=json.dumps({'nodes':data['nodes'],'labels':roles['labels']},ensure_ascii=False).replace('</','<\\/')
-    page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escaped(data['title'])}</title><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#journey">Skip to journey</a><header><div class="meta">SAQR / FACULTY EXPLAINER / {data['date']}</div><h1>One case. Four roles. Five capabilities.</h1><p>Research and Qualification are two tools <strong>inside Supplier Intelligence</strong>. One shared Model Service; the buyer retains commercial authority.</p><div class="badges"><span>FALL 2026 FINAL PROPOSAL</span><span>IMPLEMENTATION ≠ INDEPENDENT QUALITY</span><span>LIVE ENGAGEMENT: PHASE 2</span></div></header><nav class="section-nav" aria-label="Document sections"><a href="#journey">Journey map</a><a href="#contracts">Technical contracts</a><a href="#alignment">Proposal crosswalk</a><a href="#evidence">Evidence & limits</a></nav><main><section id="journey" aria-labelledby="journey-heading"><div class="section-head"><div><div class="meta">TYPICAL JOURNEY · DIRECT SPECIALIST ENTRY REMAINS AVAILABLE</div><h2 id="journey-heading">The four-role workflow</h2></div><a href="map.svg">Open editable SVG ↗</a></div><div class="role-nav" aria-label="Select a role">{role_nav}</div><div class="map-layout"><div class="diagram">{svg}</div><aside id="explanation" aria-live="polite"><div class="meta" id="owner"></div><h2 id="node-heading"></h2><p id="purpose"></p><div id="features"></div><div class="boundary"><strong>Boundary</strong><p id="boundary"></p></div><h3>Implementation references</h3><div id="node-sources"></div></aside></div></section><section id="contracts"><div class="meta">NATIVE CHECKS / SOURCE AND EXECUTION CONTRACTS</div><h2>Technical contracts across the journey</h2><p>Language models interpret and propose. Native code retains permissions, version checks, arithmetic, mandatory conditions, execution and accounting. Ordinary advisory chat has schema/citation/currentness checks; complete material-claim support review is a separate Research/Lead contract.</p><div class="contracts">{contracts}</div></section><section id="alignment"><div class="meta">AUTHORITY / TRACEABILITY</div><h2>Proposal and technical crosswalk</h2><p>Use the <a href="{pdf}">locked 19-page Final Proposal</a> for scope and the <a href="{pdf}#page=13">architecture annex</a> for the Production target. The {len(data['crosswalk'])} rows cite preserved Master v3.1 technical detail and implementation sources. <a href="SOURCE.json">Pinned source manifest</a> · <a href="README.md">Rebuild and review instructions</a>.</p><div class="hash"><span>FINAL PROPOSAL SHA-256</span><code>{proposal['canonicalSha256']}</code></div><div class="table-scroll"><table><thead><tr><th>Journey / control topic</th><th>Historical Master v3.1 sections</th><th>Implementation / evidence owner</th></tr></thead><tbody>{cross}</tbody></table></div></section><section id="evidence"><div class="meta">ENGINEERING EVIDENCE / RESEARCH AND RELEASE GATES</div><h2>What the diagram does and does not establish</h2><div class="evidence">{evidence}</div><p>Use <a href="../implementation-status.md">Implementation status</a> for exact dated results, <a href="../architecture.md">Architecture</a> for the full current implementation, and <a href="../runbook.md">Runbook</a> for operation. Original proposals, source locks, protocols, exports and course choices remain preserved.</p></section></main><footer>Four role labels and capability ownership come from <code>{ROLE_CONTRACT}</code>. The final PDF, historical crosswalk and locked architecture style are verified during build. This page includes no private case snapshot, credentials, live endpoint or activation control. Opening it grants no processing, acquisition, sending, study, purchase or deployment authority.</footer><script type="application/json" id="journey-data">{embedded}</script><script src="journey.js"></script></body></html>'''
-    manifest={'version':1,'date':data['date'],'purpose':'Public professor-facing derived implementation journey; no private case snapshot',
-              'proposal':{'path':proposal['canonicalPath'],'sha256':proposal['canonicalSha256'],'pages':proposal['pages']},
+    page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escaped(data['title'])}</title><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#journey">Skip to journey</a><header><div class="meta">SAQR / FACULTY EXPLAINER / {data['date']}</div><h1>One case. Four roles. Five capabilities.</h1><p>Research and Qualification are two tools <strong>inside Supplier Intelligence</strong>. One shared Model Service; the buyer retains commercial authority.</p><div class="badges"><span>v0.10 · 26-PAGE EDITORIAL PUBLICATION</span><span>IMPLEMENTATION ≠ INDEPENDENT QUALITY</span><span>LIVE ENGAGEMENT: PHASE 2</span></div></header><nav class="section-nav" aria-label="Document sections"><a href="#journey">Journey map</a><a href="#contracts">Technical contracts</a><a href="#alignment">Proposal crosswalk</a><a href="#evidence">Evidence & limits</a></nav><main><section id="journey" aria-labelledby="journey-heading"><div class="section-head"><div><div class="meta">TYPICAL JOURNEY · DIRECT SPECIALIST ENTRY REMAINS AVAILABLE</div><h2 id="journey-heading">The four-role workflow</h2></div><a href="map.svg">Open editable SVG ↗</a></div><div class="role-nav" aria-label="Select a role">{role_nav}</div><div class="map-layout"><div class="diagram">{svg}</div><aside id="explanation" aria-live="polite"><div class="meta" id="owner"></div><h2 id="node-heading"></h2><p id="purpose"></p><div id="features"></div><div class="boundary"><strong>Boundary</strong><p id="boundary"></p></div><h3>Implementation references</h3><div id="node-sources"></div></aside></div></section><section id="contracts"><div class="meta">NATIVE CHECKS / SOURCE AND EXECUTION CONTRACTS</div><h2>Technical contracts across the journey</h2><p>Language models interpret and propose. Native code retains permissions, version checks, arithmetic, mandatory conditions, execution and accounting. Ordinary advisory chat has schema/citation/currentness checks; complete material-claim support review is a separate Research/Lead contract.</p><div class="contracts">{contracts}</div></section><section id="alignment"><div class="meta">AUTHORITY / TRACEABILITY</div><h2>Proposal and technical crosswalk</h2><p>Use the <a href="{manuscript}">adopted v0.10 manuscript</a> and <a href="{pdf}">26-page publication</a> for current editorial/product scope. The <a href="{original_pdf}">original locked 19-page proposal</a> retains its independently frozen academic authority. The {len(data['crosswalk'])} rows connect current proposal sections, preserved Master v3.1 historical detail and actual implementation. <a href="../refactor-closeout.json">Current closeout status</a> · <a href="SEMANTIC_REVIEW.json">20-source semantic review</a>. <a href="SOURCE.json">Pinned source manifest</a> · <a href="README.md">Rebuild and review instructions</a>.</p><div class="hash"><span>ADOPTED MANUSCRIPT SHA-256</span><code>{proposal['sourceSha256']}</code></div><div class="table-scroll"><table><thead><tr><th>Journey / control topic</th><th>Current v0.10 sections</th><th>Historical Master v3.1 sections</th><th>Implementation / evidence owner</th></tr></thead><tbody>{cross}</tbody></table></div></section><section id="evidence"><div class="meta">ENGINEERING EVIDENCE / RESEARCH AND RELEASE GATES</div><h2>What the diagram does and does not establish</h2><div class="evidence">{evidence}</div><p>Use <a href="../implementation-status.md">Implementation status</a> for exact dated results, <a href="../architecture.md">Architecture</a> for the full current implementation, and <a href="../runbook.md">Runbook</a> for operation. Original proposals, source locks, protocols, exports and course choices remain preserved.</p></section></main><footer>Four role labels and capability ownership come from <code>{ROLE_CONTRACT}</code>. The adopted manuscript, current PDF, preserved original, semantic review, historical crosswalk and locked architecture style are verified during build. This post-merge-r2 documentation candidate is pending user acceptance. This page includes no private case snapshot, credentials, live endpoint or activation control. Opening it grants no processing, acquisition, sending, study, purchase or deployment authority.</footer><script type="application/json" id="journey-data">{embedded}</script><script src="journey.js"></script></body></html>'''
+    manifest={'version':2,'edition':data['edition'],'accepted_software_baseline':data['accepted_baseline'],'candidate_status':'LOCAL DOCUMENTATION CORRECTION — USER ACCEPTANCE PENDING','date':data['date'],'purpose':'Public professor-facing derived implementation journey; no private case snapshot',
+              'proposal':{'path':proposal['sourcePath'],'sha256':proposal['sourceSha256'],'authority':'Current editorial/product source'},
+              'publication':export['publication_pdf'],
+              'original_frozen_proposal':{'path':original['canonicalPath'],'sha256':original['canonicalSha256'],'pages':original['pages'],'authority':'Preserved original and separately governed frozen academic methods'},
+              'semantic_review':{'path':'docs/journey-map/SEMANTIC_REVIEW.json','sha256':digest(HERE/'SEMANTIC_REVIEW.json')},
+              'predecessor':'docs/history/journey-map/2026-11-03/EDITION.json',
               'historical_master_crosswalk':{'path':lock['canonicalPath'],'sha256':lock['canonicalSha256'],'sections':str(len(data['crosswalk']))+' checked crosswalk topics'},
               'role_contract':{'path':ROLE_CONTRACT,'version':roles['version'],'roles':roles['roles']},
               'qualification_parent':'supplier_intelligence','crosswalk_topics':len(data['crosswalk']),
               'files':{p:digest(ROOT/p) for p in sorted(paths)},
-              'authoring':{name:digest(HERE/name) for name in ['content.json','build.py','styles.css','journey.js','README.md']}}
+              'authoring':{name:digest(HERE/name) for name in ['content.json','build.py','styles.css','journey.js','README.md','SEMANTIC_REVIEW.json']}}
     return {'index.html':page,'map.svg':svg,'SOURCE.json':json.dumps(manifest,indent=2,ensure_ascii=False)+'\n'}
 
 
