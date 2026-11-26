@@ -137,11 +137,11 @@ def test_answer_updates_proposal_only_and_binds_resource_identity(brief):
     service.patch(case_id, proposal(case_id), actor)
     question = service.projection(case_id)['questions'][0]
     body = dict(request_key='answer-one', expected_draft_version=2, expected_question_version=1,
-                answer='The purchase budget is 200 AED.', value=200)
+                answer='The purchase budget is 200 AED.', value="200", value_type="money", currency="AED")
     result = service.answer(case_id, question['id'], body, actor)
     assert result['status'] == 'answered'
     state = service.projection(case_id)
-    assert state['facts'][1]['value'] == 200
+    assert state['facts'][1]['value'] == '200'
     assert state['facts'][1]['state'] == 'proposed'
     assert state['confirmed_requirement_version'] is None
     with pytest.raises(BriefConflict):
@@ -187,7 +187,7 @@ def test_audit_failure_rolls_back_answer_and_all_versions(brief, monkeypatch):
     monkeypatch.setattr(service.repository, '_audit', fail)
     with pytest.raises(RuntimeError):
         service.answer(case_id, state['questions'][0]['id'], dict(request_key='rollback-one',
-            expected_draft_version=2, expected_question_version=1, answer='200 AED', value=200), actor)
+            expected_draft_version=2, expected_question_version=1, answer='200 AED', value="200", value_type="money", currency="AED"), actor)
     assert service.projection(case_id) == state
     assert service.database.fetch_one('SELECT answer FROM unresolved_questions WHERE id=?', (state['questions'][0]['id'],))['answer'] is None
 

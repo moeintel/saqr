@@ -27,7 +27,7 @@ def client_for(tmp_path: Path) -> TestClient:
             cookie_secure=True,
         ),
     )
-    return TestClient(app, base_url="https://testserver")
+    return TestClient(app, base_url="https://testserver", headers={"X-Saqr-Money-Contract":"decimal-v1"})
 
 
 def sign_in(

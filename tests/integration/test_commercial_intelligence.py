@@ -41,7 +41,7 @@ def offer():
 
 def make_client(tmp_path, result=None, search=None):
     app = create_app(database_path=tmp_path/'db.sqlite',document_path=tmp_path/'docs',mailbox_path=tmp_path/'mail',web_path=tmp_path/'web',model_service=ReplayModelService({'commercial_extraction': result or offer()}),search_adapter=search)
-    return TestClient(app)
+    return TestClient(app, headers={"X-Saqr-Money-Contract":"decimal-v1"})
 
 def prepare(client):
     case = client.post('/api/demo').json()
@@ -84,15 +84,44 @@ def test_invalid_or_unsupported_facts_are_rejected(mutation):
     if mutation == 'duplicate_id': raw['lines'][1]['id'] = 'lunch'
     with pytest.raises(ValueError): validate_sources(CommercialOffer.model_validate(raw),[{'page':1,'text':TEXT}])
 
-def test_benchmark_requires_equivalent_supported_current_evidence():
-    data = CommercialOffer.model_validate(offer())
-    benchmark = {'id':'benchmark','claim_type':'commercial_benchmark','evidence_status':'supported','value':{'line_id':'lunch','unit':'Day','quantity':'170','duration':'2','currency':'AED','unit_rate':'160','equivalent_scope_confirmed':True,'observed_at':'2026-01-01T00:00:00+00:00','observation_type':'purchase','comparison_basis':'same service and quantities'}}
-    result = analyse_offer(data,[benchmark])['benchmarks'][0]
+def test_benchmark_requires_equivalent_supported_current_evidence(client):
+    # Positive fixture is now a complete permitted native quotation, not an
+    # unsupported purchase label and a free-standing rate dictionary.
+    repo=client.app.state.repository
+    cid=repo.create_case(title='Fictional lunch benchmark',description='Lunch for 170 people over two days.',category='Hospitality',jurisdiction='UAE',language='en',mandate={'allowed_actions':['compare_offers'],'purchase_authority':False},completion={'minimum_comparable_quotes':1,'minimum_qualified_suppliers':1},requirements=[{'key':'available','label':'Available','value':True,'mandatory':True,'operator':'true'}],unresolved=[],data_label='development_fixture')
+    base='/api/cases/'+cid;sid=client.post(base+'/suppliers',json={'name':'Fictional lunch supplier'}).json()['id']
+    observed='Observed at: 2026-01-01T00:00:00+00:00'
+    expiry='Valid until 2099-12-31T00:00:00+00:00.'
+    clause='Lunch: 170 people 2 days 160 rate 54400 total'
+    text='\n'.join(('AED',clause,'Tax AED 0.','Grand total AED 54400 including tax.',expiry,observed))
+    native=dict(currency='AED',currency_source=S('AED'),quoted_grand_total='54400',quoted_total_basis='including_tax',
+        total_source=S('Grand total AED 54400 including tax.'),
+        lines=[dict(id='lunch',category='Hospitality',description='Lunch',quantity='170',duration='2',unit='Day',rate_basis='quantity_duration',unit_rate='160',quoted_total='54400',source=S(clause))],
+        charges=[dict(kind='tax',description='Tax',amount='0',source=S('Tax AED 0.'))],
+        conditions=[dict(kind='validity',text=expiry,source=S(expiry)),dict(kind='other',text=observed,source=S(observed))])
+    upload=client.post(base+'/documents',params={'agent':'comparison','supplier_id':sid},files={'file':('complete-benchmark.txt',text.encode(),'text/plain')})
+    assert upload.status_code==201,upload.text
+    doc=upload.json()['id']
+    evidence=client.post(base+'/evidence',json=dict(supplier_id=sid,document_id=doc,claim_key='quotation',claim_type='commercial_terms',value={},evidence_status='supported',source_label='Native quotation',passage=text))
+    quote=client.post(base+'/quotations',json=dict(supplier_id=sid,commercial=native,source_evidence_id=evidence.json()['id']))
+    assert quote.status_code==201,quote.text
+    recorded=client.post(base+'/evidence',json=dict(supplier_id=sid,document_id=doc,claim_key='benchmark',claim_type='commercial_benchmark',evidence_status='supported',source_label='Native benchmark',passage=clause,valid_until='2099-12-31T00:00:00+00:00',value={'line_id':'lunch','unit':'Day','quantity':'170','duration':'2','currency':'AED','unit_rate':'160','equivalent_scope_confirmed':True,'observed_at':'2026-01-01T00:00:00+00:00','observation_type':'quotation','comparison_basis':'same native service, basis and quantities'}))
+    assert recorded.status_code==201,recorded.text
+    benchmark=recorded.json();contexts=client.app.state.repository.financial_source_contexts(cid)
+    target=deepcopy(native);target['lines'][0].update(unit_rate='180',quoted_total='61200',source=S('Lunch: 170 people 2 days 180 rate 61200 total'))
+    target.update(quoted_grand_total='61200',total_source=S('Grand total AED 61200 including tax.'))
+    target_text=text.replace(clause,target['lines'][0]['source']['excerpt']).replace('54400','61200')
+    target_upload=client.post(base+'/documents',params={'agent':'comparison','supplier_id':sid},files={'file':('complete-target.txt',target_text.encode(),'text/plain')})
+    assert target_upload.status_code==201,target_upload.text
+    contexts=repo.financial_source_contexts(cid)
+    target_source=contexts[target_upload.json()['id']]
+    data=CommercialOffer.model_validate(target)
+    result = analyse_offer(data,[benchmark],financial_source_contexts=contexts,source_context=target_source)['benchmarks'][0]
     assert result['conditional_opportunity'] == '6800.00'
     assert 'not a supplier commitment or realized saving' in result['outcome']
     for key,value in [('currency','USD'),('equivalent_scope_confirmed',False),('equivalent_scope_confirmed','false'),('equivalent_scope_confirmed','unconfirmed'),('duration','1'),('observed_at','2999-01-01T00:00:00+00:00')]:
         invalid=deepcopy(benchmark); invalid['value'][key]=value
-        assert analyse_offer(data,[invalid])['benchmarks'] == []
+        assert analyse_offer(data,[invalid],financial_source_contexts=contexts,source_context=target_source)['benchmarks'] == []
 
 def test_upload_analyse_review_record_is_versioned_and_idempotent(tmp_path):
     client = make_client(tmp_path)

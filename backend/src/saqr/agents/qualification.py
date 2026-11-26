@@ -12,7 +12,7 @@ from saqr.domain.validity import clock, expired, quotation_validity
 
 
 def evidence_gates(requirements, supplier_id, evidence, quote=None, *, case_id=None,
-                   requirement_version=None, source_pages_by_document=None, as_of=None):
+                   requirement_version=None, source_pages_by_document=None, money_source_contexts=None, as_of=None):
     """One source/freshness rule for qualification and commercial comparison."""
     as_of = as_of or clock()
     source = next((item for item in evidence if quote and item["id"] == quote.get("source_evidence_id")), None)
@@ -44,7 +44,11 @@ def evidence_gates(requirements, supplier_id, evidence, quote=None, *, case_id=N
                 continue
             value, unit, reason = None, None, None
             try:
-                value, unit = bound_value(item, case_id=case_id, requirement_version=requirement_version, quote=quote)
+                if (isinstance(item.get('value'), dict) and item['value'].get('value_type') == 'money'
+                        and requirement.get('value_type') != 'money'):
+                    raise ValueError('Money evidence cannot establish a nonfinancial requirement')
+                value, unit = bound_value(item, case_id=case_id, requirement_version=requirement_version, quote=quote,
+                                          source_context=(money_source_contexts or {}).get(item['id']))
                 if isinstance(item.get('value'), dict) and item['value'].get('subject_kind') == 'offer':
                     if not current_quote:
                         raise ValueError('Quotation source or validity is no longer current for this offer-bound fact')

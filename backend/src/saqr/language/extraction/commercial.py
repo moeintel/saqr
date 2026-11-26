@@ -28,6 +28,211 @@ def source_blocks(text):
     return [part.strip() for part in re.split(r'\n|(?<=[.!?])\s+', text) if part.strip()]
 
 
+def price_applicability_issues(offer, pages, *, as_of=None, validity_timezone=None,
+                               supplier_name=None, requirements=(), calculated_before_tax=None):
+    """Account for complete source blocks using supported quotation forms.
+
+    This is a closed structural policy, not natural-language classification.
+    Source-linked fields still pass validate_sources separately. Neither a model's
+    condition kind nor a buyer planning note proves eligibility. Unconsumed text
+    stays visible for clarification; it never becomes an unconditional price.
+    """
+    from datetime import datetime, UTC
+    from saqr.contracts.money import SOURCE_NUMBER, PRICE_UNIT, cents
+    from saqr.domain.validity import clause_expiry, clock, expired
+    now = as_of or clock()
+    currency = re.escape(offer.currency or '')
+    amount = rf'(?:{currency}\s+)?{SOURCE_NUMBER}'
+    accounted = set()
+    # The native table parser and validate_sources own field and hierarchy
+    # agreement. Only their complete six-column price rows are covered here;
+    # an extra cell, footnote or free-text tail cannot inherit that coverage.
+    table = extract_table_offer(pages)
+    if table.lines:
+        sources = {(line.source.page, line.source.excerpt) for line in table.lines}
+        for page in pages:
+            for row in page.get('rows', []):
+                cells = [cell['text'] for cell in row['cells']]
+                key = page['page'], row['text']
+                if (key in sources and len(cells) == 6 and re.fullmatch(
+                        r'(?:Goods|Item(?: [A-Z0-9._/-]+)?|Service|Lunch|Freight|Delivery|Installation|Operator training|Travel)', cells[0], re.I)):
+                    accounted.add(key)
+                elif (len(cells) == 2 and cells[0].isdigit()
+                      and cells[1].casefold() in {'goods','items','equipment','services','freight','delivery','installation','operator training','travel','lunch'}
+                      and cells[1] in {line.category for line in table.lines}):
+                    accounted.add(key)
+                elif [cell.casefold() for cell in cells] in (['description','quantity','duration','unit','rate','total'],
+                                ['item','quantity','duration','unit','rate','total']):
+                    accounted.add(key)
+    else:
+        for line in offer.lines:
+            if line.rate_basis not in {'fixed','quantity','quantity_duration'}:
+                continue
+            # Free-text descriptions cannot attest that a sentence is an item
+            # label: "Members receive this price: ..." is not a point-price
+            # declaration merely because extraction copied it as description.
+            prefix = r'(?:(?:Goods|Item|Service|Lunch)\s*:?\s+)?'
+            if line.rate_basis == 'fixed':
+                pattern = rf'(?:{prefix}(?:fixed price\s+)?|(?:Freight|Delivery|Installation|Operator training|Travel)\s+(?:fixed price\s+)?|Additional fixed service price\s+){amount}'
+            else:
+                from saqr.language.matching.facts import line_units
+                try:
+                    units = line_units(line)
+                except ValueError:
+                    continue  # Invalid retained fields cannot cover a price row.
+                quantity_unit = rf'(?:{PRICE_UNIT}|{re.escape(units.get("quantity", ""))})'
+                duration_unit = rf'(?:{PRICE_UNIT}|{re.escape(units.get("duration", ""))})'
+                pattern = prefix + rf'{SOURCE_NUMBER}\s+{quantity_unit}'
+                if line.rate_basis == 'quantity_duration':
+                    pattern += rf'\s+{SOURCE_NUMBER}\s+{duration_unit}'
+                pattern += rf'\s+(?:at\s+)?{amount}\s+(?:each|rate),?\s+(?:total\s+{SOURCE_NUMBER}|{SOURCE_NUMBER}\s+total)'
+                if line.rate_basis == 'quantity':
+                    pattern = rf'(?:{pattern}|Quantity {SOURCE_NUMBER}\s+{quantity_unit}; rate {SOURCE_NUMBER}; total {SOURCE_NUMBER})'
+            if re.fullmatch(pattern + r'\.?', line.source.excerpt.strip(), re.I):
+                accounted.add((line.source.page, line.source.excerpt.strip()))
+            # An explicit model identifier + family + declared purchase unit
+            # can bind this older labelled field layout to confirmed requirements.
+            # Free-text descriptions and eligibility sentences do not fit it.
+            if line.rate_basis == 'quantity' and line.unit:
+                from saqr.language.matching.facts import unit_name
+                from saqr.language.matching.gates import evaluate_gate
+                from saqr.domain.models import GateStatus
+                label = re.fullmatch(r'([A-Z][A-Z0-9-]*[0-9][A-Z0-9-]* [A-Z][A-Za-z0-9-]*) ([A-Za-z]+)', line.description)
+                requested = bool(label and any(rule.get('key')=='model' and rule.get('value')==label[1]
+                    and rule.get('operator') in {'equals','contains'} and rule.get('value_type')!='money'
+                    and not expired(rule.get('valid_until'),as_of=now) for rule in requirements))
+                quantity_rule = any(rule.get('key')=='quantity' and isinstance(rule.get('unit'),str)
+                    and rule.get('value_type')!='money' and rule.get('operator') in {'equals','gte','lte'}
+                    and unit_name(rule['unit'])==unit_name(line.unit)
+                    and evaluate_gate(rule,line.quantity,as_of=now).status is GateStatus.PASS
+                    for rule in requirements)
+                labelled = (rf'{re.escape(line.description)}: quantity {SOURCE_NUMBER} {PRICE_UNIT}, '
+                            rf'unit rate {amount}, line total {amount}\.')
+                if requested and quantity_rule and unit_name(label[2])==unit_name(line.unit) and re.fullmatch(labelled,line.source.excerpt.strip()):
+                    accounted.add((line.source.page,line.source.excerpt.strip()))
+    issues = []
+    for page in pages:
+        for block in source_blocks(page['text']):
+            if (page['page'], block) in accounted:
+                continue
+            text = block.strip().lstrip('-*• ').strip()
+            if supplier_name and block == 'Supplier: '+supplier_name:
+                continue  # Explicit source identity field, not arbitrary prose.
+            organization = bool(supplier_name and re.fullmatch(
+                r'(?:[A-Z][A-Za-z0-9&.-]*\s+)+(?i:LLC|Ltd\.?|Inc\.?|Limited|Corporation|Company|Co\.?|Lab|Systems|Robotics|Supplier)', supplier_name))
+            if (organization and block in {supplier_name,supplier_name+' quotation.',supplier_name+' synthetic quotation.'}
+                    and block == source_blocks(pages[0]['text'])[0]):
+                continue  # A free-text supplier label alone cannot cover a clause.
+            # Explicit non-governing structure, identifiers and contact syntax.
+            # Arbitrary "Label: prose" and arbitrary kind=other remain uncovered.
+            if re.fullmatch(r'(?:Quotation|Quote|Commercial offer|Terms(?: and conditions)?|Supplier\s*\|\s*Client|Name:|Title:|Date:|Stamp/?Signature|Signature:?|Stamp:?)', text, re.I):
+                continue
+            if re.fullmatch(r'(?:Quotation (?:number|no\.?|reference)|Quote ref|Reference)\s*:\s*[A-Z0-9][A-Z0-9._/-]{0,79}', text):
+                continue
+            if re.fullmatch(r'Quotation [A-Z0-9][A-Z0-9._/-]{0,79} · Revision [1-9][0-9]*(?: replaces [A-Z0-9][A-Z0-9._/-]{0,79} in full)?\.', text):
+                continue
+            issued = re.fullmatch(r'Issued (\d{1,2} [A-Za-z]+ \d{4})', text)
+            if issued:
+                try:
+                    if datetime.strptime(issued[1], '%d %B %Y').replace(tzinfo=UTC) <= now:
+                        continue
+                except ValueError:
+                    pass
+            if re.fullmatch(r'(?:Email: [A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|(?:Tel|Phone): \+?[0-9 ()-]{5,30})', text):
+                continue
+            if re.fullmatch(rf'(?:Currency\s*[:|=]?\s*)?{currency}\.?', text, re.I) and offer.currency:
+                continue
+            date = re.fullmatch(r'(?:Observed at|Quotation date|Issued at): (\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?)', text)
+            if date:
+                try:
+                    observed = datetime.fromisoformat(date[1])
+                    if observed.replace(tzinfo=observed.tzinfo or UTC) <= now:
+                        continue
+                except ValueError:
+                    pass
+            if VALIDITY_CLAUSE.search(text):
+                try:
+                    until, exclusive = clause_expiry(text, reviewed_timezone=validity_timezone)
+                    if (now < until if exclusive else now <= until):
+                        continue
+                except (ValueError, TypeError, OverflowError):
+                    pass
+            if text == 'Payment due on delivery.':
+                continue
+            # These native technical and inclusion forms assert scope, not price
+            # eligibility. Entire blocks must match; no selected prefix is used.
+            order_quantity = re.fullmatch(rf'Order quantity: ({SOURCE_NUMBER}) ({PRICE_UNIT})\.',text)
+            if order_quantity:
+                from saqr.language.matching.facts import structured_quantity, unit_name
+                try:
+                    quantity,unit,_line=structured_quantity(offer)
+                    if Decimal(quantity)==Decimal(order_quantity[1]) and unit_name(unit)==unit_name(order_quantity[2]):
+                        continue
+                except (ValueError,TypeError,ArithmeticError):
+                    pass
+            if re.fullmatch(rf'(?:Payload: {SOURCE_NUMBER} kg|Reach: {SOURCE_NUMBER} mm|Warranty: {SOURCE_NUMBER} months)\.', text):
+                continue
+            if re.fullmatch(rf'Delivery and commissioning: {SOURCE_NUMBER} calendar days from purchase order\.', text):
+                continue
+            if re.fullmatch(rf'Lead time: {SOURCE_NUMBER} {PRICE_UNIT}\.', text):
+                continue
+            included_location = re.fullmatch(r'Delivery and commissioning in ([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)*) included\.', text)
+            if included_location and any(rule.get('key')=='location' and rule.get('operator') in {'equals','contains'}
+                    and isinstance(rule.get('value'),str)
+                    and rule.get('value') in {included_location[1], 'Deliver and commission in '+included_location[1]}
+                    and rule.get('value_type')!='money' and not expired(rule.get('valid_until'),as_of=now)
+                    for rule in requirements):
+                continue
+            if text == 'Installation and operator training included.':
+                continue
+            if any(rule.get('key')=='standard' and isinstance(rule.get('value'), str)
+                   and re.fullmatch(r'[A-Z]{1,10} ?[0-9][0-9A-Z .-]{0,30}', rule['value'])
+                   and text == 'Quoted chair model states compliance with '+rule['value']+'.' for rule in requirements):
+                continue
+            if any(isinstance(rule.get('value'), str) and rule.get('operator') in {'equals','contains'}
+                   and rule.get('value_type')!='money' and not expired(rule.get('valid_until'),as_of=now)
+                   and ((rule.get('key')=='location'
+                         and re.fullmatch(r'Deliver and commission in [A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)*',rule['value'])
+                         and text==rule['value']+'.')
+                        or (rule.get('key')=='sdk'
+                            and re.fullmatch(r'(?:[A-Z0-9][A-Za-z0-9.+-]* ){1,5}SDK',rule['value'])
+                            and text==rule['value']+' included.')
+                        or (rule.get('key')=='model'
+                            and re.fullmatch(r'[A-Z][A-Z0-9-]*[0-9][A-Z0-9-]* [A-Z][A-Za-z0-9-]*',rule['value'])
+                            and text==rule['value']+' research robot arms')) for rule in requirements):
+                continue
+            minimum = re.fullmatch(rf'Minimum order quantity: ({SOURCE_NUMBER}) ({PRICE_UNIT})\.', text)
+            if minimum and any(c.source.page == page['page'] and c.text == block for c in offer.conditions):
+                from saqr.language.matching.facts import structured_quantity, unit_name
+                try:
+                    quantity, unit, _line = structured_quantity(offer)
+                    quantity = Decimal(quantity)
+                    buyer = next(rule for rule in requirements if rule.get('key') == 'quantity'
+                        and rule.get('operator') in {'equals','gte'} and rule.get('value_type') != 'money'
+                        and not expired(rule.get('valid_until'), as_of=now)
+                        and unit_name(rule.get('unit')) == unit_name(minimum[2]) == unit_name(unit))
+                    if Decimal(str(buyer['value'])) == quantity and quantity >= Decimal(minimum[1]):
+                        continue
+                except (ValueError, TypeError, ArithmeticError, StopIteration):
+                    pass
+            # Closed complete arithmetic declarations. A cited subtotal excerpt
+            # or a charge description cannot swallow additional governing prose.
+            total = rf'(?:(?:Subtotal|Grand total)\s*[:|]?\s*{amount}(?:\s+(?:including|excluding) tax)?|Total before tax\s*[:|]?\s*{amount}(?:\s+excluding tax)?)'
+            if re.fullmatch(total + rf'(?:(?:\s*;\s*|\s+){total})*\.?', text, re.I):
+                stated_before_tax = re.findall(rf'\bTotal before tax\s*[:|]?\s*(?:{currency}\s+)?({SOURCE_NUMBER})',text,re.I)
+                # Reuse the existing calculation and its intended final cents.
+                # Never round a different source fact into an apparent match.
+                if all(calculated_before_tax is not None and Decimal(value.replace(',','').replace('−','-')) in
+                       {calculated_before_tax,Decimal(cents(calculated_before_tax))}
+                       for value in stated_before_tax):
+                    continue
+            charge = rf'(?:VAT|Tax|(?:Management )?fees?|Discount)\s*[:|]?\s*(?:{amount}|{SOURCE_NUMBER}%\s+(?:on subtotal(?: plus fees)?|added to final price))'
+            if re.fullmatch(charge + r'\.?', text, re.I):
+                continue
+            issues.append({'page':page['page'], 'excerpt':block})
+    return issues
+
+
 @lru_cache(maxsize=1)
 def currency_codes():
     from babel.numbers import list_currencies

@@ -199,7 +199,7 @@ def test_compact_correction_decodes_the_actual_structured_action_and_quote_contr
                 'finding_updates':[],'retrieval_assessment':{'retrieval_action_id':ctx['retrieval_receipt']['action_id'],
                         'conditions':[{'request_key':c['key'],'area':ctx['plan'][0],'status':'missing','source_refs':[],
                             'gap_owner':'public_source','reason':'Authored unresolved condition.'} for c in ctx['research_conditions']],
-                        'next_step':'partial','reason':'Authored incomplete coverage.'}},'openai_compatible',self.model_id,self.model_id,1,100,50)
+                        'next_step':'partial','reason':'Authored incomplete coverage.'}},'openai_compatible',self.model_id,self.model_id,1,100,50,finish_reason='stop')
     for key in ['SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION']:monkeypatch.setenv(key,'0')
     from saqr.storage.supplier_index import SupplierIndex
     from test_supplier_index import profile

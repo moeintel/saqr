@@ -15,8 +15,16 @@ def draft_rfq(case: dict[str, Any], supplier: dict[str, Any], requirements: list
     lines = [f"Request for quotation: {case['title']}", "", "Please quote against these requirements:"]
     for item in requirements:
         marker = "Mandatory" if item.get("mandatory") else "Preference"
-        unit = f" {item['unit']}" if item.get("unit") else ""
-        lines.append(f"- {marker}: {item['label']} — {item.get('value')}{unit}")
+        monetary = item.get("value_type") == "money"
+        value = f"{item.get('currency') or 'currency unknown'} {item.get('value')}" if monetary else item.get('value')
+        unit = (" / " if monetary else " ") + item['unit'] if item.get("unit") else ""
+        if monetary:
+            operator = {'equals':'exactly ', 'lte':'at most ', 'gte':'at least '}.get(item.get('operator', 'equals'), '')
+            tolerance = f" (absolute tolerance {item['tolerance']})" if item.get('tolerance') is not None else ''
+            value = operator + value
+        else:
+            tolerance = ''
+        lines.append(f"- {marker}: {item['label']} — {value}{unit}{tolerance}")
     lines.extend(["", "Please state price, delivery charge, lead time, quotation validity, MOQ and every condition."])
     return {
         "role": ROLE,

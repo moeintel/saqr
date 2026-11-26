@@ -1,0 +1,73 @@
+{
+  "status": "APPROVED — EDITORIAL WORDING SOURCE ADOPTION ONLY",
+  "exactSourceSha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+  "sourceManifest": "503028cedc7a28e9e5e4b18cccf100e530555811f093dee08af8753c424c4274",
+  "authority": "Explicit user authorization in the identified Codex conversation",
+  "approvedAt": "2026-11-25T17:01:53.000Z",
+  "scope": "Editorial wording only; no research changes, execution or publication",
+  "acceptedOfflineSoftware": {
+    "commit": "c3c8b5a0d6375ff558c65ef46f765d53012d76c0",
+    "sourceManifest": "503028cedc7a28e9e5e4b18cccf100e530555811f093dee08af8753c424c4274",
+    "scope": "Bounded user/software acceptance only; not proposal approval"
+  },
+  "editorialSourceApprovedAt": "2026-11-25T16:19:56.000Z",
+  "approvalTimeSemantics": "approvedAt is the source-platform turn-start timestamp for final bounded package authorization G09-D1; editorialSourceApprovedAt is the corresponding original wording-approval timestamp. Separate message-authored timestamps are not exposed.",
+  "recordedAt": "2026-11-25T17:04:29.560327+00:00",
+  "authorizationRecords": [
+    {
+      "id": "G09-EDITORIAL",
+      "text": "# SAQR | GATE 09: EXPLICIT EDITORIAL SOURCE ADOPTION\n\n## User authorization\n\n**APPROVED: Adopt the exact Gate 09 v0.10 editorial manuscript and its bounded, verified 17-owner source/document package.**\n\nApproved manuscript SHA-256:\n\n`9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4`\n\nPredecessor:\n\n`75bdb90b720a1be2dd88a22ea617a1a188ccb1a531393d987b16451f38e1dbd2`\n\nThis approval is for **editorial proposal authority only**.\n\nIt is not permission for another Git commit, branch change, publication, deployment, academic-method change or research execution.\n\n## 1. Preserve the accepted core\n\nKeep the previously accepted software checkpoint unchanged:\n\n- Commit: `c3c8b5a0d6375ff558c65ef46f765d53012d76c0`\n- Source/test manifest: `503028cedc7a28e9e5e4b18cccf100e530555811f093dee08af8753c424c4274`\n- Local checkpoint branch: `codex/saqr-core-checkpoint-2026-11-25-gate08`\n\nDo not amend, replace, reset, merge or otherwise modify that commit.\n\nPreserve the original locked Fall 2026 proposal, PDF, research protocols, data, results and all historical source identities.\n\n## 2. Verify the exact adoption patch before application\n\nReview the complete prepared `gate09/proposed/source-adoption/` files and diff against the actual repository.\n\nConfirm:\n\n- Exactly 17 authorized paths.\n- Each original file matches its recorded predecessor hash.\n- The complete manuscript matches the approved hash.\n- All seven annexes remain byte-identical.\n- All scientific methods, model requirements, sample sizes, splits, metrics and targets remain unchanged.\n- No additional file is required or silently modified.\n- The four guide updates only synchronize accepted-core status and proposal authority.\n\nInspect the full changes to `AGENTS.md`, `docs/REPOSITORY_AUTHORITY.md`, `course-map.html`, `web/src/settings-center.js` and `backend/src/saqr/api/documentation-files.json` especially carefully.\n\nThey must not introduce an unsupported software claim, alter an established authorization rule, change scientific methods, activate a publication link or silently replace a protected reader.\n\nIf the actual patch differs materially from the approved 17-owner package, stop and report the exact difference. Do not broaden authority.\n\n## 3. Apply the approved editorial source adoption\n\nAfter successful preflight, apply only the approved source/document changes to the local working tree.\n\nCreate the actual editorial adoption receipt from this explicit user authorization.\n\nUse the real authorization text and verifiable approval time. Do not invent an approver, faculty endorsement, submission status or research approval.\n\nSynchronize `SOURCE_LOCK.json`, `APPROVAL.json`, manuscript hashes and approval-status references. Where recording the real approval necessarily changes previously proposed template hashes, recompute and disclose those resulting hashes, without changing the approved manuscript wording.\n\nPreserve the complete PC01–PC09 lineage, all 20 recorded reversible editorial operations, original locked authority history and earlier issued evidence archives.\n\nThe editorial successor may become the current approved **wording source**. The original locked academic submission and frozen research protocols remain historically authoritative for their respective approved studies.\n\nDo not activate or overwrite the original PDF, reader or download.\n\n## 4. Validate only the affected representation contracts\n\nAfter application:\n\n- Confirm the exact 17-path change inventory.\n- Verify the final manuscript and approval-record identities.\n- Verify all source/custody/reference links.\n- Verify Settings and documentation publisher behavior.\n- Run relevant frontend syntax/tests and focused document/API consumer tests.\n- Verify course-map preservation and original locked reader compatibility.\n- Check that the successor has not acquired an unsupported download or PDF page count.\n- Recompute the post-adoption repository source identity separately from the accepted core manifest.\n- Retain reversible pre-adoption copies and the complete applied delta.\n\nThe previous canonical software tests remain attached to the unchanged committed core. Do not relabel them as newly executed tests against the editorial working-tree state.\n\nRun broader validation only if an actual consumer change requires it.\n\n## 5. Preserve publication and research boundaries\n\nDo not apply the seven publication-wiring owners.\n\nNo PDF generation, paginated reader, export manifest, publication, academic experiment, model/GPU execution, supplier communication or refreeze is authorized.\n\nThe editable paginated design, exact source-to-reader/PDF verification, page/glyph/font/clipping controls and final publication approval remain outstanding.\n\nG-F remains OPEN until the adopted source, approved publication assets and final documentation projections are actually reconciled.\n\nG-C, G-D and G-LIVE remain NO-GO.\n\nKeep F33/F47/F48 NOT STARTED and F25/F49 in future scope.\n\n## 6. Final delivery\n\nReturn a concise completion report showing:\n\n1. Explicit editorial authority and source hash.\n2. Exact 17 applied paths and resulting hashes.\n3. Approval receipt and SOURCE_LOCK status.\n4. Evidence that all seven annexes and academic methods remain unchanged.\n5. Current source/document/Settings link checks.\n6. Final local working-tree state, distinguished from the previously committed checkpoint.\n7. Exact remaining publication dependencies.\n8. F52/F54/F55 updates.\n9. Separate editorial-adoption and G-F GO/NO-GO decisions.\n\n**No git add, commit, amend, merge, push, branch change, deployment or publication.**\n\nIf any indispensable change exceeds the 17 authorized paths or affects an existing public/academic contract, stop that change for separate authorization.\n\nComplete the exact editorial adoption and its focused verification, then stop. Do not reopen the completed engineering audit.",
+      "textSha256": "f375942369f4d4c4fe38616e1152311b6a0a503b013d288c4ec30d6968edf9b0",
+      "threadId": "01a20090-213e-7ba1-ba27-ee3f4b313d5b",
+      "turnId": "01a21381-afd9-7062-974e-4df153360775",
+      "userMessageId": "01a21381-b018-7a03-8546-e6259f1408be",
+      "platformTurnStartedAt": "2026-11-25T16:19:56.000Z",
+      "platformTurnStartedAtUnix": 1795623596,
+      "timeSemantics": "Source platform timestamp for this user authorization turn; separate message-authored time is not exposed"
+    },
+    {
+      "id": "G09-D1",
+      "text": "**SAQR | GATE 09: BOUNDED SCOPE EXCEPTION G09-D1**\n\n\n\n**APPROVED:** Extend the previously authorized Gate 09 editorial source-adoption package from 17 to exactly 18 tracked paths by including:\n\n\n\n`web/src/ai-project/assets/course-map/content.json`\n\n\n\nThis approval is limited to synchronizing the native course-map asset with the already-approved `course-map.html` change.\n\n\n\nBefore application, verify:\n\n- Predecessor SHA-256: `5616529131ffd62e470ebf0661b63d14ee3c278ab63055fd157d2736b1a6d917`\n- Proposed SHA-256: `c0803b59d0bdee31df415996621cad729546ad9d5760fda6625ccd8190bdec9e`\n- Only the embedded HTML changes.\n- All 98 topic IDs, CSS and other existing asset content remain unchanged.\n\nOnce verified, proceed with the previously approved coordinated editorial adoption, now limited to exactly 18 paths, including the authorized approval receipts and focused source/document verification.\n\n\n\nDo not alter the approved manuscript, seven annexes, research methods, accepted software checkpoint or existing academic records.\n\n\n\nAny additional required file modification or unexpected consumer impact must trigger another stop. No silent scope expansion.\n\n\n\n**No Git commit, push, branch change, deployment, PDF generation, publication, academic experiment or live operation is authorized.**\n\n\n\nKeep G-F OPEN and G-C, G-D and G-LIVE at NO-GO.\n\n\n\nReturn the actual applied-file inventory, resulting hashes, focused validation results, residual risks and remaining publication dependencies. Do not claim success from tests alone.\n",
+      "textSha256": "874d78e475f841c3cf5532494be45d8fa51373ee4aac133b4f902ded49dcc470",
+      "threadId": "01a20090-213e-7ba1-ba27-ee3f4b313d5b",
+      "turnId": "01a213a8-18ed-7b23-ab14-8df60eff660b",
+      "userMessageId": "01a213a8-1b1b-7612-97e0-00c0181ed817",
+      "platformTurnStartedAt": "2026-11-25T17:01:53.000Z",
+      "platformTurnStartedAtUnix": 1795626113,
+      "timeSemantics": "Codex platform start timestamp of the user authorization turn; separate message-authored timestamp not exposed"
+    }
+  ],
+  "approvedPaths": [
+    "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+    "docs/history/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+    "docs/history/governance/fall-2026-successor-v0.10/APPROVAL.json",
+    "docs/history/governance/fall-2026-successor-v0.10/proposal-changelog.json",
+    "docs/history/governance/fall-2026-successor-v0.10/v0.9-proposal-changelog.json",
+    "docs/history/governance/fall-2026-successor-v0.10/proposal-editorial-delta.json",
+    "README.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "AGENTS.md",
+    "course-map.html",
+    "web/src/settings-center.js",
+    "web/src/ai-project/README.md",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "deploy/README.md",
+    "backend/src/saqr/api/documentation-files.json",
+    "web/src/ai-project/assets/course-map/content.json"
+  ],
+  "approvedPathCount": 18,
+  "sourceManifestMeaning": "Identity of the unchanged accepted committed core; the editorial working-tree identity is reported separately, not substituted here.",
+  "frozenManuscriptStatusNote": "The exact approved manuscript retains its pre-adoption preparation/status wording. This subsequent explicit receipt governs current editorial adoption without changing any approved source bytes.",
+  "publicationApproved": false,
+  "academicMethodsChanged": false,
+  "facultyAcceptance": "unconfirmed",
+  "submissionStatus": "unconfirmed",
+  "releaseGates": {
+    "G-F": "OPEN",
+    "G-C": "NO-GO",
+    "G-D": "NO-GO",
+    "G-LIVE": "NO-GO"
+  }
+}

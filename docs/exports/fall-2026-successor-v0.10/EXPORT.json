@@ -1,0 +1,104 @@
+{
+  "status": "ACTUAL LOCAL PUBLICATION ARTIFACTS VERIFIED — FINAL G-F ACCEPTANCE PENDING",
+  "wording_source": {
+    "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+    "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+    "blocks": 483,
+    "sections": 10,
+    "annexes": 7
+  },
+  "source_adoption_lock": {
+    "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+    "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb",
+    "scope": "Immutable source-adoption event; its null PDF metadata is historical, not a current export-availability statement"
+  },
+  "source_adoption_receipt": {
+    "path": "docs/governance/fall-2026-successor-v0.10/APPROVAL.json",
+    "sha256": "727bb6d23046e00e657abb4d7c28da682edc18b40dad2071e792ca95eb82669b"
+  },
+  "review_proof": {
+    "filename": "SAQR-v0.10-Local-PDF-Proof.pdf",
+    "sha256": "f22e351f6dfc358359034f8cd673dd8b39ea40adb465c71221169d93086b24bc",
+    "pages": 26,
+    "acceptance": "USER ACCEPTED 2026-11-26",
+    "publication": "Immutable accepted review proof retained unchanged; distinct final publication PDF below"
+  },
+  "publication_pdf": {
+    "path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf",
+    "sha256": "0cca10997285251f687c3697c8dfcd2645b3564c5c4a061f193c1725e2e9e4ef",
+    "bytes": 7586724,
+    "pages": 26,
+    "paper": "A4",
+    "metadata": {
+      "/Title": "SAQR · v0.10 editorial proposal",
+      "/Creator": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "/Producer": "Skia/PDF m158",
+      "/CreationDate": "D:20261126042937+00'00'",
+      "/ModDate": "D:20261126042937+00'00'",
+      "/Author": "Abu Jafar",
+      "/Subject": "Adopted editorial source; historical status retained; academic and operating acceptance unconfirmed"
+    },
+    "tagged": true,
+    "searchable": true,
+    "fonts_embedded": true,
+    "all_font_resources_have_unicode_maps": true,
+    "publication_record_relative_URI": "../../exports/fall-2026-successor-v0.10/EXPORT.json"
+  },
+  "native_reader": {
+    "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/proposal.html",
+    "sha256": "ee8cff0dcb3634861d4f6c2030a461b8888ceb9280c4b6361a9f0391b944ba6b",
+    "direct_sheets": 26,
+    "css": {
+      "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/publication.css",
+      "sha256": "2bdcc839c7d72f42faa9f9bcbec257df1e6614e3c24e7c2536a96c560864a6d6"
+    },
+    "assets": [
+      {
+        "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/assets/cover-print.svg",
+        "sha256": "1200fa420e58ce69da46fcbddd1c75739ddc6ae431c739b4ff53d3d34fea1251"
+      },
+      {
+        "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/assets/original-cover.svg",
+        "sha256": "ff9378a7b4643b6956821365afb9905dd13b0e1c633d8925269c467181419968"
+      },
+      {
+        "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/assets/saqr-running-mark.svg",
+        "sha256": "6af97a39355722b8819d1a3654ee6193ef6deb3d7d88edb2205fb86e4642c231"
+      }
+    ]
+  },
+  "publication_receipt": {
+    "path": "docs/governance/fall-2026-successor-v0.10/PUBLICATION_APPROVAL.json",
+    "physicalPath": "docs/history/governance/fall-2026-successor-v0.10/PUBLICATION_APPROVAL.json",
+    "status": "EXPLICIT LOCAL PUBLICATION AUTHORIZATION EXECUTED; FINAL G-F ACCEPTANCE PENDING",
+    "sha256": "cbc7bf2c77085ee3d1579322c96f437461a4595e1e432ab14b8344dbdcd4c84d"
+  },
+  "recorded_local": "2026-11-26T08:43:01.293360+04:00",
+  "verification": {
+    "PDFPages": 26,
+    "sourceBlocks": 483,
+    "sourceTextSegments": 9499,
+    "numericTokens": 489,
+    "wordMismatches": 0,
+    "fontResources": 150,
+    "allFontsEmbeddedAndUnicodeMapped": true,
+    "boundsIssues": 0,
+    "page8VectorCurves": 258,
+    "frontendFocusedTests": 11,
+    "documentationAPIFocusedTests": 27,
+    "changedJSSyntaxChecks": 5,
+    "isolatedBuild": "PASS",
+    "nativeReaders": "Actual Project Proposal and AIP Assignment2:26 pages each; both sidebar modes; both final download controls; all26 standalone page-index links",
+    "limitations": "IAB scrolled screenshots were blank for both successor and preserved original. DOM hit targets, scroll destinations and content were present. Native cover views and both sidebar modes were observed; independent all26-page Chromium HTML and actual PDF rasters provide the detailed visual review. No native late-page screenshot success is claimed.",
+    "earlierFixtureFailures": "Preserved in external diagnostics: missing isolated aliases, stale repository dist, first temporary server socket bind; no assertion/source changes to conceal them."
+  },
+  "completed_preparation_requirements": [
+    "Actual explicit publication/furniture authorization recorded without invented signatures or dates",
+    "Final publication PDF with approved current-authority notice/footer; exact final hash/pages/font/glyph checks; preserve f22 review proof",
+    "All 483 blocks in native and PDF; direct .sheets > .sheet contract; .preview-index anchors; #proposal-cover; all assets present",
+    "Project Proposal/Assignment2 exact same accepted PDF bytes through the allowlisted new URL; historical URLs unchanged",
+    "Isolated reader/navigation/source/download/keyboard/both-sidebar verification and applicable changed checks; do not repeat unchanged canonical backend suite",
+    "Record actual isolated source/assets identity and final G-F acceptance; no deployment/runtime or Git promotion without separate authority"
+  ],
+  "remaining_boundary": "User final acceptance of this execution. No deployment, runtime cutover, Git promotion, independent research or faculty approval is implied."
+}

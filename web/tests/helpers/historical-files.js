@@ -26,15 +26,27 @@ const integrityBefore=JSON.parse(gunzipSync(integrityPacked)).files;
 const novemberPacked=readFileSync(new URL('docs/history/governance/branch-reconciliation-2026-11-19/PREDECESSORS.json.gz',root));
 assert.equal(hash(novemberPacked),'29c4a7d9529f3a42ebb6fe057e845fc48dbc5e9d09e15e2445d56b1b29310746','exact November recovery predecessors');
 const novemberBefore=JSON.parse(gunzipSync(novemberPacked)).files;
+// Exact test predecessors for dated assertions; current behavior uses live tests.
+const moneyPacked=readFileSync(new URL('../fixtures/exact-money-test-predecessors.json.gz',import.meta.url));
+assert.equal(hash(moneyPacked),'13aa12defed73e8ada4b8c7ec21a7fcb829b9276b0bd95577c4ec2d4adedc5b1','exact pre-money test inputs');
+const moneyBefore=JSON.parse(gunzipSync(moneyPacked)).files;
+// Dated checks retain exact test sources before R5 fixture synchronization.
+const r5TestsPacked=readFileSync(new URL('../fixtures/r5-test-contract-predecessors.json.gz',import.meta.url));
+assert.equal(hash(r5TestsPacked),'4abeeceebf92d3fa7b2ecae5f3b127b304b9a67a8e72933bc8ee7aa5cadd5bde','exact pre-R5 test inputs');
+const r5TestsBefore=JSON.parse(gunzipSync(r5TestsPacked)).files;
 export function beforeNovemberRecovery(path,...options){
  const key=relative(fileURLToPath(root),path instanceof URL?fileURLToPath(path):resolve(path)).split('\\').join('/');
+ if(key==='backend/src/saqr/storage/case_measurements.py'||key==='deploy/README.md'){
+  const bytes=readRetained(key,retainedInputs[key]);
+  const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
+ }
  const entry=novemberBefore[key];
  if(!entry)return readFileSync(path,...options);
  const bytes=Buffer.from(entry.base64,'base64');assert.equal(hash(bytes),entry.sha256,key+' exact pre-recovery input');
  const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
 }
 const readBeforeFourRole=(path,key,options)=>{
- const entry=fourRoleBefore[key]||integrityBefore[key]||novemberBefore[key];if(!entry)return readFileSync(path,...options);
+ const entry=fourRoleBefore[key]||integrityBefore[key]||novemberBefore[key]||moneyBefore[key]||r5TestsBefore[key];if(!entry)return readFileSync(path,...options);
  const bytes=Buffer.from(entry.base64,'base64');assert.equal(hash(bytes),entry.sha256,key+' exact four-role predecessor');
  const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
 };
@@ -64,6 +76,16 @@ const explorePredecessors={
   'backend/src/saqr/integrations/search/reader.py': {file:'docs/history/governance/explore-4363/before/backend/src/saqr/integrations/search/reader.py.gz',sha256:'988883bc9ee2d153061b04d116a9b94775b475c2bcbc3b88cd8e4277c2ad9768',gzip:true},
 };
 const retainedInputs={
+  // Only dated deployment-guide assertions retain the pre-R5 exact bytes.
+  'deploy/README.md': {file:'web/tests/fixtures/r5-deploy-readme-predecessor.md.gz',sha256:'63554fde6b894fe2924de3021b07fbc5e016591d74cbbe317cb83c55f0343f89',gzip:true},
+  // R5 changes the live reader; dated evidence retains its original exact bytes.
+  'backend/src/saqr/storage/case_measurements.py': {file:'web/tests/fixtures/r5-case-measurements-predecessor.py.gz',sha256:'c737b00684f02c62d0fc1c85ced987e2851394b54d9acc02e4e229958ab68053',gzip:true},
+  // Current directory regressions have a successor; dated snapshots retain their original.
+  'tests/integration/test_internal_directory.py': {file:'web/tests/fixtures/directory-money-test-predecessor.py.gz',sha256:'c10665f1dce47ab4de2e8b0c04d2b30ff26a03e5f1d5568c905f37c9bf22f06d',gzip:true},
+  // Directory exact-string admission has a successor; dated audits retain its exact original.
+  'backend/src/saqr/contracts/directory.py': {file:'web/tests/fixtures/directory-money-predecessor.py.gz',sha256:'2bfe0367346a7110a0ea43131f005bd9a5310efcf3b2308b3979180257bd253a',gzip:true},
+  // The exact-money successor changes this live form; dated audits keep its exact predecessor.
+  'web/src/requests/form.js': {file:'web/tests/fixtures/exact-money-form-predecessor.js.gz',sha256:'03feafd9183a2a929c452f46cc1edda8ea930babda4b095daa4e5a7a6dbe9f1d',gzip:true},
   // Confirmed workspace bootstrap extends the worker; dated audits retain its exact input.
   'backend/src/saqr/worker.py': {file:'docs/history/governance/confirmed-workspace-recovery-2026-11-20/before/backend/src/saqr/worker.py.gz',sha256:'ca681fd4dc1e968f30e21ff323ffcd4edc23f65c742ce40b57433f4cc60541f7',gzip:true},
   ...explorePredecessors,

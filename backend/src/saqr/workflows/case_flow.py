@@ -339,6 +339,7 @@ class CaseFlow:
         schema["required"] = ["title", "category", "jurisdiction", "requirements", "unresolved_questions"]
         prompt = (
             "For each known requirement use key, label, value, mandatory, operator and unit. "
+            "For money use value_type money, an exact plain decimal string, explicit currency and literal basis in unit. Preserve operator and exact string tolerance. Never use a JSON number for money. Missing currency is unresolved. "
             "For each unresolved question use key, label, question, mandatory, operator and unit. "
             "Operators: equals, lte, gte, contains or true. Extract only supplied facts; never invent. "
             "A key may occur only once across requirements and unresolved_questions. "
@@ -361,7 +362,7 @@ class CaseFlow:
             task="intake", agent="lead", capability="brief", requested_by=requested_by,
             prompt=prompt,
             response_schema=schema,
-            prompt_version="sourcing-intake-v3",
+            prompt_version="sourcing-intake-v4-exact-money",
             max_output_tokens=4096,
             timeout_seconds=30,
             reasoning_effort="low",
@@ -476,10 +477,11 @@ class CaseFlow:
                 (event_id, case_id, event_type, json_text(payload), now),
             )
             if event_type == "supplier_reply" and supplier_id:
+                message_id = new_id("message")
                 connection.execute(
                     "INSERT INTO messages(id,case_id,supplier_id,direction,subject,body,status,dedupe_key,created_at) VALUES (?,?,?,'inbound',?,?,?,?,?)",
                     (
-                        new_id("message"),
+                        message_id,
                         case_id,
                         supplier_id,
                         payload.get("subject", "Supplier reply"),
@@ -511,12 +513,13 @@ class CaseFlow:
                         (case_id, supplier_id),
                     ).fetchone()
                     revision = old["revision"] + 1 if old else 1
+                    quotation_id = new_id("quote")
                     connection.execute(
                         """INSERT INTO quotations(id,case_id,supplier_id,revision,currency,unit_price,quantity,delivery_charge,
                         lead_time_days,minimum_order_quantity,valid_until,terms_json,source_evidence_id,supersedes_id,created_at,commercial_json)
                         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                         (
-                            new_id("quote"),
+                            quotation_id,
                             case_id,
                             supplier_id,
                             revision,
@@ -538,6 +541,10 @@ class CaseFlow:
                         "UPDATE suppliers SET status='quoted',updated_at=? WHERE id=?",
                         (now, supplier_id),
                     )
+                    self.repository._audit(connection, case_id, "workflow", "quotation_recorded", {
+                        "quotation_id": quotation_id, "supplier_id": supplier_id,
+                        "revision": revision, "source_message_id": message_id,
+                    })
             case_status = connection.execute("SELECT status FROM cases WHERE id=?", (case_id,)).fetchone()[0]
             outcome = (
                 "recorded_after_stop"
@@ -615,10 +622,13 @@ class CaseFlow:
             coverage = coverage_status(connection, case_id)
             pages = {doc['id']: read_json(doc['pages_json'], []) for doc in
                      connection.execute('SELECT id,pages_json FROM documents WHERE case_id=?', (case_id,))}
-        return view, quotes, coverage, pages, as_of
+            money_sources = {e['id']:self.repository.money_source_context(case_id, e, as_of=as_of) for e in view['evidence']
+                             if isinstance(e.get('value'), dict) and e['value'].get('value_type') == 'money'}
+            financial_sources = self.repository.financial_source_contexts(case_id, as_of=as_of)
+        return view, quotes, coverage, pages, money_sources, financial_sources, as_of
 
     def qualify_case(self, case_id: str, *, _guard=None) -> dict[str, Any]:
-        view, quotes, coverage, _pages, as_of = self._evaluation_inputs(case_id)
+        view, quotes, coverage, _pages, money_sources, _financial_sources, as_of = self._evaluation_inputs(case_id)
         if view["status"] == "stopped":
             raise ValueError("Stopped cases cannot be assessed")
         requirements = (view.get("requirements") or {}).get("requirements", [])
@@ -627,7 +637,7 @@ class CaseFlow:
         rows = [qualification_row(requirements, supplier, view["evidence"],
             next((q for q in quotes if q["supplier_id"] == supplier["id"]), None),
             case_id=case_id, requirement_version=view['active_requirement_version'],
-            source_pages_by_document=_pages, as_of=as_of) for supplier in view["suppliers"]]
+            source_pages_by_document=_pages, money_source_contexts=money_sources, as_of=as_of) for supplier in view["suppliers"]]
         if not coverage['complete']:
             for row in rows:
                 row['gates'].append({'key':'document:coverage','label':'Selected extracted text review',
@@ -641,7 +651,7 @@ class CaseFlow:
         return {"role": ROLE_GUIDANCE_LABELS['qualification'], "assessments": rows, "context_fingerprint": view["context_fingerprint"]}
 
     def compare_case(self, case_id: str, *, _guard=None) -> dict[str, Any]:
-        view, latest_quotes, coverage, source_pages, as_of = self._evaluation_inputs(case_id)
+        view, latest_quotes, coverage, source_pages, money_sources, financial_sources, as_of = self._evaluation_inputs(case_id)
         fingerprint = view['context_fingerprint']
         if view["status"] == "stopped":
             raise ValueError("Stopped cases cannot be compared")
@@ -661,6 +671,8 @@ class CaseFlow:
             suppliers=view["suppliers"],
             quotations=latest_quotes,
             source_pages_by_document=source_pages,
+            money_source_contexts=money_sources,
+            financial_source_contexts=financial_sources,
             evidence=view["evidence"],
             unreviewed_supplier_ids={
                 message["supplier_id"] for message in view["messages"]
@@ -842,7 +854,7 @@ class CaseFlow:
         from saqr.workflows.goal_runner import GoalRunner
         return GoalRunner(self).advance(case_id)
 
-    def create_development_scenario(self) -> str:
+    def create_development_scenario(self, *, documents_path=None) -> str:
         """Create the documented illustrative case as labelled replay data."""
         from saqr.controls.operations import ACTOR, actor_for
         creator = ACTOR.get()
@@ -934,6 +946,23 @@ class CaseFlow:
             "Tax AED 0. Payment due on delivery. Valid until 2999-12-31T00:00:00+00:00. "
             "Grand total AED 83200 including tax."
         )
+        # The illustrative positive uses a real retained original under the
+        # ordinary source boundary, not a development-only authority exception.
+        from pathlib import Path
+        from saqr.integrations.documents.parser import extract_pages, extract_text
+        from saqr.contracts.roles import VERSION
+        document_id = new_id('document')
+        folder = Path(documents_path or self.repository.database.path.parent/'documents') / case_id
+        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+        original = folder / (document_id+'-illustrative-quotation.txt')
+        original.write_text(reviewed_b_passage)
+        original.chmod(0o600)
+        self.repository.database.execute('''INSERT INTO documents
+            (id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id,role_contract_version,capability)
+            VALUES (?,?,?,?,?,?,?,'extracted',?,?,?,?,?,?)''',
+            (document_id,case_id,'illustrative-quotation.txt','text/plain',str(original),
+             hashlib.sha256(original.read_bytes()).hexdigest(),extract_text(original,'text/plain'),utc_now(),
+             json_text(extract_pages(original,'text/plain')),OWNERS['comparison'],supplier_b,VERSION,'comparison'))
         for supplier_id, label in (
             (supplier_a, "A"),
             (supplier_b, "B"),
@@ -943,6 +972,7 @@ class CaseFlow:
                 case_id,
                 {
                     "supplier_id": supplier_id,
+                    **({'document_id':document_id} if label=='B' else {}),
                     "claim_key": "standard",
                     "claim_type": "product_compliance",
                     "value": "EN 1335",

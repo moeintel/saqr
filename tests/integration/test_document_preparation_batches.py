@@ -75,7 +75,7 @@ def test_every_text_character_is_planned_and_applied_once_with_accounted_attempt
         'request_key':'prepare-one','expected_draft_version':2,'expected_input_version':2})
     # Same key with changed payload is rejected, never replays packets.
     assert repeated.status_code in {200,409} and len(model.requests) == len(rows)
-    assert all(r.prompt_version=='document-brief-packet-v3' and r.reasoning_effort=='low'
+    assert all(r.prompt_version=='document-brief-packet-v12-exact-money' and r.reasoning_effort=='low'
                and r.max_output_tokens==4096 and 0<r.timeout_seconds<=120 for r in model.requests)
     first=json.loads(model.requests[0].prompt.rsplit('\n',1)[1])
     assert {s['kind'] for s in first['source_inventory']}=={'goal','document'}

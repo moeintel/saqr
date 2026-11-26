@@ -15,6 +15,7 @@ async function request(path, options = {}) {
   try {
     const headers = new Headers(options.headers || {});
     const method = (options.method || "GET").toUpperCase();
+    headers.set("X-Saqr-Money-Contract", "decimal-v1");
     if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
       const csrf = cookie("saqr_csrf");
       if (csrf && !headers.has('X-CSRF-Token')) headers.set("X-CSRF-Token", decodeURIComponent(csrf));
@@ -30,6 +31,7 @@ async function request(path, options = {}) {
       "The Saqr server could not be reached. Your saved case is retained.",
     );
   }
+  if(response.ok&&/^\/api\/(?:cases|portfolio|sourcing-tasks|intake|demo|system-record)(?:[/?]|$)/.test(path)&&response.headers?.get('X-Saqr-Money-Contract')!=='decimal-v1')throw Object.assign(new Error('Reload the updated Saqr client and server before using monetary data.'),{code:'money_contract_required',status:409});
   const payload = await response.json().catch(() => null);
   if(generation!==authenticationGeneration)throw Object.assign(new Error('The sign-in session changed.'),{code:'auth_changed'});
   if(response.status===401 && payload?.code==='authentication_required') {invalidateAuthentication();authenticationHandler();}

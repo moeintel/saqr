@@ -21,6 +21,7 @@ from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.model_usage import finish_preparation_attempt
 from saqr.storage.repository import new_id
 from saqr.storage.working_brief import BriefConflict, full_context_fingerprint, quoted_number
+from saqr.contracts.money import decimal_string, source_amount, selected_amount
 from saqr.workflows.goal_first import PreparationProposal, _without_schema_annotations, FORMAT_EXAMPLE_GUIDANCE
 
 MAX_PACKETS = 64
@@ -45,7 +46,7 @@ class PassageFact(Input):
     end_ref: str = Field(min_length=1, max_length=80)
     label: str = Field(min_length=1, max_length=160)
     role: Literal['buyer_fact', 'buyer_unknown', 'research_instruction', 'mandatory_requirement', 'preferred_requirement']
-    value_type: Literal['text', 'number', 'boolean'] = 'text'
+    value_type: Literal['text', 'number', 'boolean', 'money'] = 'text'
     number: int | float | None = None
     boolean: bool | None = None
     operator: Literal['contains', 'equals', 'gte', 'lte', 'true'] = 'contains'
@@ -85,7 +86,7 @@ _BUDGET_DIRECTIVE = re.compile(
     r"(?i:(?:(?:our|my|the)\s+)?(?:all[- ]in\s+)?(?:purchase|procurement) budget\s*(?:is\s+|:\s*))"
     rf"(?:AED\s+(?P<prefix>{_BUDGET_NUMBER})|(?P<suffix>{_BUDGET_NUMBER})\s+AED)[.!]?")
 _NUMERAL = rf"[+−-]?{_INTEGER}(?:\.[0-9]{{1,15}})?"
-_TEXT_TOKEN = re.compile(rf"(?<![\w.,]){_NUMERAL}(?![\w]|[.,]\d)|\w+(?:['’\-]\w+)*|[^\w\s]")
+_TEXT_TOKEN = re.compile(rf"(?<![\w.,])[+−-]?[0-9][0-9,]{{0,98}}(?:\.[0-9]{{1,98}})?(?![\w]|[.,]\d)|(?<![\w.,]){_NUMERAL}(?![\w]|[.,]\d)|\w+(?:['’\-]\w+)*|[^\w\s]")
 _CARDINALS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 _NUMERIC_SPAN = re.compile(
     rf"(?:(?:at least|at most|no less than|no more than|within|minimum of|maximum of)\s+)?"
@@ -123,10 +124,9 @@ def explicit_brief_selections(units):
         if budget:
             amount = budget['prefix'] or budget['suffix']
             digits = amount.replace(',', '')
-            number = float(digits) if '.' in digits else int(digits)
-            if number > 0 and quoted_number(number, amount):
-                budgets.append(base | dict(label='Purchase budget', role='buyer_fact', value_type='number',
-                    number=number, unit='AED', operator='equals', literal=None, context_key='purchase_budget'))
+            if decimal_string(digits, usable=True, nonnegative=True) >= 0:
+                budgets.append(base | dict(label='Purchase budget', role='buyer_fact', value_type='money',
+                    number=None, unit=None, operator='equals', literal=None, context_key='purchase_budget'))
     return tuple(found[0] if len(found) == 1 else None for found in (quantities, areas, budgets))
 
 
@@ -148,7 +148,7 @@ def short_brief_request(context, saved_questions):
         'Omit that budget from the selections and always use null for context_key. '
         if native_budget else
         'Use context_key purchase_budget only for the explicit buyer spending ceiling in AED: '
-        'role buyer_fact, value_type number, select the exact amount and AED together, operator equals. Otherwise use null. '
+        'role buyer_fact, value_type money, select the exact amount and AED together, operator equals. Otherwise use null. '
     )
     quantity_instruction = (
         'Saqr reads the explicit order quantity directly. Omit just that quantity and retain the per-item conditions. '
@@ -171,6 +171,7 @@ def short_brief_request(context, saved_questions):
         'Keep separate bounds separate. Use equals, gte for a minimum, or lte for a maximum. Saqr copies the amount and unit. '
         'Use boolean only for an explicitly stated Boolean condition. Use null token references for booleans and unknowns. Set unused scalar fields to null. '
         'Saqr extracts the delivery area. Include any supplier delivery or commissioning requirement, with context_key null. '
+        + 'For every monetary condition use value_type money and select its complete amount, explicit currency and any per-unit basis by token references; number and unit must be null. Never use number for money. '
         + budget_instruction + 'Never treat a buyer or research location as proof of supplier domicile. '
         'Use buyer_unknown and a linked question only for material uncertainty. A question contains text, reason and '
         'purpose (availability, affordability, requirements or operations). Saqr owns the resulting workflow controls. '
@@ -179,7 +180,7 @@ def short_brief_request(context, saved_questions):
             'source_passages': [{'ref': ref, 'kind': unit['source']['kind'], 'text': unit['passage'],
                                  'tokens': ' '.join(f'{index}:{token[0]}' for index, token in enumerate(unit['text_tokens'], 1))}
                                 for ref, unit in units.items()],
-            'saved_facts': [{key: fact[key] for key in ('key', 'label', 'role', 'value', 'requirement')}
+            'saved_facts': [{key: fact[key] for key in ('key', 'label', 'role', 'value', 'requirement')} | {key:fact[key] for key in ('value_type','currency','unit') if key in fact}
                             for fact in context['working_facts']],
             'saved_questions': [{key: question[key] for key in ('fact_key', 'text')} for question in saved_questions],
         })
@@ -265,6 +266,7 @@ def typed_passage_schema(schema, fact_definition='PassageFact', *, model_budget=
         ('text',roles,['contains','equals']), ('text',['buyer_unknown'],['contains','equals']),
         ('number',['buyer_fact','research_instruction'],['equals','gte','lte']),
         ('number',['mandatory_requirement','preferred_requirement'],['equals','gte','lte']),
+        ('money',['buyer_fact','mandatory_requirement','preferred_requirement'],['equals','gte','lte']),
         ('boolean',roles,['equals']), ('boolean',roles,['true']),
     ]:
         branch = deepcopy(original); fields = branch['properties']
@@ -283,15 +285,17 @@ def typed_passage_schema(schema, fact_definition='PassageFact', *, model_budget=
                 fields['text_start'] = fields['text_end'] = {'type':'integer','minimum':1,'maximum':1800}
             elif 'mandatory_requirement' in selected_roles:
                 fields['unit'] = {'type':'string','minLength':1,'maxLength':100}
+        if value_type == 'money' and numeric_spans:
+            fields['text_start'] = fields['text_end'] = {'type':'integer','minimum':1,'maximum':1800}
         if value_type == 'boolean':
             fields['boolean'] = {'type':'boolean', **({'enum':[True]} if operators == ['true'] else {})}
         if ('text_start' in fields and (value_type != 'text' or selected_roles == ['buyer_unknown'])
-                and not (numeric_spans and value_type == 'number')):
+                and not (numeric_spans and value_type in {'number','money'})):
             fields['text_start'] = fields['text_end'] = {'type':'null'}
         if selected_roles == ['buyer_unknown']:
             fields['question'] = {'$ref':'#/$defs/PassageQuestion'}
         if 'context_key' in fields and (not model_budget or selected_roles != ['buyer_unknown']):
-            if model_budget and value_type == 'number' and 'buyer_fact' in selected_roles:
+            if model_budget and value_type == 'money' and 'buyer_fact' in selected_roles:
                 budget = deepcopy(branch)
                 budget['properties']['role'] = {'type':'string','enum':['buyer_fact']}
                 budget['properties']['context_key'] = {'type':'string','enum':['purchase_budget']}
@@ -347,7 +351,7 @@ def referenced_text(selected, first, last, source):
     start, end = selected.get('text_start'), selected.get('text_end')
     if start is None and end is None:
         return None
-    if (selected['value_type'] not in {'text', 'number'} or selected['role'] == 'buyer_unknown'
+    if (selected['value_type'] not in {'text', 'number', 'money'} or selected['role'] == 'buyer_unknown'
             or start is None or end is None
             or start > len(first['text_tokens']) or end > len(last['text_tokens'])
             or first is last and start > end):
@@ -419,19 +423,31 @@ def resolve_passage_facts(selections, units, *, short_brief=False, numeric_spans
             raise ValueError('A selected exact value exceeds the native fact/quotation bounds; split the source range')
         unknown = selected['role'] == 'buyer_unknown'
         context_key = selected.get('context_key')
-        if context_key == 'purchase_budget' and not unknown and (
-                selected['role'] != 'buyer_fact' or selected['value_type'] != 'number'
-                or type(selected['number']) not in (int, float) or selected['unit'] != 'AED'
-                or not any(quoted_number(selected['number'], match['prefix'] or match['suffix'])
-                           for match in _AED_QUOTE.finditer(value))
-                or selected['operator'] != 'equals'):
-            raise ValueError('Purchase budget must use the exact numeric amount and AED currency from the cited source range')
         if unknown and selected['question'] is None:
             raise ValueError('An unknown source value requires a linked material question')
         supplier_requirement = selected['role'] in {'mandatory_requirement','preferred_requirement'}
         role = 'supplier_requirement' if supplier_requirement else selected['role']
         scalar = value
-        if selected['value_type'] == 'number':
+        currency = None
+        if selected['value_type'] == 'money':
+            span = referenced_text(selected, first, last, source) if short_brief else None
+            try:
+                if context_key == 'purchase_budget' and (selected['operator'] != 'equals' or selected['role'] != 'buyer_fact'):
+                    raise ValueError('Purchase budget must select the exact AED amount with an equals comparison.')
+                scalar, currency, basis = selected_amount(span or value)
+            except ValueError as exc:
+                reason = 'Purchase budget must select the exact AED amount with an equals comparison.' if context_key == 'purchase_budget' else str(exc)
+                raise ValueError(f'{brief_selection_description(index, selected, selected)} cites “{brief_fact_label({"label":span or value})}”. {reason}') from exc
+            if selected['number'] is not None or selected['boolean'] is not None or selected['unit'] is not None or selected['operator'] not in {'equals','gte','lte'}:
+                raise ValueError('Money needs an exact source selection and compatible comparison, without numeric literals')
+            selected = selected | {'unit':basis}
+            if context_key == 'purchase_budget':
+                decimal_string(scalar, usable=True, nonnegative=True)
+                if currency != 'AED' or basis is not None or selected['operator'] != 'equals' or selected['role'] != 'buyer_fact' or len(scalar.partition('.')[2]) > 2:
+                    raise ValueError('Purchase budget needs a source-exact AED total, at most two fractional places and equals comparison')
+        elif context_key == 'purchase_budget' and not unknown:
+            raise ValueError('The purchase budget requires exact Money, not a numeric value')
+        elif selected['value_type'] == 'number':
             scalar = selected['number']
             if (type(scalar) not in (int, float) or not quoted_number(scalar, value)
                     or selected['boolean'] is not None or selected['operator'] not in {'equals','gte','lte'}
@@ -450,11 +466,12 @@ def resolve_passage_facts(selections, units, *, short_brief=False, numeric_spans
         if short_brief:
             # The only literal here is the delivery area extracted by native code.
             span = referenced_text(selected, first, last, source)
-            scalar = span if span is not None else literal if literal is not None else scalar
+            if selected['value_type'] != 'money':
+                scalar = span if span is not None else literal if literal is not None else scalar
         if unknown and selected['value_type'] != 'text':
             raise ValueError('An unknown value cannot contain a proposed scalar')
         semantics = [selected['role'], selected['value_type'], scalar, selected['operator'], selected['unit'],
-                     selected['question'] if unknown else None]
+                     selected['question'] if unknown else None, currency]
         key = context_key or 'clause_' + json_digest(
             [first['segment_id'], 0 if short_brief else first['source_index'], first['start'], last['end'], semantics])[:24]
         fact = {'key':key, 'label':selected['label'], 'role':role,
@@ -462,10 +479,13 @@ def resolve_passage_facts(selections, units, *, short_brief=False, numeric_spans
                 'origin':'document_extraction' if source['kind'] == 'document' else
                          'buyer_statement' if source['kind'] in {'goal','statement','answer'} else 'existing_record',
                 'sources':[{k:source[k] for k in ('kind','id','page')} | {'passage':value}]}
+        if selected['value_type'] == 'money':
+            fact.update(value_type='money', currency=currency, unit=selected['unit'])
         if supplier_requirement:
             fact['requirement'] = {'key':key,'label':selected['label'],'value':scalar,
                                    'mandatory':selected['role']=='mandatory_requirement','operator':selected['operator'],
-                                   'value_type':selected['value_type'],'unit':selected['unit']}
+                                   'value_type':selected['value_type'],'unit':selected['unit'],
+                                   **({'currency':currency} if selected['value_type']=='money' else {})}
         facts.append(fact)
         if selected['question']:
             question = dict(selected['question'])
@@ -520,7 +540,7 @@ class DocumentPreparation:
             raise BriefConflict('Case inputs, permissions or controls changed; packet results were not applied')
         return state
 
-    def prepare(self, case_id, payload, actor):
+    def prepare(self, case_id, payload, actor, *, _precondition=None):
         payload = Prepare.model_validate(payload)
         digest = json_digest(payload.model_dump(mode='json', exclude_none=True))
         with self.database.transaction() as con:
@@ -531,6 +551,8 @@ class DocumentPreparation:
                 if prior['payload_digest'] != digest:
                     raise BriefConflict('This preparation key belongs to different inputs')
                 return {'id': prior['id'], 'status': prior['status'], 'result': read_json(prior['result_json'])}
+            if _precondition is not None:
+                _precondition()
             if con.execute("SELECT 1 FROM sourcing_preparations WHERE case_id=? AND status='pending'", (case_id,)).fetchone():
                 raise BriefConflict('An earlier preparation is pending or uncertain; no automatic replay')
             if (state['draft_version'] != payload.expected_draft_version or state['input_version'] != payload.expected_input_version or
@@ -551,6 +573,9 @@ class DocumentPreparation:
                 if not parent or parent['status'] != 'fallback' or parent['basis'] != basis or parent['input_version'] != state['input_version']:
                     raise BriefConflict('Only an unchanged failed packet preparation can be continued')
                 previous = read_json(parent['result_json'])
+                expected_identity = 'document-brief-packet-v13-exact-money-spans' if self.model.brief_preparation_passage_selection else 'document-brief-packet-v12-exact-money'
+                if previous.get('prompt_version') != expected_identity:
+                    raise BriefConflict('Earlier preparation uses a different monetary/prompt contract; no packets were reused')
                 deadline = datetime.fromisoformat(previous['deadline'])
                 if datetime.now(UTC) >= deadline:
                     raise BriefConflict('The original preparation deadline expired; saved packets were not reused')
@@ -574,10 +599,11 @@ class DocumentPreparation:
                         raise BriefConflict('Earlier packet usage is unsettled; no continuation')
                     if row['status'] == 'accepted':
                         if (not call or call['status'] not in {'succeeded','failed'} or call['finish_reason'] != 'stop'
-                                or call['provider_outcome'] != 'response' or call['model_id'] != self.model.model_id):
+                                or call['provider_outcome'] != 'response' or call['model_id'] != self.model.model_id
+                                or call['prompt_version'] != expected_identity):
                             raise BriefConflict('An accepted packet lacks exact settled model provenance')
                         cached[packet['segment_id']] = (origin['id'], read_json(row['result_json']))
-            summary = {'packet_count': len(plan), 'accepted_packets': 0, 'deadline': deadline.isoformat(),
+            summary = {'prompt_version': 'document-brief-packet-v13-exact-money-spans' if self.model.brief_preparation_passage_selection else 'document-brief-packet-v12-exact-money', 'packet_count': len(plan), 'accepted_packets': 0, 'deadline': deadline.isoformat(),
                        'text_traversal_complete': False, 'document_review_complete': False}
             if payload.continue_from:
                 summary.update(continued_from=payload.continue_from, reused_packet_ids=[])
@@ -615,7 +641,7 @@ class DocumentPreparation:
                     model_packet['source_passages'] = [{'ref':ref, 'kind':unit['source']['kind'], 'text':unit['passage'], 'target':unit['target']}
                                                        for ref,unit in units.items()]
                     model_packet['existing_proposals'] = [
-                        {k:fact[k] for k in ('label','role','value')} | {'sources':[
+                        {k:fact[k] for k in ('label','role','value')} | {k:fact[k] for k in ('value_type','currency','unit') if k in fact} | {'sources':[
                             {k:v for k,v in source.items() if k != 'passage' or v != fact['value']}
                             for source in fact['sources']]} for fact in facts.values()]
                     model_packet['existing_questions'] = [{'text':question['text']} for question in questions]
@@ -627,6 +653,7 @@ class DocumentPreparation:
                             'but never omit a distinct condition merely because its label is similar. '
                             'Native code copies the EXACT original value, whitespace and quotation and assigns its identity, key, state and origin. '
                             'Never return value, key, state, origin, requirement or sources. Never paraphrase or join source lines yourself. '
+                            'Use value_type=money for amounts: select the complete source amount, explicit currency and governing basis; number and unit must be null. Never use a numeric literal for Money. '
                             'Use value_type=number with an exact source number, literal source unit and operator equals/gte/lte for numeric conditions. '
                             'Use value_type=boolean with boolean and equals/true only for an explicit Boolean requirement. '
                             'Otherwise use text; native code copies its exact range, with contains or equals. Never calculate or infer a missing scalar. '
@@ -656,7 +683,7 @@ class DocumentPreparation:
                     + guidance + '\n' + json_text({**model_packet,
                         'existing_fact_keys': list(facts)}),
                     response_schema=schema,
-                    prompt_version='document-brief-packet-v11' if handles else 'document-brief-packet-v3', max_output_tokens=self.model.brief_preparation_output_tokens,
+                    prompt_version='document-brief-packet-v13-exact-money-spans' if handles else 'document-brief-packet-v12-exact-money', max_output_tokens=self.model.brief_preparation_output_tokens,
                     timeout_seconds=min(120, max(1, int(remaining))), reasoning_effort=self.model.brief_preparation_reasoning_effort)
                 last_request = request
                 with self.database.transaction() as con:

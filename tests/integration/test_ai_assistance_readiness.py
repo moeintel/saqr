@@ -294,3 +294,17 @@ def test_in_flight_response_checks_its_original_provider_approval(repository, se
                 model.complete(request(case), operation_key='approved-in-flight')
             assert error.value.attribution['provider_outcome'] == 'response'
     assert provider.calls == 1
+
+
+def test_research_tiny_rates_remain_supported_without_relaxing_common_model_prices(repository,setup,monkeypatch):
+    from saqr.model_service.service import ModelRequest,configured_prices
+    case,actor,model,provider=setup
+    monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','1e-400')
+    monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION','0')
+    with pytest.raises(ValueError):configured_prices()
+    assert configured_prices(research=True)[0].is_finite()
+    review=assistance_status(repository,model,case,actor=actor,task='research_intake')
+    assert 'model_pricing' not in codes(review)
+    common=assistance_status(repository,model,case,actor=actor,task='agent_conversation')
+    assert 'model_pricing' in codes(common)
+    assert provider.calls==0

@@ -21,7 +21,7 @@ class SupplierIndex:
         else:
             row = connection.execute("SELECT id,config_json FROM operating_config_versions WHERE status='active' ORDER BY rowid DESC LIMIT 1").fetchone()
         config = read_json(row['config_json'], {}) if row else {}
-        return (row['id'] if row else ''), IndexControl.model_validate(config.get('integrations', {}).get('supplier_index', {}))
+        return (row['id'] if row else ''), IndexControl.model_validate(config.get('integrations', {}).get('supplier_index', {}),context={'historical_read':True})
 
     def require_storage(self, connection, additional=65536):
         _, control = self.configuration(connection)

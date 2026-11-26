@@ -108,3 +108,41 @@ def test_quotation_revocation_after_commit_withholds_content(tmp_path,monkeypatc
         assert response.status_code == 403, response.text
         assert 'Protected offer supplier' not in response.text
         assert len(repo.quotations(cid)) == 1
+
+
+@pytest.mark.parametrize('change',['grant','role','identity'])
+def test_verified_financial_source_cannot_publish_after_native_rights_revocation(tmp_path,monkeypatch,change):
+    from integration.test_commercial_source_journeys import financial_offer,retained_document,cost_record
+    with secure_client(tmp_path) as client:
+        repo=client.app.state.repository;cid=create_case(repo);base='/api/cases/'+cid
+        repo.revise_requirements(cid,[{'key':'available','label':'Available','value':True,'mandatory':True,'operator':'true'}],None,
+            'Authored availability requirement for the source control',1)
+        case=repo.require_case(cid)
+        completion={**case['completion'],'minimum_qualified_suppliers':1,'tco':{'years':3,'components':[{'key':'maintenance','label':'Maintenance','period':'annual'}]}}
+        repo.revise_authority(cid,{**case['mandate'],'allowed_actions':['compare_offers']},completion,'Authored source-authority control',1)
+        sid=repo.add_supplier(cid,name='Protected financial source supplier',website=None)
+        repo.add_evidence(cid,dict(supplier_id=sid,claim_key='available',claim_type='availability',value=True,
+            evidence_status='supported',source_label='Authored availability',passage='Available.'))
+        _,csrf=sign_in(client,subject='financial-source-buyer',role='buyer',case_id=cid,access_level='owner')
+        client.headers['X-CSRF-Token']=csrf
+        principal=repo.database.fetch_one("SELECT id FROM principals WHERE subject='financial-source-buyer'")['id']
+        raw,text=financial_offer('100');doc=retained_document(client,base,sid,text)
+        eid=repo.add_evidence(cid,dict(supplier_id=sid,document_id=doc,claim_key='quotation',claim_type='commercial_terms',value={},
+            evidence_status='supported',source_label='Native protected quote',passage=text))
+        quote=client.post(base+'/quotations',json={'supplier_id':sid,'commercial':raw,'source_evidence_id':eid})
+        assert quote.status_code==201,quote.text
+        cost_record(client,base,sid,'20')
+        positive=client.post(base+'/compare');assert positive.status_code==200 and positive.json()['status']=='decision_ready',positive.text
+        prior=repo.database.fetch_all('SELECT * FROM decision_packages WHERE case_id=?',(cid,))
+        original=repo.financial_source_contexts
+        def revoke(*args,**kwargs):
+            context=original(*args,**kwargs)
+            if change=='grant':client.app.state.access.revoke_case(principal,cid)
+            elif change=='role':client.app.state.access.remove_role(principal,'buyer')
+            else:repo.database.execute("UPDATE principals SET status='disabled' WHERE id=?",(principal,))
+            return context
+        monkeypatch.setattr(repo,'financial_source_contexts',revoke)
+        rejected=client.post(base+'/compare')
+        assert rejected.status_code==403,rejected.text
+        assert 'comparison' not in rejected.json() and 'Protected financial' not in rejected.text
+        assert repo.database.fetch_all('SELECT * FROM decision_packages WHERE case_id=?',(cid,))==prior

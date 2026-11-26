@@ -17,6 +17,7 @@ from test_hybrid_retrieval import hybrid, OWNER
 
 
 def review_flow(hybrid, repository, monkeypatch, *, failure='json', repeated=False):
+    monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','0');monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION','0')
     case, flow, _ = setup_flow(hybrid, repository, max_requests=30)
     provider = OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B')
     flow.model = provider

@@ -85,17 +85,17 @@ export async function completeBriefAiStep(api,data,reviewed,isCurrent=()=>true,o
   return reviewedOutcome(await api.converse(data.id,'brief',{request_key:'context-reply:'+statement.id,message:statement.body}),onWork,data.id);
 }
 
-const ruleFields={label:'Name',value:'Value',mandatory:'Must-have',operator:'Matching rule',unit:'Unit',weight:'Preference weight',value_type:'Value format',tolerance:'Tolerance',source_evidence_id:'Evidence reference',source_note:'Source note',valid_until:'Valid until'};
+const ruleFields={label:'Name',value:'Value',mandatory:'Must-have',operator:'Matching rule',unit:'Unit',currency:'Currency',weight:'Preference weight',value_type:'Value format',tolerance:'Tolerance',source_evidence_id:'Evidence reference',source_note:'Source note',valid_until:'Valid until'};
 const ruleDefaults={operator:'equals'};
 const stable=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const ruleValue=(rule,field)=>rule[field]??ruleDefaults[field]??null;
-const ruleShown=(rule,field)=>ruleValue(rule,field)===null?({value_type:'Automatic',unit:'None',valid_until:'Not set',weight:'Not set',tolerance:'Not set',source_note:'Not recorded',source_evidence_id:'Not recorded'}[field]||'Not set'):field==='value_type'?({text:'Text',number:'Number',boolean:'True / false'}[rule.value_type]||shown(rule.value_type)):field==='mandatory'?(rule.mandatory?'Required':'Preference'):field==='operator'?({equals:'Exactly',contains:'Includes',gte:'At least',lte:'At most',true:'Must be true'}[ruleValue(rule,field)]||shown(ruleValue(rule,field))):shown(ruleValue(rule,field));
-const ruleDetail=rule=>`${ruleShown(rule,'operator')} ${shown(rule.value)}${rule.unit?' '+rule.unit:''} · ${ruleShown(rule,'mandatory')}${Object.entries(ruleFields).filter(([field])=>!['label','value','mandatory','operator','unit'].includes(field)&&ruleValue(rule,field)!==null).map(([field,label])=>` · ${label}: ${ruleShown(rule,field)}`).join('')}`;
+const ruleShown=(rule,field)=>ruleValue(rule,field)===null?({value_type:'Automatic',unit:'None',valid_until:'Not set',weight:'Not set',tolerance:'Not set',source_note:'Not recorded',source_evidence_id:'Not recorded'}[field]||'Not set'):field==='value_type'?({text:'Text',number:'Number',boolean:'True / false',money:'Money'}[rule.value_type]||shown(rule.value_type)):field==='mandatory'?(rule.mandatory?'Required':'Preference'):field==='operator'?({equals:'Exactly',contains:'Includes',gte:'At least',lte:'At most',true:'Must be true'}[ruleValue(rule,field)]||shown(ruleValue(rule,field))):shown(ruleValue(rule,field));
+const ruleDetail=rule=>`${ruleShown(rule,'operator')} ${rule.value_type==='money'?(rule.currency||'currency unknown')+' ':''}${shown(rule.value)}${rule.unit?(rule.value_type==='money'?' / ':' ')+rule.unit:''} · ${ruleShown(rule,'mandatory')}${Object.entries(ruleFields).filter(([field])=>!['label','value','mandatory','operator','unit','currency'].includes(field)&&ruleValue(rule,field)!==null).map(([field,label])=>` · ${label}: ${ruleShown(rule,field)}`).join('')}`;
 function factValue(fact,state='') {
   const rule=fact.role==='supplier_requirement'?fact.requirement:null;
   const prefix=['gte','lte','contains'].includes(rule?.operator)?ruleShown(rule,'operator')+' ':'';
   const metadata=[rule?.mandatory===false?'Preference':'',state].filter(Boolean);
-  return `${e(prefix)}${e(shown(fact.value))}${fact.requirement?.unit?' '+e(fact.requirement.unit):''}${metadata.length?` <small class="brief-inline-help">${e(metadata.join(' · '))}</small>`:''}`;
+  return `${e(prefix)}${fact.value_type==='money'?e(fact.currency||'currency unknown')+' ':''}${e(shown(fact.value))}${(fact.unit||fact.requirement?.unit)?(fact.value_type==='money'?' / ':' ')+e(fact.unit||fact.requirement.unit):''}${metadata.length?` <small class="brief-inline-help">${e(metadata.join(' · '))}</small>`:''}`;
 }
 
 export function requirementChanges(current,candidates,selectedIds=candidates.map(f=>f.id)) {

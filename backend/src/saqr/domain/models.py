@@ -51,7 +51,12 @@ class QuoteValue:
         """Return a comparable total only when every required term is known."""
         if self.unit_price is None or self.quantity is None or self.delivery_charge is None:
             return None
-        return (self.unit_price * self.quantity) + self.delivery_charge
+        from saqr.contracts.money import admitted, financial_context, MoneyPrecision
+        try:
+            with financial_context():
+                return admitted(self.unit_price) * admitted(Decimal(self.quantity)) + admitted(self.delivery_charge)
+        except MoneyPrecision:
+            return None
 
 
 @dataclass(frozen=True)

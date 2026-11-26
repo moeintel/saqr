@@ -41,7 +41,7 @@ import {
 } from "./cases/presentation.js?v=20261009-integration-repairs";
 import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261016-review-fixes-2";
 import { renderCaseNavigation } from "./components/workflow-view.js?v=20261011-icon-placement";
-import { bindRequestForm } from "./requests/form.js";
+import { bindRequestForm, decodeValue } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261017-command-final";
 import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261017-command-final";
 import {resolveSettingsRoute, configurationPayload, collectionJobPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
@@ -61,7 +61,7 @@ const APPEARANCES = new Set(["light", "dark"]);
 let preferenceWarning = null;
 let settingsDialogContext = null;
 let navigationIndex = history.state?.saqrIndex || 0;
-let restoringSettingsHistory = false;
+let restoringHistory = false;
 let conversationPresentation={key:null,messages:null};
 let goalFirst;
 function sourcingEntryOpen(){return state.page==='desk'&&state.deskMode==='recorded'&&state.deskAgent==='brief'&&state.agentEntry==='new'&&!state.agentRosterVisible&&state.health?.goal_first_entry===true;}
@@ -157,7 +157,7 @@ const state = {
   motion: {}, loadError: null, busy: false, dirty: false, hydrated: false, openEpoch: 0, editEpoch: 0,
 };
 const initialState=JSON.stringify(state);
-const scalar = (raw) => raw === "" ? null : raw === "true" ? true : raw === "false" ? false : Number.isFinite(Number(raw)) ? Number(raw) : raw;
+const scalar = raw => raw === "" ? null : decodeValue(raw).value;
 let toastTimer;
 let sourceReturnFocus;
 let closingSourceForNavigation=false;
@@ -680,7 +680,7 @@ async function refreshRuntimeHealth() {
       let notice=document.getElementById('prototype-status');
       if(!notice){notice=document.createElement('p');notice.id='prototype-status';notice.className='prototype-status';document.getElementById('workspace-header').append(notice);}
       const pending=health.prototype.pending_requests||0,uncertain=health.prototype.unsettled_requests-pending;
-      notice.textContent=`Synthetic prototype · ${health.model_configured?health.prototype.status:'Inspection only'} · AED ${health.prototype.charged_aed} accounting estimate${pending?` · ${pending} pending`:""}${uncertain?` · ${uncertain} unsettled`:""} · ${health.prototype.requests}/${health.prototype.limits?.max_requests??'—'} AI requests`;
+      notice.textContent=`Synthetic prototype · ${health.model_configured?health.prototype.status:'Inspection only'} · ${health.prototype.accounting_status==='unsupported'?'Accounting unavailable — review required':health.prototype.charged_aed==null||health.prototype.accounting_status!=='supported'?'Cost unknown — review retained charges':`AED ${health.prototype.charged_aed} accounting estimate`}${pending?` · ${pending} pending`:""}${uncertain?` · ${uncertain} unsettled`:""} · ${health.prototype.requests}/${health.prototype.limits?.max_requests??'—'} AI requests`;
       notice.title='Real AI uses constructed cases only. Supplier replies are simulated. Accounting estimates are not provider invoices. The original run allowance cannot reset on restart.';
     }
     state.healthRecoveryPending=false;
@@ -1994,7 +1994,7 @@ async function directorySubmit(form){
    directoryLock(d,true);locked=true;
    const r=await api.saveDirectory(payload,id);
    if(!directoryContextCurrent(d,request,epoch))return;
-   d.editing=null;d.selected=r;state.dirty=false;d.notice='Saved. '+(r.permission_resolved===false||r.unresolved.length?'References or access still need review.':'Version and access recorded.');return await loadDirectory();
+   d.editing=null;d.selected=r;state.dirty=false;d.notice='Saved. '+(r.legacy_money_fields?.length?'Legacy prices were retained unchanged and remain unverified. ':"")+(r.permission_resolved===false||r.unresolved.length?'References or access still need review.':'Version and access recorded.');return await loadDirectory();
   }
   if(form.matches('[data-directory-link]')){
    const id=d.selected.id,version=d.selected.version,caseId=form.elements.case_id.value;
@@ -3445,7 +3445,7 @@ async function contentSubmit(event) {
       const requirements = [...form.querySelectorAll(".requirement-row")].map((row) => {
         const get = (key) => row.querySelector(`[data-field="${key}"]`);
         if (!get("key").value.trim()) get("key").value = `buyer_condition_${crypto.randomUUID().slice(0,8)}`;
-        return { key: get("key").value.trim(), label: get("label").value.trim(), value: get("value_type").value === "text" ? get("value").value : scalar(get("value").value), operator: get("operator").value, unit: get("unit").value || null, mandatory: get("mandatory").checked, weight: get("weight").value === "" ? null : Number(get("weight").value), value_type: get("value_type").value || null, tolerance: get("tolerance").value === "" ? null : Number(get("tolerance").value), source_evidence_id: get("source_evidence_id").value || null, source_note: get("source_note").value || null, valid_until: get("valid_until").value ? `${get("valid_until").value}T23:59:59+00:00` : null };
+        return { key: get("key").value.trim(), label: get("label").value.trim(), ...decodeValue(get("value").value,{value_type:get("value_type").value,unit:get("unit").value,tolerance:get("tolerance").value}), operator: get("operator").value, ...(get("value_type").value==='money'?{}:{unit:get("unit").value || null}), mandatory: get("mandatory").checked, weight: get("weight").value === "" ? null : Number(get("weight").value), value_type: get("value_type").value || null, ...(get("value_type").value==='money'?{}:{tolerance:get("tolerance").value === "" ? null : Number(get("tolerance").value)}), source_evidence_id: get("source_evidence_id").value || null, source_note: get("source_note").value || null, valid_until: get("valid_until").value ? `${get("valid_until").value}T23:59:59+00:00` : null };
       });
       if (new Set(requirements.map((item) => item.key)).size !== requirements.length) throw new Error("Each requirement needs a distinct field key.");
       await api.reviseRequirements(id, { requirements, unresolved_questions: data.get("unresolved_questions").split("\n").map((value) => value.trim()).filter(Boolean), correction_note: data.get("correction_note"), expected_version: state.current.active_requirement_version });
@@ -3455,15 +3455,23 @@ async function contentSubmit(event) {
       await api.reviseAuthority(id, authorityReview);
     } else if (form.dataset.question) await api.resolveQuestion(id, form.dataset.question, data.get("answer"));
     else if (form.id === "supplier-form") { const supplier = await api.addSupplier(id, { name: data.get("name"), website: data.get("website") || null }); state.supplier = supplier.id; }
-    else if (form.id === "document-form") await api.uploadDocument(id, data.get("file"));
+    else if (form.id === "document-form") await api.uploadDocument(id, data.get("file"), data.get('supplier_id') ? {agent:'comparison', supplier_id:data.get('supplier_id')} : {});
     else if (form.id === "lifecycle-cost-form") {
       const component = state.current.completion.tco.components.find(c => c.key === data.get('component'));
       if (!component) throw new Error('The lifecycle scope changed. Reload before saving.');
-      await api.addEvidence(id, {supplier_id:data.get('supplier_id'), claim_key:component.key, claim_type:'lifecycle_cost', value:{amount:data.get('amount'), currency:String(data.get('currency')).toUpperCase(), period:component.period, included_in_offer:data.get('included') === 'true'}, evidence_status:data.get('evidence_status'), source_label:data.get('source_label'), passage:data.get('passage'), observed_at:data.get('observed_at') ? `${data.get('observed_at')}T00:00:00+00:00` : null, valid_until:data.get('valid_until') ? `${data.get('valid_until')}T23:59:59+00:00` : null});
+      const quoteId=data.get('quotation_id'), documentId=data.get('document_id');
+      if (quoteId) {
+        const quote=(state.current.quotations||[]).find(q=>q.id===quoteId&&q.supplier_id===data.get('supplier_id'));
+        if (!quote || state.current.quotations.some(q=>q.supplier_id===quote.supplier_id&&q.revision>quote.revision)) throw new Error('Choose this supplier’s current quotation before binding the cost.');
+      }
+      if (documentId && !(state.current.documents||[]).some(d=>d.id===documentId&&d.supplier_id===data.get('supplier_id'))) throw new Error('Choose a retained source belonging to this supplier.');
+      await api.addEvidence(id, {supplier_id:data.get('supplier_id'), document_id:documentId||null, scope:quoteId?'offer:'+quoteId:'case', claim_key:component.key, claim_type:'lifecycle_cost', value:{amount:data.get('amount'), currency:data.get('currency')?String(data.get('currency')).toUpperCase():null, period:component.period, included_in_offer:data.get('included')==='true'?true:data.get('included')==='false'?false:null}, evidence_status:data.get('evidence_status'), source_label:data.get('source_label'), passage:data.get('passage'), observed_at:data.get('observed_at') ? `${data.get('observed_at')}T00:00:00+00:00` : null, valid_until:data.get('valid_until') ? `${data.get('valid_until')}T23:59:59+00:00` : null});
     }
     else if (form.id === "evidence-form") {
       const old = state.current.evidence.find((item) => item.id === data.get("supersedes_id"));
-      await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: data.get("claim_type") || "sourcing_claim", value: scalar(data.get("value")), evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), observed_at: data.get("observed_at") ? `${data.get("observed_at")}T00:00:00+00:00` : null, valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
+      const selectedRule=state.current.requirements?.requirements?.find(r=>r.key===data.get('claim_key')&&r.value_type==='money');
+      const evidenceValue=selectedRule?{...decodeValue(data.get('value'),{value_type:'money',unit:(selectedRule.currency||'')+(selectedRule.unit?' / '+selectedRule.unit:'')}),subject_kind:'case',subject_ref:data.get('supplier_id'),case_id:id,requirement_version:state.current.active_requirement_version}:scalar(data.get('value'));
+      await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: data.get("claim_type") || "sourcing_claim", value: evidenceValue, evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), observed_at: data.get("observed_at") ? `${data.get("observed_at")}T00:00:00+00:00` : null, valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
     } else if (form.id === "reply-form") {
       const payload = { supplier_id: form.dataset.supplier, subject: data.get("subject"), body: data.get("body") };
       if (data.get("include_quote")) payload.quotation = quotationTerms(data);
@@ -3942,11 +3950,11 @@ function bindEvents() {
   });
   $("refresh-state").addEventListener("click", () => refreshSavedState().catch(showError));
   window.addEventListener("popstate", (event) => {
-    if(restoringSettingsHistory) {restoringSettingsHistory=false;return;}
+    if(restoringHistory) {restoringHistory=false;return;}
     if (!canNavigate()) {
       const targetIndex=event.state?.saqrIndex;
-      if(state.page==='settings' && Number.isInteger(targetIndex) && targetIndex!==navigationIndex) {
-        restoringSettingsHistory=true;history.go(navigationIndex-targetIndex);
+      if(Number.isInteger(targetIndex) && targetIndex!==navigationIndex) {
+        restoringHistory=true;history.go(navigationIndex-targetIndex);
       } else history.forward();
       return;
     }

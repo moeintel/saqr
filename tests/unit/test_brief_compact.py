@@ -32,7 +32,7 @@ def proposed(case):
         fact('delivery','Delivery and assembly','delivery and assembly must be included','delivery and assembly must be included',role='supplier_requirement',rule={'operator':'equals','value_type':'text'}),
         fact('use','Office use','training office','training office in Ajman'),
         fact('city','Office area','Ajman','training office in Ajman'),
-        fact('budget','Purchase budget','AED 6,000 including VAT','My purchase budget is AED 6,000 including VAT.'),
+        dict(fact('budget','Purchase budget','6000','My purchase budget is AED 6,000 including VAT.'),value_type='money',currency='AED'),
         fact('date','Delivery date',None,'Delivery date is not decided.',role='buyer_unknown'),
         fact('scope','Requested work','Help me prepare the brief only; do not find suppliers, contact anyone or buy anything.',
             'Help me prepare the brief only; do not find suppliers, contact anyone or buy anything.',role='research_instruction'),
@@ -133,7 +133,7 @@ def test_current_prompt_declares_semantics_and_compact_quotes_without_a_native_r
     client.app.state.flow.model=accounted_model(ObservedReplay({'intake':proposed(case)}),client.app.state.repository)
     result=prepare(client,case);assert result.json()['status']=='succeeded',result.text
     assert len(requests)==1;request=requests[0]
-    assert request.prompt_version=='goal-first-brief-v15' and request.response_schema==preparation_schema()
+    assert request.prompt_version=='goal-first-brief-v22-exact-money' and request.response_schema==preparation_schema()
     for text in ['purchase quantity and product/service specification','staffing and service duration','each/per-item scope',
                  'range endpoints as separate bounds','number of suppliers to find','Existing inventory, usage forecasts',
                  'Preferences remain nonmandatory','alternative or conflicting quantities','budget is context',

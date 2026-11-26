@@ -1,8 +1,7 @@
 """Read retained case accounting once and keep unmeasured costs unknown."""
 from datetime import datetime
-from decimal import Decimal
 
-from saqr.controls.budget import budget_view
+from saqr.controls.budget import budget_view,exact_sum,operating_amount,OperatingAccountingError
 
 
 def measured_seconds(rows):
@@ -25,8 +24,10 @@ def case_measurements(repository, case_id):
         budget=budget_view(con,case_id)
         spans=[dict(r) for r in con.execute('SELECT * FROM operation_spans WHERE case_id=? ORDER BY started_at,id',(case_id,))]
         reservations=budget['reservations']
-        settled=sum((Decimal(r['charged_aed']) for r in reservations if r['status']=='settled'),Decimal(0))
-        held=sum((Decimal(r['charged_aed']) for r in reservations if r['status']!='settled'),Decimal(0))
+        try:
+            settled=str(exact_sum(operating_amount(r['charged_aed'],derived=True) for r in reservations if r['status']=='settled'))
+            held=str(exact_sum(operating_amount(r['charged_aed'],derived=True) for r in reservations if r['status']!='settled'))
+        except OperatingAccountingError:settled=held=None
         unmatched=con.execute("SELECT COUNT(*) FROM model_calls WHERE case_id=? AND budget_reservation_id IS NULL AND dispatch_state IN ('attempted','legacy')",(case_id,)).fetchone()[0]
         unlinked=con.execute("SELECT COUNT(*) FROM research_actions WHERE case_id=? AND budget_reservation_id IS NULL AND cost_aed IS NULL",(case_id,)).fetchone()[0]
         stages={stage:{'measured_seconds':measured_seconds([r for r in spans if r['stage']==stage]),
@@ -35,7 +36,8 @@ def case_measurements(repository, case_id):
                 for stage in ('queue','source','model','workflow','external_wait')}
     return {'case_id':case_id,'scope':'All retained case records; separate from the call-table filters',
             'timing':stages,'observed_wall_seconds':measured_seconds(spans),
-            'settled_aed':str(settled),'held_aed':str(held),'committed_aed':budget['committed_aed'],
+            'accounting_status':budget['accounting_status'],'accounting_error':budget['accounting_error'],
+            'settled_aed':settled,'held_aed':held,'committed_aed':budget['committed_aed'],
             'unlinked_model_costs':unmatched,'unlinked_source_costs':unlinked,
             'needs_reconciliation':budget['needs_reconciliation'],
             'full_cost_aed':None,'unmeasured_costs':['host','storage','shared acquisition allocation','manual review'],

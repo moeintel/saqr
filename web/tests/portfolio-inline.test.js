@@ -24,6 +24,35 @@ test('rows retain stable references and category names below artwork; selection 
  assert.doesNotMatch(renderPortfolioWorkspace('cases',payload,{expanded:{id:'case-one',caseData:c},roles:['operator']}),/data-category-assignment/);
 });
 
+function ancestorsAt(html,id) {
+ const stack=[],voidTags=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+ for(const match of html.matchAll(/<(\/?)([a-z][a-z0-9-]*)\b([^>]*)>/gi)) {
+  const [,closing,tag,attributes]=match;
+  if(closing){stack.splice(stack.findLastIndex(node=>node.tag===tag));continue;}
+  if(attributes.includes(`id="${id}"`))return stack;
+  if(!voidTags.has(tag))stack.push({tag,attributes});
+ }
+ throw new Error(`Missing mount ${id}`);
+}
+
+for(const page of ['cases','suppliers','quotations','knowledge']) {
+ for(const toolsOpen of [false,true]) {
+  test(`${page}: ${toolsOpen?'open':'closed'} case tools retain the full record canvas outside the padded summary`,()=>{
+   const item={...caseItem,name:'Supplier',supplier_id:'supplier-one',case_title:c.title,claim_key:'fixture',passage:'Fictional evidence'};
+   const html=renderPortfolioWorkspace(page,{...payload,data:{items:[item],total:1}},
+    {expanded:{id:item.id,caseData:c},roles:['buyer'],supplierView:'cases',toolsOpen});
+   const ancestors=ancestorsAt(html,'portfolio-case-slot');
+   assert.ok(ancestors.some(node=>node.attributes.includes('portfolio-selected-record')),'tools stay bound to the selected record');
+   assert.ok(!ancestors.some(node=>node.attributes.includes('class="portfolio-fold"')),'summary padding must not constrain the authored case canvas');
+   assert.equal((html.match(/id="portfolio-case-slot"/g)||[]).length,1);
+   assert.match(html,new RegExp(`<div id="portfolio-case-slot" ${toolsOpen?'':'hidden'}>`));
+   assert.match(html,/Original buyer wording|Recorded identity|Recorded terms|Source observation/);
+   assert.match(html,/data-portfolio-tools="evidence"/);
+   assert.match(html,/data-portfolio-tools="suppliers"/);
+  });
+ }
+}
+
 test('missing categories and logos stay explicit, and record text is escaped',()=>{
  const html=renderPortfolioWorkspace('suppliers',{data:{items:[{id:'s',name:'<script>x</script>',display_reference:'SUP-003'}]}},{supplierView:'cases'});
  assert.match(html,/&lt;script&gt;x/);assert.doesNotMatch(html,/<script>|<img[^>]*logo/);assert.match(html,/SUP-003/);

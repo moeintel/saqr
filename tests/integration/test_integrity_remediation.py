@@ -102,7 +102,23 @@ def structured_offer(quantity=4, clause=None):
 
 
 def record_offer(repo, cid, sid, raw, text, **terms):
-    source = repo.add_evidence(cid, dict(supplier_id=sid, claim_key='quotation', claim_type='commercial_terms',
+    # Positive publication fixtures retain an actual original, just as uploads
+    # do. A standalone caller-entered evidence passage grants no source authority.
+    from hashlib import sha256
+    from saqr.storage.repository import new_id
+    from saqr.storage.database import json_text, utc_now
+    from saqr.contracts.roles import OWNERS, VERSION
+    doc = new_id('document')
+    folder = repo.database.path.parent / 'fixture-documents' / cid
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / (doc+'-quotation.txt')
+    path.write_text(text)
+    repo.database.execute('''INSERT INTO documents
+        (id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id,role_contract_version,capability)
+        VALUES (?,?,?,?,?,?,?,'extracted',?,?,?,?,?,?)''',
+        (doc,cid,'quotation.txt','text/plain',str(path),sha256(path.read_bytes()).hexdigest(),text,utc_now(),
+         json_text([{'page':1,'text':text}]),OWNERS['comparison'],sid,VERSION,'comparison'))
+    source = repo.add_evidence(cid, dict(supplier_id=sid, document_id=doc, claim_key='quotation', claim_type='commercial_terms',
         value={}, evidence_status='supplier_stated', source_label='Authored offer', passage=text, scope='quotation'))
     return repo.add_quotation(cid, dict(supplier_id=sid, currency='AED', commercial=raw, source_evidence_id=source, **terms))
 

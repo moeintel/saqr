@@ -1,5 +1,6 @@
 """No poll-driven decisions, native support review and private-context exclusion."""
 import json
+import pytest
 
 from test_delegation_accounting import setup, parent
 from saqr.model_service.service import ModelResponse, ReplayModelService
@@ -260,7 +261,8 @@ def test_exhausted_work_items_do_not_consume_a_lead_decision(client):
     assert parent(repo,view['id'])['decisions_used']==0
 
 
-def test_lead_commercial_facts_are_source_validated_and_expiry_sensitive(client):
+@pytest.mark.parametrize('source_tail',['','\nNamed supplier private eligibility sentinel requires review.'])
+def test_lead_commercial_facts_are_source_validated_and_expiry_sensitive(client,source_tail):
     from test_commercial_intelligence import TEXT, offer
     from test_coordination_execution import confirm_quantity
     from saqr.contracts.commercial import CommercialOffer
@@ -271,29 +273,36 @@ def test_lead_commercial_facts_are_source_validated_and_expiry_sensitive(client)
     current = WorkingBrief(repo).projection(case)
     SourcingEntry(repo).settle(case, dict(request_key='settle-initial', expected_draft_version=current['draft_version'], expected_input_version=current['input_version'], document_ids=[]), actor)
     doc = client.post(f'/api/cases/{case}/documents', params={'agent':'commercial_intelligence','capability':'comparison','supplier_id':supplier},
-                      files={'file':('authored-offer.txt', TEXT.encode(), 'text/plain')})
+                      files={'file':('authored-offer.txt', (TEXT+source_tail).encode(), 'text/plain')})
     assert doc.status_code == 201, doc.text
     current = WorkingBrief(repo).projection(case)
     SourcingEntry(repo).settle(case, dict(request_key='settle-offer', expected_draft_version=current['draft_version'], expected_input_version=current['input_version'], document_ids=[doc.json()['id']]), actor)
     evidence = repo.add_evidence(case, {'supplier_id':supplier,'document_id':doc.json()['id'],
         'claim_key':'quotation','claim_type':'commercial_terms','value':{},'evidence_status':'supplier_stated',
-        'source_label':'Authored offer','passage':TEXT,'scope':'quotation'})
+        'source_label':'Authored offer','passage':TEXT+source_tail,'scope':'quotation'})
     from saqr.controls.operations import acting_as
     with acting_as(actor):
         quote, _ = repo.add_quotation(case, {'supplier_id':supplier,'source_evidence_id':evidence,
             'currency':'AED','commercial':CommercialOffer.model_validate(offer()).model_dump()})
     runner = GoalRunner(client.app.state.flow)
-    first = runner._lead_packet(case, actor)
+    with acting_as(actor):
+        first = runner._lead_packet(case, actor)
     facts = first['context']['commercial_facts']
     assert len(facts) == 1 and facts[0]['facts']['quoted_grand_total'] == '123420'
     assert 'Synthetic supplier' not in json.dumps(first['context'])
     assert TEXT not in json.dumps(first['context'])
+    if source_tail:
+        assert source_tail.strip() not in json.dumps(first['context'])
+        assert facts[0]['analysis']['commercial_action']=='HOLD'
+        assert any('Price applicability unresolved' in text for text in facts[0]['analysis']['unknowns'])
     repo.database.execute("UPDATE quotations SET valid_until='2000-01-01T00:00:00+00:00' WHERE id=?", (quote,))
-    expired = runner._lead_packet(case, actor)
+    with acting_as(actor):
+        expired = runner._lead_packet(case, actor)
     assert expired['context']['commercial_facts'] == [] and expired['basis'] != first['basis']
     repo.database.execute('UPDATE quotations SET valid_until=NULL WHERE id=?', (quote,))
     repo.database.execute("UPDATE evidence SET valid_until='2000-01-01T00:00:00+00:00' WHERE id=?", (evidence,))
-    assert runner._lead_packet(case, actor)['context']['commercial_facts'] == []
+    with acting_as(actor):
+        assert runner._lead_packet(case, actor)['context']['commercial_facts'] == []
 
 
 def test_confirmed_private_evidence_does_not_become_lead_disclosure_permission(client):

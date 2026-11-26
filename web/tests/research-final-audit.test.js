@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+import {decodeValue} from '../src/requests/form.js';
 import {renderTab} from '../src/cases/workspace.js';
 import {renderResearchMethods} from '../src/agents/research-methods.js';
 
@@ -49,7 +50,7 @@ test('saving either evidence form sends the chosen observation date or an explic
     const values={observed_at:chosen,supplier_id:'s',claim_key:'capacity',claim_type:'supplier_claim',value:'Capacity unknown',evidence_status:'supplier_stated',source_label:'Reply',passage:'Exact source words',scope:'case',component:'cost',currency:'AED',amount:'100',included:'false'};
     const saved=[];
     class FormData {get(key){return values[key]||null;}}
-    const context=vm.createContext({FormData,window:{},document:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],api:{addEvidence:async(id,payload)=>saved.push(payload)}});
+    const context=vm.createContext({decodeValue,FormData,window:{},document:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],api:{addEvidence:async(id,payload)=>saved.push(payload)}});
     vm.runInContext(app+'\nstate.current={id:"case",evidence:[],completion:{tco:{components:[{key:"cost",period:"annual"}]}}};mutation=async(button,form,operation)=>operation();refreshCurrent=async()=>{};toast=()=>{};this.submit=contentSubmit;',context);
     await context.submit({preventDefault(){},target:{id:formId,dataset:{},classList:{contains:()=>false}}});
     assert.equal(saved.length,1);

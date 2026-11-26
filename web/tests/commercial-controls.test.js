@@ -32,3 +32,15 @@ test('uncertain spending exposes a buyer reconciliation using reviewed billing e
   assert.match(html,/value="billing-source"/);
   assert.match(html,/does not retry/);
 });
+
+
+test('unsupported financial history has no fake available total or promoted numeric input',()=>{
+  const html=renderAuthority({status:'active',mandate:{operating_budget:1.25},completion:{},evidence:[],
+    operating_budget:{accounting_status:'unsupported',committed_aed:null,remaining_aed:null,needs_reconciliation:true,
+      reservations:[{id:'old',kind:'model',status:'uncertain',charged_aed:'Infinity'}]}});
+  assert.match(html,/Accounting unavailable — review required/);
+  assert.match(html,/Available balance unknown/);
+  assert.doesNotMatch(html,/AED (?:null|undefined|Infinity|NaN)/);
+  assert.match(html,/name="operating_budget" type="text" inputmode="decimal"[^>]*value=""/);
+  assert.match(html,/data-budget-reservation="old"/);
+});

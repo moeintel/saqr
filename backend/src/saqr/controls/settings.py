@@ -119,11 +119,11 @@ class SettingsService:
         row = self.database.fetch_one("SELECT config_json FROM operating_config_versions WHERE status='active' ORDER BY version DESC LIMIT 1")
         if not row:
             return self.default_session_minutes
-        return OperatingConfigInput.model_validate(read_json(row["config_json"])).session_minutes
+        return OperatingConfigInput.model_validate(read_json(row["config_json"]),context={"historical_read":True}).session_minutes
 
     def goal_first_enabled(self) -> bool:
         row = self.database.fetch_one("SELECT config_json FROM operating_config_versions WHERE status='active' ORDER BY version DESC LIMIT 1")
-        return bool(row and OperatingConfigInput.model_validate(read_json(row['config_json'])).goal_first_entry)
+        return bool(row and OperatingConfigInput.model_validate(read_json(row['config_json']),context={'historical_read':True}).goal_first_entry)
 
     def ensure_initial_config(self, principal_id: str) -> None:
         now = utc_now()
@@ -283,7 +283,7 @@ class SettingsService:
                     from saqr.controls.local_accounts import require_goal_first_activation
                     active=connection.execute("SELECT config_json FROM operating_config_versions WHERE status='active' ORDER BY rowid DESC LIMIT 1").fetchone()
                     if not active:raise ValueError('An active configuration is required')
-                    require_goal_first_activation(self.database,principal_id,OperatingConfigInput.model_validate(read_json(active['config_json'])),OperatingConfigInput.model_validate(current['config']),connection)
+                    require_goal_first_activation(self.database,principal_id,OperatingConfigInput.model_validate(read_json(active['config_json']),context={'historical_read':True}),OperatingConfigInput.model_validate(current['config']),connection)
             from saqr.storage.supplier_index import SupplierIndex
             index_config = OperatingConfigInput.model_validate(current['config']).integrations.supplier_index
             # An activated source list replaces the prior access set atomically.

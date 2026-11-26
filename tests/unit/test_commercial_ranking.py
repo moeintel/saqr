@@ -42,7 +42,12 @@ def test_preference_cannot_override_a_failed_mandatory_condition():
 def test_lifecycle_scope_changes_ranking_and_never_double_counts_included_cost():
     data=inputs();data['completion']={'tco':{'years':3,'components':[{'key':'maintenance','label':'Maintenance','period':'annual'}]}}
     for key,cost,included in [('basic','20',False),('premium','5',True)]:
-        data['evidence'].append({'id':key+'-maintenance','supplier_id':key,'claim_key':'maintenance','value':{'amount':cost,'currency':'AED','period':'annual','included_in_offer':included},'evidence_status':'supported'})
+        data['evidence'].append({'id':key+'-maintenance','case_id':'unit-case','supplier_id':key,'claim_key':'maintenance','scope':'offer:unit-'+key,'observed_at':'2026-01-01T00:00:00+00:00','value':{'amount':cost,'currency':'AED','period':'annual','included_in_offer':included},'evidence_status':'supported'})
+    # Arithmetic unit fixture supplies the internal native-bound context explicitly.
+    # End-to-end source reconstruction is tested by the commercial source journeys.
+    data['financial_source_contexts'] = {row['id']:dict(evidence_id=row['id'],case_id=row['case_id'],
+        supplier_id=row['supplier_id'],version=1,subject_quotation_id='unit-'+row['supplier_id'],observed_at=row['observed_at'],valid_until=None,
+        costs={'maintenance':{**row['value'],'coverage_years':3 if row['value']['included_in_offer'] else None}}) for row in data['evidence'] if row['claim_key']=='maintenance'}
     result=compare(**data)
     assert result['recommendation']['supplier_id']=='premium'
     assert [Decimal(r['tco']['total']) for r in result['comparison']]==[Decimal('160'),Decimal('110')]

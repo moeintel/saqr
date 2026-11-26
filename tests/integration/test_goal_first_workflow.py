@@ -66,7 +66,7 @@ def test_dependent_answer_commits_wake_and_resumes_lookup_without_reset(client):
     state = WorkingBrief(repo).projection(ident)
     answer = client.post(f'/api/cases/{ident}/working-brief/questions/{question["id"]}/answer', json={
         'request_key': 'answer-one', 'expected_draft_version': state['draft_version'], 'expected_question_version': question['version'],
-        'answer': '200 AED', 'value': 200})
+        'answer': '200 AED', 'value': '200', 'value_type':'money', 'currency':'AED'})
     assert answer.status_code == 200, answer.text
     after = read_json(repo.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?', (ident,))['state_json'])
     assert receipt(repo.database, ident, after) is not None
@@ -164,7 +164,7 @@ def test_unrelated_budget_answer_changes_model_context_without_invalidating_comm
     model_basis = full_context_fingerprint(repo, ident); permission_basis = source_digest(repo, ident)
     service = WorkingBrief(repo); state = service.projection(ident); question = state['questions'][0]
     service.answer(ident, question['id'], {'request_key': 'budget-answer', 'expected_draft_version': state['draft_version'],
-        'expected_question_version': question['version'], 'answer': '200 AED', 'value': 200}, actor)
+        'expected_question_version': question['version'], 'answer': '200 AED', 'value': '200', 'value_type':'money', 'currency':'AED'}, actor)
     assert repo.context_fingerprint(ident) == commercial
     assert full_context_fingerprint(repo, ident) != model_basis
     assert source_digest(repo, ident) != permission_basis
@@ -220,12 +220,12 @@ def test_context_projection_and_readiness_share_budget_alias_without_promoting_a
     view = response.json()
     ident = view['id']; repo = client.app.state.repository
     facts = [dict(key=key, label=key, role='buyer_fact', value=value, state='proposed', origin='buyer_statement',
-                  sources=[dict(kind='goal', id=ident, passage=view['description'])])
-             for key, value in [('city', 'Abu Dhabi'), ('budget', 1500)]]
+                  sources=[dict(kind='goal', id=ident, passage=view['description'])], **({'value_type':'money','currency':'AED'} if key=='budget' else {}))
+             for key, value in [('city', 'Abu Dhabi'), ('budget', '1500')]]
     WorkingBrief(repo).patch(ident, dict(request_key='context-aliases', expected_draft_version=1, facts=facts, questions=[]), actor)
     current = client.get(f'/api/cases/{ident}').json()
     assert current['goal_first']['context_fields']['research_area']['value'] == 'Abu Dhabi'
-    assert current['goal_first']['context_fields']['purchase_budget']['value'] == 1500
+    assert current['goal_first']['context_fields']['purchase_budget']['value'] == '1500'
     state = snapshot(repo, ident, actor)
     assert state['purchase_budget_known'] is True
     assert state['affordability_evidence'] is False

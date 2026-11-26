@@ -5,6 +5,7 @@ import hashlib
 import gzip
 import re
 from decimal import Decimal
+from saqr.controls.budget import (operating_amount,exact_sum,exact_difference,collection_charge,policy_binding,OperatingAccountingError)
 from urllib.parse import urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
 from saqr.contracts.supplier_index import CollectionJob, DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES, ROBOTS_PAGE_BYTES
@@ -79,6 +80,7 @@ class SupplierCollection:
             if existing:
                 if CollectionJob.model_validate(read_json(existing['input_json'])).model_dump()!=job.model_dump(): raise ValueError('Job key already belongs to different work')
                 return self.job(existing['id'],connection)
+            if not job.fixture:config.require_operating_prices()
             if profile.kind=='wider_web_archive' and not job.fixture:
                 raise ValueError('Live archive discovery is automatic; manual archive lists are retired')
             if job.mode=='automatic_wider_web':
@@ -105,6 +107,8 @@ class SupplierCollection:
             connection.execute('INSERT INTO index_jobs(id,request_key,source_id,source_version,config_id,budget_window,actor,status,input_json,usage_json,lease_token,lease_until,deadline,reason,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                 (ident,job.request_key,profile.id,profile.version,config_id,(case_window['id'] if case_window else config.budget_window or 'fixture'),actor,'queued',json_text(job.model_dump()),
                  json_text({'requests':0,'bytes':0,'published':0,'failures':0,'reserved_bytes':0,'elapsed_seconds':0,'cost_aed':'0','reserved_cost_aed':'0'}),None,None,later(job.seconds),'',now,now))
+            pricing=policy_binding() if job.fixture else policy_binding(['0','0'] if case_window and (case_window.get('direct') or case_window.get('zero_cost_pages')) else [config.request_cost_aed,config.mib_cost_aed])
+            connection.execute('UPDATE index_jobs SET state_json=? WHERE id=?',(json_text({'operating_policy':pricing}),ident))
             for offset,url in enumerate(urls):
                 self._enqueue(connection,ident,url,'',0,job.archive_manifest[offset] if profile.kind=='wider_web_archive' else None)
             self.index.event(connection,'collection_requested',job.model_dump(),actor=actor,job_id=ident)
@@ -286,7 +290,7 @@ class SupplierCollection:
             all_usage=[read_json(r[0]) for r in totals]
             window_requests = case_window['max_requests'] if case_window else config.window_requests
             window_bytes = case_window['max_bytes'] if case_window else config.window_bytes
-            window_cost = Decimal(case_window['max_cost_aed']) if case_window else config.maintenance_budget_aed
+            window_cost = operating_amount(case_window['max_cost_aed'],derived=True) if case_window else config.maintenance_budget_aed
             remaining=min(spec.max_bytes-usage['bytes']-usage['reserved_bytes'],window_bytes-sum(u.get('bytes',0)+u.get('reserved_bytes',0) for u in all_usage))
             limiting='elapsed time' if row['deadline']<=utc_now() else 'job request count' if usage['requests']>=spec.max_requests else 'fetched bytes' if remaining<=0 else 'collection-window requests' if sum(u['requests'] for u in all_usage)>=window_requests else None
             if limiting:
@@ -330,14 +334,25 @@ class SupplierCollection:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Byte allowance cannot cover the next bounded read' WHERE id=?",(ident,));return self.job(ident,connection)
             reserve=min(remaining,8388608 if profile.kind=='wider_web_archive' else required_bytes)
             request_reserve=2 if spec.fixture and profile.kind!='wider_web_archive' else 1
-            cost_reserve=Decimal(0) if spec.fixture or direct or free_pages else config.request_cost_aed*request_reserve+config.mib_cost_aed*Decimal(reserve)/1048576
-            total_cost=sum((Decimal(u.get('cost_aed','0'))+Decimal(u.get('reserved_cost_aed','0')) for u in all_usage),Decimal(0))
-            if not spec.fixture and total_cost+cost_reserve>window_cost:
-                connection.execute("UPDATE index_jobs SET status='partial',reason='Collection monetary allowance exhausted' WHERE id=?",(ident,));return self.job(ident,connection)
+            try:
+                if not spec.fixture:config.require_operating_prices()
+                pricing=policy_binding() if spec.fixture else policy_binding(['0','0'] if direct or free_pages else [config.request_cost_aed,config.mib_cost_aed])
+                if not spec.fixture and read_json(row['state_json'],{}).get('operating_policy')!=pricing:
+                    raise OperatingAccountingError('original_collection_policy_mismatch')
+                if any(u.get('accounting_error') for u in all_usage):raise OperatingAccountingError('held_collection_accounting')
+                if any(u.get('accounting_overrun') for u in all_usage):raise OperatingAccountingError('collection_overrun_review_required')
+                cost_reserve=Decimal(0) if spec.fixture or direct or free_pages else collection_charge(*pricing['rates'],request_reserve,reserve)
+                total_cost=exact_sum(value for u in all_usage for value in (u.get('cost_aed'),u.get('reserved_cost_aed')))
+                if not spec.fixture and exact_sum([total_cost,cost_reserve])>window_cost:
+                    raise ValueError('Collection monetary allowance exhausted')
+                next_reserved=str(exact_sum([usage.get('reserved_cost_aed','0'),cost_reserve]))
+            except ValueError as exc:
+                connection.execute("UPDATE index_jobs SET status='partial',reason=? WHERE id=?",(str(exc),ident))
+                return self.job(ident,connection)
             if usage['requests']+request_reserve>spec.max_requests or sum(u['requests'] for u in all_usage)+request_reserve>window_requests:
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Request allowance exhausted' WHERE id=?",(ident,));return self.job(ident,connection)
             usage['requests']+=request_reserve;usage['reserved_bytes']+=reserve
-            usage['reserved_cost_aed']=str(Decimal(usage.get('reserved_cost_aed','0'))+cost_reserve)
+            usage['reserved_cost_aed']=next_reserved
             connection.execute("INSERT INTO index_origins(origin,next_at,lease_token,lease_until) VALUES (?,?,?,?) ON CONFLICT(origin) DO UPDATE SET next_at=excluded.next_at,lease_token=excluded.lease_token,lease_until=excluded.lease_until",(origin_key,later(2),token,later(45)))
             connection.execute("UPDATE index_urls SET status='running',attempts=attempts+1 WHERE id=?",(urlrow['id'],))
             connection.execute("UPDATE index_jobs SET status='running',lease_token=?,lease_until=?,usage_json=? WHERE id=?",(token,later(45),json_text(usage),ident))
@@ -480,11 +495,23 @@ class SupplierCollection:
                 # Retain the complete reserved bound when byte usage is uncertain.
                 pass
             else:
-                usage['reserved_bytes']-=reserve;usage['bytes']+=fetched
-                usage['requests']-=request_reserve-actual_requests
-                usage['reserved_cost_aed']=str(Decimal(usage.get('reserved_cost_aed','0'))-cost_reserve)
-                actual_cost=Decimal(0) if spec.fixture or direct or free_pages else config.request_cost_aed*actual_requests+config.mib_cost_aed*Decimal(fetched)/1048576
-                usage['cost_aed']=str(Decimal(usage.get('cost_aed','0'))+actual_cost)
+                try:
+                    actual_cost=Decimal(0) if spec.fixture or direct or free_pages else collection_charge(*pricing['rates'],actual_requests,fetched)
+                    remaining_reserved=exact_difference(usage.get('reserved_cost_aed','0'),cost_reserve)
+                    if remaining_reserved<0:raise OperatingAccountingError('reservation_underflow')
+                    total_charged=exact_sum([usage.get('cost_aed','0'),actual_cost])
+                except OperatingAccountingError as exc:
+                    usage['accounting_error']=exc.code
+                    error=str(exc);admitted=False
+                else:
+                    usage['reserved_bytes']-=reserve;usage['bytes']+=fetched
+                    usage['requests']-=request_reserve-actual_requests
+                    usage['reserved_cost_aed']=str(remaining_reserved)
+                    usage['cost_aed']=str(total_charged)
+                    if actual_cost>cost_reserve:
+                        usage['accounting_overrun']=True
+                        error='Reported collection cost exceeded its reserved bound; review the original receipt before further paid work.'
+                        admitted=False
             published_ids = []
             if admitted and (not error or archive_partial) and current['deadline']>utc_now():
                 try:self.index.require_storage(connection, 131072 + sum(len(json_text(d).encode())*8 for d in documents) + min(100,len(links))*16384 + len(thumbnail or '')*2)
@@ -539,7 +566,7 @@ class SupplierCollection:
             if alternate_image and admitted and current['deadline']>utc_now():
                 status='queued'
             if current['status'] in {'paused','stopped'}:status=current['status']
-            connection.execute('UPDATE index_urls SET status=?,result_json=? WHERE id=?',('failed' if error else 'queued' if deferred and admitted else 'inspected' if admitted else 'discarded',json_text({'error':error,'documents':len(documents),'bytes':fetched,
+            connection.execute('UPDATE index_urls SET status=?,result_json=? WHERE id=?',('failed' if error else 'queued' if deferred and admitted else 'inspected' if admitted else 'discarded',json_text({'error':error,'documents':len(documents),'bytes':fetched,'requests':actual_requests,'operating_policy':pricing,
                     **({'published_ids':published_ids} if published_ids else {}),
                     **({'redirect_url':redirect['url'], 'page_redirect_chain':redirect['chain']} if redirect else {}),
                     **({'photo_webp': thumbnail} if thumbnail and admitted and not error else {})}),urlrow['id']))
@@ -584,6 +611,7 @@ class SupplierCollection:
                'releases':[],'release_candidates':[],'catalogues':{},'candidates':[],'archives_selected':False,
                'coverage':{'catalogue_blocks_inspected':0,'capture_rows_inspected':0,'archived_leads':0,'current_pages':0,'denied_sources':0,'new_companies':0,'duplicates':0,'cutoffs':[],
                  'limitations':['Bounded sampled archive/catalogue coverage; the wider web is not exhaustively searched.','Configured '+profile.area+' scope is a hint, not evidence of a supplier service area.']}}
+        state['operating_policy']=policy_binding() if spec.fixture else policy_binding([config.request_cost_aed,config.mib_cost_aed])
         self.index.require_storage(connection,262144+len(json_text(state).encode())*8)
         usage={'requests':0,'bytes':0,'published':0,'failures':0,'reserved_bytes':0,'elapsed_seconds':0,'cost_aed':'0','reserved_cost_aed':'0'}
         connection.execute('INSERT INTO index_jobs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',

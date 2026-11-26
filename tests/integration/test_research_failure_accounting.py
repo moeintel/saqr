@@ -204,3 +204,19 @@ def test_failed_usage_guard_requires_the_original_complete_finite_price_shape(cl
     assert repo.database.fetch_one('SELECT * FROM model_calls WHERE id=?', (row['id'],)) == row
     assert repo.database.fetch_one('SELECT * FROM research_actions WHERE id=?', (action['id'],)) == action
     assert len(sent) == 1
+
+
+def test_tiny_research_rate_has_native_terminal_receipt_and_positive_ceiling(client,monkeypatch):
+    from fractions import Fraction
+    case,repo,model,sent,payload=setup(client,monkeypatch,rate='1e-400',outcome='invalid_json')
+    response=client.post(f'/api/cases/{case}/agents/research/prepare',json=payload)
+    assert response.status_code==200,response.text
+    assert len(sent)==1
+    action=repo.database.fetch_one("SELECT * FROM research_actions WHERE case_id=? AND kind='model'",(case,))
+    row=repo.database.fetch_one('SELECT * FROM budget_reservations WHERE id=?',(action['budget_reservation_id'],))
+    raw=(Fraction('1e-400')*33742)/1000000
+    expected=Fraction(-(-raw.numerator*1000000//raw.denominator),1000000)
+    assert Fraction(action['cost_aed'])==expected==Fraction('0.000001')
+    assert row['status']=='settled' and Fraction(row['charged_aed'])==expected
+    assert repo.database.fetch_one('SELECT usage_receipt_sha256 FROM model_calls WHERE case_id=?',(case,))['usage_receipt_sha256']
+    assert repo.database.fetch_all('SELECT * FROM outbox')==[]

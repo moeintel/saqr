@@ -17,7 +17,7 @@ ORIGIN='http://127.0.0.1:4310'
 @pytest.fixture
 def client(tmp_path):
     app=create_app(database_path=tmp_path/'saqr.db',document_path=tmp_path/'documents',mailbox_path=tmp_path/'mail',web_path=tmp_path/'missing',auth_settings=AuthSettings(environment='development',mode='local'))
-    return TestClient(app,base_url=ORIGIN,client=('127.0.0.1',50000))
+    return TestClient(app,headers={"X-Saqr-Money-Contract":"decimal-v1"},base_url=ORIGIN,client=('127.0.0.1',50000))
 
 
 def create(client):return client.app.state.identity.local_accounts.create('Moe',PASS)
@@ -84,7 +84,7 @@ def test_normal_local_buyer_can_start_reviewed_explore_without_fixture_gate(clie
     app = create_app(database_path=database.path,document_path=folder/'documents',
                      mailbox_path=folder/'mail',web_path=folder/'missing',
                      auth_settings=app.state.auth_settings,model_service=UnavailableModelService())
-    client = TestClient(app,base_url=ORIGIN,client=('127.0.0.1',50000))
+    client = TestClient(app,headers={"X-Saqr-Money-Contract":"decimal-v1"},base_url=ORIGIN,client=('127.0.0.1',50000))
     assert sign_in(client).status_code == 200
     headers = {'Origin':ORIGIN,'X-CSRF-Token':client.cookies.get(CSRF_COOKIE)}
     created = client.post('/api/sourcing-tasks', headers=headers, json={

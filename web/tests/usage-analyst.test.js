@@ -287,3 +287,21 @@ test('verified Brief completion explains the retained interruption history witho
  assert.doesNotMatch(html,/owning process ended before this work finished|<span class="failed">/);
  assert.match(html,/<span class="completed">Completed<\/span>/);
 });
+
+
+test('unsupported case cost totals remain unavailable while timing stays measured',async()=>{
+  const {renderCaseMeasurements}=await import('../src/components/usage-analyst.js');
+  const html=renderCaseMeasurements({scope:'All retained fictional records',accounting_status:'unsupported',
+    timing:{model:{measured_seconds:1.25,unfinished:0}},settled_aed:null,held_aed:null,full_cost_aed:null,
+    unmeasured_costs:['host'],needs_reconciliation:true,unlinked_model_costs:0,unlinked_source_costs:0,notice:'Original receipts remain retained.'});
+  assert.match(html,/Accounting unavailable — review required/);
+  assert.match(html,/1.25/);
+  assert.doesNotMatch(html,/AED (?:null|undefined|NaN|Infinity)/);
+});
+
+test('unsupported native accounting labels retained subtotals explicitly',async()=>{
+ const {renderCaseMeasurements}=await import('../src/components/usage-analyst.js');
+ const html=renderCaseMeasurements({scope:'All retained case records',timing:{model:{measured_seconds:3,unfinished:0}},accounting_status:'unsupported',settled_aed:'0.1',held_aed:'0.5',full_cost_aed:null,needs_reconciliation:true,unmeasured_costs:['host'],notice:'One reservation per attempt.'});
+ assert.match(html,/Accounting unavailable — review required/);assert.match(html,/retained subtotals/);
+ assert.match(html,/AED 0\.5/);assert.doesNotMatch(html,/AED null|NaN|Infinity/);
+});

@@ -22,11 +22,17 @@ test('the current proposal reader uses the final PDF independently of historical
   const {workspace,catalog}=currentWorkspace();
   const idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
   assert.equal(idea.completeProposal.referenceVersion,'3.1');
-  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Final Proposal · 19 pages/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 successor v0\.10 · 26 pages/);
   const current=workspace.render({section:'implementation'});
-  const path=JSON.parse(read('docs/governance/fall-2026-final/SOURCE_LOCK.json')).canonicalPath;
+  const publication=JSON.parse(read('docs/exports/fall-2026-successor-v0.10/EXPORT.json'));
+  assert.equal(publication.publication_pdf.pages,26);
+  const path=publication.publication_pdf.path;
   const url='/api/documentation/'+path;
   assert.ok(current.includes(`data-project-pdf="${url}"`));
+  assert.equal(workspace.assignmentDownload('implementation').href,url);
+  assert.equal(workspace.assignmentDownload('assignment-2').href,url);
+  assert.match(current,/Project record[\s\S]*?Fall 2026 successor v0\.10 · 26 pages/);
+  assert.doesNotMatch(current,/The current v3\.1 proposal/);
   assert.match(current,/data-proposal-document/);
   assert.match(workspace.currentEditionLabel(),/acceptance unconfirmed/);
   const html=workspace.render({section:'academic'});
@@ -35,7 +41,7 @@ test('the current proposal reader uses the final PDF independently of historical
   assert.match(html,/Supplier Intelligence \(research and qualification\)/);
   assert.doesNotMatch(html,/Five bounded specialist agents|five specialist roles/);
   idea.completeProposal.referenceVersion='test-edition';
-  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Final Proposal/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 successor v0\.10/);
   assert.doesNotMatch(read('web/src/ai-project/index.html'),/Reference 2.8/);
 });
 

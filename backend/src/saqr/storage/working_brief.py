@@ -2,6 +2,8 @@
 import sqlite3
 import re
 from decimal import Decimal
+from saqr.contracts.money import (BUDGET_KEYS, admitted, decimal_string, currency_code, source_amount,
+                                  MoneyError, restore_legacy_values)
 from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 
@@ -97,22 +99,51 @@ def purchase_budget_aed(repository, case_id):
         return None
     budget = brief['context_fields']['purchase_budget']
     value = budget['value']
-    if budget['status'] != 'known' or type(value) not in (int, float) or value < 0:
+    if budget['status'] != 'known':
         return None
-    # Buyer context does not store a unit. Confirm AED from its exact buyer source.
+    if budget.get('value_type') == 'money':
+        try:
+            cap = decimal_string(value, usable=True, nonnegative=True)
+        except ValueError:
+            return None
+        if budget.get('currency') != 'AED' or budget.get('unit') is not None or len(value.partition('.')[2]) > 2:
+            return None
+    elif type(value) not in (int, float) or value < 0:
+        return None
+    # All caps need shared total/comparison proof; legacy sources also retain
+    # their original two-place lexical admission below.
     amount = r'(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2})?'
     quoted_aed = re.compile(rf'\bAED\s+({amount})(?!\w|[.,]\d)|(?<![\w.,+−-])({amount})\s+AED\b', re.I)
-    cap = Decimal(str(value))
+    try:
+        cap = admitted(Decimal(str(value)))
+        exact = format(cap, 'f')
+        decimal_string(exact, usable=True, nonnegative=True)
+    except ValueError:
+        return None
     facts = [fact for fact in brief['facts'] if fact['id'] in budget['fact_ids']]
     for fact in facts:
+        if budget.get('value_type') == 'money':
+            try:
+                Fact.model_validate({**fact, 'state':'proposed'})
+            except ValueError:
+                return None
         if fact['role'] != 'buyer_fact' or not any(
             source['kind'] in {'goal', 'statement', 'answer', 'document'}
-            and any(Decimal((match[1] or match[2]).replace(',', '')) == cap
-                    for match in quoted_aed.finditer(source['passage']))
+            and (budget.get('value_type') == 'money' or
+                 any(Decimal((match[1] or match[2]).replace(',', '')) == cap for match in quoted_aed.finditer(source['passage'])))
             for source in fact['sources']
         ):
             return None
-    return format(cap.normalize(), 'f') if facts else None
+        with repository.database.read_snapshot() as con:
+            state = workspace(repository.database, case_id, con)
+            if not state:
+                return None
+            try:
+                WorkingBrief(repository)._sources(con, state, {**fact, 'value':exact,
+                    'value_type':'money', 'currency':'AED', 'unit':None})
+            except ValueError:
+                return None
+    return format(cap, 'f') if facts else None
 
 
 def require_goal_open(repository, case_id, connection):
@@ -187,6 +218,7 @@ class WorkingBrief:
                 facts.append({'id': new_id('fact'), 'key': rule['key'], 'label': rule['label'],
                     'role': 'supplier_requirement', 'value': rule['value'], 'state': 'confirmed',
                     'origin': 'existing_record', 'requirement': rule,
+                    **({'value_type':'money','currency':rule.get('currency'),'unit':rule.get('unit')} if rule.get('value_type')=='money' else {}),
                     'sources': [{'kind': 'requirement', 'id': f'{version}:{rule["key"]}',
                                  'passage': json_text(rule), 'page': None}]})
                 # The adopted version must remain editable through the same
@@ -229,7 +261,7 @@ class WorkingBrief:
             raise ValueError('This command requires an explicit goal-first case')
         return actor, dict(case), state
 
-    def _command(self, case_id, actor, kind, payload, apply, *, control=False, _connection=None):
+    def _command(self, case_id, actor, kind, payload, apply, *, control=False, _connection=None, _precondition=None):
         body = payload.model_dump(mode='json')
         digest = json_digest({'kind': kind, 'payload': body})
         with (nullcontext(_connection) if _connection is not None else self.database.transaction()) as con:
@@ -243,6 +275,8 @@ class WorkingBrief:
                 if old['payload_digest'] not in {digest, historical_digest}:
                     raise BriefConflict('This request key belongs to a different command or payload')
                 return read_json(old['result_json'])
+            if _precondition is not None:
+                _precondition()
             if state['draft_version'] != body['expected_draft_version']:
                 raise BriefConflict('The working brief changed. Reload before applying your saved edit.')
             result = apply(con, actor, case, state, body)
@@ -268,7 +302,10 @@ class WorkingBrief:
         return version
 
     def _sources(self, con, state, fact):
+        money_sources = []
         for source in fact['sources']:
+            native_money = False
+            evidence_context = None
             kind, ident, passage = source['kind'], source['id'], source['passage']
             if kind == 'goal':
                 text = state['original_goal'] if ident == state['case_id'] else ''
@@ -279,17 +316,30 @@ class WorkingBrief:
                 row = con.execute('SELECT body FROM working_statements WHERE id=? AND case_id=?', (ident, state['case_id'])).fetchone()
                 text = row[0] if row else ''
             elif kind == 'requirement':
-                text = next((json_text(rule) for version in self.repository.requirement_versions(state['case_id'])
+                native_rule = next((rule for version in self.repository.requirement_versions(state['case_id'])
                              for rule in version['requirements']
-                             if ident == f'{version["version"]}:{rule["key"]}'), '')
+                             if ident == f'{version["version"]}:{rule["key"]}'), None)
+                text = json_text(native_rule) if native_rule else ''
+                if fact.get('value_type') == 'money' and native_rule and passage == text:
+                    basis = (fact.get('requirement') or {}).get('unit', fact.get('unit'))
+                    native_money = native_rule.get('value_type') == 'money' and all(
+                        native_rule.get(key) == value for key,value in [('value',fact['value']),('currency',fact.get('currency')),('unit',basis)])
+                    if fact.get('requirement'):
+                        native_money &= (native_rule.get('operator', 'equals') == fact['requirement'].get('operator', 'equals')
+                                         and native_rule.get('tolerance') == fact['requirement'].get('tolerance'))
             elif kind == 'document':
                 row = con.execute('SELECT extracted_text,pages_json,extraction_status FROM documents WHERE id=? AND case_id=?', (ident, state['case_id'])).fetchone()
                 if not row or row['extraction_status'] != 'extracted':
                     raise ValueError('Use a successfully extracted document retained in this case')
-                pages = read_json(row['pages_json'], [])
-                text = '\n'.join(p['text'] for p in pages if str(p.get('page')) == source.get('page')) if source.get('page') else row['extracted_text']
+                if fact.get('value_type') == 'money':
+                    text = self.repository.reconciled_money_document_text(row, passage, source.get('page'))
+                    if text is None:
+                        raise ValueError('Money needs consistent complete document text and an unambiguous retained page')
+                else:
+                    pages = read_json(row['pages_json'], [])
+                    text = '\n'.join(p['text'] for p in pages if str(p.get('page')) == source.get('page')) if source.get('page') else row['extracted_text']
             else:
-                row = con.execute('SELECT passage,evidence_status,valid_until FROM evidence WHERE id=? AND case_id=?', (ident, state['case_id'])).fetchone()
+                row = con.execute('SELECT * FROM evidence WHERE id=? AND case_id=?', (ident, state['case_id'])).fetchone()
                 if not row or row['evidence_status'] == 'superseded':
                     raise ValueError('Use current native evidence retained in this case')
                 if row['valid_until']:
@@ -297,8 +347,36 @@ class WorkingBrief:
                     if expires.replace(tzinfo=expires.tzinfo or UTC) <= datetime.now(UTC):
                         raise ValueError('The cited evidence has expired')
                 text = row['passage']
+                if fact.get('value_type') == 'money' and fact.get('currency') is not None:
+                    # Resolve the original behind a buyer-selected evidence
+                    # excerpt through the same native supplier source resolver.
+                    quotes = [q for q in self.repository.quotations(state['case_id']) if q['source_evidence_id'] == ident]
+                    if row['document_id'] or len(quotes) == 1:
+                        quote = quotes[0] if len(quotes) == 1 else None
+                        selected = dict(row)
+                        selected.update(passage=passage, value=dict(value_type='money', case_id=state['case_id'],
+                            value=fact['value'], currency=fact['currency'],
+                            unit=(fact.get('requirement') or {}).get('unit', fact.get('unit')),
+                            requirement_version=self.repository.require_case(state['case_id'])['active_requirement_version'],
+                            subject_kind='offer' if quote else 'case', subject_ref=quote['id'] if quote else row['supplier_id']))
+                        evidence_context = self.repository.money_source_context(state['case_id'], selected)
             if not text or passage not in text:
                 raise ValueError('Fact provenance must quote an exact accessible native passage')
+            governing = (evidence_context or {}).get('text', '') if kind == 'evidence' else text
+            money_sources.append((source, governing, native_money))
+        if fact.get('value_type') == 'money' and fact['value'] is not None:
+            decimal_string(fact['value'])
+            basis = (fact.get('requirement') or {}).get('unit', fact.get('unit'))
+            if fact.get('currency') is None:
+                if not any(quoted_number(fact['value'], s['passage']) for s in fact['sources']):
+                    raise ValueError('The exact monetary amount needs a retained source; currency remains unresolved')
+            elif (not money_sources or len({(s['kind'], s['id'], s.get('page')) for s, _text, _native in money_sources}) != len(money_sources)
+                  or not all(native or source_amount(fact['value'], fact['currency'], basis, s['passage'], source=text, buyer=True,
+                    operators=((fact['requirement'].get('operator','equals'),) if fact.get('requirement') else
+                               ('equals','lte') if fact['key'].casefold() in BUDGET_KEYS else ('equals',)))
+                             for s, text, native in money_sources)):
+                raise ValueError('Money must preserve the exact source amount, currency, basis and comparison')
+            return
         if isinstance(fact['value'], str) and not any(fact['value'] in s['passage'] for s in fact['sources']):
             raise ValueError('A text value must occur in its exact source passage')
         if type(fact['value']) in (int, float) and not any(quoted_number(fact['value'], s['passage']) for s in fact['sources']):
@@ -316,6 +394,12 @@ class WorkingBrief:
             if fact['id'] and (not old or old['id'] != fact['id']):
                 raise ValueError('Unknown or cross-case fact identity')
             fact['id'] = old['id'] if old else new_id('fact')
+            if fact['state'] != 'unknown' and fact['key'].casefold() in BUDGET_KEYS and (not old or {k:v for k,v in old.items() if k!='state'} != {k:v for k,v in fact.items() if k!='state'}):
+                if fact.get('value_type') != 'money':
+                    raise MoneyError('Declare purchase-budget Money and its exact source currency; no numeric conversion is accepted', 'unsafe_money_number')
+                decimal_string(fact['value'], usable=True, nonnegative=True)
+                if len(fact['value'].partition('.')[2]) > 2:
+                    raise MoneyError('The purchase cap supports at most two fractional places')
             self._sources(con, state, fact)
             if old and old['state'] == 'confirmed' and {k: v for k, v in old.items() if k != 'state'} == {k: v for k, v in fact.items() if k != 'state'}:
                 fact['state'] = 'confirmed'  # Preserve unchanged confirmation; model input cannot grant it.
@@ -331,7 +415,12 @@ class WorkingBrief:
             raise ValueError('Unknown, duplicate or cross-case question identity')
         return facts
 
-    def patch(self, case_id, payload, actor=None, *, _connection=None):
+    def patch(self, case_id, payload, actor=None, *, _connection=None, _precondition=None):
+        if isinstance(payload, dict):
+            with (nullcontext(_connection) if _connection is not None else self.database.read_snapshot()) as con:
+                _, _, current = self._authorize(con, case_id, actor)
+                if current['draft_version'] == payload.get('expected_draft_version'):
+                    payload = {**payload, 'facts': restore_legacy_values(payload.get('facts', []), self._facts(con, case_id, current['draft_version']))}
         payload = DraftPatch.model_validate(payload)
 
         def apply(con, actor, case, state, body):
@@ -359,7 +448,7 @@ class WorkingBrief:
                                 (ident, case_id, old['version'] + 1, version, old['detail_json'], 'superseded', actor, utc_now()))
             return {'draft_version': version}
 
-        return self._command(case_id, actor, 'patch', payload, apply, _connection=_connection)
+        return self._command(case_id, actor, 'patch', payload, apply, _connection=_connection, _precondition=_precondition)
 
     def statement(self, case_id, payload, actor=None):
         payload = Statement.model_validate(payload)
@@ -376,7 +465,7 @@ class WorkingBrief:
         rows = con.execute('SELECT * FROM working_question_versions WHERE case_id=? ORDER BY version', (case_id,))
         return {row['question_id']: dict(row) for row in rows}
 
-    def answer(self, case_id, question_id, payload, actor=None):
+    def answer(self, case_id, question_id, payload, actor=None, *, _precondition=None):
         payload = Answer.model_validate(payload)
 
         def apply(con, actor, case, state, body):
@@ -396,14 +485,25 @@ class WorkingBrief:
                 value = body['value'] if 'value' in payload.model_fields_set else body['answer']
                 if value is None:
                     raise ValueError('An answered fact needs a value; use Not decided where deferral is allowed')
+                if body.get('value_type') == 'money':
+                    decimal_string(value)
+                    if fact['key'].casefold() in BUDGET_KEYS:
+                        decimal_string(value, usable=True, nonnegative=True)
+                        if len(value.partition('.')[2]) > 2:
+                            raise MoneyError('The purchase cap supports at most two fractional places')
+                    fact.update(value_type='money', currency=currency_code(body.get('currency')), unit=body.get('unit'))
+                elif fact.get('value_type') == 'money' or fact['key'].casefold() in BUDGET_KEYS:
+                    raise MoneyError('Answer a monetary question with exact Money and its currency', 'unsafe_money_number')
                 fact.update(value=value, state='proposed', origin='buyer_statement', sources=[dict(kind='answer', id=question_id, passage=body['answer'], page=None)])
                 if fact['role'] == 'buyer_unknown':
                     fact['role'] = 'buyer_fact'
                 if fact.get('requirement'):
                     fact['requirement']['value'] = value
+                    if fact.get('value_type') == 'money':
+                        fact['requirement'].update(value_type='money', currency=fact.get('currency'), unit=fact.get('unit'))
                     RequirementInput.model_validate(fact['requirement'], strict=True)
                 Fact.model_validate(fact)
-                if isinstance(value, str) and value not in body['answer']:
+                if fact.get('value_type') != 'money' and isinstance(value, str) and value not in body['answer']:
                     raise ValueError('The fact value must occur in the recorded answer')
             # An answer is context, never an operational permission or confirmed requirement.
             version = self._save(con, state, facts, actor)
@@ -417,7 +517,7 @@ class WorkingBrief:
             return {'draft_version': version, 'question_id': question_id, 'question_version': row['version'] + 1, 'status': status}
 
         # Include the resource identity in the key digest; a retry cannot answer another question.
-        return self._command(case_id, actor, 'answer:' + question_id, payload, apply)
+        return self._command(case_id, actor, 'answer:' + question_id, payload, apply, _precondition=_precondition)
 
     def _confirmation(self, con, case_id, state, case, body):
         if (state['confirmed_requirement_version'] != body['expected_confirmed_requirement_version']
@@ -431,11 +531,11 @@ class WorkingBrief:
         if len(selected) != len(ids) or any(f['role'] != 'supplier_requirement' or not f.get('requirement') or f['state'] == 'unknown' for f in selected):
             raise ValueError('Confirm only current, sourced supplier requirements with a native rule mapping')
         for fact in selected:
+            Fact.model_validate({**fact, 'state': 'proposed'})
             self._sources(con, state, fact)
-            RequirementInput.model_validate(fact['requirement'], strict=True)
         return facts, selected
 
-    def propose_confirmation(self, case_id, payload, actor=None):
+    def propose_confirmation(self, case_id, payload, actor=None, *, _precondition=None):
         payload = ConfirmationProposal.model_validate(payload)
 
         def apply(con, actor, case, state, body):
@@ -448,9 +548,9 @@ class WorkingBrief:
                          (datetime.now(UTC) + timedelta(hours=24)).isoformat(), actor, utc_now()))
             return {'decision_id': ident, 'decision_version': 1, 'parameters_digest': json_digest(params)}
 
-        return self._command(case_id, actor, 'propose_confirmation', payload, apply, control=True)
+        return self._command(case_id, actor, 'propose_confirmation', payload, apply, control=True, _precondition=_precondition)
 
-    def confirm(self, case_id, payload, actor=None):
+    def confirm(self, case_id, payload, actor=None, *, _precondition=None):
         payload = Confirm.model_validate(payload)
 
         def apply(con, actor, case, state, body):
@@ -475,7 +575,7 @@ class WorkingBrief:
             con.execute("UPDATE working_decisions SET status='accepted',version=version+1,resolved_at=? WHERE id=?", (utc_now(), decision['id']))
             return {'draft_version': draft_version, 'confirmed_requirement_version': version}
 
-        return self._command(case_id, actor, 'confirm_requirements', payload, apply, control=True)
+        return self._command(case_id, actor, 'confirm_requirements', payload, apply, control=True, _precondition=_precondition)
 
     def projection(self, case_id):
         self.repository.require_case(case_id)

@@ -2,10 +2,12 @@
 import json
 import os
 from pathlib import Path
-import select
+import selectors
 import signal
 import subprocess
 import sys
+from io import StringIO
+from types import SimpleNamespace
 
 import pytest
 
@@ -42,7 +44,9 @@ def spawn(code,directory,**extra):
 
 
 def ready(proc):
-    assert select.select([proc.stdout],[],[],10)[0], 'Isolated process did not start in time'
+    with selectors.DefaultSelector() as selector:
+        selector.register(proc.stdout, selectors.EVENT_READ)
+        assert selector.select(10), 'Isolated process did not start in time'
     line=proc.stdout.readline().strip()
     assert line=='ready',line
 
@@ -50,6 +54,58 @@ def ready(proc):
 def terminate(proc):
     if proc.poll() is None:
         proc.kill();proc.wait(timeout=5)
+
+
+def test_readiness_accepts_high_numbered_pipe_without_owning_the_stream():
+    import fcntl
+    read_fd, write_fd = os.pipe()
+    try:
+        high_fd = fcntl.fcntl(read_fd, fcntl.F_DUPFD_CLOEXEC, 1024)
+        with os.fdopen(high_fd) as stdout:
+            os.write(write_fd, b'ready\n')
+            ready(SimpleNamespace(stdout=stdout))
+            assert not stdout.closed
+    finally:
+        os.close(read_fd)
+        os.close(write_fd)
+
+
+@pytest.mark.parametrize('message,available,error', [
+    ('ready\n', True, None),
+    ('wrong\n', True, AssertionError),
+    ('', True, AssertionError),
+    ('ready\n', False, AssertionError),
+    ('ready\n', OSError('readiness failed'), OSError),
+])
+def test_readiness_preserves_wait_errors_and_closes_its_selector(monkeypatch, message, available, error):
+    stdout = StringIO(message)
+    class Selector:
+        closed = False
+        def __enter__(self): return self
+        def __exit__(self, *args): self.closed = True
+        def register(self, stream, events):
+            assert stream is stdout and events == selectors.EVENT_READ
+        def select(self, timeout):
+            assert timeout == 10
+            if isinstance(available, Exception): raise available
+            return [object()] if available else []
+    selector = Selector()
+    monkeypatch.setattr(selectors, 'DefaultSelector', lambda: selector)
+    proc = SimpleNamespace(stdout=stdout)
+    if error:
+        with pytest.raises(error) as failure:
+            ready(proc)
+        if available is False:
+            assert 'Isolated process did not start in time' in str(failure.value)
+            assert stdout.tell() == 0
+        elif isinstance(available, Exception):
+            assert failure.value is available
+        elif message:
+            assert message.strip() in str(failure.value)
+    else:
+        ready(proc)
+    assert selector.closed
+    assert not stdout.closed
 
 
 def test_idle_unclean_exit_opens_paused_without_rewriting_saved_work(tmp_path):

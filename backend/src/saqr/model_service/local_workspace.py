@@ -33,12 +33,14 @@ class BuyerModel(AccountedModelService):
 
 
 def configured_buyer_model(repository, connection):
-    from saqr.controls.budget import amount
-    for field, variable in [('input_aed_per_million', 'SAQR_MODEL_INPUT_AED_PER_MILLION'),
-                            ('output_aed_per_million', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION')]:
-        value = str(connection[field])
-        if amount(value) < 0:
-            raise ValueError('The retained model price cannot be negative.')
-        os.environ[variable] = value
+    from saqr.controls.budget import operating_amount,OperatingAccountingError
+    from saqr.model_service.service import UnavailableModelService
+    try:
+        prices={variable:str(operating_amount(connection[field],common=True))
+                for field,variable in [('input_aed_per_million','SAQR_MODEL_INPUT_AED_PER_MILLION'),
+                                       ('output_aed_per_million','SAQR_MODEL_OUTPUT_AED_PER_MILLION')]}
+    except (OperatingAccountingError,KeyError):
+        return AccountedModelService(repository,UnavailableModelService('Accounting setup requires reviewed exact-string model prices. Historical values are retained; no credential was read.'))
+    for variable,value in prices.items():os.environ[variable]=value
     key = credential_from_env(Path(connection['key_env_file']), connection['key_name'])
     return BuyerModel(repository, OpenAIProvider(base_url='https://api.openai.com', api_key=key))

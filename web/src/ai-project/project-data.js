@@ -88,9 +88,9 @@ window.MAAI_PROJECTS = {
   ],
   "links": [
     {
-      "label": "Fall 2026 Final Proposal",
-      "href": "/api/documentation/docs/reference/fall-2026/saqr-fall-2026-final.pdf",
-      "note": "Canonical 19-page proposal with Architecture Deliverable Annex A–1 through A–7."
+      "label": "Fall 2026 successor v0.10 proposal",
+      "href": "/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf",
+      "note": "Adopted v0.10 editorial source with Architecture Deliverable Annex A–1 through A–7. The versioned publication record governs export identity and current publication authority."
     },
     {
       "label": "Product repository",

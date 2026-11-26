@@ -1,5 +1,17 @@
 # Local container deployment
 
+## Release Gate 08 exact source and proposal boundary · 25 November 2026
+
+The user-accepted bounded offline core is source manifest `503028cedc7a28e9e5e4b18cccf100e530555811f093dee08af8753c424c4274`, preserved at completed local checkpoint `c3c8b5a0d6375ff558c65ef46f765d53012d76c0`; its parent and unchanged main are `16152915742f0875ce074142a512823e167476b6`. The checkpoint contains exactly 131 source/test/support/guide paths. Same-source engineering evidence is 4,458 backend passes with two existing skips, 1,425 frontend passes, syntax/check and isolated build, plus 126 Gate08 native TXT/PDF/DOCX validity/charge checks. C1 and B1/B2 are corrected bounded engineering controls; R5 is bounded engineering correctness, not measured total operating cost. Bounded offline user acceptance and the one local source-only checkpoint are complete. Independent academic/operational validation remains unestablished. Gate09 editorial wording adoption is approved under the [actual adoption receipt](../docs/governance/fall-2026-successor-v0.10/APPROVAL.json); the exact manuscript retains its pre-adoption preparation status as dated history. Publication requires separate explicit approval. Earlier dated candidate or pending-acceptance wording below is retained history and does not supersede this bounded acceptance record. The v0.10 source and original frozen methods are distinct from publication: the original PDF/native reader remains until approved successor design/export synchronization. Dated predecessor sections below retain the authority and evidence they described at that date; the successor source/adoption receipt governs current editorial wording. F33 real-data inventory and F47/F48 canonical commodity/pricing foundations are not started; future live engagement, independent studies and target-host acceptance remain unverified. No runtime cutover follows. Old writable binaries remain unsupported after successor monetary/accounting writes; preserve successor-capable inspection and lossless roll-forward.
+
+## R5 candidate financial-write compatibility · 24 November 2026
+
+**Source candidate, pending final acceptance; no deployment authorized.** A fully received data-only Brief function frame remains terminal under its existing declared provider contract; unrelated tool frames, fragments and nonterminal usage remain held. The [architecture](../docs/architecture.md#r5-operating-accounting-candidate--24-november-2026), [status](../docs/implementation-status.md#r5-operating-accounting-candidate--24-november-2026) and [runbook](../docs/runbook.md#r5-operating-accounting-candidate--24-november-2026) define one `operating-aed-exact-v1` contract. New financial authority is an exact ASCII string (4,096 raw characters; 512 normalized digits; input exponent ±1,000,000); exact operations are bounded to 512 working digits and exponent ±1,000,128. Original role limits remain, with no universal Research/collection rate floor. Research retains one final six-place ceiling. Over-limit results are unsupported/HOLD, never zero or rounded authority.
+
+Existing transactions/audit/state bind each attempt to original case, policy digest and rates. Receipts, unknown charges and exact overruns survive interruption/restart. Historical unsupported raw configuration stays inspectable but cannot initiate paid work. No schema, migration, dependency, model configuration, repricing or frozen-asset change is part of this candidate.
+
+After successor Money or operating-policy writes, the recovery boundary is **successor-capable inspection and reviewed lossless roll-forward only**. An old binary must not write the upgraded financial store, even with provider dispatch disabled. Keep coordinated DB/receipt/owner-proof backups; never overwrite later charges with an older backup. Earlier rollback rehearsal records below retain their historical scope and do not authorize old writable code against successor data. A source-only checkpoint establishes no deployment, historical-data cleanliness or live-action permission.
+
 Build once from the repository root, then select that exact local image for both
 services. Compose refuses to start without `SAQR_IMAGE` and never pulls or builds
 an unverified replacement.
@@ -57,8 +69,8 @@ must confirm the actual API and worker binding, FTS5, migration 030, offline tes
 and identical Compose image IDs. These are local checks; OIDC/TLS and any external
 activation remain separate release work.
 
-Safe rollback uses the previous source on the patched runtime with model dispatch
-disabled. Retain the upgraded database and receipt directory so new reported and
+The earlier pre-successor rehearsal used previous source on the patched runtime
+with model dispatch disabled; the current R5 financial-write restriction above supersedes that procedure for successor data. Retain the upgraded database and receipt directory so new reported and
 unknown calls survive. Never overwrite new usage history with an older backup.
 
 
@@ -74,9 +86,9 @@ polling recovers only indexed unfinished work. Rebuild and validate the changed
 image, then select its exact immutable ID for both services as above.
 
 Drain both old writers before the current migrations. Historical open rows without owner
-metadata need explicit quiesced review; a timestamp is not sufficient. Safe rollback
-retains upgraded DB/receipts/ownership proof and disables model dispatch on the
-patched runtime. Previous code does not provide the new lifecycle protection, so
+metadata need explicit quiesced review; a timestamp is not sufficient. Current recovery
+retains upgraded DB/receipts/ownership proof on successor-capable code with dispatch
+disabled. Previous code does not provide successor financial/lifecycle protection;
 repair forward before re-enabling model work.
 
 

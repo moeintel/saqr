@@ -78,7 +78,7 @@ def test_received_invalid_scan_has_accurate_stage_usage_and_no_automatic_retry(r
     def invalid(request):
         response=original(request);step=current['review']['plan']['steps'][current['pending']['batch']]
         body=wire(step,count=5)
-        return replace(response,content={'items':{i['item_id']:{k:v for k,v in i.items() if k!='item_id'} for i in body['items']}})
+        return replace(response,content={'items':{i['item_id']:{k:v for k,v in i.items() if k!='item_id'} for i in body['items']}},finish_reason='stop')
     model.complete=invalid
     result=flow.step(case);count=len(model.calls);last=result['actions'][-1]
     assert result['status']=='failed' and not result['state']['review_current']

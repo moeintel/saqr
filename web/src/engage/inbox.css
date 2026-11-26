@@ -142,7 +142,7 @@ html[data-appearance=dark] .engage-inbox {
 .engage-offer-table tbody th {color:var(--navy);font-weight:720}
 .engage-offer-table small {display:block;max-width:220px;color:var(--mute);margin-top:2px;line-height:1.35}
 .engage-offer-table td:nth-child(3) {white-space:nowrap;font-variant-numeric:tabular-nums}
-.engage-offer-table .engage-offer-revision {white-space:normal}
+.engage-offer-table .engage-offer-revision {white-space:normal;overflow-wrap:anywhere}
 .engage-offer-table tr:focus-within {background:var(--active)}
 .engage-offer-actions {display:flex;gap:4px 10px;flex-wrap:wrap;min-width:145px}
 .engage-offer-actions a {text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
@@ -156,7 +156,7 @@ html[data-appearance=dark] .engage-inbox {
 .engage-history-list li {display:grid;grid-template-columns:minmax(100px,1fr) minmax(130px,1fr) auto;gap:8px;padding:8px}
 .engage-history-list li+li {border-top:1px solid var(--line)}
 .engage-history-list li.engage-history-selected {background:var(--active)}
-.engage-history-list small {display:block;color:var(--mute);font-size:11px}
+.engage-history-list small {display:block;color:var(--mute);font-size:11px;overflow-wrap:anywhere}
 .engage-history-decision {margin:8px 0 0;text-align:right}
 
 .engage-inbox .chat-choice-card {width:min(100%,330px);margin:0}

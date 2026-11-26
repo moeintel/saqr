@@ -35,7 +35,7 @@ def secure_client(tmp_path: Path, **settings) -> TestClient:
         web_path=tmp_path / "missing-web",
         auth_settings=production_settings(**settings),
     )
-    return TestClient(app, base_url="https://testserver")
+    return TestClient(app, base_url="https://testserver", headers={"X-Saqr-Money-Contract":"decimal-v1"})
 
 
 def sign_in(

@@ -60,7 +60,7 @@ def test_each_request_reserves_its_output_ceiling_at_the_output_price(
                     {'action':'finish','outcome':'diminishing_returns','plan':['Capability'],
                      'rationale':'Current evidence remains incomplete.'})
             if request.task=='research_plan':body=fixture_assessment(body,__import__('json').loads(request.prompt.split('\n',1)[1]))
-            return ModelResponse(body, 'openai_compatible', self.model_id, '1', 1, 100, 50)
+            return ModelResponse(body, 'openai_compatible', self.model_id, '1', 1, 100, 50,finish_reason='stop')
 
     model = MeteredFixture()
     flow = ResearchFlow(repository, model, ReplaySearchAdapter([]))

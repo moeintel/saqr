@@ -76,9 +76,11 @@ export function requirementText(item, { includeLabel = true } = {}) {
     true: "Required",
   };
   const operator = operators[item.operator] ?? `${label(item.operator)} `;
-  const value = item.operator === "true" ? "" : valueText(item.value);
-  const unit = item.unit ? ` ${item.unit}` : "";
-  const fact = `${operator}${value}${unit}`.trim();
+  const monetary = item.value_type === "money";
+  const value = item.operator === "true" ? "" : `${monetary ? `${item.currency || "currency unknown"} ` : ""}${valueText(item.value)}`;
+  const unit = item.unit ? `${monetary ? " / " : " "}${item.unit}` : "";
+  const tolerance = monetary && item.tolerance != null ? ` (absolute tolerance ${item.tolerance})` : "";
+  const fact = `${operator}${value}${unit}${tolerance}`.trim();
   const name = item.label || label(item.key);
   return includeLabel ? `${name}: ${fact}` : fact;
 }

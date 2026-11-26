@@ -5,12 +5,34 @@ const escape = (value) => String(value ?? "")
   .replaceAll('"', "&quot;")
   .replaceAll("'", "&#039;");
 
-const scalar = (value) => {
-  const text = String(value ?? "").trim();
-  if (text === "true") return true;
-  if (text === "false") return false;
-  return text !== "" && Number.isFinite(Number(text)) ? Number(text) : text;
-};
+// One decoder for existing controls. Money never enters JavaScript Number.
+export function decodeValue(raw, {value_type=null, unit=null, tolerance=null}={}) {
+  const source=String(raw??''), text=source.trim();
+  if(value_type==='money') {
+    if(source.length>100||!/^[-+]?[0-9]+(?:\.[0-9]+)?$/.test(source))throw new Error('Money needs an exact plain decimal, without grouping, symbols or exponent.');
+    const declaration=String(unit||'').trim();
+    const match=declaration.match(/^([A-Za-z]{3})?(?:\s*\/\s*(\S(?:.*\S)?))?$/);
+    if(declaration&&!match)throw new Error('State currency and basis as CODE or CODE / unit, for example AED / hour.');
+    if(tolerance!==null&&tolerance!==''&&(!/^[+-]?[0-9]+(?:\.[0-9]+)?$/.test(String(tolerance))||String(tolerance).length>100||String(tolerance).startsWith('-')&&/[1-9]/.test(String(tolerance))))throw new Error('Money tolerance needs an exact nonnegative decimal.');
+    return {value:source,value_type:'money',currency:match?.[1]?match[1].toUpperCase():null,unit:match?.[2]||null,...(tolerance!==null?{tolerance:tolerance===''?null:String(tolerance)}:{})};
+  }
+  if(value_type==='text')return {value:source};
+  if(text==='true'||text==='false'){
+    if(value_type==='number')throw new Error('Enter a finite number.');
+    return {value:text==='true'};
+  }
+  if(value_type==='boolean')throw new Error('Enter true or false.');
+  if(text!==''&&Number.isFinite(Number(text))) {
+    const number=Number(text);
+    // Reject observable literal loss on ambiguous, untyped numeric entry.
+    const signature=value=>{const m=String(value).match(/^([+-]?)([0-9]*)(?:\.([0-9]*))?(?:e([+-]?[0-9]+))?$/i);if(!m)return null;let digits=(m[2]+(m[3]||'')).replace(/^0+/,''),exp=Number(m[4]||0)-(m[3]||'').length;while(digits.endsWith('0')){digits=digits.slice(0,-1);exp++;}return digits?`${m[1]==='-'?'-':''}${digits}:${exp}`:'0';};
+    if(signature(text)!==signature(number)||Number.isInteger(number)&&!Number.isSafeInteger(number))throw new Error('This number loses precision. For a monetary amount choose Money and state its currency.');
+    return {value:number};
+  }
+  if(value_type==='number')throw new Error('Enter a finite number.');
+  return {value:source};
+}
+
 
 export function buildCasePayload(interpretation, edits) {
   const requirements = edits.requirements.map((item) => ({ ...item }));
@@ -24,7 +46,7 @@ export function buildCasePayload(interpretation, edits) {
     requirements.push({
       key: question.key,
       label: question.label,
-      value: scalar(answer),
+      ...decodeValue(answer,{value_type:question.value_type,unit:question.value_type==='money'?(question.currency||'')+(question.unit?' / '+question.unit:''):question.unit}),
       mandatory: question.mandatory,
       operator: question.operator,
       unit: question.unit || null,
@@ -68,12 +90,12 @@ function authorityMarkup(template) {
 }
 
 function requirementMarkup(item, index) {
-  return `<div class="intake-requirement" data-requirement="${index}">
+  return `<div class="intake-requirement" data-requirement="${index}" data-value-type="${escape(item.value_type||'')}">
     <span class="intake-check">✓</span>
     <label>Requirement<input data-field="label" value="${escape(item.label)}" required maxlength="160"></label>
     <label>Recorded value<input data-field="value" value="${escape(item.value)}" required></label>
     <label>Rule<select data-field="operator"><option value="equals">Equals</option><option value="lte">At most</option><option value="gte">At least</option><option value="contains">Contains</option><option value="true">Required</option></select></label>
-    <label class="intake-unit">Unit<input data-field="unit" value="${escape(item.unit || "")}" placeholder="None"></label>
+    <label class="intake-unit">Unit<input data-field="unit" value="${escape(item.value_type==='money'?(item.currency||'')+(item.unit?' / '+item.unit:''):item.unit || "")}" placeholder="None"></label>
     <label class="intake-mandatory"><input data-field="mandatory" type="checkbox" ${item.mandatory ? "checked" : ""}> Mandatory condition</label>
     <input data-field="key" type="hidden" value="${escape(item.key)}">
   </div>`;
@@ -190,12 +212,13 @@ export function bindRequestForm({ dialog, form, onInterpret, onAuthorityTemplate
     return [...form.querySelectorAll("[data-requirement]")].map((row) => {
       const field = (name) => row.querySelector(`[data-field="${name}"]`);
       return {
+        ...interpretation.requirements[Number(row.dataset.requirement)],
         key: field("key").value,
         label: field("label").value.trim(),
-        value: scalar(field("value").value),
+        ...decodeValue(row.dataset.valueType==='money'?field("value").value:field("value").value.trim(),{value_type:row.dataset.valueType,unit:field("unit").value}),
         mandatory: field("mandatory").checked,
         operator: field("operator").value,
-        unit: field("unit").value.trim() || null,
+        ...(row.dataset.valueType==='money'?{}:{unit:field("unit").value.trim() || null}),
       };
     });
   }

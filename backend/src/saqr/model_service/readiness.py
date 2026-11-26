@@ -3,7 +3,7 @@ from urllib.parse import urlsplit
 import logging
 
 from saqr.controls.access import AccessService
-from saqr.controls.budget import amount, budget_view
+from saqr.controls.budget import operating_amount, budget_view
 from saqr.controls.operations import ACTOR, actor_for, AdmissionDenied, RuntimeControl
 from saqr.controls.provider_data import ProviderDataPermissions, source_digest
 from saqr.model_service.service import ModelRequest, configured_prices, request_cost
@@ -77,14 +77,15 @@ def _assistance_status(repository, model, case_id, *, actor=None, task='agent_co
     if model.accounting_blocked:
         block('accounting', 'Usage needs review', 'Saved AI usage needs recovery before another request can run.', 'operations')
     if model.kind not in {'live', 'replay'}:
-        block('model_setup', 'AI needs setup', 'The model connection is not ready. Ask the workspace administrator to review AI setup.', 'integrations')
+        block('model_setup', 'AI needs setup', getattr(model._provider,'reason',None) or 'The model connection is not ready. Ask the workspace administrator to review AI setup.', 'integrations')
 
     permission = None
     budget = None
     if model.kind == 'live':
         prices = None
         try:
-            prices = configured_prices()
+            from saqr.contracts.roles import TASK_CAPABILITIES
+            prices = configured_prices(research=True) if TASK_CAPABILITIES.get(task)=='research' else configured_prices()
         except ValueError:
             block('model_pricing', 'AI prices need setup', 'Input and output prices must be recorded before Saqr can check this case’s spending limit. Ask the workspace administrator to review AI setup.', 'integrations')
         parsed = urlsplit(str(getattr(model._provider, 'base_url', '')))
@@ -107,11 +108,13 @@ def _assistance_status(repository, model, case_id, *, actor=None, task='agent_co
             block('provider_permission', 'Case data needs approval', 'A Data Owner must approve this case’s current data for this task and receiving AI service. An older approval may have expired or no longer match.', 'permission')
         with repository.database.read_snapshot() as con:
             budget = budget_view(con, case_id)
-        if prices and any(prices):
+        if budget['accounting_status']!='supported':
+            block('accounting','Accounting unavailable','Review original financial history and receipts before new AI work.','budget')
+        elif prices and any(prices):
             uncertain = budget['legacy_usage_unknown'] or any(r['status'] in {'uncertain', 'overrun'} for r in budget['reservations'])
             if uncertain:
                 block('budget_uncertain', 'Earlier charges need review', 'Resolve this case’s uncertain AI charges before spending again.', 'budget')
-            elif amount(budget['remaining_aed']) <= 0 or (request and request_cost(request, prices) > amount(budget['remaining_aed'])):
+            elif operating_amount(budget['remaining_aed'],derived=True) <= 0 or (request and request_cost(request, prices) > operating_amount(budget['remaining_aed'],derived=True)):
                 block('case_budget', 'Case allowance too low', 'This case needs enough remaining operating allowance for the next reply. Review its limits; no money has been spent on this check.', 'budget')
         # Do not expose other cases or their owners. Final admission remains atomic.
         if control:

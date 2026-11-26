@@ -1,4 +1,5 @@
 import {capabilityOf} from './roles.js';
+import {requirementText} from '../cases/presentation.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import {decisionIsStale, escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
 import {supplierThreadParams,visibleThreadSupplier} from '../engage/thread-link.js';
@@ -28,7 +29,7 @@ export function sheetModel(data,stage,supplierId=null) {
     const open=(data.questions||[]).filter(q=>!['answered','resolved','closed'].includes(q.status));
     summary=requirements.length?'Confirmed requirements guide supplier enquiries.':'Prepare and confirm what suppliers must provide.';
     metrics=[[requirements.length,'requirements'],[requirements.filter(r=>r.mandatory).length,'must-haves'],[open.length,'open questions']];
-    rows=requirements.slice(0,3).map(r=>row(r.label||r.key,`${({lte:'At most ',gte:'At least ',contains:'Includes '}[r.operator]||'')+textValue(r.value)}${r.unit?' '+r.unit:''}`,r.mandatory?'Must-have':'Preference',`data-agent-section="${tools(stage)}" data-sheet-target="agent-requirements-editor"`));
+    rows=requirements.slice(0,3).map(r=>row(r.label||r.key,r.value_type==='money'?requirementText(r,{includeLabel:false}):`${({lte:'At most ',gte:'At least ',contains:'Includes '}[r.operator]||'')+textValue(r.value)}${r.unit?' '+r.unit:''}`,r.mandatory?'Must-have':'Preference',`data-agent-section="${tools(stage)}" data-sheet-target="agent-requirements-editor"`));
     label=requirements.length?'Review requirements':'Prepare your brief';
     note='Chat suggests. Your saved version confirms.';
     status=requirements.length?'Saved':'To prepare';
@@ -91,7 +92,7 @@ export function sheetModel(data,stage,supplierId=null) {
       summary=supplier?`Saqr recommends ${supplier}. Open the decision to review the totals and evidence.`:'A comparison is saved. Open the decision to see which terms need review.';
       metrics=[[comparison.length,'suppliers assessed'],[eligible.length,'comparable offers']];
       rows=comparison.slice(0,3).map(item=>{
-        const total=item.total!=null&&item.currency?`${item.currency} ${Number(item.total).toLocaleString('en-AE',{minimumFractionDigits:2,maximumFractionDigits:2})}`:'';
+        const total=item.total!=null&&item.currency?`${item.currency} ${new Intl.NumberFormat('en-AE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(item.total)}`:'';
         return row(item.supplier_name,item.eligible?total:'Review open terms',item.eligible?'Comparable':'Needs review');
       });
       status=decision.status==='decision_ready'?'Decision ready':'Needs review';

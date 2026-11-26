@@ -9,7 +9,9 @@ from test_research_review import drafted,save_state
 
 
 def configured(repository):
-    case,flow,_,_,state=drafted(repository)
+    from unittest.mock import patch
+    with patch.dict('os.environ',{'SAQR_MODEL_INPUT_AED_PER_MILLION':'0','SAQR_MODEL_OUTPUT_AED_PER_MILLION':'0'}):
+        case,flow,_,_,state=drafted(repository)
     provider=OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='fixture',model_id='IFM/K2-Horizon-375B-A23B')
     flow.model=accounted_model(provider,repository)
     state['model_binding']=flow._model_binding()

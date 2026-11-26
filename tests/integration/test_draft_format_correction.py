@@ -17,6 +17,7 @@ from test_supplier_index import document
 
 
 def format_flow(hybrid,repository,monkeypatch,behaviour='valid',max_requests=30):
+ monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','0');monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION','0')
  case,flow,_=setup_flow(hybrid,repository,max_requests=max_requests)
  provider=OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
  flow.model=provider;calls=[]
