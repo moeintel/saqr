@@ -12,7 +12,7 @@ export const researchArchitecture = {
     ]},
     {title:'3. Combine results · RRF',text:'Combine word and vector results only when enabled.'},
     {title:'4. Optional evidence ranking',text:'Reorder relevant passages only when enabled.',detail:'BM25/off is the checked-in baseline; reviewed local trials have separate scope.'},
-    {title:'5. Further public collection',frame:'optional',text:'Skip this stage unless a separate approved job is needed.',detail:'Add permitted pages to the saved index, then explicitly repeat the search.',note:'Optional · Live collection disabled · Skip this stage when unavailable or unnecessary'},
+    {title:'5. Permitted public checks',frame:'optional',text:'After saved sources, check eligible public pages within current case permission and limits.',detail:'Keep source receipts and repeat affected checks. Separate bulk collection needs its own approval.',note:'Optional · No new allowance · Live supplier messages disabled'},
     {title:'6. Explain and review',text:'Model Service + source and requirement checks',detail:'Private supplier text and derived private names stay local.'},
   ],
   output: ['Supplier candidates with evidence and gaps', 'Requirement checks · sources · unanswered questions · draft supplier questions'],

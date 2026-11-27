@@ -27,6 +27,10 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
     // Earlier explanation/architecture URLs now open the same complete guide.
     const key=guideRoute.group+':'+JSON.stringify(values.agent_personas||{});if(key===guideKey)return;
     guideHost.innerHTML=renderAgentGuide({...guideRoute,mode:'explanation',combined:true});
+    for(const link of guideHost.querySelectorAll('.capability-tabs [data-agent-guide]')){
+      const selection=resolveAgentGuide(new URL(link.getAttribute('href'),location.href).searchParams);
+      link.setAttribute('href',route('agents',{agent:selection.group}));
+    }
     guideHost.querySelector('.agent-guide').classList.add('project-agent-combined');
     guideHost.querySelector('.agent-guide-breadcrumb')?.remove();
     guideHost.querySelector('.agent-guide-roles').remove();
@@ -58,13 +62,14 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
     } finally {mapLoading=false;}
   }
   root.addEventListener('click',event=>{
-    const link=event.target.closest('[data-project-agent-navigation] [data-agent-guide]');
+    const link=event.target.closest('[data-project-agent-navigation] [data-agent-guide], [data-project-agent-guide] .capability-tabs [data-agent-guide]');
     if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     const href=link.getAttribute('href');
+    const focusSelector=link.closest('.capability-tabs')?'.capability-tabs [aria-current="page"]':'[data-project-agent-navigation] [aria-current="page"]';
     event.preventDefault();history.pushState(null,'',href);showGuide();
     // Wait for the reader to paginate before restoring focus to the embedded controls.
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      if(root.dataset.activePanel==='agents')root.querySelector('[data-project-agent-navigation] [aria-current="page"]')?.focus({preventScroll:true});
+      if(root.dataset.activePanel==='agents')root.querySelector(focusSelector)?.focus({preventScroll:true});
     }));
     window.scrollTo({top:0,left:0,behavior:'instant'});
   });
