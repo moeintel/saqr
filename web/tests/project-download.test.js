@@ -67,10 +67,20 @@ test('NLP toolbar exposes the real historical PDF edition without changing curre
   for(const section of ['implementation','assignment-2']){
     vm.runInContext(`mountSectionDownload('${section}')`,context);
     assert.equal(actual.children[0].textContent,'Download PDF');
-    assert.match(actual.href,/fall-2026-successor-v0\.10\/saqr-fall-2026-v0\.10\.pdf$/);
+    assert.match(actual.href,/fall-2026-successor-v0\.10\/saqr-fall-2026-v0\.10-architecture-r1\.pdf$/);
+    assert.match(actual.title,/Architecture r1/);
     assert.doesNotMatch(actual.title,/October/);
   }
   assert.equal(oldRemoved,3);
+});
+
+test('both proposal download controls select Architecture r1 with distinct meaningful filenames',()=>{
+  const h=harness(),proposal=h.assignmentDownload('implementation'),assignment=h.assignmentDownload('assignment-2');
+  assert.equal(proposal.href,'/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf');
+  assert.equal(assignment.href,proposal.href);
+  assert.equal(proposal.filename,'saqr-fall-2026-v0.10-architecture-r1.pdf');
+  assert.equal(assignment.filename,'saqr-aip-assignment-2-v0.10-architecture-r1.pdf');
+  assert.doesNotMatch(h.assignmentDownload('nlp-proposal').href,/architecture-r1/);
 });
 
 test('current NLP checklist preserves the R6 source and distinguishes missing approved export',()=>{

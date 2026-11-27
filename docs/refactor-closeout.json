@@ -36,17 +36,44 @@
       "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
     },
     "pdf": {
-      "path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf",
-      "sha256": "0cca10997285251f687c3697c8dfcd2645b3564c5c4a061f193c1725e2e9e4ef"
+      "path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf",
+      "sha256": "87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a"
     },
     "reader": {
-      "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/proposal.html",
-      "sha256": "ee8cff0dcb3634861d4f6c2030a461b8888ceb9280c4b6361a9f0391b944ba6b"
+      "path": "web/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html",
+      "sha256": "1393b9731414c3600b9605080ba51705718e1108ebdec4ed41e305cf3de15269"
     },
     "export": {
-      "path": "docs/exports/fall-2026-successor-v0.10/EXPORT.json",
-      "sha256": "bbef2559206ca6f2f630e5686c3cf46de963e866356f6aaa4473a389d5bf05c0"
-    }
+      "path": "docs/exports/fall-2026-architecture-r1/EXPORT.json",
+      "sha256": "20aee4fd0a93d2f7cb1c1df52b5d592c67780b0d329c30851ea999c3c2b916c4"
+    },
+    "architecture_revision": "r1",
+    "integration_status": "LOCAL WORKING TREE — NOT COMMITTED OR DEPLOYED",
+    "archives": [
+      {
+        "version": "v0.10",
+        "pages": 26,
+        "source_blocks": 483,
+        "main_sections": 10,
+        "annexes": 7,
+        "manuscript": {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+        },
+        "pdf": {
+          "path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf",
+          "sha256": "0cca10997285251f687c3697c8dfcd2645b3564c5c4a061f193c1725e2e9e4ef"
+        },
+        "reader": {
+          "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/proposal.html",
+          "sha256": "ee8cff0dcb3634861d4f6c2030a461b8888ceb9280c4b6361a9f0391b944ba6b"
+        },
+        "export": {
+          "path": "docs/exports/fall-2026-successor-v0.10/EXPORT.json",
+          "sha256": "bbef2559206ca6f2f630e5686c3cf46de963e866356f6aaa4473a389d5bf05c0"
+        }
+      }
+    ]
   },
   "historical_event_records": {
     "source_lock": {

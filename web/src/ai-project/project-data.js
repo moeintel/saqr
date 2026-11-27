@@ -88,9 +88,9 @@ window.MAAI_PROJECTS = {
   ],
   "links": [
     {
-      "label": "Fall 2026 successor v0.10 proposal",
-      "href": "/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf",
-      "note": "Adopted v0.10 editorial source with Architecture Deliverable Annex A–1 through A–7. The versioned publication record governs export identity and current publication authority."
+      "label": "Fall 2026 successor v0.10 · Architecture r1 proposal",
+      "href": "/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf",
+      "note": "Adopted v0.10 editorial source with Architecture Deliverable Annex A–1 through A–7. Architecture r1 updates only page 8; the original v0.10 PDF remains archived. The versioned publication record governs export identity and current local authority."
     },
     {
       "label": "Product repository",

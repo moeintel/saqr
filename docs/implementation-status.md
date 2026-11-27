@@ -1,5 +1,7 @@
 # Saqr implementation status
 
+**Architecture r1 local reader · 27 November 2026.** The approved [26-page PDF](reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf) and both native proposal readers use the refined page 8 diagram. The [versioned record](exports/fall-2026-architecture-r1/EXPORT.json) retains the exact [original v0.10 archive](reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf), canonical manuscript and research boundaries. This is local source synchronization only; no runtime activation, Git promotion or deployment follows.
+
 ## QX-01 activation and quotation rerun · 27 November 2026
 
 **Explicitly activated when idle; no ongoing job interrupted.** All 14,619 source paths matched the verified QX-01 identity `e0549afc9fc99bbdc0b71ab5514734c626d610bc85995981fab23d71f6b4f39d` before activation. Native admission reported zero active operations and writer leases. The controlled restart retained a private SQLite/runtime backup with passing integrity/foreign-key checks; the new owner started closed and passed native ownership/accounting checks before versioned resume. The existing direct OpenAI `gpt-6-luna` alias and recorded input/output rates stayed unchanged. No extraction code, prompt, schema, limit or model was changed for this rerun.

@@ -181,6 +181,7 @@ def test_document_sources_require_identity_and_production_hides_api_schema(tmp_p
     with _reader(tmp_path, auth_settings=settings) as client:
         denied = client.get(PROPOSAL_READER_URL)
         assert denied.status_code == 401
+        assert client.get('/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf').status_code == 401
         assert denied.headers["x-frame-options"] == "DENY"
         assert client.get("/api/documentation/course-map.html").status_code == 401
         assert client.get("/api/documentation/docs/history/governance/implementation/core-truthfulness-2026-10-28/REPORT.md").status_code == 401
@@ -408,10 +409,49 @@ def test_current_closeout_projection_binds_completed_gates_without_rewriting_eve
         for artifact in [*status['historical_event_records'].values(), *[status['current_editorial_publication'][k] for k in ('manuscript','pdf','reader','export')]]:
             assert sha256((ROOT / artifact['path']).read_bytes()).hexdigest() == artifact['sha256']
         export = client.get('/api/documentation/' + status['current_editorial_publication']['export']['path']).json()
-        assert 'FINAL G-F ACCEPTANCE PENDING' in export['status']
+        assert export['status'] == 'USER-APPROVED ARCHITECTURE R1 — LOCAL APP SYNCHRONIZATION'
+        assert export['integration_status'] == 'LOCAL WORKING TREE — NOT COMMITTED OR DEPLOYED'
+        archive = client.get('/api/documentation/' + export['archive']['export']['path']).json()
+        assert 'FINAL G-F ACCEPTANCE PENDING' in archive['status']
         assert export['publication_pdf']['sha256'] == status['current_editorial_publication']['pdf']['sha256']
         lock = client.get('/api/documentation/' + status['historical_event_records']['source_lock']['path']).json()
         assert lock['PDF'] is None  # Truthful original adoption-event metadata remains preserved.
+
+
+def test_architecture_r1_download_and_reader_preserve_every_other_page_and_archive(tmp_path):
+    prefix = '/api/documentation/'
+    current = 'docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf'
+    previous = 'docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf'
+    reader = '/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/'
+    with _reader(tmp_path) as client:
+        response = client.get(prefix + current)
+        archived = client.get(prefix + previous)
+        assert response.status_code == archived.status_code == 200
+        assert sha256(response.content).hexdigest() == '87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a'
+        assert sha256(archived.content).hexdigest() == '0cca10997285251f687c3697c8dfcd2645b3564c5c4a061f193c1725e2e9e4ef'
+        new, old = PdfReader(BytesIO(response.content)), PdfReader(BytesIO(archived.content))
+        assert len(new.pages) == len(old.pages) == 26
+        for index in range(26):
+            if index != 7:
+                assert new.pages[index].get_contents().get_data() == old.pages[index].get_contents().get_data()
+                assert new.pages[index].extract_text() == old.pages[index].extract_text()
+        page = ' '.join(normalize('NFKC', new.pages[7].extract_text()).split())
+        assert 'One shared sourcing case' in page
+        assert 'Research' in page and 'Qualification' in page
+        assert 'HOLD' in page and 'Not yet' in page
+        document = client.get(reader + 'proposal.html')
+        stylesheet = client.get(reader + 'publication.css')
+        assert document.status_code == stylesheet.status_code == 200
+        assert 'Architecture r1' in document.text and 'Archived v0.10 PDF' in document.text
+        assert '@import url("../fall-2026-v0.10-reader/publication.css")' in stylesheet.text
+        partial = client.get(prefix + current, headers={'Range': 'bytes=0-4'})
+        assert partial.status_code == 206 and partial.content == b'%PDF-'
+        export = client.get(prefix + 'docs/exports/fall-2026-architecture-r1/EXPORT.json').json()
+        approval = client.get(prefix + export['approval']['path'])
+        assert sha256(approval.content).hexdigest() == export['approval']['sha256']
+        assert approval.json()['git_promotion_authorized'] is False
+        assert approval.json()['deployment_authorized'] is False
+        assert client.get(prefix + 'docs/exports/fall-2026-architecture-r1/').status_code == 404
 
 
 def test_recovered_assignment_verification_is_exact_historical_evidence_and_no_archive_broadening(tmp_path):

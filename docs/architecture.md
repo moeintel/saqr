@@ -1,5 +1,7 @@
 # Saqr architecture
 
+**Architecture r1 local reader · 27 November 2026.** The approved [26-page PDF](reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf) and both native proposal readers use the refined page 8 diagram. The [versioned record](exports/fall-2026-architecture-r1/EXPORT.json) retains the exact [original v0.10 archive](reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf), canonical manuscript and research boundaries. This is local source synchronization only; no runtime activation, Git promotion or deployment follows.
+
 ## QX-01 local activation · 27 November 2026
 
 The buyer explicitly activated the verified QX-01 source during an idle controlled restart. The existing full-text extraction route, native source/financial controls and shared Model Service remain the implementation. The same three complete original-page derivatives and the same reference checklist were used for both methods in a separate case. All three new AI responses failed native validation; the temporary processing permission is revoked. [Implementation status](implementation-status.md#qx-01-activation-and-quotation-rerun--27-november-2026) owns the exact failures, timing, charges and evidence limits. The dated candidate sections below preserve the source-only checkpoints before this activation.

@@ -1,0 +1,29 @@
+{
+  "status": "EXPLICIT USER APPROVAL — LOCAL APP SYNCHRONIZATION",
+  "approved_on": "2026-11-27",
+  "timezone": "Asia/Dubai",
+  "authority": "Direct user instruction in this chat",
+  "verbatim": "Approved. Update the app’s proposal reader and downloads to use Architecture r1, preserving the existing v0.10 PDF as an archive. Keep changes bounded; no commit, push, merge or deployment yet.",
+  "design_approval": "ok use this as final",
+  "scope": "Use the exact approved Architecture r1 diagram and accepted PDF for the two shared native readers and downloads, synchronize their current references, and preserve the prior v0.10 edition and all original sources.",
+  "pdf": {
+    "path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf",
+    "sha256": "87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a"
+  },
+  "reader": {
+    "path": "web/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html",
+    "sha256": "1393b9731414c3600b9605080ba51705718e1108ebdec4ed41e305cf3de15269"
+  },
+  "approved_diagram_fragment_sha256": "e9838a49623fff66a45b7674da2ef92a34d94b5524281c4d920488e1b40dc5fd",
+  "transport_adjustments": [
+    "Retain original source-b anchors on separately attributed diagram labels",
+    "Rebase unchanged image URLs to immutable original assets",
+    "Reuse original stylesheet with the approved diagram-scoped rules",
+    "Add current-edition and archive links outside the immutable page bodies"
+  ],
+  "manuscript_sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+  "git_promotion_authorized": false,
+  "deployment_authorized": false,
+  "academic_methods_changed": false,
+  "live_operation_authorized": false
+}
