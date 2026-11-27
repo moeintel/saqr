@@ -9,14 +9,17 @@ from contextlib import contextmanager
 SELECTION = 'SAQR_LOCAL_BUYER_WORKSPACE'
 ACTOR = 'principal_development_owner'
 TASKS = frozenset({'intake', 'agent_conversation', 'lead_decision', 'lead_review',
-                   'research_intake', 'research_plan', 'research_review'})
+                   'research_intake', 'research_plan', 'research_review',
+                   'commercial_extraction'})
 READ_WRITE = {
     'PATCH': {'working-brief'},
     'POST': {'working-brief/prepare', 'working-brief/statements', 'working-brief/decisions',
              'working-brief/confirm', 'working-brief/control', 'working-brief/research-scope',
              'working-brief/delegate', 'working-brief/close-delegation',
+             'working-brief/inputs/finalize',
              'agents/lead/conversation', 'agents/supplier_intelligence/conversation',
              'agents/commercial_intelligence/conversation', 'agents/supplier_engagement/conversation',
+             'documents', 'agents/commercial_intelligence/analyses',
              'qualify', 'compare', 'suppliers', 'agents/research/prepare', 'agents/research/start',
              'agents/research/chat/reply', 'agents/research/chat/start', 'agents/research/chat/online',
              'agents/research/chat/online/review', 'agents/research/chat/refine',

@@ -63,7 +63,126 @@ def test_buyer_model_does_not_widen_provider_case_or_capability_access(client, m
         case_id=case, capability='outreach', requested_by=ACTOR)
     with pytest.raises(ModelUnavailable):
         model.complete(forbidden, operation_key='test-forbidden')
-    assert len(calls) == 2
+    extraction = ModelRequest(task='commercial_extraction', agent='commercial_intelligence',
+        capability='comparison', prompt='Synthetic quotation only', response_schema={},
+        case_id=case, requested_by=ACTOR)
+    assert model.complete(extraction, operation_key='test-extraction') == 'native'
+    assert model.execution_blocker(case_id=case, task='commercial_review') == 'session_inputs_changed'
+    assert model.execution_blocker(case_id='case_0000000000000000', task='commercial_extraction')
+    assert len(calls) == 3
+
+
+def test_buyer_document_routes_keep_origin_ownership_and_send_boundaries(client):
+    enable(client)
+    case = create(client)['id']
+    fixture = client.post('/api/demo').json()['id']
+    db = client.app.state.database
+    client.app.state.local_workspace_policy = LocalBuyerPolicy(db, operator_token='private-test-token',
+        fixture_case=fixture, review_message='message_fixture')
+    with TestClient(client.app, base_url='http://localhost:4310') as browser:
+        headers = {'origin': 'http://localhost:4310', 'X-Saqr-Money-Contract': 'decimal-v1'}
+        upload = browser.post(f'/api/cases/{case}/documents', headers=headers,
+            files={'file': ('synthetic-copy.txt', b'Synthetic quotation copy only.', 'text/plain')})
+        assert upload.status_code == 201, upload.text
+        analysis = f'/api/cases/{case}/agents/commercial_intelligence/analyses'
+        assert browser.post(analysis, json={}, headers=headers).json()['code'] == 'goal_action_blocked'
+        finalize = f'/api/cases/{case}/working-brief/inputs/finalize'
+        for path in [f'/api/cases/{case}/documents', analysis, finalize]:
+            assert browser.post(path, json={}, headers={**headers, 'origin': 'http://outside.example'}).status_code == 403
+        for suffix in ['documents', 'agents/commercial_intelligence/analyses', 'working-brief/inputs/finalize']:
+            assert browser.post(f'/api/cases/{fixture}/{suffix}', json={}, headers=headers).status_code == 403
+        assert browser.post(f'/api/cases/{case}/agents/lead/analyses', json={}, headers=headers).status_code == 403
+        assert browser.post(f'/api/cases/{case}/messages', json={}, headers=headers).status_code == 403
+    assert db.fetch_all('SELECT * FROM model_calls') == []
+
+
+@pytest.mark.parametrize('characters', [1809, 18256, 52902])
+def test_buyer_commercial_analysis_receives_complete_text(client, characters):
+    from saqr.model_service.service import ReplayModelService
+    from saqr.storage.database import read_json
+    enable(client)
+    case = create(client)['id']
+    prefix = 'Synthetic quotation text.\n'
+    clause = 'Delivery within 42 days after order receipt.'
+    text = prefix + 'x' * (characters - len(prefix) - len(clause) - 1) + '\n' + clause
+    requests = []
+    offer = {'conditions': [{'kind': 'delivery', 'text': clause, 'trigger': 'order receipt',
+                            'source': {'page': 1, 'excerpt': clause}}]}
+    class RecordingReplay(ReplayModelService):
+        def complete(self, request):
+            requests.append(request)
+            return super().complete(request)
+    repository = client.app.state.repository
+    client.app.state.flow.model = AccountedModelService(repository,
+        RecordingReplay({'commercial_extraction': offer}))
+    client.app.state.local_workspace_policy = LocalBuyerPolicy(repository.database,
+        operator_token='private-test-token', fixture_case=case, review_message='message_fixture')
+    with TestClient(client.app, base_url='http://localhost:4310') as browser:
+        headers = {'origin': 'http://localhost:4310', 'X-Saqr-Money-Contract': 'decimal-v1'}
+        supplier = browser.post(f'/api/cases/{case}/suppliers',
+            json={'name': 'Synthetic comparison supplier'}, headers=headers)
+        assert supplier.status_code == 201, supplier.text
+        supplier_id = supplier.json()['id']
+        upload = browser.post(f'/api/cases/{case}/documents',
+            params={'agent': 'commercial_intelligence', 'capability': 'comparison',
+                    'supplier_id': supplier_id}, headers=headers,
+            files={'file': ('synthetic-recovered-copy.txt', text.encode(), 'text/plain')})
+        assert upload.status_code == 201, upload.text
+        saved = repository.database.fetch_one('SELECT * FROM documents WHERE id=?', (upload.json()['id'],))
+        assert saved['extracted_text'] == text
+        assert read_json(saved['pages_json'])[0]['text'] == text
+        endpoint = f'/api/cases/{case}/agents/commercial_intelligence/analyses'
+        analysis_payload = {'document_id': saved['id'], 'supplier_id': supplier_id,
+                            'request_key': 'full-text-analysis'}
+        blocked = browser.post(endpoint, json=analysis_payload, headers=headers)
+        assert blocked.status_code == 409 and blocked.json()['code'] == 'goal_action_blocked'
+        assert requests == []
+        state = browser.get(f'/api/cases/{case}/working-brief').json()
+        settlement = {'request_key': 'settle-full-text', 'expected_draft_version': state['draft_version'],
+                      'expected_input_version': state['input_version'], 'document_ids': [saved['id']]}
+        stale = browser.post(f'/api/cases/{case}/working-brief/inputs/finalize', headers=headers,
+            json={**settlement, 'expected_input_version': state['input_version'] - 1})
+        assert stale.status_code == 409
+        settled = browser.post(f'/api/cases/{case}/working-brief/inputs/finalize',
+            json=settlement, headers=headers)
+        assert settled.status_code == 200, settled.text
+        assert requests == []
+        result = browser.post(endpoint, json=analysis_payload, headers=headers)
+        assert result.status_code == 201, result.text
+        assert len(requests) == 1
+        supplied = json.loads(requests[0].prompt.split('\n', 1)[1])['source_pages']
+        assert len(supplied) == 1 and supplied[0]['text'] == text
+        assert result.json()['body']['offer']['conditions'][0]['trigger'] == 'order receipt'
+        assert result.json()['body']['assessment']['commercial_action'] == 'HOLD'
+        assert result.json()['model']['provider'] == 'development_replay'
+        repeated = browser.post(endpoint, json=analysis_payload, headers=headers)
+        assert repeated.status_code == 201 and repeated.json()['id'] == result.json()['id']
+        assert len(requests) == 1
+
+
+@pytest.mark.parametrize('missing_gate', ['source_permission', 'case_budget'])
+def test_buyer_commercial_extraction_keeps_native_permission_and_budget_gates(client, monkeypatch, missing_gate):
+    from saqr.controls.provider_data import ProviderDataPermissions
+    from saqr.model_service.providers.openai import OpenAIProvider
+    enable(client)
+    case = create(client)['id']
+    repository = client.app.state.repository
+    for key in ['SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION']:
+        monkeypatch.setenv(key, '1')
+    model = BuyerModel(repository, OpenAIProvider(base_url='https://api.openai.com', api_key='isolated-test'))
+    request = ModelRequest(task='commercial_extraction', agent='commercial_intelligence',
+        capability='comparison', case_id=case, requested_by=ACTOR,
+        prompt='Synthetic quotation only', response_schema={}, max_output_tokens=100)
+    if missing_gate == 'case_budget':
+        ProviderDataPermissions(repository).approve(case_id=case, provider_binding=model.binding_id,
+            tasks=['commercial_extraction'], approved_by=ACTOR, terms_confirmed=True, hours=1,
+            reason='Synthetic isolated test permission only; no source or live provider dispatch.')
+    error = 'No current permission' if missing_gate == 'source_permission' else 'operating budget'
+    with pytest.raises(ModelUnavailable, match=error) as failure:
+        model.complete(request, operation_key='blocked-commercial-extraction')
+    assert failure.value.attribution.get('not_sent') is True
+    assert repository.database.fetch_all('SELECT * FROM model_calls') == []
+    assert repository.database.fetch_all('SELECT * FROM budget_reservations') == []
 
 
 def test_credentials_are_existing_private_files_never_shell_commands(tmp_path):

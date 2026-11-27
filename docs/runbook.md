@@ -1,5 +1,20 @@
 # Saqr operating and recovery runbook
 
+## Quotation extraction v2 source candidate · 27 November 2026
+
+Keep the three failed quotation attempts and their original settled charges unchanged. This source candidate uses commercial-extraction-v2 only for new explicitly authorized attempts; it does not retry earlier request keys or reopen the revoked comparison permission or allowance. Recognize printed currency-symbol charge amounts without inferring currency. Keep a single explicitly labelled calculation base separate from the charge itself; conflicting bases and a separately stated fixed charge still require reconciliation. Price lines still need the exact complete source price row; separate scope is not a price citation. Both AI and fallback must use the same successor amount reader in a future matched comparison. No restart, new model call or successful correction follows from these source instructions.
+
+## Local buyer quotation extraction
+
+**27 November 2026:** The separately approved idle activation and three initial quotation requests are complete; [implementation status](implementation-status.md#local-quotation-comparison--27-november-2026) records failures, time, charges and limits. The comparison's processing permission is revoked; remaining allowance grants no retry. Preserve original-page boundaries when a complete flat text would exceed citation limits: the existing workbook importer can retain one original page as complete cell text, declared as a derivative, with identical native pages supplied to both methods. No parser, prompt or limit change follows. The dated 26 November text below preserves the pre-activation checkpoint and the operating checks for any separately authorized future run.
+
+26 November 2026 · **Source change only; runtime activation is pending.** Do not restart, drain or interrupt existing work to pick up this change. Review [verification](implementation-status.md#local-buyer-quotation-extraction) before any separately approved controlled activation or AI request.
+
+1. In a buyer-owned comparison case, retain each original PDF and its hash. Upload the complete recovered-text copy through the existing documents route with its supplier binding. Identify it as a derivative; its native citations point to that copy. Finalize the selected input manifest using the current draft/input versions before analysis; stale versions or unfinalized uploads remain blocked. Give the identical text to the library-only arm. The existing document-analysis bound is 150,000 characters, with no silent truncation.
+2. After the inputs are final, record the current Data Owner permission for the exact case-source digest, receiving model service and `commercial_extraction` task, with confirmed processing terms and finite expiry. Check the finite case allowance and shared admission. Case ownership or the newly admitted route alone grants no model-processing authority.
+3. Only after separate approval to run, use the existing Commercial Intelligence document analysis route. For the proposed comparison, keep one original request identity per quotation and at most three initial requests. Retain errors, elapsed time, known/unknown usage and receipts; do not retry, reset an allowance or reopen uncertain work automatically.
+4. Inspect the extracted terms, references and native assessment. A rejected result, unsupported original or unresolved condition remains failed/unknown/HOLD. A text-copy interpretation is not supplier confirmation, financial readiness or an independent academic result. The separate `commercial_review` task, supplier sending and purchasing remain outside this change.
+
 **Current post-merge authority:** [Closeout status and exact publication identities](refactor-closeout.json) records the completed bounded acceptance and merged source. Dated checkpoint, candidate and pending-publication statements below retain their event-time meaning; they are not the current gate status. This C01–C06 correction remains a local candidate pending user acceptance.
 
 ## v0.10 publication projection and retained authority

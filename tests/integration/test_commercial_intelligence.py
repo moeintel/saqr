@@ -129,10 +129,10 @@ def test_upload_analyse_review_record_is_versioned_and_idempotent(tmp_path):
     first=client.post(base+'/agents/comparison/analyses',json=payload)
     assert first.status_code == 201,first.text
     analysis=first.json()
-    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v1'", (base.split('/')[-1],))
+    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v2'", (base.split('/')[-1],))
     assert len(calls) == 1 and calls[0]['status'] == 'succeeded'
     assert client.post(base+'/agents/comparison/analyses',json=payload).json()['id'] == analysis['id']
-    assert len(client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v1'", (base.split('/')[-1],))) == 1
+    assert len(client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v2'", (base.split('/')[-1],))) == 1
     record={'offer':analysis['body']['offer'],'review_note':'Reviewed quantities and unresolved conditions'}
     response=client.post(base+f"/agent-analyses/{analysis['id']}/record",json=record)
     assert response.status_code == 201,response.text
@@ -323,7 +323,7 @@ def test_unsupported_model_source_is_not_saved(tmp_path):
     client=make_client(tmp_path,raw);base,payload=prepare(client)
     assert client.post(base+'/agents/comparison/analyses',json=payload).status_code == 409
     assert client.get(base).json()['agent_analyses'] == []
-    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v1'", (base.split('/')[-1],))
+    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v2'", (base.split('/')[-1],))
     assert len(calls) == 1 and calls[0]['status'] == 'failed'
 
 def test_research_records_exact_search_and_preserves_discovery_boundary(tmp_path):
@@ -634,3 +634,135 @@ def test_model_duplicate_tax_condition_does_not_create_a_second_obligation(tmp_p
     assert len(saved['conditions'])==3
     assert sum(c['kind']=='tax' for c in saved['charges'])==1
     assert response.json()['body']['assessment']['conditional_total']=='129591.00'
+
+
+@pytest.mark.parametrize('text,kind,amount', [
+    ('Tax Rate: (0.000000) $0.00', 'tax', '0.00'),
+    ('VAT £12.50', 'tax', '12.50'),
+    ('Fee €25.00', 'fee', '25.00'),
+])
+def test_symbol_charge_amounts_are_retained_without_inferring_currency(text, kind, amount):
+    from saqr.language.extraction.commercial import extract_table_offer
+    pages = [{'page': 1, 'text': text, 'rows': []}]
+    raw = {'charges': [{'description': kind, 'kind': kind, 'amount': amount,
+                       'percent': None, 'source': S(text)}]}
+    result = CommercialOffer.model_validate(raw)
+    validate_sources(result, pages)
+    fallback = extract_table_offer(pages)
+    validate_sources(fallback, pages)
+    assert result.currency is None and fallback.currency is None
+    assert fallback.charges[0].amount == amount
+    assert fallback.charges[0].percent is None
+    assert fallback.charges[0].source.excerpt == text
+
+
+@pytest.mark.parametrize('text,amount,percent', [
+    ('Tax Rate: (0.000000) $0.00', '0', '0'),
+    ('Tax 5% plus $5.00', None, '5'),
+    ('Tax $5.00 plus fee $2.00', '5.00', None),
+    ('Tax 5% on subtotal $100.00 plus fee $2.00', None, '5'),
+    ('Tax 5% on subtotal $100.00 or subtotal $200.00', None, '5'),
+    ('Tax 5% on subtotal $5.00 plus tax $5.00', None, '5'),
+    ('Tax 5% on subtotal $100.00', '100.00', None),
+])
+def test_symbol_support_keeps_conflicting_charge_bases_rejected(text, amount, percent):
+    raw = {'charges': [{'description': 'Tax', 'kind': 'tax', 'amount': amount,
+                       'percent': percent, 'source': S(text)}]}
+    with pytest.raises(ValueError):
+        validate_sources(CommercialOffer.model_validate(raw), [{'page': 1, 'text': text}])
+
+
+@pytest.mark.parametrize('clause,base', [
+    ('Tax 5% on subtotal $100.00', 'subtotal'),
+    ('VAT 5% on subtotal £100.00', 'subtotal'),
+    ('Tax 5% on subtotal EUR 100.00', 'subtotal'),
+    ('Tax 5% on subtotal AED 100.00', 'subtotal'),
+    ('Tax 5% on subtotal plus fees $100.00', 'subtotal_plus_fees'),
+    ('Tax 5% on final price $100.00', 'subtotal_plus_fees'),
+    ('Tax 5% on total before tax $100.00', 'subtotal_plus_fees'),
+    ('Tax 5% on subtotal $0.00', 'subtotal'),
+    ('Tax 5% on subtotal $9007199254740993.01', 'subtotal'),
+    ('Tax 5% on subtotal $0.00000000000000000001', 'subtotal'),
+])
+def test_explicit_percentage_base_is_not_a_fixed_charge(clause, base):
+    from saqr.language.extraction.commercial import extract_table_offer
+    pages = [{'page': 1, 'text': clause, 'rows': []}]
+    raw = {'charges': [{'description': 'Tax', 'kind': 'tax', 'amount': None,
+                       'percent': '5', 'base': base, 'base_status': 'stated',
+                       'source': S(clause)}]}
+    result = CommercialOffer.model_validate(raw)
+    validate_sources(result, pages)
+    assert result.charges[0].amount is None
+    assert result.charges[0].percent == '5'
+    assert result.charges[0].base == base
+    assert result.currency is None
+    fallback = extract_table_offer(pages)
+    validate_sources(fallback, pages)
+    assert fallback.charges[0].amount is None
+    assert fallback.charges[0].percent == '5'
+    assert fallback.charges[0].base_status == 'assumed'
+    assert fallback.charges[0].source.excerpt == clause
+
+
+def test_percentage_tax_base_survives_native_analysis_without_becoming_a_charge(tmp_path):
+    text = 'Currency USD\nItem USD 100.00\nTax 5% on subtotal $100.00'
+    raw = {'currency': 'USD', 'currency_source': S('Currency USD'),
+           'lines': [{'id': 'item', 'category': 'Goods', 'description': 'Item',
+                      'rate_basis': 'fixed', 'unit_rate': '100.00', 'quoted_total': '100.00',
+                      'source': S('Item USD 100.00')}],
+           'charges': [{'description': 'Tax', 'kind': 'tax', 'amount': None, 'percent': '5',
+                        'base': 'subtotal', 'base_status': 'stated',
+                        'source': S('Tax 5% on subtotal $100.00')}]}
+    client = make_client(tmp_path, raw)
+    case = client.post('/api/demo').json()
+    base = f"/api/cases/{case['id']}"
+    supplier_id = case['suppliers'][0]['id']
+    document = client.post(base + '/documents', params={'agent': 'comparison', 'supplier_id': supplier_id},
+        files={'file': ('percentage-tax.txt', text.encode(), 'text/plain')})
+    assert document.status_code == 201, document.text
+    response = client.post(base + '/agents/commercial_intelligence/analyses',
+        json={'document_id': document.json()['id'], 'supplier_id': supplier_id,
+              'request_key': 'percentage-tax-base'})
+    assert response.status_code == 201, response.text
+    body = response.json()['body']
+    assert body['offer']['currency'] == 'USD'
+    assert body['offer']['charges'][0]['percent'] == '5'
+    assert body['offer']['charges'][0]['amount'] is None
+    assert body['offer']['charges'][0]['source'] == S('Tax 5% on subtotal $100.00')
+    assert body['assessment']['known_subtotal'] == '100.00'
+    assert body['assessment']['conditional_total'] == '105.00'
+    assert body['assessment']['commercial_action'] == 'HOLD'
+
+
+@pytest.mark.parametrize('citation', ['scope', 'price', 'joined'])
+def test_plain_price_requires_its_complete_price_row(citation):
+    price = 'Surfacing with installation AED 720.00'
+    scope = 'Approximately 40 square feet.'
+    text = price + '\n' + scope
+    raw = {'lines': [{'id': 'surface', 'category': 'Site', 'description': 'Surfacing',
+                     'rate_basis': 'fixed', 'unit_rate': '720.00', 'quoted_total': '720.00',
+                     'source': S({'scope': scope, 'price': price, 'joined': text}[citation])}]}
+    data = CommercialOffer.model_validate(raw)
+    if citation == 'price':
+        validate_sources(data, [{'page': 1, 'text': text}])
+    else:
+        with pytest.raises(ValueError):
+            validate_sources(data, [{'page': 1, 'text': text}])
+
+
+@pytest.mark.parametrize('mutation', ['none', 'missing_parent', 'zero_rate', 'zero_total'])
+def test_included_components_have_a_parent_and_null_prices(mutation):
+    text = 'Package AED 900.00 includes a slide.'
+    child = {'id': 'slide', 'category': 'Play', 'description': 'Slide',
+             'rate_basis': 'component', 'parent_id': 'package',
+             'unit_rate': None, 'quoted_total': None, 'source': S('slide')}
+    if mutation == 'missing_parent': child['parent_id'] = None
+    if mutation == 'zero_rate': child['unit_rate'] = '0'
+    if mutation == 'zero_total': child['quoted_total'] = '0'
+    raw = {'lines': [{'id': 'package', 'category': 'Play', 'description': 'Package',
+                     'rate_basis': 'fixed', 'unit_rate': '900.00', 'quoted_total': '900.00',
+                     'source': S(text)}, child]}
+    if mutation == 'none':
+        validate_sources(CommercialOffer.model_validate(raw), [{'page': 1, 'text': text}])
+    else:
+        with pytest.raises(ValueError): CommercialOffer.model_validate(raw)
