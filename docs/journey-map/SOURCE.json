@@ -39,7 +39,7 @@
   },
   "semantic_review": {
     "path": "docs/journey-map/SEMANTIC_REVIEW.json",
-    "sha256": "b4ef93a44c5b77e3ad30a40f4536fe878ee4ac0f54930641fdc6f7d66fe19437"
+    "sha256": "581591a772354f8af5a22771ae5be4a5b7a76a30a1f0c27dbd8fede356d17c4b"
   },
   "predecessor": "docs/history/journey-map/2026-11-03/EDITION.json",
   "historical_master_crosswalk": {
@@ -83,7 +83,7 @@
     "backend/src/saqr/controls/provider_data.py": "af300324ee67e57f3e53d107ea40792a430712b4baa77dd50c304de40277adb7",
     "backend/src/saqr/controls/shutdown.py": "7c3e889b1529cf3ba3906a74b797de45c673af33fce9c5ba0bcf6b3974e51d6a",
     "backend/src/saqr/integrations/mailbox/sandbox.py": "e502ac3b296a9e1da28eb83e89d191d63af3d18e359a51889c06c35894da9070",
-    "backend/src/saqr/language/extraction/commercial.py": "e6b26e31fd41303e4794744b368631aa7da687f09e463641ca8f280cd3beb3c8",
+    "backend/src/saqr/language/extraction/commercial.py": "e9d78963a12a06d69986ae011a18091eac01a5e4ea79eea9b83665103b796ea5",
     "backend/src/saqr/language/matching/facts.py": "c3c497b6dedf7c7bb025e0d7b7fe65020d42d7b36d826064d6f5aca53eb32001",
     "backend/src/saqr/model_service/providers/openai_compatible.py": "55ab002e38c3755f3f083a492c73c828c318c20118994c5d18cb0125895a8df2",
     "backend/src/saqr/model_service/reranking.py": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
@@ -113,7 +113,7 @@
     "backend/src/saqr/workflows/research_requirements.py": "e3a06fa51e71e9a7feb4c8f6b20c39e3203c18d834e4cb763f1dc5dcd481f34a",
     "backend/src/saqr/workflows/supplier_collection.py": "4e9fefadfb4fa2049b7dd5e818956e7baff06c74a21eedbdaeb428c4207302f4",
     "course-map.html": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b",
-    "docs/architecture.md": "055c809aed87db6a66732841bae497d764d362d09d573ec0e04affb64fc1bea3",
+    "docs/architecture.md": "7f1683c14f8bda18611e1578221750f21940de3f9490686815808c3a148a3b15",
     "docs/assessments/applied_nlp/proposal-draft.md": "c690fd2e92aa78cb525f744efd1cdab96c984b6e38ea0d843bc4dc2918363f23",
     "docs/design/architecture-style/STYLE_LOCK.json": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae",
     "docs/exports/fall-2026-successor-v0.10/EXPORT.json": "bbef2559206ca6f2f630e5686c3cf46de963e866356f6aaa4473a389d5bf05c0",
@@ -123,13 +123,13 @@
     "docs/governance/reference-v3.1/SOURCE_LOCK.json": "087751e526c6879bfb1e46fead63ec6fd445167fb81356cd01a4e4b85eeb35f8",
     "docs/history/journey-map/2026-11-03/EDITION.json": "f9e4b9dc4e8991d9f9cd9a83355421d07fe524e7f79f001122ecff6b36cc6061",
     "docs/history/journey-map/2026-11-03/predecessor.tar.gz": "e9618adcafa276ae4b9cef3386ad62301fdc3fc3b79b189d4b5e3b3df5c7a43e",
-    "docs/implementation-status.md": "8c84114e90f2026d51383f34934319d614a1342175360fb1738a3b8360b15b80",
+    "docs/implementation-status.md": "c2102db79ccf5afbb72ed499f15b6fd34583a8b6891c377452ee5e4f8f1649d3",
     "docs/refactor-closeout.json": "efb60c1272c10fe01adfc0849acb0a5f0f43e71fd3e3a775075acc698be41e49",
     "docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md": "81a89058dd5b6afdd2ad7554f8d3232bb62ab8426dcc6bd8b4136f4320343e26",
     "docs/reference/fall-2026-successor-v0.10/proposal.txt": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
     "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf": "0cca10997285251f687c3697c8dfcd2645b3564c5c4a061f193c1725e2e9e4ef",
     "docs/reference/fall-2026/saqr-fall-2026-final.pdf": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8",
-    "docs/runbook.md": "6aa1b8fdb02c0d1418ff7dfe8ce10120af380a87fd1bac4d7ddc287d5f9f53c8",
+    "docs/runbook.md": "2fafdbc15a4e4529847729ea4a0d4d3860c672d15d4e7d2fbaa5002f2df129ea",
     "evaluations/nlp/protocol.json": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
   },
   "authoring": {
@@ -138,6 +138,6 @@
     "styles.css": "575d6921112adad69f6579a57cf5e38475a0a5f7c1b07248fccf2fd71088401f",
     "journey.js": "1f278a1c14e8025b4a765e084438fd0154c603ec926b4f2e5efdbd3bf89e5330",
     "README.md": "24df5b41c6e235b3e2e141f9e724a8b4c3ad07c11eeee95bfb57d690ef3715e5",
-    "SEMANTIC_REVIEW.json": "b4ef93a44c5b77e3ad30a40f4536fe878ee4ac0f54930641fdc6f7d66fe19437"
+    "SEMANTIC_REVIEW.json": "581591a772354f8af5a22771ae5be4a5b7a76a30a1f0c27dbd8fede356d17c4b"
   }
 }

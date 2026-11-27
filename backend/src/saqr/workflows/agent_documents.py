@@ -114,7 +114,7 @@ def analyse_document(repository, model, case_id, agent, payload):
                 admitted = repository.database.fetch_one("SELECT id FROM model_calls WHERE origin='case_assistance' AND scope_key=? AND operation_key=?", (case_id,'commercial:'+payload['request_key']))
                 attribution = {'attempt_id':admitted['id']} if admitted else {
                     'provider':type(model).__name__, 'model_id':getattr(model,'model_id','unknown'),
-                    'agent':agent, 'not_sent':True, 'prompt_version':'commercial-extraction-v1'}
+                    'agent':agent, 'not_sent':True, 'prompt_version':'commercial-extraction-v2'}
             _record_model_call(repository, case_id, attribution, 'failed', str(exc), model=model)
             raise
         financial_sources = repository.financial_source_contexts(case_id)

@@ -84,7 +84,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "predecessor_sha256": "4488e0f00fd0de04823a56c0e260a711e8dfa95e681785006336406ae5b1621c",
       "merged_baseline_sha256": "e6b26e31fd41303e4794744b368631aa7da687f09e463641ca8f280cd3beb3c8",
-      "successor_source_sha256": "e6b26e31fd41303e4794744b368631aa7da687f09e463641ca8f280cd3beb3c8",
+      "successor_source_sha256": "e9d78963a12a06d69986ae011a18091eac01a5e4ea79eea9b83665103b796ea5",
       "reviewed_functions": [
         {
           "function": "price_applicability_issues",
@@ -92,14 +92,18 @@
         },
         {
           "function": "validate_sources",
-          "line": 387
+          "line": 398
         },
         {
           "function": "extract_offer",
-          "line": 480
+          "line": 491
+        },
+        {
+          "function": "fixed_charge_amounts",
+          "line": 268
         }
       ],
-      "decision": "Closed source conditions/applicability and complete source validation precede exact commercial facts. Expand ordinary quotation original-source disclosure; no claim of universal quotation understanding."
+      "decision": "Closed source conditions/applicability and complete source validation precede exact commercial facts. Expand ordinary quotation original-source disclosure; no claim of universal quotation understanding. Proposed extraction-v2 follow-up: explicit existing output contracts and currency-symbol amount recognition, shared with the fallback; no new live result or activation. QX-01 correction: preserve a single explicit calculation base separately from a fixed charge, retain conflict rejection and complete-source/HOLD controls; no live execution or research-method change."
     },
     {
       "path": "backend/src/saqr/model_service/service.py",
@@ -376,25 +380,25 @@
       "path": "docs/architecture.md",
       "predecessor_sha256": "10143766773681f2fbcc2b24804f9a9d61c312a701adfa02b8b25d8fcb2fe378",
       "merged_baseline_sha256": "f5f6b0c8524f79b4f4e6ec0bc9d763c0b92e3cab35fb157c94fb8cc8f9392897",
-      "successor_source_sha256": "055c809aed87db6a66732841bae497d764d362d09d573ec0e04affb64fc1bea3",
+      "successor_source_sha256": "7f1683c14f8bda18611e1578221750f21940de3f9490686815808c3a148a3b15",
       "reviewed_functions": [],
-      "decision": "Current four-role architecture plus accepted financial/source controls and current publication bridge; old dated candidate paragraphs retain historical scope. Update authority and finite-domain explanations, not role/flow relationships."
+      "decision": "Current four-role architecture plus accepted financial/source controls and current publication bridge; old dated candidate paragraphs retain historical scope. Update authority and finite-domain explanations, not role/flow relationships. Follow-up: approved local buyer quotation extraction and explicit input finalization are documented as source-only; activation and real AI calls remain pending. Activation follow-up, 27 November: buyer-approved idle activation completed; all three initial quotation requests failed native validation with usage retained. The dated source-only checkpoint remains preserved; no independent quality or supplier authority is claimed. Proposed extraction-v2 follow-up: explicit existing output contracts and currency-symbol amount recognition, shared with the fallback; no new live result or activation. QX-01 correction: preserve a single explicit calculation base separately from a fixed charge, retain conflict rejection and complete-source/HOLD controls; no live execution or research-method change."
     },
     {
       "path": "docs/implementation-status.md",
       "predecessor_sha256": "eb03d20326f2dffa4362b429ccd4b434823f8e0b0290a74aecae8aab6ec79c01",
       "merged_baseline_sha256": "b02f67d9fe6f002a71502878075bf836ba23109ab8175895fa8d5d54e1f920b3",
-      "successor_source_sha256": "8c84114e90f2026d51383f34934319d614a1342175360fb1738a3b8360b15b80",
+      "successor_source_sha256": "c2102db79ccf5afbb72ed499f15b6fd34583a8b6891c377452ee5e4f8f1649d3",
       "reviewed_functions": [],
-      "decision": "Dated local trials, accepted bounded core and independent missing work are distinct. Add current merged/closeout entry and authentic November3 custody; do not promote trials or frozen results."
+      "decision": "Dated local trials, accepted bounded core and independent missing work are distinct. Add current merged/closeout entry and authentic November3 custody; do not promote trials or frozen results. Follow-up: approved local buyer quotation extraction and explicit input finalization are documented as source-only; activation and real AI calls remain pending. Activation follow-up, 27 November: buyer-approved idle activation completed; all three initial quotation requests failed native validation with usage retained. The dated source-only checkpoint remains preserved; no independent quality or supplier authority is claimed. Proposed extraction-v2 follow-up: explicit existing output contracts and currency-symbol amount recognition, shared with the fallback; no new live result or activation. QX-01 correction: preserve a single explicit calculation base separately from a fixed charge, retain conflict rejection and complete-source/HOLD controls; no live execution or research-method change."
     },
     {
       "path": "docs/runbook.md",
       "predecessor_sha256": "598bc327a279446b86d1bf5840f7cd9cec3a2802025b078805b006b9fc886330",
       "merged_baseline_sha256": "7a8638ab1f06180d48e72041c49b0887104361c1cf40f69150cdf4ff32e54702",
-      "successor_source_sha256": "6aa1b8fdb02c0d1418ff7dfe8ce10120af380a87fd1bac4d7ddc287d5f9f53c8",
+      "successor_source_sha256": "2fafdbc15a4e4529847729ea4a0d4d3860c672d15d4e7d2fbaa5002f2df129ea",
       "reviewed_functions": [],
-      "decision": "Current exact accounting recovery, source/permission controls and successor-capable rollback limits remain binding. Add current status bridge; no deployment, restart or operation authorized."
+      "decision": "Current exact accounting recovery, source/permission controls and successor-capable rollback limits remain binding. Add current status bridge; no deployment, restart or operation authorized. Follow-up: approved local buyer quotation extraction and explicit input finalization are documented as source-only; activation and real AI calls remain pending. Activation follow-up, 27 November: buyer-approved idle activation completed; all three initial quotation requests failed native validation with usage retained. The dated source-only checkpoint remains preserved; no independent quality or supplier authority is claimed. Proposed extraction-v2 follow-up: explicit existing output contracts and currency-symbol amount recognition, shared with the fallback; no new live result or activation. QX-01 correction: preserve a single explicit calculation base separately from a fixed charge, retain conflict rejection and complete-source/HOLD controls; no live execution or research-method change."
     }
   ],
   "diagram_relationships": [

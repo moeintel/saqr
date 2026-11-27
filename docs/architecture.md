@@ -1,5 +1,21 @@
 # Saqr architecture
 
+## Quotation extraction v2 source candidate · 27 November 2026
+
+Commercial extraction v2 makes the existing charge, price-row citation and package-child field contracts explicit in the model instruction. Currency-symbol monetary tokens can support fixed charge amounts without establishing an ISO currency. This shared reader also serves deterministic extraction. A single explicitly labelled subtotal, final-price or total-before-tax amount remains a calculation base rather than a fixed charge; conflicting bases and separately stated fixed charges still require reconciliation. The same validators, source completeness, unresolved/HOLD, bounds, permission and accounting controls remain binding. The explicit-table review stays at v2. This source change has no new real-model result or runtime activation.
+
+## Local buyer quotation extraction
+
+**27 November 2026:** The buyer authorized local activation after the verified source change. The idle controlled restart and the completed three-request comparison are recorded in [implementation status](implementation-status.md#local-quotation-comparison--27-november-2026). All three AI responses failed native checks; no offer was published. Existing workbook import preserved complete original-page text within the unchanged document and citation bounds for both arms. The dated 26 November checkpoint below retains its pre-activation meaning.
+
+26 November 2026 · Approved source change; runtime activation is pending.
+
+1. **Full text in the buyer's case.** The local buyer boundary admits the existing document-upload, version-bound input-finalization and canonical Commercial Intelligence analysis routes for buyer-owned cases. Upload puts the case into `awaiting_inputs`; the current input manifest must be explicitly finalized before analysis. For the three inspected quotations, upload complete recovered-text copies, preserve their original PDFs and hashes, and identify the copies as derivatives. Both comparison arms receive the same text; native citations refer to the uploaded copies.
+2. **Existing extraction.** The local model task allowlist adds only `commercial_extraction`. The existing document workflow supplies the complete source within its 150,000-character per-document bound. The recovered copies fit that bound; chat limits, PDF parsing, model selection and the separate `commercial_review` task remain unchanged.
+3. **Checked proposal or HOLD.** Native actor/case/supplier access, exact source/task/provider permission, finite operating budget, shared admission, receipts and source validation remain required. An admitted route creates no supplier qualification or financial authority. Failed or incomplete interpretation remains visible; unsupported commercial use stays on HOLD.
+
+The routes apply to buyer-owned cases generally; each real model request still needs its own current native authority. [Implementation and verification status](implementation-status.md#local-buyer-quotation-extraction) and [operation after separate activation](runbook.md#local-buyer-quotation-extraction) retain the source-only boundary.
+
 **Current post-merge authority:** [Closeout status and exact publication identities](refactor-closeout.json) records the completed bounded acceptance and merged source. Dated checkpoint, candidate and pending-publication statements below retain their event-time meaning; they are not the current gate status. This C01–C06 correction remains a local candidate pending user acceptance.
 
 ## v0.10 publication projection and retained authority
