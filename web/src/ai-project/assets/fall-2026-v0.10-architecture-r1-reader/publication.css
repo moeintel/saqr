@@ -1,0 +1,10 @@
+@import url("../fall-2026-v0.10-reader/publication.css");
+/* Approved Architecture r1 diagram only; reuse the immutable publication styling. */
+.restored-visual [data-original-page="page-6"].classic-sheet #architecture-map .reference-role-column + .reference-role-column .reference-role::after{content:none}
+.restored-visual [data-original-page="page-6"].classic-sheet #architecture-map .capability-invocation-note{margin:0 0 1px;padding:0;color:#344f60;font:400 10px/1.2 var(--sans);text-align:center}
+.restored-visual [data-original-page="page-6"].classic-sheet #architecture-map .offline-core-label{font:600 10px/1.15 var(--sans)}
+.restored-visual [data-original-page="page-6"].classic-sheet #architecture-map .reference-shared-memory{grid-template-columns:30px minmax(0,1fr) 30px;margin-block-start:4px}
+.restored-visual [data-original-page="page-6"].classic-sheet #architecture-map .reference-memory-label{display:grid;grid-template-columns:16px minmax(0,1fr);gap:1px 5px;padding-block:3px}
+.restored-visual [data-original-page="page-6"].classic-sheet #architecture-map .reference-memory-label>svg{grid-column:1;grid-row:1 / 3;align-self:center}
+.restored-visual [data-original-page="page-6"].classic-sheet #architecture-map .reference-memory-label>strong{grid-column:2;grid-row:1}
+.restored-visual [data-original-page="page-6"].classic-sheet #architecture-map .reference-memory-label>span{grid-column:2;grid-row:2;white-space:nowrap}

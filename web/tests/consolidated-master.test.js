@@ -115,12 +115,14 @@ test('the approved reader keeps delivery and conclusion on the same closing page
   const route = 'fall-2026-approved-reader/proposal.html';
   const proposal = read(base+'assets/'+route).toString();
   const finalRoute = 'fall-2026-final-reader/proposal.html';
-  const currentRoute = 'fall-2026-v0.10-reader/proposal.html';
+  const currentRoute = 'fall-2026-v0.10-architecture-r1-reader/proposal.html';
   assert.ok(read(base+'assignment-view.js').toString().includes(currentRoute));
   assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+currentRoute));
   const current = read(base+'assets/'+currentRoute).toString();
   assert.equal([...current.matchAll(/<article class="sheet\b/g)].length, 26);
-  assert.equal(new Set([...current.matchAll(/data-source-id="([^"]+)"/g)].map(match => match[1])).size, 483);
+  // Revised diagram labels retain declared canonical provenance, not a false
+  // claim that the new label is verbatim adopted manuscript text.
+  assert.equal(new Set([...current.matchAll(/data-(?:source-id|original-source-id)="([^"]+)"/g)].map(match => match[1])).size, 483);
   assert.match(current, /id="proposal-cover"/);
   assert.match(current, /class="preview-index"/);
   assert.doesNotMatch(current, /ADOPTED SOURCE \/ DESIGN REVIEW/);
@@ -134,4 +136,30 @@ test('the approved reader keeps delivery and conclusion on the same closing page
   assert.match(closingPage, /id="budget-delivery"[\s\S]*id="delivery-priorities"[\s\S]*id="conclusion"/);
   assert.match(closingPage, /11 <span class="edition">\/ 11<\/span>/);
   assert.match(proposal, /href="#conclusion"><span class="contents-section">10<\/span>[\s\S]*?<span class="sr-only">Page <\/span>11<\/span>/);
+});
+
+test('Architecture r1 changes only approved page 8 while preserving the archived reader and deep links',()=>{
+  const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+  const archive='web/src/ai-project/assets/fall-2026-v0.10-reader/proposal.html';
+  const next='web/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html';
+  const previous=read(archive).toString(),current=read(next).toString();
+  assert.equal(digest(read(archive)),'ee8cff0dcb3634861d4f6c2030a461b8888ceb9280c4b6361a9f0391b944ba6b');
+  const page=(body,id)=>{const at=body.indexOf(`id="${id}"`),start=body.lastIndexOf('<article',at),end=body.indexOf('<article class="sheet',at);return body.slice(start,end<0?body.indexOf('</main>',at):end);};
+  const rebase=body=>body.replaceAll('../fall-2026-v0.10-reader/assets/','assets/');
+  for(let n=1;n<=26;n++){
+    const id=n===1?'proposal-cover':'v010-page-'+String(n).padStart(2,'0');
+    if(n!==8)assert.equal(rebase(page(current,id)),page(previous,id),'Unchanged page '+n);
+  }
+  const revised=page(current,'v010-page-08');
+  const approved=rebase(revised).replace(/(data-original-source-id="b\d+") id="source-b\d+"/g,'$1');
+  assert.equal(digest(approved),'e9838a49623fff66a45b7674da2ef92a34d94b5524281c4d920488e1b40dc5fd');
+  for(const id of [...page(previous,'v010-page-08').matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))assert.ok(current.includes(`id="${id}"`),id);
+  assert.equal([...revised.matchAll(/<svg\b/g)].length,53);
+  assert.match(current,/Archived v0\.10 PDF/);
+  assert.match(current,/Architecture r1 source and export record/);
+  const authority=current.split('id="publication-source-notes"')[1];
+  assert.match(authority,/fall-2026-architecture-r1\/APPROVAL\.json/);
+  assert.match(authority,/original v0\.10 publication record/);
+  assert.doesNotMatch(authority,/href="[^"]*fall-2026-successor-v0\.10\/EXPORT\.json"/);
+  assert.doesNotMatch(authority,/publication record<\/a> and its actual receipt govern this reader/);
 });

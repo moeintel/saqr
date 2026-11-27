@@ -1,5 +1,7 @@
 # Saqr operating and recovery runbook
 
+**Architecture r1 local reader · 27 November 2026.** The approved [26-page PDF](reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf) and both native proposal readers use the refined page 8 diagram. The [versioned record](exports/fall-2026-architecture-r1/EXPORT.json) retains the exact [original v0.10 archive](reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf), canonical manuscript and research boundaries. This is local source synchronization only; no runtime activation, Git promotion or deployment follows.
+
 ## Completed QX-01 quotation rerun · 27 November 2026
 
 The explicitly approved idle activation and three new initial extraction calls are complete. [Implementation status](implementation-status.md#qx-01-activation-and-quotation-rerun--27-november-2026) records the new failures and settled usage separately from the prior run. Preserve both cases, all original inputs, failed request identities, processing approvals, receipts and charges. The new comparison permission is revoked; neither remaining allowance nor the software checks authorize another request. No automatic retry or response repair is available from this record. Future matched comparisons must use the same complete native pages and successor shared reader for both methods, with a separately reviewed source snapshot and finite authority. The source-candidate text below retains its pre-activation meaning.

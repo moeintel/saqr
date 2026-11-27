@@ -8,7 +8,7 @@
 
 | Main document | Source | Use |
 |---|---|---|
-| Main proposal source | [Saqr Fall 2026 successor r1 v0.10](docs/reference/fall-2026-successor-v0.10/proposal.txt) | Adopted editorial source; [native reader](web/src/ai-project/assets/fall-2026-v0.10-reader/proposal.html), [PDF](docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf) and [publication record](docs/exports/fall-2026-successor-v0.10/EXPORT.json) identify its authorized physical projection. Original PDF/frozen methods remain preserved; submission and faculty acceptance are unconfirmed. |
+| Main proposal source | [Saqr Fall 2026 successor r1 v0.10](docs/reference/fall-2026-successor-v0.10/proposal.txt) | Adopted editorial source; [Architecture r1 reader](web/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html), [PDF](docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf) and [record](docs/exports/fall-2026-architecture-r1/EXPORT.json) are the current local projection; the [original v0.10 PDF](docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf) remains archived. Original PDF/frozen methods remain preserved; submission and faculty acceptance are unconfirmed. |
 | Implementation status | [docs/implementation-status.md](docs/implementation-status.md) | What is built, measured and still missing. |
 | Architecture | [docs/architecture.md](docs/architecture.md) | How the current implementation works. |
 | Runbook | [docs/runbook.md](docs/runbook.md) | Operate, stop, recover and upgrade within authority. |

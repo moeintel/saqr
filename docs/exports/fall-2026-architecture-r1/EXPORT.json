@@ -1,0 +1,263 @@
+{
+  "status": "USER-APPROVED ARCHITECTURE R1 — LOCAL APP SYNCHRONIZATION",
+  "edition": "v0.10 / Architecture r1",
+  "integration_status": "LOCAL WORKING TREE — NOT COMMITTED OR DEPLOYED",
+  "wording_source": {
+    "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+    "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+    "blocks": 483,
+    "sections": 10,
+    "annexes": 7
+  },
+  "source_adoption_lock": {
+    "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+    "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb",
+    "scope": "Immutable source-adoption event; its null PDF metadata is historical, not a current export-availability statement"
+  },
+  "source_adoption_receipt": {
+    "path": "docs/governance/fall-2026-successor-v0.10/APPROVAL.json",
+    "sha256": "727bb6d23046e00e657abb4d7c28da682edc18b40dad2071e792ca95eb82669b"
+  },
+  "publication_pdf": {
+    "path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf",
+    "sha256": "87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a",
+    "bytes": 8464163,
+    "pages": 26,
+    "paper": "A4",
+    "metadata": {
+      "/Title": "SAQR v0.10 — Architecture r1 — Local PDF Proof",
+      "/Creator": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "/Producer": "pypdf 6.19.0 incremental assembly; page 8 rendered by Chrome 158 / Skia",
+      "/CreationDate": "D:20261127063518+00'00'",
+      "/ModDate": "D:20261127063518+00'00'",
+      "/Author": "Abu Jafar",
+      "/Subject": "Local review proof: approved page-8 diagram only; 25 other pages preserved. Not published or adopted as a successor manuscript.",
+      "/SaqrProofStatus": "LOCAL REVIEW PROOF — NOT PUBLISHED",
+      "/SaqrBasePDFSHA256": "0cca10997285251f687c3697c8dfcd2645b3564c5c4a061f193c1725e2e9e4ef",
+      "/SaqrApprovedDiagramSHA256": "f46a67ee1a46dd9170fda9381ab62ebd06c2259b27db759e7660ea2279ecb87d",
+      "/SaqrChangedPages": "8",
+      "/SaqrManuscriptSHA256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+    },
+    "tagged": true,
+    "searchable": true,
+    "fonts_embedded": true,
+    "all_font_resources_have_unicode_maps": true,
+    "artifact_provenance": "Exact accepted local PDF proof; its creation metadata remains historical. The later user approval governs local app adoption. No remote publication or deployment."
+  },
+  "native_reader": {
+    "path": "web/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html",
+    "sha256": "1393b9731414c3600b9605080ba51705718e1108ebdec4ed41e305cf3de15269",
+    "direct_sheets": 26,
+    "css": {
+      "path": "web/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/publication.css",
+      "sha256": "1072dae540ce69da8257a8d8b21573340bb3d031d92e43d92c0d4830dd87bd0f"
+    },
+    "shared_original_css": {
+      "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/publication.css",
+      "sha256": "2bdcc839c7d72f42faa9f9bcbec257df1e6614e3c24e7c2536a96c560864a6d6"
+    },
+    "assets": [
+      {
+        "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/assets/cover-print.svg",
+        "sha256": "1200fa420e58ce69da46fcbddd1c75739ddc6ae431c739b4ff53d3d34fea1251"
+      },
+      {
+        "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/assets/original-cover.svg",
+        "sha256": "ff9378a7b4643b6956821365afb9905dd13b0e1c633d8925269c467181419968"
+      },
+      {
+        "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/assets/saqr-running-mark.svg",
+        "sha256": "6af97a39355722b8819d1a3654ee6193ef6deb3d7d88edb2205fb86e4642c231"
+      }
+    ]
+  },
+  "approval": {
+    "path": "docs/exports/fall-2026-architecture-r1/APPROVAL.json",
+    "sha256": "5a05e2d400e50cc5e1cff6978fb3bbd4d4edf4ba9ee23b8b722f357274e8cfb6"
+  },
+  "diagram_revision": {
+    "page": 8,
+    "approved_fragment_sha256": "e9838a49623fff66a45b7674da2ef92a34d94b5524281c4d920488e1b40dc5fd",
+    "source_blocks": "The 483 canonical source identities remain traceable; revised diagram labels use explicit original-source references rather than claiming verbatim source text.",
+    "label_overrides": [
+      {
+        "source_id": "b136",
+        "original": "Prepare the brief",
+        "proposed": "Brief & strategy",
+        "original_html": "Prepare the brief",
+        "proposed_html": "<strong>Brief</strong> &amp; strategy"
+      },
+      {
+        "source_id": "b139",
+        "original": "Find suppliers",
+        "proposed": "Research",
+        "original_html": "Find suppliers",
+        "proposed_html": "<strong>Research</strong>"
+      },
+      {
+        "source_id": "b140",
+        "original": "Check requirements",
+        "proposed": "Qualification",
+        "original_html": "Check requirements",
+        "proposed_html": "<strong>Qualification</strong>"
+      },
+      {
+        "source_id": "b142",
+        "original": "Draft inquiries",
+        "proposed": "Outreach · drafts",
+        "original_html": "Draft inquiries",
+        "proposed_html": "<strong>Outreach</strong> · drafts"
+      },
+      {
+        "source_id": "b145",
+        "original": "Check costs & terms",
+        "proposed": "Comparison",
+        "original_html": "Check costs &amp; terms",
+        "proposed_html": "<strong>Comparison</strong>"
+      },
+      {
+        "source_id": "b148",
+        "original": "Shared Memory & Knowledge",
+        "proposed": "One shared sourcing case",
+        "original_html": "Shared Memory &amp; Knowledge",
+        "proposed_html": "One shared sourcing case"
+      },
+      {
+        "source_id": "b149",
+        "original": "Case context · evidence · decisions",
+        "proposed": "Requirements · suppliers · evidence · quotations · revisions · decisions",
+        "original_html": "Case context · evidence · decisions",
+        "proposed_html": "Requirements · suppliers · evidence · quotations · revisions · decisions"
+      },
+      {
+        "source_id": "b131",
+        "original": "Approval gates",
+        "proposed": "Buyer final approval",
+        "original_html": "Approval gates",
+        "proposed_html": "Buyer final approval"
+      },
+      {
+        "source_id": "b132",
+        "original": "Negotiation limits",
+        "proposed": "Exact money & limits",
+        "original_html": "Negotiation limits",
+        "proposed_html": "Exact money &amp; limits"
+      },
+      {
+        "source_id": "b133",
+        "original": "Compliance checks",
+        "proposed": "Quote conditions",
+        "original_html": "Compliance checks",
+        "proposed_html": "Quote conditions"
+      },
+      {
+        "source_id": "b134",
+        "original": "Exception handling",
+        "proposed": "Supported comparisons",
+        "original_html": "Exception handling",
+        "proposed_html": "Supported comparisons"
+      },
+      {
+        "source_id": "b159",
+        "original": "Verify evidence and permissions",
+        "proposed": "Original source · current version",
+        "original_html": "Verify evidence and permissions",
+        "proposed_html": "Original source · current version"
+      },
+      {
+        "source_id": "b160",
+        "original": "Check calculations and limits",
+        "proposed": "Case · actor · supplier · rights",
+        "original_html": "Check calculations and limits",
+        "proposed_html": "Case · actor · supplier · rights"
+      },
+      {
+        "source_id": "b161",
+        "original": "Save outcomes (with receipts)",
+        "proposed": "HOLD / unresolved",
+        "original_html": "Save outcomes (with receipts)",
+        "proposed_html": "HOLD / unresolved"
+      },
+      {
+        "source_id": "b162",
+        "original": "Record exceptions (failures, interruptions)",
+        "proposed": "Evidence · receipts · recovery",
+        "original_html": "Record exceptions (failures, interruptions)",
+        "proposed_html": "Evidence · receipts · recovery"
+      },
+      {
+        "source_id": "b158",
+        "original": "SQLite case history (cross-case reuse pending)",
+        "proposed": "SQLite cases (pricing intelligence: future)",
+        "original_html": "SQLite case history (cross-case reuse pending)",
+        "proposed_html": "SQLite cases (pricing intelligence: future)"
+      },
+      {
+        "source_id": "b174 / fragment 1",
+        "original": "Planned",
+        "proposed": "Planned / Not yet validated"
+      }
+    ],
+    "annotation_added": "Independent tools · one case · Lead coordinates only if delegated",
+    "status_added": "Accepted offline core",
+    "connectors": "Remove the three generated inter-role arrows; retain shared-case arrows and every other connector",
+    "other_pdf_pages": "25 unchanged; exact page objects/content/resources/text and identical rendered pixels in the accepted proof verification"
+  },
+  "archive": {
+    "edition": "v0.10 original publication",
+    "pdf": {
+      "path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf",
+      "sha256": "0cca10997285251f687c3697c8dfcd2645b3564c5c4a061f193c1725e2e9e4ef",
+      "bytes": 7586724,
+      "pages": 26,
+      "paper": "A4",
+      "metadata": {
+        "/Title": "SAQR · v0.10 editorial proposal",
+        "/Creator": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "/Producer": "Skia/PDF m158",
+        "/CreationDate": "D:20261126042937+00'00'",
+        "/ModDate": "D:20261126042937+00'00'",
+        "/Author": "Abu Jafar",
+        "/Subject": "Adopted editorial source; historical status retained; academic and operating acceptance unconfirmed"
+      },
+      "tagged": true,
+      "searchable": true,
+      "fonts_embedded": true,
+      "all_font_resources_have_unicode_maps": true,
+      "publication_record_relative_URI": "../../exports/fall-2026-successor-v0.10/EXPORT.json"
+    },
+    "reader": {
+      "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/proposal.html",
+      "sha256": "ee8cff0dcb3634861d4f6c2030a461b8888ceb9280c4b6361a9f0391b944ba6b",
+      "direct_sheets": 26,
+      "css": {
+        "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/publication.css",
+        "sha256": "2bdcc839c7d72f42faa9f9bcbec257df1e6614e3c24e7c2536a96c560864a6d6"
+      },
+      "assets": [
+        {
+          "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/assets/cover-print.svg",
+          "sha256": "1200fa420e58ce69da46fcbddd1c75739ddc6ae431c739b4ff53d3d34fea1251"
+        },
+        {
+          "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/assets/original-cover.svg",
+          "sha256": "ff9378a7b4643b6956821365afb9905dd13b0e1c633d8925269c467181419968"
+        },
+        {
+          "path": "web/src/ai-project/assets/fall-2026-v0.10-reader/assets/saqr-running-mark.svg",
+          "sha256": "6af97a39355722b8819d1a3654ee6193ef6deb3d7d88edb2205fb86e4642c231"
+        }
+      ]
+    },
+    "export": {
+      "path": "docs/exports/fall-2026-successor-v0.10/EXPORT.json",
+      "sha256": "bbef2559206ca6f2f630e5686c3cf46de963e866356f6aaa4473a389d5bf05c0"
+    }
+  },
+  "preservation": {
+    "canonical_manuscript_changed": false,
+    "previous_publication_changed": false,
+    "academic_protocols_changed": false,
+    "business_logic_changed": false
+  }
+}
