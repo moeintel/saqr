@@ -1,5 +1,9 @@
 # Saqr operating and recovery runbook
 
+## Completed QX-01 quotation rerun · 27 November 2026
+
+The explicitly approved idle activation and three new initial extraction calls are complete. [Implementation status](implementation-status.md#qx-01-activation-and-quotation-rerun--27-november-2026) records the new failures and settled usage separately from the prior run. Preserve both cases, all original inputs, failed request identities, processing approvals, receipts and charges. The new comparison permission is revoked; neither remaining allowance nor the software checks authorize another request. No automatic retry or response repair is available from this record. Future matched comparisons must use the same complete native pages and successor shared reader for both methods, with a separately reviewed source snapshot and finite authority. The source-candidate text below retains its pre-activation meaning.
+
 ## Quotation extraction v2 source candidate · 27 November 2026
 
 Keep the three failed quotation attempts and their original settled charges unchanged. This source candidate uses commercial-extraction-v2 only for new explicitly authorized attempts; it does not retry earlier request keys or reopen the revoked comparison permission or allowance. Recognize printed currency-symbol charge amounts without inferring currency. Keep a single explicitly labelled calculation base separate from the charge itself; conflicting bases and a separately stated fixed charge still require reconciliation. Price lines still need the exact complete source price row; separate scope is not a price citation. Both AI and fallback must use the same successor amount reader in a future matched comparison. No restart, new model call or successful correction follows from these source instructions.

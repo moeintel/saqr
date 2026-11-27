@@ -1,5 +1,9 @@
 # Saqr architecture
 
+## QX-01 local activation · 27 November 2026
+
+The buyer explicitly activated the verified QX-01 source during an idle controlled restart. The existing full-text extraction route, native source/financial controls and shared Model Service remain the implementation. The same three complete original-page derivatives and the same reference checklist were used for both methods in a separate case. All three new AI responses failed native validation; the temporary processing permission is revoked. [Implementation status](implementation-status.md#qx-01-activation-and-quotation-rerun--27-november-2026) owns the exact failures, timing, charges and evidence limits. The dated candidate sections below preserve the source-only checkpoints before this activation.
+
 ## Quotation extraction v2 source candidate · 27 November 2026
 
 Commercial extraction v2 makes the existing charge, price-row citation and package-child field contracts explicit in the model instruction. Currency-symbol monetary tokens can support fixed charge amounts without establishing an ISO currency. This shared reader also serves deterministic extraction. A single explicitly labelled subtotal, final-price or total-before-tax amount remains a calculation base rather than a fixed charge; conflicting bases and separately stated fixed charges still require reconciliation. The same validators, source completeness, unresolved/HOLD, bounds, permission and accounting controls remain binding. The explicit-table review stays at v2. This source change has no new real-model result or runtime activation.
