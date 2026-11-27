@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {renderProjectAgentNavigation} from '../src/ai-project/project-reference-views.js';
+import {renderProjectAgentNavigation,mountProjectReferenceViews} from '../src/ai-project/project-reference-views.js';
+import {renderAgentGuide} from '../src/agents/guide-view.js';
 import {renderWorkspaceNavigation} from '../src/components/workspace-shell.js';
 import {courseMapAssetUrl,courseMapRoute,validateCourseMapRows,courseTopicNavigation} from '../src/ai-project/course-map-view.js';
 
@@ -277,4 +278,63 @@ test('guide badges respect saved portraits and role-symbol choices without writi
  assert.equal(JSON.stringify(preferences),before);
  const fallback=renderProjectAgentNavigation({group:'unknown',mode:'unknown'});
  assert.match(fallback,/agent=team" data-agent-guide data-agent-role="team" aria-current="page"/);
+});
+
+test('Project capability links stay in Project, retain the return route and focus the selected tool',()=>{
+ const globals=['location','history','window','requestAnimationFrame'];
+ const prior=new Map(globals.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
+ let links=[],focused=null,refreshes=0;
+ const events=new Map();
+ const capabilitySelector='[data-project-agent-guide] .capability-tabs [data-agent-guide]';
+ const navigation={innerHTML:''};
+ const host={
+  set innerHTML(html){
+   const tabs=html.match(/<nav class="capability-tabs"[\s\S]*?<\/nav>/)?.[0]||'';
+   links=[...tabs.matchAll(/<a\b([^>]+)>([^<]+)<\/a>/g)].map(([,source,text])=>{
+    const attributes=Object.fromEntries([...source.matchAll(/([\w-]+)="([^"]*)"/g)].map(([,key,value])=>[key,value.replaceAll('&amp;','&')]));
+    return {text,getAttribute:key=>attributes[key]??null,setAttribute:(key,value)=>{attributes[key]=value;},focus(){focused=text;},
+     closest(selector){return selector==='.capability-tabs'?{}:selector.split(',').some(part=>part.trim()===capabilitySelector)?this:null;}};
+   });
+  },
+  querySelector(selector){
+   if(selector==='.agent-guide')return {classList:{add(){}}};
+   if(selector==='.agent-guide-reading')return {prepend(){},querySelectorAll(){return [];}};
+   return {remove(){}};
+  },
+  querySelectorAll:selector=>selector==='.capability-tabs [data-agent-guide]'?links:[],
+ };
+ const root={dataset:{activePanel:'agents'},_proposalReader:{refresh(){refreshes++;}},
+  querySelector(selector){
+   if(selector==='[data-project-agent-guide]')return host;
+   if(selector==='[data-project-agent-navigation]')return navigation;
+   if(selector==='.capability-tabs [aria-current="page"]')return links.find(link=>link.getAttribute('aria-current')==='page');
+   return null;
+  },
+  addEventListener(name,listener){events.set(name,listener);},
+ };
+ try{
+  globalThis.location=new URL('http://saqr.local/src/ai-project/index.html?return=%2F%3Fview%3Ddesk#view=projects&project=agents&agent=research');
+  globalThis.history={pushState(_state,_title,url){globalThis.location=new URL(url,globalThis.location);}};
+  globalThis.window={scrollTo(){}};
+  globalThis.requestAnimationFrame=callback=>callback();
+  mountProjectReferenceViews(root).activate('agents');
+  const expectedReturn=location.search;
+  for(const group of ['qualification','research','qualification']){
+   assert.equal(links.length,2);
+   for(const link of links){const url=new URL(link.getAttribute('href'),location);assert.equal(url.pathname,location.pathname);assert.equal(new URLSearchParams(url.hash.slice(1)).get('project'),'agents');}
+   const link=links.find(item=>item.text.toLowerCase()===group);let prevented=false;
+   events.get('click')({target:link,button:0,preventDefault(){prevented=true;}});
+   assert.equal(prevented,true);
+   assert.equal(location.pathname,'/src/ai-project/index.html');assert.equal(location.search,expectedReturn);
+   assert.equal(new URLSearchParams(location.hash.slice(1)).get('agent'),group);
+   assert.equal(focused,group==='research'?'Research':'Qualification');
+  }
+  const before=location.href;let prevented=false;
+  events.get('click')({target:links[0],button:0,ctrlKey:true,preventDefault(){prevented=true;}});
+  assert.equal(prevented,false);assert.equal(location.href,before);assert.equal(refreshes,4);
+  const about=renderAgentGuide({group:'research'});
+  assert.match(about,/href="\/\?view=about&amp;section=agents&amp;agent=qualification&amp;mode=explanation"/);
+ }finally{
+  for(const key of globals){const descriptor=prior.get(key);if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
+ }
 });

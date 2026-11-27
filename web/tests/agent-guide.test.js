@@ -44,15 +44,35 @@ test('internal guide routes reject unrecognized groups and modes without allowin
   assert.equal(workspaceHeading({page:'about',agentGuide:{group:'research',mode:'architecture'}}).title,'Four roles');
 });
 
-test('research architecture preserves both search methods, actual ordering, optional disabled collection and privacy',()=>{
+test('research architecture distinguishes permitted case checks from separately approved bulk collection',()=>{
   const html=renderAgentGuide({group:'research',mode:'architecture'});
   assert.equal((html.match(/class="agent-guide-branch agent-guide-branch-/g)||[]).length,2);
-  const ordered=['1. Confirm and screen','2A. Word search · BM25','3. Combine results · RRF','4. Optional evidence ranking','5. Further public collection','6. Explain and review'];
+  const ordered=['1. Confirm and screen','2A. Word search · BM25','3. Combine results · RRF','4. Optional evidence ranking','5. Permitted public checks','6. Explain and review'];
   for(let i=1;i<ordered.length;i++)assert.ok(html.indexOf(ordered[i])>html.indexOf(ordered[i-1]));
-  assert.match(html,/BM25\/off is the checked-in baseline/);assert.match(html,/Skip this stage/);assert.match(html,/Live collection disabled/);
-  assert.match(html,/explicitly repeat the search/);assert.match(html,/Private supplier text and derived private names stay local/);
+  assert.match(html,/BM25\/off is the checked-in baseline/);
+  assert.match(html,/current case permission and limits/);
+  assert.match(html,/Separate bulk collection needs its own approval/);
+  assert.match(html,/No new allowance/);
+  assert.doesNotMatch(html,/Optional · Live collection disabled/);
+  assert.match(html,/repeat affected checks/);assert.match(html,/Private supplier text and derived private names stay local/);
   assert.equal((html.match(/agent-guide-stage-check/g)||[]).length,1);assert.equal((html.match(/agent-guide-stage-optional/g)||[]).length,1);
   assert.match(html,/their placement does not imply simultaneous execution/);
+});
+
+test('shared Research and Qualification guides explain the implemented Money boundary in every view',()=>{
+  for(const combined of [false,true])for(const mode of ['explanation','architecture']){
+    const research=renderAgentGuide({group:'research',mode,combined});
+    assert.match(research,/Money requirements remain Unknown in Research and never exclude a supplier/);
+    assert.match(research,/does not confirm the supplier’s currency or price/);
+    const qualification=renderAgentGuide({group:'qualification',mode,combined});
+    assert.match(qualification,/exact amounts, currency and pricing basis/);
+    assert.match(qualification,/comparison and tolerance/);
+    assert.match(qualification,/complete retained source/);
+    assert.match(qualification,/requirement and quotation versions/);
+    assert.match(qualification,/a matching excerpt alone is insufficient/);
+    assert.match(qualification,/Qualification, commercial comparability and buyer approval remain separate/);
+    for(const html of [research,qualification])assert.match(html,/The buyer decides/);
+  }
 });
 
 test('Settings shares the same architecture content while keeping existing role permissions',()=>{
