@@ -49,7 +49,7 @@ def prepare():
     assert review['baseline'] == data['accepted_baseline'] and review['edition'] == data['edition']
     predecessor = json.loads((ROOT / review['predecessor']).read_text(encoding='utf-8'))
     assert digest(ROOT / predecessor['archive']) == predecessor['sha256'], 'Predecessor custody changed'
-    assert len(review['stale_references_reviewed']) == len({r['path'] for r in review['stale_references_reviewed']}) == 20
+    assert len(review['stale_references_reviewed']) == len({r['path'] for r in review['stale_references_reviewed']}) == 21
     for row in review['stale_references_reviewed']:
         assert digest(ROOT / row['path']) == row['successor_source_sha256'], 'Review stale: ' + row['path']
     current_headings = set((ROOT / proposal['sourcePath']).read_text(encoding='utf-8').splitlines())

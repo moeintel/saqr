@@ -12,7 +12,7 @@ from saqr.language.matching.gates import evaluate_gate
 UNIT_FORMS = {
     'units': 'unit', 'days': 'day', 'months': 'month', 'hours': 'hour',
     'weeks': 'week', 'years': 'year', 'people': 'person', 'persons': 'person',
-    'pieces': 'piece', 'items': 'item',
+    'pieces': 'piece', 'items': 'item', 'users': 'user',
 }
 
 
@@ -144,8 +144,16 @@ def line_units(line):
         if match is None:
             raise ValueError('Quantity or duration has no retained source field')
         cursor, found = match[0] + 1, match[1]
-        word = re.match(r'\s+([A-Za-z]+)\b', text[found.end():])
-        result[name] = unit_name(word.group(1)) if word else ''
+        # A wrapped product name is not the unit of the preceding quantity.
+        word = re.match(r'[ \t]+([A-Za-z]+)\b', text[found.end():])
+        unit = unit_name(word.group(1)) if word else ''
+        if name == 'quantity' and line.rate_basis == 'quantity':
+            labelled = {unit_name(value) for value in re.findall(r'\bper[ \t]+([A-Za-z]+)\b', text, re.I)}
+            if len(labelled) > 1 or labelled and unit and unit not in labelled:
+                raise ValueError('The source has conflicting quantity unit labels')
+            if labelled:
+                unit = next(iter(labelled))
+        result[name] = unit
     return result
 
 

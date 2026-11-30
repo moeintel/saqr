@@ -88,43 +88,94 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
         result = []
         for number, page in enumerate(PdfReader(str(file_path)).pages, 1):
             cells = []
-            box = page.cropbox
-            clip = tuple(float(value) for value in box)
-            graphics = []
-            rectangles = []
-            render_mode = 0
+            identity = (1, 0, 0, 1, 0, 0)
+
+            def multiply(a, b):
+                return (a[0]*b[0]+a[1]*b[2], a[0]*b[1]+a[1]*b[3],
+                        a[2]*b[0]+a[3]*b[2], a[2]*b[1]+a[3]*b[3],
+                        a[4]*b[0]+a[5]*b[2]+b[4], a[4]*b[1]+a[5]*b[3]+b[5])
+
+            def point(x, y, matrix):
+                return (x*matrix[0]+y*matrix[2]+matrix[4],
+                        x*matrix[1]+y*matrix[3]+matrix[5])
+
+            def rectangle(bounds, matrix):
+                left, bottom, right, top = map(float, bounds)
+                return tuple(point(x, y, matrix) for x, y in
+                             ((left,bottom), (right,bottom), (right,top), (left,top)))
+
+            def contains(polygon, x, y):
+                # Keep affine clipping exact; an enclosing axis-aligned box can
+                # otherwise admit hidden text at the corners of a rotated form.
+                area = sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(polygon, polygon[1:]+polygon[:1]))
+                if abs(area) < 1e-9:
+                    return False
+                sides = [(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0])
+                         for a,b in zip(polygon, polygon[1:]+polygon[:1])]
+                return all(value >= -1e-7 for value in sides) or all(value <= 1e-7 for value in sides)
+
+            state = dict(prefix=identity, clip=(rectangle(page.cropbox, identity),),
+                         graphics=[], rectangles=[], render_mode=0)
+            invoking_matrix = identity
+            form_failures = []
+            original_form_reader = page.extract_xform_text
+
+            def read_form(form, *args, **kwargs):
+                nonlocal state
+                parent = state
+                try:
+                    prefix = multiply(form.get('/Matrix', identity), invoking_matrix)
+                    state = dict(prefix=prefix,
+                        clip=parent['clip']+(rectangle(form['/BBox'], prefix),),
+                        graphics=[], rectangles=[], render_mode=parent['render_mode'])
+                    original_form_reader(form, *args, **kwargs)
+                except Exception:
+                    # pypdf may catch a form error and continue the outer page.
+                    # Do not turn that partial page into a successful import.
+                    form_failures.append(True)
+                    raise
+                finally:
+                    state = parent
+                # The fragment visitors already captured this form. Returning
+                # its aggregate text would visit every word a second time at
+                # the form origin, without its real row/column coordinates.
+                return ''
 
             def operand(operator, args, cm, tm):
-                nonlocal clip, render_mode
+                nonlocal invoking_matrix
+                effective = multiply(cm, state['prefix'])
                 if operator == b'q':
-                    graphics.append((clip, render_mode))
-                elif operator == b'Q' and graphics:
-                    clip, render_mode = graphics.pop()
+                    state['graphics'].append((state['clip'], state['render_mode']))
+                elif operator == b'Q' and state['graphics']:
+                    state['clip'], state['render_mode'] = state['graphics'].pop()
                 elif operator == b'Tr':
-                    render_mode = int(args[0])
+                    state['render_mode'] = int(args[0])
+                elif operator == b'Do':
+                    invoking_matrix = effective
                 elif operator == b're':
                     x, y, width, height = map(float, args)
-                    points = [(px*cm[0]+py*cm[2]+cm[4], px*cm[1]+py*cm[3]+cm[5])
-                              for px, py in [(x,y),(x+width,y),(x,y+height),(x+width,y+height)]]
-                    rectangles.append((min(p[0] for p in points), min(p[1] for p in points),
-                                       max(p[0] for p in points), max(p[1] for p in points)))
-                elif operator in {b'W', b'W*'} and len(rectangles) == 1:
-                    bounds = rectangles[0]
-                    clip = (max(clip[0], bounds[0]), max(clip[1], bounds[1]),
-                            min(clip[2], bounds[2]), min(clip[3], bounds[3]))
+                    state['rectangles'].append(rectangle((x,y,x+width,y+height), effective))
+                elif operator in {b'W', b'W*'} and len(state['rectangles']) == 1:
+                    state['clip'] += (state['rectangles'][0],)
                 if operator in {b'n', b'S', b's', b'f', b'F', b'f*', b'B', b'B*', b'b', b'b*'}:
-                    rectangles.clear()
+                    state['rectangles'].clear()
 
             def capture(text, cm, tm, font, size):
-                x = tm[4] * cm[0] + tm[5] * cm[2] + cm[4]
-                y = tm[4] * cm[1] + tm[5] * cm[3] + cm[5]
-                if text.strip() and render_mode not in {3, 7}:
+                transform = multiply(tm, multiply(cm, state['prefix']))
+                if text.strip() and state['render_mode'] not in {3, 7}:
                     for index, line in enumerate(text.splitlines()):
-                        line_y = y-index*size
-                        if line.strip() and clip[0] <= x <= clip[2] and clip[1] <= line_y <= clip[3]:
-                            cells.append({"x": round(x, 2), "y": round(line_y, 2), "text": line.strip()})
+                        x, y = point(0, -index*size, transform)
+                        if line.strip() and all(contains(polygon,x,y) for polygon in state['clip']):
+                            cells.append({"x": round(x, 2), "y": round(y, 2), "text": line.strip()})
 
-            page.extract_text(visitor_text=capture, visitor_operand_before=operand)
+            # This is one newly read page, never a shared reader/global patch.
+            page.extract_xform_text = read_form
+            try:
+                page.extract_text(visitor_text=capture, visitor_operand_before=operand)
+            finally:
+                page.extract_xform_text = original_form_reader
+            if form_failures:
+                raise UnsupportedDocument('A PDF form could not be completely read; source review is required')
             rows = []
             for cell in sorted(cells, key=lambda c: (-c["y"], c["x"])):
                 row = next((r for r in rows[-2:] if abs(r["y"]-cell["y"]) < 1.8), None)

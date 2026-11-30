@@ -19,7 +19,7 @@ from starlette.concurrency import run_in_threadpool
 from pydantic import ValidationError
 
 from saqr.agents.outreach_negotiation import draft_clarification
-from saqr.evidence.reuse import find_reusable_knowledge
+from saqr.evidence.controlled_reuse import find_reusable_knowledge
 from saqr.evidence.academic import AcademicRegistry
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
@@ -273,6 +273,8 @@ def create_app(
         match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
         if match:
             case_id, suffix = match.group(1), match.group(2) or ""
+            if suffix.startswith('pricing') and method != 'GET':
+                return ('case:view' if suffix == 'pricing/reuse' else 'case:control'), case_id
             if suffix.startswith('agents/research/chat/') and method!='GET':
                 return 'case:control', case_id
             if suffix.startswith('provider-data') and method!='GET':
@@ -1836,6 +1838,8 @@ def create_app(
 
     from saqr.api.goal_first import install_goal_first_routes
     install_goal_first_routes(app)
+    from saqr.api.pricing import install_pricing_routes
+    install_pricing_routes(app)
     from saqr.api.documentation import install_documentation_routes
     web_files = StaticFiles(directory=static_path) if static_path.exists() else None
     install_documentation_routes(

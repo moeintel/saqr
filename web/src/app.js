@@ -1,3 +1,4 @@
+import {pricingPayload} from './cases/pricing.js';
 import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
 import {researchEvidenceSource,currentResearchSource} from './agents/research-evidence.js';
 import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js';
@@ -3068,6 +3069,16 @@ async function contentClick(event) {
     return;
   }
   if (state.busy) return;
+  if (button.hasAttribute?.('data-pricing-load')) {
+    await mutation(button, button.closest('section'), async () => {
+      const current = state.current, epoch = state.openEpoch;
+      const [history, catalogue] = await Promise.all([api.getPricing(current.id), api.getProductCatalogue(current.id)]);
+      if (state.current !== current || state.openEpoch !== epoch) return;
+      current.pricing = {history, catalogue};
+      renderCase();
+    });
+    return;
+  }
   if (button.hasAttribute?.('data-shortlist-choices')) {
     const choice = $('research-refine-form')?.querySelector('input:checked');
     if (choice) {
@@ -3296,6 +3307,39 @@ async function contentSubmit(event) {
   event.preventDefault();
   if(state.current?.goal_first&&await goalFirst.submit(event))return;
   const form = event.target; const data = new FormData(form); const id = state.current.id;
+  if (form.dataset?.pricingForm) {
+    const current = state.current, epoch = state.openEpoch, kind = form.dataset.pricingForm;
+    const requestKey = form.dataset.requestKey || crypto.randomUUID();
+    form.dataset.requestKey = requestKey;
+    await mutation(event.submitter, form, async () => {
+      let body = pricingPayload(kind, data, current.pricing, requestKey);
+      const signature = JSON.stringify(kind === 'product' ? {...body,body:{...body.body,request_key:null}} : {...body,request_key:null});
+      if (form.dataset.payloadSignature && form.dataset.payloadSignature !== signature) {
+        form.dataset.requestKey = crypto.randomUUID();
+        body = pricingPayload(kind, data, current.pricing, form.dataset.requestKey);
+      }
+      form.dataset.payloadSignature = signature;
+      if (kind === 'source') {
+        const source = await api.getPricingSource(id, body.evidence_id);
+        if (state.current !== current || state.openEpoch !== epoch) return;
+        current.pricing.source = source;
+      } else if (kind === 'reuse') {
+        const result = await api.reusePrices(id, body);
+        if (state.current !== current || state.openEpoch !== epoch) return;
+        current.pricing.reuse = result;
+      } else {
+        if (kind === 'product') await api.saveProduct(id, body.body, body.product_id);
+        else await api.savePrice(id, body);
+        const [history, catalogue] = await Promise.all([api.getPricing(id), api.getProductCatalogue(id)]);
+        if (state.current !== current || state.openEpoch !== epoch) return;
+        current.pricing = {history, catalogue, source:current.pricing.source};
+      }
+      state.dirty = false;
+      delete form.dataset.requestKey;
+      renderCase();
+    });
+    return;
+  }
   if(form.id==='research-online-form') {
     await mutation(event.submitter,form,async()=>{
       await api.searchOnline(id,{expected_basis:data.get('basis'),expected_offer:data.get('offer_basis')});
@@ -3471,7 +3515,7 @@ async function contentSubmit(event) {
       const old = state.current.evidence.find((item) => item.id === data.get("supersedes_id"));
       const selectedRule=state.current.requirements?.requirements?.find(r=>r.key===data.get('claim_key')&&r.value_type==='money');
       const evidenceValue=selectedRule?{...decodeValue(data.get('value'),{value_type:'money',unit:(selectedRule.currency||'')+(selectedRule.unit?' / '+selectedRule.unit:'')}),subject_kind:'case',subject_ref:data.get('supplier_id'),case_id:id,requirement_version:state.current.active_requirement_version}:scalar(data.get('value'));
-      await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: data.get("claim_type") || "sourcing_claim", value: evidenceValue, evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), observed_at: data.get("observed_at") ? `${data.get("observed_at")}T00:00:00+00:00` : null, valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
+      await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: data.get("claim_type") || "sourcing_claim", confidentiality: data.get("confidentiality") || "case", value: evidenceValue, evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), observed_at: data.get("observed_at") ? `${data.get("observed_at")}T00:00:00+00:00` : null, valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
     } else if (form.id === "reply-form") {
       const payload = { supplier_id: form.dataset.supplier, subject: data.get("subject"), body: data.get("body") };
       if (data.get("include_quote")) payload.quotation = quotationTerms(data);

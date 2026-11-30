@@ -249,18 +249,26 @@ def stated_currencies(text):
     from unicodedata import category
     codes = currency_codes()
     glyphs = ''.join({ch for ch in text if category(ch) == 'Sc'})
-    symbol = rf'(?:[{re.escape(glyphs)}]\s*)?' if glyphs else ''
+    symbol = rf'(?:[{re.escape(glyphs)}][ \t]*)?' if glyphs else ''
     number = r'-?\d[\d,]*(?:\.\d+)?'
     found = set()
-    for pattern, group in ((rf'\b([A-Za-z]{{3}})\s*{symbol}({number})', 1),
-                           (rf'({number})\s*{symbol}([A-Za-z]{{3}})\b', 2)):
+    for pattern, group in ((rf'\b([A-Za-z]{{3}})[ \t]*{symbol}({number})', 1),
+                           (rf'({number})[ \t]*{symbol}([A-Za-z]{{3}})\b', 2)):
         for match in re.finditer(pattern, text):
-            if match[group].upper() in codes:
-                found.add(match[group].upper())
+            raw = match[group]
+            if raw.upper() not in codes:
+                continue
+            # ISO codes can also be ordinary words (All, Try, Top). Mixed/lower
+            # case needs a monetary label, symbol, terminal amount or rate basis.
+            labelled = re.search(r'\b(?:currency|price|rate|cost|amount|subtotal|total|tax|VAT|fees?|charges?|discount|payable)[ \t:|=]*$', text[:match.start()], re.I)
+            tail = text[match.end():].split('\n', 1)[0].strip()
+            if (raw.isupper() or labelled or any(category(ch) == 'Sc' for ch in match[0])
+                    or not tail or re.match(r'(?:per\b|each\b|/)', tail, re.I)):
+                found.add(raw.upper())
     found.update(match[1].upper() for match in re.finditer(
         r'\bcurrency\s*[:|=]?\s*([A-Za-z]{3})\b', text, re.I))
     standalone = text.strip(' \t\r\n-*•.')
-    if standalone.upper() in codes:
+    if standalone.isupper() and standalone in codes:
         found.add(standalone.upper())
     return found
 
@@ -337,7 +345,9 @@ def validate_plain_prices(offer, pages):
                 continue
             if stated_charge_kind(row):
                 continue
-            if monetary or re.search(r'\b(?:price|rate|total|each|package|allowance)\b', row, re.I):
+            # "Total" alone may count activities, people or inventory. A price
+            # occurrence needs monetary evidence or an explicit pricing label.
+            if monetary or re.search(r'\b(?:price|rate|each|package|allowance)\b|\b(?:line|extended)\s+total\b', row, re.I):
                 expected[page['page'], compact(row)] += 1
     if any(retained[key] != count for key, count in expected.items()):
         raise ValueError('Retain every source price occurrence; missing or duplicated priced rows need review')
