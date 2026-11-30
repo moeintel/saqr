@@ -76,12 +76,12 @@ test('unknown history remains visible alongside exact amounts and explicit buyer
   assert.ok(text.includes('Buyer classified: paid'));
   assert.ok(text.includes('0.10000000000000001'));
   assert.ok(text.includes('Source date: Unknown'));
-  assert.ok(text.includes('recheck_required'));
+  assert.ok(text.includes('Recheck required'));
 });
 
 test('read-only users can inspect sources and search while writes remain disabled',()=> {
   const text=renderPricing({pricing:{...pricing,history:{...pricing.history,can_record:false}},suppliers:[],evidence:[]});
-  assert.match(text,/<button type="submit" disabled>Save reviewed product revision/);
-  assert.match(text,/<button type="submit" disabled>Save documentary observation/);
-  assert.match(text,/<button type="submit" >Find permitted historical candidates/);
+  assert.match(text,/<button type="submit" class="button button-primary" disabled>Save reviewed product revision/);
+  assert.match(text,/<button type="submit" class="button button-primary" disabled>Save documentary observation/);
+  assert.match(text,/<button type="submit" class="button button-primary" >Find permitted historical candidates/);
 });
