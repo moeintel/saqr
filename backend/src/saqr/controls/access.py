@@ -246,6 +246,20 @@ class AccessService:
             if permission in CASE_LEVEL_PERMISSIONS[row["access_level"]]
         }
 
+    def reusable_case_ids(self, principal_id: str, destination: str) -> set[str]:
+        """Current actor and every current destination viewer need source access."""
+        principal = self.get_principal(principal_id)
+        if not self.permits(principal, 'case:view', destination)[0]:
+            raise PermissionError('Current destination-case access is required for saved reuse')
+        allowed = self.allowed_case_ids(principal, 'case:view')
+        viewers = self.database.fetch_all("""SELECT ca.principal_id FROM case_access ca
+            JOIN principals p ON p.id=ca.principal_id AND p.status='active' WHERE ca.case_id=?""", (destination,))
+        for row in viewers:
+            viewer = self.get_principal(row['principal_id'])
+            if self.permits(viewer, 'case:view', destination)[0]:
+                allowed &= self.allowed_case_ids(viewer, 'case:view')
+        return allowed
+
     @staticmethod
     def permissions(principal: Principal) -> frozenset[str]:
         permissions: set[str] = set()

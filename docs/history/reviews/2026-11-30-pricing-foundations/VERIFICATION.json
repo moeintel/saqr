@@ -1,0 +1,167 @@
+{
+  "status": "verified-local",
+  "verified_at": "2026-11-30T23:07:58.647499+01:00",
+  "timezone": "Europe/Madrid",
+  "baseline_main": "dc42ba154429c2cc6e2626878326bd423b167072",
+  "branch": "codex/pricing-foundations-2026-11-30",
+  "features": [
+    "F47",
+    "F48",
+    "F50"
+  ],
+  "authority": "Direct 30 November user instruction to implement within locked architecture, self-audit, test and update comparison HTML",
+  "scope": "Native product identity/revisions, separate buyer-reviewed documentary price stages, permission/freshness-aware candidate reuse and required guide synchronization",
+  "test_summary": {
+    "backend_passed": 4616,
+    "backend_skipped": 2,
+    "web_passed": 1445,
+    "new_backend_regressions": 70,
+    "new_web_regressions": 12,
+    "currency_probes": 1220
+  },
+  "backend_collected_files": 236,
+  "backend_collected_cases": 4618,
+  "complete_file_coverage": true,
+  "web_syntax_and_build_passed": true,
+  "self_audit": [
+    {
+      "check": "Source and temporal authority",
+      "result": "Passed",
+      "detail": "Complete original-byte/page reconciliation, exact excerpts, native case/supplier/source seals, source-file stamps, actor/source-case/all-destination-viewer rights and late publication guards. Explicit source expiry and time-only changes reject; date-only ages retain recorded-day meaning."
+    },
+    {
+      "check": "F47 identity and comparability",
+      "result": "Passed",
+      "detail": "Immutable identity/kind, append-only optimistic revisions and native source-case category; exact revision/specifications/unit only. Separate product/service/commodity kinds; no fuzzy merge or implicit conversion."
+    },
+    {
+      "check": "F48 lifecycle custody",
+      "result": "Passed",
+      "detail": "All five documentary stages have distinct immutable observations and stage/source proof. Corrections cannot change supplier, stage or product revision. Native quotation originals cannot be relabelled; all output retains financial_use_authorized=false."
+    },
+    {
+      "check": "F50 operational binding",
+      "result": "Passed",
+      "detail": "Current API and Research imports use controlled_reuse, with explicit worker actor binding and a shared native access rule. The historical reuse.py helper remains byte-exact. Unknown validity is not fresh; eligible exact-condition results remain historical candidates."
+    },
+    {
+      "check": "Finite work and honest status",
+      "result": "Passed",
+      "detail": "Pricing bounds: 1,000 permitted records, 64 MiB verified-source work and five-second publication window. Late synchronous work is discarded rather than hard-cancelled. Bound failures, source holds and no eligible history remain distinct; no hidden retry or financial promotion."
+    },
+    {
+      "check": "UI and documentation",
+      "result": "Passed",
+      "detail": "Existing Evidence view and desktop shell; visible sections, escaped source text, exact monetary transport, current read/write hints, mutation locking and stale-reply fences. About/Settings/shared guides and current journey status synchronized; diagram unchanged."
+    },
+    {
+      "check": "Preserved authority",
+      "result": "Passed",
+      "detail": "Locked proposal, roles, studies, financial/Directory contracts, package lock, retrieval examples, brand and diagram exact. Current projection now reviews 21 changed mapped sources; original nine-file archive and all historical hash assertions retained."
+    },
+    {
+      "check": "Failures corrected and retained",
+      "result": "Passed after correction",
+      "detail": "Initial insert arity and fixture-sharing errors, explicit worker-actor binding, two UI mock-compatible event checks, native disclosure mismatch, frozen-helper preservation and 21st source-review accounting were corrected. Superseded/failed logs remain under checks; the affected full backend group was rerun."
+    }
+  ],
+  "protected_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "ce7350b2f10e9f8cb9d2daf5c50456aee8b476b1a48aec2aab44d8f38f035691"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "3627b4440338bff4f259af6039859bb0c959e17dfdd4856241acf820727e12c8"
+    },
+    {
+      "path": "backend/uv.lock",
+      "sha256": "0e519955b488a37ddeb518c8173b890aa80c9355322bc56f3be140f6b8232f04"
+    },
+    {
+      "path": "backend/src/saqr/contracts/agent_roles.json",
+      "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac"
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "sha256": "8646a1b791b1181ba9d969543dd03f62b7ebcecfcf41843c40ed5f0d8a4129a5"
+    },
+    {
+      "path": "backend/src/saqr/contracts/directory.py",
+      "sha256": "2f246aad94f50582fa405f10529e9f56fbdd4fe8e8aec121fddf801ce44f516e"
+    },
+    {
+      "path": "backend/src/saqr/contracts/money.py",
+      "sha256": "2c78bf82806bc5979fbd2129e7a31504337533d298278737e8abfe9508f6a23b"
+    },
+    {
+      "path": "backend/src/saqr/language/retrieval/baselines.py",
+      "sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8"
+    },
+    {
+      "path": "config/current-scope.json",
+      "sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998"
+    },
+    {
+      "path": "config/retrieval.example.json",
+      "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199"
+    },
+    {
+      "path": "config/reranking.example.json",
+      "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+    },
+    {
+      "path": "config/reranking-tinybert.example.json",
+      "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1"
+    },
+    {
+      "path": "brand/BRAND_LOCK.json",
+      "sha256": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3"
+    },
+    {
+      "path": "docs/design/architecture-style/STYLE_LOCK.json",
+      "sha256": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae"
+    },
+    {
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+    },
+    {
+      "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+      "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb"
+    },
+    {
+      "path": "docs/governance/fall-2026-final/SOURCE_LOCK.json",
+      "sha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33"
+    },
+    {
+      "path": "docs/journey-map/map.svg",
+      "sha256": "d3573162c24ce96d9724de664872d6e936bf5b604ea043b96f4e0da75a1b4af9"
+    },
+    {
+      "path": "evaluations/nlp/protocol.json",
+      "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
+    },
+    {
+      "path": "tests/unit/test_document_pages.py",
+      "sha256": "41f4a2331b2e1ed8c5165772afd27eb7df09e40587c43cb91f24442cf8ada023"
+    },
+    {
+      "path": "backend/src/saqr/evidence/reuse.py",
+      "sha256": "276643d171448caefd3d9fb7e3cd41137184b3b206bfb68d6183ffadaaa99824"
+    }
+  ],
+  "limits": [
+    "Local source candidate only: not merged, activated, deployed or applied to a private native store.",
+    "Admitted pricing source profile: complete verified native supplier documents, exact supported currency/amount/unit expressions and explicit source dates or unknowns. Buyer stage/term classifications require truthful complete-source review; this is not independent semantic or transaction verification.",
+    "Records and matches do not authorize a current offer, financial ranking, TCO, payment, purchase or savings. Existing financial HOLD and buyer controls remain.",
+    "No private inventory/reconstruction, external market feeds/trends (F49), FX, source-rights grant, real-AI study, refreeze, model provisioning or allowance reset.",
+    "Software fixtures are not independent relevance/quality/benefit evidence, faculty acceptance or target-host qualification. The prior AI rerun remains 0/3 accepted drafts.",
+    "Browser-render inspection is unavailable; native automated tests and static/mocked-DOM HTML checks are recorded separately from visual QA."
+  ],
+  "independent_research_result": false,
+  "runtime_activated": false,
+  "private_native_store_touched": false,
+  "proposal_changed": false,
+  "receipt_metadata_generated_after_tests": true
+}

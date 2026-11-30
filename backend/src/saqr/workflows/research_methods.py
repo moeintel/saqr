@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from contextlib import nullcontext
 import hashlib
 import json
-from saqr.evidence.reuse import find_reusable_knowledge
+from saqr.evidence.controlled_reuse import find_reusable_knowledge
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 
 REVIEW_PROMPT_VERSION = 'market-research-review-v11-ifm-gateway'
@@ -256,15 +256,14 @@ def directory_scope(case,state):
 
 
 def internal_case_source_allowed(database,principal_id,origin,target):
-    from saqr.storage.directory import InternalDirectory
-    directory=InternalDirectory(database,principal_id)
-    if origin not in directory._case_ids(principal_id):return False
+    from saqr.controls.access import AccessService
+    try:
+        if origin not in AccessService(database).reusable_case_ids(principal_id,target):return False
+    except (KeyError,PermissionError):return False
     source=database.fetch_one('SELECT data_label FROM cases WHERE id=?',(origin,))
     destination=database.fetch_one('SELECT data_label FROM cases WHERE id=?',(target,))
     if not source or not destination or (source['data_label']=='development_fixture')!=(destination['data_label']=='development_fixture'):return False
-    viewers=[r['principal_id'] for r in database.fetch_all("SELECT a.principal_id FROM case_access a JOIN principals p ON p.id=a.principal_id WHERE a.case_id=? AND p.status='active'",(target,))
-             if target in directory._case_ids(r['principal_id'])]
-    return bool(viewers) and all(origin in directory._case_ids(p) for p in viewers)
+    return True
 
 
 def prepare_records(repository, case_id, goal="", principal_id=None, scope=None, include_directory=True, full_inventory=False, this_case_only=False, include_saved=True):
@@ -279,7 +278,7 @@ def prepare_records(repository, case_id, goal="", principal_id=None, scope=None,
     sources, suppliers = [], []
     current = repository.evidence(case_id) if include_saved else []
     # Reuse applies both the source-case access grant and the reuse permission.
-    history = [] if this_case_only or not include_saved else find_reusable_knowledge(repository, case_id, **({'category':scope['category'],'jurisdiction':scope['area']} if full_inventory else {}))
+    history = [] if this_case_only or not include_saved else find_reusable_knowledge(repository, case_id, principal_id=principal_id, **({'category':scope['category'],'jurisdiction':scope['area']} if full_inventory else {}))
     import re
     terms = set(re.findall(r'[^\W_]{3,}', goal.lower()))
     def relevance(row):

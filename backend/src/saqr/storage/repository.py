@@ -1818,7 +1818,7 @@ class CaseRepository:
             return {key:value for key,value in {**origin, 'requirement_version':case['active_requirement_version']}.items() if key != 'pages'}
         return None
 
-    def financial_source_contexts(self, case_id, *, as_of=None):
+    def financial_source_contexts(self, case_id, *, as_of=None, document_id=None):
         """Current native origins for generic commercial financial use, never DTO attestations.
 
         Retained generic numbers and missing origins remain readable, without
@@ -1879,20 +1879,24 @@ class CaseRepository:
             return True
 
         with self.database.read_snapshot():
-            quotes = self.latest_quotations(case_id)
-            quotation_history = self.quotations(case_id)
-            evidence = self.evidence(case_id)
             requirements = next((v['requirements'] for v in self.requirement_versions(case_id)
                                  if v['version'] == case['active_requirement_version']), [])
             # Ordinary quotations and document assessments need the same complete
             # originals as benchmarks. An absent optional benchmark never removes
             # the ordinary quotation's source/applicability boundary.
-            for doc in self.database.fetch_all('SELECT * FROM documents WHERE case_id=? AND supplier_id IS NOT NULL', (case_id,)):
+            for doc in self.database.fetch_all('SELECT * FROM documents WHERE case_id=? AND supplier_id IS NOT NULL AND (? IS NULL OR id=?)', (case_id, document_id, document_id)):
                 origin = self.retained_financial_source(case_id, dict(case_id=case_id,
                     supplier_id=doc['supplier_id'], document_id=doc['id'], passage=doc['extracted_text']))
                 if origin and original_matches(origin):
                     result[doc['id']] = {**origin, 'requirements':requirements,
                         'supplier_name':self.require_supplier(case_id, doc['supplier_id'])['name']}
+            # A native documentary review needs one complete original, not an
+            # unrelated case-wide quotation/benchmark scan. Same verifier above.
+            if document_id is not None:
+                return result
+            quotes = self.latest_quotations(case_id)
+            quotation_history = self.quotations(case_id)
+            evidence = self.evidence(case_id)
             for quote in quotation_history:
                 source = next((e for e in evidence if e['id'] == quote.get('source_evidence_id')), None)
                 origin = self.retained_financial_source(case_id, source, quote=quote, as_of=as_of) if source else None
@@ -2438,7 +2442,7 @@ class CaseRepository:
             inputs['generic_financial_evidence'] = json_digest([e for e in evidence
                 if e['claim_type'] == 'commercial_benchmark' or e['claim_key'] in cost_keys])
         if any(quote.get('commercial') for quote in quotes):
-            inputs['commercial_controls_revision'] = '2026-11-25-ordinary-quotation-applicability-r16'
+            inputs['commercial_controls_revision'] = '2026-11-30-quotation-source-reading-r17'
             inputs['quotation_source_contexts'] = json_digest(self.financial_source_contexts(case_id, as_of=as_of))
             inputs['quotation_payloads'] = json_digest(quotes)
         # Never revive old work when an amendment restores the same authority values.
