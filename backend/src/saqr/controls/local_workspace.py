@@ -19,7 +19,8 @@ READ_WRITE = {
              'working-brief/inputs/finalize',
              'agents/lead/conversation', 'agents/supplier_intelligence/conversation',
              'agents/commercial_intelligence/conversation', 'agents/supplier_engagement/conversation',
-             'documents', 'agents/commercial_intelligence/analyses',
+             'documents', 'evidence', 'agents/commercial_intelligence/analyses',
+             'pricing/products', 'pricing/observations', 'pricing/reuse',
              'qualify', 'compare', 'suppliers', 'agents/research/prepare', 'agents/research/start',
              'agents/research/chat/reply', 'agents/research/chat/start', 'agents/research/chat/online',
              'agents/research/chat/online/review', 'agents/research/chat/refine',
@@ -111,5 +112,7 @@ def buyer_write(database, method, path):
     case_id, suffix = match.groups()
     admitted = suffix in READ_WRITE.get(method, ())
     if method == 'POST' and re.fullmatch(r'working-brief/questions/[^/]+/answer', suffix):
+        admitted = True
+    if method == 'POST' and re.fullmatch(r'pricing/products/product_[a-f0-9]{16}/revisions', suffix):
         admitted = True
     return admitted and buyer_case(database, case_id)
