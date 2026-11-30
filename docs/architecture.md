@@ -1,5 +1,13 @@
 # Saqr architecture
 
+## F47, F48 and F50 activation boundary · 30 November 2026
+
+The existing native API, shared SQLite store and Evidence workspace now serve F47/F48/F50 locally after the approved merge and migration 041. This implements the already selected storage/reuse approach: it adds no role, Model Service, framework, vector database, external pricing feed or autonomous financial action. [Implementation status](implementation-status.md#f47-f48-and-f50-merged-and-active-locally--30-november-2026) owns the dated tests and activation results.
+
+The local buyer policy admits source-evidence and pricing writes only for native user-supplied cases owned through the existing sourcing-create actor link. Native actor/case/CSRF/origin and source controls still apply; supplier sending remains disabled. Cross-case historical output remains candidate-only, with `financial_use_authorized=false`. Documentary paid/contracted labels do not establish independently verified transactions. Existing retained extractions and failed AI results are preserved; the newly active reader does not silently reprocess them.
+
+The explanatory role diagram, locked manuscript, frozen methods, Directory's 157 fields/eight contracts, model settings and checked-in BM25/off examples remain exact. Earlier source-candidate sections below are preserved checkpoints; current operation is governed by this entry and the latest explicit bounded approval.
+
 ## F47, F48 and F50 local implementation · 30 November 2026
 
 The approved implementation adds two append-only SQLite tables (migration 041), inside the existing native API/storage boundary. It adds no role, Model Service, framework, vector database, external feed or autonomous commercial action. The existing category/artwork catalogue and the Directory's eight contracts / 157 fields keep their separate purpose and schema.

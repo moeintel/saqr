@@ -1,5 +1,15 @@
 # Saqr operating and recovery runbook
 
+## Active pricing workspace and recovery · 30 November 2026
+
+F47/F48/F50 and the preceding quotation-reading repairs are merged and active in the existing loopback local buyer workspace. Use **Case → Evidence → Open product catalogue and price history**. [Implementation status](implementation-status.md#f47-f48-and-f50-merged-and-active-locally--30-november-2026) and the [activation receipt](history/reviews/2026-11-30-pricing-activation/VERIFICATION.json) own the actual checks and source identities. Settings → Research → Architecture and About use the shared current guide.
+
+The controlled upgrade is complete: idle drain, prior-owner exit proof, private coordinated backup, isolated restore/migrate rehearsal and forward migration 041 passed before the new owner started closed. Native checks preceded explicit resume; current dispatch remains subject to existing source, case, model-data and accounting gates. Provider inference readiness was not probed. Keep the private backup and original accounting/permission records; no older binary may write the upgraded store, and no schema rollback or allowance reset is authorized.
+
+Use the source-review, identity, separate-stage and exact-condition steps below. The labelled fictional QA records remain inspectable as software-test data. They are not purchasing evidence for a real case. Original retained source pages and old failed AI requests are not replayed or replaced. General knowledge and price history require current native rights; historical matches must be re-reviewed for the current purchase. No supplier sending, purchase, new AI trial, external feed or wider deployment follows from activation.
+
+Earlier candidate paragraphs retain their event-time meaning; this activation entry supersedes their not-active status only within the approved local scope.
+
 ## F47, F48 and F50 local implementation · 30 November 2026
 
 The local source candidate adds migration 041 and Evidence-view controls. It has not been activated against a private store. [Implementation status](implementation-status.md#f47-f48-and-f50-local-implementation--30-november-2026) owns the verification record.

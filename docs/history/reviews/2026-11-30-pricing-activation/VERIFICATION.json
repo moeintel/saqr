@@ -1,0 +1,308 @@
+{
+  "status": "merged-and-activated-locally",
+  "date": "2026-11-30",
+  "timezone": "Europe/Madrid",
+  "authority": "Direct user instruction recorded in APPROVAL.json; merge, activate, test actual app and update HTML without changing locked architecture",
+  "feature_merge": {
+    "pr": 175,
+    "commit": "e6844e0ecf4c0043ce2fe4e86e94697f50f2b8a7"
+  },
+  "ui_followup_merge": {
+    "pr": 176,
+    "commit": "aeaec610769197a81cb123c06039b8783e8fa88b"
+  },
+  "execution_source_main": "aeaec610769197a81cb123c06039b8783e8fa88b",
+  "test_summary": {
+    "backend_passed": 4627,
+    "backend_skipped": 2,
+    "backend_files": 237,
+    "backend_disjoint_groups": 4,
+    "backend_new_local_policy_cases": 11,
+    "web_passed": 1445,
+    "web_check": "passed",
+    "web_build": "passed",
+    "existing_skips": "Two pre-existing intake/display-title combinations in test_provider_effort; no pricing skip."
+  },
+  "activation": {
+    "scope": "Existing loopback local buyer workspace only",
+    "idle_before_drain": true,
+    "prior_owner_exit_proven": true,
+    "private_coordinated_backup_verified": true,
+    "isolated_forward_migration_rehearsal": "passed",
+    "migration": "041_pricing_history",
+    "old_rows_and_types_preserved": true,
+    "new_tables": [
+      "product_revisions",
+      "price_observations"
+    ],
+    "integrity": "ok",
+    "foreign_keys": "ok",
+    "startup": "Closed; native owner, store, identity and accounting checked before explicit version-bound resume",
+    "final_native_readiness": "ready; accepting; dispatch allowed under existing case/source/model gates",
+    "provider_readiness": "not probed; unknown",
+    "private_runtime_data_copied_to_repository": false
+  },
+  "actual_browser_qa": {
+    "runtime": "Installed Chrome through Playwright; actual activated API and rendered app, not mocked DOM",
+    "data": "Two clearly labelled fictional user-supplied cases, one fictional supplier and five retained TXT stage sources; no AI-generated data",
+    "controls_checked": [
+      {
+        "control": "retained source evidence",
+        "result": "five synthetic stages saved in UI; full source inspected exactly"
+      },
+      {
+        "control": "F47 product creation",
+        "result": "exact source-backed identity and immutable revision v1 saved in actual UI"
+      },
+      {
+        "control": "F48 five stages",
+        "result": "benchmark, quoted, negotiated, contracted and paid recorded separately through UI; exact 0.10000000000000001 AED retained; no financial promotion"
+      },
+      {
+        "control": "F50 cross-case reuse",
+        "result": "authorized destination retrieves the same native product and exactly matching quoted candidate through UI"
+      },
+      {
+        "control": "stage-specific reuse benchmark",
+        "stage": "benchmark",
+        "returned": 1,
+        "status": "candidates",
+        "financial_use_authorized": false
+      },
+      {
+        "control": "stage-specific reuse quoted",
+        "stage": "quoted",
+        "returned": 1,
+        "status": "candidates",
+        "financial_use_authorized": false
+      },
+      {
+        "control": "stage-specific reuse negotiated",
+        "stage": "negotiated",
+        "returned": 1,
+        "status": "candidates",
+        "financial_use_authorized": false
+      },
+      {
+        "control": "stage-specific reuse contracted",
+        "stage": "contracted",
+        "returned": 1,
+        "status": "candidates",
+        "financial_use_authorized": false
+      },
+      {
+        "control": "stage-specific reuse paid",
+        "stage": "paid",
+        "returned": 1,
+        "status": "candidates",
+        "financial_use_authorized": false
+      },
+      {
+        "control": "F48 append-only correction",
+        "result": "same-stage correction saved; old quoted observation preserved and superseded; five current stage records"
+      },
+      {
+        "control": "F47 explicit revision",
+        "result": "v2 appended, v1 preserved and superseded; previous observations require recheck"
+      },
+      {
+        "control": "sidebar full cycle",
+        "result": "expanded to collapsed to expanded at both desktop widths"
+      },
+      {
+        "control": "readonly retained source",
+        "result": "source selector changes the complete original; original remains read-only"
+      }
+    ],
+    "off_happy_paths": [
+      {
+        "scenario": "different quantity",
+        "stage": "quoted",
+        "returned": 0,
+        "status": "no_eligible_history",
+        "financial_use_authorized": false
+      },
+      {
+        "scenario": "different currency",
+        "stage": "quoted",
+        "returned": 0,
+        "status": "no_eligible_history",
+        "financial_use_authorized": false
+      },
+      {
+        "scenario": "different delivery terms",
+        "stage": "quoted",
+        "returned": 0,
+        "status": "no_eligible_history",
+        "financial_use_authorized": false
+      },
+      {
+        "scenario": "source older than one day",
+        "stage": "quoted",
+        "returned": 0,
+        "status": "no_eligible_history",
+        "financial_use_authorized": false
+      },
+      {
+        "scenario": "superseded product revision",
+        "stage": "quoted",
+        "returned": 0,
+        "status": "no_eligible_history",
+        "financial_use_authorized": false
+      },
+      {
+        "scenario": "invalid lowercase currency",
+        "result": "browser validation blocks submit; valid form recovers"
+      },
+      {
+        "scenario": "keyboard and reload recovery",
+        "result": "tab navigation, invalid-input recovery and reopen preserve native history"
+      }
+    ],
+    "desktop_visual_states": [
+      {
+        "viewport": "1280x900",
+        "sidebar": "expanded",
+        "client": 1280,
+        "scroll": 1265
+      },
+      {
+        "viewport": "1280x900",
+        "sidebar": "collapsed",
+        "client": 1280,
+        "scroll": 1265
+      },
+      {
+        "viewport": "1600x1000",
+        "sidebar": "collapsed",
+        "client": 1600,
+        "scroll": 1585
+      },
+      {
+        "viewport": "1600x1000",
+        "sidebar": "expanded",
+        "client": 1600,
+        "scroll": 1585
+      }
+    ],
+    "javascript_errors": 0,
+    "result": "passed",
+    "independent_quality_or_real_transaction_evidence": false
+  },
+  "preservation": {
+    "critical_native_tables_compared_to_private_quiesced_backup": [
+      "model_calls",
+      "budget_reservations",
+      "outbox",
+      "messages",
+      "quotations",
+      "provider_data_approvals",
+      "agent_analyses",
+      "agent_analysis_requests"
+    ],
+    "all_pre_cutover_critical_rows_and_types_unchanged": true,
+    "pre_qa_critical_row_counts_unchanged": true,
+    "new_model_calls": 0,
+    "new_reservations": 0,
+    "new_supplier_messages": 0,
+    "new_current_quotations": 0,
+    "provider_data_approval_changes": 0,
+    "allowance_reset": false,
+    "original_desktop_dirty_checkout": "Preserved; separate clean merged checkout serves the app",
+    "protected_files": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "ce7350b2f10e9f8cb9d2daf5c50456aee8b476b1a48aec2aab44d8f38f035691"
+      },
+      {
+        "path": "backend/pyproject.toml",
+        "sha256": "3627b4440338bff4f259af6039859bb0c959e17dfdd4856241acf820727e12c8"
+      },
+      {
+        "path": "backend/uv.lock",
+        "sha256": "0e519955b488a37ddeb518c8173b890aa80c9355322bc56f3be140f6b8232f04"
+      },
+      {
+        "path": "backend/src/saqr/contracts/agent_roles.json",
+        "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac"
+      },
+      {
+        "path": "backend/src/saqr/contracts/commercial.py",
+        "sha256": "8646a1b791b1181ba9d969543dd03f62b7ebcecfcf41843c40ed5f0d8a4129a5"
+      },
+      {
+        "path": "backend/src/saqr/contracts/directory.py",
+        "sha256": "2f246aad94f50582fa405f10529e9f56fbdd4fe8e8aec121fddf801ce44f516e"
+      },
+      {
+        "path": "backend/src/saqr/contracts/money.py",
+        "sha256": "2c78bf82806bc5979fbd2129e7a31504337533d298278737e8abfe9508f6a23b"
+      },
+      {
+        "path": "backend/src/saqr/language/retrieval/baselines.py",
+        "sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8"
+      },
+      {
+        "path": "config/current-scope.json",
+        "sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998"
+      },
+      {
+        "path": "config/retrieval.example.json",
+        "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199"
+      },
+      {
+        "path": "config/reranking.example.json",
+        "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+      },
+      {
+        "path": "config/reranking-tinybert.example.json",
+        "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1"
+      },
+      {
+        "path": "brand/BRAND_LOCK.json",
+        "sha256": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3"
+      },
+      {
+        "path": "docs/design/architecture-style/STYLE_LOCK.json",
+        "sha256": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae"
+      },
+      {
+        "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+        "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+      },
+      {
+        "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+        "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb"
+      },
+      {
+        "path": "docs/governance/fall-2026-final/SOURCE_LOCK.json",
+        "sha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33"
+      },
+      {
+        "path": "docs/journey-map/map.svg",
+        "sha256": "d3573162c24ce96d9724de664872d6e936bf5b604ea043b96f4e0da75a1b4af9"
+      },
+      {
+        "path": "evaluations/nlp/protocol.json",
+        "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
+      },
+      {
+        "path": "tests/unit/test_document_pages.py",
+        "sha256": "41f4a2331b2e1ed8c5165772afd27eb7df09e40587c43cb91f24442cf8ada023"
+      },
+      {
+        "path": "backend/src/saqr/evidence/reuse.py",
+        "sha256": "276643d171448caefd3d9fb7e3cd41137184b3b206bfb68d6183ffadaaa99824"
+      }
+    ],
+    "frozen_reuse_predecessor": "byte-exact; current API and Research use the guarded successor"
+  },
+  "limits": [
+    "Authored fixtures and fictional app trials establish software behavior only.",
+    "Buyer-classified documentary stages do not independently verify contract or payment.",
+    "Matches stay historical candidates; financial_use_authorized remains false.",
+    "Actual source rights, real-data comparability, independent quality and measured buyer benefit remain separate.",
+    "F33 inventory and F49 external benchmarks/trends remain outstanding.",
+    "No new model/source processing allowance, supplier dispatch, purchase, private sharing, broader deployment or frozen-study revision."
+  ]
+}
