@@ -3,12 +3,36 @@ from __future__ import annotations
 
 
 from saqr.agents.commercial_analysis import analyse_offer
-from saqr.language.extraction.commercial import extract_offer, validate_sources
+from saqr.language.extraction.commercial import extract_offer, extract_table_offer, validate_sources
 from saqr.contracts.commercial import CommercialOffer
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 
 from saqr.contracts.roles import ROLE_GUIDANCE_LABELS as ROLES, VERSION, OWNERS, capability_of, entry_capability, project
+
+DIAGNOSTIC_BYTES = 1024 * 1024
+
+
+def get_analysis_diagnostic(repository, case_id, request_key):
+    """Never return rejected prose through ordinary case projections or accounting."""
+    repository.require_result_read(case_id)
+    row = repository.database.fetch_one('SELECT status,diagnostic_json FROM agent_analysis_requests WHERE case_id=? AND request_key=?', (case_id, request_key))
+    if not row:
+        raise KeyError('Offer review request not found in this case')
+    result = {'status': row['status'], 'diagnostic': None,
+              'notice': 'Unvalidated private review evidence; never a quotation or financial authority.'}
+    diagnostic = read_json(row['diagnostic_json']) if row['diagnostic_json'] else None
+    if diagnostic:
+        before = repository.context_fingerprint(case_id)
+        pages = repository.verified_document_pages(case_id, diagnostic['document_id'])
+        if (pages and before == diagnostic['context_fingerprint']
+                and json_digest(pages) == diagnostic['pages_digest']
+                and repository.context_fingerprint(case_id) == before):
+            result['diagnostic'] = diagnostic
+        else:
+            result['notice'] = 'Review evidence is withheld because current source verification or case context changed.'
+    repository.require_result_read(case_id)
+    return result
 
 
 
@@ -82,12 +106,16 @@ def analyse_document(repository, model, case_id, agent, payload):
     if document.get('supplier_id') and document['supplier_id'] != supplier_id:
         raise PermissionError('Document belongs to another supplier; choose its owner')
     input_fingerprint = json_digest({'agent':agent, 'supplier_id':supplier_id,
-        'document_id':document['id'], 'instruction':payload.get('instruction','')})
+        'document_id':document['id'], 'instruction':payload.get('instruction',''),
+        **({'method':payload['method']} if payload.get('method', 'ai') != 'ai' else {}),
+        **({'retain_diagnostics':True} if payload.get('retain_diagnostics') else {})})
     reserved = repository.database.fetch_one('SELECT input_fingerprint FROM agent_analysis_requests WHERE case_id=? AND request_key=?', (case_id, payload['request_key']))
     if reserved and reserved['input_fingerprint'] != input_fingerprint:
         raise ValueError('Request key was already used for different agent inputs')
     prior = repository.database.fetch_one('SELECT * FROM agent_analyses WHERE case_id=? AND request_key=?',(case_id,payload['request_key']))
     if prior:
+        if not reserved and (payload.get('method','ai')!='ai' or payload.get('retain_diagnostics')):
+            raise ValueError('This historical review has no binding for the selected method or retention choice; start a new review')
         if capability_of(prior) != agent or prior['document_id'] != document['id'] or prior['supplier_id'] != supplier_id:
             raise ValueError('Request key was already used for different agent inputs')
         return get_analysis(repository,case_id,prior['id'])
@@ -102,19 +130,45 @@ def analyse_document(repository, model, case_id, agent, payload):
     prior_id = _reserve_analysis_request(repository, case_id, agent, supplier_id, document['id'], payload['request_key'], fingerprint, input_fingerprint)
     if prior_id:
         return get_analysis(repository, case_id, prior_id)
+    local_attribution = ({'provider':'deterministic_table_extraction', 'model_id':None,
+        'prompt_version':'commercial-deterministic-v1', 'fact_method':'explicit_table',
+        'label':'Buyer-selected deterministic fallback · review required', 'not_sent':True}
+        if payload.get('method','ai')=='deterministic' else {})
+    def retain_response(content, attribution):
+        diagnostic = {'version':1, 'state':'received_unvalidated', 'document_id':document['id'],
+            'context_fingerprint':fingerprint, 'pages_digest':json_digest(pages),
+            'attempt_id':attribution.get('attempt_id'), 'prompt_version':attribution.get('prompt_version'),
+            'content':content, 'created_at':utc_now()}
+        if attribution.get('response_schema_failed'):
+            diagnostic.update(state='rejected', error_type='response_schema',
+                error=attribution.get('error','Response schema rejected the structured draft')[:2000])
+        raw = json_text(diagnostic)
+        if len(raw.encode('utf-8')) + 8192 > DIAGNOSTIC_BYTES:
+            raise ValueError('The private diagnostic exceeds its one MiB bound; no partial draft was saved')
+        with repository.database.transaction() as connection, repository.database.bind_reads(connection):
+            repository.require_result_publication(case_id, connection)
+            if fingerprint != repository.context_fingerprint(case_id):
+                raise ValueError('Case changed before private review evidence could be retained')
+            connection.execute('UPDATE agent_analysis_requests SET diagnostic_json=? WHERE case_id=? AND request_key=? AND diagnostic_json IS NULL', (raw, case_id, payload['request_key']))
     try:
         try:
-            offer, attribution = extract_offer(model,pages,case_id,requirements=requirements,
-                buyer_questions=[q['question'] for q in view['questions'] if q['status'] == 'open' and not q['supplier_id']],
-                buyer_instruction=payload.get('instruction',''), repository=repository, operation_key='commercial:'+payload['request_key'], retry_of=payload.get('retry_of'))
-        except (ValueError, TypeError) as exc:
-            attribution = getattr(exc, 'model_attribution', {}) or getattr(exc, 'attribution', {})
+            if payload.get('method', 'ai') == 'deterministic':
+                offer = extract_table_offer(pages)
+                validate_sources(offer, pages)
+                attribution = local_attribution
+            else:
+                offer, attribution = extract_offer(model,pages,case_id,requirements=requirements,
+                    buyer_questions=[q['question'] for q in view['questions'] if q['status'] == 'open' and not q['supplier_id']],
+                    buyer_instruction=payload.get('instruction',''), repository=repository, operation_key='commercial:'+payload['request_key'], retry_of=payload.get('retry_of'),
+                    response_observer=retain_response if payload.get('retain_diagnostics') else None)
+        except Exception as exc:
+            attribution = getattr(exc, 'model_attribution', {}) or getattr(exc, 'attribution', {}) or local_attribution
             if not attribution:
                 # Recover only an exact admitted operation, never a likely timestamp/text match.
                 admitted = repository.database.fetch_one("SELECT id FROM model_calls WHERE origin='case_assistance' AND scope_key=? AND operation_key=?", (case_id,'commercial:'+payload['request_key']))
                 attribution = {'attempt_id':admitted['id']} if admitted else {
                     'provider':type(model).__name__, 'model_id':getattr(model,'model_id','unknown'),
-                    'agent':agent, 'not_sent':True, 'prompt_version':'commercial-extraction-v2'}
+                    'agent':agent, 'not_sent':True, 'prompt_version':'commercial-extraction-v3-shared-pages'}
             _record_model_call(repository, case_id, attribution, 'failed', str(exc), model=model)
             raise
         financial_sources = repository.financial_source_contexts(case_id)
@@ -140,9 +194,26 @@ def analyse_document(repository, model, case_id, agent, payload):
             connection.execute('''INSERT INTO agent_analyses(id,case_id,agent,supplier_id,document_id,request_key,context_fingerprint,body_json,model_json,status,created_at,role_contract_version,capability)
             VALUES (?,?,?,?,?,?,?,?,?,'proposed',?,?,?)''',(analysis_id,case_id,OWNERS[agent],supplier_id,document['id'],payload['request_key'],fingerprint,json_text(body),json_text(attribution),now,VERSION,agent))
             connection.execute("UPDATE agent_analysis_requests SET status='completed',updated_at=? WHERE case_id=? AND request_key=?", (now, case_id, payload['request_key']))
+            diagnostic = connection.execute('SELECT diagnostic_json FROM agent_analysis_requests WHERE case_id=? AND request_key=?', (case_id,payload['request_key'])).fetchone()
+            if diagnostic and diagnostic['diagnostic_json']:
+                saved = read_json(diagnostic['diagnostic_json'])
+                if saved['state']=='rejected':
+                    saved['fallback_analysis_id']=analysis_id
+                else:
+                    saved.update(state='validated_proposal', analysis_id=analysis_id)
+                connection.execute('UPDATE agent_analysis_requests SET diagnostic_json=? WHERE case_id=? AND request_key=?', (json_text(saved),case_id,payload['request_key']))
             repository._audit(connection,case_id,ROLES[agent],'agent_document_analysed',{'analysis_id':analysis_id,'document_id':document['id'],'provider':attribution.get('provider')})
-    except Exception:
+    except Exception as exc:
+        row = repository.database.fetch_one('SELECT diagnostic_json FROM agent_analysis_requests WHERE case_id=? AND request_key=?', (case_id, payload['request_key']))
+        if row and row['diagnostic_json']:
+            diagnostic = read_json(row['diagnostic_json'])
+            diagnostic.update(state='rejected', error_type=type(exc).__name__, error=str(exc)[:512],
+                              error_truncated=len(str(exc))>512)
+            repository.database.execute('UPDATE agent_analysis_requests SET diagnostic_json=? WHERE case_id=? AND request_key=?', (json_text(diagnostic), case_id, payload['request_key']))
         repository.database.execute("UPDATE agent_analysis_requests SET status='failed',updated_at=? WHERE case_id=? AND request_key=? AND status='pending'", (utc_now(), case_id, payload['request_key']))
+        # Validation errors can quote rejected private fields too. Recheck the
+        # reader before returning those errors, just as for successful output.
+        repository.require_result_read(case_id)
         raise
     return get_analysis(repository,case_id,analysis_id)
 

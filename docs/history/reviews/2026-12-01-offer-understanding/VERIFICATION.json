@@ -1,0 +1,151 @@
+{
+  "status": "verified-source-before-merge",
+  "verified_at_madrid": "2026-12-01T07:40:55.751508+01:00",
+  "baseline_main": "386c921050d50850a75d713b1a811822bc7c2eeb",
+  "branch": "codex/offer-understanding-completion-2026-12-01",
+  "authority": "User instruction to fix partials, especially offers and buying decisions, merge properly, self-audit, test and update HTML; no locked-architecture change. Standing approval for the same three known public development sources applied to one separate finite three-call run.",
+  "test_summary": {
+    "status": "passed",
+    "backend_collected_cases": 4717,
+    "backend_passed": 4715,
+    "backend_skipped": 2,
+    "backend_files": 246,
+    "complete_unique_node_coverage": true,
+    "missing_cases": 0,
+    "unresolved_failures": 0,
+    "coverage_method": "Four fresh disjoint groups of the complete final backend suite. Unique test IDs reconciled against a fresh collection of the same final source; no duplicate test counting.",
+    "backend_reports": [
+      "r21-backend-group-1.xml",
+      "r21-backend-group-2.xml",
+      "r21-backend-group-3.xml",
+      "r21-backend-group-4.xml"
+    ],
+    "frontend_passed": 1452,
+    "web_syntax_and_build": true,
+    "protected_authority_files_exact": 21,
+    "proposal_or_architecture_change": false,
+    "independent_quality_result": false
+  },
+  "native_app_checks": {
+    "saved_reply": "Authored UI: prepare, repeat saved review without repeating work, buyer note, explicit save as revision 3 with original reply evidence. Package parent, unpriced component and assumed tax basis retained.",
+    "buying_decision": "Authored native UI comparison: incomplete revised supplier A excluded; complete supplier B remained comparable at AED 83200.00 and recommended subject to buyer approval. Not an independent supplier/quality result.",
+    "original_pdf_recheck": "Fresh current native original-file imports/fallback accepted for all three known public PDFs. PlayPower retained two price rows 158774.00 and 141226.00 plus stated grand total 300000.00; unknown unit basis, currency code and governing terms kept HOLD.",
+    "desktop": "1280 and 1600 px, expanded/collapsed sidebar: copied prices retained, no horizontal document overflow. Unknown subtotal shown as Unknown; genuine calculated zero remains supported.",
+    "post_repair_provider_calls": 0,
+    "original_three_provider_rows_unchanged": true
+  },
+  "development_ai_run": {
+    "implementation": "pre-PDF-repair r20 source-selection-v1",
+    "known_originals": 3,
+    "initial_calls": 3,
+    "retries": 0,
+    "native_accepted_drafts": 2,
+    "native_rejected_drafts": 1,
+    "rejected_source": "PlayPower",
+    "booked_aed": "0.08044350",
+    "invoice_reconciled": false,
+    "all_usage_reported_and_settled": true,
+    "fresh_permissions_withdrawn": true,
+    "run_closed": true,
+    "quality": "Native acceptance is not factual completeness. A misplaced Brown label and split PlayPower monetary glyphs were found by self-audit and repaired in current source without another provider call. No independent quality result."
+  },
+  "self_audit": [
+    "Model selects existing source blocks/numbers; code copies literal values, and each priced description comes from its own original row.",
+    "Complete clauses, conflicting section totals, charges, optional prices and unpriced package components preserve Unknown/HOLD rather than inventing totals or eligibility.",
+    "PDF money joining needs supported exact font metrics/text spacing, printed adjacency and the matching complete ordinary-text token; original fragments remain retained.",
+    "Reply review checks current case/source identity, subject/body, requirement/context versions, account rights and runtime before and after work; idempotence prevents hidden paid retries.",
+    "Model-data consent, shared admission, usage/reservation settlement, private diagnostics, no-store reads and late output guards remain in the existing Model Service/case architecture.",
+    "Financial contracts, four-role ownership, proposals/studies, original locked table, style/brand and checked-in retrieval defaults remain unchanged."
+  ],
+  "protected_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "ce7350b2f10e9f8cb9d2daf5c50456aee8b476b1a48aec2aab44d8f38f035691"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "3627b4440338bff4f259af6039859bb0c959e17dfdd4856241acf820727e12c8"
+    },
+    {
+      "path": "backend/uv.lock",
+      "sha256": "0e519955b488a37ddeb518c8173b890aa80c9355322bc56f3be140f6b8232f04"
+    },
+    {
+      "path": "backend/src/saqr/contracts/agent_roles.json",
+      "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac"
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "sha256": "8646a1b791b1181ba9d969543dd03f62b7ebcecfcf41843c40ed5f0d8a4129a5"
+    },
+    {
+      "path": "backend/src/saqr/contracts/directory.py",
+      "sha256": "2f246aad94f50582fa405f10529e9f56fbdd4fe8e8aec121fddf801ce44f516e"
+    },
+    {
+      "path": "backend/src/saqr/contracts/money.py",
+      "sha256": "2c78bf82806bc5979fbd2129e7a31504337533d298278737e8abfe9508f6a23b"
+    },
+    {
+      "path": "backend/src/saqr/language/retrieval/baselines.py",
+      "sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8"
+    },
+    {
+      "path": "config/current-scope.json",
+      "sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998"
+    },
+    {
+      "path": "config/retrieval.example.json",
+      "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199"
+    },
+    {
+      "path": "config/reranking.example.json",
+      "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+    },
+    {
+      "path": "config/reranking-tinybert.example.json",
+      "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1"
+    },
+    {
+      "path": "brand/BRAND_LOCK.json",
+      "sha256": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3"
+    },
+    {
+      "path": "docs/design/architecture-style/STYLE_LOCK.json",
+      "sha256": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae"
+    },
+    {
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+    },
+    {
+      "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+      "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb"
+    },
+    {
+      "path": "docs/governance/fall-2026-final/SOURCE_LOCK.json",
+      "sha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33"
+    },
+    {
+      "path": "docs/journey-map/map.svg",
+      "sha256": "d3573162c24ce96d9724de664872d6e936bf5b604ea043b96f4e0da75a1b4af9"
+    },
+    {
+      "path": "evaluations/nlp/protocol.json",
+      "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
+    },
+    {
+      "path": "tests/unit/test_document_pages.py",
+      "sha256": "41f4a2331b2e1ed8c5165772afd27eb7df09e40587c43cb91f24442cf8ada023"
+    },
+    {
+      "path": "backend/src/saqr/evidence/reuse.py",
+      "sha256": "276643d171448caefd3d9fb7e3cd41137184b3b206bfb68d6183ffadaaa99824"
+    }
+  ],
+  "limits": [
+    "Current software is implemented; broad accuracy on new quotations and replies remains unmeasured.",
+    "Existing closed experiments and unknown usage are preserved; no allowance reset, unseen evaluation acquisition, supplier action, purchase, new target-model deployment, PDF generation or faculty-acceptance claim.",
+    "This receipt records source checks before merge; the current HTML has separate merge and normal-app activation receipts."
+  ]
+}

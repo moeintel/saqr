@@ -129,10 +129,10 @@ def test_upload_analyse_review_record_is_versioned_and_idempotent(tmp_path):
     first=client.post(base+'/agents/comparison/analyses',json=payload)
     assert first.status_code == 201,first.text
     analysis=first.json()
-    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v2'", (base.split('/')[-1],))
+    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v3-shared-pages'", (base.split('/')[-1],))
     assert len(calls) == 1 and calls[0]['status'] == 'succeeded'
     assert client.post(base+'/agents/comparison/analyses',json=payload).json()['id'] == analysis['id']
-    assert len(client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v2'", (base.split('/')[-1],))) == 1
+    assert len(client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v3-shared-pages'", (base.split('/')[-1],))) == 1
     record={'offer':analysis['body']['offer'],'review_note':'Reviewed quantities and unresolved conditions'}
     response=client.post(base+f"/agent-analyses/{analysis['id']}/record",json=record)
     assert response.status_code == 201,response.text
@@ -323,7 +323,7 @@ def test_unsupported_model_source_is_not_saved(tmp_path):
     client=make_client(tmp_path,raw);base,payload=prepare(client)
     assert client.post(base+'/agents/comparison/analyses',json=payload).status_code == 409
     assert client.get(base).json()['agent_analyses'] == []
-    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v2'", (base.split('/')[-1],))
+    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v3-shared-pages'", (base.split('/')[-1],))
     assert len(calls) == 1 and calls[0]['status'] == 'failed'
 
 def test_research_records_exact_search_and_preserves_discovery_boundary(tmp_path):

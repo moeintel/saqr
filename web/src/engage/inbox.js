@@ -1,6 +1,6 @@
 import {renderChatChoices} from '../agents/conversation.js';
 import {escapeHtml as e} from '../comparisons/table.js';
-import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer} from '../cases/reply-offer.js';
+import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer, populateReplyOffer, replyReviewStatus} from '../cases/reply-offer.js';
 import {quotedTotalChange} from '../cases/quotation-revision.js';
 import {supplierThreadParams} from './thread-link.js';
 
@@ -131,7 +131,7 @@ function renderReview(thread, message) {
     <label>Review note (required)<textarea name="note" rows="2" required minlength="3" maxlength="1000"
       aria-describedby="engage-review-error" placeholder="What did you verify or leave open?"></textarea></label>
     <p id="engage-review-error" class="engage-error" role="alert" hidden></p>
-    ${renderReplyOffer(thread.requirements,message)}
+    ${renderReplyOffer(thread.requirements,message,{prepare:true})}
     <div class="engage-card-actions"><button type="button" class="engage-button" data-close-action>Cancel</button>
       <button type="submit" class="engage-button engage-primary">Mark reviewed</button></div>
   </form>`;
@@ -387,6 +387,37 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       body.innerHTML=`<h2 id="engage-history-title">Quotation revisions</h2><p role="alert">${e(error.message)}</p>`;
     }
   }
+  async function prepareReplyOffer(button) {
+    const current=view, thread=current.thread, form=button.form;
+    if (!thread?.can_write||!form) return;
+    const method=form.elements.reply_review_method.value;
+    const identity=`saqr:reply-offer:${thread.case_id}:${form.dataset.message}:${method}`;
+    const status=form.querySelector('[data-reply-offer-status]');
+    const fresh=form.querySelector('[data-new-reply-offer-review]');
+    let key;
+    try {key=sessionStorage.getItem(identity);} catch { /* The form retains its request if storage is unavailable. */ }
+    key=key||form.dataset[`reviewKey${method}`]||crypto.randomUUID();
+    if(button===fresh) key=crypto.randomUUID();
+    form.dataset[`reviewKey${method}`]=key;
+    try {sessionStorage.setItem(identity,key);} catch { /* Never repeat implicitly after a failed request. */ }
+    const controls=[...root.querySelectorAll('button,input,textarea,select')].filter(control=>!control.disabled);
+    busy(true);form.setAttribute('aria-busy','true');controls.forEach(control=>{control.disabled=true;});
+    status.textContent='Preparing source-linked offer facts…';
+    try {
+      const review=await api.prepareReplyOffer(thread.case_id,form.dataset.message,{request_key:key,method});
+      if(view!==current||!form.isConnected) return;
+      if(!review.current||!review.body) throw new Error(review.notice||'This offer review is no longer current.');
+      if(review.requirement_version!==thread.requirement_version) throw new Error('Case requirements changed. Refresh the conversation before reviewing this offer.');
+      populateReplyOffer(form,review.body.offer);
+      status.textContent=replyReviewStatus(review,method);
+      fresh.hidden=false;
+    } catch(error) {
+      if(view===current&&form.isConnected){status.textContent=error.message;fresh.hidden=false;}
+    } finally {
+      busy(false);form.removeAttribute('aria-busy');
+      controls.forEach(control=>{if(control.isConnected)control.disabled=false;});
+    }
+  }
   root.addEventListener('click',event=>{
     if (!view) return;
     if (busy()) { if (event.target.closest('a')) event.preventDefault(); return; }
@@ -405,6 +436,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
     }
     const button=event.target.closest('button');
     if (!button) return;
+    if(button.matches('[data-prepare-reply-offer],[data-new-reply-offer-review]')) return prepareReplyOffer(button);
     const {thread,review:reviewId,localFolder,editDraft}=button.dataset;
     if (thread) return select(view.items.find(row=>row.id===thread));
     if (localFolder) return folder(localFolder);

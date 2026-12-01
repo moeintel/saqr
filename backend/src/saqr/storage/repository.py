@@ -1818,6 +1818,50 @@ class CaseRepository:
             return {key:value for key,value in {**origin, 'requirement_version':case['active_requirement_version']}.items() if key != 'pages'}
         return None
 
+    def verified_document_pages(self, case_id, document_id):
+        """Verify each native representation against its exact original, for review.
+
+        Ordinary and positioned text need not equal each other. Financial use
+        still requires their separate existing reconciliation and source controls.
+        """
+        from saqr.integrations.documents.parser import extract_pages, extract_text
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from pypdf.errors import PdfReadError
+        from zipfile import BadZipFile
+        from xml.etree.ElementTree import ParseError
+        self.require_result_read(case_id)
+        self.require_case(case_id)
+        doc = self.database.fetch_one('SELECT * FROM documents WHERE id=? AND case_id=?', (document_id, case_id))
+        if not doc or doc['extraction_status'] != 'extracted':
+            return None
+        if doc.get('supplier_id'):
+            self.require_supplier(case_id, doc['supplier_id'])
+        try:
+            source = Path(doc['storage_path'])
+            if source.is_symlink() or source.resolve().parent.name != case_id or not source.name.startswith(document_id+'-'):
+                return None
+            with source.open('rb') as stream:
+                raw = stream.read(25*1024*1024+1)
+            if len(raw) > 25*1024*1024 or hashlib.sha256(raw).hexdigest() != doc['sha256']:
+                return None
+            with TemporaryDirectory(prefix='saqr-document-source-') as folder:
+                snapshot = Path(folder)/('source'+source.suffix)
+                snapshot.write_bytes(raw)
+                snapshot.chmod(0o600)
+                pages = extract_pages(snapshot, doc['media_type'])
+                text = '\n\n'.join(p['text'] for p in pages) if source.suffix.lower()=='.xlsx' else extract_text(snapshot, doc['media_type'])
+            retained = read_json(doc['pages_json'], [])
+            if (not pages or not text.strip() or text.split() != doc['extracted_text'].split() or len(pages) != len(retained)
+                    or any(str(a['page']) != str(b['page']) or a['text'].split() != b['text'].split()
+                           or a.get('rows', []) != b.get('rows', [])
+                           for a,b in zip(pages,retained))):
+                return None
+        except (OSError, ValueError, TypeError, KeyError, EOFError, IndexError, PdfReadError, BadZipFile, ParseError):
+            return None
+        self.require_result_read(case_id)
+        return retained
+
     def financial_source_contexts(self, case_id, *, as_of=None, document_id=None):
         """Current native origins for generic commercial financial use, never DTO attestations.
 
@@ -1829,12 +1873,6 @@ class CaseRepository:
         from saqr.contracts.money import selected_amount
         from saqr.language.extraction.commercial import validate_sources
         from saqr.agents.commercial_analysis import verified_offer_source
-        from saqr.integrations.documents.parser import extract_pages, extract_text
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        from pypdf.errors import PdfReadError
-        from zipfile import BadZipFile
-        from xml.etree.ElementTree import ParseError
         self.require_result_read(case_id)
         case = self.require_case(case_id)
         components = {c['key']:c for c in (case['completion'].get('tco') or {}).get('components', [])}
@@ -1845,38 +1883,10 @@ class CaseRepository:
         def original_matches(origin):
             ident = origin.get('document_id')
             if not ident:
-                return bool(origin.get('message_id'))  # Full reviewed native body, already audit-bound.
-            if ident in checked_documents:
-                return checked_documents[ident]
-            checked_documents[ident] = False
-            doc = self.database.fetch_one('SELECT * FROM documents WHERE id=? AND case_id=?', (ident, case_id))
-            try:
-                source = Path(doc['storage_path'])
-                if source.is_symlink() or source.resolve().parent.name != case_id or not source.name.startswith(ident+'-'):
-                    return False
-                with source.open('rb') as stream:
-                    raw = stream.read(25*1024*1024+1)
-                if len(raw) > 25*1024*1024 or hashlib.sha256(raw).hexdigest() != doc['sha256']:
-                    return False
-                # Parse the exact hash-bound bytes, not a file that can change
-                # between hashing and extraction. The private scratch copy is
-                # removed; no retained source or extraction is rewritten.
-                with TemporaryDirectory(prefix='saqr-financial-source-') as folder:
-                    snapshot = Path(folder)/('source'+source.suffix)
-                    snapshot.write_bytes(raw)
-                    snapshot.chmod(0o600)
-                    pages = extract_pages(snapshot, doc['media_type'])
-                    text = '\n\n'.join(p['text'] for p in pages) if source.suffix.lower()=='.xlsx' else extract_text(snapshot, doc['media_type'])
-                retained = read_json(doc['pages_json'], [])
-                if (text.split() != doc['extracted_text'].split() or len(pages) != len(retained)
-                        or any(str(a['page']) != str(b['page']) or a['text'].split() != b['text'].split()
-                               or a.get('rows', []) != b.get('rows', [])
-                               for a,b in zip(pages,retained))):
-                    return False
-                checked_documents[ident] = True
-            except (OSError, ValueError, TypeError, KeyError, EOFError, IndexError, PdfReadError, BadZipFile, ParseError):
-                return False
-            return True
+                return bool(origin.get('message_id'))
+            if ident not in checked_documents:
+                checked_documents[ident] = self.verified_document_pages(case_id, ident) is not None
+            return checked_documents[ident]
 
         with self.database.read_snapshot():
             requirements = next((v['requirements'] for v in self.requirement_versions(case_id)
@@ -2442,7 +2452,7 @@ class CaseRepository:
             inputs['generic_financial_evidence'] = json_digest([e for e in evidence
                 if e['claim_type'] == 'commercial_benchmark' or e['claim_key'] in cost_keys])
         if any(quote.get('commercial') for quote in quotes):
-            inputs['commercial_controls_revision'] = '2026-11-30-quotation-source-reading-r17'
+            inputs['commercial_controls_revision'] = '2026-12-01-native-pdf-money-reading-r21'
             inputs['quotation_source_contexts'] = json_digest(self.financial_source_contexts(case_id, as_of=as_of))
             inputs['quotation_payloads'] = json_digest(quotes)
         # Never revive old work when an amendment restores the same authority values.

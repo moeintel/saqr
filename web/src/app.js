@@ -3272,6 +3272,8 @@ function saveOfferReviewAttempt(caseId, attempt) {
 function showOfferReviewAttempt(form) {
   form.querySelector("[data-new-offer-review]").hidden = false;
   form.querySelector("[data-offer-review-status]").textContent = "Review offer retries the same review. To change its inputs or run it again, choose Start a new review.";
+  const link=form.querySelector('[data-offer-diagnostic]');
+  if(link){const attempt=loadOfferReviewAttempt(state.current.id);link.hidden=!attempt?.inputs.retain_diagnostics;link.href=`/api/cases/${encodeURIComponent(state.current.id)}/agent-analysis-requests/${encodeURIComponent(attempt?.request_key||'')}`;}
 }
 function restoreOfferReviewForm() {
   const form = $("agent-document-form");
@@ -3283,6 +3285,8 @@ function restoreOfferReviewForm() {
     for (const option of form.elements.document_id.options) option.disabled = Boolean(option.dataset.owner && option.dataset.owner !== attempt.inputs.supplier_id);
     form.elements.document_id.value = attempt.inputs.document_id;
     form.elements.instruction.value = attempt.inputs.instruction;
+    if(form.elements.method)form.elements.method.value=attempt.inputs.method||'ai';
+    if(form.elements.retain_diagnostics)form.elements.retain_diagnostics.checked=Boolean(attempt.inputs.retain_diagnostics);
     showOfferReviewAttempt(form);
   } catch (error) {
     form.querySelector("[data-new-offer-review]").hidden = false;
@@ -3451,6 +3455,8 @@ async function contentSubmit(event) {
       catch (error) { if (!fresh) throw error; attempt = {}; }
       if (fresh && attempt && !window.confirm("Start another review? Check the saved reviews first. The earlier review may have already used the model. A new review may add cost.")) return;
       const inputs = {supplier_id:data.get("supplier_id"), document_id:data.get("document_id"), instruction:data.get("instruction") || ""};
+      if(data.get('method')==='deterministic')inputs.method='deterministic';
+      if(data.get('retain_diagnostics')&&inputs.method!=='deterministic')inputs.retain_diagnostics=true;
       if (attempt && !fresh && (data.get("file")?.size || JSON.stringify(attempt.inputs) !== JSON.stringify(inputs))) {
         throw new Error("This review has retained inputs. Retry those inputs, or choose Start a new review for your changes.");
       }
@@ -3475,7 +3481,7 @@ async function contentSubmit(event) {
       }
       if (!documentId) throw new Error("Upload an offer or choose a saved document.");
       if (!attempt || fresh) {
-        attempt = {request_key:`analysis-${crypto.randomUUID()}`, inputs:{supplier_id:supplierId, document_id:documentId, instruction:inputs.instruction}};
+        attempt = {request_key:`analysis-${crypto.randomUUID()}`, inputs:{...inputs,supplier_id:supplierId, document_id:documentId}};
         saveOfferReviewAttempt(id, attempt);
       }
       showOfferReviewAttempt(form);

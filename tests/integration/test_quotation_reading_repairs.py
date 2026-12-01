@@ -38,7 +38,7 @@ def test_previous_reading_revision_is_stale_without_rewriting_saved_history(clie
     original=storage.json_digest
     def predecessor(value):
         if isinstance(value,dict) and 'commercial_controls_revision' in value:
-            value={**value,'commercial_controls_revision':'2026-11-25-ordinary-quotation-applicability-r16'}
+            value={**value,'commercial_controls_revision':'2026-11-30-quotation-source-reading-r17'}
         return original(value)
     with monkeypatch.context() as changed:
         changed.setattr(storage,'json_digest',predecessor)

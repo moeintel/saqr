@@ -514,6 +514,7 @@ class OpenAICompatibleProvider:
             capture_observation(failed=True)
             raise error from exc
 
+        content = None
         try:
             choice = payload["choices"][0]
             if (self._observed_brief_preparation_request(request) or self._lead_request(request)) and (len(payload['choices'])!=1
@@ -597,6 +598,10 @@ class OpenAICompatibleProvider:
             error.attribution['response_schema_failed']=True
             from saqr.model_service.validation import schema_diagnostic
             error.attribution['validation_detail']=schema_diagnostic(exc)
+            # Ephemeral structured evidence, never accounting attribution or a
+            # successful response. Only an opted-in case workflow may retain it.
+            if request.task in {'commercial_extraction','commercial_review'} and isinstance(content,dict):
+                error.rejected_content=content
             raise error from exc
         except (KeyError, IndexError, TypeError, AttributeError, ValueError) as exc:
             raise failure("Configured model returned malformed structured output") from exc

@@ -57,6 +57,7 @@ def strict_packet_schema(node, *, research_draft=False):
 class OpenAIProvider(OpenAICompatibleProvider):
     strict_json_responses = True
     brief_preparation_passage_selection = True
+    commercial_source_selection = True
 
     def __init__(self, *, base_url, api_key, model_id=MODEL_ID):
         endpoint = urlsplit(base_url)
@@ -138,7 +139,8 @@ class OpenAIProvider(OpenAICompatibleProvider):
         research_intake = self._research_intake_schema_request(request)
         research_review = request.task == 'research_review' and request.prompt_version in KEYED_RESEARCH_REVIEW_VERSIONS
         research_draft = request.task == 'research_plan' and request.prompt_version in FLAT_RESEARCH_DRAFT_VERSIONS
-        if packet or research_intake or research_review or research_draft:
+        commercial_selection = request.task=='commercial_extraction' and request.prompt_version=='commercial-source-selection-v1'
+        if packet or research_intake or research_review or research_draft or commercial_selection:
             if packet and (request.task != 'intake' or request.capability != 'brief'):
                 raise ModelUnavailable('Strict packet output belongs to Brief intake only',attribution={'not_sent':True})
             try:
