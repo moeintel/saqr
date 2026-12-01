@@ -41,10 +41,11 @@ export function handleReplyOfferClick(event) {
 
 export function renderReplyOffer(requirements, messageId, {prepare=false}={}) {
   const offerId = `reply-offer-${e(messageId)}`, evidenceId = `${offerId}-evidence`;
-  return `${prepare?`<div class="comparison-actions"><label>Offer review method<select name="reply_review_method"><option value="ai">AI-assisted · buyer review required</option><option value="deterministic">Deterministic fallback · no AI call</option></select></label>
-    <button type="button" class="button button-secondary" data-prepare-reply-offer>Prepare offer review</button>
-    <button type="button" class="text-button" data-new-reply-offer-review hidden>Start a new offer review</button></div>
+  return `${prepare?`<div class="comparison-actions"><label>Reply review method<select name="reply_review_method"><option value="ai">AI-assisted · buyer review required</option><option value="deterministic">Deterministic fallback · no AI call</option></select></label>
+    <button type="button" class="button button-secondary" data-prepare-reply-offer>Prepare reply review</button>
+    <button type="button" class="text-button" data-new-reply-offer-review hidden>Start a new reply review</button></div>
     <p data-reply-offer-status role="status" aria-live="polite"></p>`:''}
+    <section data-reply-interpretation hidden aria-label="Proposed reply interpretation"></section>
     <button type="button" class="button button-secondary" data-reply-section aria-expanded="false" aria-controls="${offerId}">Review an itemized offer</button>
     <section id="${offerId}" hidden>
     <ul data-reply-offer-issues aria-label="Unresolved offer details"></ul>
@@ -92,16 +93,33 @@ export function populateReplyOffer(form, offer) {
     rows.append(row);
   }
   const opener=form.querySelector('[data-reply-section]');
-  const panel=form.querySelector(`#${opener.getAttribute('aria-controls')}`);panel.hidden=false;opener.setAttribute('aria-expanded','true');
+  const panel=form.querySelector(`#${opener.getAttribute('aria-controls')}`);panel.hidden=!offer.lines.length;opener.setAttribute('aria-expanded',String(!panel.hidden));
   form.dispatchEvent(new Event('input',{bubbles:true}));
 }
 
 export function replyReviewStatus(review,method) {
-  if(!review.body.offer.lines.length) return 'No priced lines were verified. Review the complete reply and enter supported price facts before saving an offer.';
+  if(!review.body.offer?.lines.length) return review.body.interpretation
+    ? 'Review the proposed reply type, exact changed terms and supplier questions against the original. No offer or requirement was changed. Record any material changes before marking the reply reviewed.'
+    : (method==='deterministic'?'No AI call was made. ':'AI could not supply a verified interpretation. ')+
+      'No priced lines were verified and the reply type is unclassified. Review the complete reply manually; no case fact was changed.';
   const prefix=method==='deterministic'?'Deterministic draft ready. No AI call was made. '
     :review.model?.provider==='deterministic_table_extraction'?'AI review did not supply a verified draft. The deterministic result is shown. '
     :'AI-assisted draft ready. ';
-  return prefix+'Review the copied facts, complete source passages and unresolved terms. Add your note, then save the reviewed offer.';
+  return prefix+(!review.body.interpretation?'This review contains offer facts only; the reply type is not classified. ':'')+
+    'Review the copied facts, complete source passages and unresolved terms. Add your note, then save the reviewed offer.';
+}
+
+export function populateReplyInterpretation(form, interpretation) {
+  const host=form.querySelector('[data-reply-interpretation]');host.replaceChildren();host.hidden=!interpretation;
+  if(!interpretation)return;
+  const kinds={acknowledgement:'Acknowledgement',decline:'Decline',clarification:'Clarification',quotation:'Quotation',revised_offer:'Revised offer',counteroffer:'Counteroffer',other:'Other reply'};
+  const add=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;host.append(el);};
+  add('p','Proposed reply type: '+kinds[interpretation.kind]+' · buyer review required');
+  add('blockquote',interpretation.basis.excerpt);
+  if(interpretation.changed_terms.length)add('p','Stated or proposed terms in this reply. This draft does not establish differences from an earlier offer.');
+  for(const term of interpretation.changed_terms)add('p',term.category+': '+term.text);
+  for(const item of interpretation.questions){add('p','Suggested supplier question: '+item.question);add('blockquote',item.source.excerpt);}
+  add('p','Draft interpretation only. Save a reviewed offer revision or update the case evidence when needed. Marking the reply reviewed does not apply these proposed terms or send a supplier message.');
 }
 
 export function itemizedReplyOffer(form, supplierId, version) {

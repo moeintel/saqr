@@ -188,6 +188,10 @@ class AccountedModelService:
         return None
 
     @property
+    def reply_source_selection(self):
+        return getattr(self._provider,'reply_source_selection',False) is True
+
+    @property
     def research_protocol(self):
         """Measured provider protocol; workflows never inspect model-family IDs."""
         return dict(getattr(self._provider,'research_protocol',{})) if self.kind=='live' else {}

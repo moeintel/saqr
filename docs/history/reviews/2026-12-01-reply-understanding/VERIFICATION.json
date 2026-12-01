@@ -1,0 +1,155 @@
+{
+  "status": "verified-source-before-merge",
+  "verified_at_madrid": "2026-12-01T08:39:52.792308+01:00",
+  "baseline_main": "7ea78553a95493b9b2f93b6d615717f36bdd829e",
+  "authority": "User asked to fix all partials within the locked architecture, self-audit, test and update HTML; final audit identified the remaining broader reply-draft gap.",
+  "scope": "One existing Supplier Engagement clarification request proposes reply type, source-copied stated/proposed terms, supplier questions and optional native offer selections. Existing buyer actions alone apply material case changes and quotations.",
+  "test_summary": {
+    "status": "passed",
+    "backend_collected_cases": 4741,
+    "backend_passed": 4739,
+    "backend_skipped": 2,
+    "backend_files": 248,
+    "complete_unique_node_coverage": true,
+    "missing_cases": 0,
+    "unresolved_failures": 0,
+    "coverage_method": "Four fresh disjoint groups of the complete final backend suite. Unique test IDs reconciled against a fresh collection of the same final source; no duplicate test counting.",
+    "backend_reports": [
+      "reply-final-backend-group-1.xml",
+      "reply-final-backend-group-2.xml",
+      "reply-final-backend-group-3.xml",
+      "reply-final-backend-group-4.xml"
+    ],
+    "frontend_passed": 1454,
+    "web_syntax_and_build": true,
+    "protected_authority_files_exact": 21,
+    "proposal_or_architecture_change": false,
+    "independent_quality_result": false
+  },
+  "actual_app": {
+    "kind": "Authored source packets and replay provider; software behaviour only",
+    "reply_types_checked_in_UI": [
+      {
+        "kind": "decline",
+        "buyer_reviewed": true,
+        "latest_quote_revision": 2
+      },
+      {
+        "kind": "clarification",
+        "buyer_reviewed": true,
+        "latest_quote_revision": 2
+      },
+      {
+        "kind": "counteroffer",
+        "buyer_reviewed": true,
+        "latest_quote_revision": 3
+      }
+    ],
+    "replay_calls": 3,
+    "one_request_per_reply": true,
+    "external_provider_calls": 0,
+    "supplier_actions": 0,
+    "financial_authority_from_classification": false,
+    "independent_quality": false
+  },
+  "protected_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "ce7350b2f10e9f8cb9d2daf5c50456aee8b476b1a48aec2aab44d8f38f035691"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "3627b4440338bff4f259af6039859bb0c959e17dfdd4856241acf820727e12c8"
+    },
+    {
+      "path": "backend/uv.lock",
+      "sha256": "0e519955b488a37ddeb518c8173b890aa80c9355322bc56f3be140f6b8232f04"
+    },
+    {
+      "path": "backend/src/saqr/contracts/agent_roles.json",
+      "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac"
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "sha256": "8646a1b791b1181ba9d969543dd03f62b7ebcecfcf41843c40ed5f0d8a4129a5"
+    },
+    {
+      "path": "backend/src/saqr/contracts/directory.py",
+      "sha256": "2f246aad94f50582fa405f10529e9f56fbdd4fe8e8aec121fddf801ce44f516e"
+    },
+    {
+      "path": "backend/src/saqr/contracts/money.py",
+      "sha256": "2c78bf82806bc5979fbd2129e7a31504337533d298278737e8abfe9508f6a23b"
+    },
+    {
+      "path": "backend/src/saqr/language/retrieval/baselines.py",
+      "sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8"
+    },
+    {
+      "path": "config/current-scope.json",
+      "sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998"
+    },
+    {
+      "path": "config/retrieval.example.json",
+      "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199"
+    },
+    {
+      "path": "config/reranking.example.json",
+      "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+    },
+    {
+      "path": "config/reranking-tinybert.example.json",
+      "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1"
+    },
+    {
+      "path": "brand/BRAND_LOCK.json",
+      "sha256": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3"
+    },
+    {
+      "path": "docs/design/architecture-style/STYLE_LOCK.json",
+      "sha256": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae"
+    },
+    {
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+    },
+    {
+      "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+      "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb"
+    },
+    {
+      "path": "docs/governance/fall-2026-final/SOURCE_LOCK.json",
+      "sha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33"
+    },
+    {
+      "path": "docs/journey-map/map.svg",
+      "sha256": "d3573162c24ce96d9724de664872d6e936bf5b604ea043b96f4e0da75a1b4af9"
+    },
+    {
+      "path": "evaluations/nlp/protocol.json",
+      "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
+    },
+    {
+      "path": "tests/unit/test_document_pages.py",
+      "sha256": "41f4a2331b2e1ed8c5165772afd27eb7df09e40587c43cb91f24442cf8ada023"
+    },
+    {
+      "path": "backend/src/saqr/evidence/reuse.py",
+      "sha256": "276643d171448caefd3d9fb7e3cd41137184b3b206bfb68d6183ffadaaa99824"
+    }
+  ],
+  "architecture_changed": false,
+  "role_contract_changed": false,
+  "financial_contract_changed": false,
+  "schema_migration_added": false,
+  "proposal_or_study_changed": false,
+  "new_external_provider_calls": 0,
+  "old_results_relabelled": false,
+  "independent_quality_result": false,
+  "limits": [
+    "The contract and authored software scenarios are implemented; independent accuracy on real new replies is not measured.",
+    "Draft labels/terms are advisory, not accepted case facts. Marking a reply reviewed does not apply the proposed terms.",
+    "Receiving-service consent for clarification, current source rights, native case allowance, shared accounting and buyer authority remain required.",
+    "All original quotation runs, failures, charges, raw sources, private permissions and native operating boundaries remain preserved."
+  ]
+}

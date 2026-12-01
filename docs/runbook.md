@@ -1,5 +1,13 @@
 # Saqr operating and recovery runbook
 
+## Reviewing reply types and changed terms · 1 December 2026
+
+In **Engage → Review reply**, select **Prepare reply review**. On the reviewed OpenAI adapter, one source-bound draft proposes the reply type, changed price/quantity/delivery/payment/scope/validity passages, supplier questions and optional priced offer. Review every proposed interpretation against the complete original. A classification is not supplier acceptance, qualification or a buyer decision.
+
+Current exact-source/use/receiver consent must include the existing **clarification** task; approval for quotation extraction alone does not grant it. Native allowance and accounting still apply. The explicit no-AI choice makes no model request and leaves the reply type unclassified. If AI cannot produce a verified draft, the local result remains labelled separately. Retained work is reused by its original key; a deliberate new review is required for new work. Never reopen an old paid request or uncertain reservation.
+
+Record material changes in the case before closing the reply. A priced revision uses **Save reviewed offer** and a buyer note. For other replies, use current evidence/requirement/supplier controls where needed, then mark the message reviewed with a note. Marking it reviewed does not apply the draft terms or send a supplier message. No source fact or financial authority is inferred from a reply-type label. Independent accuracy and real purchasing benefit remain open; the three-call quotation experiment remains closed and unchanged.
+
 ## Reviewing offers and saved replies · 1 December 2026
 
 Use **Commercial Intelligence → Review an offer** for an uploaded original, or **Engage → Review reply → Prepare offer review** for a saved inbound supplier reply. Choose AI-assisted review or **Deterministic fallback · no AI call**. AI still requires current exact-source/use/receiver permission, case limits and shared Model Service accounting. The fallback makes no provider request; limited format coverage and HOLD remain explicit.

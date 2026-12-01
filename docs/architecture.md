@@ -1,5 +1,15 @@
 # Saqr architecture
 
+## Structured supplier-reply drafts · 1 December 2026
+
+The existing Supplier Engagement role can now propose acknowledgements, declines, clarifications, quotations, revised offers, counteroffers and other replies from one complete saved inbound message. This completes the advisory reply-draft contract; independent accuracy is still unmeasured. The reviewed OpenAI adapter opts into `reply-understanding-v1-source-selection` through the same shared Model Service and existing `clarification` task / `outreach` capability. Other adapters keep their prior offer-review contract.
+
+1. **Read the saved original.** Current case/supplier access, message identity/subject/body, requirements, source and runtime controls bind the retained review.
+2. **Propose a source-bound interpretation.** One model request selects the reply type, supporting original spans, changed-term categories, supplier questions and optional offer selections. Native code copies the exact words/numbers and validates the unchanged commercial contract. No separate commercial model call, keyword classifier, inferred scalar or fuzzy reference repair is introduced.
+3. **Buyer reviews and records.** The draft remains advisory in the existing SQLite reply-review ledger. It changes no requirement, qualification, quotation, message or purchasing authority. The buyer must record material changes using existing case/evidence/offer actions; marking a reply reviewed does not apply the proposed terms. The original message stays awaiting review until the explicit buyer action.
+
+AI requires current permission for the saved source and receiving service under the existing `clarification` task, plus current allowance/accounting. Failure can return the explicit local fallback with no inferred reply type. Failed or uncertain attempts retain their original accounting; no hidden retry. Existing saved request keys reuse retained results without being reprocessed into the new format. No schema migration, role/financial contract, proposal, frozen study, retrieval setting or autonomous action changes.
+
 ## Offer and saved-reply understanding · 1 December 2026
 
 The current source extends the existing Commercial Intelligence extraction path. For non-tabular offers, the reviewed OpenAI adapter opts into `commercial-source-selection-v1`: the model selects existing source blocks and number positions; native code copies exact supplier values and citations. Both methods retain the same complete original pages and row/cell structure. Existing explicit tables still use deterministic extraction plus model questions. Other adapters keep their existing contract. No supplier price, currency, unit, package allocation or payable total is invented to satisfy the output shape.

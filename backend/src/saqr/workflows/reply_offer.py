@@ -4,6 +4,7 @@ from saqr.storage.repository import new_id
 from saqr.language.extraction.commercial import extract_offer,extract_table_offer,validate_sources
 from saqr.agents.commercial_analysis import analyse_offer
 from saqr.workflows.agent_documents import _record_model_call
+from saqr.model_service.service import accounted_model
 
 
 def message(repository,case_id,message_id):
@@ -62,9 +63,13 @@ def prepare(repository,model,case_id,message_id,payload):
     attribution={}
     try:
         pages=[{'page':1,'text':source['body'],'rows':[]}]
+        interpretation=None
         if method=='deterministic':
             offer=extract_table_offer(pages);validate_sources(offer,pages)
             attribution={'provider':'deterministic_table_extraction','not_sent':True,'fact_method':'explicit_table'}
+        elif getattr(accounted_model(model,repository),'reply_source_selection',False):
+            from saqr.language.extraction.reply import extract
+            interpretation,offer,attribution=extract(model,pages,case_id,repository=repository,operation_key='reply-offer:'+key)
         else:
             offer,attribution=extract_offer(model,pages,case_id,repository=repository,operation_key='reply-offer:'+key,
                 requirements=repository.requirement_versions(case_id)[-1]['requirements'])
@@ -73,7 +78,8 @@ def prepare(repository,model,case_id,message_id,payload):
             _record_model_call(repository,case_id,failed,'failed',failed['error'],model=model)
         _record_model_call(repository,case_id,attribution,
             'fallback' if attribution['provider']=='deterministic_table_extraction' else 'succeeded',model=model)
-        result={'offer':offer.model_dump(),'assessment':analyse_offer(offer,source_context={}),
+        result={'offer':offer.model_dump() if offer else None,'assessment':analyse_offer(offer,source_context={}) if offer else None,
+            'interpretation':interpretation,
             'source_message_id':message_id,'source_sha256':sha}
         with repository.database.transaction() as con,repository.database.bind_reads(con):
             repository.require_result_publication(case_id,con)

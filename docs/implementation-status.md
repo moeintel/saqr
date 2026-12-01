@@ -1,5 +1,13 @@
 # Saqr implementation status
 
+## Supplier-reply interpretation follow-up · 1 December 2026
+
+**Advisory contract implemented; independent accuracy remains open.** Final HTML audit found that offer-bearing replies were supported but broader reply types remained manual. The follow-up adds source-bound acknowledgement, decline, clarification, quotation, revised-offer, counteroffer and other-reply drafts through the existing Supplier Engagement role and shared Model Service. One `clarification` request selects original spans, changed terms, supplier questions and an optional native offer selection. No model-generated numeric fact, extra commercial model pass or automatic case/action update is introduced.
+
+The existing SQLite reply-review body stores the advisory interpretation; no migration is added. Exact source/context/requirement and late access guards remain. Priced revisions still require the buyer to review and record the offer; other proposed terms require existing case/evidence actions. A local fallback leaves reply type unclassified. Old retained requests are never silently reinterpreted. The frozen role, financial, proposal/study and retrieval contracts remain unchanged.
+
+Authored packet, replay-provider and UI checks establish software behaviour only. The new reply protocol has no independent real-reply quality result and uses no additional external model call in this follow-up. Final complete-suite, actual-app, merge and activation receipts are kept in the current HTML record. The earlier three-known-quotation result below remains two accepted native drafts, one rejection, zero retries and AED 0.08044350 settled; later software repairs do not relabel that result.
+
 ## Offer and saved-reply understanding repair · 1 December 2026
 
 **Implemented source change; measured checks and publication are recorded separately.** This repair builds on merged main `386c921050d50850a75d713b1a811822bc7c2eeb` and the preceding quotation-diagnostics candidate. It replaces free-form fact regeneration for non-tabular offers on the reviewed OpenAI adapter with exact native source selection. Models select source blocks/number positions; code copies values, preserves complete governing clauses and validates the existing commercial contract. Explicit tables retain the existing deterministic facts plus bounded model questions.
