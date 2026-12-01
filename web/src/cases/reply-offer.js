@@ -5,9 +5,11 @@ const select = (name, label, options) => `<label>${label}<select name="${name}">
 const source = field('excerpt', 'Exact line from reply');
 const group = (type, title, inputs) => `<fieldset data-offer-row="${type}"><legend>${title}</legend><div class="form-grid">${inputs}</div><button type="button" class="text-button" data-remove-reply-row>Remove ${title.toLowerCase()}</button></fieldset>`;
 const line = group('line', 'Price line', field('description', 'Description') +
-  select('rate_basis', 'Charging basis', [['quantity','Quantity × rate'],['fixed','Fixed amount'],['quantity_duration','Quantity × duration × rate'],['unknown','Unresolved']]) +
+  '<input type="hidden" name="line_id"><input type="hidden" name="parent_id"><input type="hidden" name="category"><input type="hidden" name="allowance">'+
+  select('rate_basis', 'Charging basis', [['quantity','Quantity × rate'],['fixed','Fixed amount'],['quantity_duration','Quantity × duration × rate'],['component','Included component'],['unknown','Unresolved']]) +
   field('quantity','Quantity') + field('duration','Duration') + field('unit','Stated unit') + field('unit_rate','Rate') + field('quoted_total','Stated line total') + source);
 const charge = group('charge', 'Charge', select('kind','Type',[['tax','VAT or tax'],['fee','Fee'],['discount','Discount']]) +
+  '<input type="hidden" name="base_status"><input type="hidden" name="description">'+
   field('amount','Fixed amount') + field('percent','Percent') +
   select('base','Stated percentage basis',[['unknown','Unknown or fixed amount'],['subtotal','Subtotal'],['subtotal_plus_fees','Subtotal plus fees']]) + source);
 const condition = group('condition', 'Condition', select('kind','Type',[
@@ -37,10 +39,16 @@ export function handleReplyOfferClick(event) {
   form.dispatchEvent(new Event('input',{bubbles:true}));
 }
 
-export function renderReplyOffer(requirements, messageId) {
+export function renderReplyOffer(requirements, messageId, {prepare=false}={}) {
   const offerId = `reply-offer-${e(messageId)}`, evidenceId = `${offerId}-evidence`;
-  return `<button type="button" class="button button-secondary" data-reply-section aria-expanded="false" aria-controls="${offerId}">Review an itemized offer</button>
+  return `${prepare?`<div class="comparison-actions"><label>Offer review method<select name="reply_review_method"><option value="ai">AI-assisted · buyer review required</option><option value="deterministic">Deterministic fallback · no AI call</option></select></label>
+    <button type="button" class="button button-secondary" data-prepare-reply-offer>Prepare offer review</button>
+    <button type="button" class="text-button" data-new-reply-offer-review hidden>Start a new offer review</button></div>
+    <p data-reply-offer-status role="status" aria-live="polite"></p>`:''}
+    <button type="button" class="button button-secondary" data-reply-section aria-expanded="false" aria-controls="${offerId}">Review an itemized offer</button>
     <section id="${offerId}" hidden>
+    <ul data-reply-offer-issues aria-label="Unresolved offer details"></ul>
+    <section data-reply-offer-questions hidden><p>Suggested buyer questions</p><ul></ul></section>
     <p>Copy complete price lines and sentences from the reply above. Leave missing requirements blank.</p>
     <div class="form-grid">${field('offer_currency','Currency code', 'maxlength="3"')}
       ${field('currency_excerpt','Exact currency passage')}
@@ -67,8 +75,37 @@ export function renderReplyOffer(requirements, messageId) {
   </section>`;
 }
 
+export function populateReplyOffer(form, offer) {
+  form.replyOfferDraft=offer;
+  const issues=form.querySelector('[data-reply-offer-issues]');
+  issues.replaceChildren(...(offer.unresolved||[]).map(text=>{const node=document.createElement('li');node.textContent=text;return node;}));
+  const questions=form.querySelector('[data-reply-offer-questions]');questions.hidden=!(offer.observations||[]).length;
+  questions.querySelector('ul').replaceChildren(...(offer.observations||[]).map(item=>{const node=document.createElement('li');node.textContent=item.question+' — '+item.source.excerpt;return node;}));
+  const set=(root,name,value)=>{const input=root.querySelector(`[name="${name}"]`);if(input)input.value=value??'';};
+  for(const [name,value] of Object.entries({offer_currency:offer.currency,currency_excerpt:offer.currency_source?.excerpt,
+    offer_subtotal:offer.quoted_subtotal,offer_grand_total:offer.quoted_grand_total,offer_total_excerpt:offer.total_source?.excerpt}))set(form,name,value);
+  const rows=form.querySelector('[data-reply-offer-rows]');rows.replaceChildren();
+  for(const [type,items] of [['line',offer.lines],['charge',offer.charges],['condition',offer.conditions]])for(const item of items){
+    const row=form.querySelector(`[data-reply-row-template="${type}"]`).content.firstElementChild.cloneNode(true);
+    for(const [key,value] of Object.entries(item))set(row,key==='id'?'line_id':key,value);
+    set(row,'excerpt',item.source?.excerpt);if(type==='condition')set(row,'percent',item.percent);
+    rows.append(row);
+  }
+  const opener=form.querySelector('[data-reply-section]');
+  const panel=form.querySelector(`#${opener.getAttribute('aria-controls')}`);panel.hidden=false;opener.setAttribute('aria-expanded','true');
+  form.dispatchEvent(new Event('input',{bubbles:true}));
+}
+
+export function replyReviewStatus(review,method) {
+  if(!review.body.offer.lines.length) return 'No priced lines were verified. Review the complete reply and enter supported price facts before saving an offer.';
+  const prefix=method==='deterministic'?'Deterministic draft ready. No AI call was made. '
+    :review.model?.provider==='deterministic_table_extraction'?'AI review did not supply a verified draft. The deterministic result is shown. '
+    :'AI-assisted draft ready. ';
+  return prefix+'Review the copied facts, complete source passages and unresolved terms. Add your note, then save the reviewed offer.';
+}
+
 export function itemizedReplyOffer(form, supplierId, version) {
-  const get = (root, name) => root.querySelector(`[name="${name}"]`).value.trim() || null;
+  const get = (root, name) => root.querySelector(`[name="${name}"]`)?.value.trim() || null;
   const citation = excerpt => excerpt ? {page:1, excerpt} : null;
   const lines = [], charges = [], conditions = [];
   for (const row of form.querySelectorAll('[data-offer-row]')) {
@@ -77,13 +114,14 @@ export function itemizedReplyOffer(form, supplierId, version) {
     if (row.dataset.offerRow === 'line') {
       const description = get(row,'description');
       if (!description) throw new Error('Enter a description for each price line.');
-      lines.push({id:`line-${lines.length+1}`,category:description,description,source,
+      lines.push({id:get(row,'line_id')||`line-${lines.length+1}`,...(get(row,'parent_id')?{parent_id:get(row,'parent_id')}:{}),category:get(row,'category')||description,description,source,
         rate_basis:get(row,'rate_basis'),quantity:get(row,'quantity'),duration:get(row,'duration'),
-        unit:get(row,'unit'),unit_rate:get(row,'unit_rate'),quoted_total:get(row,'quoted_total')});
+        unit:get(row,'unit'),unit_rate:get(row,'unit_rate'),quoted_total:get(row,'quoted_total'),
+        ...(get(row,'allowance')==='true'?{allowance:true}:{})});
     } else if (row.dataset.offerRow === 'charge') {
       const kind=get(row,'kind'),base=get(row,'base');
-      charges.push({kind,description:kind,amount:get(row,'amount'),percent:get(row,'percent'),
-        base,base_status:base==='unknown'?'unknown':'stated',source});
+      charges.push({kind,description:get(row,'description')||kind,amount:get(row,'amount'),percent:get(row,'percent'),
+        base,base_status:base==='unknown'?'unknown':get(row,'base_status')||'stated',source});
     } else {
       conditions.push({kind:get(row,'kind'),text:source.excerpt,percent:get(row,'percent'),source});
     }
@@ -93,7 +131,8 @@ export function itemizedReplyOffer(form, supplierId, version) {
   const quotation = {supplier_id:supplierId, commercial:{currency,
     currency_source:citation(get(form,'currency_excerpt')), quoted_subtotal:get(form,'offer_subtotal'),
     quoted_grand_total:get(form,'offer_grand_total'),total_source:citation(get(form,'offer_total_excerpt')),
-    lines,charges,conditions}};
+    lines,charges,conditions,...(form.replyOfferDraft?{unresolved:form.replyOfferDraft.unresolved,
+      observations:form.replyOfferDraft.observations}: {})}};
   const requirement_evidence=[];
   for (const row of form.querySelectorAll('[data-reply-requirement]')) {
     const value=get(row,'requirement_value'),passage=get(row,'requirement_passage');

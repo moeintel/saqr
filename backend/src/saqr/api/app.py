@@ -65,7 +65,7 @@ from saqr.controls.settings import SettingsService
 from saqr.controls.mandate import validate_action
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
 from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
-from saqr.contracts.agent_analysis import AgentAnalysisRunInput
+from saqr.contracts.agent_analysis import AgentAnalysisRunInput, ReplyOfferReviewInput
 from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer, ResearchCollectionRequest
 from saqr.workflows import research_chat, research_online, research_web_search
 from saqr.contracts.supplier_index import CollectionJob, CollectionControl
@@ -1758,6 +1758,16 @@ def create_app(
         )
         background.add_task(workflow.advance, case_id)
         return project_money(repository.get_case_view(case_id), request.headers.get(MONEY_HEADER))
+
+    @app.post('/api/cases/{case_id}/messages/{message_id}/offer-review',status_code=201)
+    def prepare_reply_offer(request: Request,case_id: str,message_id: str,payload: ReplyOfferReviewInput,repository: Repo,workflow: Flow):
+        from saqr.workflows.reply_offer import prepare
+        return project_money(prepare(repository,workflow.model,case_id,message_id,payload.model_dump()),request.headers.get(MONEY_HEADER))
+
+    @app.get('/api/cases/{case_id}/messages/{message_id}/offer-review/{request_key}')
+    def get_reply_offer(request: Request,case_id: str,message_id: str,request_key: str,repository: Repo):
+        from saqr.workflows.reply_offer import read
+        return JSONResponse(read(repository,case_id,message_id,request_key),headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
 
     @app.post("/api/cases/{case_id}/continue", status_code=202)
     def continue_case(request: Request,

@@ -5,7 +5,10 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
+import re
 import zipfile
+from unicodedata import category
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -14,6 +17,30 @@ from pypdf import PdfReader
 
 class UnsupportedDocument(ValueError):
     pass
+
+
+def _money_fragments(cells, ordinary):
+    """Join adjacent printed money only when ordinary extraction proves it too."""
+    output=[];index=0
+    while index<len(cells):
+        first=cells[index];parts=[first];end=index+1
+        text=first['text']
+        if text and category(text[0])=='Sc' and re.fullmatch(r'-?\d[\d.,]*',text[1:]):
+            while end<len(cells):
+                prior,following=parts[-1],cells[end]
+                if (prior.get('_font') is None or prior.get('_font')!=following.get('_font')
+                        or abs(prior['y']-following['y'])>.01
+                        or abs(prior['_end_x']-following['x'])>prior['_tolerance']
+                        or not re.fullmatch(r'[\d.,]+',following['text'])):break
+                parts.append(following);end+=1
+        joined=''.join(part['text'] for part in parts)
+        if len(parts)>1 and re.search(r'(?<![\d.,])'+re.escape(joined)+r'(?![\d.,])',ordinary):
+            output.append({'x':first['x'],'y':first['y'],'text':joined,
+                'fragments':[{k:part[k] for k in ('x','y','text')} for part in parts]})
+            index=end
+        else:
+            output.append({k:first[k] for k in ('x','y','text')});index+=1
+    return output
 
 
 def _check_archive_budget(archive: zipfile.ZipFile) -> None:
@@ -115,7 +142,7 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
                 return all(value >= -1e-7 for value in sides) or all(value <= 1e-7 for value in sides)
 
             state = dict(prefix=identity, clip=(rectangle(page.cropbox, identity),),
-                         graphics=[], rectangles=[], render_mode=0)
+                         graphics=[], rectangles=[], render_mode=0, spacing=(0,0,100))
             invoking_matrix = identity
             form_failures = []
             original_form_reader = page.extract_xform_text
@@ -127,7 +154,7 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
                     prefix = multiply(form.get('/Matrix', identity), invoking_matrix)
                     state = dict(prefix=prefix,
                         clip=parent['clip']+(rectangle(form['/BBox'], prefix),),
-                        graphics=[], rectangles=[], render_mode=parent['render_mode'])
+                        graphics=[], rectangles=[], render_mode=parent['render_mode'],spacing=parent['spacing'])
                     original_form_reader(form, *args, **kwargs)
                 except Exception:
                     # pypdf may catch a form error and continue the outer page.
@@ -145,11 +172,13 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
                 nonlocal invoking_matrix
                 effective = multiply(cm, state['prefix'])
                 if operator == b'q':
-                    state['graphics'].append((state['clip'], state['render_mode']))
+                    state['graphics'].append((state['clip'], state['render_mode'],state['spacing']))
                 elif operator == b'Q' and state['graphics']:
-                    state['clip'], state['render_mode'] = state['graphics'].pop()
+                    state['clip'], state['render_mode'],state['spacing'] = state['graphics'].pop()
                 elif operator == b'Tr':
                     state['render_mode'] = int(args[0])
+                elif operator in {b'Tc',b'Tw',b'Tz'}:
+                    values=list(state['spacing']);values[{b'Tc':0,b'Tw':1,b'Tz':2}[operator]]=float(args[0]);state['spacing']=tuple(values)
                 elif operator == b'Do':
                     invoking_matrix = effective
                 elif operator == b're':
@@ -166,12 +195,26 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
                     for index, line in enumerate(text.splitlines()):
                         x, y = point(0, -index*size, transform)
                         if line.strip() and all(contains(polygon,x,y) for polygon in state['clip']):
-                            cells.append({"x": round(x, 2), "y": round(y, 2), "text": line.strip()})
+                            cell={"x":round(x,2),"y":round(y,2),"text":line.strip()}
+                            # Unsupported fonts, transforms or text spacing keep
+                            # separate cells. Never estimate an average glyph width.
+                            if (font and font.get('/Encoding')=='/WinAnsiEncoding' and '/Widths' in font and '/FirstChar' in font
+                                    and transform[0]>0
+                                    and transform[1]==transform[2]==0 and len(text.splitlines())==1):
+                                widths=font['/Widths'];start=int(font['/FirstChar'])
+                                literal=line.strip();char_space,word_space,hscale=state['spacing']
+                                if all(0<=ord(char)-start<len(widths) for char in literal):
+                                    advance=(sum(float(widths[ord(char)-start]) for char in literal)*size/1000
+                                        +len(literal)*char_space+literal.count(' ')*word_space)*hscale*transform[0]/100
+                                    if math.isfinite(advance):
+                                        cell.update(_end_x=x+advance,_font=(id(font),size,transform[0],hscale),
+                                            _tolerance=max(.1,abs(size*transform[0])*.02))
+                            cells.append(cell)
 
             # This is one newly read page, never a shared reader/global patch.
             page.extract_xform_text = read_form
             try:
-                page.extract_text(visitor_text=capture, visitor_operand_before=operand)
+                ordinary=page.extract_text(visitor_text=capture, visitor_operand_before=operand) or ''
             finally:
                 page.extract_xform_text = original_form_reader
             if form_failures:
@@ -185,6 +228,7 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
                 row["cells"].append(cell)
             for row in rows:
                 row["cells"].sort(key=lambda c: c["x"])
+                row['cells']=_money_fragments(row['cells'],ordinary)
                 row["text"] = " | ".join(c["text"] for c in row["cells"])
             result.append({"page": number, "label": f"Page {number}", "text": "\n".join(r["text"] for r in rows), "rows": rows})
         return result

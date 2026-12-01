@@ -117,4 +117,7 @@ def buyer_write(database, method, path):
         admitted = True
     if method == 'POST' and re.fullmatch(r'provider-data/processing_[a-f0-9]{32}/revoke', suffix):
         admitted = True
+    if method=='POST' and (re.fullmatch(r'messages/message_[a-f0-9]{16}/(?:offer-review|review)',suffix)
+            or re.fullmatch(r'agent-analyses/analysis_[a-f0-9]{16}/record',suffix)):
+        admitted = True
     return admitted and buyer_case(database, case_id)

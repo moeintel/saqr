@@ -170,6 +170,7 @@ export const api = {
   sendMessage: (id, body) => send(`${casePath(id)}/messages`, body),
   reviewMessage: (id, message, body) =>
     send(`${casePath(id)}/messages/${encodeURIComponent(message)}/review`, body),
+  prepareReplyOffer: (id,message,body) => send(`${casePath(id)}/messages/${encodeURIComponent(message)}/offer-review`,body),
   resolveQuestion: (id, question, answer) =>
     send(`${casePath(id)}/questions/${question}/resolve`, { answer }),
   analyseAgent: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(ownerOf(agent)||agent)}/analyses`, {...body,capability:body.capability||agent}),

@@ -228,6 +228,10 @@ class AccountedModelService:
                     'timeout_seconds': MAX_TIMEOUT_SECONDS, 'reasoning_effort': 'low'}
         return {**defaults, **(getattr(self._provider, 'lead_profile', {}) if self.kind == 'live' else {})}
 
+    @property
+    def commercial_source_selection(self):
+        return getattr(self._provider,'commercial_source_selection',False) is True
+
     def record_outcome(self, case_id, data, status, error=None):
         """Retain a local accounting fault even if its durable marker cannot be saved."""
         from saqr.model_service.receipts import AccountingUnavailable
