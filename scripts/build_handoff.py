@@ -19,7 +19,7 @@ def build(output,ref='HEAD',root=ROOT):
     if target.exists():raise ValueError('Preserve the previous archive; choose a fresh output directory')
     archive=subprocess.check_output(['git','-C',str(root),'archive','--format=tar',commit])
     with TemporaryDirectory(prefix='saqr-source-package-') as folder:
-        stage=Path(folder)/'Saqr';stage.mkdir()
+        stage=(Path(folder)/'Saqr').resolve();stage.mkdir()
         with tarfile.open(fileobj=io.BytesIO(archive)) as source:
             for member in source.getmembers():
                 path=Path(member.name)
