@@ -1,6 +1,6 @@
 import {renderChatChoices} from '../agents/conversation.js';
 import {escapeHtml as e} from '../comparisons/table.js';
-import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer, populateReplyOffer, replyReviewStatus} from '../cases/reply-offer.js';
+import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer, populateReplyOffer, replyReviewStatus, populateReplyInterpretation} from '../cases/reply-offer.js';
 import {quotedTotalChange} from '../cases/quotation-revision.js';
 import {supplierThreadParams} from './thread-link.js';
 
@@ -408,7 +408,8 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       if(view!==current||!form.isConnected) return;
       if(!review.current||!review.body) throw new Error(review.notice||'This offer review is no longer current.');
       if(review.requirement_version!==thread.requirement_version) throw new Error('Case requirements changed. Refresh the conversation before reviewing this offer.');
-      populateReplyOffer(form,review.body.offer);
+      populateReplyInterpretation(form,review.body.interpretation);
+      populateReplyOffer(form,review.body.offer||{lines:[],charges:[],conditions:[],unresolved:[],observations:[]});
       status.textContent=replyReviewStatus(review,method);
       fresh.hidden=false;
     } catch(error) {

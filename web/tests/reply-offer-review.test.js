@@ -35,3 +35,18 @@ test('reply status distinguishes a verified AI draft, a deterministic fallback a
  review.model.provider='openai_compatible';assert.match(replyReviewStatus(review,'ai'),/AI-assisted draft ready/);
  review.body.offer.lines=[];assert.match(replyReviewStatus(review,'ai'),/No priced lines were verified/);
 });
+
+test('a non-priced clarification is a reviewable interpretation, not an empty or approved offer',async()=>{
+ const {replyReviewStatus}=await import('../src/cases/reply-offer.js');
+ const text=replyReviewStatus({body:{offer:null,interpretation:{kind:'clarification'}},model:{provider:'openai_compatible'}},'ai');
+ assert.match(text,/proposed reply type/);assert.match(text,/No offer or requirement was changed/);
+ assert.match(text,/Record any material changes before marking the reply reviewed/);
+});
+
+test('an unavailable interpretation stays unclassified and explicit no-AI review is distinguished',async()=>{
+ const {replyReviewStatus}=await import('../src/cases/reply-offer.js');
+ const review={body:{offer:null,interpretation:null},model:{provider:'deterministic_table_extraction'}};
+ assert.match(replyReviewStatus(review,'ai'),/AI could not supply a verified interpretation/);
+ assert.match(replyReviewStatus(review,'deterministic'),/No AI call was made/);
+ assert.match(replyReviewStatus(review,'deterministic'),/reply type is unclassified/);
+});

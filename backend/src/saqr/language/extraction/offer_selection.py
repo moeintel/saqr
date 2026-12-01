@@ -64,8 +64,8 @@ def catalogue(pages):
     return refs
 
 
-def selection_schema(refs):
-    schema=OfferSelection.model_json_schema()
+def selection_schema(refs, schema=None):
+    schema=schema or OfferSelection.model_json_schema()
     # Integer positions name existing native blocks; never arbitrary supplier IDs.
     def bound(node,key=''):
         if isinstance(node,dict):
