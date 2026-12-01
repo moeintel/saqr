@@ -1,5 +1,17 @@
 # Saqr architecture
 
+## Quotation review diagnostics candidate · 1 December 2026
+
+The later r19 follow-up reuses the exact-original verifier for private diagnostic reading. Each ordinary and positioned representation must match its own fresh original extraction; their contents need not equal each other for an unvalidated diagnostic read. Financial sources retain their separate existing cross-representation reconciliation, current rights and applicability controls. A schema-rejected structured draft remains rejected even when a deterministic fallback is delivered. The [dated trial record](implementation-status.md#quotation-reliability-development-comparison--1-december-2026) reports 0/3 accepted AI drafts; software checks do not qualify AI quality.
+
+The local reliability candidate extends the existing Commercial Intelligence document-analysis route with buyer-selected AI or deterministic review. Both use the same native original-file pages and row/cell structure; source, completeness, exact monetary arithmetic, financial HOLD and buyer review remain binding. The prompt version changes for new extraction requests; old attempts and results are not replayed or relabelled.
+
+Composite/alternative charge clauses retain their exact wording as unresolved conditions. A price followed by plus VAT is not a tax amount. Point-charge claims still reject when the source cannot establish one; simple stated charges cannot be hidden as generic conditions. Native source applicability owns HOLD regardless of a model’s uncertainty labels. Revision r18 marks earlier derived results stale, preserving their history.
+
+Opted-in returned structured drafts live in a nullable field on the existing case-bound analysis-request ledger (migration 042), separate from metadata-only usage receipts. They are private diagnostic evidence, not supplier facts. Reads recheck native case rights, verified original pages and the unchanged case context, with late access checks and no-store/nosniff headers. The default retains no draft. Native accounting, reservations, final publication and existing case-store ownership remain unchanged.
+
+This is a local candidate tested in an isolated loopback app. It adds no role, Model Service, agent framework, retrieval service, external feed or autonomous commercial action. The existing main-based pricing activation remains separate. Current trial results and missing evidence belong to [implementation status](implementation-status.md#quotation-reliability-development-candidate--1-december-2026).
+
 ## F47, F48 and F50 activation boundary · 30 November 2026
 
 The existing native API, shared SQLite store and Evidence workspace now serve F47/F48/F50 locally after the approved merge and migration 041. This implements the already selected storage/reuse approach: it adds no role, Model Service, framework, vector database, external pricing feed or autonomous financial action. [Implementation status](implementation-status.md#f47-f48-and-f50-merged-and-active-locally--30-november-2026) owns the dated tests and activation results.

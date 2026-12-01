@@ -65,6 +65,7 @@ from saqr.controls.settings import SettingsService
 from saqr.controls.mandate import validate_action
 from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
 from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
+from saqr.contracts.agent_analysis import AgentAnalysisRunInput
 from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer, ResearchCollectionRequest
 from saqr.workflows import research_chat, research_online, research_web_search
 from saqr.contracts.supplier_index import CollectionJob, CollectionControl
@@ -74,7 +75,7 @@ from saqr.workflows.embedding_build import EmbeddingBuilds, snapshot as retrieva
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.workflows.supplier_collection import SupplierCollection
 from fastapi import BackgroundTasks
-from saqr.workflows.agent_documents import analyse_document, get_analysis
+from saqr.workflows.agent_documents import analyse_document, get_analysis, get_analysis_diagnostic
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
 from saqr.storage.catalogue import Catalogue
 from saqr.storage.database import Database, utc_now, json_text, read_json
@@ -1563,8 +1564,13 @@ def create_app(
         return project_money(converse(repository, workflow.model, case_id, agent, payload.model_dump()), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agents/{agent}/analyses', status_code=201)
-    def run_document_agent(request: Request, case_id: str, agent: AgentSelector, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
+    def run_document_agent(request: Request, case_id: str, agent: AgentSelector, payload: AgentAnalysisRunInput, repository: Repo, workflow: Flow):
         return project_money(analyse_document(repository,workflow.model,case_id,agent,payload.model_dump()), request.headers.get(MONEY_HEADER))
+
+    @app.get('/api/cases/{case_id}/agent-analysis-requests/{request_key}')
+    def review_diagnostic(case_id: str, request_key: str, repository: Repo):
+        return JSONResponse(get_analysis_diagnostic(repository, case_id, request_key),
+            headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
 
     def require_research_chat(case_id: str, actor: str):
         if not research_chat_available(case_id, actor):

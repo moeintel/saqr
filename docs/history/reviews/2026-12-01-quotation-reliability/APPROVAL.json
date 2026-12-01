@@ -1,0 +1,21 @@
+{
+  "status": "explicitly-approved",
+  "basis": "Direct user answer to the prepared three-source comparison question. Exact answer retained privately.",
+  "sources": [
+    "01-be-solutions-microsoft",
+    "02-playpower-playground",
+    "03-sovereign-playground"
+  ],
+  "model": "Existing direct OpenAI gpt-6-luna through shared Model Service",
+  "max_initial_calls": 3,
+  "retries": 0,
+  "max_booked_aed_total": "0.30",
+  "case_caps_aed": [
+    "0.05",
+    "0.09",
+    "0.16"
+  ],
+  "fresh_processing_consent": true,
+  "private_structured_draft_retention": true,
+  "excluded": "Unseen study documents, supplier actions and changes to locked architecture/protocols."
+}

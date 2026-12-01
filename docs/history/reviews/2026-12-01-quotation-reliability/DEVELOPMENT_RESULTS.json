@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-01",
+  "status": "development-comparison-complete; AI reliability gate remains open",
+  "edition": "r18 paired native execution; later r19 diagnostic/source-validator fixes are separate offline follow-up",
+  "protocol": "COMPARISON_PROTOCOL.json",
+  "source_identity": "PRE_DISPATCH_SOURCE.json",
+  "initial_ai_calls": 3,
+  "retries": 0,
+  "native_ai_drafts_accepted": 0,
+  "documents": 3,
+  "delivered_ai_workflow_checklist_correct": 5,
+  "fallback_checklist_correct": 9,
+  "total_checks": 30,
+  "booked_aed_total": "0.07875915",
+  "maximum_approved_booked_aed": "0.30",
+  "billing_basis": "Native configured exact booking rates; not a reconciled provider invoice.",
+  "processing_permissions": "All three fresh native permissions revoked after their one initial call.",
+  "normal_workspace": "Untouched; merged main 386c9210 remains active.",
+  "cases": [
+    {
+      "source": "01-be-solutions-microsoft",
+      "native_http_status": 409,
+      "native_ai_draft_accepted": false,
+      "ai_workflow_output": "rejected; no delivered proposal",
+      "delivered_checklist_correct": 0,
+      "fallback_checklist_correct": 1,
+      "checks": 10,
+      "raw_checklist_correct": 10,
+      "raw_draft_available_after_read_guard_fix": true,
+      "failure_review": "The first rejection included false product-row demands for subtotal/shipping/total rows. The draft also populated tax.percent although its source prints a zero rate and zero tax without a % label.",
+      "ai_wall_seconds": 12.074778625043109,
+      "fallback_wall_seconds": 0.04890658403746784,
+      "booked_aed": "0.00708825",
+      "reservation_status": "settled",
+      "usage_state": "reported",
+      "input_tokens": 7868,
+      "output_tokens": 1705,
+      "reasoning_tokens": 381,
+      "reported_model_alias": "gpt-6-luna",
+      "finish_reason": "stop",
+      "raw_checks": [
+        {
+          "id": "B1",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "B2",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "B3",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "B4",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "B5",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "B6",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "B7",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "B8",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "B9",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "B10",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        }
+      ]
+    },
+    {
+      "source": "02-playpower-playground",
+      "native_http_status": 201,
+      "native_ai_draft_accepted": false,
+      "ai_workflow_output": "deterministic HOLD fallback",
+      "delivered_checklist_correct": 5,
+      "fallback_checklist_correct": 5,
+      "checks": 10,
+      "raw_checklist_correct": null,
+      "raw_draft_available_after_read_guard_fix": false,
+      "failure_review": "Returned JSON used an unsupported condition kind; the native app delivered the deterministic HOLD fallback. The rejected AI body was unavailable.",
+      "ai_wall_seconds": 16.14109087502584,
+      "fallback_wall_seconds": 0.08187324996106327,
+      "booked_aed": "0.02617585",
+      "reservation_status": "settled",
+      "usage_state": "reported",
+      "input_tokens": 42136,
+      "output_tokens": 2761,
+      "reasoning_tokens": 0,
+      "reported_model_alias": "gpt-6-luna",
+      "finish_reason": "stop",
+      "raw_checks": null
+    },
+    {
+      "source": "03-sovereign-playground",
+      "native_http_status": 409,
+      "native_ai_draft_accepted": false,
+      "ai_workflow_output": "rejected; no delivered proposal",
+      "delivered_checklist_correct": 0,
+      "fallback_checklist_correct": 3,
+      "checks": 10,
+      "raw_checklist_correct": 8,
+      "raw_draft_available_after_read_guard_fix": true,
+      "failure_review": "Quantity-based lines had no supported unit; raw output also inferred GBP from a symbol, invented a subtotal and contradicted its total tax basis.",
+      "ai_wall_seconds": 27.775450125103816,
+      "fallback_wall_seconds": 0.17142666596919298,
+      "booked_aed": "0.04549505",
+      "reservation_status": "settled",
+      "usage_state": "reported",
+      "input_tokens": 75069,
+      "output_tokens": 4303,
+      "reasoning_tokens": 226,
+      "reported_model_alias": "gpt-6-luna",
+      "finish_reason": "stop",
+      "raw_checks": [
+        {
+          "id": "S1",
+          "correct": false,
+          "note": "Conditional-total meaning is contradictory or the separate surfacing relationship remains unresolved."
+        },
+        {
+          "id": "S2",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "S3",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "S4",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "S5",
+          "correct": false,
+          "note": "Conditional-total meaning is contradictory or the separate surfacing relationship remains unresolved."
+        },
+        {
+          "id": "S6",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "S7",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "S8",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "S9",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        },
+        {
+          "id": "S10",
+          "correct": true,
+          "note": "Complete expected factual content retained; native acceptance and other errors are assessed separately."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Known development examples and assistant-authored checklist; not independent quality evidence.",
+    "Raw coverage is secondary, source-reviewed and available for only two rejected drafts; checklist coverage is not exhaustive accuracy.",
+    "The PlayPower AI body cannot be reconstructed. Its native fallback is counted as delivered output, never accepted AI.",
+    "Three-call scope is closed. No remaining money is an implied new call or retry allowance.",
+    "Original frozen protocols, proposal, roles, financial contract and historical failures remain unchanged."
+  ]
+}

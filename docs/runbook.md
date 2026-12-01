@@ -1,5 +1,19 @@
 # Saqr operating and recovery runbook
 
+## Quotation reliability candidate and controlled comparison · 1 December 2026
+
+The [completed development comparison](implementation-status.md#quotation-reliability-development-comparison--1-december-2026) used exactly three initial calls and zero retries. All fresh permissions were revoked, all charges settled, and the isolated runtime drained. No call allowance remains open; unused money is not new call or retry authority. Normal main-based operation was not replaced. Read preserved diagnostics through current native case rights and exact-original verification; private diagnostic reading grants no financial-source authority.
+
+The local candidate adds **Review method** to Commercial Intelligence → Review an offer. Select the deterministic fallback to run the existing local extractor without an AI request. Its limited format coverage remains explicit; an incomplete HOLD proposal is not a usable full quotation. AI-assisted review retains all current Model Service, source-processing, case-budget and accounting gates.
+
+**Keep the returned structured AI draft privately** is opt-in per request. Review details remain private, unvalidated diagnostic evidence, separate from ordinary case data and metadata-only accounting receipts. Source/context changes or access revocation withhold them. Oversized diagnostics reject without partial retention; an error summary may be explicitly marked shortened, while retained structured content is complete. Valid JSON rejected by the provider-local schema may be kept privately when opted in; its state remains rejected even if the native app supplies a deterministic fallback. Malformed/non-JSON transport output may still have no retained structured body. Request identity binds the method and retention choice: use a deliberate new review to change either; do not retry failed/interrupted work automatically.
+
+The candidate uses commercial controls r19. Re-review older structured results explicitly before relying on them; never rewrite history or replay old requests. Alternative fees and price-plus-tax clauses remain whole unresolved source conditions, not guessed point charges or supported comparison totals.
+
+Before the three known-document development comparison, review exact originals/native representations, unchanged source-anchored references, implementation/prompt identities, permission for the receiving model service and fresh finite case limits. Current source-processing permissions must be registered against finalized sources and revoked when the finite run ends. Never reset an old allowance, silently reprocess retained originals or infer a processing license from public availability. Keep ingestion, source fidelity, raw factual coverage, native delivery, time and costs separate. No unseen pilot/main acquisition, supplier action, purchase, model-target promotion or academic-protocol change follows from this source candidate.
+
+The isolated candidate app does not replace or interrupt the normal running workspace. After any separately authorized normal activation, preserve native custody through idle drain, proven owner exit, private coordinated backup, forward-migration rehearsal, closed startup checks and explicit resume. Older writers may not write the upgraded store.
+
 ## Active pricing workspace and recovery · 30 November 2026
 
 F47/F48/F50 and the preceding quotation-reading repairs are merged and active in the existing loopback local buyer workspace. Use **Case → Evidence → Open product catalogue and price history**. [Implementation status](implementation-status.md#f47-f48-and-f50-merged-and-active-locally--30-november-2026) and the [activation receipt](history/reviews/2026-11-30-pricing-activation/VERIFICATION.json) own the actual checks and source identities. Settings → Research → Architecture and About use the shared current guide.

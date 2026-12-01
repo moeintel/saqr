@@ -1,0 +1,326 @@
+{
+  "status": "verified-local-candidate; AI reliability gate remains open",
+  "verified_at_utc": "2026-12-01T05:12:52.674987+00:00",
+  "base_main": "386c921050d50850a75d713b1a811822bc7c2eeb",
+  "branch": "codex/quotation-reliability-2026-12-01",
+  "normal_workspace_activated": false,
+  "architecture_changed": false,
+  "proposal_changed": false,
+  "independent_quality_result": false,
+  "scope": "Existing Commercial Intelligence document review, original-source validation, optional private diagnostics and measured development comparison. No normal activation or new deployment.",
+  "trial_results": "DEVELOPMENT_RESULTS.json",
+  "approval": "APPROVAL.json",
+  "trial_summary": {
+    "initial_calls": 3,
+    "retries": 0,
+    "accepted_ai_drafts": 0,
+    "documents": 3,
+    "delivered_ai_workflow_checks": "5/30, including one deterministic fallback",
+    "paired_fallback_checks": "9/30",
+    "native_booked_aed": "0.07875915",
+    "all_usage_reported_and_settled": true,
+    "fresh_permissions_revoked": 3,
+    "remaining_call_authority": 0,
+    "unseen_pilot_or_main_documents_used": 0
+  },
+  "test_summary": {
+    "full_backend_passed": 4670,
+    "full_backend_skipped": 2,
+    "full_backend_cases": 4672,
+    "full_backend_files": 243,
+    "complete_disjoint_file_coverage": true,
+    "processes": 4,
+    "final_focused_diagnostics_passed": 33,
+    "current_collected_cases": 4677,
+    "unique_backend_passed_across_sweep_and_rechecks": 4675,
+    "current_case_coverage": "Every current collected node ID has a passing or existing-skip latest JUnit outcome; no missing, unexpected or failing cases.",
+    "web_passed": 1447,
+    "web_check_and_build": "passed",
+    "journey_projection": "checked; four roles, five capabilities, unchanged map.svg"
+  },
+  "last_focused_delta": {
+    "change": "Bound diagnostic error summaries to 512 characters with explicit error_truncated; full structured content is never truncated.",
+    "reason": "JSON escaping of non-BMP characters must fit the existing 8192-byte metadata reservation.",
+    "verification": "The complete 4672-case sweep found one legacy freight representation regression. The corrected full 62-file group passed on recheck. Final 33-case regressions cover the original failed R6 journey and five additional Unicode/freight cases. Current collection is 4677; all unique latest outcomes are 4675 passed and two existing skips. Do not describe this as one untouched-source 4677-case invocation.",
+    "freight_repair": "Preserve existing explicit priced freight service lines without requiring a second fee; reject line/charge duplication and preserve their governing conditions.",
+    "other_delta": "Development-result wording clarified that the source, not a percent output string, lacked a printed percent sign."
+  },
+  "actual_app_qa": {
+    "result": "passed",
+    "native_api": [
+      {
+        "source": "01-be-solutions-microsoft",
+        "fallback_http": 201,
+        "priced_lines": 0,
+        "conditions": 1,
+        "charges": 2,
+        "action": "HOLD",
+        "private_draft_available": true
+      },
+      {
+        "source": "02-playpower-playground",
+        "fallback_http": 201,
+        "priced_lines": 0,
+        "conditions": 21,
+        "charges": 0,
+        "action": "HOLD",
+        "private_draft_available": false
+      },
+      {
+        "source": "03-sovereign-playground",
+        "fallback_http": 201,
+        "priced_lines": 0,
+        "conditions": 100,
+        "charges": 2,
+        "action": "HOLD",
+        "private_draft_available": true
+      }
+    ],
+    "model_dispatches_before": 3,
+    "model_dispatches_after": 3,
+    "active_processing_grants": 0,
+    "state": "draining",
+    "in_flight": 0,
+    "negative_path": "Draining correctly blocked the initial new deterministic request before admission; zero provider dispatch.",
+    "browser": {
+      "result": "passed",
+      "normal_inputs": "Selected explicit fallback and submitted through real UI; inspected actual proposal. AI pair used native API, not a browser-automation mock.",
+      "private_diagnostic_native_get": "Read rejected Brown draft in browser; no-store/nosniff verified.",
+      "viewports": [
+        1600,
+        1280
+      ],
+      "sidebar_modes": [
+        "expanded",
+        "collapsed"
+      ],
+      "method_and_opt_in": "Visible; privacy help available on keyboard focus.",
+      "browser_page_errors": 0,
+      "page_horizontal_overflow": false,
+      "screenshots": "Private; visually inspected.",
+      "html_visual_render": "Not verified; HTML structural and interaction checks are separate."
+    },
+    "private_api_closed_after_drained_qa": true,
+    "normal_app_unchanged_and_accepting": true,
+    "final_trial_provider_dispatches": 3,
+    "final_trial_processing_permissions": 0,
+    "final_unsettled_trial_reservations": 0
+  },
+  "protected_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "ce7350b2f10e9f8cb9d2daf5c50456aee8b476b1a48aec2aab44d8f38f035691"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "3627b4440338bff4f259af6039859bb0c959e17dfdd4856241acf820727e12c8"
+    },
+    {
+      "path": "backend/uv.lock",
+      "sha256": "0e519955b488a37ddeb518c8173b890aa80c9355322bc56f3be140f6b8232f04"
+    },
+    {
+      "path": "backend/src/saqr/contracts/agent_roles.json",
+      "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac"
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "sha256": "8646a1b791b1181ba9d969543dd03f62b7ebcecfcf41843c40ed5f0d8a4129a5"
+    },
+    {
+      "path": "backend/src/saqr/contracts/directory.py",
+      "sha256": "2f246aad94f50582fa405f10529e9f56fbdd4fe8e8aec121fddf801ce44f516e"
+    },
+    {
+      "path": "backend/src/saqr/contracts/money.py",
+      "sha256": "2c78bf82806bc5979fbd2129e7a31504337533d298278737e8abfe9508f6a23b"
+    },
+    {
+      "path": "backend/src/saqr/language/retrieval/baselines.py",
+      "sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8"
+    },
+    {
+      "path": "config/current-scope.json",
+      "sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998"
+    },
+    {
+      "path": "config/retrieval.example.json",
+      "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199"
+    },
+    {
+      "path": "config/reranking.example.json",
+      "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+    },
+    {
+      "path": "config/reranking-tinybert.example.json",
+      "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1"
+    },
+    {
+      "path": "brand/BRAND_LOCK.json",
+      "sha256": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3"
+    },
+    {
+      "path": "docs/design/architecture-style/STYLE_LOCK.json",
+      "sha256": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae"
+    },
+    {
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+    },
+    {
+      "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+      "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb"
+    },
+    {
+      "path": "docs/governance/fall-2026-final/SOURCE_LOCK.json",
+      "sha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33"
+    },
+    {
+      "path": "docs/journey-map/map.svg",
+      "sha256": "d3573162c24ce96d9724de664872d6e936bf5b604ea043b96f4e0da75a1b4af9"
+    },
+    {
+      "path": "evaluations/nlp/protocol.json",
+      "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
+    },
+    {
+      "path": "tests/unit/test_document_pages.py",
+      "sha256": "41f4a2331b2e1ed8c5165772afd27eb7df09e40587c43cb91f24442cf8ada023"
+    },
+    {
+      "path": "backend/src/saqr/evidence/reuse.py",
+      "sha256": "276643d171448caefd3d9fb7e3cd41137184b3b206bfb68d6183ffadaaa99824"
+    }
+  ],
+  "self_audit": [
+    "Preserved complete original pages and real rows/cells for both new arms; no checklist or fallback output in AI prompt.",
+    "Corrected ordinary-versus-positioned diagnostic reading by verifying each exact original representation. Financial reconciliation remains separately binding.",
+    "Corrected false product-row demands for aggregates/charges; retained missing-price, wrong-kind, unit, currency, applicability and source-condition rejection.",
+    "Schema-rejected JSON is ephemeral within the shared service, private only when opted in, and never an accepted AI proposal or receipt body. Restricted this bridge to quotation tasks; an intermediate unrelated error-path regression was caught and fixed.",
+    "Verified default-off retention, one-MiB bound, complete body, no-store/nosniff, case isolation, changed-source withholding, late revocation and native permission withdrawal.",
+    "Preserved failed/partial setup and intermediate logs privately; restored the original hash-pinned browser test rather than rewriting history. New UI tests live in a separate file.",
+    "No supplier action, purchase, collection, model-target promotion, old allowance reset, retry, private runtime data export, PDF generation or frozen-study change."
+  ],
+  "source_files": [
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "sha256": "daea4e7290a4342ce588d5f08afea80593632dedecd5fa5ac79da56567bdcd01"
+    },
+    {
+      "path": "backend/src/saqr/controls/local_workspace.py",
+      "sha256": "782f5f3376880f36796f4c02121e61112d9c5879c2944369ee95540cc4a84877"
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "sha256": "8fa3ff36527f686477d822e249c71c898da946a49d4f62e185365562b0ff812a"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "ec1f4c47db7ca2c4f88959d433aac46af76da8ce69e62a141ff322a4accd48cc"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "267fcb615c03a1631cfd8b17e52ba783e3ceebca193e9c60d6258e156338c288"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "sha256": "70bc2bb9e663592dd3adb82d6c7de6d9f52fa698435f8aa042e4724d999eab7b"
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_documents.py",
+      "sha256": "c6d0015ac6429a23cf278b2987f0508b10403c233c231c806fa53901294fb735"
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "6a0776ee748c60eba69250db511bc2402db4e53a4ea69099734d1c36bca9a834"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "sha256": "19f0c9a79132c2fe576b84624ed56b123e9b730d77a04606719454e79677cf1f"
+    },
+    {
+      "path": "docs/journey-map/SEMANTIC_REVIEW.json",
+      "sha256": "72b8eb1a6c320d0698e5c48c9c7831ec3c5e6ce77241b6ed4724eda119c0da9d"
+    },
+    {
+      "path": "docs/journey-map/SOURCE.json",
+      "sha256": "a80570e9b61dd9d44d978fe68c6eee95173d0d5d951ffb5575ee31a2f9d5101d"
+    },
+    {
+      "path": "docs/runbook.md",
+      "sha256": "0a6811bb35e53df868288f6d7e24f4874320d34a2dd735cc9119a3dea074d6b3"
+    },
+    {
+      "path": "tests/integration/test_commercial_intelligence.py",
+      "sha256": "1b1ef5fb04a82044692ea3c25c2af7a01c16ef1ada700ddf207a72a5623221a6"
+    },
+    {
+      "path": "tests/integration/test_quotation_reading_repairs.py",
+      "sha256": "00e7d8e3c2e41bcda1218b6e67185ed4c6a6855def3da9c98295d0c0019c6f09"
+    },
+    {
+      "path": "web/src/agents/guide-content.js",
+      "sha256": "966b07d7e63a12c2890744032d070adadcdd27a2a2bfff8d3da5bcd66b7b9539"
+    },
+    {
+      "path": "web/src/agents/workspace.js",
+      "sha256": "3368469269e748ccbab85a86aff08a4268c832630b39d5630b19c23ef7eb9bdc"
+    },
+    {
+      "path": "web/src/app.js",
+      "sha256": "f31913a4a49ec9a9d05cd789f40724837f068fc2710140ffdac1d63386ee60f7"
+    },
+    {
+      "path": "backend/migrations/042_commercial_diagnostics.sql",
+      "sha256": "acd3df879e51371635e7fc35e1154b2017e6c8e119ee30c4e2edd3b8ed139a9d"
+    },
+    {
+      "path": "backend/src/saqr/contracts/agent_analysis.py",
+      "sha256": "c243bbc6283be325257170edfd46c6690aba76752c10f88cf62f518fc910e841"
+    },
+    {
+      "path": "docs/history/reviews/2026-12-01-quotation-reliability/APPROVAL.json",
+      "sha256": "e02126a84d2b71d29ff6905ef6abdb4d89e4e33d05a75cf59abbb4793cade198"
+    },
+    {
+      "path": "docs/history/reviews/2026-12-01-quotation-reliability/DEVELOPMENT_RESULTS.json",
+      "sha256": "716f221ed17f3a7d695e39d67664b74638d1fc933e77c951a9d35165b5cfdc35"
+    },
+    {
+      "path": "tests/integration/test_commercial_review_diagnostics.py",
+      "sha256": "fa770fbf8086979b3f34d49e2afe86fc50db6ae477b921e71cb428d97b464363"
+    },
+    {
+      "path": "tests/security/test_commercial_diagnostics_access.py",
+      "sha256": "be709eaf21e1ec2f395d13ecc9855f90e6be7ab52f70ef0b2efdaa6c4f790ff1"
+    },
+    {
+      "path": "tests/unit/test_condition_span_framing.py",
+      "sha256": "f83da817c0d04ad925e60074553830a7fcbd8984b6eb133c33541e132b8fe72e"
+    },
+    {
+      "path": "tests/unit/test_quote_aggregate_rows.py",
+      "sha256": "d58b53636fd8a62d9de3de659a698569f2e3765a9edfed95ac671ee23e324dcc"
+    },
+    {
+      "path": "tests/unit/test_rejected_review_content.py",
+      "sha256": "21d6d843b78cf312604333cc28cd3c5d4147170945efae787a31b31b5b6df122"
+    },
+    {
+      "path": "tests/unit/test_unresolved_charge_clauses.py",
+      "sha256": "fcad26dbe8928b6d32167ec2038ad0fee2cad6767110d52444edc51c62c66eb7"
+    },
+    {
+      "path": "web/tests/quotation-review-method.test.js",
+      "sha256": "c020ba41e39a97b701b8bd5fe0ae40f110f1776e72e71f64dd2453e002e4352f"
+    }
+  ],
+  "limits": [
+    "Known development examples and assistant-authored checklist; not independent quality evidence.",
+    "Raw coverage is secondary, source-reviewed and available for only two rejected drafts; checklist coverage is not exhaustive accuracy.",
+    "The PlayPower AI body cannot be reconstructed. Its native fallback is counted as delivered output, never accepted AI.",
+    "Three-call scope is closed. No remaining money is an implied new call or retry allowance.",
+    "Original frozen protocols, proposal, roles, financial contract and historical failures remain unchanged."
+  ],
+  "remaining": "AI native field generation and reliable source-bound conditional interpretation remain unresolved. The failed run is not promoted by later software fixes."
+}

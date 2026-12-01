@@ -618,7 +618,10 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
         if isinstance(exc, AccountingUnavailable):
             exc.attribution = attribution
             raise
-        raise ModelUnavailable(str(exc), attribution=attribution) from exc
+        failure = ModelUnavailable(str(exc), attribution=attribution)
+        if isinstance(exc, ModelUnavailable) and hasattr(exc, 'rejected_content'):
+            failure.rejected_content = exc.rejected_content
+        raise failure from exc
 
 
 def configured_model(repository) -> AccountedModelService:
