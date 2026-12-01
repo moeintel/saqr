@@ -44,7 +44,7 @@
   },
   "semantic_review": {
     "path": "docs/journey-map/SEMANTIC_REVIEW.json",
-    "sha256": "3d6b1fea112bc86f43f75b863059181560fb47710b579aac99d020da547d207a"
+    "sha256": "2df361d72ce9cbfc44d8a5aa93e05841699930007d7895091db61e171df64d34"
   },
   "predecessor": "docs/history/journey-map/2026-11-03/EDITION.json",
   "historical_master_crosswalk": {
@@ -88,7 +88,7 @@
     "backend/src/saqr/controls/provider_data.py": "af300324ee67e57f3e53d107ea40792a430712b4baa77dd50c304de40277adb7",
     "backend/src/saqr/controls/shutdown.py": "7c3e889b1529cf3ba3906a74b797de45c673af33fce9c5ba0bcf6b3974e51d6a",
     "backend/src/saqr/integrations/mailbox/sandbox.py": "e502ac3b296a9e1da28eb83e89d191d63af3d18e359a51889c06c35894da9070",
-    "backend/src/saqr/language/extraction/commercial.py": "e718b97c49ad8cf8e8b47fe0fddbd02dc207a67e349f53c6fe08c7b2f42d8568",
+    "backend/src/saqr/language/extraction/commercial.py": "0226f489df76402231f0f4c784d277414a82f1fc920021d3455bd5ff241c080c",
     "backend/src/saqr/language/matching/facts.py": "d70e42caa6ce01e33241abcc0a23dd699bfe584d7371278b2a715ea3442bf827",
     "backend/src/saqr/model_service/providers/openai_compatible.py": "ec1f4c47db7ca2c4f88959d433aac46af76da8ce69e62a141ff322a4accd48cc",
     "backend/src/saqr/model_service/reranking.py": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
@@ -97,7 +97,7 @@
     "backend/src/saqr/storage/directory.py": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
     "backend/src/saqr/storage/document_coverage.py": "ac9fe9495fdd413d942c1cb3b9f8a6fd2147dafd6ddfa9f153d363eeded3bb48",
     "backend/src/saqr/storage/model_usage.py": "f20b6557b45af4fa46b22a52fe2b7457c5679da656618bdf23093a8398099e61",
-    "backend/src/saqr/storage/repository.py": "97e2797de4f10f3d2a90fd53dc1ff5912ab99561acd2fed62864e3e346669b49",
+    "backend/src/saqr/storage/repository.py": "59c5d34082383ecd8376570144edacb12182bc0a929f9e602ec92e9623eccd36",
     "backend/src/saqr/storage/supplier_index.py": "b56fccd608e2ef7398c7de9f6888667e049441a16ec8b404462c54025f453c01",
     "backend/src/saqr/storage/tender_scoring.py": "35e8277fd77b3b5226901d25e3f4b338d6d90e09cb58c18a2033d01fcb5c1d0b",
     "backend/src/saqr/storage/vector_index.py": "042bbd00759c1f48d3e0ba5ea23d5f33f58b5539cd689ac10ea27b902c1e42a2",
@@ -118,7 +118,7 @@
     "backend/src/saqr/workflows/research_requirements.py": "e3a06fa51e71e9a7feb4c8f6b20c39e3203c18d834e4cb763f1dc5dcd481f34a",
     "backend/src/saqr/workflows/supplier_collection.py": "4e9fefadfb4fa2049b7dd5e818956e7baff06c74a21eedbdaeb428c4207302f4",
     "course-map.html": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b",
-    "docs/architecture.md": "f01dddeebb3e338a62e2e36995a082245ae05175146b0cd2cbe4110ad9301dc4",
+    "docs/architecture.md": "3c6d66e9e5ed1ab72f975084c5968aa8d76d3163a806b403f794cbdf16a5f4fb",
     "docs/assessments/applied_nlp/proposal-draft.md": "c690fd2e92aa78cb525f744efd1cdab96c984b6e38ea0d843bc4dc2918363f23",
     "docs/design/architecture-style/STYLE_LOCK.json": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae",
     "docs/exports/fall-2026-architecture-r1/EXPORT.json": "20aee4fd0a93d2f7cb1c1df52b5d592c67780b0d329c30851ea999c3c2b916c4",
@@ -128,13 +128,13 @@
     "docs/governance/reference-v3.1/SOURCE_LOCK.json": "087751e526c6879bfb1e46fead63ec6fd445167fb81356cd01a4e4b85eeb35f8",
     "docs/history/journey-map/2026-11-03/EDITION.json": "f9e4b9dc4e8991d9f9cd9a83355421d07fe524e7f79f001122ecff6b36cc6061",
     "docs/history/journey-map/2026-11-03/predecessor.tar.gz": "e9618adcafa276ae4b9cef3386ad62301fdc3fc3b79b189d4b5e3b3df5c7a43e",
-    "docs/implementation-status.md": "dd66f01c9813bf43e1911d4b9e969aaef9b24c98bf741421a25dd3d80779e630",
+    "docs/implementation-status.md": "a9ad261b4c911cb576526c84d4d666cfb00274eac29ed7299ddcee370e928b0c",
     "docs/refactor-closeout.json": "a4d56c44897c172335116a1c6d2e07ac85115caa714ec38127e709a1277115ea",
     "docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md": "81a89058dd5b6afdd2ad7554f8d3232bb62ab8426dcc6bd8b4136f4320343e26",
     "docs/reference/fall-2026-successor-v0.10/proposal.txt": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
     "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf": "87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a",
     "docs/reference/fall-2026/saqr-fall-2026-final.pdf": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8",
-    "docs/runbook.md": "403a2ea6ecf52523d9c8474d6eba8ba8770f40056b1aa3097b16757841be294f",
+    "docs/runbook.md": "a18651307453841b17f170009ca3870c2a7e7ce6c294596784b2bd820590df37",
     "evaluations/nlp/protocol.json": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
   },
   "authoring": {
@@ -143,6 +143,6 @@
     "styles.css": "575d6921112adad69f6579a57cf5e38475a0a5f7c1b07248fccf2fd71088401f",
     "journey.js": "1f278a1c14e8025b4a765e084438fd0154c603ec926b4f2e5efdbd3bf89e5330",
     "README.md": "0748115cace117642e700d05470e8da859c28c79e7debbb11c565d05cb818e1b",
-    "SEMANTIC_REVIEW.json": "3d6b1fea112bc86f43f75b863059181560fb47710b579aac99d020da547d207a"
+    "SEMANTIC_REVIEW.json": "2df361d72ce9cbfc44d8a5aa93e05841699930007d7895091db61e171df64d34"
   }
 }

@@ -173,6 +173,8 @@ def analyse_document(repository, model, case_id, agent, payload):
             raise
         financial_sources = repository.financial_source_contexts(case_id)
         body = {'offer':offer.model_dump(),'assessment':analyse_offer(offer,repository.evidence(case_id), financial_source_contexts=financial_sources, source_context=financial_sources.get(document['id'], {}))}
+        if any(p.get('reading',{}).get('method')=='local_ocr' for p in pages):
+            body['source_reading_notice']='Machine-read scanned original. Complete the existing original-document and extracted-text review before relying on its money values; unclear text needs a readable successor source.'
         now, analysis_id = utc_now(),new_id('analysis')
         # Preserve the configured attempt separately from a local table fallback.
         if attribution.get('failed_attempt'):

@@ -20,9 +20,15 @@
 
 ## Current status
 
+Read the [1 December software-status update](docs/reference/fall-2026-software-status-2026-12-01/index.html) with the preserved v0.10 proposal. It updates implementation status for F47/F48/F50, offer/reply review and document reading; the original architecture, research methods and PDFs remain unchanged. The earlier NOT STARTED wording is a dated snapshot.
+
 Use [Implementation status](docs/implementation-status.md) for built capabilities, measured results, unresolved evidence and exact dated records. Use [Repository authority](docs/REPOSITORY_AUTHORITY.md) for approved proposal editions and submission status.
 
 Current native state and explicit bounded approval govern operation. Follow the [runbook](docs/runbook.md) before starting, stopping or restarting an existing instance.
+
+## Professor software handoff
+
+Use the [clean-package start guide](docs/handoff/index.html) for a fresh fictional demonstration on loopback port 4314. It does not open the normal private store or call an external model. The same guide explains ordinary model configuration and the source/review limits. Build the source package from an exact commit with `python scripts/build_handoff.py --output /absolute/output-folder`.
 
 ## Local development
 

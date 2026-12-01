@@ -1,0 +1,67 @@
+{
+  "edition": "software-status-2026-12-01-v1",
+  "title": "Saqr · Current software implementation update",
+  "relationship": "Read with the preserved v0.10 proposal. This addendum supersedes its earlier implementation-status statements only; it changes no architecture, academic methods or frozen study.",
+  "original_proposal": {
+    "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+    "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+    "preserved": true,
+    "outdated_status_lines": [
+      19,
+      477,
+      479
+    ]
+  },
+  "current_software": [
+    {
+      "feature": "F47 · product identity",
+      "status": "Implemented",
+      "boundary": "Native SQLite product/service/commodity identities, specifications, units and reviewed append-only revisions; no automatic equivalence."
+    },
+    {
+      "feature": "F48 · documentary price history",
+      "status": "Implemented",
+      "boundary": "Separate benchmark, quoted, negotiated, contracted and paid observations. A buyer stage label does not independently verify a transaction or savings."
+    },
+    {
+      "feature": "F50 · controlled history reuse",
+      "status": "Implemented within current native rights and freshness",
+      "boundary": "Exact revision, quantity/unit/currency/terms and date/source controls. Historical matches cannot automatically authorize a current financial claim."
+    },
+    {
+      "feature": "Quotation/reply review",
+      "status": "Implemented; language accuracy not independently established",
+      "boundary": "Source-linked terms, seven reply types, optional priced offer drafts and buyer recording. No automatic requirement change, supplier acceptance, message or purchase."
+    },
+    {
+      "feature": "PDF/scan reading",
+      "status": "Text PDFs and bounded local English OCR implemented",
+      "boundary": "Image-only English pages use local Tesseract/PDFium; all words and positions remain visible. Money from OCR requires the existing current complete original-document/text review. Handwriting, arbitrary layouts and mixed text/image completeness are not qualified."
+    },
+    {
+      "feature": "No-AI price reader",
+      "status": "Explicit price-column coverage extended",
+      "boundary": "Price rows and exact stated numbers are copied. Section subtotals stay separate, conditional offers stay conditional and unstated units/currency/price bases remain unknown."
+    }
+  ],
+  "unchanged_architecture": [
+    "One durable case and current native evidence/state",
+    "Four roles and five independently callable capabilities",
+    "Shared replaceable Model Service and ACC interventions",
+    "Deterministic money, permissions, source checks and final buyer authority"
+  ],
+  "future_software": [
+    "Autonomous live supplier conversations and negotiation",
+    "Broad external market benchmarks and trend intelligence"
+  ],
+  "excluded_now": [
+    "GPU target deployment and performance acceptance"
+  ],
+  "uncompleted_evidence": [
+    "Independent human-labelled offer/reply accuracy",
+    "Separate frozen research execution and results",
+    "Real purchasing benefit or realized savings"
+  ],
+  "demonstration": "The delivery demonstration uses clearly labelled fictional data and no external model or supplier delivery. Normal model integration uses existing configuration and current exact-source/use/receiver permission.",
+  "publication": "Editable HTML/text status update only; original PDF/readers and research protocols remain exact. No new PDF was generated."
+}

@@ -112,6 +112,9 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
     """Retain visible PDF table rows and page locations without flattening groups."""
     file_path = Path(path)
     if file_path.suffix.lower() == ".pdf" or media_type == "application/pdf":
+        from time import monotonic
+        from .ocr import OCR_SECONDS, image_resource, read_page
+        ocr_budget={'pages':0,'pixels':0,'deadline':monotonic()+OCR_SECONDS}
         result = []
         for number, page in enumerate(PdfReader(str(file_path)).pages, 1):
             cells = []
@@ -219,6 +222,14 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
                 page.extract_xform_text = original_form_reader
             if form_failures:
                 raise UnsupportedDocument('A PDF form could not be completely read; source review is required')
+            if not cells and image_resource(page):
+                try:
+                    result.append(read_page(file_path,number-1,ocr_budget))
+                except UnsupportedDocument:
+                    raise
+                except Exception as exc:
+                    raise UnsupportedDocument('The complete image page could not be read locally; no partial extraction was accepted') from exc
+                continue
             rows = []
             for cell in sorted(cells, key=lambda c: (-c["y"], c["x"])):
                 row = next((r for r in rows[-2:] if abs(r["y"]-cell["y"]) < 1.8), None)
@@ -231,6 +242,11 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
                 row['cells']=_money_fragments(row['cells'],ordinary)
                 row["text"] = " | ".join(c["text"] for c in row["cells"])
             result.append({"page": number, "label": f"Page {number}", "text": "\n".join(r["text"] for r in rows), "rows": rows})
+        if ocr_budget['pages']:
+            from .ocr import engine_identity
+            _,identity=engine_identity(deadline=ocr_budget['deadline'])
+            if identity!=ocr_budget['engine']:
+                raise UnsupportedDocument('The local OCR engine or language data changed during reading; output was withheld')
         return result
     if file_path.suffix.lower() == ".xlsx":
         return _workbook_pages(file_path)
@@ -269,3 +285,10 @@ def _workbook_pages(path: Path) -> list[dict]:
                 rows.append(" | ".join(values))
             pages.append({"page": number, "label": sheet.attrib["name"], "text": "\n".join(rows), "rows": []})
         return pages
+
+
+def retained_document_text(path,media_type,pages):
+    """OCR has no independent PDF text layer; retain its complete page draft."""
+    if Path(path).suffix.lower()=='.xlsx' or any(p.get('reading',{}).get('method')=='local_ocr' for p in pages):
+        return '\n\n'.join(p['text'] for p in pages)
+    return extract_text(path,media_type)
