@@ -23,9 +23,12 @@ def build(output,ref='HEAD',root=ROOT):
         with tarfile.open(fileobj=io.BytesIO(archive)) as source:
             for member in source.getmembers():
                 path=Path(member.name)
-                if (path.is_absolute() or '..' in path.parts or set(path.parts)&{'.git','.venv','var','node_modules'}
+                if (path.is_absolute() or '..' in path.parts or set(path.parts)&{'.git','.venv','node_modules'}
                         or path.name in {'.env','operator-token'} or path.suffix in {'.db','.sqlite','.sqlite3'}):
                     raise ValueError('Runtime/private path is not a handoff source: '+member.name)
+                if 'var' in path.parts and not member.isdir():
+                    if member.name not in {'var/documents/.gitkeep','var/mailbox/.gitkeep','var/outbox/.gitkeep'} or member.size!=0 or not member.isfile():
+                        raise ValueError('Only the empty tracked runtime placeholders may be packaged: '+member.name)
             source.extractall(stage,filter='data')
         files=[]
         for path in sorted(stage.rglob('*')):
