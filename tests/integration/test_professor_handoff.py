@@ -54,7 +54,7 @@ def test_safe_source_alias_is_preserved_and_escape_rejected(tmp_path):
 def test_source_package_comes_only_from_the_pinned_commit(tmp_path):
     root=tmp_path/'source';root.mkdir();subprocess.run(['git','init','-q',str(root)],check=True)
     (root/'app.py').write_text('committed source');(root/'.env.example').write_text('KEY=')
-    (root/'var/documents').mkdir(parents=True);(root/'var/documents/.gitkeep').write_bytes(b'')
+    (root/'var/documents').mkdir(parents=True);(root/'var/documents/.gitkeep').write_bytes(b'\n')
     subprocess.run(['git','-C',str(root),'add','.'],check=True)
     subprocess.run(['git','-C',str(root),'-c','user.name=Software test','-c','user.email=test@example.invalid','commit','-qm','authored fixture'],check=True)
     (root/'.env').write_text('private runtime value');(root/'app.py').write_text('uncommitted value')
@@ -64,4 +64,4 @@ def test_source_package_comes_only_from_the_pinned_commit(tmp_path):
     with tarfile.open(output/receipt['archive']) as archive:archive.extractall(extracted,filter='data')
     release=extracted/'Saqr';assert (release/'app.py').read_text()=='committed source' and not (release/'.env').exists()
     assert verify_release(release)['packaged_release']
-    assert (release/'var/documents/.gitkeep').read_bytes()==b''
+    assert (release/'var/documents/.gitkeep').read_bytes()==b'\n'

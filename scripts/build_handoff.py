@@ -27,7 +27,7 @@ def build(output,ref='HEAD',root=ROOT):
                         or path.name in {'.env','operator-token'} or path.suffix in {'.db','.sqlite','.sqlite3'}):
                     raise ValueError('Runtime/private path is not a handoff source: '+member.name)
                 if 'var' in path.parts and not member.isdir():
-                    if member.name not in {'var/documents/.gitkeep','var/mailbox/.gitkeep','var/outbox/.gitkeep'} or member.size!=0 or not member.isfile():
+                    if member.name not in {'var/documents/.gitkeep','var/mailbox/.gitkeep','var/outbox/.gitkeep'} or member.size>1 or not member.isfile() or source.extractfile(member).read() not in {b'',b'\n'}:
                         raise ValueError('Only the empty tracked runtime placeholders may be packaged: '+member.name)
             source.extractall(stage,filter='data')
         files=[]
