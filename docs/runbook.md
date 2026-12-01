@@ -10,7 +10,7 @@ Record material changes in the case before closing the reply. A priced revision 
 
 ## Reviewing offers and saved replies · 1 December 2026
 
-Use **Commercial Intelligence → Review an offer** for an uploaded original, or **Engage → Review reply → Prepare offer review** for a saved inbound supplier reply. Choose AI-assisted review or **Deterministic fallback · no AI call**. AI still requires current exact-source/use/receiver permission, case limits and shared Model Service accounting. The fallback makes no provider request; limited format coverage and HOLD remain explicit.
+Use **Commercial Intelligence → Review an offer** for an uploaded original, or **Engage → Review reply → Prepare reply review** for a saved inbound supplier reply. Choose AI-assisted review or **Deterministic fallback · no AI call**. AI still requires current exact-source/use/receiver permission, case limits and shared Model Service accounting. The fallback makes no provider request; limited format coverage and HOLD remain explicit.
 
 Inspect every copied price row and source clause, package component, optional price, currency, fee, tax basis, validity and unresolved item. In Engage, add a buyer note and select **Save reviewed offer** only after reviewing the original. Preparation itself does not record a quotation, answer supplier requirements, send a message or approve a purchase. After saving, open the case Decision view; missing or unsupported facts may still block comparison or a recommendation.
 
