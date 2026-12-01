@@ -1,5 +1,15 @@
 # Saqr operating and recovery runbook
 
+## Local scans, price columns and clean software handoff · 1 December 2026
+
+Use the [handoff start guide](handoff/README.txt) for a fresh source-only installation and the separate fictional demo. Run `uv sync --all-extras --frozen`, then `uv run saqr-demo --doctor` from its backend. The explicit `--workspace` must be empty or an existing marked fictional store. The launcher refuses an ordinary private store, never inherits external model configuration, and uses port 4314 by default. `--resume` explicitly reopens only that demo after native owner-exit/recovery checks. Normal port 4310 is separate. This proves software operation, not real AI quality.
+
+Local OCR needs the optional `document-ocr` extra plus system Tesseract and English data installed separately. No query/startup download occurs. Only image-only English PDF pages use OCR: at most 20 pages, 12 million pixels per page, 80 million per document and a 60-second OCR budget. Rendering is pixel-bounded; late output is withheld. A missing dependency, exceeded bound or failed page returns an explicit unsupported result rather than accepting partial pages. Mixed text/image content, handwriting and arbitrary layouts still require a readable source and full original inspection.
+
+Inspect the visible OCR warning, original and every retained text segment. Include the document in the current input manifest, then complete the existing original-document/text review. Until that current complete receipt exists, OCR supplies no financial source. Confidence is not proof of correct text. Case, source or engine changes require explicit fresh reading/review. Current controls are r22; prior derived offers and decisions require re-evaluation without replaying old requests or changing historical charges.
+
+Explicit quantity/rate/extended-price columns are copied by their printed headers. A lone Price column does not establish a unit rate. Section subtotals cannot become an invented whole-document subtotal. Missing currency, units, tax bases and conditions remain unresolved; the buyer must review the original before recording any offer. Existing original-source, access, accounting and buyer-action controls remain binding. No new external call, allowance, supplier action, study or GPU execution is granted. Read the [current proposal-status addendum](reference/fall-2026-software-status-2026-12-01/index.html) beside preserved v0.10.
+
 ## Reviewing reply types and changed terms · 1 December 2026
 
 In **Engage → Review reply**, select **Prepare reply review**. On the reviewed OpenAI adapter, one source-bound draft proposes the reply type, changed price/quantity/delivery/payment/scope/validity passages, supplier questions and optional priced offer. Review every proposed interpretation against the complete original. A classification is not supplier acceptance, qualification or a buyer decision.

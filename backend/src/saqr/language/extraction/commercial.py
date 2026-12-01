@@ -751,6 +751,7 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
     currency = currency_source = None
     unresolved = []
     summary_lines = []
+    section_subtotals = []
     seen_conditions = set()
     number = re.compile(r"^\d[\d,]*(?:\.\d+)?$")
     for page in pages:
@@ -761,11 +762,13 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
                 current = {"id":f"section_{cells[0]}", "name":cells[1], "rows":[]}
                 groups.append(current)
                 continue
-            if re.search(r"\bsubtotal\b", row["text"], re.I):
+            if re.search(r"\bsub\s*total\b", row["text"], re.I):
                 found = re.findall(r"\d[\d,]*(?:\.\d+)?", row["text"])
-                if found: subtotal = found[-1].replace(",", ""); totals.append(source)
+                if found: section_subtotals.append((found[-1].replace(",", ""),source))
                 continue
-            if re.search(r"grand total", row["text"], re.I):
+            if (re.search(r"grand total", row["text"], re.I)
+                    or len(cells)>=2 and re.fullmatch(r"total",cells[0].strip(),re.I)
+                    and re.search(r"(?:[$£€¥]|\b(?:AED|USD|EUR|GBP|SAR)\b)\s*"+NUMBER_PATTERN,cells[-1],re.I)):
                 found = re.findall(r"\d[\d,]*(?:\.\d+)?", row["text"])
                 if found: grand = found[-1].replace(",", ""); totals.append(source)
                 continue
@@ -829,12 +832,17 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
             elif VALIDITY_CLAUSE.search(block): kind = "validity"
             percent = re.search(r"(\d+(?:\.\d+)?)\s*%",block)
             conditions.append({"kind":kind,"text":block,"percent":percent[1] if percent else None,"source":source})
-    lines = summary_lines
+    from .price_tables import explicit_price_rows
+    column_lines = explicit_price_rows(pages)
+    copied_rows = {(line["source"]["page"],line["source"]["excerpt"]) for line in column_lines}
+    lines = column_lines + [line for line in summary_lines if (line["source"]["page"],line["source"]["excerpt"]) not in copied_rows]
+    if column_lines:
+        unresolved.append("Explicit price columns are copied; review wrapped item names, package scope and all unstated units or price bases.")
     if summary_lines:
         unresolved.append('Explicit summary prices are retained; unstated quantities and charging bases need clarification.')
     for group in groups:
         rows = group["rows"]
-        priced = [r for r in rows if len(r["cells"]) >= 6 and number.fullmatch(r["cells"][-1]) and number.fullmatch(r["cells"][-2])]
+        priced = [r for r in rows if (r["source"]["page"],r["source"]["excerpt"]) not in copied_rows and len(r["cells"]) >= 6 and number.fullmatch(r["cells"][-1]) and number.fullmatch(r["cells"][-2])]
         if len(priced) == 1 and len(rows) > 3:
             r = priced[0]
             lines.append({"id":group["id"],"category":group["name"],"description":f"{group['name']} — single displayed group price", "rate_basis":"fixed", "unit_rate":r["cells"][-2].replace(",", ""),"quoted_total":r["cells"][-1].replace(",", ""),"source":r["source"]})
@@ -849,6 +857,12 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
             q,d,u = c[1].replace(",", ""),c[2].replace(",", ""),c[3]
             basis = "fixed" if u.lower() in {"lot","package","allowance"} else "quantity_duration" if re.search(r"day|month|week|hour|trip",u,re.I) else "quantity"
             lines.append({"id":f"{group['id']}_{index}","category":group["name"],"description":c[0],"quantity":q,"duration":d,"unit":u,"rate_basis":basis,"unit_rate":c[-2].replace(",", ""),"quoted_total":c[-1].replace(",", ""),"allowance":"allowance" in (c[0]+u).lower(),"source":r["source"]})
+    if len(section_subtotals)==1:
+        subtotal=section_subtotals[0][0];totals.insert(0,section_subtotals[0][1])
+    elif section_subtotals:
+        unresolved.append("Several section subtotals are stated; no whole-offer subtotal was inferred.")
+        for _,source in section_subtotals:
+            conditions.append({"kind":"other","text":source["excerpt"],"source":source})
     total_source = None
     if totals:
         same_page = next(p for p in pages if p["page"] == totals[-1]["page"])

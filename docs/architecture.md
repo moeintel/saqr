@@ -1,5 +1,15 @@
 # Saqr architecture
 
+## Local document reading and software handoff · 1 December 2026
+
+The existing upload reader now copies conventional price tables by their explicit quantity/rate/extended-price headers. Printed section subtotals stay separate; a lone price has an unknown rate basis. Unstated currency, units and conditions remain unresolved. No supplier-specific template or new financial contract is added.
+
+Image-only English PDF pages can use optional local PDFium rendering and system Tesseract. Every recognized word, position and confidence remains in the retained page draft, with engine/language-data hashes. No OCR service, model download or cloud call is introduced. Finite page/pixel/time budgets reject incomplete output; rendering is pixel-bounded and late output is withheld. Mixed image/text completeness, handwriting and arbitrary layouts are not qualified.
+
+Document upload uses the existing shared source-operation admission until its local reader exits. Publication rechecks current native rights and case state. OCR money additionally requires the existing current, complete original-document/text coverage receipt with the source in the selected input manifest. Engine, original or case changes withhold stale support. Commercial controls r22 invalidate earlier derived results without rewriting attempts or charges. No database migration is added.
+
+The [clean handoff](handoff/README.txt) starts the same native application in a separate private fictional workspace, visibly labelled, with no external model, collection or supplier delivery. Normal authenticated model operation remains the existing Model Service configuration/permission path. The [versioned status addendum](reference/fall-2026-software-status-2026-12-01/index.html) updates earlier implementation-status wording while preserving the original locked proposal and methods. Four roles, five capabilities, one durable case, deterministic commercial controls and final buyer authority remain exact. [Implementation status](implementation-status.md#document-reading-and-clean-software-handoff--1-december-2026) owns verification and evidence limits.
+
 ## Structured supplier-reply drafts · 1 December 2026
 
 The existing Supplier Engagement role can now propose acknowledgements, declines, clarifications, quotations, revised offers, counteroffers and other replies from one complete saved inbound message. This completes the advisory reply-draft contract; independent accuracy is still unmeasured. The reviewed OpenAI adapter opts into `reply-understanding-v1-source-selection` through the same shared Model Service and existing `clarification` task / `outreach` capability. Other adapters keep their prior offer-review contract.

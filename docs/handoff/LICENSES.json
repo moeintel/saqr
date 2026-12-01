@@ -1,0 +1,30 @@
+{
+  "scope": "Optional local OCR integration. No Tesseract executable or trained weights are redistributed in the source handoff; dependency wheels retain their upstream notices. No Docling, pdfplumber or new required service was added.",
+  "components": [
+    {
+      "name": "pypdfium2",
+      "version": "5.15.2 locked in backend/uv.lock",
+      "declared_license": "Apache-2.0 OR BSD-3-Clause",
+      "source": "https://github.com/pypdfium2-team/pypdfium2",
+      "upstream_notices": "The PDFium binary and bundled dependencies carry their own included license notices."
+    },
+    {
+      "name": "PDFium",
+      "declared_license": "BSD-style plus bundled dependency notices",
+      "source": "https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE"
+    },
+    {
+      "name": "Tesseract",
+      "declared_license": "Apache-2.0",
+      "source": "https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE",
+      "redistributed": false
+    },
+    {
+      "name": "English OCR trained data",
+      "declared_license": "Apache-2.0 upstream tessdata family",
+      "source": "https://github.com/tesseract-ocr/tessdata",
+      "runtime_identity": "Installed English data hash is retained per OCR extraction; no implicit download or unverified remote service."
+    }
+  ],
+  "architecture": "Existing ingestion/source review only; four roles, Model Service, deterministic finance and buyer authority preserved."
+}

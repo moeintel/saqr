@@ -63,7 +63,7 @@ from saqr.contracts.search import SearchScope, SearchError
 from saqr.workflows.agent_conversation import converse
 from saqr.controls.settings import SettingsService
 from saqr.controls.mandate import validate_action
-from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages
+from saqr.integrations.documents.parser import UnsupportedDocument, extract_text, extract_pages, retained_document_text
 from saqr.contracts.commercial import AgentAnalysisInput, RecordCommercialInput, ResearchSearchInput
 from saqr.contracts.agent_analysis import AgentAnalysisRunInput, ReplyOfferReviewInput
 from saqr.contracts.research import ResearchStart, ResearchPrepare, ResearchControl, ResearchCandidate, ResearchAnswer, ResearchCollectionRequest
@@ -720,6 +720,7 @@ def create_app(
             "database": "sqlite",
             "model": getattr(flow.model, "model_id", "not_configured"),
             "model_configured": flow.model.configured,
+            **({"demonstration": app.state.demonstration} if getattr(app.state, "demonstration", None) else {}),
             "execution_blocker": execution_blocker(flow.model),
             "mailbox": "sandbox",
             "search": search,
@@ -1463,87 +1464,111 @@ def create_app(
             or "document"
         )
         document_id = new_id("document")
-        case_dir = app.state.documents / case_id
-        case_dir.mkdir(parents=True, exist_ok=True)
-        destination = case_dir / f"{document_id}-{safe_name}"
-        digest = hashlib.sha256()
-        size = 0
-        with destination.open("wb") as output:
-            while chunk := await file.read(1024 * 1024):
-                size += len(chunk)
-                if size > 25 * 1024 * 1024:
-                    destination.unlink(missing_ok=True)
-                    raise HTTPException(status_code=413, detail="Document exceeds the 25 MB upload limit.")
-                digest.update(chunk)
-                output.write(chunk)
+        runtime=RuntimeControl(repository.database)
+        operation=runtime.acquire(repository,kind='source',case_id=case_id,key='document-upload:'+document_id,units=0)
+        destination=None
+        published=False
+        complete=False
+        terminal='uncertain'
         try:
-            pages = extract_pages(destination, file.content_type or "application/octet-stream")
-            text = '\n\n'.join(p['text'] for p in pages) if destination.suffix.lower() == '.xlsx' else extract_text(destination, file.content_type or "application/octet-stream")
-            status = "extracted"
-        except UnsupportedDocument as exc:
-            text = ""
-            pages = []
-            status = f"unsupported: {exc}"
-        except (PdfReadError, BadZipFile, ParseError, ValueError, OSError, EOFError, KeyError, IndexError) as exc:
-            text, pages = '', []
-            status = f'unreadable: {type(exc).__name__}. Upload a valid text-bearing document.'
-        now = utc_now()
-        with repository.database.transaction() as con:
-            current_actor = access.get_principal(request.state.principal.id)
-            if not access.permits(current_actor, 'case:operate', case_id)[0]:
-                destination.unlink(missing_ok=True)
-                raise PermissionError('Case access changed during upload')
-            if con.execute('SELECT status FROM cases WHERE id=?', (case_id,)).fetchone()[0] == 'stopped':
-                destination.unlink(missing_ok=True)
-                raise ValueError('The buyer stopped this case during upload')
-            if request_key:
-                prior = con.execute('SELECT * FROM documents WHERE case_id=? AND upload_request_key=?', (case_id, request_key)).fetchone()
-                if prior:
+            case_dir = app.state.documents / case_id
+            case_dir.mkdir(parents=True, exist_ok=True)
+            destination = case_dir / f"{document_id}-{safe_name}"
+            digest = hashlib.sha256()
+            size = 0
+            with destination.open("wb") as output:
+                while chunk := await file.read(1024 * 1024):
+                    size += len(chunk)
+                    if size > 25 * 1024 * 1024:
+                        destination.unlink(missing_ok=True)
+                        raise HTTPException(status_code=413, detail="Document exceeds the 25 MB upload limit.")
+                    digest.update(chunk)
+                    output.write(chunk)
+            try:
+                def read_complete_document():
+                    extracted=extract_pages(destination,file.content_type or 'application/octet-stream')
+                    return extracted,retained_document_text(destination,file.content_type or 'application/octet-stream',extracted)
+                # Keep the source lease until the local reader actually exits; no
+                # cancellation may release capacity while its thread is still reading.
+                from anyio import CancelScope
+                with CancelScope(shield=True):
+                    pages,text=await run_in_threadpool(read_complete_document)
+                status = "extracted"
+            except UnsupportedDocument as exc:
+                text = ""
+                pages = []
+                status = f"unsupported: {exc}"
+            except (PdfReadError, BadZipFile, ParseError, ValueError, OSError, EOFError, KeyError, IndexError) as exc:
+                text, pages = '', []
+                status = f'unreadable: {type(exc).__name__}. Upload a valid text-bearing document.'
+            now = utc_now()
+            runtime.guard(repository,operation,publication=True)
+            with repository.database.transaction() as con:
+                current_actor = access.get_principal(request.state.principal.id)
+                if not access.permits(current_actor, 'case:operate', case_id)[0]:
                     destination.unlink(missing_ok=True)
-                    if (prior['sha256'] != digest.hexdigest() or prior['filename'] != (file.filename or safe_name)
-                            or prior['media_type'] != (file.content_type or 'application/octet-stream')
-                            or role_identity(prior) != (agent, capability) or prior['supplier_id'] != supplier_id):
-                        from saqr.storage.working_brief import BriefConflict
-                        raise BriefConflict('This upload key belongs to a different file or destination')
-                    return project_money({'id': prior['id'], 'filename': prior['filename'], 'sha256': prior['sha256'],
-                            'extraction_status': prior['extraction_status'], 'text_preview': prior['extracted_text'][:800],
-                            'agent': prior['agent'], 'capability': prior['capability'], 'role_contract_version': prior['role_contract_version'],
-                            'owner_role': role_identity(prior)[0], 'effective_capability': capability_of(prior),
-                            'supplier_id': prior['supplier_id'], 'page_count': len(read_json(prior['pages_json'], []))}, request.headers.get(MONEY_HEADER))
-            con.execute(
-            """INSERT INTO documents(
-                id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id,upload_request_key,role_contract_version,capability
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-            (
-                document_id,
-                case_id,
-                file.filename or safe_name,
-                file.content_type or "application/octet-stream",
-                str(destination),
-                digest.hexdigest(),
-                text,
-                status,
-                now,
-                json_text(pages), agent, supplier_id, request_key, VERSION, capability,
-            ),
-        )
-            repository._audit(con, case_id, request.state.principal.id, 'document_uploaded',
-                              {'document_id': document_id, 'filename': file.filename, 'status': status})
-            from saqr.storage.working_brief import workspace
-            goal_state = workspace(repository.database, case_id, con)
-            if goal_state:
-                con.execute("UPDATE working_briefs SET input_state='awaiting_inputs',input_version=input_version+1,updated_at=? WHERE case_id=?", (utc_now(), case_id))
-        if not goal_state:
-            repository.wake_run(case_id)
-        return project_money({
-            "id": document_id,
-            "filename": file.filename,
-            "sha256": digest.hexdigest(),
-            "extraction_status": status,
-            "text_preview": text[:800],
-            "agent": agent, "capability": capability, "role_contract_version": VERSION,
-            "owner_role": agent, "effective_capability": capability, "supplier_id": supplier_id, "page_count": len(pages),
-        }, request.headers.get(MONEY_HEADER))
+                    raise PermissionError('Case access changed during upload')
+                if con.execute('SELECT status FROM cases WHERE id=?', (case_id,)).fetchone()[0] == 'stopped':
+                    destination.unlink(missing_ok=True)
+                    raise ValueError('The buyer stopped this case during upload')
+                if request_key:
+                    prior = con.execute('SELECT * FROM documents WHERE case_id=? AND upload_request_key=?', (case_id, request_key)).fetchone()
+                    if prior:
+                        destination.unlink(missing_ok=True)
+                        if (prior['sha256'] != digest.hexdigest() or prior['filename'] != (file.filename or safe_name)
+                                or prior['media_type'] != (file.content_type or 'application/octet-stream')
+                                or role_identity(prior) != (agent, capability) or prior['supplier_id'] != supplier_id):
+                            from saqr.storage.working_brief import BriefConflict
+                            raise BriefConflict('This upload key belongs to a different file or destination')
+                        complete=True
+                        return project_money({'id': prior['id'], 'filename': prior['filename'], 'sha256': prior['sha256'],
+                                'extraction_status': prior['extraction_status'], 'text_preview': prior['extracted_text'][:800],
+                                'agent': prior['agent'], 'capability': prior['capability'], 'role_contract_version': prior['role_contract_version'],
+                                'owner_role': role_identity(prior)[0], 'effective_capability': capability_of(prior),
+                                'supplier_id': prior['supplier_id'], 'page_count': len(read_json(prior['pages_json'], []))}, request.headers.get(MONEY_HEADER))
+                con.execute(
+                """INSERT INTO documents(
+                    id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id,upload_request_key,role_contract_version,capability
+                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    document_id,
+                    case_id,
+                    file.filename or safe_name,
+                    file.content_type or "application/octet-stream",
+                    str(destination),
+                    digest.hexdigest(),
+                    text,
+                    status,
+                    now,
+                    json_text(pages), agent, supplier_id, request_key, VERSION, capability,
+                ),
+            )
+                repository._audit(con, case_id, request.state.principal.id, 'document_uploaded',
+                                  {'document_id': document_id, 'filename': file.filename, 'status': status})
+                from saqr.storage.working_brief import workspace
+                goal_state = workspace(repository.database, case_id, con)
+                if goal_state:
+                    con.execute("UPDATE working_briefs SET input_state='awaiting_inputs',input_version=input_version+1,updated_at=? WHERE case_id=?", (utc_now(), case_id))
+            published=True
+            if not goal_state:
+                repository.wake_run(case_id)
+            complete=True
+            return project_money({
+                "id": document_id,
+                "filename": file.filename,
+                "sha256": digest.hexdigest(),
+                "extraction_status": status,
+                "text_preview": text[:800],
+                "agent": agent, "capability": capability, "role_contract_version": VERSION,
+                "owner_role": agent, "effective_capability": capability, "supplier_id": supplier_id, "page_count": len(pages),
+            }, request.headers.get(MONEY_HEADER))
+        except Exception:
+            terminal='failed'
+            raise
+        finally:
+            if not published and destination is not None:
+                destination.unlink(missing_ok=True)
+            runtime.finish(operation,state='completed' if complete else terminal,units=0 if complete or terminal=='failed' else None)
 
     @app.get("/api/cases/{case_id}/documents/{document_id}")
     def read_document(

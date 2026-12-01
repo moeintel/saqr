@@ -1752,6 +1752,14 @@ class CaseRepository:
             text = self.reconciled_money_document_text(doc, record.get('passage'), record.get('page'))
             if text is None:
                 return None
+            retained_pages=read_json(doc['pages_json'],[])
+            if any(p.get('reading',{}).get('method')=='local_ocr' for p in retained_pages):
+                from saqr.storage.document_coverage import inventory, status
+                with self.database.read_snapshot() as review_con:
+                    reviewed=inventory(review_con,case_id)
+                    if (not status(review_con,case_id)['complete']
+                            or ident not in {s['document_id'] for s in reviewed['segments']}):
+                        return None
             context['document_id'] = ident
             context['pages'] = read_json(doc['pages_json'])
             return text
@@ -1824,7 +1832,7 @@ class CaseRepository:
         Ordinary and positioned text need not equal each other. Financial use
         still requires their separate existing reconciliation and source controls.
         """
-        from saqr.integrations.documents.parser import extract_pages, extract_text
+        from saqr.integrations.documents.parser import extract_pages, extract_text, retained_document_text
         from pathlib import Path
         from tempfile import TemporaryDirectory
         from pypdf.errors import PdfReadError
@@ -1850,11 +1858,12 @@ class CaseRepository:
                 snapshot.write_bytes(raw)
                 snapshot.chmod(0o600)
                 pages = extract_pages(snapshot, doc['media_type'])
-                text = '\n\n'.join(p['text'] for p in pages) if source.suffix.lower()=='.xlsx' else extract_text(snapshot, doc['media_type'])
+                text = retained_document_text(snapshot, doc['media_type'], pages)
             retained = read_json(doc['pages_json'], [])
             if (not pages or not text.strip() or text.split() != doc['extracted_text'].split() or len(pages) != len(retained)
                     or any(str(a['page']) != str(b['page']) or a['text'].split() != b['text'].split()
                            or a.get('rows', []) != b.get('rows', [])
+                           or a.get('reading') != b.get('reading')
                            for a,b in zip(pages,retained))):
                 return None
         except (OSError, ValueError, TypeError, KeyError, EOFError, IndexError, PdfReadError, BadZipFile, ParseError):
@@ -2452,7 +2461,7 @@ class CaseRepository:
             inputs['generic_financial_evidence'] = json_digest([e for e in evidence
                 if e['claim_type'] == 'commercial_benchmark' or e['claim_key'] in cost_keys])
         if any(quote.get('commercial') for quote in quotes):
-            inputs['commercial_controls_revision'] = '2026-12-01-native-pdf-money-reading-r21'
+            inputs['commercial_controls_revision'] = '2026-12-01-reviewed-ocr-and-price-columns-r22'
             inputs['quotation_source_contexts'] = json_digest(self.financial_source_contexts(case_id, as_of=as_of))
             inputs['quotation_payloads'] = json_digest(quotes)
         # Never revive old work when an amendment restores the same authority values.

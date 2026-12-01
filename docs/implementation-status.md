@@ -1,5 +1,15 @@
 # Saqr implementation status
 
+## Document reading and clean software handoff · 1 December 2026
+
+**Bounded software additions; independent accuracy remains open.** Conventional explicit price columns now retain the literal priced rows, quantity/rate/extended-price positions and section subtotals without inventing units, currency or a rate basis. An offline re-read of the same three known public originals retains 3 Brown, 2 PlayPower and 9 Sovereign price rows with native source validation. These are development source checks, not independent gold or an accuracy percentage. The prior 2/3 AI deliveries and their failures/charges remain unchanged; no new external model call was made for this work.
+
+Optional local PDFium/Tesseract reads image-only English PDF pages with every word, position, confidence and engine/data identity retained. Bounds and complete-page failure are explicit. Native upload holds an existing shared source lease until reading exits. OCR is a draft: current complete original-document/text review is required before its money supplies native financial support. Missing/revoked/stale source review withholds support. Commercial controls r22 stale earlier derived results; no schema migration, financial DTO, role, retrieval or Model Service architecture changes.
+
+The [source-only handoff guide](handoff/README.txt), reproducible pinned archive builder and separate fictional native launcher support a clean install without private stores, credentials or model weights. The demonstration is visibly fictional and has no external AI, collection or supplier delivery. Actual model setup remains the normal authenticated, explicitly permitted Model Service path. The [adopted implementation-status addendum](reference/fall-2026-software-status-2026-12-01/index.html) updates earlier F47/F48/F50 status wording while preserving the original proposal, seven annexes and frozen methods. GPU deployment remains excluded.
+
+Software checks and fresh-package/browser evidence are reported in the current comparison HTML and its exact verification receipt. Handwriting, arbitrary/mixed text-image completeness, independent human-labelled offer/reply accuracy, real buying benefit and frozen research results remain unestablished. AI self-checks are explicitly not human annotations; [review requirements](handoff/ACCURACY_REVIEW.json) name no invented reviewer. Earlier dated candidate and trial records retain their event-time meaning.
+
 ## Supplier-reply interpretation follow-up · 1 December 2026
 
 **Advisory contract implemented; independent accuracy remains open.** Final HTML audit found that offer-bearing replies were supported but broader reply types remained manual. The follow-up adds source-bound acknowledgement, decline, clarification, quotation, revised-offer, counteroffer and other-reply drafts through the existing Supplier Engagement role and shared Model Service. One `clarification` request selects original spans, changed terms, supplier questions and an optional native offer selection. No model-generated numeric fact, extra commercial model pass or automatic case/action update is introduced.

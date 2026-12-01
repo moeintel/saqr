@@ -44,8 +44,14 @@ export function renderEvidenceSource(item, caseData) {
   ].map(([term, value]) => `<dt>${term}</dt><dd>${escape(value)}</dd>`).join("")}</dl>${sourceLink}${warning ? `<p class="source-warning">${escape(warning)}</p>` : ""}`;
 }
 
+export function documentReadingNotice(document) {
+  return document.pages?.some(page=>page.reading?.method==='local_ocr')
+    ? 'This is machine-read text from a scanned original. Review every original page and extracted text segment before using its prices. Unreadable or incorrect text needs a reviewed readable source; OCR confidence is not proof of accuracy.' : '';
+}
+
 export function renderDocumentSource(document) {
-  return `<span class="eyebrow">SOURCE DOCUMENT</span><h2>${escape(document.filename)}</h2><p class="source-subtitle">Extraction state · ${escape(document.extraction_status)}</p><div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">${escape(document.extracted_text || "No text was extracted. The original document is retained.")}</pre></div><p class="small-note">Retained document hash · SHA-256 ${escape(document.sha256)}</p>`;
+  const notice=documentReadingNotice(document);
+  return `${notice?`<p class="source-warning" role="status">${escape(notice)}</p>`:''}<span class="eyebrow">SOURCE DOCUMENT</span><h2>${escape(document.filename)}</h2><p class="source-subtitle">Extraction state · ${escape(document.extraction_status)}</p><div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">${escape(document.extracted_text || "No text was extracted. The original document is retained.")}</pre></div><p class="small-note">Retained document hash · SHA-256 ${escape(document.sha256)}</p>`;
 }
 
 export function humanClaim(key) {

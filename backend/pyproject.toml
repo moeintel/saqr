@@ -34,11 +34,15 @@ retrieval = [
     "fastembed==0.9.0",
     "numpy==2.5.4",
 ]
+document-ocr = [
+    "pypdfium2>=5,<6",
+]
 
 [project.scripts]
 saqr-api = "saqr.api.app:run"
 saqr-worker = "saqr.worker:run"
 saqr-account = "saqr.controls.local_accounts:main"
+saqr-demo = "saqr.handoff:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/saqr"]

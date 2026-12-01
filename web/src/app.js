@@ -677,6 +677,11 @@ async function refreshRuntimeHealth() {
     if (health?.status !== 'ok' || typeof health.model_configured !== 'boolean'
         || (health.model_configured && (typeof health.model !== 'string' || !health.model.trim()))) throw new Error('Runtime status could not be verified.');
     state.health = health; state.healthAt = new Date().toISOString(); state.healthError = null;
+    if(health.demonstration){
+      let notice=document.getElementById('demonstration-status');
+      if(!notice){notice=document.createElement('p');notice.id='demonstration-status';notice.className='prototype-status';document.getElementById('workspace-header').append(notice);}
+      notice.textContent=health.demonstration.label;notice.title=health.demonstration.notice;
+    }
     if (health.prototype) {
       let notice=document.getElementById('prototype-status');
       if(!notice){notice=document.createElement('p');notice.id='prototype-status';notice.className='prototype-status';document.getElementById('workspace-header').append(notice);}
