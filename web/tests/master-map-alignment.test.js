@@ -174,8 +174,15 @@ test('current entry points resolve and ordinary search separates current work fr
  assert.ok(!listed.includes('docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md'));
  const history=execFileSync('rg',['--files','--no-ignore','--hidden','docs/history'],{cwd:root,encoding:'utf8',maxBuffer:8*1024*1024}).split('\n');
  assert.ok(history.includes('docs/history/instructions/AGENTS_2026-10-24.md'));
- const ignored=spawnSync('git',['check-ignore','--no-index','--stdin'],{cwd:root,input:'docs/history/README.md\n'+cleanupPath+'MOVE_RECORD.json\n',encoding:'utf8'});
- assert.equal(ignored.status,1);assert.equal(ignored.stdout,'');
+ if(existsSync(new URL('.git',root))){
+  const ignored=spawnSync('git',['check-ignore','--no-index','--stdin'],{cwd:root,input:'docs/history/README.md\n'+cleanupPath+'MOVE_RECORD.json\n',encoding:'utf8'});
+  assert.equal(ignored.status,1);assert.equal(ignored.stdout,'');
+ }else{
+  const manifest=JSON.parse(read('HANDOFF_MANIFEST.json'));
+  assert.equal(manifest.format,'saqr-source-handoff-v1');
+  assert.match(manifest.source_commit,/^[a-f0-9]{40}$/);
+  assert.equal(manifest.runtime_data_included,false);
+ }
 });
 
 
