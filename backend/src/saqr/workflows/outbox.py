@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
+
 from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
 
 from typing import Any
@@ -47,10 +49,12 @@ def stage_message(
     action_type: str = "sandbox_send",
     action_id: str | None = None,
     expected_context: str | None = None,
+    engagement: dict | None = None,
+    connection=None,
 ) -> str:
     repository.require_supplier(case_id, supplier_id)
     now = utc_now()
-    with repository.database.transaction() as connection:
+    with (repository.database.transaction() if connection is None else nullcontext(connection)) as connection:
         existing = connection.execute(
             "SELECT id FROM outbox WHERE intent_key=? AND case_id=?",
             (intent_key, case_id),
@@ -69,6 +73,14 @@ def stage_message(
             "requirement_version": case["active_requirement_version"],
             "context_fingerprint": repository.context_fingerprint(case_id, supplier_id),
         }
+        if engagement:
+            from saqr.workflows.engagement import dispatch_guard
+            row, plan, position = dispatch_guard(repository, engagement['run_id'], position_id=engagement['position_id'], intent_key=intent_key)
+            if (row['case_id'] != case_id or row['supplier_id'] != supplier_id
+                    or action_type != position['action'] or payload.get('to') != plan['recipient']
+                    or payload.get('subject') != position['subject'] or payload.get('body') != position['body']):
+                raise PermissionError('The outgoing message differs from the exact buyer-approved position')
+            metadata['engagement'] = engagement
         outbox_id = new_id("outbox")
         connection.execute(
             "INSERT INTO outbox(id,case_id,supplier_id,intent_key,payload_json,status,created_at,updated_at) VALUES (?,?,?,?,?,'pending',?,?)",
@@ -144,12 +156,13 @@ def _record_delivery(connection, row, result):
 
 
 def deliver_pending(
-    repository: CaseRepository, mailbox: SandboxMailbox, *, limit: int = 20
+    repository: CaseRepository, mailbox: SandboxMailbox, *, limit: int = 20, intent_key: str | None = None
 ) -> list[dict[str, Any]]:
     rows = repository.database.fetch_all(
-        "SELECT * FROM outbox WHERE status='pending' ORDER BY rowid LIMIT ?", (limit,)
+        "SELECT * FROM outbox WHERE status='pending' AND (? IS NULL OR intent_key=?) ORDER BY rowid LIMIT ?", (intent_key, intent_key, limit)
     )
     results = []
+    from saqr.workflows.engagement import DeliveryHeld
     for candidate in rows:
         if not repository.allows_case(candidate["case_id"]):
             continue
@@ -180,6 +193,16 @@ def deliver_pending(
                     raise PermissionError(
                         "Case inputs changed before dispatch. Prepare a current message."
                     )
+                if meta.get('engagement'):
+                    from saqr.workflows.engagement import dispatch_guard
+                    run, plan, position = dispatch_guard(repository, meta['engagement']['run_id'], position_id=meta['engagement']['position_id'], intent_key=row['intent_key'])
+                    if (run['case_id'] != row['case_id'] or run['supplier_id'] != row['supplier_id']
+                            or payload.get('to') != plan['recipient'] or payload.get('subject') != position['subject']
+                            or payload.get('body') != position['body'] or meta.get('action_type') != position['action']):
+                        raise PermissionError('The saved outgoing message no longer matches its approved mandate')
+            except DeliveryHeld as exc:
+                results.append({'intent_key': row['intent_key'], 'status': 'held', 'reason': str(exc)})
+                continue  # Preserve the pending intent without repeated state/audit writes.
             except PermissionError as exc:
                 result = {"status": "cancelled", "reason": str(exc)}
             else:

@@ -274,8 +274,10 @@ def create_app(
         match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
         if match:
             case_id, suffix = match.group(1), match.group(2) or ""
+            if re.fullmatch(r'engage/[^/]+/runs(?:/[^/]+/control)?', suffix) and method != 'GET':
+                return 'case:control', case_id
             if suffix.startswith('pricing') and method != 'GET':
-                return ('case:view' if suffix == 'pricing/reuse' else 'case:control'), case_id
+                return ('case:view' if suffix in {'pricing/reuse', 'pricing/analysis'} else 'case:control'), case_id
             if suffix.startswith('agents/research/chat/') and method!='GET':
                 return 'case:control', case_id
             if suffix.startswith('provider-data') and method!='GET':
@@ -1881,6 +1883,8 @@ def create_app(
     install_goal_first_routes(app)
     from saqr.api.pricing import install_pricing_routes
     install_pricing_routes(app)
+    from saqr.api.engagement import install_engagement_routes
+    install_engagement_routes(app)
     from saqr.api.documentation import install_documentation_routes
     web_files = StaticFiles(directory=static_path) if static_path.exists() else None
     install_documentation_routes(

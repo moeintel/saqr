@@ -1,4 +1,4 @@
-import {pricingPayload} from './cases/pricing.js';
+import {pricingPayload, populateFeedForms, populateRecordedConditions} from './cases/pricing.js';
 import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
 import {researchEvidenceSource,currentResearchSource} from './agents/research-evidence.js';
 import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js';
@@ -2460,6 +2460,7 @@ async function handleSettingsAction(control) {
   }
   if(action==='collection-items') {const items=await api.collectionItems(id,Number(control.dataset.offset||0));openSettingsDialog('collection-items',{id,items});return;}
   if(action==='collection-job') {openSettingsDialog('collection-job');return;}
+  if(action==='market-feed-job') {openSettingsDialog('collection-job',{marketFeedsOnly:true});return;}
   if(action==='collection-control') {
     const step=control.dataset.step;
     if(step==='increase'){openSettingsDialog('collection-increase',{id});return;}
@@ -3074,12 +3075,21 @@ async function contentClick(event) {
     return;
   }
   if (state.busy) return;
+  if (button.hasAttribute?.('data-pricing-conditions')) {
+    try {populateRecordedConditions(button.closest('form'), state.current.pricing);state.dirty=true;}
+    catch (error) {toast(error.message);}
+    return;
+  }
   if (button.hasAttribute?.('data-pricing-load')) {
     await mutation(button, button.closest('section'), async () => {
       const current = state.current, epoch = state.openEpoch;
-      const [history, catalogue] = await Promise.all([api.getPricing(current.id), api.getProductCatalogue(current.id)]);
+      const [historyResult, catalogueResult, feedResult] = await Promise.allSettled([api.getPricing(current.id), api.getProductCatalogue(current.id), api.getMarketFeeds(current.id)]);
+      if (historyResult.status !== 'fulfilled') throw historyResult.reason;
+      if (catalogueResult.status !== 'fulfilled') throw catalogueResult.reason;
+      const history=historyResult.value, catalogue=catalogueResult.value;
+      const feeds=feedResult.status==='fulfilled'?feedResult.value:{feeds:[],error:feedResult.reason?.message || 'Inspection unavailable'};
       if (state.current !== current || state.openEpoch !== epoch) return;
-      current.pricing = {history, catalogue};
+      current.pricing = {history, catalogue, feeds};
       renderCase();
     });
     return;
@@ -3317,7 +3327,8 @@ async function contentSubmit(event) {
   if(state.current?.goal_first&&await goalFirst.submit(event))return;
   const form = event.target; const data = new FormData(form); const id = state.current.id;
   if (form.dataset?.pricingForm) {
-    const current = state.current, epoch = state.openEpoch, kind = form.dataset.pricingForm;
+    const current = state.current, epoch = state.openEpoch;
+    const kind = event.submitter?.dataset.pricingOperation || form.dataset.pricingForm;
     const requestKey = form.dataset.requestKey || crypto.randomUUID();
     form.dataset.requestKey = requestKey;
     await mutation(event.submitter, form, async () => {
@@ -3328,7 +3339,18 @@ async function contentSubmit(event) {
         body = pricingPayload(kind, data, current.pricing, form.dataset.requestKey);
       }
       form.dataset.payloadSignature = signature;
-      if (kind === 'source') {
+      if (kind === 'feed-preview') {
+        const feed = await api.previewMarketFeed(id, body.index_document_id);
+        if (state.current !== current || state.openEpoch !== epoch) return;
+        current.pricing.feed = feed;
+      } else if (kind === 'feed-attach') {
+        const retained = await api.attachMarketFeed(id, body);
+        const fresh = await api.getCase(id);
+        if (state.current !== current || state.openEpoch !== epoch) return;
+        const pricing = current.pricing;
+        Object.assign(current, fresh);
+        current.pricing = {...pricing, source:retained.source, feedDraft:{...retained, supplier_id:body.supplier_id}};
+      } else if (kind === 'source') {
         const source = await api.getPricingSource(id, body.evidence_id);
         if (state.current !== current || state.openEpoch !== epoch) return;
         current.pricing.source = source;
@@ -3336,16 +3358,25 @@ async function contentSubmit(event) {
         const result = await api.reusePrices(id, body);
         if (state.current !== current || state.openEpoch !== epoch) return;
         current.pricing.reuse = result;
+      } else if (kind === 'analysis') {
+        const result = await api.analysePrices(id, body);
+        if (state.current !== current || state.openEpoch !== epoch) return;
+        current.pricing.analysis = result;
       } else {
         if (kind === 'product') await api.saveProduct(id, body.body, body.product_id);
         else await api.savePrice(id, body);
         const [history, catalogue] = await Promise.all([api.getPricing(id), api.getProductCatalogue(id)]);
         if (state.current !== current || state.openEpoch !== epoch) return;
-        current.pricing = {history, catalogue, source:current.pricing.source};
+        current.pricing = {history, catalogue, source:current.pricing.source, feeds:current.pricing.feeds,
+          feed:current.pricing.feed, feedDraft:kind==='product'?current.pricing.feedDraft:null};
       }
       state.dirty = false;
       delete form.dataset.requestKey;
       renderCase();
+      if (['feed-attach','product'].includes(kind) && current.pricing.feedDraft) {
+        populateFeedForms($('tab-content'), current.pricing.feedDraft, current.pricing.catalogue.products, {product:kind==='feed-attach'});
+        state.dirty = true;
+      }
     });
     return;
   }

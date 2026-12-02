@@ -40,6 +40,8 @@ class PricingHistory:
         self.sources, self.destinations = {}, set()
         self.product_versions, self.observation_ids, self.review_expiries = {}, set(), []
         self.source_expiries = set()
+        self.feed_sources_cache = {}
+        self.feed_contexts = {}
 
     def _budget(self):
         if monotonic() > self.deadline:
@@ -93,9 +95,16 @@ class PricingHistory:
         except OSError as exc:
             raise ValueError('The retained original source is unavailable') from exc
         case = self.repo.require_case(case_id)
-        native_seal = json_digest({'document': document, 'evidence': evidence,
+        from saqr.storage.market_feeds import feed_document_context
+        feed_context = feed_document_context(self.repo, evidence['document_id'], cache=self.feed_sources_cache)
+        self.feed_contexts[evidence['document_id']] = feed_context
+        feed_seal = feed_context['seal'] if feed_context else None
+        native_values = {'document': document, 'evidence': evidence,
             'scope': [case['category'], case['jurisdiction'], case['data_label'], case['active_requirement_version']],
-            'supplier_name': self.repo.require_supplier(case_id, evidence['supplier_id'])['name']})
+            'supplier_name': self.repo.require_supplier(case_id, evidence['supplier_id'])['name']}
+        if feed_seal is not None:
+            native_values['market_feed'] = feed_seal
+        native_seal = json_digest(native_values)
         key = (case_id, evidence_id)
         previous = self.sources.get(key)
         self.destinations.add((case_id, evidence_id, target or case_id))
@@ -155,8 +164,12 @@ class PricingHistory:
     def source(self, case_id, evidence_id):
         first = self._source(case_id, evidence_id)
         self._guard()
-        return {'evidence_id': evidence_id, 'source_digest': first['digest'],
-                'pages': first['origin']['pages'], 'text': first['origin']['text'], 'notice': NOTICE}
+        result = {'evidence_id': evidence_id, 'source_digest': first['digest'],
+                  'pages': first['origin']['pages'], 'text': first['origin']['text'], 'notice': NOTICE}
+        context = self.feed_contexts.get(first['evidence']['document_id'])
+        if context:
+            result['market_feed'] = {'record':context['record'], 'stage_excerpt':context['stage_excerpt']}
+        return result
 
     def _review(self, case_id, review, *, target=None):
         source = self._source(case_id, review['evidence_id'], target=target)
@@ -252,6 +265,23 @@ class PricingHistory:
         def save(con, digest):
             product, product_body = self._product(body['product_id'], body['product_version'], target=case_id)
             source = self._review(case_id, body['source'])
+            feed = self.feed_contexts.get(source['evidence']['document_id'])
+            if feed:
+                from saqr.storage.market_feeds import record_terms
+                record = feed['record']
+                # The reviewed feed schema binds an explicit per-unit column,
+                # currency, unit and every condition to the exact original row.
+                # No total-to-rate division or inferred basis is admitted.
+                proof = record['price_excerpt'] or source['origin']['text']
+                if (body['stage'] != 'benchmark' or body['stage_excerpt'] != feed['stage_excerpt']
+                        or any(body[key] != record[key] for key in ('source_date','quantity','unit','currency','unit_price'))
+                        or body['price_excerpt'] != proof
+                        or body['terms'] != record_terms(record)
+                        or product_body['identity'] != record['product_identity']
+                        or product_body['name'] != record['product_name']
+                        or product_body['unit'] != record['unit']
+                        or product_body['specifications'] != record['specifications']):
+                    raise ValueError('Retain the exact feed product, price, stage and every condition/source note; no inferred equivalence or stage promotion')
             if source['evidence']['supplier_id'] != body['supplier_id']:
                 raise ValueError('The price source must belong to this native supplier')
             if body['stage'] != 'quoted' and self.db.fetch_one("""SELECT 1 FROM quotations q
@@ -275,7 +305,7 @@ class PricingHistory:
                 raise ValueError('Quote the exact product specifications, terms and source date; unknowns stay null')
             if body['quantity'] is not None and not re.search(r'(?<![\w.,])' + re.escape(body['quantity']) + r'(?![\w.,])', excerpt):
                 raise ValueError('The exact quantity must occur in the reviewed source')
-            if body['unit_price'] is not None and not source_amount(body['unit_price'], body['currency'], body['unit'],
+            if body['unit_price'] is not None and not feed and not source_amount(body['unit_price'], body['currency'], body['unit'],
                     body['price_excerpt'], source=body['price_excerpt'], buyer=False):
                 raise ValueError('Use a complete supported exact currency/price/unit expression')
             if body['unit_price'] is not None and (text.count(body['price_excerpt']) != 1 or body['price_excerpt'] not in excerpt):
@@ -369,6 +399,24 @@ class PricingHistory:
         return {'products': products, 'observations': observations, 'notice': NOTICE, 'can_record': can_record}
 
     def reuse(self, case_id, payload):
+        return self._reuse(case_id, payload)
+
+    def analysis(self, case_id, payload):
+        """Analyse the complete eligible series, never a truncated search page."""
+        from saqr.agents.pricing_intelligence import analyse_history
+        query = ReuseInput.model_validate(payload).model_dump(mode='json')
+        result = self._reuse(case_id, query, complete=True)
+        analysis = analyse_history(result['candidates'], query)
+        self._guard()
+        if any(date.fromisoformat(r['record']['source_date']) < clock().date() - timedelta(days=query['max_age_days'])
+               for r in result['candidates']):
+            raise BriefConflict('The historical age window expired during analysis; repeat it')
+        self._authorize(case_id)
+        return {**analysis, 'held_sources': result['held_sources'],
+                'status': 'incomplete_sources' if result['held_sources'] else analysis['status'],
+                'financial_use_authorized': False, 'notice': NOTICE}
+
+    def _reuse(self, case_id, payload, *, complete=False):
         query = ReuseInput.model_validate(payload).model_dump(mode='json')
         self._authorize(case_id)
         product, product_body = self._product(query['product_id'], query['product_version'], target=case_id)
@@ -425,7 +473,7 @@ class PricingHistory:
             self.source_expiries.update(validity_boundaries)
             candidates.append(self._view(row) | {'match': 'exact_recorded_conditions', 'current_claim': False})
         candidates.sort(key=lambda r: (r['record']['source_date'], r['id']), reverse=True)
-        result = candidates[:query['limit']]
+        result = candidates if complete else candidates[:query['limit']]
         # Fresh snapshots fence permission, source, supersession, case-scope,
         # product-revision and time-only changes immediately before publication.
         self._guard()

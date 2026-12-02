@@ -9,7 +9,9 @@ test('active app templates use visible sections rather than native disclosure co
  // This immutable old proposal is an archived document projection, not the active v2.9 reader.
  const historical=new URL('ai-project/sourcing-production-data.js',root).href;
  // The approved Brief revamp groups secondary case tools inline; all decisions remain visible.
- const inline=new Set(['cases/goal-first.js','cases/brief-chat.js','cases/brief-work.js','engage/inbox.js'].map(name=>new URL(name,root).href));
+ // The approved finite-mandate setup and retained-turn history extend the existing Engage inline controls.
+ // Current state, limits, intervention reasons and buyer controls remain outside disclosures.
+ const inline=new Set(['cases/goal-first.js','cases/brief-chat.js','cases/brief-work.js','engage/inbox.js','engage/mandate.js'].map(name=>new URL(name,root).href));
  const projectWorkspace=new URL('ai-project/project-workspace.js',root).href;
  for(const file of sources()){
   if(file.href===historical||inline.has(file.href))continue;

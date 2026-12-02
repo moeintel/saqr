@@ -9,6 +9,7 @@ from saqr.controls.budget import (operating_amount,exact_sum,exact_difference,co
 from urllib.parse import urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
 from saqr.contracts.supplier_index import CollectionJob, DIRECT_SUPPLIER_PAGE_BYTES, LARGE_SUPPLIER_PAGE_BYTES, ROBOTS_PAGE_BYTES
+from saqr.contracts.market_feed import MAX_FEED_REQUESTS, MAX_FEED_JOB_BYTES, MAX_FEED_JOB_SECONDS
 from saqr.integrations.search.common_crawl import archive_url, records
 from saqr.integrations.search.certificate_reader import MAX_CERTIFICATE_BYTES, REFERENCE, certificate_profile
 from saqr.integrations.search.directory_reader import MAX_DIRECTORY_BYTES, directory_detail_profile, directory_profile
@@ -43,6 +44,10 @@ class SupplierCollection:
             config_id,config=self.index.configuration(connection)
             if config_id != job.expected_config_id: raise ValueError('Operating configuration changed; refresh before collection')
             profile=self.index.profile(job.source_id,connection)
+            if profile.market_feed and (job.mode != 'source' or job.max_depth or job.max_domains != 1
+                    or job.max_pages_per_domain != 1 or job.max_requests > MAX_FEED_REQUESTS or job.max_bytes > MAX_FEED_JOB_BYTES
+                    or job.seconds > MAX_FEED_JOB_SECONDS or job.catalogue_term or job.archive_manifest):
+                raise ValueError('A reviewed price feed needs one finite endpoint, at most three requests, 1 MiB and sixty seconds')
             if profile.fixture != job.fixture: raise ValueError('Fixture and recorded collection must remain separate')
             if job.archive_manifest and (not job.fixture or profile.kind!='wider_web_archive'):
                 raise ValueError('Manual archive input is supported only by legacy offline fixtures')
@@ -416,7 +421,7 @@ class SupplierCollection:
                     result = reader.execute('directory_detail' if directory_detail else 'directory',
                                             url=urlrow['url'], directory=scope)
                 else:
-                    kind = 'read'
+                    kind = 'market_feed' if profile.market_feed else 'read'
                     if supplier_page_bytes is not None:
                         result = reader.execute('direct_supplier_page', url=urlrow['url'], max_bytes=supplier_page_bytes)
                     else:
@@ -444,6 +449,17 @@ class SupplierCollection:
                     raise ValueError('Reviewed directory was not read at its recorded address')
                 bytes_known = 'response_bytes' in result
                 for source in result.get('sources',[]):
+                    feed_metadata = {}
+                    if profile.market_feed:
+                        from saqr.integrations.search.market_feed import parse_feed, EXTRACTOR
+                        if source['url'] != profile.seed_urls[0] or source.get('publisher_restricted'):
+                            raise ValueError('Feed must remain at its exact reviewed endpoint without publisher restrictions')
+                        raw = source.get('original_text', source['text'])
+                        parsed_feed = parse_feed(raw, profile.market_feed)
+                        source = {**source, 'text':parsed_feed['text'], 'original_text':raw,
+                                  'extractor':EXTRACTOR, 'supplier_name':'', 'supplier_website':''}
+                        feed_metadata = {'market_feed':{'schema':EXTRACTOR, 'format':parsed_feed['format'],
+                            'record_count':len(parsed_feed['records']), 'raw_sha256':hashlib.sha256(raw.encode()).hexdigest()}}
                     if (profile.case_discovered or direct or free_pages) and source.get('publisher_restricted'):
                         raise ValueError('Publisher restricts indexing or automated use')
                     source_text = source['text']
@@ -456,7 +472,7 @@ class SupplierCollection:
                     documents.append({'url':source['url'],'title':source['title'],'text':source_text,
                         'original_text':source.get('original_text',''),'captured_at':utc_now(),'checked_at':utc_now(),
                         'extractor':source.get('extractor','recorded-public-text-v1'),
-                        'discovery':({**({'page_redirect_chain': list(page_chain)} if page_chain else {}),
+                        'discovery':({**feed_metadata, **({'page_redirect_chain': list(page_chain)} if page_chain else {}),
                                       **({'admission_version': admission_version(config, profile)}
                                      if profile.case_discovered else source.get('discovery',{})
                                      if directory or directory_detail or directory_certificate else {})}),
