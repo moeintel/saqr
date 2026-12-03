@@ -23,11 +23,11 @@ def test_current_projection_and_every_original_stale_source_have_reviewed_identi
     output = builder().outputs()
     assert all((JOURNEY / name).read_text() == text for name, text in output.items())
     manifest = json.loads(output['SOURCE.json'])
-    assert manifest['version'] == 2 and manifest['edition'] == 'post-merge-r2'
+    assert manifest['version'] == 2 and manifest['edition'] == 'source-update-r3'
     assert manifest['publication']['pages'] == 26
     assert manifest['original_frozen_proposal']['pages'] == 19
     review = json.loads((JOURNEY / 'SEMANTIC_REVIEW.json').read_text())
-    assert len(review['stale_references_reviewed']) == 21
+    assert len(review['stale_references_reviewed']) == 22
     for row in review['stale_references_reviewed']:
         text = (ROOT / row['path']).read_text()
         assert sha256(text.encode()).hexdigest() == row['successor_source_sha256']

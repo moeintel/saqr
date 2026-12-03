@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "title": "Saqr — technical sourcing journey",
-  "date": "2026-11-26",
+  "title": "Saqr · current implementation journey",
+  "date": "3 December 2026",
   "audience": "Faculty and technical reviewers",
   "role_flow": [
     "lead",
@@ -96,6 +96,10 @@
         [
           "Money screening boundary",
           "Expected currency is a read-only case/requirement/version-bound annotation. Research Money screening remains Unknown with exclusion_applied=false; buyer currency never establishes supplier currency."
+        ],
+        [
+          "Separate benchmark collection",
+          "Reviewed flat JSON/CSV feed profiles can run an explicitly finite capture: at most 3 requests, 1 MiB and 60 seconds, one endpoint and no recursion. Retain the complete original and every record; reject unsupported or oversized captures rather than silently truncating. Collection opens no buyer case, model or mailbox."
         ]
       ],
       "boundary": "A new index timestamp is not a source observation date. Local ranking, source counts and a successful review do not prove supplier truth or independent quality. Unknown buyer details block dependent claims, not all saved-record exploration.",
@@ -106,7 +110,9 @@
         "backend/src/saqr/workflows/reranking.py",
         "backend/src/saqr/workflows/supplier_collection.py",
         "backend/src/saqr/storage/supplier_index.py",
-        "backend/src/saqr/workflows/research_requirements.py"
+        "backend/src/saqr/workflows/research_requirements.py",
+        "backend/src/saqr/contracts/market_feed.py",
+        "backend/src/saqr/integrations/search/market_feed.py"
       ]
     },
     "qualification": {
@@ -145,27 +151,38 @@
     "supplier_engagement": {
       "heading": "Supplier Engagement & Negotiation",
       "owner": "supplier_engagement",
-      "purpose": "Prepare supplier-specific RFQs, clarification and negotiation drafts; retain permitted exchanges and offer revisions in the same case.",
+      "purpose": "Run finite buyer-mandated supplier conversations and requests for revised terms inside the existing Engagement capability, retaining every original, attempt and intervention in one case.",
       "features": [
         [
-          "Controlled drafts",
-          "Use current confirmed requirements and supplier-only gaps. Check recipients, allowed actions, concession limits, rounds, deadlines and exact current source/mandate versions."
+          "Finite authority",
+          "Approve one exact recipient, permitted positions/disclosures and source-question topics, original deadline, message/AI-call limits and exact operating ceiling. Routine covered messages need no individual approval."
         ],
         [
-          "Phase 1 exchange boundary",
-          "Use sandbox exchanges and separately reviewed raw/manual replies where permitted. Goal-first supplier sending remains disabled. Drafting and recording confer no permission to deliver."
+          "Source-bound drafting",
+          "The shared Model Service selects approved commercial positions and typed questions tied to complete supplier passages. It cannot invent a concession, change mandatory requirements or accept an offer. Simple HTML and matching alternatives retain complete text. Attachments, conflicting versions and unsupported material remain held for full original review."
         ],
         [
-          "Versioned event loop",
-          "Save the original reply and proposed interpretation separately. Source-linked evidence and offer revisions return to Supplier Intelligence/Qualification and Commercial Intelligence for reassessment."
+          "Monitoring and intervention",
+          "The native inbox shows state, saved turns, costs, failures and required buyer action. Pause/resume, takeover and stop preserve original limits. Changed material needs original-source review, renewed Qualification and Comparison and separate buyer resume."
+        ],
+        [
+          "Optional controlled connector",
+          "Sandbox remains the default. Optional SMTP/IMAP needs current exact-profile release, receiving-service/source-use permission and the original finite mandate. TLS, current actor/case rights, immutable wire intent and bounded operations are checked again at execution. Uncertain submission never retries; explicit sent-copy recovery requires native owner-exit proof, keeps unknown billing held and pauses for buyer review."
         ]
       ],
-      "boundary": "Live Outlook observation, automated live interpretation/negotiation and approved final notices remain Phase 2 work with separate implementation, permission and release gates. Award, signing, purchasing and payment are excluded.",
+      "boundary": "Controlled local/injected-client tests establish software behavior. Real account/TLS service qualification, supplier authentication/outcomes and wider live release remain unproven or require current permissions. SMTP acceptance is not recipient delivery. No award, contract, signature, purchase or payment is delegated.",
       "sources": [
         "backend/src/saqr/workflows/outbox.py",
         "backend/src/saqr/workflows/case_flow.py",
         "backend/src/saqr/integrations/mailbox/sandbox.py",
-        "backend/src/saqr/language/extraction/commercial.py"
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/workflows/engagement.py",
+        "backend/src/saqr/language/engagement.py",
+        "backend/src/saqr/contracts/engagement.py",
+        "backend/src/saqr/controls/mailbox.py",
+        "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+        "backend/src/saqr/integrations/mailbox/mime.py",
+        "backend/src/saqr/workflows/mailbox.py"
       ]
     },
     "commercial_intelligence": {
@@ -192,6 +209,10 @@
         [
           "Fresh recommendation basis",
           "Bind results to current requirements, evidence, permissions and evaluation time. Changed sources, replies, requirements, rights or time-only expiry invalidate dependent packages. Quoted, negotiated, contracted and paid prices remain distinct."
+        ],
+        [
+          "Permitted benchmark and price history",
+          "F47/F48/F50 retain exact product revisions and separate benchmark/quoted/negotiated/contracted/paid documentary stages under current rights, complete source review and freshness. A finite JSON/CSV feed capture supplies proposed source-linked records, never supplier qualification. SQLite/Decimal analysis matches exact revision, stage, quantity, unit, currency and all terms; it reports source-date trends and documented peer gaps without FX, guessed equivalence, forecast or savings claims."
         ]
       ],
       "boundary": "Return a supported comparison or an explained incomplete/HOLD outcome. A cheap offer, advisory reply or saved package cannot authorize an award or prove realized savings.",
@@ -201,7 +222,11 @@
         "backend/src/saqr/contracts/tender.py",
         "backend/src/saqr/storage/tender_scoring.py",
         "backend/src/saqr/language/extraction/commercial.py",
-        "backend/src/saqr/workflows/case_flow.py"
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/storage/market_feeds.py",
+        "backend/src/saqr/storage/pricing.py",
+        "backend/src/saqr/agents/pricing_intelligence.py",
+        "backend/src/saqr/integrations/search/market_feed.py"
       ]
     },
     "buyer": {
@@ -312,7 +337,7 @@
   "evidence": [
     [
       "Accepted bounded offline software",
-      "Main 023eee74604645966c9115948aa8fbf453d86629 includes accepted Gate08 checkpoint c3c8b5a0d6375ff558c65ef46f765d53012d76c0 and the Gate09/G-F publication. The demonstrated P1, R1, Directory, R5, B1/B2, C1 and navigation corrections have bounded engineering acceptance. Earlier Marketing/Media and event-photography rehearsals remain historical trials, not validation of fourteen markets, supplier truth or current independent research. This post-merge-r2 explainer is a local correction candidate pending user acceptance."
+      "Main 023eee74604645966c9115948aa8fbf453d86629 includes accepted Gate08 checkpoint c3c8b5a0d6375ff558c65ef46f765d53012d76c0 and the Gate09/G-F publication. The demonstrated P1, R1, Directory, R5, B1/B2, C1 and navigation corrections have bounded engineering acceptance. Earlier Marketing/Media and event-photography rehearsals remain historical trials, not validation of fourteen markets, supplier truth or current independent research. This source-update-r3 synchronizes the separately authorized four-capability implementation. Earlier acceptance remains bounded to its original source and evidence; final merge/check records are separate."
     ],
     [
       "Optional and gated",
@@ -328,11 +353,11 @@
     ],
     [
       "Separate assessments and later work",
-      "Applied NLP retains its own adopted proposal/protocol, data/label custody and independent evaluation. The 98-topic course map is preserved. Live Outlook engagement and approved notices, tested knowledge reuse and separately resourced specialization/training are Phase 2. GPU serving experiments need their own approved finite resources. Submission and faculty acceptance are unconfirmed."
+      "Applied NLP retains its own adopted proposal/protocol, data/label custody and independent evaluation. The 98-topic course map is preserved. Real mail-service/source qualification, supplier outcomes, wider deployment and separately resourced specialization/training remain later acceptance work. GPU serving experiments need their own approved finite resources. Submission and faculty acceptance are unconfirmed."
     ],
     [
       "Current publication and independent gates",
-      "The adopted v0.10 manuscript and final 26-page PDF are current editorial/product publication. The original 19-page PDF, seven annexes and independently frozen methods remain preserved. G-A, Gate09 and G-F are complete within their accepted scopes; G-C, G-D and G-LIVE remain NO-GO. The 26 November closeout records F47/F48 as not started at that date. The 30 November local source candidate now adds F47 product revisions, F48 separate buyer-reviewed documentary price stages and F50 permission/freshness-bound historical matching; it is not merged or activated and grants no financial or transaction authority. F33 real-data inventory, F25/F49 and live supplier autonomy remain separate future work. Current closeout status links exact source/export identities; immutable pending receipts retain their event-time meaning."
+      "The adopted v0.10 manuscript and final 26-page PDF remain exact editorial/product authority. The original 19-page PDF, seven annexes and independently frozen methods remain preserved. Earlier accepted G-A, Gate09 and G-F scopes are not new acceptance of this implementation. G-C, G-D and G-LIVE remain NO-GO. The 26 November closeout retains its event-time F47/F48 status. Current source now contains F47/F48/F50, finite mandate-controlled Engagement, optional SMTP/IMAP, reviewed JSON/CSV benchmark capture and exact historical trend/gap analysis. The 3 December execution checkpoints own controlled app evidence and its limits; final full checks, merge and HTML submission review remain separately recorded. No source update grants a financial claim, actual supplier action, research result, GPU readiness or faculty acceptance."
     ]
   ],
   "crosswalk": [
@@ -639,6 +664,8 @@
       ]
     }
   ],
-  "edition": "post-merge-r2",
-  "accepted_baseline": "023eee74604645966c9115948aa8fbf453d86629"
+  "edition": "source-update-r3",
+  "accepted_baseline": "023eee74604645966c9115948aa8fbf453d86629",
+  "source_implementation_checkpoint": "ea4d9a39",
+  "implementation_verification": "Final merge and required full checks are recorded separately; this source update does not establish operational or research acceptance."
 }

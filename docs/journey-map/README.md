@@ -6,7 +6,7 @@ Open [index.html](index.html) from the repository in a browser. It works offline
 
 The map has **four role containers**. Research and Qualification are **two separate, independently usable tools inside Supplier Intelligence**. The human buyer decision sits outside the four-role contract. Direct specialist entry and explicit finite Lead delegation remain distinct; diagram arrows do not imply concurrency or a mandatory full workflow.
 
-## Successor edition · post-merge-r2
+## Successor edition · source-update-r3
 
 This local C01–C06 correction candidate explains accepted main `023eee74604645966c9115948aa8fbf453d86629`; acceptance of this projection is pending. [Current closeout status](../refactor-closeout.json) owns the current gate/source/publication status. [Semantic review](SEMANTIC_REVIEW.json) records all 20 stale-source investigations, function mappings and retained diagram relationships; regenerating hashes alone is not acceptance. The [complete predecessor archive and custody record](../history/journey-map/2026-11-03/EDITION.json) preserve all nine original files. The old `VERIFICATION.json` remains exact dated predecessor evidence, not a successor browser claim.
 
@@ -36,7 +36,7 @@ When the approved proposal or implementation changes, review the explanations an
 
 ## Scope and limits of this revision
 
-The original edition followed the approved nested Qualification design and repository journey-map request. The post-merge-r2 successor is limited to the C01–C06 reconciliation: current authority, all 20 changed source references, financial controls, current request profiles and implementation/evidence status. Its original geometry, interactions, four-role ownership and feedback relationships remain preserved. The earlier private SOW preview is preserved separately outside Git; none of its case data, runtime identifiers, keys, database files or screenshots is included here.
+The original edition followed the approved nested Qualification design and repository journey-map request. The source-update-r3 successor is limited to the C01–C06 reconciliation: current authority, all 20 changed source references, financial controls, current request profiles and implementation/evidence status. Its original geometry, interactions, four-role ownership and feedback relationships remain preserved. The earlier private SOW preview is preserved separately outside Git; none of its case data, runtime identifiers, keys, database files or screenshots is included here.
 
 This changes explanatory documentation only. It does not revise the Master, role contract, study protocol, native guides, application behavior, branding, live configuration or permissions. Collection and optional ranking stay separately gated; live Outlook engagement/notices remain Phase 2; buyer authority is final. No inference, crawling, message, purchase, restart, deployment, push/merge or PDF export is authorized by the map. PDF production waits for approval of the current design.
 
