@@ -349,3 +349,30 @@ def test_native_late_case_revocation_withholds_output_and_preserves_attempt(clie
     assert not repository.database.fetch_all('SELECT * FROM outbox')
     row = repository.database.fetch_one('SELECT * FROM engagement_runs WHERE id=?', (ident,))
     assert row['model_calls'] == 1 and row['status'] == 'escalated'
+
+
+def test_existing_worker_progresses_finite_engagement_without_inbox_step(repository,app_paths):
+    from saqr.worker import run_once
+    runs,flow,cid,sid,ident,plan,replay=setup(repository,app_paths)
+    first=run_once(flow=flow)
+    assert first['engagement_advanced']==[{'run_id':ident,'status':'waiting','turn_id':current(runs,cid,sid)['turns'][0]['id']}]
+    assert current(runs,cid,sid)['model_calls']==1
+    second=run_once(flow=flow)
+    assert len(second['delivered'])==1 and second['delivered'][0]['status']=='sent'
+    assert current(runs,cid,sid)['model_calls']==1
+    paused=runs.control(cid,sid,ident,EngagementControl(expected_version=current(runs,cid,sid)['version'],action='pause',reason='Buyer temporarily pauses the automatic worker'))['runs'][0]
+    flow.process_event(cid,event_id='worker-reply',event_type='supplier_reply',payload={'supplier_id':sid,'body':'Please clarify the requested scope.'})
+    assert run_once(flow=flow)['engagement_advanced']==[]
+    assert current(runs,cid,sid)['model_calls']==1
+    replay.responses['clarification']=selection(position='revise',slots=[0])
+    runs.control(cid,sid,ident,EngagementControl(expected_version=paused['version'],action='resume',reason='Explicitly continue the original automatic worker scope'))
+    assert run_once(flow=flow)['engagement_advanced'][0]['status']=='waiting'
+    assert current(runs,cid,sid)['model_calls']==2
+    pending=repository.database.fetch_one("SELECT id FROM outbox WHERE status='pending'")
+    assert pending
+    runs.control(cid,sid,ident,EngagementControl(expected_version=current(runs,cid,sid)['version'],action='take_over',reason='Buyer takes over before the pending second request can leave'))
+    final=run_once(flow=flow)
+    assert final['engagement_advanced']==[] and final['delivered']==[]
+    boxes=repository.database.fetch_all('SELECT status,attempt_count FROM outbox ORDER BY rowid')
+    assert boxes==[{'status':'sent','attempt_count':1},{'status':'cancelled','attempt_count':0}]
+    assert current(runs,cid,sid)['model_calls']==2

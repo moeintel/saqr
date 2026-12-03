@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-12-03T04:23:44.343613+00:00",
+  "state": "Completed diagnostic full suite; corrective focused tests passed, final full suite still required",
+  "attempt": "final-four-backend-all-r2-2026-12-03.log",
+  "result": "4894 passed,1 failed,2 skipped,3 warnings;31m02s;exit1",
+  "failure": "test_concurrent_workers_dispatch_one_saved_intent: two worker results for one native intent",
+  "observed_effect": "One result was a synthetic stale pending status; the other was the actual sent receipt. The saved intent was attempted and delivered once. The existing assertion correctly caught the extra worker result.",
+  "correction": "Configured sandbox routing returns no new result when its transaction loses the claim. The outer worker forwards only actual results. No retry, native claim, permission, accounting, source, deadline, model or transport guard changed.",
+  "focused_checks": {
+    "passed": 3,
+    "evidence": "worker-claim-and-autonomy-first.log",
+    "cases": [
+      "Existing two-worker dispatch regression",
+      "Forced both-workers-selected race with one actual receipt/attempt/message and no synthetic terminal receipt",
+      "Existing worker run_once advances the finite conversation without inbox stepping, respects pause and cancels a pending message on buyer takeover"
+    ]
+  },
+  "other_diagnostic_facts": [
+    "Both real-process permission guard variants passed in the full run, including forced descriptor>=1100.",
+    "All4897collected cases were unique; the2skips and3warnings are retained, not counted as passes."
+  ],
+  "semantic_pins_refreshed": [
+    "backend/src/saqr/workflows/outbox.py"
+  ],
+  "remaining": [
+    "Actual native app automatic-worker trial with replay and sandbox only",
+    "Fresh complete required backend suite on final corrected source",
+    "Current docs/evidence and verified main merge",
+    "Exact merged package and final report publication"
+  ],
+  "authority": "The locked architecture, canonical proposals/locks/methods, accounting and buyer authority remain exact. No real supplier delivery, external inference, paid acquisition, private external share, purchase, GPU work or PDF."
+}

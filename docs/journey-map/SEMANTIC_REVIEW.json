@@ -337,11 +337,11 @@
         },
         {
           "function": "reconcile_uncertain",
-          "line": 248
+          "line": 250
         }
       ],
-      "decision": "One immutable native outgoing intent still owns every submission. Finite Engagement binds its exact sealed approved message and current mandate to dispatch, supports explicit read-only sent-copy reconciliation and preserves uncertain attempts/charges. Optional SMTP acceptance is not recipient delivery; no implicit retry or autonomous commitment.",
-      "successor_source_sha256": "6f2ea24d88093d41f99ce3b29d59b20aad92117834c4b2f0032f896a70097f4b"
+      "decision": "One immutable native outgoing intent still owns every submission. Finite Engagement binds its exact sealed approved message and current mandate to dispatch, supports explicit read-only sent-copy reconciliation and preserves uncertain attempts/charges. Optional SMTP acceptance is not recipient delivery; no implicit retry or autonomous commitment. Concurrent sandbox routing follow-up: a lost native claim returns no new result; the router forwards only actual delivery receipts. The same saved intent, transaction claim, attempts, permissions and transport remain unchanged.",
+      "successor_source_sha256": "fe57f38dc941ca428f5701313c04281f1da59edb4c4c4d59a5014639c2c1207c"
     },
     {
       "path": "backend/src/saqr/workflows/research_methods.py",

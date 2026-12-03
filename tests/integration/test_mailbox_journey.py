@@ -130,3 +130,27 @@ def test_active_account_never_promotes_a_sandbox_mandate(client,monkeypatch,tmp_
         assert deliver_pending(repo,flow.mailbox)[0]['status']=='sent'
     assert not state.sent and not repo.database.fetch_all('SELECT * FROM mailbox_operations')
     assert len(list((tmp_path/'mailbox').glob('*.json')))==1
+
+
+def test_configured_sandbox_concurrent_claim_loser_has_no_synthetic_receipt(client,repository,monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    case=client.post('/api/demo').json()
+    client.app.state.flow.queue_message(case['id'],case['suppliers'][0]['id'],action_type='clarify_terms',subject='Terms',body='Please confirm applicable terms.')
+    mailbox=client.app.state.mailbox
+    original=mailbox.deliver
+    selected=Barrier(2)
+    def competing(repo,outbox_id):
+        selected.wait(timeout=5)
+        return original(repo,outbox_id)
+    # Both workers select the same pending candidate before either may claim it.
+    with monkeypatch.context() as patch:
+        patch.setattr(mailbox,'deliver',competing)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results=list(pool.map(lambda _:deliver_pending(repository,mailbox),range(2)))
+    assert sum(map(len,results))==1
+    box=repository.database.fetch_all('SELECT * FROM outbox WHERE case_id=?',(case['id'],))
+    assert len(box)==1 and box[0]['status']=='sent' and box[0]['attempt_count']==1
+    assert len(repository.database.fetch_all("SELECT id FROM messages WHERE case_id=? AND direction='outbound'",(case['id'],)))==1
+    assert original(repository,box[0]['id']) is None
+    assert deliver_pending(repository,mailbox)==[]

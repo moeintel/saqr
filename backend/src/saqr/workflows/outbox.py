@@ -169,7 +169,9 @@ def deliver_pending(
         if getattr(mailbox,'is_external',False):
             # The native router claims and reserves external work before calling
             # a provider. The existing local sandbox retains its original path.
-            try:results.append(mailbox.deliver(repository,candidate['id']))
+            try:
+                result=mailbox.deliver(repository,candidate['id'])
+                if result is not None:results.append(result)
             except (ValueError,KeyError,PermissionError) as exc:
                 results.append({'intent_key':candidate['intent_key'],'status':'held','reason':str(exc)})
             continue

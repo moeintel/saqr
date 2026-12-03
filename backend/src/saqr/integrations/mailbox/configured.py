@@ -39,7 +39,7 @@ class ConfiguredMailbox:
         if self._mode(repository,row)=='sandbox':
             from saqr.workflows.outbox import deliver_pending
             result=deliver_pending(repository,self.sandbox,intent_key=row['intent_key'])
-            return result[0] if result else {'intent_key':row['intent_key'],'status':row['status']}
+            return result[0] if result else None
         from saqr.workflows.mailbox import MailboxOperations
         return MailboxOperations(repository,adapter_factory=self.adapter_factory).deliver(outbox_id)
 
