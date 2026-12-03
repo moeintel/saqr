@@ -1,0 +1,13 @@
+{
+  "recorded_at_utc": "2026-12-03T03:49:46.267908+00:00",
+  "state": "Diagnostic full run preserved; not a passed full-suite signoff",
+  "attempt": "final-four-backend-all-2026-12-03.log",
+  "result": "1815 passed,1 failed; interrupted after the known failure to inspect the diagnostic; exit2 at16m02s",
+  "failure": "test_real_process_fresh_read_only_guard_observes_revocation_before_transport: ValueError filedescriptor out of range in select()",
+  "cause": "The test used select() on a child pipe after the full process accumulated descriptors above FD_SETSIZE. The same actual revocation test passed in isolation. The production SMTP/IMAP process uses subprocess.communicate and does not use this test wait.",
+  "correction": "The test now uses selectors.DefaultSelector with the same5second wait and actual child current-permission checks. A parameterized variant duplicates only one pipe descriptor at or above1100, proving the high-descriptor path where the original test fails. No native permission, deadline, accounting or transport control was relaxed.",
+  "focused_result": "2 actual-process variants passed before the final unlimited-host guard copy refinement; fresh focused/full results recorded separately",
+  "additional_sync": "The native proposal shell Current software update link now points to the3December implementation-status successor; original manuscript/PDF/readers remain exact.",
+  "remaining": "Run fresh required checks on the final source, record honest outcomes, merge verified scope and finish the exact source handoff/HTML.",
+  "independent_evidence": false
+}
