@@ -1,0 +1,50 @@
+{
+  "recorded_at_madrid": "2026-12-03T03:09:12.596713+01:00",
+  "state": "isolated implementation checkpoint; not a main merge, live activation or full submission signoff",
+  "base_main": "b5bc7e7fc863e43c021a077bc4d97d21e2cf563f",
+  "before": "External uncertain submission reconciliation returned an uncertainty hold. There was no complete native explicit copy-check path in the supplier thread.",
+  "after": [
+    "Explicit Operator recovery in the existing supplier thread inspects only the immutable original sent copy under the same current account/source permission, original conversation deadline and finite operation/cost limits. It never submits or retries the message.",
+    "The existing native owner-exit/capacity reconciliation remains mandatory. A missing or ambiguous sent copy does not establish that the message was unsent. An exact native wire hash, Message-ID and single-copy proof atomically bind confirmation to the original intent.",
+    "Original mail receipt, observed charge and uncertain billing remain intact. Delivery confirmation is separate from billing: explicitly free reads may proceed while holding the unknown charge; paid reads require the existing native billing reconciliation. Current costs project from the budget ledger. No actual historical sent timestamp is invented.",
+    "Successful lookup pauses for buyer review and appears in Needs action. Only a separate buyer action resumes. New material in paused/escalated runs can receive the same complete source/Qualification/Comparison recheck, without bypassing changed-term review.",
+    "Fixed persisted state after resume with exhausted approved wording: the run now records Waiting. Exhausting AI calls retains bounded reply monitoring and escalates new replies without another model request.",
+    "The real transport process now receives an exact native operation reference, opens read-only native checks, validates complete transport bytes and purpose, and rechecks current rights/profile/runtime/deadline during protocol execution. Its socket allowance remains clipped to the original native deadline. No secret value is carried in the IPC payload."
+  ],
+  "checks": [
+    {
+      "result": "65 passed; one dependency warning",
+      "scope": "explicit native submission recovery, permission/expiry/budget gates, duplicates/concurrency, current actor/case rights, existing mail transport/conversation/inbox and processing regressions; includes a separate actual process observing native revocation before transport",
+      "evidence": "mailbox-recovery-checkpoint-verified.log"
+    },
+    {
+      "result": "1474 passed; zero failures",
+      "scope": "complete frontend suite",
+      "evidence": "mailbox-recovery-web-verified-tests.log"
+    },
+    {
+      "result": "passed",
+      "scope": "npm run check, npm run build, explicit Engagement module syntax checks and git diff --check",
+      "evidence": "mailbox-recovery-web-verified-check.log; mailbox-recovery-web-verified-build.log"
+    },
+    {
+      "result": "actual app restart/recovery trial passed with fake SMTP/IMAP only",
+      "scope": "live original worker blocked recovery; same DB restarted without reset; native owner-exit proof enabled an explicit copy check; one original fake submission and zero new fake submissions; original unknown billing and original deadline/counters preserved; buyer review alert, explicit resume, persisted Waiting; both sidebar modes at1440/1024; no page errors",
+      "evidence": "RECOVERY_ACTUAL_APP_CHECK.json; recovery-final-*.png"
+    },
+    {
+      "result": "12 protected hashes exact",
+      "scope": "original proposal/locks/protocol, four-role and monetary contracts, AGENTS, brand and original scope/retrieval/rerank defaults",
+      "evidence": "RECOVERY_PROTECTED_CHECK.json"
+    }
+  ],
+  "remaining": [
+    "Complete supported HTML/multipart/attachment reply-source handling through the existing case/document workflow, with complete original bytes, all material clauses, current rights and explicit holds for unsupported or ambiguous material.",
+    "Audit the resulting autonomous conversation/negotiation behavior against exact locked decisions 18/19 and the adopted proposal. Do not equate typed questions/preapproved positions with a broader end state without requirement-by-requirement proof; implement genuinely missing behavior.",
+    "Complete actual-app benchmark/feed/trend and remaining final-source failure/permission/expiry/recovery cases, preserving one case, four roles/five capabilities, shared Model Service, ACC and buyer authority.",
+    "Synchronize implementation status, architecture, runbook, Settings/native guides and the semantically reviewed journey map. The earlier full backend run has four journey-map hash/anchor review failures and is not final-source signoff.",
+    "Run every required check on final source; fetch and merge verified scope to latest main, confirm the tested implementation is present, and update the external HTML and submission handoff links."
+  ],
+  "authority": "Original canonical proposals, locks, frozen methods and protected contracts remain exact. One durable case, four roles/five capabilities, shared replaceable Model Service, ACC, deterministic controls and final buyer authority remain. No actual supplier message, account connection, purchase, paid acquisition, private external share, GPU execution or PDF was performed.",
+  "claim_limit": "Injected mail clients, actual local process lifecycle checks and AI self-audit establish software behavior only. No human independent review, real supplier outcome, provider agreement, realized saving, production readiness or real service qualification is claimed."
+}

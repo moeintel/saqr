@@ -86,3 +86,28 @@ test('processing and mail consent bind current service and mandate with literal 
     assert.throws(()=>engagementPermissionPayload({dataset:{}},data,run,'three'),/Explicit source/);
   } finally {globalThis.FormData=old;}
 });
+
+test('uncertain submission recovery needs native owner-exit proof and Operator case permission',()=>{
+  const row={id:'recover',status:'escalated',reason:'Submission unknown',version:7,turns:[],model_calls:1,total_known_cost_aed:null,total_max_cost_held_aed:'0.02',
+    mandate:{mode:'conversation',delivery_mode:'approved_mailbox',recipient:'fixture@example.test',objective:'Ask for complete conditions',deadline:'2099-12-31T12:00:00Z',max_turns:2,max_model_calls:3,max_cost_aed:'0.20',positions:[]},
+    mail_recovery_permission:{status:'current'},mail_operations:[{id:'original-op',kind:'send',status:'uncertain',reserved_aed:'0.02',owner_exit_confirmed:false}]};
+  const base={runs:[row],can_control:true,can_operate:true,can_recover:true};
+  assert.match(renderEngagement(base),/previous mail worker has not exited/);
+  assert.doesNotMatch(renderEngagement(base),/data-engagement-reconcile=/);
+  row.mail_operations[0].owner_exit_confirmed=true;
+  const ready=renderEngagement(base);
+  assert.match(ready,/data-engagement-reconcile="recover"/);assert.match(ready,/data-operation="original-op" data-version="7"/);
+  assert.match(ready,/Uncertain · review required/);assert.match(ready,/Check original sent copy/);
+  assert.doesNotMatch(renderEngagement({...base,can_recover:false}),/data-engagement-reconcile=/);
+  assert.match(renderEngagement({...base,can_recover:false}),/Operator with current case access/);
+  row.mail_operations.push({id:'interrupted-read',kind:'reconcile',original_operation_id:'original-op',status:'uncertain',owner_exit_confirmed:false});
+  assert.doesNotMatch(renderEngagement(base),/data-engagement-reconcile=/);
+});
+
+test('changed sources while paused require full case recheck before resume',()=>{
+  const row={id:'changed',status:'paused',context_changed:true,reason:'Inputs changed',version:3,turns:[],model_calls:1,
+    mandate:{mode:'conversation',recipient:'fixture@example.test',deadline:'2099-12-31T12:00:00Z',positions:[]}};
+  const html=renderEngagement({runs:[row],can_control:true});
+  assert.match(html,/approve_current_context/);assert.match(html,/value="recheck"/);
+  assert.doesNotMatch(html,/value="resume"/);
+});

@@ -492,7 +492,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
   });
   root.addEventListener('input',event=>{
     if (!view) return;
-    if (!event.target.matches('.engage-search')) {if(event.target.closest('#engage-compose,#engage-review,#engage-mandate,[data-engagement-control],[data-engagement-permission]'))dirty(true);return;}
+    if (!event.target.matches('.engage-search')) {if(event.target.closest('#engage-compose,#engage-review,#engage-mandate,[data-engagement-control],[data-engagement-permission],[data-engagement-reconcile]'))dirty(true);return;}
     clearTimeout(searchTimer);
     const query=event.target.value.trim();
     searchTimer=setTimeout(()=>{
@@ -503,7 +503,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
     },220);
   });
   root.addEventListener('submit',async event=>{
-    if(view && (event.target.id==='engage-mandate'||event.target.dataset?.engagementControl||event.target.dataset?.engagementPermission)) {
+    if(view && (event.target.id==='engage-mandate'||event.target.dataset?.engagementControl||event.target.dataset?.engagementPermission||event.target.dataset?.engagementReconcile)) {
       event.preventDefault();
       return engagementAction(event.target,event.submitter);
     }
@@ -589,6 +589,12 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
         const digest=JSON.stringify(payload);
         if(element.dataset.inputs!==digest){element.dataset.inputs=digest;element.dataset.requestKey=crypto.randomUUID();}
         payload.request_key=element.dataset.requestKey;
+      } else if(element.dataset.engagementReconcile) {
+        const values=Object.fromEntries(new FormData(element));
+        payload={request_key:'pending',expected_version:Number(element.dataset.version),operation_id:element.dataset.operation,reason:values.reason};
+        const digest=JSON.stringify(payload);
+        if(element.dataset.inputs!==digest){element.dataset.inputs=digest;element.dataset.requestKey=crypto.randomUUID();}
+        payload.request_key=element.dataset.requestKey;
       }
       busy(true);
       controls.forEach(c=>{c.disabled=true;});
@@ -601,6 +607,8 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
         await api.approveEngagementPermission(thread.case_id,thread.supplier_id,element.dataset.run,element.dataset.engagementPermission,payload);
       } else if(element.dataset.engagementRevoke) {
         await api.revokeEngagementPermission(thread.case_id,thread.supplier_id,element.dataset.run,element.dataset.engagementRevoke,element.dataset.approval);
+      } else if(element.dataset.engagementReconcile) {
+        await api.reconcileEngagement(thread.case_id,thread.supplier_id,element.dataset.engagementReconcile,payload);
       } else {
         await api.stepEngagement(thread.case_id,thread.supplier_id,element.dataset.engagementStep);
       }

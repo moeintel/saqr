@@ -121,3 +121,11 @@ class MailboxConfigurationDraft(BaseModel):
     expected_config_id: str = Field(min_length=1,max_length=100)
     release_id: str | None = Field(default=None,min_length=1,max_length=100)
     reason: str = Field(min_length=10,max_length=2000)
+
+
+class MailboxReconcileInput(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    request_key: str = Field(pattern=r'^[A-Za-z0-9_-]{1,100}$')
+    expected_version: int = Field(strict=True,ge=1)
+    operation_id: str = Field(min_length=1,max_length=100)
+    reason: str = Field(min_length=10,max_length=1000)

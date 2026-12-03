@@ -66,6 +66,7 @@ function permissionForm(run,data,kind) {
 
 function runCard(run, data) {
   const plan=run.mandate, controls=data.can_control && active.has(run.status);
+  const recheck=run.status==='needs_recheck'||run.context_changed&&['paused','escalated'].includes(run.status);
   return `<article class="engagement-run" data-engagement-run="${e(run.id)}">
     <div class="engagement-run-heading"><strong>${e(label(run.status))}${run.deadline_elapsed?' · deadline elapsed':''}</strong><small>${e(plan.mode)} · ${e(plan.recipient)} · ${plan.delivery_mode==='approved_mailbox'?'Explicit mail mandate':'Sandbox'}</small></div>
     ${run.mailbox_permission?.status==='blocked'?`<p class="engage-error">Mail operation held: ${e(run.mailbox_permission.reason)}</p>`:''}
@@ -77,16 +78,17 @@ function runCard(run, data) {
     <small>Original deadline: ${e(date(plan.deadline))}</small>
     ${data.model?.kind==='live'?permissionForm(run,data,'processing'):''}
     ${plan.delivery_mode==='approved_mailbox'?permissionForm(run,data,'mailbox'):''}
-    ${run.status==='needs_recheck'?'<p class="engagement-attention">Review the original reply and any supported revised offer first. Then recheck supplier fit and the case comparison. Resuming requires a separate buyer decision.</p>':''}
+    ${recheck?'<p class="engagement-attention">Review the original sources and any supported revised offer first. Then recheck supplier fit and the case comparison. Resuming requires a separate buyer decision.</p>':''}
+    ${recoverySection(run,data)}
     ${data.can_operate && ['queued','waiting'].includes(run.status) && !run.deadline_elapsed?`<button class="engage-button" type="button" data-engagement-step="${e(run.id)}">Check next turn</button>`:''}
     ${controls?`<form class="engagement-form" data-engagement-control="${e(run.id)}" data-version="${e(run.version)}">
       <label>Reason for this decision<input name="reason" required minlength="3" maxlength="1000"></label>
-      ${run.status==='needs_recheck'?'<label class="engagement-approval"><input type="checkbox" name="approve_current_context"> I reviewed the current sources and changed terms. Recheck Qualification and Comparison using the current case.</label>':''}
+      ${recheck?'<label class="engagement-approval"><input type="checkbox" name="approve_current_context"> I reviewed the current sources and changed terms. Recheck Qualification and Comparison using the current case.</label>':''}
       <p class="engage-error" role="alert" hidden></p><div class="engage-card-actions">
       ${['queued','waiting','planning'].includes(run.status)?'<button class="engage-button" name="action" value="pause">Pause</button>':''}
-      ${run.status==='escalated'?'<button class="engage-button" name="action" value="pause">Pause for setup review</button>':''}
-      ${run.status==='paused'?'<button class="engage-button" name="action" value="resume">Resume within original limits</button>':''}
-      ${run.status==='needs_recheck'?'<button class="engage-button" name="action" value="recheck">Recheck current case</button>':''}
+      ${run.status==='escalated'&&!recheck?'<button class="engage-button" name="action" value="pause">Pause for setup review</button>':''}
+      ${run.status==='paused'&&!recheck?'<button class="engage-button" name="action" value="resume">Resume within original limits</button>':''}
+      ${recheck?'<button class="engage-button" name="action" value="recheck">Recheck current case</button>':''}
       <button class="engage-button" name="action" value="take_over">Buyer takes over</button>
       <button class="engage-button" name="action" value="stop">Stop conversation</button></div></form>`:''}
     <details><summary>Approved messages and retained turns</summary><p>${e(plan.objective)}</p>
@@ -99,6 +101,22 @@ function runCard(run, data) {
         ${t.model?.error?`<p class="engage-error">${e(t.model.error)}</p>`:''}</div>`).join('')}
     </details>
     ${run.mail_sources?.length?`<section><h4>Retained original emails</h4>${run.mail_sources.map(source=>`<p><a href="/api/cases/${encodeURIComponent(data.case_id)}/engage/${encodeURIComponent(data.supplier_id)}/runs/${encodeURIComponent(run.id)}/mail-sources/${encodeURIComponent(source.id)}/original">Download original email</a> · ${e(label(source.status))}${source.review_reason?' · '+e(source.review_reason):''}</p>`).join('')}</section>`:''}</article>`;
+}
+
+function recoverySection(run,data) {
+  const operations=run.mail_operations||[],pending=operations.filter(o=>o.kind==='send'&&o.status==='uncertain'&&!o.resolution_operation_id);
+  const liveWorker=op=>!op.owner_exit_confirmed||operations.some(o=>o.kind==='reconcile'&&o.original_operation_id===op.id&&o.status==='uncertain'&&!o.owner_exit_confirmed);
+  if(!pending.length&&!operations.some(o=>o.kind==='reconcile'))return '';
+  return `<section class="engagement-recovery"><h4>Original submission recovery</h4>
+    <p>A read-only check never resends a message. The previous worker must have exited. A paid check requires reconciled operating charges; an explicitly free read keeps unknown original charges held. The original account permission, deadline and limits still apply.</p>
+    ${operations.filter(o=>o.kind==='reconcile').map(o=>`<p>Saved copy check: ${e(label(o.lookup_status||o.status))}. ${o.lookup_status==='sent'?'An exact sent copy was observed; recipient delivery and billing remain separate.':'A missing or ambiguous copy does not establish that the message was unsent.'}</p>`).join('')}
+    ${pending.map(op=>`<div class="engagement-turn"><strong>Original submission remains uncertain</strong><small>${e(op.id)} · reserved AED ${e(op.reserved_aed)}</small>
+      ${liveWorker(op)?'<p class="engagement-attention">The previous mail worker has not exited. Stop that worker before an Operator requests recovery.</p>':''}
+      ${run.mail_recovery_permission?.status==='blocked'?`<p class="engagement-attention">${e(run.mail_recovery_permission.reason)}</p>`:''}
+      ${data.can_recover&&data.can_operate&&!liveWorker(op)&&run.mail_recovery_permission?.status==='current'?`<form class="engagement-form" data-engagement-reconcile="${e(run.id)}" data-operation="${e(op.id)}" data-version="${e(run.version)}">
+        <label>Reason for this read-only recovery<input name="reason" minlength="10" maxlength="1000" required></label>
+        <p class="engage-error" role="alert" hidden></p><button class="engage-button" type="submit">Check original sent copy</button></form>`:!data.can_recover?'<p>An Operator with current case access must perform this check.</p>':''}</div>`).join('')}
+  </section>`;
 }
 
 export function renderEngagement(data, error) {

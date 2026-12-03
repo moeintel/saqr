@@ -135,7 +135,7 @@ def _record_delivery(connection, row, result):
         (
             status,
             result.get("provider_id"),
-            now if status == "sent" else None,
+            result.get('sent_at',now) if status == "sent" else None,
             row["case_id"],
             row["intent_key"],
         ),

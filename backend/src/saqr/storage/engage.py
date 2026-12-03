@@ -66,7 +66,10 @@ def inbox(repository, writable, *, data_class, folder, q, limit, cursor):
                 UNION ALL
                 SELECT r.case_id,r.supplier_id,r.id,r.updated_at,'Controlled conversation',NULL,
                        CASE WHEN r.status='paused' AND NOT EXISTS(SELECT 1 FROM engagement_turns t WHERE t.run_id=r.id)
-                           THEN 'setup_required' ELSE r.status END,'engagement',r.reason,3
+                           THEN 'setup_required'
+                           WHEN r.status='paused' AND EXISTS(SELECT 1 FROM mailbox_operations m WHERE m.run_id=r.id AND m.kind='reconcile'
+                               AND json_extract(m.request_json,'$.run_version') IN (r.version,r.version-1))
+                           THEN 'recovery_review' ELSE r.status END,'engagement',r.reason,3
                 FROM engagement_runs r JOIN suppliers_in_scope s USING(case_id,supplier_id)
             ), latest AS (
                 SELECT *,row_number() OVER (PARTITION BY case_id,supplier_id ORDER BY at DESC,priority DESC,id DESC) AS position,
@@ -74,7 +77,7 @@ def inbox(repository, writable, *, data_class, folder, q, limit, cursor):
                         OVER (PARTITION BY case_id,supplier_id) AS pending,
                     max(kind='quotation') OVER (PARTITION BY case_id,supplier_id) AS has_quote,
                     max(kind='draft') OVER (PARTITION BY case_id,supplier_id) AS has_draft,
-                    max(kind='engagement' AND status IN ('needs_recheck','escalated','setup_required'))
+                    max(kind='engagement' AND status IN ('needs_recheck','escalated','setup_required','recovery_review'))
                         OVER (PARTITION BY case_id,supplier_id) AS engagement_attention
                 FROM activity
             )

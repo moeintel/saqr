@@ -162,9 +162,11 @@ class EngagementRuns:
                 WHERE t.run_id=? AND m.case_id=? AND m.origin='case_assistance' ''',(row['id'],case_id))
             row['known_cost_aed']=None if any(c['dispatch_state']=='attempted' and (c['cost_aed'] is None or c['accounting_status'] not in {'settled','overrun'}) for c in costs) else str(exact_sum([c['cost_aed'] if c['dispatch_state']=='attempted' else '0' for c in costs]))
             row['deadline_elapsed'] = now() >= datetime.fromisoformat(row['mandate']['deadline'])
-            mail=self.db.fetch_all('SELECT reserved_aed,charged_aed FROM mailbox_operations WHERE run_id=?',(row['id'],))
+            row['context_changed']=row['material_context']!=material_context(self.repo,case_id,supplier_id)
+            mail=self.db.fetch_all('''SELECT m.reserved_aed,b.charged_aed,b.status AS accounting_status
+                FROM mailbox_operations m JOIN budget_reservations b ON b.id=m.budget_id WHERE m.run_id=?''',(row['id'],))
             row['mail_max_cost_held_aed']=str(exact_sum([m['reserved_aed'] for m in mail]))
-            row['mail_known_cost_aed']=None if any(m['charged_aed'] is None for m in mail) else str(exact_sum([m['charged_aed'] for m in mail]))
+            row['mail_known_cost_aed']=None if any(m['charged_aed'] is None or m['accounting_status'] not in {'settled','overrun'} for m in mail) else str(exact_sum([m['charged_aed'] for m in mail]))
             row['total_max_cost_held_aed']=str(exact_sum([row['max_cost_held_aed'],row['mail_max_cost_held_aed']]))
             row['total_known_cost_aed']=None if row['mail_known_cost_aed'] is None or row['known_cost_aed'] is None else str(exact_sum([row['known_cost_aed'],row['mail_known_cost_aed']]))
             row['mail_sources']=self.db.fetch_all('SELECT id,message_id,sha256,status,created_at,json_extract(parsed_json,\'$.review_reason\') AS review_reason FROM mailbox_messages WHERE run_id=? ORDER BY rowid LIMIT 101',(row['id'],))
@@ -229,13 +231,17 @@ class EngagementRuns:
         con.execute('UPDATE engagement_runs SET status=?,reason=?,version=version+1,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?', (status, reason, utc_now(), row['id']))
         self.repo._audit(con, row['case_id'], 'Supplier Engagement & Negotiation', 'engagement_' + status, {'run_id': row['id'], 'reason': reason})
 
+    def _waiting(self,con,row,reason):
+        if row['status']!='waiting' or row['reason']!=reason:self._set(con,row,'waiting',reason)
+        return {'status':'waiting','reason':reason}
+
     def control(self, case_id, supplier_id, run_id, command):
         self._authorize(case_id, control=True)
         row = self._row(case_id, supplier_id, run_id)
         if command.action == 'recheck':
             if not command.approve_current_context:
                 raise ValueError('Explicit buyer review of current case inputs is required')
-            if row['status'] != 'needs_recheck':
+            if row['status'] not in {'needs_recheck','paused','escalated'} or row['status']!='needs_recheck' and row['material_context']==material_context(self.repo,case_id,supplier_id):
                 raise ValueError('This conversation has no pending changed-term recheck')
             if self.db.fetch_one("SELECT 1 FROM messages WHERE case_id=? AND supplier_id=? AND direction='inbound' AND status='needs_review'", (case_id, supplier_id)):
                 raise ValueError('Review the original replies and record any supported revised offer before rechecking')
@@ -265,7 +271,7 @@ class EngagementRuns:
                 pending=con.execute("SELECT 1 FROM outbox WHERE case_id=? AND supplier_id=? AND status='pending' AND json_extract(payload_json,'$._saqr.engagement.run_id')=?",(case_id,supplier_id,run_id)).fetchone()
                 status = 'waiting' if pending else 'queued'
             elif command.action == 'recheck':
-                if row['status'] != 'needs_recheck' or self.repo.context_fingerprint(case_id) != fingerprint:
+                if row['status'] not in {'needs_recheck','paused','escalated'} or self.repo.context_fingerprint(case_id) != fingerprint:
                     raise ValueError('The recheck no longer matches the complete current case')
                 con.execute('UPDATE engagement_runs SET material_context=? WHERE id=?', (material_context(self.repo, case_id, supplier_id), run_id))
                 status = 'paused'
@@ -329,14 +335,14 @@ class EngagementRuns:
                 self._set(con, row, 'escalated', 'The complete unprocessed reply set exceeds the finite language review bound')
                 return {'status': 'escalated'}
             if len(sent)>=plan['max_turns'] and not incoming:
-                return {'status':'waiting','reason':'The outgoing-turn limit is reached; monitor the final reply only within the original mail and time limits'}
+                return self._waiting(con,row,'The outgoing-turn limit is reached; monitor the final reply only within the original mail and time limits')
             progressed=[t for t in turns if t['status'] not in {'failed','interrupted','planning'}]
             if row['status']=='waiting' and progressed and not incoming and now() < datetime.fromisoformat(row['updated_at']) + timedelta(minutes=plan['follow_up_after_minutes']):
                 return {'status': 'waiting', 'reason': 'Waiting for a supplier reply or the approved follow-up time'}
             if row['model_calls'] >= plan['max_model_calls']:
-                status='escalated' if incoming else 'complete'
-                self._set(con, row, status, 'The finite language-call limit is reached; any new original reply requires buyer review')
-                return {'status': status}
+                if not incoming:return self._waiting(con,row,'The finite AI-call limit is reached; monitor original replies within the remaining mail and time limits, without another AI request')
+                self._set(con,row,'escalated','The finite AI-call limit is reached; the new original reply requires buyer review')
+                return {'status':'escalated'}
             available=available_positions(plan,turns)
             from saqr.workflows.outbox import _authority
             permitted=[]
@@ -349,7 +355,7 @@ class EngagementRuns:
             if row['status']=='waiting' and progressed and not incoming:
                 available = [p for p in available if p['action'] == 'follow_up']
             if not available and not incoming and not plan.get('allow_source_questions'):
-                return {'status':'waiting','reason':'No unused approved outgoing wording remains; monitor the final reply within the original finite limits'}
+                return self._waiting(con,row,'No unused approved outgoing wording remains; monitor the final reply within the original finite limits')
             try:
                 context=conversation_context(self.repo,row,incoming)
                 slots=context['source_slots']

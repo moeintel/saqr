@@ -224,7 +224,7 @@ def test_real_child_is_killed_at_original_mail_deadline_without_network(monkeypa
         return child
     monkeypatch.setattr(module.subprocess,'Popen',sleeping_child)
     adapter=SMTPIMAPMailbox({**PROFILE,'timeout_seconds':1},authorize=lambda *args:None,
-        load_outbound=lambda *args:deepcopy(SAVED))
+        load_outbound=lambda *args:deepcopy(SAVED),native_operation={})
     started=monotonic()
     result=adapter.send(intent_key='intent-one',payload=PAYLOAD)
     elapsed=monotonic()-started
@@ -245,6 +245,6 @@ def test_late_permission_change_keeps_known_receipt_for_native_accounting(monkey
     def permit(*args):
         if changed:raise PermissionError('Fixture current case permission was withdrawn')
     monkeypatch.setattr(module.subprocess,'Popen',lambda *args,**kwargs:Process())
-    adapter=SMTPIMAPMailbox(PROFILE,authorize=permit,load_outbound=lambda *args:deepcopy(SAVED))
+    adapter=SMTPIMAPMailbox(PROFILE,authorize=permit,load_outbound=lambda *args:deepcopy(SAVED),native_operation={})
     with pytest.raises(PermissionError) as caught:adapter.send(intent_key='intent-one',payload=PAYLOAD)
     assert caught.value.native_mail_receipt==receipt

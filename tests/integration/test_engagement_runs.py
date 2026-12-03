@@ -69,6 +69,22 @@ def test_finite_exact_message_flow_and_source_bound_reply(repository, app_paths)
     assert len(call) == 2 and all(r['provider'] == 'development_replay' for r in call)
 
 
+def test_ai_limit_keeps_bounded_monitoring_and_escalates_a_new_reply_without_another_call(repository,app_paths,monkeypatch):
+    runs,flow,cid,sid,old,payload,replay=setup(repository,app_paths,selection('wait',None))
+    runs.control(cid,sid,old,EngagementControl(expected_version=current(runs,cid,sid)['version'],action='stop',reason='Replace the unused fixture with a single-call approval'))
+    payload.update(request_key='one-ai-call',max_model_calls=1,follow_up_after_minutes=1)
+    ident=runs.start(cid,sid,payload)['id']
+    assert runs.step(cid,sid,ident)['status']=='waiting'
+    import saqr.workflows.engagement as module
+    original=module.now;monkeypatch.setattr(module,'now',lambda:original()+timedelta(seconds=61))
+    assert runs.step(cid,sid,ident)['status']=='waiting'
+    assert current(runs,cid,sid)['status']=='waiting'
+    flow.process_event(cid,event_id='late-within-mail-window',event_type='supplier_reply',payload={'supplier_id':sid,'body':'Please clarify the scope.'})
+    assert runs.step(cid,sid,ident)['status']=='escalated'
+    assert len(repository.database.fetch_all('SELECT * FROM model_calls'))==1
+    assert not repository.database.fetch_all('SELECT * FROM outbox')
+
+
 @pytest.mark.parametrize('bad', [selection(position='invented'), selection(slots=[99]), selection(slots=[0,0]),
                                   selection('terms_changed', None), selection('complete', 'ask')])
 def test_invalid_or_unapproved_model_selection_never_stages(repository, app_paths, bad):

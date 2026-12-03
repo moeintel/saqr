@@ -4,8 +4,8 @@ from datetime import datetime
 import hashlib
 
 from saqr.controls.mailbox import MailboxPermissions, active_mailbox, now
-from saqr.controls.operations import acting_as
-from saqr.integrations.mailbox.smtp_imap import SMTPIMAPMailbox, message_id
+from saqr.controls.operations import acting_as,RuntimeControl,AdmissionDenied
+from saqr.integrations.mailbox.smtp_imap import SMTPIMAPMailbox, message_id,outgoing
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 
@@ -22,6 +22,8 @@ class MailboxOperations:
             self.permissions.guard(operation['id'],binding)
             if operation['kind']=='send':
                 if kind not in {'send','reconcile'} or key!=snapshot['intent_key']:raise PermissionError('Mail operation does not own this exact outbound intent')
+            elif operation['kind']=='reconcile':
+                if kind!='reconcile' or key!=snapshot['outbound']['intent_key']:raise PermissionError('Recovery can inspect only its original outgoing intent; it cannot send')
             elif kind!=operation['kind'] or key!=operation['run_id']:
                 raise PermissionError('Mail operation is outside its original finite purpose')
         def saved(key,binding):
@@ -29,9 +31,11 @@ class MailboxOperations:
             row=self.db.fetch_one('SELECT * FROM outbox WHERE id=?',(operation['outbox_id'],))
             if not row:raise KeyError('The native original outbox intent is unavailable')
             native={'payload':{k:v for k,v in read_json(row['payload_json']).items() if k!='_saqr'},'created_at':row['created_at'],'intent_key':row['intent_key']}
-            if native!=snapshot:raise PermissionError('The native original outgoing intent changed after reservation')
-            return snapshot
+            original=snapshot['outbound'] if operation['kind']=='reconcile' else snapshot
+            if native!=original:raise PermissionError('The native original outgoing intent changed after reservation')
+            return original
         return self.adapter_factory(profile,authorize=guard,load_outbound=saved,
+            native_operation={'database':str(self.db.path.resolve()),'operation_id':operation['id'],'binding':operation['profile_digest'],'purpose':operation['kind']},
             load_poll=lambda key,binding:snapshot if key==operation['run_id'] and binding==operation['profile_digest'] else None,
             remaining_seconds=lambda:max(.001,(datetime.fromisoformat(operation['deadline'])-now()).total_seconds()))
 
@@ -60,6 +64,92 @@ class MailboxOperations:
             current=con.execute("SELECT * FROM outbox WHERE id=? AND status='sending'",(outbox_id,)).fetchone()
             if current:_record_delivery(con,dict(current),result)
         return {'intent_key':row['intent_key'],**result}
+
+    def reconcile(self,run_id,payload,actor):
+        """Explicit finite sent-copy lookup; never resend or guess a billed charge."""
+        from saqr.model_service.lifecycle import owner_has_exited
+        run=self.db.fetch_one('SELECT * FROM engagement_runs WHERE id=?',(run_id,))
+        if not run:raise KeyError('The original conversation is unavailable')
+        self.repo.require_result_read(run['case_id'])
+        self.permissions._actor(actor,('recovery:run','case:operate'),run['case_id'])
+        approved=payload.model_dump(mode='json')
+        if len(payload.reason.strip())<10:raise ValueError('Record a clear reason for this read-only recovery')
+        prior=self.db.fetch_one("SELECT * FROM mailbox_operations WHERE run_id=? AND kind='reconcile' AND json_extract(request_json,'$.approved_inputs.request_key')=?",(run_id,payload.request_key))
+        if prior:
+            saved=read_json(prior['request_json'])
+            if saved.get('approved_inputs')!=approved or saved.get('operator')!=actor:raise ValueError('This recovery request key belongs to different reviewed inputs')
+            return self._recovery_result(prior)
+        run,plan,permission,profile=self.permissions.require_run(run_id,recovery=True)
+        if run['version']!=payload.expected_version:raise ValueError('The conversation changed; refresh before requesting recovery')
+        parent=self.db.fetch_one("SELECT * FROM mailbox_operations WHERE id=? AND run_id=? AND kind='send' AND status='uncertain'",(payload.operation_id,run_id))
+        if not parent:raise KeyError('The uncertain original submission is not in this conversation')
+        if parent['resolution_operation_id']:
+            return self._recovery_result(self.db.fetch_one('SELECT * FROM mailbox_operations WHERE id=?',(parent['resolution_operation_id'],)))
+        if parent['profile_digest']!=permission['profile_digest']:raise PermissionError('The exact original receiving mail account is no longer approved')
+        related=self.db.fetch_all("SELECT * FROM mailbox_operations WHERE run_id=? AND status='uncertain' AND (id=? OR kind='reconcile' AND json_extract(request_json,'$.original_operation_id')=?)",(run_id,parent['id'],parent['id']))
+        # Capacity and money stay separate. Only the existing native Operator
+        # path releases capacity, with proven exit; original charges stay held.
+        for item in related:
+            if not owner_has_exited(self.db.path,item['owner_id']):raise ValueError('The original mail worker has not exited. Stop that worker before explicit recovery; the submission and money remain uncertain')
+            runtime=self.db.fetch_one('SELECT * FROM runtime_operations WHERE id=?',(item['runtime_id'],))
+            if runtime and runtime['state']=='uncertain':
+                try:RuntimeControl(self.db).reconcile(runtime['id'],reason=payload.reason,actor=actor)
+                except AdmissionDenied:
+                    settled=self.db.fetch_one('SELECT state FROM runtime_operations WHERE id=?',(runtime['id'],))
+                    if not settled or settled['state']!='failed' or not owner_has_exited(self.db.path,item['owner_id']):raise
+        original=read_json(parent['request_json'])
+        snapshot={'outbound':original,'original_operation_id':parent['id'],'operator':actor,'approved_inputs':approved,
+                  'expected_wire_sha256':hashlib.sha256(outgoing(profile,parent['profile_digest'],original['intent_key'],original)).hexdigest(),
+                  'expected_message_id':message_id(parent['profile_digest'],original['intent_key'],profile.sender)}
+        try:operation,profile=self.permissions.begin(run_id,'reconcile',outbox_id=parent['outbox_id'],inputs=snapshot)
+        except Exception:
+            # A concurrent identical request may already own the finite lookup.
+            prior=self.db.fetch_one("SELECT * FROM mailbox_operations WHERE run_id=? AND kind='reconcile' AND json_extract(request_json,'$.approved_inputs.request_key')=?",(run_id,payload.request_key))
+            if prior and read_json(prior['request_json']).get('approved_inputs')==approved and read_json(prior['request_json']).get('operator')==actor:return self._recovery_result(prior)
+            raise
+        adapter=self.adapter(operation,profile)
+        try:receipt=adapter.reconcile(intent_key=original['intent_key'])
+        except Exception as exc:receipt=getattr(exc,'native_mail_receipt',None) or {'status':'uncertain','reason':'The complete read-only lookup is unknown; no send was attempted'}
+        proof=(receipt.get('status')=='sent' and receipt.get('lookup_complete') is True and type(receipt.get('matching_copies')) is int
+               and receipt['matching_copies']==1 and receipt.get('provider_id')==snapshot['expected_message_id']
+               and receipt.get('wire_sha256')==snapshot['expected_wire_sha256'])
+        if receipt.get('status')=='sent' and not proof:receipt={'status':'uncertain','reason':'The lookup has no exact complete original-message proof; submission remains uncertain'}
+        self.permissions.finish(operation['id'],receipt)
+        try:self._publish_recovery(run,operation,parent,receipt,proof,actor)
+        except (ValueError,KeyError,PermissionError):
+            sealed=read_json(operation['request_json'])
+            with self.db.transaction() as con:
+                changed=con.execute("UPDATE engagement_runs SET reason=?,version=version+1,updated_at=? WHERE id=? AND status='paused' AND version=?",('The lookup receipt is saved, but current permission, inputs or deadline changed. Its result was withheld; buyer review is required.',utc_now(),run_id,sealed['run_version'])).rowcount
+                if changed:self.repo._audit(con,run['case_id'],actor,'mailbox_recovery_result_withheld',{'operation_id':operation['id']})
+            raise
+        return self._recovery_result(self.db.fetch_one('SELECT * FROM mailbox_operations WHERE id=?',(operation['id'],)))
+
+    def _publish_recovery(self,run,operation,parent,receipt,proof,actor):
+        run_id=run['id']
+        with self.db.transaction() as con,self.db.bind_reads(con):
+            current,_,current_permission,_=self.permissions.require_run(run_id,recovery=True)
+            self.permissions._actor(actor,('recovery:run','case:operate'),run['case_id'])
+            sealed=read_json(operation['request_json'])
+            runtime=self.db.fetch_one('SELECT * FROM runtime_operations WHERE id=?',(operation['runtime_id'],))
+            controller=RuntimeControl(self.db)
+            if (now()>=datetime.fromisoformat(operation['deadline']) or current['version']!=sealed['run_version'] or current_permission['id']!=operation['permission_id']
+                    or runtime['config_id']!=controller.config_id(con) or runtime['policy_version']!=controller.control(con)['policy_version']):
+                raise PermissionError('Conversation, source permission or runtime policy changed; the lookup receipt is saved but its result was withheld')
+            row=self.db.fetch_one("SELECT * FROM outbox WHERE id=? AND status='uncertain'",(parent['outbox_id'],))
+            if proof and row:
+                from saqr.workflows.outbox import _record_delivery
+                _record_delivery(con,row,{**receipt,'sent_at':None,'confirmed_at':utc_now(),'recovery_operation_id':operation['id']})
+                con.execute('UPDATE mailbox_operations SET resolution_operation_id=? WHERE id=? AND resolution_operation_id IS NULL',(operation['id'],parent['id']))
+            reason='The exact original submission is confirmed; billing remains separate. Buyer review is required before resuming.' if proof else 'The original submission remains uncertain; no exact sent copy was confirmed and no resend is permitted.'
+            con.execute("UPDATE engagement_runs SET status='paused',reason=?,version=version+1,updated_at=? WHERE id=?",(reason,utc_now(),run_id))
+            self.repo._audit(con,run['case_id'],actor,'mailbox_read_only_recovery_recorded',{'operation_id':operation['id'],'original_operation_id':parent['id'],'submission_confirmed':proof,'original_budget_released':False})
+
+    def _recovery_result(self,operation):
+        source=self.db.fetch_one('SELECT case_id,status FROM outbox WHERE id=?',(operation['outbox_id'],))
+        self.repo.require_result_read(source['case_id'])
+        receipt=read_json(operation['receipt_json'],{})
+        return {'operation_id':operation['id'],'status':operation['status'],'lookup_status':receipt.get('status','pending'),
+                'submission_status':source['status'],'notice':'Read-only inspection only. No original submission was resent; unknown billing stays held.'}
 
     def poll(self, flow, run_id):
         run,plan,permission,profile=self.permissions.require_run(run_id)

@@ -97,12 +97,13 @@ def incoming(raw, *, maximum, expected_sender, own_address, reply_ids):
 class SMTPIMAPMailbox:
     is_external = True
 
-    def __init__(self, profile, *, authorize=None, load_outbound=None, load_poll=None, remaining_seconds=None, smtp_factory=None, imap_factory=None, resolver=socket.getaddrinfo):
+    def __init__(self, profile, *, authorize=None, load_outbound=None, load_poll=None, remaining_seconds=None, native_operation=None, smtp_factory=None, imap_factory=None, resolver=socket.getaddrinfo):
         self.profile = profile if isinstance(profile,MailboxProfile) else MailboxProfile.model_validate(profile)
         self.binding = json_digest(self.profile.model_dump(mode='json'))
         self.authorize, self.load_outbound = authorize, load_outbound
         self.load_poll=load_poll
         self.remaining_seconds = remaining_seconds or (lambda:self.profile.timeout_seconds)
+        self.native_operation=native_operation
         self.smtp_factory, self.imap_factory, self.resolver = smtp_factory, imap_factory, resolver
 
     def _guard(self, operation, key):
@@ -140,9 +141,10 @@ class SMTPIMAPMailbox:
         self._guard(operation,key)
         if self.smtp_factory is not None or self.imap_factory is not None or self.resolver is not socket.getaddrinfo:
             return self._network(operation,payload,guard=lambda:self._guard(operation,key))
+        if not isinstance(self.native_operation,dict):raise PermissionError('The real mail process requires its exact native operation reference')
         process = subprocess.Popen([sys.executable,'-m','saqr.integrations.mailbox.smtp_imap'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         try:
-            raw = json.dumps({'operation':operation,'profile':self.profile.model_dump(mode='json'),'payload':payload}).encode()
+            raw = json.dumps({'operation':operation,'profile':self.profile.model_dump(mode='json'),'payload':payload,'native_operation':self.native_operation}).encode()
             output,_ = process.communicate(raw,timeout=min(self.profile.timeout_seconds,max(.001,self.remaining_seconds())))
         except subprocess.TimeoutExpired:
             process.kill();process.communicate()
@@ -160,6 +162,7 @@ class SMTPIMAPMailbox:
         return result
 
     def _network(self, operation, payload, *, guard=lambda:None):
+        guard()
         profile = self.profile
         deadline = monotonic()+min(profile.timeout_seconds,max(.001,self.remaining_seconds()))
         context = ssl.create_default_context()
@@ -261,12 +264,62 @@ class SMTPIMAPMailbox:
                 originals.append(chunks[0])
             if operation=='reconcile':
                 expected=base64.b64decode(payload['wire'],validate=True)
-                if not originals:return {'status':'not_found','provider_id':None}
-                if len(originals)!=1 or originals[0]!=expected:return {'status':'uncertain','reason':'Sent-folder copies are ambiguous or differ from the original native wire bytes'}
-                return {'status':'sent','provider_id':payload['message_id'],'receipt':'Exact native sent-folder copy reconciled; recipient delivery is unproven'}
+                if not originals:return {'status':'not_found','provider_id':None,'lookup_complete':True}
+                if len(originals)!=1 or originals[0]!=expected:return {'status':'uncertain','lookup_complete':True,'reason':'Sent-folder copies are ambiguous or differ from the original native wire bytes'}
+                return {'status':'sent','provider_id':payload['message_id'],'lookup_complete':True,'matching_copies':1,'wire_sha256':hashlib.sha256(expected).hexdigest(),'receipt':'Exact native sent-folder copy reconciled; recipient delivery is unproven'}
             messages=[incoming(raw,maximum=profile.max_message_bytes,expected_sender=payload['recipient'],own_address=profile.sender,reply_ids=payload['reply_ids']) for raw in originals]
             if len({m['message_id'] for m in messages})!=len(messages): raise ValueError('Duplicate received Message-IDs require original-source review')
             return {'status':'received','messages':messages}
+
+
+def native_process_guard(reference,profile,operation,payload):
+    """Fresh read-only native checks inside the real transport process."""
+    from pathlib import Path
+    import sqlite3
+    from saqr.storage.database import Database,ExactTokenSum
+    from saqr.storage.repository import CaseRepository
+    from saqr.controls.mailbox import MailboxPermissions
+    if not isinstance(reference,dict) or set(reference)!={'database','operation_id','binding','purpose'}:
+        raise PermissionError('The mail process has no exact native operation reference')
+    if reference['binding']!=json_digest(profile.model_dump(mode='json')):
+        raise PermissionError('The mail process profile differs from its native operation')
+    class ReadOnlyMailDatabase(Database):
+        def connect(self,*,timeout=10):
+            connection=sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True,timeout=min(timeout,.05),check_same_thread=False)
+            connection.row_factory=sqlite3.Row
+            connection.create_aggregate('exact_token_sum',-1,ExactTokenSum)
+            connection.execute('PRAGMA query_only=ON')
+            return connection
+    database=ReadOnlyMailDatabase(Path(reference['database']).resolve(strict=True))
+    permissions=MailboxPermissions(CaseRepository(database))
+    def check():
+        with database.read_snapshot(fresh=True):
+            row=permissions.guard(reference['operation_id'],reference['binding'])
+            if row['kind']!=reference['purpose']:raise PermissionError('The native mail operation purpose changed')
+            saved=json.loads(row['request_json'])
+            if row['kind']=='poll':
+                if operation!='poll' or payload!=saved:raise PermissionError('The exact approved mailbox query changed')
+            else:
+                if row['kind']=='reconcile':
+                    if operation!='reconcile':raise PermissionError('Read-only mail recovery cannot submit a message')
+                    saved=saved['outbound']
+                elif row['kind']!='send' or operation not in {'send','reconcile'}:raise PermissionError('The native mail operation does not authorize this transport action')
+                wire=outgoing(profile,reference['binding'],saved['intent_key'],saved)
+                expected={'wire':base64.b64encode(wire).decode()}
+                expected.update({'recipient':saved['payload']['to']} if operation=='send' else {'message_id':message_id(reference['binding'],saved['intent_key'],profile.sender)})
+                if payload!=expected:raise PermissionError('The complete transport bytes differ from the native original intent')
+            return row
+    return check
+
+
+def execute_child(request):
+    if request['operation'] not in {'send','reconcile','poll'}:raise ValueError('Unknown mail operation')
+    profile=MailboxProfile.model_validate(request['profile'])
+    guard=native_process_guard(request.get('native_operation'),profile,request['operation'],request['payload'])
+    native=guard()
+    deadline=datetime.fromisoformat(native['deadline'])
+    remaining=lambda:max(.001,(deadline-datetime.now(deadline.tzinfo)).total_seconds())
+    return SMTPIMAPMailbox(profile,remaining_seconds=remaining)._network(request['operation'],request['payload'],guard=guard)
 
 
 if __name__=='__main__':
@@ -276,8 +329,7 @@ if __name__=='__main__':
         raw=sys.stdin.buffer.read(1048577)
         if len(raw)>1048576:raise ValueError('Mail IPC exceeds its complete bound')
         request=json.loads(raw)
-        if request['operation'] not in {'send','reconcile','poll'}:raise ValueError('Unknown mail operation')
-        result=SMTPIMAPMailbox(request['profile'])._network(request['operation'],request['payload'])
+        result=execute_child(request)
     except Exception as exc:
         result={'status':'uncertain','reason':'Mail transport did not complete ('+type(exc).__name__+'); no implicit retry'}
     sys.stdout.write(json.dumps(result,ensure_ascii=False))

@@ -3,7 +3,7 @@ from fastapi import Request, Response
 import hashlib
 
 from saqr.contracts.engagement import EngagementControl, EngagementMandate, EngagementProcessingInput
-from saqr.contracts.mailbox import MailboxProfile,MailboxRelease, MailboxRunPermission,MailboxConfigurationDraft,MailboxSettings
+from saqr.contracts.mailbox import MailboxProfile,MailboxRelease, MailboxRunPermission,MailboxConfigurationDraft,MailboxSettings,MailboxReconcileInput
 from saqr.controls.mailbox import MailboxPermissions
 from saqr.controls.provider_data import ProviderDataPermissions
 from saqr.workflows.case_flow import CaseFlow
@@ -53,6 +53,7 @@ def install_engagement_routes(app):
         result = runs.view(case_id, supplier_id)
         result['can_control'] = app.state.access.permits(request.state.principal, 'case:control', case_id)[0]
         result['can_operate'] = app.state.access.permits(request.state.principal, 'case:operate', case_id)[0]
+        result['can_recover']=app.state.access.permits(request.state.principal,'recovery:run')[0]
         result['can_approve_data']=app.state.access.permits(request.state.principal,'data:approve')[0]
         model=app.state.flow.model
         result['model']={'kind':model.kind,'model_id':model.model_id,'binding':model.binding_id}
@@ -70,10 +71,31 @@ def install_engagement_routes(app):
         for run in result['runs']:
             native=runs._row(case_id,supplier_id,run['id'])
             run['processing_permissions']=ProviderDataPermissions(runs.repo).engagement_view(native,model.binding_id)
+            run['mail_operations']=runs.db.fetch_all('''SELECT id,kind,status,outbox_id,owner_id,resolution_operation_id,reserved_aed,charged_aed,
+                json_extract(request_json,'$.original_operation_id') AS original_operation_id,
+                json_extract(receipt_json,'$.status') AS lookup_status FROM mailbox_operations WHERE run_id=? ORDER BY rowid LIMIT 101''',(run['id'],))
+            if len(run['mail_operations'])>100:raise ValueError('The complete retained mail operation display bound is exceeded')
+            from saqr.model_service.lifecycle import owner_has_exited
+            for operation in run['mail_operations']:
+                operation['owner_exit_confirmed']=owner_has_exited(runs.db.path,operation.pop('owner_id')) if operation['status']=='uncertain' and not operation['resolution_operation_id'] else False
+            try:
+                MailboxPermissions(runs.repo).require_run(run['id'],recovery=True)
+                run['mail_recovery_permission']={'status':'current'}
+            except (ValueError,KeyError,PermissionError) as exc:run['mail_recovery_permission']={'status':'blocked','reason':str(exc)}
             run['mailbox_permissions']=runs.db.fetch_all('''SELECT id,expires_at,revoked_at,max_operations,max_cost_aed,
                 (SELECT count(*) FROM mailbox_operations o WHERE o.permission_id=p.id) AS operations
                 FROM mailbox_run_permissions p WHERE run_id=? ORDER BY rowid DESC LIMIT 101''',(run['id'],))
             if len(run['mailbox_permissions'])>100:raise ValueError('The complete retained mail-permission display bound is exceeded')
+        return result
+
+    @app.post('/api/cases/{case_id}/engage/{supplier_id}/runs/{run_id}/reconcile')
+    def reconcile_mail(case_id:str,supplier_id:str,run_id:str,payload:MailboxReconcileInput,request:Request):
+        from saqr.workflows.mailbox import MailboxOperations
+        from saqr.integrations.mailbox.smtp_imap import SMTPIMAPMailbox
+        runs=store(request)
+        runs._row(case_id,supplier_id,run_id)
+        result=MailboxOperations(runs.repo,adapter_factory=getattr(app.state.mailbox,'adapter_factory',SMTPIMAPMailbox)).reconcile(run_id,payload,request.state.principal.id)
+        runs.repo.require_result_read(case_id)
         return result
 
     @app.post('/api/cases/{case_id}/engage/{supplier_id}/runs', status_code=201)

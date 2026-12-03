@@ -116,7 +116,7 @@ class MailboxPermissions:
             self.repo._audit(con,case_id,actor,'mailbox_run_source_use_approved',{'run_id':run_id,'permission_id':ident,'plan_digest':run['plan_digest'],'profile_digest':binding})
         return {'id':ident}
 
-    def require_run(self, run_id, *, for_approval=False):
+    def require_run(self, run_id, *, for_approval=False, recovery=False):
         from saqr.workflows.engagement import mandate_actor,material_context
         run=self.db.fetch_one('SELECT * FROM engagement_runs WHERE id=?',(run_id,))
         if not run:raise KeyError('The finite native mail conversation is unavailable')
@@ -125,8 +125,9 @@ class MailboxPermissions:
         if not for_approval:RuntimeControl(self.db).require_accepting()
         plan=read_json(run['plan_json'])
         if plan.get('delivery_mode','sandbox')!='approved_mailbox':raise PermissionError('This conversation authorizes sandbox delivery only')
-        states={'queued','waiting','planning','paused','escalated'} if for_approval else {'queued','waiting','planning'}
-        if run['status'] not in states or now()>=datetime.fromisoformat(plan['deadline']):raise PermissionError('The original conversation is paused, finished or expired')
+        states={'queued','waiting','planning','paused','escalated'} if for_approval else {'waiting','paused','escalated'} if recovery else {'queued','waiting','planning'}
+        if now()>=datetime.fromisoformat(plan['deadline']):raise PermissionError('The original conversation deadline has elapsed')
+        if run['status'] not in states:raise PermissionError('The conversation is '+run['status'].replace('_',' ')+'; automatic mail operations are held')
         if run['material_context']!=material_context(self.repo,run['case_id'],run['supplier_id']):raise PermissionError('Current case terms require Qualification and Comparison recheck')
         settings=active_mailbox(self.db)
         if not settings.enabled or settings.provider!='smtp_imap' or settings.profile is None:raise PermissionError('Live mail remains disabled in the current native configuration')
@@ -141,9 +142,26 @@ class MailboxPermissions:
     def begin(self, run_id, kind, *, outbox_id=None, inputs=None):
         if kind not in {'send','reconcile','poll'}:raise ValueError('Unknown finite mail operation')
         with self.db.transaction() as con,self.db.bind_reads(con):
-            run,plan,permission,profile=self.require_run(run_id)
+            run,plan,permission,profile=self.require_run(run_id,recovery=kind=='reconcile')
             self.repo.require_result_publication(run['case_id'],con)
             snapshot=inputs or {}
+            operator=run['actor_id']
+            if kind=='reconcile':
+                operator=snapshot.get('operator')
+                self._actor(operator,('recovery:run','case:operate'),run['case_id'])
+                parent=self.db.fetch_one("SELECT * FROM mailbox_operations WHERE id=? AND run_id=? AND kind='send' AND status='uncertain' AND resolution_operation_id IS NULL",(snapshot.get('original_operation_id'),run_id))
+                if not parent or parent['outbox_id']!=outbox_id or snapshot.get('approved_inputs',{}).get('expected_version')!=run['version']:
+                    raise ValueError('The original uncertain submission or conversation version changed; refresh before recovery')
+                original=read_json(parent['request_json'])
+                outgoing=self.db.fetch_one("SELECT * FROM outbox WHERE id=? AND case_id=? AND supplier_id=? AND status='uncertain'",(outbox_id,run['case_id'],run['supplier_id']))
+                native={'payload':{k:v for k,v in read_json(outgoing['payload_json']).items() if k!='_saqr'},'created_at':outgoing['created_at'],'intent_key':outgoing['intent_key']} if outgoing else None
+                if parent['profile_digest']!=permission['profile_digest'] or original!=native or snapshot.get('outbound')!=original:
+                    raise PermissionError('The exact original recipient, account or outgoing source changed; no new lookup was admitted')
+                from saqr.integrations.mailbox.smtp_imap import outgoing as wire,message_id
+                import hashlib
+                if (snapshot.get('expected_wire_sha256')!=hashlib.sha256(wire(profile,parent['profile_digest'],original['intent_key'],original)).hexdigest()
+                        or snapshot.get('expected_message_id')!=message_id(parent['profile_digest'],original['intent_key'],profile.sender)):
+                    raise PermissionError('The original wire identity does not match this native recovery request')
             if kind=='send':
                 outgoing=con.execute("SELECT * FROM outbox WHERE id=? AND status='pending'",(outbox_id,)).fetchone()
                 if not outgoing or outgoing['case_id']!=run['case_id'] or outgoing['supplier_id']!=run['supplier_id']:
@@ -163,28 +181,39 @@ class MailboxPermissions:
                 snapshot={'payload':{k:v for k,v in payload.items() if k!='_saqr'},'created_at':outgoing['created_at'],'intent_key':outgoing['intent_key']}
             operations=[dict(r) for r in con.execute('SELECT * FROM mailbox_operations WHERE run_id=?',(run_id,))]
             if len(operations)>=permission['max_operations']:raise ValueError('The original mail operation limit is reached')
-            if any(r['status'] in {'running','uncertain'} for r in operations):raise ValueError('A running or uncertain mail operation requires reconciliation; no implicit retry')
+            blocked=[r for r in operations if r['status']=='running' or r['status']=='uncertain' and not r['resolution_operation_id']]
+            if kind=='reconcile':
+                allowed={r['id'] for r in blocked if r['status']=='uncertain' and (r['id']==parent['id'] or r['kind']=='reconcile' and read_json(r['request_json']).get('original_operation_id')==parent['id'])}
+                blocked=[r for r in blocked if r['id'] not in allowed or con.execute('SELECT state FROM runtime_operations WHERE id=?',(r['runtime_id'],)).fetchone()[0] in {'running','uncertain'}]
+            if blocked:raise ValueError('A running or uncertain mail operation requires owner-exit and explicit capacity reconciliation; no implicit retry')
             maximum=exact_sum([profile.read_cost_aed,profile.send_cost_aed]) if kind=='send' else operating_amount(profile.read_cost_aed)
             held=exact_sum([*(r['reserved_aed'] for r in operations),maximum])
             if held>operating_amount(permission['max_cost_aed']) or exact_sum([held,run['max_cost_held_aed']])>operating_amount(plan['max_cost_aed']):raise ValueError('The original conversation operating ceiling cannot admit this mail operation')
             ident=new_id('mail_operation')
             runtime=RuntimeControl(self.db)
-            operation=runtime.acquire(self.repo,kind='source',key=ident,case_id=run['case_id'],actor=run['actor_id'],connection=con)
+            operation=runtime.acquire(self.repo,kind='source',key=ident,case_id=run['case_id'],actor=operator,connection=con)
             budget=reserve(con,run['case_id'],ident,'mailbox',maximum)
             owner=con.execute('SELECT owner_id FROM runtime_operations WHERE id=?',(operation,)).fetchone()[0]
             deadline=min(datetime.fromisoformat(plan['deadline']),datetime.fromisoformat(permission['expires_at']),now()+timedelta(seconds=profile.timeout_seconds))
+            if kind=='reconcile':
+                snapshot={**snapshot,'run_version':run['version']+1}
+                con.execute("UPDATE engagement_runs SET status='paused',version=version+1,reason=?,updated_at=? WHERE id=?",('Read-only original-submission check in progress; no send or automatic resume',utc_now(),run_id))
             con.execute('''INSERT INTO mailbox_operations(id,run_id,permission_id,outbox_id,kind,status,owner_id,runtime_id,budget_id,profile_digest,reserved_aed,deadline,request_json,created_at)
                            VALUES (?,?,?,?,?,'running',?,?,?,?,?,?,?,?)''',
                         (ident,run_id,permission['id'],outbox_id,kind,owner,operation,budget,permission['profile_digest'],str(maximum),deadline.isoformat(),json_text(snapshot),utc_now()))
             if kind=='send':
                 con.execute("UPDATE outbox SET status='sending',attempt_count=attempt_count+1,updated_at=? WHERE id=? AND status='pending'",(utc_now(),outbox_id))
-            self.repo._audit(con,run['case_id'],run['actor_id'],'mailbox_operation_reserved',{'operation_id':ident,'kind':kind,'profile_digest':permission['profile_digest'],'maximum_aed':str(maximum),'cost_policy':'Reviewed exact per-operation costs; no provider retry'})
+            self.repo._audit(con,run['case_id'],operator,'mailbox_operation_reserved',{'operation_id':ident,'kind':kind,'profile_digest':permission['profile_digest'],'maximum_aed':str(maximum),'cost_policy':'Reviewed exact per-operation costs; no provider retry'})
         return self.db.fetch_one('SELECT * FROM mailbox_operations WHERE id=?',(ident,)),profile
 
     def guard(self, operation_id, binding):
         operation=self.db.fetch_one('SELECT * FROM mailbox_operations WHERE id=?',(operation_id,))
         if not operation or operation['status']!='running' or now()>=datetime.fromisoformat(operation['deadline']):raise PermissionError('The original native mail operation is no longer active')
-        _,_,permission,_=self.require_run(operation['run_id'])
+        run,_,permission,_=self.require_run(operation['run_id'],recovery=operation['kind']=='reconcile')
+        if operation['kind']=='reconcile':
+            snapshot=read_json(operation['request_json'])
+            self._actor(snapshot['operator'],('recovery:run','case:operate'),run['case_id'])
+            if run['version']!=snapshot['run_version']:raise PermissionError('The buyer changed the conversation during its read-only lookup')
         if operation['permission_id']!=permission['id'] or operation['profile_digest']!=binding:raise PermissionError('The native mail source/use approval or receiving service changed')
         RuntimeControl(self.db).guard(self.repo,operation['runtime_id'])
         return operation
@@ -195,7 +224,7 @@ class MailboxPermissions:
         with self.db.transaction() as con,self.db.bind_reads(con):
             operation=self.db.fetch_one('SELECT * FROM mailbox_operations WHERE id=?',(operation_id,))
             if not operation or operation['status']!='running':raise ValueError('This mail operation already has a retained outcome')
-            terminal=receipt.get('status') in {'sent','received','not_found','failed','cancelled'}
+            terminal=receipt.get('status') in {'sent','received','not_found','failed','cancelled'} or operation['kind']=='reconcile' and receipt.get('lookup_complete') is True
             charged=operation['reserved_aed'] if terminal and receipt.get('status')!='cancelled' else '0' if terminal else None
             state='completed' if terminal and receipt.get('status') not in {'failed','cancelled'} else receipt.get('status') if terminal else 'uncertain'
             settle(con,operation['budget_id'],charged)
