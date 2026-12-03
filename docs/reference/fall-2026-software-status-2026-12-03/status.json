@@ -1,0 +1,99 @@
+{
+  "edition": "software-status-2026-12-03-v2",
+  "title": "Saqr · Current software implementation update",
+  "relationship": "Read with the preserved v0.10 proposal and 1 December addendum. This successor updates implementation-status statements only. The locked architecture, canonical manuscript, original PDFs, seven annexes and frozen academic methods remain exact.",
+  "original_proposal": {
+    "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+    "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+    "preserved": true,
+    "outdated_status_lines": [
+      19,
+      459,
+      461,
+      465,
+      477,
+      479
+    ]
+  },
+  "current_software": [
+    {
+      "feature": "F47 · product identity",
+      "status": "Implemented",
+      "boundary": "Native SQLite product/service/commodity identities, specifications, units and reviewed append-only revisions; no automatic equivalence."
+    },
+    {
+      "feature": "F48 · documentary price history",
+      "status": "Implemented",
+      "boundary": "Separate benchmark, quoted, negotiated, contracted and paid observations. A buyer stage label does not independently verify a transaction or savings."
+    },
+    {
+      "feature": "F50 · controlled history reuse",
+      "status": "Implemented within current native rights and freshness",
+      "boundary": "Exact revision, quantity/unit/currency/terms and date/source controls. Historical matches cannot automatically authorize a current financial claim."
+    },
+    {
+      "feature": "Quotation/reply review",
+      "status": "Implemented; language accuracy not independently established",
+      "boundary": "Source-linked terms, seven reply types, optional priced offer drafts and buyer recording. Preparing a review applies no quotation or requirement. A separately approved finite Engagement mandate can dispatch covered request-only messages under current permissions."
+    },
+    {
+      "feature": "PDF/scan reading",
+      "status": "Text PDFs and bounded local English OCR implemented",
+      "boundary": "Image-only English pages use local Tesseract/PDFium; all words and positions remain visible. Money from OCR requires the existing current complete original-document/text review. Handwriting, arbitrary layouts and mixed text/image completeness are not qualified."
+    },
+    {
+      "feature": "No-AI price reader",
+      "status": "Explicit price-column coverage extended",
+      "boundary": "Price rows and exact stated numbers are copied. Section subtotals stay separate, conditional offers stay conditional and unstated units/currency/price bases remain unknown."
+    },
+    {
+      "feature": "18 · finite supplier conversations",
+      "status": "Software implemented; controlled app and injected-transport tests",
+      "boundary": "Persisted same-case mandate, exact recipient and permitted disclosures, approved positions and source-linked question topics, bounded outgoing/AI/mail attempts, original deadline and exact cost ceiling. The inbox supports monitoring, pause/resume, takeover, stop and escalation. Sandbox remains the default. Optional SMTP/IMAP needs current account/source/use approvals; real service qualification is unproven. Ordinary pause/resume preserves an existing response wait; unsolicited follow-ups need an approved follow-up position and a known original submission time."
+    },
+    {
+      "feature": "19 · buyer-mandated negotiation",
+      "status": "Bounded revision requests implemented; no commitment authority",
+      "boundary": "The shared Model Service selects approved commercial positions and source-linked questions. Python checks the case mandate, follow-up/round limits and current source/state before staging and dispatch. Material replies require original review and renewed Qualification/Comparison before separate buyer resume. No invented concession, requirement change, award, contract, purchase, signature or payment action is delegated. New or unreviewed changes are distinct from reviewed history. AI source/use permission binds the current instruction version; older consent cannot silently cover changed instructions."
+    },
+    {
+      "feature": "27 · external market benchmarks",
+      "status": "Reviewed flat JSON/CSV capture and normalized source records implemented",
+      "boundary": "Existing separate collection reads a permitted exact feed endpoint under at most 3 requests, 1 MiB and 60 seconds, no recursion. Retain the complete capture and every record; reject unsupported or oversized input. The buyer confirms the exact native supplier and separately records reviewed product/price facts. Current source rights, dates and freshness remain mandatory. No provider licence, broad market coverage or supplier qualification is inferred."
+    },
+    {
+      "feature": "28 · price trends and negotiation evidence",
+      "status": "Exact comparable historical analysis implemented",
+      "boundary": "Existing SQLite and Decimal retain product revision, stage, quantity, unit, currency, all terms, source dates and native evidence. Complete permitted history supplies documented trends and peer price gaps. Unknown dates, ambiguous endpoints, zero-baseline percentages, stale/denied sources and mismatches remain explicit. No FX, guessed equivalence, forecast, current offer or realized saving follows from analysis."
+    }
+  ],
+  "unchanged_architecture": [
+    "One durable case and current native evidence/state",
+    "Four roles and five independently callable capabilities",
+    "Shared replaceable Model Service and ACC interventions",
+    "Deterministic money, permissions, source checks and final buyer authority"
+  ],
+  "future_software": [],
+  "excluded_now": [
+    "GPU target deployment and performance acceptance"
+  ],
+  "uncompleted_evidence": [
+    "Independent human-labelled offer/reply accuracy",
+    "Separate frozen research execution and results",
+    "Real purchasing benefit or realized savings",
+    "Real SMTP/IMAP account/service validation and supplier outcomes",
+    "Real permitted feed/service qualification and independently judged benchmark usefulness"
+  ],
+  "demonstration": "Controlled local app checks use clearly labelled fictional native data and replay or injected transports. The clean handoff demonstration has no external AI, collection or supplier delivery. Normal service use retains the existing exact-source/use/receiver and operating controls.",
+  "publication": "Editable HTML/text status successor only. The 1 December addendum, canonical proposal, original PDFs/readers and frozen protocols remain preserved; no PDF was generated.",
+  "configuration_and_permission_required": [
+    "A reviewed real mail profile, account credentials, finite release/source-use permission and current AI processing consent are separate from implementation. No real account or live supplier loop was activated by these checks.",
+    "Each external benchmark feed needs a current permitted source profile, exact field mapping, finite collection job and a reviewed source/use/cost basis. The tests used an injected offline reader."
+  ],
+  "known_limits": [
+    "Complex HTML, conflicting MIME alternatives, embedded messages and unsupported or unreadable attachments stay held for complete original review and buyer takeover. Adding an attachment to the case approves no offer and does not clear the mail hold.",
+    "Autonomous drafting uses buyer-approved commercial positions plus bounded typed source questions; unrestricted concessions are outside the mandate. Material supplier changes do not become accepted facts automatically.",
+    "Software tests and AI self-audit are not independent human accuracy labels, frozen study results, purchasing benefit or faculty acceptance."
+  ],
+  "source_publication": "Implementation in this source. Implementation status and the dated execution/verification records own final full-check and merge evidence; this addendum grants no operational release."
+}

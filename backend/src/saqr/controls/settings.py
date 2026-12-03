@@ -172,10 +172,14 @@ class SettingsService:
         ]
 
     def create_draft(
-        self, principal_id: str, config: OperatingConfigInput, reason: str
+        self, principal_id: str, config: OperatingConfigInput, reason: str, *, expected_active_id=None
     ) -> dict[str, Any]:
         config_id = new_id("config")
         with self.database.transaction() as connection:
+            if expected_active_id is not None:
+                active=connection.execute("SELECT id FROM operating_config_versions WHERE status='active' ORDER BY version DESC LIMIT 1").fetchone()
+                if not active or active['id']!=expected_active_id:
+                    raise ValueError('The active configuration changed; refresh and review a new draft')
             row = connection.execute(
                 "SELECT COALESCE(MAX(version),0)+1 AS version FROM operating_config_versions"
             ).fetchone()
@@ -212,7 +216,15 @@ class SettingsService:
         if config.integrations.search.enabled:
             errors.append("The legacy discovery setting is retired; configure the owned supplier index instead.")
         if config.integrations.mailbox.enabled:
-            errors.append("Live mailbox activity remains disabled until the P4 mailbox gate is satisfied.")
+            try:
+                mailbox=config.integrations.mailbox
+                if mailbox.provider!='smtp_imap' or mailbox.profile is None or not mailbox.release_id:
+                    raise ValueError('The exact reviewed mail profile and release receipt are required')
+                from saqr.controls.mailbox import MailboxPermissions
+                from saqr.storage.repository import CaseRepository
+                MailboxPermissions(CaseRepository(self.database)).require_release(mailbox.profile,mailbox.release_id)
+            except (ValueError,KeyError,PermissionError):
+                errors.append("Live mailbox activity remains disabled until the P4 mailbox gate is satisfied.")
         index = config.integrations.supplier_index
         if (index.enabled or index.public_read or index.collection or config.retrieval.manifest or config.retrieval.reranking.manifest) and (index.category, index.purchase, index.area, index.language) != self.supplier_index_scope:
             errors.append('The supplier index must match the reviewed scope for this release.')
@@ -284,6 +296,13 @@ class SettingsService:
                     active=connection.execute("SELECT config_json FROM operating_config_versions WHERE status='active' ORDER BY rowid DESC LIMIT 1").fetchone()
                     if not active:raise ValueError('An active configuration is required')
                     require_goal_first_activation(self.database,principal_id,OperatingConfigInput.model_validate(read_json(active['config_json']),context={'historical_read':True}),OperatingConfigInput.model_validate(current['config']),connection)
+            mailbox=OperatingConfigInput.model_validate(current['config']).integrations.mailbox
+            if mailbox.enabled:
+                from saqr.controls.mailbox import MailboxPermissions
+                from saqr.storage.repository import CaseRepository
+                control=MailboxPermissions(CaseRepository(self.database))
+                control._actor(principal_id,('release:activate',))
+                control.require_release(mailbox.profile,mailbox.release_id)
             from saqr.storage.supplier_index import SupplierIndex
             index_config = OperatingConfigInput.model_validate(current['config']).integrations.supplier_index
             # An activated source list replaces the prior access set atomically.

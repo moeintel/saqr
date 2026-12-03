@@ -20,7 +20,7 @@
 
 ## Current status
 
-Read the [1 December software-status update](docs/reference/fall-2026-software-status-2026-12-01/index.html) with the preserved v0.10 proposal. It updates implementation status for F47/F48/F50, offer/reply review and document reading; the original architecture, research methods and PDFs remain unchanged. The earlier NOT STARTED wording is a dated snapshot.
+Read the [3 December software-status successor](docs/reference/fall-2026-software-status-2026-12-03/index.html) with the preserved v0.10 proposal. It records F47/F48/F50, finite buyer-mandated Engagement, optional controlled mail, reviewed benchmark feeds and historical trends, alongside the exact operating and evidence limits. The [1 December edition](docs/reference/fall-2026-software-status-2026-12-01/index.html), canonical architecture/methods and PDFs remain preserved.
 
 Use [Implementation status](docs/implementation-status.md) for built capabilities, measured results, unresolved evidence and exact dated records. Use [Repository authority](docs/REPOSITORY_AUTHORITY.md) for approved proposal editions and submission status.
 

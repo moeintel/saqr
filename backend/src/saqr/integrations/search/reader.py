@@ -150,6 +150,7 @@ class ControlledPageReader:
         with httpx.Client(transport=self.transport, timeout=5, follow_redirects=False, trust_env=False) as client:
             accept = {
                 'directory_certificate': 'application/pdf', 'supplier_image': ','.join(IMAGE_TYPES),
+                'market_feed': 'application/json,text/csv,text/plain',
             }.get(kind, 'text/html,text/plain')
             with client.stream('GET', pinned, headers={'Host':parts.netloc, 'User-Agent':'Saqr-Research/1.0', 'Accept':accept}, extensions={'sni_hostname':parts.hostname}) as response:
                 if monotonic() >= deadline: raise ValueError('Source exceeded its total reading time')
@@ -164,6 +165,8 @@ class ControlledPageReader:
                 allowed = {'application/pdf'} if kind == 'directory_certificate' else {'text/html', 'text/plain', 'application/xhtml+xml'}
                 if kind == 'supplier_image':
                     allowed = IMAGE_TYPES
+                if kind == 'market_feed':
+                    allowed = {'application/json', 'text/csv', 'text/plain'}
                 if content_type not in allowed:
                     raise ValueError('The response has a different type from the reviewed source')
                 raw = bytearray()
@@ -174,6 +177,13 @@ class ControlledPageReader:
                 is_html = content_type != 'text/plain'
                 if kind not in {'directory_certificate', 'supplier_image'}:
                     original = bytes(raw).decode(response.encoding or 'utf-8', errors='replace')
+        if kind == 'market_feed':
+            if re.search(r'\b(?:noindex|nosnippet|noai|none)\b', restrictions, re.I):
+                raise ValueError('Publisher restricts retention or automated use of this feed')
+            original = bytes(raw).decode('utf-8')
+            return {'response_bytes':len(raw), 'sources':[{'url':url, 'title':parts.hostname,
+                'text':original, 'original_text':original,
+                'original_hash':hashlib.sha256(bytes(raw)).hexdigest()}], 'links':[]}
         if kind == 'supplier_image':
             if re.search(r'\b(?:noindex|noimageindex|noai|noimageai|none)\b', restrictions, re.I):
                 return {'response_bytes': len(raw), 'photo_error': 'Publisher restricts retention of this image'}

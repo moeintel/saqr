@@ -1,4 +1,4 @@
-import {pricingPayload} from './cases/pricing.js';
+import {pricingPayload, populateFeedForms, populateRecordedConditions, restorePricingQuery, feedReviewRequestKey} from './cases/pricing.js';
 import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
 import {researchEvidenceSource,currentResearchSource} from './agents/research-evidence.js';
 import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js';
@@ -45,7 +45,7 @@ import { renderCaseNavigation } from "./components/workflow-view.js?v=20261011-i
 import { bindRequestForm, decodeValue } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261017-command-final";
 import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261017-command-final";
-import {resolveSettingsRoute, configurationPayload, collectionJobPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
+import {resolveSettingsRoute, configurationPayload, mailboxProfilePayload, collectionJobPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261017-command-final";
 import { escapeHtml as escape } from "./comparisons/table.js?v=20261009-integration-repairs";
@@ -1639,6 +1639,7 @@ function renderCase() {
   $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values,
     health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
   if (state.tab === 'agent-research') renderResearchIntakeTurns($('tab-content'), state.current.id);
+  restorePricingQuery($('tab-content'),state.current.pricing);
   const researchPane=$('research-work-scroll');
   if(researchPane&&state.researchHandoff?.id===state.current.id) {
     openWorkSection(researchPane,state.researchHandoff.section,{focus:false});
@@ -1723,7 +1724,7 @@ function updateEngageCount(count) {
   const badge=$('engage-nav-count');
   badge.hidden=!count;
   badge.textContent=count||'';
-  badge.setAttribute('aria-label',`${count||0} replies need review`);
+  badge.setAttribute('aria-label',`${count||0} reply or conversation alerts need review`);
 }
 async function navigateAiSetup(destination) {
   const id=state.current?.id;if(!id)return;
@@ -2432,6 +2433,7 @@ async function returnToSourcing() {
   else openDesk();
 }
 async function handleSettingsAction(control) {
+  if(state.busy){toast('Wait for the current Settings request to finish.');return;}
   const action = control.dataset.settingsAction, id = control.dataset.id;
   if(action==='workspace-appearance') { workspaceAppearance.open(control); return; }
   if(action==='project-documents') { openProjectDocuments(); return; }
@@ -2460,6 +2462,13 @@ async function handleSettingsAction(control) {
   }
   if(action==='collection-items') {const items=await api.collectionItems(id,Number(control.dataset.offset||0));openSettingsDialog('collection-items',{id,items});return;}
   if(action==='collection-job') {openSettingsDialog('collection-job');return;}
+  if(action==='market-feed-job') {openSettingsDialog('collection-job',{marketFeedsOnly:true});return;}
+  if(action==='mailbox-release'||action==='mailbox-configuration'){openSettingsDialog(action);return;}
+  if(action==='mailbox-revoke') {
+    const receipt=state.administration.integrations?.mailbox?.releases.find(r=>r.id===id);
+    if(!receipt)throw new Error('Refresh the current saved mail profile approvals first.');
+    reviewSettingsChange({title:'Revoke mail profile approval',detail:'This stops future account operations under this approval. Original messages, receipts and uncertain work remain saved.',rows:[['Sender',receipt.profile.sender,receipt.profile.sender],['Profile approval',receipt.status,'Revoked']],operation:()=>api.revokeMailboxProfile(id)});return;
+  }
   if(action==='collection-control') {
     const step=control.dataset.step;
     if(step==='increase'){openSettingsDialog('collection-increase',{id});return;}
@@ -2502,7 +2511,7 @@ async function handleSettingsAction(control) {
   }
   if(action==='edit-draft') {
     const ctx=settingsDialogContext;
-    openSettingsDialog('configuration',{draft:ctx.review.draft});state.settingsDirty=true;return;
+    openSettingsDialog(ctx.review.backKind||'configuration',{draft:ctx.review.draft});state.settingsDirty=true;return;
   }
   if(action==='confirm') {
     const review=settingsDialogContext.review;
@@ -2510,19 +2519,33 @@ async function handleSettingsAction(control) {
   }
 }
 function handleSettingsFormSubmit(event) {
-    event.preventDefault();
-    try {handleSettingsSubmit(event.target);} catch(error) {
+  event.preventDefault();
+  const report=error=>{
       const form=event.target;
       let notice=form.querySelector('[data-settings-error]');
       if(!notice){notice=document.createElement('p');notice.dataset.settingsError='true';notice.setAttribute('role','alert');form.prepend(notice);}
       notice.textContent=error instanceof SyntaxError?'Invalid JSON. Correct the source configuration, then try again.':error.message;
       notice.tabIndex=-1;notice.focus();
-    }
+
+  };
+  try {const pending=handleSettingsSubmit(event.target);if(pending?.catch)pending.catch(report);}
+  catch(error) {report(error);}
 }
 function handleSettingsSubmit(form) {
   const values=Object.fromEntries(new FormData(form));
   const kind=form.dataset.settingsForm;
   const context=settingsDialogContext;
+  if(kind==='mailbox-release')return prepareMailboxApproval(form,values,context);
+  if(kind==='mailbox-configuration') {
+    const active=state.administration.configurations.find(c=>c.status==='active');
+    if(!active)throw new Error('Review the current active configuration first.');
+    const receipt=state.administration.integrations?.mailbox?.releases.find(r=>r.id===values.release_id&&r.status==='current');
+    if(values.release_id&&!receipt)throw new Error('Refresh and choose a current exact mail profile approval.');
+    const payload={expected_config_id:active.id,release_id:values.release_id||null,reason:values.reason};
+    reviewSettingsChange({title:'Review mail configuration draft',detail:'Only this mail configuration changes in the draft. Separate validation and activation are required. No supplier delivery, source/use permission or account connection follows from creating the draft.',
+      rows:[['Active version',`v${active.version}`,`Draft based on v${active.version}`],['Mail configuration',JSON.stringify(active.config.integrations?.mailbox||{}),JSON.stringify(receipt?{provider:'smtp_imap',enabled:true,profile:receipt.profile,release_id:receipt.id}:{provider:'sandbox',enabled:false})],['Reason','',values.reason]],
+      confirm:'Create mail configuration draft',operation:()=>api.createMailboxConfiguration(payload)});return;
+  }
   if(kind==='category') {
     const c=context.category||{};
     const file=new FormData(form).get('artwork');
@@ -2569,6 +2592,22 @@ function handleSettingsSubmit(form) {
     run:()=>api.createAcademicRun(academicRunPayload(values,state.academicSettings.registry.allowed_jobs)),
   };
   if(operations[kind]) settingsMutation('Research record saved.',operations[kind]);
+}
+
+async function prepareMailboxApproval(form,values,context) {
+    if(!values.terms_and_source_rights_confirmed)throw new Error('Explicit receiving-service, source and use review is required.');
+    if(!values.expires_at||!Number.isFinite(new Date(values.expires_at).getTime()))throw new Error('Choose an explicit approval expiry in your local time.');
+    if(state.busy)return;
+    const controls=[...form.querySelectorAll('input,textarea,select,button')];
+    let preview;
+    try {state.busy=true;controls.forEach(c=>c.disabled=true);preview=await api.previewMailboxProfile(mailboxProfilePayload(values));}
+    finally {state.busy=false;controls.forEach(c=>{if(c.isConnected)c.disabled=false;});}
+    if(settingsDialogContext!==context)return;
+    const payload={request_key:crypto.randomUUID(),expected_binding:preview.binding,profile:preview.profile,
+      expires_at:new Date(values.expires_at).toISOString(),reason:values.reason,terms_and_source_rights_confirmed:true};
+    reviewSettingsChange({title:'Review exact mail profile approval',detail:'This records only the reviewed finite profile and source/use statement. It connects to no account, changes no active configuration and starts no conversation.',
+      rows:[...Object.entries(preview.profile).map(([key,value])=>[label(key),'No new profile approval',value??'Unknown']),['Expiry','No new approval',payload.expires_at],['Review basis','',payload.reason]],
+      confirm:'Record mail profile approval',back:true,backKind:'mailbox-release',draft:values,operation:()=>api.approveMailboxProfile(payload)});return;
 }
 
 async function openCase(id, requested = "desk", navigate = true, supplierId = null, recordTarget = null, {commandHandoff = false, deferCaseList = false} = {}) {
@@ -3074,12 +3113,21 @@ async function contentClick(event) {
     return;
   }
   if (state.busy) return;
+  if (button.hasAttribute?.('data-pricing-conditions')) {
+    try {populateRecordedConditions(button.closest('form'), state.current.pricing);state.dirty=true;}
+    catch (error) {toast(error.message);}
+    return;
+  }
   if (button.hasAttribute?.('data-pricing-load')) {
     await mutation(button, button.closest('section'), async () => {
       const current = state.current, epoch = state.openEpoch;
-      const [history, catalogue] = await Promise.all([api.getPricing(current.id), api.getProductCatalogue(current.id)]);
+      const [historyResult, catalogueResult, feedResult] = await Promise.allSettled([api.getPricing(current.id), api.getProductCatalogue(current.id), api.getMarketFeeds(current.id)]);
+      if (historyResult.status !== 'fulfilled') throw historyResult.reason;
+      if (catalogueResult.status !== 'fulfilled') throw catalogueResult.reason;
+      const history=historyResult.value, catalogue=catalogueResult.value;
+      const feeds=feedResult.status==='fulfilled'?feedResult.value:{feeds:[],error:feedResult.reason?.message || 'Inspection unavailable'};
       if (state.current !== current || state.openEpoch !== epoch) return;
-      current.pricing = {history, catalogue};
+      current.pricing = {history, catalogue, feeds};
       renderCase();
     });
     return;
@@ -3317,18 +3365,33 @@ async function contentSubmit(event) {
   if(state.current?.goal_first&&await goalFirst.submit(event))return;
   const form = event.target; const data = new FormData(form); const id = state.current.id;
   if (form.dataset?.pricingForm) {
-    const current = state.current, epoch = state.openEpoch, kind = form.dataset.pricingForm;
+    const current = state.current, epoch = state.openEpoch;
+    const kind = event.submitter?.dataset.pricingOperation || form.dataset.pricingForm;
     const requestKey = form.dataset.requestKey || crypto.randomUUID();
     form.dataset.requestKey = requestKey;
     await mutation(event.submitter, form, async () => {
       let body = pricingPayload(kind, data, current.pricing, requestKey);
       const signature = JSON.stringify(kind === 'product' ? {...body,body:{...body.body,request_key:null}} : {...body,request_key:null});
-      if (form.dataset.payloadSignature && form.dataset.payloadSignature !== signature) {
+      if (kind==='feed-attach') {
+        form.dataset.requestKey=await feedReviewRequestKey(body);
+        body=pricingPayload(kind,data,current.pricing,form.dataset.requestKey);
+      } else if (form.dataset.payloadSignature && form.dataset.payloadSignature !== signature) {
         form.dataset.requestKey = crypto.randomUUID();
         body = pricingPayload(kind, data, current.pricing, form.dataset.requestKey);
       }
       form.dataset.payloadSignature = signature;
-      if (kind === 'source') {
+      if (kind === 'feed-preview') {
+        const feed = await api.previewMarketFeed(id, body.index_document_id);
+        if (state.current !== current || state.openEpoch !== epoch) return;
+        current.pricing.feed = feed;
+      } else if (kind === 'feed-attach') {
+        const retained = await api.attachMarketFeed(id, body);
+        const fresh = await api.getCase(id);
+        if (state.current !== current || state.openEpoch !== epoch) return;
+        const pricing = current.pricing;
+        Object.assign(current, fresh);
+        current.pricing = {...pricing, source:retained.source, feedDraft:{...retained, supplier_id:body.supplier_id}};
+      } else if (kind === 'source') {
         const source = await api.getPricingSource(id, body.evidence_id);
         if (state.current !== current || state.openEpoch !== epoch) return;
         current.pricing.source = source;
@@ -3336,16 +3399,27 @@ async function contentSubmit(event) {
         const result = await api.reusePrices(id, body);
         if (state.current !== current || state.openEpoch !== epoch) return;
         current.pricing.reuse = result;
+        current.pricing.queryInputs = Object.fromEntries(data);
+      } else if (kind === 'analysis') {
+        const result = await api.analysePrices(id, body);
+        if (state.current !== current || state.openEpoch !== epoch) return;
+        current.pricing.analysis = result;
+        current.pricing.queryInputs = Object.fromEntries(data);
       } else {
         if (kind === 'product') await api.saveProduct(id, body.body, body.product_id);
         else await api.savePrice(id, body);
         const [history, catalogue] = await Promise.all([api.getPricing(id), api.getProductCatalogue(id)]);
         if (state.current !== current || state.openEpoch !== epoch) return;
-        current.pricing = {history, catalogue, source:current.pricing.source};
+        current.pricing = {history, catalogue, source:current.pricing.source, feeds:current.pricing.feeds,
+          feed:current.pricing.feed, feedDraft:kind==='product'?current.pricing.feedDraft:null};
       }
       state.dirty = false;
       delete form.dataset.requestKey;
       renderCase();
+      if (['feed-attach','product'].includes(kind) && current.pricing.feedDraft) {
+        populateFeedForms($('tab-content'), current.pricing.feedDraft, current.pricing.catalogue.products, {product:kind==='feed-attach'});
+        state.dirty = true;
+      }
     });
     return;
   }

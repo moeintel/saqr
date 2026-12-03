@@ -6,7 +6,6 @@
   margin-left:auto;min-width:16px;padding:1px 4px;border-radius:3px;
   color:#684a17;background:#f2e8d4;text-align:center;font:10px/15px ui-monospace,monospace;
 }
-html[data-sidebar-mode=icons] #workspace-navigation .engage-folders {display:none}
 html[data-page=engage] #app:not(.project-frame) #engage-folders {display:none}
 html[data-sidebar-mode=icons] #engage-nav-count {display:none}
 html[data-page=engage] #workspace-header {min-height:56px;padding:8px 16px;align-items:center}
@@ -19,7 +18,7 @@ html[data-page=engage] #workspace-content {padding:0}
   --wine:#742d3e;--ink:#2b2d2f;--mute:#6d6b67;--active:#e9eeef;--outbound:#742d3e;
   --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   display:grid;grid-template-columns:minmax(234px,268px) minmax(0,1fr);
-  min-height:480px;height:calc(100dvh - var(--workspace-header-height,56px));background:var(--canvas);color:var(--ink);
+  min-height:480px;height:calc(100dvh / var(--workspace-fit,1) - var(--workspace-header-height,56px));background:var(--canvas);color:var(--ink);
   font:calc(12px + var(--frame-step,0px))/1.45 system-ui,sans-serif;
 }
 html[data-appearance=dark] .engage-inbox {
@@ -161,3 +160,26 @@ html[data-appearance=dark] .engage-inbox {
 
 .engage-inbox .chat-choice-card {width:min(100%,330px);margin:0}
 .engage-inbox .engage-text-composer textarea {border-radius:16px;padding:8px 11px}
+
+.engagement-panel {margin:8px 0 16px;padding:12px;border:1px solid var(--line);background:var(--paper);font-size:12px;line-height:1.45}
+.engagement-panel h3 {margin:0;color:var(--navy);font-size:14px}
+.engagement-panel h3 small,.engagement-run-heading small {display:block;font-size:11px;font-weight:400;color:var(--mute)}
+.engagement-notice {color:var(--mute);margin:5px 0 10px}
+.engagement-form {display:grid;gap:8px;margin:10px 0}
+.engagement-form label {display:grid;gap:3px;font-size:11px;font-weight:600;min-width:0}
+.engagement-form :is(input,textarea,select) {box-sizing:border-box;width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:inherit}
+.engagement-form textarea {resize:vertical}
+.engagement-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.engagement-form fieldset {margin:8px 0;padding:8px;border:1px solid var(--line);display:grid;gap:8px;min-width:0}
+.engagement-form .engagement-approval {display:flex;align-items:flex-start;gap:6px;font-weight:400}
+.engagement-approval input {width:auto;flex:none;margin-top:3px}
+.engagement-request-only {margin:0;padding:6px;border-left:2px solid var(--navy);color:var(--mute);font-size:11px}
+.engagement-run {padding:8px 0;border-top:1px solid var(--line)}
+.engagement-run-heading strong {color:var(--navy);text-transform:capitalize}
+.engagement-limits {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.engagement-limits dt {color:var(--mute);font-size:10px}.engagement-limits dd {margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.engagement-approved-message,.engagement-turn {margin:8px 0;padding:8px;border:1px solid var(--line)}
+.engagement-approved-message small,.engagement-turn small {display:block;color:var(--mute)}
+.engagement-approved-message pre,.engagement-turn pre {white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.engagement-turn blockquote {margin:6px 0;padding-left:8px;border-left:2px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.engagement-attention {padding:6px;border-left:2px solid var(--accent);color:var(--ink)}

@@ -2398,11 +2398,11 @@ class CaseRepository:
             )
         return package_id
 
-    def context_fingerprint(self, case_id: str, supplier_id: str | None = None, *, as_of=None, _include_tender=True) -> str:
+    def context_fingerprint(self, case_id: str, supplier_id: str | None = None, *, as_of=None, _include_tender=True, _include_replies=True) -> str:
         with self.database.read_snapshot():
-            return self._context_fingerprint(case_id, supplier_id, as_of=as_of or clock(), _include_tender=_include_tender)
+            return self._context_fingerprint(case_id, supplier_id, as_of=as_of or clock(), _include_tender=_include_tender, _include_replies=_include_replies)
 
-    def _context_fingerprint(self, case_id: str, supplier_id: str | None, *, as_of, _include_tender=True) -> str:
+    def _context_fingerprint(self, case_id: str, supplier_id: str | None, *, as_of, _include_tender=True, _include_replies=True) -> str:
         """Compare material inputs, not progress timestamps or model prose."""
         case = self.require_case(case_id)
         evidence = [
@@ -2446,7 +2446,7 @@ class CaseRepository:
             "replies": self.database.fetch_all(
                 "SELECT id,status FROM messages WHERE case_id=? AND direction='inbound' AND (? IS NULL OR supplier_id=?) ORDER BY id",
                 (case_id, supplier_id, supplier_id),
-            ),
+            ) if _include_replies else [],
         }
         if (any(isinstance(row.get('value'), dict) and row['value'].get('value_type') == 'money' for row in evidence)
                 or any(rule.get('value_type') == 'money' for version in self.requirement_versions(case_id)

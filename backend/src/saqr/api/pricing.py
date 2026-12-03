@@ -4,6 +4,8 @@ from fastapi import Request
 from saqr.contracts.pricing import ProductInput, PriceInput, ReuseInput
 from saqr.contracts.money import HEADER, require_version
 from saqr.storage.pricing import PricingHistory, PricingLimit
+from saqr.storage.market_feeds import MarketFeeds
+from saqr.contracts.market_feed import AttachFeedRecord
 
 
 def install_pricing_routes(app):
@@ -16,6 +18,23 @@ def install_pricing_routes(app):
         principal = request.state.principal
         repository = app.state.repository.scoped(app.state.access.allowed_case_ids(principal, 'case:view'))
         return PricingHistory(repository, principal.id)
+
+    def feeds(request):
+        history = store(request)
+        return MarketFeeds(history.repo, history.actor, app.state.documents)
+
+    @app.get('/api/cases/{case_id}/pricing/feeds')
+    def feed_inventory(case_id: str, request: Request):
+        return feeds(request).listing(case_id)
+
+    @app.get('/api/cases/{case_id}/pricing/feeds/{document_id}')
+    def feed_preview(case_id: str, document_id: str, request: Request):
+        return feeds(request).preview(case_id, document_id)
+
+    @app.post('/api/cases/{case_id}/pricing/feed-records', status_code=201)
+    def attach_feed(case_id: str, payload: AttachFeedRecord, request: Request):
+        require_version(request.headers.get(HEADER))
+        return feeds(request).attach(case_id, payload)
 
     @app.get('/api/cases/{case_id}/pricing')
     def history(case_id: str, request: Request):
@@ -46,3 +65,8 @@ def install_pricing_routes(app):
     def reuse(case_id: str, payload: ReuseInput, request: Request):
         require_version(request.headers.get(HEADER))
         return store(request).reuse(case_id, payload)
+
+    @app.post('/api/cases/{case_id}/pricing/analysis')
+    def analysis(case_id: str, payload: ReuseInput, request: Request):
+        require_version(request.headers.get(HEADER))
+        return store(request).analysis(case_id, payload)

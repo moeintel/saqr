@@ -77,6 +77,13 @@ export function configurationPayload(values, base = {}) {
     },
   };
 }
+
+export function mailboxProfilePayload(values) {
+  return {provider:'smtp_imap',smtp_host:values.smtp_host,smtp_tls:values.smtp_tls,smtp_port:values.smtp_tls==='implicit'?465:587,
+    imap_host:values.imap_host,imap_port:993,sender:values.sender,username:values.username,password_env:values.password_env,
+    inbox_folder:values.inbox_folder,sent_folder:values.sent_folder,send_cost_aed:values.send_cost_aed,read_cost_aed:values.read_cost_aed,
+    timeout_seconds:Number(values.timeout_seconds),max_message_bytes:Number(values.max_message_bytes)};
+}
 export function collectionJobPayload(values, index, requestKey) {
   const config=index?.configuration||{};
   const source=index?.profiles?.find(p=>p.id===values.source_id&&p.permission==='permitted');
@@ -87,6 +94,12 @@ export function collectionJobPayload(values, index, requestKey) {
   if(!fixture&&automatic&&!config.automatic_discovery?.enabled)throw new Error('Automatic wider-web discovery is disabled.');
   const requests=Number(values.max_requests),bytes=Number(values.max_bytes);
   if(!Number.isInteger(requests)||requests<1||requests>1000||!Number.isInteger(bytes)||bytes<1024||bytes>524288000)throw new Error('Use finite whole-number collection limits.');
+  if(source.market_feed) {
+    const limits=index.market_feed_limits;
+    if(!limits || requests>limits.max_requests || bytes>limits.max_bytes)throw new Error('Use the server’s bounded price-feed limits; prepare a price-feed capture.');
+    return {source_id:source.id,mode:'source',expected_config_id:index.config_id,request_key:requestKey,
+      max_requests:requests,max_bytes:bytes,fixture,max_depth:0,max_domains:1,max_pages_per_domain:1,seconds:limits.seconds};
+  }
   return {source_id:source.id,mode:automatic?'automatic_wider_web':'source',expected_config_id:index.config_id,request_key:requestKey,max_requests:requests,max_bytes:bytes,fixture};
 }
 

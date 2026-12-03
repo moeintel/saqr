@@ -106,3 +106,14 @@ def before_four_role(path):
     item = pack['files'][path]; data = base64.b64decode(item['base64'])
     assert hashlib.sha256(data).hexdigest() == item['sha256']
     return data
+
+
+def market_feed_record(**changes):
+    value = dict(record_id='catalogue-1',record_type='catalogue_price',supplier_name='Fictional supplier',
+        product_identity='CAT-001',product_name='Widget',specifications={'material':'steel'},unit='units',
+        quantity='10',currency='AED',unit_price='0.10000000000000001',source_date='2026-11-01',
+        valid_until='2099-12-31T23:59:59+00:00',price_excerpt='Price AED 0.10000000000000001 per units.',
+        tax_basis='Tax included',delivery='Delivery included',payment='Payment invoice',scope='Scope domestic',
+        timing='Timing 30 days')
+    value.update(changes)
+    return value

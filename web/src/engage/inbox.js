@@ -3,10 +3,11 @@ import {escapeHtml as e} from '../comparisons/table.js';
 import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer, populateReplyOffer, replyReviewStatus, populateReplyInterpretation} from '../cases/reply-offer.js';
 import {quotedTotalChange} from '../cases/quotation-revision.js';
 import {supplierThreadParams} from './thread-link.js';
+import {renderEngagement,addEngagementPosition,engagementPayload,engagementPermissionPayload} from './mandate.js';
 
 export const folders = {action:'Needs action', inbox:'All threads', quotations:'Quotations', review:'Needs review', drafts:'Drafts'};
 const supportedFolder = value => Object.hasOwn(folders, value);
-const names = {quotation:'Quotation recorded', draft:'Proposed wording', message:'Correspondence'};
+const names = {quotation:'Quotation recorded', draft:'Proposed wording', message:'Correspondence',engagement:'Conversation needs buyer review'};
 const fullTime = new Intl.DateTimeFormat('en-AE',{dateStyle:'medium',timeStyle:'short'});
 const shortDate = new Intl.DateTimeFormat('en-AE',{day:'numeric',month:'short'});
 const shortTime = new Intl.DateTimeFormat('en-AE',{hour:'numeric',minute:'2-digit'});
@@ -31,7 +32,7 @@ function renderList(items, group, selected) {
   return groupEngageThreads(items,group).map(({label,items:rows})=>`
     <section class="engage-group"><h3>${e(label)}</h3>
     ${rows.map(row=>{
-      const next = row.pending?'Review supplier reply':row.has_draft?'Continue unsent draft':row.subject||names[row.latest_kind];
+      const next = row.pending?'Review supplier reply':row.engagement_attention?'Review conversation controls':row.has_draft?'Continue unsent draft':row.subject||names[row.latest_kind];
       return `<button type="button" class="engage-thread" data-thread="${e(row.id)}" aria-current="${row.id===selected}">
         <span class="engage-avatar" aria-hidden="true">${e(initials(row.supplier_name))}</span><span class="engage-thread-copy">
         <span class="engage-row"><strong>${e(group==='case'?row.supplier_name:row.case_title)}</strong><time title="${e(time(row.sort_time))}">${e(listTime(row.sort_time))}</time></span>
@@ -183,9 +184,11 @@ function renderReader(thread,{target,panel}) {
   const decision=new URLSearchParams({case:thread.case_id,view:'decision'});
   return `<header class="engage-reader-head"><div><h2>${e(thread.supplier_name)}</h2>
       <small>${e(thread.case_reference)} · ${e(thread.case_title)}</small></div>
+      ${thread.engagement||thread.engagementError?'<button class="engage-button" type="button" data-engagement-open>Conversation controls</button>':''}
       <a href="?${e(decision)}">Case decision ↗</a>
     </header>
     <div class="engage-timeline" role="region" aria-label="Supplier conversation"><div class="engage-flow">
+    ${renderEngagement(thread.engagement,thread.engagementError)}
     ${thread.messages.map((message,index)=>{
       const day=message.created_at.slice(0,10);
       const prior=thread.messages[index-1]?.created_at.slice(0,10);
@@ -271,7 +274,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       current.items=[...rows.values()];
       current.cursor=result.next_cursor;
       current.total=result.total;
-      onCount(result.counts.replies_needing_review);
+      onCount(result.counts.replies_needing_review+(result.counts.conversations_needing_attention||0));
       if (current.folder==='quotations') {
         current.selected=null;
         paintList();
@@ -321,6 +324,10 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
     reader.innerHTML='<p class="engage-empty" role="status">Loading conversation…</p>';
     try {
       const thread=await api.engageThread(row.case_id,row.supplier_id,request.signal);
+      if(api.engagementRuns) {
+        try {thread.engagement=await api.engagementRuns(row.case_id,row.supplier_id,request.signal);}
+        catch(error) {if(request.signal.aborted)throw error;thread.engagementError=error.message;}
+      }
       if (request.signal.aborted||view!==current||current.selected!==row.id) return;
       current.thread=thread;
       reader.innerHTML=renderReader(thread,current);
@@ -437,6 +444,19 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
     }
     const button=event.target.closest('button');
     if (!button) return;
+    if(button.hasAttribute('data-engagement-open')) {
+      const panel=find('.engagement-panel'),timeline=find('.engage-timeline');
+      if(panel&&timeline)timeline.scrollTop+=panel.getBoundingClientRect().top-timeline.getBoundingClientRect().top-8;
+      return;
+    }
+    if(button.hasAttribute('data-engagement-add')) {
+      try {addEngagementPosition(button.closest('form'));dirty(true);}
+      catch(error) {saved(error.message);}
+      return;
+    }
+    if(button.dataset.engagementStep) return engagementAction(button);
+    if(button.dataset.engagementRevoke) return engagementAction(button);
+    if(button.dataset.mailImport) return importMailAttachment(button);
     if(button.matches('[data-prepare-reply-offer],[data-new-reply-offer-review]')) return prepareReplyOffer(button);
     const {thread,review:reviewId,localFolder,editDraft}=button.dataset;
     if (thread) return select(view.items.find(row=>row.id===thread));
@@ -473,7 +493,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
   });
   root.addEventListener('input',event=>{
     if (!view) return;
-    if (!event.target.matches('.engage-search')) {if(event.target.closest('#engage-compose,#engage-review'))dirty(true);return;}
+    if (!event.target.matches('.engage-search')) {if(event.target.closest('#engage-compose,#engage-review,#engage-mandate,[data-engagement-control],[data-engagement-permission],[data-engagement-reconcile]'))dirty(true);return;}
     clearTimeout(searchTimer);
     const query=event.target.value.trim();
     searchTimer=setTimeout(()=>{
@@ -484,6 +504,10 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
     },220);
   });
   root.addEventListener('submit',async event=>{
+    if(view && (event.target.id==='engage-mandate'||event.target.dataset?.engagementControl||event.target.dataset?.engagementPermission||event.target.dataset?.engagementReconcile)) {
+      event.preventDefault();
+      return engagementAction(event.target,event.submitter);
+    }
     if (!view||!['engage-compose','engage-review'].includes(event.target.id)) return;
     event.preventDefault();
     if (!view?.thread||busy()) return;
@@ -543,6 +567,88 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       controls.forEach(control=>{if(control.isConnected)control.disabled=false;});
     }
   });
+  async function importMailAttachment(button) {
+    if(!view?.thread||busy()||!canNavigate())return;
+    const current=view,thread=current.thread;
+    const run=thread.engagement?.runs.find(row=>row.id===button.dataset.run);
+    const source=run?.mail_sources.find(row=>row.id===button.dataset.source);
+    const part=source?.parts.find(row=>row.path===button.dataset.mailImport&&row.attachment);
+    if(!part||!thread.engagement.can_operate)return;
+    const controls=[...root.querySelectorAll('button,input,textarea,select')].filter(c=>!c.disabled);
+    busy(true);controls.forEach(c=>{c.disabled=true;});
+    try {
+      const blob=await api.mailAttachment(thread.case_id,thread.supplier_id,run.id,source.id,part.path);
+      const bytes=await blob.arrayBuffer();
+      const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');
+      if(blob.size!==part.size||digest!==part.sha256)throw new Error('The attachment changed; refresh the complete original email before adding it.');
+      const file=new File([bytes],part.filename||'email-attachment.bin',{type:part.media_type});
+      const document=await api.uploadDocument(thread.case_id,file,{agent:'comparison',supplier_id:thread.supplier_id,
+        request_key:`mail-part-${source.id}-${part.path}-${part.sha256}`});
+      if(view!==current)return;
+      dirty(false);
+      saved(document.extraction_status==='extracted'?'Attachment added to this case. Review its original and complete text in Comparison; the conversation remains held.':`Attachment retained in this case; ${document.extraction_status}. The conversation remains held.`);
+    } catch(error) {
+      if(view===current)saved(error.message);
+    } finally {busy(false);controls.forEach(c=>{if(c.isConnected)c.disabled=false;});}
+  }
+
+  async function engagementAction(element,submitter) {
+    if(!view?.thread||busy())return;
+    const current=view,thread=current.thread;
+    const box=element.querySelector('.engage-error')||find('[data-engagement-error]');
+    box.hidden=true;
+    if(element.tagName==='FORM'&&!element.reportValidity())return;
+    const controls=[...root.querySelectorAll('button,input,textarea,select')].filter(c=>!c.disabled);
+    let payload;
+    try {
+      if(element.id==='engage-mandate') {
+        payload=engagementPayload(element,thread.engagement,'pending');
+        const digest=JSON.stringify(payload);
+        if(element.dataset.inputs!==digest){element.dataset.inputs=digest;element.dataset.requestKey=crypto.randomUUID();}
+        payload.request_key=element.dataset.requestKey;
+      } else if(element.dataset.engagementControl) {
+        const values=Object.fromEntries(new FormData(element));
+        payload={expected_version:Number(element.dataset.version),action:submitter.value,reason:values.reason,approve_current_context:Boolean(values.approve_current_context)};
+      } else if(element.dataset.engagementPermission) {
+        const run=thread.engagement.runs.find(r=>r.id===element.dataset.run);
+        payload=engagementPermissionPayload(element,thread.engagement,run,'pending');
+        const digest=JSON.stringify(payload);
+        if(element.dataset.inputs!==digest){element.dataset.inputs=digest;element.dataset.requestKey=crypto.randomUUID();}
+        payload.request_key=element.dataset.requestKey;
+      } else if(element.dataset.engagementReconcile) {
+        const values=Object.fromEntries(new FormData(element));
+        payload={request_key:'pending',expected_version:Number(element.dataset.version),operation_id:element.dataset.operation,reason:values.reason};
+        const digest=JSON.stringify(payload);
+        if(element.dataset.inputs!==digest){element.dataset.inputs=digest;element.dataset.requestKey=crypto.randomUUID();}
+        payload.request_key=element.dataset.requestKey;
+      }
+      busy(true);
+      controls.forEach(c=>{c.disabled=true;});
+      if(element.id==='engage-mandate') {
+        const created=await api.startEngagement(thread.case_id,thread.supplier_id,payload);
+        if(!payload.start_paused)await api.stepEngagement(thread.case_id,thread.supplier_id,created.id);
+      } else if(element.dataset.engagementControl) {
+        await api.controlEngagement(thread.case_id,thread.supplier_id,element.dataset.engagementControl,payload);
+      } else if(element.dataset.engagementPermission) {
+        await api.approveEngagementPermission(thread.case_id,thread.supplier_id,element.dataset.run,element.dataset.engagementPermission,payload);
+      } else if(element.dataset.engagementRevoke) {
+        await api.revokeEngagementPermission(thread.case_id,thread.supplier_id,element.dataset.run,element.dataset.engagementRevoke,element.dataset.approval);
+      } else if(element.dataset.engagementReconcile) {
+        await api.reconcileEngagement(thread.case_id,thread.supplier_id,element.dataset.engagementReconcile,payload);
+      } else {
+        await api.stepEngagement(thread.case_id,thread.supplier_id,element.dataset.engagementStep);
+      }
+      if(view!==current)return;
+      dirty(false);
+      await readThread({id:thread.supplier_id,case_id:thread.case_id,supplier_id:thread.supplier_id});
+      saved('Conversation state saved.');
+    } catch(error) {
+      if(view===current){box.textContent=error.message;box.hidden=false;}
+    } finally {
+      busy(false);
+      controls.forEach(c=>{if(c.isConnected)c.disabled=false;});
+    }
+  }
   function folder(name) {
     if (!view||!supportedFolder(name)||!canNavigate()||view.folder===name) return;
     dirty(false);

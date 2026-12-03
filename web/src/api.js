@@ -11,6 +11,7 @@ const cookie = (name) => document.cookie
   ?.slice(name.length + 1);
 async function request(path, options = {}) {
   const generation=authenticationGeneration;
+  const {responseType,...fetchOptions}=options;
   let response;
   try {
     const headers = new Headers(options.headers || {});
@@ -21,7 +22,7 @@ async function request(path, options = {}) {
       if (csrf && !headers.has('X-CSRF-Token')) headers.set("X-CSRF-Token", decodeURIComponent(csrf));
     }
     response = await fetch(path, {
-      ...options,
+      ...fetchOptions,
       headers,
       credentials: "same-origin",
     });
@@ -32,7 +33,7 @@ async function request(path, options = {}) {
     );
   }
   if(response.ok&&/^\/api\/(?:cases|portfolio|sourcing-tasks|intake|demo|system-record)(?:[/?]|$)/.test(path)&&response.headers?.get('X-Saqr-Money-Contract')!=='decimal-v1')throw Object.assign(new Error('Reload the updated Saqr client and server before using monetary data.'),{code:'money_contract_required',status:409});
-  const payload = await response.json().catch(() => null);
+  const payload = response.ok&&responseType==='blob' ? await response.blob() : await response.json().catch(() => null);
   if(generation!==authenticationGeneration)throw Object.assign(new Error('The sign-in session changed.'),{code:'auth_changed'});
   if(response.status===401 && payload?.code==='authentication_required') {invalidateAuthentication();authenticationHandler();}
   if (!response.ok) {
@@ -91,6 +92,10 @@ export const api = {
   startCollection: (body) => send("/api/settings/research-index/jobs", body),
   controlCollection: (id,body) => send(`/api/settings/research-index/jobs/${encodeURIComponent(id)}/control`, body),
   createConfiguration: (body) => send("/api/settings/configurations", body),
+  previewMailboxProfile: body => send('/api/settings/mailbox/preview',body),
+  approveMailboxProfile: body => send('/api/settings/mailbox/releases',body),
+  revokeMailboxProfile: id => send(`/api/settings/mailbox/releases/${encodeURIComponent(id)}/revoke`,{}),
+  createMailboxConfiguration: body => send('/api/settings/mailbox/configurations',body),
   validateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/validate`, {}),
   activateConfiguration: (id) => send(`/api/settings/configurations/${encodeURIComponent(id)}/activate`, {}),
   controlRuntime: (action,payload) => send(`/api/settings/runtime-control/${encodeURIComponent(action)}`,payload),
@@ -116,6 +121,14 @@ export const api = {
   portfolioQuotations: (params = {}) => request(queryPath("/api/portfolio/quotations", params)),
   engageInbox: (params, signal) => request(queryPath("/api/portfolio/engage", params), {signal}),
   engageThread: (id, supplier, signal) => request(`${casePath(id)}/engage/${encodeURIComponent(supplier)}`, {signal}),
+  engagementRuns: (id, supplier, signal) => request(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs`, {signal}),
+  mailAttachment: (id,supplier,run,source,part) => request(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/mail-sources/${encodeURIComponent(source)}/parts/${encodeURIComponent(part)}`, {responseType:'blob'}),
+  startEngagement: (id, supplier, body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs`, body),
+  controlEngagement: (id, supplier, run, body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/control`, body),
+  stepEngagement: (id, supplier, run) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/step`, {}),
+  reconcileEngagement: (id,supplier,run,body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/reconcile`,body),
+  approveEngagementPermission: (id,supplier,run,kind,body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/${encodeURIComponent(kind)}-permission`,body),
+  revokeEngagementPermission: (id,supplier,run,kind,approval) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/${encodeURIComponent(kind)}-permissions/${encodeURIComponent(approval)}/revoke`,{}),
   saveEngageDraft: (id, supplier, body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/draft`, body),
   editEngageDraft: (id, supplier, draft, body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/draft/${encodeURIComponent(draft)}`, body, "PATCH"),
   portfolioActivity: (params = {}) => request(queryPath("/api/portfolio/activity", params)),
@@ -129,6 +142,10 @@ export const api = {
   saveProduct: (id, body, product = null) => send(`${casePath(id)}/pricing/products${product?`/${encodeURIComponent(product)}/revisions`:''}`, body),
   savePrice: (id, body) => send(`${casePath(id)}/pricing/observations`, body),
   reusePrices: (id, body) => send(`${casePath(id)}/pricing/reuse`, body),
+  analysePrices: (id, body) => send(`${casePath(id)}/pricing/analysis`, body),
+  getMarketFeeds: (id) => request(`${casePath(id)}/pricing/feeds`),
+  previewMarketFeed: (id, source) => request(`${casePath(id)}/pricing/feeds/${encodeURIComponent(source)}`),
+  attachMarketFeed: (id, body) => send(`${casePath(id)}/pricing/feed-records`, body),
   createCase: (body) => send("/api/cases", body),
   createSourcing: body => send('/api/sourcing-tasks',body),
   patchGoal: (id,body) => send(`${casePath(id)}/working-brief`,body,'PATCH'),

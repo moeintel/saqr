@@ -76,7 +76,7 @@ from saqr.storage.supplier_index import SupplierIndex
 from saqr.workflows.supplier_collection import SupplierCollection
 from fastapi import BackgroundTasks
 from saqr.workflows.agent_documents import analyse_document, get_analysis, get_analysis_diagnostic
-from saqr.integrations.mailbox.sandbox import SandboxMailbox
+from saqr.integrations.mailbox.configured import ConfiguredMailbox
 from saqr.storage.catalogue import Catalogue
 from saqr.storage.database import Database, utc_now, json_text, read_json
 from saqr.storage.token_counts import api_token_count_strings
@@ -131,6 +131,7 @@ def create_app(
     search_adapter: Any = None,
     auth_settings: AuthSettings | None = None,
     local_fixture_intake: bool = False,
+    mailbox_adapter_factory=None,
 ) -> FastAPI:
     database = Database(
         database_path or os.getenv("SAQR_DATABASE_PATH", ROOT / "var" / "saqr.db")
@@ -155,9 +156,8 @@ def create_app(
         document_path or os.getenv("SAQR_DOCUMENT_PATH", ROOT / "var" / "documents")
     )
     documents.mkdir(parents=True, exist_ok=True)
-    mailbox = SandboxMailbox(
-        mailbox_path or os.getenv("SAQR_MAILBOX_PATH", ROOT / "var" / "mailbox")
-    )
+    mailbox = ConfiguredMailbox(repository,mailbox_path or os.getenv("SAQR_MAILBOX_PATH", ROOT / "var" / "mailbox"),
+                                **({'adapter_factory':mailbox_adapter_factory} if mailbox_adapter_factory is not None else {}))
     flow = CaseFlow(
         repository, model=model_service, search=search_adapter, mailbox=mailbox
     )
@@ -257,6 +257,10 @@ def create_app(
             return 'retrieval:operate', None
         if path == '/api/settings/research-index' or path.startswith('/api/settings/research-index/'):
             return ('index:read' if method == 'GET' else 'collection:operate'), None
+        if path.startswith('/api/settings/mailbox/releases'):
+            return 'release:activate',None
+        if path=='/api/settings/mailbox/preview':return 'administration:read',None
+        if path=='/api/settings/mailbox/configurations':return 'config:draft',None
         if path == "/api/settings/configurations":
             return (
                 "config:draft" if method == "POST" else "administration:read",
@@ -274,8 +278,12 @@ def create_app(
         match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
         if match:
             case_id, suffix = match.group(1), match.group(2) or ""
+            if re.fullmatch(r'engage/[^/]+/runs/[^/]+/(?:mailbox|processing)-permission(?:s/[^/]+/revoke)?',suffix) and method!='GET':
+                return 'data:approve',case_id
+            if re.fullmatch(r'engage/[^/]+/runs(?:/[^/]+/control)?', suffix) and method != 'GET':
+                return 'case:control', case_id
             if suffix.startswith('pricing') and method != 'GET':
-                return ('case:view' if suffix == 'pricing/reuse' else 'case:control'), case_id
+                return ('case:view' if suffix in {'pricing/reuse', 'pricing/analysis'} else 'case:control'), case_id
             if suffix.startswith('agents/research/chat/') and method!='GET':
                 return 'case:control', case_id
             if suffix.startswith('provider-data') and method!='GET':
@@ -432,12 +440,13 @@ def create_app(
         if request.url.path.startswith('/api/'):
             response.headers['Cache-Control']='no-store'
             response.headers[MONEY_HEADER] = MONEY_VERSION
+        download_sandbox=response.headers.get('Content-Security-Policy')=='sandbox'
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; "
             "form-action 'self'; object-src 'none'; script-src 'self'; "
             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
             "font-src 'self'; connect-src 'self'"
-        )
+        ) + ('; sandbox' if download_sandbox else '')
         return response
 
     @app.exception_handler(KeyError)
@@ -755,6 +764,7 @@ def create_app(
         return settings.reset_preferences(request.state.principal.id)
 
     def administration_snapshot(principal: Principal) -> dict[str, Any]:
+        from saqr.controls.mailbox import MailboxPermissions,active_mailbox
         configurations = settings.configurations(principal.id)
         visible_case_ids = access.allowed_case_ids(principal, "case:view")
         people = []
@@ -818,15 +828,11 @@ def create_app(
                     "credential_configured": False,
                     "active": type(flow.search).__name__ != "DisabledSearchAdapter",
                 },
-                "mailbox": {
-                    "provider": "sandbox",
-                    "credential_configured": False,
-                    "active": False,
-                },
+                "mailbox": MailboxPermissions(repository).snapshot(),
             },
             "operations": {
                 "active_sessions": int(active_sessions),
-                "mailbox": "sandbox",
+                "mailbox": active_mailbox(database).provider,
                 "external_actions": "disabled",
                 "research_categories": catalogue.names(),
                 "recovery_permission": "operator_only",
@@ -1881,6 +1887,8 @@ def create_app(
     install_goal_first_routes(app)
     from saqr.api.pricing import install_pricing_routes
     install_pricing_routes(app)
+    from saqr.api.engagement import install_engagement_routes
+    install_engagement_routes(app)
     from saqr.api.documentation import install_documentation_routes
     web_files = StaticFiles(directory=static_path) if static_path.exists() else None
     install_documentation_routes(

@@ -1,5 +1,7 @@
 # Repository authority
 
+The [3 December implementation-status successor](reference/fall-2026-software-status-2026-12-03/index.html), under its [bounded adoption receipt](reference/fall-2026-software-status-2026-12-03/ADOPTION.json), updates current software statements for finite Engagement, permitted benchmark feeds and exact historical analysis. It preserves the canonical proposal, original PDFs, seven annexes and independently frozen methods. The [1 December edition](reference/fall-2026-software-status-2026-12-01/index.html) remains an exact earlier record. Neither update establishes faculty acceptance, independent quality, live supplier authority or GPU readiness.
+
 **Current post-merge authority:** [Closeout status and exact publication identities](refactor-closeout.json) records the completed bounded acceptance and merged source. Dated checkpoint, candidate and pending-publication statements below retain their event-time meaning; they are not the current gate status. This C01–C06 correction remains a local candidate pending user acceptance.
 
 This repository is the active source for Saqr code, configuration, tests, current editable documentation and controlled proposal copies. The academic StudyBook repository retains historical/course material; it is not the active Saqr codebase.

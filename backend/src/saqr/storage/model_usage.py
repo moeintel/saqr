@@ -95,14 +95,21 @@ def finish_attempt(repository, attempt_id, data, *, status, error=None):
     repository.database.execute(f'UPDATE model_calls SET {assignments} WHERE id=?', (*fields.values(),attempt_id))
 
 
-def record_outcome(repository, case_id, data, status, error=None):
+def record_outcome(repository, case_id, data, status, error=None, *, connection=None):
     """Update the single attempt after task validation; preserve legacy/no-call records."""
     if data.get('duplicate_attempt'):
         return
     if data.get('attempt_id'):
-        repository.database.execute('UPDATE model_calls SET status=?,error=COALESCE(error,?) WHERE id=? AND case_id IS ?',
+        execute=connection.execute if connection is not None else repository.database.execute
+        changed=execute('UPDATE model_calls SET status=?,error=COALESCE(error,?) WHERE id=? AND case_id IS ?'+(" AND status='returned'" if connection is not None else ''),
             (status,'task_validation_failed' if error and status=='failed' else None,data['attempt_id'],case_id))
+        if connection is not None and changed.rowcount!=1:
+            from saqr.model_service.receipts import AccountingUnavailable
+            raise AccountingUnavailable('Atomic task publication requires its exact returned model attempt')
         return
+    if connection is not None:
+        from saqr.model_service.receipts import AccountingUnavailable
+        raise AccountingUnavailable('Atomic task publication requires its exact admitted model attempt')
     fields=usage_fields(data)
     dispatch='local' if data.get('provider')=='development_replay' else 'not_sent' if data.get('provider') in {'deterministic_table_extraction','UnavailableModelService'} or data.get('not_sent') else None
     if dispatch is None:

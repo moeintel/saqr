@@ -254,8 +254,10 @@ class SupplierIndex:
             connection.execute("INSERT INTO index_passages(index_passages) VALUES ('integrity-check')")
 
     def snapshot(self):
+        from saqr.contracts.market_feed import MAX_FEED_REQUESTS, MAX_FEED_JOB_BYTES, MAX_FEED_JOB_SECONDS
         config_id,config=self.configuration()
         return {'config_id':config_id,'configuration':config.model_dump(mode='json'),
+            'market_feed_limits':{'max_requests':MAX_FEED_REQUESTS,'max_bytes':MAX_FEED_JOB_BYTES,'seconds':MAX_FEED_JOB_SECONDS},
             'coverage':{'category':config.category,'purchase':config.purchase,'area':config.area,'language':config.language,'validated_live':False,
                         'limitation':'Pilot scope only. Archive selection is sampled; company service area, live coverage and quality require independent review.'},
             'profiles':[read_json(row['profile_json']) for row in self.database.fetch_all('SELECT profile_json FROM index_sources WHERE active=1')],

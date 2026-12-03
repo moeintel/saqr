@@ -6,6 +6,7 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator, model_serializer, StringConstraints
 from saqr.controls.budget import operating_amount, OperatingAccountingError
 from saqr.integrations.search.public_web import public_url
+from saqr.contracts.market_feed import FeedFormat
 
 
 class Strict(BaseModel):
@@ -279,6 +280,7 @@ class SourceProfile(Strict):
     required_markers: list[str] = Field(default_factory=list,max_length=20)
     max_age_days: int = Field(default=30, ge=1, le=365)
     fixture: bool = False
+    market_feed: 'FeedFormat | None' = None
 
     @model_serializer(mode='wrap')
     def preserve_profile_bytes(self, handler):
@@ -291,6 +293,8 @@ class SourceProfile(Strict):
             value.pop('case_discovered', None)
         if not self.comparison_image:
             value.pop('comparison_image', None)
+        if self.market_feed is None:
+            value.pop('market_feed', None)
         return value
 
     @property
@@ -312,6 +316,10 @@ class SourceProfile(Strict):
 
     @model_validator(mode='after')
     def permission_recorded(self):
+        if self.market_feed and (self.kind not in {'supplier_site', 'trusted_hub'}
+                or len(self.seed_urls) != 1 or not self.seed_urls[0].startswith('https://')
+                or self.catalogue_paths or self.case_discovered or self.comparison_image):
+            raise ValueError('A price feed needs one reviewed HTTPS endpoint and no crawl/image/discovered-page mode')
         if self.case_discovered and (not self.comparison_image or not self.id.startswith('case-web-')):
             raise ValueError('Discovered pages need their exact case-web profile')
         if self.comparison_image and ((self.kind, self.family) != ('supplier_site', 'supplier')

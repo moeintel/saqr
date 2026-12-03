@@ -82,6 +82,9 @@ def _word_text(xml_bytes: bytes) -> str:
 def extract_text(path: str | Path, media_type: str) -> str:
     file_path = Path(path)
     suffix = file_path.suffix.lower()
+    from saqr.integrations.search.market_feed import JSON_MEDIA, CSV_MEDIA, source_text
+    if media_type in {JSON_MEDIA, CSV_MEDIA}:
+        return source_text(file_path.read_text(encoding='utf-8'), 'json' if media_type == JSON_MEDIA else 'csv')
     if suffix == ".csv" or media_type == "text/csv":
         rows = csv.reader(io.StringIO(file_path.read_text(encoding="utf-8", errors="replace")))
         return "\n".join(" | ".join(row) for row in rows)

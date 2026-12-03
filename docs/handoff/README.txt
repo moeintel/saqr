@@ -1,5 +1,5 @@
 SAQR — PROFESSOR SOFTWARE HANDOFF
-1 December 2026
+3 December 2026
 
 1. INSTALL THE EXACT SOURCE PACKAGE
 Extract the archive into a new folder. Keep HANDOFF_MANIFEST.json with it.
@@ -45,9 +45,11 @@ Mixed image/text layouts, handwriting and arbitrary scans are not independently
 qualified. An unreadable page needs a readable source; no guessed price or currency.
 
 4. READ THE UPDATED PROPOSAL PACKAGE AND EVIDENCE
-Read docs/reference/fall-2026-software-status-2026-12-01/index.html together with the
-preserved v0.10 proposal. The update reports F47/F48/F50 and offer/reply implementation;
-the original architecture, research methods, seven annexes and PDF/readers stay exact.
+Read docs/reference/fall-2026-software-status-2026-12-03/index.html together with the
+preserved v0.10 proposal. The successor records F47/F48/F50, offer/reply review, finite
+buyer-mandated conversations/negotiation, optional controlled SMTP/IMAP, reviewed flat
+JSON/CSV benchmarks and exact comparable historical analysis. The original architecture,
+research methods, seven annexes and PDF/readers stay exact.
 Software tests, the fictional demo and developer source checks do not establish
 independent human-labelled accuracy, real buying benefit or completed research.
 See ACCURACY_REVIEW.json and the unchanged evaluations/nlp/protocol.json.
@@ -57,5 +59,10 @@ cd backend && uv run pytest
 cd ../web && npm run check && npm test && npm run build
 uv run python ../docs/journey-map/build.py --check
 
-GPU deployment and live autonomous supplier communication/negotiation remain excluded.
+GPU deployment and real supplier delivery remain excluded from this demonstration
+and verification. The implemented conversation/negotiation loop was checked separately
+with fictional native cases, replay Model Service and sandbox/injected transports.
+To exercise it in the normal authenticated app, follow the finite mandate, account,
+source/use and AI processing controls in docs/runbook.md. A real mail service and real
+benchmark feeds have not been qualified; tests establish no supplier outcome or saving.
 Do not include .env, private stores, credentials or mailbox contents in a submission.

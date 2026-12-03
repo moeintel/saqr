@@ -1,0 +1,48 @@
+{
+  "recorded_at_madrid": "2026-12-03T03:31:02.560926+01:00",
+  "state": "Isolated implementation checkpoint; not a main merge, live activation or full submission signoff",
+  "base_main": "b5bc7e7fc863e43c021a077bc4d97d21e2cf563f",
+  "before": "All HTML, multipart messages and attachments required original-source review, with only a whole-email download.",
+  "after": [
+    "Simple structural HTML becomes complete source-bound text without rendering or fetching content. Matching complete plain/HTML alternatives keep the exact plain text; disagreement holds every version for original review. Active/ambiguous markup, unsupported transfer encodings, malformed or excessive MIME stay held with their complete original bytes.",
+    "Attachments retain exact MIME paths, hashes and byte counts. Case viewers can download exact attachment bytes under current case/supplier/run access; the native Add attachment to case control verifies the bytes and uses the existing idempotent document upload into Comparison for the same case/supplier. Adding never reviews, qualifies, records or approves an offer.",
+    "Native mail publication now independently reconstructs the complete source from original RFC bytes and rejects a different received text projection. Prospective AI processing also reconstructs the source again. No manual or ambiguous attachment can enter the approved native mail-thread processing scope.",
+    "The app-wide security middleware now preserves the extra sandbox restriction requested by original email and attachment downloads, while retaining the ordinary policy, no-store and nosniff."
+  ],
+  "checks": [
+    {
+      "result": "84 passed; one dependency warning",
+      "scope": "Final-source MIME, attachments/native documents, processing permission, recovery, actual process revocation guard, finite mailbox/conversation and native inbox regressions",
+      "evidence": "mime-checkpoint-verified.log"
+    },
+    {
+      "result": "1476 passed; zero failures",
+      "scope": "Complete frontend suite",
+      "evidence": "mime-web-verified-tests.log"
+    },
+    {
+      "result": "passed",
+      "scope": "npm run check and npm run build",
+      "evidence": "mime-final-check.log; mime-final-build.log"
+    },
+    {
+      "result": "actual app checks passed with explicitly injected fake SMTP/IMAP only",
+      "scope": "Exact original attachment download; native same-case/supplier upload, explicit duplicate import returns one document, saved document available in Comparison, no quotation or new message, simple HTML amount/quantity/exclusion, conflicting alternatives held, both sidebar modes at1440/1024, no page errors",
+      "evidence": "MIME_ACTUAL_APP_CHECK.json; mime-attachment-*.png; mime-conflicting-alternatives.png"
+    },
+    {
+      "result": "12 protected hashes exact",
+      "scope": "Proposal, locks, frozen protocol, role/monetary contracts, AGENTS, brand and original scope/retrieval/rerank defaults",
+      "evidence": "MIME_PROTECTED_CHECK.json"
+    }
+  ],
+  "review_boundary": "Attachments, conflicting alternatives and unsupported complex HTML remain held for complete original review through existing case/document actions and buyer takeover/recheck. There is no automatic unsupported-file understanding or hidden conversion into a quotation.",
+  "remaining": [
+    "Audit all four exact locked requirements and the adopted proposal against current behavior; record business limits plainly.",
+    "Complete actual-app benchmark/feed/trend and final-source failure/permission/expiry/recovery matrix.",
+    "Synchronize architecture/status/runbook, Settings/affected native guides and semantically reviewed journey map.",
+    "Run final required checks, fetch/merge verified scope into latest main, verify tested source and update the external HTML/handoff."
+  ],
+  "authority": "One durable case, four roles/five capabilities, shared replaceable Model Service, ACC, deterministic source/access/accounting/money controls and final buyer authority remain exact. No real supplier message, account connection, paid acquisition, external AI, private external share, purchase, GPU work or PDF was performed.",
+  "claim_limit": "Self-audit and controlled software trials do not establish human independent labels, general accuracy, supplier success, provider qualification, savings, faculty acceptance or production readiness."
+}

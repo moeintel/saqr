@@ -16,6 +16,7 @@ def recover(
     from saqr.controls.operations import RuntimeControl
     runtime=RuntimeControl(repository.database)
     runtime.recover(repository)
+    if hasattr(mailbox,'recover'):mailbox.recover(repository)
     if runtime.control()['state']!='accepting':
         return {'status':'draining','advanced':[],'research_advanced':[],'delivered':[],'reconciled':[],'resumable_cases':[]}
     reconciled = reconcile_uncertain(repository, mailbox)
@@ -46,6 +47,8 @@ def recover(
     research_pending = repository.database.fetch_all("SELECT case_id FROM market_research WHERE status IN ('queued','running')")
     research_advanced = [{"case_id": row['case_id'], "result": workflow.research.drive(row['case_id'])}
                          for row in research_pending if repository.allows_case(row['case_id'])]
+    from saqr.workflows.engagement import advance_approved_runs
+    engagement_advanced = advance_approved_runs(workflow)
     waiting_cases = [
         row for row in repository.database.fetch_all(
             "SELECT id,status,phase FROM cases WHERE status IN ('waiting','active','needs_buyer') ORDER BY updated_at"
@@ -56,5 +59,6 @@ def recover(
         "delivered": delivered,
         "advanced": advanced,
         "research_advanced": research_advanced,
+        "engagement_advanced": engagement_advanced,
         "resumable_cases": waiting_cases,
     }
