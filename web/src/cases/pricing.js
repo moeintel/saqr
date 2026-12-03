@@ -17,6 +17,13 @@ export function keyValues(text) {
   return Object.fromEntries(entries);
 }
 
+export async function feedReviewRequestKey(body) {
+  const fields=Object.fromEntries(Object.keys(body).filter(key=>key!=='request_key').sort().map(key=>[key,body[key]]));
+  const bytes=new TextEncoder().encode(JSON.stringify(fields));
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return 'feed-review-'+[...new Uint8Array(digest)].map(value=>value.toString(16).padStart(2,'0')).join('');
+}
+
 function productChoice(products) {
   return `<label>Product revision<select name="product" required><option value="">Choose an exact revision</option>${products.map(p=>`<option value="${e(p.id)}|${p.version}">${e(p.record.identity)} · ${e(p.record.name)} · v${p.version} · ${e(p.record.unit)}</option>`).join('')}</select></label>`;
 }
@@ -52,7 +59,7 @@ export function renderPricing(data) {
     ${pricing.source?.market_feed?`<section><h5>Additional captured conditions · retained exactly</h5>${facts(feedExtras(pricing.source.market_feed.record))}</section>`:''}
     <label>Complete price expression<textarea name="price_excerpt" rows="2" title="For a known price, quote one complete currency/price/unit expression, exactly as supported by the source."></textarea></label><label>Exact proof of the recorded stage<textarea name="stage_excerpt" rows="2" required></textarea></label>${review()}<button type="submit" class="button button-primary" ${!pricing.source || !products.length || !pricing.history.can_record?'disabled':''}>Save documentary observation</button>${error}</form></section>
     <section data-record-section><h4>3. Find history with matching recorded conditions</h4><form data-pricing-form="reuse"><label>Use conditions from a saved observation<select name="terms_observation"><option value="">Manual comparison conditions</option>${observations.filter(r=>!r.superseded).map(r=>`<option value="${e(r.id)}">${e(r.stage)} · ${e(r.record.supplier_id)} · ${e(r.record.source_date || 'Unknown date')} · ${e(r.id)}</option>`).join('')}</select></label><input type="hidden" name="copied_terms_observation"><button type="button" class="button button-secondary" data-pricing-conditions>Apply selected conditions</button><p data-pricing-condition-source role="status"></p><div class="form-grid">${productChoice(products)}<label>Stage<select name="stage" required>${stageOptions}</select></label><label>Exact quantity<input name="quantity" required inputmode="decimal"></label><label>Currency<input name="currency" required pattern="[A-Z]{3}" maxlength="3"></label><label>Maximum source age (days)<input name="max_age_days" type="number" min="1" max="3650" required></label>${conditions(true)}</div><button type="submit" class="button button-primary" ${!products.length?'disabled':''}>Find permitted historical candidates</button><button type="submit" data-pricing-operation="analysis" class="button button-secondary" ${!products.length?'disabled':''} title="Inspect the complete permitted comparable series, keeping stages and supplier records separate.">Analyse comparable prices and trends</button>${error}</form>
-    ${pricing.analysis ? renderAnalysis(pricing.analysis) : ''}
+    ${pricing.analysis ? renderAnalysis(pricing.analysis,data.suppliers) : ''}
     ${pricing.reuse ? `<p role="status">${pricing.reuse.returned} shown of ${pricing.reuse.eligible_matches} matches · ${e(statusText(pricing.reuse.status))}</p>${pricing.reuse.candidates.map(observation).join('')}` : ''}</section>
     <section data-record-section><h4>Saved history · ${owned.length} identities · ${observations.length} price observations</h4>
     ${pricing.history.products.map(p=>`<article><p><strong>${e(p.record.identity)} · ${e(p.record.name)} · v${p.version}</strong> · ${p.superseded?'historical revision':e(statusText(p.source_status))}<br>${e(p.record.unit)}<br><small>${e(p.id)} · ${e(p.reviewed_by)} · ${e(p.created_at)}</small></p>${facts(p.record.specifications)}</article>`).join('')}
@@ -186,17 +193,38 @@ export function populateRecordedConditions(form, pricing) {
 }
 
 
-export function renderAnalysis(result) {
+export function restorePricingQuery(root,pricing) {
+  const form=root?.querySelector('[data-pricing-form="reuse"]'),inputs=pricing?.queryInputs;
+  if(!form||!inputs)return;
+  for(const key of ['terms_observation','copied_terms_observation','product','stage','quantity','currency','max_age_days',...TERMS,'other_terms']) {
+    const field=form.elements.namedItem(key);
+    if(field&&Object.hasOwn(inputs,key))field.value=inputs[key];
+  }
+  const copied=inputs.copied_terms_observation,other=form.elements.namedItem('other_terms');
+  if(other)other.disabled=Boolean(copied);
+  const notice=form.querySelector('[data-pricing-condition-source]');
+  if(!notice)return;
+  const observation=pricing.history.observations.find(row=>row.id===copied&&!row.superseded);
+  if(copied&&!observation)notice.textContent='The saved conditions are no longer available. Apply a current observation or choose manual conditions before another comparison.';
+  else if(copied) {
+    const extras=Object.entries(observation.record.terms).filter(([key])=>!TERMS.includes(key));
+    notice.textContent='Additional recorded conditions: '+(extras.map(([key,value])=>`${key}: ${value}`).join(' · ')||'None stated.');
+  }
+}
+
+export function renderAnalysis(result,suppliers=[]) {
   const scope = result.scope;
+  const names=new Map(suppliers.map(supplier=>[supplier.id,supplier.name]));
+  const supplier=id=>names.has(id)?`${names.get(id)} · ${id}`:`Supplier ${id}`;
   return `<section data-record-section aria-label="Comparable price analysis"><h4>Comparable price analysis</h4>
     <p role="status">${e(statusText(result.status))} · ${result.distinct_native_observations} distinct native observations · ${result.supplier_records} supplier records · ${e(scope.stage)} · ${e(scope.currency)} / ${e(scope.unit)}</p>
     ${result.held_sources ? `<p class="agent-notice">${result.held_sources} sources require re-review. This analysis is incomplete.</p>` : ''}
     <p>${e(result.notice)}</p>
-    ${result.trends.map(t=>`<article><h5>Supplier ${e(t.supplier_id)} · ${e(statusText(t.status))}</h5>
+    ${result.trends.map(t=>`<article><h5>${e(supplier(t.supplier_id))} · ${e(statusText(t.status))}</h5>
       <p>Unit-price change: ${e(t.unit_price_change ?? 'Not established')} · Percent: ${e(t.change_percent ?? 'Not established')}</p>
       <table><thead><tr><th>Source date</th><th>Lowest recorded unit price</th><th>Highest recorded unit price</th><th>Observation references</th></tr></thead><tbody>${t.dates.map(d=>`<tr><td>${e(d.source_date)}</td><td>${e(d.minimum_unit_price)}</td><td>${e(d.maximum_unit_price)}</td><td>${d.observation_ids.map(e).join(', ')}</td></tr>`).join('')}</tbody></table></article>`).join('')}
     <h5>Evidence-backed negotiation opportunities</h5>
-    ${result.negotiation_opportunities.map(o=>`<article><p><strong>Supplier ${e(o.supplier_id)}</strong> · recorded unit-price gap ${e(scope.currency)} ${e(o.unit_price_gap)} · quantity-price gap ${e(scope.currency)} ${e(o.quantity_price_gap)}</p>
+    ${result.negotiation_opportunities.map(o=>`<article><p><strong>${e(supplier(o.supplier_id))}</strong> · recorded unit-price gap ${e(scope.currency)} ${e(o.unit_price_gap)} · quantity-price gap ${e(scope.currency)} ${e(o.quantity_price_gap)}</p>
       <p>${e(o.buyer_action)}</p><p>${e(o.outcome)}</p><small>Observation ${o.observation_ids.map(e).join(', ')} (${e(o.source_date)}) · compared with ${o.reference_observation_ids.map(e).join(', ')} (${o.reference_dates.map(e).join(', ')})</small></article>`).join('') || '<p>No eligible recorded-price gap is available for this exact comparison.</p>'}
     <section><h5>Sources and analysis limits</h5><ul>${result.observations.map(o=>`<li><a href="?case=${encodeURIComponent(o.case_id)}&view=evidence">Source case</a> · evidence ${e(o.evidence_id)} · observation ${e(o.observation_id)} · ${e(o.source_date)} · ${e(o.unit_price)}</li>`).join('')}</ul><ul>${result.limitations.map(t=>`<li>${e(t)}</li>`).join('')}</ul></section></section>`;
 }

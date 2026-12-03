@@ -1,0 +1,54 @@
+{
+  "recorded_at_madrid": "2026-12-03T03:44:37.562762+01:00",
+  "state": "Isolated source and controlled app checkpoint; not a main merge, live source qualification or full submission signoff",
+  "source_checkpoint": "ca93cdd145ad8750aaa1907146525395cb4cd6fb",
+  "before": "Price history/trend and external feed controls existed, but successful analysis cleared the entered comparison, displayed only supplier IDs, and a redrawn identical feed review used a new transient key.",
+  "after": [
+    "The same case retains exact submitted comparison fields after history search or analysis, including copied additional terms and current source selection. A missing/superseded selected source remains visibly blocked; remembering a query grants no source or financial authority.",
+    "Analysis displays an exact known current-case supplier name alongside its native ID. Unknown cross-case identities retain the native reference rather than a guessed matching label.",
+    "A feed-review key derives locally from every exact submitted review input except the transient request key. Identical reviewed capture/hash/record/supplier/expiry inputs reuse the existing native idempotency path across redraw and full reload. Changed reviewed inputs have a different key; no native allowance or expiry is reset."
+  ],
+  "observed_business_values": {
+    "historical_unit_price_change": "0.10000000000000001",
+    "historical_peer_unit_price_gap": "0.05000000000000001",
+    "quantity_price_gap": "0.50000000000000010",
+    "currency": "AED",
+    "quantity": "10",
+    "source_dates": [
+      "2026-11-01",
+      "2026-11-20"
+    ],
+    "mismatched_USD_eligible_records": 0
+  },
+  "checks": [
+    {
+      "result": "1479 passed; zero failures",
+      "scope": "Complete frontend suite after the retained-query, native-name and stable-review-key repairs",
+      "evidence": "pricing-ui-final-tests.log"
+    },
+    {
+      "result": "passed",
+      "scope": "npm run check and npm run build",
+      "evidence": "pricing-ui-final-check.log; pricing-ui-final-build.log"
+    },
+    {
+      "result": "actual app checks passed with fictional native prices and an injected feed reader",
+      "scope": "Complete capture/source inspection, separate documentary benchmark review, exact trend and peer gap, mismatched currency with no history, native UI-queued finite collection completed by controlled worker without a deadline reset, duplicate review across full browser reload returns the same native evidence, 1440/1024 with both sidebar modes, no page errors",
+      "evidence": "PRICING_ACTUAL_APP_CHECK.json; PRICING_FINITE_WORKER_CHECK.json; pricing-analysis-*.png"
+    },
+    {
+      "result": "12 protected hashes exact",
+      "scope": "Proposal, locks, frozen protocol, role/monetary contracts, AGENTS, brand and original scope/retrieval/rerank defaults",
+      "evidence": "PRICING_PROTECTED_CHECK.json"
+    }
+  ],
+  "collection_evidence": "One exact UI-approved fixture job completed within the original60-second deadline using one injected market_feed read; the existing reviewed robots cache was reused. No buyer-case, model or mailbox was opened by collection.",
+  "history_boundary": "The fictional case began with two authored quotations. UI feed/analysis work added documentary history only; model calls remained0, outbox0 and quotation count2. Earlier fixture source records remain preserved. The final explicit identical-key trial returned the same evidence and unchanged source count.",
+  "remaining": [
+    "Full backend regression is running; current journey-map source/wording reconciliation must be completed before final verification.",
+    "Complete exact requirement-to-code/proposal evidence, synchronize status/architecture/runbook/Settings/native guide and versioned status companion.",
+    "Fetch and merge verified scope into main, verify tested source, then update the external HTML and submission handoff."
+  ],
+  "authority": "One durable case, four roles/five capabilities, shared replaceable Model Service, ACC, deterministic exact money/source/access/accounting and buyer authority remain exact. Canonical proposals/locks/frozen methods and default retrieval examples remain unchanged. No real supplier action, paid/live acquisition, external AI, private external share, purchase, GPU work or PDF.",
+  "claim_limit": "Authored source prices and software tests are not independent market evidence, supplier outcomes, provider qualification, a current offer, forecast, realized saving, faculty acceptance or production readiness."
+}

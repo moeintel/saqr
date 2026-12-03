@@ -1,4 +1,4 @@
-import {pricingPayload, populateFeedForms, populateRecordedConditions} from './cases/pricing.js';
+import {pricingPayload, populateFeedForms, populateRecordedConditions, restorePricingQuery, feedReviewRequestKey} from './cases/pricing.js';
 import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
 import {researchEvidenceSource,currentResearchSource} from './agents/research-evidence.js';
 import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js';
@@ -1639,6 +1639,7 @@ function renderCase() {
   $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values,
     health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
   if (state.tab === 'agent-research') renderResearchIntakeTurns($('tab-content'), state.current.id);
+  restorePricingQuery($('tab-content'),state.current.pricing);
   const researchPane=$('research-work-scroll');
   if(researchPane&&state.researchHandoff?.id===state.current.id) {
     openWorkSection(researchPane,state.researchHandoff.section,{focus:false});
@@ -3371,7 +3372,10 @@ async function contentSubmit(event) {
     await mutation(event.submitter, form, async () => {
       let body = pricingPayload(kind, data, current.pricing, requestKey);
       const signature = JSON.stringify(kind === 'product' ? {...body,body:{...body.body,request_key:null}} : {...body,request_key:null});
-      if (form.dataset.payloadSignature && form.dataset.payloadSignature !== signature) {
+      if (kind==='feed-attach') {
+        form.dataset.requestKey=await feedReviewRequestKey(body);
+        body=pricingPayload(kind,data,current.pricing,form.dataset.requestKey);
+      } else if (form.dataset.payloadSignature && form.dataset.payloadSignature !== signature) {
         form.dataset.requestKey = crypto.randomUUID();
         body = pricingPayload(kind, data, current.pricing, form.dataset.requestKey);
       }
@@ -3395,10 +3399,12 @@ async function contentSubmit(event) {
         const result = await api.reusePrices(id, body);
         if (state.current !== current || state.openEpoch !== epoch) return;
         current.pricing.reuse = result;
+        current.pricing.queryInputs = Object.fromEntries(data);
       } else if (kind === 'analysis') {
         const result = await api.analysePrices(id, body);
         if (state.current !== current || state.openEpoch !== epoch) return;
         current.pricing.analysis = result;
+        current.pricing.queryInputs = Object.fromEntries(data);
       } else {
         if (kind === 'product') await api.saveProduct(id, body.body, body.product_id);
         else await api.savePrice(id, body);
