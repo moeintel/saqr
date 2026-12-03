@@ -16,6 +16,7 @@ CLOSEOUT = 'docs/refactor-closeout.json'
 MASTER_LOCK = 'docs/governance/reference-v3.1/SOURCE_LOCK.json'
 ROLE_CONTRACT = 'backend/src/saqr/contracts/agent_roles.json'
 STYLE_LOCK = 'docs/design/architecture-style/STYLE_LOCK.json'
+STATUS_UPDATE = 'docs/reference/fall-2026-software-status-2026-12-03'
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -41,6 +42,11 @@ def prepare():
     publication = export['publication_pdf']
     assert publication['pages'] == 26 and digest(ROOT / publication['path']) == publication['sha256'], 'Publication identity changed'
     assert digest(ROOT / proposal['approvalRecord']) == proposal['approval']['sha256'], 'Adoption receipt changed'
+    status_update=json.loads((ROOT/STATUS_UPDATE/'status.json').read_text())
+    status_adoption=json.loads((ROOT/STATUS_UPDATE/'ADOPTION.json').read_text())
+    assert digest(ROOT/STATUS_UPDATE/'status.json')==status_adoption['source_sha256'], 'Status successor identity changed'
+    assert status_update['original_proposal']['sha256']==proposal['sourceSha256']==status_adoption['original_proposal_sha256']
+    assert status_adoption['faculty_acceptance']=='unconfirmed' and status_adoption['PDF_generated'] is False
     closeout = json.loads((ROOT / CLOSEOUT).read_text(encoding='utf-8'))
     assert closeout['accepted_software']['main_commit'] == data['accepted_baseline']
     assert closeout['current_editorial_publication']['export']['sha256'] == digest(ROOT / EXPORT)
@@ -84,6 +90,7 @@ def prepare():
     paths = {PROPOSAL_LOCK, proposal['sourcePath'], proposal['approvalRecord'], ORIGINAL_LOCK, original['canonicalPath'], EXPORT, publication['path'], CLOSEOUT, review['predecessor'], predecessor['archive'], MASTER_LOCK, ROLE_CONTRACT, STYLE_LOCK, lock['canonicalPath'], 'docs/architecture.md',
              'docs/implementation-status.md', 'docs/runbook.md'}
     paths.update({review['previous_current_edition'],prior_current['archive']})
+    paths.update(STATUS_UPDATE+'/'+name for name in ('status.json','status.txt','index.html','ADOPTION.json'))
     for node in list(data['nodes'].values()) + data['contracts'] + data['crosswalk']:
         paths.update(node['sources'])
     for row in data['crosswalk']:

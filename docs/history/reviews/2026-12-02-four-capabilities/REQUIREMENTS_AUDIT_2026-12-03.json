@@ -1,0 +1,487 @@
+{
+  "recorded_at_utc": "2026-12-03T03:32:18.940636+00:00",
+  "state": "Requirement-level source audit; final app/full-check and merged-main confirmation pending",
+  "previous_goal_turn": "progress: recovery/MIME/pricing/journey checkpoints committed and observed app evidence recorded",
+  "original_locked_table": {
+    "filename": "Final locked decision table saqr.docx",
+    "sha256": "bee6d50e23915e1467dea62931bea253c8b53225c9de735413f463b6e72179dd"
+  },
+  "scope": "The four full locked capabilities remain the goal. The audit does not substitute drafts for a controlled loop, a lookup for analysis or tests for independent results.",
+  "rows": [
+    {
+      "objective": "Let the buyer authorize a finite supplier discussion, monitor it and intervene without approving every covered routine request.",
+      "implementation": "Persisted runs/turns in the existing Engagement capability, exact recipient/disclosures, approved positions and source-linked question topics, original deadline, outgoing/AI/mail attempt limits, exact cost ceiling, native inbox controls and optional SMTP/IMAP behind the existing outbox.",
+      "scope_limit": "Requests remain non-committing. Simple HTML/matching alternatives are supported; uncertain/unsupported material and attachments stay held for complete original review or buyer takeover. SMTP acceptance/sent-copy proof does not establish recipient delivery or independently authenticate a supplier.",
+      "difference_from_locked": "The specified software path is present. The original FUTURE BUILD label is preserved as the locked historical decision; the current status successor records the implementation. Real account/service qualification and supplier outcomes are still unproven.",
+      "business_impact": "Covered RFQs, follow-ups and clarifications can run under one finite approval in a configured, permitted environment. The professor demonstration can use controlled local transports. Real supplier use must wait for current account/source permissions and actual service qualification.",
+      "next_action": "Finish final-source app/full checks and main merge. Keep real supplier delivery disabled; before any later real use, qualify one reviewed account/thread and finite mandate under new current operational authority.",
+      "code": [
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+          "functions": [
+            {
+              "name": "start",
+              "lines": [
+                196
+              ]
+            },
+            {
+              "name": "step",
+              "lines": [
+                298
+              ]
+            },
+            {
+              "name": "control",
+              "lines": [
+                242
+              ]
+            },
+            {
+              "name": "dispatch_guard",
+              "lines": [
+                86
+              ]
+            },
+            {
+              "name": "advance_approved_runs",
+              "lines": [
+                502
+              ]
+            }
+          ]
+        },
+        {
+          "path": "backend/src/saqr/workflows/mailbox.py",
+          "sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab",
+          "functions": [
+            {
+              "name": "deliver",
+              "lines": [
+                42
+              ]
+            },
+            {
+              "name": "poll",
+              "lines": [
+                154
+              ]
+            },
+            {
+              "name": "reconcile",
+              "lines": [
+                68
+              ]
+            }
+          ]
+        },
+        {
+          "path": "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+          "sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
+          "functions": [
+            {
+              "name": "incoming",
+              "lines": [
+                62
+              ]
+            },
+            {
+              "name": "native_process_guard",
+              "lines": [
+                268
+              ]
+            },
+            {
+              "name": "execute_child",
+              "lines": [
+                308
+              ]
+            }
+          ]
+        },
+        {
+          "path": "backend/src/saqr/controls/mailbox.py",
+          "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+          "functions": [
+            {
+              "name": "approve_release",
+              "lines": [
+                57
+              ]
+            },
+            {
+              "name": "approve_run",
+              "lines": [
+                87
+              ]
+            },
+            {
+              "name": "require_run",
+              "lines": [
+                119
+              ]
+            },
+            {
+              "name": "begin",
+              "lines": [
+                142
+              ]
+            },
+            {
+              "name": "guard",
+              "lines": [
+                209
+              ]
+            },
+            {
+              "name": "finish",
+              "lines": [
+                221
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "EXECUTION_2026-12-03_MAIL_SETUP.json",
+        "EXECUTION_2026-12-03_DRAFTING.json",
+        "EXECUTION_2026-12-03_MAIL_RECOVERY.json",
+        "EXECUTION_2026-12-03_MIME.json"
+      ],
+      "final_verification": "pending",
+      "number": 18,
+      "locked_requirement": [
+        "18",
+        "Communicate autonomously",
+        "Buyer-mandated live engagement planned for later",
+        "Existing workflow + approved messaging connector + LLM + persisted conversation state",
+        "FUTURE BUILD",
+        "Enables autonomous RFQs, follow-ups and responses within authority"
+      ],
+      "locked_status": "FUTURE BUILD",
+      "implementation_verdict": "Implemented in source; controlled tests, final verification/publication pending",
+      "proposal_status": "Canonical v0.10 preserved. Its future/status wording is accompanied by the 3 December implementation-status successor; no architecture or frozen-method revision."
+    },
+    {
+      "objective": "Pursue buyer-approved revision requests and negotiation positions while keeping requirements, exceptions and commercial commitments under buyer control.",
+      "implementation": "Shared Model Service selects approved commercial positions and bounded source-linked questions; deterministic composition and existing case/outbox authority checks enforce allowed actions, follow-ups, negotiation rounds and original finite run limits. Material replies request original review and renewed Qualification/Comparison before separate buyer resume.",
+      "scope_limit": "This is bounded negotiation using approved positions and question policies, not unrestricted concession generation. Material supplier terms never become accepted facts or commitments automatically. No award/purchase/sign/payment/mandatory-requirement action exists in the autonomous position contract.",
+      "difference_from_locked": "The prescribed LLM planning/drafting, controlled state and Python authority checks are implemented inside Engagement. Independent negotiation usefulness, real supplier outcomes and real service qualification remain unproven; those are not established by passing software checks.",
+      "business_impact": "The buyer can permit routine requests for better documented terms, with visible stops when a reply changes the commercial basis. The software cannot demonstrate achieved savings or successful real negotiations from fixture tests.",
+      "next_action": "Finish requirement-level verification and main merge. Preserve complete original review/rechecks and buyer authority; evaluate real usefulness separately under current source/service permission.",
+      "code": [
+        {
+          "path": "backend/src/saqr/language/engagement.py",
+          "sha256": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e",
+          "functions": [
+            {
+              "name": "compose",
+              "lines": [
+                16
+              ]
+            },
+            {
+              "name": "available_positions",
+              "lines": [
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+          "functions": [
+            {
+              "name": "control",
+              "lines": [
+                242
+              ]
+            },
+            {
+              "name": "step",
+              "lines": [
+                298
+              ]
+            },
+            {
+              "name": "_request",
+              "lines": [
+                467
+              ]
+            }
+          ]
+        },
+        {
+          "path": "backend/src/saqr/controls/mandate.py",
+          "sha256": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
+          "functions": [
+            {
+              "name": "validate_action",
+              "lines": [
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "path": "backend/src/saqr/workflows/outbox.py",
+          "sha256": "6f2ea24d88093d41f99ce3b29d59b20aad92117834c4b2f0032f896a70097f4b",
+          "functions": [
+            {
+              "name": "stage_message",
+              "lines": [
+                42
+              ]
+            },
+            {
+              "name": "deliver_pending",
+              "lines": [
+                158
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "EXECUTION_2026-12-03_DRAFTING.json",
+        "EXECUTION_2026-12-03_MAIL_RECOVERY.json"
+      ],
+      "final_verification": "pending",
+      "number": 19,
+      "locked_requirement": [
+        "19",
+        "Negotiate autonomously",
+        "Buyer-supervised negotiation within approved limits planned",
+        "LLM reasoning and drafting + controlled negotiation state + Python authority checks",
+        "FUTURE BUILD",
+        "Keeps negotiation autonomy without surrendering commercial authority"
+      ],
+      "locked_status": "FUTURE BUILD",
+      "implementation_verdict": "Implemented in source; controlled tests, final verification/publication pending",
+      "proposal_status": "Canonical v0.10 preserved. Its future/status wording is accompanied by the 3 December implementation-status successor; no architecture or frozen-method revision."
+    },
+    {
+      "objective": "Compare internal documentary prices with permitted external references only when the item and commercial conditions are genuinely comparable.",
+      "implementation": "Existing separate collection supports reviewed flat JSON/CSV price-feed profiles, complete original capture under 3 requests/1 MiB/60 seconds with no recursion, full capture preview and exact native supplier confirmation, followed by separate reviewed F47/F48/F50 product/price recording.",
+      "scope_limit": "The current interface handles reviewed flat feed records and explicit field mappings. It does not imply a licence, account integration with every data vendor, complete market coverage or supplier qualification. Unsupported/oversized/incomplete/denied/stale input is withheld.",
+      "difference_from_locked": "Permitted feed acquisition and normalized source-linked price records are present. Real feed/provider qualification, exact current rights/costs and independent coverage/usefulness evidence are still required for real operation.",
+      "business_impact": "A permitted captured catalogue/API record can become inspectable benchmark history without rewriting its amount, date or conditions. A buyer cannot treat an unconfigured provider, stale capture or differently scoped product as a usable market price.",
+      "next_action": "Complete final-source checks and merge. Keep live/paid acquisition disabled; later configure and qualify a permitted exact feed/profile before real collection.",
+      "code": [
+        {
+          "path": "backend/src/saqr/workflows/supplier_collection.py",
+          "sha256": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611",
+          "functions": [
+            {
+              "name": "start",
+              "lines": [
+                37
+              ]
+            },
+            {
+              "name": "step",
+              "lines": [
+                178
+              ]
+            }
+          ]
+        },
+        {
+          "path": "backend/src/saqr/storage/market_feeds.py",
+          "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+          "functions": [
+            {
+              "name": "load_feed",
+              "lines": [
+                25
+              ]
+            },
+            {
+              "name": "guard_feed_document",
+              "lines": [
+                106
+              ]
+            },
+            {
+              "name": "preview",
+              "lines": [
+                157
+              ]
+            },
+            {
+              "name": "attach",
+              "lines": [
+                170
+              ]
+            }
+          ]
+        },
+        {
+          "path": "backend/src/saqr/storage/supplier_index.py",
+          "sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
+          "functions": [
+            {
+              "name": "document_current",
+              "lines": [
+                203
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "EXECUTION_2026-12-03.json",
+        "EXECUTION_2026-12-03_PRICING_APP.json"
+      ],
+      "final_verification": "pending",
+      "number": 27,
+      "locked_requirement": [
+        "27",
+        "Collect external market price benchmarks",
+        "Market research included; dedicated price feeds not specified",
+        "Permitted market-data APIs and supplier catalogs; normalized price records",
+        "FUTURE / PHASED",
+        "Compare internal prices with reliable external references where genuinely comparable"
+      ],
+      "locked_status": "FUTURE / PHASED",
+      "implementation_verdict": "Implemented in source; controlled tests, final verification/publication pending",
+      "proposal_status": "Canonical v0.10 preserved. Its future/status wording is accompanied by the 3 December implementation-status successor; no architecture or frozen-method revision."
+    },
+    {
+      "objective": "Use real source-linked price evidence to identify documented trends and negotiation questions and support a commercial decision.",
+      "implementation": "Existing SQLite/Decimal price history now has complete bounded exact-stratum analysis by product revision, stage, quantity, unit, currency, every term and source-age window. Source-date trends, ambiguous endpoints, undefined zero-baseline percentages and documented peer gaps stay explicit; rights/freshness are checked before and after analysis.",
+      "scope_limit": "Historical observations remain distinct from current offers, concessions, contracted/paid transactions, forecasts and realized savings. No FX, unit conversion, supplier-identity inference or product equivalence is guessed. Matching history grants no automatic financial-use authority.",
+      "difference_from_locked": "The original locked label is STRENGTHEN, not FUTURE BUILD. SQLite/Decimal and source-checked comparable history/trend/gap analysis are present; pandas is unnecessary for the current bounded arithmetic. Independent buyer benefit and real market evidence remain unproven.",
+      "business_impact": "A buyer can inspect exact historical changes and ask about a documented price gap under matching conditions. An ambiguous, mismatched, inaccessible or expired source cannot justify an asserted saving or a purchasing decision.",
+      "next_action": "Complete final-source checks, merged-main verification and the submission report. Keep independent accuracy/benefit and real market qualification listed as missing evidence rather than software results.",
+      "code": [
+        {
+          "path": "backend/src/saqr/agents/pricing_intelligence.py",
+          "sha256": "4d5426e678a1d8c5fe0c18cc09a981bb61ac29a2f29937b1d041b9bca7afb502",
+          "functions": [
+            {
+              "name": "analyse_history",
+              "lines": [
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "path": "backend/src/saqr/storage/pricing.py",
+          "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+          "functions": [
+            {
+              "name": "analysis",
+              "lines": [
+                404
+              ]
+            },
+            {
+              "name": "_reuse",
+              "lines": [
+                419
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "EXECUTION_2026-12-03_PRICING_APP.json"
+      ],
+      "final_verification": "pending",
+      "number": 28,
+      "locked_requirement": [
+        "28",
+        "Analyze price trends and negotiate better",
+        "Pricing intelligence and negotiation opportunities part of the long-term vision",
+        "SQLite + Decimal; pandas only for sufficiently complex analytics; verified benchmarks for negotiation",
+        "STRENGTHEN",
+        "Improve negotiation positions and commercial decisions using real price evidence"
+      ],
+      "locked_status": "STRENGTHEN",
+      "implementation_verdict": "Implemented in source; controlled tests, final verification/publication pending",
+      "proposal_status": "Canonical v0.10 preserved. Its future/status wording is accompanied by the 3 December implementation-status successor; no architecture or frozen-method revision."
+    }
+  ],
+  "protected_invariants": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "ce7350b2f10e9f8cb9d2daf5c50456aee8b476b1a48aec2aab44d8f38f035691",
+      "unchanged": true
+    },
+    {
+      "path": "backend/src/saqr/contracts/agent_roles.json",
+      "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
+      "unchanged": true
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "sha256": "8646a1b791b1181ba9d969543dd03f62b7ebcecfcf41843c40ed5f0d8a4129a5",
+      "unchanged": true
+    },
+    {
+      "path": "backend/src/saqr/contracts/money.py",
+      "sha256": "2c78bf82806bc5979fbd2129e7a31504337533d298278737e8abfe9508f6a23b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+      "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb",
+      "unchanged": true
+    },
+    {
+      "path": "docs/governance/fall-2026-final/SOURCE_LOCK.json",
+      "sha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33",
+      "unchanged": true
+    },
+    {
+      "path": "evaluations/nlp/protocol.json",
+      "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8",
+      "unchanged": true
+    },
+    {
+      "path": "config/current-scope.json",
+      "sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+      "unchanged": true
+    },
+    {
+      "path": "config/retrieval.example.json",
+      "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199",
+      "unchanged": true
+    },
+    {
+      "path": "config/reranking.example.json",
+      "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58",
+      "unchanged": true
+    },
+    {
+      "path": "brand/BRAND_LOCK.json",
+      "sha256": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+      "unchanged": true
+    }
+  ],
+  "completion_requirements_still_pending": [
+    "Complete native guides/status/architecture/runbook and versioned status projection synchronization",
+    "Final-source app matrix including relevant negative/recovery/permission/expiry/duplicate/concurrency/uncertain-delivery/limit/intervention cases in both desktop sidebar modes",
+    "Fresh required backend/frontend checks after all source/test changes settle",
+    "Fetch latest merged main, merge verified scoped source and confirm tested file identities",
+    "Update every relevant submission HTML fact, exact remaining gap, business impact, plan/next action and handoff from merged main"
+  ],
+  "excluded_operations": [
+    "Real supplier messages",
+    "Paid/live acquisition",
+    "Purchases/signatures/payments",
+    "Private external sharing",
+    "GPU deployment",
+    "PDF export"
+  ],
+  "evidence_limit": "AI self-audit and controlled functional trials are software evidence only; no human independent labels, frozen research result, supplier outcome, market coverage, realized saving, faculty acceptance or production readiness."
+}

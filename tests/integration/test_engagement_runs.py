@@ -18,7 +18,7 @@ def selection(decision='send', position='ask', slots=()):
     return {'decision': decision, 'position_id': position, 'source_slots': list(slots)}
 
 
-def setup(repository, app_paths, response=None):
+def setup(repository, app_paths, response=None, *, plan_overrides=None):
     cid = create_case(repository)
     case = repository.require_case(cid)
     repository.revise_authority(cid, {**case['mandate'], 'allowed_actions': [*case['mandate']['allowed_actions'], 'compare_offers']}, case['completion'], 'Fixture permits current comparison rechecks', 1)
@@ -34,6 +34,7 @@ def setup(repository, app_paths, response=None):
                    positions=[dict(id='ask', action='clarify_terms', purpose='Request an offer', subject='Offer request', body=NON_COMMITMENT + '\n\nPlease send a complete offer.'),
                               dict(id='revise', action='request_revision', purpose='Request better documented terms', subject='Revision request', body=NON_COMMITMENT + '\n\nCan you submit a revised offer?')],
                    approved_context=repository.context_fingerprint(cid, sid), exact_recipient_and_wording_approved=True)
+    payload.update(plan_overrides or {})
     ident = runs.start(cid, sid, payload)['id']
     return runs, flow, cid, sid, ident, payload, replay
 
@@ -121,6 +122,98 @@ def test_changed_terms_need_original_review_and_current_qualification_comparison
     assert checked['model_calls'] == 2
     assert checked['material_context'] == material_context(repository, cid, sid)
     assert len(repository.database.fetch_all('SELECT * FROM outbox')) == 1
+    # Explicit resume may pursue the next already-approved position using the
+    # reviewed reply as context; retaining the original is not a new reply.
+    resumed=runs.control(cid,sid,ident,EngagementControl(expected_version=checked['version'],action='resume',reason='Continue the original finite negotiation after current recheck'))['runs'][0]
+    assert resumed['status']=='queued'
+    replay.responses['clarification']=selection(position='revise',slots=[0])
+    assert runs.step(cid,sid,ident)['status']=='waiting'
+    turn=repository.database.fetch_one('SELECT request_json,context_json FROM engagement_turns WHERE run_id=? ORDER BY ordinal DESC LIMIT 1',(ident,))
+    request=read_json(turn['request_json']);context=read_json(turn['context_json'])
+    assert context['new_inbound_ids']==[] and context['inbound'][0]['status']=='reviewed'
+    assert 'new or still-unreviewed reply' in request['prompt']
+    assert 'reviewed historical replies remain context' in request['prompt']
+    assert deliver_pending(repository,flow.mailbox)[0]['status']=='sent'
+    assert current(runs,cid,sid)['model_calls']==3
+    assert not repository.latest_quotations(cid)
+    # Another actual revision is still new material and cannot inherit the
+    # preceding source review or authorize a third message.
+    flow.process_event(cid,event_id='another-revision',event_type='supplier_reply',payload={'supplier_id':sid,'body':'The delivery is now 90 days.'})
+    replay.responses['clarification']=selection('terms_changed',None,[0])
+    assert runs.step(cid,sid,ident)['status']=='needs_recheck'
+    assert len(repository.database.fetch_all('SELECT * FROM outbox'))==2
+
+
+def test_ordinary_pause_resume_waits_instead_of_sending_an_unused_revision(repository,app_paths):
+    runs,flow,cid,sid,ident,plan,replay=setup(repository,app_paths)
+    original_plan=repository.database.fetch_one('SELECT plan_json FROM engagement_runs WHERE id=?',(ident,))['plan_json']
+    runs.step(cid,sid,ident);deliver_pending(repository,flow.mailbox)
+    row=current(runs,cid,sid)
+    paused=runs.control(cid,sid,ident,EngagementControl(expected_version=row['version'],action='pause',reason='Temporarily pause the existing supplier wait'))['runs'][0]
+    resumed=runs.control(cid,sid,ident,EngagementControl(expected_version=paused['version'],action='resume',reason='Resume the original supplier wait'))['runs'][0]
+    assert resumed['status']=='waiting'
+    replay.responses['clarification']=selection(position='revise')
+    assert runs.step(cid,sid,ident)['status']=='waiting'
+    assert current(runs,cid,sid)['model_calls']==1
+    assert len(repository.database.fetch_all('SELECT * FROM outbox'))==1
+    assert repository.database.fetch_one('SELECT plan_json FROM engagement_runs WHERE id=?',(ident,))['plan_json']==original_plan
+
+
+def follow_up_plan():
+    return {'deadline':(datetime.now(UTC)+timedelta(hours=2)).isoformat(),'positions':[
+        dict(id='ask',action='clarify_terms',purpose='Request the original offer',subject='Offer request',body=NON_COMMITMENT+'\n\nPlease send a complete offer.'),
+        dict(id='follow',action='follow_up',purpose='Follow up after the approved wait',subject='Offer follow-up',body=NON_COMMITMENT+'\n\nPlease reply to the original offer request.')
+    ]}
+
+
+def test_follow_up_wait_uses_original_submission_not_pause_resume_state_time(repository,app_paths,monkeypatch):
+    import saqr.workflows.engagement as module
+    runs,flow,cid,sid,ident,plan,replay=setup(repository,app_paths,plan_overrides=follow_up_plan())
+    original_plan=repository.database.fetch_one('SELECT plan_json FROM engagement_runs WHERE id=?',(ident,))['plan_json']
+    runs.step(cid,sid,ident);deliver_pending(repository,flow.mailbox)
+    original=repository.database.fetch_one("SELECT sent_at FROM messages WHERE direction='outbound'")['sent_at']
+    submitted=datetime.fromisoformat(original);clock=[submitted+timedelta(minutes=30)]
+    monkeypatch.setattr(module,'now',lambda:clock[0]);monkeypatch.setattr(module,'utc_now',lambda:clock[0].isoformat())
+    row=current(runs,cid,sid)
+    paused=runs.control(cid,sid,ident,EngagementControl(expected_version=row['version'],action='pause',reason='Pause halfway through the original response wait'))['runs'][0]
+    runs.control(cid,sid,ident,EngagementControl(expected_version=paused['version'],action='resume',reason='Keep the original response wait and limits'))
+    replay.responses['clarification']=selection(position='follow')
+    clock[0]=submitted+timedelta(minutes=59)
+    assert runs.step(cid,sid,ident)['status']=='waiting' and current(runs,cid,sid)['model_calls']==1
+    clock[0]=submitted+timedelta(minutes=61)
+    assert runs.step(cid,sid,ident)['status']=='waiting'
+    assert current(runs,cid,sid)['model_calls']==2
+    assert len(repository.database.fetch_all('SELECT * FROM outbox'))==2
+    request=read_json(repository.database.fetch_one('SELECT request_json FROM engagement_turns WHERE run_id=? ORDER BY ordinal DESC LIMIT 1',(ident,))['request_json'])
+    assert '"follow_up_only":true' in request['prompt']
+    assert repository.database.fetch_one("SELECT sent_at FROM messages WHERE direction='outbound' ORDER BY rowid LIMIT 1")['sent_at']==original
+    assert repository.database.fetch_one('SELECT plan_json FROM engagement_runs WHERE id=?',(ident,))['plan_json']==original_plan
+
+
+def test_unknown_original_submission_time_never_invents_a_follow_up_anchor(repository,app_paths,monkeypatch):
+    runs,flow,cid,sid,ident,_,_=setup(repository,app_paths,plan_overrides=follow_up_plan())
+    original_send=flow.mailbox.send
+    monkeypatch.setattr(flow.mailbox,'send',lambda **kwargs:{**original_send(**kwargs),'sent_at':None})
+    runs.step(cid,sid,ident);deliver_pending(repository,flow.mailbox)
+    assert repository.database.fetch_one("SELECT sent_at FROM messages WHERE direction='outbound'")['sent_at'] is None
+    assert runs.step(cid,sid,ident)['status']=='escalated'
+    assert 'submission time is unknown' in current(runs,cid,sid)['reason']
+    assert current(runs,cid,sid)['model_calls']==1 and len(repository.database.fetch_all('SELECT * FROM outbox'))==1
+
+
+def test_question_only_output_cannot_bypass_unsolicited_follow_up_authority(repository,app_paths,monkeypatch):
+    import saqr.workflows.engagement as module
+    plan={**follow_up_plan(),'allow_source_questions':True,'question_topics':['scope']}
+    runs,flow,cid,sid,ident,_,replay=setup(repository,app_paths,plan_overrides=plan)
+    runs.step(cid,sid,ident);deliver_pending(repository,flow.mailbox)
+    submitted=datetime.fromisoformat(repository.database.fetch_one("SELECT sent_at FROM messages WHERE direction='outbound'")['sent_at'])
+    flow.process_event(cid,event_id='scope-acknowledgement',event_type='supplier_reply',payload={'supplier_id':sid,'body':'Please clarify the requested scope.'})
+    replay.responses['clarification']=selection('wait',None,[0]);runs.step(cid,sid,ident)
+    monkeypatch.setattr(module,'now',lambda:submitted+timedelta(minutes=61))
+    replay.responses['clarification']={**selection('send',None,[0]),'draft':[dict(kind='question',source_slot=0,topic='scope',question='explain')]}
+    assert runs.step(cid,sid,ident)['status']=='escalated'
+    assert 'follow-up position' in current(runs,cid,sid)['reason']
+    assert current(runs,cid,sid)['model_calls']==3 and len(repository.database.fetch_all('SELECT * FROM outbox'))==1
 
 
 def test_pause_takeover_late_output_and_pending_dispatch_are_fenced(repository, app_paths):

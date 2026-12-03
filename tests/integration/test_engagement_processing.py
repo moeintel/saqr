@@ -104,6 +104,34 @@ def test_saved_snapshot_permission_does_not_expand_to_new_sources(client,monkeyp
     assert not sends
 
 
+def test_changed_instruction_version_needs_fresh_consent_without_resetting_original_limits(client,monkeypatch,tmp_path):
+    import saqr.language.engagement as language
+    _,repo,actor,cid,sid,run,_,_,_=seed(client)
+    flow,_,_,_=flow_with_transport(repo,monkeypatch,tmp_path/'mailbox')
+    model,sends,_=gateway(repo,monkeypatch);flow.model=model
+    with acting_as(actor):
+        with monkeypatch.context() as old:
+            old.setattr(language,'VERSION','engagement-source-bound-dialogue-v2')
+            permit=approval(repo,flow,actor,cid,sid,run)
+        original=repo.database.fetch_one('SELECT * FROM engagement_processing_permissions WHERE id=?',(permit['id'],))
+        before=repo.database.fetch_one('SELECT plan_json FROM engagement_runs WHERE id=?',(run,))['plan_json']
+        runs=EngagementRuns(flow)
+        assert runs.step(cid,sid,run)['status']=='escalated'
+        assert not sends
+        status=ProviderDataPermissions(repo).engagement_view(repo.database.fetch_one('SELECT * FROM engagement_runs WHERE id=?',(run,)),model.binding_id)[0]
+        assert status['status']=='blocked' and 'instructions changed' in status['reason']
+        row=runs.view(cid,sid)['runs'][0]
+        paused=runs.control(cid,sid,run,EngagementControl(expected_version=row['version'],action='pause',reason='Review current instruction source/use scope'))['runs'][0]
+        payload=EngagementProcessingInput.model_validate({**read_json(original['approval_json']),'request_key':'ai-thread-current-instructions'})
+        fresh=ProviderDataPermissions(repo).approve_engagement(cid,sid,run,payload,provider_binding=model.binding_id,approved_by=actor)
+        assert fresh['id']!=permit['id']
+        runs.control(cid,sid,run,EngagementControl(expected_version=paused['version'],action='resume',reason='Explicitly continue under the current reviewed source/use scope'))
+        assert runs.step(cid,sid,run)['status']=='waiting'
+    assert len(sends)==1 and runs.view(cid,sid)['runs'][0]['model_calls']==2
+    assert repo.database.fetch_one('SELECT plan_json FROM engagement_runs WHERE id=?',(run,))['plan_json']==before
+    assert repo.database.fetch_one('SELECT * FROM engagement_processing_permissions WHERE id=?',(permit['id'],))==original
+
+
 @pytest.mark.parametrize('change',['revoked','expired','service_changed','owner_revoked'])
 def test_current_processing_permission_is_rechecked_before_dispatch(client,monkeypatch,tmp_path,change):
     _,repo,actor,cid,sid,run,_,_,_=seed(client)

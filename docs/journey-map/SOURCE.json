@@ -44,7 +44,7 @@
   },
   "semantic_review": {
     "path": "docs/journey-map/SEMANTIC_REVIEW.json",
-    "sha256": "8889370c685dc1db112b6fe135713b5a1af6456a724c274c4111dca26018194f"
+    "sha256": "bb4633d749dfefee09c33307263b3be231b8a6faf72b859dfb30138e759c62d5"
   },
   "predecessor": "docs/history/journey-map/2026-11-03/EDITION.json",
   "historical_master_crosswalk": {
@@ -89,13 +89,13 @@
     "backend/src/saqr/controls/budget.py": "d78b737e7b3386d40faa97a5767a09fe01eb6a85b7be645304bc2c1f2607ab2a",
     "backend/src/saqr/controls/mailbox.py": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
     "backend/src/saqr/controls/mandate.py": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
-    "backend/src/saqr/controls/provider_data.py": "ac6708a728f55ddaa761c0fd16733656436a27e92504c5efd327ae002210c9be",
+    "backend/src/saqr/controls/provider_data.py": "5d82edfc7982797eedc5d1ab57354ea446d274c2ca594d4b50dda257f265f19a",
     "backend/src/saqr/controls/shutdown.py": "7c3e889b1529cf3ba3906a74b797de45c673af33fce9c5ba0bcf6b3974e51d6a",
     "backend/src/saqr/integrations/mailbox/mime.py": "51e7105ab150797169741fc783954d09f9959a78b38b28d9844c57f26c19e3aa",
     "backend/src/saqr/integrations/mailbox/sandbox.py": "e502ac3b296a9e1da28eb83e89d191d63af3d18e359a51889c06c35894da9070",
     "backend/src/saqr/integrations/mailbox/smtp_imap.py": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
     "backend/src/saqr/integrations/search/market_feed.py": "4ba5796fc87d989c5af5e509f7551cb3f9238d6471a43a8b40f7a7ba2cced090",
-    "backend/src/saqr/language/engagement.py": "feafe8b8cd69d829a97b4b6138575d4ab905dda5120542cadc5b1cbca7392d94",
+    "backend/src/saqr/language/engagement.py": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e",
     "backend/src/saqr/language/extraction/commercial.py": "0226f489df76402231f0f4c784d277414a82f1fc920021d3455bd5ff241c080c",
     "backend/src/saqr/language/matching/facts.py": "d70e42caa6ce01e33241abcc0a23dd699bfe584d7371278b2a715ea3442bf827",
     "backend/src/saqr/model_service/providers/openai_compatible.py": "ec1f4c47db7ca2c4f88959d433aac46af76da8ce69e62a141ff322a4accd48cc",
@@ -117,7 +117,7 @@
     "backend/src/saqr/workflows/case_flow.py": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
     "backend/src/saqr/workflows/coordination.py": "ee7dbc4cd0f098e355b341c4c457327e645582ad92fc3fc7eb02d36d4cdc5b68",
     "backend/src/saqr/workflows/coordination_acc.py": "76f11c8158b4a97c8728c2b3ed1e26485084ed4e507925f4a80ca7121839253e",
-    "backend/src/saqr/workflows/engagement.py": "3fb5febae707edd6ccaedfb48fa972080ebe67cc82789b0def8e3c3a714c2c3e",
+    "backend/src/saqr/workflows/engagement.py": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
     "backend/src/saqr/workflows/goal_runner.py": "8475e4ff5333aaf58f72aa8fbcbd9f547998090beb50f47287ed151166a21916",
     "backend/src/saqr/workflows/hybrid_retrieval.py": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296",
     "backend/src/saqr/workflows/lead_decision.py": "bb3ed6a1b848195d32e9b5a3c5504e9620e49f0787b7803c34eac39f7e3280cc",
@@ -130,7 +130,7 @@
     "backend/src/saqr/workflows/research_requirements.py": "e3a06fa51e71e9a7feb4c8f6b20c39e3203c18d834e4cb763f1dc5dcd481f34a",
     "backend/src/saqr/workflows/supplier_collection.py": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611",
     "course-map.html": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b",
-    "docs/architecture.md": "3c6d66e9e5ed1ab72f975084c5968aa8d76d3163a806b403f794cbdf16a5f4fb",
+    "docs/architecture.md": "12b6d5a4fc0a5190e9af7589d2bd2f707acf0cb5746cbfbb72a005e281c35d3e",
     "docs/assessments/applied_nlp/proposal-draft.md": "c690fd2e92aa78cb525f744efd1cdab96c984b6e38ea0d843bc4dc2918363f23",
     "docs/design/architecture-style/STYLE_LOCK.json": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae",
     "docs/exports/fall-2026-architecture-r1/EXPORT.json": "20aee4fd0a93d2f7cb1c1df52b5d592c67780b0d329c30851ea999c3c2b916c4",
@@ -142,21 +142,25 @@
     "docs/history/journey-map/2026-11-03/predecessor.tar.gz": "e9618adcafa276ae4b9cef3386ad62301fdc3fc3b79b189d4b5e3b3df5c7a43e",
     "docs/history/journey-map/2026-12-03-before-four-capabilities/EDITION.json": "ed08b07088856bfdb8591ce6dbaeb6638e1259a65566c4c8210061cc3d82c953",
     "docs/history/journey-map/2026-12-03-before-four-capabilities/journey-map-before-four-capabilities.tar.gz": "b24d68eb1f39e11a92cfceb5be7e21edd0ee7ce20bc8d05bf576e354933b63aa",
-    "docs/implementation-status.md": "a9ad261b4c911cb576526c84d4d666cfb00274eac29ed7299ddcee370e928b0c",
+    "docs/implementation-status.md": "41e1b8bb3cce659dfab19d7594c2664a82bd260a3a1d8158e8beac3a8682ecc3",
     "docs/refactor-closeout.json": "a4d56c44897c172335116a1c6d2e07ac85115caa714ec38127e709a1277115ea",
     "docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md": "81a89058dd5b6afdd2ad7554f8d3232bb62ab8426dcc6bd8b4136f4320343e26",
+    "docs/reference/fall-2026-software-status-2026-12-03/ADOPTION.json": "7fd5be16c2baf82a2c400ce99b209499025eff3a6db3b0908b4f76bf09445e6e",
+    "docs/reference/fall-2026-software-status-2026-12-03/index.html": "379e93b91fb59acc83591ba61757f97bb3fc402591970e31415f373ceb42edb8",
+    "docs/reference/fall-2026-software-status-2026-12-03/status.json": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44",
+    "docs/reference/fall-2026-software-status-2026-12-03/status.txt": "da651e49085249cb35a65b28541ab492f4239a6a0a6e7cfef950f17e728d3ea8",
     "docs/reference/fall-2026-successor-v0.10/proposal.txt": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
     "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf": "87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a",
     "docs/reference/fall-2026/saqr-fall-2026-final.pdf": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8",
-    "docs/runbook.md": "a18651307453841b17f170009ca3870c2a7e7ce6c294596784b2bd820590df37",
+    "docs/runbook.md": "c8226a431226cac3346dbfe9d65c123195a0fbc8d058a2c3aafde56c53956070",
     "evaluations/nlp/protocol.json": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
   },
   "authoring": {
     "content.json": "aea2681ac573739ea541cb00b27084dc5069f8505e46e0fa66a4177ede02285f",
-    "build.py": "464c2f38c8d385eaa2ffe18fa0d27ba530427559117ce474c817ca957d8b2302",
+    "build.py": "0b499ca615ded4852885564489371365556b4d39ae0d3015594b73d2bcc9cf47",
     "styles.css": "575d6921112adad69f6579a57cf5e38475a0a5f7c1b07248fccf2fd71088401f",
     "journey.js": "1f278a1c14e8025b4a765e084438fd0154c603ec926b4f2e5efdbd3bf89e5330",
     "README.md": "8869bca19d2ce9eb8df9594367042a442b14c2829691f02aa19a5bf83ced6f44",
-    "SEMANTIC_REVIEW.json": "8889370c685dc1db112b6fe135713b5a1af6456a724c274c4111dca26018194f"
+    "SEMANTIC_REVIEW.json": "bb4633d749dfefee09c33307263b3be231b8a6faf72b859dfb30138e759c62d5"
   }
 }

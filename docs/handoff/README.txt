@@ -45,7 +45,7 @@ Mixed image/text layouts, handwriting and arbitrary scans are not independently
 qualified. An unreadable page needs a readable source; no guessed price or currency.
 
 4. READ THE UPDATED PROPOSAL PACKAGE AND EVIDENCE
-Read docs/reference/fall-2026-software-status-2026-12-01/index.html together with the
+Read docs/reference/fall-2026-software-status-2026-12-03/index.html together with the
 preserved v0.10 proposal. The update reports F47/F48/F50 and offer/reply implementation;
 the original architecture, research methods, seven annexes and PDF/readers stay exact.
 Software tests, the fictional demo and developer source checks do not establish

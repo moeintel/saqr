@@ -30,7 +30,11 @@ test('all twelve views are native read-only content with distinct responsibiliti
     if(mode==='architecture'){assert.match(html,/<ol class="agent-guide-stages">/);assert.match(html,/<figcaption/);assert.match(html,/When work returns/);}
   }
   assert.match(renderAgentGuide({group:'qualification'}),/Pass, fail or unknown/);
-  assert.match(renderAgentGuide({group:'outreach'}),/Live supplier messages are disabled/);
+  const outreach=renderAgentGuide({group:'outreach'});
+  assert.match(outreach,/Sandbox is the default/);
+  assert.match(outreach,/Real mail account\/service qualification/);
+  assert.match(outreach,/No award, contract acceptance, mandatory-requirement change/);
+  assert.match(outreach,/No.*payment action is delegated/);
   assert.match(renderAgentGuide({group:'commercial'}),/same-currency comparisons/);
 });
 

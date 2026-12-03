@@ -4,7 +4,7 @@ import unicodedata
 
 from saqr.contracts.engagement import NON_COMMITMENT, TurnSelection
 
-VERSION='engagement-source-bound-dialogue-v2'
+VERSION='engagement-source-bound-dialogue-v3'
 MAX_CONTEXT_BYTES=128000
 
 

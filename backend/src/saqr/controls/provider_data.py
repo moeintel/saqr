@@ -182,7 +182,9 @@ class ProviderDataPermissions:
         if not access.permits(owner,'data:approve')[0] or not access.permits(owner,'case:view',run['case_id'])[0]:
             raise PermissionError('The approving Data Owner no longer has current case access')
         scope=read_json(permit['scope_json'])
-        if (scope.get('prompt_version')!=VERSION or scope.get('material_context')!=run['material_context']
+        if scope.get('prompt_version')!=VERSION:
+            raise PermissionError('Conversation instructions changed; approve the current AI source/use scope. Original limits and history remain.')
+        if (scope.get('material_context')!=run['material_context']
                 or scope.get('max_calls')!=plan['max_model_calls'] or scope.get('deadline')!=plan['deadline'] or scope.get('recipient')!=plan['recipient']):
             raise PermissionError('The original AI processing scope no longer matches this conversation')
         if permit['scope']=='saved_snapshot':
