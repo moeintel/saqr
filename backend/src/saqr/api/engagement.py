@@ -142,6 +142,26 @@ def install_engagement_routes(app):
         runs.repo.require_result_read(case_id)
         return Response(source['original_rfc822'],media_type='message/rfc822',headers={'Content-Disposition':'attachment; filename="original-email.eml"','X-Content-Type-Options':'nosniff','Content-Security-Policy':'sandbox','Cache-Control':'private, no-store'})
 
+    @app.get('/api/cases/{case_id}/engage/{supplier_id}/runs/{run_id}/mail-sources/{source_id}/parts/{part_id}')
+    def email_attachment(case_id:str,supplier_id:str,run_id:str,source_id:str,part_id:str,request:Request):
+        from email import policy
+        from email.parser import BytesParser
+        from saqr.integrations.mailbox.mime import attachment_bytes, project
+        runs=store(request)
+        runs.repo.require_result_read(case_id)
+        runs._row(case_id,supplier_id,run_id)
+        source=runs.db.fetch_one('SELECT original_rfc822,sha256 FROM mailbox_messages WHERE id=? AND run_id=?',(source_id,run_id))
+        if not source:raise KeyError('Original email source not found in this supplier conversation')
+        raw=source['original_rfc822']
+        if not 0<len(raw)<=262144 or hashlib.sha256(raw).hexdigest()!=source['sha256']:
+            raise ValueError('The complete original email no longer matches its retained source hash')
+        mail=BytesParser(policy=policy.default).parsebytes(raw)
+        manifest=project(mail)
+        if not manifest['complete_inventory']:raise ValueError('Inspect the complete original email; its MIME inventory is not supported')
+        data=attachment_bytes(mail,part_id)
+        runs.repo.require_result_read(case_id)
+        return Response(data,media_type='application/octet-stream',headers={'Content-Disposition':'attachment; filename="email-attachment.bin"','X-Content-Type-Options':'nosniff','Content-Security-Policy':'sandbox','Cache-Control':'private, no-store'})
+
     @app.post('/api/cases/{case_id}/engage/{supplier_id}/runs/{run_id}/control')
     def control(case_id: str, supplier_id: str, run_id: str, payload: EngagementControl, request: Request):
         return store(request).control(case_id, supplier_id, run_id, payload)

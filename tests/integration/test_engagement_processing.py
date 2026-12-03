@@ -50,7 +50,8 @@ def test_shared_service_requires_specific_permission_even_for_constructed_fixtur
         assert len(sends)==1 and runs.view(cid,sid)['runs'][0]['model_calls']==2
 
 
-def test_one_finite_mail_thread_permission_covers_verified_new_reply_not_whole_case(client,monkeypatch,tmp_path):
+@pytest.mark.parametrize('body_kind',['plain','html','alternative'])
+def test_one_finite_mail_thread_permission_covers_verified_new_reply_not_whole_case(client,monkeypatch,tmp_path,body_kind):
     _,repo,actor,cid,sid,run,_,_,_=seed(client)
     flow,state,template,_=flow_with_transport(repo,monkeypatch,tmp_path/'mailbox')
     model,sends,response=gateway(repo,monkeypatch);flow.model=model
@@ -60,7 +61,14 @@ def test_one_finite_mail_thread_permission_covers_verified_new_reply_not_whole_c
         assert runs.step(cid,sid,run)['status']=='waiting',runs.view(cid,sid)['runs'][0]['reason']
         assert deliver_pending(repo,flow.mailbox)[0]['status']=='sent'
         outbox=repo.database.fetch_one('SELECT * FROM outbox WHERE case_id=?',(cid,))
-        state.inbox[b'10']=fixture.reply(template,reference=outbox['provider_id'])
+        raw=fixture.reply(template,reference=outbox['provider_id'])
+        if body_kind!='plain':
+            mail=fixture.BytesParser(policy=fixture.policy.default).parsebytes(raw)
+            html='<p>The warranty excludes onsite repair.</p><p>Please clarify the requested scope.</p>'
+            if body_kind=='html':mail.set_content(html,subtype='html')
+            else:mail.add_alternative(html,subtype='html')
+            raw=mail.as_bytes()
+        state.inbox[b'10']=raw
         assert flow.mailbox.poll_run(flow,run)['status']=='recorded'
         response['choices'][0]['message']['content']=json.dumps({'decision':'terms_changed','position_id':None,'source_slots':[0],'draft':[]})
         result=runs.step(cid,sid,run)

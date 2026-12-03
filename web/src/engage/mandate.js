@@ -100,8 +100,12 @@ function runCard(run, data) {
         ${(t.selection?.source_slots||[]).map(i=>`<blockquote>${e(t.source[i]?.excerpt||'Source unavailable')}</blockquote>`).join('')}
         ${t.model?.error?`<p class="engage-error">${e(t.model.error)}</p>`:''}</div>`).join('')}
     </details>
-    ${run.mail_sources?.length?`<section><h4>Retained original emails</h4>${run.mail_sources.map(source=>`<p><a href="/api/cases/${encodeURIComponent(data.case_id)}/engage/${encodeURIComponent(data.supplier_id)}/runs/${encodeURIComponent(run.id)}/mail-sources/${encodeURIComponent(source.id)}/original">Download original email</a> · ${e(label(source.status))}${source.review_reason?' · '+e(source.review_reason):''}</p>`).join('')}</section>`:''}</article>`;
+    ${run.mail_sources?.length?`<section><h4>Retained original emails</h4>${run.mail_sources.map(source=>`<div><p><a href="${mailSourcePath(data,run,source)}/original">Download original email</a> · ${e(label(source.status))}${source.review_reason?' · '+e(source.review_reason):''}</p>
+      ${(source.parts||[]).filter(part=>part.attachment).map(part=>`<p><a href="${mailSourcePath(data,run,source)}/parts/${encodeURIComponent(part.path)}">${e(part.filename||'Unnamed attachment')}</a> · ${e(part.size)} bytes${data.can_operate?` <button type="button" class="engage-button" data-mail-import="${e(part.path)}" data-run="${e(run.id)}" data-source="${e(source.id)}">Add attachment to case</button>`:''}</p>`).join('')}
+      ${(source.parts||[]).some(part=>part.attachment)?'<small>Adding retains a separate case document for original-source review in Comparison. The conversation remains held; adding a file approves no offer or reply.</small>':''}</div>`).join('')}</section>`:''}</article>`;
 }
+
+const mailSourcePath=(data,run,source)=>`/api/cases/${encodeURIComponent(data.case_id)}/engage/${encodeURIComponent(data.supplier_id)}/runs/${encodeURIComponent(run.id)}/mail-sources/${encodeURIComponent(source.id)}`;
 
 function recoverySection(run,data) {
   const operations=run.mail_operations||[],pending=operations.filter(o=>o.kind==='send'&&o.status==='uncertain'&&!o.resolution_operation_id);

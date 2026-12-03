@@ -456,6 +456,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
     }
     if(button.dataset.engagementStep) return engagementAction(button);
     if(button.dataset.engagementRevoke) return engagementAction(button);
+    if(button.dataset.mailImport) return importMailAttachment(button);
     if(button.matches('[data-prepare-reply-offer],[data-new-reply-offer-review]')) return prepareReplyOffer(button);
     const {thread,review:reviewId,localFolder,editDraft}=button.dataset;
     if (thread) return select(view.items.find(row=>row.id===thread));
@@ -566,6 +567,31 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       controls.forEach(control=>{if(control.isConnected)control.disabled=false;});
     }
   });
+  async function importMailAttachment(button) {
+    if(!view?.thread||busy()||!canNavigate())return;
+    const current=view,thread=current.thread;
+    const run=thread.engagement?.runs.find(row=>row.id===button.dataset.run);
+    const source=run?.mail_sources.find(row=>row.id===button.dataset.source);
+    const part=source?.parts.find(row=>row.path===button.dataset.mailImport&&row.attachment);
+    if(!part||!thread.engagement.can_operate)return;
+    const controls=[...root.querySelectorAll('button,input,textarea,select')].filter(c=>!c.disabled);
+    busy(true);controls.forEach(c=>{c.disabled=true;});
+    try {
+      const blob=await api.mailAttachment(thread.case_id,thread.supplier_id,run.id,source.id,part.path);
+      const bytes=await blob.arrayBuffer();
+      const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');
+      if(blob.size!==part.size||digest!==part.sha256)throw new Error('The attachment changed; refresh the complete original email before adding it.');
+      const file=new File([bytes],part.filename||'email-attachment.bin',{type:part.media_type});
+      const document=await api.uploadDocument(thread.case_id,file,{agent:'comparison',supplier_id:thread.supplier_id,
+        request_key:`mail-part-${source.id}-${part.path}-${part.sha256}`});
+      if(view!==current)return;
+      dirty(false);
+      saved(document.extraction_status==='extracted'?'Attachment added to this case. Review its original and complete text in Comparison; the conversation remains held.':`Attachment retained in this case; ${document.extraction_status}. The conversation remains held.`);
+    } catch(error) {
+      if(view===current)saved(error.message);
+    } finally {busy(false);controls.forEach(c=>{if(c.isConnected)c.disabled=false;});}
+  }
+
   async function engagementAction(element,submitter) {
     if(!view?.thread||busy())return;
     const current=view,thread=current.thread;

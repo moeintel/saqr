@@ -226,8 +226,12 @@ class ProviderDataPermissions:
                 WHERE s.run_id=? AND s.native_message_id=? AND s.status='recorded' ''',(run['id'],message['id']))
             if not source or source['profile_digest']!=scope['mail_profile_binding'] or source['operation_status']!='completed':raise PermissionError('A supplier input has no completed source receipt in the approved native mail thread')
             parsed=read_json(source['parsed_json']);query=read_json(source['request_json'])
+            from saqr.integrations.mailbox.smtp_imap import incoming
+            original=incoming(source['original_rfc822'],maximum=262144,expected_sender=plan['recipient'],
+                              own_address=profile.sender,reply_ids=query.get('reply_ids',[]))
             if (parsed.get('source_review_required') is not False or parsed.get('from')!=plan['recipient'] or profile.sender not in parsed.get('to',[])
                     or parsed.get('text')!=message['body'] or parsed.get('subject')!=message['subject']
+                    or original['source_review_required'] or original['text']!=message['body'] or original['subject']!=message['subject']
                     or parsed.get('message_id')!=source['message_id'] or hashlib.sha256(source['original_rfc822']).hexdigest()!=source['sha256']
                     or query.get('recipient')!=plan['recipient'] or not set(parsed.get('references',[])).intersection(query.get('reply_ids',[]))):
                 raise PermissionError('The exact sender, whole original source and native reply-chain proof must match before AI processing')

@@ -60,7 +60,7 @@ def outgoing(profile, binding, intent_key, saved):
 
 
 def incoming(raw, *, maximum, expected_sender, own_address, reply_ids):
-    """Retain the complete RFC message; unsupported MIME never becomes plain facts."""
+    """Retain the complete RFC message and a bounded, conservative MIME projection."""
     if not isinstance(raw,bytes) or not raw or len(raw)>maximum:
         raise ValueError('The complete received message exceeds its byte bound or is empty')
     mail = BytesParser(policy=policy.default).parsebytes(raw)
@@ -75,22 +75,15 @@ def incoming(raw, *, maximum, expected_sender, own_address, reply_ids):
         raise ValueError('The received message needs one exact bounded Message-ID')
     refs = set(re.findall(r'<[^\s<>]+>',str(mail.get('In-Reply-To',''))+' '+str(mail.get('References',''))))
     if not refs.intersection(reply_ids): raise PermissionError('The reply does not cite a native outgoing message in this conversation')
-    reason = None
-    text = None
-    if mail.defects: reason = 'Malformed email requires complete original-source review'
-    elif mail.is_multipart() or mail.get_content_disposition()=='attachment' or mail.get_content_type()!='text/plain':
-        reason = 'Multipart, HTML or attached content requires complete original-source review'
-    else:
-        try:
-            data = mail.get_payload(decode=True)
-            text = data.decode(mail.get_content_charset() or 'ascii',errors='strict')
-            if mail.defects or any(getattr(h,'defects',()) for h in mail.values()): reason = 'Malformed email requires complete original-source review'
-            elif any(ord(c)<32 and c not in '\r\n\t' for c in text): reason = 'Control characters require original-source review'
-        except (UnicodeError,LookupError,TypeError): reason = 'The declared message encoding could not be decoded exactly'
+    from .mime import project
+    mime=project(mail)
+    reason=mime.pop('reason');text=mime.pop('text')
+    if mail.defects or any(getattr(h,'defects',()) for h in mail.values()):
+        reason='Malformed email requires complete original-source review';text=None
     return {'message_id':ident,'from':sender[0][1],'to':[a for _,a in recipients],
             'subject':str(mail.get('Subject','')),'date_header':str(mail.get('Date','')) or None,
             'references':sorted(refs.intersection(reply_ids)), 'text':text,
-            'source_review_required':bool(reason), 'review_reason':reason,
+            'source_review_required':bool(reason), 'review_reason':reason, 'mime':mime,
             'sha256':hashlib.sha256(raw).hexdigest(),'original_base64':base64.b64encode(raw).decode()}
 
 

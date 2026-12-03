@@ -440,12 +440,13 @@ def create_app(
         if request.url.path.startswith('/api/'):
             response.headers['Cache-Control']='no-store'
             response.headers[MONEY_HEADER] = MONEY_VERSION
+        download_sandbox=response.headers.get('Content-Security-Policy')=='sandbox'
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; "
             "form-action 'self'; object-src 'none'; script-src 'self'; "
             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
             "font-src 'self'; connect-src 'self'"
-        )
+        ) + ('; sandbox' if download_sandbox else '')
         return response
 
     @app.exception_handler(KeyError)

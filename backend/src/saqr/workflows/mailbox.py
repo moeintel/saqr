@@ -167,13 +167,20 @@ class MailboxOperations:
         except Exception as exc:receipt=getattr(exc,'native_mail_receipt',None) or {'status':'uncertain','reason':'The complete mailbox reply set is unknown; inspect the original operation'}
         self.permissions.finish(operation['id'],receipt)
         if receipt.get('status')!='received':return {'status':receipt.get('status','uncertain')}
+        from saqr.integrations.mailbox.smtp_imap import incoming
+        if not isinstance(receipt.get('messages'),list) or len(receipt['messages'])>20:
+            raise ValueError('The complete received batch exceeds its original twenty-message bound')
+        verified=[]
+        for source in receipt['messages']:
+            raw=base64.b64decode(source['original_base64'],validate=True)
+            exact=incoming(raw,maximum=profile.max_message_bytes,expected_sender=plan['recipient'],own_address=profile.sender,reply_ids=refs)
+            if exact!=source:raise ValueError('The retained mail projection differs from its complete original MIME source')
+            verified.append((source,raw))
         # Retain every original before applying any event. Lost publication never
         # implies an empty mailbox or permission to repeat the provider call.
         with self.db.transaction() as con,self.db.bind_reads(con):
             self.permissions.require_run(run_id)
-            for source in receipt['messages']:
-                raw=base64.b64decode(source['original_base64'],validate=True)
-                if hashlib.sha256(raw).hexdigest()!=source['sha256']:raise ValueError('The retained email original differs from its received hash')
+            for source,raw in verified:
                 prior=con.execute('SELECT * FROM mailbox_messages WHERE run_id=? AND message_id=?',(run_id,source['message_id'])).fetchall()
                 if any(r['sha256']==source['sha256'] for r in prior):continue
                 capacity=con.execute('SELECT count(*),coalesce(sum(length(original_rfc822)),0) FROM mailbox_messages WHERE run_id=?',(run_id,)).fetchone()

@@ -169,8 +169,12 @@ class EngagementRuns:
             row['mail_known_cost_aed']=None if any(m['charged_aed'] is None or m['accounting_status'] not in {'settled','overrun'} for m in mail) else str(exact_sum([m['charged_aed'] for m in mail]))
             row['total_max_cost_held_aed']=str(exact_sum([row['max_cost_held_aed'],row['mail_max_cost_held_aed']]))
             row['total_known_cost_aed']=None if row['mail_known_cost_aed'] is None or row['known_cost_aed'] is None else str(exact_sum([row['known_cost_aed'],row['mail_known_cost_aed']]))
-            row['mail_sources']=self.db.fetch_all('SELECT id,message_id,sha256,status,created_at,json_extract(parsed_json,\'$.review_reason\') AS review_reason FROM mailbox_messages WHERE run_id=? ORDER BY rowid LIMIT 101',(row['id'],))
+            row['mail_sources']=self.db.fetch_all('SELECT id,message_id,sha256,status,created_at,parsed_json FROM mailbox_messages WHERE run_id=? ORDER BY rowid LIMIT 101',(row['id'],))
             if len(row['mail_sources'])>100:raise ValueError('This conversation exceeds its complete retained-mail display bound')
+            for source in row['mail_sources']:
+                parsed=read_json(source.pop('parsed_json'))
+                source['review_reason']=parsed.get('review_reason')
+                source['parts']=parsed.get('mime',{}).get('parts',[])
             row['delivery_mode']=row['mandate'].get('delivery_mode','sandbox')
             if row['delivery_mode']=='approved_mailbox':
                 from saqr.controls.mailbox import MailboxPermissions

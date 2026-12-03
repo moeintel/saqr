@@ -14,6 +14,19 @@ test('conversation mandate states exact disclosure scope and keeps supplier deli
   assert.match(renderEngagement(null,'Permission <denied>'),/Permission &lt;denied&gt;/);
 });
 
+test('retained attachments show exact file paths and native case import without releasing the review hold',()=>{
+  const run={id:'run',status:'escalated',reason:'Attachment review required',version:1,turns:[],model_calls:1,total_max_cost_held_aed:'0',
+    mandate:{mode:'conversation',recipient:'supplier@example.test',deadline:'2099-12-31T12:00:00Z',max_turns:2,max_model_calls:3,max_cost_aed:'0.2',positions:[]},
+    mail_sources:[{id:'source',status:'review_required',review_reason:'Attachment review required',parts:[{path:'2',filename:'offer<script>.txt',size:80,attachment:true}]}]};
+  const data={case_id:'case one',supplier_id:'supplier',runs:[run],can_operate:true};
+  const html=renderEngagement(data);
+  assert.match(html,/cases\/case%20one\/engage\/supplier\/runs\/run\/mail-sources\/source\/parts\/2/);
+  assert.match(html,/offer&lt;script&gt;\.txt/);
+  assert.match(html,/Add attachment to case/);
+  assert.match(html,/conversation remains held/);
+  assert.doesNotMatch(renderEngagement({...data,can_operate:false}),/data-mail-import/);
+});
+
 test('paused and changed-term controls show the next required buyer decision and retained exact costs',()=>{
   const row={id:'run-one',status:'needs_recheck',reason:'Supplier changed warranty <terms>',version:4,
     model_calls:2,known_cost_aed:'0.00000000000000001',max_cost_held_aed:'0.01',turns:[],
