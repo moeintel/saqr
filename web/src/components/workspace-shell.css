@@ -182,3 +182,6 @@
   }
 }
 @media (prefers-reduced-motion:reduce){#workspace-navigation .workspace-ai-track,#workspace-navigation .workspace-ai-track::after{transition:none}}
+
+/* Shared main-app and proposal-reader sidebar groups collapse together. */
+html[data-sidebar-mode=icons] #workspace-navigation .engage-folders {display:none}

@@ -77,7 +77,7 @@
   }
   function completeProposal(idea,{inlineDocument=false}={}){
     const full=idea.completeProposal;if(!full)return '';
-    if(full.submission)return `<article class="project-full-document" data-complete-proposal data-fixed-publication><div class="assignment-document" data-proposal-document aria-label="Approved project proposal"><p role="status">Loading approved proposal…</p></div></article>`;
+    if(full.submission)return `<article class="project-full-document" data-complete-proposal data-fixed-publication><p class="small-note" data-current-software-status><a href="/api/documentation/docs/reference/fall-2026-software-status-2026-12-03/index.html" target="_blank" rel="noopener">Current software update · 3 December</a> · Read with the preserved proposal.</p><div class="assignment-document" data-proposal-document aria-label="Approved project proposal"><p role="status">Loading approved proposal…</p></div></article>`;
     if(full.pages){
       // Editable UI refinements; the published page source and PDF stay immutable.
       const pages=full.referenceVersion==='2.9'?full.pages.map((page,index)=>{

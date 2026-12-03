@@ -1,0 +1,36 @@
+{
+  "recorded_at_utc": "2026-12-03T03:54:28.660306+00:00",
+  "state": "Required native status synchronization complete; full backend r2 still running and main merge not yet performed",
+  "before": [
+    "The legacy proposal navigation link named the1December status update. The active single-column reader did not expose that sidebar link.",
+    "The legacy proposal shell showed the Quotations child label outside its narrow icon sidebar because the existing collapse rule lived only in Engage CSS."
+  ],
+  "after": [
+    "Both the legacy navigation and active reader now link to the3December implementation-status successor. The new small link sits outside the separate frozen publication host; canonical manuscript, approved pages, fonts, PDFs and geometry remain exact.",
+    "The identical existing hide rule now belongs to shared workspace-shell.css, so icon-mode sidebar groups collapse in both the main app and proposal reader. Expanded navigation is retained."
+  ],
+  "affected": [
+    "web/src/ai-project/project-presentation.js",
+    "web/src/components/workspace-shell.css",
+    "web/src/engage/inbox.css"
+  ],
+  "checks": [
+    {
+      "scope": "Current complete frontend suite",
+      "result": "1479 passed,0 failed; syntax and build passed",
+      "evidence": "final-four-web-tests-r4.log; final-four-web-check-r4.log; final-four-web-build-r4.log"
+    },
+    {
+      "scope": "Actual native Fall2026Project \u2192 ProjectProposal \u2192 Current software update link",
+      "result": "The visible link opens the exact current read-only status route in a new tab; ten current feature rows; original publication remains separate.",
+      "evidence": "NATIVE_CURRENT_STATUS_LINK_CHECK.json"
+    },
+    {
+      "scope": "Actual current proposal sidebar/status at1440/1024 in expanded/collapsed modes",
+      "result": "Current status link visible in all four layouts; Quotations label visible only in expanded mode; no unintended horizontal page overflow or page error. Rendered screenshots inspected.",
+      "evidence": "NATIVE_CURRENT_STATUS_VISUAL_CHECK.json; final-proposal-status-*.png"
+    }
+  ],
+  "backend_scope": "Only frontend/documentation presentation changed during the running backend r2. Production backend and collected Python tests remain exactly the r2 start source. The earlier failed full run and its scalable-selector test correction remain separately preserved.",
+  "authority": "No canonical proposal revision, PDF export, new navigation section, supplier action, external AI, paid acquisition, private external share, purchase or GPU work. Existing locked architecture and buyer authority remain exact."
+}
