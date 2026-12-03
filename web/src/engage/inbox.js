@@ -596,7 +596,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       if(view!==current)return;
       dirty(false);
       await readThread({id:thread.supplier_id,case_id:thread.case_id,supplier_id:thread.supplier_id});
-      saved('Conversation state saved. Supplier delivery remains disabled.');
+      saved('Conversation state saved.');
     } catch(error) {
       if(view===current){box.textContent=error.message;box.hidden=false;}
     } finally {

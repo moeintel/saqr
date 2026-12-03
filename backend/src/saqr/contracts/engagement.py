@@ -46,6 +46,7 @@ class Position(Record):
 class EngagementMandate(Record):
     request_key: str = Field(pattern=r'^[A-Za-z0-9_-]{1,100}$')
     mode: Literal['conversation', 'negotiation']
+    delivery_mode: Literal['sandbox','approved_mailbox'] = Field(default='sandbox',exclude_if=lambda value:value=='sandbox')
     recipient: str = Field(min_length=3, max_length=254)
     objective: str = Field(min_length=3, max_length=2000)
     deadline: datetime

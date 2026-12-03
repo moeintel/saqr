@@ -16,6 +16,7 @@ def recover(
     from saqr.controls.operations import RuntimeControl
     runtime=RuntimeControl(repository.database)
     runtime.recover(repository)
+    if hasattr(mailbox,'recover'):mailbox.recover(repository)
     if runtime.control()['state']!='accepting':
         return {'status':'draining','advanced':[],'research_advanced':[],'delivered':[],'reconciled':[],'resumable_cases':[]}
     reconciled = reconcile_uncertain(repository, mailbox)

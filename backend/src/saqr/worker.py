@@ -7,7 +7,7 @@ import os
 import time
 from pathlib import Path
 
-from saqr.integrations.mailbox.sandbox import SandboxMailbox
+from saqr.integrations.mailbox.configured import ConfiguredMailbox
 from saqr.storage.database import Database
 from saqr.storage.repository import CaseRepository
 from saqr.workflows.recovery import recover
@@ -28,7 +28,7 @@ def _open_flow() -> CaseFlow:
     database = Database(os.getenv("SAQR_DATABASE_PATH", ROOT / "var" / "saqr.db"))
     database.migrate()
     repository = CaseRepository(database)
-    mailbox = SandboxMailbox(os.getenv("SAQR_MAILBOX_PATH", ROOT / "var" / "mailbox"))
+    mailbox = ConfiguredMailbox(repository,os.getenv("SAQR_MAILBOX_PATH", ROOT / "var" / "mailbox"))
     return CaseFlow(repository, mailbox=mailbox)
 
 

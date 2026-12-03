@@ -76,7 +76,7 @@ from saqr.storage.supplier_index import SupplierIndex
 from saqr.workflows.supplier_collection import SupplierCollection
 from fastapi import BackgroundTasks
 from saqr.workflows.agent_documents import analyse_document, get_analysis, get_analysis_diagnostic
-from saqr.integrations.mailbox.sandbox import SandboxMailbox
+from saqr.integrations.mailbox.configured import ConfiguredMailbox
 from saqr.storage.catalogue import Catalogue
 from saqr.storage.database import Database, utc_now, json_text, read_json
 from saqr.storage.token_counts import api_token_count_strings
@@ -131,6 +131,7 @@ def create_app(
     search_adapter: Any = None,
     auth_settings: AuthSettings | None = None,
     local_fixture_intake: bool = False,
+    mailbox_adapter_factory=None,
 ) -> FastAPI:
     database = Database(
         database_path or os.getenv("SAQR_DATABASE_PATH", ROOT / "var" / "saqr.db")
@@ -155,9 +156,8 @@ def create_app(
         document_path or os.getenv("SAQR_DOCUMENT_PATH", ROOT / "var" / "documents")
     )
     documents.mkdir(parents=True, exist_ok=True)
-    mailbox = SandboxMailbox(
-        mailbox_path or os.getenv("SAQR_MAILBOX_PATH", ROOT / "var" / "mailbox")
-    )
+    mailbox = ConfiguredMailbox(repository,mailbox_path or os.getenv("SAQR_MAILBOX_PATH", ROOT / "var" / "mailbox"),
+                                **({'adapter_factory':mailbox_adapter_factory} if mailbox_adapter_factory is not None else {}))
     flow = CaseFlow(
         repository, model=model_service, search=search_adapter, mailbox=mailbox
     )
@@ -257,6 +257,8 @@ def create_app(
             return 'retrieval:operate', None
         if path == '/api/settings/research-index' or path.startswith('/api/settings/research-index/'):
             return ('index:read' if method == 'GET' else 'collection:operate'), None
+        if path.startswith('/api/settings/mailbox/releases'):
+            return 'release:activate',None
         if path == "/api/settings/configurations":
             return (
                 "config:draft" if method == "POST" else "administration:read",
@@ -274,6 +276,8 @@ def create_app(
         match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
         if match:
             case_id, suffix = match.group(1), match.group(2) or ""
+            if re.fullmatch(r'engage/[^/]+/runs/[^/]+/mailbox-permission(?:s/[^/]+/revoke)?',suffix) and method!='GET':
+                return 'data:approve',case_id
             if re.fullmatch(r'engage/[^/]+/runs(?:/[^/]+/control)?', suffix) and method != 'GET':
                 return 'case:control', case_id
             if suffix.startswith('pricing') and method != 'GET':

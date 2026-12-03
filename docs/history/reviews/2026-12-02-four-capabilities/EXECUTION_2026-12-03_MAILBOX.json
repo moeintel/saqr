@@ -1,0 +1,46 @@
+{
+  "recorded_at_madrid": "2026-12-03T01:31:24.819284+01:00",
+  "state": "isolated implementation checkpoint, not a release or live activation",
+  "base_main": "b5bc7e7fc863e43c021a077bc4d97d21e2cf563f",
+  "implemented": [
+    "Optional direct SMTP/IMAP adapter behind the existing mailbox: explicit verified TLS context, public DNS pinning, deterministic original email bytes/Message-ID, exact sent-copy reconciliation and no provider retry. Real transport runs in a killable child with the original operation deadline.",
+    "Native exact-profile release and case/run-specific receiving-service/source-use approvals, current actor/case guards, original mail operation/time/cost ceilings and shared runtime/budget reservations.",
+    "Atomic durable outbox claim before remote work, network outside SQLite write transactions, exact approved recipient/body verification, uncertainty held across restart and no implicit resend.",
+    "Finite thread-scoped incoming polling, complete original RFC822 bytes retained with hash and case permissions; duplicate identity/content checks, unsupported source escalation, local original download and late-read guards.",
+    "Explicit sandbox versus approved-mailbox mandates: an activated account cannot promote an old sandbox mandate. Native run projection reports mail permission and combined operating costs.",
+    "Fixed the premature-completion defect: a final supplier reply can still be interpreted after all outgoing positions are used, while further outgoing messages stay disabled."
+  ],
+  "checks": [
+    {
+      "result": "51 passed; one dependency warning",
+      "scope": "mail transport/native release+source-use controls/end-to-end concrete adapter with injected clients/Engagement and outbox recovery/Settings security",
+      "evidence": "mailbox-checkpoint-final.log"
+    },
+    {
+      "result": "1467 passed; zero failures",
+      "scope": "complete frontend suite with updated transport/cost/source projections",
+      "evidence": "web-mailbox-regressions.log"
+    },
+    {
+      "result": "passed",
+      "scope": "npm run check and npm run build",
+      "evidence": "web-mailbox-check.log; web-mailbox-build.log"
+    },
+    {
+      "result": "4801 passed, 4 failed, 2 skipped; 27m34s",
+      "scope": "earlier full backend regression run, started before the final mailbox additions; NOT release signoff",
+      "evidence": "backend-all-tests.log",
+      "failures": "All four are tests/unit/test_journey_map_projection.py: the current journey-map source review pins old repository/outbox hashes and reviewed function lines. The required semantic documentation update remains pending; preserve exact archived originals and update the real explanation/anchors, not just expected hashes."
+    }
+  ],
+  "remaining": [
+    "Complete the approved autonomous behavior against locked decisions 18/19: current loop still selects whole preapproved messages and stops changed terms for manual recheck; audit and implement source-bound drafting/permitted negotiation without shrinking the requested end state.",
+    "Implement finite run-bound Model Service data/use permission for the exact approved projection and permitted incoming sources. Current general provider approval binds the whole case snapshot, so a newly received reply can invalidate it; do not disguise this as mere live-validation uncertainty.",
+    "Complete native mailbox setup/source-use controls and intervention visibility in existing Settings/Engage. Current APIs exist, but the creation form still starts sandbox mandates only and inbox action counts do not yet include run-only escalations.",
+    "Finish supported MIME/source handling and explicit uncertain-delivery recovery audit without reopening unresolved work or resetting original limits.",
+    "Run actual-app mail/benchmark/trend and final Engagement journeys against final source, with both sidebar modes and all required denied/expiry/duplicate/concurrency/uncertainty/limit/intervention cases.",
+    "Synchronize architecture/status/runbook/Settings/native guides and the journey-map semantic source review. Re-run every required check on final source, merge verified scope to main, then update the external HTML and submission handoff links."
+  ],
+  "authority": "Original canonical proposals/locks, frozen methods/assets and the four-role contract remain exact. Current default live-mail settings remain disabled.",
+  "limits": "Injected clients, replay and a controlled local sleeping child establish software behavior only. No account credentials, real provider agreement, human review, live supplier outcome, independent accuracy or negotiated saving is claimed."
+}

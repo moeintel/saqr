@@ -24,7 +24,7 @@ function startForm() {
     <div class="engagement-fields"><label>Deadline in your local time<input type="datetime-local" name="deadline" required></label>
     <label>Maximum outgoing messages<input type="number" name="max_turns" min="1" max="10" value="2" required></label>
     <label>Maximum AI calls<input type="number" name="max_model_calls" min="1" max="10" value="3" required></label>
-    <label>AI cost ceiling (AED)<input name="max_cost_aed" value="0" required inputmode="decimal"></label>
+    <label>Conversation operating ceiling (AED)<input name="max_cost_aed" value="0" required inputmode="decimal"></label>
     <label>Wait before a follow-up (minutes)<input type="number" name="follow_up_after_minutes" min="1" max="1440" value="60" required></label></div>
     <div data-engagement-positions>${positionForm(0)}</div>
     <button class="engage-button" type="button" data-engagement-add>Add another approved message</button>
@@ -37,12 +37,13 @@ function startForm() {
 function runCard(run, data) {
   const plan=run.mandate, controls=data.can_control && active.has(run.status);
   return `<article class="engagement-run" data-engagement-run="${e(run.id)}">
-    <div class="engagement-run-heading"><strong>${e(label(run.status))}${run.deadline_elapsed?' · deadline elapsed':''}</strong><small>${e(plan.mode)} · ${e(plan.recipient)}</small></div>
+    <div class="engagement-run-heading"><strong>${e(label(run.status))}${run.deadline_elapsed?' · deadline elapsed':''}</strong><small>${e(plan.mode)} · ${e(plan.recipient)} · ${plan.delivery_mode==='approved_mailbox'?'Explicit mail mandate':'Sandbox'}</small></div>
+    ${run.mailbox_permission?.status==='blocked'?`<p class="engage-error">Mail operation held: ${e(run.mailbox_permission.reason)}</p>`:''}
     <p>${e(run.reason)}</p>
     <dl class="engagement-limits"><div><dt>Messages saved</dt><dd>${run.turns.filter(t=>t.position_id).length} / ${e(plan.max_turns)}</dd></div>
     <div><dt>AI calls</dt><dd>${e(run.model_calls)} / ${e(plan.max_model_calls)}</dd></div>
-    <div><dt>Known AI cost</dt><dd>AED ${e(run.known_cost_aed)}</dd></div>
-    <div><dt>Cost reserved across attempts</dt><dd>AED ${e(run.max_cost_held_aed)} / ${e(plan.max_cost_aed)}</dd></div></dl>
+    <div><dt>Known operating cost</dt><dd>${run.total_known_cost_aed===null?'Uncertain · review required':'AED '+e(run.total_known_cost_aed??run.known_cost_aed)}</dd></div>
+    <div><dt>Cost reserved across attempts</dt><dd>AED ${e(run.total_max_cost_held_aed??run.max_cost_held_aed)} / ${e(plan.max_cost_aed)}</dd></div></dl>
     <small>Original deadline: ${e(date(plan.deadline))}</small>
     ${run.status==='needs_recheck'?'<p class="engagement-attention">Review the original reply and any supported revised offer first. Then recheck supplier fit and the case comparison. Resuming requires a separate buyer decision.</p>':''}
     ${data.can_operate && ['queued','waiting'].includes(run.status) && !run.deadline_elapsed?`<button class="engage-button" type="button" data-engagement-step="${e(run.id)}">Check next turn</button>`:''}
@@ -61,13 +62,14 @@ function runCard(run, data) {
         ${t.selection?`<small>Decision: ${e(label(t.selection.decision))}</small>`:''}
         ${(t.selection?.source_slots||[]).map(i=>`<blockquote>${e(t.source[i]?.excerpt||'Source unavailable')}</blockquote>`).join('')}
         ${t.model?.error?`<p class="engage-error">${e(t.model.error)}</p>`:''}</div>`).join('')}
-    </details></article>`;
+    </details>
+    ${run.mail_sources?.length?`<section><h4>Retained original emails</h4>${run.mail_sources.map(source=>`<p><a href="/api/cases/${encodeURIComponent(data.case_id)}/engage/${encodeURIComponent(data.supplier_id)}/runs/${encodeURIComponent(run.id)}/mail-sources/${encodeURIComponent(source.id)}/original">Download original email</a> · ${e(label(source.status))}${source.review_reason?' · '+e(source.review_reason):''}</p>`).join('')}</section>`:''}</article>`;
 }
 
 export function renderEngagement(data, error) {
   if(error) return `<section class="engagement-panel"><h3>Controlled conversation</h3><p class="engage-error" role="alert">${e(error)}</p></section>`;
   if(!data) return '';
-  return `<section class="engagement-panel" aria-label="Controlled supplier conversation"><h3>Controlled conversation <small>Sandbox · no supplier delivery</small></h3>
+  return `<section class="engagement-panel" aria-label="Controlled supplier conversation"><h3>Controlled conversation <small>${data.runs.some(r=>r.mandate.delivery_mode==='approved_mailbox')?'Explicit mailbox mandates · see each run’s current permission':'Sandbox · no supplier delivery'}</small></h3>
     <p class="engagement-notice">${e(data.notice)}</p>
     ${data.runs.map(run=>runCard(run,data)).join('')}
     ${data.can_control && !data.runs.some(run=>active.has(run.status))?startForm():''}
