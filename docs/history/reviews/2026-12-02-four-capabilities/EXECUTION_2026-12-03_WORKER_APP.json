@@ -1,0 +1,58 @@
+{
+  "recorded_at_utc": "2026-12-03T04:29:58.976923+00:00",
+  "state": "Current-source automatic worker/app evidence; final full backend suite and main merge still pending",
+  "implementation_checkpoint": "c30587fcae11316be01511c34f458f1cf81b06fb",
+  "scope": "Actual native app plus existing worker.run_once in a separate finite process; fictional native case, replay ModelService and sandbox only",
+  "observations": {
+    "initial_paused_check": {
+      "ticks": 13,
+      "model_calls": 0,
+      "outgoing": 0
+    },
+    "initial_short_monitor_window": "Ended after120 ticks while still paused. A later bounded separate worker continued the same saved mandate; no deadline, limit, counter, case or receipt was reset. An earlier browser poll timed out and is not counted as success.",
+    "first_request": {
+      "model_calls": 1,
+      "sent": 1
+    },
+    "after_routine_reply": {
+      "model_calls": 2,
+      "sent": 2
+    },
+    "changed_term_reply": {
+      "status": "needs_recheck",
+      "model_calls": 3,
+      "outgoing": 2
+    },
+    "final_buyer_takeover": {
+      "status": "taken_over",
+      "outgoing": 2,
+      "attempts": [
+        1,
+        1
+      ]
+    },
+    "no_manual_check_next_turn_clicked": true,
+    "original_plan_unchanged": true,
+    "current_source_pins_match": true,
+    "page_errors_after_final_reload": []
+  },
+  "driver": {
+    "existing_entry_point": "saqr.worker.run_once",
+    "finite_ticks": 24,
+    "fixture_model_calls": 3,
+    "final_status": "needs_recheck",
+    "errors": [],
+    "original_plan_sha256": "4a9c5b11b92b0cacca900409d389afabdcd147893ec0422f066d0289f8b3427e"
+  },
+  "checks": {
+    "focused_worker_mail_and_legacy_regressions": "88passed,1dependency warning; final-worker-mail-regression-r3.log",
+    "app_evidence": "WORKER_AUTONOMY_ACTUAL_APP_CHECK.json; WORKER_DRIVER_RECEIPT.json",
+    "visual_evidence": "worker-autonomy-1440/1024-expanded/collapsed.png; no unintended horizontal page overflow",
+    "full_suite": "r3 running; no pass claim yet"
+  },
+  "limits": [
+    "No external model or real supplier delivery",
+    "The finite test process calls the existing worker entry point; real service qualification and independent language quality remain unproven"
+  ],
+  "authority": "One durable case, four roles/five capabilities, shared ModelService/ACC, deterministic controls and final buyer authority remain exact. No real supplier delivery, external inference, paid acquisition, private external share, purchase, GPU work or PDF. Controlled replay is software evidence only."
+}
