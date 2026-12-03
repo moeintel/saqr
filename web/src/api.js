@@ -120,6 +120,8 @@ export const api = {
   startEngagement: (id, supplier, body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs`, body),
   controlEngagement: (id, supplier, run, body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/control`, body),
   stepEngagement: (id, supplier, run) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/step`, {}),
+  approveEngagementPermission: (id,supplier,run,kind,body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/${encodeURIComponent(kind)}-permission`,body),
+  revokeEngagementPermission: (id,supplier,run,kind,approval) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/runs/${encodeURIComponent(run)}/${encodeURIComponent(kind)}-permissions/${encodeURIComponent(approval)}/revoke`,{}),
   saveEngageDraft: (id, supplier, body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/draft`, body),
   editEngageDraft: (id, supplier, draft, body) => send(`${casePath(id)}/engage/${encodeURIComponent(supplier)}/draft/${encodeURIComponent(draft)}`, body, "PATCH"),
   portfolioActivity: (params = {}) => request(queryPath("/api/portfolio/activity", params)),

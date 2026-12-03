@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {renderEngagement,engagementPayload,requestOnly} from '../src/engage/mandate.js';
+import {renderEngagement,engagementPayload,engagementPermissionPayload,requestOnly} from '../src/engage/mandate.js';
 import {collectionJobPayload} from '../src/settings-definition.js';
 
 test('conversation mandate states exact disclosure scope and keeps supplier delivery disabled',()=>{
@@ -55,4 +55,34 @@ test('finite price-feed capture uses server limits without enabling live collect
   assert.throws(()=>collectionJobPayload({...fields,max_requests:'4'},index,'bad'),/server’s bounded/);
   index.profiles[0].fixture=false;
   assert.throws(()=>collectionJobPayload({...fields,fixture:'false'},index,'live'),/Live collection is disabled/);
+});
+
+test('external-service setup stays paused and preserves approved source questions and use limits',()=>{
+  const entries=[['approved','on'],['mode','conversation'],['recipient','supplier@example.test'],['deadline','2099-12-31T12:00'],['allow_source_questions','on'],['allow_reply_quotes','on'],['question_topics','scope'],['question_topics','warranty'],['max_uses_0','2'],['body_0','Please explain scope.']];
+  const old=globalThis.FormData;
+  globalThis.FormData=class {constructor(){return new URLSearchParams(entries);}};
+  try {
+    const result=engagementPayload({querySelectorAll:()=>[{}]},{model:{kind:'live'},context_fingerprint:'context'},'one');
+    assert.equal(result.start_paused,true);
+    assert.deepEqual(result.question_topics,['scope','warranty']);
+    assert.equal(result.positions[0].max_uses,2);
+    entries.splice(entries.findIndex(([k])=>k==='allow_source_questions'),1);
+    assert.throws(()=>engagementPayload({querySelectorAll:()=>[]},{},'two'),/Approve source-linked/);
+  } finally {globalThis.FormData=old;}
+});
+
+test('processing and mail consent bind current service and mandate with literal money and explicit expiry',()=>{
+  const values={terms_and_source_rights_confirmed:'on',expires_at:'2099-12-31T12:00',reason:'Fictional provider terms and source use reviewed.',scope:'saved_snapshot',max_operations:'5',max_cost_aed:'0.00000000000000001'};
+  const old=globalThis.FormData;
+  globalThis.FormData=class {constructor(){return Object.entries(values);}};
+  try {
+    const data={model:{binding:'ai'},mail_account:{binding:'mail'}},run={plan_digest:'plan'};
+    const ai=engagementPermissionPayload({dataset:{engagementPermission:'processing'}},data,run,'one');
+    assert.equal(ai.expected_provider_binding,'ai');assert.equal(ai.expected_plan_digest,'plan');
+    assert.equal(ai.terms_and_source_rights_confirmed,true);assert.match(ai.expires_at,/Z$/);
+    const mail=engagementPermissionPayload({dataset:{engagementPermission:'mailbox'}},data,run,'two');
+    assert.equal(mail.expected_binding,'mail');assert.equal(mail.max_operations,5);assert.equal(mail.max_cost_aed,values.max_cost_aed);
+    delete values.terms_and_source_rights_confirmed;
+    assert.throws(()=>engagementPermissionPayload({dataset:{}},data,run,'three'),/Explicit source/);
+  } finally {globalThis.FormData=old;}
 });

@@ -2,9 +2,10 @@
 from fastapi import Request, Response
 import hashlib
 
-from saqr.contracts.engagement import EngagementControl, EngagementMandate
+from saqr.contracts.engagement import EngagementControl, EngagementMandate, EngagementProcessingInput
 from saqr.contracts.mailbox import MailboxRelease, MailboxRunPermission
 from saqr.controls.mailbox import MailboxPermissions
+from saqr.controls.provider_data import ProviderDataPermissions
 from saqr.workflows.case_flow import CaseFlow
 from saqr.workflows.engagement import EngagementRuns
 
@@ -25,14 +26,51 @@ def install_engagement_routes(app):
 
     @app.get('/api/cases/{case_id}/engage/{supplier_id}/runs')
     def runs(case_id: str, supplier_id: str, request: Request):
-        result = store(request).view(case_id, supplier_id)
+        runs=store(request)
+        result = runs.view(case_id, supplier_id)
         result['can_control'] = app.state.access.permits(request.state.principal, 'case:control', case_id)[0]
         result['can_operate'] = app.state.access.permits(request.state.principal, 'case:operate', case_id)[0]
+        result['can_approve_data']=app.state.access.permits(request.state.principal,'data:approve')[0]
+        model=app.state.flow.model
+        result['model']={'kind':model.kind,'model_id':model.model_id,'binding':model.binding_id}
+        from saqr.controls.mailbox import active_mailbox
+        from saqr.storage.database import json_digest
+        settings=active_mailbox(runs.db)
+        if settings.profile and settings.enabled and settings.provider=='smtp_imap':
+            profile=settings.profile
+            result['mail_account']={'sender':profile.sender,'smtp_host':profile.smtp_host,'imap_host':profile.imap_host,
+                'binding':json_digest(profile.model_dump(mode='json')),'send_cost_aed':profile.send_cost_aed,'read_cost_aed':profile.read_cost_aed}
+            try:
+                release,_=MailboxPermissions(runs.repo).require_release(profile,settings.release_id)
+                result['mail_account'].update(status='current',expires_at=release['expires_at'])
+            except (ValueError,KeyError,PermissionError) as exc:result['mail_account'].update(status='blocked',reason=str(exc))
+        for run in result['runs']:
+            native=runs._row(case_id,supplier_id,run['id'])
+            run['processing_permissions']=ProviderDataPermissions(runs.repo).engagement_view(native,model.binding_id)
+            run['mailbox_permissions']=runs.db.fetch_all('''SELECT id,expires_at,revoked_at,max_operations,max_cost_aed,
+                (SELECT count(*) FROM mailbox_operations o WHERE o.permission_id=p.id) AS operations
+                FROM mailbox_run_permissions p WHERE run_id=? ORDER BY rowid DESC LIMIT 101''',(run['id'],))
+            if len(run['mailbox_permissions'])>100:raise ValueError('The complete retained mail-permission display bound is exceeded')
         return result
 
     @app.post('/api/cases/{case_id}/engage/{supplier_id}/runs', status_code=201)
     def start(case_id: str, supplier_id: str, payload: EngagementMandate, request: Request):
         return store(request).start(case_id, supplier_id, payload)
+
+    @app.post('/api/cases/{case_id}/engage/{supplier_id}/runs/{run_id}/processing-permission',status_code=201)
+    def approve_processing(case_id:str,supplier_id:str,run_id:str,payload:EngagementProcessingInput,request:Request):
+        runs=store(request)
+        return ProviderDataPermissions(runs.repo).approve_engagement(case_id,supplier_id,run_id,payload,
+            provider_binding=app.state.flow.model.binding_id,approved_by=request.state.principal.id)
+
+    @app.post('/api/cases/{case_id}/engage/{supplier_id}/runs/{run_id}/processing-permissions/{approval_id}/revoke')
+    def revoke_processing(case_id:str,supplier_id:str,run_id:str,approval_id:str,request:Request):
+        runs=store(request)
+        runs._row(case_id,supplier_id,run_id)
+        if not runs.db.fetch_one('SELECT id FROM engagement_processing_permissions WHERE id=? AND run_id=?',(approval_id,run_id)):
+            raise KeyError('AI processing permission not found in this supplier conversation')
+        ProviderDataPermissions(runs.repo).revoke_engagement(approval_id,request.state.principal.id)
+        return {'id':approval_id,'status':'revoked'}
 
     @app.post('/api/cases/{case_id}/engage/{supplier_id}/runs/{run_id}/mailbox-permission',status_code=201)
     def approve_mail_use(case_id:str,supplier_id:str,run_id:str,payload:MailboxRunPermission,request:Request):

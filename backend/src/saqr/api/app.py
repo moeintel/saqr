@@ -276,7 +276,7 @@ def create_app(
         match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
         if match:
             case_id, suffix = match.group(1), match.group(2) or ""
-            if re.fullmatch(r'engage/[^/]+/runs/[^/]+/mailbox-permission(?:s/[^/]+/revoke)?',suffix) and method!='GET':
+            if re.fullmatch(r'engage/[^/]+/runs/[^/]+/(?:mailbox|processing)-permission(?:s/[^/]+/revoke)?',suffix) and method!='GET':
                 return 'data:approve',case_id
             if re.fullmatch(r'engage/[^/]+/runs(?:/[^/]+/control)?', suffix) and method != 'GET':
                 return 'case:control', case_id

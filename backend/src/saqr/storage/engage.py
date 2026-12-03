@@ -35,6 +35,7 @@ def inbox(repository, writable, *, data_class, folder, q, limit, cursor):
     filters = dict(data_class=data_class, folder=folder, q=query, limit=limit)
     fixture = data_class == "fixture"
     pending = 0
+    conversation_attention = 0
     items = []
     ids = sorted(repository.allowed_case_ids or ())
     # Avoid a database variable limit and keep case/access predicates inside the read.
@@ -62,15 +63,22 @@ def inbox(repository, writable, *, data_class, folder, q, limit, cursor):
                 SELECT d.case_id,d.supplier_id,d.id,d.updated_at,NULL,NULL,NULL,'draft',NULL,0
                 FROM generation_drafts d JOIN suppliers_in_scope s USING(case_id,supplier_id)
                 WHERE d.surface IN ('rfq','clarification') AND d.status='proposed' AND d.applied_at IS NULL
+                UNION ALL
+                SELECT r.case_id,r.supplier_id,r.id,r.updated_at,'Controlled conversation',NULL,
+                       CASE WHEN r.status='paused' AND NOT EXISTS(SELECT 1 FROM engagement_turns t WHERE t.run_id=r.id)
+                           THEN 'setup_required' ELSE r.status END,'engagement',r.reason,3
+                FROM engagement_runs r JOIN suppliers_in_scope s USING(case_id,supplier_id)
             ), latest AS (
                 SELECT *,row_number() OVER (PARTITION BY case_id,supplier_id ORDER BY at DESC,priority DESC,id DESC) AS position,
                     sum(CASE WHEN direction='inbound' AND status='needs_review' THEN 1 ELSE 0 END)
                         OVER (PARTITION BY case_id,supplier_id) AS pending,
                     max(kind='quotation') OVER (PARTITION BY case_id,supplier_id) AS has_quote,
-                    max(kind='draft') OVER (PARTITION BY case_id,supplier_id) AS has_draft
+                    max(kind='draft') OVER (PARTITION BY case_id,supplier_id) AS has_draft,
+                    max(kind='engagement' AND status IN ('needs_recheck','escalated','setup_required'))
+                        OVER (PARTITION BY case_id,supplier_id) AS engagement_attention
                 FROM activity
             )
-            SELECT s.*,a.at,a.subject,a.kind,a.pending,a.has_quote,a.has_draft,
+            SELECT s.*,a.at,a.subject,a.kind,a.pending,a.has_quote,a.has_draft,a.engagement_attention,
                    substr(a.body,1,240) AS preview,
                    EXISTS (SELECT 1 FROM activity b WHERE b.case_id=s.case_id
                      AND b.supplier_id=s.supplier_id AND b.id=?) AS matches
@@ -99,9 +107,10 @@ def inbox(repository, writable, *, data_class, folder, q, limit, cursor):
         # Without a website retain the native case-specific supplier record.
         for row in rows:
             pending += row["pending"]
+            conversation_attention += row['engagement_attention']
             visible = {
                 "inbox": True, "review": row["pending"] > 0,
-                "action": row["pending"] > 0 or bool(row["has_draft"]),
+                "action": row["pending"] > 0 or bool(row["has_draft"]) or bool(row['engagement_attention']),
                 "quotations": bool(row["has_quote"]), "drafts": bool(row["has_draft"]),
             }[folder]
             if not visible:
@@ -125,6 +134,7 @@ def inbox(repository, writable, *, data_class, folder, q, limit, cursor):
                 "case_reference": case_reference, "sort_time": offer["created_at"] if offer else row["at"],
                 "subject": row["subject"], "preview": row["preview"], "latest_kind": row["kind"],
                 "pending": row["pending"], "has_draft": bool(row["has_draft"]),
+                "engagement_attention":bool(row['engagement_attention']),
                 "can_write": row["case_id"] in writable and row["status"] != "stopped",
                 **({"offer": offer} if offer else {}),
             })
@@ -145,7 +155,7 @@ def inbox(repository, writable, *, data_class, folder, q, limit, cursor):
                     "quoted_total_basis": prior.get("quoted_total_basis", "unknown"),
                 }
     return dict(as_of=as_of, data_class=data_class, filters=filters,
-                counts={"replies_needing_review": pending}, items=page, total=len(items), next_cursor=next_cursor)
+                counts={"replies_needing_review": pending,"conversations_needing_attention":conversation_attention}, items=page, total=len(items), next_cursor=next_cursor)
 
 
 def thread(repository, case_id, supplier_id, *, can_write):

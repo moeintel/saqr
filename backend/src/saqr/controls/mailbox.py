@@ -80,6 +80,8 @@ class MailboxPermissions:
             if old:
                 if old['run_id']!=run_id or read_json(old['approval_json'])!=raw:raise ValueError('This mail permission request belongs to different approved inputs')
                 return {'id':old['id']}
+            if con.execute('SELECT count(*) FROM mailbox_run_permissions WHERE run_id=?',(run_id,)).fetchone()[0]>=100:
+                raise ValueError('This conversation has reached its complete retained mail-permission bound')
             ident=new_id('mail_permission')
             con.execute('''INSERT INTO mailbox_run_permissions(id,run_id,release_id,profile_digest,plan_digest,approved_by,request_key,approval_json,max_operations,max_cost_aed,expires_at,created_at)
                            VALUES (?,?,?,?,?,?,?,?,?,?,?,?)''',
@@ -87,16 +89,17 @@ class MailboxPermissions:
             self.repo._audit(con,case_id,actor,'mailbox_run_source_use_approved',{'run_id':run_id,'permission_id':ident,'plan_digest':run['plan_digest'],'profile_digest':binding})
         return {'id':ident}
 
-    def require_run(self, run_id):
+    def require_run(self, run_id, *, for_approval=False):
         from saqr.workflows.engagement import mandate_actor,material_context
         run=self.db.fetch_one('SELECT * FROM engagement_runs WHERE id=?',(run_id,))
         if not run:raise KeyError('The finite native mail conversation is unavailable')
         self.repo.require_supplier(run['case_id'],run['supplier_id'])
         mandate_actor(self.repo,run)
-        RuntimeControl(self.db).require_accepting()
+        if not for_approval:RuntimeControl(self.db).require_accepting()
         plan=read_json(run['plan_json'])
         if plan.get('delivery_mode','sandbox')!='approved_mailbox':raise PermissionError('This conversation authorizes sandbox delivery only')
-        if run['status'] not in {'queued','waiting','planning'} or now()>=datetime.fromisoformat(plan['deadline']):raise PermissionError('The original conversation is paused, finished or expired')
+        states={'queued','waiting','planning','paused','escalated'} if for_approval else {'queued','waiting','planning'}
+        if run['status'] not in states or now()>=datetime.fromisoformat(plan['deadline']):raise PermissionError('The original conversation is paused, finished or expired')
         if run['material_context']!=material_context(self.repo,run['case_id'],run['supplier_id']):raise PermissionError('Current case terms require Qualification and Comparison recheck')
         settings=active_mailbox(self.db)
         if not settings.enabled or settings.provider!='smtp_imap' or settings.profile is None:raise PermissionError('Live mail remains disabled in the current native configuration')

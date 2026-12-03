@@ -1723,7 +1723,7 @@ function updateEngageCount(count) {
   const badge=$('engage-nav-count');
   badge.hidden=!count;
   badge.textContent=count||'';
-  badge.setAttribute('aria-label',`${count||0} replies need review`);
+  badge.setAttribute('aria-label',`${count||0} reply or conversation alerts need review`);
 }
 async function navigateAiSetup(destination) {
   const id=state.current?.id;if(!id)return;

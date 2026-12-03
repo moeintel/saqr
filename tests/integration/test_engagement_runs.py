@@ -89,6 +89,8 @@ def test_changed_terms_need_original_review_and_current_qualification_comparison
     replay.responses['clarification'] = selection('terms_changed', None, [0])
     assert runs.step(cid, sid, ident)['status'] == 'needs_recheck'
     row = current(runs, cid, sid)
+    with pytest.raises(ValueError,match='pausing cannot clear'):
+        runs.control(cid,sid,ident,EngagementControl(expected_version=row['version'],action='pause',reason='Attempt to bypass the current changed-term recheck'))
     command = EngagementControl(expected_version=row['version'], action='recheck', reason='Reviewed original supplier terms', approve_current_context=True)
     with pytest.raises(ValueError, match='Review the original replies'):
         runs.control(cid, sid, ident, command)

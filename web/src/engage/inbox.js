@@ -3,11 +3,11 @@ import {escapeHtml as e} from '../comparisons/table.js';
 import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer, populateReplyOffer, replyReviewStatus, populateReplyInterpretation} from '../cases/reply-offer.js';
 import {quotedTotalChange} from '../cases/quotation-revision.js';
 import {supplierThreadParams} from './thread-link.js';
-import {renderEngagement,addEngagementPosition,engagementPayload} from './mandate.js';
+import {renderEngagement,addEngagementPosition,engagementPayload,engagementPermissionPayload} from './mandate.js';
 
 export const folders = {action:'Needs action', inbox:'All threads', quotations:'Quotations', review:'Needs review', drafts:'Drafts'};
 const supportedFolder = value => Object.hasOwn(folders, value);
-const names = {quotation:'Quotation recorded', draft:'Proposed wording', message:'Correspondence'};
+const names = {quotation:'Quotation recorded', draft:'Proposed wording', message:'Correspondence',engagement:'Conversation needs buyer review'};
 const fullTime = new Intl.DateTimeFormat('en-AE',{dateStyle:'medium',timeStyle:'short'});
 const shortDate = new Intl.DateTimeFormat('en-AE',{day:'numeric',month:'short'});
 const shortTime = new Intl.DateTimeFormat('en-AE',{hour:'numeric',minute:'2-digit'});
@@ -32,7 +32,7 @@ function renderList(items, group, selected) {
   return groupEngageThreads(items,group).map(({label,items:rows})=>`
     <section class="engage-group"><h3>${e(label)}</h3>
     ${rows.map(row=>{
-      const next = row.pending?'Review supplier reply':row.has_draft?'Continue unsent draft':row.subject||names[row.latest_kind];
+      const next = row.pending?'Review supplier reply':row.engagement_attention?'Review conversation controls':row.has_draft?'Continue unsent draft':row.subject||names[row.latest_kind];
       return `<button type="button" class="engage-thread" data-thread="${e(row.id)}" aria-current="${row.id===selected}">
         <span class="engage-avatar" aria-hidden="true">${e(initials(row.supplier_name))}</span><span class="engage-thread-copy">
         <span class="engage-row"><strong>${e(group==='case'?row.supplier_name:row.case_title)}</strong><time title="${e(time(row.sort_time))}">${e(listTime(row.sort_time))}</time></span>
@@ -274,7 +274,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       current.items=[...rows.values()];
       current.cursor=result.next_cursor;
       current.total=result.total;
-      onCount(result.counts.replies_needing_review);
+      onCount(result.counts.replies_needing_review+(result.counts.conversations_needing_attention||0));
       if (current.folder==='quotations') {
         current.selected=null;
         paintList();
@@ -455,6 +455,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       return;
     }
     if(button.dataset.engagementStep) return engagementAction(button);
+    if(button.dataset.engagementRevoke) return engagementAction(button);
     if(button.matches('[data-prepare-reply-offer],[data-new-reply-offer-review]')) return prepareReplyOffer(button);
     const {thread,review:reviewId,localFolder,editDraft}=button.dataset;
     if (thread) return select(view.items.find(row=>row.id===thread));
@@ -491,7 +492,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
   });
   root.addEventListener('input',event=>{
     if (!view) return;
-    if (!event.target.matches('.engage-search')) {if(event.target.closest('#engage-compose,#engage-review,#engage-mandate,[data-engagement-control]'))dirty(true);return;}
+    if (!event.target.matches('.engage-search')) {if(event.target.closest('#engage-compose,#engage-review,#engage-mandate,[data-engagement-control],[data-engagement-permission]'))dirty(true);return;}
     clearTimeout(searchTimer);
     const query=event.target.value.trim();
     searchTimer=setTimeout(()=>{
@@ -502,7 +503,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
     },220);
   });
   root.addEventListener('submit',async event=>{
-    if(view && (event.target.id==='engage-mandate'||event.target.dataset?.engagementControl)) {
+    if(view && (event.target.id==='engage-mandate'||event.target.dataset?.engagementControl||event.target.dataset?.engagementPermission)) {
       event.preventDefault();
       return engagementAction(event.target,event.submitter);
     }
@@ -582,14 +583,24 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       } else if(element.dataset.engagementControl) {
         const values=Object.fromEntries(new FormData(element));
         payload={expected_version:Number(element.dataset.version),action:submitter.value,reason:values.reason,approve_current_context:Boolean(values.approve_current_context)};
+      } else if(element.dataset.engagementPermission) {
+        const run=thread.engagement.runs.find(r=>r.id===element.dataset.run);
+        payload=engagementPermissionPayload(element,thread.engagement,run,'pending');
+        const digest=JSON.stringify(payload);
+        if(element.dataset.inputs!==digest){element.dataset.inputs=digest;element.dataset.requestKey=crypto.randomUUID();}
+        payload.request_key=element.dataset.requestKey;
       }
       busy(true);
       controls.forEach(c=>{c.disabled=true;});
       if(element.id==='engage-mandate') {
         const created=await api.startEngagement(thread.case_id,thread.supplier_id,payload);
-        await api.stepEngagement(thread.case_id,thread.supplier_id,created.id);
+        if(!payload.start_paused)await api.stepEngagement(thread.case_id,thread.supplier_id,created.id);
       } else if(element.dataset.engagementControl) {
         await api.controlEngagement(thread.case_id,thread.supplier_id,element.dataset.engagementControl,payload);
+      } else if(element.dataset.engagementPermission) {
+        await api.approveEngagementPermission(thread.case_id,thread.supplier_id,element.dataset.run,element.dataset.engagementPermission,payload);
+      } else if(element.dataset.engagementRevoke) {
+        await api.revokeEngagementPermission(thread.case_id,thread.supplier_id,element.dataset.run,element.dataset.engagementRevoke,element.dataset.approval);
       } else {
         await api.stepEngagement(thread.case_id,thread.supplier_id,element.dataset.engagementStep);
       }

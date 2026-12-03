@@ -236,12 +236,12 @@ class AccountedModelService:
     def commercial_source_selection(self):
         return getattr(self._provider,'commercial_source_selection',False) is True
 
-    def record_outcome(self, case_id, data, status, error=None):
+    def record_outcome(self, case_id, data, status, error=None, *, connection=None):
         """Retain a local accounting fault even if its durable marker cannot be saved."""
         from saqr.model_service.receipts import AccountingUnavailable
         from saqr.storage.model_usage import record_outcome
         try:
-            return record_outcome(self.repository, case_id, data, status, error)
+            return record_outcome(self.repository, case_id, data, status, error,connection=connection)
         except Exception as exc:
             self._fault = exc
             if isinstance(exc, AccountingUnavailable):
