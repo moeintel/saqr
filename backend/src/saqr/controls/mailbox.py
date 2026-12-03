@@ -29,6 +29,31 @@ class MailboxPermissions:
             raise PermissionError('Current native mail release, Data Owner and case permissions are required')
         return principal
 
+    def snapshot(self):
+        """Workspace-admin projection of saved profiles; never return a secret value."""
+        import os
+        settings=active_mailbox(self.db)
+        rows=self.db.fetch_all('SELECT * FROM mailbox_releases ORDER BY rowid DESC LIMIT 1001')
+        if len(rows)>1000:raise ValueError('The complete retained mail profile history exceeds its native bound')
+        receipts=[]
+        for row in rows:
+            item={k:row[k] for k in ('id','profile_digest','expires_at','revoked_at','created_at')}
+            item['profile']=read_json(row['profile_json'])
+            try:
+                if row['revoked_at']:raise PermissionError('This approval was revoked; review a new profile before future account use')
+                from pydantic import ValidationError
+                try:self.require_release(item['profile'],row['id'])
+                except ValidationError:raise ValueError('This saved profile uses an older account format; its original approval is preserved, and a new reviewed profile is required') from None
+                item['status']='current'
+            except (ValueError,KeyError,PermissionError) as exc:item.update(status='blocked',reason=str(exc))
+            receipts.append(item)
+        current=next((r for r in receipts if r['id']==settings.release_id and r['status']=='current' and settings.profile
+                      and r['profile']==settings.profile.model_dump(mode='json')),None)
+        return {'provider':settings.provider,'enabled':settings.enabled,'configured':bool(settings.profile and settings.enabled),
+                'active':bool(settings.enabled and current),'credential_configured':bool(settings.profile and os.getenv(settings.profile.password_env)),
+                'release_id':settings.release_id,'profile':settings.profile.model_dump(mode='json') if settings.profile else None,'releases':receipts,
+                'notice':'Account configuration grants no case access, recipient disclosure or supplier action. Each finite conversation needs its own current source/use permission.'}
+
     def approve_release(self, payload, actor):
         self._actor(actor,('release:activate','data:approve'))
         profile=payload.profile.model_dump(mode='json');binding=json_digest(profile)
@@ -41,6 +66,8 @@ class MailboxPermissions:
             if old:
                 if read_json(old['approval_json'])!=raw:raise ValueError('This mail release request belongs to different reviewed inputs')
                 return {'id':old['id'],'profile_digest':binding}
+            if con.execute('SELECT count(*) FROM mailbox_releases').fetchone()[0]>=1000:
+                raise ValueError('The complete retained mail profile history bound is reached')
             ident=new_id('mail_release')
             con.execute('INSERT INTO mailbox_releases(id,request_key,profile_digest,profile_json,approved_by,approval_json,expires_at,created_at) VALUES (?,?,?,?,?,?,?,?)',
                         (ident,payload.request_key,binding,json_text(profile),actor,json_text(raw),payload.expires_at.astimezone(UTC).isoformat(),utc_now()))

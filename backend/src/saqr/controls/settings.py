@@ -172,10 +172,14 @@ class SettingsService:
         ]
 
     def create_draft(
-        self, principal_id: str, config: OperatingConfigInput, reason: str
+        self, principal_id: str, config: OperatingConfigInput, reason: str, *, expected_active_id=None
     ) -> dict[str, Any]:
         config_id = new_id("config")
         with self.database.transaction() as connection:
+            if expected_active_id is not None:
+                active=connection.execute("SELECT id FROM operating_config_versions WHERE status='active' ORDER BY version DESC LIMIT 1").fetchone()
+                if not active or active['id']!=expected_active_id:
+                    raise ValueError('The active configuration changed; refresh and review a new draft')
             row = connection.execute(
                 "SELECT COALESCE(MAX(version),0)+1 AS version FROM operating_config_versions"
             ).fetchone()

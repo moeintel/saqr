@@ -18,14 +18,14 @@ from saqr.integrations.mailbox.smtp_imap import SMTPIMAPMailbox, incoming, messa
 
 
 PROFILE = dict(smtp_host='smtp.example.test',smtp_port=587,smtp_tls='starttls',imap_host='imap.example.test',
-               sender='buyer@example.test',username='fixture-account',password_env='SAQR_TEST_MAIL_PASSWORD',
+               sender='buyer@example.test',username='fixture-account',password_env='SAQR_MAILBOX_TEST_PASSWORD',
                inbox_folder='Approved Inbox',sent_folder='Sent Mail',send_cost_aed='0.01',read_cost_aed='0.001')
 PAYLOAD = {'to':'supplier@example.test','subject':'Complete quotation request · résumé','body':'Please confirm the exact conditions.\nNo commitment is made.','data_label':'fixture'}
 SAVED = {'payload':PAYLOAD,'created_at':'2026-12-03T00:00:00+00:00'}
 
 
 def transport(monkeypatch, *, append_ok=True, refuse=False):
-    monkeypatch.setenv('SAQR_TEST_MAIL_PASSWORD','fixture-only-password')
+    monkeypatch.setenv('SAQR_MAILBOX_TEST_PASSWORD','fixture-only-password')
     state = SimpleNamespace(events=[],sent=[],copies={},inbox={},uids=None,append_ok=append_ok,refuse=refuse,contexts=[],searches=[])
     class Sock:
         def settimeout(self,value): assert 0<value<=20

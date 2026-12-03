@@ -7,6 +7,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from saqr.controls.budget import operating_amount
 from saqr.contracts.market_feed import zoned_timestamp
 
+MAILBOX_SECRET_REFERENCE=r'^SAQR_MAILBOX_[A-Z0-9_]{1,72}$'
+
 
 def mail_address(value):
     if not isinstance(value, str) or not re.fullmatch(r'[A-Za-z0-9.!#$%&\x27*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}', value):
@@ -24,7 +26,7 @@ class MailboxProfile(BaseModel):
     imap_port: Literal[993] = 993
     sender: str = Field(max_length=254)
     username: str = Field(min_length=1, max_length=254)
-    password_env: str = Field(pattern=r'^SAQR_[A-Z0-9_]{1,80}$')
+    password_env: str = Field(pattern=MAILBOX_SECRET_REFERENCE)
     inbox_folder: str = Field(min_length=1, max_length=100)
     sent_folder: str = Field(min_length=1, max_length=100)
     send_cost_aed: str | None = Field(default=None, strict=True, max_length=100)
@@ -33,6 +35,13 @@ class MailboxProfile(BaseModel):
     max_message_bytes: int = Field(default=262144, strict=True, ge=1024, le=262144)
 
     _address = field_validator('sender')(mail_address)
+
+    @field_validator('password_env',mode='before')
+    @classmethod
+    def mailbox_secret_reference(cls,value):
+        if not isinstance(value,str) or not re.fullmatch(MAILBOX_SECRET_REFERENCE,value):
+            raise ValueError('Use a mailbox secret reference such as SAQR_MAILBOX_ACCOUNT_PASSWORD, with uppercase letters, digits and underscores')
+        return value
 
     @field_validator('smtp_host','imap_host')
     @classmethod
@@ -105,3 +114,10 @@ class MailboxRunPermission(MailboxApproval):
     def exact(cls,value):
         operating_amount(value,common=True)
         return value
+
+
+class MailboxConfigurationDraft(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    expected_config_id: str = Field(min_length=1,max_length=100)
+    release_id: str | None = Field(default=None,min_length=1,max_length=100)
+    reason: str = Field(min_length=10,max_length=2000)

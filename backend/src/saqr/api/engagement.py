@@ -3,7 +3,7 @@ from fastapi import Request, Response
 import hashlib
 
 from saqr.contracts.engagement import EngagementControl, EngagementMandate, EngagementProcessingInput
-from saqr.contracts.mailbox import MailboxRelease, MailboxRunPermission
+from saqr.contracts.mailbox import MailboxProfile,MailboxRelease, MailboxRunPermission,MailboxConfigurationDraft,MailboxSettings
 from saqr.controls.mailbox import MailboxPermissions
 from saqr.controls.provider_data import ProviderDataPermissions
 from saqr.workflows.case_flow import CaseFlow
@@ -15,6 +15,29 @@ def install_engagement_routes(app):
         actor = request.state.principal
         repository = app.state.repository.scoped(app.state.access.allowed_case_ids(actor, 'case:view'))
         return EngagementRuns(CaseFlow(repository, model=app.state.flow.model, mailbox=app.state.mailbox))
+
+    @app.post('/api/settings/mailbox/preview')
+    def preview_mail_profile(payload:MailboxProfile,request:Request):
+        from saqr.storage.database import json_digest
+        profile=payload.model_dump(mode='json')
+        return {'profile':profile,'binding':json_digest(profile),'notice':'Validation only. No account connection, permission or configuration change was made.'}
+
+    @app.post('/api/settings/mailbox/configurations',status_code=201)
+    def draft_mail_configuration(payload:MailboxConfigurationDraft,request:Request):
+        from copy import deepcopy
+        from saqr.contracts.schemas import OperatingConfigInput
+        from saqr.storage.database import read_json
+        current=app.state.settings.configuration(payload.expected_config_id)
+        if current['status']!='active':raise ValueError('Refresh and review the current active configuration first')
+        mailbox=MailboxSettings()
+        if payload.release_id:
+            row=app.state.repository.database.fetch_one('SELECT profile_json FROM mailbox_releases WHERE id=?',(payload.release_id,))
+            if not row:raise KeyError('The reviewed mail profile approval is unavailable')
+            _,profile=MailboxPermissions(app.state.repository).require_release(read_json(row['profile_json']),payload.release_id)
+            mailbox=MailboxSettings(provider='smtp_imap',enabled=True,profile=profile,release_id=payload.release_id)
+        config=deepcopy(current['config'])
+        config['integrations']['mailbox']=mailbox.model_dump(mode='json')
+        return app.state.settings.create_draft(request.state.principal.id,OperatingConfigInput.model_validate(config),payload.reason,expected_active_id=payload.expected_config_id)
 
     @app.post('/api/settings/mailbox/releases',status_code=201)
     def approve_mail_release(payload:MailboxRelease,request:Request):

@@ -77,6 +77,13 @@ export function configurationPayload(values, base = {}) {
     },
   };
 }
+
+export function mailboxProfilePayload(values) {
+  return {provider:'smtp_imap',smtp_host:values.smtp_host,smtp_tls:values.smtp_tls,smtp_port:values.smtp_tls==='implicit'?465:587,
+    imap_host:values.imap_host,imap_port:993,sender:values.sender,username:values.username,password_env:values.password_env,
+    inbox_folder:values.inbox_folder,sent_folder:values.sent_folder,send_cost_aed:values.send_cost_aed,read_cost_aed:values.read_cost_aed,
+    timeout_seconds:Number(values.timeout_seconds),max_message_bytes:Number(values.max_message_bytes)};
+}
 export function collectionJobPayload(values, index, requestKey) {
   const config=index?.configuration||{};
   const source=index?.profiles?.find(p=>p.id===values.source_id&&p.permission==='permitted');

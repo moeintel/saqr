@@ -1,0 +1,53 @@
+{
+  "recorded_at_madrid": "2026-12-03T02:20:58.317334+01:00",
+  "state": "isolated implementation checkpoint; not a main merge, live activation or final submission signoff",
+  "base_main": "b5bc7e7fc863e43c021a077bc4d97d21e2cf563f",
+  "before": "Connected services hardcoded the mailbox as sandbox and offered no complete native account-profile preparation path.",
+  "after": [
+    "Existing Settings now prepares a typed account profile, obtains a server-derived exact binding, shows complete before/after review and records explicit finite Data Owner/Release Owner source/use approval; revocation preserves all originals.",
+    "A separate mailbox-only configuration draft reuses native Operator validation and Release Owner activation. Native optimistic active-version checks reject a stale draft; other effective settings pass through the existing configuration schema unchanged.",
+    "Settings projects actual native mailbox profile, approval state and secret-availability boolean, without returning a secret value or inferring case/recipient permission.",
+    "Account credentials use only the SAQR_MAILBOX_ namespace, excluding model/identity secrets. The profile screen accepts references only; unknown fees do not become zero.",
+    "Browser audit fixed Settings opening during a post-save refresh, preserved profile fields when returning from review, retained explicit renewed source/use confirmation and replaced raw saved-profile validator dumps with plain status wording."
+  ],
+  "checks": [
+    {
+      "result": "45 passed; one dependency warning",
+      "scope": "mail setup, native role/CSRF boundaries, profile release/current access, SMTP/IMAP fixture transports, processing permission and existing Settings regressions",
+      "evidence": "mailbox-settings-checkpoint-verified.log"
+    },
+    {
+      "result": "5 passed",
+      "scope": "final plain-language history projection after removing raw validator errors from saved profile status",
+      "evidence": "mailbox-settings-history-copy.log"
+    },
+    {
+      "result": "1472 passed; zero failures",
+      "scope": "complete frontend suite",
+      "evidence": "mailbox-settings-final-tests.log"
+    },
+    {
+      "result": "passed",
+      "scope": "npm run check and npm run build",
+      "evidence": "mailbox-settings-final-check.log; mailbox-settings-final-build.log"
+    },
+    {
+      "result": "actual app setup/revocation trial passed; four layout modes checked; no page errors",
+      "scope": "fictional profile only; complete before/after review, explicit approval, separate draft/validation/activation/revocation, restored disabled sandbox, secret namespace rejection, edit preservation and final-source plain history",
+      "evidence": "MAILBOX_SETTINGS_APP_CHECK.json; mailbox-settings-*.png"
+    },
+    {
+      "result": "12 protected hashes exact",
+      "scope": "canonical proposal and locks, frozen protocol, role/financial contracts, AGENTS, brand and original scope/retrieval/rerank defaults"
+    }
+  ],
+  "remaining": [
+    "Complete supported MIME/email-source handling through existing case document/source review, with all original clauses and bytes retained. Unsupported or ambiguous material must remain visible and held.",
+    "Implement explicit native reconciliation of uncertain mail submissions under current finite permission and original accounting. Current external reconcile path still returns an uncertainty hold; no automatic resend or allowance reset is authorized.",
+    "Audit complete permitted conversation and negotiation behavior against exact locked decisions 18/19, including changed-term source review and Qualification/Comparison rechecks; finish actual-app mail/feed/trend and remaining negative/recovery cases.",
+    "Synchronize implementation status, architecture, runbook, Settings/native guides and the semantically reviewed journey map. The earlier complete backend run has four journey-map hash/anchor review failures and is not final-source signoff.",
+    "Run every required check on final source; fetch and merge verified scope to latest main, confirm the tested implementation is present, update the external HTML and submission handoff links."
+  ],
+  "boundaries": "One case, four roles/five capabilities, shared replaceable Model Service, ACC, deterministic controls and final buyer authority remain. No canonical proposal, original lock, frozen method, PDF, private user runtime, live supplier message, real account connection, purchase or GPU execution was changed or performed. All account trials used isolated fictional data and restored disabled sandbox mail.",
+  "claim_limit": "Software tests, injected transports and AI self-audit establish implementation behavior only; no human review, provider agreement, independent accuracy, real supplier outcome, negotiated saving or production readiness is claimed."
+}

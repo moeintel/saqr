@@ -259,6 +259,8 @@ def create_app(
             return ('index:read' if method == 'GET' else 'collection:operate'), None
         if path.startswith('/api/settings/mailbox/releases'):
             return 'release:activate',None
+        if path=='/api/settings/mailbox/preview':return 'administration:read',None
+        if path=='/api/settings/mailbox/configurations':return 'config:draft',None
         if path == "/api/settings/configurations":
             return (
                 "config:draft" if method == "POST" else "administration:read",
@@ -761,6 +763,7 @@ def create_app(
         return settings.reset_preferences(request.state.principal.id)
 
     def administration_snapshot(principal: Principal) -> dict[str, Any]:
+        from saqr.controls.mailbox import MailboxPermissions,active_mailbox
         configurations = settings.configurations(principal.id)
         visible_case_ids = access.allowed_case_ids(principal, "case:view")
         people = []
@@ -824,15 +827,11 @@ def create_app(
                     "credential_configured": False,
                     "active": type(flow.search).__name__ != "DisabledSearchAdapter",
                 },
-                "mailbox": {
-                    "provider": "sandbox",
-                    "credential_configured": False,
-                    "active": False,
-                },
+                "mailbox": MailboxPermissions(repository).snapshot(),
             },
             "operations": {
                 "active_sessions": int(active_sessions),
-                "mailbox": "sandbox",
+                "mailbox": active_mailbox(database).provider,
                 "external_actions": "disabled",
                 "research_categories": catalogue.names(),
                 "recovery_permission": "operator_only",

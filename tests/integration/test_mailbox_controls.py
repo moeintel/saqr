@@ -16,7 +16,7 @@ from saqr.workflows.engagement import EngagementRuns
 from saqr.contracts.engagement import NON_COMMITMENT
 
 PROFILE=dict(smtp_host='smtp.example.test',smtp_port=587,smtp_tls='starttls',imap_host='imap.example.test',
-    sender='buyer@example.test',username='fixture-account',password_env='SAQR_TEST_MAIL_PASSWORD',
+    sender='buyer@example.test',username='fixture-account',password_env='SAQR_MAILBOX_TEST_PASSWORD',
     inbox_folder='INBOX',sent_folder='Sent Mail',send_cost_aed='0.02',read_cost_aed='0.01')
 
 
