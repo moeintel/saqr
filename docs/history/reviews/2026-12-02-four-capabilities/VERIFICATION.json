@@ -1,0 +1,85 @@
+{
+  "recorded_at_utc": "2026-12-03T04:56:45.726699+00:00",
+  "status": "Merged implementation; full software checks and controlled native app trials verified",
+  "scope": "Locked decisions 18,19,27,28 within the existing architecture; implementation evidence only, not independent research or live-service acceptance.",
+  "implementation_merge": {
+    "pull_request": "https://github.com/moeintel/saqr/pull/182",
+    "main_commit": "a09a38cd2ca34a52c95414c3ebd140eafcec5ef5",
+    "merged_at_utc": "2026-12-03T04:55:16Z",
+    "tested_head": "937db58de5c2948d8f982b362b0f988add96b940",
+    "tested_code_checkpoint": "c30587fcae11316be01511c34f458f1cf81b06fb",
+    "source_tree_identical_to_tested_head": true
+  },
+  "checks": {
+    "checked_at_utc": "2026-12-03T04:54:44.294882+00:00",
+    "source_head": "937db58de5c2948d8f982b362b0f988add96b940",
+    "tested_code_checkpoint": "c30587fcae11316be01511c34f458f1cf81b06fb",
+    "backend_exit_code": 0,
+    "backend_passed": 4897,
+    "backend_skipped": 2,
+    "backend_warnings": 3,
+    "frontend_exit_code": 0,
+    "frontend_passed": 1479,
+    "syntax_and_build_passed": true,
+    "focused_regression_passed": 88,
+    "whole_source_pins_exact": 1246,
+    "log_hashes": {
+      "final-four-backend-all-r3-2026-12-03.log": "36cca06930fff92ffea2d400916593f0b48d8928a582c305973c03e71f9fe2b5",
+      "final-four-web-tests-r4.log": "b896d6bc0aa287e91254755bda2edb643100d4965d2f95bb904b45a1e3b5955e",
+      "final-four-web-check-r4.log": "2487def0d3ad46f98f9740b68247c2e0704645ad404b87eaf1cd8060bd0a7278",
+      "final-four-web-build-r4.log": "be2cbbec923d61a2e34251398fb8dbb40826b221a53ec21d7091bd7190053d04",
+      "final-worker-mail-regression-r3.log": "4ee62fec0b5fbb54e054436734c8b0ef6e4f40b693d123a20237ee6bfd514831"
+    },
+    "skips": "Two inapplicable preparation/display-title derivative combinations; not counted as passes",
+    "prior_failures": "r1 test select descriptor limit and r2 stale lost-claim worker result preserved separately; corrected; not relabelled as successful runs"
+  },
+  "source_identity": {
+    "tracked_application_dependency_configuration_test_script_files": 1246,
+    "sha256_of_sorted_path_hash_map": "46d62bd0f72e345f6584371e13873374e45859c4584e28107f533f61777bc51c",
+    "protected_originals_exact": 12,
+    "role_contract": "Four roles; five independent capabilities; exact preserved source",
+    "original_dirty_desktop_checkout": "Not modified by this work; a separate clean source/hand-off is selected"
+  },
+  "actual_app_evidence": [
+    "EXECUTION_2026-12-03_FINAL_APP.json",
+    "EXECUTION_2026-12-03_MAIL_SETUP.json",
+    "EXECUTION_2026-12-03_MAIL_RECOVERY.json",
+    "EXECUTION_2026-12-03_MIME.json",
+    "EXECUTION_2026-12-03_PRICING_APP.json",
+    "EXECUTION_2026-12-03_NATIVE_STATUS.json",
+    "EXECUTION_2026-12-03_WORKER_APP.json"
+  ],
+  "observed_behavior": [
+    "Finite same-case approval, exact covered messages/questions, original message/model/mail/time/cost limits, current permissions and buyer intervention.",
+    "Changed terms held for original review and renewed Qualification/Comparison before separate resume; reviewed history can remain context.",
+    "Concurrent native requests reserve one planning attempt/intent. A lost sandbox claim produces no synthetic delivery result. Actual worker advancement makes two covered requests, holds a new material revision and permits native takeover.",
+    "Unknown delivery keeps original accounting; explicit current-permission sent-copy recovery never resends. Conservative MIME and exact attachment review/import preserve unknowns.",
+    "Reviewed finite JSON/CSV benchmark capture and source-linked F47/F48/F50 records support exact comparable historical changes and peer gaps, with mismatches/unknown dates and financial-authority limits explicit.",
+    "Native guides/current status and relevant desktop screens checked in expanded/collapsed sidebar modes; current proposal status link is outside the preserved manuscript/reader."
+  ],
+  "honest_remaining": [
+    "Receiving-machine installation and configuration are not verified. The included offline launcher demonstrates case review; new AI-driven workflows require the normal configured Model Service, private credential, current source/use permission and finite budget.",
+    "Real mail-account/feed qualification, current provider/source rights, real supplier outcomes and independent benchmark usefulness remain unproven; real supplier delivery and live/paid acquisition stayed disabled.",
+    "Independent human-labelled offer/reply accuracy, frozen academic study execution/results and real purchasing benefit remain incomplete. The NLP study implementation digest still omits its separately loaded role JSON; complete reviewed study/version inventory is required before execution.",
+    "Bounded English image-only OCR, conservative MIME/attachment review and flat feed formats do not establish arbitrary document/mail/vendor coverage.",
+    "GPU deployment is excluded. No faculty acceptance, production readiness, forecast, transaction verification or realized savings is established."
+  ],
+  "delivery_identity": "The exact later source-only archive and final HTML retain their own selected merged commit, file hashes and verification record. This software record does not activate the old buyer workspace.",
+  "excluded_effects": [
+    "External inference in this implementation goal",
+    "Real supplier delivery",
+    "Paid/live acquisition",
+    "Private external sharing",
+    "Award, acceptance, purchase, signature or payment",
+    "GPU work",
+    "PDF export"
+  ],
+  "documentation_projection_followup": {
+    "passed": 39,
+    "warning": 1,
+    "scope": "Updated current status, read-only documentation navigation, professor handoff and source-pinned journey projection; repeat checks are not added to the full backend count.",
+    "log": "final-merged-record-docs-check.log",
+    "sha256": "ed73beba18206d390524916608082c9352f984b74ad19f200583c75c4d578ed0",
+    "application_dependency_configuration_test_script_bytes_unchanged": true
+  }
+}
