@@ -25,7 +25,7 @@ def test_exact_identifiers_and_units_survive_native_offer_reading_without_action
     packet=dict(lines=[dict(source=1,description_source=None,description_cell=None,parent_source=None,
         quantity=int(extra),duration=None,rate=1+int(extra),total=2+int(extra))],
         conditions=[],subtotal_source=2,total_source=3,observations=[])
-    raw=packet if route=='document' else dict(kind='quotation',basis=dict(first=1,last=1),changed_terms=[],buyer_requests=[],questions=[],offer=packet)
+    raw=packet if route=='document' else dict(kind='quotation',basis=dict(first=1,last=1),changed_terms=[],buyer_requests=[],prerequisites=[],questions=[],offer=packet)
     repo=client.app.state.repository;model=SelectionReplay(raw)
     client.app.state.flow.model=AccountedModelService(repo,model)
     before={t:deepcopy(repo.database.fetch_all('SELECT * FROM '+t)) for t in ['quotations','evidence','outbox','requirement_versions']}

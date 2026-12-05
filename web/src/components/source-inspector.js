@@ -51,7 +51,9 @@ export function documentReadingNotice(document) {
 
 export function renderDocumentSource(document) {
   const notice=documentReadingNotice(document);
-  return `${notice?`<p class="source-warning" role="status">${escape(notice)}</p>`:''}<span class="eyebrow">SOURCE DOCUMENT</span><h2>${escape(document.filename)}</h2><p class="source-subtitle">Extraction state · ${escape(document.extraction_status)}</p><div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">${escape(document.extracted_text || "No text was extracted. The original document is retained.")}</pre></div><p class="small-note">Retained document hash · SHA-256 ${escape(document.sha256)}</p>`;
+  const alternatives=(document.pages||[]).flatMap(page=>(Array.isArray(page.reading?.alternate_readings)?page.reading.alternate_readings:[]).map(item=>({page:page.page,...item})));
+  const disagreements=alternatives.length?`<section class="source-passage"><h3>Reader disagreements · original review required (${alternatives.length})</h3><p>These are alternative machine readings of the same image regions, not extra prices or accepted supplier terms. Check the original before relying on either reading.</p><ul>${alternatives.map(item=>`<li>Page ${escape(item.page)} · main reading: <q>${escape(Array.isArray(item.primary_text)?item.primary_text.join(' / '):'Unavailable')}</q> · alternate: <q>${escape(item.alternate_text||'Unavailable')}</q></li>`).join('')}</ul></section>`:'';
+  return `${notice?`<p class="source-warning" role="status">${escape(notice)}</p>`:''}<span class="eyebrow">SOURCE DOCUMENT</span><h2>${escape(document.filename)}</h2><p class="source-subtitle">Extraction state · ${escape(document.extraction_status)}</p><div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">${escape(document.extracted_text || "No text was extracted. The original document is retained.")}</pre></div><p class="small-note">Retained document hash · SHA-256 ${escape(document.sha256)}</p>${disagreements}`;
 }
 
 export function humanClaim(key) {

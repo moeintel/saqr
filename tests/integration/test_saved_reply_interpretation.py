@@ -6,7 +6,7 @@ from saqr.model_service.service import AccountedModelService,ReplayModelService
 
 def install(client,kind='counteroffer',offer=None):
     observed=[];raw={'kind':kind,'basis':{'first':0,'last':0},'changed_terms':[{'category':'delivery','first':0,'last':0}],
-        'buyer_requests':[],'questions':[{'source':0,'dimension':'terms','question':'Please confirm the revised delivery date.'}],'offer':offer}
+        'buyer_requests':[],'prerequisites':[],'questions':[{'source':0,'dimension':'terms','question':'Please confirm the revised delivery date.'}],'offer':offer}
     class ReplyReplay(ReplayModelService):
         reply_source_selection=True
         def complete(self,request):

@@ -1,0 +1,790 @@
+{
+  "edition": "software-status-2026-12-06-v2",
+  "title": "Saqr · Current proposal and full-project status",
+  "source_base_main": "4783c9faa05d2b4557ac517ba47548ff3c205c28",
+  "relationship": "Read with the preserved v0.10 / Architecture r1 manuscript. This approved status companion updates implementation and remaining-work statements only. The original manuscript/PDFs, frozen academic methods, role/brand/style locks and locked architecture remain exact.",
+  "approval_scope": "User-authorized follow-up for the three observed offer-understanding gaps, using existing architecture and the native app/fallback, audit, merge and current documentation workflow.",
+  "verification": "The code repairs, software checks, actual-app comparison and known-source audit are complete. The final source passed5,198 backend checks with two inapplicable display-title skips and zero failures, plus all1,503 frontend checks, check and build. The three-PDF AI/fallback comparison succeeded. Question precision and usefulness still have stated limits; mixed text/image pages and drawings need original review. Merge, normal-app upgrade and final publication remain pending. Independent accuracy and buying benefit remain unproven. The final v7 comparison delivered three AI preparations through the native UI and three fallback preparations through native HTTP, all HTTP201/current, with three initial provider calls, zero retries and AED0.07643950 configured-service charges. All12 questions and27 native citations displayed exactly in the actual UI with zero page errors. The three paired PDF financial outputs matched except for questions, retaining14 price rows,6 components and25 audited literal terms with three HOLDs. These are audited fields, not exhaustive original-fact coverage or independent accuracy. The current repair retains12 initial provider calls, zero retries and AED0.22794765 configured-service charges: six v5 calls/AED0.07736270, three v6 calls/AED0.07414545 and three v7 calls/AED0.07643950. These are repeat checks of the same three public PDFs and three authored replies, not12 unique sources. All reported usage was settled, permissions revoked, isolated workspaces drained, owned servers exited and outbox stayed zero. The prior P1 task’s separate12 calls/AED0.14959215 remain exact history; no allowance is reopened or reset. Configured charges are not invoice evidence. The prior v5 qualifier/document-absence faults and v6 past-date, bicycle-only and Grassguard/Tennis scope faults did not recur in the final known-PDF round. Two precision cautions remain: the Sovereign payment question omits the deposit’s separate by-return trigger and has compressed, potentially unclear payment wording; the PlayPower historical-schedule question compresses conditions, while correctly asking for a current replacement. Two low-value clarifications remain: the PlayPower exception question and Sovereign Ref B relationship. The review establishes neither perfect understanding nor useful questions in every case. Mixed text/image and diagram completeness remain open and require manual original review or a readable source; unseen independent human evaluation remains missing.",
+  "original_proposal": {
+    "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+    "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+    "PDF_path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf",
+    "PDF_sha256": "87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a",
+    "manuscript_preserved": true,
+    "PDF_generated": false
+  },
+  "unchanged_architecture": [
+    "One durable sourcing case and current native evidence/state",
+    "Four roles with five independently callable capabilities; Research and Qualification stay separate within Supplier Intelligence",
+    "Existing Python harness, SQLite, shared replaceable Model Service and ACC where connected",
+    "BM25/off checked-in examples; optional reviewed retrieval only within its current scope",
+    "Deterministic source/financial/access/accounting controls and final buyer authority"
+  ],
+  "current_software": [
+    "F47 product identities, F48 separate documentary price stages and F50 rights/freshness-controlled history reuse are implemented. No semantic product equivalence, verified payment or realized savings is inferred.",
+    "Finite Engagement and bounded revision requests, optional SMTP/IMAP, reviewed flat JSON/CSV captures and exact comparable history analysis are implemented in the existing roles.",
+    "The ordinary local buyer profile admits uploaded-table commercial review and only an exact current pending saved-reply interpretation through the existing Model Service. General clarification inference, finite Engagement run creation, supplier sending and new price analysis remain blocked. Current processing permission and budget still apply.",
+    "Quotation/reply preparation remains advisory until existing buyer review/recording. Buyer information requests and supplier questions are separate. A current advisory draft does not establish financial eligibility or remove HOLD. Optional English OCR and price-column reading retain explicit format/source-review limits.",
+    "New AI advisory publication checks current Stop/access and the exact original message permission before the native write; old/undated quote origins stay historical in Research; derived history counts preserve original prices while avoiding repeated support.",
+    "Explicit native price fields remain deterministic. AI adds source-bound buyer questions; saved-reply AI additionally proposes reply type and stated terms. Leading item identifiers, wrapped descriptions, one-price packages and explicit conditional payment clauses are checked without inventing units, allocations or approval.",
+    "AI review publication requires the actual original processing-permission proof from the shared Model Service at the final native save. Proof metadata cannot grant or renew permission. Local deterministic review remains a separate path.",
+    "Local English image-only OCR retains primary PSM 3/6 readings and explicit alternatives. Under the original 60-second deadline, it can recover at most 16 zero-confidence regions with word height over 120 px and at least three alphanumeric characters, using PSM 7 normalized to 60 px. Half-scale coverage runs only when region recovery was used. Initial hypotheses and literal quote marks are retained; overlapping numeric/currency readings remain alternatives, never additional prices, and punctuation guards preserve qualifiers/operators. Literal +VAT remains unresolved tax, not an inferred base charge. Source fixtures do not establish general OCR or ISO currency accuracy; complete original-image/text review remains mandatory.",
+    "Supporting-citation question review selects one to eight exact native citations using the existing supporting sources. A valid citation proves its original text binding, not semantic support for every premise or financial eligibility.",
+    "Reply review v4 copies stated prerequisites neutrally and retains uncategorized literal source blocks. Coverage does not assign a provider, determine materiality, prove prerequisite satisfaction or replace complete original review.",
+    "Structured quotation controls use the r24 source revision. Older AI review versions and affected saved comparison keys require fresh current checks; original histories, failures, receipts and charges are preserved without automatic rerun.",
+    "An older AI table-question review stays in history and cannot be newly recorded as a quotation. Run a fresh review first. Repeating an already-recorded request returns its existing quotation; the deterministic fallback remains available.",
+    "The existing table-question branch supplies as_of_utc (native operational review time, never a source issue date) and the existing parsed table lines to the same Model Service. The prompt uses current time and package/component grouping when drafting questions. Parsed lines remain a reader draft, not original truth, buyer approval or financial eligibility; financial parsing, DTOs, roles and architecture are unchanged."
+  ],
+  "repairs": [
+    {
+      "id": "OCR-01",
+      "title": "Bounded OCR recovery retains tax wording and alternatives",
+      "behavior": "Local English image-only OCR retains primary PSM 3/6 readings and explicit alternatives. Under the original 60-second deadline, it can recover at most 16 zero-confidence regions with word height over 120 px and at least three alphanumeric characters, using PSM 7 normalized to 60 px. Half-scale coverage runs only when region recovery was used. Initial hypotheses and literal quote marks are retained; overlapping numeric/currency readings remain alternatives, never additional prices, and punctuation guards preserve qualifiers/operators. Literal +VAT remains unresolved tax, not an inferred base charge. Source fixtures do not establish general OCR or ISO currency accuracy; complete original-image/text review remains mandatory.",
+      "state": "Code, software checks, actual-app comparison and known-source audit complete; merge, normal-app upgrade and final publication pending",
+      "remaining": "Keep complete original review, current source/permission checks and financial HOLD. Complete merge, normal-app upgrade and final publication; independent unseen accuracy and buying benefit remain unproven."
+    },
+    {
+      "id": "CITE-01",
+      "title": "Questions can retain multiple exact supporting passages",
+      "behavior": "Supporting-citation question review selects one to eight exact native citations using the existing supporting sources. A valid citation proves its original text binding, not semantic support for every premise or financial eligibility. An older AI table-question review stays in history and cannot be newly recorded as a quotation. Run a fresh review first. Repeating an already-recorded request returns its existing quotation; the deterministic fallback remains available. The existing table-question branch supplies as_of_utc (native operational review time, never a source issue date) and the existing parsed table lines to the same Model Service. The prompt uses current time and package/component grouping when drafting questions. Parsed lines remain a reader draft, not original truth, buyer approval or financial eligibility; financial parsing, DTOs, roles and architecture are unchanged.",
+      "state": "Code, software checks, actual-app comparison and known-source audit complete; merge, normal-app upgrade and final publication pending",
+      "remaining": "Keep the two question-precision cautions and two low-value clarifications visible. Complete merge, normal-app upgrade and publication. Original review, mixed-image/drawing limits and independent unseen quality remain open."
+    },
+    {
+      "id": "REPLY-01",
+      "title": "Neutral prerequisites and other literal reply coverage",
+      "behavior": "Reply review v4 copies stated prerequisites neutrally and retains uncategorized literal source blocks. Coverage does not assign a provider, determine materiality, prove prerequisite satisfaction or replace complete original review.",
+      "state": "Code, software checks, actual-app comparison and known-source audit complete; merge, normal-app upgrade and final publication pending",
+      "remaining": "Record verified facts and keep unconfirmed drawing responsibility and satisfaction as open questions. Complete merge, normal-app upgrade and publication; independent unseen reply accuracy remains missing."
+    }
+  ],
+  "remaining_groups": [
+    {
+      "id": "DEP-03",
+      "title": "GPU serving still needs target-specific application setup",
+      "missing": "The selected MoVA deployment still lacks an admitted target-specific application profile and GPU/private-route setup. The generic K2 profile can request more output than the planned target permits. Hardware allocation, the exact served model and application integration remain unverified.",
+      "impact": "Entering a model name and endpoint alone would not make the target usable or compliant with the plan. Oversized requests may fail, and the required capacity, cost and behavior have not been demonstrated.",
+      "next_action": "Prepare a bounded MoVA profile inside the existing Model Service, plus the approved private route and serving configuration. Resolve the two same-host GPUs, exact model revision, permissions, resources and allowance before any target-host test. Keep the locked BF16/two-A100 architecture."
+    },
+    {
+      "id": "DEP-05",
+      "title": "University hosting and service operation remain unfinished",
+      "missing": "Local source installation and CPU container files exist. The university-hosted service still needs its actual host, domain, identity provider, HTTPS, secrets, monitoring, capacity tests and owner release decisions. There is no checked-in automated CI workflow in the inspected tree.",
+      "impact": "A working local demonstration does not establish a supported shared service with secure access, availability or a sustainable operating cost.",
+      "next_action": "Agree the host and responsible owners, prepare the bounded production configuration, and test authentication, persistent storage, worker health, load, monitoring and release/recovery on that exact setup. Record its actual limits and costs."
+    },
+    {
+      "id": "DEP-06",
+      "title": "Backup, retention and recovery need complete operating acceptance",
+      "missing": "Backup guidance and a test-database recovery rehearsal exist. Complete target-host backup, restore, retention and deletion operation has not been accepted. Stored policy values differ from the proposal’s provisional retention periods; automatic deletion is not implemented. Older writable software is restricted by operating instructions rather than an automatic compatibility fence.",
+      "impact": "The current evidence does not prove recovery of all documents, messages, indexes, permissions and usage after host loss. An unsafe restore or old writer could damage newer records or accounting. The retention rules also need an owner-approved decision.",
+      "next_action": "Agree the backup/retention owners and exact policy. Test encrypted complete backup and isolated restore across all required records/files, preserving newer usage and history. Keep old writers away from successor data; do not delete or rewrite saved data as part of this audit."
+    },
+    {
+      "id": "DEP-07",
+      "title": "The stock container image does not provide OCR",
+      "missing": "The source supports optional local English OCR, but the stock Docker image does not install its required PDFium/Tesseract engine and language data. The macOS handoff had those prerequisites separately installed.",
+      "impact": "Image-only quotations that work on this Mac may be explicitly unsupported in the stock container. This is a delivery difference, not evidence that arbitrary scans can be read reliably.",
+      "next_action": "Declare OCR unavailable in that image, or separately approve a pinned engine/data installation and test it. Preserve complete original-source review and the rule against hidden runtime downloads."
+    },
+    {
+      "id": "RES-01",
+      "title": "The Production study needs a complete controlled campaign",
+      "missing": "The Production study can run individual episodes under four policies. It does not yet seal the full implementation and a complete balanced campaign of cases, approaches and repeats. Fixed-workflow overhead and the mapping of Research calls also need review before attributing a benefit to ACC.",
+      "impact": "Completed episode rows alone cannot establish the planned 240-run result or show that context repair caused an improvement. Changed code, uneven attempts or omitted failures could undermine the comparison.",
+      "next_action": "Prepare an approved complete campaign/version record: exact code, roles, prompts, policies, model revision, rates, grouped splits, arm/repeat assignments and every failed/incomplete attempt. Preserve the frozen methods and obtain their required review before execution."
+    },
+    {
+      "id": "RES-02",
+      "title": "The NLP study needs complete version binding and independent evidence",
+      "missing": "The NLP implementation’s version checks omit the role-definitions JSON that the app actually loads. Independent labels/reviewers, the exact served 375B revision, complete source pools and the required calibration/freeze are still unresolved.",
+      "impact": "Behavior can change without that incomplete version record changing. Current tests and authored examples do not establish held-out supplier-retrieval or quotation-understanding accuracy.",
+      "next_action": "Include every active study source, including the role JSON, in an approved complete record. Resolve permitted data, source-backed labels, named human review/custody and the exact served model before the frozen study runs. Keep the study separate from the product quotation comparison."
+    },
+    {
+      "id": "EVAL-01",
+      "title": "Useful AI quotation understanding is not yet established on unseen offers",
+      "missing": "The original product objective uses 3 known development quotations, a 6-unseen pilot and 60 fresh unseen main quotations. The reviewed records contain dated known-document development runs and software fixtures; no completed unseen pilot/main result was found. Those runs are separate from the frozen academic NLP and Production studies.",
+      "impact": "The professor can see functioning quotation/comparison software, but the evidence does not establish that AI reliably adds useful understanding beyond a competent conventional reader. Native response acceptance and familiar-document repairs are insufficient for that claim.",
+      "next_action": "Before new execution, freeze the implementation, competent baseline, source-backed reference facts, format coverage, scoring and matched full inputs. Keep development/pilot/main documents separate. Use independent review where available; disclose assistant-authored labels and their limits otherwise, without claiming human review. Keep failures, unknown costs, paired uncertainty and separate main-stage approval."
+    }
+  ],
+  "delivery_areas": [
+    {
+      "area": "macOS source install / professor demo",
+      "status": "Local install/demo checked; professor’s Mac unverified",
+      "evidence": [
+        {
+          "path": "docs/handoff/VERIFICATION.json",
+          "line": 3
+        },
+        {
+          "path": "docs/handoff/VERIFICATION.json",
+          "line": 15,
+          "end_line": 28
+        },
+        {
+          "path": "docs/handoff/VERIFICATION.json",
+          "line": 77,
+          "end_line": 97
+        }
+      ],
+      "limit": "Fresh app venv/extracted source on preparer macOS arm64 with existing system dependencies; no fresh OS VM/receiving Mac or live AI qualification."
+    },
+    {
+      "area": "Fictional demo vs normal application",
+      "status": "Fictional local demo built; real AI requires separate setup",
+      "evidence": [
+        {
+          "path": "backend/src/saqr/handoff.py",
+          "line": 80,
+          "end_line": 105
+        },
+        {
+          "path": "backend/src/saqr/handoff.py",
+          "line": 115,
+          "end_line": 136
+        },
+        {
+          "path": "docs/handoff/index.html",
+          "line": 70,
+          "end_line": 91
+        }
+      ],
+      "limit": "Demo clears SAQR env, uses unavailable model/disabled search, loopback and fictional-only data. Normal model setup needs current native permissions and budget."
+    },
+    {
+      "area": "CPU Docker/Compose",
+      "status": "Entrypoint and published-file fixes built; exact image unqualified",
+      "evidence": [
+        {
+          "path": "deploy/docker-compose.yml",
+          "line": 1,
+          "end_line": 42
+        },
+        {
+          "path": "deploy/Dockerfile",
+          "line": 22,
+          "end_line": 59
+        },
+        {
+          "path": "deploy/README.md",
+          "line": 33,
+          "end_line": 39
+        }
+      ],
+      "limit": "Existing nonlocal development verification remains available. Personal local-login/workspace is refused in container entry. This source/process repair has no exact-image build or deployment result."
+    },
+    {
+      "area": "GPU target / private gateway",
+      "status": "Locked target preserved; bounded application profile and host qualification missing",
+      "evidence": [
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 443,
+          "end_line": 451
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 771,
+          "end_line": 815
+        },
+        {
+          "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "line": 155,
+          "end_line": 165
+        }
+      ],
+      "limit": "No assigned current GPUs or 16K/app qualification established. Historical endpoint observations are not current host proof."
+    },
+    {
+      "area": "SSO/auth/TLS",
+      "status": "Protocol and Secure-cookie guard built; real IdP/HTTPS unverified",
+      "evidence": [
+        {
+          "path": "backend/src/saqr/controls/identity.py",
+          "line": 267,
+          "end_line": 284
+        },
+        {
+          "path": "backend/src/saqr/controls/identity.py",
+          "line": 371,
+          "end_line": 414
+        },
+        {
+          "path": "docs/runbook.md",
+          "line": 373,
+          "end_line": 378
+        }
+      ],
+      "limit": "Production rejects insecure cookie configuration before storage. Real IdP, HTTPS, secrets and host acceptance remain separate."
+    },
+    {
+      "area": "Secrets and source-processing permissions",
+      "status": "Native guards built; installation terms and permissions still required",
+      "evidence": [
+        {
+          "path": "backend/README.md",
+          "line": 16,
+          "end_line": 24
+        },
+        {
+          "path": "docs/runbook.md",
+          "line": 380,
+          "end_line": 408
+        },
+        {
+          "path": ".dockerignore",
+          "line": 26,
+          "end_line": 39
+        }
+      ],
+      "limit": "No private env/credentials inspected. Case access does not approve external processing; container secret/config wiring/rotation remains owner work."
+    },
+    {
+      "area": "SQLite persistence / owner locks",
+      "status": "Built for local storage on one host; target capacity unverified",
+      "evidence": [
+        {
+          "path": "backend/src/saqr/storage/database.py",
+          "line": 38,
+          "end_line": 71
+        },
+        {
+          "path": "deploy/README.md",
+          "line": 79,
+          "end_line": 94
+        }
+      ],
+      "limit": "Same-host local filesystem WAL/locks; no network filesystem or cross-host coordination qualification. Host capacity/permissions/disk-failure evidence outstanding."
+    },
+    {
+      "area": "Backup/restore",
+      "status": "Local rehearsal checked; target-host backup/restore acceptance missing",
+      "evidence": [
+        {
+          "path": "docs/runbook.md",
+          "line": 410,
+          "end_line": 415
+        },
+        {
+          "path": "scripts/rehearse_course_runtime.py",
+          "line": 95,
+          "end_line": 105
+        },
+        {
+          "path": "scripts/rehearse_course_runtime.py",
+          "line": 144,
+          "end_line": 152
+        }
+      ],
+      "limit": "Fixture DB/receipts only; no accepted complete host backup schedule/encryption/custody/RPO/RTO rehearsal."
+    },
+    {
+      "area": "Successor financial compatibility",
+      "status": "Operating restriction documented; automatic old-writer fence absent",
+      "evidence": [
+        {
+          "path": "deploy/README.md",
+          "line": 15
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 925,
+          "end_line": 927
+        }
+      ],
+      "limit": "No automatic old writable-binary fence. Successor-capable inspection/lossless roll-forward mandatory; no restore over later ledger."
+    },
+    {
+      "area": "Drain/recovery/accounting",
+      "status": "Native/container entry source repaired; exact image unqualified",
+      "evidence": [
+        {
+          "path": "backend/src/saqr/controls/operations.py",
+          "line": 319,
+          "end_line": 348
+        },
+        {
+          "path": "backend/src/saqr/controls/shutdown.py",
+          "line": 10,
+          "end_line": 26
+        },
+        {
+          "path": "tests/recovery/test_course_runtime_shutdown.py",
+          "line": 16,
+          "end_line": 64
+        }
+      ],
+      "limit": "The same native drain and finite-exit handling is wired into container entry. Isolated process checks preserve receipts and reservations. No accessible Docker daemon: exact image/host qualification remains open."
+    },
+    {
+      "area": "Monitoring/readiness/load/capacity",
+      "status": "Local status and limits built; operational acceptance missing",
+      "evidence": [
+        {
+          "path": "backend/src/saqr/api/app.py",
+          "line": 489,
+          "end_line": 506
+        },
+        {
+          "path": "backend/src/saqr/controls/operations.py",
+          "line": 17,
+          "end_line": 20
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 569,
+          "end_line": 593
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 913,
+          "end_line": 915
+        }
+      ],
+      "limit": "No accepted target-host probe/alert/load run. Limits are not measured capacity; remote readiness unknown; worker liveness not established by API health."
+    },
+    {
+      "area": "Full cost/finite allowance",
+      "status": "Exact accounting built; complete funded run plan missing",
+      "evidence": [
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 427
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 645,
+          "end_line": 661
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 957
+        }
+      ],
+      "limit": "The preserved 3 November estimate is USD 429.60 for GPU time and USD 460.80 infrastructure versus the USD 400 total proposal budget (USD 200 model allocation). These are historical estimates, not current quotes or funded allocation. Current rates, host/reviewer/source costs and a finite approved run allowance still need a complete reforecast."
+    },
+    {
+      "area": "Retention/deletion",
+      "status": "Policy recorded; automatic deletion and owner acceptance missing",
+      "evidence": [
+        {
+          "path": "backend/src/saqr/controls/settings.py",
+          "line": 103,
+          "end_line": 107
+        },
+        {
+          "path": "backend/src/saqr/controls/settings.py",
+          "line": 268
+        },
+        {
+          "path": "backend/src/saqr/api/app.py",
+          "line": 816,
+          "end_line": 817
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 903
+        }
+      ],
+      "limit": "No automatic deletion; current default policy and proposed academic lifecycle differ and need explicit owner acceptance and end-to-end verification."
+    },
+    {
+      "area": "CI/release/owner rollout acceptance",
+      "status": "Manual checks available; CI and target release acceptance missing",
+      "evidence": [
+        {
+          "path": "deploy/README.md",
+          "line": 17,
+          "end_line": 31
+        },
+        {
+          "path": "docs/history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-12.json",
+          "line": 3,
+          "end_line": 18
+        },
+        {
+          "path": "docs/history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-12.json",
+          "line": 53
+        },
+        {
+          "path": "docs/refactor-closeout.json",
+          "line": 14,
+          "end_line": 26
+        }
+      ],
+      "limit": "No tracked CI workflow found; external CI/branch protection not inspected. Historical image pin is not current-source/platform operational acceptance; G-C/G-D/G-LIVE NO-GO."
+    },
+    {
+      "area": "Production study",
+      "status": "Individual policies built; complete campaign and results missing",
+      "evidence": [
+        {
+          "path": "evaluations/acc/runner.py",
+          "line": 90,
+          "end_line": 113
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 559,
+          "end_line": 563
+        },
+        {
+          "path": "docs/assessments/ai_in_production/methods-and-results.md",
+          "line": 43,
+          "end_line": 47
+        }
+      ],
+      "limit": "Keep 40 cases split 12 development / 8 validation / 20 test, 240 main attempts, 80 independent output reviews; separate two-GPU class comparison. No executed independent campaign."
+    },
+    {
+      "area": "Applied NLP study",
+      "status": "Offline tools built; independent data and complete version record missing",
+      "evidence": [
+        {
+          "path": "evaluations/nlp/protocol.json",
+          "line": 36,
+          "end_line": 56
+        },
+        {
+          "path": "evaluations/nlp/protocol.json",
+          "line": 103,
+          "end_line": 115
+        },
+        {
+          "path": "evaluations/nlp/condition_study.py",
+          "line": 69,
+          "end_line": 78
+        }
+      ],
+      "limit": "Separate 375B target and 20 development / 30 held-out retrieval families; extraction sample pending. Two eligible pools differ from three-pool runtime; no formal independent result."
+    },
+    {
+      "area": "Product AI quotation-value comparison (3/6/60)",
+      "status": "Product comparison on unseen quotations still missing",
+      "limit": "Known development checks only; matched competent baseline, source references and unseen pilot/main evidence remain incomplete. Separate from the two frozen academic studies.",
+      "evidence": [
+        {
+          "path": "docs/software-review/content.json",
+          "line": 4601
+        }
+      ]
+    }
+  ],
+  "quality_boundary": "Known three-document development checks, software fixtures, replay, successful validation and AI self-audit are not independent quotation/reply accuracy, general AI value, frozen study results or buying benefit. The product plan using 3 known development, 6 unseen pilot and 60 fresh main quotations is separate from Applied NLP and AI in Production.",
+  "receiving_machine": "The preparer macOS demonstration is not verification of the professor’s receiving Mac. Real AI requires exact service/served revision, private credentials, current source/use/receiver permissions and finite native allowance.",
+  "deployment_boundary": "GPU work is included in full-project status and remains unexecuted. No Docker daemon was available for this repair’s exact-image build/test; native entrypoint/process/static checks do not qualify the image or institutional host. Stock container OCR requires a separate explicit disposition.",
+  "PDF_and_submission": "The current download pairs this status companion with the unchanged original PDF. Read the companion first: old manuscript F47/F48/future-Engagement statements keep their historical date. Submission and faculty acceptance remain unconfirmed.",
+  "recorded_date": "2026-12-06",
+  "date_label": "6 DECEMBER 2026 · V2",
+  "receipt_scope": "Three-gap source follow-up and current projections only. Previous status v1, approved PDF/manuscript, original locks, architecture and frozen methods remain exact.",
+  "predecessor_adoption": "docs/reference/fall-2026-software-status-2026-12-06/ADOPTION.json",
+  "current_sprint": {
+    "id": "offer-understanding-gap-repairs",
+    "title": "Three gaps · OCR, question citations and reply prerequisites",
+    "recorded_on": "2026-12-06",
+    "status": "SOFTWARE / COMPARISON / KNOWN-SOURCE AUDIT DONE · MERGE / NORMAL-APP UPGRADE / PUBLICATION PENDING",
+    "source_base_main": "4783c9faa05d2b4557ac517ba47548ff3c205c28",
+    "related_items": [
+      "F16",
+      "F17",
+      "F18",
+      "F24",
+      "F52",
+      "F54",
+      "F55"
+    ],
+    "approved_scope": "User-authorized follow-up for the three observed offer-understanding gaps, using existing architecture and the native app/fallback, audit, merge and current documentation workflow.",
+    "done": [
+      "Implemented bounded OCR primary/alternative retention; the current native known page16 retains +VAT without an inferred tax charge. Original review remains mandatory and general OCR/currency accuracy is not established.",
+      "Implemented one-to-eight exact native citations and blocked obsolete AI table-question reviews in case projection and the final new-record writer, while preserving deterministic compatibility, history and already-recorded idempotence.",
+      "Implemented neutral copied prerequisites and uncategorized literal reply coverage. The clarification UI separately shows the explicit artwork request and neutral final-drawing prerequisite without assigning responsibility or satisfaction.",
+      "Completed the closed pre-v6 source software checks: 5,189 unique backend passes, two inapplicable display-title skips, zero failures, and all1,503 frontend tests plus check/build. Earlier interrupted runs remain separate history; these totals do not verify the pending v6 follow-up.",
+      "Closed the known six-case v5 comparison: six AI and six fallback preparations returned HTTP201/current at that checkpoint; six initial provider calls, zero retries, AED0.07736270 configured-service charges, four UI/two HTTP AI arms, revoked permissions, drained workspace and zero outbox. Semantic review subsequently found material citation/qualifier and unsupported machine-text absence limitations.",
+      "The closed v6 revision passed 5,193 unique backend checks with two inapplicable skips and all1,503 frontend checks plus check/build. Its three AI UI and three fallback HTTP preparations returned HTTP201/current at that checkpoint, with three initial calls, zero retries and AED0.07414545 configured-service charges. Review of12 questions/27 citations found no recurrence of the prior three v5 qualifier/absence faults, but found one past-date/future-applicability defect, two avoidable or misleading scope questions and one low-priority overlapping Brown question. These checkpoints do not verify v7 or establish independent quality.",
+      "Implemented current native review time and existing parsed table groupings in the same table-question Model Service branch. The source-frozen focused checkpoint passed209 backend and22 UI checks; it is not the full v7 suite or an actual v7 model result.",
+      "Completed the exact final source suite:5,198 unique backend passes, two inapplicable display-title skips, zero failures; all1,503 frontend tests, check and build passed. Earlier checkpoints and interrupted runs remain separate, without adding overlapping counts.",
+      "The final v7 comparison delivered three AI preparations through the native UI and three fallback preparations through native HTTP, all HTTP201/current, with three initial provider calls, zero retries and AED0.07643950 configured-service charges. All12 questions and27 native citations displayed exactly in the actual UI with zero page errors. The three paired PDF financial outputs matched except for questions, retaining14 price rows,6 components and25 audited literal terms with three HOLDs. These are audited fields, not exhaustive original-fact coverage or independent accuracy.",
+      "Completed the known-source question/reply audit with the stated precision and usefulness cautions. Earlier v5/v6 findings remain preserved; no perfect understanding or independent quality claim follows."
+    ],
+    "remaining": [
+      "Merge the exact tested source and record the merge identity.",
+      "Safely upgrade the normal app, verify saved-case/source/permission/deadline/usage invariants, and record final publication separately. No completed comparison authorizes a new model call or supplier action.",
+      "Keep question precision/usefulness cautions visible. Review complete originals; mixed text/image pages and diagrams need manual inspection or a readable source. Record verified reply facts while leaving unconfirmed drawing responsibility/satisfaction open.",
+      "Keep independent unseen human quality/buying-benefit evidence and receiving-Mac acceptance open.",
+      "Keep allseven deployment/research groups and17 delivery areas open within their recorded limits."
+    ],
+    "evidence": [
+      {
+        "kind": "Current full software and known-development comparison delivery",
+        "record": "web/src/software-review/evidence/ocr-citation-prerequisite-verification.json",
+        "scope": "Root-owned exact aggregate; semantic audit still in progress, not independent quality."
+      },
+      {
+        "kind": "Prior documentation preparation checks",
+        "record": "DOCS_PREPARATION_RESULT.json",
+        "scope": "Earlier bounded checkpoint retained as history; not added to final unique software counts."
+      }
+    ],
+    "verification": {
+      "status": "SOFTWARE / COMPARISON / KNOWN-SOURCE AUDIT DONE · MERGE / NORMAL-APP UPGRADE / PUBLICATION PENDING",
+      "actual_comparison": "COMPLETE: V7 THREE AI UI / THREE FALLBACK HTTP; ALL201/CURRENT; V5/V6 CLOSED HISTORY",
+      "full_checks": "PASSED:5198 UNIQUE BACKEND /2 INAPPLICABLE SKIPS /0 FAILURES;1503 FRONTEND +CHECK/BUILD",
+      "merge": null,
+      "activation": null,
+      "independent_accuracy": "NOT ESTABLISHED",
+      "semantic_audit": "COMPLETE KNOWN-SOURCE AUDIT WITH TWO PRECISION CAUTIONS AND TWO LOW-VALUE CLARIFICATIONS; INDEPENDENT QUALITY NOT ESTABLISHED",
+      "final_publication": "PENDING"
+    },
+    "architecture_check": {
+      "status": "V7 SOURCE ARCHITECTURE CHECK: NO CURRENT BLOCKER; ORIGINAL HEADING/MANUSCRIPT/PDF PRESERVED",
+      "heading": "SAQR System Architecture",
+      "reader_path": "web/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html",
+      "manuscript_or_PDF_revision": false
+    },
+    "exclusions": [
+      "No frozen manuscript, approved reader/PDF, original locks, four-role/five-capability architecture, brand/style or academic method revision.",
+      "No private or unseen-source processing, supplier send/purchase, live source acquisition, GPU study/deployment or wider operating authority follows from this record.",
+      "No independent accuracy, semantic completeness, financial eligibility, tax inference, prerequisite responsibility/satisfaction, buying benefit or faculty acceptance claim.",
+      "No old allowance, consent, case state, failed run or uncertain usage is reopened or reset."
+    ],
+    "receipt": "docs/history/reviews/2026-12-06-ocr-citation-prerequisites/sprint.json",
+    "comparison_receipt": "web/src/software-review/evidence/ocr-citation-prerequisite-verification.json",
+    "comparison_summary": "The final v7 comparison delivered three AI preparations through the native UI and three fallback preparations through native HTTP, all HTTP201/current, with three initial provider calls, zero retries and AED0.07643950 configured-service charges. All12 questions and27 native citations displayed exactly in the actual UI with zero page errors. The three paired PDF financial outputs matched except for questions, retaining14 price rows,6 components and25 audited literal terms with three HOLDs. These are audited fields, not exhaustive original-fact coverage or independent accuracy. The unchanged reply-v4 path retained3/3 reply kinds and10/10 literal lines in the known authored replies. The actual clarification UI showed the artwork request addressed to the buyer separately from the neutral final-drawing prerequisite; no responsibility or satisfaction was inferred and no questions went to the wrong addressee. On the authored counteroffer, AI proposed200×100=GBP20,000 while the fallback abstained. Financial-output equality applies to the paired PDFs only, not to all reply outputs. These observations are known-source checks, not independent reply accuracy. The prior v5 qualifier/document-absence faults and v6 past-date, bicycle-only and Grassguard/Tennis scope faults did not recur in the final known-PDF round. Two precision cautions remain: the Sovereign payment question omits the deposit’s separate by-return trigger and has compressed, potentially unclear payment wording; the PlayPower historical-schedule question compresses conditions, while correctly asking for a current replacement. Two low-value clarifications remain: the PlayPower exception question and Sovereign Ref B relationship. The review establishes neither perfect understanding nor useful questions in every case. Mixed text/image and diagram completeness remain open and require manual original review or a readable source; unseen independent human evaluation remains missing. The current repair retains12 initial provider calls, zero retries and AED0.22794765 configured-service charges: six v5 calls/AED0.07736270, three v6 calls/AED0.07414545 and three v7 calls/AED0.07643950. These are repeat checks of the same three public PDFs and three authored replies, not12 unique sources. All reported usage was settled, permissions revoked, isolated workspaces drained, owned servers exited and outbox stayed zero. The prior P1 task’s separate12 calls/AED0.14959215 remain exact history; no allowance is reopened or reset. Configured charges are not invoice evidence.",
+    "closed_development_rounds": [
+      {
+        "version": "v5",
+        "initial_provider_calls": 6,
+        "retries": 0,
+        "configured_service_charges_aed": "0.07736270",
+        "receipt": "web/src/software-review/evidence/ocr-citation-prerequisite-verification.json"
+      },
+      {
+        "version": "v6",
+        "initial_provider_calls": 3,
+        "retries": 0,
+        "configured_service_charges_aed": "0.07414545",
+        "receipt": "web/src/software-review/evidence/ocr-citation-prerequisite-verification.json"
+      },
+      {
+        "version": "v7",
+        "initial_provider_calls": 3,
+        "retries": 0,
+        "configured_service_charges_aed": "0.07643950",
+        "receipt": "web/src/software-review/evidence/ocr-citation-prerequisite-verification.json"
+      }
+    ],
+    "current_repair_totals": {
+      "initial_provider_calls": 12,
+      "retries": 0,
+      "configured_service_charges_aed": "0.22794765",
+      "unique_source_scope": "The same three public PDFs and three authored replies across repeated development rounds; not12 unique sources."
+    }
+  },
+  "known_development_limits": [
+    "Prior v1 OCR omitted +VAT on an original image. The closed round’s newly uploaded native known page16 retains +VAT with no inferred tax charge; allthree paired PDF packets match mechanically with14 prices and6 components. Local English image-only OCR retains primary PSM 3/6 readings and explicit alternatives. Under the original 60-second deadline, it can recover at most 16 zero-confidence regions with word height over 120 px and at least three alphanumeric characters, using PSM 7 normalized to 60 px. Half-scale coverage runs only when region recovery was used. Initial hypotheses and literal quote marks are retained; overlapping numeric/currency readings remain alternatives, never additional prices, and punctuation guards preserve qualifiers/operators. Literal +VAT remains unresolved tax, not an inferred base charge. Source fixtures do not establish general OCR or ISO currency accuracy; complete original-image/text review remains mandatory. These known-source observations do not qualify general OCR, currency interpretation or unseen formats. An upgrade does not rewrite earlier saved OCR pages. To obtain a new native reading, explicitly upload the original again, review the original/text and select the new source; old readings, history and charges remain. Mixed text/image pages and drawings remain unqualified: a retained text layer can omit visible dimensions or other image content. Re-uploading does not guarantee mixed-image completeness; inspect the original or obtain a readable successor before relying on such facts or absence claims.",
+    "The closed v5 audit confirmed three precision limitations: a Sovereign question narrowed delivery/installation payment triggers to installation and missed delivery-before-installation/staged invoicing; generic buyer-delay wording broadened a specific instruction-caused price-increase trigger; and a document-wide missing-area/coverage claim was unestablished from incomplete machine text. Exact citations did not prove the question premises. Those three issues did not recur in the final v7 known-source check; the current precision/usefulness cautions below and independent quality remain open. This is not full or independent accuracy.",
+    "The closed v5 clarification UI separately displayed the explicit artwork request and neutral final-drawing prerequisite. The known three-reply review is complete, with the reply observations and limits below. Responsibility, applicability and satisfaction remain as stated or unresolved; literal coverage is not a complete meaning assessment.",
+    "Named independent human review, unseen evaluation, real supplier outcomes and buying benefit remain missing.",
+    "The closed v6 revision passed 5,193 unique backend checks with two inapplicable skips and all1,503 frontend checks plus check/build. Its three AI UI and three fallback HTTP preparations returned HTTP201/current at that checkpoint, with three initial calls, zero retries and AED0.07414545 configured-service charges. Review of12 questions/27 citations found no recurrence of the prior three v5 qualifier/absence faults, but found one past-date/future-applicability defect, two avoidable or misleading scope questions and one low-priority overlapping Brown question. These checkpoints do not verify v7 or establish independent quality.",
+    "The existing table-question branch supplies as_of_utc (native operational review time, never a source issue date) and the existing parsed table lines to the same Model Service. The prompt uses current time and package/component grouping when drafting questions. Parsed lines remain a reader draft, not original truth, buyer approval or financial eligibility; financial parsing, DTOs, roles and architecture are unchanged. Its final full software and known-PDF checks are complete; the stated precision/usefulness limits remain.",
+    "The prior v5 qualifier/document-absence faults and v6 past-date, bicycle-only and Grassguard/Tennis scope faults did not recur in the final known-PDF round. Two precision cautions remain: the Sovereign payment question omits the deposit’s separate by-return trigger and has compressed, potentially unclear payment wording; the PlayPower historical-schedule question compresses conditions, while correctly asking for a current replacement. Two low-value clarifications remain: the PlayPower exception question and Sovereign Ref B relationship. The review establishes neither perfect understanding nor useful questions in every case. Mixed text/image and diagram completeness remain open and require manual original review or a readable source; unseen independent human evaluation remains missing.",
+    "The unchanged reply-v4 path retained3/3 reply kinds and10/10 literal lines in the known authored replies. The actual clarification UI showed the artwork request addressed to the buyer separately from the neutral final-drawing prerequisite; no responsibility or satisfaction was inferred and no questions went to the wrong addressee. On the authored counteroffer, AI proposed200×100=GBP20,000 while the fallback abstained. Financial-output equality applies to the paired PDFs only, not to all reply outputs. These observations are known-source checks, not independent reply accuracy."
+  ],
+  "implementation_merge": {
+    "status": "PENDING"
+  },
+  "local_activation": {
+    "status": "PENDING"
+  },
+  "previous_edition": {
+    "edition": "software-status-2026-12-06-v1",
+    "status_path": "docs/reference/fall-2026-software-status-2026-12-06/status.json",
+    "status_sha256": "d0e6459bb766c1ddcbad20c83bb4d423af0ecb1ea84e6cb4135ca1681a5faf8c",
+    "export_path": "docs/exports/fall-2026-status-2026-12-06/EXPORT.json",
+    "meaning": "Exact preserved prior merged/locally active P1 edition; its twelve-call results and limitations retain their original source/date.",
+    "closed_repairs": [
+      {
+        "id": "OR-01",
+        "title": "Research retains original quotation validity",
+        "behavior": "Research source preparation, refresh, supplier-answer checks and publication now verify the native quotation origin, original bytes, revision, source date and validity. Unknown dates stay unknown; recording time does not make a quotation current.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Independent quality/outcomes remain separate"
+      },
+      {
+        "id": "CORE-001",
+        "title": "Specialist replies check authority at final save",
+        "behavior": "Saving an AI advisory reply now rechecks current case access, Stop/pause, runtime drain and the exact original permit. A withheld reply preserves its completed model receipt, settled charges and uncertain reservations. No retry is introduced.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Independent quality/outcomes remain separate"
+      },
+      {
+        "id": "OR-02",
+        "title": "Repeated same-source prices count once",
+        "behavior": "The derived observation count now compares exact numeric identities. Equivalent trailing-zero spellings from the same source count once; different sources and the original records and price text remain distinct.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Independent quality/outcomes remain separate"
+      },
+      {
+        "id": "DEP-01",
+        "title": "Container entry uses native shutdown controls",
+        "behavior": "The container command now uses saqr-api --container and the existing native drain and finite-exit controls. Source-level process checks cover normal and blocked shutdown with a separate observer; exact-image qualification is still missing.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Exact-image qualification remains open"
+      },
+      {
+        "id": "DEP-02",
+        "title": "Production rejects insecure cookie settings",
+        "behavior": "Production configuration now refuses a disabled Secure-cookie setting before opening storage. Development behavior remains supported. Real HTTPS and identity-provider acceptance remain missing.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Real production HTTPS/IdP qualification remains open"
+      },
+      {
+        "id": "DEP-04",
+        "title": "Container context includes current published documents",
+        "behavior": "The default-deny build context now admits only the exact current publication/status files and their ancestors, including the paired proposal/status package. Source tests verify the allowlist; the exact image has not been built here.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Exact-image qualification remains open"
+      },
+      {
+        "id": "AI-01",
+        "title": "Local offer-table AI review",
+        "behavior": "The existing commercial_review task is admitted for native buyer-created cases through unchanged source permission, budget and access guards.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Independent unseen accuracy, supplier outcomes and measured buying benefit remain separate"
+      },
+      {
+        "id": "AI-02",
+        "title": "Current saved replies and buyer context",
+        "behavior": "Only the current pending source-bound saved-reply review may use clarification inference. Confirmed buyer context is separate from supplier evidence. Source-copied information the supplier requests from the buyer is displayed separately from supplier-directed questions; overlapping destinations are rejected. Older interpretation versions require a fresh review without rewriting history.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Independent unseen accuracy, supplier outcomes and measured buying benefit remain separate",
+        "verdict_label": "IMPLEMENTED · QUALITY OPEN"
+      },
+      {
+        "id": "OR-03",
+        "title": "Item identifiers stay separate from prices",
+        "behavior": "Explicit leading item/model identifiers are excluded from native financial slots only when the complete ordered financial suffix remains proven. Ambiguous digits and monetary omissions remain rejected.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Independent unseen accuracy, supplier outcomes and measured buying benefit remain separate"
+      },
+      {
+        "id": "OR-04",
+        "title": "Complete wrapped package and payment wording",
+        "behavior": "Positioned native rows retain complete unambiguous wrapped descriptions and literal one-price package components. Conditional prompt-payment prices and complete payment clauses remain conditions; no allocation or unconditional total is invented.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Independent unseen accuracy, supplier outcomes and measured buying benefit remain separate",
+        "verdict_label": "IMPLEMENTED · QUALITY OPEN"
+      },
+      {
+        "id": "AI-03",
+        "title": "AI drafts recheck the original processing permission at final save",
+        "behavior": "Both uploaded-offer and saved-reply AI drafts recheck the exact original native processing permission, source binding, task and receiving service inside the final publication transaction. An expired, revoked or replaced permission withholds the draft; completed usage and charges remain recorded and no retry is created.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Independent unseen accuracy and target-host acceptance remain separate"
+      },
+      {
+        "id": "AI-04",
+        "title": "Review questions use exact item names and complete single-passage support",
+        "behavior": "The table-review prompt preserves exact supplier item names/codes and requires every supplier/document premise in a question to be supported by its one cited passage. It avoids uncited combined claims and overlapping questions. Earlier question versions remain historical and require a fresh review.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Independent unseen question usefulness and accuracy remain unmeasured",
+        "verdict_label": "IMPLEMENTED · QUALITY OPEN"
+      },
+      {
+        "id": "AI-05",
+        "title": "Current advisory drafts stay separate from financial eligibility",
+        "behavior": "A source-verified advisory offer draft can remain current while financial origin/applicability is unresolved. Native reads verify the exact original and reproduce the same conservative assessment; missing financial context stays an empty context and HOLD is not cleared. Source, case, rights or assessment changes still invalidate the draft.",
+        "state": "Implemented source; software checks recorded in the separate sprint receipt",
+        "remaining": "Original source review and financial/qualification conditions still apply"
+      }
+    ]
+  },
+  "software_checks": {
+    "backend": {
+      "passed_unique": 5198,
+      "skipped": 2,
+      "failed": 0,
+      "skip_reason": "Inapplicable display-title variants"
+    },
+    "frontend": {
+      "passed": 1503,
+      "check": "PASSED",
+      "build": "PASSED"
+    },
+    "earlier_runs": "Earlier focused checkpoints and interrupted partial full runs remain preserved separately; counts are not added to these final unique results.",
+    "source_scope": "Exact final v7 frozen source. Earlier v5/v6, focused and interrupted runs remain separate history; overlapping counts are not added.",
+    "current_revision_status": "FINAL V7 SOFTWARE CHECKS PASSED; MERGE / NORMAL-APP UPGRADE / FINAL PUBLICATION PENDING",
+    "prior_v5_checkpoint": {
+      "backend": {
+        "passed_unique": 5189,
+        "skipped": 2,
+        "failed": 0,
+        "skip_reason": "Inapplicable display-title variants"
+      },
+      "frontend": {
+        "passed": 1503,
+        "check": "PASSED",
+        "build": "PASSED"
+      },
+      "earlier_runs": "Earlier focused checkpoints and interrupted partial full runs remain preserved separately; counts are not added to these final unique results.",
+      "source_scope": "Completed closed v5 revision before the newly required v6 qualifier follow-up; not final verification of the next revision.",
+      "current_revision_status": "V6 FOLLOW-UP AND NEW VERIFICATION PENDING"
+    },
+    "current_focused_checkpoint": {
+      "backend_passed": 209,
+      "UI_passed": 22,
+      "scope": "Source-frozen focused checks only; not added to complete suite counts."
+    },
+    "prior_v6_checkpoint": {
+      "backend": {
+        "passed_unique": 5193,
+        "skipped": 2,
+        "failed": 0,
+        "skip_reason": "Inapplicable display-title variants"
+      },
+      "frontend": {
+        "passed": 1503,
+        "check": "PASSED",
+        "build": "PASSED"
+      },
+      "earlier_runs": "Earlier focused checkpoints and interrupted partial full runs remain preserved separately; counts are not added to these final unique results.",
+      "source_scope": "Closed v6 revision checkpoint, not final proof of v7. Earlier focused and interrupted runs remain separate; overlapping counts are not added.",
+      "current_revision_status": "V7 FOCUSED209BACKEND/22UI PASSED; FULL CHECKS / FRESH COMPARISON / ORIGINAL-SOURCE REVIEW PENDING",
+      "prior_v5_checkpoint": {
+        "backend": {
+          "passed_unique": 5189,
+          "skipped": 2,
+          "failed": 0,
+          "skip_reason": "Inapplicable display-title variants"
+        },
+        "frontend": {
+          "passed": 1503,
+          "check": "PASSED",
+          "build": "PASSED"
+        },
+        "earlier_runs": "Earlier focused checkpoints and interrupted partial full runs remain preserved separately; counts are not added to these final unique results.",
+        "source_scope": "Completed closed v5 revision before the newly required v6 qualifier follow-up; not final verification of the next revision.",
+        "current_revision_status": "V6 FOLLOW-UP AND NEW VERIFICATION PENDING"
+      },
+      "current_focused_checkpoint": {
+        "backend_passed": 209,
+        "UI_passed": 22,
+        "scope": "Source-frozen focused checks only; not added to complete suite counts."
+      }
+    }
+  },
+  "final_publication": {
+    "status": "PENDING"
+  },
+  "known_source_review": {
+    "status": "COMPLETE WITH STATED LIMITS",
+    "questions": 12,
+    "native_citations": 27,
+    "precision_cautions": 2,
+    "low_value_clarifications": 2,
+    "summary": "The prior v5 qualifier/document-absence faults and v6 past-date, bicycle-only and Grassguard/Tennis scope faults did not recur in the final known-PDF round. Two precision cautions remain: the Sovereign payment question omits the deposit’s separate by-return trigger and has compressed, potentially unclear payment wording; the PlayPower historical-schedule question compresses conditions, while correctly asking for a current replacement. Two low-value clarifications remain: the PlayPower exception question and Sovereign Ref B relationship. The review establishes neither perfect understanding nor useful questions in every case. Mixed text/image and diagram completeness remain open and require manual original review or a readable source; unseen independent human evaluation remains missing.",
+    "independent_accuracy": "NOT ESTABLISHED"
+  }
+}

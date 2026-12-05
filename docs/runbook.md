@@ -1,5 +1,19 @@
 # Saqr operating and recovery runbook
 
+## Current three-gap verification boundary · 6 December 2026 v2
+
+Read the [6 December v2 status companion](reference/fall-2026-software-status-2026-12-06-v2/index.html) and [paired reading package](exports/fall-2026-status-2026-12-06-v2/saqr-proposal-and-current-status.zip) first. The code repairs, software checks, actual-app comparison and known-source audit are complete. The final source passed5,198 backend checks with two inapplicable display-title skips and zero failures, plus all1,503 frontend checks, check and build. The three-PDF AI/fallback comparison succeeded. Question precision and usefulness still have stated limits; mixed text/image pages and drawings need original review. Merge, normal-app upgrade and final publication remain pending. Independent accuracy and buying benefit remain unproven. Closed records and allowance must not be reopened. Earlier dated sections, including previous 6 December v1, retain their original scope.
+
+Review every original image and retained reading. Bounded OCR checks and a newly uploaded known native reading retain primary prices, alternatives and +VAT, while general recognition remains unqualified. Treat a literal `+VAT` as unresolved tax, never as a base charge or an inferred amount. For an advisory question, inspect all one-to-eight exact native citations; valid references do not prove every premise. Inspect copied prerequisites and other uncategorized literal reply text without assigning responsibility or marking a condition satisfied. Record verified facts and keep unresolved responsibility/satisfaction as open questions.
+
+Use only the current native commercial/reply review versions and r24 checks. The v5/v6 rounds remain closed history. Current question drafting receives the native review time and existing parsed table groupings; a past source date stays historical and the clock cannot fill an unknown issue date. The parsed grouping remains a draft, not original truth or approval. The bounded v7 check is complete with precision/usefulness cautions retained in the status receipt. Reply-v4 prerequisite checks remain separate. Preserve previous versions, model receipts, known/unknown usage and original allowances; never rerun or top up old work automatically. Ordinary buyer route/task restrictions, original processing-permit checks, financial HOLD and final buyer authority remain unchanged.
+
+An older AI table-question review stays in history and cannot be newly recorded as a quotation. Run a fresh review first. Repeating an already-recorded request returns its existing quotation; the deterministic fallback remains available.
+
+An upgrade preserves earlier saved OCR pages; it does not rewrite their text. For an affected old OCR draft, explicitly upload the original again (identical original bytes still create a new document/native reading), review the complete original and new text, then select the new source. Keep the original reading/history/charges. A new reading does not itself clear HOLD, renew permission or reopen a closed allowance.
+
+Mixed text/image pages and drawings remain unqualified. A text layer can omit visible dimensions or image clauses; a new upload alone does not guarantee their recovery. Inspect the complete original or use a readable successor before relying on content or document-wide absence. Current questions must preserve specific causes and alternative payment triggers; no extra reader/vision framework is authorized.
+
 ## Current offer/reply operating boundary · 6 December 2026
 
 Read the [6 December status companion](reference/fall-2026-software-status-2026-12-06/index.html) and [paired reading package](exports/fall-2026-status-2026-12-06/saqr-proposal-and-current-status.zip) with the preserved proposal. Exact verification, source/merge and activation identities remain separate. Earlier dated sections below retain their original scope.

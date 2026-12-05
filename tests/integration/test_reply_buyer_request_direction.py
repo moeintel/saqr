@@ -9,7 +9,7 @@ from test_reply_offer_review import setup
 
 TEXT='Please confirm artwork size.\nWe need the final drawing before quoting.\nWe can deliver in 20 days.'
 PACKET=dict(kind='clarification',basis=dict(first=0,last=1),changed_terms=[],
-    buyer_requests=[dict(first=0,last=1)],questions=[dict(source=2,dimension='terms',question='Can you confirm your earliest delivery date?')],offer=None)
+    buyer_requests=[dict(first=0,last=1)],prerequisites=[],questions=[dict(source=2,dimension='terms',question='Can you confirm your earliest delivery date?')],offer=None)
 
 
 class DirectionReplay(ReplayModelService):

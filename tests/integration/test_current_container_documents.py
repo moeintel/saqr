@@ -13,6 +13,8 @@ CURRENT_ROOTS = (
     'docs/exports/fall-2026-architecture-r1/',
     'docs/exports/fall-2026-status-2026-12-05/',
     'docs/exports/fall-2026-status-2026-12-06/',
+    'docs/exports/fall-2026-status-2026-12-06-v2/',
+    'docs/history/reviews/2026-12-06-ocr-citation-prerequisites/',
     'docs/reference/fall-2026-software-status-',
 )
 

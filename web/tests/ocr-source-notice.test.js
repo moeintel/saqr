@@ -11,3 +11,14 @@ test('ordinary text has no invented OCR warning',()=>{
  assert.equal(documentReadingNotice({pages:[{text:'Ordinary source'}]}),'');
  assert.equal(documentReadingNotice({}),'');
 });
+
+test('reader disagreements are explicit source context, escaped and never extra financial values',()=>{
+ const doc={filename:'scan.pdf',pages:[{page:2,reading:{method:'local_ocr',alternate_readings:[{primary_text:['GBP 250.00'],alternate_text:'<script>GBP 750</script>'}]}}]};
+ const html=renderDocumentSource(doc);
+ assert.match(html,/Reader disagreements.*\(1\)/);assert.match(html,/not extra prices or accepted supplier terms/);
+ assert.match(html,/Page 2/);assert.match(html,/main reading: <q>GBP 250.00/);
+ assert.match(html,/&lt;script&gt;GBP 750&lt;\/script&gt;/);assert.doesNotMatch(html,/<script>/);
+});
+test('legacy and malformed alternative metadata do not invent disagreements',()=>{
+ assert.doesNotMatch(renderDocumentSource({pages:[{reading:{alternate_readings:{}}}]}),/Reader disagreements/);
+});

@@ -32,6 +32,19 @@ def test_status_render_uses_the_edition_date_and_actual_change_count():
     assert 'Six repaired source defects' not in markup
 
 
+def test_previous_6dec_v1_publication_is_byte_exact():
+    expected = {
+        "docs/reference/fall-2026-software-status-2026-12-06/index.html": "90ce53b31075061b44b4d6a8513dffea600c72d822a5e614183cf43791369691",
+        "docs/reference/fall-2026-software-status-2026-12-06/ADOPTION.json": "1fe8172318fc2f3dc1b1e8d208deb68b0d6417d6d8bc66c78c670b7f135a553e",
+        "docs/reference/fall-2026-software-status-2026-12-06/status.txt": "2bd1f1665e272d8bd2b1d8a19fac37bb8a413dcc5f18a207e28066cfa01e51cd",
+        "docs/reference/fall-2026-software-status-2026-12-06/status.json": "d0e6459bb766c1ddcbad20c83bb4d423af0ecb1ea84e6cb4135ca1681a5faf8c",
+        "docs/exports/fall-2026-status-2026-12-06/EXPORT.json": "75e3fca7ec49679936eeb0c108627cdb0214d034c8e67d4344d72cb9f48ef15a",
+        "docs/exports/fall-2026-status-2026-12-06/saqr-proposal-and-current-status.zip": "050b2f4aba7908e5f9161c333f1ae8d06cbb96421df9ead197b688eae901f57f"
+    }
+    for relative, expected_sha in expected.items():
+        assert digest((ROOT / relative).read_bytes()) == expected_sha, relative
+
+
 def test_paired_package_has_seven_exact_public_members_and_complete_hashes():
     outputs = builder.outputs()
     package = outputs[builder.EXPORT / builder.PACKAGE]

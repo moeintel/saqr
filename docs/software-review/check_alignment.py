@@ -13,11 +13,11 @@ def check():
     assert len(refs) == audit['reference_count'] == 216
     assert len({r['path'] for r in refs}) == audit['unique_reference_files'] == 70
     assert {r['row'] for r in refs} == set(range(1, 33))
-    for ref in refs + audit['fact_checks'] + audit['supporting_sources'] + audit.get('current_repair_checks', []) + audit.get('offer_reply_checks', []):
+    for ref in refs + audit['fact_checks'] + audit['supporting_sources'] + audit.get('current_repair_checks', []) + audit.get('offer_reply_checks', []) + audit.get('gap_repair_checks', []):
         path = ROOT / ref['path']
         assert hashlib.sha256(path.read_bytes()).hexdigest() == ref['sha256'], ref['path'] + ': stale source hash'
         assert path.read_text().splitlines()[ref['line'] - 1] == ref['expected_line'], ref['path'] + ': moved or changed evidence'
-    for ref in audit['protected_sources']:
+    for ref in audit['protected_sources'] + audit.get('preserved_prior_status_files', []):
         assert hashlib.sha256((ROOT / ref['path']).read_bytes()).hexdigest() == ref['sha256'], ref['path'] + ': protected source changed'
     rows = content['payload']['data']['rows']
     cells = [r['source_record']['locked_exact_cells'] for r in rows]
@@ -33,7 +33,7 @@ def check():
         assert item['status'].startswith('Implemented')
     return {'references': 216, 'source_files': 70, 'locked_cells': 192,
             'protected_sources': len(audit['protected_sources']), 'fact_checks': len(audit['fact_checks']), 'current_repair_checks': len(audit.get('current_repair_checks', [])),
-            'offer_reply_checks': len(audit.get('offer_reply_checks', []))}
+            'offer_reply_checks': len(audit.get('offer_reply_checks', [])), 'gap_repair_checks': len(audit.get('gap_repair_checks', [])), 'preserved_prior_status_files': len(audit.get('preserved_prior_status_files', []))}
 
 
 if __name__ == '__main__':

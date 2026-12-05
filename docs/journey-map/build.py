@@ -69,7 +69,7 @@ def prepare():
         assert row['decision']
         for ref in row['reviewed_functions']:
             assert 'def '+ref['function']+'(' in lines[ref['line']-1], 'Reviewed function moved: '+row['path']
-    followup_sources=review.get('offer_reply_understanding_followup',{}).get('sources',[])
+    followup_sources=review.get('offer_reply_understanding_followup',{}).get('sources',[])+review.get('ocr_citation_prerequisite_followup',{}).get('sources',[])
     for row in followup_sources:
         assert digest(ROOT / row['path']) == row['sha256'], 'Offer/reply review stale: ' + row['path']
     current_headings = set((ROOT / proposal['sourcePath']).read_text(encoding='utf-8').splitlines())

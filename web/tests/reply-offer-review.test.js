@@ -51,17 +51,17 @@ test('an unavailable interpretation stays unclassified and explicit no-AI review
  assert.match(replyReviewStatus(review,'deterministic'),/reply type is unclassified/);
 });
 
-test('supplier information requests are copied under Supplier needs from you, separately from supplier questions',async(t)=>{
+test('supplier information requests are copied as quoted request context, separately from supplier questions',async(t)=>{
  const {populateReplyInterpretation}=await import('../src/cases/reply-offer.js');
  const previous=globalThis.document;t.after(()=>{globalThis.document=previous;});
- globalThis.document={createElement:tag=>({tag,textContent:''})};
+ globalThis.document={createElement:tag=>({tag,textContent:'',children:[],append(...nodes){this.children.push(...nodes);},setAttribute(name,value){this[name]=value;}})};
  const host={children:[],replaceChildren(){this.children=[];},append(node){this.children.push(node);}};
  const form={querySelector:()=>host};
  const request='Please confirm artwork size.\nWe need the final drawing before quoting.';
  populateReplyInterpretation(form,{kind:'clarification',basis:{excerpt:request},changed_terms:[],
   buyer_requests:[{text:request,source:{page:1,excerpt:request}}],
   questions:[{question:'Can you confirm your earliest delivery date?',source:{page:1,excerpt:'We can deliver in 20 days.'}}]});
- const heading=host.children.findIndex(node=>node.textContent==='Supplier needs from you');
+ const heading=host.children.findIndex(node=>node.textContent==='Requests addressed to you · quoted context');
  assert.ok(heading>=0);assert.equal(host.children[heading+1].tag,'blockquote');assert.equal(host.children[heading+1].textContent,request);
  const questions=host.children.filter(node=>node.textContent.startsWith('Suggested supplier question:'));
  assert.equal(questions.length,1);assert.match(questions[0].textContent,/earliest delivery date/);
@@ -71,10 +71,10 @@ test('supplier information requests are copied under Supplier needs from you, se
 test('historical interpretation without buyer_requests renders without inventing a direction',async(t)=>{
  const {populateReplyInterpretation}=await import('../src/cases/reply-offer.js');
  const previous=globalThis.document;t.after(()=>{globalThis.document=previous;});
- globalThis.document={createElement:tag=>({tag,textContent:''})};
+ globalThis.document={createElement:tag=>({tag,textContent:'',children:[],append(...nodes){this.children.push(...nodes);},setAttribute(name,value){this[name]=value;}})};
  const host={children:[],replaceChildren(){this.children=[];},append(node){this.children.push(node);}};
  const historical=Object.freeze({kind:'decline',basis:{excerpt:'We cannot supply this item.'},changed_terms:[],questions:[]});
  populateReplyInterpretation({querySelector:()=>host},historical);
- assert.equal(host.children.some(node=>node.textContent==='Supplier needs from you'),false);
+ assert.equal(host.children.some(node=>node.textContent==='Requests addressed to you · quoted context'),false);
  assert.equal(historical.buyer_requests,undefined);assert.match(host.children[0].textContent,/Decline/);
 });

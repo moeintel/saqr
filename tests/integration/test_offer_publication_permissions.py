@@ -15,7 +15,7 @@ from test_goal_first_intake import enable,create
 from test_shared_budget import PaidFixture,mandate
 
 TEXT='We cannot meet the requested delivery date.\nWe can deliver in 20 days instead.'
-PACKET=dict(kind='counteroffer',basis=dict(first=0,last=1),changed_terms=[dict(category='delivery',first=1,last=1)],buyer_requests=[],questions=[],offer=None)
+PACKET=dict(kind='counteroffer',basis=dict(first=0,last=1),changed_terms=[dict(category='delivery',first=1,last=1)],buyer_requests=[],prerequisites=[],questions=[],offer=None)
 
 
 class OfflinePaid(PaidFixture):

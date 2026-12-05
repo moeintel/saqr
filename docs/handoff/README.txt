@@ -10,11 +10,14 @@ Extract into a new folder. Keep HANDOFF_MANIFEST.json at the extracted Saqr root
 This is the full source distribution: application, locked reference assets, tests,
 configuration examples and guides. Install its dependencies before first use.
 
-The 6 December status companion records current offer/reply source work, retained repairs,
+The 6 December v2 status companion records the three-gap source follow-up,
 seven remaining groups and 17 delivery/evaluation areas. Read it with the preserved v0.10 / Architecture r1
 proposal. The proposal-and-current-status ZIP is a reading package containing the exact
 existing PDF plus companion; use the separate full source archive for installation.
-It creates no new PDF, manuscript revision, research result or operating permission.
+The repairs, final software checks and actual-app known-source comparison/audit are complete.
+Question precision/usefulness and mixed-image/drawing limits remain explicit. Merge, the normal-app
+upgrade and final publication are pending. Independent accuracy remains unproven. Earlier install/results
+retain their own source receipts. This creates no new PDF, manuscript revision, research result or permission.
 
 Prerequisites: uv; Python >=3.12 whose actual SQLite binding is >=3.51.3 with FTS5.
 Node/npm and Git are needed only for the optional full software checks below.
@@ -66,7 +69,7 @@ D. Optional failure example: use fictional-quotation.txt. A plain-text table has
    disclosed format limit, not successful extraction. Start a new review and confirm
    deliberately before changing retained inputs; earlier attempts stay in history.
 E. Open Software review above Capstone. Read Purpose & evidence and Before submission.
-   Visit Fall 2026 Project for the preserved proposal and 6 December status companion.
+   Visit Fall 2026 Project for the preserved proposal and 6 December v2 status companion.
    New documents/revisions stale earlier comparisons; refresh and complete current source
    review before relying on them. A newly read draft need not be decision-ready.
 

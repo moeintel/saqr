@@ -167,7 +167,7 @@
     },
     "quality-open": {
       "label": "BUILT · ACCURACY UNPROVEN",
-      "description": "The bounded software workflow is implemented in merged main. Independent accuracy on new offers or replies remains unmeasured; the stamp does not establish reliable AI understanding."
+      "description": "The planned workflow and current software checks are complete. Known-source review retains explicit precision and usefulness limits; independent understanding on unfamiliar sources is unproven. Merge, normal-app upgrade and final publication are pending."
     },
     "excluded": {
       "label": "HISTORICAL SCOPE",
@@ -1971,30 +1971,27 @@
       "group": "engage",
       "capability": "Understand supplier replies",
       "verdict": "quality-open",
-      "verdict_meaning": "The bounded software workflow is implemented in merged main. Independent accuracy on new offers or replies remains unmeasured; the stamp does not establish reliable AI understanding.",
+      "verdict_meaning": "The planned workflow and current software checks are complete. Known-source review retains explicit precision and usefulness limits; independent understanding on unfamiliar sources is unproven. Merge, normal-app upgrade and final publication are pending.",
       "locked_bullets": [
         "Status: STRENGTHEN (original lock)",
         "LLM / structured intent extraction",
         "Clarifications / counteroffers / revised terms"
       ],
       "code_bullets": [
-        "LLM / seven structured reply types: Yes",
-        "Current saved-reply AI in local buyer app: Yes · exact pending source-bound review only",
-        "Confirmed buyer requirements / open questions supplied: Yes · context only",
-        "Supplier requests to the buyer / questions for the supplier: Separate · source copied",
-        "Source-linked proposed terms / optional offer: Yes",
-        "No-AI fallback: Yes · prices only; reply type remains unclassified",
-        "Independent unseen reply accuracy: Not established",
-        "Complete structured prerequisite coverage: Partial · full reply remains required"
+        "Seven structured reply types and copied buyer requests: Implemented",
+        "Neutral copied prerequisites: Source implemented · no assigned provider or satisfaction inferred",
+        "Other uncategorized literal source blocks: Retained · not semantic completeness",
+        "Current saved-reply admission / original-permit final-save checks: Retained",
+        "Known replies:3/3 kinds and10/10 literal lines retained · no wrong-direction questions",
+        "Independent unseen reply accuracy: Not established · merge/app upgrade/publication pending"
       ],
       "proposal_bullets": [
-        "v0.10 reply interpretation: Described",
-        "3 Dec status successor: Seven types; source-linked terms / optional offers",
-        "Independent accuracy: Not established",
-        "6 Dec status companion: Current local saved-reply admission and buyer-context boundary"
+        "Preserved v0.10 reply interpretation: Described",
+        "6 Dec v1: Exact prior known-development results remain historical",
+        "6 Dec v2: Neutral prerequisites/literal coverage source follow-up; current verification pending"
       ],
-      "difference": "The locked structured reply workflow is implemented. The local connection admits only a current pending saved-reply review. The current prompt separates information the supplier needs from the buyer from questions to ask the supplier; native validation rejects overlapping destinations. Older interpretation versions require a fresh review. Independent accuracy on unseen replies remains missing.",
-      "impact": "The app identifies the tested reply types and separates explicit buyer requests from supplier questions. A prerequisite can remain only in the quoted reply, so the buyer must read the whole message before following up. No draft changes a requirement, quotation or supplier action.",
+      "difference": "The planned reply-reading workflow is built. It separates requests to the buyer, questions for the supplier and stated prerequisites. Reliable understanding of unfamiliar replies is not yet proven.",
+      "impact": "Quoted text helps the buyer spot work that needs attention. It does not make the terms accepted or assign responsibility for the drawing.",
       "source_record": {
         "number": 17,
         "capability": "Understand supplier replies",
@@ -2091,8 +2088,8 @@
       "plan": {
         "number": 17,
         "kind": "verify",
-        "title": "Next · verify complete reply meaning",
-        "action": "Read the complete source, including prerequisites not in the structured list. Resolve who supplies required information. Use independent permitted reply labels and reviewers before claiming reliable unseen accuracy; preserve buyer review and the current-version gate."
+        "title": "Next · record verified facts and keep open questions",
+        "action": "Review the complete reply, record verified facts and keep unconfirmed drawing responsibility or satisfaction as open questions. Complete the normal-app release. Independent unseen reply testing is still required."
       },
       "locked_gap_kind": "quality-open"
     },
@@ -2452,31 +2449,29 @@
       "group": "commercial",
       "capability": "Understand quotations",
       "verdict": "quality-open",
-      "verdict_meaning": "The bounded software workflow is implemented in merged main. Independent accuracy on new offers or replies remains unmeasured; the stamp does not establish reliable AI understanding.",
+      "verdict_meaning": "The planned workflow and current software checks are complete. Known-source review retains explicit precision and usefulness limits; independent understanding on unfamiliar sources is unproven. Merge, normal-app upgrade and final publication are pending.",
       "locked_bullets": [
         "Status: STRENGTHEN (original lock)",
         "LLM and Pydantic",
         "Prices, tax, delivery, warranty, exclusions"
       ],
       "code_bullets": [
-        "LLM / Pydantic: Yes",
-        "Native explicit-column prices, wrapped names and one-price package hierarchy: Yes · bounded",
-        "Complete retained pages supplied to table AI review: Yes",
-        "AI contribution on explicit tables: Source-linked buyer questions; native code retains financial facts",
-        "Question item names / cited premises: Names preserved; full premise support still partial",
-        "Conditional payment / unclassified legal context: Retained for review; unclear terms remain unresolved",
-        "Independent unseen offer accuracy / completeness: Not established",
-        "Original-image OCR accuracy: Not guaranteed · known +VAT omission"
+        "Explicit financial facts and HOLD: Retained",
+        "Known native page16 +VAT: Retained · no inferred tax charge",
+        "Known PDF comparison: Three paired financial outputs match except questions · not exhaustive original facts",
+        "Questions and source links:12 questions/27 citations displayed exactly · precision and usefulness cautions remain",
+        "Current date and existing table groups: Implemented within the same Model Service question branch",
+        "Older AI table-question recording guard: Implemented · history and recorded-request compatibility retained",
+        "Final checks:5198 backend passes /2 skips;1503 frontend/check/build · merge/app upgrade/publication pending",
+        "General OCR/currency accuracy and independent unseen quality: Not established"
       ],
       "proposal_bullets": [
-        "v0.10 LLM quotation interpretation / study: Described",
-        "Pydantic: Named generally",
-        "3 Dec status successor: No-AI price reader and quotation review implemented",
-        "Independent accuracy: Not established",
-        "6 Dec status companion: Complete-source AI review and bounded native source repairs"
+        "Preserved v0.10 quotation interpretation / frozen study: Unchanged",
+        "6 Dec v1: Prior OCR/citation findings and12-call results remain historical",
+        "6 Dec v2: Complementary OCR and supporting citations source follow-up; verification pending"
       ],
-      "difference": "Source and control defects are repaired within the locked approach. The known-source check retains14 priced rows,6 unpriced components and governing text, and current advisory drafts keep financial HOLD. Exact product names were preserved after the prompt correction. Semantic completeness remains partial: two question excerpts need wider context and OCR omitted +VAT from one original image. These are explicit remaining quality limits, not a missing framework to install.",
-      "impact": "The buyer can inspect prices, package scope and unresolved terms. The AI cannot safely replace original-source review: missed VAT or an incomplete question premise can change the buying decision. The financial HOLD and original-review requirements therefore remain binding.",
+      "difference": "The planned quotation workflow is built for supported formats: code reads explicit price tables and AI drafts questions with source links. Reliable understanding of unfamiliar quotations is still unproven. Mixed text/image pages and drawings need original review.",
+      "impact": "A missed tax note, changed payment trigger or compressed condition can change the buying decision. Source links alone do not prove a question is correct, so unresolved offers stay on hold.",
       "source_record": {
         "number": 20,
         "capability": "Understand quotations",
@@ -2583,8 +2578,8 @@
       "plan": {
         "number": 20,
         "kind": "verify",
-        "title": "Next · source review and independent accuracy",
-        "action": "Check every original page and resolve OCR errors with a readable source before financial use. Review the full context behind questions. Complete the separate permitted unseen pilot/main comparison and independent human review before a reliable-AI or buying-benefit claim."
+        "title": "Next · address wording limits and test unfamiliar offers",
+        "action": "Review the stated payment and schedule cautions against the originals; avoid low-value questions. Obtain a readable source where content is missing. Complete the normal-app release, then separately authorize independent unseen testing. Keep unclear costs and conditions unresolved."
       },
       "locked_gap_kind": "quality-open"
     },

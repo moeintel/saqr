@@ -121,12 +121,27 @@ class CommercialObservation(CommercialRecord):
     dimension: Literal["need", "quantity", "structure", "terms"]
     question: str = Field(min_length=3, max_length=1000)
     source: SourceLocation
+    supporting_sources: list[SourceLocation] = Field(default_factory=list, max_length=7)
+
+    @model_validator(mode="after")
+    def distinct_sources(self):
+        sources = [(source.page, source.excerpt) for source in [self.source, *self.supporting_sources]]
+        if len(sources) != len(set(sources)):
+            raise ValueError("A commercial question cannot cite the same source passage twice")
+        return self
 
 
 class CommercialReviewQuestion(CommercialRecord):
     dimension: Literal['need', 'quantity', 'structure', 'terms']
     question: str = Field(min_length=3, max_length=500)
-    source_id: str = Field(min_length=1, max_length=100)
+    source_ids: list[Annotated[str, Field(min_length=1, max_length=100)]] = Field(min_length=1, max_length=8)
+
+    @field_validator("source_ids")
+    @classmethod
+    def distinct_source_ids(cls, value):
+        if len(value) != len(set(value)):
+            raise ValueError("A review question must select distinct source IDs")
+        return value
 
 
 class CommercialReview(CommercialRecord):
