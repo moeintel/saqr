@@ -1,0 +1,61 @@
+{
+  "baseline_main": "6da13f350615f39fad476b025c119da6baa65e61",
+  "authorization": "User asks to double-check facts against code/proposal/locked architecture and align Fall 2026 Project proposal and Saqr Agents wording. Earlier authorization includes merging and safe local activation.",
+  "before_after": [
+    "Project proposal: preserved historical roadmap without immediate current explanation \u2192 visible dated implementation-status note outside exact manuscript pages, also used by AIP Assignment #2.",
+    "Saqr Agents/About/Settings: long mixed dated implementation and prompt notes \u2192 current concise responsibilities, controls, implementation and remaining evidence.",
+    "Software review: original 6f87fc85 evidence snapshot \u2192 preserve it and add separately dated recheck against 6da13f35."
+  ],
+  "required_sync": [
+    "Native proposal/Assignment #2 loader",
+    "Shared agent guide used by Fall 2026, About and permitted Settings",
+    "Software review and source evidence",
+    "Dated scope/verification and preserved predecessor copy",
+    "Current-guide serving regression: expected wording only; exact archived hash and response-byte assertions preserved."
+  ],
+  "excluded": [
+    "Canonical proposal manuscript/readers/PDFs and adoption receipts",
+    "Frozen studies, original 32-decision table, role/brand/style locks",
+    "Runtime/backend/configuration/permissions/cases/accounting",
+    "Inference, supplier/collection actions, GPU/deployment, PDF export"
+  ],
+  "preserved_before": {
+    "docs/journey-map/SOURCE.json": "d1931e9779dabf4529f984e2a37455b0628f11ce91d5487a8f76628d3e4b2cb9",
+    "docs/journey-map/SEMANTIC_REVIEW.json": "3588751ab21d50373d6b7266cb649eab3ea06d4a25a49443d8fedb1409b7eee8",
+    "docs/software-review/build.py": "4d702de4ee2220a6bccdd9c96bb9383447ebd504e899d86fca8493973eca97fa",
+    "docs/software-review/content.json": "054f22624f6a08e3c941ed4d5c729a673023c372dde9fc87af63e487ef9018bd",
+    "tests/integration/test_documentation_navigation.py": "bde26fcb20e3c86673b494294b3e82c7fd9b2335eb2554dfdc8de601fcd88690",
+    "web/src/ai-project/assignment-view.js": "169966a6f3d516d17f653971d01cc86f73601fc973f754fe33bc4a2a7aa63266",
+    "web/src/agents/guide-view.js": "b682912eb2ee4c1b6579ea0d272fab8cf10149d863b84f1903f1baf91b04c402",
+    "web/src/agents/guide-content.js": "25ef61995ce76ec35bc1db1f80c184571346146f70eba661193b5ddce400e7f7"
+  },
+  "unaffected_projection": "Journey-map source/hash checks pass without a change to its drawing, content or source pins.",
+  "scope_applied": "Derived explanatory text/current status, source reference check, updated current-guide test wording only. No runtime/backend/configuration, role, canonical proposal/reader/PDF or diagram change.",
+  "files_changed_against_base": [
+    "docs/software-review/README.md",
+    "docs/software-review/build.py",
+    "docs/software-review/content.json",
+    "tests/integration/test_documentation_navigation.py",
+    "web/src/agents/guide-content.js",
+    "web/src/agents/guide-view.js",
+    "web/src/ai-project/assignment-view.js",
+    "web/src/software-review/evidence/review-data.json",
+    "web/src/software-review/report.html"
+  ],
+  "new_check_files": [
+    "docs/software-review/check_alignment.py",
+    "web/src/software-review/evidence/alignment-audit.json",
+    "web/tests/fall-2026-current-wording.test.js"
+  ],
+  "preserved_after": {
+    "docs/software-review/README.md": "6a18bfc2db968476196adeda99040a47c870154d292697dc5cbacb87938a1532",
+    "docs/software-review/build.py": "af5dad441ee025322e3c6614edec6f2dd5043dbded9db4ab34aa6dba10bd50fe",
+    "docs/software-review/content.json": "8a4f40819f3cb05a2cc80e0374e1f8174a9b78f4e21a3eb39d2919c298624952",
+    "tests/integration/test_documentation_navigation.py": "54bcc5d57db7916de78d70526e607a81eda0413676993d11d12582016a1afeb7",
+    "web/src/agents/guide-content.js": "a3b264a54bfdbf76591d9432c4e0945507e45ded39ba9641c756cb1270941413",
+    "web/src/agents/guide-view.js": "2aeabdd49b636465b0411b503de5a3e668802be019f5473d01112eb4a74c1f23",
+    "web/src/ai-project/assignment-view.js": "e542909e69c51e17dc00f3e9bb715de39b3c15f227d6d357926d9a46e681d3f4",
+    "web/src/software-review/evidence/review-data.json": "4ecd7803774aa16f15198dec8283ec66b8c1c00ff208db5d641e0022f8bd3621",
+    "web/src/software-review/report.html": "8cd74c40a38148334b40b9ebd525af91f62047ea02ed1945be0325ef8d4eb208"
+  }
+}

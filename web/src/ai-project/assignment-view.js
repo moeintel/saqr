@@ -61,7 +61,13 @@ export function mountAssignmentView(root,{proposal=false}={}) {
             margin-block-end: calc((var(--workspace-fit,1) - 1) * 297mm);
           }
         }`;
-        shadow.replaceChildren(css,fit,pages);
+        // Current explanatory furniture stays outside the preserved 26-page manuscript.
+        const current=document.createElement('aside');
+        current.className='current-software-status';
+        current.ariaLabel='Current software status, separate from preserved proposal';
+        current.innerHTML=`<h2>Read the proposal with the current software update</h2><p><strong>Checked 5 December 2026 · merged main 6da13f35.</strong> The 26-page v0.10 / Architecture r1 manuscript below is preserved. Its “F47/F48 not started” and planned communication/history statements describe its original date.</p><p><strong>Implemented now:</strong> F47 product identities, F48 documentary price history, F50 controlled reuse, finite supplier conversations and revision requests, reviewed flat JSON/CSV benchmark capture, and exact comparable historical trends. These use the existing four roles, five capabilities, one case, SQLite, shared Model Service, ACC and deterministic controls; the buyer retains authority.</p><p><strong>Still unverified:</strong> independent quotation/reply accuracy, real mail/feed qualification, purchasing benefit, frozen study results and the professor’s receiving Mac. Optional services require current setup and permissions. The MoVA/two-A100 Production target remains unverified; GPU work is excluded from this handoff.</p><p><a href="/api/documentation/docs/reference/fall-2026-software-status-2026-12-03/index.html">Adopted 3 December software-status update</a> · <a href="/?view=software-review&topic=remaining">Exact submission gaps and next actions</a></p>`;
+        fit.textContent+=`.current-software-status{box-sizing:border-box;margin:0 0 18px;padding:16px 18px;border:1px solid #d6d8d5;border-left:3px solid #742d3e;background:#fbf9f4;color:#2b2d2f;font:14px/1.5 system-ui,sans-serif}.current-software-status h2{margin:0 0 8px;color:#173b57;font-size:18px;line-height:1.25}.current-software-status p{margin:8px 0}.current-software-status a{color:#742d3e;text-underline-offset:3px}`;
+        shadow.replaceChildren(css,fit,current,pages);
         const sourceNotes=source.querySelector('.proposal-source-notes');
         if(sourceNotes)shadow.append(sourceNotes);
         for(const link of shadow.querySelectorAll('a[href]')){
