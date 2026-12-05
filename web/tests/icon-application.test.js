@@ -12,7 +12,7 @@ test('both outer sidebars name the same generated drawing without changing navig
  for(const project of [false,true]) {
   const html=renderWorkspaceNavigation({project});
   const names=[...html.matchAll(/data-saqr-icon="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(names,['command','cases','messages','suppliers','evidence','connections','settings','working','method','sources']);
+  assert.deepEqual(names,['command','cases','messages','suppliers','evidence','connections','settings','working','method','sources','evidence']);
   assert.match(html,/aria-label="Command"/);assert.match(html,/aria-label="Settings"/);
  }
  const slots=['command','cases','suppliers'].map(name=>({dataset:{saqrIcon:name},innerHTML:''}));

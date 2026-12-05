@@ -1,5 +1,11 @@
 # Saqr architecture
 
+## Read-only Software review · 5 December 2026
+
+The shared sidebar places **Software review** immediately above Capstone in both the sourcing and project workspaces. `?view=software-review&topic=purpose` opens its original-purpose and evidence explanation. A lazy native reader isolates the approved documentation design in an open ShadowRoot within the existing 1,040 px scaled desktop shell; this adds no backend service, iframe, schema or model path. Same-origin static files contain all 32 comparisons and 192 exact original table cells. The existing navigation guard still protects unfinished work.
+
+The maintained [review source](software-review/README.md) distinguishes the implementation snapshot at `6f87fc85`, the canonical v0.10 proposal and adopted 3 December status successor, historical software checks, current operating permissions, and independent evidence still missing. Its original three-known / six-unseen-pilot / sixty-unseen-main quotation comparison remains separate from frozen academic studies. The tab starts no inference, collection, supplier operation or purchase.
+
 ## Finite Engagement and external price evidence · 3 December 2026
 
 The existing Engagement capability now owns finite persisted conversation runs and turns; it is not a fifth role or a new mandatory service. The buyer approves one exact recipient, complete commercial positions/disclosures and bounded source-question topics, original deadline and message/AI/cost limits. The shared Model Service chooses within that scope; deterministic composition copies the approved positions and exact supplier passages. Existing case authority checks enforce allowed actions, follow-ups and negotiation rounds before staging and dispatch. The same SQLite case/outbox, native access, shared operating budget, ACC and buyer boundary remain.

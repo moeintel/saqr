@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Native Software review · 5 December 2026
+
+The approved fourth documentation design is now a read-only native **Software review** destination above Capstone. The maintained [source and build](software-review/README.md) retain all 32 decisions, 192 exact locked cells, explicit locked/code/proposal components, differences, business impact and next actions. Its [source audit](../web/src/software-review/evidence/source-audit.json) checks 216 references across 70 unique files against merged implementation `6f87fc85`, the exact original table, adopted proposal/status and six protected locks. This UI integration changes no sourcing, permission, accounting or model behavior.
+
+The original purpose is explicitly restored: test whether AI adds reliable useful quotation understanding over a competent deterministic reader. The known three-document development results are not independent accuracy; no completed six-unseen pilot or sixty-unseen main result is established by these records. Independent human labels/review, full study version binding, qualified real mail/feed operation, receiving-machine verification and real purchasing benefit remain separate open evidence. GPU work stays excluded. The dated [integration verification](history/reviews/2026-12-05-software-review/VERIFICATION.json) owns software-check, merge and local-read-only activation evidence for this tab.
+
 ## Finite Engagement and external price evidence · 3 December 2026
 
 **Implemented source, controlled app checks, and operating limits are separate.** Locked decisions 18/19 now have a finite persisted conversation/negotiation path inside the existing Engagement capability. Decisions 27/28 now have reviewed JSON/CSV benchmark capture and exact comparable historical trend/gap analysis through the existing Research and Commercial workflows. The original locked labels remain **FUTURE BUILD**, **FUTURE BUILD**, **FUTURE / PHASED**, and **STRENGTHEN** respectively; this implementation update does not rewrite the locked table or canonical proposal. Read the [3 December status successor](reference/fall-2026-software-status-2026-12-03/index.html) with the preserved v0.10 manuscript and [1 December edition](reference/fall-2026-software-status-2026-12-01/index.html).

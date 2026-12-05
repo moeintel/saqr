@@ -1,5 +1,11 @@
 # Saqr operating and recovery runbook
 
+## Reading and maintaining the Software review · 5 December 2026
+
+Open **Software review**, immediately above Capstone, for the dated locked/code/proposal comparison. Start with **Purpose & evidence**, then **Before submission**. Search, article copying, previous/next topics and source links are reading controls. No review action creates a case, runs a model, changes native permissions or reopens an allowance. Existing application bootstrap and authentication behavior remain unchanged.
+
+Maintain `docs/software-review/content.json` and `report.css`, then run `python3 docs/software-review/build.py` and `python3 docs/software-review/build.py --check`. Recheck exact source references when updating the recorded implementation revision. Preserve original locked cells and distinguish source dates, test dates and activation dates. Source links target that exact commit; the report is not a current runtime monitor. See the [maintenance guide](software-review/README.md). A static-only update may be read on reload without restarting the backend only after confirming backend/configuration/migrations are identical; any wider upgrade follows the existing controlled procedure. Keep private runtime files and old evidence receipts out of public report assets.
+
 ## Finite supplier conversations and price evidence · 3 December 2026
 
 Ordinary pause/resume does not authorize an unused revision request. The run continues waiting for the supplier. An unsolicited follow-up needs a separately approved follow-up position and the original known message submission time plus the approved wait. Unknown submission time stays held; opening or pausing the run never restarts its timer.

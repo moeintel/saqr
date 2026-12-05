@@ -185,3 +185,9 @@
 
 /* Shared main-app and proposal-reader sidebar groups collapse together. */
 html[data-sidebar-mode=icons] #workspace-navigation .engage-folders {display:none}
+
+/* Read-only review uses the same 1040 px authored canvas and preserves its own document styles. */
+#software-review-workspace{width:100%;min-width:0}
+#software-review-workspace[hidden]{display:none}
+#software-review-document{display:block;width:100%;min-width:0}
+.software-review-loading{padding:24px;border:1px solid var(--frame-line);background:var(--frame-white);color:var(--frame-body);font:12px/1.6 Inter,Arial,sans-serif}

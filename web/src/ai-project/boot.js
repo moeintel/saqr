@@ -8,7 +8,7 @@ import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './p
 import {projectReturnPath} from './navigation.js';
 import {api} from '../api.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261108-descriptive-headings';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261205-software-review';
 import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
 import {bindWorkspaceAiSwitch} from '../components/workspace-ai-switch.js';
 
