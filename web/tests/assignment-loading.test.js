@@ -35,7 +35,7 @@ test('native tab selection commits visibility before lazy panel activation',()=>
   assert.deepEqual(calls,['visible','mount']);
 });
 
-test('both native readers route only publication furniture to current closeout authority',async()=>{
+test('both native readers identify historical closeout only in publication furniture',async()=>{
   const exportUrl='/api/documentation/docs/exports/fall-2026-successor-v0.10/EXPORT.json';
   const currentExport='/api/documentation/docs/exports/fall-2026-architecture-r1/EXPORT.json';
   const archive='/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf';
@@ -54,7 +54,7 @@ test('both native readers route only publication furniture to current closeout a
     await vm.runInContext(`activate('${proposal?'implementation':'assignment-2'}')`,context);
     assert.equal(host.dataset.pageCount,'26');
     assert.equal(requests[0],'http://saqr.local/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html');
-    for(const link of links.slice(0,2)){assert.equal(link.href,'/api/documentation/docs/refactor-closeout.json');assert.equal(link.textContent,'Current closeout and publication records');}
+    for(const link of links.slice(0,2)){assert.equal(link.href,'/api/documentation/docs/refactor-closeout.json');assert.equal(link.textContent,'Historical 26 November closeout and publication records');}
     assert.equal(links[2].href,'http://saqr.local'+exportUrl);assert.equal(links[2].textContent,'original text');
     assert.equal(links[3].href,'#source-b001');assert.equal(links[4].href,'http://saqr.local/api/documentation/original.pdf');
     assert.equal(links[5].href,'http://saqr.local'+currentExport);

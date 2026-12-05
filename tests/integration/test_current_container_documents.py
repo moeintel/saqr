@@ -12,6 +12,7 @@ CURRENT_ROOTS = (
     'docs/exports/fall-2026-successor-v0.10/',
     'docs/exports/fall-2026-architecture-r1/',
     'docs/exports/fall-2026-status-2026-12-05/',
+    'docs/exports/fall-2026-status-2026-12-06/',
     'docs/reference/fall-2026-software-status-',
 )
 

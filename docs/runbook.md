@@ -1,5 +1,17 @@
 # Saqr operating and recovery runbook
 
+## Current offer/reply operating boundary · 6 December 2026
+
+Read the [6 December status companion](reference/fall-2026-software-status-2026-12-06/index.html) and [paired reading package](exports/fall-2026-status-2026-12-06/saqr-proposal-and-current-status.zip) with the preserved proposal. Exact verification, source/merge and activation identities remain separate. Earlier dated sections below retain their original scope.
+
+The ordinary buyer profile allows uploaded-table `commercial_review` and only the exact current pending native saved-reply review through the existing `clarification` path. Recheck the current source/context, fresh exact processing permission and finite budget before work. General clarification inference, finite-run creation, supplier sending and new price analysis remain blocked; a configured service or consent alone cannot widen these routes.
+
+The structured quotation revision is `2026-12-06-offer-reply-source-frames-r23`. Existing affected comparison keys become stale and require current native checks before reuse. Preserve old offers, results, model receipts, charges and unresolved usage as history. Do not replay, rerun, resume or renew a previous allowance automatically.
+
+Commercial table review uses `commercial-review-v4-exact-source-questions` over complete retained pages. Saved replies use `reply-understanding-v3-buyer-requests`: “Supplier needs from you” is separate from suggested supplier questions. Check exact source names and the one complete cited passage supporting each question. Advisory wording cannot make an offer financially eligible or clear a HOLD.
+
+Older AI review versions stay saved as history with their original receipts, charges and failures. Start a fresh current-source review only under current processing permission and remaining budget; never silently reuse or rerun the old interpretation. If the exact original processing permit expires, is revoked, is replaced or no longer matches at final save, withhold the uploaded-offer or saved-reply AI draft. Preserve the completed model receipt, settled charge and unresolved usage; a replacement permit or optional response metadata cannot authorize publication of that original result. Do not retry automatically.
+
 ## Six repaired controls and current operating limits · 5 December 2026
 
 Read the [5 December v3 status companion](reference/fall-2026-software-status-2026-12-05/index.html) for the six repairs, seven remaining groups and 17 delivery/evaluation areas. The [proposal/status reading package](exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.zip) pairs the preserved approved PDF with that companion; install from the separate full-source handoff named by its own PACKAGE.json. Exact checks, source/merge and activation identities belong to the dated repair receipts, not an earlier archive's verification.

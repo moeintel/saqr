@@ -43,7 +43,7 @@ class OfferSelection(Selection):
     observations: list[QuestionSelection] = Field(max_length=4)
 
 
-CONDITIONAL_TOTAL = re.compile(r'\b(?:prompt\s+payment|discounted|conditional)\s+(?:offer|total|price)\b', re.I)
+from .commercial import CONDITIONAL_TOTAL
 
 
 def catalogue(pages):
@@ -82,7 +82,7 @@ def assemble(raw,pages,refs):
     from saqr.contracts.commercial import CommercialOffer, OfferLine, stated_condition_kinds, CommercialObservation
     from saqr.language.matching.facts import line_units, unit_name
     from .commercial import (extract_table_offer, compact, validate_sources, NUMBER_PATTERN, currency_pattern,
-        _pack_unknown_conditions, point_charge_source, financial_background)
+        _pack_unknown_conditions, point_charge_source, financial_background, identifier_slots, price_field_text, _retain_source_context)
     selected=OfferSelection.model_validate(raw)
     lookup={p['page']:p['text'] for p in pages}
     def ref(index):
@@ -190,6 +190,9 @@ def assemble(raw,pages,refs):
         if not parent:
             if values['unit_rate'] is None and values['quoted_total'] is None:
                 raise ValueError('Every priced line needs a stated rate or line total')
+            if any(slot in identifier_slots(src['excerpt']) for slot in
+                   (choice.quantity, choice.duration, choice.rate, choice.total) if slot is not None):
+                raise ValueError('An explicit item ordinal or SKU cannot supply a commercial numeric field')
             from .commercial import NUMBER_PATTERN,currency_pattern
             from unicodedata import category
             tokens=list(re.finditer(NUMBER_PATTERN,src['excerpt']))
@@ -206,10 +209,13 @@ def assemble(raw,pages,refs):
             # Only the existing ordered native grammar may establish a unit/basis.
             basis='quantity_duration' if values['duration'] is not None else 'quantity'
             probe=OfferLine.model_validate({**values,'rate_basis':basis})
+            probe=probe.model_copy(update={'source':probe.source.model_copy(update={'excerpt':price_field_text(probe)})})
             units=line_units(probe)
             unit=units.get('duration' if values['duration'] is not None else 'quantity')
-            stated_words=re.findall(r'\b(?:unit|units|user|users|person|people|arms|days?|months?|weeks?|hours?|trips?|devices?)\b',src['excerpt'],re.I)
-            if values['quantity'] is not None and unit and unit in {unit_name(w) for w in stated_words}:
+            from saqr.contracts.money import PRICE_UNIT
+            # Reuse the native literal unit grammar, retaining the existing
+            # selection-only user/device forms without inferring new units.
+            if values['quantity'] is not None and unit and re.fullmatch(r'(?:'+PRICE_UNIT+r'|users?|devices?)',unit,re.I):
                 values.update(unit=unit,rate_basis=basis)
             elif values['quantity'] is None and values['duration'] is None and re.search(r'\b(?:fixed\s+price|fixed\s+amount)\b',src['excerpt'],re.I):
                 values['rate_basis']='fixed'
@@ -245,6 +251,11 @@ def assemble(raw,pages,refs):
         start,end=min(r['start'] for r in totals),max(r['end'] for r in totals)
         base['total_source']={'page':totals[0]['page'],'excerpt':lookup[totals[0]['page']][start:end]}
     base['conditions'],packed=_pack_unknown_conditions(conditions,pages)
+    covered=[line['source'] for line in lines]+[charge['source'] for charge in base['charges']]
+    covered.extend(source for source in (base.get('currency_source'),base.get('total_source')) if source)
+    base['conditions'],context_retained=_retain_source_context(base['conditions'],pages,covered)
+    if context_retained:
+        base['unresolved'].append('Unclassified original source context is retained literally, not as interpreted legal clauses or financial approval; review the original layout and unresolved wording.')
     base['unresolved']=[x for x in dict.fromkeys(base['unresolved']) if not (lines and x.startswith('No explicit priced table'))]
     if packed:base['unresolved'].append('Inspect every exact clause in the grouped original source spans.')
     if any(line['rate_basis']=='unknown' for line in lines):base['unresolved'].append('Stated price facts are retained; unsupported units or charging bases still need clarification.')

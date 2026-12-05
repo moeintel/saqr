@@ -10,7 +10,119 @@ QTY = re.compile(r'^(?:qty\.?|quantity)$', re.I)
 RATE = re.compile(r'^(?:unit\s*(?:price|rate)|price\s*each|rate)$', re.I)
 TOTAL = re.compile(r'^(?:extended\s*price|line\s*total|total\s*price|amount|extension)$', re.I)
 PRICE = re.compile(r'^(?:price|cost)$', re.I)
+IDENTIFIER = re.compile(r'^(?:part\s*(?:#|no\.?|number)?|sku|item(?:\s*(?:#|no\.?|number|code))?|ref(?:erence)?|clin|no\.?|#)$', re.I)
 STOP = re.compile(r'\b(?:sub\s*total|grand\s*total|prompt\s*payment|discount|tax|vat)\b', re.I)
+
+
+def _framed_lines(page, entries):
+    """Keep exact positioned description frames; ambiguous layouts stay literal."""
+    rows=page.get('rows',[]);positions={};cursor=0
+    for index,row in enumerate(rows):
+        start=page['text'].find(row['text'],cursor)
+        if start<0:return [entry['line'] for entry in entries]
+        cursor=start+len(row['text']);positions[index]=(start,cursor)
+    reserved=set();packages={}
+    def description(row,header):
+        band=header['description']
+        return [cell for cell in row['cells'] if band and band[0]<=float(cell['x'])<band[1]]
+    def plain(index,header):
+        cells=rows[index]['cells']
+        return bool(cells) and len(description(rows[index],header))==len(cells)
+    def span(first,last):
+        return page['text'][positions[first][0]:positions[last][1]]
+    def caption_frame(entry,peers):
+        index,header=entry['index'],entry['header']
+        bounds=header.get('caption')
+        if not bounds:return None
+        def content(i):
+            if not header['start']<i<header['end'] or i in reserved:return None
+            row=rows[i];y=row.get('y')
+            if (not isinstance(y,(int,float)) or not row['cells']
+                    or any(category(ch)=='Sc' for ch in row['text'])):return None
+            distance=abs(y-rows[index]['y'])
+            if not all(isinstance(rows[p['index']].get('y'),(int,float))
+                       and distance<abs(y-rows[p['index']]['y']) for p in peers):return None
+            captions=[];identifiers=[]
+            for cell in row['cells']:
+                x=cell.get('x');text=cell['text'].strip()
+                if (not isinstance(x,(int,float)) or QTY.fullmatch(text) or RATE.fullmatch(text)
+                        or TOTAL.fullmatch(text) or PRICE.fullmatch(text)
+                        or IDENTIFIER.fullmatch(text) or text.casefold()=='description'):return None
+                if any(a<=x<b for a,b in header['identifiers']):identifiers.append(cell)
+                elif bounds[0]<x<bounds[1] and any(ch.isalpha() for ch in text):captions.append(cell)
+                else:return None
+            return (captions,identifiers) if len(captions)<=1 else None
+        first=last=index
+        while content(first-1) is not None:first-=1
+        while content(last+1) is not None:last+=1
+        # Identifier-only rows are context, never a second quantity or price.
+        before=[i for i in range(first,index) if content(i)[0]]
+        if (len(before)!=1 or not any(content(i)[1] for i in range(first,last+1) if i!=index)
+                or len(span(first,last))>1000):return None
+        return span(first,last)
+    for entry in entries:
+        index,header=entry['index'],entry['header']
+        if not header['description']:continue
+        headings=[i for i in range(header['start']+1,index) if plain(i,header)
+                  and rows[i]['text'].rstrip().endswith(':')]
+        if not headings:continue
+        first=headings[-1];last=header['end']-1
+        for other in entries:
+            if other['header'] is header and other['index']>first:
+                cells=description(rows[other['index']],header)
+                if other['index']>index and not any(re.match(r'^[0-9]+\s*x\s+',c['text'],re.I) for c in cells):
+                    last=other['index']-1;break
+        next_heading=next((i for i in range(first+1,last+1) if plain(i,header)
+                           and rows[i]['text'].rstrip().endswith(':')),None)
+        if next_heading is not None:last=next_heading-1
+        priced=[other for other in entries if other['header'] is header and first<other['index']<=last]
+        components=[]
+        for i in range(first+1,last+1):
+            cells=description(rows[i],header)
+            if len(cells)==1 and re.match(r'^[0-9]+\s*x\s+',cells[0]['text'],re.I):
+                components.append((i,cells[0]['text']))
+        if (len(priced)!=1 or priced[0] is not entry or len(components)<2
+                or any(i!=index and not plain(i,header) for i in range(first,last+1))
+                or any(len(text)>1000 for _,text in components) or len(span(first,last))>15000):
+            continue
+        parent={**entry['line'],'description':rows[first]['text'],
+                'source':{'page':page['page'],'excerpt':span(first,last)},
+                'allowance':bool(re.search(r'\b(?:optional|allowance)\b',span(first,last),re.I))}
+        children=[{'id':parent['id']+'_component_'+str(i),'parent_id':parent['id'],
+                   'category':parent['category'],'description':text,'rate_basis':'component',
+                   'source':{'page':page['page'],'excerpt':text}} for i,text in components]
+        packages[index]=[parent,*children];reserved.update(range(first,last+1))
+    result=[]
+    for entry in entries:
+        index,header=entry['index'],entry['header'];line=entry['line']
+        if index in packages:
+            result.extend(packages[index]);continue
+        if not header['description'] or not isinstance(rows[index].get('y'),(int,float)):
+            result.append(line);continue
+        peers=[other for other in entries if other['header'] is header and other is not entry]
+        framed=caption_frame(entry,peers)
+        if framed is not None:
+            result.append({**line,'description':framed,'source':{'page':page['page'],'excerpt':framed}})
+            continue
+        def adjacent(i):
+            if not header['start']<i<header['end'] or i in reserved or not plain(i,header):return False
+            row=rows[i]
+            if not isinstance(row.get('y'),(int,float)) or any(category(ch)=='Sc' for ch in row['text']):return False
+            distance=abs(row['y']-rows[index]['y'])
+            return all(isinstance(rows[p['index']].get('y'),(int,float))
+                       and distance<abs(row['y']-rows[p['index']]['y']) for p in peers)
+        first=last=index;cells=description(rows[index],header)
+        # A centred price may have no description on its horizontal row, or
+        # only a lower-case continuation of the preceding wrapped line.
+        if not cells or cells[0]['text'][:1].islower():
+            while adjacent(first-1):first-=1
+        while adjacent(last+1):last+=1
+        text=span(first,last)
+        if (first!=last and len(text)<=1000):
+            line={**line,'description':text,'source':{'page':page['page'],'excerpt':text},
+                  'allowance':bool(re.search(r'\b(?:optional|allowance)\b',text,re.I))}
+        result.append(line)
+    return result
 
 
 def explicit_price_rows(pages):
@@ -18,7 +130,7 @@ def explicit_price_rows(pages):
     amount = re.compile(r'^(?:(?P<code>'+currency_pattern()+r')\s*|(?P<symbol>[^\w\d\s])\s*)?(?P<amount>'+NUMBER_PATTERN+r')$', re.I)
     lines=[]
     for page in pages:
-        header=None
+        header=None;entries=[]
         for index,row in enumerate(page.get('rows', [])):
             cells=row.get('cells', [])
             if not cells or any(not isinstance(c.get('x'),(int,float)) for c in cells):
@@ -28,6 +140,7 @@ def explicit_price_rows(pages):
             totals=[c for c in cells if TOTAL.fullmatch(c['text'].strip())]
             prices=[c for c in cells if PRICE.fullmatch(c['text'].strip())]
             if len(qty)==1 and (rates or totals or prices):
+                if header is not None:header['end']=index
                 # A plain Price column is a rate only beside an explicitly named
                 # extended-price column. A lone Price is copied as an unknown basis.
                 rate=rates[0] if len(rates)==1 else prices[0] if len(prices)==1 and len(totals)==1 else None
@@ -40,10 +153,24 @@ def explicit_price_rows(pages):
                     x=float(c['x']);n=anchors.index(x)
                     return ((anchors[n-1]+x)/2 if n else x-30,
                             (x+anchors[n+1])/2 if n+1<len(anchors) else float('inf'))
-                header={'qty':band(qty[0]),'rate':band(rate),'total':band(total),'label':row['text']}
+                financial=[c for c in (rate,total) if c is not None]
+                labels=[c for c in cells if float(c['x'])<min(float(p['x']) for p in financial)
+                        and c is not qty[0] and not re.fullmatch(r'(?:ref(?:erence)?|item|no\.?|#)',c['text'].strip(),re.I)]
+                label=max(labels,key=lambda c:float(c['x'])) if labels else None
+                captions=[c for c in cells if c['text'].strip().casefold()=='description']
+                identifiers=[band(c) for c in cells if IDENTIFIER.fullmatch(c['text'].strip())
+                             and float(c['x'])<min(float(p['x']) for p in financial)]
+                caption=((float(qty[0]['x']),min(band(captions[0])[1],*(band(c)[0] for c in financial)))
+                         if len(captions)==1 and identifiers
+                         and float(qty[0]['x'])<float(captions[0]['x'])<min(float(c['x']) for c in financial)
+                         else None)
+                header={'qty':band(qty[0]),'rate':band(rate),'total':band(total),'label':row['text'],
+                        'description':band(label),'caption':caption,'identifiers':identifiers,
+                        'start':index,'end':len(page.get('rows',[]))}
                 continue
             if header is None:continue
             if STOP.search(cells[0]['text']) or re.match(r'^\s*(?:total|terms|notes|signature)\b',cells[0]['text'],re.I):
+                header['end']=index
                 header=None;continue
             def value(key):
                 bounds=header[key]
@@ -59,9 +186,11 @@ def explicit_price_rows(pages):
             quantity,rate,total=value('qty'),value('rate'),value('total')
             if quantity is None or rate is None and total is None:continue
             # A row ordinal in the leftmost Item column never substitutes for Qty.
-            lines.append({'id':f'columns_{page["page"]}_{index}',
+            line={'id':f'columns_{page["page"]}_{index}',
                 'category':header['label'],'description':row['text'],
                 'quantity':quantity,'unit_rate':rate,'quoted_total':total,
                 'rate_basis':'quantity' if rate is not None else 'unknown',
-                'source':{'page':page['page'],'excerpt':row['text']}})
+                'source':{'page':page['page'],'excerpt':row['text']}}
+            entries.append({'index':index,'header':header,'line':line})
+        lines.extend(_framed_lines(page,entries))
     return lines

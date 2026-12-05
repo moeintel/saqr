@@ -22,6 +22,16 @@ def digest(raw):
     return sha256(raw).hexdigest()
 
 
+def test_status_render_uses_the_edition_date_and_actual_change_count():
+    status = json.loads((builder.STATUS / 'status.json').read_bytes())
+    status['date_label'] = '7 JANUARY 2027'
+    status['repairs'] = status['repairs'][:2]
+    markup = builder.render(status).decode()
+    assert 'SAQR / CURRENT PROPOSAL STATUS / 7 JANUARY 2027' in markup
+    assert '<h2>2 source changes</h2>' in markup
+    assert 'Six repaired source defects' not in markup
+
+
 def test_paired_package_has_seven_exact_public_members_and_complete_hashes():
     outputs = builder.outputs()
     package = outputs[builder.EXPORT / builder.PACKAGE]
@@ -52,7 +62,7 @@ def test_paired_package_has_seven_exact_public_members_and_complete_hashes():
             assert identity == {'sha256': digest(raw), 'bytes': len(raw)}
         for info in archive.infolist():
             assert info.filename == Path(info.filename).name
-            assert info.date_time == (2026, 12, 5, 0, 0, 0)
+            assert info.date_time == (*map(int, status['recorded_date'].split('-')), 0, 0, 0)
             assert info.external_attr >> 16 == 0o100644
             if info.filename != pdf_name:
                 text = archive.read(info.filename).decode('utf-8')
@@ -82,7 +92,7 @@ def test_generator_is_deterministic_and_check_preserves_all_sources():
     result = subprocess.run([sys.executable, str(ROOT / 'docs/proposal-status/build.py'), '--check'],
                             cwd=ROOT, capture_output=True, text=True, timeout=30)
     assert result.returncode == 0, result.stdout + result.stderr
-    assert 'exact original PDF, six repairs, seven remaining groups' in result.stdout
+    assert f"exact original PDF, {len(status['repairs'])} source changes, {len(status['remaining_groups'])} remaining groups" in result.stdout
     assert {path: digest(path.read_bytes()) for path in watched} == before
 
 

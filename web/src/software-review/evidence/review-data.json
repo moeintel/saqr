@@ -111,7 +111,7 @@
         31,
         32
       ],
-      "objective": "Check the shared model boundary and evaluation software. Independent research remains unproved. Target GPU deployment is excluded from this check; both locked model configurations stay preserved.",
+      "objective": "Check the shared model boundary, evaluation software and remaining deployment work. Independent research and target-host qualification remain unproved; both locked model configurations stay preserved.",
       "feature": "Business feature: model serving, evaluation and operational assurance",
       "proposal_lines": [
         221,
@@ -170,8 +170,8 @@
       "description": "The bounded software workflow is implemented in merged main. Independent accuracy on new offers or replies remains unmeasured; the stamp does not establish reliable AI understanding."
     },
     "excluded": {
-      "label": "EXCLUDED NOW",
-      "description": "GPU deployment is excluded from this software check at the user’s request. Both locked model targets remain preserved; no target deployment is claimed."
+      "label": "HISTORICAL SCOPE",
+      "description": "The 3 December check excluded GPU execution. The current full-project review includes unfinished deployment work. Both locked model targets remain preserved; no target deployment is claimed."
     },
     "built-gated": {
       "label": "BUILT · REAL USE UNTESTED",
@@ -1979,18 +1979,22 @@
       ],
       "code_bullets": [
         "LLM / seven structured reply types: Yes",
-        "Clarifications / counteroffers / revised terms: Yes",
-        "Source-linked terms / optional offer: Yes",
-        "No-AI price fallback: Yes; reply type unclassified",
-        "Independent reply accuracy: Not established"
+        "Current saved-reply AI in local buyer app: Yes · exact pending source-bound review only",
+        "Confirmed buyer requirements / open questions supplied: Yes · context only",
+        "Supplier requests to the buyer / questions for the supplier: Separate · source copied",
+        "Source-linked proposed terms / optional offer: Yes",
+        "No-AI fallback: Yes · prices only; reply type remains unclassified",
+        "Independent unseen reply accuracy: Not established",
+        "Complete structured prerequisite coverage: Partial · full reply remains required"
       ],
       "proposal_bullets": [
         "v0.10 reply interpretation: Described",
         "3 Dec status successor: Seven types; source-linked terms / optional offers",
-        "Independent accuracy: Not established"
+        "Independent accuracy: Not established",
+        "6 Dec status companion: Current local saved-reply admission and buyer-context boundary"
       ],
-      "difference": "Structured intent, clarification/counteroffer terms and revised-offer drafts are implemented. Independent accuracy on real new replies is missing; the no-AI fallback does not classify intent.",
-      "impact": "A wrong reply label or missed term can mislead follow-up work. The buyer must review the quoted source before recording changes.",
+      "difference": "The locked structured reply workflow is implemented. The local connection admits only a current pending saved-reply review. The current prompt separates information the supplier needs from the buyer from questions to ask the supplier; native validation rejects overlapping destinations. Older interpretation versions require a fresh review. Independent accuracy on unseen replies remains missing.",
+      "impact": "The app identifies the tested reply types and separates explicit buyer requests from supplier questions. A prerequisite can remain only in the quoted reply, so the buyer must read the whole message before following up. No draft changes a requirement, quotation or supplier action.",
       "source_record": {
         "number": 17,
         "capability": "Understand supplier replies",
@@ -2087,8 +2091,8 @@
       "plan": {
         "number": 17,
         "kind": "verify",
-        "title": "P1 · independent reply review",
-        "action": "Obtain permitted source replies, a named primary annotator and an independent reviewer/custodian under the unchanged protocol. Check labels and terms against sources before claiming accuracy. Keep drafts advisory."
+        "title": "Next · verify complete reply meaning",
+        "action": "Read the complete source, including prerequisites not in the structured list. Resolve who supplies required information. Use independent permitted reply labels and reviewers before claiming reliable unseen accuracy; preserve buyer review and the current-version gate."
       },
       "locked_gap_kind": "quality-open"
     },
@@ -2456,20 +2460,23 @@
       ],
       "code_bullets": [
         "LLM / Pydantic: Yes",
-        "Price / tax / delivery / warranty / exclusions: Yes · fields",
-        "No-AI explicit-column price rows: Yes",
-        "1 Dec known-source check: Brown 3 / PlayPower 2 / Sovereign 9 price rows",
-        "Independent accuracy / completeness: Not established",
-        "5 Dec handoff: PDF price columns retained; plaintext table held; completed review can be recorded"
+        "Native explicit-column prices, wrapped names and one-price package hierarchy: Yes · bounded",
+        "Complete retained pages supplied to table AI review: Yes",
+        "AI contribution on explicit tables: Source-linked buyer questions; native code retains financial facts",
+        "Question item names / cited premises: Names preserved; full premise support still partial",
+        "Conditional payment / unclassified legal context: Retained for review; unclear terms remain unresolved",
+        "Independent unseen offer accuracy / completeness: Not established",
+        "Original-image OCR accuracy: Not guaranteed · known +VAT omission"
       ],
       "proposal_bullets": [
         "v0.10 LLM quotation interpretation / study: Described",
         "Pydantic: Named generally",
         "3 Dec status successor: No-AI price reader and quotation review implemented",
-        "Independent accuracy: Not established"
+        "Independent accuracy: Not established",
+        "6 Dec status companion: Complete-source AI review and bounded native source repairs"
       ],
-      "difference": "The known Brown and Sovereign fallback omissions were repaired. The 1 December development check retained Brown 3, PlayPower 2 and Sovereign 9 priced rows. These three known documents do not establish completeness on new offers. The 5 December macOS handoff also checks a two-line authored PDF and a plain-text HOLD example. The fallback uses PDF column geometry; it does not price a plain-text table. A UI marker that blocked recording after a successful document review is repaired.",
-      "impact": "More explicit printed prices reach buyer review without AI. Missing currency, price bases or conditions can still prevent comparison and require clarification. The earlier 2/3 accepted AI drafts measure delivery, not factual accuracy. A supported PDF can reach an editable, source-linked review and be recorded. Unsupported text and unverified source applicability remain HOLD; the repair grants no purchase authority.",
+      "difference": "Source and control defects are repaired within the locked approach. The known-source check retains14 priced rows,6 unpriced components and governing text, and current advisory drafts keep financial HOLD. Exact product names were preserved after the prompt correction. Semantic completeness remains partial: two question excerpts need wider context and OCR omitted +VAT from one original image. These are explicit remaining quality limits, not a missing framework to install.",
+      "impact": "The buyer can inspect prices, package scope and unresolved terms. The AI cannot safely replace original-source review: missed VAT or an incomplete question premise can change the buying decision. The financial HOLD and original-review requirements therefore remain binding.",
       "source_record": {
         "number": 20,
         "capability": "Understand quotations",
@@ -2576,8 +2583,8 @@
       "plan": {
         "number": 20,
         "kind": "verify",
-        "title": "P1 · independent offer accuracy",
-        "action": "Use the included PDF and text-table examples to demonstrate both priced-row retention and an explicit HOLD. Review every original source and open condition before recording or comparing. For an AI-value claim, prepare permitted unseen sources, real independent reviewers, source labels and the separate matched evaluation; no such accuracy result is established by the handoff."
+        "title": "Next · source review and independent accuracy",
+        "action": "Check every original page and resolve OCR errors with a readable source before financial use. Review the full context behind questions. Complete the separate permitted unseen pilot/main comparison and independent human review before a reliable-AI or buying-benefit claim."
       },
       "locked_gap_kind": "quality-open"
     },

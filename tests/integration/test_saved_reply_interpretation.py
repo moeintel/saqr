@@ -6,13 +6,19 @@ from saqr.model_service.service import AccountedModelService,ReplayModelService
 
 def install(client,kind='counteroffer',offer=None):
     observed=[];raw={'kind':kind,'basis':{'first':0,'last':0},'changed_terms':[{'category':'delivery','first':0,'last':0}],
-        'questions':[{'source':0,'dimension':'terms','question':'Please confirm the revised delivery date.'}],'offer':offer}
+        'buyer_requests':[],'questions':[{'source':0,'dimension':'terms','question':'Please confirm the revised delivery date.'}],'offer':offer}
     class ReplyReplay(ReplayModelService):
         reply_source_selection=True
         def complete(self,request):
             observed.append(request)
             assert request.task=='clarification' and request.agent=='supplier_engagement' and request.capability=='outreach'
-            assert set(json.loads(request.prompt.split('\n',1)[1]))=={'source_pages','source_refs'}
+            inputs=json.loads(request.prompt.split('\n',1)[1])
+            assert set(inputs)=={'source_pages','source_refs','buyer_requirements','open_buyer_questions'}
+            repo=client.app.state.repository;view=repo.get_case_view(request.case_id)
+            source=repo.database.fetch_one("SELECT body FROM messages WHERE case_id=? AND direction='inbound' ORDER BY rowid DESC LIMIT 1",(request.case_id,))
+            assert inputs['source_pages']==[{'page':1,'text':source['body'],'rows':[]}]
+            assert inputs['buyer_requirements']==view['requirements']['requirements']
+            assert inputs['open_buyer_questions']==[q['question'] for q in view['questions'] if q['status']=='open' and not q['supplier_id']]
             return super().complete(request)
     client.app.state.flow.model=AccountedModelService(client.app.state.repository,ReplyReplay({'clarification':raw}))
     return observed,raw

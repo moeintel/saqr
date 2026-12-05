@@ -396,6 +396,7 @@ def test_table_review_bounds_model_work_and_keeps_facts_in_code(repository):
             assert 'lines' not in request.response_schema['properties']
             import json
             inputs = json.loads(request.prompt.split('\n',1)[1])
+            assert inputs['source_pages'] == table_pages()
             assert inputs['open_buyer_questions'] == ['Confirm the required buyer scope']
             source = next(item for item in inputs['source_passages'] if 'Minimum 50%' in item['excerpt'])
             return ModelResponse({'observations':[{'dimension':'terms','question':'Confirm the advance payment base?',
@@ -406,7 +407,7 @@ def test_table_review_bounds_model_work_and_keeps_facts_in_code(repository):
     assert len(offer_data.lines) == 1 and offer_data.lines[0].quantity == '170'
     assert len(offer_data.conditions) == 2 and all('Signature' not in c.text for c in offer_data.conditions)
     assert offer_data.observations[0].dimension == 'terms'
-    assert attribution['fact_method'] == 'explicit_table' and attribution['prompt_version'] == 'commercial-review-v2'
+    assert attribution['fact_method'] == 'explicit_table' and attribution['prompt_version'] == 'commercial-review-v4-exact-source-questions'
 
 
 def test_model_failure_and_table_fallback_have_separate_ledger_records(tmp_path):

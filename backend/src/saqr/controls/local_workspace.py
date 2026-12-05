@@ -10,7 +10,7 @@ SELECTION = 'SAQR_LOCAL_BUYER_WORKSPACE'
 ACTOR = 'principal_development_owner'
 TASKS = frozenset({'intake', 'agent_conversation', 'lead_decision', 'lead_review',
                    'research_intake', 'research_plan', 'research_review',
-                   'commercial_extraction'})
+                   'commercial_extraction', 'commercial_review'})
 READ_WRITE = {
     'PATCH': {'working-brief'},
     'POST': {'working-brief/prepare', 'working-brief/statements', 'working-brief/decisions',

@@ -99,7 +99,7 @@ export function populateReplyOffer(form, offer) {
 
 export function replyReviewStatus(review,method) {
   if(!review.body.offer?.lines.length) return review.body.interpretation
-    ? 'Review the proposed reply type, exact changed terms and supplier questions against the original. No offer or requirement was changed. Record any material changes before marking the reply reviewed.'
+    ? 'Review the proposed reply type, exact changed terms, information the supplier needs from you and questions for the supplier against the original. No offer or requirement was changed. Record any material changes before marking the reply reviewed.'
     : (method==='deterministic'?'No AI call was made. ':'AI could not supply a verified interpretation. ')+
       'No priced lines were verified and the reply type is unclassified. Review the complete reply manually; no case fact was changed.';
   const prefix=method==='deterministic'?'Deterministic draft ready. No AI call was made. '
@@ -118,6 +118,9 @@ export function populateReplyInterpretation(form, interpretation) {
   add('blockquote',interpretation.basis.excerpt);
   if(interpretation.changed_terms.length)add('p','Stated or proposed terms in this reply. This draft does not establish differences from an earlier offer.');
   for(const term of interpretation.changed_terms)add('p',term.category+': '+term.text);
+  const buyerRequests=interpretation.buyer_requests||[];
+  if(buyerRequests.length)add('p','Supplier needs from you');
+  for(const request of buyerRequests)add('blockquote',request.source.excerpt);
   for(const item of interpretation.questions){add('p','Suggested supplier question: '+item.question);add('blockquote',item.source.excerpt);}
   add('p','Draft interpretation only. Save a reviewed offer revision or update the case evidence when needed. Marking the reply reviewed does not apply these proposed terms or send a supplier message.');
 }

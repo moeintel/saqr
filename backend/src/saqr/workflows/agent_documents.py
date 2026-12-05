@@ -3,7 +3,7 @@ from __future__ import annotations
 
 
 from saqr.agents.commercial_analysis import analyse_offer
-from saqr.language.extraction.commercial import extract_offer, extract_table_offer, validate_sources
+from saqr.language.extraction.commercial import REVIEW_VERSION, extract_offer, extract_table_offer, validate_sources
 from saqr.contracts.commercial import CommercialOffer
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
@@ -45,23 +45,35 @@ def get_analysis(repository, case_id, analysis_id):
     row['body'] = read_json(row.pop('body_json'))
     row['model'] = read_json(row.pop('model_json'))
     row['is_stale'] = row['context_fingerprint'] != repository.context_fingerprint(case_id)
+    model = row['model'] or {}
+    if (capability_of(row) == 'comparison' and model.get('fact_method') == 'explicit_table'
+            and model.get('provider') != 'deterministic_table_extraction'
+            and str(model.get('prompt_version', '')).startswith('commercial-review-')
+            and model['prompt_version'] != REVIEW_VERSION):
+        row['is_stale'] = True
     if not row['is_stale'] and capability_of(row) == 'comparison':
         # Before any quotation is recorded, case freshness deliberately retains
         # its existing nonfinancial/typed-Money identity. Re-evaluate this saved
         # assessment through the shared source rule instead of changing every
         # supplier-document qualification fingerprint or rewriting its body.
         sources = repository.financial_source_contexts(case_id)
-        context = sources.get(row['document_id'])
+        context = sources.get(row['document_id'], {})
         try:
             offer = CommercialOffer.model_validate(row['body']['offer'])
-            if not context:
+            # An advisory draft can be current while financial applicability
+            # remains unresolved. Verify its complete native original without
+            # manufacturing the separate financial context or clearing HOLD.
+            pages = context['pages'] if context else repository.verified_document_pages(case_id, row['document_id'])
+            if not pages:
                 raise ValueError('The complete original is no longer verified')
-            validate_sources(offer, context['pages'])
+            validate_sources(offer, pages)
             current = analyse_offer(offer, repository.evidence(case_id),
                 financial_source_contexts=sources, source_context=context)
             row['is_stale'] = current != row['body']['assessment']
         except (ValueError, TypeError, KeyError):
             row['is_stale'] = True
+    if not row['is_stale']:
+        row['is_stale'] = row['context_fingerprint'] != repository.context_fingerprint(case_id)
     repository.require_result_read(case_id)
     return project(row)
 
@@ -188,11 +200,16 @@ def analyse_document(repository, model, case_id, agent, payload):
                     or financial_sources != repository.financial_source_contexts(case_id)):
                 raise ValueError('Case changed during analysis. Run the agent with current inputs.')
             existing = connection.execute('SELECT * FROM agent_analyses WHERE case_id=? AND request_key=?',(case_id,payload['request_key'])).fetchone()
+            from saqr.controls.provider_data import ProviderDataPermissions
             if existing:
                 if capability_of(existing) != agent or existing['document_id'] != document['id'] or existing['supplier_id'] != supplier_id:
                     raise ValueError('Request key was already used for different agent inputs')
+                ProviderDataPermissions(repository).require_publication(case_id,model,attribution,
+                    tasks={'commercial_extraction','commercial_review'})
                 connection.execute("UPDATE agent_analysis_requests SET status='completed',updated_at=? WHERE case_id=? AND request_key=?", (now, case_id, payload['request_key']))
                 return get_analysis(repository,case_id,existing['id'])
+            ProviderDataPermissions(repository).require_publication(case_id,model,attribution,
+                tasks={'commercial_extraction','commercial_review'})
             connection.execute('''INSERT INTO agent_analyses(id,case_id,agent,supplier_id,document_id,request_key,context_fingerprint,body_json,model_json,status,created_at,role_contract_version,capability)
             VALUES (?,?,?,?,?,?,?,?,?,'proposed',?,?,?)''',(analysis_id,case_id,OWNERS[agent],supplier_id,document['id'],payload['request_key'],fingerprint,json_text(body),json_text(attribution),now,VERSION,agent))
             connection.execute("UPDATE agent_analysis_requests SET status='completed',updated_at=? WHERE case_id=? AND request_key=?", (now, case_id, payload['request_key']))

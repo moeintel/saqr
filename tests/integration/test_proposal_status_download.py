@@ -5,20 +5,23 @@ import json
 from pathlib import Path
 import zipfile
 
+import pytest
+
 from fastapi.testclient import TestClient
 
 from saqr.api.app import create_app
 from saqr.controls.identity import AuthSettings, SESSION_COOKIE
 
 ROOT = Path(__file__).parents[2]
-STATUS = 'docs/reference/fall-2026-software-status-2026-12-05/'
-EXPORT = 'docs/exports/fall-2026-status-2026-12-05/'
-PACKAGE = EXPORT + 'saqr-proposal-and-current-status.zip'
 PDF = 'docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf'
 PDF_SHA = '87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a'
 
 
-def test_native_package_and_original_pdf_are_authenticated_exact_and_read_only(tmp_path):
+@pytest.mark.parametrize('edition_date', ['2026-12-06', '2026-12-05'])
+def test_native_package_and_original_pdf_are_authenticated_exact_and_read_only(tmp_path, edition_date):
+    STATUS = f'docs/reference/fall-2026-software-status-{edition_date}/'
+    EXPORT = f'docs/exports/fall-2026-status-{edition_date}/'
+    PACKAGE = EXPORT + 'saqr-proposal-and-current-status.zip'
     settings = AuthSettings(environment='production', mode='oidc', issuer='https://identity.invalid',
                             client_id='constructed', client_secret='constructed-not-real',
                             redirect_uri='https://saqr.invalid/api/auth/callback', cookie_secure=True)
