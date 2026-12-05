@@ -1,0 +1,428 @@
+{
+  "predecessor": "f80d53692a0f4afb2fcee9b693924affaae254c9",
+  "purpose": "Exact backend/src predecessor for the existing isolated recovery regression; no runtime dependency.",
+  "archive": "test-recovery-predecessor.tar.gz",
+  "sha256": "1f549a87657c622be7c2a2240a5d6a6ce87d29bebfc8e0ff6bcd633c38e7e903",
+  "files": [
+    {
+      "path": "backend/src/saqr/__init__.py",
+      "sha256": "ed42567e2ea9918615a7183034f36d1367cbde66d5229f57163314a8a49d5dc8"
+    },
+    {
+      "path": "backend/src/saqr/agents/__init__.py",
+      "sha256": "4f7ce3d43da2682fbd5c30c11e40c19c4ee5d3ac0586518e7a68211d69a9e1f9"
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_analysis.py",
+      "sha256": "f6dab76ce068ab7c49288d1e8566fff12b56e683d6cdb2242b5e1aa443a052f0"
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "sha256": "24e3b4f94cc665cb0d9687ef1d63583a6f4d49e6e9f8ae04d96902930aaead89"
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_ranking.py",
+      "sha256": "fa2dc144da33d98ce5a0813932883d25d6ac52818a1584ff3577d12a3905c1f9"
+    },
+    {
+      "path": "backend/src/saqr/agents/outreach_negotiation.py",
+      "sha256": "852b27db748abd8e1cc6c46a881d5eeb6596c0bdec8ecdccb01a35310f49c410"
+    },
+    {
+      "path": "backend/src/saqr/agents/qualification.py",
+      "sha256": "360bdd63dd24289205917cd2fbb0ad72cce7c713926a96c7f1f24b5fe5f5711b"
+    },
+    {
+      "path": "backend/src/saqr/agents/sourcing_brief.py",
+      "sha256": "11d9d6b92832339c0b8e6f597c246862ec028a33ba6ba1679a69ebb7b56bc37d"
+    },
+    {
+      "path": "backend/src/saqr/api/__init__.py",
+      "sha256": "a26a961fcf6edcc8e2695312a862f53edaa14e9787906330d7280f9ff40cfe7d"
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "sha256": "19eaa7b12dfc1836e513e4c2dba05e43af0e499b43062f22711e346cea17d5df"
+    },
+    {
+      "path": "backend/src/saqr/context/__init__.py",
+      "sha256": "25640f26a7f749ea7d9ce7582bad4fc0d6c0453ddf266c89cd1eda9175a95a3c"
+    },
+    {
+      "path": "backend/src/saqr/context/assessment.py",
+      "sha256": "70b4b341dbb569b28b24a29d9f933d479f2ec47281108c4d4d0f213c9e0ac280"
+    },
+    {
+      "path": "backend/src/saqr/context/builder.py",
+      "sha256": "3ba4e7faf32b54417cfcc4a6cee9cfd56d1c26bd22cdd72b1a76abcfe66336c2"
+    },
+    {
+      "path": "backend/src/saqr/context/controller.py",
+      "sha256": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f"
+    },
+    {
+      "path": "backend/src/saqr/context/interventions.py",
+      "sha256": "78ab0d1d973e05d3dcd50a61ffeee35f68c857729f1aa960db2ade3e6c6ee5a4"
+    },
+    {
+      "path": "backend/src/saqr/contracts/__init__.py",
+      "sha256": "4a7bd07ea50a7e6fe77023fd2ca13467a1f1f1033d9dbba3b69f21239317ea66"
+    },
+    {
+      "path": "backend/src/saqr/contracts/auth.py",
+      "sha256": "aee65574275d113aa3b8a89a0ec8efe00b2be43b818d751d3d02152a0c305369"
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "sha256": "bb0df42642b6b195dbcca6f5a4569336046f04f7a8b1f8e69f30f27697f409fa"
+    },
+    {
+      "path": "backend/src/saqr/contracts/directory.py",
+      "sha256": "2bfe0367346a7110a0ea43131f005bd9a5310efcf3b2308b3979180257bd253a"
+    },
+    {
+      "path": "backend/src/saqr/contracts/research.py",
+      "sha256": "bc36e6051c89a77f501c393f81179abddb78dae1d51fdb852f0a0b7f504dd73c"
+    },
+    {
+      "path": "backend/src/saqr/contracts/retrieval.py",
+      "sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad"
+    },
+    {
+      "path": "backend/src/saqr/contracts/schemas.py",
+      "sha256": "c0d721ed0063681d3beb0938bd561ef0114079d631a468c87f3800ec74f50ae5"
+    },
+    {
+      "path": "backend/src/saqr/contracts/search.py",
+      "sha256": "e8a9b357413ca8ae627f84987c8a53a4884dde28c8f386954ea8af89ba3b07c4"
+    },
+    {
+      "path": "backend/src/saqr/contracts/supplier_index.py",
+      "sha256": "a3e4e35902e733ff24cee8907f5d500211b1661e8d661e1b8b521e432635b10d"
+    },
+    {
+      "path": "backend/src/saqr/controls/__init__.py",
+      "sha256": "8a08099d05af0daf3be8deaf1722f1481451e0cf3a66fa250d86643bfd4c4a42"
+    },
+    {
+      "path": "backend/src/saqr/controls/access.py",
+      "sha256": "855649b53c627b15b937f96d50dd347f20e060a0045ab8aa511848f1734491cc"
+    },
+    {
+      "path": "backend/src/saqr/controls/budget.py",
+      "sha256": "f8bb65344859c2248deafce032395d766a4f251d8de639d1b5bb67446d0b7b5b"
+    },
+    {
+      "path": "backend/src/saqr/controls/identity.py",
+      "sha256": "99cf892f7f5ab87a447819d98fd999ff5756d6a9aad2948b1967d00f1614b96c"
+    },
+    {
+      "path": "backend/src/saqr/controls/local_accounts.py",
+      "sha256": "3ddbc6a5407bbcc99a4b18c8aefbad45b3a616fff054c1a56127570a9be66cd8"
+    },
+    {
+      "path": "backend/src/saqr/controls/mandate.py",
+      "sha256": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a"
+    },
+    {
+      "path": "backend/src/saqr/controls/settings.py",
+      "sha256": "aeef1599c7402051ea7b7078ae0670efa444e7fc06adaaf33babd45620518307"
+    },
+    {
+      "path": "backend/src/saqr/domain/__init__.py",
+      "sha256": "397bb1ee34c33f05649a1f8756fe54dbb55af5e10a585f8b7a7e47deb5316860"
+    },
+    {
+      "path": "backend/src/saqr/domain/models.py",
+      "sha256": "8adb601a955e6f5e9933c62f80dd1aeadb296bea2d90634b2905a58645de04fa"
+    },
+    {
+      "path": "backend/src/saqr/evidence/__init__.py",
+      "sha256": "cd21f5b4ddee53a675005e9faba38a65d96ec307bbbc5d404b4581372db3e9c1"
+    },
+    {
+      "path": "backend/src/saqr/evidence/academic.py",
+      "sha256": "3f538fe0512900e1fd905f606cc35d482ce21aec3b0a1876f9344521172785dc"
+    },
+    {
+      "path": "backend/src/saqr/evidence/reuse.py",
+      "sha256": "276643d171448caefd3d9fb7e3cd41137184b3b206bfb68d6183ffadaaa99824"
+    },
+    {
+      "path": "backend/src/saqr/integrations/__init__.py",
+      "sha256": "dde91937937e845877c72f35085767e7ae68b70447b73c039df2a621a162ab0d"
+    },
+    {
+      "path": "backend/src/saqr/integrations/documents/__init__.py",
+      "sha256": "6840f3363dcc2a21538ca372f76f1aca61e20dfee2675b280473b63ee7f3a274"
+    },
+    {
+      "path": "backend/src/saqr/integrations/documents/parser.py",
+      "sha256": "705087151f789e7604107986e3a0e5988ad7b8de28cc27ca5f77c4ffa301eea1"
+    },
+    {
+      "path": "backend/src/saqr/integrations/mailbox/__init__.py",
+      "sha256": "58a73b542c1b1a90f5d2acb3db56e28fb9dbd92c7c240bfd8591b9e09d87b1a9"
+    },
+    {
+      "path": "backend/src/saqr/integrations/mailbox/sandbox.py",
+      "sha256": "e502ac3b296a9e1da28eb83e89d191d63af3d18e359a51889c06c35894da9070"
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/__init__.py",
+      "sha256": "215cdbc29146036b382ce2346c576fc01d9545d30c5f7c401964dbab0f171470"
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/common_crawl.py",
+      "sha256": "119326df6aea905ab9edf4f24cb80040ad6a46e012eae223a1b9edf2d8e3a229"
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/common_crawl_catalogue.py",
+      "sha256": "ca0b1c1dd1d7fb0a945511592f472f2c83589f70c32e4be6c44d2baef4d9e9a7"
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/owned_index.py",
+      "sha256": "badba9553f6659d4ff5d6f0da6179af5f7ad3670760191242bf2850e3b286717"
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/public_web.py",
+      "sha256": "bfd1707e4c069e1f1b2740d838c25c8ce11c494d0ac198a6899f22a1c3cf5460"
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/reader.py",
+      "sha256": "988883bc9ee2d153061b04d116a9b94775b475c2bcbc3b88cd8e4277c2ad9768"
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/replay.py",
+      "sha256": "c904d7d74d12ba6d3075dcd243122f1663321ef0d98b94d7ceb770c9049b7d49"
+    },
+    {
+      "path": "backend/src/saqr/language/__init__.py",
+      "sha256": "bd7836264170ed92b00acd8689bea5c403a28bd1bbdee54993a877d4f2f24b7f"
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/__init__.py",
+      "sha256": "68b884737447a9c1341e79c1f955c303ce16f6fd11acfa204efbb0a970c78119"
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "sha256": "ac483f365179b515bf0c539013197ec8c968520503d2a8d6aa6c780937e4d403"
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/requirements.py",
+      "sha256": "13a026ba112b7f7ac67ac474c6a2e096b8e496e5449c717d6c0693f96004e339"
+    },
+    {
+      "path": "backend/src/saqr/language/matching/__init__.py",
+      "sha256": "4a0433c8009f0b3a8109fa472595d3782e4590b263e31c78d1877c6f7f94296b"
+    },
+    {
+      "path": "backend/src/saqr/language/matching/gates.py",
+      "sha256": "fc48a533a2d42589a7bbf5b7867b8704740f2fb926bba219657e7f2f48906c84"
+    },
+    {
+      "path": "backend/src/saqr/language/retrieval/baselines.py",
+      "sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8"
+    },
+    {
+      "path": "backend/src/saqr/model_service/__init__.py",
+      "sha256": "1c20bd392878ba5c1f339a8f84972299ed4197845e74f92e7af05ad63462affb"
+    },
+    {
+      "path": "backend/src/saqr/model_service/embeddings.py",
+      "sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f"
+    },
+    {
+      "path": "backend/src/saqr/model_service/lifecycle.py",
+      "sha256": "20ae384ade3ef070b2e6a711a51f477b8b978610416ff0d32c169ceadb674ea7"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/__init__.py",
+      "sha256": "dc37cb4e3364af519c6728b563054be05a29123d954e61b489d1f3e89c177b26"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/draft_records.py",
+      "sha256": "754688c4575455252f6ced7cca9e6df048737998417543fd02c8b25bbcb983d6"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "1bb202f39548144372a95d014ec69f0e0882075402f5dc1804f4a56313900244"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/transport.py",
+      "sha256": "9cdbba42049d2369059a6c7b7668292468b9ac6ff0a7e620ee66940943db6873"
+    },
+    {
+      "path": "backend/src/saqr/model_service/receipts.py",
+      "sha256": "824aac02dd9c08b9323225b0edac55691d0ace6a0b8ad208e1a9b190df605e56"
+    },
+    {
+      "path": "backend/src/saqr/model_service/reranking.py",
+      "sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "3f0c2df9291ce06acedcfcdd71cf89b3e9f9387318945365c9c355eea3d8d53d"
+    },
+    {
+      "path": "backend/src/saqr/observability/__init__.py",
+      "sha256": "ca8c68f77f3e56d6db2c7f9ca86283a56f73c17d1f3ecda081d41c4ef7803339"
+    },
+    {
+      "path": "backend/src/saqr/storage/__init__.py",
+      "sha256": "6080a58325cc247434165bfb18e4affbbb3d9533027ca5e0eb629eec8f2027ff"
+    },
+    {
+      "path": "backend/src/saqr/storage/catalogue.py",
+      "sha256": "fcb36ff94a340b1024f3c8e60162703ca5b74cbbacb2847df303eceeb28ad1f2"
+    },
+    {
+      "path": "backend/src/saqr/storage/database.py",
+      "sha256": "50e0cf86f446bbf4aaecb3fddaa3d83619570e64a008d3700a0332eccdd9d089"
+    },
+    {
+      "path": "backend/src/saqr/storage/directory.py",
+      "sha256": "5d25f7ababf1c74845731b664c4e2d25875f2e664c8173c68751bb938925a83a"
+    },
+    {
+      "path": "backend/src/saqr/storage/model_usage.py",
+      "sha256": "fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "sha256": "528833344e0591af754c20ee8e202697c1c8d614c19d791532bc45747f4ce5df"
+    },
+    {
+      "path": "backend/src/saqr/storage/supplier_index.py",
+      "sha256": "17c76628ccaeb6d4676efa4e99c792cf17a5d0bf422932d3d30c8803f4c82348"
+    },
+    {
+      "path": "backend/src/saqr/storage/token_counts.py",
+      "sha256": "664586238d7969b16e54ecc902d1d227306c6bacf491f11c1b63510c251bd67f"
+    },
+    {
+      "path": "backend/src/saqr/storage/vector_index.py",
+      "sha256": "32e0b32013373220d0ddceda7caae4d3840427ce611f97ed36aa9b08cc6b944e"
+    },
+    {
+      "path": "backend/src/saqr/worker.py",
+      "sha256": "84f0ef1cc0d0a0fe453f79fbbf4cd2beea0ae3338ed8bee194ce727836117f1d"
+    },
+    {
+      "path": "backend/src/saqr/workflows/__init__.py",
+      "sha256": "98a3c8090ab6ef522e445d44be33dcd477e7ac445e02c88f89b63b0a1f566492"
+    },
+    {
+      "path": "backend/src/saqr/workflows/actions.py",
+      "sha256": "597613da868e755228b9ca41b5adaeeda066dcafcfdc3a9ae51ccff9fc42a814"
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_conversation.py",
+      "sha256": "2b175ff98582ad169f53d3b2bf17b44c48873965be2e0165759bc9c670aeb5d4"
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_documents.py",
+      "sha256": "439fc5b330953f04a2802f04545fd6d9b1d082ee45a051db96b28371ae0faae3"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "sha256": "8f0e39fd518f13bc62882b6858246082757cde1fb554e9fb05e95be98337175e"
+    },
+    {
+      "path": "backend/src/saqr/workflows/collection_requests.py",
+      "sha256": "cd88b091ee4100e85061a2a603b91a4caee0ba926961e00ae5c32fa0723064f1"
+    },
+    {
+      "path": "backend/src/saqr/workflows/conversation_title.py",
+      "sha256": "ead005bab16887eceea7a3c52385c8ac9aec3df008594f533b44d45d98f2b12a"
+    },
+    {
+      "path": "backend/src/saqr/workflows/embedding_build.py",
+      "sha256": "f8c6de1f4835f0cce1b7655e5f56bf36e66719462a2731059bff0fcaa99df8c4"
+    },
+    {
+      "path": "backend/src/saqr/workflows/focused_discovery.py",
+      "sha256": "03c9184c61974093b6cf7ef0e61b9c787a794fc31e897923b76e12bfa7ff53ee"
+    },
+    {
+      "path": "backend/src/saqr/workflows/hybrid_retrieval.py",
+      "sha256": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "sha256": "213e12eceab46d58ce4c099b324b9e4943e64317f83689965ca24bfd3ddfa8fd"
+    },
+    {
+      "path": "backend/src/saqr/workflows/outbox.py",
+      "sha256": "19c1e6bec0dafa5547b513fb04730be96b97883a7458c8a584b64d574fc44c8e"
+    },
+    {
+      "path": "backend/src/saqr/workflows/recovery.py",
+      "sha256": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd"
+    },
+    {
+      "path": "backend/src/saqr/workflows/reranking.py",
+      "sha256": "9721d0e4ed88aa70f9bb3615dcdf63a7026fb8d718d28793628197fae7a4cba9"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_authorization.py",
+      "sha256": "bf447c7e0079c8de48d21ac2c39733d3b9d82c92de3a6dd37f2aac33a5cbabd6"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_correction.py",
+      "sha256": "dc58df6ef3dca77d1c589c968bfe46a611784e844e29c9e7a55e13a16363abf1"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_intake.py",
+      "sha256": "0fbf10d039aeb677dd0b1af282b15a11174d7c2f1e516cccd7eacb953dcefb76"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_methods.py",
+      "sha256": "9ac4fe3275fcccc5c02b8ceba024bdaf43d75a68389a8d85f83cb7d826a6805b"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_order.py",
+      "sha256": "f28e16792ed7d0a80bf391e0b8e787e7cca97c1e231d425f38ab65186852779d"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_policy.py",
+      "sha256": "392d7eeeb9504f7c74316f5b89aee63b5ce6b9058ace8e7cb4e8fa1e622f796a"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_privacy.py",
+      "sha256": "9ce413f15e6a2075a88928a8d1294e371dd9af5e8d1130d3afd5bf479eb6f5f3"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_report.py",
+      "sha256": "097d168baa6bf1b243cb91cd695a17795836ae2a40f3972457bd24fc4b7d1ce3"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_requirements.py",
+      "sha256": "33ed19d3af86df421c6aeddcff3417f506cfe1c1b96983dcf63abdb2b9edfb84"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_retrieval.py",
+      "sha256": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_review.py",
+      "sha256": "9c565f1102f6be0f79622fd724b4da5ef9f7fa8f1cc0ca173c782435530c1580"
+    },
+    {
+      "path": "backend/src/saqr/workflows/saved_case_retrieval.py",
+      "sha256": "a9bd91a82eb300063afc270eae3a692741d91e91486784b463fd5969bc84d36d"
+    },
+    {
+      "path": "backend/src/saqr/workflows/supplier_collection.py",
+      "sha256": "78ffe7de070f5aa8d90491e195fc10f0f2d8ddf7de0784984b7e893faa37cc12"
+    },
+    {
+      "path": "backend/src/saqr/workflows/unified_research.py",
+      "sha256": "a3f0080c147c2eb9e54c39f40f35cf23e5550e044b8dac1aad3a055810b74d7e"
+    },
+    {
+      "path": "backend/src/saqr/workflows/unified_retrieval.py",
+      "sha256": "465a3632fbb2d1b1af8843f30f7a266855936240998b0ae89bafc287d1677017"
+    }
+  ]
+}

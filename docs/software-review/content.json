@@ -2462,7 +2462,8 @@
             "Price / tax / delivery / warranty / exclusions: Yes · fields",
             "No-AI explicit-column price rows: Yes",
             "1 Dec known-source check: Brown 3 / PlayPower 2 / Sovereign 9 price rows",
-            "Independent accuracy / completeness: Not established"
+            "Independent accuracy / completeness: Not established",
+            "5 Dec handoff: PDF price columns retained; plaintext table held; completed review can be recorded"
           ],
           "proposal_bullets": [
             "v0.10 LLM quotation interpretation / study: Described",
@@ -2470,8 +2471,8 @@
             "3 Dec status successor: No-AI price reader and quotation review implemented",
             "Independent accuracy: Not established"
           ],
-          "difference": "The known Brown and Sovereign fallback omissions were repaired. The 1 December development check retained Brown 3, PlayPower 2 and Sovereign 9 priced rows. These three known documents do not establish completeness on new offers.",
-          "impact": "More explicit printed prices reach buyer review without AI. Missing currency, price bases or conditions can still prevent comparison and require clarification. The earlier 2/3 accepted AI drafts measure delivery, not factual accuracy.",
+          "difference": "The known Brown and Sovereign fallback omissions were repaired. The 1 December development check retained Brown 3, PlayPower 2 and Sovereign 9 priced rows. These three known documents do not establish completeness on new offers. The 5 December macOS handoff also checks a two-line authored PDF and a plain-text HOLD example. The fallback uses PDF column geometry; it does not price a plain-text table. A UI marker that blocked recording after a successful document review is repaired.",
+          "impact": "More explicit printed prices reach buyer review without AI. Missing currency, price bases or conditions can still prevent comparison and require clarification. The earlier 2/3 accepted AI drafts measure delivery, not factual accuracy. A supported PDF can reach an editable, source-linked review and be recorded. Unsupported text and unverified source applicability remain HOLD; the repair grants no purchase authority.",
           "source_record": {
             "number": 20,
             "capability": "Understand quotations",
@@ -2579,7 +2580,7 @@
             "number": 20,
             "kind": "verify",
             "title": "P1 · independent offer accuracy",
-            "action": "Use permitted new source documents, named primary and independent reviewers, source-labelled answers and the unchanged matched evaluation. Compare AI with the deterministic fallback; report omissions and false claims. The known-source quotation comparison is dated 1 December; the full software suites passed on 3 December."
+            "action": "Use the included PDF and text-table examples to demonstrate both priced-row retention and an explicit HOLD. Review every original source and open condition before recording or comparing. For an AI-value claim, prepare permitted unseen sources, real independent reviewers, source labels and the separate matched evaluation; no such accuracy result is established by the handoff."
           },
           "locked_gap_kind": "quality-open"
         },
@@ -2924,15 +2925,16 @@
             "Extracted merged package / native demo: Checked 3 Dec",
             "Real purchasing benefit: Not established",
             "3 Dec normal app source: Merged main 6f87fc85",
-            "3 Dec saved cases / permissions / deadlines / usage: Preserved"
+            "3 Dec saved cases / permissions / deadlines / usage: Preserved",
+            "5 Dec macOS handoff: exact source archive, fresh install and native demo checked locally"
           ],
           "proposal_bullets": [
             "v0.10 supported/incomplete result and buyer authority: Described",
             "3 Dec status successor: Fictional demo; external AI disabled",
             "Real purchasing benefit / savings: Not established"
           ],
-          "difference": "The 3 December activation recorded merged source 6f87fc85 against the same saved workspace, preserving its local restrictions. This review is a dated implementation/evidence snapshot. Remaining: reviewed setup for restricted workflows, verification of the delivery version and receiving machine, and independent buying-benefit evidence.",
-          "impact": "The 3 December upgrade preserved 132 cases and 171 saved model-call records with exact permissions, deadlines and usage. Historical decisions remain held when their sources or context are stale. The separate packaged fictional comparison demonstrated a supported AED 83,200 offer; it does not prove a real saving.",
+          "difference": "The full source handoff is prepared and its clean macOS install, native comparison and offer-review flow are checked locally. The professor’s separate Mac is still unverified. Existing buyer restrictions, real AI/service setup and independent buying-benefit evidence remain separate open work.",
+          "impact": "The professor can inspect and run the delivered fictional software without receiving private cases or credentials. The saved supported offer is AED 83,200; the new PDF draft keeps source-review holds. Local functional success does not prove AI accuracy, a real saving or readiness on the receiving Mac.",
           "source_record": {
             "number": 24,
             "capability": "Recommend a decision package",
@@ -3050,8 +3052,8 @@
           "plan": {
             "number": 24,
             "kind": "verify",
-            "title": "P1 · prepare the professor’s demonstration",
-            "action": "Verify the exact source-only delivery version that includes this tab and test it on the receiving machine. Confirm which workflows the professor will see and review restricted local setup where needed. New AI turns still require the existing Model Service, private credential, current source/use permission and finite budget. Keep private cases, backups and credentials out of the archive."
+            "title": "P1 · run the prepared package on the receiving Mac",
+            "action": "Use the exact archive and its PACKAGE.json/verification receipt, run doctor and repeat the macOS walkthrough. Confirm whether an external AI demonstration is required and configure it through existing native permissions only. Preserve the disclosed evidence gaps and buyer authority."
           },
           "locked_gap_kind": "match"
         },
@@ -4297,23 +4299,27 @@
       ],
       "actions": [
         {
-          "title": "Review the restricted demo workflows",
-          "stamp": "P1 · SETUP DECISION",
-          "text": "The audited software includes finite supplier conversations and price-history analysis. The recorded buyer setup blocks these paths, and its model-task list excludes conversation clarification. This read-only review tab does not change that setup, any source permission or any allowance. Review a bounded local setup before demonstrating those workflows.",
+          "title": "Run the checked handoff on the professor’s Mac",
+          "stamp": "P1 · RECEIVING MAC STILL OPEN",
+          "text": "The source-only package and a fresh macOS install/demo have been checked locally. The professor’s separate Mac still needs dependency installation, archive verification, doctor and the same fictional case walkthrough. The package receipt beside the archive identifies its exact merged source and SHA-256; local success does not certify another machine.",
           "links": [
             {
-              "text": "Update & preservation evidence ↗",
-              "href": "/src/software-review/evidence/historical-evidence.json"
+              "text": "macOS start steps ↗",
+              "href": "/src/software-review/evidence/start-guide.txt"
+            },
+            {
+              "text": "Clean-install evidence ↗",
+              "href": "/src/software-review/evidence/handoff-verification.json"
             }
           ]
         },
         {
-          "title": "Test the receiving machine",
-          "stamp": "STILL TO VERIFY",
-          "text": "Run the archive’s doctor and fictional case-review demo using the guide. That offline launcher does not run AI or supplier delivery. To exercise new AI-driven workflows, configure the normal app’s existing Model Service, private credential, permitted sources and finite budget. The professor’s machine has not been verified.",
+          "title": "Choose whether the professor needs live AI",
+          "stamp": "P2 · DEMO SCOPE / PRIVATE SETUP",
+          "text": "The checked fictional demo covers native source review, exact comparison and quotation handling without an external model. AI needs setup is expected there. A real AI demonstration uses the separate normal application, private service credential, exact served model, current source/use permissions and finite native budget. The existing buyer restrictions on finite conversations and new price analysis remain unchanged. Review those settings only if those paths are required.",
           "links": [
             {
-              "text": "Read setup steps ↗",
+              "text": "Read the exact demo scope ↗",
               "href": "/src/software-review/evidence/start-guide.txt"
             }
           ]
@@ -4334,12 +4340,16 @@
           ]
         },
         {
-          "title": "Submit the exact package and status",
-          "stamp": "DELIVERY VERSION TO VERIFY",
-          "text": "Prepare the exact source-only delivery version that includes this Software review tab, then verify its installation and demo on the receiving machine. Read preserved v0.10 with its adopted 3 December status successor. The existing 3 December archive is a dated earlier package, not evidence that this new tab is already in that archive. Keep private cases, backups and credentials out of the source package. Faculty acceptance remains unconfirmed.",
+          "title": "Use the prepared current source package",
+          "stamp": "PREPARED · CLEAN MACOS CHECKED",
+          "text": "The full handoff includes source, locked reference assets, tests, Software review, a macOS guide and two authored quotation inputs. Use the archive named by its accompanying PACKAGE.json and verification receipt. No private cases, mailbox, credentials, usage store, backups or trained model weights are bundled. Earlier archives retain their own versions. Submission and faculty acceptance remain unconfirmed.",
           "links": [
             {
-              "text": "Adopted status update ↗",
+              "text": "Handoff evidence ↗",
+              "href": "/src/software-review/evidence/handoff-verification.json"
+            },
+            {
+              "text": "Adopted proposal/status ↗",
               "href": "/api/documentation/docs/reference/fall-2026-software-status-2026-12-03/index.html"
             }
           ]
@@ -4689,7 +4699,8 @@
     "Replace Mac-only links and private source paths with portable same-origin evidence projections.",
     "Date historical activation/case-preservation statements and distinguish the older source archive from the delivery version of this new tab.",
     "Restore the original3/6/60 product-evaluation objective and separate it from engineering checks and frozen academic studies.",
-    "Replace every standalone-preview relative link with an in-report topic or portable app evidence link; distinguish 5 December native-tab checks from earlier core-feature trial and activation dates."
+    "Replace every standalone-preview relative link with an in-report topic or portable app evidence link; distinguish 5 December native-tab checks from earlier core-feature trial and activation dates.",
+    "5 December professor handoff: locally checked macOS delivery and actual document-review recording repair; receiving Mac, real AI setup and independent evidence remain explicitly open. Exact original table cells and frozen source wording are preserved."
   ],
   "protected_locked_cells_sha256": "cd414d2f6aa583226320bc10d0755da3f17afbe34d3f7ce1de1a38670326087c"
 }

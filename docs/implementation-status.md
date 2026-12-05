@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Professor handoff and offer-review recording · 5 December 2026
+
+The exact merged-source handoff is clean-installed on a separate macOS workspace. Doctor verifies source hashes, SQLite/FTS5 and optional OCR; the native fictional case demonstrates its supported AED 83,200 comparison, PDF-column review, explicit plain-text HOLD, source holds, recording and preserved restart history. The local trial exposed a successful document form retaining its unsaved marker and blocking Record reviewed quotation. Only that successful form marker is cleared before refresh; failed/uncertain requests and unrelated drafts retain their protections. [Handoff guide and dated evidence](handoff/index.html).
+
+The archive includes a sealed immutable backend predecessor archive for the existing recovery regression; optional full checks initialize a local test repository; the verification tool reads that exact archive, without a remote or private Git metadata. Final archive identity and exact-package checks belong to PACKAGE.json and CLEAN_INSTALL_VERIFICATION.json beside the delivery. The receiving professor Mac, real AI/service setup where required, current operating permissions and independent quality/research results remain open. Locked proposals, architecture, roles, backend controls and normal saved data are preserved.
+
 ## Native Software review · 5 December 2026
 
 The approved fourth documentation design is now a read-only native **Software review** destination above Capstone. The maintained [source and build](software-review/README.md) retain all 32 decisions, 192 exact locked cells, explicit locked/code/proposal components, differences, business impact and next actions. Its [source audit](../web/src/software-review/evidence/source-audit.json) checks 216 references across 70 unique files against merged implementation `6f87fc85`, the exact original table, adopted proposal/status and six protected locks. This UI integration changes no sourcing, permission, accounting or model behavior.

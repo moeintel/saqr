@@ -3663,6 +3663,8 @@ async function contentSubmit(event) {
       await api.reviewMessage(id, form.dataset.message, {note:data.get("note").trim(), ...terms});
       if (terms.quotation?.commercial) savedNotice = 'Reviewed offer saved. Refresh the comparison.';
     }
+    // A successful document review is saved; retaining its draft blocks recording the result.
+    if(form.id === "agent-document-form") delete form.dataset.unsaved;
     state.dirty = false; await refreshCurrent(); toast(savedNotice);
   });
 }

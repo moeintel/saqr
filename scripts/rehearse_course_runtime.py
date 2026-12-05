@@ -62,7 +62,18 @@ def rehearse():
     with TemporaryDirectory(prefix='saqr-course-rehearsal-') as root:
         root=Path(root);root.chmod(0o700);source=root/'source';source.mkdir(mode=0o700)
         old_source=root/'previous-source';old_source.mkdir()
-        archive=subprocess.run(['git','-C',str(ROOT),'archive',PREDECESSOR,'backend/src'],capture_output=True,check=True,timeout=30).stdout
+        if (ROOT/'HANDOFF_MANIFEST.json').is_file():
+            # A source handoff has no Git history. Its sealed predecessor is the same exact input.
+            receipt=json.loads((ROOT/'docs/handoff/RECOVERY_SOURCE.json').read_text())
+            if receipt['predecessor']!=PREDECESSOR or receipt['archive']!='test-recovery-predecessor.tar.gz':
+                raise ValueError('The packaged recovery predecessor identity changed')
+            packed=(ROOT/'docs/handoff'/receipt['archive']).read_bytes()
+            if hashlib.sha256(packed).hexdigest()!=receipt['sha256']:
+                raise ValueError('The packaged recovery predecessor bytes changed')
+            import gzip
+            archive=gzip.decompress(packed)
+        else:
+            archive=subprocess.run(['git','-C',str(ROOT),'archive',PREDECESSOR,'backend/src'],capture_output=True,check=True,timeout=30).stdout
         with tarfile.open(fileobj=io.BytesIO(archive)) as source_archive:
             source_archive.extractall(old_source,filter='data')
         child=subprocess.run([sys.executable,str(Path(__file__).resolve()),'--fixture-child',str(source)],capture_output=True,text=True,timeout=60,

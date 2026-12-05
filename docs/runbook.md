@@ -1,5 +1,11 @@
 # Saqr operating and recovery runbook
 
+## Professor macOS handoff · 5 December 2026
+
+Use the [current macOS guide](handoff/index.html) with the exact archive named by its external PACKAGE.json. Run doctor from a fresh extraction and launch only a new fictional workspace on its separate loopback port. The guide covers the supported comparison, authored PDF price rows, plaintext HOLD and deliberate new-review confirmation. A completed document review clears its own unsaved marker so recording can proceed; failures keep the retained inputs and request key. New uploads/revisions still stale earlier comparisons.
+
+The source archive needs no Git for startup. Optional full regression checks use a separate extracted test copy, an empty local Git repository for boundary tests and the included backend-only predecessor archive for the recovery tool. Keep all private inputs/outputs outside that test repository. Stop the demo and wait for process exit before explicitly resuming its same fictional store; never reset a private or uncertain workspace. The receiving Mac must be checked separately. Existing normal-app permissions, model setup, live-operation rules and GPU exclusion remain unchanged.
+
 ## Reading and maintaining the Software review · 5 December 2026
 
 Open **Software review**, immediately above Capstone, for the dated locked/code/proposal comparison. Start with **Purpose & evidence**, then **Before submission**. Search, article copying, previous/next topics and source links are reading controls. No review action creates a case, runs a model, changes native permissions or reopens an allowance. Existing application bootstrap and authentication behavior remain unchanged.
