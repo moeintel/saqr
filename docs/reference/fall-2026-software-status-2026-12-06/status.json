@@ -4,7 +4,7 @@
   "source_base_main": "660c2ec1eec0fcdcbc4220085aca552d7ab03a70",
   "relationship": "Read with the preserved v0.10 / Architecture r1 manuscript. This approved status companion updates implementation and remaining-work statements only. The original manuscript/PDFs, frozen academic methods, role/brand/style locks and locked architecture remain exact.",
   "approval_scope": "Start with priority 1: make AI understand offers and replies properly in the actual app, test against the deterministic fallback, audit yourself, merge into main and update Software review without changing my locked architecture. Record done/remaining work in journey sprints and cleanse current proposal wording.",
-  "verification": "Two bounded known-development rounds retained all 12 provider calls and AED 0.14959215 native configured-rate charges. The correction round produced six current drafts, with financial HOLD preserved. Source/control software checks passed; semantic completeness remains partial. These are development checks, not independent accuracy or provider-invoice evidence. Merge/activation are recorded separately.",
+  "verification": "Two bounded known-development rounds retained all 12 provider calls and AED 0.14959215 native configured-rate charges. The correction round produced six current drafts, with financial HOLD preserved. Source/control software checks passed; semantic completeness remains partial. These are development checks, not independent accuracy or provider-invoice evidence. PR189 is merged and locally active; exact saved-data and activation checks are recorded in the sprint receipt.",
   "original_proposal": {
     "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
     "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
@@ -550,20 +550,20 @@
   "predecessor_adoption": "docs/reference/fall-2026-software-status-2026-12-05/ADOPTION.json",
   "current_sprint": {
     "id": "priority-1-offer-reply-understanding",
-    "status": "SOFTWARE CHECKED · QUALITY OPEN · MERGE PENDING",
+    "status": "MERGED AND LOCALLY ACTIVE · QUALITY OPEN",
     "receipt": "docs/reviews/2026-12-06-offer-reply-understanding/sprint.json",
     "comparison_receipt": "web/src/software-review/evidence/offer-reply-verification.json",
     "done": [
       "Repaired source reading, local review admission and final original-permission publication checks.",
       "Separated buyer requests from supplier questions; corrected advisory-currentness checks and preserved financial HOLD.",
       "Completed two native-app development rounds: 12 paid calls retained, six correction drafts current, no quotation/requirement/outbound-message change.",
-      "Verified original proposal/PDF, four-role/five-capability and protected architecture/style/brand/method bytes remain exact."
+      "Merged PR189, safely updated the normal app and verified saved cases, permissions, deadlines, usage and all 372 original files. Original proposal/PDF and all protected architecture/role/style/brand/method bytes remain exact."
     ],
     "remaining": [
-      "Merge and safely activate this exact source; verify saved data and the final native app.",
-      "Review original images/readable sources where OCR is incomplete; check full replies and question premises.",
-      "Complete independent unseen quality review before claiming reliable general understanding or AI superiority.",
-      "Complete the separate receiving-Mac and full-project deployment/research acceptance gates."
+      "Offer/reply quality: resolve original-image OCR omissions, question-premise context and incomplete structured prerequisites; review complete originals/replies until qualified.",
+      "Independent evidence: named human reviewers and unchanged unseen pilot/main evaluation, supplier outcomes and measured buying benefit remain missing.",
+      "Submission: run doctor and the disclosed demo on the professor’s receiving Mac; use the latest source package and exact paired verification receipt.",
+      "Full project: complete separately permitted target GPU, institution/HTTPS/identity, exact-image/OCR, backup/recovery and academic study qualification."
     ],
     "comparison_summary": "Known development only: 14 price rows, 6 unpriced components and 25 named term literals retained; 3 reply types correct. 10/12 question citations were self-contained under a strict audit. OCR omitted +VAT on one original image; a drawing prerequisite remained only in the full reply basis. See exact limitations below."
   },
@@ -572,5 +572,28 @@
     "Two question excerpts need wider document context; source references do not prove every premise.",
     "The drawing prerequisite is retained in the complete reply basis but is not separately normalized as a buyer request; responsibility remains unstated.",
     "Named human/independent review, unseen evaluation, real supplier outcomes and buying benefit remain missing."
-  ]
+  ],
+  "implementation_merge": {
+    "PR": "https://github.com/moeintel/saqr/pull/189",
+    "implementation_main": "a652fefecbeb40f9bc070275dd4caecb355745e6",
+    "verified": true
+  },
+  "local_activation": {
+    "same_workspace_and_private_profile": true,
+    "prior_owner_exit_proven": true,
+    "consistent_backup_and_isolated_restore_verified": true,
+    "all_case_permission_deadline_usage_tables_exact": true,
+    "all_original_files_exact": 372,
+    "runtime_policy_exact": true,
+    "all_original_audit_rows_retained": true,
+    "migrations_unchanged": true,
+    "integrity": "ok",
+    "foreign_keys": 0,
+    "ready": true,
+    "runtime_state": "accepting",
+    "external_model_calls": 0,
+    "supplier_actions": 0,
+    "allowance_or_deadline_changes": 0,
+    "architecture_changed": false
+  }
 }
