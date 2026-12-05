@@ -1,0 +1,2368 @@
+{
+  "checked_date": "2026-12-05",
+  "source_base_main": "6da13f350615f39fad476b025c119da6baa65e61",
+  "prior_evidence_main": "6f87fc851676c793d1cb0de071479471d0c319cf",
+  "scope": "Current source/reference and semantic wording recheck. Original manuscript/reader/PDFs and locked table remain preserved. Historical result dates are not promoted. No new runtime or independent-quality result.",
+  "references": [
+    {
+      "row": 1,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/goal_first.py",
+      "prior_line": 11,
+      "line": 11,
+      "expected_line": "class SourcingEntry:",
+      "sha256": "f52655aeeb5147caa15b4c12e8a1e99e2396173e2f5d0c97411d9dbdf1b3bef5",
+      "source_unchanged": true
+    },
+    {
+      "row": 1,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "prior_line": 63,
+      "line": 63,
+      "expected_line": "    def generate_draft(self, case_id: str, payload: dict[str, Any], *, _guard=None, _deadline=None) -> dict[str, Any]:",
+      "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+      "source_unchanged": true
+    },
+    {
+      "row": 1,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 169,
+      "line": 169,
+      "expected_line": "Sourcing Lead | 1. Brief & Coordination | Understand requirements, clarify ambiguities and coordinate specialist tasks when expressly delegated | Language understanding, requirement extraction, structured planning",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 2,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/directory.py",
+      "prior_line": 55,
+      "line": 55,
+      "expected_line": "class InternalDirectory:",
+      "sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
+      "source_unchanged": true
+    },
+    {
+      "row": 2,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/directory.py",
+      "prior_line": 660,
+      "line": 660,
+      "expected_line": "                SELECT record_id,locator,passage,bm25(directory_passages) AS rank FROM directory_passages",
+      "sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
+      "source_unchanged": true
+    },
+    {
+      "row": 2,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 475,
+      "line": 475,
+      "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 2,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 901,
+      "line": 901,
+      "expected_line": "Use local SQLite with write-ahead logging (WAL), foreign keys and FTS5 search. Index by case/version, supplier and unfinished job. Qualification and Comparison read a consistent snapshot, then recheck rights, versions and expiry in the final write. Keep exact money values and record unknowns explicitly.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 3,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/research_online.py",
+      "prior_line": 3,
+      "line": 3,
+      "expected_line": "from datetime import UTC, date, datetime, time, timedelta",
+      "sha256": "d10d4d2807788fd54f5750696f8deea49aaaff01494acd5335d5c08d0b07859c",
+      "source_unchanged": true
+    },
+    {
+      "row": 3,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/search/reader.py",
+      "prior_line": 15,
+      "line": 15,
+      "expected_line": "import trafilatura",
+      "sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536",
+      "source_unchanged": true
+    },
+    {
+      "row": 3,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/search/reader.py",
+      "prior_line": 14,
+      "line": 14,
+      "expected_line": "import httpx",
+      "sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536",
+      "source_unchanged": true
+    },
+    {
+      "row": 3,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 171,
+      "line": 171,
+      "expected_line": "Supplier Intelligence | 2. Research | Investigate markets, discover candidates and collect source-backed supplier information | Search, embeddings, hybrid retrieval, reranking, evidence-based synthesis",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 3,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 195,
+      "line": 195,
+      "expected_line": "The buyer may invoke a specialist directly or grant limited coordination authority to the Sourcing Lead. Each proposed action is checked against the current case, permissions, evidence and execution limits.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 4,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/search/reader.py",
+      "prior_line": 222,
+      "line": 222,
+      "expected_line": "        text = original if not is_html or kind == 'robots' else trafilatura.extract(original, url=url, output_format='txt', include_comments=False, include_tables=True, include_formatting=True, favor_recall=True)",
+      "sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536",
+      "source_unchanged": true
+    },
+    {
+      "row": 4,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/search/supplier_catalogue.py",
+      "prior_line": 2,
+      "line": 2,
+      "expected_line": "from html.parser import HTMLParser",
+      "sha256": "91b47f588755bc36d7158cc35012be4e68124439a1fd040248b4e0789e65662a",
+      "source_unchanged": true
+    },
+    {
+      "row": 4,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 171,
+      "line": 171,
+      "expected_line": "Supplier Intelligence | 2. Research | Investigate markets, discover candidates and collect source-backed supplier information | Search, embeddings, hybrid retrieval, reranking, evidence-based synthesis",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 4,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 217,
+      "line": 217,
+      "expected_line": "Evidence & Language Intelligence | Search information, understand documents and generate supported explanations | SQLite FTS5/BM25, optional embeddings and rerankers, language models",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 5,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/supplier_index.py",
+      "prior_line": 148,
+      "line": 148,
+      "expected_line": "            identity = json_digest([document.supplier_name.casefold(),host,profile.fixture])",
+      "sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
+      "source_unchanged": true
+    },
+    {
+      "row": 5,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/search/directory_reader.py",
+      "prior_line": 95,
+      "line": 95,
+      "expected_line": "        # registration number distinguishes the specific scheme on each row.",
+      "sha256": "97c05f9f4a27ff99937fec8408daa438f2ea6451e3ec8ca4802a656d068fb9e0",
+      "source_unchanged": true
+    },
+    {
+      "row": 5,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 473,
+      "line": 473,
+      "expected_line": "Saqr preserves supplier identities, documented capabilities, quotations, revisions, commercial conditions, negotiation history and sourcing outcomes. Its existing case records support source traceability and historical review.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 5,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 193,
+      "line": 193,
+      "expected_line": "Saqr uses one shared sourcing case to preserve requirements, source evidence, supplier records, quotations, revisions, permissions, decisions and operational history.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/documents/parser.py",
+      "prior_line": 15,
+      "line": 15,
+      "expected_line": "from pypdf import PdfReader",
+      "sha256": "bb47a1defb9ebc02f8318e5e8f690404f4534b85a13caf14c39bda6a66632fc7",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "code",
+      "path": "backend/pyproject.toml",
+      "prior_line": 17,
+      "line": 17,
+      "expected_line": "  \"pypdf>=5,<7\",",
+      "sha256": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/documents/parser.py",
+      "prior_line": 114,
+      "line": 114,
+      "expected_line": "def extract_pages(path: str | Path, media_type: str) -> list[dict]:",
+      "sha256": "bb47a1defb9ebc02f8318e5e8f690404f4534b85a13caf14c39bda6a66632fc7",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "code",
+      "path": "docs/implementation-status.md",
+      "prior_line": 94,
+      "line": 106,
+      "expected_line": "Both methods received the identical complete page-preserving derivatives used previously: 1,809, 18,256 and 52,902 recovered characters across one, six and twenty original pages. Native page/text equality and a reversible reconstruction of all recovered text were checked. The same 30 source-anchored assistant-authored criteria were retained before dispatch. These previously inspected historical quotations remain exploratory examples outside frozen R6, not independent labels or unseen test evidence.",
+      "sha256": "e0b14a313e93e739ca9d314557ba2b7f5c12cd114c78c7658dad5e1f732c2ec5",
+      "source_unchanged": false
+    },
+    {
+      "row": 6,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/documents/parser.py",
+      "prior_line": 156,
+      "line": 156,
+      "expected_line": "            def read_form(form, *args, **kwargs):",
+      "sha256": "bb47a1defb9ebc02f8318e5e8f690404f4534b85a13caf14c39bda6a66632fc7",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/documents/ocr.py",
+      "prior_line": 68,
+      "line": 68,
+      "expected_line": "def read_page(path,index,budget):",
+      "sha256": "210540ba67a3df74a73d1aa4a9d962d7aaee7e0e470e280d2a8ae762b15e3510",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/repository.py",
+      "prior_line": 1866,
+      "line": 1866,
+      "expected_line": "                           or a.get('reading') != b.get('reading')",
+      "sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 317,
+      "line": 317,
+      "expected_line": "Read documents (RFQs, offers, quote terms)",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 319,
+      "line": 319,
+      "expected_line": "Extract data (supplier details, prices)",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 439,
+      "line": 439,
+      "expected_line": "The existing typed Money provenance resolver and generic commercial financial consumers share native origin reconstruction without introducing a second public money contract, new request field, database schema or migration. Original document hashes, complete retained page/aggregate representations and original parser output must agree; audited message origins bind the complete reviewed body. The financial-use policy positively admits a bounded literal quotation/cost source profile, preserving unverified richer or ambiguous formats as documentary evidence rather than silently stripping conditions. This is source integrity and deterministic comparability within that profile, not universal language understanding, market authenticity or semantic commodity equivalence. No canonical paid-price, contracted-price or reusable commodity intelligence is inferred. F33 real-data inventory, frozen R4 descriptive-cost limitations, research admission gaps and old writable-binary rollback restrictions remain open. Sprint 06 independently reproduced an ordinary CommercialOffer gap without benchmark or TCO observations: a complete source stating Members receive this price could produce a persisted decision-ready recommendation with that clause omitted or recorded as other. Sprint 07 corrects the ordinary native source/applicability boundary through a closed complete-source policy. Unsupported wording remains visible and unresolved; it supplies no supported comparable price or recommendation. Supplier qualification, quotation completeness, price applicability, financial comparability and buyer authority remain distinct. Current nonexpired buyer quantity and matching native purchase quantity/unit can satisfy the bounded retained minimum-order form. The current model has no generic membership or prepaid-eligibility attestation; such conditions stay HOLD unless an authentic unconditional revision or a separately approved native evidence contract resolves them. Unknown free-text labels, legal language and metadata outside the finite supported profile remain retained/unverified; this is not universal contract understanding. All current commercial publishers share that result. A separate retained order-quantity declaration must agree exactly with the priced quantity and unit. Before-tax declarations are reconciled against existing calculated values and their existing final-cent presentation, without rounding different source facts into a match, and unrecognized table category prose remains unresolved. Labelled model prices require current confirmed model/quantity requirements; included delivery locations require matching confirmed scope. Free-form goal mentions do not substitute for these requirements. Direct supplier-reply events and buyer-reviewed replies both bind their exact new quotation revision to the retained complete message through the existing audit contract; legacy replies lacking this origin stay readable but financially unresolved. R16 structured-quotation source/payload freshness and pre-quotation assessment source/result rechecks preserve original saved history and the existing typed-Money/nonfinancial identity domains. The illustrative demo retains a genuine labelled original through the ordinary document store, without a financial-authority exception. Per-offer recommendation eligibility reflects a globally unresolved comparison, so another supplier is not ranked around it. The preserved canonical run and original/corrected native controls support the recorded user acceptance of the bounded offline core and completed local checkpoint. Independent academic and operational acceptance remain separate; software checks grant no further commit or operating authority. Final architecture/proposal/codebase/documentation alignment remains OPEN until actual editorial adoption, source/document alignment and approved reader/export publication; research and live-operation gates remain NO-GO.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 6,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-software-status-2026-12-01/status.json",
+      "prior_line": 37,
+      "line": 37,
+      "expected_line": "      \"feature\": \"PDF/scan reading\",",
+      "sha256": "4199c40f3ffcfb4e8a473b5c3e0ece23a5b51db442bd851f2a3143cb1a91292c",
+      "source_unchanged": true
+    },
+    {
+      "row": 7,
+      "kind": "code",
+      "path": "backend/src/saqr/contracts/retrieval.py",
+      "prior_line": 23,
+      "line": 23,
+      "expected_line": "    content_tokens: Literal[220] = 220",
+      "sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
+      "source_unchanged": true
+    },
+    {
+      "row": 7,
+      "kind": "code",
+      "path": "backend/src/saqr/model_service/embeddings.py",
+      "prior_line": 45,
+      "line": 45,
+      "expected_line": "    def windows(self,text,limit=100000):",
+      "sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
+      "source_unchanged": true
+    },
+    {
+      "row": 7,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/research_retrieval.py",
+      "prior_line": 60,
+      "line": 60,
+      "expected_line": "def passages(text, size=2200):",
+      "sha256": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe",
+      "source_unchanged": true
+    },
+    {
+      "row": 7,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/research_retrieval.py",
+      "prior_line": 61,
+      "line": 61,
+      "expected_line": "    for offset in range(0, len(text), size - 400):",
+      "sha256": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe",
+      "source_unchanged": true
+    },
+    {
+      "row": 7,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 883,
+      "line": 883,
+      "expected_line": "Search and fallback. Optional MiniLM matching and TinyBERT ranking use 384-dimensional vectors, 220-token passages with 32-token overlap, 20 candidates per channel and eight results per pool. Check rights before search or cached results. If the optional cache is invalid, repeat the whole search with keyword matching. Reject input that exceeds the token limit or process it in complete bounded parts.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 8,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/directory.py",
+      "prior_line": 660,
+      "line": 660,
+      "expected_line": "                SELECT record_id,locator,passage,bm25(directory_passages) AS rank FROM directory_passages",
+      "sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
+      "source_unchanged": true
+    },
+    {
+      "row": 8,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/supplier_index.py",
+      "prior_line": 173,
+      "line": 173,
+      "expected_line": "            rows = connection.execute('''WITH ranked AS MATERIALIZED (SELECT d.*,p.locator,p.text AS passage,bm25(index_passages) AS rank,",
+      "sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
+      "source_unchanged": true
+    },
+    {
+      "row": 8,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 415,
+      "line": 415,
+      "expected_line": "Evidence retrieval is essential to Saqr, particularly Market Research. The default search method is BM25. Semantic search and reranking are optional methods whose value is evaluated by the NLP study.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 8,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 901,
+      "line": 901,
+      "expected_line": "Use local SQLite with write-ahead logging (WAL), foreign keys and FTS5 search. Index by case/version, supplier and unfinished job. Qualification and Comparison read a consistent snapshot, then recheck rights, versions and expiry in the final write. Keep exact money values and record unknowns explicitly.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 9,
+      "kind": "code",
+      "path": "backend/src/saqr/model_service/embeddings.py",
+      "prior_line": 38,
+      "line": 38,
+      "expected_line": "            from fastembed import TextEmbedding",
+      "sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
+      "source_unchanged": true
+    },
+    {
+      "row": 9,
+      "kind": "code",
+      "path": "backend/src/saqr/contracts/retrieval.py",
+      "prior_line": 14,
+      "line": 14,
+      "expected_line": "    model: Literal['sentence-transformers/all-MiniLM-L6-v2'] = 'sentence-transformers/all-MiniLM-L6-v2'",
+      "sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
+      "source_unchanged": true
+    },
+    {
+      "row": 9,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 493,
+      "line": 493,
+      "expected_line": "Hybrid keyword and meaning-based search.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 9,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 883,
+      "line": 883,
+      "expected_line": "Search and fallback. Optional MiniLM matching and TinyBERT ranking use 384-dimensional vectors, 220-token passages with 32-token overlap, 20 candidates per channel and eight results per pool. Check rights before search or cached results. If the optional cache is invalid, repeat the whole search with keyword matching. Reject input that exceeds the token limit or process it in complete bounded parts.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 10,
+      "kind": "code",
+      "path": "backend/src/saqr/model_service/embeddings.py",
+      "prior_line": 19,
+      "line": 19,
+      "expected_line": "    if not 0.999 <= norm <= 1.001:raise EncoderUnavailable('Encoder vector must be normalized and nonzero')",
+      "sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
+      "source_unchanged": true
+    },
+    {
+      "row": 10,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/vector_index.py",
+      "prior_line": 180,
+      "line": 180,
+      "expected_line": "        scores=np.max(np.einsum('ij,kj->ik',entry['matrix'],query,optimize=False),axis=1);results=[]",
+      "sha256": "042bbd00759c1f48d3e0ba5ea23d5f33f58b5539cd689ac10ea27b902c1e42a2",
+      "source_unchanged": true
+    },
+    {
+      "row": 10,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 883,
+      "line": 883,
+      "expected_line": "Search and fallback. Optional MiniLM matching and TinyBERT ranking use 384-dimensional vectors, 220-token passages with 32-token overlap, 20 candidates per channel and eight results per pool. Check rights before search or cached results. If the optional cache is invalid, repeat the whole search with keyword matching. Reject input that exceeds the token limit or process it in complete bounded parts.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 11,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/hybrid_retrieval.py",
+      "prior_line": 14,
+      "line": 14,
+      "expected_line": "def fuse(lexical, semantic, *, k=60, limit=8, capture_anchors=False):",
+      "sha256": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296",
+      "source_unchanged": true
+    },
+    {
+      "row": 11,
+      "kind": "code",
+      "path": "backend/src/saqr/contracts/retrieval.py",
+      "prior_line": 110,
+      "line": 110,
+      "expected_line": "    rrf_k: Literal[60] = 60",
+      "sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
+      "source_unchanged": true
+    },
+    {
+      "row": 11,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 493,
+      "line": 493,
+      "expected_line": "Hybrid keyword and meaning-based search.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 11,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 491,
+      "line": 491,
+      "expected_line": "BM25 keyword search.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 12,
+      "kind": "code",
+      "path": "backend/src/saqr/model_service/reranking.py",
+      "prior_line": 37,
+      "line": 37,
+      "expected_line": "            import onnxruntime as ort",
+      "sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+      "source_unchanged": true
+    },
+    {
+      "row": 12,
+      "kind": "code",
+      "path": "config/reranking-tinybert.example.json",
+      "prior_line": 7,
+      "line": 7,
+      "expected_line": "      \"model\": \"Xenova/ms-marco-TinyBERT-L-2-v2\",",
+      "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1",
+      "source_unchanged": true
+    },
+    {
+      "row": 12,
+      "kind": "code",
+      "path": "config/reranking.example.json",
+      "prior_line": 7,
+      "line": 7,
+      "expected_line": "      \"model\": \"Xenova/ms-marco-MiniLM-L-6-v2\",",
+      "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58",
+      "source_unchanged": true
+    },
+    {
+      "row": 12,
+      "kind": "code",
+      "path": "backend/src/saqr/model_service/reranking.py",
+      "prior_line": 49,
+      "line": 49,
+      "expected_line": "            self._session=ort.InferenceSession(str(self.folder/'onnx/model.onnx'),sess_options=options,providers=['CPUExecutionProvider'])",
+      "sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+      "source_unchanged": true
+    },
+    {
+      "row": 12,
+      "kind": "code",
+      "path": "evaluations/research/index_benchmark.py",
+      "prior_line": 52,
+      "line": 52,
+      "expected_line": "        from fastembed.rerank.cross_encoder import TextCrossEncoder",
+      "sha256": "8ef7addfc8d89d2e3038c49dda2b6bd49ebdc712495cea084416538e4f53cb72",
+      "source_unchanged": true
+    },
+    {
+      "row": 12,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 495,
+      "line": 495,
+      "expected_line": "Hybrid search with TinyBERT reranking.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 12,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 497,
+      "line": 497,
+      "expected_line": "Hybrid search with a separate MiniLM reranker.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 13,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "prior_line": 25,
+      "line": 25,
+      "expected_line": "    valid_usage_count, model_cost_aed, accounted_model,",
+      "sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5",
+      "source_unchanged": true
+    },
+    {
+      "row": 13,
+      "kind": "code",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 417,
+      "line": 417,
+      "expected_line": "Language models interpret requests, supplier claims, quotation conditions and commercial prose. RAG is used selectively: when retrieved passages need to support a generated finding or explanation. A separate RAG platform or additional RAG experiment is not required. Short documents may be interpreted directly. Large collections may benefit from retrieval and reranking before interpretation.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 13,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 417,
+      "line": 417,
+      "expected_line": "Language models interpret requests, supplier claims, quotation conditions and commercial prose. RAG is used selectively: when retrieved passages need to support a generated finding or explanation. A separate RAG platform or additional RAG experiment is not required. Short documents may be interpreted directly. Large collections may benefit from retrieval and reranking before interpretation.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 14,
+      "kind": "code",
+      "path": "backend/src/saqr/contracts/research.py",
+      "prior_line": 15,
+      "line": 15,
+      "expected_line": "class ResearchStart(BaseModel):",
+      "sha256": "32eb2588403f00504ca55ae61d0240096c6634dbeaf3ad9d50bc143cb0ccf878",
+      "source_unchanged": true
+    },
+    {
+      "row": 14,
+      "kind": "code",
+      "path": "backend/src/saqr/contracts/directory.py",
+      "prior_line": 25,
+      "line": 25,
+      "expected_line": "class DirectoryFields(BaseModel):",
+      "sha256": "2f246aad94f50582fa405f10529e9f56fbdd4fe8e8aec121fddf801ce44f516e",
+      "source_unchanged": true
+    },
+    {
+      "row": 14,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/directory.py",
+      "prior_line": 55,
+      "line": 55,
+      "expected_line": "class InternalDirectory:",
+      "sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
+      "source_unchanged": true
+    },
+    {
+      "row": 14,
+      "kind": "code",
+      "path": "backend/src/saqr/contracts/research.py",
+      "prior_line": 102,
+      "line": 102,
+      "expected_line": "class ResearchCandidate(BaseModel):",
+      "sha256": "32eb2588403f00504ca55ae61d0240096c6634dbeaf3ad9d50bc143cb0ccf878",
+      "source_unchanged": true
+    },
+    {
+      "row": 14,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "prior_line": 2046,
+      "line": 2046,
+      "expected_line": "        return ModelRequest(task='research_plan', agent='supplier_intelligence', capability='research', case_id=case_id, prompt=prompt, response_schema=schema,",
+      "sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5",
+      "source_unchanged": true
+    },
+    {
+      "row": 14,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 473,
+      "line": 473,
+      "expected_line": "Saqr preserves supplier identities, documented capabilities, quotations, revisions, commercial conditions, negotiation history and sourcing outcomes. Its existing case records support source traceability and historical review.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 14,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 475,
+      "line": 475,
+      "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 15,
+      "kind": "code",
+      "path": "backend/src/saqr/agents/qualification.py",
+      "prior_line": 14,
+      "line": 14,
+      "expected_line": "def evidence_gates(requirements, supplier_id, evidence, quote=None, *, case_id=None,",
+      "sha256": "6224989256d90f82e221d94936138bddd956ba934e1947cd506ea1c66c63b4a2",
+      "source_unchanged": true
+    },
+    {
+      "row": 15,
+      "kind": "code",
+      "path": "backend/src/saqr/language/matching/gates.py",
+      "prior_line": 14,
+      "line": 14,
+      "expected_line": "def evaluate_gate(requirement: dict[str, Any], actual: Any, evidence_id: str | None = None, *, as_of=None) -> GateResult:",
+      "sha256": "46a20e6f05e010d5fd75494ce480b425c45a59bb9dae601606d9fb1296064ba6",
+      "source_unchanged": true
+    },
+    {
+      "row": 15,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 173,
+      "line": 173,
+      "expected_line": "3. Qualification | Check supplier suitability and mandatory offer conditions; identify pass, fail and unknown | Quotation interpretation, evidence checking and defined business rules",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 15,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 179,
+      "line": 179,
+      "expected_line": "Capability boundaries: Research does not grant qualification; Qualification does not waive mandatory conditions; Outreach cannot exceed buyer authority; Comparison does not award contracts; and the Sourcing Lead cannot assume unrestricted delegation.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 16,
+      "kind": "code",
+      "path": "backend/src/saqr/agents/outreach_negotiation.py",
+      "prior_line": 14,
+      "line": 14,
+      "expected_line": "def draft_rfq(case: dict[str, Any], supplier: dict[str, Any], requirements: list[dict[str, Any]]) -> dict[str, Any]:",
+      "sha256": "4dd6ef99fdf23e9ee3b4282949e9e56b8f56d56111b01725fd366aa82168700b",
+      "source_unchanged": true
+    },
+    {
+      "row": 16,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "prior_line": 177,
+      "line": 177,
+      "expected_line": "            prompt_version=\"sourcing-narrative-v4-json\",",
+      "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+      "source_unchanged": true
+    },
+    {
+      "row": 16,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 175,
+      "line": 175,
+      "expected_line": "Supplier Engagement & Negotiation | 4. Outreach | Prepare and manage RFQs, clarifications, follow-ups and negotiation exchanges | Conversational AI, reply interpretation and controlled communication",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 16,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 189,
+      "line": 189,
+      "expected_line": "Phase 1 tests an unsent RFQ and a buyer-reviewed decision package with two qualified suppliers and two comparable offers. Live correspondence, unrestricted negotiation, cross-case reuse, broad ERP integration, signing, orders and payment remain outside the release.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 17,
+      "kind": "code",
+      "path": "backend/src/saqr/language/extraction/reply.py",
+      "prior_line": 15,
+      "line": 15,
+      "expected_line": "class ReplySelection(Selection):",
+      "sha256": "10e6e37feb204b7a3592137faedbbd482e371b87f95c81cfa09053f707f0b046",
+      "source_unchanged": true
+    },
+    {
+      "row": 17,
+      "kind": "code",
+      "path": "backend/src/saqr/language/extraction/reply.py",
+      "prior_line": 23,
+      "line": 23,
+      "expected_line": "def assemble_reply(raw,pages,refs):",
+      "sha256": "10e6e37feb204b7a3592137faedbbd482e371b87f95c81cfa09053f707f0b046",
+      "source_unchanged": true
+    },
+    {
+      "row": 17,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/reply_offer.py",
+      "prior_line": 44,
+      "line": 44,
+      "expected_line": "def prepare(repository,model,case_id,message_id,payload):",
+      "sha256": "96f9ef3f3c06de5e24b9c5165ba252502c3de46e08708cd54233f98e5f01df14",
+      "source_unchanged": true
+    },
+    {
+      "row": 17,
+      "kind": "code",
+      "path": "web/src/cases/reply-offer.js",
+      "prior_line": 112,
+      "line": 112,
+      "expected_line": "export function populateReplyInterpretation(form, interpretation) {",
+      "sha256": "83f345443f414bed7e790b68322fd83f8f85ef79299152e39902fd09aa728321",
+      "source_unchanged": true
+    },
+    {
+      "row": 17,
+      "kind": "code",
+      "path": "tests/integration/test_saved_reply_interpretation.py",
+      "prior_line": 48,
+      "line": 48,
+      "expected_line": "def test_priced_revision_uses_one_engagement_call_and_only_buyer_can_record_it(tmp_path):",
+      "sha256": "565126f40ce9f2889eb496dca154c3674f8f4df1b04ca51d4b61f1723e6b6c7b",
+      "source_unchanged": true
+    },
+    {
+      "row": 17,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 175,
+      "line": 175,
+      "expected_line": "Supplier Engagement & Negotiation | 4. Outreach | Prepare and manage RFQs, clarifications, follow-ups and negotiation exchanges | Conversational AI, reply interpretation and controlled communication",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 17,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 465,
+      "line": 465,
+      "expected_line": "This is future operational functionality. Current Outreach supports controlled drafts and saved or simulated exchanges; live dispatch requires separate permissions, integration and validation. The future conversation-handling component should remain inside Engagement and use the existing workflow controls. It is not a fifth AI role or a mandatory new service.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 17,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-software-status-2026-12-01/status.json",
+      "prior_line": 32,
+      "line": 32,
+      "expected_line": "      \"feature\": \"Quotation/reply review\",",
+      "sha256": "4199c40f3ffcfb4e8a473b5c3e0ece23a5b51db442bd851f2a3143cb1a91292c",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "prior_line": 196,
+      "line": 196,
+      "expected_line": "    def start(self, case_id, supplier_id, payload):",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "prior_line": 298,
+      "line": 298,
+      "expected_line": "    def step(self, case_id, supplier_id, run_id):",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "prior_line": 242,
+      "line": 242,
+      "expected_line": "    def control(self, case_id, supplier_id, run_id, command):",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "prior_line": 86,
+      "line": 86,
+      "expected_line": "def dispatch_guard(repository, run_id, *, position_id, intent_key, actor=None):",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "prior_line": 502,
+      "line": 502,
+      "expected_line": "def advance_approved_runs(flow, *, limit=20):",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/mailbox.py",
+      "prior_line": 42,
+      "line": 42,
+      "expected_line": "    def deliver(self, outbox_id):",
+      "sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/mailbox.py",
+      "prior_line": 154,
+      "line": 154,
+      "expected_line": "    def poll(self, flow, run_id):",
+      "sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/mailbox.py",
+      "prior_line": 68,
+      "line": 68,
+      "expected_line": "    def reconcile(self,run_id,payload,actor):",
+      "sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+      "prior_line": 62,
+      "line": 62,
+      "expected_line": "def incoming(raw, *, maximum, expected_sender, own_address, reply_ids):",
+      "sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+      "prior_line": 268,
+      "line": 268,
+      "expected_line": "def native_process_guard(reference,profile,operation,payload):",
+      "sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+      "prior_line": 308,
+      "line": 308,
+      "expected_line": "def execute_child(request):",
+      "sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/controls/mailbox.py",
+      "prior_line": 57,
+      "line": 57,
+      "expected_line": "    def approve_release(self, payload, actor):",
+      "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/controls/mailbox.py",
+      "prior_line": 87,
+      "line": 87,
+      "expected_line": "    def approve_run(self, case_id, supplier_id, run_id, payload, actor):",
+      "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/controls/mailbox.py",
+      "prior_line": 119,
+      "line": 119,
+      "expected_line": "    def require_run(self, run_id, *, for_approval=False, recovery=False):",
+      "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/controls/mailbox.py",
+      "prior_line": 142,
+      "line": 142,
+      "expected_line": "    def begin(self, run_id, kind, *, outbox_id=None, inputs=None):",
+      "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/controls/mailbox.py",
+      "prior_line": 209,
+      "line": 209,
+      "expected_line": "    def guard(self, operation_id, binding):",
+      "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "backend/src/saqr/controls/mailbox.py",
+      "prior_line": 221,
+      "line": 221,
+      "expected_line": "    def finish(self, operation_id, receipt):",
+      "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "code",
+      "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+      "prior_line": 1,
+      "line": 1,
+      "expected_line": "{",
+      "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 459,
+      "line": 459,
+      "expected_line": "Saqr's intended product model allows autonomous, multi-round supplier conversations under an explicitly approved buyer mandate. The mandate defines approved suppliers, permitted disclosures, negotiation objectives, commercial limits, deadlines, follow-up rules and escalation conditions.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 18,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 465,
+      "line": 465,
+      "expected_line": "This is future operational functionality. Current Outreach supports controlled drafts and saved or simulated exchanges; live dispatch requires separate permissions, integration and validation. The future conversation-handling component should remain inside Engagement and use the existing workflow controls. It is not a fifth AI role or a mandatory new service.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "code",
+      "path": "backend/src/saqr/language/engagement.py",
+      "prior_line": 16,
+      "line": 16,
+      "expected_line": "def compose(plan,selection,available,slots):",
+      "sha256": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "code",
+      "path": "backend/src/saqr/language/engagement.py",
+      "prior_line": 11,
+      "line": 11,
+      "expected_line": "def available_positions(plan,turns):",
+      "sha256": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "prior_line": 242,
+      "line": 242,
+      "expected_line": "    def control(self, case_id, supplier_id, run_id, command):",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "prior_line": 298,
+      "line": 298,
+      "expected_line": "    def step(self, case_id, supplier_id, run_id):",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "prior_line": 467,
+      "line": 467,
+      "expected_line": "    def _request(self, case_id, plan, available, slots, context, *, outgoing_allowed=True,follow_up_only=False):",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "code",
+      "path": "backend/src/saqr/controls/mandate.py",
+      "prior_line": 18,
+      "line": 18,
+      "expected_line": "def validate_action(",
+      "sha256": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/outbox.py",
+      "prior_line": 42,
+      "line": 42,
+      "expected_line": "def stage_message(",
+      "sha256": "fe57f38dc941ca428f5701313c04281f1da59edb4c4c4d59a5014639c2c1207c",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/outbox.py",
+      "prior_line": 158,
+      "line": 158,
+      "expected_line": "def deliver_pending(",
+      "sha256": "fe57f38dc941ca428f5701313c04281f1da59edb4c4c4d59a5014639c2c1207c",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "code",
+      "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+      "prior_line": 1,
+      "line": 1,
+      "expected_line": "{",
+      "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 459,
+      "line": 459,
+      "expected_line": "Saqr's intended product model allows autonomous, multi-round supplier conversations under an explicitly approved buyer mandate. The mandate defines approved suppliers, permitted disclosures, negotiation objectives, commercial limits, deadlines, follow-up rules and escalation conditions.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 463,
+      "line": 463,
+      "expected_line": "Routine messages covered by the mandate should not require individual buyer approval. However, unauthorized concessions, uncertain supplier identities, confidential disclosures, changes to mandatory conditions and binding commitments must be stopped or escalated.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 19,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 469,
+      "line": 469,
+      "expected_line": "The full sourcing vision remains: four specialist roles, five independently callable capabilities, one durable sourcing case, shared Model Service, ACC interventions when needed, deterministic commercial controls and final buyer authority. Finite delegated case coordination is distinct from independent specialist use. Current engineering evidence covers buyer-controlled software, saved/simulated exchanges and an unsent RFQ. It does not establish a live multi-round conversation engine, approved disclosures, routine dispatch, binding commitments, contract award, order or payment. Wider deployment, institution-wide pricing data and any future mandate-controlled live engagement require a separate bounded product/operational approval, current native permissions and appropriate acceptance. A design, draft or passing test grants none of those authorities.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 20,
+      "kind": "code",
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "prior_line": 576,
+      "line": 576,
+      "expected_line": "def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None, retry_of=None, response_observer=None) -> tuple[CommercialOffer, dict]:",
+      "sha256": "0226f489df76402231f0f4c784d277414a82f1fc920021d3455bd5ff241c080c",
+      "source_unchanged": true
+    },
+    {
+      "row": 20,
+      "kind": "code",
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "prior_line": 157,
+      "line": 157,
+      "expected_line": "class CommercialOffer(CommercialRecord):",
+      "sha256": "8646a1b791b1181ba9d969543dd03f62b7ebcecfcf41843c40ed5f0d8a4129a5",
+      "source_unchanged": true
+    },
+    {
+      "row": 20,
+      "kind": "code",
+      "path": "docs/implementation-status.md",
+      "prior_line": 96,
+      "line": 108,
+      "expected_line": "Exactly three new initial `commercial-extraction-v2` calls ran in a separate comparison case, with no retry or old allowance reset. All returned terminal provider responses and reported usage, then failed native validation: Brown at quantity/unit consistency with the cited source; PlayPower at missing or duplicated complete price-row coverage; Sovereign at a reported source-currency conflict. No AI offer was published. Only the first rejection is observed; rejected full response bodies remain unavailable under the existing metadata-only receipt design, so their partial semantic accuracy and complete causes are not reconstructed.",
+      "sha256": "e0b14a313e93e739ca9d314557ba2b7f5c12cd114c78c7658dad5e1f732c2ec5",
+      "source_unchanged": false
+    },
+    {
+      "row": 20,
+      "kind": "code",
+      "path": "backend/src/saqr/language/extraction/price_tables.py",
+      "prior_line": 16,
+      "line": 16,
+      "expected_line": "def explicit_price_rows(pages):",
+      "sha256": "8e42e2309e056f65eb050a961a2aa75a63c8eaa9dbe775d4739ed53dd3798d08",
+      "source_unchanged": true
+    },
+    {
+      "row": 20,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 417,
+      "line": 417,
+      "expected_line": "Language models interpret requests, supplier claims, quotation conditions and commercial prose. RAG is used selectively: when retrieved passages need to support a generated finding or explanation. A separate RAG platform or additional RAG experiment is not required. Short documents may be interpreted directly. Large collections may benefit from retrieval and reranking before interpretation.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 20,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 499,
+      "line": 499,
+      "expected_line": "Direct versus source-constrained quotation interpretation.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 20,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 15,
+      "line": 15,
+      "expected_line": "2. User-accepted bounded offline core: the demonstrated P1, R1, Directory, R5, B1/B2, C1 and indexed-navigation corrections are accepted within their documented finite contracts. The one authorized local source-only checkpoint is complete. Its exact source identity and commit are recorded below; this does not certify universal quotation understanding, supplier authenticity, independent academic quality, remote-model compatibility, institutional operations or future autonomous engagement.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 20,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-software-status-2026-12-01/status.json",
+      "prior_line": 42,
+      "line": 42,
+      "expected_line": "      \"feature\": \"No-AI price reader\",",
+      "sha256": "4199c40f3ffcfb4e8a473b5c3e0ece23a5b51db442bd851f2a3143cb1a91292c",
+      "source_unchanged": true
+    },
+    {
+      "row": 20,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-software-status-2026-12-01/status.json",
+      "prior_line": 32,
+      "line": 32,
+      "expected_line": "      \"feature\": \"Quotation/reply review\",",
+      "sha256": "4199c40f3ffcfb4e8a473b5c3e0ece23a5b51db442bd851f2a3143cb1a91292c",
+      "source_unchanged": true
+    },
+    {
+      "row": 21,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/repository.py",
+      "prior_line": 1737,
+      "line": 1737,
+      "expected_line": "    def retained_financial_source(self, case_id, record, *, quote=None, as_of=None):",
+      "sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
+      "source_unchanged": true
+    },
+    {
+      "row": 21,
+      "kind": "code",
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "prior_line": 96,
+      "line": 96,
+      "expected_line": "            offer = CommercialOffer.model_validate(quote[\"commercial\"])",
+      "sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+      "source_unchanged": true
+    },
+    {
+      "row": 21,
+      "kind": "code",
+      "path": "docs/architecture.md",
+      "prior_line": 555,
+      "line": 561,
+      "expected_line": "Comparison presentation resolves each saved row against its recorded supplier and quotation revision, including historical packages. It never combines an earlier calculated total with newer offer fields. Shared writing controls use provider-neutral AI wording; recorded generation details retain the actual provider and model. Historical byte checks retain exact old inputs separately from current behavior tests.",
+      "sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
+      "source_unchanged": false
+    },
+    {
+      "row": 21,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 193,
+      "line": 193,
+      "expected_line": "Saqr uses one shared sourcing case to preserve requirements, source evidence, supplier records, quotations, revisions, permissions, decisions and operational history.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 21,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 625,
+      "line": 625,
+      "expected_line": "Current quotation versions and expiry conditions.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 22,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/repository.py",
+      "prior_line": 1829,
+      "line": 1829,
+      "expected_line": "    def verified_document_pages(self, case_id, document_id):",
+      "sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
+      "source_unchanged": true
+    },
+    {
+      "row": 22,
+      "kind": "code",
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "prior_line": 462,
+      "line": 462,
+      "expected_line": "def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:",
+      "sha256": "0226f489df76402231f0f4c784d277414a82f1fc920021d3455bd5ff241c080c",
+      "source_unchanged": true
+    },
+    {
+      "row": 22,
+      "kind": "code",
+      "path": "web/src/agents/workspace.js",
+      "prior_line": 442,
+      "line": 442,
+      "expected_line": "  const subtotalKnown=assessment.subtotal_complete!==false || assessment.lines.some(line=>line.calculated_total!=null && line.rate_basis!=='component' && !line.allowance);",
+      "sha256": "a1d0dd3989e3376152e52798619998ee2f9ca6495a573fb75b572a3725ed55c5",
+      "source_unchanged": true
+    },
+    {
+      "row": 22,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 419,
+      "line": 419,
+      "expected_line": "Material claims must be checked against current source evidence. Code, rather than model-generated arithmetic, determines supported commercial calculations.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 22,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 903,
+      "line": 903,
+      "expected_line": "External processing requires Data Owner approval for the exact source, recipient, task and expiry. Proposed retention is 90 days after assessment for identifiable evaluation material, 12 months for permitted redacted metrics and 30 days for encrypted backups. Verify deletion across originals, derived records, indexes and restored copies.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 22,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 901,
+      "line": 901,
+      "expected_line": "Use local SQLite with write-ahead logging (WAL), foreign keys and FTS5 search. Index by case/version, supplier and unfinished job. Qualification and Comparison read a consistent snapshot, then recheck rights, versions and expiry in the final write. Keep exact money values and record unknowns explicitly.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 22,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-software-status-2026-12-01/status.json",
+      "prior_line": 37,
+      "line": 37,
+      "expected_line": "      \"feature\": \"PDF/scan reading\",",
+      "sha256": "4199c40f3ffcfb4e8a473b5c3e0ece23a5b51db442bd851f2a3143cb1a91292c",
+      "source_unchanged": true
+    },
+    {
+      "row": 23,
+      "kind": "code",
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "prior_line": 7,
+      "line": 7,
+      "expected_line": "from decimal import Decimal, InvalidOperation",
+      "sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+      "source_unchanged": true
+    },
+    {
+      "row": 23,
+      "kind": "code",
+      "path": "backend/src/saqr/agents/commercial_analysis.py",
+      "prior_line": 6,
+      "line": 6,
+      "expected_line": "from decimal import Decimal",
+      "sha256": "84ac1a2bca4c8c49b6f18af46a4e4f548156dbfebee52e47ee81a2a57d5b0f2c",
+      "source_unchanged": true
+    },
+    {
+      "row": 23,
+      "kind": "code",
+      "path": "backend/src/saqr/agents/commercial_ranking.py",
+      "prior_line": 2,
+      "line": 2,
+      "expected_line": "from decimal import Decimal",
+      "sha256": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
+      "source_unchanged": true
+    },
+    {
+      "row": 23,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 419,
+      "line": 419,
+      "expected_line": "Material claims must be checked against current source evidence. Code, rather than model-generated arithmetic, determines supported commercial calculations.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 23,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 177,
+      "line": 177,
+      "expected_line": "Commercial Intelligence | 5. Comparison | Analyze eligible offers, supported prices, charges, conditions and negotiation opportunities | Language extraction, pricing analysis, exact calculations and commercial scoring",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 23,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 179,
+      "line": 179,
+      "expected_line": "Capability boundaries: Research does not grant qualification; Qualification does not waive mandatory conditions; Outreach cannot exceed buyer authority; Comparison does not award contracts; and the Sourcing Lead cannot assume unrestricted delegation.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "prior_line": 653,
+      "line": 653,
+      "expected_line": "    def compare_case(self, case_id: str, *, _guard=None) -> dict[str, Any]:",
+      "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "code",
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "prior_line": 35,
+      "line": 35,
+      "expected_line": "def compare(",
+      "sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "code",
+      "path": "docs/history/reviews/2026-12-01-offer-understanding/VERIFICATION.json",
+      "prior_line": 31,
+      "line": 31,
+      "expected_line": "    \"buying_decision\": \"Authored native UI comparison: incomplete revised supplier A excluded; complete supplier B remained comparable at AED 83200.00 and recommended subject to buyer approval. Not an independent supplier/quality result.\",",
+      "sha256": "f84df6e6443b23c37d15f619a5c490f7eb7010da4ca754253bc0a230b9a72ce7",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "prior_line": 63,
+      "line": 63,
+      "expected_line": "    def generate_draft(self, case_id: str, payload: dict[str, Any], *, _guard=None, _deadline=None) -> dict[str, Any]:",
+      "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "prior_line": 102,
+      "line": 102,
+      "expected_line": "                    \"Refresh the deterministic comparison before generating its explanation\"",
+      "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "code",
+      "path": "backend/src/saqr/handoff.py",
+      "prior_line": 52,
+      "line": 52,
+      "expected_line": "def demonstration_app(workspace,port):",
+      "sha256": "a5880f4fa84a7e0ee814c61b8319d2d045259c5f69b0dd233d8e7995875faeef",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "code",
+      "path": "scripts/build_handoff.py",
+      "prior_line": 15,
+      "line": 15,
+      "expected_line": "def build(output,ref='HEAD',root=ROOT):",
+      "sha256": "c7194d35decfdb60f256aaf75ed45ffb2ff239f3f9d93484818ca3aaca51d9e2",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 97,
+      "line": 97,
+      "expected_line": "The current academic project establishes a narrower foundation: an evidence-grounded sourcing service that produces a supported buyer decision package, or an explained incomplete outcome, while preserving commercial authority and measuring quality, reliability and cost.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 207,
+      "line": 207,
+      "expected_line": "Supported Result or HOLD",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 81,
+      "line": 81,
+      "expected_line": "The buyer retains authority over commercial decisions.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 24,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-software-status-2026-12-01/status.json",
+      "prior_line": 32,
+      "line": 32,
+      "expected_line": "      \"feature\": \"Quotation/reply review\",",
+      "sha256": "4199c40f3ffcfb4e8a473b5c3e0ece23a5b51db442bd851f2a3143cb1a91292c",
+      "source_unchanged": true
+    },
+    {
+      "row": 25,
+      "kind": "code",
+      "path": "backend/src/saqr/contracts/pricing.py",
+      "prior_line": 53,
+      "line": 53,
+      "expected_line": "class ProductInput(Record):",
+      "sha256": "eab169df9ed3247ac0dae3a31ab4a9a3293c85d70fc4320719266cc2d900913f",
+      "source_unchanged": true
+    },
+    {
+      "row": 25,
+      "kind": "code",
+      "path": "backend/migrations/041_pricing_history.sql",
+      "prior_line": 1,
+      "line": 1,
+      "expected_line": "CREATE TABLE product_revisions (",
+      "sha256": "d4c6d5a857750e868dbc8cd26d06bcfaf86c391df25a923e25023e18b2e3c704",
+      "source_unchanged": true
+    },
+    {
+      "row": 25,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/pricing.py",
+      "prior_line": 225,
+      "line": 225,
+      "expected_line": "    def save_product(self, case_id, payload, product_id=None):",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+      "source_unchanged": true
+    },
+    {
+      "row": 25,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/pricing.py",
+      "prior_line": 185,
+      "line": 185,
+      "expected_line": "    def _product(self, product_id, version=None, *, target):",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+      "source_unchanged": true
+    },
+    {
+      "row": 25,
+      "kind": "code",
+      "path": "docs/history/reviews/2026-11-30-pricing-activation/VERIFICATION.json",
+      "prior_line": 2,
+      "line": 2,
+      "expected_line": "  \"status\": \"merged-and-activated-locally\",",
+      "sha256": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8",
+      "source_unchanged": true
+    },
+    {
+      "row": 25,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 475,
+      "line": 475,
+      "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 25,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 477,
+      "line": 477,
+      "expected_line": "Knowledge reuse does not automatically require model fine-tuning. Information can be retrieved from stored records without changing model weights. Broad cross-case supplier and pricing intelligence remains planned and must demonstrate value and correctness before operational claims. F47 reusable identity/comparability and F48 price-lifecycle intelligence remain NOT STARTED; F49 external benchmarks, trends and negotiation intelligence remain FUTURE SCOPE. Existing Directory Offers/history and native quotation checks are foundations, not proof of that complete capability.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 26,
+      "kind": "code",
+      "path": "backend/src/saqr/contracts/pricing.py",
+      "prior_line": 64,
+      "line": 64,
+      "expected_line": "class PriceInput(Record):",
+      "sha256": "eab169df9ed3247ac0dae3a31ab4a9a3293c85d70fc4320719266cc2d900913f",
+      "source_unchanged": true
+    },
+    {
+      "row": 26,
+      "kind": "code",
+      "path": "backend/migrations/041_pricing_history.sql",
+      "prior_line": 15,
+      "line": 15,
+      "expected_line": "CREATE TABLE price_observations (",
+      "sha256": "d4c6d5a857750e868dbc8cd26d06bcfaf86c391df25a923e25023e18b2e3c704",
+      "source_unchanged": true
+    },
+    {
+      "row": 26,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/pricing.py",
+      "prior_line": 262,
+      "line": 262,
+      "expected_line": "    def save_price(self, case_id, payload):",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+      "source_unchanged": true
+    },
+    {
+      "row": 26,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/pricing.py",
+      "prior_line": 371,
+      "line": 371,
+      "expected_line": "    def history(self, case_id):",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+      "source_unchanged": true
+    },
+    {
+      "row": 26,
+      "kind": "code",
+      "path": "docs/history/reviews/2026-11-30-pricing-activation/VERIFICATION.json",
+      "prior_line": 2,
+      "line": 2,
+      "expected_line": "  \"status\": \"merged-and-activated-locally\",",
+      "sha256": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8",
+      "source_unchanged": true
+    },
+    {
+      "row": 26,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 477,
+      "line": 477,
+      "expected_line": "Knowledge reuse does not automatically require model fine-tuning. Information can be retrieved from stored records without changing model weights. Broad cross-case supplier and pricing intelligence remains planned and must demonstrate value and correctness before operational claims. F47 reusable identity/comparability and F48 price-lifecycle intelligence remain NOT STARTED; F49 external benchmarks, trends and negotiation intelligence remain FUTURE SCOPE. Existing Directory Offers/history and native quotation checks are foundations, not proof of that complete capability.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 26,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 475,
+      "line": 475,
+      "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/supplier_collection.py",
+      "prior_line": 37,
+      "line": 37,
+      "expected_line": "    def start(self,payload,*,actor,connection=None,case_window=None):",
+      "sha256": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/supplier_collection.py",
+      "prior_line": 178,
+      "line": 178,
+      "expected_line": "    def step(self,ident):",
+      "sha256": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/market_feeds.py",
+      "prior_line": 25,
+      "line": 25,
+      "expected_line": "def load_feed(database, ident, case, *, cache=None):",
+      "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/market_feeds.py",
+      "prior_line": 106,
+      "line": 106,
+      "expected_line": "def guard_feed_document(repository, document_id, *, cache=None):",
+      "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/market_feeds.py",
+      "prior_line": 157,
+      "line": 157,
+      "expected_line": "    def preview(self, case_id, document_id):",
+      "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/market_feeds.py",
+      "prior_line": 170,
+      "line": 170,
+      "expected_line": "    def attach(self, case_id, payload):",
+      "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/supplier_index.py",
+      "prior_line": 203,
+      "line": 203,
+      "expected_line": "    def document_current(self, document_id, content_hash, *, require_current_check=False):",
+      "sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "code",
+      "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+      "prior_line": 1,
+      "line": 1,
+      "expected_line": "{",
+      "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 477,
+      "line": 477,
+      "expected_line": "Knowledge reuse does not automatically require model fine-tuning. Information can be retrieved from stored records without changing model weights. Broad cross-case supplier and pricing intelligence remains planned and must demonstrate value and correctness before operational claims. F47 reusable identity/comparability and F48 price-lifecycle intelligence remain NOT STARTED; F49 external benchmarks, trends and negotiation intelligence remain FUTURE SCOPE. Existing Directory Offers/history and native quotation checks are foundations, not proof of that complete capability.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 27,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 479,
+      "line": 479,
+      "expected_line": "Existing case-level commercial_benchmark observations and buyer-scoped TCO components are distinct from a canonical reusable pricing catalogue. Sprint 06 implements bounded native-source and exact-string safeguards for those existing consumers; it does not implement reusable product identity, independent market benchmarks, negotiated/contracted/paid-price foundations, FX or broad pricing intelligence. Unsupported observations remain readable history without financial comparison authority. F47/F48 remain NOT STARTED and F49 remains FUTURE SCOPE.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 28,
+      "kind": "code",
+      "path": "backend/src/saqr/agents/pricing_intelligence.py",
+      "prior_line": 12,
+      "line": 12,
+      "expected_line": "def analyse_history(rows, query):",
+      "sha256": "4d5426e678a1d8c5fe0c18cc09a981bb61ac29a2f29937b1d041b9bca7afb502",
+      "source_unchanged": true
+    },
+    {
+      "row": 28,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/pricing.py",
+      "prior_line": 404,
+      "line": 404,
+      "expected_line": "    def analysis(self, case_id, payload):",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+      "source_unchanged": true
+    },
+    {
+      "row": 28,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/pricing.py",
+      "prior_line": 419,
+      "line": 419,
+      "expected_line": "    def _reuse(self, case_id, payload, *, complete=False):",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+      "source_unchanged": true
+    },
+    {
+      "row": 28,
+      "kind": "code",
+      "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+      "prior_line": 1,
+      "line": 1,
+      "expected_line": "{",
+      "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44",
+      "source_unchanged": true
+    },
+    {
+      "row": 28,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 477,
+      "line": 477,
+      "expected_line": "Knowledge reuse does not automatically require model fine-tuning. Information can be retrieved from stored records without changing model weights. Broad cross-case supplier and pricing intelligence remains planned and must demonstrate value and correctness before operational claims. F47 reusable identity/comparability and F48 price-lifecycle intelligence remain NOT STARTED; F49 external benchmarks, trends and negotiation intelligence remain FUTURE SCOPE. Existing Directory Offers/history and native quotation checks are foundations, not proof of that complete capability.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 28,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 479,
+      "line": 479,
+      "expected_line": "Existing case-level commercial_benchmark observations and buyer-scoped TCO components are distinct from a canonical reusable pricing catalogue. Sprint 06 implements bounded native-source and exact-string safeguards for those existing consumers; it does not implement reusable product identity, independent market benchmarks, negotiated/contracted/paid-price foundations, FX or broad pricing intelligence. Unsupported observations remain readable history without financial comparison authority. F47/F48 remain NOT STARTED and F49 remains FUTURE SCOPE.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 29,
+      "kind": "code",
+      "path": "backend/src/saqr/controls/access.py",
+      "prior_line": 249,
+      "line": 249,
+      "expected_line": "    def reusable_case_ids(self, principal_id: str, destination: str) -> set[str]:",
+      "sha256": "13e9611511d34d67a94e2cba1b51d6e9074754fd9d575e7b8e04cd2eb900fa9f",
+      "source_unchanged": true
+    },
+    {
+      "row": 29,
+      "kind": "code",
+      "path": "backend/src/saqr/evidence/controlled_reuse.py",
+      "prior_line": 37,
+      "line": 37,
+      "expected_line": "def find_reusable_knowledge(repository: CaseRepository, case_id: str, *, category=None, jurisdiction=None, principal_id=None) -> list[dict[str, Any]]:",
+      "sha256": "c1b0153a7b8cabfc02a2aafd858bf98fc3685b801592ee2526ba84a8ec2e3ca7",
+      "source_unchanged": true
+    },
+    {
+      "row": 29,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/pricing.py",
+      "prior_line": 401,
+      "line": 401,
+      "expected_line": "    def reuse(self, case_id, payload):",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+      "source_unchanged": true
+    },
+    {
+      "row": 29,
+      "kind": "code",
+      "path": "backend/src/saqr/storage/pricing.py",
+      "prior_line": 137,
+      "line": 137,
+      "expected_line": "    def _guard(self):",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+      "source_unchanged": true
+    },
+    {
+      "row": 29,
+      "kind": "code",
+      "path": "backend/src/saqr/workflows/saved_case_retrieval.py",
+      "prior_line": 23,
+      "line": 23,
+      "expected_line": "def lexical(database, sources, query, *, limit=20):",
+      "sha256": "5f2b8333d5ca7cbe2705dfbd8336836e12e83325f5e208f6b0ac20a7261b9a1b",
+      "source_unchanged": true
+    },
+    {
+      "row": 29,
+      "kind": "code",
+      "path": "docs/history/reviews/2026-11-30-pricing-activation/VERIFICATION.json",
+      "prior_line": 2,
+      "line": 2,
+      "expected_line": "  \"status\": \"merged-and-activated-locally\",",
+      "sha256": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8",
+      "source_unchanged": true
+    },
+    {
+      "row": 29,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 475,
+      "line": 475,
+      "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 29,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 477,
+      "line": 477,
+      "expected_line": "Knowledge reuse does not automatically require model fine-tuning. Information can be retrieved from stored records without changing model weights. Broad cross-case supplier and pricing intelligence remains planned and must demonstrate value and correctness before operational claims. F47 reusable identity/comparability and F48 price-lifecycle intelligence remain NOT STARTED; F49 external benchmarks, trends and negotiation intelligence remain FUTURE SCOPE. Existing Directory Offers/history and native quotation checks are foundations, not proof of that complete capability.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 30,
+      "kind": "code",
+      "path": "docs/architecture.md",
+      "prior_line": 197,
+      "line": 203,
+      "expected_line": "The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex A–1 through A–7 specifies the Production target. The CPU app, worker and SQLite own the case and execution controls. The shared Model Service targets a private Dynamo/vLLM route serving one MoVA 36B BF16 model across two same-host A100 80 GB GPUs (TP=2). [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) records the remaining integration and acceptance work.",
+      "sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
+      "source_unchanged": false
+    },
+    {
+      "row": 30,
+      "kind": "code",
+      "path": "docs/architecture.md",
+      "prior_line": 531,
+      "line": 537,
+      "expected_line": "Explicit `SAQR_MODEL_ID=gpt-6-luna` and the direct OpenAI endpoint select the temporary economical candidate; explicit `gpt-6.1-sol` remains compatible. A saved key or failed request never selects another model. Root and `/v1` endpoints normalize once. The adapter reuses the accounted bounded Model Service with Chat Completions, `max_completion_tokens`, top-level `reasoning_effort`, terminal streamed usage, `store=false` and the default service tier. It adds no hosted tools, IFM sampling fields, session routing or automatic retries. Actor/source rights, exact permissions, versions and deterministic commercial controls remain binding.",
+      "sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
+      "source_unchanged": false
+    },
+    {
+      "row": 30,
+      "kind": "code",
+      "path": "backend/src/saqr/model_service/providers/openai.py",
+      "prior_line": 13,
+      "line": 13,
+      "expected_line": "MODEL_ID = 'gpt-6-luna'",
+      "sha256": "8fb88507ed0e43ad79185bad5df862c604b854e91a3f4e79f95ec77d8801c3c8",
+      "source_unchanged": true
+    },
+    {
+      "row": 30,
+      "kind": "code",
+      "path": "config/current-scope.json",
+      "prior_line": 9,
+      "line": 9,
+      "expected_line": "  \"runtime_model\": \"not configured\",",
+      "sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+      "source_unchanged": true
+    },
+    {
+      "row": 30,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 451,
+      "line": 451,
+      "expected_line": "The approved Production target remains IFM/K2-Horizon-MoVA-36B-A4B in BF16 through Dynamo and vLLM, TP=2, on two same-host NVIDIA A100 80 GB GPUs. The separate NLP requirement remains IFM/K2-Horizon-375B-A23B. Checked-in config/current-scope.json reports runtime_model: not configured, and .env.example leaves the model endpoint and ID as deployment inputs. No private runtime configuration was inspected for this manuscript. Adapters, local trials and a historical endpoint observation do not establish current institutional allocation, exact served revision, 16,384-token capacity, concurrency, latency, application integration, source-processing permission or a finite experiment allowance. These remain explicit admission requirements.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 30,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 445,
+      "line": 445,
+      "expected_line": "In the target architecture, Dynamo and vLLM would serve the model through a controlled private connection. The CPU application owns workflows, case state, permissions, waiting and recovery. Actual target model access, the required 16,384-token context, structured responses, tool continuation, GPU performance and application integration remain unverified acceptance requirements.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 30,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 447,
+      "line": 447,
+      "expected_line": "The separate NLP study refers to IFM/K2-Horizon-375B-A23B, whose exact served version must be recorded before experimentation. These model configurations and their evaluation results must not be silently treated as interchangeable.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 30,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 447,
+      "line": 447,
+      "expected_line": "The separate NLP study refers to IFM/K2-Horizon-375B-A23B, whose exact served version must be recorded before experimentation. These model configurations and their evaluation results must not be silently treated as interchangeable.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 30,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 451,
+      "line": 451,
+      "expected_line": "The approved Production target remains IFM/K2-Horizon-MoVA-36B-A4B in BF16 through Dynamo and vLLM, TP=2, on two same-host NVIDIA A100 80 GB GPUs. The separate NLP requirement remains IFM/K2-Horizon-375B-A23B. Checked-in config/current-scope.json reports runtime_model: not configured, and .env.example leaves the model endpoint and ID as deployment inputs. No private runtime configuration was inspected for this manuscript. Adapters, local trials and a historical endpoint observation do not establish current institutional allocation, exact served revision, 16,384-token capacity, concurrency, latency, application integration, source-processing permission or a finite experiment allowance. These remain explicit admission requirements.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "code",
+      "path": "evaluations/research/hybrid_search.py",
+      "prior_line": 62,
+      "line": 62,
+      "expected_line": "def metrics(hits,labels,mapping,eligible_supplier_ids=None):",
+      "sha256": "23225fc7905bc00be293c6ca54d413d676c78e170be19c41e8029091421b29b0",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "code",
+      "path": "evaluations/nlp/condition_study.py",
+      "prior_line": 376,
+      "line": 376,
+      "expected_line": "        counts['f1'] = 2 * tp / (2 * tp + fp + fn) if counts['gold_count'] else None",
+      "sha256": "8236864d15645b6377ba83213714216f0b0345d2448b9b4dbf462fa003c2be12",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "code",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 525,
+      "line": 525,
+      "expected_line": "Current-source evaluators and capture/review/score paths exist. They do not supply permitted independent datasets, full-pool judgments, reviewer/custodian approval or the exact served IFM/K2-Horizon-375B-A23B revision/attestation. Native saved_case retrieval must be kept distinct from the older study's declared pools. Existing implementation digests are useful exact successor diagnostics, not a new freeze or complete execution seal: the retrieval and condition enumerators bind Python, migrations and dependency metadata but omit the actively loaded contracts/agent_roles.json. An in-memory no-write adversarial check confirmed that changing the omitted role-JSON bytes does not advance either digest, while substituting a covered controller source does. A complete accepted external source manifest is separate evidence and is not automatically a mandatory runtime admission. See the root readiness package for current exact hashes and the proposed complete successor admission. A separately approved development calibration/freeze and finite source/model/reviewer allowance are required before dependent execution. Frozen assets, held-out data and historical results are not altered or opened. Any change to methods, model, grouping, metrics, pools or admission semantics needs the relevant academic authority's explicit review; none is accepted by this draft.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "code",
+      "path": "backend/src/saqr/language/retrieval/baselines.py",
+      "prior_line": 36,
+      "line": 36,
+      "expected_line": "def score(query: str, document: str, method: str) -> float:",
+      "sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "code",
+      "path": "evaluations/nlp/condition_study.py",
+      "prior_line": 69,
+      "line": 69,
+      "expected_line": "def implementation():",
+      "sha256": "8236864d15645b6377ba83213714216f0b0345d2448b9b4dbf462fa003c2be12",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "code",
+      "path": "evaluations/research/reranking.py",
+      "prior_line": 36,
+      "line": 36,
+      "expected_line": "def implementation_digest():",
+      "sha256": "a088e6213479e304c581e5897f1962c33f6ea38215874db494aa8db7b497ac17",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 509,
+      "line": 509,
+      "expected_line": "Recall@8 | How many relevant suppliers are retrieved | +0.05 for hybrid search",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 511,
+      "line": 511,
+      "expected_line": "nDCG@8 | Whether more relevant suppliers appear earlier | +0.03 for reranking",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 513,
+      "line": 513,
+      "expected_line": "Critical-condition F1 | Whether essential quotation conditions are interpreted correctly | +0.05 without more false critical claims",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 31,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 525,
+      "line": 525,
+      "expected_line": "Current-source evaluators and capture/review/score paths exist. They do not supply permitted independent datasets, full-pool judgments, reviewer/custodian approval or the exact served IFM/K2-Horizon-375B-A23B revision/attestation. Native saved_case retrieval must be kept distinct from the older study's declared pools. Existing implementation digests are useful exact successor diagnostics, not a new freeze or complete execution seal: the retrieval and condition enumerators bind Python, migrations and dependency metadata but omit the actively loaded contracts/agent_roles.json. An in-memory no-write adversarial check confirmed that changing the omitted role-JSON bytes does not advance either digest, while substituting a covered controller source does. A complete accepted external source manifest is separate evidence and is not automatically a mandatory runtime admission. See the root readiness package for current exact hashes and the proposed complete successor admission. A separately approved development calibration/freeze and finite source/model/reviewer allowance are required before dependent execution. Frozen assets, held-out data and historical results are not altered or opened. Any change to methods, model, grouping, metrics, pools or admission semantics needs the relevant academic authority's explicit review; none is accepted by this draft.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 32,
+      "kind": "code",
+      "path": "backend/pyproject.toml",
+      "prior_line": 11,
+      "line": 11,
+      "expected_line": "dependencies = [",
+      "sha256": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1",
+      "source_unchanged": true
+    },
+    {
+      "row": 32,
+      "kind": "code",
+      "path": "docs/architecture.md",
+      "prior_line": 309,
+      "line": 315,
+      "expected_line": "`GoalRunner` is the sole case executor. `fixed_policy.py` selects the legacy deterministic workflow without owning a second queue or lease. Goal-first cases require an explicit coordination envelope in the existing `case_runs` state. It records actor, current configuration/policy, permitted work, scope, an absolute deadline, and independent decision/work-item ceilings. Existing `actions` rows retain decisions and admitted work. No new scheduler or background agent service is introduced.",
+      "sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
+      "source_unchanged": false
+    },
+    {
+      "row": 32,
+      "kind": "code",
+      "path": "backend/src/saqr/model_service/service.py",
+      "prior_line": 14,
+      "line": 14,
+      "expected_line": "class ModelRequest:",
+      "sha256": "02ea579d9f29e612f97695ca7a1f10c1b97b7f32cc74a9e7c91b3950955c4108",
+      "source_unchanged": true
+    },
+    {
+      "row": 32,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 453,
+      "line": 453,
+      "expected_line": "The existing custom harness and SQLite remain the selected implementation. No migration to another agent framework, new message broker, Kubernetes or additional database is required by the current baseline.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    },
+    {
+      "row": 32,
+      "kind": "proposal",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "prior_line": 417,
+      "line": 417,
+      "expected_line": "Language models interpret requests, supplier claims, quotation conditions and commercial prose. RAG is used selectively: when retrieved passages need to support a generated finding or explanation. A separate RAG platform or additional RAG experiment is not required. Short documents may be interpreted directly. Large collections may benefit from retrieval and reranking before interpretation.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+      "source_unchanged": true
+    }
+  ],
+  "protected_sources": [
+    {
+      "name": "proposal_lock",
+      "path": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
+      "sha256": "46edfc8c7d940d42967e7e8b6490f6d1da694d7af3b48645cc48c608391a4bbb",
+      "matches": true
+    },
+    {
+      "name": "original_lock",
+      "path": "docs/governance/fall-2026-final/SOURCE_LOCK.json",
+      "sha256": "d9a438a669eca59e1947dc6b99eb43c2fe2907d48777ab712b230bb726629f33",
+      "matches": true
+    },
+    {
+      "name": "architecture_style",
+      "path": "docs/design/architecture-style/STYLE_LOCK.json",
+      "sha256": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae",
+      "matches": true
+    },
+    {
+      "name": "brand",
+      "path": "brand/BRAND_LOCK.json",
+      "sha256": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+      "matches": true
+    },
+    {
+      "name": "roles",
+      "path": "backend/src/saqr/contracts/agent_roles.json",
+      "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
+      "matches": true
+    },
+    {
+      "name": "study_protocol",
+      "path": "evaluations/nlp/protocol.json",
+      "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8",
+      "matches": true
+    },
+    {
+      "name": "proposal_text",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+    },
+    {
+      "name": "adopted_software_status",
+      "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+      "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44"
+    },
+    {
+      "name": "preserved_projection",
+      "path": "web/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html",
+      "sha256": "1393b9731414c3600b9605080ba51705718e1108ebdec4ed41e305cf3de15269"
+    },
+    {
+      "name": "preserved_projection",
+      "path": "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf",
+      "sha256": "87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a"
+    },
+    {
+      "name": "preserved_projection",
+      "path": "web/src/ai-project/sourcing-reference-appendix.js",
+      "sha256": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1"
+    },
+    {
+      "name": "preserved_projection",
+      "path": "web/src/agents/guide.js",
+      "sha256": "b9bb8fc34a7f264e424df51fc3c8aaecf0591be3bebcfc8a324f0904c14697b7"
+    }
+  ],
+  "original_locked_cells_sha256": "cd414d2f6aa583226320bc10d0755da3f17afbe34d3f7ce1de1a38670326087c",
+  "fact_checks": [
+    {
+      "id": "four_roles_five_capabilities",
+      "finding": "One durable case, four roles; Research/Qualification independent within Supplier Intelligence.",
+      "path": "backend/src/saqr/contracts/agent_roles.json",
+      "line": 8,
+      "expected_line": "    \"supplier_intelligence\": [",
+      "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac"
+    },
+    {
+      "id": "product_price_reuse",
+      "finding": "F47/F48/F50 native product/history/reuse with current access; no offer/payment/savings authority.",
+      "path": "backend/src/saqr/storage/pricing.py",
+      "line": 33,
+      "expected_line": "class PricingHistory:",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43"
+    },
+    {
+      "id": "finite_engagement",
+      "finding": "Existing Engagement owns saved bounded conversations and guards, not a fifth role.",
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "line": 86,
+      "expected_line": "def dispatch_guard(repository, run_id, *, position_id, intent_key, actor=None):",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164"
+    },
+    {
+      "id": "mail_connector",
+      "finding": "Optional SMTP/IMAP implementation does not establish real service qualification.",
+      "path": "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+      "line": 90,
+      "expected_line": "class SMTPIMAPMailbox:",
+      "sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9"
+    },
+    {
+      "id": "historical_analysis",
+      "finding": "Exact comparable historical trends/gaps, not forecasts/current offers/realized savings.",
+      "path": "backend/src/saqr/agents/pricing_intelligence.py",
+      "line": 12,
+      "expected_line": "def analyse_history(rows, query):",
+      "sha256": "4d5426e678a1d8c5fe0c18cc09a981bb61ac29a2f29937b1d041b9bca7afb502"
+    },
+    {
+      "id": "feed_bound",
+      "finding": "Parser bound is 350000 UTF-8 bytes and 1000 records, distinct from collection transport.",
+      "path": "backend/src/saqr/integrations/search/market_feed.py",
+      "line": 8,
+      "expected_line": "MAX_FEED_BYTES = 350000",
+      "sha256": "4ba5796fc87d989c5af5e509f7551cb3f9238d6471a43a8b40f7a7ba2cced090"
+    },
+    {
+      "id": "retrieval",
+      "finding": "BM25 baseline; optional hybrid/reranking remain separately controlled.",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "line": 415,
+      "expected_line": "Evidence retrieval is essential to Saqr, particularly Market Research. The default search method is BM25. Semantic search and reranking are optional methods whose value is evaluated by the NLP study.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+    },
+    {
+      "id": "model_target",
+      "finding": "Production MoVA BF16/two same-host A100 target remains unverified, separate from NLP 375B.",
+      "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+      "line": 443,
+      "expected_line": "The planned, unverified Production serving target is IFM/K2-Horizon-MoVA-36B-A4B in BF16 across two same-host NVIDIA A100 80 GB GPUs using tensor parallelism.",
+      "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+    },
+    {
+      "id": "shared_model_service",
+      "finding": "Provider interpretation remains behind shared replaceable service.",
+      "path": "backend/src/saqr/model_service/service.py",
+      "line": 146,
+      "expected_line": "class AccountedModelService:",
+      "sha256": "02ea579d9f29e612f97695ca7a1f10c1b97b7f32cc74a9e7c91b3950955c4108"
+    },
+    {
+      "id": "acc",
+      "finding": "Context interventions do not transfer workflow/buyer authority or prove benefit.",
+      "path": "backend/src/saqr/context/controller.py",
+      "line": 10,
+      "expected_line": "def select_response(assessment: dict[str, Any]) -> dict[str, str]:",
+      "sha256": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f"
+    },
+    {
+      "id": "implementation_authority",
+      "finding": "3 December separately adopted status updates implementation, not locked manuscript/methods.",
+      "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+      "line": 2,
+      "expected_line": "  \"edition\": \"software-status-2026-12-03-v2\",",
+      "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44"
+    },
+    {
+      "id": "handoff_limit",
+      "finding": "Fictional local macOS checks are not professor-machine or independent accuracy evidence.",
+      "path": "docs/handoff/README.txt",
+      "line": 16,
+      "expected_line": "The application venv and fictional store were new; this was not a fresh OS installation. A Python",
+      "sha256": "e4b3880178993e1ff134752aaa4495e8c51b7bd6ddaaa66e5b249eb73654b50b"
+    }
+  ],
+  "reference_count": 216,
+  "unique_reference_files": 70,
+  "relocated_reference_files": [
+    "docs/architecture.md",
+    "docs/implementation-status.md"
+  ],
+  "limits": [
+    "216 retained source references checked; exact historical excerpts relocated in newer explanatory documents where needed.",
+    "12 current architecture/implementation statements manually reviewed against named sources; presence is not independent quality evidence.",
+    "Original 6f87fc85 report source links retain snapshot identity; this receipt separately verifies counterparts at 6da13f35.",
+    "Independent human labels/reviewers, frozen study results, real service qualification, buying benefit, receiving professor Mac and faculty acceptance remain unestablished.",
+    "Backend, runtime/model/retrieval configuration, permissions, migrations and frozen authority are outside this wording patch."
+  ],
+  "supporting_sources": [
+    {
+      "path": "backend/src/saqr/contracts/market_feed.py",
+      "line": 10,
+      "expected_line": "MAX_FEED_REQUESTS = 3",
+      "sha256": "36fb10e0da46cfa78c64f2e5786bf9b2621ddf997e811671ef715b795618557f"
+    },
+    {
+      "path": "config/retrieval.example.json",
+      "line": 2,
+      "expected_line": "  \"mode\": \"bm25\",",
+      "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199"
+    },
+    {
+      "path": "config/reranking.example.json",
+      "line": 4,
+      "expected_line": "    \"mode\": \"off\",",
+      "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+    }
+  ]
+}

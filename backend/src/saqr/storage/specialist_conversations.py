@@ -163,6 +163,10 @@ class SpecialistConversations:
                 raise PermissionError('Current case operating access is required to publish this reply.')
             if not local and not access.permits(access.get_principal(actor), 'data:approve')[0]:
                 raise PermissionError('Current data-processing permission is required to publish an AI reply.')
+            if not local and thread['case_id']:
+                from saqr.controls.operations import acting_as
+                with acting_as(actor):
+                    self.repository.require_result_publication(thread['case_id'], con)
             if publish_check is not None:
                 publish_check()
             content = result.get('content') or {}

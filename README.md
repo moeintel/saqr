@@ -1,6 +1,6 @@
 # Saqr
 
-**Current post-merge authority:** [Closeout status and exact publication identities](docs/refactor-closeout.json) records the completed bounded acceptance and merged source. Dated checkpoint, candidate and pending-publication statements below retain their event-time meaning; they are not the current gate status. This C01–C06 correction remains a local candidate pending user acceptance.
+**Current status companion:** [5 December v3](docs/reference/fall-2026-software-status-2026-12-05/index.html) records the six approved repairs and remaining delivery/evaluation work. Exact repair checks, merge and activation identities are recorded separately. The [26 November closeout](docs/refactor-closeout.json) retains its earlier bounded acceptance and publication identities; dated candidate statements keep their event-time meaning.
 
 **A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Four specialist roles preserve five independent capabilities in one durable case and one Model Service.
 
@@ -20,7 +20,9 @@
 
 ## Current status
 
-Read the [3 December software-status successor](docs/reference/fall-2026-software-status-2026-12-03/index.html) with the preserved v0.10 proposal. It records F47/F48/F50, finite buyer-mandated Engagement, optional controlled mail, reviewed benchmark feeds and historical trends, alongside the exact operating and evidence limits. The [1 December edition](docs/reference/fall-2026-software-status-2026-12-01/index.html), canonical architecture/methods and PDFs remain preserved.
+Read the [5 December v3 status companion](docs/reference/fall-2026-software-status-2026-12-05/index.html) with the preserved v0.10 / Architecture r1 proposal. The [proposal and current-status ZIP](docs/exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.zip), bound by its [export record](docs/exports/fall-2026-status-2026-12-05/EXPORT.json), pairs the exact approved PDF with the current companion. No new PDF or manuscript revision is implied. The [3 December](docs/reference/fall-2026-software-status-2026-12-03/index.html) and [1 December](docs/reference/fall-2026-software-status-2026-12-01/index.html) editions remain preserved.
+
+The six repairs cover Research quotation currentness, final specialist-reply permission/control checks, repeated same-source price support, native container shutdown, production Secure-cookie rejection and current document packaging. The companion lists seven remaining groups across 17 delivery/evaluation areas. The retained ordinary buyer profile still blocks finite Engagement creation, its `clarification` model task and new price analysis. Exact-image qualification is open because the Docker daemon was stopped during the repair review. Independent accuracy, the separate unseen quotation comparison, frozen studies, real service outcomes and target-host/GPU acceptance remain unestablished.
 
 Use [Implementation status](docs/implementation-status.md) for built capabilities, measured results, unresolved evidence and exact dated records. Use [Repository authority](docs/REPOSITORY_AUTHORITY.md) for approved proposal editions and submission status.
 

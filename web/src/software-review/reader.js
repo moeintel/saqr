@@ -32,7 +32,7 @@ export function initializeReview(root,host,{initialTopic='overview',onNavigate=(
   else if(hash.startsWith('remaining-'))pageKey='remaining';
   else if(hash.startsWith('term-'))pageKey='glossary';
   else if(hash.startsWith('purpose-'))pageKey='purpose';
-  if(!/^decision-\d+$/.test(pageKey)&&!['overview','purpose','remaining','glossary','not-found'].includes(pageKey)){
+  if(!/^decision-\d+$/.test(pageKey)&&!['overview','purpose','remaining','project','glossary','not-found'].includes(pageKey)){
    const node=root.getElementById(hash);pageKey=node?.closest('.doc-page')?.dataset.page||'not-found';
   }
   const changed=pageKey!==current;selectPage(pageKey,{scroll:changed});
@@ -45,6 +45,7 @@ export function initializeReview(root,host,{initialTopic='overview',onNavigate=(
   {key:'purpose',title:'Purpose and evidence',group:'Original intent',snippet:'Known development documents,separate unseen pilot/main,and evidence limits.',text:normalize(JSON.stringify(payload.originalIntent))},
   {key:'overview',title:'Understand Saqr',group:'Start here',snippet:'One durable case, four roles and five independently usable capabilities.',text:normalize('overview '+Object.values(payload.roles.labels).join(' ')+' '+payload.context.hero+' '+data.groups.map(g=>g.objective).join(' '))},
   {key:'remaining',title:'What still needs doing',group:'Before submission',snippet:'Restricted demo setup, receiving machine, independent evidence and exact package.',text:normalize(payload.context.actions.map(a=>a.title+' '+a.text).join(' ')+' '+payload.context.limits.join(' '))},
+  {key:'project',title:'Full project & deployment',group:'Complete delivery scope',snippet:'Six repairs, seven remaining groups and 17 CPU/GPU/operations/evidence areas.',text:normalize(JSON.stringify(payload.currentStatus))},
   {key:'glossary',title:'Understand the terms',group:'Plain-language reference',snippet:'BM25, MiniLM, RRF, Pydantic, Decimal, Model Service and the other terms.',text:normalize('glossary '+payload.terms.map(t=>t.term+' '+t.meaning+' '+t.here).join(' '))},
   ...data.rows.map(r=>({key:'decision-'+r.number,title:r.capability,group:'Decision '+String(r.number).padStart(2,'0')+' · '+data.groups.find(g=>g.id===r.group).label,snippet:r.plan.title,text:normalize([r.number,r.capability,...r.locked_bullets,...r.code_bullets,...r.proposal_bullets,r.difference,r.impact,r.plan.title,r.plan.action,data.groups.find(g=>g.id===r.group).objective,data.verdict_definitions[r.verdict].label].join(' '))}))
  ];

@@ -3,15 +3,22 @@ SAQR — PROFESSOR HANDOFF FOR macOS
 
 1. INSTALL AND VERIFY THE DELIVERED SOURCE
 Use the archive beside PACKAGE.json, SHA256SUMS and the handoff verification receipt.
-PACKAGE.json names its exact merged source commit and SHA-256. Earlier archives retain
-their own dates; do not substitute the 3 December archive for this delivery.
+PACKAGE.json names its exact merged source commit and SHA-256. Earlier archives and
+verification receipts retain their own source/date; use only the receipt paired with
+the delivered archive, including when two packages share the same calendar date.
 Extract into a new folder. Keep HANDOFF_MANIFEST.json at the extracted Saqr root.
 This is the full source distribution: application, locked reference assets, tests,
 configuration examples and guides. Install its dependencies before first use.
 
+The 5 December v3 status companion records six repaired source controls, seven remaining
+groups and 17 delivery/evaluation areas. Read it with the preserved v0.10 / Architecture r1
+proposal. The proposal-and-current-status ZIP is a reading package containing the exact
+existing PDF plus companion; use the separate full source archive for installation.
+It creates no new PDF, manuscript revision, research result or operating permission.
+
 Prerequisites: uv; Python >=3.12 whose actual SQLite binding is >=3.51.3 with FTS5.
 Node/npm and Git are needed only for the optional full software checks below.
-The clean application check used existing macOS system prerequisites: Python 3.14.3,
+The earlier clean application check used existing macOS system prerequisites: Python 3.14.3,
 SQLite 3.51.3, Tesseract 5.5.3 and Google Chrome 158.0.8127.108. Other browsers are unverified.
 The application venv and fictional store were new; this was not a fresh OS installation. A Python
 version alone does not guarantee the SQLite requirement. Use the official installation
@@ -59,7 +66,7 @@ D. Optional failure example: use fictional-quotation.txt. A plain-text table has
    disclosed format limit, not successful extraction. Start a new review and confirm
    deliberately before changing retained inputs; earlier attempts stay in history.
 E. Open Software review above Capstone. Read Purpose & evidence and Before submission.
-   Visit Fall 2026 Project for the adopted proposal and 3 December status successor.
+   Visit Fall 2026 Project for the preserved proposal and 5 December v3 status companion.
    New documents/revisions stale earlier comparisons; refresh and complete current source
    review before relying on them. A newly read draft need not be decision-ready.
 
@@ -73,8 +80,9 @@ AI needs setup is expected. Use the separate normal authenticated application de
 in backend/README.md and docs/runbook.md if the professor requires real language processing.
 That requires a reachable compatible service and exact served revision, a private credential,
 current exact-source/use/receiving-service permissions and a finite native budget.
-The ordinary buyer profile also restricts finite conversations and new price analysis;
-review that setup explicitly if those paths are part of the presentation. Do not change
+The retained ordinary buyer profile blocks finite Engagement run creation, the
+clarification model task and new price analysis. Existing history lookup is separate;
+review that bounded setup explicitly if those paths are part of the presentation. Do not change
 roles, source rights, deadlines, accounting or buyer authority to bypass a restriction.
 A real mailbox/feed service and real supplier outcomes have not been qualified.
 GPU deployment is excluded from this handoff; no GPU is required for the local demo.
@@ -91,6 +99,12 @@ Complete the study code/data/served-model binding, including agent_roles.json, b
 running that study. Faculty acceptance is unconfirmed. Read ACCURACY_REVIEW.json.
 OCR remains bounded English image-only scan reading with full original/text review;
 arbitrary layouts, mixed pages and handwriting are not independently qualified.
+The stock container lacks those optional OCR prerequisites. Its startup now uses the
+native drain path and production OIDC rejects insecure cookies before storage, but the
+Docker daemon was stopped during this repair review: exact-image qualification is open.
+The companion keeps target MoVA setup, university hosting, backup/retention/recovery,
+stock-image OCR, Production campaign binding, NLP evidence/version binding and the
+separate product quotation-value comparison as seven remaining groups.
 
 5. OPTIONAL DEVELOPER CHECKS — USE A SEPARATE EXTRACTED TEST COPY
 The source archive does not contain Git metadata. One regression checks the boundary
@@ -109,6 +123,7 @@ cd ../backend
 uv run --frozen pytest
 uv run --frozen python ../docs/software-review/build.py --check
 uv run --frozen python ../docs/journey-map/build.py --check
+uv run --frozen python ../docs/proposal-status/build.py --check
 
 Build the web assets before backend tests: some tests check the dist tree as well as src.
 The app and doctor work without Git; test initialization is not a runtime step.

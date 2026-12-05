@@ -1,8 +1,8 @@
 {
   "checked_date": "2026-12-05",
-  "source_base_main": "6da13f350615f39fad476b025c119da6baa65e61",
+  "source_base_main": "142d42c694622788a866c1740eeea883f3f40609",
   "prior_evidence_main": "6f87fc851676c793d1cb0de071479471d0c319cf",
-  "scope": "Current source/reference and semantic wording recheck. Original manuscript/reader/PDFs and locked table remain preserved. Historical result dates are not promoted. No new runtime or independent-quality result.",
+  "scope": "Current-source semantic recheck after six approved repairs and status-companion wording. Original216 reference records/70 source files,32 decisions/192 locked cells, original6f87fc85 audit and12 protected identities remain preserved. Candidate source/process checks are not exact-image, target-host or independent-quality acceptance.",
   "references": [
     {
       "row": 1,
@@ -239,10 +239,11 @@
       "kind": "code",
       "path": "docs/implementation-status.md",
       "prior_line": 94,
-      "line": 106,
+      "line": 125,
       "expected_line": "Both methods received the identical complete page-preserving derivatives used previously: 1,809, 18,256 and 52,902 recovered characters across one, six and twenty original pages. Native page/text equality and a reversible reconstruction of all recovered text were checked. The same 30 source-anchored assistant-authored criteria were retained before dispatch. These previously inspected historical quotations remain exploratory examples outside frozen R6, not independent labels or unseen test evidence.",
-      "sha256": "e0b14a313e93e739ca9d314557ba2b7f5c12cd114c78c7658dad5e1f732c2ec5",
-      "source_unchanged": false
+      "sha256": "1d9c9d5e217ac5668640569ac88f06c8bfe873008d236b329ac5a9d63bd432e7",
+      "source_unchanged": false,
+      "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
     {
       "row": 6,
@@ -271,8 +272,9 @@
       "prior_line": 1866,
       "line": 1866,
       "expected_line": "                           or a.get('reading') != b.get('reading')",
-      "sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
-      "source_unchanged": true
+      "sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+      "source_unchanged": false,
+      "current_recheck": "OR-01 completion source diff and dependency reviewed; see or01_completion_followup."
     },
     {
       "row": 6,
@@ -591,8 +593,9 @@
       "prior_line": 25,
       "line": 25,
       "expected_line": "    valid_usage_count, model_cost_aed, accounted_model,",
-      "sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5",
-      "source_unchanged": true
+      "sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+      "source_unchanged": false,
+      "current_recheck": "OR-01 completion source diff and dependency reviewed; see or01_completion_followup."
     },
     {
       "row": 13,
@@ -661,8 +664,9 @@
       "prior_line": 2046,
       "line": 2046,
       "expected_line": "        return ModelRequest(task='research_plan', agent='supplier_intelligence', capability='research', case_id=case_id, prompt=prompt, response_schema=schema,",
-      "sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5",
-      "source_unchanged": true
+      "sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+      "source_unchanged": false,
+      "current_recheck": "OR-01 completion source diff and dependency reviewed; see or01_completion_followup."
     },
     {
       "row": 14,
@@ -1189,10 +1193,11 @@
       "kind": "code",
       "path": "docs/implementation-status.md",
       "prior_line": 96,
-      "line": 108,
+      "line": 127,
       "expected_line": "Exactly three new initial `commercial-extraction-v2` calls ran in a separate comparison case, with no retry or old allowance reset. All returned terminal provider responses and reported usage, then failed native validation: Brown at quantity/unit consistency with the cited source; PlayPower at missing or duplicated complete price-row coverage; Sovereign at a reported source-currency conflict. No AI offer was published. Only the first rejection is observed; rejected full response bodies remain unavailable under the existing metadata-only receipt design, so their partial semantic accuracy and complete causes are not reconstructed.",
-      "sha256": "e0b14a313e93e739ca9d314557ba2b7f5c12cd114c78c7658dad5e1f732c2ec5",
-      "source_unchanged": false
+      "sha256": "1d9c9d5e217ac5668640569ac88f06c8bfe873008d236b329ac5a9d63bd432e7",
+      "source_unchanged": false,
+      "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
     {
       "row": 20,
@@ -1261,8 +1266,9 @@
       "prior_line": 1737,
       "line": 1737,
       "expected_line": "    def retained_financial_source(self, case_id, record, *, quote=None, as_of=None):",
-      "sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
-      "source_unchanged": true
+      "sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+      "source_unchanged": false,
+      "current_recheck": "OR-01 completion source diff and dependency reviewed; see or01_completion_followup."
     },
     {
       "row": 21,
@@ -1279,10 +1285,11 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 555,
-      "line": 561,
+      "line": 573,
       "expected_line": "Comparison presentation resolves each saved row against its recorded supplier and quotation revision, including historical packages. It never combines an earlier calculated total with newer offer fields. Shared writing controls use provider-neutral AI wording; recorded generation details retain the actual provider and model. Historical byte checks retain exact old inputs separately from current behavior tests.",
-      "sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
-      "source_unchanged": false
+      "sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+      "source_unchanged": false,
+      "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
     {
       "row": 21,
@@ -1310,9 +1317,19 @@
       "path": "backend/src/saqr/storage/repository.py",
       "prior_line": 1829,
       "line": 1829,
-      "expected_line": "    def verified_document_pages(self, case_id, document_id):",
-      "sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
-      "source_unchanged": true
+      "expected_line": "    def verified_document_pages(self, case_id, document_id, *, read_timeout=10):",
+      "sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+      "source_unchanged": false,
+      "predecessor_expected_line": "    def verified_document_pages(self, case_id, document_id):",
+      "expected_line_history": [
+        {
+          "expected_line": "    def verified_document_pages(self, case_id, document_id):",
+          "sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
+          "line": 1829,
+          "decision": "Same reviewed native verification function; keyword-only optional read_timeout=10 preserves ordinary defaults and forwards bounded fresh permission proofs. Original excerpt remains preserved here and in original6f87fc85 source audit."
+        }
+      ],
+      "current_recheck": "OR-01 completion source diff and dependency reviewed; see or01_completion_followup."
     },
     {
       "row": 22,
@@ -1791,8 +1808,9 @@
       "prior_line": 12,
       "line": 12,
       "expected_line": "def analyse_history(rows, query):",
-      "sha256": "4d5426e678a1d8c5fe0c18cc09a981bb61ac29a2f29937b1d041b9bca7afb502",
-      "source_unchanged": true
+      "sha256": "2f13bb220c650952538127b51f2c7517bc634872aa98873ec8e5ca85b7e4450d",
+      "source_unchanged": false,
+      "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
     {
       "row": 28,
@@ -1929,20 +1947,22 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 197,
-      "line": 203,
+      "line": 215,
       "expected_line": "The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex A–1 through A–7 specifies the Production target. The CPU app, worker and SQLite own the case and execution controls. The shared Model Service targets a private Dynamo/vLLM route serving one MoVA 36B BF16 model across two same-host A100 80 GB GPUs (TP=2). [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) records the remaining integration and acceptance work.",
-      "sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
-      "source_unchanged": false
+      "sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+      "source_unchanged": false,
+      "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
     {
       "row": 30,
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 531,
-      "line": 537,
+      "line": 549,
       "expected_line": "Explicit `SAQR_MODEL_ID=gpt-6-luna` and the direct OpenAI endpoint select the temporary economical candidate; explicit `gpt-6.1-sol` remains compatible. A saved key or failed request never selects another model. Root and `/v1` endpoints normalize once. The adapter reuses the accounted bounded Model Service with Chat Completions, `max_completion_tokens`, top-level `reasoning_effort`, terminal streamed usage, `store=false` and the default service tier. It adds no hosted tools, IFM sampling fields, session routing or automatic retries. Actor/source rights, exact permissions, versions and deterministic commercial controls remain binding.",
-      "sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
-      "source_unchanged": false
+      "sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+      "source_unchanged": false,
+      "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
     {
       "row": 30,
@@ -2129,10 +2149,11 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 309,
-      "line": 315,
+      "line": 327,
       "expected_line": "`GoalRunner` is the sole case executor. `fixed_policy.py` selects the legacy deterministic workflow without owning a second queue or lease. Goal-first cases require an explicit coordination envelope in the existing `case_runs` state. It records actor, current configuration/policy, permitted work, scope, an absolute deadline, and independent decision/work-item ceilings. Existing `actions` rows retain decisions and admitted work. No new scheduler or background agent service is introduced.",
-      "sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
-      "source_unchanged": false
+      "sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+      "source_unchanged": false,
+      "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
     {
       "row": 32,
@@ -2273,7 +2294,8 @@
       "path": "backend/src/saqr/agents/pricing_intelligence.py",
       "line": 12,
       "expected_line": "def analyse_history(rows, query):",
-      "sha256": "4d5426e678a1d8c5fe0c18cc09a981bb61ac29a2f29937b1d041b9bca7afb502"
+      "sha256": "2f13bb220c650952538127b51f2c7517bc634872aa98873ec8e5ca85b7e4450d",
+      "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
     {
       "id": "feed_bound",
@@ -2327,23 +2349,25 @@
       "id": "handoff_limit",
       "finding": "Fictional local macOS checks are not professor-machine or independent accuracy evidence.",
       "path": "docs/handoff/README.txt",
-      "line": 16,
+      "line": 23,
       "expected_line": "The application venv and fictional store were new; this was not a fresh OS installation. A Python",
-      "sha256": "e4b3880178993e1ff134752aaa4495e8c51b7bd6ddaaa66e5b249eb73654b50b"
+      "sha256": "fc59ed78d50ee538729429c42b8eb502c8cfc0cbb5dc902fd311ae187fb87eb9",
+      "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     }
   ],
   "reference_count": 216,
   "unique_reference_files": 70,
   "relocated_reference_files": [
     "docs/architecture.md",
+    "docs/handoff/README.txt",
     "docs/implementation-status.md"
   ],
   "limits": [
-    "216 retained source references checked; exact historical excerpts relocated in newer explanatory documents where needed.",
-    "12 current architecture/implementation statements manually reviewed against named sources; presence is not independent quality evidence.",
-    "Original 6f87fc85 report source links retain snapshot identity; this receipt separately verifies counterparts at 6da13f35.",
-    "Independent human labels/reviewers, frozen study results, real service qualification, buying benefit, receiving professor Mac and faculty acceptance remain unestablished.",
-    "Backend, runtime/model/retrieval configuration, permissions, migrations and frozen authority are outside this wording patch."
+    "The216 original reference records and70-file coverage remain;215 excerpts stay exact and one verified same-function signature successor adds an optional default-preserving read timeout. The original signature is retained in predecessor_expected_line/history and the unchanged original audit.",
+    "Twelve original fact checks retain their meaning. Twenty additional current checks bind six repairs, quotation identity/bounded-read completion and the status/package without replacing original coverage.",
+    "Original6f87fc85 source-audit/report links and the previous6da13f35 recheck retain snapshot identity; this successor covers the unmerged candidate based on142d42c6.",
+    "Exact Docker image/target-host operation, GPU setup, independent data/review/campaign/results, real mail/feed qualification, buying benefit, receiving professor Mac and faculty acceptance remain unverified.",
+    "No frozen proposal, study method, role/brand/style lock, runtime permission, allowance or live action is changed by this derived receipt."
   ],
   "supporting_sources": [
     {
@@ -2364,5 +2388,394 @@
       "expected_line": "    \"mode\": \"off\",",
       "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
     }
-  ]
+  ],
+  "source_candidate_status": "UNMERGED codex/six-audit-repairs-2026-12-05 working-tree candidate; checks, merge and activation are recorded separately. No deployed revision is asserted.",
+  "current_repair_checks": [
+    {
+      "id": "OR-01-origin-date",
+      "path": "backend/src/saqr/workflows/research_quotation_source.py",
+      "line": 68,
+      "expected_line": "    dates = re.findall(r'^(Observed at|Quotation date|Issued at): ([^\\n]+)$', origin['text'], re.M)",
+      "sha256": "f02d4ad2b518ec5d262dc2a6aa52d648b9aafda09d45755e4e134f273810ab50",
+      "finding": "Only exact verified original date declarations can replace derived source date; upload/review is not source date.",
+      "current_recheck": "OR-01 completion source diff and dependency reviewed; see or01_completion_followup."
+    },
+    {
+      "id": "OR-01-current-origin",
+      "path": "backend/src/saqr/workflows/research_quotation_source.py",
+      "line": 103,
+      "expected_line": "        metadata.update(status='date_unknown', reason='The verified quotation has no single supported source observation date.')",
+      "sha256": "f02d4ad2b518ec5d262dc2a6aa52d648b9aafda09d45755e4e134f273810ab50",
+      "finding": "Unknown original dates remain unknown and current-origin gates include original validity/latest revision.",
+      "current_recheck": "OR-01 completion source diff and dependency reviewed; see or01_completion_followup."
+    },
+    {
+      "id": "OR-01-admission",
+      "path": "backend/src/saqr/workflows/research_policy.py",
+      "line": 48,
+      "expected_line": "    if origin and origin['status'] != 'current':",
+      "sha256": "1943481f2c40655bd9572f51d5230c29e32119e3445f5a8f12b1fd38483ce5b0",
+      "finding": "Noncurrent quotation-origin material stays lead-only for current Research support."
+    },
+    {
+      "id": "CORE-001-native-publication",
+      "path": "backend/src/saqr/storage/specialist_conversations.py",
+      "line": 169,
+      "expected_line": "                    self.repository.require_result_publication(thread['case_id'], con)",
+      "sha256": "4f681f98e8c698b43bba7722811dadea3ee7dcfd70b9d52bbe470fb7c5415901",
+      "finding": "AI publication rechecks native case/Stop controls inside final bound write transaction; local evidence path remains distinct."
+    },
+    {
+      "id": "CORE-001-original-permission",
+      "path": "backend/src/saqr/workflows/specialist_chat.py",
+      "line": 198,
+      "expected_line": "        require_permission(repository, request, model.binding_id, approval_id=permission['id'])",
+      "sha256": "99ff17d71e31e598bd845676786cb4370e4dd1209ab8e37a304bde4fd79958dd",
+      "finding": "Final AI publication requires the exact original message approval identity, unchanged digest and unexpired permission."
+    },
+    {
+      "id": "OR-02-numerical-identity",
+      "path": "backend/src/saqr/agents/pricing_intelligence.py",
+      "line": 19,
+      "expected_line": "        key = (body['supplier_id'], body['source']['evidence_id'], body['source_date'], identity(body['unit_price']))",
+      "sha256": "2f13bb220c650952538127b51f2c7517bc634872aa98873ec8e5ca85b7e4450d",
+      "finding": "Numerically equal same-source observations count once while original records/spellings and different-source support remain."
+    },
+    {
+      "id": "DEP-01-image-command",
+      "path": "deploy/Dockerfile",
+      "line": 52,
+      "expected_line": "CMD [\"saqr-api\", \"--container\"]",
+      "sha256": "0dd00c92c5c9a39b8f34d1fbf03d33b558eb130efa9f2aec153d50cf5151c592",
+      "finding": "Actual image command selects common native API shutdown/drain path; image build/test is still unverified."
+    },
+    {
+      "id": "DEP-01-native-shutdown",
+      "path": "backend/src/saqr/api/app.py",
+      "line": 1943,
+      "expected_line": "        _stopping,stop=shutdown_handler(app.state.repository.database)",
+      "sha256": "0c8e9846fa94ee05e49cb23966d8c88fddcde1b409f4a19d68e86c3de967db14",
+      "finding": "Native entrypoint installs existing owner/drain/timer handling before serving in either explicit mode."
+    },
+    {
+      "id": "DEP-01-personal-mode-boundary",
+      "path": "backend/src/saqr/api/app.py",
+      "line": 1935,
+      "expected_line": "            parser.error('Local personal login is restricted to the loopback API')",
+      "sha256": "0c8e9846fa94ee05e49cb23966d8c88fddcde1b409f4a19d68e86c3de967db14",
+      "finding": "Explicit container mode refuses local personal login; default native bind remains loopback."
+    },
+    {
+      "id": "DEP-02-secure-cookie-invariant",
+      "path": "backend/src/saqr/controls/identity.py",
+      "line": 65,
+      "expected_line": "            raise ValueError('Production OIDC requires secure cookies; set SAQR_COOKIE_SECURE=true')",
+      "sha256": "496999403bf24acd579bf16c6d6241d7fdf003a7880cc5526558a1dd1ccb88aa",
+      "finding": "Insecure production OIDC configuration fails before create_app opens storage; development/local semantics preserved."
+    },
+    {
+      "id": "DEP-04-status-file-admission",
+      "path": ".dockerignore",
+      "line": 207,
+      "expected_line": "!docs/reference/fall-2026-software-status-2026-12-05/status.json",
+      "sha256": "c35e686b3374b42143175a5816cd7a5c7a9885c9c85c8699f7a745825acee874",
+      "finding": "Current companion is admitted by exact path under the retained default-deny/private-data exclusions."
+    },
+    {
+      "id": "DEP-04-reading-package-admission",
+      "path": ".dockerignore",
+      "line": 210,
+      "expected_line": "!docs/exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.zip",
+      "sha256": "c35e686b3374b42143175a5816cd7a5c7a9885c9c85c8699f7a745825acee874",
+      "finding": "Paired reading package has exact finite context admission; no history/private tree wildcard."
+    },
+    {
+      "id": "current-status-edition",
+      "path": "docs/reference/fall-2026-software-status-2026-12-05/status.json",
+      "line": 2,
+      "expected_line": "  \"edition\": \"software-status-2026-12-05-v3\",",
+      "sha256": "1722bc69a48a82556c8048ea8c4bdee8151627ac6a69217d11fbc6e824f7c67c",
+      "finding": "Current status companion is separate from unchanged manuscript/PDF and frozen methods. Root readability review expanded abbreviated status labels; remaining groups and authority unchanged."
+    },
+    {
+      "id": "current-package-original-PDF",
+      "path": "docs/proposal-status/build.py",
+      "line": 49,
+      "expected_line": "    assert sha(pdf) == original['PDF_sha256'] == '87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a'",
+      "sha256": "f3bc3e9bad606b4457c14252683cd3997ec0a1a118311b43b1b80f25f190343c",
+      "finding": "Package generator verifies exact original Architecture r1 PDF and renders no PDF."
+    },
+    {
+      "id": "current-package-download-projection",
+      "path": "web/src/ai-project/project-workspace.js",
+      "line": 70,
+      "expected_line": "    if(section==='implementation'||section==='assignment-2')return {...proposalPackage};",
+      "sha256": "0f55aabbd98cd6580e1e5e2a3a3f1c36763674faaf36dec0d1e6b50e369d4691",
+      "finding": "Both primary proposal/AIP Assignment2 toolbar routes return the paired package; original PDF remains separately available."
+    },
+    {
+      "id": "OR-01-exact-native-merge",
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "line": 937,
+      "expected_line": "                    previous = next((old for old in state['sources'] if old.get('directory_record_id')==source.get('directory_record_id') and old.get('case_evidence_id')==source.get('case_evidence_id') and old['url'] == source['url'] and old['content_hash'] == source['content_hash'] and old['type'] == source['type']), None)",
+      "sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+      "finding": "Existing source merge includes exact native case_evidence_id, keeping equal-text evidence from different native suppliers/origins separate."
+    },
+    {
+      "id": "OR-01-bounded-snapshot",
+      "path": "backend/src/saqr/workflows/research_quotation_source.py",
+      "line": 18,
+      "expected_line": "    with repository.database.read_snapshot(timeout=READ_TIMEOUT):",
+      "sha256": "f02d4ad2b518ec5d262dc2a6aa52d648b9aafda09d45755e4e134f273810ab50",
+      "finding": "Related original-source projection reads share one bounded snapshot rather than repeatedly opening ordinary10-second waits."
+    },
+    {
+      "id": "OR-01-bounded-document-proof",
+      "path": "backend/src/saqr/workflows/research_quotation_source.py",
+      "line": 50,
+      "expected_line": "        if repository.verified_document_pages(case_id, origin['document_id'], read_timeout=READ_TIMEOUT) is None:",
+      "sha256": "f02d4ad2b518ec5d262dc2a6aa52d648b9aafda09d45755e4e134f273810ab50",
+      "finding": "Document original-byte/page proof retains fresh permission checks with the narrower Research read bound."
+    },
+    {
+      "id": "OR-01-bounded-fresh-rights",
+      "path": "backend/src/saqr/storage/repository.py",
+      "line": 1550,
+      "expected_line": "        with self.database.read_snapshot(fresh=True, timeout=timeout):",
+      "sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+      "finding": "Fresh read-permission proof accepts the explicit bound; ordinary default timeout remains10seconds."
+    },
+    {
+      "id": "OR-01-read-wait-limit",
+      "path": "backend/src/saqr/workflows/research_quotation_source.py",
+      "line": 8,
+      "expected_line": "READ_TIMEOUT = .05",
+      "sha256": "f02d4ad2b518ec5d262dc2a6aa52d648b9aafda09d45755e4e134f273810ab50",
+      "finding": "The50ms bound applies to read/lock waits, not a claim about total parser duration or host latency."
+    }
+  ],
+  "six_repair_followup": {
+    "reviewed_on": "2026-12-05",
+    "source_base_main": "142d42c694622788a866c1740eeea883f3f40609",
+    "candidate_status": "Hash-bound source review based on merged main142d42c6. Final merge, activation and handoff are recorded in the separately paired release verification. This source receipt does not assert a deployed revision or target-host readiness.",
+    "previous_receipt": {
+      "path": "docs/history/reviews/2026-12-05-six-repairs/before/web/src/software-review/evidence/alignment-audit.json",
+      "sha256": "a5e30b15e848810edb3897fb54a183ab83c1939469dcb1dadbfb1ed70b9cfbc5"
+    },
+    "changed_original_reference_checks": [
+      {
+        "collection": "references",
+        "path": "docs/implementation-status.md",
+        "previous_sha256": "e0b14a313e93e739ca9d314557ba2b7f5c12cd114c78c7658dad5e1f732c2ec5",
+        "current_sha256": "1d9c9d5e217ac5668640569ac88f06c8bfe873008d236b329ac5a9d63bd432e7",
+        "previous_line": 106,
+        "line": 125,
+        "expected_line_unchanged": true,
+        "review": "Reviewed the added six-repair table, seven remaining groups and17-area limits against source/status. The two retained quotation development-result excerpts are exact at+19 lines and retain their historical evidence dates. Candidate/full-check/merge/activation evidence stays separately owned.",
+        "row": 6
+      },
+      {
+        "collection": "references",
+        "path": "docs/implementation-status.md",
+        "previous_sha256": "e0b14a313e93e739ca9d314557ba2b7f5c12cd114c78c7658dad5e1f732c2ec5",
+        "current_sha256": "1d9c9d5e217ac5668640569ac88f06c8bfe873008d236b329ac5a9d63bd432e7",
+        "previous_line": 108,
+        "line": 127,
+        "expected_line_unchanged": true,
+        "review": "Reviewed the added six-repair table, seven remaining groups and17-area limits against source/status. The two retained quotation development-result excerpts are exact at+19 lines and retain their historical evidence dates. Candidate/full-check/merge/activation evidence stays separately owned.",
+        "row": 20
+      },
+      {
+        "collection": "references",
+        "path": "docs/architecture.md",
+        "previous_sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
+        "current_sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+        "previous_line": 561,
+        "line": 573,
+        "expected_line_unchanged": true,
+        "review": "Reviewed the new six-repair/status introduction against current source. Historical excerpts remain exact and move twelve lines; current wording preserves roles/architecture, unchanged local workflow restrictions and unqualified exact image/host/OCR/research gates.",
+        "row": 21
+      },
+      {
+        "collection": "references",
+        "path": "backend/src/saqr/agents/pricing_intelligence.py",
+        "previous_sha256": "4d5426e678a1d8c5fe0c18cc09a981bb61ac29a2f29937b1d041b9bca7afb502",
+        "current_sha256": "2f13bb220c650952538127b51f2c7517bc634872aa98873ec8e5ca85b7e4450d",
+        "previous_line": 12,
+        "line": 12,
+        "expected_line_unchanged": true,
+        "review": "Reviewed the two-line source diff and complete analyse_history consumer: the grouping key now uses existing Money identity for numerically equal spellings from the same supplier/evidence/source date. It retains original observations and price spelling; different sources and original comparable-stratum/rights/freshness controls remain. No financial or independent-savings authority is added.",
+        "row": 28
+      },
+      {
+        "collection": "references",
+        "path": "docs/architecture.md",
+        "previous_sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
+        "current_sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+        "previous_line": 203,
+        "line": 215,
+        "expected_line_unchanged": true,
+        "review": "Reviewed the new six-repair/status introduction against current source. Historical excerpts remain exact and move twelve lines; current wording preserves roles/architecture, unchanged local workflow restrictions and unqualified exact image/host/OCR/research gates.",
+        "row": 30
+      },
+      {
+        "collection": "references",
+        "path": "docs/architecture.md",
+        "previous_sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
+        "current_sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+        "previous_line": 537,
+        "line": 549,
+        "expected_line_unchanged": true,
+        "review": "Reviewed the new six-repair/status introduction against current source. Historical excerpts remain exact and move twelve lines; current wording preserves roles/architecture, unchanged local workflow restrictions and unqualified exact image/host/OCR/research gates.",
+        "row": 30
+      },
+      {
+        "collection": "references",
+        "path": "docs/architecture.md",
+        "previous_sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
+        "current_sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+        "previous_line": 315,
+        "line": 327,
+        "expected_line_unchanged": true,
+        "review": "Reviewed the new six-repair/status introduction against current source. Historical excerpts remain exact and move twelve lines; current wording preserves roles/architecture, unchanged local workflow restrictions and unqualified exact image/host/OCR/research gates.",
+        "row": 32
+      },
+      {
+        "collection": "fact_checks",
+        "path": "backend/src/saqr/agents/pricing_intelligence.py",
+        "previous_sha256": "4d5426e678a1d8c5fe0c18cc09a981bb61ac29a2f29937b1d041b9bca7afb502",
+        "current_sha256": "2f13bb220c650952538127b51f2c7517bc634872aa98873ec8e5ca85b7e4450d",
+        "previous_line": 12,
+        "line": 12,
+        "expected_line_unchanged": true,
+        "review": "Reviewed the two-line source diff and complete analyse_history consumer: the grouping key now uses existing Money identity for numerically equal spellings from the same supplier/evidence/source date. It retains original observations and price spelling; different sources and original comparable-stratum/rights/freshness controls remain. No financial or independent-savings authority is added.",
+        "id": "historical_analysis"
+      },
+      {
+        "collection": "fact_checks",
+        "path": "docs/handoff/README.txt",
+        "previous_sha256": "e4b3880178993e1ff134752aaa4495e8c51b7bd6ddaaa66e5b249eb73654b50b",
+        "current_sha256": "fc59ed78d50ee538729429c42b8eb502c8cfc0cbb5dc902fd311ae187fb87eb9",
+        "previous_line": 16,
+        "line": 23,
+        "expected_line_unchanged": true,
+        "review": "Reviewed the complete handoff wording diff: source archive versus paired reading ZIP is explicit, previous receipts retain their source/date, current status includes six repairs/seven remaining groups, and receiving-machine/real-service/exact-image/independent accuracy limits remain. The retained clean-install limitation excerpt is exact at+7 lines.",
+        "id": "handoff_limit"
+      }
+    ],
+    "new_checks_count": 15,
+    "method": "All original expected-line strings located uniquely; changed source hunks and surrounding consumers/guides reviewed before successor selection. No expected-line replacement or protected-hash update.",
+    "original_source_audit_unchanged": {
+      "path": "web/src/software-review/evidence/source-audit.json",
+      "sha256": "2e657b8f8e1e844bd6ed92776594a87695f61938e583ab154a9d9663ef70e3d4"
+    }
+  },
+  "or01_completion_followup": {
+    "reviewed_on": "2026-12-05",
+    "source_base_main": "142d42c694622788a866c1740eeea883f3f40609",
+    "candidate_status": "UNMERGED codex/six-audit-repairs-2026-12-05 working-tree candidate; checks, merge and activation are recorded separately. No deployed revision is asserted.",
+    "previous_current_recheck_sha256": "2a3f5b6e4b189eaf7091061dfe8b1e41bb80ac7f6002a6e96395de59ea3347c1",
+    "archival_previous_receipt_preserved": {
+      "path": "docs/history/reviews/2026-12-05-six-repairs/before/web/src/software-review/evidence/alignment-audit.json",
+      "sha256": "a5e30b15e848810edb3897fb54a183ab83c1939469dcb1dadbfb1ed70b9cfbc5"
+    },
+    "changed_checks": [
+      {
+        "collection": "references",
+        "path": "backend/src/saqr/storage/repository.py",
+        "id": null,
+        "row": 6,
+        "before_sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
+        "after_sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+        "before_line": 1866,
+        "line": 1866,
+        "expected_line_changed": false,
+        "review": "Reviewed the minimal diff: require_result_read gains keyword-only timeout=10 and forwards it to a fresh permission snapshot. verified_document_pages gains keyword-only read_timeout=10, forwarding only to its existing initial/final current-rights proofs. Ordinary callers retain the same10-second defaults, original-byte/page verification and finance/qualification contracts. The Research-origin helper supplies the narrower50ms bound."
+      },
+      {
+        "collection": "references",
+        "path": "backend/src/saqr/workflows/market_research.py",
+        "id": null,
+        "row": 13,
+        "before_sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5",
+        "after_sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+        "before_line": 25,
+        "line": 25,
+        "expected_line_changed": false,
+        "review": "Reviewed the existing tool-result merge around lines903–960: the previous-source match now requires exact case_evidence_id in addition to existing directory identity,URL,content hash and type. Equal wording from different native evidence records remains separate; repeated reads of one exact native origin retain its stable ID/binding. Existing rights, profile/admission, limits, truncation and public-source logic are unchanged."
+      },
+      {
+        "collection": "references",
+        "path": "backend/src/saqr/workflows/market_research.py",
+        "id": null,
+        "row": 14,
+        "before_sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5",
+        "after_sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+        "before_line": 2046,
+        "line": 2046,
+        "expected_line_changed": false,
+        "review": "Reviewed the existing tool-result merge around lines903–960: the previous-source match now requires exact case_evidence_id in addition to existing directory identity,URL,content hash and type. Equal wording from different native evidence records remains separate; repeated reads of one exact native origin retain its stable ID/binding. Existing rights, profile/admission, limits, truncation and public-source logic are unchanged."
+      },
+      {
+        "collection": "references",
+        "path": "backend/src/saqr/storage/repository.py",
+        "id": null,
+        "row": 21,
+        "before_sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
+        "after_sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+        "before_line": 1737,
+        "line": 1737,
+        "expected_line_changed": false,
+        "review": "Reviewed the minimal diff: require_result_read gains keyword-only timeout=10 and forwards it to a fresh permission snapshot. verified_document_pages gains keyword-only read_timeout=10, forwarding only to its existing initial/final current-rights proofs. Ordinary callers retain the same10-second defaults, original-byte/page verification and finance/qualification contracts. The Research-origin helper supplies the narrower50ms bound."
+      },
+      {
+        "collection": "references",
+        "path": "backend/src/saqr/storage/repository.py",
+        "id": null,
+        "row": 22,
+        "before_sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
+        "after_sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+        "before_line": 1829,
+        "line": 1829,
+        "expected_line_changed": true,
+        "review": "Reviewed the minimal diff: require_result_read gains keyword-only timeout=10 and forwards it to a fresh permission snapshot. verified_document_pages gains keyword-only read_timeout=10, forwarding only to its existing initial/final current-rights proofs. Ordinary callers retain the same10-second defaults, original-byte/page verification and finance/qualification contracts. The Research-origin helper supplies the narrower50ms bound.",
+        "predecessor_expected_line": "    def verified_document_pages(self, case_id, document_id):",
+        "expected_line": "    def verified_document_pages(self, case_id, document_id, *, read_timeout=10):"
+      },
+      {
+        "collection": "current_repair_checks",
+        "path": "backend/src/saqr/workflows/research_quotation_source.py",
+        "id": "OR-01-origin-date",
+        "row": null,
+        "before_sha256": "96a67a7bd028d457864f346678db794dc3ac727ce3d9ba90ba40e5e0973ecac1",
+        "after_sha256": "f02d4ad2b518ec5d262dc2a6aa52d648b9aafda09d45755e4e134f273810ab50",
+        "before_line": 65,
+        "line": 68,
+        "expected_line_changed": false,
+        "review": "Reviewed complete helper against its previously reviewed version: projection now binds related reads to one read_snapshot(timeout=.05); initial/final require_result_read and verified_document_pages receive that same bound for fresh rights proofs. Original date/expiry/latest-revision/document validation and actor precedence are unchanged. This bounds lock waits, not total parser/I/O execution or target-host performance."
+      },
+      {
+        "collection": "current_repair_checks",
+        "path": "backend/src/saqr/workflows/research_quotation_source.py",
+        "id": "OR-01-current-origin",
+        "row": null,
+        "before_sha256": "96a67a7bd028d457864f346678db794dc3ac727ce3d9ba90ba40e5e0973ecac1",
+        "after_sha256": "f02d4ad2b518ec5d262dc2a6aa52d648b9aafda09d45755e4e134f273810ab50",
+        "before_line": 100,
+        "line": 103,
+        "expected_line_changed": false,
+        "review": "Reviewed complete helper against its previously reviewed version: projection now binds related reads to one read_snapshot(timeout=.05); initial/final require_result_read and verified_document_pages receive that same bound for fresh rights proofs. Original date/expiry/latest-revision/document validation and actor precedence are unchanged. This bounds lock waits, not total parser/I/O execution or target-host performance."
+      }
+    ],
+    "signature_successor_count": 1,
+    "new_check_ids": [
+      "OR-01-exact-native-merge",
+      "OR-01-bounded-snapshot",
+      "OR-01-bounded-document-proof",
+      "OR-01-bounded-fresh-rights",
+      "OR-01-read-wait-limit"
+    ],
+    "current_repair_check_count": 20,
+    "limits": "Source/reference synchronization only. No new experiment, exact-image, target-host or independent-quality acceptance. Read-timeout proof bounds lock waiting, not all parser/I/O time."
+  }
 }

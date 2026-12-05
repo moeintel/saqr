@@ -1,5 +1,16 @@
 # Saqr operating and recovery runbook
 
+## Six repaired controls and current operating limits · 5 December 2026
+
+Read the [5 December v3 status companion](reference/fall-2026-software-status-2026-12-05/index.html) for the six repairs, seven remaining groups and 17 delivery/evaluation areas. The [proposal/status reading package](exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.zip) pairs the preserved approved PDF with that companion; install from the separate full-source handoff named by its own PACKAGE.json. Exact checks, source/merge and activation identities belong to the dated repair receipts, not an earlier archive's verification.
+
+1. **Respect current local availability.** The retained ordinary buyer profile blocks finite Engagement run creation, its `clarification` model task and new price analysis. Existing history lookup is separate. The finite-conversation instructions below describe the implemented path when a separately reviewed profile admits it; source updates or consent alone do not widen this local route/task boundary.
+2. **Inspect withheld or historical results.** A late specialist AI reply is withheld after Stop, pause, lost access or expired/replaced original message consent. Keep its completed model receipt, original charges and known/unknown usage; use existing reviewed recovery, never an automatic resend. Research retains expired/undated quotations as history and rechecks the exact native origin before current reuse. Repeated equal prices from one source do not become extra independent support.
+3. **Use native container startup.** `saqr-api --container` installs the same drain/owner/bounded shutdown controls as native startup and binds inside the container. Personal local-login/workspace modes remain refused there. Production OIDC requires Secure cookies and rejects an insecure setting before opening storage; real HTTPS/IdP/secret qualification remains separate.
+4. **Qualify the actual delivery.** The explicit build context now includes current approved proposal/status files. The Docker daemon was stopped during this repair review: no exact-image build, image-level blocked-provider/worker shutdown or target-host acceptance is established. The stock image lacks optional OCR engine/data prerequisites. Follow [deployment verification](../deploy/README.md) before any separately approved host operation; preserve the existing private backup, owner-exit and original-allowance controls.
+
+These repairs add no schema, role, model/retrieval default, new live service or buyer commitment authority. Earlier dated instructions and evidence retain their original scope.
+
 ## Professor macOS handoff · 5 December 2026
 
 Use the [current macOS guide](handoff/index.html) with the exact archive named by its external PACKAGE.json. Run doctor from a fresh extraction and launch only a new fictional workspace on its separate loopback port. The guide covers the supported comparison, authored PDF price rows, plaintext HOLD and deliberate new-review confirmation. A completed document review clears its own unsaved marker so recording can proceed; failures keep the retained inputs and request key. New uploads/revisions still stale earlier comparisons.

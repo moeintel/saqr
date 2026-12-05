@@ -13,7 +13,7 @@ def check():
     assert len(refs) == audit['reference_count'] == 216
     assert len({r['path'] for r in refs}) == audit['unique_reference_files'] == 70
     assert {r['row'] for r in refs} == set(range(1, 33))
-    for ref in refs + audit['fact_checks'] + audit['supporting_sources']:
+    for ref in refs + audit['fact_checks'] + audit['supporting_sources'] + audit.get('current_repair_checks', []):
         path = ROOT / ref['path']
         assert hashlib.sha256(path.read_bytes()).hexdigest() == ref['sha256'], ref['path'] + ': stale source hash'
         assert path.read_text().splitlines()[ref['line'] - 1] == ref['expected_line'], ref['path'] + ': moved or changed evidence'
@@ -32,7 +32,7 @@ def check():
         item = next(x for x in status['current_software'] if x['feature'].startswith(code))
         assert item['status'].startswith('Implemented')
     return {'references': 216, 'source_files': 70, 'locked_cells': 192,
-            'protected_sources': len(audit['protected_sources']), 'fact_checks': len(audit['fact_checks'])}
+            'protected_sources': len(audit['protected_sources']), 'fact_checks': len(audit['fact_checks']), 'current_repair_checks': len(audit.get('current_repair_checks', []))}
 
 
 if __name__ == '__main__':

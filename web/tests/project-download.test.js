@@ -66,20 +66,24 @@ test('NLP toolbar exposes the real historical PDF edition without changing curre
   assert.equal(actual.href,pdf.href);assert.equal(actual.download,pdf.filename);
   for(const section of ['implementation','assignment-2']){
     vm.runInContext(`mountSectionDownload('${section}')`,context);
-    assert.equal(actual.children[0].textContent,'Download PDF');
-    assert.match(actual.href,/fall-2026-successor-v0\.10\/saqr-fall-2026-v0\.10-architecture-r1\.pdf$/);
+    assert.equal(actual.children[0].textContent,'Proposal package');
+    assert.match(actual.href,/fall-2026-status-2026-12-05\/saqr-proposal-and-current-status\.zip$/);
     assert.match(actual.title,/Architecture r1/);
     assert.doesNotMatch(actual.title,/October/);
   }
   assert.equal(oldRemoved,3);
 });
 
-test('both proposal download controls select Architecture r1 with distinct meaningful filenames',()=>{
+test('both proposal controls pair the unchanged PDF with current status and keep the original separately',()=>{
   const h=harness(),proposal=h.assignmentDownload('implementation'),assignment=h.assignmentDownload('assignment-2');
-  assert.equal(proposal.href,'/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf');
+  assert.equal(proposal.href,'/api/documentation/docs/exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.zip');
   assert.equal(assignment.href,proposal.href);
-  assert.equal(proposal.filename,'saqr-fall-2026-v0.10-architecture-r1.pdf');
-  assert.equal(assignment.filename,'saqr-aip-assignment-2-v0.10-architecture-r1.pdf');
+  assert.equal(proposal.filename,'saqr-proposal-and-current-status.zip');
+  assert.equal(assignment.filename,proposal.filename);
+  assert.equal(proposal.visibleLabel,'Proposal package');
+  assert.match(proposal.title,/Preserved Architecture r1 PDF plus current implementation/);
+  const reader=readFileSync(new URL('../src/ai-project/assignment-view.js',import.meta.url),'utf8');
+  assert.match(reader,/href="\/api\/documentation\/docs\/reference\/fall-2026-successor-v0\.10\/saqr-fall-2026-v0\.10-architecture-r1\.pdf">Preserved original PDF/);
   assert.doesNotMatch(h.assignmentDownload('nlp-proposal').href,/architecture-r1/);
 });
 

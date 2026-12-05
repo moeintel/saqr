@@ -1,5 +1,17 @@
 # Saqr architecture
 
+## Six audited repairs and current status · 5 December 2026
+
+The [5 December v3 status companion](reference/fall-2026-software-status-2026-12-05/index.html) records the six bounded repairs and seven remaining deployment/evaluation groups across 17 delivery areas. Read it with the preserved v0.10 / Architecture r1 proposal. The [paired reading package](exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.zip) contains that exact approved PDF and the current companion; it generates no PDF or manuscript revision. The [approved repair scope](history/reviews/2026-12-05-six-repairs/SCOPE.json) and separate verification receipts distinguish source implementation, software checks, merge and activation.
+
+Research now derives quotation currentness from its exact permitted native origin, source date, latest revision and original validity. Upload or review time cannot make an expired or undated quotation current; original records remain history. Historical price analysis counts numerically equal repeated observations from the same source and conditions once, preserving every original record and price spelling. Different native sources remain separate support.
+
+Specialist AI replies recheck native case controls and the exact original message permission inside the final publication transaction. Stop, pause, lost access or expired/replaced consent withholds the reply without changing the completed model receipt, settled charge or unknown-usage hold. Local evidence replies retain their local path; no retry or renewed permission is inferred.
+
+The container invokes `saqr-api --container`, sharing native drain, owner and bounded shutdown handling. Production OIDC rejects insecure-cookie settings before opening storage. The explicit image-context allowlist includes current published proposal/status targets while retaining private-data exclusions. Source/process checks do not qualify the exact image: the Docker daemon was stopped during this repair review, so image build, image-level shutdown and host acceptance remain open. Stock-image OCR is still unavailable without separately installed engine/data prerequisites.
+
+The retained ordinary buyer profile still blocks finite Engagement run creation, its `clarification` model task and new price analysis. Existing history lookup is separate. These operating gates remain unchanged by the repairs or current wording. One durable case, four roles/five independent capabilities, shared Model Service, ACC where connected, deterministic controls and final buyer authority remain intact. Earlier dated sections below retain their event-time evidence.
+
 ## Read-only Software review · 5 December 2026
 
 The shared sidebar places **Software review** immediately above Capstone in both the sourcing and project workspaces. `?view=software-review&topic=purpose` opens its original-purpose and evidence explanation. A lazy native reader isolates the approved documentation design in an open ShadowRoot within the existing 1,040 px scaled desktop shell; this adds no backend service, iframe, schema or model path. Same-origin static files contain all 32 comparisons and 192 exact original table cells. The existing navigation guard still protects unfinished work.

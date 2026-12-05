@@ -49,7 +49,7 @@ ENV PYTHONPATH=/app/backend/src \
     SAQR_WEB_PATH=/app/web/src
 
 EXPOSE 4310
-CMD ["uvicorn", "saqr.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "4310"]
+CMD ["saqr-api", "--container"]
 
 # Test-only dependencies stay out of the default production target.
 FROM runtime AS verification

@@ -1,0 +1,105 @@
+"""The paired delivery preserves the locked PDF and contains exact public files."""
+from hashlib import sha256
+from html.parser import HTMLParser
+import importlib.util
+from io import BytesIO
+import json
+from pathlib import Path
+import subprocess
+import sys
+import zipfile
+
+import pytest
+
+ROOT = Path(__file__).parents[2]
+spec = importlib.util.spec_from_file_location('proposal_status_builder', ROOT / 'docs/proposal-status/build.py')
+builder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(builder)
+PDF_SHA = '87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a'
+
+
+def digest(raw):
+    return sha256(raw).hexdigest()
+
+
+def test_paired_package_has_seven_exact_public_members_and_complete_hashes():
+    outputs = builder.outputs()
+    package = outputs[builder.EXPORT / builder.PACKAGE]
+    record = json.loads(outputs[builder.EXPORT / 'EXPORT.json'])
+    status = json.loads((builder.STATUS / 'status.json').read_bytes())
+    original = status['original_proposal']
+    pdf_name = Path(original['PDF_path']).name
+    expected = {'START_HERE.html', pdf_name, 'status.json', 'status.txt', 'ADOPTION.json', 'README.txt', 'MANIFEST.json'}
+    assert record['sha256'] == digest(package)
+    assert record['bytes'] == len(package)
+    assert record['PDF_generated'] is False
+    assert record['original_PDF_sha256'] == PDF_SHA
+    with zipfile.ZipFile(BytesIO(package)) as archive:
+        assert len(archive.infolist()) == len(expected) == 7
+        assert set(archive.namelist()) == expected
+        assert archive.testzip() is None
+        assert archive.read(pdf_name) == (ROOT / original['PDF_path']).read_bytes()
+        assert digest(archive.read(pdf_name)) == original['PDF_sha256'] == PDF_SHA
+        assert archive.read('status.json') == (builder.STATUS / 'status.json').read_bytes()
+        assert archive.read('status.txt') == outputs[builder.STATUS / 'status.txt']
+        assert archive.read('ADOPTION.json') == outputs[builder.STATUS / 'ADOPTION.json']
+        manifest = json.loads(archive.read('MANIFEST.json'))
+        assert manifest['original_PDF_unchanged'] is True
+        assert manifest['edition'] == status['edition']
+        assert set(manifest['files']) == expected - {'MANIFEST.json'}
+        for name, identity in manifest['files'].items():
+            raw = archive.read(name)
+            assert identity == {'sha256': digest(raw), 'bytes': len(raw)}
+        for info in archive.infolist():
+            assert info.filename == Path(info.filename).name
+            assert info.date_time == (2026, 12, 5, 0, 0, 0)
+            assert info.external_attr >> 16 == 0o100644
+            if info.filename != pdf_name:
+                text = archive.read(info.filename).decode('utf-8')
+                for private_marker in ('/Users/', '/private/var/', 'BEGIN PRIVATE KEY', 'BEGIN OPENSSH PRIVATE KEY'):
+                    assert private_marker not in text
+        assert 'No private runtime data' in archive.read('README.txt').decode()
+        assert 'No Docker daemon' in status['deployment_boundary']
+        assert 'do not qualify the image' in status['deployment_boundary']
+
+        class Links(HTMLParser):
+            def __init__(self): super().__init__(); self.hrefs = []
+            def handle_starttag(self, tag, attrs):
+                if tag == 'a': self.hrefs.extend(value for key, value in attrs if key == 'href')
+
+        links = Links()
+        links.feed(archive.read('START_HERE.html').decode())
+        assert set(links.hrefs) == {pdf_name, 'status.json'}
+
+
+def test_generator_is_deterministic_and_check_preserves_all_sources():
+    first = builder.outputs()
+    assert builder.outputs() == first
+    status = json.loads((builder.STATUS / 'status.json').read_bytes())
+    originals = [ROOT / status['original_proposal']['path'], ROOT / status['original_proposal']['PDF_path']]
+    watched = set(first) | set(originals) | {builder.STATUS / 'status.json'}
+    before = {path: digest(path.read_bytes()) for path in watched}
+    result = subprocess.run([sys.executable, str(ROOT / 'docs/proposal-status/build.py'), '--check'],
+                            cwd=ROOT, capture_output=True, text=True, timeout=30)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert 'exact original PDF, six repairs, seven remaining groups' in result.stdout
+    assert {path: digest(path.read_bytes()) for path in watched} == before
+
+
+@pytest.mark.parametrize('changed', ['path', 'PDF_path'])
+def test_generator_rejects_changed_locked_source_in_disposable_copy(tmp_path, monkeypatch, changed):
+    status_raw = (builder.STATUS / 'status.json').read_bytes()
+    status = json.loads(status_raw)
+    status_root = tmp_path / builder.STATUS.relative_to(ROOT)
+    status_root.mkdir(parents=True)
+    (status_root / 'status.json').write_bytes(status_raw)
+    for key in ('path', 'PDF_path'):
+        relative = status['original_proposal'][key]
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((ROOT / relative).read_bytes() + (b'\nchanged fixture' if key == changed else b''))
+    monkeypatch.setattr(builder, 'ROOT', tmp_path)
+    monkeypatch.setattr(builder, 'STATUS', status_root)
+    monkeypatch.setattr(builder, 'EXPORT', tmp_path / 'not-written')
+    with pytest.raises(AssertionError): builder.outputs()
+    assert not builder.EXPORT.exists()
