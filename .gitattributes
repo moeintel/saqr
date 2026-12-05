@@ -5,3 +5,6 @@
 docs/governance/implementation/**/before/** -whitespace
 # Captured command logs may end with the command's final blank line.
 *.log whitespace=-blank-at-eof
+# Authored handoff PDF inputs retain PDF binary/xref bytes.
+docs/handoff/fixtures/supported-price-columns.pdf binary
+web/src/software-review/evidence/handoff/supported-price-columns.pdf binary

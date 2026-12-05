@@ -1,0 +1,100 @@
+{
+  "checked_date": "2026-12-05",
+  "status": "Local macOS clean source install and repaired native demo checked; receiving professor Mac remains unverified",
+  "base_merged_main": "40ec27a5ca94f406a2053f120f1ce59ecfcfba77",
+  "delivery_identity": "PACKAGE.json and CLEAN_INSTALL_VERIFICATION.json beside the delivered final archive identify its exact merged source,archive SHA256 and final installation checks. This source receipt does not hash its containing archive.",
+  "baseline_archive": {
+    "archive": "Saqr-software-40ec27a5.tar.gz",
+    "source_commit": "40ec27a5ca94f406a2053f120f1ce59ecfcfba77",
+    "sha256": "d14ae475fa92768d219b2ab8fc6327e1499fd124348a09d915fe37a17ab76001",
+    "source_files": 14765,
+    "bytes": 1053845264,
+    "runtime_data_included": false,
+    "GPU_deployment": "excluded"
+  },
+  "clean_install": {
+    "existing_environment_reused": false,
+    "python": "3.14.3",
+    "sqlite": "3.51.3",
+    "fts5": true,
+    "macOS": "26.3.1",
+    "architecture": "arm64",
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "verified_source_entries": 14765,
+    "optional_OCR": "PDFium installed; Tesseract 5.5.3 with English data available",
+    "runtime_requires_Git": false
+  },
+  "software_checks": {
+    "baseline_backend_full_collection": {
+      "tests": 4899,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 2
+    },
+    "initial_failures": [
+      "test_private_paths_and_no_overwrite",
+      "test_private_outputs_refuse_git_symlinks_and_overwrite",
+      "test_isolated_restore_never_overwrites_newer_usage"
+    ],
+    "reason": "Two checks require a local Git working-copy boundary and one recovery check requires an exact old backend revision. The source handoff includes a sealed backend/src predecessor archive and the verification tool checks its identity/hash before the unchanged isolated recovery rehearsal. No remote,credentials or old Git history are needed; the app requires no Git.",
+    "baseline_web_passed": 1486,
+    "new_document_review_regressions": 3,
+    "new_handoff_input_and_sealed_predecessor_checks": 5
+  },
+  "actual_app_demo": {
+    "fictional_case": "200 ergonomic task chairs",
+    "saved_comparison_total_AED": "83200.00",
+    "supported_supplier": "Fixture Supplier B",
+    "incomplete_alternatives": 2,
+    "PDF_input": "two rows:200 x410=82000;1 x1200=1200;total83200 AED",
+    "plain_text_table": "0 priced rows and HOLD; PDF geometry is not present",
+    "current_source_review_HOLD": "Retained; neither arithmetic nor a draft approves a purchase",
+    "record_reviewed_quotation": "Succeeded after clearing only the completed document form marker",
+    "unrelated_or_failed_edits": "Preserved; regression checks cover blocking and original request identity",
+    "resume": "Same fictional case,6 quotations,2 documents and1 deterministic processing record retained exactly across stop/resume",
+    "external_model_requests": 0,
+    "deterministic_accounting_records": 1,
+    "outbox_items": 0,
+    "console_errors_in_repaired_flow": 0
+  },
+  "repair": {
+    "file": "web/src/app.js",
+    "sha256": "11d033c29d88a4506acef5ed646c8923afd39aa4e029c4c88d4335697d704345",
+    "scope": "Clear only agent-document-form.dataset.unsaved after successful review and before refresh; keep failure and unrelated-draft guards."
+  },
+  "architecture_and_authority": {
+    "backend_code_configuration_migrations_unchanged": true,
+    "one_durable_case_four_roles_five_capabilities": true,
+    "shared_Model_Service_ACC_buyer_authority": true,
+    "canonical_proposals_protocols_brand_style_role_locks_unchanged": true,
+    "normal_private_workspace": "Not opened by the demo or copied into delivery; before/after private metadata checks recorded separately",
+    "GPU": "excluded",
+    "proposal_PDFs": "unchanged; new PDF is a labelled software test input only"
+  },
+  "still_missing": [
+    {
+      "priority": 1,
+      "item": "Receiving professor Mac",
+      "business_impact": "Installation and demo were checked here. The receiving Mac still needs its own dependency,doctor and browser test."
+    },
+    {
+      "priority": 2,
+      "item": "Real AI demonstration setup if required",
+      "business_impact": "The offline native demo uses no external model. A live AI presentation needs the normal app,private service credential,served revision,current source/use permission and finite native budget."
+    },
+    {
+      "priority": 3,
+      "item": "Restricted workflows and real services",
+      "business_impact": "Ordinary buyer conversation/price-analysis restrictions remain. Real mailbox/feed qualification and current rights are required before real supplier/feed operation."
+    },
+    {
+      "priority": 4,
+      "item": "Independent quality and study evidence",
+      "business_impact": "Offer/reply accuracy,buying benefit and frozen-study results are unestablished. Complete code/data/model binding,including role JSON,and real independent reviewers are still required."
+    }
+  ],
+  "independent_accuracy_established": false,
+  "faculty_acceptance": "unconfirmed",
+  "trained_model_weights_or_private_credentials": "not included"
+}

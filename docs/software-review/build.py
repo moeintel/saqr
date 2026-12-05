@@ -88,6 +88,16 @@ import re
 body=re.sub(r'<a href="(/src/software-review/evidence/[^"]+|/api/documentation/[^"]+)"(?! target=)',r'<a href="\1" target="_blank" rel="noopener"',body)
 assert not any(value in body for value in ['file://','/Users/','/private/','/tmp/'])
 files={OUT/'report.css':(HERE/'report.css').read_text(),OUT/'report.html':body+'\n',OUT/'evidence/review-data.json':json.dumps(D,ensure_ascii=False,indent=2)+'\n'}
+# Portable handoff projections share the existing read-only static reader tree.
+files[OUT/'evidence/start-guide.txt']=(ROOT/'docs/handoff/README.txt').read_text()
+files[OUT/'evidence/handoff-verification.json']=(ROOT/'docs/handoff/VERIFICATION.json').read_text()
+for filename in ['supported-price-columns.pdf','fictional-quotation.txt']:
+ source=ROOT/'docs/handoff/fixtures'/filename
+ destination=OUT/'evidence/handoff'/filename
+ if '--check' in __import__('sys').argv:
+  assert destination.read_bytes()==source.read_bytes(),str(destination)+' differs from handoff input'
+ else:
+  destination.parent.mkdir(parents=True,exist_ok=True);destination.write_bytes(source.read_bytes())
 parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
 for path,text in files.items():
  if args.check:

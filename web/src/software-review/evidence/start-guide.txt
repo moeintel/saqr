@@ -1,68 +1,114 @@
-SAQR — PROFESSOR SOFTWARE HANDOFF
-3 December 2026
+SAQR — PROFESSOR HANDOFF FOR macOS
+5 December 2026
 
-1. INSTALL THE EXACT SOURCE PACKAGE
-Extract the archive into a new folder. Keep HANDOFF_MANIFEST.json with it.
-Install uv, Python >=3.12 with SQLite >=3.51.3 and FTS5. Node is needed for web checks.
-From the extracted Saqr/backend directory:
+1. INSTALL AND VERIFY THE DELIVERED SOURCE
+Use the archive beside PACKAGE.json, SHA256SUMS and the handoff verification receipt.
+PACKAGE.json names its exact merged source commit and SHA-256. Earlier archives retain
+their own dates; do not substitute the 3 December archive for this delivery.
+Extract into a new folder. Keep HANDOFF_MANIFEST.json at the extracted Saqr root.
+This is the full source distribution: application, locked reference assets, tests,
+configuration examples and guides. Install its dependencies before first use.
+
+Prerequisites: uv; Python >=3.12 whose actual SQLite binding is >=3.51.3 with FTS5.
+Node/npm and Git are needed only for the optional full software checks below.
+The clean macOS check used Python 3.14.3, SQLite 3.51.3 and Tesseract 5.5.3. A Python
+version alone does not guarantee the SQLite requirement. Use the official installation
+links in index.html. No package command installs a global runtime or changes a private store.
+
+In Terminal, change to the extracted Saqr/backend folder, then run:
 
 uv sync --all-extras --frozen
-uv run saqr-demo --doctor
-uv run saqr-demo --workspace "$HOME/Saqr-professor-demo" --port 4314 --resume
+uv run --frozen saqr-demo --doctor
+uv run --frozen saqr-demo --workspace "$HOME/Saqr-professor-demo" --port 4314 --resume
 
-The command prints the local URL and preserves the demonstration folder on exit.
-Ctrl+C closes the demo. Reusing the same explicit --resume command checks prior owner
-exit and native recovery state before reopening this fictional workspace. Existing
-private buyer stores are refused. Port 4310 and the normal buyer app are untouched.
+Doctor must report packaged_release:true, the receipt's source_commit and verified_files.
+It also checks SQLite/FTS5 and reports local OCR availability. If SQLite fails, select a
+compatible Python with uv sync --python /full/path/to/python3 --all-extras --frozen,
+then rerun doctor. The OCR extra installs PDFium; Tesseract and English data are separate
+system dependencies. Missing OCR does not prevent the readable-text/PDF-table demo.
+Dependencies may need Internet during installation. The fictional demo uses no external
+AI, collection or supplier delivery. Model weights and private credentials are supplied
+separately only when configuring the normal application under its existing controls.
 
-2. DEMONSTRATE THE EXISTING BUYER WORKFLOW
-The initial case is clearly labelled development replay: 200 ergonomic task chairs.
-Inspect the confirmed quantity, delivery and EN 1335 requirements, suppliers, original
-source/evidence, revised offers and open conditions. Open Commercial Intelligence,
-then the Decision view. Refresh the comparison: the supported fixture offer is
-AED 83,200; an unsupported/incomplete offer remains excluded. The buyer decides.
-Use fictional readable documents to exercise no-AI offer review; it makes no provider
-request. The demo has no external AI or collection and cannot deliver supplier messages.
-The visible banner and Model not configured state identify this limitation.
+Open the URL printed by the launcher. It opens a fictional 200-chair sourcing case.
+Ctrl+C stops the demo; wait for it to exit. The same explicit --resume command reopens
+that demonstration with its history and native owner-exit/recovery checks. Never point
+it at your private buyer store. An occupied port or a non-demo folder is refused.
+Keep the normal buyer app's port 4310 and saved workspace separate.
 
-For actual language processing, install/configure the normal authenticated source
-application using backend/README.md and docs/runbook.md. A service address/model and
-private credential, current exact-source/use/receiver consent and a finite case budget
-are required. The source archive includes configuration examples, no credentials or
-model weights. No GPU is required for the local web/API demonstration.
+2. SHOW THE BUYING DECISION, THEN THE QUOTATION READER
+A. In Commercial Intelligence choose Open decision. Choose Refresh comparison and wait
+   until Working finishes. Fixture Supplier B has the supported AED 83,200.00 total;
+   the two incomplete alternatives stay not comparable. Inspect their exact open terms,
+   source links, mandatory conditions and the visible buyer-approval boundary. The wide
+   comparison table scrolls horizontally; its last column remains part of the record.
+B. Choose Upload and review commercial offers, then Review an offer. Select Fixture
+   Supplier B, upload docs/handoff/fixtures/supported-price-columns.pdf and choose
+   Deterministic fallback — no AI call. Choose Review offer. Expect two priced lines:
+   200 x 410.00 = 82,000.00 AED; 1 x 1,200.00 = 1,200.00 AED; total 83,200.00 AED.
+   The original-source review and unresolved terms remain HOLD. Correct arithmetic does
+   not approve an offer. Open the original and inspect every retained clause.
+C. Add a review note and choose Record reviewed quotation. The quotation is recorded
+   once with its source and unresolved questions. It creates no award, purchase or
+   supplier message. A completed review no longer leaves a phantom unsaved form that
+   blocks this action. Failed/uncertain requests retain their original draft and key.
+D. Optional failure example: use fictional-quotation.txt. A plain-text table has no PDF
+   column geometry, so this fallback returns zero priced rows and HOLD. This is a
+   disclosed format limit, not successful extraction. Start a new review and confirm
+   deliberately before changing retained inputs; earlier attempts stay in history.
+E. Open Software review above Capstone. Read Purpose & evidence and Before submission.
+   Visit Fall 2026 Project for the adopted proposal and 3 December status successor.
+   New documents/revisions stale earlier comparisons; refresh and complete current source
+   review before relying on them. A newly read draft need not be decision-ready.
 
-3. CHECK SCANNED DOCUMENTS
-The document-ocr extra installs the PDFium renderer. Local Tesseract plus English data
-is a separate system dependency: follow the official installation link below. Doctor
-reports its availability; startup and queries never download OCR/model artifacts.
-Image-only English PDF pages are processed locally with word positions and confidence.
-Limits: twenty OCR pages, twelve million pixels per page, eighty million pixels per
-file and a sixty-second OCR budget. Limits fail explicitly, without partial acceptance.
-Confidence is not proof of correct text. Before its money is used, include the OCR
-source in the case input manifest and complete the existing original-document/text
-review for every selected segment. Case/source changes invalidate that review.
-Mixed image/text layouts, handwriting and arbitrary scans are not independently
-qualified. An unreadable page needs a readable source; no guessed price or currency.
+These two authored input files are software test fixtures, not independently labelled
+research data or real supplier quotations. The PDF is a test input, not a revised proposal
+or presentation export. This demo proves the checked software path, not AI accuracy.
 
-4. READ THE UPDATED PROPOSAL PACKAGE AND EVIDENCE
-Read docs/reference/fall-2026-software-status-2026-12-03/index.html together with the
-preserved v0.10 proposal. The successor records F47/F48/F50, offer/reply review, finite
-buyer-mandated conversations/negotiation, optional controlled SMTP/IMAP, reviewed flat
-JSON/CSV benchmarks and exact comparable historical analysis. The original architecture,
-research methods, seven annexes and PDF/readers stay exact.
-Software tests, the fictional demo and developer source checks do not establish
-independent human-labelled accuracy, real buying benefit or completed research.
-See ACCURACY_REVIEW.json and the unchanged evaluations/nlp/protocol.json.
+3. WHAT IS STILL NEEDED FOR A REAL AI DEMONSTRATION
+The fictional launcher deliberately has no external model, collection or supplier delivery.
+AI needs setup is expected. Use the separate normal authenticated application described
+in backend/README.md and docs/runbook.md if the professor requires real language processing.
+That requires a reachable compatible service and exact served revision, a private credential,
+current exact-source/use/receiving-service permissions and a finite native budget.
+The ordinary buyer profile also restricts finite conversations and new price analysis;
+review that setup explicitly if those paths are part of the presentation. Do not change
+roles, source rights, deadlines, accounting or buyer authority to bypass a restriction.
+A real mailbox/feed service and real supplier outcomes have not been qualified.
+GPU deployment is excluded from this handoff; no GPU is required for the local demo.
 
-VERIFICATION
-cd backend && uv run pytest
-cd ../web && npm run check && npm test && npm run build
-uv run python ../docs/journey-map/build.py --check
+4. REPORT THE REMAINING EVIDENCE HONESTLY
+The clean install and actual-app tests were performed on the preparer's macOS machine.
+The receiving professor's Mac still needs its own doctor/start check and demonstration.
+Independent offer/reply accuracy, buying benefit and frozen research results remain open.
+The known three quotations and authored fixtures are development checks. They do not
+complete the separate proposed six-unseen pilot or sixty-unseen main comparison.
+The frozen academic studies retain their own approved data, metrics and custody rules.
+Name real independent reviewers; AI self-checks cannot be passed off as human review.
+Complete the study code/data/served-model binding, including agent_roles.json, before
+running that study. Faculty acceptance is unconfirmed. Read ACCURACY_REVIEW.json.
+OCR remains bounded English image-only scan reading with full original/text review;
+arbitrary layouts, mixed pages and handwriting are not independently qualified.
 
-GPU deployment and real supplier delivery remain excluded from this demonstration
-and verification. The implemented conversation/negotiation loop was checked separately
-with fictional native cases, replay Model Service and sandbox/injected transports.
-To exercise it in the normal authenticated app, follow the finite mandate, account,
-source/use and AI processing controls in docs/runbook.md. A real mail service and real
-benchmark feeds have not been qualified; tests establish no supplier outcome or saving.
-Do not include .env, private stores, credentials or mailbox contents in a submission.
+5. OPTIONAL DEVELOPER CHECKS — USE A SEPARATE EXTRACTED TEST COPY
+The source archive does not contain Git metadata. One regression checks the boundary
+around Git working copies; create a new empty local Git repository in this test copy
+before running the full suite. No remote, credentials or Git history are needed.
+The recovery verification tool automatically uses the included hash-checked frozen
+backend predecessor when HANDOFF_MANIFEST.json is present. Its recovery method is unchanged.
+From the extracted Saqr root:
+
+git init -q
+cd web
+npm run check
+npm test
+npm run build
+cd ../backend
+uv run --frozen pytest
+uv run --frozen python ../docs/software-review/build.py --check
+uv run --frozen python ../docs/journey-map/build.py --check
+
+Build the web assets before backend tests: some tests check the dist tree as well as src.
+The app and doctor work without Git; test initialization is not a runtime step.
+The archive manifest, not this empty repository's HEAD, identifies the delivered source.
+Keep private cases, mailbox contents, .env, keys, usage stores and backups out of submission.

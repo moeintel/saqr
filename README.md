@@ -31,7 +31,7 @@ Current native state and explicit bounded approval govern operation. Follow the 
 The native **Software review** tab sits directly above Capstone. It compares all 32 locked decisions with code and the adopted proposal/status, explains the business effect and next action, and preserves the original quotation-evaluation purpose. It is dated evidence, not a live readiness or accuracy claim. [Maintained sources and evidence boundaries](docs/software-review/README.md).
 
 
-Use the [clean-package start guide](docs/handoff/index.html) for a fresh fictional demonstration on loopback port 4314. It does not open the normal private store or call an external model. The same guide explains ordinary model configuration and the source/review limits. Build the source package from an exact commit with `python scripts/build_handoff.py --output /absolute/output-folder`.
+Use the [clean-package start guide](docs/handoff/index.html) for a fresh fictional demonstration on loopback port 4314. It does not open the normal private store or call an external model. The same guide explains ordinary model configuration and the source/review limits. The current macOS guide includes the checked document-review flow, explicit HOLD examples and optional recovery-test source prerequisites. Use the exact delivered archive and its accompanying PACKAGE.json/verification receipt. To rebuild, select the verified merged commit explicitly: `python scripts/build_handoff.py --ref <verified-merged-commit> --output /absolute/new-output-folder`.
 
 ## Local development
 
