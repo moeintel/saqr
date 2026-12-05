@@ -11,7 +11,9 @@ configuration examples and guides. Install its dependencies before first use.
 
 Prerequisites: uv; Python >=3.12 whose actual SQLite binding is >=3.51.3 with FTS5.
 Node/npm and Git are needed only for the optional full software checks below.
-The clean macOS check used Python 3.14.3, SQLite 3.51.3 and Tesseract 5.5.3. A Python
+The clean application check used existing macOS system prerequisites: Python 3.14.3,
+SQLite 3.51.3, Tesseract 5.5.3 and Google Chrome 158.0.8127.108. Other browsers are unverified.
+The application venv and fictional store were new; this was not a fresh OS installation. A Python
 version alone does not guarantee the SQLite requirement. Use the official installation
 links in index.html. No package command installs a global runtime or changes a private store.
 

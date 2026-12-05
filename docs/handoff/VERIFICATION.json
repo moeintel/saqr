@@ -13,7 +13,6 @@
     "GPU_deployment": "excluded"
   },
   "clean_install": {
-    "existing_environment_reused": false,
     "python": "3.14.3",
     "sqlite": "3.51.3",
     "fts5": true,
@@ -23,7 +22,10 @@
     "npm": "10.9.8",
     "verified_source_entries": 14765,
     "optional_OCR": "PDFium installed; Tesseract 5.5.3 with English data available",
-    "runtime_requires_Git": false
+    "runtime_requires_Git": false,
+    "existing_application_environment_reused": false,
+    "system_prerequisites": "Existing macOS Python/SQLite/Node/Tesseract installations; fresh application venv, extracted source and fictional data. This was not a fresh operating-system VM.",
+    "browser": "Google Chrome158.0.8127.108; other browsers not verified"
   },
   "software_checks": {
     "baseline_backend_full_collection": {
@@ -96,5 +98,46 @@
   ],
   "independent_accuracy_established": false,
   "faculty_acceptance": "unconfirmed",
-  "trained_model_weights_or_private_credentials": "not included"
+  "trained_model_weights_or_private_credentials": "not included",
+  "release_candidate": {
+    "source_commit": "d8b5c6baf6c9bba3380ee28cd58ba63ccf0e4427",
+    "archive_sha256": "a83801df3df7274d0f06bdab10536a51f246fa7a9a591c165f3e5ec083c29160",
+    "verified_source_entries": 14779,
+    "backend": {
+      "tests": 4904,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 4902,
+      "coverage": "Four disjoint file partitions, all4904 collected tests, repository pytest configuration; zero failures."
+    },
+    "frontend": {
+      "passed": 1489,
+      "failed": 0,
+      "syntax": "pass",
+      "build": "pass"
+    },
+    "actual_archived_app": {
+      "comparisonHas83200": true,
+      "buyerBoundary": true,
+      "comparisonAlternatives": true,
+      "twoPDFRows": true,
+      "sourceFormCleared": true,
+      "recorded": true,
+      "alerts": [],
+      "reviewTabWorks": true,
+      "geometry": {
+        "right": 1111.5,
+        "bottom": 1105,
+        "viewport": [
+          1186,
+          1117
+        ],
+        "overflow": false
+      },
+      "errors": []
+    },
+    "source_projection_checks": "Software review and journey check passed",
+    "publication_note": "Final merged delivery has identical executable/test/fixture/configuration bytes; verification/guide metadata may be refreshed. Its exact identity and final smoke checks are recorded beside the final archive."
+  }
 }
