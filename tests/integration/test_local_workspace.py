@@ -67,9 +67,13 @@ def test_buyer_model_does_not_widen_provider_case_or_capability_access(client, m
         capability='comparison', prompt='Synthetic quotation only', response_schema={},
         case_id=case, requested_by=ACTOR)
     assert model.complete(extraction, operation_key='test-extraction') == 'native'
-    assert model.execution_blocker(case_id=case, task='commercial_review') == 'session_inputs_changed'
+    review = ModelRequest(task='commercial_review', agent='commercial_intelligence',
+        capability='comparison', prompt='Synthetic quotation only', response_schema={},
+        case_id=case, requested_by=ACTOR)
+    assert model.execution_blocker(case_id=case, task='commercial_review') is None
+    assert model.complete(review, operation_key='test-table-review') == 'native'
     assert model.execution_blocker(case_id='case_0000000000000000', task='commercial_extraction')
-    assert len(calls) == 3
+    assert len(calls) == 4
 
 
 def test_buyer_document_routes_keep_origin_ownership_and_send_boundaries(client):
@@ -160,8 +164,9 @@ def test_buyer_commercial_analysis_receives_complete_text(client, characters):
         assert len(requests) == 1
 
 
+@pytest.mark.parametrize('task', ['commercial_extraction', 'commercial_review'])
 @pytest.mark.parametrize('missing_gate', ['source_permission', 'case_budget'])
-def test_buyer_commercial_extraction_keeps_native_permission_and_budget_gates(client, monkeypatch, missing_gate):
+def test_buyer_commercial_extraction_keeps_native_permission_and_budget_gates(client, monkeypatch, missing_gate, task):
     from saqr.controls.provider_data import ProviderDataPermissions
     from saqr.model_service.providers.openai import OpenAIProvider
     enable(client)
@@ -170,12 +175,12 @@ def test_buyer_commercial_extraction_keeps_native_permission_and_budget_gates(cl
     for key in ['SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION']:
         monkeypatch.setenv(key, '1')
     model = BuyerModel(repository, OpenAIProvider(base_url='https://api.openai.com', api_key='isolated-test'))
-    request = ModelRequest(task='commercial_extraction', agent='commercial_intelligence',
+    request = ModelRequest(task=task, agent='commercial_intelligence',
         capability='comparison', case_id=case, requested_by=ACTOR,
         prompt='Synthetic quotation only', response_schema={}, max_output_tokens=100)
     if missing_gate == 'case_budget':
         ProviderDataPermissions(repository).approve(case_id=case, provider_binding=model.binding_id,
-            tasks=['commercial_extraction'], approved_by=ACTOR, terms_confirmed=True, hours=1,
+            tasks=[task], approved_by=ACTOR, terms_confirmed=True, hours=1,
             reason='Synthetic isolated test permission only; no source or live provider dispatch.')
     error = 'No current permission' if missing_gate == 'source_permission' else 'operating budget'
     with pytest.raises(ModelUnavailable, match=error) as failure:

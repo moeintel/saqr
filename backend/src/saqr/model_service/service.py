@@ -55,6 +55,7 @@ class ModelResponse:
     cached_input_units: int | None = None
     provider_total_units: int | None = None
     reasoning_accounting_anomaly: bool = False
+    publication_permission: dict[str, str] | None = None
 
 
 class ModelUnavailable(RuntimeError):
@@ -395,7 +396,9 @@ class AccountedModelService:
             # token counts still retain the full rolling allowance reservation.
             runtime.finish(operation,state='completed',units=actual)
             if span:end_span(self.repository,span)
-            return response
+            return replace(response, publication_permission={
+                'id':permission['id'], 'source_digest':permission['source_digest'],
+                'provider_binding':self.binding_id, 'task':request.task})
         except BaseException as exc:
             data=dict(getattr(exc,'attribution',{}))
             if response is not None:
@@ -480,6 +483,8 @@ class AccountedModelService:
                 response = self._provider._complete(request, capture_usage=capture)
             else:
                 response = self._provider.complete(request)
+            # Only the shared native permission check can attest publication.
+            response = replace(response, publication_permission=None)
             if not captured:
                 capture(model_attribution(response))
         except Exception as exc:
@@ -671,6 +676,7 @@ def model_attribution(response: ModelResponse) -> dict[str, Any]:
         "cached_input_units": response.cached_input_units,
         "provider_total_units": response.provider_total_units,
         "reasoning_accounting_anomaly": response.reasoning_accounting_anomaly,
+        **({'publication_permission':dict(response.publication_permission)} if response.publication_permission is not None else {}),
         "label": "Development replay"
         if response.provider == "development_replay"
         else "Powered by K2"

@@ -141,7 +141,9 @@ class OpenAIProvider(OpenAICompatibleProvider):
         research_review = request.task == 'research_review' and request.prompt_version in KEYED_RESEARCH_REVIEW_VERSIONS
         research_draft = request.task == 'research_plan' and request.prompt_version in FLAT_RESEARCH_DRAFT_VERSIONS
         commercial_selection = request.task=='commercial_extraction' and request.prompt_version=='commercial-source-selection-v1'
-        reply_selection = request.task=='clarification' and request.prompt_version=='reply-understanding-v1-source-selection'
+        reply_selection = request.task=='clarification' and request.prompt_version in {
+            'reply-understanding-v1-source-selection', 'reply-understanding-v2-buyer-context',
+            'reply-understanding-v3-buyer-requests'}
         if packet or research_intake or research_review or research_draft or commercial_selection or reply_selection:
             if packet and (request.task != 'intake' or request.capability != 'brief'):
                 raise ModelUnavailable('Strict packet output belongs to Brief intake only',attribution={'not_sent':True})

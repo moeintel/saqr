@@ -1,6 +1,6 @@
 {
-  "checked_date": "2026-12-05",
-  "source_base_main": "142d42c694622788a866c1740eeea883f3f40609",
+  "checked_date": "2026-12-06",
+  "source_base_main": "660c2ec1eec0fcdcbc4220085aca552d7ab03a70",
   "prior_evidence_main": "6f87fc851676c793d1cb0de071479471d0c319cf",
   "scope": "Current-source semantic recheck after six approved repairs and status-companion wording. Original216 reference records/70 source files,32 decisions/192 locked cells, original6f87fc85 audit and12 protected identities remain preserved. Candidate source/process checks are not exact-image, target-host or independent-quality acceptance.",
   "references": [
@@ -239,9 +239,9 @@
       "kind": "code",
       "path": "docs/implementation-status.md",
       "prior_line": 94,
-      "line": 125,
+      "line": 131,
       "expected_line": "Both methods received the identical complete page-preserving derivatives used previously: 1,809, 18,256 and 52,902 recovered characters across one, six and twenty original pages. Native page/text equality and a reversible reconstruction of all recovered text were checked. The same 30 source-anchored assistant-authored criteria were retained before dispatch. These previously inspected historical quotations remain exploratory examples outside frozen R6, not independent labels or unseen test evidence.",
-      "sha256": "1d9c9d5e217ac5668640569ac88f06c8bfe873008d236b329ac5a9d63bd432e7",
+      "sha256": "0ebfdfec1a4149b52be46461d3948ccbb8dc30a89fc95323f7234ec36a52a07c",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -272,7 +272,7 @@
       "prior_line": 1866,
       "line": 1866,
       "expected_line": "                           or a.get('reading') != b.get('reading')",
-      "sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+      "sha256": "a5d790db379a9b8524ce68eb0d6e828c4e4590fba5dbc477c8ac68d624920490",
       "source_unchanged": false,
       "current_recheck": "OR-01 completion source diff and dependency reviewed; see or01_completion_followup."
     },
@@ -775,7 +775,7 @@
       "prior_line": 15,
       "line": 15,
       "expected_line": "class ReplySelection(Selection):",
-      "sha256": "10e6e37feb204b7a3592137faedbbd482e371b87f95c81cfa09053f707f0b046",
+      "sha256": "357218a5edbc3a81186bf080094363448b5b26b3cf0d62c38ecd0c9e6e953daf",
       "source_unchanged": true
     },
     {
@@ -783,9 +783,9 @@
       "kind": "code",
       "path": "backend/src/saqr/language/extraction/reply.py",
       "prior_line": 23,
-      "line": 23,
+      "line": 24,
       "expected_line": "def assemble_reply(raw,pages,refs):",
-      "sha256": "10e6e37feb204b7a3592137faedbbd482e371b87f95c81cfa09053f707f0b046",
+      "sha256": "357218a5edbc3a81186bf080094363448b5b26b3cf0d62c38ecd0c9e6e953daf",
       "source_unchanged": true
     },
     {
@@ -793,9 +793,9 @@
       "kind": "code",
       "path": "backend/src/saqr/workflows/reply_offer.py",
       "prior_line": 44,
-      "line": 44,
+      "line": 51,
       "expected_line": "def prepare(repository,model,case_id,message_id,payload):",
-      "sha256": "96f9ef3f3c06de5e24b9c5165ba252502c3de46e08708cd54233f98e5f01df14",
+      "sha256": "853be4c4153152e33535d667e2802819a602d30fa1da25999940be3c09bdb83a",
       "source_unchanged": true
     },
     {
@@ -805,7 +805,7 @@
       "prior_line": 112,
       "line": 112,
       "expected_line": "export function populateReplyInterpretation(form, interpretation) {",
-      "sha256": "83f345443f414bed7e790b68322fd83f8f85ef79299152e39902fd09aa728321",
+      "sha256": "7a9252fa72414c74bd49424492ef6139f38f812a8e70ef6d8a5cc557d36f70b6",
       "source_unchanged": true
     },
     {
@@ -813,9 +813,9 @@
       "kind": "code",
       "path": "tests/integration/test_saved_reply_interpretation.py",
       "prior_line": 48,
-      "line": 48,
+      "line": 54,
       "expected_line": "def test_priced_revision_uses_one_engagement_call_and_only_buyer_can_record_it(tmp_path):",
-      "sha256": "565126f40ce9f2889eb496dca154c3674f8f4df1b04ca51d4b61f1723e6b6c7b",
+      "sha256": "4641ebd23c6dc939da41ad9f2780788493b50529b160d8df56cdf24b1ffcd7ff",
       "source_unchanged": true
     },
     {
@@ -1173,9 +1173,9 @@
       "kind": "code",
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "prior_line": 576,
-      "line": 576,
+      "line": 641,
       "expected_line": "def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None, retry_of=None, response_observer=None) -> tuple[CommercialOffer, dict]:",
-      "sha256": "0226f489df76402231f0f4c784d277414a82f1fc920021d3455bd5ff241c080c",
+      "sha256": "8c778aaf0440a3d765112938eef118a95eff7e5ee153f4e13be7f278f3442697",
       "source_unchanged": true
     },
     {
@@ -1193,9 +1193,9 @@
       "kind": "code",
       "path": "docs/implementation-status.md",
       "prior_line": 96,
-      "line": 127,
+      "line": 133,
       "expected_line": "Exactly three new initial `commercial-extraction-v2` calls ran in a separate comparison case, with no retry or old allowance reset. All returned terminal provider responses and reported usage, then failed native validation: Brown at quantity/unit consistency with the cited source; PlayPower at missing or duplicated complete price-row coverage; Sovereign at a reported source-currency conflict. No AI offer was published. Only the first rejection is observed; rejected full response bodies remain unavailable under the existing metadata-only receipt design, so their partial semantic accuracy and complete causes are not reconstructed.",
-      "sha256": "1d9c9d5e217ac5668640569ac88f06c8bfe873008d236b329ac5a9d63bd432e7",
+      "sha256": "0ebfdfec1a4149b52be46461d3948ccbb8dc30a89fc95323f7234ec36a52a07c",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -1204,9 +1204,9 @@
       "kind": "code",
       "path": "backend/src/saqr/language/extraction/price_tables.py",
       "prior_line": 16,
-      "line": 16,
+      "line": 128,
       "expected_line": "def explicit_price_rows(pages):",
-      "sha256": "8e42e2309e056f65eb050a961a2aa75a63c8eaa9dbe775d4739ed53dd3798d08",
+      "sha256": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
       "source_unchanged": true
     },
     {
@@ -1266,7 +1266,7 @@
       "prior_line": 1737,
       "line": 1737,
       "expected_line": "    def retained_financial_source(self, case_id, record, *, quote=None, as_of=None):",
-      "sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+      "sha256": "a5d790db379a9b8524ce68eb0d6e828c4e4590fba5dbc477c8ac68d624920490",
       "source_unchanged": false,
       "current_recheck": "OR-01 completion source diff and dependency reviewed; see or01_completion_followup."
     },
@@ -1285,9 +1285,9 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 555,
-      "line": 573,
+      "line": 583,
       "expected_line": "Comparison presentation resolves each saved row against its recorded supplier and quotation revision, including historical packages. It never combines an earlier calculated total with newer offer fields. Shared writing controls use provider-neutral AI wording; recorded generation details retain the actual provider and model. Historical byte checks retain exact old inputs separately from current behavior tests.",
-      "sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+      "sha256": "f0984b7a157a4b69a9cd9d1666016cd0957233b5fc7f04432c2aa350e1d0de6c",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -1318,7 +1318,7 @@
       "prior_line": 1829,
       "line": 1829,
       "expected_line": "    def verified_document_pages(self, case_id, document_id, *, read_timeout=10):",
-      "sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+      "sha256": "a5d790db379a9b8524ce68eb0d6e828c4e4590fba5dbc477c8ac68d624920490",
       "source_unchanged": false,
       "predecessor_expected_line": "    def verified_document_pages(self, case_id, document_id):",
       "expected_line_history": [
@@ -1336,9 +1336,9 @@
       "kind": "code",
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "prior_line": 462,
-      "line": 462,
+      "line": 526,
       "expected_line": "def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:",
-      "sha256": "0226f489df76402231f0f4c784d277414a82f1fc920021d3455bd5ff241c080c",
+      "sha256": "8c778aaf0440a3d765112938eef118a95eff7e5ee153f4e13be7f278f3442697",
       "source_unchanged": true
     },
     {
@@ -1947,9 +1947,9 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 197,
-      "line": 215,
+      "line": 225,
       "expected_line": "The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex A–1 through A–7 specifies the Production target. The CPU app, worker and SQLite own the case and execution controls. The shared Model Service targets a private Dynamo/vLLM route serving one MoVA 36B BF16 model across two same-host A100 80 GB GPUs (TP=2). [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) records the remaining integration and acceptance work.",
-      "sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+      "sha256": "f0984b7a157a4b69a9cd9d1666016cd0957233b5fc7f04432c2aa350e1d0de6c",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -1958,9 +1958,9 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 531,
-      "line": 549,
+      "line": 559,
       "expected_line": "Explicit `SAQR_MODEL_ID=gpt-6-luna` and the direct OpenAI endpoint select the temporary economical candidate; explicit `gpt-6.1-sol` remains compatible. A saved key or failed request never selects another model. Root and `/v1` endpoints normalize once. The adapter reuses the accounted bounded Model Service with Chat Completions, `max_completion_tokens`, top-level `reasoning_effort`, terminal streamed usage, `store=false` and the default service tier. It adds no hosted tools, IFM sampling fields, session routing or automatic retries. Actor/source rights, exact permissions, versions and deterministic commercial controls remain binding.",
-      "sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+      "sha256": "f0984b7a157a4b69a9cd9d1666016cd0957233b5fc7f04432c2aa350e1d0de6c",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -1971,7 +1971,7 @@
       "prior_line": 13,
       "line": 13,
       "expected_line": "MODEL_ID = 'gpt-6-luna'",
-      "sha256": "8fb88507ed0e43ad79185bad5df862c604b854e91a3f4e79f95ec77d8801c3c8",
+      "sha256": "12cfcb044b4216aa97363d6c4ad686a0469b477ec33c8bd862ef9628454434b8",
       "source_unchanged": true
     },
     {
@@ -2149,9 +2149,9 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 309,
-      "line": 327,
+      "line": 337,
       "expected_line": "`GoalRunner` is the sole case executor. `fixed_policy.py` selects the legacy deterministic workflow without owning a second queue or lease. Goal-first cases require an explicit coordination envelope in the existing `case_runs` state. It records actor, current configuration/policy, permitted work, scope, an absolute deadline, and independent decision/work-item ceilings. Existing `actions` rows retain decisions and admitted work. No new scheduler or background agent service is introduced.",
-      "sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+      "sha256": "f0984b7a157a4b69a9cd9d1666016cd0957233b5fc7f04432c2aa350e1d0de6c",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -2162,7 +2162,7 @@
       "prior_line": 14,
       "line": 14,
       "expected_line": "class ModelRequest:",
-      "sha256": "02ea579d9f29e612f97695ca7a1f10c1b97b7f32cc74a9e7c91b3950955c4108",
+      "sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf",
       "source_unchanged": true
     },
     {
@@ -2325,9 +2325,9 @@
       "id": "shared_model_service",
       "finding": "Provider interpretation remains behind shared replaceable service.",
       "path": "backend/src/saqr/model_service/service.py",
-      "line": 146,
+      "line": 147,
       "expected_line": "class AccountedModelService:",
-      "sha256": "02ea579d9f29e612f97695ca7a1f10c1b97b7f32cc74a9e7c91b3950955c4108"
+      "sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf"
     },
     {
       "id": "acc",
@@ -2351,7 +2351,7 @@
       "path": "docs/handoff/README.txt",
       "line": 23,
       "expected_line": "The application venv and fictional store were new; this was not a fresh OS installation. A Python",
-      "sha256": "fc59ed78d50ee538729429c42b8eb502c8cfc0cbb5dc902fd311ae187fb87eb9",
+      "sha256": "2f043a283a6f21ca34b33907f2ace84cb33532231a28749edd0e6bb4fe7477a4",
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     }
   ],
@@ -2478,7 +2478,7 @@
       "path": ".dockerignore",
       "line": 207,
       "expected_line": "!docs/reference/fall-2026-software-status-2026-12-05/status.json",
-      "sha256": "c35e686b3374b42143175a5816cd7a5c7a9885c9c85c8699f7a745825acee874",
+      "sha256": "2ebeab01012a16596d0bbbc89bcf0f727b0c7180c9fa9e891dce8aae82345ffa",
       "finding": "Current companion is admitted by exact path under the retained default-deny/private-data exclusions."
     },
     {
@@ -2486,23 +2486,23 @@
       "path": ".dockerignore",
       "line": 210,
       "expected_line": "!docs/exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.zip",
-      "sha256": "c35e686b3374b42143175a5816cd7a5c7a9885c9c85c8699f7a745825acee874",
+      "sha256": "2ebeab01012a16596d0bbbc89bcf0f727b0c7180c9fa9e891dce8aae82345ffa",
       "finding": "Paired reading package has exact finite context admission; no history/private tree wildcard."
     },
     {
       "id": "current-status-edition",
-      "path": "docs/reference/fall-2026-software-status-2026-12-05/status.json",
+      "path": "docs/reference/fall-2026-software-status-2026-12-06/status.json",
       "line": 2,
-      "expected_line": "  \"edition\": \"software-status-2026-12-05-v3\",",
-      "sha256": "1722bc69a48a82556c8048ea8c4bdee8151627ac6a69217d11fbc6e824f7c67c",
+      "expected_line": "  \"edition\": \"software-status-2026-12-06-v1\",",
+      "sha256": "ee07ef508c5dbd9992416a6e16bb9c34411deae96773045e3f68f9735106fd14",
       "finding": "Current status companion is separate from unchanged manuscript/PDF and frozen methods. Root readability review expanded abbreviated status labels; remaining groups and authority unchanged."
     },
     {
       "id": "current-package-original-PDF",
       "path": "docs/proposal-status/build.py",
-      "line": 49,
+      "line": 50,
       "expected_line": "    assert sha(pdf) == original['PDF_sha256'] == '87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a'",
-      "sha256": "f3bc3e9bad606b4457c14252683cd3997ec0a1a118311b43b1b80f25f190343c",
+      "sha256": "6969cf292f7b11df3be062ecc7dda15a65d475f5dacc6ce14498320d80a0353f",
       "finding": "Package generator verifies exact original Architecture r1 PDF and renders no PDF."
     },
     {
@@ -2510,7 +2510,7 @@
       "path": "web/src/ai-project/project-workspace.js",
       "line": 70,
       "expected_line": "    if(section==='implementation'||section==='assignment-2')return {...proposalPackage};",
-      "sha256": "0f55aabbd98cd6580e1e5e2a3a3f1c36763674faaf36dec0d1e6b50e369d4691",
+      "sha256": "17d7241f3a1791c3a289d49e1bd952983601c729195a70b3925ddaa3fe29a64e",
       "finding": "Both primary proposal/AIP Assignment2 toolbar routes return the paired package; original PDF remains separately available."
     },
     {
@@ -2542,7 +2542,7 @@
       "path": "backend/src/saqr/storage/repository.py",
       "line": 1550,
       "expected_line": "        with self.database.read_snapshot(fresh=True, timeout=timeout):",
-      "sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+      "sha256": "a5d790db379a9b8524ce68eb0d6e828c4e4590fba5dbc477c8ac68d624920490",
       "finding": "Fresh read-permission proof accepts the explicit bound; ordinary default timeout remains10seconds."
     },
     {
@@ -2777,5 +2777,96 @@
     ],
     "current_repair_check_count": 20,
     "limits": "Source/reference synchronization only. No new experiment, exact-image, target-host or independent-quality acceptance. Read-timeout proof bounds lock waiting, not all parser/I/O time."
+  },
+  "offer_reply_checks": [
+    {
+      "id": "AI-01-local-table-task",
+      "path": "backend/src/saqr/controls/local_workspace.py",
+      "line": 13,
+      "expected_line": "                   'commercial_extraction', 'commercial_review'})",
+      "sha256": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1"
+    },
+    {
+      "id": "AI-02-exact-saved-reply",
+      "path": "backend/src/saqr/model_service/local_workspace.py",
+      "line": 11,
+      "expected_line": "    def _saved_reply_review(self, request, operation_key):",
+      "sha256": "d93455fe8ba7b03f400b809027cd8d9b9b0208765ef5a1c0cc568482f2efa3e8"
+    },
+    {
+      "id": "AI-02-buyer-context",
+      "path": "backend/src/saqr/language/extraction/reply.py",
+      "line": 90,
+      "expected_line": "            'buyer_requirements':requirements or [],'open_buyer_questions':buyer_questions or []}),",
+      "sha256": "357218a5edbc3a81186bf080094363448b5b26b3cf0d62c38ecd0c9e6e953daf"
+    },
+    {
+      "id": "AI-03-trusted-original-permission",
+      "path": "backend/src/saqr/model_service/service.py",
+      "line": 399,
+      "expected_line": "            return replace(response, publication_permission={",
+      "sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf"
+    },
+    {
+      "id": "AI-03-final-publication",
+      "path": "backend/src/saqr/controls/provider_data.py",
+      "line": 47,
+      "expected_line": "    def require_publication(self, case_id, model, attribution, *, tasks):",
+      "sha256": "a1964844209dbb6e050aaf1abf565f77cb8269d51af510ab00b0c7a325b7e643"
+    },
+    {
+      "id": "OR-03-native-identifiers",
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "line": 49,
+      "expected_line": "def price_field_text(line):",
+      "sha256": "8c778aaf0440a3d765112938eef118a95eff7e5ee153f4e13be7f278f3442697"
+    },
+    {
+      "id": "OR-04-frames",
+      "path": "backend/src/saqr/language/extraction/price_tables.py",
+      "line": 17,
+      "expected_line": "def _framed_lines(page, entries):",
+      "sha256": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9"
+    },
+    {
+      "id": "OR-04-unclassified-context",
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "line": 819,
+      "expected_line": "def _retain_source_context(conditions, pages, sources):",
+      "sha256": "8c778aaf0440a3d765112938eef118a95eff7e5ee153f4e13be7f278f3442697"
+    },
+    {
+      "id": "r23-existing-case-invalidation",
+      "path": "backend/src/saqr/storage/repository.py",
+      "line": 2464,
+      "expected_line": "            inputs['commercial_controls_revision'] = '2026-12-06-offer-reply-source-frames-r23'",
+      "sha256": "a5d790db379a9b8524ce68eb0d6e828c4e4590fba5dbc477c8ac68d624920490"
+    },
+    {
+      "id": "AI-04-exact-source-question-version",
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "line": 18,
+      "expected_line": "REVIEW_VERSION = 'commercial-review-v4-exact-source-questions'",
+      "sha256": "8c778aaf0440a3d765112938eef118a95eff7e5ee153f4e13be7f278f3442697"
+    },
+    {
+      "id": "AI-02-buyer-request-direction",
+      "path": "backend/src/saqr/language/extraction/reply.py",
+      "line": 19,
+      "expected_line": "    buyer_requests:list[ConditionSelection]=Field(max_length=30)",
+      "sha256": "357218a5edbc3a81186bf080094363448b5b26b3cf0d62c38ecd0c9e6e953daf"
+    },
+    {
+      "id": "AI-05-advisory-currentness",
+      "path": "backend/src/saqr/workflows/agent_documents.py",
+      "line": 66,
+      "expected_line": "            pages = context['pages'] if context else repository.verified_document_pages(case_id, row['document_id'])",
+      "sha256": "94d01cfa1bbe4be73cf87aefb74ce5109f6a8f757608c99aa5702e5c1571928f"
+    }
+  ],
+  "offer_reply_followup": {
+    "scope": "Priority1 source reading, exact local task admission, complete-source questions and original-permission final-save checks; same locked architecture.",
+    "receipt": "web/src/software-review/evidence/offer-reply-verification.json",
+    "source_status": "Verified source candidate; separate main merge and running-app receipts follow."
   }
 }

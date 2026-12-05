@@ -60,12 +60,18 @@ def prepare():
     assert len(review['stale_references_reviewed']) == len({r['path'] for r in review['stale_references_reviewed']}) == 22
     for row in review['stale_references_reviewed']:
         assert digest(ROOT / row['path']) == row['successor_source_sha256'], 'Review stale: ' + row['path']
+        lines=(ROOT/row['path']).read_text().splitlines()
+        for ref in row['reviewed_functions']:
+            assert 'def '+ref['function']+'(' in lines[ref['line']-1], 'Reviewed function moved: '+row['path']
     for row in review['new_implementation_sources_reviewed']:
         assert digest(ROOT / row['path']) == row['sha256'], 'Review stale: ' + row['path']
         lines=(ROOT/row['path']).read_text().splitlines()
         assert row['decision']
         for ref in row['reviewed_functions']:
             assert 'def '+ref['function']+'(' in lines[ref['line']-1], 'Reviewed function moved: '+row['path']
+    followup_sources=review.get('offer_reply_understanding_followup',{}).get('sources',[])
+    for row in followup_sources:
+        assert digest(ROOT / row['path']) == row['sha256'], 'Offer/reply review stale: ' + row['path']
     current_headings = set((ROOT / proposal['sourcePath']).read_text(encoding='utf-8').splitlines())
     lock = json.loads((ROOT / MASTER_LOCK).read_text(encoding='utf-8'))
     roles = json.loads((ROOT / ROLE_CONTRACT).read_text(encoding='utf-8'))
@@ -93,6 +99,7 @@ def prepare():
     # A portable verification copy needs every dependency checked above.
     paths.update(row['path'] for row in review['stale_references_reviewed'])
     paths.update(row['path'] for row in review['new_implementation_sources_reviewed'])
+    paths.update(row['path'] for row in followup_sources)
     paths.update(STATUS_UPDATE+'/'+name for name in ('status.json','status.txt','index.html','ADOPTION.json'))
     for node in list(data['nodes'].values()) + data['contracts'] + data['crosswalk']:
         paths.update(node['sources'])

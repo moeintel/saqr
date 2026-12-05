@@ -44,6 +44,29 @@ class ProviderDataPermissions:
     def __init__(self, repository):
         self.repository=repository;self.database=repository.database
 
+    def require_publication(self, case_id, model, attribution, *, tasks):
+        """Recheck the actual dispatch permission under the caller's writer lock."""
+        from saqr.model_service.service import accounted_model, ModelRequest
+        service=accounted_model(model,self.repository)
+        if service.kind!='live':return
+        if (attribution.get('provider')=='deterministic_table_extraction'
+                and attribution.get('fact_method')=='explicit_table' and not attribution.get('attempt_id')):
+            return  # Only native fallback facts are being published.
+        proof=attribution.get('publication_permission')
+        if (not isinstance(proof,dict) or set(proof)!={'id','source_digest','provider_binding','task'}
+                or any(not isinstance(value,str) or not value for value in proof.values())
+                or proof['provider_binding']!=service.binding_id or proof['task'] not in tasks):
+            raise PermissionError('The original model-processing permission is unavailable for publication')
+        attempt=self.database.fetch_one('SELECT case_id,task,origin FROM model_calls WHERE id=?',
+                                       (attribution.get('attempt_id'),))
+        if (not attempt or attempt['case_id']!=case_id or attempt['task']!=proof['task']
+                or attempt['origin']!='case_assistance'):
+            raise PermissionError('The model reply does not match its native case and task')
+        current=self.require(ModelRequest(proof['task'],'',{},case_id=case_id),service.binding_id,
+                             approval_id=proof['id'])
+        if current!={'id':proof['id'],'source_digest':proof['source_digest']}:
+            raise PermissionError('The original model-processing permission changed before publication')
+
     def approve(self, *, case_id, provider_binding, tasks, approved_by, reason, hours=24, terms_confirmed=False,
                 expected_source_digest=None, expected_provider_binding=None, _connection=None):
         access=AccessService(self.database);principal=access.get_principal(approved_by)

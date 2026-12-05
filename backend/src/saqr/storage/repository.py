@@ -2461,7 +2461,7 @@ class CaseRepository:
             inputs['generic_financial_evidence'] = json_digest([e for e in evidence
                 if e['claim_type'] == 'commercial_benchmark' or e['claim_key'] in cost_keys])
         if any(quote.get('commercial') for quote in quotes):
-            inputs['commercial_controls_revision'] = '2026-12-01-reviewed-ocr-and-price-columns-r22'
+            inputs['commercial_controls_revision'] = '2026-12-06-offer-reply-source-frames-r23'
             inputs['quotation_source_contexts'] = json_digest(self.financial_source_contexts(case_id, as_of=as_of))
             inputs['quotation_payloads'] = json_digest(quotes)
         # Never revive old work when an amendment restores the same authority values.

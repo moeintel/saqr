@@ -10,7 +10,7 @@ TEXT='We cannot meet the requested delivery date.\nWe can deliver in 20 days ins
 def data(kind='counteroffer'):
     pages=[{'page':1,'text':TEXT,'rows':[]}]
     return pages,catalogue(pages),{'kind':kind,'basis':{'first':0,'last':1},'changed_terms':[{'category':'delivery','first':1,'last':1}],
-        'questions':[{'source':1,'dimension':'terms','question':'Can you confirm the exact delivery date?'}],'offer':None}
+        'buyer_requests':[],'questions':[{'source':1,'dimension':'terms','question':'Can you confirm the exact delivery date?'}],'offer':None}
 
 @pytest.mark.parametrize('kind',['acknowledgement','decline','clarification','quotation','revised_offer','counteroffer','other'])
 def test_every_reply_kind_is_advisory_and_copies_source_terms_without_scalar_inference(kind):
@@ -43,7 +43,7 @@ def test_priced_counteroffer_copies_native_numbers_but_still_grants_no_action():
     packet={'lines':[dict(source=1,description_source=None,description_cell=None,parent_source=None,quantity=0,duration=None,rate=1,total=2)],
         'conditions':[],'subtotal_source':2,'total_source':3,'observations':[]}
     raw={'kind':'counteroffer','basis':{'first':0,'last':1},'changed_terms':[{'category':'price','first':1,'last':1}],
-        'questions':[],'offer':packet}
+        'buyer_requests':[],'questions':[],'offer':packet}
     interpretation,offer=assemble_reply(raw,pages,refs)
     assert offer.lines[0].quantity=='2' and offer.lines[0].unit_rate=='100' and offer.quoted_grand_total=='200'
     assert interpretation['status']=='buyer_review_required'

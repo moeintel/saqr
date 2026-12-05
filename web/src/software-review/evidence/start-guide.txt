@@ -1,5 +1,5 @@
 SAQR — PROFESSOR HANDOFF FOR macOS
-5 December 2026
+6 December 2026
 
 1. INSTALL AND VERIFY THE DELIVERED SOURCE
 Use the archive beside PACKAGE.json, SHA256SUMS and the handoff verification receipt.
@@ -10,8 +10,8 @@ Extract into a new folder. Keep HANDOFF_MANIFEST.json at the extracted Saqr root
 This is the full source distribution: application, locked reference assets, tests,
 configuration examples and guides. Install its dependencies before first use.
 
-The 5 December v3 status companion records six repaired source controls, seven remaining
-groups and 17 delivery/evaluation areas. Read it with the preserved v0.10 / Architecture r1
+The 6 December status companion records current offer/reply source work, retained repairs,
+seven remaining groups and 17 delivery/evaluation areas. Read it with the preserved v0.10 / Architecture r1
 proposal. The proposal-and-current-status ZIP is a reading package containing the exact
 existing PDF plus companion; use the separate full source archive for installation.
 It creates no new PDF, manuscript revision, research result or operating permission.
@@ -66,7 +66,7 @@ D. Optional failure example: use fictional-quotation.txt. A plain-text table has
    disclosed format limit, not successful extraction. Start a new review and confirm
    deliberately before changing retained inputs; earlier attempts stay in history.
 E. Open Software review above Capstone. Read Purpose & evidence and Before submission.
-   Visit Fall 2026 Project for the preserved proposal and 5 December v3 status companion.
+   Visit Fall 2026 Project for the preserved proposal and 6 December status companion.
    New documents/revisions stale earlier comparisons; refresh and complete current source
    review before relying on them. A newly read draft need not be decision-ready.
 
@@ -80,10 +80,11 @@ AI needs setup is expected. Use the separate normal authenticated application de
 in backend/README.md and docs/runbook.md if the professor requires real language processing.
 That requires a reachable compatible service and exact served revision, a private credential,
 current exact-source/use/receiving-service permissions and a finite native budget.
-The retained ordinary buyer profile blocks finite Engagement run creation, the
-clarification model task and new price analysis. Existing history lookup is separate;
-review that bounded setup explicitly if those paths are part of the presentation. Do not change
-roles, source rights, deadlines, accounting or buyer authority to bypass a restriction.
+The ordinary buyer profile admits uploaded-table commercial review and only the exact
+current pending native saved-reply interpretation. General clarification inference, finite
+Engagement runs, supplier sending and new price analysis remain blocked. Current exact
+processing permission and finite budget still apply. Existing history lookup is separate.
+Do not change roles, source rights, deadlines, accounting or buyer authority to bypass a restriction.
 A real mailbox/feed service and real supplier outcomes have not been qualified.
 GPU deployment is excluded from this handoff; no GPU is required for the local demo.
 
