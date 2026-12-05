@@ -2,7 +2,7 @@
   "version": 1,
   "recorded_on": "2026-12-06",
   "sprint_id": "priority-1-offer-reply-understanding",
-  "status": "IN PROGRESS",
+  "status": "MERGED AND LOCALLY ACTIVE · QUALITY OPEN",
   "source_base_main": "660c2ec1eec0fcdcbc4220085aca552d7ab03a70",
   "record_role": "Source scope and lineage pointer; the existing external programme ledger owns the single done/remaining checklist. This receipt is not another sprint plan.",
   "external_programme_lineage": {
@@ -11,7 +11,7 @@
     "edition": "editions/2026-12-06-priority-1-offer-reply-understanding-v1",
     "ledger": "final-programme-ledgers/master-completion-ledger.json",
     "sprint_pointer": "/sprints/0",
-    "ledger_sha256_at_receipt": "d4594fc1e15724b02d2bb9f72ea40b74a28f337d34b28ed2924e7850194982e1",
+    "ledger_sha256_at_receipt": "35fc97432bd8b2601e72f0c2d1e3693c74d784ced94f6755d23a0552436c83f2",
     "closed_predecessor_edition": "editions/2026-11-26-final-refactor-Git-closeout-v1",
     "closed_predecessor_ledger_sha256": "f85d59fda5ba94a11264735a359818893489d5b1534fb84c66a40ebc35cf24ea",
     "preservation": "PRESERVATION.json; before-START_HERE.txt; historical-baseline/; before-repository/"
@@ -33,7 +33,7 @@
     "No dirty Desktop repository/runtime store, credentials, private cases, mailbox contents or held-out study content in these records."
   ],
   "verification": {
-    "status": "SOFTWARE CHECKED; MERGE AND ACTIVATION PENDING",
+    "status": "MERGED AND LOCALLY ACTIVE · QUALITY OPEN",
     "results": [
       {
         "backend_unique_passes": 5101,
@@ -41,11 +41,33 @@
         "metadata_repair_rechecked": true,
         "frontend_passes": 1495,
         "frontend_check_and_build": "passed",
-        "document_projection_checks": 37
+        "document_projection_checks": 37,
+        "final_document_projection_checks": 42
       }
     ],
-    "merge": null,
-    "activation": null,
+    "merge": {
+      "PR": "https://github.com/moeintel/saqr/pull/189",
+      "implementation_main": "a652fefecbeb40f9bc070275dd4caecb355745e6",
+      "verified": true
+    },
+    "activation": {
+      "same_workspace_and_private_profile": true,
+      "prior_owner_exit_proven": true,
+      "consistent_backup_and_isolated_restore_verified": true,
+      "all_case_permission_deadline_usage_tables_exact": true,
+      "all_original_files_exact": 372,
+      "runtime_policy_exact": true,
+      "all_original_audit_rows_retained": true,
+      "migrations_unchanged": true,
+      "integrity": "ok",
+      "foreign_keys": 0,
+      "ready": true,
+      "runtime_state": "accepting",
+      "external_model_calls": 0,
+      "supplier_actions": 0,
+      "allowance_or_deadline_changes": 0,
+      "architecture_changed": false
+    },
     "independent_accuracy": "NOT ESTABLISHED",
     "paid_comparison": {
       "rounds": 2,
@@ -63,18 +85,18 @@
   "checklist_projection": {
     "source_pointer": "/sprints/0",
     "done": [
-      "Implemented source-bound local offer/reply review, confirmed buyer context, buyer-request separation and fresh-version review without rewriting saved history.",
-      "Repaired item identifiers, wrapped item/package descriptions and complete bounded payment/source text; preserved deterministic money, financial HOLD and buyer authority.",
-      "Closed final-save original-permission checks; completed two actual native-app AI/fallback development rounds, retaining all 12 calls and AED 0.14959215 in configured-rate charges.",
-      "Completed current-source software checks: 5,101 unique backend passes and two optional skips (one metadata failure corrected and rechecked); 1,495 frontend passes, check/build and document alignment checks."
+      "Repaired source-bound local offer/reply review, item/package/source reading, buyer-request separation and final original-permission publication checks.",
+      "Completed two native-app AI/fallback development rounds: all 12 calls and AED 0.14959215 retained, zero retries, six correction drafts current, financial HOLD preserved.",
+      "Passed 5,101 unique backend tests with two optional skips, 1,495 frontend tests, syntax/build and final document checks; audited all 32 review topics and protected sources.",
+      "Merged PR189 and safely activated its exact application source. Verified restricted backup/restore, all saved case/permission/deadline/usage tables and all 372 original files; synchronized the current proposal/status, Saqr Agents and Software review."
     ],
     "remaining": [
-      "Merge the tested source into main and safely update the running app; verify all saved case, permission, deadline and usage records.",
-      "Finalize Software review, the current proposal/status package and this single sprint record with exact merge and activation receipts.",
-      "Keep OCR/original-image review, question-premise checks and complete-reply review explicit; the known development results remain partial.",
-      "Complete independent unseen quality and buying-benefit evidence, receiving-Mac acceptance and separate full-project deployment/research gates."
+      "Offer/reply quality: resolve original-image OCR omissions, question-premise context and incomplete structured prerequisites; review complete originals/replies until qualified.",
+      "Independent evidence: named human reviewers and unchanged unseen pilot/main evaluation, supplier outcomes and measured buying benefit remain missing.",
+      "Submission: run doctor and the disclosed demo on the professor’s receiving Mac; use the latest source package and exact paired verification receipt.",
+      "Full project: complete separately permitted target GPU, institution/HTTPS/identity, exact-image/OCR, backup/recovery and academic study qualification."
     ],
-    "status": "IN PROGRESS",
+    "status": "MERGED AND LOCALLY ACTIVE · QUALITY OPEN",
     "role": "Portable synchronized projection of the single programme ledger; no separate authority."
   }
 }

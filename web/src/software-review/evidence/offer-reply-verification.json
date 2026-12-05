@@ -1,6 +1,6 @@
 {
   "edition": "priority-1-offer-reply-understanding-2026-12-06",
-  "state": "SOFTWARE CHECKED; MERGE AND LOCAL ACTIVATION PENDING",
+  "state": "MERGED AND LOCALLY ACTIVE · QUALITY OPEN",
   "source_base_main": "660c2ec1eec0fcdcbc4220085aca552d7ab03a70",
   "scope": "Offer/reply understanding and source/permission controls inside the locked architecture.",
   "independent_accuracy_established": false,
@@ -73,14 +73,48 @@
     "protected_sources": 12,
     "locked_architecture_changed": false,
     "original_proposal_PDF_regenerated": false,
-    "saved_data_activation": "Not yet performed; exact before/after checks will be recorded separately."
+    "saved_data_activation": "Verified after native drain/owner exit, restricted backup and isolated restore: all saved business/permission/deadline/usage tables and 372 original files exact; only expected native runtime/access metadata changed."
   },
   "source_checks": {
     "alignment_receipt": "web/src/software-review/evidence/alignment-audit.json",
-    "sprint_receipt": "docs/history/reviews/2026-12-06-offer-reply-understanding/sprint.json"
+    "sprint_receipt": "docs/history/reviews/2026-12-06-offer-reply-understanding/sprint.json",
+    "software_checks": {
+      "backend_unique_passes": 5101,
+      "backend_optional_skips": 2,
+      "metadata_failure_corrected_and_rechecked": true,
+      "frontend_passes": 1495,
+      "syntax_and_build": "passed",
+      "final_document_group_passes": 42,
+      "all_32_topics_opened": true,
+      "viewport_and_both_sidebar_modes": "passed"
+    }
   },
   "private_audit_identities": {
     "initial_audit_sha256": "36dcea023c5b23a0dc98aa906adb3c5a84a35ef865cedb3e64593d8d8b77ab7a",
-    "correction_audit_sha256": "75c95edd5000d7cdf00725a9b5873238d91a0da4843ef26bf236a4ccf086f965"
+    "correction_audit_sha256": "75c95edd5000d7cdf00725a9b5873238d91a0da4843ef26bf236a4ccf086f965",
+    "activation_sha256": "93c043dcb5dcf36755cd51d08143538e5342057ab82ee045e23023535c194dbd"
+  },
+  "implementation_merge": {
+    "PR": "https://github.com/moeintel/saqr/pull/189",
+    "implementation_main": "a652fefecbeb40f9bc070275dd4caecb355745e6",
+    "verified": true
+  },
+  "local_activation": {
+    "same_workspace_and_private_profile": true,
+    "prior_owner_exit_proven": true,
+    "consistent_backup_and_isolated_restore_verified": true,
+    "all_case_permission_deadline_usage_tables_exact": true,
+    "all_original_files_exact": 372,
+    "runtime_policy_exact": true,
+    "all_original_audit_rows_retained": true,
+    "migrations_unchanged": true,
+    "integrity": "ok",
+    "foreign_keys": 0,
+    "ready": true,
+    "runtime_state": "accepting",
+    "external_model_calls": 0,
+    "supplier_actions": 0,
+    "allowance_or_deadline_changes": 0,
+    "architecture_changed": false
   }
 }
