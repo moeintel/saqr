@@ -367,7 +367,7 @@ def test_current_guide_is_served_without_rewriting_its_historical_original(tmp_p
     assert sha256(historical.read_bytes()).hexdigest() == 'f67b23a71218a1a9215799c6859dab0f9f5862746395be30de9e093d85bbfc98'
     current = ROOT / 'web/src/agents/guide-content.js'
     assert not current.is_symlink()
-    assert b'Goal-first source implementation' in current.read_bytes()
+    assert b'The four roles provide five independently callable capabilities' in current.read_bytes()
     app = create_app(database_path=tmp_path/'fixture.db',document_path=tmp_path/'documents',
         mailbox_path=tmp_path/'mailbox',web_path=ROOT/'web'/tree)
     with TestClient(app) as client:

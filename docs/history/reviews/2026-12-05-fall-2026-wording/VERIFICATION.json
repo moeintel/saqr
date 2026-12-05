@@ -1,0 +1,131 @@
+{
+  "checked_date": "2026-12-05",
+  "source_base_main": "6da13f350615f39fad476b025c119da6baa65e61",
+  "status": "Candidate software/source and isolated actual-app checks passed; publication and normal-app preservation recorded separately after merge.",
+  "source_reference_recheck": {
+    "references": 216,
+    "unique_files": 70,
+    "reviewed_architecture_findings": 12,
+    "supporting_config_and_transport_files": 3,
+    "original_locked_cells": 192,
+    "original_word_sha256": "bee6d50e23915e1467dea62931bea253c8b53225c9de735413f463b6e72179dd",
+    "all_original_cells_exact": true,
+    "protected_source_identities": 12,
+    "audit": "web/src/software-review/evidence/alignment-audit.json"
+  },
+  "checks": {
+    "web_syntax": "pass",
+    "web_tests": {
+      "passed": 1491,
+      "failed": 0
+    },
+    "web_build": "pass",
+    "backend_relevant": {
+      "passed": 152,
+      "failed": 0,
+      "selection": [
+        "role contract",
+        "narrative role alignment",
+        "documentation routes src/dist",
+        "professor handoff",
+        "pricing history",
+        "feed and mailbox journeys",
+        "feed contract/parser",
+        "journey-map projection"
+      ]
+    },
+    "full_backend_scope": "The earlier full clean-install suite belongs to the 5 December handoff record (4902 passed, 2 existing skips). It was not repeated for this derived wording patch; current focused regression is separately stated.",
+    "software_review_projection": "pass",
+    "current_source_alignment": "pass",
+    "journey_projection_unchanged": "pass",
+    "diff_whitespace": "pass"
+  },
+  "actual_app": {
+    "environment": "Isolated loopback fictional native app; unchanged backend, no external AI or supplier transport",
+    "guide_destinations": [
+      {
+        "group": "brief",
+        "hasStatus": true,
+        "hasGaps": true,
+        "oldPromptHistory": false
+      },
+      {
+        "group": "research",
+        "hasStatus": true,
+        "hasGaps": true,
+        "oldPromptHistory": false
+      },
+      {
+        "group": "qualification",
+        "hasStatus": true,
+        "hasGaps": true,
+        "oldPromptHistory": false
+      },
+      {
+        "group": "outreach",
+        "hasStatus": true,
+        "hasGaps": true,
+        "oldPromptHistory": false
+      },
+      {
+        "group": "commercial",
+        "hasStatus": true,
+        "hasGaps": true,
+        "oldPromptHistory": false
+      },
+      {
+        "group": "team",
+        "hasStatus": true,
+        "hasGaps": true,
+        "oldPromptHistory": false
+      }
+    ],
+    "preserved_proposal": {
+      "pages": 26,
+      "sourceBlocks": 186,
+      "exact": true
+    },
+    "browser_history_research": true,
+    "document_failure_and_recovery": true,
+    "invalid_guide_fallback": "One case, four specialist roles",
+    "desktop_viewports": [
+      "1186x1117",
+      "1440x1050"
+    ],
+    "sidebar_modes": [
+      "expanded",
+      "collapsed"
+    ],
+    "no_page_horizontal_overflow": true,
+    "all_guide_panels_fit_horizontally": true,
+    "screenshots_visually_reviewed": [
+      "proposal notice + cover",
+      "all-role guide",
+      "Research status page"
+    ],
+    "browser_errors": [],
+    "case_or_external_action_writes": [],
+    "preferences_note": "One PUT to fictional demo preferences followed the sidebar resize test; no case/model/collection/outbox action was requested by this review QA."
+  },
+  "preservation_before_merge": {
+    "native_tables": 124,
+    "private_files": 368,
+    "content_equal": true,
+    "original_backend_pid_preserved": 35515
+  },
+  "still_unestablished": [
+    "Receiving professor Mac install/demo",
+    "Independent human offer/reply labels and accuracy comparison",
+    "Frozen academic study execution, full version binding and results",
+    "Real mail/feed service qualification and current permissions",
+    "Real supplier outcomes, buying benefit or realized savings",
+    "Faculty acceptance; GPU target serving/performance remains excluded"
+  ],
+  "scope_exclusions": [
+    "No backend or runtime/model/retrieval configuration change",
+    "No role, source/financial/control or buyer authority change",
+    "No canonical proposal, reader/PDF, frozen protocol, brand/style lock change",
+    "No private data copied into this evidence",
+    "No source collection, external model call, supplier dispatch, purchase, GPU deployment or PDF export"
+  ]
+}
