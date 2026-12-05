@@ -33,6 +33,7 @@ test('the portable report contains every original decision and all 192 locked ce
   const encoded='['+cells.map(row=>'['+row.map(value=>JSON.stringify(value)).join(', ')+']').join(', ')+']';
   assert.equal(createHash('sha256').update(encoded).digest('hex'),content.protected_locked_cells_sha256);
   const html=read('web/src/software-review/report.html');
+  assert.doesNotMatch(html,/href="\.\.\//,'Preview-relative links must not escape the native reader');
   assert.equal((html.match(/class="doc-page decision-doc"/g)||[]).length,32);
   assert.equal((html.match(/data-original-cell=/g)||[]).length,192);
   for(const row of data.rows){
