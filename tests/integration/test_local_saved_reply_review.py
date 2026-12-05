@@ -18,7 +18,7 @@ from test_goal_first_intake import create, enable
 
 TEXT = 'We cannot meet the requested delivery date.\nWe can deliver in 20 days instead.'
 PACKET = {'kind': 'counteroffer', 'basis': {'first': 0, 'last': 1},
-    'changed_terms': [{'category': 'delivery', 'first': 1, 'last': 1}], 'buyer_requests': [], 'questions': [], 'offer': None}
+    'changed_terms': [{'category': 'delivery', 'first': 1, 'last': 1}], 'buyer_requests': [], 'prerequisites': [], 'questions': [], 'offer': None}
 
 
 @pytest.fixture(autouse=True)

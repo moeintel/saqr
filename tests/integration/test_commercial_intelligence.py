@@ -400,14 +400,14 @@ def test_table_review_bounds_model_work_and_keeps_facts_in_code(repository):
             assert inputs['open_buyer_questions'] == ['Confirm the required buyer scope']
             source = next(item for item in inputs['source_passages'] if 'Minimum 50%' in item['excerpt'])
             return ModelResponse({'observations':[{'dimension':'terms','question':'Confirm the advance payment base?',
-                'source_id':source['source_id']}]}, 'development_replay','fixture','1',1)
+                'source_ids':[source['source_id']]}]}, 'development_replay','fixture','1',1)
     from conftest import create_case
     case=create_case(repository)
     offer_data, attribution = extract_offer(ReviewModel({}), table_pages(), case, repository=repository, operation_key='table-review', buyer_questions=['Confirm the required buyer scope'])
     assert len(offer_data.lines) == 1 and offer_data.lines[0].quantity == '170'
     assert len(offer_data.conditions) == 2 and all('Signature' not in c.text for c in offer_data.conditions)
     assert offer_data.observations[0].dimension == 'terms'
-    assert attribution['fact_method'] == 'explicit_table' and attribution['prompt_version'] == 'commercial-review-v4-exact-source-questions'
+    assert attribution['fact_method'] == 'explicit_table' and attribution['prompt_version'] == 'commercial-review-v7-current-table-context'
 
 
 def test_model_failure_and_table_fallback_have_separate_ledger_records(tmp_path):
@@ -477,7 +477,7 @@ def test_assumed_tax_base_cannot_become_supplier_stated_without_source():
 def test_review_cannot_select_a_missing_source_id(repository):
     from saqr.language.extraction.commercial import extract_offer
     model=ReplayModelService({'commercial_review':{'observations':[
-        {'dimension':'terms','question':'Confirm the fee scope?','source_id':'invented_source'}]}})
+        {'dimension':'terms','question':'Confirm the fee scope?','source_ids':['invented_source']}]}})
     with pytest.raises(ValueError,match='unknown source passage'):
         from conftest import create_case
         extract_offer(model,table_pages(),create_case(repository),repository=repository,operation_key='source-review')

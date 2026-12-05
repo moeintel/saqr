@@ -12,8 +12,8 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-06'
-EXPORT = ROOT / 'docs/exports/fall-2026-status-2026-12-06'
+STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-06-v2'
+EXPORT = ROOT / 'docs/exports/fall-2026-status-2026-12-06-v2'
 PACKAGE = 'saqr-proposal-and-current-status.zip'
 
 
@@ -55,7 +55,7 @@ def outputs():
         'scope':data['receipt_scope'],
         'source_sha256':sha(raw), 'predecessor':data['predecessor_adoption'],
         'original_proposal_sha256':original['sha256'], 'PDF_generated':False, 'faculty_acceptance':'unconfirmed'}
-    text = 'SAQR — CURRENT PROPOSAL STATUS · ' + data['date_label'] + '\n\n' + data['relationship'] + '\n\nCURRENT SOFTWARE\n' + '\n'.join('- ' + x for x in data['current_software'])
+    text = 'SAQR — CURRENT PROPOSAL STATUS · ' + data['date_label'] + '\n\n' + data['relationship'] + '\n\nVERIFICATION STATUS\n' + data['verification'] + '\n\nCURRENT SOFTWARE\n' + '\n'.join('- ' + x for x in data['current_software'])
     text += '\n\nSOURCE REPAIRS\n' + '\n'.join(r['id'] + ': ' + r['behavior'] for r in data['repairs'])
     text += '\n\nEXACT REMAINING WORK\n' + '\n\n'.join(r['title'] + '\n' + r['missing'] + '\nNext: ' + r['next_action'] for r in data['remaining_groups'])
     text += '\n\nKNOWN DEVELOPMENT LIMITATIONS\n' + '\n'.join('- '+x for x in data.get('known_development_limits', []))

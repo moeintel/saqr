@@ -1179,8 +1179,10 @@ class CaseRepository:
         )
         case['documents'] = [project_role(row) for row in case['documents']]
         case['agent_analyses'] = [self._decode_json_fields(project_role(row),'body_json','model_json') for row in self.database.fetch_all('SELECT * FROM agent_analyses WHERE case_id=? ORDER BY rowid DESC',(case_id,))]
+        from saqr.language.extraction.commercial import obsolete_commercial_review
         for analysis in case['agent_analyses']:
-            analysis['is_stale'] = analysis['context_fingerprint'] != case['context_fingerprint']
+            analysis['is_stale'] = (analysis['context_fingerprint'] != case['context_fingerprint']
+                or capability_of(analysis) == 'comparison' and obsolete_commercial_review(analysis['model']))
         from saqr.workflows.agent_conversation import conversations
         case["agent_conversations"] = conversations(self, case_id)
         case["drafts"] = [
@@ -2059,6 +2061,9 @@ class CaseRepository:
                     if CommercialOffer.model_validate(read_json(prior_quote['commercial_json'])).model_dump() != record.get('commercial'):
                         raise ValueError('This analysis was already recorded. Analyse the revised offer to create a new quotation version.')
                     return prior_quote['id'],prior_quote['revision']
+                from saqr.language.extraction.commercial import obsolete_commercial_review
+                if obsolete_commercial_review(read_json(analysis['model_json'])):
+                    raise ValueError('A current commercial review is required before recording; the earlier review and usage remain saved.')
                 if analysis['context_fingerprint'] != self.context_fingerprint(case_id):
                     raise ValueError('Case inputs changed after extraction. Analyse the current offer again.')
                 doc = connection.execute('SELECT * FROM documents WHERE id=? AND case_id=?',(analysis['document_id'],case_id)).fetchone()
@@ -2461,7 +2466,7 @@ class CaseRepository:
             inputs['generic_financial_evidence'] = json_digest([e for e in evidence
                 if e['claim_type'] == 'commercial_benchmark' or e['claim_key'] in cost_keys])
         if any(quote.get('commercial') for quote in quotes):
-            inputs['commercial_controls_revision'] = '2026-12-06-offer-reply-source-frames-r23'
+            inputs['commercial_controls_revision'] = '2026-12-06-ocr-citations-prerequisites-r24'
             inputs['quotation_source_contexts'] = json_digest(self.financial_source_contexts(case_id, as_of=as_of))
             inputs['quotation_payloads'] = json_digest(quotes)
         # Never revive old work when an amendment restores the same authority values.

@@ -1,15 +1,17 @@
 """Parser semantics invalidate current authority, never rewrite saved history."""
+import pytest
 from test_commercial_source_journeys import financial_pair
 
 
-def test_r22_structured_results_and_source_permissions_need_current_review(client,monkeypatch):
+@pytest.mark.parametrize('previous_revision',['2026-12-01-reviewed-ocr-and-price-columns-r22','2026-12-06-offer-reply-source-frames-r23'])
+def test_older_structured_results_and_source_permissions_need_current_review(client,monkeypatch,previous_revision):
     from saqr.storage import repository as storage
     from saqr.controls.provider_data import source_digest
     repo,cid,base,_=financial_pair(client)
     original=storage.json_digest
     def predecessor(value):
-        if isinstance(value,dict) and value.get('commercial_controls_revision')=='2026-12-06-offer-reply-source-frames-r23':
-            value={**value,'commercial_controls_revision':'2026-12-01-reviewed-ocr-and-price-columns-r22'}
+        if isinstance(value,dict) and value.get('commercial_controls_revision')=='2026-12-06-ocr-citations-prerequisites-r24':
+            value={**value,'commercial_controls_revision':previous_revision}
         return original(value)
     with monkeypatch.context() as old:
         old.setattr(storage,'json_digest',predecessor)

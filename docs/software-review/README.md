@@ -1,5 +1,7 @@
 # Native Software review
 
+The current [6 December v2 companion](../reference/fall-2026-software-status-2026-12-06-v2/index.html) records the three-gap source follow-up. Actual comparison, full checks, merge and activation are pending; the exact previous v1 status/results remain history. The new sprint receipt and verification link belong to this follow-up. Current source hashes/function references must be reviewed after the final source freeze, not refreshed by date alone.
+
 Open **Software review** immediately above Capstone, or `/?view=software-review&topic=purpose` on the same Saqr origin.
 
 The report answers three questions: what the locked decisions intended, what the code and adopted proposal/status actually contain, and what remains before submission. It preserves the original purpose of comparing AI quotation understanding with a competent library-only reader. The three known development quotations, proposed six-unseen pilot and sixty-unseen main evaluation are separate from the frozen academic studies. Software tests, schema acceptance and AI self-checks do not establish independent accuracy or buying benefit.

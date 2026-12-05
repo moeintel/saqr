@@ -3,7 +3,7 @@ from __future__ import annotations
 
 
 from saqr.agents.commercial_analysis import analyse_offer
-from saqr.language.extraction.commercial import REVIEW_VERSION, extract_offer, extract_table_offer, validate_sources
+from saqr.language.extraction.commercial import obsolete_commercial_review, extract_offer, extract_table_offer, validate_sources
 from saqr.contracts.commercial import CommercialOffer
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
@@ -45,11 +45,7 @@ def get_analysis(repository, case_id, analysis_id):
     row['body'] = read_json(row.pop('body_json'))
     row['model'] = read_json(row.pop('model_json'))
     row['is_stale'] = row['context_fingerprint'] != repository.context_fingerprint(case_id)
-    model = row['model'] or {}
-    if (capability_of(row) == 'comparison' and model.get('fact_method') == 'explicit_table'
-            and model.get('provider') != 'deterministic_table_extraction'
-            and str(model.get('prompt_version', '')).startswith('commercial-review-')
-            and model['prompt_version'] != REVIEW_VERSION):
+    if capability_of(row) == 'comparison' and obsolete_commercial_review(row['model']):
         row['is_stale'] = True
     if not row['is_stale'] and capability_of(row) == 'comparison':
         # Before any quotation is recorded, case freshness deliberately retains
@@ -187,6 +183,8 @@ def analyse_document(repository, model, case_id, agent, payload):
         body = {'offer':offer.model_dump(),'assessment':analyse_offer(offer,repository.evidence(case_id), financial_source_contexts=financial_sources, source_context=financial_sources.get(document['id'], {}))}
         if any(p.get('reading',{}).get('method')=='local_ocr' for p in pages):
             body['source_reading_notice']='Machine-read scanned original. Complete the existing original-document and extracted-text review before relying on its money values; unclear text needs a readable successor source.'
+            if any(p.get('reading',{}).get('alternate_readings') for p in pages):
+                body['source_reading_notice']+=' OCR layout readings also disagree on some word regions. Inspect the original and alternative readings; no alternate figure is adopted automatically.'
         now, analysis_id = utc_now(),new_id('analysis')
         # Preserve the configured attempt separately from a local table fallback.
         if attribution.get('failed_attempt'):

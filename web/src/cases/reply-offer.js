@@ -1,5 +1,7 @@
 import {escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
 
+let replyHelpId=0;
+
 const field = (name, label, props = '') => `<label>${label}<input name="${name}" ${props}></label>`;
 const select = (name, label, options) => `<label>${label}<select name="${name}">${options.map(([value, text]) => `<option value="${value}">${text}</option>`).join('')}</select></label>`;
 const source = field('excerpt', 'Exact line from reply');
@@ -99,7 +101,7 @@ export function populateReplyOffer(form, offer) {
 
 export function replyReviewStatus(review,method) {
   if(!review.body.offer?.lines.length) return review.body.interpretation
-    ? 'Review the proposed reply type, exact changed terms, information the supplier needs from you and questions for the supplier against the original. No offer or requirement was changed. Record any material changes before marking the reply reviewed.'
+    ? 'Review the proposed reply type, copied terms, requests addressed to you, stated prerequisites, other source text and questions for the supplier against the original. No offer or requirement was changed. Record any material changes before marking the reply reviewed.'
     : (method==='deterministic'?'No AI call was made. ':'AI could not supply a verified interpretation. ')+
       'No priced lines were verified and the reply type is unclassified. Review the complete reply manually; no case fact was changed.';
   const prefix=method==='deterministic'?'Deterministic draft ready. No AI call was made. '
@@ -113,14 +115,27 @@ export function populateReplyInterpretation(form, interpretation) {
   const host=form.querySelector('[data-reply-interpretation]');host.replaceChildren();host.hidden=!interpretation;
   if(!interpretation)return;
   const kinds={acknowledgement:'Acknowledgement',decline:'Decline',clarification:'Clarification',quotation:'Quotation',revised_offer:'Revised offer',counteroffer:'Counteroffer',other:'Other reply'};
-  const add=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;host.append(el);};
+  const add=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;host.append(el);return el;};
+  const heading=(text,help)=>{
+    const el=add('p',text),wrap=document.createElement('span'),button=document.createElement('button'),hint=document.createElement('span');
+    wrap.className='saved-search-help agent-context-help';button.type='button';button.textContent='i';
+    hint.id='reply-interpretation-help-'+(++replyHelpId);hint.className='saved-search-hint';hint.textContent=help;
+    hint.setAttribute('role','tooltip');button.setAttribute('aria-label','About '+text);button.setAttribute('aria-describedby',hint.id);
+    wrap.append(button,hint);el.append(wrap);
+  };
   add('p','Proposed reply type: '+kinds[interpretation.kind]+' · buyer review required');
   add('blockquote',interpretation.basis.excerpt);
   if(interpretation.changed_terms.length)add('p','Stated or proposed terms in this reply. This draft does not establish differences from an earlier offer.');
   for(const term of interpretation.changed_terms)add('p',term.category+': '+term.text);
   const buyerRequests=interpretation.buyer_requests||[];
-  if(buyerRequests.length)add('p','Supplier needs from you');
+  if(buyerRequests.length)heading('Requests addressed to you · quoted context','An advisory source selection, not an approved obligation. A complete quote may contain other clauses whose responsibility is unstated.');
   for(const request of buyerRequests)add('blockquote',request.source.excerpt);
+  const prerequisites=interpretation.prerequisites||[];
+  if(prerequisites.length)heading('Stated prerequisites · quoted context','Responsibility and applicability remain as stated in the quote. This selection does not assign a provider, approve a requirement or establish that a prerequisite is satisfied.');
+  for(const prerequisite of prerequisites)add('blockquote',prerequisite.source.excerpt);
+  const uncategorized=interpretation.uncategorized||[];
+  if(uncategorized.length)heading('Other source text · not categorized','Original blocks not selected into copied terms, requests, prerequisites or offer fields. This is literal coverage, not a complete assessment of meaning or materiality. Review the complete original.');
+  for(const item of uncategorized)add('blockquote',item.source.excerpt);
   for(const item of interpretation.questions){add('p','Suggested supplier question: '+item.question);add('blockquote',item.source.excerpt);}
   add('p','Draft interpretation only. Save a reviewed offer revision or update the case evidence when needed. Marking the reply reviewed does not apply these proposed terms or send a supplier message.');
 }
