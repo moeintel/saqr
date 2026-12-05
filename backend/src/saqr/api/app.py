@@ -133,13 +133,13 @@ def create_app(
     local_fixture_intake: bool = False,
     mailbox_adapter_factory=None,
 ) -> FastAPI:
+    resolved_auth_settings = auth_settings or AuthSettings.from_env()
     database = Database(
         database_path or os.getenv("SAQR_DATABASE_PATH", ROOT / "var" / "saqr.db")
     )
     database.migrate()
     repository = CaseRepository(database)
     catalogue = Catalogue(database)
-    resolved_auth_settings = auth_settings or AuthSettings.from_env()
     if local_fixture_intake and not resolved_auth_settings.development_ready:
         raise ValueError("Fixture intake requires development identity")
     access = AccessService(database)
@@ -1911,8 +1911,9 @@ def create_app(
 
 
 
-def run() -> None:
-    """Start the local Saqr API and buyer workspace."""
+def run(argv=None) -> None:
+    """Start the native API with shared drain and bounded process shutdown."""
+    import argparse
     import uvicorn
     import signal
     from contextlib import nullcontext
@@ -1920,15 +1921,31 @@ def run() -> None:
     from saqr.controls.shutdown import shutdown_handler
     from saqr.api.local_workspace import SELECTION, create_local_workspace
     from saqr.controls.local_workspace import local_api_session
+    parser = argparse.ArgumentParser(description=run.__doc__)
+    parser.add_argument('--container', action='store_true',
+                        help='Bind inside a container; local personal-login and buyer-workspace modes are forbidden')
+    args = parser.parse_args(argv)
     selected = os.getenv(SELECTION)
+    container_auth = None
+    if args.container:
+        if selected:
+            parser.error('Container mode cannot open a local buyer workspace')
+        container_auth = AuthSettings.from_env()
+        if container_auth.mode == 'local':
+            parser.error('Local personal login is restricted to the loopback API')
+        if container_auth.environment == 'production' and not container_auth.oidc_ready:
+            parser.error('Container mode requires configured production OIDC with HTTPS and secure cookies')
     with local_api_session(selected) if selected else nullcontext():
-        app = create_local_workspace(selected) if selected else create_app()
+        if selected:
+            app = create_local_workspace(selected)
+        else:
+            app = create_app(auth_settings=container_auth) if args.container else create_app()
         _stopping,stop=shutdown_handler(app.state.repository.database)
         class DrainingServer(uvicorn.Server):
             def handle_exit(self,sig,frame):
                 stop(sig,frame)
                 super().handle_exit(sig,frame)
-        server = DrainingServer(uvicorn.Config(app,host='127.0.0.1',port=4310,reload=False,proxy_headers=False,
+        server = DrainingServer(uvicorn.Config(app,host='0.0.0.0' if args.container else '127.0.0.1',port=4310,reload=False,proxy_headers=False,
                                              timeout_graceful_shutdown=30))
         def hangup(sig, frame):
             stop(sig, frame)

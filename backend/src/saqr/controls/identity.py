@@ -60,6 +60,10 @@ class AuthSettings:
     cookie_secure: bool = False
     local_origin: str = 'http://127.0.0.1:4310'
 
+    def __post_init__(self) -> None:
+        if self.environment == 'production' and self.mode == 'oidc' and not self.cookie_secure:
+            raise ValueError('Production OIDC requires secure cookies; set SAQR_COOKIE_SECURE=true')
+
     @classmethod
     def from_env(cls) -> "AuthSettings":
         environment = os.getenv("SAQR_ENV", "development").strip().lower()

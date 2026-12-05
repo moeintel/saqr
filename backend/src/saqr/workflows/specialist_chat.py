@@ -167,7 +167,7 @@ def _language_turn(repository, model, actor, payload):
         max_output_tokens=RESEARCH_OUTPUT_TOKENS if capability == 'research' else MAX_OUTPUT_TOKENS,
     )
     database = repository.database
-    with database.transaction() as connection:
+    with database.transaction() as connection, database.bind_reads(connection):
         RuntimeControl(database).require_accepting(connection)
         if connection.execute("""SELECT 1 FROM audit_log WHERE case_id IS ? AND actor=? AND event_type=?
             AND json_extract(detail_json,'$.operation')=?""", (payload.case_id, actor, EVENT, operation)).fetchone():
@@ -177,6 +177,7 @@ def _language_turn(repository, model, actor, payload):
             'conversation_id': payload.conversation_id,
             'expires_at': (datetime.now(UTC) + timedelta(seconds=60)).isoformat(),
         })
+        permission = require_permission(repository, request, model.binding_id)
     response = model.complete(request, operation_key=operation, origin='case_assistance')
     attribution = model_attribution(response)
     try:
@@ -193,8 +194,10 @@ def _language_turn(repository, model, actor, payload):
         model.record_outcome(payload.case_id, attribution, 'failed', error)
         raise ValueError('The AI reply could not be read. The request usage is saved.') from error
     model.record_outcome(payload.case_id, attribution, 'succeeded')
-    return {**result.model_dump(), 'provider':response.provider, 'model':response.model_id,
-            'model_call_id':attribution.get('attempt_id')}
+    def check_permission():
+        require_permission(repository, request, model.binding_id, approval_id=permission['id'])
+    return ({**result.model_dump(), 'provider':response.provider, 'model':response.model_id,
+             'model_call_id':attribution.get('attempt_id')}, check_permission)
 
 
 def turn(repository, model, actor, payload):
@@ -210,6 +213,7 @@ def turn(repository, model, actor, payload):
         history = [message.model_dump() for message in payload.history]
     try:
         thread = chats.owned(actor, ident)
+        publish_check = None
         setup = _scope_reply(repository, model, actor, thread, payload.message)
         contextual = None if setup else _saved_evidence_reply(repository, actor, thread, payload.message)
         if setup:
@@ -221,7 +225,7 @@ def turn(repository, model, actor, payload):
         elif payload.use_model:
             if any(len(item['text']) > 1200 for item in history):
                 raise ValueError('The saved request exceeds this chat’s context bound. Its full text is retained; use the native Research tools for that request.')
-            result = _language_turn(repository, model, actor,
+            result, publish_check = _language_turn(repository, model, actor,
                 payload.model_copy(update={'conversation_id':ident, 'case_id':thread['case_id'],
                     'history': [ChatMessage.model_validate(item) for item in history]}))
         else:
@@ -239,7 +243,7 @@ def turn(repository, model, actor, payload):
                 raise ValueError('The checked supplier evidence changed before publication. Ask again using the current sources.')
         chats.finish(actor, ident, turn_id, result,
                      local=not payload.use_model or contextual is not None or setup is not None,
-                     publish_check=check_evidence if contextual is not None else None)
+                     publish_check=check_evidence if contextual is not None else publish_check)
         return {**result, 'conversation': chats.project(actor, ident)}
     except Exception as error:
         chats.fail(ident, turn_id, error)

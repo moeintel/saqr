@@ -76,6 +76,8 @@ const explorePredecessors={
   'backend/src/saqr/integrations/search/reader.py': {file:'docs/history/governance/explore-4363/before/backend/src/saqr/integrations/search/reader.py.gz',sha256:'988883bc9ee2d153061b04d116a9b94775b475c2bcbc3b88cd8e4277c2ad9768',gzip:true},
 };
 const retainedInputs={
+  // Dated adoption assertions keep the exact pre-repair identity file; live guards have focused tests.
+  'backend/src/saqr/controls/identity.py': {file:'docs/history/reviews/2026-12-05-six-repairs/before/backend/src/saqr/controls/identity.py',sha256:'99cf892f7f5ab87a447819d98fd999ff5756d6a9aad2948b1967d00f1614b96c'},
   // C04 changes export identification only; dated adoption tests retain original checklist bytes.
   'docs/assessments/applied_nlp/requirements-checklist.md': {file:'web/tests/fixtures/post-merge-nlp-checklist-predecessor.md.gz',sha256:'a461c516df08c361f70a84e2b885010ab9f4d39eb5f5f346a295f1eaa827fa44',gzip:true},
   // Only dated deployment-guide assertions retain the pre-R5 exact bytes.

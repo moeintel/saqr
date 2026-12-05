@@ -116,7 +116,8 @@ def receipt(database, case_id, state, connection=None):
 
 
 def source_fingerprint(state):
-    return digest([{k:s.get(k) for k in ('id','content_hash','directory_binding','retrieved_at','expired','type','valid_until')} for s in state.get('sources',[])])
+    return digest([{**{k:s.get(k) for k in ('id','content_hash','directory_binding','retrieved_at','expired','type','valid_until')},
+                    **({'quotation_origin':s['quotation_origin']} if s.get('quotation_origin') else {})} for s in state.get('sources',[])])
 
 
 def condition_source_check(state,condition,source):

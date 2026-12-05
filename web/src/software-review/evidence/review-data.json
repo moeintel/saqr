@@ -180,6 +180,10 @@
     "benefit-open": {
       "label": "BUILT · BENEFIT UNPROVEN",
       "description": "Exact comparable history and negotiation evidence are implemented and tested locally. Independent buyer benefit, real market coverage and realized savings have not been established."
+    },
+    "deployment-open": {
+      "label": "DEPLOYMENT OPEN",
+      "description": "The target remains part of the locked project. Application setup and exact host/model qualification are missing; local software checks do not establish deployment readiness."
     }
   },
   "rows": [
@@ -1583,8 +1587,8 @@
         "Selective RAG / LLM: Named",
         "Direct short-document reading: Described"
       ],
-      "difference": "Selective RAG, retrieved evidence and the shared LLM service exist. No missing structural component is identified.",
-      "impact": "Answers can use saved evidence. Each material answer still needs current source support.",
+      "difference": "Selective RAG, retrieved evidence and the shared Model Service exist. Newly recorded quotation evidence now retains the original source date and validity; old, undated or unverifiable quotations cannot become current merely because they were recorded again.",
+      "impact": "Research can still reuse permitted history, but it must not present an expired or undated quotation as current support. Current sources and complete original review remain necessary.",
       "source_record": {
         "number": 13,
         "capability": "Generate supported answers",
@@ -1659,8 +1663,8 @@
       "plan": {
         "number": 13,
         "kind": "keep",
-        "title": "Keep · check answer sources",
-        "action": "Keep current retrieval and source checks. Verify citations and reject unsupported claims before relying on an answer."
+        "title": "Fixed · retain original quotation validity",
+        "action": "Use the shared quotation-origin check during source preparation, refresh and final answer publication. Keep historical/unknown dates explicit and recheck current access, source bytes and revisions before accepting an answer."
       },
       "locked_gap_kind": "match"
     },
@@ -2690,8 +2694,8 @@
         "3 Dec status successor: Current complete original/text review before OCR money",
         "Unknown values / conditional offers: Preserved"
       ],
-      "difference": "Source/authority checks, HOLD and escalation match the locked approach. The specific audited reading faults were repaired; this does not establish that all unseen documents will be read correctly.",
-      "impact": "Unsupported or stale prices stay outside usable totals. A blocked offer needs evidence or clarification rather than a relaxed guard.",
+      "difference": "The specialist advisory path now rechecks Stop, pause, current case access, runtime drain and the original model permit when saving the reply. Quotation research also rechecks original-source currentness. These repairs reuse the locked controls.",
+      "impact": "A completed model response can be withheld when authority has ended. Its actual receipt, settled charges and uncertain reservations remain recorded; withholding cannot erase cost or permit an automatic retry.",
       "source_record": {
         "number": 22,
         "capability": "Verify evidence and authority",
@@ -2775,8 +2779,8 @@
       "plan": {
         "number": 22,
         "kind": "keep",
-        "title": "Keep · resolve the stated hold",
-        "action": "Review the exact unresolved source or term. Re-import an original only when current verification requires it; preserve every old attempt and charge."
+        "title": "Fixed · enforce authority at publication",
+        "action": "Keep the final native publication check and original permit. Preserve full source review, HOLD decisions, usage and recovery records. Software checks do not establish unseen-document accuracy."
       },
       "locked_gap_kind": "match"
     },
@@ -3459,8 +3463,8 @@
         "3 Dec status successor: Exact historical analysis implemented",
         "Independent purchasing benefit: Not established"
       ],
-      "difference": "SQLite, exact arithmetic and verified-source comparison are present in the audited source. The ordinary buyer profile still blocks the new price-analysis action; its existing historical lookup is separate. Independent evidence of improved real buying outcomes is also missing.",
-      "impact": "Exact trends and peer-price gaps work in controlled tests. An ordinary buyer cannot yet invoke this new analysis through the restricted workspace. A historical price gap remains evidence for a question, not an achieved saving.",
+      "difference": "SQLite, exact arithmetic and verified-source comparison are present. Equivalent numeric price spellings from the same source now count as one observation. The ordinary buyer profile still blocks new price analysis; historical lookup is separate. Independent buying benefit remains unmeasured.",
+      "impact": "Trailing zeroes no longer inflate the displayed number of distinct same-source prices. Amounts and original records remain exact. The buyer cannot demonstrate the restricted analysis action in that profile without a separate admitted configuration.",
       "source_record": {
         "number": 28,
         "capability": "Price trends and negotiation intelligence",
@@ -3581,8 +3585,8 @@
       "plan": {
         "number": 28,
         "kind": "verify",
-        "title": "P1 · review local analysis access",
-        "action": "Review whether to admit deterministic price analysis for the existing buyer-owned cases under the unchanged native source/access rules. Keep financial authority and permissions intact. Measure independent buying benefit later; no forecasts or realized-savings claim."
+        "title": "Fixed count · keep the buyer gate visible",
+        "action": "Use exact numeric identity only for the derived observation count. Preserve original price text and distinct sources. Demonstrate existing permitted lookup; configure a separately admitted analysis scope only if required, then measure usefulness independently."
       },
       "locked_gap_kind": "implemented-evidence-open"
     },
@@ -3609,8 +3613,8 @@
         "3 Dec F50 status successor: Exact-condition history reuse implemented",
         "Broad market coverage: Not established; reviewed feeds in the 3 Dec successor"
       ],
-      "difference": "Saved-case retrieval and F50 price matching are separate paths. FTS5/BM25 and optional MiniLM find evidence; F50 uses exact recorded conditions and current source/access checks. Semantic price equivalence is not implemented or authorized.",
-      "impact": "A buyer can find permitted history, but a similar description or historical price cannot become a comparable current offer. Ineligible, expired or changed-revision history is withheld or requires re-review.",
+      "difference": "Saved evidence lookup and F50 comparable-price reuse are separate paths. Research now checks the original quotation date, expiry, revision and supporting bytes. F50 retains exact comparability and current source/access checks; semantic price equivalence is not implemented.",
+      "impact": "Historical evidence remains available within its permissions without being relabelled current. Comparable-price reuse remains conditional on exact recorded terms, source rights and freshness; implementation alone does not prove better buying outcomes.",
       "source_record": {
         "number": 29,
         "capability": "Reuse knowledge across cases",
@@ -3756,8 +3760,8 @@
       "plan": {
         "number": 29,
         "kind": "keep",
-        "title": "Keep · controlled F50 reuse",
-        "action": "Use saved search for evidence discovery. Use the exact current product revision and recorded conditions for price-history lookup, then review source rights, validity and terms before any new buying decision."
+        "title": "Keep · permitted history with original validity",
+        "action": "Retain F47/F48/F50, exact comparability, original source identity and date/expiry checks. Recheck access at use and publication. Keep unknown dates historical and measure decision benefit separately."
       },
       "locked_gap_kind": "match"
     },
@@ -3765,8 +3769,8 @@
       "number": 30,
       "group": "operate",
       "capability": "Main model serving",
-      "verdict": "excluded",
-      "verdict_meaning": "GPU deployment is excluded from this software check at the user’s request. Both locked model targets remain preserved; no target deployment is claimed.",
+      "verdict": "deployment-open",
+      "verdict_meaning": "The target remains part of the locked project. Application setup and exact host/model qualification are missing; local software checks do not establish deployment readiness.",
       "locked_bullets": [
         "Status: KEEP / VALIDATE (original lock)",
         "Preserve both study configurations",
@@ -3775,17 +3779,18 @@
       ],
       "code_bullets": [
         "Shared Model Service: Yes",
-        "Checked-in runtime model: Not configured",
-        "Either target deployment: Not verified",
-        "Documented quote rerun: Temporary OpenAI"
+        "Target-specific bounded MoVA profile: Missing",
+        "Private GPU route and served revision: Unverified",
+        "Production / NLP target qualification: Missing",
+        "Checked-in runtime model: Not configured"
       ],
       "proposal_bullets": [
         "Production: MoVA 36B BF16; Dynamo / vLLM; two same-host A100 80 GB GPUs",
         "NLP: Separate IFM/K2-Horizon-375B-A23B reference",
         "Both served revisions: Unverified"
       ],
-      "difference": "Excluded from this check: target GPU serving, served-weight revision and GPU performance. Both locked model targets stay preserved and unverified.",
-      "impact": "Local software checks cannot establish target-host capacity or speed. This excluded work does not appear in the immediate software-fix plan.",
+      "difference": "The shared Model Service exists. A bounded MoVA application profile, private GPU route, exact served revision and target-host qualification are missing. Both locked model targets remain unchanged.",
+      "impact": "The planned Production target cannot yet be demonstrated from the app on its intended host. Local success does not prove context capacity, structured outputs, cost, speed or availability.",
       "source_record": {
         "number": 30,
         "capability": "Main model serving",
@@ -3975,11 +3980,11 @@
       },
       "plan": {
         "number": 30,
-        "kind": "excluded",
-        "title": "Excluded now · GPU deployment",
-        "action": "No GPU provisioning, target-model deployment or GPU study now. Preserve both configurations and their separate future acceptance checks."
+        "kind": "deployment-open",
+        "title": "Open · qualify the locked target",
+        "action": "Keep MoVA 36B BF16 through Dynamo/vLLM on two same-host A100 80 GB GPUs. Prepare the bounded application profile and private route, then resolve host/model revision, current permissions and finite allowance before tests. Keep the NLP 375B study separate."
       },
-      "locked_gap_kind": "excluded"
+      "locked_gap_kind": "deployment-open"
     },
     {
       "number": 31,

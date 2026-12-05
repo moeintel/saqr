@@ -1543,11 +1543,11 @@ class CaseRepository:
         RuntimeControl(self.database).require_accepting(connection)
         require_goal_open(self, case_id, connection)
 
-    def require_result_read(self, case_id: str) -> None:
+    def require_result_read(self, case_id: str, *, timeout: float = 10) -> None:
         """A committed result does not grant permission to return its content."""
         from saqr.controls.operations import ACTOR
         from saqr.controls.access import AccessService
-        with self.database.read_snapshot(fresh=True):
+        with self.database.read_snapshot(fresh=True, timeout=timeout):
             actor = ACTOR.get()
             case = self.require_case(case_id)
             if case['data_label'] == 'development_fixture' and actor in (None, 'fixture:' + case_id):
@@ -1826,7 +1826,7 @@ class CaseRepository:
             return {key:value for key,value in {**origin, 'requirement_version':case['active_requirement_version']}.items() if key != 'pages'}
         return None
 
-    def verified_document_pages(self, case_id, document_id):
+    def verified_document_pages(self, case_id, document_id, *, read_timeout=10):
         """Verify each native representation against its exact original, for review.
 
         Ordinary and positioned text need not equal each other. Financial use
@@ -1838,7 +1838,7 @@ class CaseRepository:
         from pypdf.errors import PdfReadError
         from zipfile import BadZipFile
         from xml.etree.ElementTree import ParseError
-        self.require_result_read(case_id)
+        self.require_result_read(case_id, timeout=read_timeout)
         self.require_case(case_id)
         doc = self.database.fetch_one('SELECT * FROM documents WHERE id=? AND case_id=?', (document_id, case_id))
         if not doc or doc['extraction_status'] != 'extracted':
@@ -1868,7 +1868,7 @@ class CaseRepository:
                 return None
         except (OSError, ValueError, TypeError, KeyError, EOFError, IndexError, PdfReadError, BadZipFile, ParseError):
             return None
-        self.require_result_read(case_id)
+        self.require_result_read(case_id, timeout=read_timeout)
         return retained
 
     def financial_source_contexts(self, case_id, *, as_of=None, document_id=None):

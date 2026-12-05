@@ -1,5 +1,24 @@
 # Saqr implementation status
 
+## Six audited repairs and remaining delivery work · 5 December 2026
+
+The approved [5 December v3 status companion](reference/fall-2026-software-status-2026-12-05/index.html) is the current implementation/remaining-work account beside the preserved v0.10 / Architecture r1 proposal. Its [reading ZIP and exact export record](exports/fall-2026-status-2026-12-05/EXPORT.json) bind the existing PDF plus companion. The canonical manuscript/PDF, original locks, seven annexes, role/brand/style authorities and frozen academic methods remain unchanged; no PDF was generated. The [bounded repair scope](history/reviews/2026-12-05-six-repairs/SCOPE.json) and separate verification receipts own exact software-check, candidate, merge and activation evidence.
+
+| Repair | Implemented source behavior | Retained limit |
+|---|---|---|
+| OR-01 · Research quotation origins | Exact native source date, latest revision and original validity determine current reuse | Expired, undated or unresolved originals remain historical; upload/review time is not a supplier date |
+| CORE-001 · final specialist reply | Native case controls and the original exact message consent are rechecked in the final write | Withheld output preserves completed receipts, known/unknown usage and original charges; no retry or renewal |
+| OR-02 · repeated price support | Exact numerical identity counts repeated same-source/condition observations once | Original records/spellings remain; genuinely different sources still count separately |
+| DEP-01 · container shutdown | `saqr-api --container` uses the shared native drain and bounded-exit path | Exact image/host shutdown qualification remains open |
+| DEP-02 · production cookies | Insecure production OIDC cookie settings fail before storage opens | Real HTTPS, IdP, secrets and target-host operation remain unqualified |
+| DEP-04 · published image documents | The finite image-context allowlist includes current proposal/status targets | No exact-image build or deployment result; private-data exclusions remain |
+
+The Docker daemon was stopped during repair verification. Isolated source/process and publication checks do not replace an exact-image build, blocked-provider/worker shutdown rehearsal or target-host acceptance. Optional English OCR is supported locally only with its prerequisites; the stock image does not install the required PDFium/Tesseract engine and language data.
+
+The retained ordinary buyer profile still blocks finite Engagement creation, the `clarification` model task and new price analysis. Existing historical lookup remains separate. Real mail/feed qualification, current source/provider permission, independent offer/reply accuracy and purchasing outcomes remain unproven.
+
+The companion keeps seven remaining groups explicit: **DEP-03** target-specific MoVA application/serving setup; **DEP-05** university hosting/service operation; **DEP-06** complete backup/retention/recovery acceptance; **DEP-07** stock-image OCR; **RES-01** complete Production campaign/version binding; **RES-02** NLP version binding and independent evidence; **EVAL-01** the separate product quotation-value comparison. Its 17-area delivery matrix retains the receiving-Mac, identity/TLS, secret, storage, monitoring/load, full-cost, compatibility, release and research limits. The known 3-document development checks do not complete the 6-unseen pilot or 60-unseen main comparison. These are documented remaining tasks, not new execution authority.
+
 ## Professor handoff and offer-review recording · 5 December 2026
 
 The exact merged-source handoff is clean-installed on a separate macOS workspace. Doctor verifies source hashes, SQLite/FTS5 and optional OCR; the native fictional case demonstrates its supported AED 83,200 comparison, PDF-column review, explicit plain-text HOLD, source holds, recording and preserved restart history. The local trial exposed a successful document form retaining its unsaved marker and blocking Record reviewed quotation. Only that successful form marker is cleared before refresh; failed/uncertain requests and unrelated drafts retain their protections. [Handoff guide and dated evidence](handoff/index.html).

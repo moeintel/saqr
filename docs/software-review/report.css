@@ -148,3 +148,7 @@ p+p{margin-top:10px}
 :host(.dialog-open){overflow:hidden}
 
 :host(.dialog-open) .doc-main{overflow:hidden}
+
+.stamp.deployment-open{color:#89651f;border-color:#bca574;background:#fbf9f4}
+
+.project-table{table-layout:fixed}.project-table th:first-child{width:24%}.project-table tr:nth-child(2) th{border-left:0;background:inherit}.project-table td{overflow-wrap:anywhere}

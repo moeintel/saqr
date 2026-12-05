@@ -44,6 +44,9 @@ def freshness_days(key):
 
 
 def source_check(source,key='',*,entity=''):
+    origin = source.get('quotation_origin')
+    if origin and origin['status'] != 'current':
+        return {'status':'lead_only','reason':origin['reason']}
     if source.get('expired') or source.get('evidence_status') in {'superseded','contradicted'}:
         return {'status':'unresolved','reason':'Expired, superseded or contradicted evidence'}
     if source.get('type') not in {'page','saved_record','recorded_reply'}:

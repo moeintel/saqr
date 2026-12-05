@@ -6,7 +6,7 @@ promotion. The caller owns native source/access/freshness checks before and afte
 from collections import defaultdict
 from decimal import Decimal
 
-from saqr.contracts.money import decimal_string, financial_context, ratio
+from saqr.contracts.money import decimal_string, financial_context, identity, ratio
 
 
 def analyse_history(rows, query):
@@ -16,7 +16,7 @@ def analyse_history(rows, query):
         body = row['record']
         # A repeated recording of the same native source/conditions is one
         # observation, not extra independent support for a trend.
-        key = (body['supplier_id'], body['source']['evidence_id'], body['source_date'], body['unit_price'])
+        key = (body['supplier_id'], body['source']['evidence_id'], body['source_date'], identity(body['unit_price']))
         by_origin.setdefault(key, row)
     points = []
     for row in by_origin.values():

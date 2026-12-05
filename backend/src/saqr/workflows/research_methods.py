@@ -9,6 +9,7 @@ import hashlib
 import json
 from saqr.evidence.controlled_reuse import find_reusable_knowledge
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
+from saqr.workflows.research_quotation_source import projection as quotation_source_projection
 
 REVIEW_PROMPT_VERSION = 'market-research-review-v11-ifm-gateway'
 REPORT_REVIEW_POLICY = 'complete-report-review-v17-native-completion'
@@ -66,6 +67,7 @@ def review_fingerprint(state):
         'answer_evidence_id', 'requirement_version')} for item in state.get('supplier_questions', []) if item.get('answer')]
     data['sources'] = [{**{key: source.get(key) for key in ('id', 'url', 'title', 'type', 'retrieved_at',
         'valid_until', 'expired', 'evidence_status', 'supplier_name', 'supplier_website', 'request_conditions_match', 'source_family', 'checked_at', 'index_document_id', 'index_supplier_id', 'index_content_hash', 'source_profile_id', 'source_profile_version', 'captured_at', 'discovery_route', 'freshness', 'discovery', 'scope_hint', 'service_area_evidence', 'directory_record_id', 'directory_binding', 'directory_actor_id', 'directory_case_id', 'directory_kind', 'directory_scope')},
+        **({'quotation_origin':source['quotation_origin']} if source.get('quotation_origin') else {}),
         'text_hash': hashlib.sha256(source['text'].encode()).hexdigest()} for source in state.get('sources', [])]
     data['review_prompt'] = REVIEW_PROMPT_VERSION
     return json_digest(data)
@@ -309,6 +311,10 @@ def prepare_records(repository, case_id, goal="", principal_id=None, scope=None,
             'expired': expired(row.get('valid_until')), 'source_case_id': origin,
             'request_conditions_match': not historical and scope==directory_scope(case,{}), 'supplier_name': supplier['name'] if supplier else None,
             'supplier_website': supplier['website'] if supplier else None}
+        source.update(quotation_source_projection(repository, row, principal_id=principal_id))
+        if source.get('quotation_origin'):
+            source['case_evidence_binding'] = json_digest([row['id'], source['quotation_origin']])
+            source['expired'] = expired(source.get('valid_until'))
         sources.append(source)
         if historical and supplier:
             suppliers.append({**supplier, 'source_id': source['id'], 'historical': True, 'requires_recheck': True})
@@ -454,6 +460,13 @@ def refresh_answers(repository, case_id, state):
                 retrieved_at=evidence.get('observed_at') or None,
                 evidence_status=evidence['evidence_status'], valid_until=evidence.get('valid_until'),
                 expired=expired(evidence.get('valid_until')) or evidence['evidence_status'] in {'superseded', 'contradicted'})
+            previous_origin = source.get('quotation_origin')
+            source.update(quotation_source_projection(repository, evidence, principal_id=actor))
+            if source.get('quotation_origin'):
+                if source['quotation_origin'] != previous_origin:
+                    state['directory_invalidated'] = True
+                source['expired'] = expired(source.get('valid_until')) or evidence['evidence_status'] in {'superseded', 'contradicted'}
+                source['case_evidence_binding'] = json_digest([evidence['id'], source['quotation_origin']])
         retained.append(source)
     state['sources'] = retained
     source_ids = {source['id'] for source in retained}
@@ -487,7 +500,7 @@ def refresh_answers(repository, case_id, state):
             source_id = question.get('answer_evidence_id')
             evidence = next((e for e in repository.evidence(case_id) if e['id'] == source_id
                 and e['supplier_id'] == question['supplier_id']), None) if source_id else None
-            question['answer_supported'] = bool(evidence and source_check(answer_source(evidence),claim_purpose(state,question.get('requirement_key',''),question['question']))['status']=='usable')
+            question['answer_supported'] = bool(evidence and source_check(answer_source(evidence, repository, principal_id=actor),claim_purpose(state,question.get('requirement_key',''),question['question']))['status']=='usable')
             if not question['answer_supported']:question['status']='needs_review'
             # Preserve the recorded resolution as history, never current support.
             if evidence and question['answer_supported'] and not any(s['id'] == evidence['id'] for s in state['sources']):
@@ -496,13 +509,15 @@ def refresh_answers(repository, case_id, state):
                     'retrieved_at': evidence.get('observed_at') or None,
                     'content_hash': hashlib.sha256(evidence['passage'].encode()).hexdigest(),
                     'evidence_status': evidence['evidence_status'], 'valid_until': evidence.get('valid_until'),
-                    'supplier_id': question['supplier_id']})
+                    'supplier_id': question['supplier_id'],
+                    **quotation_source_projection(repository, evidence, principal_id=actor)})
 
 
-def answer_source(evidence):
+def answer_source(evidence, repository=None, *, principal_id=None):
     return {'type':'recorded_reply','text':evidence['passage'],'retrieved_at':evidence.get('observed_at') or None,
             'valid_until':evidence.get('valid_until'),'evidence_status':evidence['evidence_status'],
-            'source_family':evidence.get('source_family','supplier')}
+            'source_family':evidence.get('source_family','supplier'),
+            **(quotation_source_projection(repository, evidence, principal_id=principal_id) if repository is not None else {})}
 
 
 def record_answer(repository, case_id, question_id, evidence_id):
@@ -524,11 +539,16 @@ def record_answer(repository, case_id, question_id, evidence_id):
             raise ValueError('The answer must reference evidence for this case and supplier')
         if question['requirement_version'] != row['requirement_version']:
             raise ValueError('The question belongs to an earlier brief')
-        if source_check(answer_source(dict(evidence)),claim_purpose(state,question.get('requirement_key',''),question['question']))['status']!='usable':
+        current_source = answer_source(dict(evidence), repository)
+        purpose = claim_purpose(state,question.get('requirement_key',''),question['question'])
+        if source_check(current_source,purpose)['status']!='usable':
             raise ValueError('Use current supported or supplier-stated evidence for the answer')
         question['answer_evidence_id'] = evidence_id
         connection.execute("UPDATE unresolved_questions SET status='resolved',answer=?,resolved_at=?,answered_requirement_version=? WHERE id=? AND case_id=? AND supplier_id=?",
             (evidence['passage'], utc_now(), row['requirement_version'], question_id, case_id, question['supplier_id']))
         connection.execute('UPDATE market_research SET state_json=?,updated_at=? WHERE case_id=?', (json_text(state), utc_now(), case_id))
         repository._audit(connection, case_id, 'buyer', 'research_answer_recorded', {'question_id': question_id, 'evidence_id': evidence_id})
+        latest_source = answer_source(dict(evidence), repository)
+        if latest_source != current_source or source_check(latest_source,purpose)['status']!='usable':
+            raise ValueError('The source changed or expired before recording the research answer')
     return {'question_id': question_id, 'evidence_id': evidence_id}

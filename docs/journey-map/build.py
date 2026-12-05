@@ -90,6 +90,9 @@ def prepare():
     paths = {PROPOSAL_LOCK, proposal['sourcePath'], proposal['approvalRecord'], ORIGINAL_LOCK, original['canonicalPath'], EXPORT, publication['path'], CLOSEOUT, review['predecessor'], predecessor['archive'], MASTER_LOCK, ROLE_CONTRACT, STYLE_LOCK, lock['canonicalPath'], 'docs/architecture.md',
              'docs/implementation-status.md', 'docs/runbook.md'}
     paths.update({review['previous_current_edition'],prior_current['archive']})
+    # A portable verification copy needs every dependency checked above.
+    paths.update(row['path'] for row in review['stale_references_reviewed'])
+    paths.update(row['path'] for row in review['new_implementation_sources_reviewed'])
     paths.update(STATUS_UPDATE+'/'+name for name in ('status.json','status.txt','index.html','ADOPTION.json'))
     for node in list(data['nodes'].values()) + data['contracts'] + data['crosswalk']:
         paths.update(node['sources'])

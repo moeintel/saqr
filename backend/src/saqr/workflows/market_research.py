@@ -934,7 +934,7 @@ class ResearchFlow:
                                 source['source_family']=profile['family']
                                 source['source_profile_id'],source['source_profile_version']=profile['id'],profile['version']
                                 break
-                    previous = next((old for old in state['sources'] if old.get('directory_record_id')==source.get('directory_record_id') and old['url'] == source['url'] and old['content_hash'] == source['content_hash'] and old['type'] == source['type']), None)
+                    previous = next((old for old in state['sources'] if old.get('directory_record_id')==source.get('directory_record_id') and old.get('case_evidence_id')==source.get('case_evidence_id') and old['url'] == source['url'] and old['content_hash'] == source['content_hash'] and old['type'] == source['type']), None)
                     if previous:
                         if kind in {'read','map'} and getattr(self.search,'local',False):
                             for field in ('index_document_id','index_content_hash','index_supplier_id'):previous.pop(field,None)

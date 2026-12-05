@@ -1,6 +1,12 @@
 # Local container deployment
 
-**Current post-merge authority:** [Closeout status and exact publication identities](../docs/refactor-closeout.json) records the completed bounded acceptance and merged source. Dated checkpoint, candidate and pending-publication statements below retain their event-time meaning; they are not the current gate status. This C01–C06 correction remains a local candidate pending user acceptance.
+## Current container source and unclosed qualification · 5 December 2026
+
+The [5 December v3 status companion](../docs/reference/fall-2026-software-status-2026-12-05/index.html) records the six approved repairs and seven remaining groups across 17 delivery/evaluation areas. The container now invokes `saqr-api --container`: it shares native drain, process-owner and bounded shutdown handling, binds on the container interface, and refuses personal local-login/workspace modes. Production OIDC rejects `SAQR_COOKIE_SECURE=false` before opening or migrating storage. Real HTTPS, identity-provider, secret and target-host qualification remain separate.
+
+The finite build-context allowlist now includes the current approved v0.10 / Architecture r1 and status/publication targets, including the [paired proposal/status reading package](../docs/exports/fall-2026-status-2026-12-05/EXPORT.json). Private stores, keys and unrelated history remain excluded. The Docker daemon was stopped during this review, so source/process/publication checks establish no exact-image build, image-level blocked-provider/worker shutdown or deployment result. Build and qualify that exact image before selecting it for an approved host. Stock-image OCR is unavailable without the separately approved PDFium/Tesseract engine/data prerequisites; the optional macOS installation does not qualify it here.
+
+The retained ordinary buyer profile still blocks finite Engagement creation, its `clarification` model task and new price analysis. These repairs do not widen that profile, enable services or change the locked sourcing architecture. The [26 November closeout](../docs/refactor-closeout.json) and dated sections below retain their own source, acceptance and publication scope.
 
 ## Release Gate 08 exact source and proposal boundary · 25 November 2026
 
@@ -32,11 +38,11 @@ existing writers and make a consistent backup first.
 
 This configuration is an operating artifact for local verification. It is not an external deployment, does not provide production authentication/TLS, and keeps supplier communication in the filesystem sandbox.
 
-The image starts the `create_app` factory. It imports the copied backend source through `PYTHONPATH` so migrations and repository-relative configuration, assessment and evaluation resources resolve inside `/app`. Runtime data and local credentials are excluded from the build context; the image creates empty runtime directories, and Compose mounts the existing `var/` directory. Back up that directory before using real saved records. The API port is published on host loopback only.
+The image starts the native `saqr-api --container` entrypoint, which constructs `create_app` only after its container/identity checks and installs the shared shutdown handler. It imports the copied backend source through `PYTHONPATH` so migrations and repository-relative configuration, assessment and evaluation resources resolve inside `/app`. Runtime data and local credentials are excluded from the build context; the image creates empty runtime directories, and Compose mounts the existing `var/` directory. Back up that directory before using real saved records. The API port is published on host loopback only.
 
 Document navigation packages the root course map and the specific source/asset files listed in `backend/src/saqr/api/documentation-files.json`. The build-context rules admit those files explicitly; they do not include private runtime folders or the whole history tree. Source responses use the existing authenticated API boundary, while legacy PDF and image URLs retain their paths through the same finite publisher. Relative web aliases require the explicitly admitted originals in `docs/exports/` and `brand/`; copy those files with the web tree.
 
-Development authentication still accepts only loopback requests. Docker bridge clients do not gain a development identity. Authenticated container use requires the existing OIDC settings passed explicitly to the API container, with `SAQR_ENV=production`, `SAQR_AUTH_MODE=oidc`, issuer, client ID/secret and redirect URI. Do not bypass this boundary to make a container test pass. Health and startup checks can run without an authenticated user; real OIDC/TLS and external integrations remain separate release checks.
+Development authentication still accepts only loopback requests. Docker bridge clients do not gain a development identity. Authenticated container use requires the existing OIDC settings passed explicitly to the API container, with `SAQR_ENV=production`, `SAQR_AUTH_MODE=oidc`, `SAQR_COOKIE_SECURE=true`, issuer, client ID/secret and an HTTPS redirect URI. Insecure production OIDC cookie settings fail before storage opens. Do not bypass this boundary to make a container test pass. Health and startup checks can run without an authenticated user; real OIDC/TLS and external integrations remain separate release checks.
 
 
 ## Patched SQLite runtime for Model Service accounting
