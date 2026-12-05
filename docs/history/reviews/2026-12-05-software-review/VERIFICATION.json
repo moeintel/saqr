@@ -1,0 +1,150 @@
+{
+  "checked_at_utc": "2026-12-05T16:42:44.184109+00:00",
+  "status": "Software and read-only native integration checks complete; no unresolved failure",
+  "scope": "Software review above Capstone in both shared sidebars; original quotation-evaluation purpose and complete locked/code/proposal comparison.",
+  "base_implementation": "6f87fc851676c793d1cb0de071479471d0c319cf",
+  "feature_code_commit": "0a963783ebce67404bea2d418dd8dbb6c78d8c18",
+  "publication_identity": "Final merge is recorded by PR184; this pre-merge receipt binds the tested reader code and listed file hashes. It is not a live runtime monitor.",
+  "source_facts": {
+    "references": 216,
+    "unique_files": 70,
+    "locked_decisions": 32,
+    "exact_original_cells": 192,
+    "proposal_and_status_adoption_match": true,
+    "protected_locks_match": 6
+  },
+  "backend": {
+    "full_suite": {
+      "tests": 4899,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 2
+    },
+    "failed_tests": [
+      "test_current_projection_and_every_original_stale_source_have_reviewed_identities",
+      "test_predecessor_archive_keeps_all_nine_original_files_and_source_manifest",
+      "test_same_four_role_containers_nested_capabilities_and_buyer_boundary",
+      "test_successor_check_rejects_unreviewed_source_change_and_role_drift"
+    ],
+    "all_initial_failures_rechecked_and_passed": true,
+    "focused_documentation_recheck": 34,
+    "effective_passed": 4897,
+    "unresolved_failures": 0,
+    "method": "All 4899 collected tests covered once across four disjoint file partitions using the repository pytest configuration. Four derived-document identity checks initially failed after guide edits. Their source pins were synchronized and all 34 documentation checks then passed. No backend executable or test was changed.",
+    "early_attempts": "The first serial attempt preceded the dist build and was interrupted; an initial partition collection used implicit configuration. Both diagnostics were preserved and superseded by the complete explicit-configuration run."
+  },
+  "frontend": {
+    "tests_passed": 1486,
+    "failures": 0,
+    "syntax_check": "pass",
+    "build": "pass"
+  },
+  "native_fixture": {
+    "functional": {
+      "all32_decisions": true,
+      "all192_cells_exact": true,
+      "all32_expanded_evidence_without_overflow": true,
+      "local_evidence_links": 6,
+      "copy_includes_original_cells_and_hidden_source_fields": true,
+      "search_keyboard_mouse_empty_escape": true,
+      "deep_link_refresh_history_invalid_topic": true,
+      "http503_retry": true,
+      "malformed_template_retry": true,
+      "project_navigation_above_capstone": true,
+      "console_errors": 0,
+      "report_navigation_api_writes_after_bootstrap": 0,
+      "unsaved_request_guard": "The native new-request modal blocks background tab clicks. The actual navigation guard is separately exercised by a refusing-workspace unit test; it changes no state.",
+      "slow_load_navigation_away_and_return": true
+    },
+    "desktop_layout_states": 24,
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        1186,
+        1117
+      ],
+      [
+        1024,
+        768
+      ]
+    ],
+    "outer_sidebar_modes": [
+      "expanded",
+      "collapsed"
+    ],
+    "inner_sidebar_authored_width_px": 240,
+    "authored_workspace_width_px": 1040,
+    "local_link_statuses": [
+      {
+        "href": "/src/software-review/evidence/source-audit.json",
+        "status": 200
+      },
+      {
+        "href": "/src/software-review/evidence/tab-verification.json",
+        "status": 200
+      },
+      {
+        "href": "/src/software-review/evidence/start-guide.txt",
+        "status": 200
+      },
+      {
+        "href": "/src/software-review/evidence/historical-evidence.json",
+        "status": 200
+      },
+      {
+        "href": "/src/software-review/evidence/review-data.json",
+        "status": 200
+      },
+      {
+        "href": "/api/documentation/docs/reference/fall-2026-software-status-2026-12-03/index.html",
+        "status": 200
+      }
+    ],
+    "console_errors": 0,
+    "visual_defects_found": 0,
+    "bounded_exploration": "Topic/source disclosures and scroll ends, search empty results and keyboard movement, invalid/deep-linked topics, back/refresh, copy, HTTP/template retry and slow-load navigation."
+  },
+  "preserved": {
+    "backend_configuration_migrations": true,
+    "canonical_proposals_frozen_protocols": true,
+    "brand_style_role_locks": true,
+    "journey_diagram_html_and_old_verification_bytes": true,
+    "prior_manifest_bytes": "docs/history/reviews/2026-12-05-software-review/JOURNEY_PREDECESSORS.json"
+  },
+  "normal_workspace": "The local activation and private before/after preservation check follow the merge separately. This receipt contains no private runtime snapshot.",
+  "no_new_execution": [
+    "external model calls",
+    "live collection",
+    "real supplier delivery",
+    "purchases",
+    "target GPU execution",
+    "user PDF exports"
+  ],
+  "remaining": [
+    "Existing local buyer restrictions still gate finite conversations and new price analysis.",
+    "Independent source-labelled offer/reply accuracy and buying benefit remain unestablished; no human reviewer is invented.",
+    "Complete study code/data/served-model binding and independent study results remain open.",
+    "The source-only delivery version including this tab and the receiving/professor machine must be verified; the old 3 December package is an earlier archive.",
+    "Real mail/feed qualification and exact current source/use rights remain required for real operation."
+  ],
+  "gpu": "excluded",
+  "file_sha256": {
+    "web/src/app.js": "bf246792c1a13bb686f4b7236b5a6313081a9526122d179a4ec2f9d943fe952c",
+    "web/src/index.html": "9bfcf0a878d5aa5fb385d5d8e61c5db023671a725c2e2f9ad794714cd4047e30",
+    "web/src/ai-project/boot.js": "69d149399cc8365858a0d3fbb4421cef49826e49c257c3fe1a4b03fca86e6926",
+    "web/src/ai-project/index.html": "779b8872e621c072bd84fb3272c3d5fa299668f27216c897056c7f4d5c75d283",
+    "web/src/components/workspace-shell.js": "844726e241dbaad75aba6bc4b6c5b99c60353f16dc73babdb03250440ef67cd4",
+    "web/src/components/workspace-shell.css": "6a38608570263142bcb984b2b19f633fa0c832d4b7526202a26d03448f8d0bfe",
+    "web/src/software-review/view.js": "520612579643baf863d945bcc0012c62f9bbbeeda047a6e1c465abb64beec7f9",
+    "web/src/software-review/reader.js": "7f3131566361cb9e943e0243525565fd0dc1c4b9d097dcbb5011e5f8f032583c",
+    "web/src/software-review/report.html": "b0dccf8a4a0a6dc6703fcd9c77f402866dc96877442460cd016659dc713e2ade",
+    "web/src/software-review/report.css": "dad14dbd8c5717ec08ba9bc6c6e72d97779f302e66028313f3332f09dc391c0c",
+    "docs/software-review/content.json": "ff29d0e59e70a1207238569b59b248da609270383e734e1f4aac6f2417683826",
+    "docs/software-review/build.py": "2aeeae35b526da33c5bdaa417209947e10b43a9f25b725c68918da1a6c6a69b4",
+    "docs/journey-map/SOURCE.json": "3af21785aed7b850c60ae61ee4014c8f4b898531f7337cc451abbf759fc3bf79",
+    "docs/journey-map/SEMANTIC_REVIEW.json": "69f5b832161842468f83efe25ec031a411267974a6fa973eeff06ca6367981f8"
+  }
+}

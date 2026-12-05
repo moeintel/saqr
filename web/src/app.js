@@ -15,7 +15,7 @@ import {renderGoalInputSettlement} from './cases/brief-chat.js';
 import {directoryPayload} from './directory.js';
 import {ROLE_ROSTER,ownerOf,capabilityOf} from './agents/roles.js';
 import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261108-descriptive-headings';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261205-software-review';
 import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspace-controls.js?v=20261015-sidebar-usage';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261017-static-orbit-plugs';
 import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
@@ -65,6 +65,7 @@ let navigationIndex = history.state?.saqrIndex || 0;
 let restoringHistory = false;
 let conversationPresentation={key:null,messages:null};
 let goalFirst;
+let softwareReview=null, softwareReviewLoad=null, softwareReviewAbort=null;
 function sourcingEntryOpen(){return state.page==='desk'&&state.deskMode==='recorded'&&state.deskAgent==='brief'&&state.agentEntry==='new'&&!state.agentRosterVisible&&state.health?.goal_first_entry===true;}
 function parkSourcingEntry(){
   const host=$('sourcing-entry-workspace'),home=$('workspace-content');
@@ -177,6 +178,8 @@ let workspaceAi;
 let engageInbox;
 function clearAuthenticatedScreen() {
   researchDraftConversation = null;
+  softwareReviewAbort?.abort();softwareReviewAbort=null;
+  softwareReview?.destroy();softwareReview=null;softwareReviewLoad=null;
   researchConversationLoad += 1;
   engageInbox?.stop();
   parkSourcingEntry();
@@ -414,6 +417,7 @@ function updateWorkspaceHeader() {
 }
 
 function renderNavigation() {
+  $("software-review-nav")?.setAttribute("aria-current",state.page==='software-review'?'page':'false');
   $('new-request')?.setAttribute('aria-current',sourcingEntryOpen()?'page':'false');
   $("introduction-nav")?.setAttribute("aria-current", state.page === "about" ? "page" : "false");
   $("sourcing-desk").setAttribute("aria-current", !sourcingEntryOpen()&&(state.page === "desk" || inlineAgentCase()) ? "page" : "false");
@@ -1664,6 +1668,8 @@ function renderCase() {
   $("refresh-notice").hidden = true;
 }
 function showPage(page) {
+  softwareReview?.setActive(page==='software-review');
+  $('software-review-workspace').hidden=page!=='software-review';
   if (state.page==='engage'&&page!=='engage') engageInbox?.stop();
   if($("evidence-drawer").open){closingSourceForNavigation=true;$("evidence-drawer").close();}
   savedSearch?.cancel();
@@ -1750,6 +1756,7 @@ function updateUrl(mode = "replace") {
   } else {
     params.set("view", state.page);
     if(state.page === "about" && state.agentGuide){params.set("section","agents");params.set("agent",state.agentGuide.group);params.set("mode",state.agentGuide.mode);}
+    if (state.page === "software-review" && state.reviewTopic && state.reviewTopic!=="overview") params.set("topic",state.reviewTopic);
     if (state.page === "usage" && state.usageFilters.case_id) params.set("case_id",state.usageFilters.case_id);
     if (state.page === "settings") {
       params.set("workspace", state.settingsTab); params.set("section",state.settingsPage);
@@ -2250,6 +2257,45 @@ async function openSettings(tab="personal", navigate=true, caseId=null, section=
   }
   if(epoch!==state.openEpoch||state.page!=='settings')return;
   renderSettings();window.scrollTo(0,0);$('workspace-title')?.focus({preventScroll:true});
+}
+async function openSoftwareReview(navigate=true,topic=state.reviewTopic||'overview') {
+  if(navigate&&!canNavigate())return;
+  saveAgentStartDraft();const epoch=++state.openEpoch;
+  state.current=null;state.supplier=null;state.dirty=false;state.reviewTopic=topic||'overview';
+  showPage('software-review');updateUrl(navigate?'push':'replace');window.scrollTo(0,0);
+  const host=$('software-review-document');
+  if(!softwareReviewLoad){
+    host.innerHTML='<p class="software-review-loading" role="status">Opening the reviewed software guide…</p>';
+    softwareReviewAbort=new AbortController();
+    const signal=softwareReviewAbort.signal;
+    const loading=import('./software-review/view.js').then(module=>module.mountSoftwareReview(host,{
+      signal,
+      topic:state.reviewTopic,onNavigate:value=>{
+        if(state.page!=='software-review')return;
+        state.reviewTopic=value;updateUrl('push');
+      },
+    })).then(reader=>{
+      if(softwareReviewLoad!==loading){reader.destroy();return null;}
+      softwareReview=reader;return reader;
+    }).catch(error=>{
+      if(softwareReviewLoad===loading)softwareReviewLoad=null;
+      throw error;
+    });
+    softwareReviewLoad=loading;
+  }
+  try{
+    const reader=await softwareReviewLoad;
+    if(!reader)return;
+    if(epoch!==state.openEpoch||state.page!=='software-review'){reader.setActive(false);return;}
+    reader.select(state.reviewTopic);reader.setActive(true);reader.focus();
+  }catch(error){
+    if(error.name==='AbortError')return;
+    if(epoch===state.openEpoch&&state.page==='software-review'){
+      const notice=document.createElement('p');notice.className='software-review-loading';notice.setAttribute('role','alert');notice.textContent=error.message;
+      const retry=document.createElement('button');retry.type='button';retry.className='quiet';retry.textContent='Retry opening review';retry.addEventListener('click',()=>openSoftwareReview(false));
+      host.replaceChildren(notice,retry);
+    }
+  }
 }
 async function openUsage(navigate=true,caseId=null) {
   if(navigate&&!canNavigate())return;
@@ -3766,6 +3812,7 @@ function bindEvents() {
   });
   $("settings-nav").addEventListener("click", () => openSettings("personal"));
   $("usage-analyst-nav").addEventListener("click", () => openUsage());
+  $("software-review-nav").addEventListener("click",()=>openSoftwareReview());
   $("ai-project-nav").addEventListener("click", openProjectDocuments);
   $("capstone-nav").addEventListener("click", () => {
     if (!canNavigate()) return;
@@ -4092,6 +4139,7 @@ function bindEvents() {
     if (shouldShowIntroduction(params, state.preferences?.values)) openIntroduction(false);
     else if (id) openCaseLocation(params);
     else if (['engage','quotations'].includes(params.get('view'))) openEngage(params,false);
+    else if (params.get("view")==="software-review") openSoftwareReview(false,params.get("topic")||"overview");
     else if (params.get("view")==="usage") openUsage(false,params.get("case_id"));
     else if (PORTFOLIO_PAGES.has(params.get("view"))) openPortfolio(params.get("view"), false, {
       supplierView:params.get('supplier_view'),recordId:params.get('record')||'',categoryId:params.get("category_id")||"", query: params.get("q") || "", dataClass: params.get("data_class"),
@@ -4234,6 +4282,7 @@ async function boot() {
   if (shouldShowIntroduction(params, state.preferences.values)) openIntroduction(false);
   else if (id) await openCaseLocation(params);
   else if (['engage','quotations'].includes(params.get('view'))) await openEngage(params,false);
+  else if (params.get("view")==="software-review") await openSoftwareReview(false,params.get("topic")||"overview");
   else if (params.get("view")==="usage") await openUsage(false,params.get("case_id"));
   else if (PORTFOLIO_PAGES.has(params.get("view"))) await openPortfolio(params.get("view"), false, {
     supplierView:params.get('supplier_view'),recordId:params.get('record')||'',categoryId:params.get("category_id")||"", query: params.get("q") || "", dataClass: params.get("data_class"),

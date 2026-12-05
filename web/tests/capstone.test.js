@@ -16,16 +16,19 @@ import {projectEntryPath} from '../src/ai-project/navigation.js';
 import {workspaceLinks,renderWorkspaceNavigation,workspaceHeading} from '../src/components/workspace-shell.js';
 
 const read = name => readFileSync(new URL('../src/'+name,import.meta.url),'utf8');
-test('Capstone is a separate sidebar destination after Fall 2026 Project, with no Capstone project tile',()=>{
+test('Software review sits between Fall 2026 Project and the separate Capstone destination',()=>{
   const index=workspaceLinks.findIndex(([id])=>id==='ai-project-nav');
   assert.equal(workspaceLinks[index][1],'Fall 2026 Project');
-  assert.equal(workspaceLinks[index+1][0],'capstone-nav');
+  assert.equal(workspaceLinks[index+1][0],'software-review-nav');
+  assert.equal(workspaceLinks[index+2][0],'capstone-nav');
   for(const project of [false,true]){
     const nav=renderWorkspaceNavigation({project});
     assert.match(nav,/aria-label="Fall 2026 Project"/);
     assert.match(nav,/aria-label="Capstone"/);
     assert.doesNotMatch(nav,/capstone-slides-nav/);
-    assert.ok(nav.indexOf('id="ai-project-nav"')<nav.indexOf('id="capstone-nav"'));
+    assert.ok(nav.indexOf('id="ai-project-nav"')<nav.indexOf('id="software-review-nav"'));
+    assert.ok(nav.indexOf('id="software-review-nav"')<nav.indexOf('id="capstone-nav"'));
+    assert.match(nav,/aria-label="Software review"/);
   }
   const context=vm.createContext({window:{},URL,URLSearchParams,location:new URL('http://saqr.local/')});
   for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('ai-project/'+name),context);
