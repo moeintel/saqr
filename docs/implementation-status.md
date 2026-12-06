@@ -1,10 +1,24 @@
 # Saqr implementation status
 
-## Current recovery follow-up · 6 December 2026 v4
+## Independent work with retained uncertain cases · 6 December 2026
 
-Read the [adopted v4 status companion](reference/fall-2026-software-status-2026-12-06-v4/index.html), [single master projection](history/reviews/2026-12-06-offer-reply-recovery/sprint.json) and [current software-control receipt](../web/src/software-review/evidence/offer-reply-recovery-verification.json). The v4 follow-up adds final-write recovery checks, future request correlation and advisory OCR geometry within the same architecture. It has offline authored/software evidence, not a new live-AI result. Genuine completion evidence for the earlier uncertain provider operation is still missing; continuation and hold release remain blocked. The complete software checkpoint, PR 197 implementation merge and safe normal-app update are verified in the current companion. Separately paired release receipts own exact documentary/static, final UI and software archive/install/demo verification. Existing API-key use for confirmation is authorized; genuine provider-completion evidence, not additional key consent, blocks the old timeout. Earlier v3 results retain their own dates and source. A delivered software archive owns its separate paired PACKAGE/install/demo identity.
+The [adopted v5 companion](reference/fall-2026-software-status-2026-12-06-v5/index.html), [master projection](history/reviews/2026-12-06-independent-ai-validation/sprint.json) and [recovery receipt](../web/src/software-review/evidence/independent-ai-validation-verification.json) record the bounded current source controls and two known authored-reply live checks. They do not establish general or independent quality. Separately paired release receipts own exact source, app and delivered archive/install/demo identities.
 
-The original v11 timeout, its positive unknown hold and all failed/local replay attempts remain saved. A future request header cannot reconstruct an old provider identifier or prove completion. New OCR geometry describes physical containment only; complete original review and unresolved HOLD remain mandatory. General visual understanding and the seven full-project groups remain unqualified.
+The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Future request correlation cannot identify it retroactively. Existing API-key use for confirmation is authorized; genuine same-operation evidence and native recovery checks are still needed to retire the old operation.
+
+### Done
+
+1. Added explicit Review independent work for other eligible cases. Release Owner and Operator review preserves the complete uncertain-model set and counted holds, checks case access, genuine original-owner exit, no running work/writers and native headroom; ordinary reopening stays strict.
+2. Kept the affected case blocked before interactive or background automated work. Reply result serialization now precedes the final original-permission publication check. The same case, four roles, shared Model Service, deterministic finances and buyer authority remain.
+3. Completed two actual native-UI AI reviews of the known authored clarification and counteroffer, with two matched fallback results. One source-bound AI counteroffer was saved unchanged as 200 × GBP 100 = GBP 20,000, tax zero and stated validity retained, with HOLD; no supplier action or decision package was created.
+4. The pre-live frozen checkpoint passed 5,516 backend tests with two inapplicable skips and 1,546 frontend tests, check and build. Two initial live calls used AED 0.00259005 in configured booked charges, zero retries. Fresh grants were revoked and the owned listener/owner exited; the old operation and positive unknown hold remain unchanged.
+
+### Remaining
+
+1. Retain the old uncertain operation, affected-case block and positive AED 0.0196267 unknown hold. Genuine same-operation completion and separate exact billing proof remain missing; successful work in other cases does not resolve either.
+2. Review question usefulness and saved-offer presentation. The known counteroffer still received conservative validity/tax-basis questions, and its legacy supplier card showed quantity/validity as missing despite retained structured facts. Verify the mapping and source-backed correction before claiming these gaps fixed.
+3. Establish independent unfamiliar-document accuracy and buying value with genuine humans and a competent library-only baseline. The six-unseen pilot/60-fresh main tools remain draft. Two-call PDF review does not meet or revise the original one-request, 60-second, AED 0.10 proposed gate.
+4. Complete the seven project groups and 17 delivery/evaluation areas, including complete original/mixed-image review, CPU/GPU and real-service qualification, recovery/retention, separate frozen studies and receiving-professor-Mac acceptance. Exact current merge/app/archive verification belongs to separately paired release receipts.
 
 ## Historical records
 

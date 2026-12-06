@@ -1,18 +1,26 @@
 # Saqr architecture
 
-## Current recovery follow-up · 6 December 2026 v4
+## Independent work with retained uncertain cases · 6 December 2026
 
-Read the [adopted v4 status companion](reference/fall-2026-software-status-2026-12-06-v4/index.html), [single master projection](history/reviews/2026-12-06-offer-reply-recovery/sprint.json) and [current software-control receipt](../web/src/software-review/evidence/offer-reply-recovery-verification.json). The v4 follow-up adds final-write recovery checks, future request correlation and advisory OCR geometry within the same architecture. It has offline authored/software evidence, not a new live-AI result. Genuine completion evidence for the earlier uncertain provider operation is still missing; continuation and hold release remain blocked. The complete software checkpoint, PR 197 implementation merge and safe normal-app update are verified in the current companion. Separately paired release receipts own exact documentary/static, final UI and software archive/install/demo verification. Existing API-key use for confirmation is authorized; genuine provider-completion evidence, not additional key consent, blocks the old timeout. Earlier v3 results retain their own dates and source. A delivered software archive owns its separate paired PACKAGE/install/demo identity.
+The [adopted v5 companion](reference/fall-2026-software-status-2026-12-06-v5/index.html), [master projection](history/reviews/2026-12-06-independent-ai-validation/sprint.json) and [recovery receipt](../web/src/software-review/evidence/independent-ai-validation-verification.json) record the bounded current source controls and two known authored-reply live checks. They do not establish general or independent quality. Separately paired release receipts own exact source, app and delivered archive/install/demo identities.
 
-The original v11 timeout, its positive unknown hold and all failed/local replay attempts remain saved. A future request header cannot reconstruct an old provider identifier or prove completion. New OCR geometry describes physical containment only; complete original review and unresolved HOLD remain mandatory. General visual understanding and the seven full-project groups remain unqualified.
+The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Future request correlation cannot identify it retroactively. Existing API-key use for confirmation is authorized; genuine same-operation evidence and native recovery checks are still needed to retire the old operation.
+
+### Separate reopening without releasing old holds
+
+**Review independent work** is separate from ordinary **Review reopening**. It requires the current draining state, Release Owner and Operator responsibilities, a recorded reason, the exact complete uncertain-model operation set and access to each held case. The server rechecks each call’s case/original-owner binding and genuine owner exit, zero running work, zero writer leases and existing account/shared capacity and rolling allowances.
+
+Accepted review changes dispatch availability for other eligible cases only. Retained holds still consume active slots, rolling calls/units and reserved money. Every new request must reserve its own complete bound under current case, source/use/provider permissions. The affected case stays blocked before interactive admission or a background queue/lease; inspection and recovery remain available. No old retry, hold release, policy increase or deadline reset occurs. Moving work to another workspace cannot restart the old operation or its closed plan.
 
 ### Recovery and future request identity
 
-Recovery keeps the original native call, plan/key, receipts and positive unknown hold. Execution-capacity retirement requires genuine completion evidence for that exact call in the same case, proven prior-owner exit and current recovery/case authority. The final native transaction rechecks authority and unchanged call/evidence. This is a capacity control, separate from monetary reconciliation; exact supported billing evidence is still required for money, and unknown tokens or charges stay unknown.
+Recovery keeps the original call, plan/key, receipts and positive unknown hold. Retiring execution capacity requires genuine completion evidence for that exact call in the same case, proven prior-owner exit and current recovery/case authority. The final transaction rechecks authority and unchanged call/evidence. Money is separate: exact supported billing evidence is required, and unknown tokens or charges stay unknown.
 
-Future OpenAI preparation records the existing native attempt ID beside the unchanged request-body fingerprint and sends that identity as client-request header metadata. Preparation is not proof of dispatch, receipt, completion or cancellation. The body, `store:false`, provider routing and zero-retry behavior remain unchanged. No old identifier is backfilled.
+Future OpenAI preparation records the existing native attempt ID beside the unchanged request-body fingerprint and sends it as client-request header metadata. Preparation does not prove dispatch, receipt, completion or cancellation. The body, `store:false`, routing and zero-retry behavior stay unchanged. No old identifier is backfilled.
 
-The unresolved old operation cannot be bypassed with another workspace. A new live continuation needs current native permission, budget and explicit finite authority under the original limits; these source changes grant no retry, deadline reset or hold release.
+OCR geometry describes physical containment, not product ownership or financial approval. Original review and unresolved HOLD remain mandatory. General visual understanding, independent value and the seven full-project groups remain unqualified.
+
+The two known authored replies left uncalled in the closed v11 round were tested in separate new cases through the actual native UI: AI and matched fallback each returned successfully. The counteroffer AI draft was manually saved once with its exact structured facts and HOLD; fallback priced no rows, so this is not a competent general baseline or an AI-value result. The new calls booked AED 0.00259005 with zero retries. The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Conservative counteroffer questions and legacy-card omissions remain visible. These are familiar-source functional checks, not independent or unseen quality evidence.
 
 ## Historical records
 

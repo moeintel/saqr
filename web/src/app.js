@@ -44,7 +44,7 @@ import { renderDocumentSource, renderEvidenceSource } from "./components/source-
 import { renderCaseNavigation } from "./components/workflow-view.js?v=20261011-icon-placement";
 import { bindRequestForm, decodeValue } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261017-command-final";
-import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261017-command-final";
+import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog, independentWorkReview } from "./settings-center.js?v=20261017-command-final";
 import {resolveSettingsRoute, configurationPayload, mailboxProfilePayload, collectionJobPayload, academicRunPayload} from "./settings-definition.js?v=20261010-falcon";
 import {projectEntryPath} from "./ai-project/navigation.js?v=20261009-integration-repairs";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "./portfolio.js?v=20261017-command-final";
@@ -2536,6 +2536,17 @@ async function handleSettingsAction(control) {
   }
   if(action==='recovery') {
     reviewSettingsChange({title:'Run protected recovery',detail:'Check durable work across your permitted cases and resume eligible work. This does not release external sends or create commercial authority.',rows:[['Recovery','Not requested','Operator-authorized check']],confirm:'Run recovery',operation:async()=>{const result=await api.runRecovery();const count=result.resumable_cases?.length||0;state.settingsNotice=`Recovery checked ${count} resumable case${count===1?'':'s'}.`;return result;},success:null});return;
+  }
+  if(action==='runtime-resume-independent') {
+    const current=state.administration?.runtime_control;
+    const review=independentWorkReview(state.administration);
+    if(!review.available)throw new Error(review.reason||'Independent work cannot be reviewed from the current Operations snapshot.');
+    const ids=[...review.uncertainOperationIds];
+    const payload={expected_version:current.version,reason:'Release Owner and Operator reviewed independent work with retained uncertain operations in Operations',uncertain_operation_ids:ids};
+    reviewSettingsChange({title:'Reopen for independent work',
+      detail:'This opens new dispatch for other eligible cases only. Retained uncertain operations and their cases stay blocked. Unknown usage, charges, holds, deadlines and limits remain unchanged. The server rechecks exact operation/case bindings, original-owner exit, current rights and account/shared/24-hour headroom. This sends no model request, retries no old work and performs no reconciliation or policy increase.',
+      rows:[['Dispatch',current.state,'accepting for other eligible cases'],['Retained uncertain operations',`${ids.length} · ${ids.join(', ')}`,`${ids.length} · unchanged`],['Held cases','Blocked','Still blocked'],['Usage, charges and holds','Recorded / unknown','Unchanged'],['Rights and budgets','Current native checks','Still required; no limit increase']],confirm:'Open independent work',
+      operation:async()=>{const result=await api.controlRuntime('resume-independent',payload);await workspaceAi?.refresh();return result;}});return;
   }
   if(action==='runtime-drain'||action==='runtime-resume') {
     const current=state.administration?.runtime_control;if(!current)return;

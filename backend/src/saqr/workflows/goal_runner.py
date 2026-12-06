@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 from saqr.contracts.goal_first import GoalControl, PreparationRecovery, ResearchScope
 from saqr.controls.access import AccessService
 from saqr.controls.mandate import validate_action
-from saqr.controls.operations import ACTOR, RuntimeControl, actor_for, acting_as
+from saqr.controls.operations import ACTOR, AdmissionDenied, RuntimeControl, actor_for, acting_as
 from saqr.model_service.lifecycle import owner_has_exited
 from saqr.model_service.readiness import assistance_status
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
@@ -585,6 +585,13 @@ class GoalRunner:
                 actor = actor_for(self.repository, case_id, row['requested_by'])
             except (ValueError, PermissionError, KeyError):
                 return {'status': 'needs_review', 'reason': 'The requesting account or current case permission needs review.'}
+            try:
+                runtime.require_case_available(con, case_id)
+            except AdmissionDenied:
+                reason = 'This case has uncertain work; review the retained operation before automated work continues.'
+                con.execute("UPDATE case_runs SET status='blocked',reason=?,updated_at=? WHERE case_id=?",
+                            (reason, utc_now(), case_id))
+                return {'status': 'blocked', 'stage': row['stage'], 'reason': reason}
             goal = workspace(self.database, case_id, con)
             intent = saved.get('goal_check')
             if goal:

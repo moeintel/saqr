@@ -10,16 +10,17 @@ Extract into a new folder. Keep HANDOFF_MANIFEST.json at the extracted Saqr root
 This is the full source distribution: application, locked reference assets, tests,
 configuration examples and guides. Install its dependencies before first use.
 
-The 6 December v4 status content is adopted and its reading package generated.
-This follow-up records offline authored/software checks only. It makes no new
-live-AI success claim. Genuine completion evidence for the earlier uncertain
-provider operation is missing; continuation and hold release remain blocked.
-Future request correlation cannot reconstruct its old identifier. The current
-companion records completed software checks, PR 197 merge and verified safe
-normal-app update. Earlier v3 checks and activation keep their dates. The reading ZIP is not software installation.
-The separately identified full software archive and paired PACKAGE/install-demo
-receipt own exact delivery identity. Independent quality and receiving-Mac
-acceptance remain unverified; all seven groups and 17 areas remain visible.
+The 6 December v5 status content is adopted and its reading package generated.
+Explicit Review independent work can reopen other eligible cases after owner
+and Operator review. The earlier uncertain case stays blocked; its positive
+hold remains saved and counted. Two known authored reply AI/fallback checks
+and one unchanged GBP 20,000 HOLD save succeeded in the actual native UI.
+Conservative questions and legacy-card quantity/validity omissions remain.
+These familiar-source checks do not establish independent or unseen accuracy.
+Exact current software/app and full-source archive/install/demo acceptance
+belongs to separately paired release receipts. The proposal/status ZIP is a
+reading package, not an installer. All seven project groups and 17 areas, old
+provider-completion proof and receiving-Mac acceptance remain open.
 
 Prerequisites: uv; Python >=3.12 whose actual SQLite binding is >=3.51.3 with FTS5.
 Node/npm and Git are needed only for the optional full software checks below.
@@ -71,7 +72,7 @@ D. Optional failure example: use fictional-quotation.txt. A plain-text table has
    disclosed format limit, not successful extraction. Start a new review and confirm
    deliberately before changing retained inputs; earlier attempts stay in history.
 E. In Fall 2026 Project, open Software Review. Read Purpose & evidence and Before submission.
-   Visit Fall 2026 Project for the preserved proposal and 6 December v4 status companion.
+   Visit Fall 2026 Project for the preserved proposal and 6 December v5 status companion.
    New documents/revisions stale earlier comparisons; refresh and complete current source
    review before relying on them. A newly read draft need not be decision-ready.
 

@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const root=new URL('../../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
-const status=JSON.parse(read('docs/reference/fall-2026-software-status-2026-12-06-v4/status.json'));
+const status=JSON.parse(read('docs/reference/fall-2026-software-status-2026-12-06-v5/status.json'));
 const previous=JSON.parse(read(status.previous_edition.status_path));
 const earlier=JSON.parse(read(previous.previous_edition.status_path));
+const datedV2=JSON.parse(read(earlier.previous_edition.status_path));
 const report=read('web/src/software-review/report.html');
 const source=JSON.parse(report.match(/<script id="source-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 test('full-project topic uses the same current repairs, seven gaps and17 delivery areas as the downloaded proposal status',()=>{
  assert.deepEqual(source.currentStatus,status);
- assert.ok(status.repairs.length>0);assert.equal(previous.edition,'software-status-2026-12-06-v3');assert.equal(earlier.edition,'software-status-2026-12-06-v2');assert.equal(earlier.previous_edition.closed_repairs.length,13);assert.equal(status.remaining_groups.length,7);assert.equal(status.delivery_areas.length,17);
+ assert.ok(status.repairs.length>0);assert.equal(previous.edition,'software-status-2026-12-06-v4');assert.equal(earlier.edition,'software-status-2026-12-06-v3');assert.equal(datedV2.edition,'software-status-2026-12-06-v2');assert.equal(datedV2.previous_edition.closed_repairs.length,13);assert.equal(status.remaining_groups.length,7);assert.equal(status.delivery_areas.length,17);
  assert.ok(report.includes('data-sprint="'+status.current_sprint.id+'"'));
  assert.match(report,/data-topic="project"/);assert.match(report,/data-page="project"/);
  for(const x of status.remaining_groups)assert.ok(report.includes(x.id));
@@ -20,7 +21,7 @@ test('GPU is an unfinished locked requirement rather than excluded from the full
  const row=source.data.rows.find(r=>r.number===30);
  assert.equal(row.verdict,'deployment-open');assert.match(row.difference,/bounded MoVA application profile/);
  assert.match(row.code_bullets.join(' '),/Missing/);assert.match(row.proposal_bullets.join(' '),/two same-host A100/);
- assert.match(earlier.previous_edition.closed_repairs.find(x=>x.id==='DEP-01').remaining,/Exact-image qualification remains open/);
+ assert.match(datedV2.previous_edition.closed_repairs.find(x=>x.id==='DEP-01').remaining,/Exact-image qualification remains open/);
  assert.match(status.quality_boundary,/independent/i);
 });
 
@@ -31,13 +32,13 @@ test('current reconciliation is visible and retains the original proposed resour
  assert.equal(status.all_tab_reconciliation.path,path);
  assert.equal(record.master_reference.public_projection,status.current_sprint.receipt);
  assert.equal(record.master_reference.current.canonical_ledger_sha256,status.current_sprint.canonical_ledger_sha256);
- assert.equal(record.master_reference.current.canonical_edition,'editions/2026-12-06-offer-reply-recovery-v1');
+ assert.equal(record.master_reference.current.canonical_edition,'editions/2026-12-06-independent-ai-validation-v1');
  assert.equal(record.master_reference.dated_v3_predecessor_reference.current.canonical_ledger_sha256,'16291151cdb1cdc3bdd9b6a32c0e5d2af7e20ea9534c6ea7ac35f7092cbe734f');
- assert.ok(read('README.md').includes('bound by its [export record](docs/exports/fall-2026-status-2026-12-06-v4/EXPORT.json)'));
- assert.ok(read('docs/REPOSITORY_AUTHORITY.md').includes('[current recovery sprint projection](history/reviews/2026-12-06-offer-reply-recovery/sprint.json)'));
+ assert.ok(read('README.md').includes('bound by its [export record](docs/exports/fall-2026-status-2026-12-06-v5/EXPORT.json)'));
+ assert.ok(read('docs/REPOSITORY_AUTHORITY.md').includes('[current recovery sprint projection](history/reviews/2026-12-06-independent-ai-validation/sprint.json)'));
 
  assert.ok(report.includes('/api/documentation/'+path));
- assert.match(read('docs/reference/fall-2026-software-status-2026-12-06-v4/index.html'),/All-tab reconciliation/);
+ assert.match(read('docs/reference/fall-2026-software-status-2026-12-06-v5/index.html'),/All-tab reconciliation/);
  assert.equal(record.original_product_resource_gate.initial_requests_per_quotation,1);
  assert.equal(record.original_product_resource_gate.maximum_seconds,60);
  assert.equal(record.original_product_resource_gate.maximum_booked_model_cost_aed,'0.10');
@@ -68,7 +69,7 @@ test('current reading-package actions do not inherit earlier full-source install
  assert.equal(actions[3].stamp,'READING ZIP · NOT AN INSTALLER');
  assert.match(actions[3].text,/for reading, not software installation/);
  assert.match(actions[3].links[0].text,/reading ZIP/);
- assert.match(actions[3].links[0].href,/status-2026-12-06-v4\/saqr-proposal-and-current-status\.zip$/);
+ assert.match(actions[3].links[0].href,/status-2026-12-06-v5\/saqr-proposal-and-current-status\.zip$/);
  assert.doesNotMatch(actions[0].text,/fresh macOS install\/demo have been checked locally/);
  const published=JSON.parse(read('backend/src/saqr/api/documentation-files.json'));
  for(const path of ['docs/handoff/README.txt','docs/handoff/LICENSES.json','docs/handoff/ACCURACY_REVIEW.json'])assert.equal(published[path],path);
