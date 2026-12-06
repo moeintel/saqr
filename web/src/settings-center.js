@@ -115,10 +115,30 @@ function ledger(title,items,render) {
 function traceRow(title,detail,content='',state='') {
   return `<article class="trace-row"><strong>${e(title)}</strong><small>${e(detail)}</small>${content?`<div class="trace-content">${content}</div>`:''}${state?tag(state):''}</article>`;
 }
+export function independentWorkReview(admin) {
+  const r=admin?.runtime_control;
+  const blocked=reason=>({available:false,reason,uncertainOperationIds:[]});
+  if(!has(admin,'release:activate')||!has(admin,'recovery:run')||r?.state!=='draining')return blocked('');
+  const reservations=r.reservations,items=reservations?.items;
+  if(!Number.isSafeInteger(r.version)||r.version<0||!Number.isSafeInteger(r.active_operations)||r.active_operations<0||!Array.isArray(items)||reservations.cutoff!==false||reservations.count!==items.length)return blocked('Refresh the complete permitted reservation list before reviewing independent work.');
+  const active=items.filter(o=>o.state==='running'||o.state==='uncertain');
+  if(active.length!==r.active_operations)return blocked('Not all active operations are visible in this snapshot.');
+  if(!active.length)return blocked('');
+  if(active.some(o=>o.state!=='uncertain'||o.kind!=='model'))return blocked('Running work and non-model reservations must be reviewed first.');
+  const ids=active.map(o=>o.id);
+  if(ids.some(id=>typeof id!=='string'||!id.trim())||new Set(ids).size!==ids.length)return blocked('Refresh the exact retained operation identities before reviewing independent work.');
+  const leases=r.writer_leases;
+  if(!leases||['case_runs','market_research','index_jobs','embedding_builds'].some(key=>!Number.isSafeInteger(leases[key])||leases[key]<0)||Object.values(leases).some(value=>!Number.isSafeInteger(value)||value!==0)||r.in_flight!==r.active_operations)return blocked('Native writer activity must be known and stopped before independent work.');
+  const shared=r.policy?.shared_active;
+  if(!Number.isSafeInteger(shared)||shared<1)return blocked('Refresh the current shared capacity limits before independent work.');
+  if(r.active_operations>=shared)return blocked('Retained operations fill the shared active limit. Review current limits separately; this action does not change them.');
+  return {available:true,reason:'',uncertainOperationIds:ids};
+}
 function runtimeControls(admin) {
   const r=admin?.runtime_control;if(!r)return '';
-  const p=r.policy;
-  return section('Shared work limits','Local dispatch limits; capacity and remote readiness still need measurement.',body(facts([['Dispatch',r.state],['State version',r.version],['Policy version',r.policy_version],['Active / uncertain operations',r.active_operations],['Per-account active limit',p.buyer_active],['Shared active limit',p.shared_active],['Per-account pending limit',p.buyer_pending],['Accounting window','Rolling 24 hours'],['Per-account / shared admitted attempts',`${p.buyer_calls_24h} / ${p.shared_calls_24h}`],['Per-account / shared unit allowance',`${p.buyer_units_24h} / ${p.shared_units_24h}`],['Maximum shutdown wait',`${p.drain_seconds} seconds`],['Provider readiness','Unknown · no probe sent']]))+(r.reservations?`<section data-record-section><h3 class="record-section-heading">Retained dispatch reservations (${r.reservations.count})</h3><p>${e(r.reservations.notice)}</p><table class="table"><thead><tr><th>Operation</th><th>State</th><th>Native case / job</th><th>Model receipt</th></tr></thead><tbody>${r.reservations.items.map(o=>`<tr><td><code>${e(o.id)}</code><br>${e(o.kind)}</td><td>${e(o.state)}</td><td>${e(o.case_id||o.job_id||'Before a case')}</td><td>${e(o.attempt_id||'No model attempt')}</td></tr>`).join('')}</tbody></table>${r.reservations.cutoff?'<p>First 100 permitted reservations shown. Narrow the native case filter for the remainder.</p>':''}</section>`:'')+(has(admin,'release:activate')?button(r.state==='draining'?'Review reopening':'Review drain',r.state==='draining'?'runtime-resume':'runtime-drain'):'<p>A Release Owner controls shared dispatch.</p>'));
+  const p=r.policy,independent=independentWorkReview(admin);
+  const independentControl=independent.available?button('Review independent work','runtime-resume-independent'):independent.reason?`<p class="small-note">Independent work stays closed. ${e(independent.reason)}</p>`:'';
+  return section('Shared work limits','Local dispatch limits; capacity and remote readiness still need measurement.',body(facts([['Dispatch',r.state],['State version',r.version],['Policy version',r.policy_version],['Active / uncertain operations',r.active_operations],['Per-account active limit',p.buyer_active],['Shared active limit',p.shared_active],['Per-account pending limit',p.buyer_pending],['Accounting window','Rolling 24 hours'],['Per-account / shared admitted attempts',`${p.buyer_calls_24h} / ${p.shared_calls_24h}`],['Per-account / shared unit allowance',`${p.buyer_units_24h} / ${p.shared_units_24h}`],['Maximum shutdown wait',`${p.drain_seconds} seconds`],['Provider readiness','Unknown · no probe sent']]))+(r.reservations?`<section data-record-section><h3 class="record-section-heading">Retained dispatch reservations (${r.reservations.count})</h3><p>${e(r.reservations.notice)}</p><table class="table"><thead><tr><th>Operation</th><th>State</th><th>Native case / job</th><th>Model receipt</th></tr></thead><tbody>${r.reservations.items.map(o=>`<tr><td><code>${e(o.id)}</code><br>${e(o.kind)}</td><td>${e(o.state)}</td><td>${e(o.case_id||o.job_id||'Before a case')}</td><td>${e(o.attempt_id||'No model attempt')}</td></tr>`).join('')}</tbody></table>${r.reservations.cutoff?'<p>First 100 permitted reservations shown. Narrow the native case filter for the remainder.</p>':''}</section>`:'')+(has(admin,'release:activate')?button(r.state==='draining'?'Review reopening':'Review drain',r.state==='draining'?'runtime-resume':'runtime-drain')+independentControl:'<p>A Release Owner controls shared dispatch.</p>'));
 }
 function operations(admin,record,error,roles) {
   const c=record?.case;

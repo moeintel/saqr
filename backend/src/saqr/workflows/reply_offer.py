@@ -91,6 +91,7 @@ def prepare(repository,model,case_id,message_id,payload):
         result={'offer':offer.model_dump() if offer else None,'assessment':analyse_offer(offer,source_context={}) if offer else None,
             'interpretation':interpretation,
             'source_message_id':message_id,'source_sha256':sha}
+        body_json=json_text(result);model_json=json_text(attribution)
         with repository.database.transaction() as con,repository.database.bind_reads(con):
             repository.require_result_publication(case_id,con)
             current=message(repository,case_id,message_id)
@@ -104,7 +105,7 @@ def prepare(repository,model,case_id,message_id,payload):
                 permission_withheld=True
                 raise
             con.execute("UPDATE reply_offer_reviews SET status='proposed',body_json=?,model_json=?,updated_at=? WHERE case_id=? AND request_key=?",
-                (json_text(result),json_text(attribution),utc_now(),case_id,key))
+                (body_json,model_json,utc_now(),case_id,key))
             repository._audit(con,case_id,'buyer','reply_offer_proposed',{'message_id':message_id,'request_key':key,'method':method})
     except Exception as exc:
         failed=getattr(exc,'model_attribution',{}) or getattr(exc,'attribution',{}) or attribution

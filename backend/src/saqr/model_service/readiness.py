@@ -68,6 +68,11 @@ def _assistance_status(repository, model, case_id, *, actor=None, task='agent_co
             actor = actor_for(repository, case_id, actor)
         except (ValueError, KeyError, PermissionError):
             block('case_access', 'Read-only access', 'Your account cannot start AI work in this case.')
+    try:
+        with repository.database.read_snapshot() as con:
+            RuntimeControl(repository.database).require_case_available(con, case_id)
+    except AdmissionDenied as exc:
+        block('case_uncertain', 'Case work needs review', str(exc), 'operations')
     restriction = execution_blocker(model, case_id=case_id, task=task)
     if restriction:
         blocks.append(restriction)

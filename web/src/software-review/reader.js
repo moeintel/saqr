@@ -79,16 +79,12 @@ export function initializeReview(root,host,{initialTopic='overview',onNavigate=(
   else if(control.tagName==='A'&&control.getAttribute('href')?.startsWith('#')){event.preventDefault();navigate(control.getAttribute('href'));}
  },{signal});
  function copyArticle(){
-  const row=records.get(Number(pageElement().dataset.id));
-  if(!row){const copy=pageElement().cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));copy.querySelectorAll('details').forEach(el=>el.open=true);copy.style.cssText='position:fixed;left:-10000px;top:0;width:620px';copy.setAttribute('aria-hidden','true');root.append(copy);const text=copy.innerText;copy.remove();return text;}
-  const group=data.groups.find(g=>g.id===row.group),parts=[row.capability,'Business objective: '+group.objective,data.verdict_definitions[row.verdict].label,'Missing / different\n'+row.difference,'Business impact\n'+row.impact,'Exact plan / next action\n'+row.plan.title+'\n'+row.plan.action];
-  for(const [label,values]of [['Locked approach',row.locked_bullets],['Current codebase',row.code_bullets],['Current proposal',row.proposal_bullets]])parts.push(label+'\n'+values.map(s=>'• '+s).join('\n'));
-  parts.push('Exact original locked table\n'+row.source_record.locked_exact_cells.join('\n'),'Verdict meaning\n'+data.verdict_definitions[row.verdict].description);
-  for(const refs of [row.source_record.code_evidence||[],row.source_record.proposal_capability_evidence||[]])for(const ref of refs)parts.push('https://github.com/moeintel/saqr/blob/'+data.remote_main+'/'+ref.path+(ref.line?'#L'+ref.line:''));
-  parts.push('Complete recorded source wording\n'+row.source_record.locked_component+'\n'+row.source_record.current_code_presence+'\n'+row.source_record.current_proposal_presence);
-  if(row.source_record.accepted_scope_evidence)parts.push(row.source_record.accepted_scope_evidence.exact_line);
-  if(row.source_record.proposal_addendum_path)parts.push('https://github.com/moeintel/saqr/blob/'+data.remote_main+'/'+row.source_record.proposal_addendum_path);
-  parts.push('Source rechecked 5 December 2026. Workflow/activation evidence remains dated 3 December.');return parts.join('\n\n');
+  const copy=pageElement().cloneNode(true);
+  copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  copy.querySelectorAll('details').forEach(el=>el.open=true);
+  copy.querySelectorAll('a[href]').forEach(el=>{const href=el.getAttribute('href');if(href&&!href.startsWith('#'))el.append(owner.createTextNode(' ('+el.href+')'));});
+  copy.style.cssText='position:fixed;left:-10000px;top:0;width:620px';copy.setAttribute('aria-hidden','true');root.append(copy);
+  try{return copy.innerText;}finally{copy.remove();}
  }
  root.getElementById('copy-page').addEventListener('click',async()=>{
   const copiedTopic=current,text=copyArticle(),state=root.getElementById('copy-state');

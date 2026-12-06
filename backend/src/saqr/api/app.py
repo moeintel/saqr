@@ -524,7 +524,9 @@ def create_app(
         if action=='policy':result=runtime.configure(payload.get('policy',{}),**common)
         elif action=='drain':result=runtime.set_draining(**common)
         elif action=='resume':result=runtime.resume(**common)
-        else:raise ValueError('Choose policy, drain or resume')
+        elif action=='resume-independent':result=runtime.resume_independent(
+            uncertain_operation_ids=payload.get('uncertain_operation_ids'),**common)
+        else:raise ValueError('Choose policy, drain, resume or resume-independent')
         from saqr.model_service.readiness import execution_blocker
         return {**result, 'execution_blocker': execution_blocker(flow.model)}
 

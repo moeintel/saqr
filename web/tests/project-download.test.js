@@ -67,7 +67,7 @@ test('NLP toolbar exposes the real historical PDF edition without changing curre
   for(const section of ['implementation','assignment-2']){
     vm.runInContext(`mountSectionDownload('${section}')`,context);
     assert.equal(actual.children[0].textContent,'Proposal package');
-    assert.match(actual.href,/fall-2026-status-2026-12-06-v4\/saqr-proposal-and-current-status\.zip$/);
+    assert.match(actual.href,/fall-2026-status-2026-12-06-v5\/saqr-proposal-and-current-status\.zip$/);
     assert.match(actual.title,/Architecture r1/);
     assert.doesNotMatch(actual.title,/October/);
   }
@@ -76,7 +76,7 @@ test('NLP toolbar exposes the real historical PDF edition without changing curre
 
 test('both proposal controls pair the unchanged PDF with current status and keep the original separately',()=>{
   const h=harness(),proposal=h.assignmentDownload('implementation'),assignment=h.assignmentDownload('assignment-2');
-  assert.equal(proposal.href,'/api/documentation/docs/exports/fall-2026-status-2026-12-06-v4/saqr-proposal-and-current-status.zip');
+  assert.equal(proposal.href,'/api/documentation/docs/exports/fall-2026-status-2026-12-06-v5/saqr-proposal-and-current-status.zip');
   assert.equal(assignment.href,proposal.href);
   assert.equal(proposal.filename,'saqr-proposal-and-current-status.zip');
   assert.equal(assignment.filename,proposal.filename);

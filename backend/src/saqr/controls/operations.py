@@ -137,6 +137,11 @@ class RuntimeControl:
                     or shared+units > policy['shared_units_24h'] or buyer+units > policy['buyer_units_24h']):
                 raise AdmissionDenied('The rolling 24-hour model work allowance is exhausted')
 
+    def require_case_available(self, con, case_id):
+        """Hold only new automated work; inspection and recovery remain available."""
+        if case_id and con.execute("SELECT 1 FROM runtime_operations WHERE case_id=? AND state='uncertain' AND kind!='case_queue'", (case_id,)).fetchone():
+            raise AdmissionDenied('This case has uncertain work; review its retained operation before starting new automated work')
+
     def acquire(self, repository, *, kind, key, case_id=None, actor=None, units=0, queued=False, connection=None, job_table=None, job_id=None):
         actor = self.worker_actor(job_table,job_id) if job_table else actor_for(repository, case_id, actor)
         if not isinstance(key,str) or not 1 <= len(key) <= 240 or type(units) is not int or not 0 <= units <= 100000000:
@@ -150,6 +155,7 @@ class RuntimeControl:
             control = self.control(con); policy = read_json(control['policy_json'])
             if control['state'] != 'accepting':
                 raise AdmissionDenied('Saqr is draining; existing work and receipts remain saved')
+            self.require_case_available(con, case_id)
             if con.execute('SELECT id FROM runtime_operations WHERE kind=? AND actor_id=? AND operation_key=?', (kind,actor,key)).fetchone():
                 raise AdmissionDenied('This operation key is already reserved; inspect its saved result')
             if queued:
@@ -329,6 +335,62 @@ class RuntimeControl:
             if any(con.execute(f'SELECT 1 FROM {table} WHERE lease_token IS NOT NULL').fetchone() for table in ('case_runs','market_research','index_jobs','embedding_builds')):
                 raise AdmissionDenied('Native writer leases must settle before reopening')
             con.execute("UPDATE runtime_control SET state='accepting',version=version+1,changed_by=?,reason=?,updated_at=? WHERE id=1", (actor,reason,timestamp()))
+        return self.snapshot()
+
+    def resume_independent(self, *, actor, reason, expected_version, uncertain_operation_ids):
+        """Explicitly reopen spare capacity without retiring any unknown work."""
+        from saqr.controls.access import AccessService
+        from saqr.model_service.lifecycle import owner_has_exited
+        from saqr.model_service.receipts import AccountingUnavailable
+        from saqr.storage.repository import CaseRepository
+        self.authorize(actor)
+        if (not isinstance(uncertain_operation_ids, list) or not 1 <= len(uncertain_operation_ids) <= 100
+                or any(not isinstance(ident, str) or not 1 <= len(ident) <= 160 for ident in uncertain_operation_ids)
+                or len(set(uncertain_operation_ids)) != len(uncertain_operation_ids)):
+            raise ValueError('Explicitly acknowledge a nonempty unique bounded set of uncertain operation IDs')
+        with self.database.transaction() as con, self.database.bind_reads(con):
+            self.authorize(actor)
+            access = AccessService(self.database)
+            principal = access.get_principal(actor)
+            if not access.permits(principal, 'recovery:run')[0]:
+                raise PermissionError('Current recovery responsibility is required')
+            control = self.control(con)
+            if (type(expected_version) is not int or control['version'] != expected_version
+                    or not isinstance(reason, str) or len(reason.strip()) < 10):
+                raise ValueError('Review current runtime state and record a reason')
+            if control['state'] != 'draining':
+                raise AdmissionDenied('Independent reopening requires the current draining state')
+            if con.execute("SELECT 1 FROM runtime_operations WHERE state='running'").fetchone():
+                raise AdmissionDenied('Running work must settle before independent reopening')
+            holds = list(con.execute("SELECT * FROM runtime_operations WHERE state='uncertain' AND kind!='case_queue' ORDER BY id"))
+            if {row['id'] for row in holds} != set(uncertain_operation_ids):
+                raise AdmissionDenied('The complete current uncertain operation set must be reviewed')
+            for row in holds:
+                if not row['case_id'] or row['kind'] != 'model' or row['job_table'] or row['job_id']:
+                    raise AdmissionDenied('Only case-bound model holds permit independent reopening')
+                if not access.permits(principal, 'case:view', row['case_id'])[0]:
+                    raise PermissionError('Current case access to every retained hold is required')
+                call = con.execute('SELECT * FROM model_calls WHERE id=?', (row['attempt_id'],)).fetchone()
+                if (not call or call['case_id'] != row['case_id'] or not row['owner_id']
+                        or call['execution_owner_id'] != row['owner_id'] or call['status'] in {'running', 'returned'}):
+                    raise AdmissionDenied('Every hold requires its exact native case, call and exited owner')
+                try:
+                    exited = owner_has_exited(self.database.path, row['owner_id'])
+                except AccountingUnavailable as exc:
+                    raise AdmissionDenied('Original owner exit could not be verified') from exc
+                if not exited:
+                    raise AdmissionDenied('The original owner must have genuinely exited')
+            if any(con.execute(f'SELECT 1 FROM {table} WHERE lease_token IS NOT NULL').fetchone()
+                   for table in ('case_runs', 'market_research', 'index_jobs', 'embedding_builds')):
+                raise AdmissionDenied('Native writer leases must settle before independent reopening')
+            # Retained holds still occupy slots, calls and reserved rolling units.
+            # Each future request must separately reserve its full current bound.
+            self.check_capacity(con, actor, 'model', 1, read_json(control['policy_json']))
+            con.execute("UPDATE runtime_control SET state='accepting',version=version+1,changed_by=?,reason=?,updated_at=? WHERE id=1",
+                        (actor, reason, timestamp()))
+            CaseRepository._audit(con, None, actor, 'runtime_independent_resumed', {
+                'retained_operation_ids': sorted(uncertain_operation_ids),
+                'policy_version': control['policy_version'], 'capacity_released': False, 'budget_released': False})
         return self.snapshot()
 
     def wait_drained(self, seconds=None):
