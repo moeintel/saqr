@@ -11,7 +11,7 @@
     "edition": "editions/2026-12-06-offer-understanding-gap-repairs-v1",
     "ledger": "final-programme-ledgers/master-completion-ledger.json",
     "sprint_pointer": "/sprints/0",
-    "ledger_sha256_at_receipt": "f58e3f2454ffd2ef7defa00a29615d0f5700789f818bbcb5f80011ff8dd59fdf",
+    "ledger_sha256_at_receipt": "79094b7e843b3df0b18dbde271a82111857852e7d314ed0da00fb08063c3c96a",
     "closed_predecessor_edition": "editions/2026-12-06-priority-1-offer-reply-understanding-v1",
     "closed_predecessor_ledger_sha256": "35fc97432bd8b2601e72f0c2d1e3693c74d784ced94f6755d23a0552436c83f2",
     "preservation": "PRESERVATION.json; before-START_HERE.txt; historical-baseline/previous-final-edition/; preserved-status-v1/"
@@ -163,7 +163,14 @@
       "retries": 0,
       "configured_service_charges_aed": "0.22794765",
       "unique_source_scope": "The same three public PDFs and three authored replies across repeated development rounds; not 12 unique sources."
-    }
+    },
+    "current_done": [
+      "OCR retains +VAT and conflicting readings as alternatives. Older saved readings stay unchanged: where needed, upload the original again, review the complete original/new text and select the new source. Mixed-image content still needs original review.",
+      "Quotation questions use exact supporting citations, the current native review time and existing table groupings. Older AI table-question reviews cannot be newly recorded; citation accuracy does not prove complete question meaning.",
+      "Reply review separates buyer requests, neutral copied prerequisites and uncategorized source text. It does not infer drawing responsibility, applicability or satisfaction.",
+      "Checks passed: 5,198 backend, two inapplicable skips, 1,503 frontend plus check/build, and 40 publication checks. PR191 is merged and the normal app is active; 374 original files were preserved with zero model calls during upgrade."
+    ],
+    "current_comparison_summary": "On the same three known PDFs, paired AI/fallback financial outputs matched; the questions differed. All 12 AI questions and 27 native citations displayed exactly. Two precision cautions and two low-value clarifications remain. The unchanged reply path retained three reply kinds and ten literal lines across the same three authored replies. These are known-source checks of audited fields, not exhaustive original facts, independent unseen accuracy or proven buying benefit."
   },
   "no_new_execution_authority": true,
   "delivery_metadata": {
