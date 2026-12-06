@@ -477,10 +477,24 @@ class AccountedModelService:
                 error.attribution = dict(data, attempt_id=attempt_id, budget_reservation_id=reservation)
                 raise error from exc
         try:
+            transport_options = {}
+            if getattr(self._provider, 'native_client_request_id', False) is True:
+                # The content fingerprint stays unchanged. The existing native
+                # attempt binds it to this unique, opaque transport ID. Prepared
+                # identification never proves send, receipt or remote completion.
+                try:
+                    with self.repository.database.transaction() as con:
+                        self.repository._audit(con, request.case_id, request.requested_by or 'system',
+                            'model_request_identity_prepared', {'attempt_id': attempt_id,
+                                'client_request_id': attempt_id, 'request_fingerprint': fingerprint})
+                except Exception as exc:
+                    raise ModelUnavailable('The provider request identity could not be recorded',
+                        attribution={**unsent, 'input_units': 0, 'output_units': 0, 'cost': '0'}) from exc
+                transport_options['attempt_id'] = attempt_id
             if before_dispatch:
                 before_dispatch()
             if type(self._provider).complete is OpenAICompatibleProvider.complete:
-                response = self._provider._complete(request, capture_usage=capture)
+                response = self._provider._complete(request, capture_usage=capture, **transport_options)
             else:
                 response = self._provider.complete(request)
             # Only the shared native permission check can attest publication.
@@ -496,11 +510,11 @@ class AccountedModelService:
             if not captured and not isinstance(exc, AccountingUnavailable):
                 capture(data, failed=True)
             try:
-                self.repository.database.execute("UPDATE model_calls SET status='failed',error=COALESCE(error,?) WHERE id=?", (
+                self.repository.database.execute("UPDATE model_calls SET status='failed',error=COALESCE(error,?),dispatch_state=CASE WHEN ? THEN 'not_sent' ELSE dispatch_state END WHERE id=?", (
                     'timeout' if 'timeout' in str(exc).casefold() or 'timed out' in str(exc).casefold() else
                     'output_limit' if data.get('finish_reason')=='length' else
                     'invalid_json' if data.get('response_json_failed') else
-                    'response_schema' if data.get('response_schema_failed') else 'model_request_failed',attempt_id))
+                    'response_schema' if data.get('response_schema_failed') else 'model_request_failed',data.get('not_sent') is True,attempt_id))
             except Exception:
                 self._fault = exc
             exc.attribution = data

@@ -12,8 +12,8 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-06-v3'
-EXPORT = ROOT / 'docs/exports/fall-2026-status-2026-12-06-v3'
+STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-06-v4'
+EXPORT = ROOT / 'docs/exports/fall-2026-status-2026-12-06-v4'
 PACKAGE = 'saqr-proposal-and-current-status.zip'
 
 
@@ -31,7 +31,8 @@ def render(data, *, bundle=False):
     pdf_href = pdf if bundle else '/api/documentation/' + data['original_proposal']['PDF_path']
     actions = ('' if bundle else '<a href="/api/documentation/' + EXPORT.relative_to(ROOT).as_posix() + '/' + PACKAGE + '" download>Download proposal + current status</a> · ')
     actions += '<a href="' + pdf_href + '">Preserved v0.10 / Architecture r1 PDF</a> · <a href="status.json">Structured status</a>'
-    reconciliation_href=('https://github.com/moeintel/saqr/blob/main/docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/all-tab-reconciliation.json' if bundle else '/api/documentation/docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/all-tab-reconciliation.json')
+    reconciliation_path=data['all_tab_reconciliation']['path']
+    reconciliation_href=('https://github.com/moeintel/saqr/blob/main/'+reconciliation_path if bundle else '/api/documentation/'+reconciliation_path)
     actions += ' · <a href="' + reconciliation_href + '">All-tab reconciliation · 12 findings</a>'
     repaired = ''.join('<tr><td><strong>' + h(r['id']) + '</strong><br>' + h(r['title']) + '</td><td>' + h(r['behavior']) + '</td><td>' + h(r['remaining']) + '</td></tr>' for r in data['repairs'])
     missing = ''.join('<section><h3>' + h(r['title']) + '</h3><p>' + h(r['missing']) + '</p><p><strong>Business impact.</strong> ' + h(r['impact']) + '</p><p><strong>Next action.</strong> ' + h(r['next_action']) + '</p></section>' for r in data['remaining_groups'])

@@ -10,7 +10,7 @@ CONTENT=json.loads((HERE/'content.json').read_text())
 PAYLOAD=CONTENT['payload'];D=PAYLOAD['data'];CTX=PAYLOAD['context'];ROLE=PAYLOAD['roles'];GROUPS=D['groups'];ROWS={r['number']:r for r in D['rows']};DEF=D['verdict_definitions'];MAIN=D['remote_main'];constants=CONTENT['presentation']
 CURRENT=json.loads((ROOT/PAYLOAD['current_status_path']).read_text());PAYLOAD['currentStatus']=CURRENT
 STATUS_HREF='/api/documentation/'+PAYLOAD['current_status_path'].removesuffix('status.json')+'index.html'
-RECONCILIATION_PATH='docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/all-tab-reconciliation.json'
+RECONCILIATION_PATH=CURRENT['all_tab_reconciliation']['path']
 RECONCILIATION=json.loads((ROOT/RECONCILIATION_PATH).read_text())
 RECONCILIATION_HREF='/api/documentation/'+RECONCILIATION_PATH
 PACKAGE_HREF='/api/documentation/docs/exports/fall-2026-status-'+CURRENT['edition'].removeprefix('software-status-')+'/saqr-proposal-and-current-status.zip'

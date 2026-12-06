@@ -227,6 +227,7 @@ class RuntimeControl:
             raise PermissionError('Current recovery responsibility and case permission are required')
         units=row['actual_units']
         incomplete_tool=False
+        needs_completion_evidence=False
         if row['attempt_id']:
             call = self.database.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['attempt_id'],))
             if not call or call['status'] in ('running','returned'):
@@ -235,6 +236,7 @@ class RuntimeControl:
             incomplete_tool=incomplete_brief_tool_attempt(call)
             if call['usage_state']=='reported' and not incomplete_tool:units=str(call['input_units']+call['output_units'])
             else:
+                needs_completion_evidence=True
                 if incomplete_tool:units=None
                 evidence=self.database.fetch_one("SELECT * FROM evidence WHERE id=? AND case_id=? AND claim_type='billing' AND evidence_status='supported'",(completion_evidence_id,row['case_id']))
                 value=read_json(evidence['value_json'],{}) if evidence else {}
@@ -250,7 +252,7 @@ class RuntimeControl:
                     raise AdmissionDenied('The native job or current Operator authority changed')
             elif not access.permits(principal,'recovery:run')[0] or not access.permits(principal,'case:operate',row['case_id'])[0]:
                 raise PermissionError('Current recovery responsibility and case permission are required')
-            if incomplete_tool:
+            if needs_completion_evidence:
                 current_call=con.execute('SELECT * FROM model_calls WHERE id=?',(row['attempt_id'],)).fetchone()
                 current_evidence=con.execute('SELECT * FROM evidence WHERE id=?',(completion_evidence_id,)).fetchone()
                 if not current_call or dict(current_call)!=call or not current_evidence or dict(current_evidence)!=evidence:

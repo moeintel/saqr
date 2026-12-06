@@ -15,6 +15,8 @@ CURRENT_ROOTS = (
     'docs/exports/fall-2026-status-2026-12-06/',
     'docs/exports/fall-2026-status-2026-12-06-v2/',
     'docs/exports/fall-2026-status-2026-12-06-v3/',
+    'docs/exports/fall-2026-status-2026-12-06-v4/',
+    'docs/history/reviews/2026-12-06-offer-reply-recovery/',
     'docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/',
     'docs/history/reviews/2026-12-06-ocr-citation-prerequisites/',
     'docs/reference/fall-2026-software-status-',

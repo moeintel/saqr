@@ -1876,11 +1876,31 @@ class CaseRepository:
                 pages = extract_pages(snapshot, doc['media_type'], **options)
                 text = retained_document_text(snapshot, doc['media_type'], pages)
             retained = read_json(doc['pages_json'], [])
+            comparison_pages = pages
+            for index, (fresh, saved) in enumerate(zip(pages, retained)):
+                current_reading, old_reading = fresh.get('reading', {}), saved.get('reading', {})
+                if (current_reading.get('method') == old_reading.get('method') == 'local_ocr'
+                        and type(current_reading.get('version')) is int and current_reading['version'] == 3
+                        and type(old_reading.get('version')) is int and old_reading['version'] == 2):
+                    # Verify a saved v2 reading in its exact original format.
+                    # Only new advisory geometry is omitted from this temporary
+                    # comparison; saved source text/alternatives are never repaired.
+                    from copy import deepcopy
+                    if comparison_pages is pages:
+                        comparison_pages = list(pages)
+                    projected = deepcopy(fresh)
+                    for row in projected.get('rows', []):
+                        for cell in row['cells']:
+                            cell.pop('width', None)
+                            cell.pop('height', None)
+                    projected['reading'].pop('layout_geometry', None)
+                    projected['reading']['version'] = 2
+                    comparison_pages[index] = projected
             if (not pages or not text.strip() or text.split() != doc['extracted_text'].split() or len(pages) != len(retained)
                     or any(str(a['page']) != str(b['page']) or a['text'].split() != b['text'].split()
                            or a.get('rows', []) != b.get('rows', [])
                            or a.get('reading') != b.get('reading')
-                           for a,b in zip(pages,retained))):
+                           for a,b in zip(comparison_pages,retained))):
                 return None
         except (OSError, ValueError, TypeError, KeyError, EOFError, IndexError, PdfReadError, BadZipFile, ParseError):
             return None

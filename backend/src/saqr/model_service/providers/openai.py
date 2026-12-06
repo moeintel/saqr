@@ -56,6 +56,7 @@ def strict_packet_schema(node, *, research_draft=False):
 
 class OpenAIProvider(OpenAICompatibleProvider):
     strict_json_responses = True
+    native_client_request_id = True
     brief_preparation_passage_selection = True
     commercial_source_selection = True
     reply_source_selection = True
