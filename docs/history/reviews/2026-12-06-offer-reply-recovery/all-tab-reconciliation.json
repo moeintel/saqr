@@ -1,7 +1,7 @@
 {
   "schema_version": "saqr-all-tab-reconciliation-v1",
   "recorded_at_utc": "2026-12-06T05:13:34.859268+00:00",
-  "status": "COMPLETE SOFTWARE CHECKPOINT VERIFIED · I2 MERGE / NORMAL UPDATE PENDING",
+  "status": "IMPLEMENTATION MERGED AND NORMAL APP VERIFIED · QUALITY / PROVIDER PROOF / PROJECT GATES OPEN",
   "source_base_main": "7020d446bedfde9b59e3deb463aedb1c9b6de0b5",
   "scope": "Earlier 12 findings and all original observations remain exact. This successor records the bounded recovery follow-up without claiming new live results or a deployed revision.",
   "source_audit_sha256": "0459a2ce4cabac47e6bbd07343d6a28a70f36803c7ba360e24f1b35392de1f16",
@@ -38,11 +38,11 @@
     },
     "current": {
       "recorded_on": "2026-12-06",
-      "canonical_ledger_sha256": "b961def8348f6ce298251b166d2d09ad57a41db3aec8002ad76429aea4f0db65",
+      "canonical_ledger_sha256": "dd6b9436fc7f49d89455ad963ae6252a46cf5d093edc905b8230d89989f22ff6",
       "canonical_edition": "editions/2026-12-06-offer-reply-recovery-v1",
       "ledger": "final-programme-ledgers/master-completion-ledger.json",
       "json_pointer": "/sprints/0",
-      "scope": "CURRENT single master after the complete corrected software checkpoint; I2 merge and normal-app update pending. Earlier references retain their dated custody scope. The artifact grants no additional execution authority."
+      "scope": "CURRENT single master after verified I2 merge and safe normal-app update. Separately paired release receipts own exact documentary/static/UI and delivery identities; this record grants no additional operating authority."
     },
     "dated_pre_checkpoint_reference": {
       "recorded_on": "2026-12-06",
@@ -51,6 +51,22 @@
       "ledger": "final-programme-ledgers/master-completion-ledger.json",
       "json_pointer": "/sprints/0",
       "scope": "CURRENT single recovery master for the unmerged follow-up. Full checks, merge and normal-app update remain pending. Earlier v3 master and staging records are dated predecessor custody; no execution or archive acceptance follows."
+    },
+    "dated_phase_a_reference": {
+      "recorded_on": "2026-12-06",
+      "canonical_ledger_sha256": "b961def8348f6ce298251b166d2d09ad57a41db3aec8002ad76429aea4f0db65",
+      "canonical_edition": "editions/2026-12-06-offer-reply-recovery-v1",
+      "ledger": "final-programme-ledgers/master-completion-ledger.json",
+      "json_pointer": "/sprints/0",
+      "scope": "CURRENT single master after the complete corrected software checkpoint; I2 merge and normal-app update pending. Earlier references retain their dated custody scope. The artifact grants no additional execution authority."
+    },
+    "dated_pre_publication_reference": {
+      "recorded_on": "2026-12-06",
+      "canonical_ledger_sha256": "a3d6a6bbde8b8d02ee38d6e1771153a5aa33ebb2e0688302888fa0b8a1734d18",
+      "canonical_edition": "editions/2026-12-06-offer-reply-recovery-v1",
+      "ledger": "final-programme-ledgers/master-completion-ledger.json",
+      "json_pointer": "/sprints/0",
+      "scope": "CURRENT single master after actual I2 merge and safe normal-app update; final documentary/static/nav QA retains separate proof. The record grants no additional operating authority."
     }
   },
   "findings": [
@@ -122,8 +138,8 @@
           "path": "README.md",
           "line": 5,
           "needle": "The v4 follow-up adds final-write recovery checks",
-          "line_sha256": "f9078998299ac5d43bbfa68b294e622278913957ac70e0225fc6c506a7bb58c4",
-          "file_sha256": "b019204edafd6f6e8fa29ec7e08f0460fa92212196791c87944a0cdcca4f0b78",
+          "line_sha256": "44090a65f3b0fff7b23d0cd1ed7e5696cf8e94ede8adf6dbabe3fc924b186268",
+          "file_sha256": "3af759e4191633cb7928fd3d8083e56ce6fa3bc7bb8486ee3be53bfb7dbb4901",
           "previous_current_anchor": {
             "path": "README.md",
             "line": 5,
@@ -131,14 +147,14 @@
             "line_sha256": "6cbf67a8fdfcd88bd4d7d39cf83115cb4bec97534bb92a85452db80f1c19f129",
             "file_sha256": "b2e0e0719acc2d3b14765eb959b664bb1ff7954ad28f2dc7d5ebaa955b557a65"
           },
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "docs/software-review/README.md",
           "line": 5,
           "needle": "The v4 follow-up adds final-write recovery checks",
-          "line_sha256": "f9078998299ac5d43bbfa68b294e622278913957ac70e0225fc6c506a7bb58c4",
-          "file_sha256": "7b51977d44f4d05a1212165ac0b1aefb134a6f1ba1a25f1b6df02bc2aaabc78a",
+          "line_sha256": "44090a65f3b0fff7b23d0cd1ed7e5696cf8e94ede8adf6dbabe3fc924b186268",
+          "file_sha256": "59652501340f8ec968bc249947b6aac8a1f0f875dcff115305461ca39160e85b",
           "previous_current_anchor": {
             "path": "docs/software-review/README.md",
             "line": 5,
@@ -146,14 +162,14 @@
             "line_sha256": "02937095337e18664994d814edf9d4d5ea373efd4700e3d0eaa61193cb066439",
             "file_sha256": "6a7da806788cb04606b641ad856e3614492b8d6f74aad93990f6517321282a3a"
           },
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "docs/handoff/index.html",
           "line": 1,
           "needle": "The v4 follow-up adds final-write recovery checks",
-          "line_sha256": "3321544076a438d8ff0efacb9397d6596334c4b34fd814841a823df5bac1abfb",
-          "file_sha256": "8019cb00fcd8d93390e2943812ec8436e7abe47ea9a2b613ad5baf01adbb5037",
+          "line_sha256": "fe7f01f0d612e9998dcfeb58954b986bdfb01f649aefe9fdd033569105615ba2",
+          "file_sha256": "d54ee5ae21e39cc3c41f3b475eeb9647aeffdf9430ceed1dfb36e6d7febba60f",
           "previous_current_anchor": {
             "path": "docs/handoff/index.html",
             "line": 1,
@@ -161,7 +177,7 @@
             "line_sha256": "79b191dc5e834ead2e09844e0c02389607e1bf467d3b53e4959264a7429f9fd2",
             "file_sha256": "af84321ef6440ff89787c6157da1344f1aaa684f784ac702388e12b918876972"
           },
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "Current v2 notices disagree about completed verification",
@@ -281,7 +297,7 @@
           "needle": "Historical October photography proposal PDF; the current R6 proposal is in the reader. No approved current R6 PDF exists.",
           "line_sha256": "c02e40720a8d99cb0c3d2bcac2ed1664847a788fc29d972eb0bbdf98f089e8aa",
           "file_sha256": "a95e816724b3b6123bc137244b0b4c51e45f8b91aebcd944c6de01b3ac7c60f0",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "docs/assessments/applied_nlp/requirements-checklist.md",
@@ -289,7 +305,7 @@
           "needle": "No approved current R6 PDF exists",
           "line_sha256": "aa9bc80619e970c8c85b5019f12502041b8ed541f6a4e9c82d10ac393881cced",
           "file_sha256": "8adaee5c464b39ce7050f241f31b55cf3133c16c944daf0e67b8ebc7232bf4ba",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "Generic footer blurs historical NLP PDF and current R6 reader",
@@ -396,7 +412,7 @@
           "needle": "Current implementation · 24 October component audit",
           "line_sha256": "9bcd251a2d63301297462c85ad7807f16bd3f4cff670b64fca35edc74b8347e7",
           "file_sha256": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "web/src/ai-project/project-workspace.js",
@@ -404,7 +420,7 @@
           "needle": "Dated course record: 98 topics and saved choices are preserved.",
           "line_sha256": "b54c143c5b0e02088f55cf08fe2495db67dd570101b2f46616d296f36458f363",
           "file_sha256": "a95e816724b3b6123bc137244b0b4c51e45f8b91aebcd944c6de01b3ac7c60f0",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "Course map is a dated98topic snapshot",
@@ -511,7 +527,7 @@
           "needle": "<p>Historical Assignment 3 engineering pack · 12 November 2026 source tag",
           "line_sha256": "d87173e464469d5140b81fab07d469e7e61ae10314e49b150e0d747ebb8ea762",
           "file_sha256": "a95e816724b3b6123bc137244b0b4c51e45f8b91aebcd944c6de01b3ac7c60f0",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "docs/assessments/ai_in_production/assignment-3/01-source.html",
@@ -519,7 +535,7 @@
           "needle": "496d16913faa3a294a0668512eea753055e9afb6",
           "line_sha256": "727bc95d19c2296fb8f3de49b05f98712beafc7319ab886abf875f9849032444",
           "file_sha256": "44db997646354491bec1b45e92f7facfaf363838cf0a07682fb79e7bf57c3afd",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "Assignment3 is the old pinned engineering pack",
@@ -639,7 +655,7 @@
           "needle": "Working proposal first adopted 24 October 2026; R6 Scholar robot-arm / Abu Dhabi scope successor adopted 17 November 2026.",
           "line_sha256": "e454fbdff9a03c6cba21c92b5cdbbd0897a76e74fd113d305030073173911ee5",
           "file_sha256": "0f2c1fa324fcb587ebba1017dddfbc2c98e8303f2728d357b931e5c36dcc460d",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "docs/governance/applied-nlp-r6-2026-11-17/APPROVAL.json",
@@ -647,7 +663,7 @@
           "needle": "\"recorded\": \"2026-11-17\"",
           "line_sha256": "a204a6dab0f75f17080f5d79aa8632eabe83e7283784894d1331f24e5e7af108",
           "file_sha256": "2e6a63b8754429b49bbc6f88b39cb405d0e7765397240485e02406ae8226a436",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "NLP adoption metadata lacks the R6successor date",
@@ -779,8 +795,8 @@
           "line": 8,
           "needle": "including when two packages share the same calendar date.",
           "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
-          "file_sha256": "26f6f38ea7bbee80fb3d7f57f69cdb0c12e571b98d7c6d9f520f671c877e8b80",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "file_sha256": "c5ba150ae5f6149f60a9776c0f5f5be3e27b0b3b66f56bade378b36927e11822",
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "docs/handoff/ACCURACY_REVIEW.json",
@@ -788,7 +804,7 @@
           "needle": "INDEPENDENT HUMAN REVIEW NOT COMPLETED",
           "line_sha256": "ddf756dd8294f846930da0e33a6828adea763d8b1ff3506031e981c4a3fd5f8c",
           "file_sha256": "debfac0e01a93071336857ccb8ac02e9cd528d62e0be9825db2fe9550353d137",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "Handoff verification belongs to its exact package and host",
@@ -880,7 +896,8 @@
           "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
           "link_resolution": "as_recorded"
         }
-      ]
+      ],
+      "follow_up_observations_scope": "Dated private-v7 / before-application historical snapshots. Their original application values describe that event-time state; current application/verification and the fixed I2 record are separate."
     },
     {
       "id": "S1",
@@ -969,15 +986,15 @@
           "needle": "Earlier planning text and illustrations are preserved here.",
           "line_sha256": "0e85747933ff465589053abe8c904e26f88d7cdeab7ad4e78a8302f1c4fface9",
           "file_sha256": "a95e816724b3b6123bc137244b0b4c51e45f8b91aebcd944c6de01b3ac7c60f0",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "docs/REPOSITORY_AUTHORITY.md",
           "line": 28,
           "needle": "AIXORA has its own scope",
           "line_sha256": "280f62892b80ed8a138ee69c0e8b921953f50803dee1761ebcb0e528e53e643d",
-          "file_sha256": "998338b67fce340ad514ee4ec9a0e01118a98b3a2a236d03a3bab9e0fc7a832d",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "file_sha256": "14a4fdb0dc860b078a31f7cf0021980568d33104dc627acad86188a5a35ee97b",
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "Supporting Academic plan and illustrations need an explicit earlier-context boundary",
@@ -1123,7 +1140,7 @@
           "needle": "\"docs/exports/fall-2026-status-2026-12-06-v3/saqr-proposal-and-current-status.zip\"",
           "line_sha256": "0edeaabd2a33f0b87106f829a13819a8e9434c991db7af5f247a8f36d686d72a",
           "file_sha256": "03bdfb613d793b5ea7302019be2c7ce60fcd548e4b72e4cd3cc7c6b298328771",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "docs/proposal-status/build.py",
@@ -1138,7 +1155,7 @@
             "line_sha256": "9a4c8dd0d2ee493a3b5c5c372665fe912207dd53ad1b021d6ca25e511aefc564",
             "file_sha256": "4a2bfefc59afb90848ba264675ae270ee028957f9b913745cd61aa779789a0e0"
           },
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "web/src/ai-project/project-workspace.js",
@@ -1146,7 +1163,7 @@
           "needle": "const proposalPackage=",
           "line_sha256": "09672183db250d145748096c0b356d1f7a39b98592529983d68a75f0b0ff3e83",
           "file_sha256": "a95e816724b3b6123bc137244b0b4c51e45f8b91aebcd944c6de01b3ac7c60f0",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "Software Review current-package action serves the5December edition",
@@ -1254,7 +1271,7 @@
           "needle": "name=\"description\"",
           "line_sha256": "007238553ae031399bc1d644652bf60688d2e169096755ddeef1b68ddfb9882c",
           "file_sha256": "527c7509aba6b12c0fcdd0fc360042c464667bfdf3771ab30a1faeabcc2664d4",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "web/src/ai-project/project-workspace.js",
@@ -1262,7 +1279,7 @@
           "needle": "return 'Fall 2026 successor v0.10 · Architecture r1 · 26 pages",
           "line_sha256": "369b4d7e7e1ceaffc91cae10dbeea678b32e570f9774483f28c483e030696900",
           "file_sha256": "a95e816724b3b6123bc137244b0b4c51e45f8b91aebcd944c6de01b3ac7c60f0",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "Fall entry metadata still calls the main reader Master Proposal",
@@ -1301,7 +1318,7 @@
       "original_change_class": "wording_or_link_only",
       "locked_or_adopted_authority": "Each exact source/model/prompt/control revision needs its own software/native/source audit. Known-source repair evidence is separate from unseen human value and frozen studies.",
       "current_code_or_projection": "The fresh final-writer-guard/r29 software checkpoint passed5398backend tests with2inapplicable skips and1537frontend tests/check/build; actual implementation PR195/I is merged and safely active with zero-call normal native UI evidence. This is software/operation evidence, not another live model comparison. The earlier frozen v11/r28 checkpoint remains5386+2/1533 and its live known-source round remains CLOSEDPARTIAL:4AI/4independent-fallback preparations,6provider dispatches/0retries;2PDFquestions/7exactcitations passed bounded assistant review. Sovereign was withheld while its raw draft retained a wrong item/caveat association. A decline reply timed out into labelled fallback; unknown usage and AED0.0196267 hold remain. Two replies were uncalled and no current actual AI counteroffer save occurred.",
-      "difference_from_locked_or_current_presentation": "Exact citations and structured output do not establish correct or useful question meaning. This additional candidate safeguard may use two model calls and does not meet the unchanged proposed one-request product resource gate. A later renderer review also found that a recorded base commit did not identify four literal historical links: two paths were aliases and two observations were uncommitted working-copy snapshots.",
+      "difference_from_locked_or_current_presentation": "Exact citations and structured output do not establish correct or useful question meaning. This implemented safeguard may use two model calls and does not meet the unchanged proposed one-request product resource gate. A later renderer review also found that a recorded base commit did not identify four literal historical links: two paths were aliases and two observations were uncommitted working-copy snapshots.",
       "business_impact": "Wrong item associations, lost qualifiers and redundant questions can mislead buying comparison. Withholding leaves no accepted AI batch, while completed generation/check charges remain. An automatic pass can still be wrong.",
       "bounded_resolution": "Preserve closed-v11-partial, all failures/charges and the positive unknown hold. Genuine exact same-case provider-completion proof is required before native capacity recovery or separately approved continuation; settling unknown cost separately needs exact billing evidence. No retry/reset/new store bypass follows. Preserve the original one-request/60-second/AED0.10 gate, qualified competent library-only baseline and genuine unseen/human study requirements. Current static publication has separate source/projection/served-byte checks; full tests/activation are not semantic acceptance.",
       "current_source_disposition": "FRESH SOFTWARE AND IMPLEMENTATION/NORMAL UI VERIFIED; LIVE V11 STILL CLOSED PARTIAL; UNKNOWN HOLD/UNCALLED/QUALITY LIMITS RETAINED",
@@ -1354,7 +1371,7 @@
           "needle": "REVIEW_VERSION = 'commercial-review-v11-verified-question-batches'",
           "line_sha256": "ff1fd7cb59a4dd89336b62373bf8c9515eec61e4ab469a1865056788ceee1580",
           "file_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "backend/src/saqr/language/extraction/commercial.py",
@@ -1362,7 +1379,7 @@
           "needle": "def question_review_request(",
           "line_sha256": "f80287993ff44a60a91ec89764979fb98baeb52eb47e0c93532ac1da18d68375",
           "file_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "backend/src/saqr/language/extraction/commercial.py",
@@ -1370,7 +1387,7 @@
           "needle": "if reading.get('method') == 'local_ocr' and reading.get('alternate_readings'):",
           "line_sha256": "82e289efebcf2888ec8fdc99755e2306b0cd9d15d31c40df0cd4c512d9939377",
           "file_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "backend/src/saqr/language/extraction/commercial.py",
@@ -1378,7 +1395,7 @@
           "needle": "operation_key=operation_key+':question-review'",
           "line_sha256": "3dd6344a569e68424018461d2eef1cfc88ab7740ab80f6f5d20a5ebeb2148256",
           "file_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "backend/src/saqr/storage/repository.py",
@@ -1386,7 +1403,7 @@
           "needle": "2026-12-06-verified-question-batches-r28",
           "line_sha256": "6e3ff9b4ab459b061b6c0fed647132c971d499727e691d8ae3c695ad4b4326bd",
           "file_sha256": "ca29a926bdb1d7c81cfe02c6d7a76e23d5095a54b3e3fb00c2196fba37d589d7",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "backend/src/saqr/api/app.py",
@@ -1394,7 +1411,7 @@
           "needle": "async def commercial_questions_withheld(",
           "line_sha256": "67e6e94efed870ca4c5b428cfdf7395c394df246b4b6c754af7eda5ae66b4774",
           "file_sha256": "0baa36e92d451bc679ebb3b76c0da2cfd12e51ebee0feea31cf220bbdb69de23",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "backend/src/saqr/model_service/service.py",
@@ -1402,7 +1419,7 @@
           "needle": "    prompt: str",
           "line_sha256": "6e91c2030d1ea58487404974bea08d541622dce72e14555a4506017942965bed",
           "file_sha256": "7fd1df97660d5b9f11ead29c0c8b68e2e44117e52dfb01795399008e6fa97ce7",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "backend/src/saqr/model_service/providers/openai.py",
@@ -1410,7 +1427,7 @@
           "needle": "{'role':'user','content':request.prompt}",
           "line_sha256": "c4e43a89ff92d68c956b74786fce427facf74c120fde0152f3c3f332751f01aa",
           "file_sha256": "2a3ab95c3c2ed1693b5d716de3c2afe14d8db1063ed902e339e44e3e0cfe4546",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
@@ -1418,7 +1435,7 @@
           "needle": "{\"role\": \"user\", \"content\": request.prompt}",
           "line_sha256": "3422861ddca25517390c48082d75536b6b7b002be89edd30fb50f19eb87bcd4b",
           "file_sha256": "3480a0c86a40057c4cf2f76925e90067a2c5e9cdeb5cb628ec33505493e49b1c",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "The v8/r25candidate must not inherit v7proof",
@@ -1539,7 +1556,8 @@
           "proposed_correction": "Separate verified-link metadata without rewriting original observations; render only verified canonical Git links and label working-copy snapshots without a commit link.",
           "application": "PENDING_ROOT_APPLICATION"
         }
-      ]
+      ],
+      "follow_up_observations_scope": "Dated private-v7 / before-application historical snapshots. Their original application values describe that event-time state; current application/verification and the fixed I2 record are separate."
     },
     {
       "id": "G2",
@@ -1602,7 +1620,7 @@
           "needle": "const tabs =",
           "line_sha256": "5282d5e7d9d6cb825a0c809488b464fd0f4391d86bb42a4b05b56fac503e98ed",
           "file_sha256": "a95e816724b3b6123bc137244b0b4c51e45f8b91aebcd944c6de01b3ac7c60f0",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md",
@@ -1610,7 +1628,7 @@
           "needle": "# Assigned 2: Project Proposal Deliverable",
           "line_sha256": "629dba280d570f2133dee426b8bd38dac0add0ceafcf72d92b4c79c2d43760f2",
           "file_sha256": "cd55bdeabe70f7f07cc5eb89f4b159646218d5489604b8a270fd50048cba946b",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "There is no separate AIPAssignment1in the active rail",
@@ -1730,7 +1748,7 @@
           "needle": "['software-review','08','Software Review']",
           "line_sha256": "5282d5e7d9d6cb825a0c809488b464fd0f4391d86bb42a4b05b56fac503e98ed",
           "file_sha256": "a95e816724b3b6123bc137244b0b4c51e45f8b91aebcd944c6de01b3ac7c60f0",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "web/src/ai-project/project-document-views.js",
@@ -1738,7 +1756,7 @@
           "needle": "import {mountProfessorHandoff}",
           "line_sha256": "f6f8157888b33ea547dc3cb59d78937076cf3481b23db2a84cbbf096e4c31f19",
           "file_sha256": "7fd977c7255e8b440ca23f3827d9163c114b04bf887597db4aec072460774f6c",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": "backend/src/saqr/api/documentation-files.json",
@@ -1746,7 +1764,7 @@
           "needle": "\"docs/handoff/README.txt\": \"docs/handoff/README.txt\"",
           "line_sha256": "3c0f7ebbef3ec58ab1d025e764e0a6dc5e793fe6d98211345f673dba71e535b3",
           "file_sha256": "03bdfb613d793b5ea7302019be2c7ce60fcd548e4b72e4cd3cc7c6b298328771",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         },
         {
           "path": ".dockerignore",
@@ -1754,7 +1772,7 @@
           "needle": "!docs/handoff/ACCURACY_REVIEW.json",
           "line_sha256": "108f355cad86772f934765315623c445bc89b7212b2b830465bf1754638de098",
           "file_sha256": "7283230476cb5cfe3b249adc3f8e07e204ac0fef398f08503cb11e3be0ff2f9d",
-          "source_scope": "CURRENT UNMERGED DOCUMENTARY SUCCESSOR; full software proof identifies earlier exact frozen inputs separately"
+          "source_scope": "REVIEWED DOCUMENTARY SOURCE; exact line/file hashes identify these bytes, while paired release receipts own committed/static identity"
         }
       ],
       "original_title": "New review/handoff peers need scoped1040layout and lifecycle",
@@ -1875,7 +1893,8 @@
           "line_sha256": "40d6e535a72327bee561e677fc8c7b26779561cfad98dda277316595f4dcfa72",
           "link_resolution": "as_recorded"
         }
-      ]
+      ],
+      "follow_up_observations_scope": "Dated private-v7 / before-application historical snapshots. Their original application values describe that event-time state; current application/verification and the fixed I2 record are separate."
     }
   ],
   "coverage_preserved": {
@@ -1897,16 +1916,14 @@
     "No raw private AI output, runtime cases, credentials or absolute private paths are included."
   ],
   "verification": {
-    "source_reconciliation": "ALL35 CURRENT ANCHORS RE-READ/VERIFIED AGAINST APPLIED CURRENT SOURCES AND CURRENT MASTER",
-    "application": "IMPLEMENTATION I MERGED/SAFELY ACTIVE/NORMAL UI VERIFIED; LATER MASTER/STATUS/NOTICE DOCUMENTARY SOURCE APPLIED AND LOCALLY CHECKED",
-    "final_main": "IMPLEMENTATION MAIN cd408afa8d5b5fa80bfddcd55251e2a99ccd5e47 VERIFIED; NO LATER DOCUMENTATION PUBLICATION COMMIT OR CONTAINING-ARCHIVE ACCEPTANCE ASSERTED",
-    "current_receiving_Mac": "UNVERIFIED",
-    "independent_unseen_quality": "NOT ESTABLISHED",
-    "execution_authority": "NONE",
-    "documentary_successor": "CURRENT SOURCE ANCHORS VERIFIED LOCALLY; REBIND/REGENERATION/SERVED PUBLICATION CHECKPOINT IS SEPARATE"
+    "status": "CURRENT I2 IMPLEMENTATION MERGED / CONTROLLED NORMAL UPDATE VERIFIED",
+    "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+    "PR": "https://github.com/moeintel/saqr/pull/197",
+    "current_status_path": "docs/reference/fall-2026-software-status-2026-12-06-v4/status.json",
+    "scope": "Fixed current software/I2/local preservation/UI receipts are distinct from separately paired documentary/static/UI/archive/install/demo identity. Receiving-Mac acceptance and independent unseen quality remain unverified; this record grants no additional execution authority."
   },
-  "root_next_action": "Finish final source compatibility, actual local stored-source/closure verification and full checks before any merge/update claim.",
-  "candidate_revision": "SOFTWARE VERIFIED; I2 MERGE / NORMAL UPDATE PENDING",
+  "root_next_action": "Keep the retained old operation/positive hold until genuine exact provider-completion evidence satisfies native recovery gates. Keep uncalled live replies/current paid-AI save unverified, and obtain independent human/value evidence under unchanged proposed resource/quality gates. Receiving-Mac and all seven project groups/17 areas remain open; separately paired release receipts own exact documentary/static/UI and archive/install/demo identities.",
+  "candidate_revision": "I2 IMPLEMENTATION MERGED / NORMAL APP VERIFIED; DOCUMENTARY PUBLICATION SEPARATE",
   "closed_development_rounds": {
     "rounds": [
       "v8",
@@ -1928,9 +1945,9 @@
     "tradeoff": "This development safeguard may use two model requests per PDF. It does not satisfy or revise the original proposed product gate of one initial request per quotation, no more than 60 seconds and AED 0.10. Keep that protocol unchanged and define a competent library-only baseline before any unseen pilot or main study; equality with the current format-specific fallback alone is not general evidence of AI value."
   },
   "candidate_anchor_review": {
-    "status": "CURRENT DOCUMENTARY ANCHORS REVIEWED AFTER COMPLETE SOFTWARE CHECKPOINT",
+    "status": "CURRENT DOCUMENTARY ANCHORS REVIEWED AFTER VERIFIED I2 MERGE AND LOCAL UPDATE",
     "source_base_main": "7020d446bedfde9b59e3deb463aedb1c9b6de0b5",
-    "review": "Reviewed bounded software-result and current-authorization copy only. Original observations and 40 verified Git/2 working-copy classifications stay exact. Current hashes identify later documentary bytes; they are not the complete-run freeze.",
+    "review": "Reviewed bounded actual I2 merge/local-update and current-authorization copy. Original observations and 40 verified Git/2 working-copy classifications stay exact. Later documentary hashes do not claim the whole-suite freeze or final publication acceptance.",
     "reference_count": 35
   },
   "original_source_link_verification": {
@@ -1959,6 +1976,75 @@
     "continuation": "BLOCKED BY NATIVE COMPLETION-EVIDENCE REQUIREMENT"
   },
   "implementation_checkpoint": {
+    "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+    "PR": "https://github.com/moeintel/saqr/pull/197",
+    "software_checks": {
+      "status": "PASSED COMPLETE FRESH CHECKPOINT",
+      "full_backend_passed": 5467,
+      "full_backend_skipped": 2,
+      "frontend_passed": 1537,
+      "check": "PASSED",
+      "build": "PASSED",
+      "full_receipt": {
+        "artifact": "Complete corrected software verification",
+        "sha256": "1bd12c7f8c06c890b7def7bd8aa73d0b5757980cddb70b9106abbda191cda9f4",
+        "scope": "Owner-retained evidence; raw receipt paths and native IDs excluded."
+      },
+      "source_freeze": {
+        "artifact": "Exact tested source inventory",
+        "sha256": "6b818ac03cf5c89832f409d3b2fc9324253b3a5ad19dec82d40383bdd28f6b60",
+        "scope": "Owner-retained evidence; raw receipt paths and native IDs excluded."
+      },
+      "scope": "Complete software checkpoint on the identified frozen inputs. A later documentation-only successor needs bounded document tests, complete current frontend and an exact unchanged backend/config/test-input bridge. This is not live AI, provider-completion, independent quality, merge or activation evidence."
+    },
+    "evidence": {
+      "implementation_merge": {
+        "artifact": "PR197 implementation merge",
+        "sha256": "ca6b01f43a325756daaf67ea52a2578260d3f460e37c5c013251bb500bb056ac",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "merged_source": {
+        "artifact": "Merged implementation tree equals checked Phase A",
+        "sha256": "3a95a3e924ad29e275cb88d0765800ca164c31ca89500377a927866b5c4681bc",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "activation": {
+        "artifact": "Controlled normal-app activation and preservation",
+        "sha256": "d649a2d7cc6a9ba80f1070846e8a10861ab9d450fd20820139ce5536ced4cd36",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "data_audit": {
+        "artifact": "Fixed post-I2 native data and application audit",
+        "sha256": "410cc063bee3b32e0ea29913490c48eec276649caa0ea9ccf81a1d1ce4c1a573",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "normal_UI": {
+        "artifact": "Actual I2 native reader and recorded navigation verification",
+        "sha256": "3301e90d5d9b55491c51b22850275c331e460e10cc5fb7b461b85c75c139c3d0",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      }
+    },
+    "scope": "Current I2 implementation with tested software and controlled preservation/update. The exact documentary/static and delivered archive identity belongs to separately paired release receipts; no containing publication identity is asserted."
+  },
+  "bounded_recovery_follow_up": {
+    "source_status": "IMPLEMENTATION MERGED AND NORMAL APP VERIFIED · QUALITY / PROVIDER PROOF / PROJECT GATES OPEN",
+    "master_projection": "docs/history/reviews/2026-12-06-offer-reply-recovery/sprint.json",
+    "canonical_ledger_sha256": "dd6b9436fc7f49d89455ad963ae6252a46cf5d093edc905b8230d89989f22ff6",
+    "local_result": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Future request correlation cannot identify it retroactively.",
+    "old_provider_completion_proof": "MISSING",
+    "new_paid_calls": 0,
+    "no_execution_authority": true
+  },
+  "dated_predecessor_verification": {
+    "source_reconciliation": "ALL35 CURRENT ANCHORS RE-READ/VERIFIED AGAINST APPLIED CURRENT SOURCES AND CURRENT MASTER",
+    "application": "IMPLEMENTATION I MERGED/SAFELY ACTIVE/NORMAL UI VERIFIED; LATER MASTER/STATUS/NOTICE DOCUMENTARY SOURCE APPLIED AND LOCALLY CHECKED",
+    "final_main": "IMPLEMENTATION MAIN cd408afa8d5b5fa80bfddcd55251e2a99ccd5e47 VERIFIED; NO LATER DOCUMENTATION PUBLICATION COMMIT OR CONTAINING-ARCHIVE ACCEPTANCE ASSERTED",
+    "current_receiving_Mac": "UNVERIFIED",
+    "independent_unseen_quality": "NOT ESTABLISHED",
+    "execution_authority": "NONE",
+    "documentary_successor": "CURRENT SOURCE ANCHORS VERIFIED LOCALLY; REBIND/REGENERATION/SERVED PUBLICATION CHECKPOINT IS SEPARATE"
+  },
+  "dated_predecessor_implementation_checkpoint": {
     "implementation_main": "cd408afa8d5b5fa80bfddcd55251e2a99ccd5e47",
     "PR": "https://github.com/moeintel/saqr/pull/195",
     "backend_passed": 5398,
@@ -1996,14 +2082,5 @@
       }
     },
     "scope": "Owner-retained receipts bind actual software/merge/operation/UI. No raw physical paths, case IDs, keys, profiles or receipt bodies are published."
-  },
-  "bounded_recovery_follow_up": {
-    "source_status": "COMPLETE SOFTWARE CHECKPOINT VERIFIED · I2 MERGE / NORMAL UPDATE PENDING",
-    "master_projection": "docs/history/reviews/2026-12-06-offer-reply-recovery/sprint.json",
-    "canonical_ledger_sha256": "b961def8348f6ce298251b166d2d09ad57a41db3aec8002ad76429aea4f0db65",
-    "local_result": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 timeout and positive unknown hold remain closed; future request correlation cannot identify it retroactively.",
-    "old_provider_completion_proof": "MISSING",
-    "new_paid_calls": 0,
-    "no_execution_authority": true
   }
 }

@@ -2,9 +2,9 @@
   "edition": "software-status-2026-12-06-v4",
   "title": "Saqr · 6 December v4 timeout recovery and reading safeguards",
   "source_base_main": "7020d446bedfde9b59e3deb463aedb1c9b6de0b5",
-  "relationship": "Adopted implementation-status content for the candidate beside the unchanged v0.10 / Architecture r1 proposal. The complete corrected software checkpoint passed; implementation merge and normal-app update await actual receipts. Earlier editions and frozen methods retain their dates.",
+  "relationship": "Adopted v4 implementation-status content beside the unchanged v0.10 / Architecture r1 proposal. Actual software, I2 merge and safe normal-app preservation/update have fixed separate receipts. The later documentary publication/static refresh and exact delivered archive own their own identities; earlier editions/frozen methods remain exact.",
   "approval_scope": "Root-authorized bounded adoption of current status content only; no manuscript/PDF/method, live execution, new provider call, hold release or wider deployment.",
-  "verification": "The complete corrected software checkpoint passed 5,467 backend tests with 2 recorded skips and all 1,537 frontend tests, syntax check and build. Local authored replay/fallback/source/closure checks remain software evidence. I2 merge and normal-app update are pending. Genuine completion evidence for the earlier provider timeout remains missing; old holds remain unchanged.",
+  "verification": "The complete corrected checkpoint passed 5,467 backend tests with 2 inapplicable skips and 1,537 frontend tests, check and build. PR 197 implementation merge and safe normal-app update are verified. Local authored replay and bounded reader/UI checks remain software evidence, not paid-AI or independent quality. Genuine old provider-completion proof is still missing; old capacity/positive money holds remain unchanged.",
   "original_proposal": {
     "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
     "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
@@ -24,7 +24,7 @@
     "Added the final unchanged-call/evidence recheck for every proof-required model recovery, retaining the existing owner-exit, recovery-role, case and job checks. Execution capacity and money remain separate; missing completion proof still blocks retirement of the old capacity hold.",
     "Implemented future OpenAI request correlation using the existing native attempt ID in the prepared audit and client-request header. The request body, content fingerprint, store:false and zero-retry behavior remain unchanged; no old timeout identifier is invented.",
     "New OCR readings retain advisory word extents and native image regions. Saved v2 readings are checked and returned in their exact old representation; only a transient comparison omits new geometry. Text, alternatives, engine, positions, rights and audit remain strict. All 154 focused geometry/compatibility checks passed; this is not product ownership or financial approval.",
-    "Actual local authored reply and PDF-reading checks verified the saved source-bound GBP 20,000 counteroffer/HOLD, original files and advisory reading metadata. All local owners exited with no external dispatch or supplier outbox. Replay/quota failures remain saved; this is not paid AI, a competent baseline or independent quality. The complete corrected software checkpoint passed 5,467 backend tests with 2 recorded skips and all 1,537 frontend tests, syntax check and build."
+    "The complete checkpoint passed 5,467 backend tests with 2 inapplicable skips and 1,537 frontend tests, check and build. PR 197 merged; the controlled normal-app update preserved saved authority, accounting and original files with no new calls/actions/allowance changes. Bounded native reader/UI checks are recorded separately."
   ],
   "repairs": [
     {
@@ -192,24 +192,34 @@
       "evidence": [
         {
           "path": "docs/handoff/VERIFICATION.json",
-          "line": 3
+          "line": 2,
+          "end_line": 5,
+          "sha256": "92948d0f4afe44b2d068a537ad3fc4f9ef0c98db49488ba05085b86d56058f8c",
+          "excerpt_sha256": "b09fcbd873337a0c75946f21cd391789fdb970711669c0a5a9de1249504ea285",
+          "source_scope": "dated_2026_12_05_preparer_Mac_receipt"
         },
         {
           "path": "docs/handoff/VERIFICATION.json",
           "line": 15,
-          "end_line": 28
+          "end_line": 28,
+          "sha256": "92948d0f4afe44b2d068a537ad3fc4f9ef0c98db49488ba05085b86d56058f8c",
+          "excerpt_sha256": "4a6a02c10560e8f38bfe07b15ed1db7f31981f406d7eef1e6a6a758a07224335",
+          "source_scope": "dated_2026_12_05_preparer_Mac_receipt"
         },
         {
           "path": "docs/handoff/VERIFICATION.json",
           "line": 77,
-          "end_line": 97
+          "end_line": 99,
+          "sha256": "92948d0f4afe44b2d068a537ad3fc4f9ef0c98db49488ba05085b86d56058f8c",
+          "excerpt_sha256": "49dd399267ec9783fb4123c30af83217120b7ee49beac29f8391451cd7e42103",
+          "source_scope": "dated_2026_12_05_preparer_Mac_receipt"
         }
       ],
       "reconciliation_evidence_ids": [
         "handoff",
         "mac-prereqs"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed current source; the cited 5 December install/demo is dated preparer-Mac evidence. Exact delivered archive/install/demo identity belongs to its separately paired PACKAGE receipts; receiving-Mac acceptance remains unverified."
     },
     {
       "area": "Fictional demo vs normal application",
@@ -222,17 +232,26 @@
         {
           "path": "backend/src/saqr/handoff.py",
           "line": 80,
-          "end_line": 105
+          "end_line": 105,
+          "sha256": "a5880f4fa84a7e0ee814c61b8319d2d045259c5f69b0dd233d8e7995875faeef",
+          "excerpt_sha256": "2c865ab837ae1ccf72a01d8f3ca2580afef80f007e7263a18b5db7c381eeb9b0",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "backend/src/saqr/handoff.py",
           "line": 115,
-          "end_line": 136
+          "end_line": 136,
+          "sha256": "a5880f4fa84a7e0ee814c61b8319d2d045259c5f69b0dd233d8e7995875faeef",
+          "excerpt_sha256": "7e56cb2dcf415f086cd9d79e5a57f0f7ad856d0696615df5c0f25ef5fc81de02",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "docs/handoff/index.html",
-          "line": 70,
-          "end_line": 91
+          "line": 82,
+          "end_line": 93,
+          "sha256": "d54ee5ae21e39cc3c41f3b475eeb9647aeffdf9430ceed1dfb36e6d7febba60f",
+          "excerpt_sha256": "d0a6ae67f6adb0c11f80a86ceb39530c1b41edf5828464a2c6f405dab33e4763",
+          "source_scope": "current_static_implementation_or_instructions"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -240,7 +259,7 @@
         "exact-reply-only",
         "processing-rights"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed current fictional-mode restrictions and normal exact-task/source gates; no live-service or independent-quality result."
     },
     {
       "area": "CPU Docker/Compose",
@@ -253,17 +272,34 @@
         {
           "path": "deploy/docker-compose.yml",
           "line": 1,
-          "end_line": 42
+          "end_line": 42,
+          "sha256": "7cf3998b0f4e24c011aecaf90bdc730caf2970504b5fc5836f70afed240e89e4",
+          "excerpt_sha256": "7cf3998b0f4e24c011aecaf90bdc730caf2970504b5fc5836f70afed240e89e4",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "deploy/Dockerfile",
           "line": 22,
-          "end_line": 59
+          "end_line": 59,
+          "sha256": "0dd00c92c5c9a39b8f34d1fbf03d33b558eb130efa9f2aec153d50cf5151c592",
+          "excerpt_sha256": "bd1a0d771b36a6fb6a89649b742a50bbaee20f3bd8b8cc504e3badcbb671db7a",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "deploy/README.md",
-          "line": 33,
-          "end_line": 39
+          "line": 34,
+          "end_line": 45,
+          "sha256": "ce755c6de512e8f021f5e17d92d72e55a4ee700fa444f53d1d03e9fc97ff898e",
+          "excerpt_sha256": "f059c7a32ab1e53da0979805350b36bd07d09f51f9c0e942fd12718676d9d957",
+          "source_scope": "current_static_implementation_or_instructions"
+        },
+        {
+          "path": "deploy/README.md",
+          "line": 7,
+          "end_line": 7,
+          "sha256": "ce755c6de512e8f021f5e17d92d72e55a4ee700fa444f53d1d03e9fc97ff898e",
+          "excerpt_sha256": "90679da259f0c7f676511188ec72f9ef50f7f0bf7aff33c4bd2b94bc41de9b1e",
+          "source_scope": "current_static_implementation_or_instructions"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -272,7 +308,7 @@
         "compose",
         "container-unqualified"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed current container source; earlier Docker observations remain dated. Exact candidate image/platform/host/OCR operation is unqualified."
     },
     {
       "area": "GPU target / private gateway",
@@ -285,17 +321,34 @@
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
           "line": 443,
-          "end_line": 451
+          "end_line": 451,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "d615bad0c13ccafc521e479b4cceaf592cd86551f52032c02aed463785da67f0",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         },
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
-          "line": 771,
-          "end_line": 815
+          "line": 797,
+          "end_line": 801,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "91a6e2e0c6a1eb01c17ac330a74a7203821a47293e9a2c1038a5729c473b77d1",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         },
         {
           "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
           "line": 155,
-          "end_line": 165
+          "end_line": 165,
+          "sha256": "3480a0c86a40057c4cf2f76925e90067a2c5e9cdeb5cb628ec33505493e49b1c",
+          "excerpt_sha256": "728301374004442edd0ca864e27b174ede49fb5f060b7b57d31184e649d666e9",
+          "source_scope": "current_static_implementation_or_instructions"
+        },
+        {
+          "path": "config/current-scope.json",
+          "line": 9,
+          "end_line": 9,
+          "sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+          "excerpt_sha256": "669f4b495bc02cbdc50d1db7467b2abd7af9c94dc3f5bfcb8e1ec5ddf4149dad",
+          "source_scope": "current_static_implementation_or_instructions"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -304,7 +357,7 @@
         "K2-profile",
         "target-qualification"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed frozen editorial GPU target and current generic profile; no target access, 16K application fit, integration or performance result."
     },
     {
       "area": "SSO/auth/TLS",
@@ -316,18 +369,35 @@
       "evidence": [
         {
           "path": "backend/src/saqr/controls/identity.py",
-          "line": 267,
-          "end_line": 284
+          "line": 64,
+          "end_line": 65,
+          "sha256": "496999403bf24acd579bf16c6d6241d7fdf003a7880cc5526558a1dd1ccb88aa",
+          "excerpt_sha256": "c55c41856b2ebfd65ac5547adaa441235f37d1b3bdf6d2feec49f0d674de8a8c",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "backend/src/saqr/controls/identity.py",
-          "line": 371,
-          "end_line": 414
+          "line": 271,
+          "end_line": 287,
+          "sha256": "496999403bf24acd579bf16c6d6241d7fdf003a7880cc5526558a1dd1ccb88aa",
+          "excerpt_sha256": "26b97fc336446cc39e9170d60f3d1cc6a8b346ff99878505cef07f11359fb28d",
+          "source_scope": "current_static_implementation_or_instructions"
+        },
+        {
+          "path": "backend/src/saqr/controls/identity.py",
+          "line": 381,
+          "end_line": 402,
+          "sha256": "496999403bf24acd579bf16c6d6241d7fdf003a7880cc5526558a1dd1ccb88aa",
+          "excerpt_sha256": "36b8d6b549067098b979bc97be6da10d6403819dc422875b4302a612a147d576",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "docs/runbook.md",
-          "line": 373,
-          "end_line": 378
+          "line": 439,
+          "end_line": 444,
+          "sha256": "1abe2a5e2b5afd20dda101682750afcc4b21d715bd536b7a147610491c5f1807",
+          "excerpt_sha256": "7d1f0a12a038d484066b88627d7e488598726cbfcefbd4801e023ceb440ea13b",
+          "source_scope": "current_static_implementation_or_instructions"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -335,7 +405,7 @@
         "IdP",
         "identity-gate"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed current identity implementation and operating limits; real HTTPS/IdP/target qualification remains missing."
     },
     {
       "area": "Secrets and source-processing permissions",
@@ -348,17 +418,42 @@
         {
           "path": "backend/README.md",
           "line": 16,
-          "end_line": 24
+          "end_line": 24,
+          "sha256": "7ea5f1fb776753c5a0aa1a3dea89c0d04105879ecbe50c67a07cfdee31eb5710",
+          "excerpt_sha256": "e730166c724e18cc1b1aace8d64f76dfbcdb7a29a3b16e8d90e83e055e2da1aa",
+          "source_scope": "current_static_implementation_or_instructions"
+        },
+        {
+          "path": "backend/src/saqr/controls/provider_data.py",
+          "line": 47,
+          "end_line": 67,
+          "sha256": "a1964844209dbb6e050aaf1abf565f77cb8269d51af510ab00b0c7a325b7e643",
+          "excerpt_sha256": "42f7a9d3fec59084a0e00755383fe8d678293694daccd8b47e8e622b75b839b0",
+          "source_scope": "current_static_implementation_or_instructions"
+        },
+        {
+          "path": "backend/src/saqr/controls/provider_data.py",
+          "line": 70,
+          "end_line": 92,
+          "sha256": "a1964844209dbb6e050aaf1abf565f77cb8269d51af510ab00b0c7a325b7e643",
+          "excerpt_sha256": "65ea35c3e4ca5a43083fed12b1849a02fc5e47b81c0dc80055c3208f868e26e3",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "docs/runbook.md",
-          "line": 380,
-          "end_line": 408
+          "line": 450,
+          "end_line": 450,
+          "sha256": "1abe2a5e2b5afd20dda101682750afcc4b21d715bd536b7a147610491c5f1807",
+          "excerpt_sha256": "38344d8b12261f1fd156cdbdce33dd9d7970bba9f5809f5f4da79fe22c899639",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": ".dockerignore",
           "line": 26,
-          "end_line": 39
+          "end_line": 39,
+          "sha256": "7283230476cb5cfe3b249adc3f8e07e204ac0fef398f08503cb11e3be0ff2f9d",
+          "excerpt_sha256": "1735816886726d60166a0beadf5d732ada1101bddc578434383e05e2000c37c0",
+          "source_scope": "current_static_implementation_or_instructions"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -367,7 +462,7 @@
         "late-permission",
         "endpoint-input"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed current source-processing and private-config controls; actual terms and target secret custody remain separately required."
     },
     {
       "area": "SQLite persistence / owner locks",
@@ -379,13 +474,27 @@
       "evidence": [
         {
           "path": "backend/src/saqr/storage/database.py",
-          "line": 38,
-          "end_line": 71
+          "line": 48,
+          "end_line": 71,
+          "sha256": "9d0fb1c34af8361b9f3e0ca9426924326164a3418aaad34923ebf96bb6f1d4dc",
+          "excerpt_sha256": "1109690f3e92ffe1c717805396efc1f2bdb2b82dd2f09e1b46b7a4cb12668043",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "deploy/README.md",
-          "line": 79,
-          "end_line": 94
+          "line": 85,
+          "end_line": 94,
+          "sha256": "ce755c6de512e8f021f5e17d92d72e55a4ee700fa444f53d1d03e9fc97ff898e",
+          "excerpt_sha256": "8fe38141208e632d6b001ceb5a599d27ae58c1827df7cb075ea4a599766ac6da",
+          "source_scope": "current_static_implementation_or_instructions"
+        },
+        {
+          "path": "backend/src/saqr/model_service/lifecycle.py",
+          "line": 64,
+          "end_line": 81,
+          "sha256": "e6459a7e7c129fa2db655ae9ec843977d15681f7eb40a536bb2dcfecb2fc576b",
+          "excerpt_sha256": "e307babc7f07514a8cb871bd496296caf169325185ab54a215136b3214b76137",
+          "source_scope": "current_static_implementation_or_instructions"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -394,7 +503,7 @@
         "storage-plan",
         "compose"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed current local persistence and owner-lock controls; target capacity, network filesystem and failure behavior remain unqualified."
     },
     {
       "area": "Backup/restore",
@@ -406,18 +515,35 @@
       "evidence": [
         {
           "path": "docs/runbook.md",
-          "line": 410,
-          "end_line": 415
+          "line": 476,
+          "end_line": 481,
+          "sha256": "1abe2a5e2b5afd20dda101682750afcc4b21d715bd536b7a147610491c5f1807",
+          "excerpt_sha256": "a2b1589bc4dc43837ab1753e008dda6a85f6212ead14a6d650a828fee31aa7cc",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "scripts/rehearse_course_runtime.py",
           "line": 95,
-          "end_line": 105
+          "end_line": 105,
+          "sha256": "6a66934902c0297cc1db3a71ede4d5f98e6112b7543995f072fba707c5387b9a",
+          "excerpt_sha256": "2dd3fb2237dffb971c55bc3745b57b93bd4c4716716f6e7a6abd15f9221a26da",
+          "source_scope": "authored_source_regression_or_fixture_not_execution_receipt"
         },
         {
           "path": "scripts/rehearse_course_runtime.py",
           "line": 144,
-          "end_line": 152
+          "end_line": 152,
+          "sha256": "6a66934902c0297cc1db3a71ede4d5f98e6112b7543995f072fba707c5387b9a",
+          "excerpt_sha256": "ac7c43d1b54e79db091a10f82305f3fb317d7b8f4644ee1cd4e76d5fe2e56ae2",
+          "source_scope": "authored_source_regression_or_fixture_not_execution_receipt"
+        },
+        {
+          "path": "web/src/software-review/evidence/ocr-citation-prerequisite-verification.json",
+          "line": 170,
+          "end_line": 187,
+          "sha256": "b87a92aea9d3c99e206a0dd58465c9267331d2cba82b6d628f3705eedcde0819",
+          "excerpt_sha256": "98468e2cbb58b571260018c4e6e58789a54d77393749ea0256aa4a95bd1e8301",
+          "source_scope": "dated_PR191_local_activation_receipt"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -426,7 +552,7 @@
         "fixture-restore",
         "recovery-plan"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed current backup procedure, synthetic limits and dated PR 191 local restore; complete target recovery, RPO/RTO and custody remain unqualified."
     },
     {
       "area": "Successor financial compatibility",
@@ -438,12 +564,19 @@
       "evidence": [
         {
           "path": "deploy/README.md",
-          "line": 15
+          "line": 19,
+          "end_line": 21,
+          "sha256": "ce755c6de512e8f021f5e17d92d72e55a4ee700fa444f53d1d03e9fc97ff898e",
+          "excerpt_sha256": "8a9f18f576aa5ea7fe3f2727ebf3a5925346303d093cf73cefa9b45969483cd2",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
           "line": 925,
-          "end_line": 927
+          "end_line": 927,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "d8ed8c4a9595dd5a31086b27f8ffd5d68cb0ba7ed4587018eea2bc9f8beb268e",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -451,7 +584,7 @@
         "migration",
         "owner-exit"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed successor-only operating restriction and frozen no-fence disclosure; no automatic old-writer protection claimed."
     },
     {
       "area": "Drain/recovery/accounting",
@@ -463,18 +596,27 @@
       "evidence": [
         {
           "path": "backend/src/saqr/controls/operations.py",
-          "line": 319,
-          "end_line": 348
+          "line": 321,
+          "end_line": 348,
+          "sha256": "4d793632cdb47019ec450492037131d0626a7a147e0ea2f0e807dd66486c26b7",
+          "excerpt_sha256": "23176c95420d7f3c60028648a51381612dba5b8a6229ee106cc6d81d83e902a0",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "backend/src/saqr/controls/shutdown.py",
           "line": 10,
-          "end_line": 26
+          "end_line": 26,
+          "sha256": "7c3e889b1529cf3ba3906a74b797de45c673af33fce9c5ba0bcf6b3974e51d6a",
+          "excerpt_sha256": "256d70e85cb7f93d62ff370cef43e9392ee99d84ffd4ea37f2d0257a09d2f9c0",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "tests/recovery/test_course_runtime_shutdown.py",
           "line": 16,
-          "end_line": 64
+          "end_line": 64,
+          "sha256": "f6044ad60d4f040c6ab3c8acb419b5789d7b9bc08094779c3a782cb83d452b61",
+          "excerpt_sha256": "72b14171344a29ce6937f15da51abd5598e2598deebaed88bc847951efe04e2a",
+          "source_scope": "authored_source_regression_or_fixture_not_execution_receipt"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -483,7 +625,7 @@
         "owner-exit",
         "unknown-usage"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed finite drain/recovery/accounting source and authored shutdown tests; no remote cancellation or target-image rehearsal claim."
     },
     {
       "area": "Monitoring/readiness/load/capacity",
@@ -495,23 +637,35 @@
       "evidence": [
         {
           "path": "backend/src/saqr/api/app.py",
-          "line": 489,
-          "end_line": 506
+          "line": 496,
+          "end_line": 513,
+          "sha256": "0baa36e92d451bc679ebb3b76c0da2cfd12e51ebee0feea31cf220bbdb69de23",
+          "excerpt_sha256": "e5a193e8ea9397b897cb605e438ef95dbed2a6f1344e7b8c916d23e9e078d533",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "backend/src/saqr/controls/operations.py",
           "line": 17,
-          "end_line": 20
+          "end_line": 20,
+          "sha256": "4d793632cdb47019ec450492037131d0626a7a147e0ea2f0e807dd66486c26b7",
+          "excerpt_sha256": "f0ceeae1af7cdc3179f797d3f7ea0627c3a095cb2afe252eb5ac1edfa3db2b52",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
           "line": 569,
-          "end_line": 593
+          "end_line": 593,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "e2c7f7f3a843f73f61a3c0b25a4b8a763670889b3dd6079a45a13dc33017e000",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         },
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
           "line": 913,
-          "end_line": 915
+          "end_line": 915,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "6fc963be348be0d06cfcebe5327158f06eb2b51ef662d5e0e3f92fd25f9a054d",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -521,7 +675,7 @@
         "targets-not-achieved",
         "monitoring-plan"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed local readiness and configured admission limits; frozen SLO/load/health figures remain proposed, not measured acceptance."
     },
     {
       "area": "Full cost/finite allowance",
@@ -533,16 +687,43 @@
       "evidence": [
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
-          "line": 427
+          "line": 427,
+          "end_line": 427,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "6457542fa9c23e5f8ed197d9281f2b1360075d96ad5b5304d26775cb55b8ed48",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         },
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
           "line": 645,
-          "end_line": 661
+          "end_line": 661,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "ca3fc4a8912f9b977cbb500091635fa80c7b8584bb574da21d2b55882dcaf7d3",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         },
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
-          "line": 957
+          "line": 957,
+          "end_line": 957,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "f0d1ad5904b43c683f1131bcd1f4d2cd1af074c6c4821837afde02a449cda60e",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
+        },
+        {
+          "path": ".env.example",
+          "line": 27,
+          "end_line": 29,
+          "sha256": "99e4a5a5f872f25dce708bde1395ac8909a8f5bfeee6cda65254af9aa2f50ac5",
+          "excerpt_sha256": "e7aa5db91a9d5765dd203138e4e09adde9ccbcb8c5c4b51dbc5b289a3a812f13",
+          "source_scope": "current_static_implementation_or_instructions"
+        },
+        {
+          "path": "backend/src/saqr/storage/model_usage.py",
+          "line": 411,
+          "end_line": 412,
+          "sha256": "9182f2a8fbd83171573fdbcafa76be15bc5960c87bc196bacf7b3bd663abbf22",
+          "excerpt_sha256": "70529b6e269690c3d29ff129a1aaf0e867ca9cdb8f2a78f4c7579d541acaaa1a",
+          "source_scope": "current_static_implementation_or_instructions"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -553,7 +734,7 @@
         "old-gpu-estimate",
         "budget-unresolved"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed exact-accounting/unknown controls and dated estimates; current funded full cost/allowance and invoice evidence remain missing."
     },
     {
       "area": "Retention/deletion",
@@ -566,20 +747,34 @@
         {
           "path": "backend/src/saqr/controls/settings.py",
           "line": 103,
-          "end_line": 107
+          "end_line": 107,
+          "sha256": "89f0f2b901ba5985cf1e5da37fb21e8fb0bfbca384d2f00a174f6a05cb0a084f",
+          "excerpt_sha256": "71514c6449a483dce9b2b19bf549925e508a2838703dfed24f260f436d005c79",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "backend/src/saqr/controls/settings.py",
-          "line": 268
+          "line": 268,
+          "end_line": 268,
+          "sha256": "89f0f2b901ba5985cf1e5da37fb21e8fb0bfbca384d2f00a174f6a05cb0a084f",
+          "excerpt_sha256": "46c4a213182f459f36ff693e0b7f06a236632dd9511aa00700118c9b3470f8a0",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "backend/src/saqr/api/app.py",
-          "line": 816,
-          "end_line": 817
+          "line": 823,
+          "end_line": 824,
+          "sha256": "0baa36e92d451bc679ebb3b76c0da2cfd12e51ebee0feea31cf220bbdb69de23",
+          "excerpt_sha256": "58ffe3931712acac27c4a92eb2dccfd0b93ccfc4390e7f9ec24002251d82686e",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
-          "line": 903
+          "line": 903,
+          "end_line": 903,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "9b23d8eace66c78689fd15d652abab6f13c3f66a15753d81fe15220996e329f1",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -588,7 +783,7 @@
         "not-applied",
         "retention-plan"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed stored retention defaults and explicit absence of enforcement; proposed policy is not deletion or target acceptance."
     },
     {
       "area": "CI/release/owner rollout acceptance",
@@ -600,22 +795,35 @@
       "evidence": [
         {
           "path": "deploy/README.md",
-          "line": 17,
-          "end_line": 31
+          "line": 23,
+          "end_line": 45,
+          "sha256": "ce755c6de512e8f021f5e17d92d72e55a4ee700fa444f53d1d03e9fc97ff898e",
+          "excerpt_sha256": "f986ccabe7655ae07c26be85e943ba16bb95f37481877f8ef97d4d0de34cdabb",
+          "source_scope": "current_static_implementation_or_instructions"
         },
         {
           "path": "docs/history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-12.json",
-          "line": 3,
-          "end_line": 18
+          "line": 2,
+          "end_line": 18,
+          "sha256": "bf062b7d2f6e50653b1bb2cee434cc8aab23581a34cdd789ed946854cfd7e8fe",
+          "excerpt_sha256": "2beffd848d91c0c4bf6434b1575c06ba06391e0230d57da00a8976b4339b9db1",
+          "source_scope": "dated_historical_acceptance_record"
         },
         {
           "path": "docs/history/governance/fall-2026-final/DEPLOYMENT_PIN_2026-11-12.json",
-          "line": 53
+          "line": 53,
+          "end_line": 53,
+          "sha256": "bf062b7d2f6e50653b1bb2cee434cc8aab23581a34cdd789ed946854cfd7e8fe",
+          "excerpt_sha256": "d68d0285de232e4034bf4a04f10ec3e92b8004415938ace5882a6461d60fd9ca",
+          "source_scope": "dated_historical_acceptance_record"
         },
         {
           "path": "docs/refactor-closeout.json",
           "line": 14,
-          "end_line": 26
+          "end_line": 26,
+          "sha256": "a4d56c44897c172335116a1c6d2e07ac85115caa714ec38127e709a1277115ea",
+          "excerpt_sha256": "c865c36d4fee667661b9e9b7ced8f5923df9e3f07445f3b64985d0abeea8539a",
+          "source_scope": "dated_historical_acceptance_record"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -623,7 +831,7 @@
         "container-unqualified",
         "local-preservation"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed manual release controls and dated publication/image records; conventional CI path scan is bounded, external CI and target acceptance uninspected."
     },
     {
       "area": "Production study",
@@ -636,17 +844,42 @@
         {
           "path": "evaluations/acc/runner.py",
           "line": 90,
-          "end_line": 113
+          "end_line": 113,
+          "sha256": "bfd3e84f2956f4f9fac453320d86c07e11cdfe467c762737ff76767f5443ccfe",
+          "excerpt_sha256": "b8e0e3c9a478cb216ef078bea7f139cf56daffc2ea5bdd3b633ddec92491a93f",
+          "source_scope": "current_study_preparation_source_not_results"
+        },
+        {
+          "path": "evaluations/acc/runner.py",
+          "line": 152,
+          "end_line": 163,
+          "sha256": "bfd3e84f2956f4f9fac453320d86c07e11cdfe467c762737ff76767f5443ccfe",
+          "excerpt_sha256": "58178164dcc419314914b6ee1fcdc17b4bd4b13149d02842aaa42f554d50aa32",
+          "source_scope": "current_study_preparation_source_not_results"
+        },
+        {
+          "path": "evaluations/acc/runner.py",
+          "line": 190,
+          "end_line": 194,
+          "sha256": "bfd3e84f2956f4f9fac453320d86c07e11cdfe467c762737ff76767f5443ccfe",
+          "excerpt_sha256": "db91167d648e0af6062e4314e10a1691d3926d6a1da40d577eae836b8b170cdb",
+          "source_scope": "current_study_preparation_source_not_results"
         },
         {
           "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
           "line": 559,
-          "end_line": 563
+          "end_line": 563,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "excerpt_sha256": "43863b850b69e9cd3723347ea5f2872a34fa2412d97ddace8b174a2ba3c0867c",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         },
         {
           "path": "docs/assessments/ai_in_production/methods-and-results.md",
           "line": 43,
-          "end_line": 47
+          "end_line": 47,
+          "sha256": "3948990906a5269536dbdb0f47aba43fd94d5bc385f1177af073574ca09cd267",
+          "excerpt_sha256": "f476df198a23fd3d8a893da4bf84caf6afce7e750122a8eca17816b5b34957a1",
+          "source_scope": "preserved_editorial_method_target_or_dated_disclosure"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -656,7 +889,7 @@
         "planner-call",
         "not-scored"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed individual episode software and preserved 40/240/80 plan; full campaign and independent results remain absent."
     },
     {
       "area": "Applied NLP study",
@@ -669,17 +902,42 @@
         {
           "path": "evaluations/nlp/protocol.json",
           "line": 36,
-          "end_line": 56
+          "end_line": 56,
+          "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8",
+          "excerpt_sha256": "c504a76dcb50c5c5bb041e8d41bdf97a0a7117c6632d7ca24680215e60725214",
+          "source_scope": "current_study_preparation_source_not_results"
         },
         {
           "path": "evaluations/nlp/protocol.json",
           "line": 103,
-          "end_line": 115
+          "end_line": 115,
+          "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8",
+          "excerpt_sha256": "2bdafaf116b6a459ea621c9df940413bdbaa1c704c1c0b5559cbb03050f74ed6",
+          "source_scope": "current_study_preparation_source_not_results"
         },
         {
           "path": "evaluations/nlp/condition_study.py",
           "line": 69,
-          "end_line": 78
+          "end_line": 78,
+          "sha256": "8236864d15645b6377ba83213714216f0b0345d2448b9b4dbf462fa003c2be12",
+          "excerpt_sha256": "e69aef3cb25f1d2909f2fd81514db3107335c61b037e582d2b7d5be4412181fc",
+          "source_scope": "current_study_preparation_source_not_results"
+        },
+        {
+          "path": "evaluations/research/reranking.py",
+          "line": 37,
+          "end_line": 44,
+          "sha256": "a088e6213479e304c581e5897f1962c33f6ea38215874db494aa8db7b497ac17",
+          "excerpt_sha256": "2eaef43399db70dda30203d133ee20057ab29f98ea7d940ac8a794ae28c3f050",
+          "source_scope": "current_study_preparation_source_not_results"
+        },
+        {
+          "path": "backend/src/saqr/contracts/roles.py",
+          "line": 13,
+          "end_line": 16,
+          "sha256": "bbdbeaa41555f1bcfe1883025d6c54ffa9c7c2b344028c83c31a0d629dcb458f",
+          "excerpt_sha256": "cf77242dce0e3ccd77380e60d73f4e846e063435e70aceebb48ff372a62ad600",
+          "source_scope": "current_static_implementation_or_instructions"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -691,7 +949,7 @@
         "NLP-sample",
         "NLP-revision"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed NLP tooling/protocol and active role-JSON seal omission; complete source, human, model and data admission remains unresolved."
     },
     {
       "area": "Product AI quotation-value comparison (3/6/60)",
@@ -703,7 +961,35 @@
       "evidence": [
         {
           "path": "docs/software-review/content.json",
-          "line": 4601
+          "line": 4619,
+          "end_line": 4625,
+          "sha256": "d09ee3c4afb998b30edaa2f1cf062baaa55363a56e61de14c8bbf305ed2be893",
+          "excerpt_sha256": "2dc016fa12838eef97fbd0e28141cb1db352b864d52214a10541b74198c6a92b",
+          "source_scope": "current_static_implementation_or_instructions"
+        },
+        {
+          "path": "evaluations/quotation_value/protocol.json",
+          "line": 5,
+          "end_line": 24,
+          "sha256": "b71bf6142309b36492eea303c213e25eb6ddea648885fbd836fb2c00f069c9cb",
+          "excerpt_sha256": "6731619177f0037dc4e40a218ba8cc74900abedd9a56c2d3be7e50afebfecb19",
+          "source_scope": "current_study_preparation_source_not_results"
+        },
+        {
+          "path": "evaluations/quotation_value/review.py",
+          "line": 338,
+          "end_line": 344,
+          "sha256": "23a8338aef2785051ccbbc926ae2bc80787dd2a03f06ea3868b2313421ca31c6",
+          "excerpt_sha256": "bda586a8e24c295102b22c6bb10cfdbfe05e09ca45ea408b2efb7c37fbd02892",
+          "source_scope": "current_study_preparation_source_not_results"
+        },
+        {
+          "path": "backend/src/saqr/language/extraction/commercial.py",
+          "line": 832,
+          "end_line": 844,
+          "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+          "excerpt_sha256": "e722727bbcf6baa91111614292b79d10cb07fa247d7d15496ca88964d5a7aa0b",
+          "source_scope": "current_static_implementation_or_instructions"
         }
       ],
       "reconciliation_evidence_ids": [
@@ -714,7 +1000,7 @@
         "product-no-verdict",
         "common-finances"
       ],
-      "evidence_state": "Final source line/hash review PENDING; staged supporting anchors are not refreshed automatically."
+      "evidence_state": "Reviewed draft 3/6/60 preparation and native financial-copy boundary; no approved unseen study, independent quality or buying-benefit result."
     }
   ],
   "quality_boundary": "Known-source development and assistant audits are not independent human/unseen quality evidence. Familiar-source checks support bounded regressions only. All failures, omissions, misleading/redundant questions and complete known/unknown costs remain reportable. Independent accuracy and buying benefit are NOT ESTABLISHED.",
@@ -723,13 +1009,13 @@
   "PDF_and_submission": "The proposal download is a new paired reading ZIP: the exact approved Architecture r1 PDF plus this versioned status companion and its manifest. No PDF or canonical manuscript is regenerated. Its export record identifies the pair; the original PDF keeps its unchanged publication identity. Submission and faculty acceptance remain unconfirmed.",
   "recorded_date": "2026-12-06",
   "date_label": "6 December 2026 · v4",
-  "receipt_scope": "Approved current software-status companion. New final full checks, actual local closure verification, merge and app update remain pending.",
+  "receipt_scope": "Adopted current software-status content records 5,467 backend passes with two inapplicable display-title skips, all 1,537 frontend tests/check/build, actual local fixture closure, PR 197/I2 merge and controlled normal-app preservation/update. Exact software/source/activation and separately paired documentary/static/UI/archive/install/demo identities retain their own receipts. No independent quality, old provider-completion or wider deployment acceptance is implied.",
   "predecessor_adoption": "docs/reference/fall-2026-software-status-2026-12-06-v3/ADOPTION.json",
   "current_sprint": {
     "id": "priority2-fall2026-reconciliation",
     "title": "Priority 2 · bounded timeout recovery and reading safeguards",
     "recorded_on": "2026-12-06",
-    "status": "COMPLETE SOFTWARE CHECKPOINT VERIFIED · I2 MERGE / NORMAL UPDATE PENDING",
+    "status": "IMPLEMENTATION MERGED AND NORMAL APP VERIFIED · QUALITY / PROVIDER PROOF / PROJECT GATES OPEN",
     "source_base_main": "7020d446bedfde9b59e3deb463aedb1c9b6de0b5",
     "stages": [
       {
@@ -760,43 +1046,43 @@
       {
         "id": "recovery-follow-up",
         "stage": "Bounded timeout recovery, future request identity and advisory OCR geometry",
-        "status": "COMPLETE SOFTWARE CHECKPOINT VERIFIED · I2 MERGE / NORMAL UPDATE PENDING",
+        "status": "IMPLEMENTATION MERGED AND NORMAL APP VERIFIED · QUALITY / PROVIDER PROOF / PROJECT GATES OPEN",
         "done": [
           "Added the final unchanged-call/evidence recheck for every proof-required model recovery, retaining the existing owner-exit, recovery-role, case and job checks. Execution capacity and money remain separate; missing completion proof still blocks retirement of the old capacity hold.",
           "Implemented future OpenAI request correlation using the existing native attempt ID in the prepared audit and client-request header. The request body, content fingerprint, store:false and zero-retry behavior remain unchanged; no old timeout identifier is invented.",
           "New OCR readings retain advisory word extents and native image regions. Saved v2 readings are checked and returned in their exact old representation; only a transient comparison omits new geometry. Text, alternatives, engine, positions, rights and audit remain strict. All 154 focused geometry/compatibility checks passed; this is not product ownership or financial approval.",
-          "Actual local authored reply and PDF-reading checks verified the saved source-bound GBP 20,000 counteroffer/HOLD, original files and advisory reading metadata. All local owners exited with no external dispatch or supplier outbox. Replay/quota failures remain saved; this is not paid AI, a competent baseline or independent quality. The complete corrected software checkpoint passed 5,467 backend tests with 2 recorded skips and all 1,537 frontend tests, syntax check and build."
+          "The complete checkpoint passed 5,467 backend tests with 2 inapplicable skips and 1,537 frontend tests, check and build. PR 197 merged; the controlled normal-app update preserved saved authority, accounting and original files with no new calls/actions/allowance changes. Bounded native reader/UI checks are recorded separately."
         ],
         "remaining": [
           "Obtain genuine evidence that the exact old provider operation completed before any native continuation. That evidence is still missing; retain the uncertain operation and positive money hold. No paid call, resume or hold release follows from this repair.",
-          "Complete the independent current source/UI audit and bounded documentary checks, then record actual I2 merge and safe normal-app update with native owner exit, backup/restore and preserved authority/accounting. None is claimed yet.",
-          "Independent paid-AI/unseen usefulness, genuine human review and a competent library-only baseline remain unestablished; preserve the original proposed one-request/60-second/AED0.10 gate and all seven groups/17 areas.",
-          "The v4 content and reading package are adopted/generated. Exact delivered archive/source/install/demo acceptance belongs to its external paired PACKAGE receipt; receiving-professor-Mac and target deployment acceptance remain open."
+          "The two previously uncalled live reply cases and an actual paid-AI counteroffer save remain unverified. Local authored replay does not supply that evidence. Any continuation of the closed round requires genuine exact provider proof, current native rights and a finite approved scope; no retry or another-workspace bypass.",
+          "Independent unfamiliar-document correctness and buying value remain unestablished. Keep the proposed one-request/60-second/AED0.10 gate, a competent library-only baseline and genuine human custody. The six-unseen-pilot/60-fresh-main review tools remain draft preparation, not approved results.",
+          "Complete all seven project groups and 17 delivery/evaluation areas, including original review of mixed-image/drawing sources, the approved GPU target, real identity/HTTPS/services, complete recovery/retention and frozen academic studies. Receiving-professor-Mac acceptance remains open."
         ],
-        "comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 timeout and positive unknown hold remain closed; future request correlation cannot identify it retroactively."
+        "comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Future request correlation cannot identify it retroactively."
       }
     ],
     "done": [
-      "Prepared isolated candidate from verified fetched main; normal app and original dirty checkout remain untouched.",
+      "Historical initial preparation: Prepared isolated candidate from verified fetched main; normal app and original dirty checkout remain untouched. The original dirty checkout remains untouched; the later verified I2 normal-app update is recorded separately.",
       "Implemented material-question prompt v8, selected-page image reading, retained original download and reading/source/version guards; targeted checks passed. This is source/software evidence only.",
       "Frontend syntax, all 1,505 tests and build passed after preserving the pinned original parser test file and separating new tests. Initial eight historical-pin failures are retained.",
       "New parser-selection and offline product-review tests pass from backend cwd (47 tests); initial import-path/collection failures are retained.",
-      "Complete current backend-suite coverage verified: 5,287passes, two inapplicable display-title skips, zero missing/duplicate/unexpected current tests. Current journey source receipt is corrected and verified.",
+      "Historical v8 software checkpoint (earlier source): Complete current backend-suite coverage verified: 5,287passes, two inapplicable display-title skips, zero missing/duplicate/unexpected current tests. Current journey source receipt is corrected and verified.",
       "Closed actualnativev8sixcasecomparison:6initialAIcalls/0providerretries/AED0.10297160settledconfiguredcharges;freshpermissionswithdrawn,sourceworkspace drainedandownedownerexit/listenerclosureverified. Exactoriginaldownloadhashverified. Knownoriginalauditretainsremainingfaults; no independentqualityclaim.",
       "Fresh v9/r26 full source verification: 5,330 backend tests passed with two inapplicable skips; all 1,505 frontend tests, syntax checks and build passed.",
       "Closed fresh v9 actual-app six-case comparison: 6 initial calls, zero retries, AED0.10299910 settled configured service charges; permissions withdrawn, no supplier actions or recorded offers; drain/listener/process/owner lock verified. Assistant audit rejected one wrong product/caveat association despite exact broad citation and HOLD. This failure remains preserved.",
       "Completed source reconciliation covering all Fall 2026 tabs and nested assignments; identified 12 wording/link findings and seven remaining project groups spanning 17 delivery/evaluation areas.",
       "6 December v11/r28: final 247 focused checks and complete fresh 5,386+2-skip backend / 1,533 frontend/check/build checkpoint passed. Four actual AI UI preparations yielded two accepted PDF drafts, one safe OCR withholding and one timeout/fallback; all six provider attempts, unknown usage and positive hold retained. Full six-source comparison did not complete.",
-      "Final current source checkpoint: Fresh final-source software checks passed 5,398 backend tests with 2 recorded skips and 1,537 frontend tests, syntax checks and build; complete test identities and source freeze are receipt-bound. Implementation merge and safe local activation are separately receipt-bound; closed livev11 remains partial and no independent quality or delivery acceptance follows."
+      "Historical r29 software checkpoint (earlier source): Final current source checkpoint: Fresh final-source software checks passed 5,398 backend tests with 2 recorded skips and 1,537 frontend tests, syntax checks and build; complete test identities and source freeze are receipt-bound. Implementation merge and safe local activation are separately receipt-bound; closed livev11 remains partial and no independent quality or delivery acceptance follows."
     ],
     "remaining": [
       "Obtain genuine evidence that the exact old provider operation completed before any native continuation. That evidence is still missing; retain the uncertain operation and positive money hold. No paid call, resume or hold release follows from this repair.",
-      "Complete the independent current source/UI audit and bounded documentary checks, then record actual I2 merge and safe normal-app update with native owner exit, backup/restore and preserved authority/accounting. None is claimed yet.",
-      "Independent paid-AI/unseen usefulness, genuine human review and a competent library-only baseline remain unestablished; preserve the original proposed one-request/60-second/AED0.10 gate and all seven groups/17 areas.",
-      "The v4 content and reading package are adopted/generated. Exact delivered archive/source/install/demo acceptance belongs to its external paired PACKAGE receipt; receiving-professor-Mac and target deployment acceptance remain open."
+      "The two previously uncalled live reply cases and an actual paid-AI counteroffer save remain unverified. Local authored replay does not supply that evidence. Any continuation of the closed round requires genuine exact provider proof, current native rights and a finite approved scope; no retry or another-workspace bypass.",
+      "Independent unfamiliar-document correctness and buying value remain unestablished. Keep the proposed one-request/60-second/AED0.10 gate, a competent library-only baseline and genuine human custody. The six-unseen-pilot/60-fresh-main review tools remain draft preparation, not approved results.",
+      "Complete all seven project groups and 17 delivery/evaluation areas, including original review of mixed-image/drawing sources, the approved GPU target, real identity/HTTPS/services, complete recovery/retention and frozen academic studies. Receiving-professor-Mac acceptance remains open."
     ],
     "verification": {
-      "status": "COMPLETE SOFTWARE CHECKPOINT PASSED; MERGE / NORMAL UPDATE PENDING",
+      "status": "COMPLETE SOFTWARE, I2 MERGE AND SAFE NORMAL UPDATE VERIFIED; RELEASE RECEIPTS OWN PUBLICATION IDENTITY",
       "new_paid_calls": 0,
       "continuation_or_hold_release": "NOT PERFORMED; GENUINE OLD COMPLETION PROOF MISSING",
       "local_authored_UI": "LOCAL AUTHORED REPLIES/PDF/SAVED SOURCE/CLOSURE VERIFIED; NO EXTERNAL DISPATCH",
@@ -884,6 +1170,55 @@
         ],
         "test_double_correction": "The sole later backend failure was an internal offline provider test-double signature. Its one-line attempt_id acceptance retained assertions and runtime guards; the 36-test file passed before this complete repeat. The 36 are overlapping checks, not added to full totals.",
         "reference_reconciliation": "Three current pointer defects were corrected before the successful fresh freeze: v4 export record, recovery master projection and dated predecessor/current all-tab master identity. These are source/metadata corrections, not independent model-quality evidence."
+      },
+      "implementation_merge": {
+        "status": "MERGED",
+        "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+        "PR": "https://github.com/moeintel/saqr/pull/197",
+        "receipt": {
+          "artifact": "PR197 implementation merge",
+          "sha256": "ca6b01f43a325756daaf67ea52a2578260d3f460e37c5c013251bb500bb056ac",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        },
+        "tree_receipt": {
+          "artifact": "Merged implementation tree equals checked Phase A",
+          "sha256": "3a95a3e924ad29e275cb88d0765800ca164c31ca89500377a927866b5c4681bc",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        }
+      },
+      "normal_app_update": {
+        "status": "VERIFIED",
+        "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+        "preservation": "Schemas, business/source/permission/deadline/usage records, original files, roles/preferences, runtime policy and audit history preserved; no new model/supplier calls or allowance changes.",
+        "receipt": {
+          "artifact": "Controlled normal-app activation and preservation",
+          "sha256": "d649a2d7cc6a9ba80f1070846e8a10861ab9d450fd20820139ce5536ced4cd36",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        },
+        "audit": {
+          "artifact": "Fixed post-I2 native data and application audit",
+          "sha256": "410cc063bee3b32e0ea29913490c48eec276649caa0ea9ccf81a1d1ce4c1a573",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        },
+        "backup": {
+          "artifact": "Restricted backup and isolated restore verification",
+          "sha256": "9f02539376a452a4011ad8238fdfc2e712f05a63f4dd50f7aad75c91a15c8385",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        },
+        "owner_exit": {
+          "artifact": "Original native owner controlled exit",
+          "sha256": "aa1a97d7611e38a08ed327df03ddca6307846d60bfe7b7b48f85ed238e5f1534",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        }
+      },
+      "bounded_normal_UI": {
+        "status": "VERIFIED BOUNDED",
+        "scope": "Eight inspected reader screens at 1440/1186 in both sidebar modes had no page overflow/errors. Actual Handoff 5 sections / 22 blocks / 2 commands and section keyboard, Review submission/deployment/search, current Agents/proposal and a byte-exact reading-ZIP click were checked. The Software Review/Handoff selection roundtrip and old decision deep link passed the separately pinned corrected-driver checks without an app change. Exact final-publication static/UI results belong to the separately paired release verification receipt.",
+        "receipt": {
+          "artifact": "Actual I2 native reader and recorded navigation verification",
+          "sha256": "3301e90d5d9b55491c51b22850275c331e460e10cc5fb7b461b85c75c139c3d0",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        }
       }
     },
     "no_new_execution_authority": true,
@@ -891,9 +1226,9 @@
       "Added the final unchanged-call/evidence recheck for every proof-required model recovery, retaining the existing owner-exit, recovery-role, case and job checks. Execution capacity and money remain separate; missing completion proof still blocks retirement of the old capacity hold.",
       "Implemented future OpenAI request correlation using the existing native attempt ID in the prepared audit and client-request header. The request body, content fingerprint, store:false and zero-retry behavior remain unchanged; no old timeout identifier is invented.",
       "New OCR readings retain advisory word extents and native image regions. Saved v2 readings are checked and returned in their exact old representation; only a transient comparison omits new geometry. Text, alternatives, engine, positions, rights and audit remain strict. All 154 focused geometry/compatibility checks passed; this is not product ownership or financial approval.",
-      "Actual local authored reply and PDF-reading checks verified the saved source-bound GBP 20,000 counteroffer/HOLD, original files and advisory reading metadata. All local owners exited with no external dispatch or supplier outbox. Replay/quota failures remain saved; this is not paid AI, a competent baseline or independent quality. The complete corrected software checkpoint passed 5,467 backend tests with 2 recorded skips and all 1,537 frontend tests, syntax check and build."
+      "The complete checkpoint passed 5,467 backend tests with 2 inapplicable skips and 1,537 frontend tests, check and build. PR 197 merged; the controlled normal-app update preserved saved authority, accounting and original files with no new calls/actions/allowance changes. Bounded native reader/UI checks are recorded separately."
     ],
-    "current_comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 timeout and positive unknown hold remain closed; future request correlation cannot identify it retroactively.",
+    "current_comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Future request correlation cannot identify it retroactively.",
     "current_stage_evidence": {
       "full_software": {
         "artifact": "Complete corrected software verification",
@@ -904,6 +1239,41 @@
         "artifact": "Exact tested source inventory",
         "sha256": "6b818ac03cf5c89832f409d3b2fc9324253b3a5ad19dec82d40383bdd28f6b60",
         "scope": "Owner-retained evidence; raw receipt paths and native IDs excluded."
+      },
+      "implementation_merge": {
+        "artifact": "PR197 implementation merge",
+        "sha256": "ca6b01f43a325756daaf67ea52a2578260d3f460e37c5c013251bb500bb056ac",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "merged_source": {
+        "artifact": "Merged implementation tree equals checked Phase A",
+        "sha256": "3a95a3e924ad29e275cb88d0765800ca164c31ca89500377a927866b5c4681bc",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "activation": {
+        "artifact": "Controlled normal-app activation and preservation",
+        "sha256": "d649a2d7cc6a9ba80f1070846e8a10861ab9d450fd20820139ce5536ced4cd36",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "data_audit": {
+        "artifact": "Fixed post-I2 native data and application audit",
+        "sha256": "410cc063bee3b32e0ea29913490c48eec276649caa0ea9ccf81a1d1ce4c1a573",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "backup_restore": {
+        "artifact": "Restricted backup and isolated restore verification",
+        "sha256": "9f02539376a452a4011ad8238fdfc2e712f05a63f4dd50f7aad75c91a15c8385",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "owner_exit": {
+        "artifact": "Original native owner controlled exit",
+        "sha256": "aa1a97d7611e38a08ed327df03ddca6307846d60bfe7b7b48f85ed238e5f1534",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "bounded_UI": {
+        "artifact": "Actual I2 native reader and recorded navigation verification",
+        "sha256": "3301e90d5d9b55491c51b22850275c331e460e10cc5fb7b461b85c75c139c3d0",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
       }
     },
     "dated_predecessor_stage_evidence": [
@@ -933,12 +1303,24 @@
           "sha256": "b817149d69c1abdc45c2ff6f70d1cb19f821d9112f7642ee45d952474828059e",
           "scope": "Owner-retained verification receipt; excluded from the source archive."
         }
+      },
+      {
+        "full_software": {
+          "artifact": "Complete corrected software verification",
+          "sha256": "1bd12c7f8c06c890b7def7bd8aa73d0b5757980cddb70b9106abbda191cda9f4",
+          "scope": "Owner-retained evidence; raw receipt paths and native IDs excluded."
+        },
+        "source_freeze": {
+          "artifact": "Exact tested source inventory",
+          "sha256": "6b818ac03cf5c89832f409d3b2fc9324253b3a5ad19dec82d40383bdd28f6b60",
+          "scope": "Owner-retained evidence; raw receipt paths and native IDs excluded."
+        }
       }
     ],
     "api_key_confirmation_scope": "Existing API-key use for confirmation is explicitly authorized. The old timeout remains blocked because genuine completion evidence is missing, not because API-key consent is absent. Current native source/use permission, finite budget and the original closed-run controls still apply; these artifacts grant no additional execution authority.",
     "receipt": "docs/history/reviews/2026-12-06-offer-reply-recovery/sprint.json",
     "comparison_receipt": "web/src/software-review/evidence/offer-reply-recovery-verification.json",
-    "canonical_ledger_sha256": "b961def8348f6ce298251b166d2d09ad57a41db3aec8002ad76429aea4f0db65",
+    "canonical_ledger_sha256": "dd6b9436fc7f49d89455ad963ae6252a46cf5d093edc905b8230d89989f22ff6",
     "canonical_json_pointer": "/sprints/0"
   },
   "known_development_limits": [
@@ -955,14 +1337,54 @@
     "This development safeguard may use two model requests per PDF. It does not satisfy or revise the original proposed product gate of one initial request per quotation, no more than 60 seconds and AED 0.10. Keep that protocol unchanged and define a competent library-only baseline before any unseen pilot or main study; equality with the current format-specific fallback alone is not general evidence of AI value."
   ],
   "implementation_merge": {
-    "status": "PENDING FOR V4 CANDIDATE",
-    "predecessor_evidence": "docs/reference/fall-2026-software-status-2026-12-06-v3/status.json"
+    "status": "MERGED",
+    "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+    "PR": "https://github.com/moeintel/saqr/pull/197",
+    "receipt": {
+      "artifact": "PR197 implementation merge",
+      "sha256": "ca6b01f43a325756daaf67ea52a2578260d3f460e37c5c013251bb500bb056ac",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "tree_receipt": {
+      "artifact": "Merged implementation tree equals checked Phase A",
+      "sha256": "3a95a3e924ad29e275cb88d0765800ca164c31ca89500377a927866b5c4681bc",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    }
   },
   "local_activation": {
-    "status": "PENDING FOR V4 CANDIDATE",
+    "status": "VERIFIED",
+    "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+    "preservation": "Schemas, business/source/permission/deadline/usage records, original files, roles/preferences, runtime policy and audit history preserved; no new model/supplier calls or allowance changes.",
+    "receipt": {
+      "artifact": "Controlled normal-app activation and preservation",
+      "sha256": "d649a2d7cc6a9ba80f1070846e8a10861ab9d450fd20820139ce5536ced4cd36",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "audit": {
+      "artifact": "Fixed post-I2 native data and application audit",
+      "sha256": "410cc063bee3b32e0ea29913490c48eec276649caa0ea9ccf81a1d1ce4c1a573",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "backup": {
+      "artifact": "Restricted backup and isolated restore verification",
+      "sha256": "9f02539376a452a4011ad8238fdfc2e712f05a63f4dd50f7aad75c91a15c8385",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "owner_exit": {
+      "artifact": "Original native owner controlled exit",
+      "sha256": "aa1a97d7611e38a08ed327df03ddca6307846d60bfe7b7b48f85ed238e5f1534",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
     "normal_app_port": 4310,
-    "predecessor_evidence": "docs/reference/fall-2026-software-status-2026-12-06-v3/status.json",
-    "scope": "No current app or saved-data update is claimed by this draft."
+    "bounded_UI": {
+      "status": "VERIFIED BOUNDED",
+      "scope": "Eight inspected reader screens at 1440/1186 in both sidebar modes had no page overflow/errors. Actual Handoff 5 sections / 22 blocks / 2 commands and section keyboard, Review submission/deployment/search, current Agents/proposal and a byte-exact reading-ZIP click were checked. The Software Review/Handoff selection roundtrip and old decision deep link passed the separately pinned corrected-driver checks without an app change. Exact final-publication static/UI results belong to the separately paired release verification receipt.",
+      "receipt": {
+        "artifact": "Actual I2 native reader and recorded navigation verification",
+        "sha256": "3301e90d5d9b55491c51b22850275c331e460e10cc5fb7b461b85c75c139c3d0",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      }
+    }
   },
   "previous_edition": {
     "edition": "software-status-2026-12-06-v3",
@@ -1005,8 +1427,11 @@
     "receipt_sha256": "b85d80192c622179c238ca5156d0b59e48ab12d8fe1ed41fb7ffa584c1ced199"
   },
   "final_publication": {
-    "status": "V4 CONTENT ADOPTED; COMPLETE SOFTWARE PASSED; I2 / NORMAL UPDATE PENDING",
-    "implementation_merge_and_local_activation": "PENDING FOR THIS SUCCESSOR",
+    "status": "V4 CONTENT ADOPTED; I2 IMPLEMENTATION MERGED AND NORMAL APP VERIFIED",
+    "implementation_merge_and_local_activation": "VERIFIED BY FIXED IMPLEMENTATION RECEIPTS",
+    "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+    "documentary_publication_and_static_refresh": "Exact documentary/static identity and verification belong to separately paired release receipts.",
+    "post_publication_UI_QA": "Exact final-publication UI results belong to the separately paired release verification receipt.",
     "handoff_package_statement": "Exact archive source, SHA, install/demo result and delivery acceptance belong to the external paired PACKAGE.json and its verification receipts. This source summary makes no assertion about the identity or acceptance of its containing archive."
   },
   "delivery_metadata": {
@@ -1099,7 +1524,7 @@
   "all_tab_reconciliation": {
     "path": "docs/history/reviews/2026-12-06-offer-reply-recovery/all-tab-reconciliation.json",
     "href": "/api/documentation/docs/history/reviews/2026-12-06-offer-reply-recovery/all-tab-reconciliation.json",
-    "source_record_sha256": "1220b3aec840053bfa56f1344fdac35b2487a6655e3ff27a9cfca25359180bb6",
+    "source_record_sha256": "49e7cdb29a72b6dbbb6e581345daf454e5da181a285da1e36e65b8566947320c",
     "scope": "Earlier twelve original findings retained; current successor observations are working-copy evidence until exact final-source verification.",
     "findings": [
       "T1",
@@ -1118,20 +1543,32 @@
     "application": "RECOVERY FOLLOW-UP WORKING COPY; NO NEW MERGE OR APP UPDATE CLAIM",
     "final_main": "The separately paired publication receipt owns final source identity; no containing-commit/archive hash is claimed."
   },
-  "software_summary": "Candidate recovery checks, future request correlation and advisory OCR geometry retain the same case, roles, Model Service and financial controls. Offline authored checks do not establish live success or independent quality.",
+  "software_summary": "Implemented recovery checks, future request correlation and advisory OCR geometry retain the same case, roles, Model Service and financial controls. Software checks, PR 197 implementation merge and safe local preservation/update are verified. Local authored checks do not establish paid-AI success or independent quality; genuine old provider-completion proof remains missing.",
   "current_follow_up": {
-    "status": "ADOPTED STATUS CONTENT; UNMERGED SOFTWARE CANDIDATE; NO NEW LIVE AI",
-    "comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 timeout and positive unknown hold remain closed; future request correlation cannot identify it retroactively.",
+    "status": "I2 IMPLEMENTATION MERGED AND NORMAL APP VERIFIED; NO NEW LIVE AI",
+    "comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Future request correlation cannot identify it retroactively.",
     "old_provider_completion_proof": "MISSING",
     "new_paid_calls": 0,
     "resume_or_hold_release": false,
-    "final_source_hashes": "EXACT FRESH FULL-CHECK INPUTS; DOCUMENTARY SUCCESSOR NEEDS BOUNDED BRIDGE",
+    "final_source_hashes": "I2 RUNTIME AND MERGED TREE VERIFIED; SEPARATE RELEASE RECEIPTS OWN LATER DOCUMENTARY / STATIC IDENTITIES",
     "final_full_checks": "PASSED COMPLETE FRESH CHECKPOINT",
-    "merge": "PENDING I2",
-    "normal_app_update": "PENDING ACTUAL PROOF",
+    "merge": "MERGED PR197",
+    "normal_app_update": "VERIFIED I2",
     "local_fixture_verification": "LOCAL SOURCE/REPLY/OCR/OWNER CLOSURE VERIFIED; NO EXTERNAL DISPATCH",
     "old_reading_compatibility": "154 FOCUSED SOFTWARE CHECKS PASSED; NO OLD SOURCE REWRITE",
     "final_owner_closure": "VERIFIED LOCAL ONLY",
     "api_key_confirmation_scope": "Existing API-key use for confirmation is explicitly authorized. The old timeout remains blocked because genuine completion evidence is missing, not because API-key consent is absent. Current native source/use permission, finite budget and the original closed-run controls still apply; these artifacts grant no additional execution authority."
+  },
+  "delivery_area_source_review": {
+    "recorded_on": "2026-12-06",
+    "scope": "All 17 areas, 50 original locators and 64 catalog IDs were reviewed against 37 source files. Updated ranges and current file/excerpt hashes provide source context only, not target-host, receiving-Mac, study or independent-quality acceptance.",
+    "receipt": {
+      "artifact": "17-area source/anchor review; owner-retained detailed audit",
+      "sha256": "4b0a0fda47e4ce0dbb9e59984ea1c6fc55f2b449ce1032b0a36dc8f768f52e0a",
+      "scope": "Raw private audit retained by owner; no physical paths or native data published."
+    },
+    "original216_reference_file_overlap": 5,
+    "source_files_reviewed": 37,
+    "qualification": "No deployment, corpus/human admission, independent quality or exact delivered archive acceptance inferred."
   }
 }
