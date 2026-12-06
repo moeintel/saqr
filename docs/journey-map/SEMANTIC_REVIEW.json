@@ -143,7 +143,7 @@
       "path": "backend/src/saqr/model_service/service.py",
       "predecessor_sha256": "e4f3617a19e7169993fe38dc98a62c4442f77632e25f0b97565b136aee74aaa5",
       "merged_baseline_sha256": "c994055c362d984ea032f4c0564d2fe61df229f014b0dfba191cdef5d6fbee5b",
-      "successor_source_sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf",
+      "successor_source_sha256": "7fd1df97660d5b9f11ead29c0c8b68e2e44117e52dfb01795399008e6fa97ce7",
       "reviewed_functions": [
         {
           "function": "model_cost_aed",
@@ -162,13 +162,15 @@
           "line": 268
         }
       ],
-      "decision": "Finite Engagement uses the same replaceable accounted Model Service, case budget, current provider-data permission, sealed requests and atomic outcome publication. No separate role/provider, hidden retry, zero unknown charge or deployment authority is introduced."
+      "decision": "Finite Engagement uses the same replaceable accounted Model Service, case budget, current provider-data permission, sealed requests and atomic outcome publication. No separate role/provider, hidden retry, zero unknown charge or deployment authority is introduced.",
+      "pre_recovery_source_sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "backend/src/saqr/storage/repository.py",
       "predecessor_sha256": "7f6f95a8abaf88b372931ec51abb3f718da8b2a8e6da6d41762e0455fe01275d",
       "merged_baseline_sha256": "530b30413d7f2fbc3fc43847ed686d854177957d55240da87262bd0f3420c370",
-      "successor_source_sha256": "7a5f4dc7433bd85bad26222313a80dc0f818fb70828f5066d0261ab6736eb969",
+      "successor_source_sha256": "ca29a926bdb1d7c81cfe02c6d7a76e23d5095a54b3e3fb00c2196fba37d589d7",
       "reviewed_functions": [
         {
           "function": "reconciled_money_document_text",
@@ -184,11 +186,13 @@
         },
         {
           "function": "financial_source_contexts",
-          "line": 1890
+          "line": 1910,
+          "previous_line": 1890
         },
         {
           "function": "_context_fingerprint",
-          "line": 2432
+          "line": 2452,
+          "previous_line": 2432
         },
         {
           "function": "verified_document_pages",
@@ -217,7 +221,9 @@
           "previous_sha256": "9aba52ce4aba18c7d8b91db3ebf32e13401c6aa29e6bcc87457990e0e2f99877",
           "reason": "Reviewed the r27→r28 fingerprint and native case projection/final quotation record contexts. Current review semantics bind exact source-page and question/citation hashes; edited AI questions cannot inherit the earlier automatic review. Old AI reviews become historical; deterministic/legacy financial-only compatibility, already-recorded idempotence, complete originals, source rights and financial validation remain. No saved original/key/receipt is rewritten or automatically rerun."
         }
-      ]
+      ],
+      "pre_recovery_source_sha256": "7a5f4dc7433bd85bad26222313a80dc0f818fb70828f5066d0261ab6736eb969",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "backend/src/saqr/storage/supplier_index.py",
@@ -478,7 +484,7 @@
       "path": "docs/architecture.md",
       "predecessor_sha256": "10143766773681f2fbcc2b24804f9a9d61c312a701adfa02b8b25d8fcb2fe378",
       "merged_baseline_sha256": "f5f6b0c8524f79b4f4e6ec0bc9d763c0b92e3cab35fb157c94fb8cc8f9392897",
-      "successor_source_sha256": "5beef52cae69d06d911d99d1eddf50112219446c1850cbe3707de5647daec084",
+      "successor_source_sha256": "5a2c8cf938523b1cf561840b652d7b17987a8d99c568c514fc87b9be157a6fdf",
       "reviewed_functions": [],
       "decision": "Reviewed the dated finite Engagement, optional controlled mail/MIME/recovery and separate benchmark/history additions against current code. Preserve one case/four roles/five capabilities, shared replaceable Model Service/ACC, original source/money/access/accounting invariants and buyer authority. Controlled software tests do not establish live service qualification or independent results. Dialogue v3 source-review/resume and fresh instruction-bound processing consent are explained without resetting original limits or changing buyer authority. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December six-repair successor review: Reviewed the new six-repair/status introduction against current source. Historical excerpts remain exact and move twelve lines; current wording preserves roles/architecture, unchanged local workflow restrictions and unqualified exact image/host/OCR/research gates.",
       "dependency_successors": [
@@ -498,13 +504,15 @@
           "reason": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
         }
       ],
-      "latest_source_review": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "5beef52cae69d06d911d99d1eddf50112219446c1850cbe3707de5647daec084",
+      "pre_phase_a_software_result_sha256": "d477cb8169cd351a4bda93475243964991bade986f8b2c6d6c3001da1229c34d"
     },
     {
       "path": "docs/implementation-status.md",
       "predecessor_sha256": "eb03d20326f2dffa4362b429ccd4b434823f8e0b0290a74aecae8aab6ec79c01",
       "merged_baseline_sha256": "b02f67d9fe6f002a71502878075bf836ba23109ab8175895fa8d5d54e1f920b3",
-      "successor_source_sha256": "f18d5c97156b26b4a7e02571d2c6fda40ee1ddb437292da7258e72a42b1a87f9",
+      "successor_source_sha256": "1f18abfbee48c12298a68bb90bd8f1c8d465b158065d70c5172ecaf564497b88",
       "reviewed_functions": [],
       "decision": "Reviewed the 3 December current-source record and its exact implementation/setup/drafting/recovery/MIME/pricing/journey checkpoints. Software implementation, controlled checks, final verification/publication and missing operational/independent evidence are explicitly distinct. Earlier trial results and frozen studies retain event-time meaning. Final software record: full backend/frontend and controlled automatic-worker evidence now point to merged PR182. Preserve historical gate acceptance and original diagram geometry; no live/research promotion follows. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December professor handoff: clean macOS installation, source-only test prerequisites and successful document-review marker repair explained; architecture and diagram unchanged. 5 December six-repair successor review: Reviewed the added six-repair table, seven remaining groups and17-area limits against source/status. The two retained quotation development-result excerpts are exact at+19 lines and retain their historical evidence dates. Candidate/full-check/merge/activation evidence stays separately owned.",
       "dependency_successors": [
@@ -524,13 +532,15 @@
           "reason": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
         }
       ],
-      "latest_source_review": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "f18d5c97156b26b4a7e02571d2c6fda40ee1ddb437292da7258e72a42b1a87f9",
+      "pre_phase_a_software_result_sha256": "a3f01ab8119ca1ed825a511b8bca0759cb95e7ba29b6ba4dd9d46712f97ea898"
     },
     {
       "path": "docs/runbook.md",
       "predecessor_sha256": "598bc327a279446b86d1bf5840f7cd9cec3a2802025b078805b006b9fc886330",
       "merged_baseline_sha256": "7a8638ab1f06180d48e72041c49b0887104361c1cf40f69150cdf4ff32e54702",
-      "successor_source_sha256": "afc586d73a7de4f07bffd4e7ae6ab9834ddfb2026c0724dc47ae8403758aaabe",
+      "successor_source_sha256": "c03c8b72c2efbd746426f9b1c89124723b954e6a1d463bf3b1ae80e8d1d8f5ec",
       "reviewed_functions": [],
       "decision": "Reviewed actual native approval/monitoring/recheck/recovery controls and separate feed/history workflow. Sandbox/default-off operation, exact receiving-service/source permissions, original deadlines/cost holds, no automatic resend, normal-store drain/backup/owner-exit migration controls and buyer commitments remain binding. Dialogue v3 source-review/resume and fresh instruction-bound processing consent are explained without resetting original limits or changing buyer authority. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December professor handoff: clean macOS installation, source-only test prerequisites and successful document-review marker repair explained; architecture and diagram unchanged. 5 December six-repair successor review: Reviewed the new bounded operating section: original-message/Stop publication, historical quotation origins, numerical duplicate support, native container shutdown and production Secure cookies. Personal login remains loopback-only; new image/host qualification and unchanged live/source/accounting permissions remain gates.",
       "dependency_successors": [
@@ -550,7 +560,9 @@
           "reason": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
         }
       ],
-      "latest_source_review": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "afc586d73a7de4f07bffd4e7ae6ab9834ddfb2026c0724dc47ae8403758aaabe",
+      "pre_phase_a_software_result_sha256": "617f2822dc55e01fe4b16864ba70e03d82d29dfbd0fd02433f6c73d366798608"
     },
     {
       "path": "backend/src/saqr/storage/document_coverage.py",
@@ -1380,7 +1392,7 @@
     },
     {
       "path": ".dockerignore",
-      "sha256": "d177ab1572b2deafc968e4e4e52d2ba44e9869609f29ef6168c7efad3967a6f5",
+      "sha256": "7283230476cb5cfe3b249adc3f8e07e204ac0fef398f08503cb11e3be0ff2f9d",
       "reviewed_functions": [],
       "decision": "Reviewed exact adopted/current companion publication and package admissions against finite documentation manifest; ancestor-directory exceptions retain default deny and explicit private/runtime exclusions. No broad history admission.",
       "dependency_successors": [
@@ -1389,11 +1401,13 @@
           "previous_sha256": "32828bd4a37144f7b7bd98b008760eea6bc78cfb3f09f0eefacbf56912e2ee4f",
           "reason": "Reviewed the complete exact-file successor to default-deny context. Fourteen bounded new document targets and required directory parents are admitted, including only3namedHandoff files and closed-v11partial. No wildcard/history-tree/private-runtime broadening; declared source context is not an exact built-image acceptance."
         }
-      ]
+      ],
+      "pre_recovery_source_sha256": "d177ab1572b2deafc968e4e4e52d2ba44e9869609f29ef6168c7efad3967a6f5",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "docs/proposal-status/build.py",
-      "sha256": "4a2bfefc59afb90848ba264675ae270ee028957f9b913745cd61aa779789a0e0",
+      "sha256": "b0d72d83b4f2b0e3e5af08c91f2fd9cb059ef954fb4bff332a8230c40cd268ab",
       "reviewed_functions": [
         {
           "function": "render",
@@ -1401,7 +1415,8 @@
         },
         {
           "function": "outputs",
-          "line": 46
+          "line": 47,
+          "previous_line": 46
         }
       ],
       "decision": "Reviewed complete deterministic paired-publication generator and --check: exact protected original manuscript/PDF hashes, seven flat public members/full hashes, source companion only, no PDF generation or private runtime inputs. Current output integrity and native download tests are separate software checks.",
@@ -1416,7 +1431,9 @@
           "previous_sha256": "08a0997275074f5d47f69eea3e265888414a62305e8a6ffae0ec3a7222695ed2",
           "reason": "Reviewed current v3source/export selectors, explicitAPPROVED guard, unchanged originalPDF hash and deterministic7member reading ZIP. The new reconciliation link and companion remain source-bound; it generates no PDF or software installer and claims no merge/activation/faculty acceptance."
         }
-      ]
+      ],
+      "pre_recovery_source_sha256": "4a2bfefc59afb90848ba264675ae270ee028957f9b913745cd61aa779789a0e0",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "backend/src/saqr/integrations/documents/parser.py",
@@ -1481,7 +1498,7 @@
     },
     {
       "path": "web/src/ai-project/project-workspace.js",
-      "sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3",
+      "sha256": "a95e816724b3b6123bc137244b0b4c51e45f8b91aebcd944c6de01b3ac7c60f0",
       "reviewed_functions": [],
       "decision": "Reviewed the owned navigation/render/selection diff and current route controls. Two peer Fall document tiles follow Course map, assignment IDs/orders and old routes remain, new static hosts have no generated PDF action. Frozen editorial bodies and source package binding remain; presentation creates no operating authority.",
       "dependency_successors": [
@@ -1490,7 +1507,9 @@
           "previous_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
           "reason": "Reviewed the current package selector and14bounded display/metadata replacements against preserved source. Peer/tile/assignment IDs and saved ordering remain; historicalOctoberPDF/currentR6reader, dated98-topic coverage, earlier supporting plans and12Novphotography engineering pack now have explicit wrappers. Underlying document bodies, artwork, routes and styles remain; actual final all-tab QA is a separate record."
         }
-      ]
+      ],
+      "pre_recovery_source_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "web/src/ai-project/project-document-navigation.js",
@@ -1518,7 +1537,7 @@
     },
     {
       "path": "docs/handoff/reader-sections.json",
-      "sha256": "ba190934d89636b44b2c71a6ab8d8c5651a293d3dd2afb554125b05e016de617",
+      "sha256": "37c254242e105dc12cf6e946e767621813ed83dd2a1fdafe8c755cd3b1ea48c6",
       "reviewed_functions": [],
       "decision": "Reviewed every declared five-section/22-block boundary against the complete source guide. Twenty prose blocks reflow and two command blocks retain exact literal newlines; no inferred meaning, rewritten prose or invented status.",
       "dependency_successors": [
@@ -1533,11 +1552,12 @@
           "reason": "Re-read exact source boundary successor: one approved OCR starts_with now names image-only scans or explicitly selected pages.5sections22lossless blocks/two commands remain, all other boundaries exact and missing/ambiguous input still fails."
         }
       ],
-      "latest_source_review": "Re-read exact source boundary successor: one approved OCR starts_with now names image-only scans or explicitly selected pages.5sections22lossless blocks/two commands remain, all other boundaries exact and missing/ambiguous input still fails."
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion.",
+      "pre_recovery_source_sha256": "ba190934d89636b44b2c71a6ab8d8c5651a293d3dd2afb554125b05e016de617"
     },
     {
       "path": "web/src/ai-project/assets/handoff/content.json",
-      "sha256": "0b566494a3e2867a453bd89a9a61b7458b9b91b24252b5d8aba93d439bb83efa",
+      "sha256": "7318e05600ce1d1078247ad139d2f018a2ada63465853e4e93a277483d0df2c3",
       "reviewed_functions": [],
       "decision": "Reviewed complete generated static payload and source hashes against maintained HTML/README/section manifest; all five stage bodies round-trip exactly. Existing source wording is retained and cannot establish current candidate quality, package adoption or execution authority.",
       "dependency_successors": [
@@ -1550,13 +1570,20 @@
           "recorded_on": "2026-12-06",
           "previous_sha256": "8e78808fb84f320906d4f7204e1aafe3e047462c0d263f073a3ca65c56c3679c",
           "reason": "Verified newly generated content against exact maintained HTML/README/manifest, source/guide hashes,5sections22blocks/two commands and full text reconstruction. This is current static generation, separate from tested implementation I, normalUI and future publication identity."
+        },
+        {
+          "recorded_on": "2026-12-06",
+          "previous_sha256": "0b566494a3e2867a453bd89a9a61b7458b9b91b24252b5d8aba93d439bb83efa",
+          "sha256": "ee75392dea54ab17c450c877edf77653585c1976980f41a9c08dfcefc091c807",
+          "reason": "Verified the root-regenerated v4 native Handoff asset byte-for-byte against the existing handoffProjection of current HTML/README/manifest. All five sections, 22 blocks and two exact command blocks and full guide text are retained; this closes the missed static-asset synchronization. The earlier whole frontend checkpoint remains incomplete; no software/quality/merge/activation pass is inferred."
         }
       ],
-      "latest_source_review": "Verified newly generated content against exact maintained HTML/README/manifest, source/guide hashes,5sections22blocks/two commands and full text reconstruction. This is current static generation, separate from tested implementation I, normalUI and future publication identity."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_phase_a_software_result_sha256": "ee75392dea54ab17c450c877edf77653585c1976980f41a9c08dfcefc091c807"
     },
     {
       "path": "docs/handoff/index.html",
-      "sha256": "af84321ef6440ff89787c6157da1344f1aaa684f784ac702388e12b918876972",
+      "sha256": "8019cb00fcd8d93390e2943812ec8436e7abe47ea9a2b613ad5baf01adbb5037",
       "reviewed_functions": [],
       "decision": "Reviewed complete maintained HTML and semantic hooks. Existing introduction/resources/plain source remain exact apart from necessary Fall route instruction. Current Handoff has no clickable fixture anchors; verified existing fixture URLs stay separate and no allowlist was expanded.",
       "dependency_successors": [
@@ -1571,11 +1598,13 @@
           "reason": "Re-read current notice/resources and full embedded guide against README. Only current notice and explicitly approved OCR instruction changed; preserved bodies/commands/styles/resources remain. Implementation I/UI proof and later generated/served publication are separately identified; external package acceptance is not asserted by containing source."
         }
       ],
-      "latest_source_review": "Re-read current notice/resources and full embedded guide against README. Only current notice and explicitly approved OCR instruction changed; preserved bodies/commands/styles/resources remain. Implementation I/UI proof and later generated/served publication are separately identified; external package acceptance is not asserted by containing source."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "af84321ef6440ff89787c6157da1344f1aaa684f784ac702388e12b918876972",
+      "pre_phase_a_software_result_sha256": "f397108b0f909b82439c01369300a18006fabcb03e69bfb4d39004083cd75b6f"
     },
     {
       "path": "web/src/agents/guide-content.js",
-      "sha256": "dee9e1d2f9b507e5ede424d9f8de9ac3165e99797da705f556e865ab4a1c7912",
+      "sha256": "1d7a0e3513a21beb7f01b08704145f4cc8731d71dbfa2c3dad99058bd2b7d07f",
       "reviewed_functions": [],
       "decision": "Reviewed all maintained role/capability built/pending copy and exact diff. Current source behavior is separated from v9 wrong-item quality, pending v10 verification, independent evidence and seven deployment/research groups. Four-role/five-capability ownership remains from the single native contract; no supplier/GPU action or acceptance follows.",
       "dependency_successors": [
@@ -1584,11 +1613,13 @@
           "previous_sha256": "32e4c88ac110096ba9a936e75f58f26dc837e19e4c595c41d4f5e5ef487ffedd",
           "reason": "Reviewed maintained role/capability built/pending language against current code and partial-result boundaries. Four roles/five tools, optional retrieval and buyer restrictions remain. Automatic question checking is not independent semantic quality; frozen studies, receiving host and all7groups/17areas remain open."
         }
-      ]
+      ],
+      "pre_recovery_source_sha256": "dee9e1d2f9b507e5ede424d9f8de9ac3165e99797da705f556e865ab4a1c7912",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "web/src/agents/guide-view.js",
-      "sha256": "c76a627a8577b3fa57d8908748a9f59d6b76e683648f3bb4a531af3af0fc6889",
+      "sha256": "6bef63f9c23e633d1f1334fcd15d1958523dd479f8397e7e1d871a30eea8cfca",
       "reviewed_functions": [],
       "decision": "Reviewed maintained guide status rendering/current diff. Published v2 stays completed predecessor evidence; current P2 correction and fresh verification remain pending. Existing safe shared renderer, source links, role controls and About/Settings/Fall consumers remain.",
       "dependency_successors": [
@@ -1597,7 +1628,10 @@
           "previous_sha256": "085dbc5000d594bc41197b137c8944867f789295e6cd7a5b51626be99b47ee03",
           "reason": "Reviewed current shared guide rendering and exact adoption/source diff. About/Settings/Fall share the same safe source, historical predecessor evidence remains separate, and no source claim enables live action or qualifies a target machine."
         }
-      ]
+      ],
+      "pre_recovery_source_sha256": "c76a627a8577b3fa57d8908748a9f59d6b76e683648f3bb4a531af3af0fc6889",
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_phase_a_software_result_sha256": "a51237fd63f5f12ec2f7294c5684c7a64206d5c8ce3c841705c72282b733ff8e"
     },
     {
       "path": "docs/reference/fall-2026-software-status-2026-12-06-v3/status.json",
@@ -1691,7 +1725,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b2e0e0719acc2d3b14765eb959b664bb1ff7954ad28f2dc7d5ebaa955b557a65",
+      "sha256": "b019204edafd6f6e8fa29ec7e08f0460fa92212196791c87944a0cdcca4f0b78",
       "reviewed_functions": [],
       "decision": "Reviewed the current adopted-v3/closed-partial preface and dated-body boundary. It acknowledges generated reading content separately from final software/native UI, merge, activation, exact archive and independent quality; old records remain history.",
       "dependency_successors": [
@@ -1701,11 +1735,13 @@
           "reason": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
         }
       ],
-      "latest_source_review": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "b2e0e0719acc2d3b14765eb959b664bb1ff7954ad28f2dc7d5ebaa955b557a65",
+      "pre_phase_a_software_result_sha256": "a5da7564718db9c48bc2736a01d9045583ccd41fd49d507cbd64e055e58069cd"
     },
     {
       "path": "docs/REPOSITORY_AUTHORITY.md",
-      "sha256": "5e7cd905a6b0b53cc3e13a62c424dbc6453c634760709e5d4964d22cb168ec53",
+      "sha256": "998338b67fce340ad514ee4ec9a0e01118a98b3a2a236d03a3bab9e0fc7a832d",
       "reviewed_functions": [],
       "decision": "Reviewed current authority/adoption/one-master prefaces and preserved historical proposal/capstone bodies. Current v3 content publication is separate from runtime/main/activation and receiving-host authority; no locked proposal or assessed protocol changed.",
       "dependency_successors": [
@@ -1715,11 +1751,13 @@
           "reason": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
         }
       ],
-      "latest_source_review": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "5e7cd905a6b0b53cc3e13a62c424dbc6453c634760709e5d4964d22cb168ec53",
+      "pre_phase_a_software_result_sha256": "01bf5f1d86aa45f9acc732f3430e7e8e00acdf4e318f42f4d5108766fed4756a"
     },
     {
       "path": "docs/software-review/README.md",
-      "sha256": "6a7da806788cb04606b641ad856e3614492b8d6f74aad93990f6517321282a3a",
+      "sha256": "7b51977d44f4d05a1212165ac0b1aefb134a6f1ba1a25f1b6df02bc2aaabc78a",
       "reviewed_functions": [],
       "decision": "Reviewed current adopted-v3 publication and peer-placement instructions. Software Review and Professor Handoff are Fall peers; old direct links remain compatible. Original references/cells/source audit retain their dates and current partial results are not quality acceptance.",
       "dependency_successors": [
@@ -1729,11 +1767,13 @@
           "reason": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
         }
       ],
-      "latest_source_review": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "6a7da806788cb04606b641ad856e3614492b8d6f74aad93990f6517321282a3a",
+      "pre_phase_a_software_result_sha256": "3f2d910891c18a568a72aae41b84f9f75042d001891fb41685c7c00c21d5e0d5"
     },
     {
       "path": "docs/journey-map/README.md",
-      "sha256": "3776d4474447075db414267cf072e1f3045c79264c682df14aa1821f14d2e775",
+      "sha256": "05d2778e3b23668835f9cdb08b1874aea49b9e836f4767535b2b9afba731f3a8",
       "reviewed_functions": [],
       "decision": "Reviewed current adoption-label preface and dated explanation. The rendered journey still preserves its accepted diagram/architecture baseline; current source/publication followups are explicitly separate from final runtime and quality proof.",
       "dependency_successors": [
@@ -1743,11 +1783,13 @@
           "reason": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
         }
       ],
-      "latest_source_review": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "3776d4474447075db414267cf072e1f3045c79264c682df14aa1821f14d2e775",
+      "pre_phase_a_software_result_sha256": "5d377f6809600e0eab9cab8ab340ebef21406974f666cf7d412ca849c0853435"
     },
     {
       "path": "docs/handoff/README.txt",
-      "sha256": "333a9e2e58f76bdb0357f9e8601e40387d6e48e06e6e8958628c17ec7907bb48",
+      "sha256": "26f6f38ea7bbee80fb3d7f57f69cdb0c12e571b98d7c6d9f520f671c877e8b80",
       "reviewed_functions": [],
       "decision": "Reviewed complete current guide, exact two command blocks and source/reading/archive boundaries. Adopted v3 content and generated reading package are distinct from software installation, prior preparer-Mac evidence and receiving-Mac proof. The one current stepE label now saysv3 under root amendment; other retained body/commands remain. Partial/unknown/uncalled outcomes stay explicit.",
       "dependency_successors": [
@@ -1757,7 +1799,9 @@
           "reason": "Re-read complete current guide: explicit selected-page/image-only OCR instructions match existing bounded implementation; no automatic mixed-page/global vision claim. Dated v11 counts and fresh5398+2/1537 are separate. Exact commands/two code blocks and5sections22blocks remain; paired readingZIP differs from installable source archive, whose external receipt owns source/SHA/install/demo. Normal implementation and localUI proof do not qualify receiving Mac or independent quality."
         }
       ],
-      "latest_source_review": "Re-read complete current guide: explicit selected-page/image-only OCR instructions match existing bounded implementation; no automatic mixed-page/global vision claim. Dated v11 counts and fresh5398+2/1537 are separate. Exact commands/two code blocks and5sections22blocks remain; paired readingZIP differs from installable source archive, whose external receipt owns source/SHA/install/demo. Normal implementation and localUI proof do not qualify receiving Mac or independent quality."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "333a9e2e58f76bdb0357f9e8601e40387d6e48e06e6e8958628c17ec7907bb48",
+      "pre_phase_a_software_result_sha256": "3c0b703bb396202139613eea4e932fd45663177d76ec5ce9d3fffd608ab0c952"
     },
     {
       "path": "web/src/ai-project/index.html",
@@ -1773,13 +1817,15 @@
     },
     {
       "path": "web/src/ai-project/project-presentation.js",
-      "sha256": "1adf499daeeb186c5172e1922d718e049bbceebb0459f47195c9670faf60c28a",
+      "sha256": "e0464fcd708eb7f9d12f4d433625401661b2565f99df2275d80e1727df99fa8e",
       "reviewed_functions": [],
-      "decision": "Reviewed the two current status hrefs/two labels changed fromv2tov3 in the mutable wrapper. It is separate from protected manuscript/reader/PDF assets and historical copies. Body generators, source grouping, document target and other original labels remain; no manuscript or layout redesign."
+      "decision": "Reviewed the two current status hrefs/two labels changed fromv2tov3 in the mutable wrapper. It is separate from protected manuscript/reader/PDF assets and historical copies. Body generators, source grouping, document target and other original labels remain; no manuscript or layout redesign.",
+      "pre_recovery_source_sha256": "1adf499daeeb186c5172e1922d718e049bbceebb0459f47195c9670faf60c28a",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "web/src/ai-project/assignment-view.js",
-      "sha256": "6504c98fddd64f43961a58276136758c8d128c0e10d03a0683fb4434d9439393",
+      "sha256": "17c03c224c61428f1a7068ebdd628c286c35c3d3fa00edbd45efc3dfc2130cef",
       "reviewed_functions": [],
       "decision": "Reviewed the current status notice/adoption-label successor and preserved source page handling. It separates approved v3content/generated reading from old proposal statements and final source/main/activation; historical closeout links remain dated. The protected26-page reader/PDF is unchanged.",
       "dependency_successors": [
@@ -1789,23 +1835,30 @@
           "reason": "Reviewed the exact current notice-only string successor in the existing reader. It states actual verified implementation/normal activation and source-specific software counts; source-page handling, role/navigation/action behavior and protected26-page reader remain unchanged. Later static display proof is separate."
         }
       ],
-      "latest_source_review": "Reviewed the exact current notice-only string successor in the existing reader. It states actual verified implementation/normal activation and source-specific software counts; source-page handling, role/navigation/action behavior and protected26-page reader remain unchanged. Later static display proof is separate."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "6504c98fddd64f43961a58276136758c8d128c0e10d03a0683fb4434d9439393",
+      "pre_phase_a_software_result_sha256": "1498ac544be2a12d4dfaa8ed97962a0ff8f6db97977d04b34a401cb06bd5e7a9"
     },
     {
       "path": "backend/src/saqr/api/documentation-files.json",
-      "sha256": "c39e1c1491fb859772fad316b7ab4ed98ff4ca46dac0ec1deadf7185cf6dd352",
+      "sha256": "03bdfb613d793b5ea7302019be2c7ce60fcd548e4b72e4cd3cc7c6b298328771",
       "reviewed_functions": [],
-      "decision": "Reviewed every one of14new exact map entries against the preserved pre-adoption map, actual public targets and container context. All previous names/aliases/targets remain exact. No directory mount, traversal, private case or credential exposure is added; native role/default-deny routes remain unchanged."
+      "decision": "Reviewed every one of14new exact map entries against the preserved pre-adoption map, actual public targets and container context. All previous names/aliases/targets remain exact. No directory mount, traversal, private case or credential exposure is added; native role/default-deny routes remain unchanged.",
+      "pre_recovery_source_sha256": "c39e1c1491fb859772fad316b7ab4ed98ff4ca46dac0ec1deadf7185cf6dd352",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "docs/software-review/content.json",
-      "sha256": "0c8a7fd0dc720231917bdaa223f824e55f9a6f15bf9b82ee15435fce106657ce",
+      "sha256": "4cbb52af4726f32d921770941ac354d3eea1fcd737c750ae1c22fbc2026deac4",
       "reviewed_functions": [],
-      "decision": "Reviewed adopted current rows6/17/20/26, current action copy and evidence boundaries against root partial receipt. All32original source_record objects,192locked cells, originalMAIN and proposed product gates remain exact. Reading ZIP/install archive and source publication/runtime/quality are distinct; original one-request gate is neither revised nor satisfied by2callchecking."
+      "decision": "Reviewed adopted current rows6/17/20/26, current action copy and evidence boundaries against root partial receipt. All32original source_record objects,192locked cells, originalMAIN and proposed product gates remain exact. Reading ZIP/install archive and source publication/runtime/quality are distinct; original one-request gate is neither revised nor satisfied by2callchecking.",
+      "pre_recovery_source_sha256": "0c8a7fd0dc720231917bdaa223f824e55f9a6f15bf9b82ee15435fce106657ce",
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_phase_a_software_result_sha256": "9c294ede3f4f3632e63fdfd353b26fd00e1671df8ccc4f336f38a87616e90b2f"
     },
     {
       "path": "docs/software-review/build.py",
-      "sha256": "13c2654c3640d9764bf8ac16aed79a275fd001889cb1ae86927f9fbc59ba34e4",
+      "sha256": "2e8e88c1ebf357bdf5744bb4e8db62f3027f2eb8f55672f3389927c06a27dbb9",
       "reviewed_functions": [
         {
           "function": "all_tab_reconciliation",
@@ -1824,7 +1877,9 @@
           "line": 127
         }
       ],
-      "decision": "Reviewed changed current-status rendering and all12reconciliation rows using existing classes/reader format. Explicit verified metadata produces40canonical committed links and2working-copy disclosures; original observations are not relabelled as committed source. Current summaries are compact; old proof bodies stay in dated disclosures."
+      "decision": "Reviewed changed current-status rendering and all12reconciliation rows using existing classes/reader format. Explicit verified metadata produces40canonical committed links and2working-copy disclosures; original observations are not relabelled as committed source. Current summaries are compact; old proof bodies stay in dated disclosures.",
+      "pre_recovery_source_sha256": "13c2654c3640d9764bf8ac16aed79a275fd001889cb1ae86927f9fbc59ba34e4",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/all-tab-reconciliation.json",
@@ -1904,7 +1959,7 @@
     },
     {
       "path": "web/src/software-review/report.html",
-      "sha256": "4b2746fc4faaee4e695b76a8f29056a2f7008824fd4e18da4cc221b5b2a6e202",
+      "sha256": "4f438774294e63ae73d4486fd1216426e9aff2d4295796092593ae1e429978a9",
       "reviewed_functions": [],
       "decision": "Reviewed generated current source-data payload and12finding table against current source/A3/status, while preserving32source records/192cells/readerCSS and dated original evidence. New body is an intentional content successor, not a layout/architecture or independent quality claim.",
       "dependency_successors": [
@@ -1914,17 +1969,21 @@
           "reason": "Verified regenerated source-data currentStatus equals exact current status and32data/source_records/192cells remain. Existing renderer/CSS remain byte-exact; all12A4findings render without changing original observations. Current generation is separate from later served/publication checks and independent quality."
         }
       ],
-      "latest_source_review": "Verified regenerated source-data currentStatus equals exact current status and32data/source_records/192cells remain. Existing renderer/CSS remain byte-exact; all12A4findings render without changing original observations. Current generation is separate from later served/publication checks and independent quality."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "4b2746fc4faaee4e695b76a8f29056a2f7008824fd4e18da4cc221b5b2a6e202",
+      "pre_phase_a_software_result_sha256": "e96be5a94cca1759d64c76b9c8da9bfe9bceb1654a32ca1df13f54bb19203ef2"
     },
     {
       "path": "web/src/software-review/evidence/review-data.json",
-      "sha256": "513fdf6a856c648adef2f3f3c3f508ccbb002942fbc885814e90a1929ffb096b",
+      "sha256": "02bea15e1ac8552292e8b97055533cf60630d632311b993656bc7c00ba7e01e9",
       "reviewed_functions": [],
-      "decision": "Reviewed generated comparison data against maintained32rows, their exact original source records and locked cells. Current annotations do not change the original architecture/methods or promote partial known-source results."
+      "decision": "Reviewed generated comparison data against maintained32rows, their exact original source records and locked cells. Current annotations do not change the original architecture/methods or promote partial known-source results.",
+      "pre_recovery_source_sha256": "513fdf6a856c648adef2f3f3c3f508ccbb002942fbc885814e90a1929ffb096b",
+      "latest_source_review": "Reviewed bounded recovery/request-ID/OCR metadata or current v4 documentary successor; no role, diagram, finance, source-rights or quality promotion."
     },
     {
       "path": "web/src/software-review/evidence/start-guide.txt",
-      "sha256": "333a9e2e58f76bdb0357f9e8601e40387d6e48e06e6e8958628c17ec7907bb48",
+      "sha256": "26f6f38ea7bbee80fb3d7f57f69cdb0c12e571b98d7c6d9f520f671c877e8b80",
       "reviewed_functions": [],
       "decision": "Reviewed exact byte equality with current maintained Handoff README, including2literalcommands and current stepE label. It remains read-only guidance and provides no runtime execution or new allowance authority.",
       "dependency_successors": [
@@ -1934,7 +1993,9 @@
           "reason": "Verified byte-exact current HandoffREADME projection, including bounded selected-page OCR instruction and separate dated/latest software and external archive identities. No new runtime, AI result or receiving-host qualification."
         }
       ],
-      "latest_source_review": "Verified byte-exact current HandoffREADME projection, including bounded selected-page OCR instruction and separate dated/latest software and external archive identities. No new runtime, AI result or receiving-host qualification."
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_recovery_source_sha256": "333a9e2e58f76bdb0357f9e8601e40387d6e48e06e6e8958628c17ec7907bb48",
+      "pre_phase_a_software_result_sha256": "3c0b703bb396202139613eea4e932fd45663177d76ec5ce9d3fffd608ab0c952"
     },
     {
       "path": "tests/integration/test_commercial_analysis_final_publication.py",
@@ -1954,6 +2015,84 @@
         }
       ],
       "decision": "Reviewed new native API regressions: time-only expiry during body/model serialization, current original permits/idempotence, and distinct original generation/verifier grants with expiry during the second deep check. Authored fixture accounting, no published body/quote/outbox on denial and unchanged successful call/charge rows are software evidence, not real-provider or independent quality results."
+    },
+    {
+      "path": "backend/src/saqr/controls/operations.py",
+      "sha256": "4d793632cdb47019ec450492037131d0626a7a147e0ea2f0e807dd66486c26b7",
+      "reviewed_functions": [],
+      "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance."
+    },
+    {
+      "path": "backend/src/saqr/integrations/documents/ocr.py",
+      "sha256": "99b3537fb06dcfffe2dd476b2a232b2d46d28e0213ccae00d02a8663179688c9",
+      "reviewed_functions": [
+        {
+          "function": "_image_geometry",
+          "line": 74
+        },
+        {
+          "function": "_geometry_cells",
+          "line": 142
+        }
+      ],
+      "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance."
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai.py",
+      "sha256": "2a3ab95c3c2ed1693b5d716de3c2afe14d8db1063ed902e339e44e3e0cfe4546",
+      "reviewed_functions": [],
+      "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance."
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "3480a0c86a40057c4cf2f76925e90067a2c5e9cdeb5cb628ec33505493e49b1c",
+      "reviewed_functions": [],
+      "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance."
+    },
+    {
+      "path": "docs/history/reviews/2026-12-06-offer-reply-recovery/all-tab-reconciliation.json",
+      "sha256": "1220b3aec840053bfa56f1344fdac35b2487a6655e3ff27a9cfca25359180bb6",
+      "reviewed_functions": [],
+      "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance.",
+      "pre_recovery_source_sha256": "b6fa622a453d46765bbeb3c02f1dd8bc84a52bc5a0f86b882d30d4b16a8fe269",
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_phase_a_software_result_sha256": "b290d1183ac8b47af763ff1d634354eef5af5ecc8b4e2170bd17a2c85e9d7653"
+    },
+    {
+      "path": "docs/history/reviews/2026-12-06-offer-reply-recovery/sprint.json",
+      "sha256": "6eb776984c954470b22957bbed702fafe653e2ae034fd42a5a4fef23ea7c46e8",
+      "reviewed_functions": [],
+      "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance.",
+      "pre_recovery_source_sha256": "7c9fccb4e4ea60d71a81eeeeda577ebdf9bd3827911df979568bf8eaa7cb64d1",
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_phase_a_software_result_sha256": "aa50738a260760f7ef4b8ab4c2285b831861a7fe97566c4e863c84ab2a12129d"
+    },
+    {
+      "path": "docs/reference/fall-2026-software-status-2026-12-06-v4/ADOPTION.json",
+      "sha256": "17bb250e4a7a7761c259439c4671fe5ecb2a48ab38953578114cf91be553567e",
+      "reviewed_functions": [],
+      "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance.",
+      "pre_recovery_source_sha256": "acb01fb51ea4122ad418ff85e53b417b173839570630e952e4b90cf6961d75bd",
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_phase_a_software_result_sha256": "6328ae82b7862ee5ce1d21501d66f40b4b044477e8539c994868b4f4bd25cab9"
+    },
+    {
+      "path": "docs/reference/fall-2026-software-status-2026-12-06-v4/status.json",
+      "sha256": "1229e21e653b75094fe36c54733e5118eab58c74205921197706fa011aa80a6f",
+      "reviewed_functions": [],
+      "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance.",
+      "pre_recovery_source_sha256": "8faafb22e747b5bc60466f4b01cee24e7ca11a728d8594a74e1d49c357af7f1b",
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_phase_a_software_result_sha256": "806af52c671d9f2276af4f3001e4726b3e9b9a79a1c76ce79b18f79c989297ca"
+    },
+    {
+      "path": "web/src/software-review/evidence/offer-reply-recovery-verification.json",
+      "sha256": "839ff6fc58cfec00dc4fa16f9ec0d8fcb9f57165709be66ace2261d1938eeec8",
+      "reviewed_functions": [],
+      "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance.",
+      "pre_recovery_source_sha256": "923ed67e0662a9c51dede75e62ebadbf1883bb95cb619af952caa31d26ddc7c9",
+      "latest_source_review": "Reviewed actual software-result/current-authorization copy or generated reading/review successor. Original diagram/roles/financial boundaries unchanged; complete-run frozen inputs are separately identified.",
+      "pre_phase_a_software_result_sha256": "ff2808c8c35624d28b0d5b284540ebcc69c0eddb149dc1dc8e64946d2d88c6a8"
     }
   ],
   "source_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
@@ -2155,7 +2294,8 @@
       },
       {
         "path": "backend/src/saqr/model_service/service.py",
-        "sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf"
+        "sha256": "7fd1df97660d5b9f11ead29c0c8b68e2e44117e52dfb01795399008e6fa97ce7",
+        "pre_recovery_sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf"
       },
       {
         "path": "backend/src/saqr/controls/local_workspace.py",
@@ -2224,7 +2364,8 @@
       },
       {
         "path": "backend/src/saqr/integrations/documents/ocr.py",
-        "sha256": "c8c47169dcc697952d43a6e885ed64d7920b735a9bf124b3d57aefa87c53940d"
+        "sha256": "99b3537fb06dcfffe2dd476b2a232b2d46d28e0213ccae00d02a8663179688c9",
+        "pre_recovery_sha256": "c8c47169dcc697952d43a6e885ed64d7920b735a9bf124b3d57aefa87c53940d"
       },
       {
         "path": "backend/src/saqr/language/extraction/commercial.py",
@@ -2256,7 +2397,7 @@
       },
       {
         "path": "backend/src/saqr/storage/repository.py",
-        "sha256": "7a5f4dc7433bd85bad26222313a80dc0f818fb70828f5066d0261ab6736eb969",
+        "sha256": "ca29a926bdb1d7c81cfe02c6d7a76e23d5095a54b3e3fb00c2196fba37d589d7",
         "previous_reviewed_sha256": [
           "e1c600e3f88f3d3cab874f053ab25b0c5ebe20393dfbbffd3501269cf203e55b"
         ],
@@ -2276,7 +2417,8 @@
             "previous_sha256": "9aba52ce4aba18c7d8b91db3ebf32e13401c6aa29e6bcc87457990e0e2f99877",
             "reason": "Reviewed the r27→r28 fingerprint and native case projection/final quotation record contexts. Current review semantics bind exact source-page and question/citation hashes; edited AI questions cannot inherit the earlier automatic review. Old AI reviews become historical; deterministic/legacy financial-only compatibility, already-recorded idempotence, complete originals, source rights and financial validation remain. No saved original/key/receipt is rewritten or automatically rerun."
           }
-        ]
+        ],
+        "pre_recovery_sha256": "7a5f4dc7433bd85bad26222313a80dc0f818fb70828f5066d0261ab6736eb969"
       },
       {
         "path": "docs/history/reviews/2026-12-06-ocr-citation-prerequisites/sprint.json",
@@ -3352,5 +3494,60 @@
     "later_documentary_checkpoint": "Current anchors/generation/source receipts checked locally. Focused backend publication tests, full current frontend and final native served UI are separately executed/receipted after this source cutoff; this metadata refresh claims none of those future results.",
     "live_scope": "Earlier v11 CLOSEDPARTIAL remains exact:4AIpreps/6dispatches/0retries,2PDFquestions7cites,OCR-withheld raw wrongassociation,decline timeoutunknown usage,AED0.0196267hold,2uncalled/no currentAIsave. Genuine exact provider-completion proof governs capacity; exact billing governs settling unknown cost. No new provider round/retry/allowance change.",
     "delivery_scope": "Exact documentation publication commit and installable source archive/SHA/install/demo acceptance belong to actual separate external paired receipts. No own future containing identity, stale pending-archive statement, receiving-Mac or independent quality claim."
+  },
+  "offer_reply_recovery_followup": {
+    "recorded_on": "2026-12-06",
+    "source_base_main": "7020d446bedfde9b59e3deb463aedb1c9b6de0b5",
+    "source_candidate_status": "UNMERGED WORKING COPY; exact final checks/merge/activation separately pending",
+    "predecessor_semantic_review_sha256": "3ddfdcda417f6f00d5195f1c641d9d22d409f31c0e82bd96cf0f8f75f829ab5c",
+    "review": "Reviewed six runtime source diffs plus current selectors/guides. Saved v2 readings compare in their exact old representation and return raw old data; new v3 equality remains strict. Same original picture/text/alternatives/current rights required. No geometry is backfilled or treated as ownership/finance. Map/manuscript/style remain exact.",
+    "changed_existing_dependency_paths": [
+      "docs/reference/fall-2026-software-status-2026-12-06-v4/ADOPTION.json",
+      "web/src/software-review/report.html"
+    ],
+    "new_source_anchor_ids": [
+      "recovery-all-unknown-proof-final-write",
+      "prepared-native-request-map",
+      "prepared-native-id-pass-to-transport",
+      "unsent-identity-failure-retained",
+      "OpenAI-native-header-optin",
+      "OpenAI-store-false-preserved",
+      "native-client-header-only",
+      "OCR-advisory-native-regions",
+      "OCR-whole-cell-physical-containment",
+      "OCR-reading-v3",
+      "old-v2-exact-comparison-only",
+      "old-native-reading-returned",
+      "current-v4-status-content",
+      "current-recovery-runbook"
+    ]
+  },
+  "phase_a_software_result_sync": {
+    "full_receipt_sha256": "1bd12c7f8c06c890b7def7bd8aa73d0b5757980cddb70b9106abbda191cda9f4",
+    "tested_source_freeze_sha256": "6b818ac03cf5c89832f409d3b2fc9324253b3a5ad19dec82d40383bdd28f6b60",
+    "preserved_pre_sync_semantic_sha256": "3d6046a08ad6da92098c6f67bd4895fecd1267970715c696fed2e370e98e0a94",
+    "changed_reviewed_current_dependencies": [
+      "README.md",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "docs/architecture.md",
+      "docs/handoff/README.txt",
+      "docs/handoff/index.html",
+      "docs/history/reviews/2026-12-06-offer-reply-recovery/all-tab-reconciliation.json",
+      "docs/history/reviews/2026-12-06-offer-reply-recovery/sprint.json",
+      "docs/implementation-status.md",
+      "docs/journey-map/README.md",
+      "docs/reference/fall-2026-software-status-2026-12-06-v4/ADOPTION.json",
+      "docs/reference/fall-2026-software-status-2026-12-06-v4/status.json",
+      "docs/runbook.md",
+      "docs/software-review/README.md",
+      "docs/software-review/content.json",
+      "web/src/agents/guide-view.js",
+      "web/src/ai-project/assets/handoff/content.json",
+      "web/src/ai-project/assignment-view.js",
+      "web/src/software-review/evidence/offer-reply-recovery-verification.json",
+      "web/src/software-review/evidence/start-guide.txt",
+      "web/src/software-review/report.html"
+    ],
+    "boundary": "Current documentary pins follow complete corrected software checkpoint. No diagram geometry, original manuscript, frozen study, runtime or financial/source authority change; merge/activation/live proof remain separate."
   }
 }

@@ -392,7 +392,7 @@ class OpenAICompatibleProvider:
             body['stream_options'] = {'include_usage':True}
         return body
 
-    def _complete(self, request: ModelRequest, *, capture_usage) -> ModelResponse:
+    def _complete(self, request: ModelRequest, *, capture_usage, attempt_id=None) -> ModelResponse:
         if not callable(capture_usage):
             raise ModelUnavailable('Usage capture is required before provider transport')
         started = time.perf_counter()
@@ -437,12 +437,18 @@ class OpenAICompatibleProvider:
                 raise
 
         body = self.request_body(request)
+        client_request_header = {}
+        if getattr(self, 'native_client_request_id', False) is True and attempt_id is not None:
+            if not isinstance(attempt_id, str) or not re.fullmatch(r'model_[0-9a-f]{16}', attempt_id):
+                raise ModelUnavailable('Invalid native request identity', attribution={'not_sent': True})
+            client_request_header['X-Client-Request-Id'] = attempt_id
         http_request = Request(
             f"{self.base_url}/v1/chat/completions",
             data=json.dumps(body).encode("utf-8"),
             headers={
                 "Authorization": f"Bearer {self.api_key}",
                 "Content-Type": "application/json",
+                **client_request_header,
                 **({"X-Session-ID":request.session_id} if request.session_id and self.research_protocol else {}),
             },
             method="POST",

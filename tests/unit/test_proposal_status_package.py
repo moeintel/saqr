@@ -94,8 +94,7 @@ def test_paired_package_has_seven_exact_public_members_and_complete_hashes():
         links.feed(archive.read('START_HERE.html').decode())
         assert set(links.hrefs) == {
             pdf_name, 'status.json',
-            'https://github.com/moeintel/saqr/blob/main/docs/history/reviews/'
-            '2026-12-06-priority2-fall2026-reconciliation/all-tab-reconciliation.json',
+            'https://github.com/moeintel/saqr/blob/main/' + status['all_tab_reconciliation']['path'],
         }
 
 
@@ -149,3 +148,9 @@ def test_unadopted_draft_cannot_generate_an_approved_package(tmp_path, monkeypat
     with pytest.raises(AssertionError, match="Draft status cannot generate"):
         builder.outputs()
     assert not builder.EXPORT.exists()
+
+
+def test_previous_6dec_v3_publication_is_byte_exact():
+    expected = {'docs/reference/fall-2026-software-status-2026-12-06-v3/status.json': 'd6aab8f30afdc085b6623b9b40760a53a44a07249fbed8d2efd58922fbeda6d7', 'docs/reference/fall-2026-software-status-2026-12-06-v3/status.txt': 'c238bf485c5a6e4c4c73df11b766a9cfa4c5e1ce000b9df6ccc3a8be04bdd2cf', 'docs/reference/fall-2026-software-status-2026-12-06-v3/index.html': '1528a13e7b8196a4a55dfc0a9b442fcc042c6dd45297ac2887d976e9fc95f4da', 'docs/reference/fall-2026-software-status-2026-12-06-v3/ADOPTION.json': 'dcf21af443c568ae38c10bd86481322296939d7c11a628f6da2765148e3c44a3', 'docs/exports/fall-2026-status-2026-12-06-v3/EXPORT.json': '030d8a4c9dc1d548c82648c6d56320abb62b7d8369bb86ab6fef2610a2fe73ec', 'docs/exports/fall-2026-status-2026-12-06-v3/saqr-proposal-and-current-status.zip': '1504e98b280c2a0454c7c69d1f7210a26a8f7972f2ef5e32c75cd79c6611f088'}
+    for path, expected_sha in expected.items():
+        assert digest((ROOT / path).read_bytes()) == expected_sha, path

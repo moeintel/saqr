@@ -712,6 +712,7 @@
         "Optional local PDFium/Tesseract: Implemented · pinned local prerequisites required",
         "Offer Model Service input: Retained page text, row/cell layout and OCR metadata serialized as prompt text; no direct image payload",
         "Explicit finite image-page selection and original download: Implemented",
+        "Advisory word extents / native image-region geometry: Implemented in new readings; no semantic product association inferred",
         "Reading-metadata/source guards and fresh original review: Required",
         "General mixed-image/drawing/handwriting accuracy: Not qualified",
         "Direct image/drawing model inference: Not wired in this offer path or demonstrated"
@@ -721,7 +722,7 @@
         "v0.10 pdfplumber / Docling / pypdf: Not named",
         "3 Dec status successor: Bounded English OCR; Tesseract / PDFium named"
       ],
-      "difference": "The named pdfplumber/Docling runtime is replaced by retained pypdf and optional local PDFium/Tesseract. Supported scans and explicitly selected image-bearing PDF pages can receive a new reading. General mixed-image, drawing and handwriting completeness remain unqualified. This offer path sends extracted text/layout/OCR metadata as prompt text, not images to the model.",
+      "difference": "The named pdfplumber/Docling runtime is replaced by retained pypdf and optional local PDFium/Tesseract. Supported scans and explicitly selected image-bearing PDF pages can receive a new reading. General mixed-image, drawing and handwriting completeness remain unqualified. This offer path sends extracted text/layout/OCR metadata as prompt text, not images to the model. New readings retain bounded word extents and physical image-region metadata; this is advisory layout information. Saved v2 readings are verified against their exact original representation and returned unchanged; transient comparison does not auto-upgrade them or grant geometry/financial authority.",
       "impact": "A readable text layer can hide an exclusion or interleave item text. Attaching a caveat to the wrong product can mislead the buying comparison or supplier questions. Complete original review is required; missing machine text and a nearby label do not establish absence or item identity. Bounded local OCR is not proof of reliable visual or drawing understanding.",
       "source_record": {
         "number": 6,
@@ -2693,14 +2694,15 @@
       "code_bullets": [
         "Current source / rights / version checks: Yes",
         "Complete-source financial controls: Yes",
-        "Unknown values remain Unknown: Yes"
+        "Unknown values remain Unknown: Yes",
+        "Recovery capacity retirement: Exact proof, current authority and native job state rechecked at the transactional write"
       ],
       "proposal_bullets": [
         "v0.10 source / rights / version / HOLD: Described",
         "3 Dec status successor: Current complete original/text review before OCR money",
         "Unknown values / conditional offers: Preserved"
       ],
-      "difference": "The specialist advisory path now rechecks Stop, pause, current case access, runtime drain and the original model permit when saving the reply. Quotation research also rechecks original-source currentness. These repairs reuse the locked controls.",
+      "difference": "The specialist advisory path now rechecks Stop, pause, current case access, runtime drain and the original model permit when saving the reply. Quotation research also rechecks original-source currentness. These repairs reuse the locked controls. The recovery write now rechecks unchanged call/completion evidence for every proof-required model recovery, retaining the existing current authority, owner and native job checks before capacity retirement.",
       "impact": "A completed model response can be withheld when authority has ended. Its actual receipt, settled charges and uncertain reservations remain recorded; withholding cannot erase cost or permit an automatic retry.",
       "source_record": {
         "number": 22,
@@ -2786,7 +2788,7 @@
         "number": 22,
         "kind": "keep",
         "title": "Fixed · enforce authority at publication",
-        "action": "Keep the final native publication check and original permit. Preserve full source review, HOLD decisions, usage and recovery records. Software checks do not establish unseen-document accuracy."
+        "action": "Keep the final native publication check and original permit. Preserve full source review, HOLD decisions, usage and recovery records. Software checks do not establish unseen-document accuracy. Genuine completion proof for the old uncertain provider operation is still missing. Preserve its capacity/money holds; software tests and local owner exit cannot supply that proof."
       },
       "locked_gap_kind": "match"
     },
@@ -3786,14 +3788,15 @@
         "Target-specific bounded MoVA profile: Missing",
         "Private GPU route and served revision: Unverified",
         "Production / NLP target qualification: Missing",
-        "Checked-in runtime model: Not configured"
+        "Checked-in runtime model: Not configured",
+        "Future OpenAI request correlation: Native attempt ID audited before dispatch and sent as client-request header; request body/fingerprint/store:false unchanged"
       ],
       "proposal_bullets": [
         "Production: MoVA 36B BF16; Dynamo / vLLM; two same-host A100 80 GB GPUs",
         "NLP: Separate IFM/K2-Horizon-375B-A23B reference",
         "Both served revisions: Unverified"
       ],
-      "difference": "The shared Model Service exists. A bounded MoVA application profile, private GPU route, exact served revision and target-host qualification are missing. Both locked model targets remain unchanged.",
+      "difference": "The shared Model Service exists. A bounded MoVA application profile, private GPU route, exact served revision and target-host qualification are missing. Both locked model targets remain unchanged. Future OpenAI requests carry the existing native attempt identity for correlation. This cannot identify a previous pre-header timeout retroactively and adds no retry or provider permission.",
       "impact": "The planned Production target cannot yet be demonstrated from the app on its intended host. Local success does not prove context capacity, structured outputs, cost, speed or availability.",
       "source_record": {
         "number": 30,

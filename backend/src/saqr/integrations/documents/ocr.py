@@ -20,6 +20,7 @@ MAX_ALTERNATE_READINGS=1000
 MAX_NORMALIZED_REGIONS=16
 LARGE_WORD_PIXELS=120
 NORMALIZED_REGION_HEIGHT=60
+MAX_IMAGE_OBJECTS=256
 
 
 def _hash(path):
@@ -68,6 +69,95 @@ def image_resource(page):
             if obj.get('/Subtype')=='/Image':return True
             if obj.get('/Subtype')=='/Form':pending.append(obj.get('/Resources',{}))
     return False
+
+
+def _image_geometry(page,width,height,raw,deadline):
+    """Retain native rectangles, never infer product or clause ownership."""
+    from .parser import UnsupportedDocument
+    result={'advisory_only':True,'coordinates':'pdf_page_points',
+            'product_ownership':'unverified','status':'ambiguous','reasons':[],
+            'image_objects':[],'regions':[]}
+    def check_time():
+        if monotonic()>deadline:
+            raise UnsupportedDocument('Local OCR geometry exceeded the original deadline; output was withheld')
+    check_time()
+    try:
+        count=raw.FPDFPage_CountObjects(page)
+        result['page_object_count']=count if type(count)is int and count>=0 else None
+        if type(count)is not int or count<0:raise ValueError('Invalid object count')
+        check_time()
+        if count>MAX_IMAGE_OBJECTS:
+            result['reasons'].append('object_bound');return result
+        rotation=page.get_rotation();box=list(page.get_bbox())
+        result.update(page_rotation=rotation if type(rotation)is int else None,
+                      page_bounds=[v if math.isfinite(v) else None for v in box])
+        if type(rotation)is not int or rotation not in {0,90,180,270}:
+            result['reasons'].append('invalid_page_rotation')
+        elif rotation!=0:result['reasons'].append('rotated_page')
+        if (len(box)!=4 or not all(math.isfinite(v) for v in box)
+                or any(abs(a-b)>.001 for a,b in zip(box,[0,0,width,height]))):
+            result['reasons'].append('unsupported_page_bounds')
+        objects=iter(page.get_objects(max_depth=1))
+        for index in range(count):
+            check_time();obj=next(objects)
+            if obj.type==raw.FPDF_PAGEOBJ_FORM:
+                result['reasons'].append('form_geometry_unresolved')
+            if obj.type!=raw.FPDF_PAGEOBJ_IMAGE:continue
+            bounds=list(obj.get_bounds());matrix=list(obj.get_matrix().get())
+            image={'id':f'image_{index}','bounds':[v if math.isfinite(v) else None for v in bounds],
+                   'matrix':[v if math.isfinite(v) else None for v in matrix]}
+            result['image_objects'].append(image)
+            if (len(bounds)!=4 or len(matrix)!=6 or not all(math.isfinite(v) for v in bounds+matrix)
+                    or bounds[0]>=bounds[2] or bounds[1]>=bounds[3]):
+                result['reasons'].append('invalid_image_geometry');continue
+            if matrix[1]!=0 or matrix[2]!=0 or matrix[0]<=0 or matrix[3]<=0:
+                result['reasons'].append('rotated_skewed_or_reflected_image')
+            visible=[max(0,bounds[0]),max(0,bounds[1]),min(width,bounds[2]),min(height,bounds[3])]
+            if visible[0]>=visible[2] or visible[1]>=visible[3]:
+                result['reasons'].append('image_outside_page');continue
+            image['visible_bounds']=visible
+    except UnsupportedDocument:raise
+    except Exception:
+        result['reasons'].append('native_geometry_unavailable')
+    check_time()
+    def contains(a,b):
+        return a[0]<=b[0] and a[1]<=b[1] and a[2]>=b[2] and a[3]>=b[3]
+    images=[image for image in result['image_objects'] if 'visible_bounds'in image]
+    leaves=[a for a in images if not any(a is not b and a['visible_bounds']!=b['visible_bounds']
+            and contains(a['visible_bounds'],b['visible_bounds']) for b in images)]
+    if len(leaves)<2:result['reasons'].append('fewer_than_two_separate_images')
+    for index,a in enumerate(leaves):
+        check_time()
+        for b in leaves[index+1:]:
+            x,y,z,t=a['visible_bounds'];u,v,w,q=b['visible_bounds']
+            if min(z,w)>max(x,u) and min(t,q)>max(y,v):
+                result['reasons'].append('overlapping_image_regions')
+    result['reasons']=list(dict.fromkeys(result['reasons']))
+    if not result['reasons']:
+        result['status']='separate_image_regions'
+        result['regions']=[{'image_id':image['id'],'bounds':image['visible_bounds'],'cell_refs':[]} for image in leaves]
+    return result
+
+
+def _geometry_cells(geometry,rows,deadline):
+    """References mean physical containment only; every original cell remains."""
+    from .parser import UnsupportedDocument
+    unassigned=[]
+    for row_index,row in enumerate(rows):
+        for cell_index,cell in enumerate(row['cells']):
+            if monotonic()>deadline:
+                raise UnsupportedDocument('Local OCR geometry exceeded the original deadline; output was withheld')
+            # Existing positions and retained extents use .01-point rounding.
+            # Keep boundary words unassigned rather than overclaim containment.
+            x,y=cell['x'],cell['y'];right=x+cell['width'];bottom=y-cell['height']
+            regions=[region for region in geometry['regions'] if
+                     x>region['bounds'][0]+.01 and bottom>region['bounds'][1]+.01
+                     and right<region['bounds'][2]-.01 and y<region['bounds'][3]-.01]
+            ref=[row_index,cell_index]
+            if len(regions)==1:regions[0]['cell_refs'].append(ref)
+            else:unassigned.append(ref)
+    geometry['unassigned_cells']=unassigned
+    return geometry
 
 
 def _read_words(raw):
@@ -221,6 +311,7 @@ def read_page(path,index,budget):
         pixels=math.ceil(width*scale)*math.ceil(height*scale)
         if not math.isfinite(pixels) or pixels>MAX_PAGE_PIXELS or budget['pixels']+pixels>MAX_DOCUMENT_PIXELS:
             raise UnsupportedDocument('PDF exceeds the local OCR image budget; no page was silently skipped')
+        geometry=_image_geometry(page,width,height,pdfium.raw,budget['deadline'])
         bitmap=page.render(scale=scale)
         try:image=bitmap.to_pil().copy()
         finally:bitmap.close();page.close()
@@ -258,14 +349,17 @@ def read_page(path,index,budget):
     rows=[]
     for words in groups:
         cells=[{'x':round(word['x']*width/image_width,2),'y':round(height-word['y']*height/image_height,2),
+                'width':round(word['w']*width/image_width,2),'height':round(word['h']*height/image_height,2),
                 'text':word['text'],'confidence':word['confidence'] if word['confidence']>=0 else None,
                 **({'coverage_reading':True} if word.get('coverage') else {})}
                for word in sorted(words,key=lambda word:word['x'])]
         rows.append({'y':cells[0]['y'],'cells':cells,'text':' '.join(c['text'] for c in cells)})
     rows.sort(key=lambda row:(-row['y'],row['cells'][0]['x']))
+    geometry=_geometry_cells(geometry,rows,budget['deadline'])
     if monotonic()>budget['deadline']:raise UnsupportedDocument('Local OCR assembly exceeded the original deadline; output was withheld')
     return {'page':index+1,'label':f'Page {index+1} · OCR draft','text':'\n'.join(r['text'] for r in rows),'rows':rows,
-        'reading':{'method':'local_ocr','version':2,'render_dpi':DPI,'segmentation_modes':list(OCR_MODES),
+        'reading':{'method':'local_ocr','version':3,'render_dpi':DPI,'segmentation_modes':list(OCR_MODES),
+                   'layout_geometry':geometry,
                    'coverage_scale':coverage_scale,'normalized_regions':regions,'normalized_region_height':NORMALIZED_REGION_HEIGHT,'normalized_region_mode':7,
                    'coverage_words_added':added,'alternate_readings':alternatives,'alternate_reading_coordinates':'rendered_pixels',
                    'renderer_version':__import__('importlib.metadata',fromlist=['version']).version('pypdfium2'),**budget['engine'],

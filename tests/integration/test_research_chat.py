@@ -266,7 +266,7 @@ def test_chat_uses_native_index_and_reaches_accounted_model_offline(client, monk
     flow = client.app.state.flow
     model_attempts = []
 
-    def offline_provider(request, *, capture_usage):
+    def offline_provider(request, *, capture_usage, attempt_id=None):
         model_attempts.append(request)
         raise ModelUnavailable('Offline test reached the provider boundary', attribution={'not_sent': True})
 
