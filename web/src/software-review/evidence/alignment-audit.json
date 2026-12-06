@@ -2,7 +2,7 @@
   "checked_date": "2026-12-06",
   "source_base_main": "4783c9faa05d2b4557ac517ba47548ff3c205c28",
   "prior_evidence_main": "6f87fc851676c793d1cb0de071479471d0c319cf",
-  "scope": "Current source review of OCR/VAT, multiple question citations and neutral reply prerequisites. The 216 original references, 32 decisions/192 cells, protected originals and separately dated earlier checks remain preserved. This candidate requires actual comparison, full checks, merge and activation receipts.",
+  "scope": "Current merged-source review of OCR/VAT, all supporting question citations, native review time/table context and neutral reply prerequisites. The 216 original references, 32 decisions/192 cells, protected originals and separately dated earlier checks remain preserved. Latest known questions retain declared wording/usefulness cautions; independent accuracy and deployment remain unestablished.",
   "references": [
     {
       "row": 1,
@@ -239,9 +239,9 @@
       "kind": "code",
       "path": "docs/implementation-status.md",
       "prior_line": 94,
-      "line": 141,
+      "line": 143,
       "expected_line": "Both methods received the identical complete page-preserving derivatives used previously: 1,809, 18,256 and 52,902 recovered characters across one, six and twenty original pages. Native page/text equality and a reversible reconstruction of all recovered text were checked. The same 30 source-anchored assistant-authored criteria were retained before dispatch. These previously inspected historical quotations remain exploratory examples outside frozen R6, not independent labels or unseen test evidence.",
-      "sha256": "86a3b40878599c390409c09a236d31ff57d643d1b21fd704787e5bcccedd2466",
+      "sha256": "f0d701ed638dc8ca06553f279f3213d925717e6a88ca6931d5d5f70dbf850340",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -1193,9 +1193,9 @@
       "kind": "code",
       "path": "docs/implementation-status.md",
       "prior_line": 96,
-      "line": 143,
+      "line": 145,
       "expected_line": "Exactly three new initial `commercial-extraction-v2` calls ran in a separate comparison case, with no retry or old allowance reset. All returned terminal provider responses and reported usage, then failed native validation: Brown at quantity/unit consistency with the cited source; PlayPower at missing or duplicated complete price-row coverage; Sovereign at a reported source-currency conflict. No AI offer was published. Only the first rejection is observed; rejected full response bodies remain unavailable under the existing metadata-only receipt design, so their partial semantic accuracy and complete causes are not reconstructed.",
-      "sha256": "86a3b40878599c390409c09a236d31ff57d643d1b21fd704787e5bcccedd2466",
+      "sha256": "f0d701ed638dc8ca06553f279f3213d925717e6a88ca6931d5d5f70dbf850340",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -1287,7 +1287,7 @@
       "prior_line": 555,
       "line": 593,
       "expected_line": "Comparison presentation resolves each saved row against its recorded supplier and quotation revision, including historical packages. It never combines an earlier calculated total with newer offer fields. Shared writing controls use provider-neutral AI wording; recorded generation details retain the actual provider and model. Historical byte checks retain exact old inputs separately from current behavior tests.",
-      "sha256": "d4966c7972d00613b3e29141d4231acf378030cab7a1750875c7020eee90243f",
+      "sha256": "73365ba915fc6852d0ff1e5d47f73962ab3e350aeedc633a08f662eb2154495d",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -1949,7 +1949,7 @@
       "prior_line": 197,
       "line": 235,
       "expected_line": "The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex A–1 through A–7 specifies the Production target. The CPU app, worker and SQLite own the case and execution controls. The shared Model Service targets a private Dynamo/vLLM route serving one MoVA 36B BF16 model across two same-host A100 80 GB GPUs (TP=2). [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) records the remaining integration and acceptance work.",
-      "sha256": "d4966c7972d00613b3e29141d4231acf378030cab7a1750875c7020eee90243f",
+      "sha256": "73365ba915fc6852d0ff1e5d47f73962ab3e350aeedc633a08f662eb2154495d",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -1960,7 +1960,7 @@
       "prior_line": 531,
       "line": 569,
       "expected_line": "Explicit `SAQR_MODEL_ID=gpt-6-luna` and the direct OpenAI endpoint select the temporary economical candidate; explicit `gpt-6.1-sol` remains compatible. A saved key or failed request never selects another model. Root and `/v1` endpoints normalize once. The adapter reuses the accounted bounded Model Service with Chat Completions, `max_completion_tokens`, top-level `reasoning_effort`, terminal streamed usage, `store=false` and the default service tier. It adds no hosted tools, IFM sampling fields, session routing or automatic retries. Actor/source rights, exact permissions, versions and deterministic commercial controls remain binding.",
-      "sha256": "d4966c7972d00613b3e29141d4231acf378030cab7a1750875c7020eee90243f",
+      "sha256": "73365ba915fc6852d0ff1e5d47f73962ab3e350aeedc633a08f662eb2154495d",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -2151,7 +2151,7 @@
       "prior_line": 309,
       "line": 347,
       "expected_line": "`GoalRunner` is the sole case executor. `fixed_policy.py` selects the legacy deterministic workflow without owning a second queue or lease. Goal-first cases require an explicit coordination envelope in the existing `case_runs` state. It records actor, current configuration/policy, permitted work, scope, an absolute deadline, and independent decision/work-item ceilings. Existing `actions` rows retain decisions and admitted work. No new scheduler or background agent service is introduced.",
-      "sha256": "d4966c7972d00613b3e29141d4231acf378030cab7a1750875c7020eee90243f",
+      "sha256": "73365ba915fc6852d0ff1e5d47f73962ab3e350aeedc633a08f662eb2154495d",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     },
@@ -2351,7 +2351,7 @@
       "path": "docs/handoff/README.txt",
       "line": 26,
       "expected_line": "The application venv and fictional store were new; this was not a fresh OS installation. A Python",
-      "sha256": "1798a5fe7570ff9740f72db9182901872631e1dfc515211eaf8e3543bdd24a4f",
+      "sha256": "42c67148cf3872ae1957f7338ea259843faee6375524e01033180a06d28e1628",
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup."
     }
   ],
@@ -2389,7 +2389,7 @@
       "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
     }
   ],
-  "source_candidate_status": "UNMERGED codex/ocr-citation-prerequisite-2026-12-06; source hashes identify the reviewed candidate. Actual comparison, full checks, merge and local activation are separate.",
+  "source_candidate_status": "MERGED https://github.com/moeintel/saqr/pull/191; implementation source 3e509a64eb4807e55ee6bd177212c29c04af8b46. Local activation and final publication have separate receipts.",
   "current_repair_checks": [
     {
       "id": "OR-01-origin-date",
@@ -2994,7 +2994,7 @@
       "path": "docs/reference/fall-2026-software-status-2026-12-06-v2/status.json",
       "line": 2,
       "expected_line": "  \"edition\": \"software-status-2026-12-06-v2\",",
-      "sha256": "52df1892d3c8052e5f11a4ac37381f1e4fcd8f28c22417531def0e71ccb019ed"
+      "sha256": "61bd77fe638792ce248f58edfca5229254634bdf1d08c391248927a3917e96b5"
     }
   ],
   "gap_repair_followup": {
@@ -3030,5 +3030,6 @@
       "path": "docs/exports/fall-2026-status-2026-12-06/saqr-proposal-and-current-status.zip",
       "sha256": "050b2f4aba7908e5f9161c333f1ae8d06cbb96421df9ead197b688eae901f57f"
     }
-  ]
+  ],
+  "implementation_main": "3e509a64eb4807e55ee6bd177212c29c04af8b46"
 }

@@ -1,6 +1,6 @@
 {
   "edition": "ocr-citation-prerequisites-2026-12-06",
-  "state": "IMPLEMENTED AND SOFTWARE/KNOWN-SOURCE CHECKED; MERGE / NORMAL-APP ACTIVATION PENDING",
+  "state": "MERGED AND LOCALLY ACTIVE; EVIDENCE EDITION",
   "source_base_main": "4783c9faa05d2b4557ac517ba47548ff3c205c28",
   "scope": "User-authorized follow-up for the three observed offer-understanding gaps, using existing architecture and the native app/fallback, audit, merge and current documentation workflow.",
   "independent_accuracy_established": false,
@@ -140,7 +140,7 @@
     "Receiving-Mac acceptance and all seven full-project deployment/research groups remain open. These checks do not authorize supplier actions, wider deployment or new source processing."
   ],
   "source_checks": {
-    "state": "Final v7 source passed; final document-publication checks follow metadata synchronization",
+    "state": "Final v7 software checks and final document-publication checks passed; implementation merge and local activation verified.",
     "v5_backend_unique_passes": 5189,
     "v5_backend_skipped": 2,
     "skip_scope": "Two display-title-derivative variants do not apply to brief preparation.",
@@ -162,9 +162,37 @@
     "frozen_source_test_files_unchanged_during_final_run": 830,
     "protected_original_sources": 12,
     "locked_cells": 192,
-    "original_manuscript_or_PDF_changed": false
+    "original_manuscript_or_PDF_changed": false,
+    "final_document_publication_checks": 40,
+    "frontend_final_after_document_sync_passes": 1503
   },
-  "merge": null,
-  "activation": null,
+  "merge": {
+    "PR": "https://github.com/moeintel/saqr/pull/191",
+    "implementation_main": "3e509a64eb4807e55ee6bd177212c29c04af8b46",
+    "tested_head": "84e46a42577634b6646f2fce9cddb3955d623be9",
+    "merged_at_utc": "2026-12-05T23:50:10Z"
+  },
+  "activation": {
+    "source_commit": "3e509a64eb4807e55ee6bd177212c29c04af8b46",
+    "same_workspace_and_private_profile": true,
+    "prior_owner_exit_proven": true,
+    "consistent_backup_and_isolated_restore_verified": true,
+    "all_case_permission_deadline_usage_tables_exact": true,
+    "all_original_files_exact": 374,
+    "new_owner_proof_files": 2,
+    "principal_roles_and_preferences_exact_except_updated_at": true,
+    "runtime_policy_exact": true,
+    "all_original_audit_rows_retained": true,
+    "migrations_unchanged": true,
+    "integrity": "ok",
+    "foreign_keys": 0,
+    "ready": true,
+    "runtime_state": "accepting",
+    "external_model_calls": 0,
+    "supplier_actions": 0,
+    "allowance_or_deadline_changes": 0,
+    "architecture_changed": false,
+    "all124_table_schemas_and_business_rows_preserved": true
+  },
   "architecture_changed": false
 }

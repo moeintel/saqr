@@ -15,8 +15,8 @@ seven remaining groups and 17 delivery/evaluation areas. Read it with the preser
 proposal. The proposal-and-current-status ZIP is a reading package containing the exact
 existing PDF plus companion; use the separate full source archive for installation.
 The repairs, final software checks and actual-app known-source comparison/audit are complete.
-Question precision/usefulness and mixed-image/drawing limits remain explicit. Merge, the normal-app
-upgrade and final publication are pending. Independent accuracy remains unproven. Earlier install/results
+Question precision/usefulness and mixed-image/drawing limits remain explicit.
+Merged implementation and local activation verified; this edition records the evidence. The separately identified handoff package records its own install/demo verification. Independent accuracy remains unproven. Earlier install/results
 retain their own source receipts. This creates no new PDF, manuscript revision, research result or permission.
 
 Prerequisites: uv; Python >=3.12 whose actual SQLite binding is >=3.51.3 with FTS5.
