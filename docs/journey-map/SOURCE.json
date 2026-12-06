@@ -44,7 +44,7 @@
   },
   "semantic_review": {
     "path": "docs/journey-map/SEMANTIC_REVIEW.json",
-    "sha256": "9da8ea90b93fdc98708226f1d58f9f862842d2fb8eaa947a7754d8d65adb2147"
+    "sha256": "46ff51c2c944711e4f97f828af230d6b76ed51b46a869a886efeb0c84c456bd2"
   },
   "predecessor": "docs/history/journey-map/2026-11-03/EDITION.json",
   "historical_master_crosswalk": {
@@ -195,8 +195,8 @@
     "docs/reference/fall-2026-software-status-2026-12-06-v3/status.txt": "c238bf485c5a6e4c4c73df11b766a9cfa4c5e1ce000b9df6ccc3a8be04bdd2cf",
     "docs/reference/fall-2026-software-status-2026-12-06-v4/ADOPTION.json": "97d361a80785ecf6d59c9a8211aa64d76895cb2d5d8f7d1cf2eb5b887d91bfa2",
     "docs/reference/fall-2026-software-status-2026-12-06-v4/status.json": "412b7b0b60ec61f7ad5e54591564954142e8df147794c10d5d42f7e115723984",
-    "docs/reference/fall-2026-software-status-2026-12-06-v5/ADOPTION.json": "bc1e26585bd92ec46039e8434b2024813be441160b53cf448fc8059cef52d46e",
-    "docs/reference/fall-2026-software-status-2026-12-06-v5/status.json": "7101777fd06dbb8be9d5995397898820da0fbe745acbd176d20d4369d8350677",
+    "docs/reference/fall-2026-software-status-2026-12-06-v5/ADOPTION.json": "629c958f6cdcf00a8ac514d5b994c370560ca5a129fb04c491dbe1699c4eea4f",
+    "docs/reference/fall-2026-software-status-2026-12-06-v5/status.json": "d0363a95c34d08312a16920e10943d13e7faeb9f2429ee9824b147a76655fbe8",
     "docs/reference/fall-2026-software-status-2026-12-06/ADOPTION.json": "1fe8172318fc2f3dc1b1e8d208deb68b0d6417d6d8bc66c78c670b7f135a553e",
     "docs/reference/fall-2026-software-status-2026-12-06/status.json": "d0e6459bb766c1ddcbad20c83bb4d423af0ecb1ea84e6cb4135ca1681a5faf8c",
     "docs/reference/fall-2026-successor-v0.10/proposal.txt": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
@@ -205,7 +205,7 @@
     "docs/runbook.md": "5c0622881606b6a104f8b47a6c9979c115cc7ef4ce16cd0679322d02727e1bd0",
     "docs/software-review/README.md": "aaaeaf57fdccbde626822fbcdfd1261452b84d6bcaeb43d00660c5c81445e03a",
     "docs/software-review/build.py": "2e8e88c1ebf357bdf5744bb4e8db62f3027f2eb8f55672f3389927c06a27dbb9",
-    "docs/software-review/content.json": "9c51cb514775bcacb745e700d116c601ec56125dd02131f1f4c1ee0e7caad236",
+    "docs/software-review/content.json": "cc72541b2b9d976c1bfb81195bc3ea99e37c18984937ada77ee07477e417a618",
     "evaluations/nlp/protocol.json": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8",
     "tests/integration/test_commercial_analysis_final_publication.py": "f4027dca502bde3ebd578b341647629d3d768b8c8915fd6cf735e9d770479f5c",
     "web/scripts/handoff.mjs": "7c75087456834d2deb845328a4cb9eb0f0ce09f1b23d5fd7fc175a0e78fa513e",
@@ -230,10 +230,10 @@
     "web/src/software-review/evidence/independent-ai-validation-verification.json": "46ff1904c488fe1df3337d90c2d5ebfd718950f92cd6232ff188453e7552c2e8",
     "web/src/software-review/evidence/ocr-citation-prerequisite-verification.json": "b87a92aea9d3c99e206a0dd58465c9267331d2cba82b6d628f3705eedcde0819",
     "web/src/software-review/evidence/offer-reply-recovery-verification.json": "d211748596a455e67ef1814a6cfb67bbc43ea42bc69628806914ae02f09661d8",
-    "web/src/software-review/evidence/review-data.json": "4095823301a1093b5a98d5444def85c9aa2f6b1da6b57c5a050545ed3c1cc768",
+    "web/src/software-review/evidence/review-data.json": "43b6fb061421ebe5915083d216282de7c38ce0c4e5803adf9d70e8e0080baab4",
     "web/src/software-review/evidence/start-guide.txt": "3426741378427392cedde179d498e11536906c8c47e3f0f69c7bc32304ee5402",
     "web/src/software-review/reader.js": "eb3d5a04c1d40b29dc488a123495fc0697c096022e52f65016f33d04a4ff8779",
-    "web/src/software-review/report.html": "14ddb4022e0029735b87d0838fe21261f0f1f5d9e64317159a9a455f262d9e18"
+    "web/src/software-review/report.html": "13063f62c3fa459ff78a4dec638690c078b101c242fa93ee94cd7c929b5d39b3"
   },
   "authoring": {
     "content.json": "aea2681ac573739ea541cb00b27084dc5069f8505e46e0fa66a4177ede02285f",
@@ -241,6 +241,6 @@
     "styles.css": "575d6921112adad69f6579a57cf5e38475a0a5f7c1b07248fccf2fd71088401f",
     "journey.js": "1f278a1c14e8025b4a765e084438fd0154c603ec926b4f2e5efdbd3bf89e5330",
     "README.md": "91bfa7f6d2e344b6835062f22fa21f1f70a93d833eb93aa7f9c47e56c0ad1ed7",
-    "SEMANTIC_REVIEW.json": "9da8ea90b93fdc98708226f1d58f9f862842d2fb8eaa947a7754d8d65adb2147"
+    "SEMANTIC_REVIEW.json": "46ff51c2c944711e4f97f828af230d6b76ed51b46a869a886efeb0c84c456bd2"
   }
 }
