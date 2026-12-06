@@ -1,12 +1,12 @@
 {
   "version": 1,
   "recorded_on": "2026-12-06",
-  "status": "COMPLETE SOFTWARE CHECKPOINT VERIFIED · I2 MERGE / NORMAL UPDATE PENDING",
+  "status": "IMPLEMENTATION MERGED AND NORMAL APP VERIFIED · QUALITY / PROVIDER PROOF / PROJECT GATES OPEN",
   "canonical_source": {
     "entry": "Engineering Evidence/START_HERE.txt",
     "edition": "editions/2026-12-06-offer-reply-recovery-v1",
     "ledger": "final-programme-ledgers/master-completion-ledger.json",
-    "ledger_sha256": "b961def8348f6ce298251b166d2d09ad57a41db3aec8002ad76429aea4f0db65",
+    "ledger_sha256": "dd6b9436fc7f49d89455ad963ae6252a46cf5d093edc905b8230d89989f22ff6",
     "json_pointer": "/sprints/0",
     "authority": "Canonical master owns Done/Remaining; this projection grants no operating authority."
   },
@@ -14,7 +14,7 @@
     "id": "priority2-fall2026-reconciliation",
     "title": "Priority 2 · bounded timeout recovery and reading safeguards",
     "recorded_on": "2026-12-06",
-    "status": "COMPLETE SOFTWARE CHECKPOINT VERIFIED · I2 MERGE / NORMAL UPDATE PENDING",
+    "status": "IMPLEMENTATION MERGED AND NORMAL APP VERIFIED · QUALITY / PROVIDER PROOF / PROJECT GATES OPEN",
     "source_base_main": "7020d446bedfde9b59e3deb463aedb1c9b6de0b5",
     "stages": [
       {
@@ -45,43 +45,43 @@
       {
         "id": "recovery-follow-up",
         "stage": "Bounded timeout recovery, future request identity and advisory OCR geometry",
-        "status": "COMPLETE SOFTWARE CHECKPOINT VERIFIED · I2 MERGE / NORMAL UPDATE PENDING",
+        "status": "IMPLEMENTATION MERGED AND NORMAL APP VERIFIED · QUALITY / PROVIDER PROOF / PROJECT GATES OPEN",
         "done": [
           "Added the final unchanged-call/evidence recheck for every proof-required model recovery, retaining the existing owner-exit, recovery-role, case and job checks. Execution capacity and money remain separate; missing completion proof still blocks retirement of the old capacity hold.",
           "Implemented future OpenAI request correlation using the existing native attempt ID in the prepared audit and client-request header. The request body, content fingerprint, store:false and zero-retry behavior remain unchanged; no old timeout identifier is invented.",
           "New OCR readings retain advisory word extents and native image regions. Saved v2 readings are checked and returned in their exact old representation; only a transient comparison omits new geometry. Text, alternatives, engine, positions, rights and audit remain strict. All 154 focused geometry/compatibility checks passed; this is not product ownership or financial approval.",
-          "Actual local authored reply and PDF-reading checks verified the saved source-bound GBP 20,000 counteroffer/HOLD, original files and advisory reading metadata. All local owners exited with no external dispatch or supplier outbox. Replay/quota failures remain saved; this is not paid AI, a competent baseline or independent quality. The complete corrected software checkpoint passed 5,467 backend tests with 2 recorded skips and all 1,537 frontend tests, syntax check and build."
+          "The complete checkpoint passed 5,467 backend tests with 2 inapplicable skips and 1,537 frontend tests, check and build. PR 197 merged; the controlled normal-app update preserved saved authority, accounting and original files with no new calls/actions/allowance changes. Bounded native reader/UI checks are recorded separately."
         ],
         "remaining": [
           "Obtain genuine evidence that the exact old provider operation completed before any native continuation. That evidence is still missing; retain the uncertain operation and positive money hold. No paid call, resume or hold release follows from this repair.",
-          "Complete the independent current source/UI audit and bounded documentary checks, then record actual I2 merge and safe normal-app update with native owner exit, backup/restore and preserved authority/accounting. None is claimed yet.",
-          "Independent paid-AI/unseen usefulness, genuine human review and a competent library-only baseline remain unestablished; preserve the original proposed one-request/60-second/AED0.10 gate and all seven groups/17 areas.",
-          "The v4 content and reading package are adopted/generated. Exact delivered archive/source/install/demo acceptance belongs to its external paired PACKAGE receipt; receiving-professor-Mac and target deployment acceptance remain open."
+          "The two previously uncalled live reply cases and an actual paid-AI counteroffer save remain unverified. Local authored replay does not supply that evidence. Any continuation of the closed round requires genuine exact provider proof, current native rights and a finite approved scope; no retry or another-workspace bypass.",
+          "Independent unfamiliar-document correctness and buying value remain unestablished. Keep the proposed one-request/60-second/AED0.10 gate, a competent library-only baseline and genuine human custody. The six-unseen-pilot/60-fresh-main review tools remain draft preparation, not approved results.",
+          "Complete all seven project groups and 17 delivery/evaluation areas, including original review of mixed-image/drawing sources, the approved GPU target, real identity/HTTPS/services, complete recovery/retention and frozen academic studies. Receiving-professor-Mac acceptance remains open."
         ],
-        "comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 timeout and positive unknown hold remain closed; future request correlation cannot identify it retroactively."
+        "comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Future request correlation cannot identify it retroactively."
       }
     ],
     "done": [
-      "Prepared isolated candidate from verified fetched main; normal app and original dirty checkout remain untouched.",
+      "Historical initial preparation: Prepared isolated candidate from verified fetched main; normal app and original dirty checkout remain untouched. The original dirty checkout remains untouched; the later verified I2 normal-app update is recorded separately.",
       "Implemented material-question prompt v8, selected-page image reading, retained original download and reading/source/version guards; targeted checks passed. This is source/software evidence only.",
       "Frontend syntax, all 1,505 tests and build passed after preserving the pinned original parser test file and separating new tests. Initial eight historical-pin failures are retained.",
       "New parser-selection and offline product-review tests pass from backend cwd (47 tests); initial import-path/collection failures are retained.",
-      "Complete current backend-suite coverage verified: 5,287passes, two inapplicable display-title skips, zero missing/duplicate/unexpected current tests. Current journey source receipt is corrected and verified.",
+      "Historical v8 software checkpoint (earlier source): Complete current backend-suite coverage verified: 5,287passes, two inapplicable display-title skips, zero missing/duplicate/unexpected current tests. Current journey source receipt is corrected and verified.",
       "Closed actualnativev8sixcasecomparison:6initialAIcalls/0providerretries/AED0.10297160settledconfiguredcharges;freshpermissionswithdrawn,sourceworkspace drainedandownedownerexit/listenerclosureverified. Exactoriginaldownloadhashverified. Knownoriginalauditretainsremainingfaults; no independentqualityclaim.",
       "Fresh v9/r26 full source verification: 5,330 backend tests passed with two inapplicable skips; all 1,505 frontend tests, syntax checks and build passed.",
       "Closed fresh v9 actual-app six-case comparison: 6 initial calls, zero retries, AED0.10299910 settled configured service charges; permissions withdrawn, no supplier actions or recorded offers; drain/listener/process/owner lock verified. Assistant audit rejected one wrong product/caveat association despite exact broad citation and HOLD. This failure remains preserved.",
       "Completed source reconciliation covering all Fall 2026 tabs and nested assignments; identified 12 wording/link findings and seven remaining project groups spanning 17 delivery/evaluation areas.",
       "6 December v11/r28: final 247 focused checks and complete fresh 5,386+2-skip backend / 1,533 frontend/check/build checkpoint passed. Four actual AI UI preparations yielded two accepted PDF drafts, one safe OCR withholding and one timeout/fallback; all six provider attempts, unknown usage and positive hold retained. Full six-source comparison did not complete.",
-      "Final current source checkpoint: Fresh final-source software checks passed 5,398 backend tests with 2 recorded skips and 1,537 frontend tests, syntax checks and build; complete test identities and source freeze are receipt-bound. Implementation merge and safe local activation are separately receipt-bound; closed livev11 remains partial and no independent quality or delivery acceptance follows."
+      "Historical r29 software checkpoint (earlier source): Final current source checkpoint: Fresh final-source software checks passed 5,398 backend tests with 2 recorded skips and 1,537 frontend tests, syntax checks and build; complete test identities and source freeze are receipt-bound. Implementation merge and safe local activation are separately receipt-bound; closed livev11 remains partial and no independent quality or delivery acceptance follows."
     ],
     "remaining": [
       "Obtain genuine evidence that the exact old provider operation completed before any native continuation. That evidence is still missing; retain the uncertain operation and positive money hold. No paid call, resume or hold release follows from this repair.",
-      "Complete the independent current source/UI audit and bounded documentary checks, then record actual I2 merge and safe normal-app update with native owner exit, backup/restore and preserved authority/accounting. None is claimed yet.",
-      "Independent paid-AI/unseen usefulness, genuine human review and a competent library-only baseline remain unestablished; preserve the original proposed one-request/60-second/AED0.10 gate and all seven groups/17 areas.",
-      "The v4 content and reading package are adopted/generated. Exact delivered archive/source/install/demo acceptance belongs to its external paired PACKAGE receipt; receiving-professor-Mac and target deployment acceptance remain open."
+      "The two previously uncalled live reply cases and an actual paid-AI counteroffer save remain unverified. Local authored replay does not supply that evidence. Any continuation of the closed round requires genuine exact provider proof, current native rights and a finite approved scope; no retry or another-workspace bypass.",
+      "Independent unfamiliar-document correctness and buying value remain unestablished. Keep the proposed one-request/60-second/AED0.10 gate, a competent library-only baseline and genuine human custody. The six-unseen-pilot/60-fresh-main review tools remain draft preparation, not approved results.",
+      "Complete all seven project groups and 17 delivery/evaluation areas, including original review of mixed-image/drawing sources, the approved GPU target, real identity/HTTPS/services, complete recovery/retention and frozen academic studies. Receiving-professor-Mac acceptance remains open."
     ],
     "verification": {
-      "status": "COMPLETE SOFTWARE CHECKPOINT PASSED; MERGE / NORMAL UPDATE PENDING",
+      "status": "COMPLETE SOFTWARE, I2 MERGE AND SAFE NORMAL UPDATE VERIFIED; RELEASE RECEIPTS OWN PUBLICATION IDENTITY",
       "new_paid_calls": 0,
       "continuation_or_hold_release": "NOT PERFORMED; GENUINE OLD COMPLETION PROOF MISSING",
       "local_authored_UI": "LOCAL AUTHORED REPLIES/PDF/SAVED SOURCE/CLOSURE VERIFIED; NO EXTERNAL DISPATCH",
@@ -169,6 +169,55 @@
         ],
         "test_double_correction": "The sole later backend failure was an internal offline provider test-double signature. Its one-line attempt_id acceptance retained assertions and runtime guards; the 36-test file passed before this complete repeat. The 36 are overlapping checks, not added to full totals.",
         "reference_reconciliation": "Three current pointer defects were corrected before the successful fresh freeze: v4 export record, recovery master projection and dated predecessor/current all-tab master identity. These are source/metadata corrections, not independent model-quality evidence."
+      },
+      "implementation_merge": {
+        "status": "MERGED",
+        "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+        "PR": "https://github.com/moeintel/saqr/pull/197",
+        "receipt": {
+          "artifact": "PR197 implementation merge",
+          "sha256": "ca6b01f43a325756daaf67ea52a2578260d3f460e37c5c013251bb500bb056ac",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        },
+        "tree_receipt": {
+          "artifact": "Merged implementation tree equals checked Phase A",
+          "sha256": "3a95a3e924ad29e275cb88d0765800ca164c31ca89500377a927866b5c4681bc",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        }
+      },
+      "normal_app_update": {
+        "status": "VERIFIED",
+        "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+        "preservation": "Schemas, business/source/permission/deadline/usage records, original files, roles/preferences, runtime policy and audit history preserved; no new model/supplier calls or allowance changes.",
+        "receipt": {
+          "artifact": "Controlled normal-app activation and preservation",
+          "sha256": "d649a2d7cc6a9ba80f1070846e8a10861ab9d450fd20820139ce5536ced4cd36",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        },
+        "audit": {
+          "artifact": "Fixed post-I2 native data and application audit",
+          "sha256": "410cc063bee3b32e0ea29913490c48eec276649caa0ea9ccf81a1d1ce4c1a573",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        },
+        "backup": {
+          "artifact": "Restricted backup and isolated restore verification",
+          "sha256": "9f02539376a452a4011ad8238fdfc2e712f05a63f4dd50f7aad75c91a15c8385",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        },
+        "owner_exit": {
+          "artifact": "Original native owner controlled exit",
+          "sha256": "aa1a97d7611e38a08ed327df03ddca6307846d60bfe7b7b48f85ed238e5f1534",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        }
+      },
+      "bounded_normal_UI": {
+        "status": "VERIFIED BOUNDED",
+        "scope": "Eight inspected reader screens at 1440/1186 in both sidebar modes had no page overflow/errors. Actual Handoff 5 sections / 22 blocks / 2 commands and section keyboard, Review submission/deployment/search, current Agents/proposal and a byte-exact reading-ZIP click were checked. The Software Review/Handoff selection roundtrip and old decision deep link passed the separately pinned corrected-driver checks without an app change. Exact final-publication static/UI results belong to the separately paired release verification receipt.",
+        "receipt": {
+          "artifact": "Actual I2 native reader and recorded navigation verification",
+          "sha256": "3301e90d5d9b55491c51b22850275c331e460e10cc5fb7b461b85c75c139c3d0",
+          "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+        }
       }
     },
     "no_new_execution_authority": true,
@@ -176,9 +225,9 @@
       "Added the final unchanged-call/evidence recheck for every proof-required model recovery, retaining the existing owner-exit, recovery-role, case and job checks. Execution capacity and money remain separate; missing completion proof still blocks retirement of the old capacity hold.",
       "Implemented future OpenAI request correlation using the existing native attempt ID in the prepared audit and client-request header. The request body, content fingerprint, store:false and zero-retry behavior remain unchanged; no old timeout identifier is invented.",
       "New OCR readings retain advisory word extents and native image regions. Saved v2 readings are checked and returned in their exact old representation; only a transient comparison omits new geometry. Text, alternatives, engine, positions, rights and audit remain strict. All 154 focused geometry/compatibility checks passed; this is not product ownership or financial approval.",
-      "Actual local authored reply and PDF-reading checks verified the saved source-bound GBP 20,000 counteroffer/HOLD, original files and advisory reading metadata. All local owners exited with no external dispatch or supplier outbox. Replay/quota failures remain saved; this is not paid AI, a competent baseline or independent quality. The complete corrected software checkpoint passed 5,467 backend tests with 2 recorded skips and all 1,537 frontend tests, syntax check and build."
+      "The complete checkpoint passed 5,467 backend tests with 2 inapplicable skips and 1,537 frontend tests, check and build. PR 197 merged; the controlled normal-app update preserved saved authority, accounting and original files with no new calls/actions/allowance changes. Bounded native reader/UI checks are recorded separately."
     ],
-    "current_comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 timeout and positive unknown hold remain closed; future request correlation cannot identify it retroactively.",
+    "current_comparison_summary": "Local replay/fallback checks completed for three authored reply types and an explicit public PDF reading. A source-bound replay counteroffer was saved as GBP 20,000 with HOLD; plain-text fallback priced no rows, so this is not a competent value baseline or paid-AI result. All local owners exited with zero external dispatches/outbox. The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Future request correlation cannot identify it retroactively.",
     "current_stage_evidence": {
       "full_software": {
         "artifact": "Complete corrected software verification",
@@ -189,6 +238,41 @@
         "artifact": "Exact tested source inventory",
         "sha256": "6b818ac03cf5c89832f409d3b2fc9324253b3a5ad19dec82d40383bdd28f6b60",
         "scope": "Owner-retained evidence; raw receipt paths and native IDs excluded."
+      },
+      "implementation_merge": {
+        "artifact": "PR197 implementation merge",
+        "sha256": "ca6b01f43a325756daaf67ea52a2578260d3f460e37c5c013251bb500bb056ac",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "merged_source": {
+        "artifact": "Merged implementation tree equals checked Phase A",
+        "sha256": "3a95a3e924ad29e275cb88d0765800ca164c31ca89500377a927866b5c4681bc",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "activation": {
+        "artifact": "Controlled normal-app activation and preservation",
+        "sha256": "d649a2d7cc6a9ba80f1070846e8a10861ab9d450fd20820139ce5536ced4cd36",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "data_audit": {
+        "artifact": "Fixed post-I2 native data and application audit",
+        "sha256": "410cc063bee3b32e0ea29913490c48eec276649caa0ea9ccf81a1d1ce4c1a573",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "backup_restore": {
+        "artifact": "Restricted backup and isolated restore verification",
+        "sha256": "9f02539376a452a4011ad8238fdfc2e712f05a63f4dd50f7aad75c91a15c8385",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "owner_exit": {
+        "artifact": "Original native owner controlled exit",
+        "sha256": "aa1a97d7611e38a08ed327df03ddca6307846d60bfe7b7b48f85ed238e5f1534",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      },
+      "bounded_UI": {
+        "artifact": "Actual I2 native reader and recorded navigation verification",
+        "sha256": "3301e90d5d9b55491c51b22850275c331e460e10cc5fb7b461b85c75c139c3d0",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
       }
     },
     "dated_predecessor_stage_evidence": [
@@ -217,6 +301,18 @@
           "artifact": "Normal application UI verification",
           "sha256": "b817149d69c1abdc45c2ff6f70d1cb19f821d9112f7642ee45d952474828059e",
           "scope": "Owner-retained verification receipt; excluded from the source archive."
+        }
+      },
+      {
+        "full_software": {
+          "artifact": "Complete corrected software verification",
+          "sha256": "1bd12c7f8c06c890b7def7bd8aa73d0b5757980cddb70b9106abbda191cda9f4",
+          "scope": "Owner-retained evidence; raw receipt paths and native IDs excluded."
+        },
+        "source_freeze": {
+          "artifact": "Exact tested source inventory",
+          "sha256": "6b818ac03cf5c89832f409d3b2fc9324253b3a5ad19dec82d40383bdd28f6b60",
+          "scope": "Owner-retained evidence; raw receipt paths and native IDs excluded."
         }
       }
     ],

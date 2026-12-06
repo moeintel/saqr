@@ -15,8 +15,8 @@ This follow-up records offline authored/software checks only. It makes no new
 live-AI success claim. Genuine completion evidence for the earlier uncertain
 provider operation is missing; continuation and hold release remain blocked.
 Future request correlation cannot reconstruct its old identifier. The current
-companion records the completed software checkpoint; I2 merge and normal-app
-update remain pending. Earlier v3 checks and activation keep their dates. The reading ZIP is not software installation.
+companion records completed software checks, PR 197 merge and verified safe
+normal-app update. Earlier v3 checks and activation keep their dates. The reading ZIP is not software installation.
 The separately identified full software archive and paired PACKAGE/install-demo
 receipt own exact delivery identity. Independent quality and receiving-Mac
 acceptance remain unverified; all seven groups and 17 areas remain visible.

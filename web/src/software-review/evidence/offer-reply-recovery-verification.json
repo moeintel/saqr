@@ -1,6 +1,6 @@
 {
   "edition": "offer-reply-recovery-2026-12-06",
-  "status": "COMPLETE SOFTWARE CHECKPOINT VERIFIED · I2 MERGE / NORMAL UPDATE PENDING",
+  "status": "IMPLEMENTATION MERGED AND NORMAL APP VERIFIED · QUALITY / PROVIDER PROOF / PROJECT GATES OPEN",
   "source_base_main": "7020d446bedfde9b59e3deb463aedb1c9b6de0b5",
   "scope": "Offline authored/native software checks, not live AI, provider cancellation/completion, financial release, independent quality or deployment evidence.",
   "development_checkpoints": [
@@ -88,8 +88,56 @@
   "old_provider_completion_proof": "MISSING",
   "old_uncertain_operation_and_positive_hold": "RETAINED; NOT RELEASED",
   "new_paid_calls": 0,
-  "merge": "PENDING",
-  "normal_app_update": "PENDING",
+  "merge": {
+    "status": "MERGED",
+    "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+    "PR": "https://github.com/moeintel/saqr/pull/197",
+    "receipt": {
+      "artifact": "PR197 implementation merge",
+      "sha256": "ca6b01f43a325756daaf67ea52a2578260d3f460e37c5c013251bb500bb056ac",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "tree_receipt": {
+      "artifact": "Merged implementation tree equals checked Phase A",
+      "sha256": "3a95a3e924ad29e275cb88d0765800ca164c31ca89500377a927866b5c4681bc",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    }
+  },
+  "normal_app_update": {
+    "status": "VERIFIED",
+    "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+    "preservation": "Schemas, business/source/permission/deadline/usage records, original files, roles/preferences, runtime policy and audit history preserved; no new model/supplier calls or allowance changes.",
+    "receipt": {
+      "artifact": "Controlled normal-app activation and preservation",
+      "sha256": "d649a2d7cc6a9ba80f1070846e8a10861ab9d450fd20820139ce5536ced4cd36",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "audit": {
+      "artifact": "Fixed post-I2 native data and application audit",
+      "sha256": "410cc063bee3b32e0ea29913490c48eec276649caa0ea9ccf81a1d1ce4c1a573",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "backup": {
+      "artifact": "Restricted backup and isolated restore verification",
+      "sha256": "9f02539376a452a4011ad8238fdfc2e712f05a63f4dd50f7aad75c91a15c8385",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "owner_exit": {
+      "artifact": "Original native owner controlled exit",
+      "sha256": "aa1a97d7611e38a08ed327df03ddca6307846d60bfe7b7b48f85ed238e5f1534",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "normal_app_port": 4310,
+    "bounded_UI": {
+      "status": "VERIFIED BOUNDED",
+      "scope": "Eight inspected reader screens at 1440/1186 in both sidebar modes had no page overflow/errors. Actual Handoff 5 sections / 22 blocks / 2 commands and section keyboard, Review submission/deployment/search, current Agents/proposal and a byte-exact reading-ZIP click were checked. The Software Review/Handoff selection roundtrip and old decision deep link passed the separately pinned corrected-driver checks without an app change. Exact final-publication static/UI results belong to the separately paired release verification receipt.",
+      "receipt": {
+        "artifact": "Actual I2 native reader and recorded navigation verification",
+        "sha256": "3301e90d5d9b55491c51b22850275c331e460e10cc5fb7b461b85c75c139c3d0",
+        "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+      }
+    }
+  },
   "quality_boundary": "Known-source development and assistant audits are not independent human/unseen quality evidence. Familiar-source checks support bounded regressions only. All failures, omissions, misleading/redundant questions and complete known/unknown costs remain reportable. Independent accuracy and buying benefit are NOT ESTABLISHED.",
   "original_product_gate": "One initial request per quotation, no more than 60 seconds and AED 0.10; unchanged.",
   "no_new_execution_authority": true,
@@ -150,5 +198,24 @@
     ],
     "test_double_correction": "The sole later backend failure was an internal offline provider test-double signature. Its one-line attempt_id acceptance retained assertions and runtime guards; the 36-test file passed before this complete repeat. The 36 are overlapping checks, not added to full totals.",
     "reference_reconciliation": "Three current pointer defects were corrected before the successful fresh freeze: v4 export record, recovery master projection and dated predecessor/current all-tab master identity. These are source/metadata corrections, not independent model-quality evidence."
+  },
+  "implementation_merge": {
+    "status": "MERGED",
+    "implementation_main": "118217df4d5a31bf837cf55d30c83a7e4272cbe3",
+    "PR": "https://github.com/moeintel/saqr/pull/197",
+    "receipt": {
+      "artifact": "PR197 implementation merge",
+      "sha256": "ca6b01f43a325756daaf67ea52a2578260d3f460e37c5c013251bb500bb056ac",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    },
+    "tree_receipt": {
+      "artifact": "Merged implementation tree equals checked Phase A",
+      "sha256": "3a95a3e924ad29e275cb88d0765800ca164c31ca89500377a927866b5c4681bc",
+      "scope": "Owner-retained exact implementation verification; raw physical paths and private native IDs excluded."
+    }
+  },
+  "final_publication": {
+    "status": "SEPARATE RELEASE RECEIPTS OWN PUBLICATION / STATIC / UI / ARCHIVE IDENTITY",
+    "archive_identity_owner": "Exact archive source, SHA, install/demo result and delivery acceptance belong to the external paired PACKAGE.json and its verification receipts. This source summary makes no assertion about the identity or acceptance of its containing archive."
   }
 }
