@@ -1929,7 +1929,7 @@
     },
     {
       "path": "docs/software-review/content.json",
-      "sha256": "151c61eea91c8487400ba60b363c2782fe2e16312e1e886bb331fe12ec090678",
+      "sha256": "cfb29908e9bf805b941b054b1ac30153638f55f361cc574ac4fc244dd4f25172",
       "reviewed_functions": [],
       "decision": "Reviewed adopted current rows6/17/20/26, current action copy and evidence boundaries against root partial receipt. All32original source_record objects,192locked cells, originalMAIN and proposed product gates remain exact. Reading ZIP/install archive and source publication/runtime/quality are distinct; original one-request gate is neither revised nor satisfied by2callchecking.",
       "pre_recovery_source_sha256": "0c8a7fd0dc720231917bdaa223f824e55f9a6f15bf9b82ee15435fce106657ce",
@@ -2044,7 +2044,7 @@
     },
     {
       "path": "web/src/software-review/report.html",
-      "sha256": "194d748426b6bbbc7c3050769422e2d70ff68c0d5c8c1a78ac1f879f93021864",
+      "sha256": "600829e4ee3f91901770d1f028728a98d30b3717f6d9f2a11a73b2506299a41a",
       "reviewed_functions": [],
       "decision": "Reviewed generated current source-data payload and12finding table against current source/A3/status, while preserving32source records/192cells/readerCSS and dated original evidence. New body is an intentional content successor, not a layout/architecture or independent quality claim.",
       "dependency_successors": [
@@ -2291,7 +2291,7 @@
     },
     {
       "path": "docs/reference/fall-2026-software-status-2026-12-06-v6/status.json",
-      "sha256": "14424c5d17e9aeb10f290e37d98889cb041ef787beca2e57fefcceb76144732b",
+      "sha256": "0d13e5166ae2887b8a99ee2a0ddd1b44c03fb696b86c0c96966ec1bdc57394f3",
       "reviewed_functions": [],
       "decision": "Approved focused/local v6 current data, preserving prior live/history and locked architecture. Exact complete-source/release identities separately receipt-owned.",
       "pre_v6_source_sha256": "e9693f1a4686094d81ef8040f0d99d0fedc1ac89787af7463ee8cc1b54b4034b",
@@ -2299,7 +2299,7 @@
     },
     {
       "path": "docs/reference/fall-2026-software-status-2026-12-06-v6/ADOPTION.json",
-      "sha256": "2d38d3e5d0b2d65d0c8ec67c1392719733179ff8f6abefe8f65b65f1722b1a65",
+      "sha256": "1798f89fb1ac0565b8286af86c483685401f10041587076a3ed90997b070ddf8",
       "reviewed_functions": [],
       "decision": "Approved focused/local v6 current data, preserving prior live/history and locked architecture. Exact complete-source/release identities separately receipt-owned.",
       "pre_v6_source_sha256": "bbd421b799608e514ee68c49abc211844ee77ae3d57519c1b8892906bfb74119",
@@ -4044,5 +4044,30 @@
     "dated_initial_local_receipt_sha256": "50011667bc9bbc11ad7d64c02d34fb887fd12989e7971fe5311e1e988417d5a4",
     "final_tax_boundary_local_receipt_sha256": "56f1fa40ff06792cf96817438eccd904f81704d3ba38e76c82dda58fc0795174",
     "scope": "Actual bounded source/local functionality, not new external AI/price or independent quality. Original23source set/mapHTML/SVG/manuscript/style and academic protocols retained."
+  },
+  "current_status_label_correction": {
+    "scope": "One current download-action wording correction and strictly derived metadata. Diagram/layout/proposal/history/23original stale source set unchanged; no new result or runtime change.",
+    "reviewed_current_dependency_changes": [
+      {
+        "path": "docs/software-review/content.json",
+        "before": "151c61eea91c8487400ba60b363c2782fe2e16312e1e886bb331fe12ec090678",
+        "sha256": "cfb29908e9bf805b941b054b1ac30153638f55f361cc574ac4fc244dd4f25172"
+      },
+      {
+        "path": "web/src/software-review/report.html",
+        "before": "194d748426b6bbbc7c3050769422e2d70ff68c0d5c8c1a78ac1f879f93021864",
+        "sha256": "600829e4ee3f91901770d1f028728a98d30b3717f6d9f2a11a73b2506299a41a"
+      },
+      {
+        "path": "docs/reference/fall-2026-software-status-2026-12-06-v6/status.json",
+        "before": "14424c5d17e9aeb10f290e37d98889cb041ef787beca2e57fefcceb76144732b",
+        "sha256": "0d13e5166ae2887b8a99ee2a0ddd1b44c03fb696b86c0c96966ec1bdc57394f3"
+      },
+      {
+        "path": "docs/reference/fall-2026-software-status-2026-12-06-v6/ADOPTION.json",
+        "before": "2d38d3e5d0b2d65d0c8ec67c1392719733179ff8f6abefe8f65b65f1722b1a65",
+        "sha256": "1798f89fb1ac0565b8286af86c483685401f10041587076a3ed90997b070ddf8"
+      }
+    ]
   }
 }

@@ -5111,7 +5111,7 @@
       "path": "docs/reference/fall-2026-software-status-2026-12-06-v6/status.json",
       "line": 2,
       "expected_line": "  \"edition\": \"software-status-2026-12-06-v6\",",
-      "sha256": "14424c5d17e9aeb10f290e37d98889cb041ef787beca2e57fefcceb76144732b",
+      "sha256": "0d13e5166ae2887b8a99ee2a0ddd1b44c03fb696b86c0c96966ec1bdc57394f3",
       "review": "Adopted content for focused/local evidence; exact whole-source/merge/app/archive acceptance separately paired.",
       "source_scope": "Reviewed current source bytes; exact complete-source/committed/served identities separately receipt-owned."
     }
@@ -8728,5 +8728,19 @@
       "v6-current-status"
     ],
     "original216_literals_unchanged": true
+  },
+  "current_status_label_correction": {
+    "scope": "Only current download-action wording loses the obsolete version number; href and v6 content are unchanged. Exact original/protocol/32records192cells/216literal coverage retained. No new result or authority.",
+    "content_source_before_sha256": "151c61eea91c8487400ba60b363c2782fe2e16312e1e886bb331fe12ec090678",
+    "content_source_sha256": "cfb29908e9bf805b941b054b1ac30153638f55f361cc574ac4fc244dd4f25172",
+    "reviewed_current_pin_changes": [
+      {
+        "group": "gap_repair_checks",
+        "path": "docs/reference/fall-2026-software-status-2026-12-06-v6/status.json",
+        "before": "14424c5d17e9aeb10f290e37d98889cb041ef787beca2e57fefcceb76144732b",
+        "sha256": "0d13e5166ae2887b8a99ee2a0ddd1b44c03fb696b86c0c96966ec1bdc57394f3",
+        "literal_unchanged": true
+      }
+    ]
   }
 }
