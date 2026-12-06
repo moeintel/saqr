@@ -16,19 +16,18 @@ import {projectEntryPath} from '../src/ai-project/navigation.js';
 import {workspaceLinks,renderWorkspaceNavigation,workspaceHeading} from '../src/components/workspace-shell.js';
 
 const read = name => readFileSync(new URL('../src/'+name,import.meta.url),'utf8');
-test('Software review sits between Fall 2026 Project and the separate Capstone destination',()=>{
+test('Fall contains the review peers while Capstone keeps its separate destination',()=>{
   const index=workspaceLinks.findIndex(([id])=>id==='ai-project-nav');
   assert.equal(workspaceLinks[index][1],'Fall 2026 Project');
-  assert.equal(workspaceLinks[index+1][0],'software-review-nav');
-  assert.equal(workspaceLinks[index+2][0],'capstone-nav');
+  assert.equal(workspaceLinks[index+1][0],'capstone-nav');
+  assert.equal(workspaceLinks.some(([id])=>id==='software-review-nav'),false);
   for(const project of [false,true]){
     const nav=renderWorkspaceNavigation({project});
     assert.match(nav,/aria-label="Fall 2026 Project"/);
     assert.match(nav,/aria-label="Capstone"/);
     assert.doesNotMatch(nav,/capstone-slides-nav/);
-    assert.ok(nav.indexOf('id="ai-project-nav"')<nav.indexOf('id="software-review-nav"'));
-    assert.ok(nav.indexOf('id="software-review-nav"')<nav.indexOf('id="capstone-nav"'));
-    assert.match(nav,/aria-label="Software review"/);
+    assert.ok(nav.indexOf('id="ai-project-nav"')<nav.indexOf('id="capstone-nav"'));
+    assert.doesNotMatch(nav,/software-review-nav/);
   }
   const context=vm.createContext({window:{},URL,URLSearchParams,location:new URL('http://saqr.local/')});
   for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('ai-project/'+name),context);
@@ -44,7 +43,7 @@ test('Software review sits between Fall 2026 Project and the separate Capstone d
   assert.match(html,/data-sourcing-panel="inference-autopilot" ><div data-capstone-document><\/div><footer class="capstone-download">/);
   assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/demand-capacity\/AIXORA_Capstone_Proposal\.pdf\?v=20261108-cover-16" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
   assert.doesNotMatch(workspace.render({section:'implementation'}),/<header class="sourcing-header" hidden>/);
-  assert.equal((html.match(/role="tab"/g)||[]).length,7);
+  assert.equal((html.match(/role="tab"/g)||[]).length,9);
   assert.doesNotMatch(html,/data-sourcing-tab="inference-autopilot"/);
   assert.match(workspace.render({section:'capstone'}),/data-active-panel="academic"/,'Preserve the earlier academic capstone route');
   assert.equal(workspaceHeading({page:'capstone'}).title,'Capstone');

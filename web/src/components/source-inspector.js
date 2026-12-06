@@ -45,15 +45,21 @@ export function renderEvidenceSource(item, caseData) {
 }
 
 export function documentReadingNotice(document) {
-  return document.pages?.some(page=>page.reading?.method==='local_ocr')
-    ? 'This is machine-read text from a scanned original. Review every original page and extracted text segment before using its prices. Unreadable or incorrect text needs a reviewed readable source; OCR confidence is not proof of accuracy.' : '';
+  const notices=[];
+  if(document.pages?.some(page=>page.reading?.method==='local_ocr'))notices.push('This is machine-read text from a scanned original. Review every original page and extracted text segment before using its prices. Unreadable or incorrect text needs a reviewed readable source; OCR confidence is not proof of accuracy.');
+  if(document.pages?.some(page=>page.reading?.image_text==='not_read'))notices.push('Some PDF pages contain images whose text has not been read. Inspect the original or re-upload it and select pages for image reading. This reading does not establish complete diagram or condition coverage.');
+  return notices.join(' ');
 }
 
 export function renderDocumentSource(document) {
   const notice=documentReadingNotice(document);
+  const original=typeof document.original_url==='string' && /^\/api\/cases\/[^/]+\/documents\/[^/]+\/original$/.test(document.original_url)
+    ? `<p><a href="${escape(document.original_url)}" download>Download retained original file ↗</a></p>` : '';
+  const nativeLayers=(document.pages||[]).filter(page=>page.reading?.selection==='explicit_page' && typeof page.reading.native_text_layer?.text==='string');
+  const comparison=nativeLayers.length?`<section class="source-passage"><h3>Native text from selected pages · comparison only</h3><p>The image reading above is the primary draft. This retained text layer is not a second price list or accepted supplier terms.</p>${nativeLayers.map(page=>`<h3>Page ${escape(page.page)}</h3><pre class="document-text">${escape(page.reading.native_text_layer.text||'No native text was readable.')}</pre>`).join('')}</section>`:'';
   const alternatives=(document.pages||[]).flatMap(page=>(Array.isArray(page.reading?.alternate_readings)?page.reading.alternate_readings:[]).map(item=>({page:page.page,...item})));
   const disagreements=alternatives.length?`<section class="source-passage"><h3>Reader disagreements · original review required (${alternatives.length})</h3><p>These are alternative machine readings of the same image regions, not extra prices or accepted supplier terms. Check the original before relying on either reading.</p><ul>${alternatives.map(item=>`<li>Page ${escape(item.page)} · main reading: <q>${escape(Array.isArray(item.primary_text)?item.primary_text.join(' / '):'Unavailable')}</q> · alternate: <q>${escape(item.alternate_text||'Unavailable')}</q></li>`).join('')}</ul></section>`:'';
-  return `${notice?`<p class="source-warning" role="status">${escape(notice)}</p>`:''}<span class="eyebrow">SOURCE DOCUMENT</span><h2>${escape(document.filename)}</h2><p class="source-subtitle">Extraction state · ${escape(document.extraction_status)}</p><div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">${escape(document.extracted_text || "No text was extracted. The original document is retained.")}</pre></div><p class="small-note">Retained document hash · SHA-256 ${escape(document.sha256)}</p>${disagreements}`;
+  return `${notice?`<p class="source-warning" role="status">${escape(notice)}</p>`:''}<span class="eyebrow">SOURCE DOCUMENT</span><h2>${escape(document.filename)}</h2><p class="source-subtitle">Extraction state · ${escape(document.extraction_status)}</p>${original}<div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">${escape(document.extracted_text || "No text was extracted. The original document is retained.")}</pre></div><p class="small-note">Retained document hash · SHA-256 ${escape(document.sha256)}</p>${comparison}${disagreements}`;
 }
 
 export function humanClaim(key) {

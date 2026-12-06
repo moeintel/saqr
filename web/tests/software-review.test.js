@@ -12,15 +12,15 @@ const read=path=>readFileSync(new URL(path,root),'utf8');
 const content=JSON.parse(read('docs/software-review/content.json'));
 const data=JSON.parse(read('web/src/software-review/evidence/review-data.json'));
 
-test('the same read-only review destination precedes Capstone in both native sidebars',()=>{
-  const index=workspaceLinks.findIndex(([id])=>id==='capstone-nav');
-  assert.deepEqual(workspaceLinks[index-1],['software-review-nav','Software review','/?view=software-review']);
+test('Software Review is a Fall peer and the legacy root reader remains available',()=>{
+  assert.equal(workspaceLinks.some(([id])=>id==='software-review-nav'),false);
   for(const project of [false,true]){
     const navigation=renderWorkspaceNavigation({project});
-    assert.ok(navigation.indexOf('id="software-review-nav"')<navigation.indexOf('id="capstone-nav"'));
-    assert.match(navigation,/aria-label="Software review"/);
-    if(project)assert.match(navigation,/href="\/\?view=software-review"[^>]*id="software-review-nav"|id="software-review-nav"[^>]*href="\/\?view=software-review"/);
+    assert.doesNotMatch(navigation,/id="software-review-nav"/);
+    assert.ok(navigation.indexOf('id="ai-project-nav"')<navigation.indexOf('id="capstone-nav"'));
   }
+  assert.match(read('web/src/ai-project/project-workspace.js'),/data-project-software-review/);
+  assert.match(read('web/src/app.js'),/params.get\("view"\)==="software-review"/);
   assert.equal(workspaceHeading({page:'software-review'}).title,'Software review');
 });
 

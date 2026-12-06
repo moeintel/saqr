@@ -109,9 +109,11 @@ test('Settings uses the shared native guide while retaining its research access 
   assert.match(html,/<h3 id="agent-guide-title">One case, four specialist roles<\/h3>/);
   assert.match(html,/agent=research&amp;mode=architecture/);
   assert.match(html,/What is built and what remains/);
-  assert.match(html,/Live Outlook correspondence is planned work/);
+  assert.match(html,/real mail needs separate current approval/);
+  assert.match(html,/sending and new price analysis stay blocked/);
   assert.doesNotMatch(html,/Tavily|Brave/);
-  assert.match(html,/Independent quality testing/);
+  assert.match(html,/Independent usefulness on unfamiliar offers\/replies/);
+  assert.match(html,/genuine human review/);
   assert.doesNotMatch(html,/<iframe|<dialog/);
   const denied=render('architecture',{roles:['buyer']});assert.match(denied,/Permission required/);assert.doesNotMatch(denied,/agent-guide-title/);
 });

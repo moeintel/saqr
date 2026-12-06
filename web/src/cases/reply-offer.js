@@ -3,10 +3,11 @@ import {escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-re
 let replyHelpId=0;
 
 const field = (name, label, props = '') => `<label>${label}<input name="${name}" ${props}></label>`;
+const textField = (name, label) => `<label>${label}<textarea name="${name}" rows="2"></textarea></label>`;
 const select = (name, label, options) => `<label>${label}<select name="${name}">${options.map(([value, text]) => `<option value="${value}">${text}</option>`).join('')}</select></label>`;
-const source = field('excerpt', 'Exact line from reply');
+const source = textField('excerpt', 'Exact passage from reply');
 const group = (type, title, inputs) => `<fieldset data-offer-row="${type}"><legend>${title}</legend><div class="form-grid">${inputs}</div><button type="button" class="text-button" data-remove-reply-row>Remove ${title.toLowerCase()}</button></fieldset>`;
-const line = group('line', 'Price line', field('description', 'Description') +
+const line = group('line', 'Price line', textField('description', 'Description') +
   '<input type="hidden" name="line_id"><input type="hidden" name="parent_id"><input type="hidden" name="category"><input type="hidden" name="allowance">'+
   select('rate_basis', 'Charging basis', [['quantity','Quantity × rate'],['fixed','Fixed amount'],['quantity_duration','Quantity × duration × rate'],['component','Included component'],['unknown','Unresolved']]) +
   field('quantity','Quantity') + field('duration','Duration') + field('unit','Stated unit') + field('unit_rate','Rate') + field('quoted_total','Stated line total') + source);
@@ -36,7 +37,7 @@ export function handleReplyOfferClick(event) {
     const template = form.querySelector(`[data-reply-row-template="${button.dataset.addReplyRow}"]`);
     const row = template.content.firstElementChild.cloneNode(true);
     form.querySelector('[data-reply-offer-rows]').append(row);
-    row.querySelector('input, select').focus();
+    row.querySelector('input:not([type="hidden"]), select, textarea').focus();
   }
   form.dispatchEvent(new Event('input',{bubbles:true}));
 }
@@ -54,10 +55,10 @@ export function renderReplyOffer(requirements, messageId, {prepare=false}={}) {
     <section data-reply-offer-questions hidden><p>Suggested buyer questions</p><ul></ul></section>
     <p>Copy complete price lines and sentences from the reply above. Leave missing requirements blank.</p>
     <div class="form-grid">${field('offer_currency','Currency code', 'maxlength="3"')}
-      ${field('currency_excerpt','Exact currency passage')}
+      ${textField('currency_excerpt','Exact currency passage')}
       ${field('offer_subtotal','Stated subtotal')}
       ${field('offer_grand_total','Stated grand total')}
-      ${field('offer_total_excerpt','Exact totals passage')}
+      ${textField('offer_total_excerpt','Exact totals passage')}
     </div>
     <div data-reply-offer-rows>${line}</div>
     <template data-reply-row-template="line">${line}</template>
@@ -71,7 +72,7 @@ export function renderReplyOffer(requirements, messageId, {prepare=false}={}) {
     ${requirements.length ? `<button type="button" class="button button-secondary" data-reply-section aria-expanded="false" aria-controls="${evidenceId}">Link evidence for requirements (${requirements.length})</button>
       <section id="${evidenceId}" hidden>
       ${requirements.map(rule => `<fieldset data-reply-requirement="${e(rule.key)}"><legend>${e(rule.label)}${rule.unit ? ` (${e(rule.unit)})` : ''}</legend>
-        <div class="form-grid">${field('requirement_value','Supplier’s stated value')}${field('requirement_passage','Exact passage from reply')}</div>
+        <div class="form-grid">${textField('requirement_value','Supplier’s stated value')}${textField('requirement_passage','Exact passage from reply')}</div>
       </fieldset>`).join('')}
     </section>` : ''}
     <button type="submit" class="button button-primary" data-save-itemized-offer>Save reviewed offer</button>
@@ -142,13 +143,17 @@ export function populateReplyInterpretation(form, interpretation) {
 
 export function itemizedReplyOffer(form, supplierId, version) {
   const get = (root, name) => root.querySelector(`[name="${name}"]`)?.value.trim() || null;
+  const getText = (root, name) => {
+    const value = root.querySelector(`[name="${name}"]`)?.value;
+    return value?.trim() ? value : null;
+  };
   const citation = excerpt => excerpt ? {page:1, excerpt} : null;
   const lines = [], charges = [], conditions = [];
   for (const row of form.querySelectorAll('[data-offer-row]')) {
-    const source = citation(get(row,'excerpt'));
-    if (!source) throw new Error('Enter the exact line from the reply for each price, charge or condition.');
+    const source = citation(getText(row,'excerpt'));
+    if (!source) throw new Error('Enter the complete exact passage from the reply for each price, charge or condition.');
     if (row.dataset.offerRow === 'line') {
-      const description = get(row,'description');
+      const description = getText(row,'description');
       if (!description) throw new Error('Enter a description for each price line.');
       lines.push({id:get(row,'line_id')||`line-${lines.length+1}`,...(get(row,'parent_id')?{parent_id:get(row,'parent_id')}:{}),category:get(row,'category')||description,description,source,
         rate_basis:get(row,'rate_basis'),quantity:get(row,'quantity'),duration:get(row,'duration'),
@@ -165,13 +170,13 @@ export function itemizedReplyOffer(form, supplierId, version) {
   if (!lines.length) throw new Error('Add at least one quoted price line.');
   const currency = get(form,'offer_currency');
   const quotation = {supplier_id:supplierId, commercial:{currency,
-    currency_source:citation(get(form,'currency_excerpt')), quoted_subtotal:get(form,'offer_subtotal'),
-    quoted_grand_total:get(form,'offer_grand_total'),total_source:citation(get(form,'offer_total_excerpt')),
+    currency_source:citation(getText(form,'currency_excerpt')), quoted_subtotal:get(form,'offer_subtotal'),
+    quoted_grand_total:get(form,'offer_grand_total'),total_source:citation(getText(form,'offer_total_excerpt')),
     lines,charges,conditions,...(form.replyOfferDraft?{unresolved:form.replyOfferDraft.unresolved,
       observations:form.replyOfferDraft.observations}: {})}};
   const requirement_evidence=[];
   for (const row of form.querySelectorAll('[data-reply-requirement]')) {
-    const value=get(row,'requirement_value'),passage=get(row,'requirement_passage');
+    const value=getText(row,'requirement_value'),passage=getText(row,'requirement_passage');
     if (!value && !passage) continue;
     if (!value || !passage) throw new Error('Enter both the stated value and the exact passage for each selected requirement.');
     requirement_evidence.push({requirement_key:row.dataset.replyRequirement,value,passage});

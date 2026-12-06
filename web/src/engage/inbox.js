@@ -1,6 +1,6 @@
 import {renderChatChoices} from '../agents/conversation.js';
 import {escapeHtml as e} from '../comparisons/table.js';
-import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer, populateReplyOffer, replyReviewStatus, populateReplyInterpretation} from '../cases/reply-offer.js';
+import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer, populateReplyOffer, replyReviewStatus, populateReplyInterpretation} from '../cases/reply-offer.js?v=20261206-exact-passage-fields';
 import {quotedTotalChange} from '../cases/quotation-revision.js';
 import {supplierThreadParams} from './thread-link.js';
 import {renderEngagement,addEngagementPosition,engagementPayload,engagementPermissionPayload} from './mandate.js';

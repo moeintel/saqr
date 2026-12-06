@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "recorded_on": "2026-12-06",
+  "status": "CLOSED KNOWN-SOURCE DEVELOPMENT ROUND · QUALITY NOT ACCEPTED",
+  "source_revision": "commercial-review-v9-specific-unanswered-decisions",
+  "commercial_controls_revision": "2026-12-06-specific-decisions-verified-terms-r26",
+  "source_sha256": "dbfcbdd03c06cce175d7b0c9b4f054ee48486dffb52b7522ad555f0f443cd5f8",
+  "case_set": "The same three known public quotation PDFs and three authored replies; repeated development checks, not unseen or independent human evidence.",
+  "software_checkpoint": {
+    "backend_passed": 5330,
+    "backend_skips": 2,
+    "frontend_passed": 1505,
+    "frontend_check": "PASSED",
+    "frontend_build": "PASSED",
+    "scope": "Closed v9 source only; not proof of v10 or later."
+  },
+  "accounting": {
+    "initial_provider_calls": 6,
+    "provider_retries": 0,
+    "configured_service_charges_aed": "0.10299910",
+    "meaning": "Settled configured-service accounting, not invoice evidence; original calls/allowances stay closed."
+  },
+  "owner_exit": {
+    "verified": true,
+    "process_exit_code": 0
+  },
+  "confirmed_findings": [
+    {
+      "id": "V9-Q-ITEM",
+      "quotation": "Sovereign",
+      "finding": "A question associated the Bicycle card’s adverse EN16630 wording with SkyStepper after interleaved OCR.",
+      "business_impact": "It can falsely warn about a different product or direct the buyer toward an unsupported supplier question.",
+      "source_review": "Root independently inspected the original page 7 and confirmed the caveat belongs to the Bicycle card. This is assistant source review, not independent human study evidence.",
+      "citation_and_financial_boundary": "The broad citation was exact and financial HOLD remained; neither made the item association correct.",
+      "next_action": "Keep uncertain item association unresolved. Candidate v10/r27 and its fresh original-source/native verification are separate and pending."
+    },
+    {
+      "id": "V9-Q-REDUNDANT",
+      "quotation": "PlayPower",
+      "finding": "A question was partly redundant with information already stated in the source.",
+      "business_impact": "Correct references can still create unnecessary review or supplier work.",
+      "next_action": "Preserve the finding and review question relevance/utility separately from native acceptance and literal reference correctness."
+    }
+  ],
+  "later_revision_boundary": "A later correction may be verified for its own scope. It never rewrites this closed round, erases its costs/faults, establishes all faults resolved, or proves independent usefulness.",
+  "raw_model_outputs": "Not included; retained in original private custody.",
+  "no_new_execution_authority": true
+}

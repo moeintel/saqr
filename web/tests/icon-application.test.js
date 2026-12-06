@@ -8,11 +8,11 @@ import {renderAgentBadge} from '../src/agents/badges.js';
 import {renderAgentSetup,renderAgentMethod} from '../src/agents/conversation.js';
 import {renderSheetNavigation} from '../src/agents/working-sheet.js';
 
-test('both outer sidebars name the same generated drawing without changing navigation labels',()=>{
+test('both outer sidebars preserve the shared drawings after Review moves inside Fall',()=>{
  for(const project of [false,true]) {
   const html=renderWorkspaceNavigation({project});
   const names=[...html.matchAll(/data-saqr-icon="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(names,['command','cases','messages','suppliers','evidence','connections','settings','working','method','sources','evidence']);
+  assert.deepEqual(names,['command','cases','messages','suppliers','evidence','connections','settings','working','method','sources']);
   assert.match(html,/aria-label="Command"/);assert.match(html,/aria-label="Settings"/);
  }
  const slots=['command','cases','suppliers'].map(name=>({dataset:{saqrIcon:name},innerHTML:''}));

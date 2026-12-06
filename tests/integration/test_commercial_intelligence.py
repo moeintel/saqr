@@ -129,10 +129,10 @@ def test_upload_analyse_review_record_is_versioned_and_idempotent(tmp_path):
     first=client.post(base+'/agents/comparison/analyses',json=payload)
     assert first.status_code == 201,first.text
     analysis=first.json()
-    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v3-shared-pages'", (base.split('/')[-1],))
+    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v4-verified-questions'", (base.split('/')[-1],))
     assert len(calls) == 1 and calls[0]['status'] == 'succeeded'
     assert client.post(base+'/agents/comparison/analyses',json=payload).json()['id'] == analysis['id']
-    assert len(client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v3-shared-pages'", (base.split('/')[-1],))) == 1
+    assert len(client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v4-verified-questions'", (base.split('/')[-1],))) == 1
     record={'offer':analysis['body']['offer'],'review_note':'Reviewed quantities and unresolved conditions'}
     response=client.post(base+f"/agent-analyses/{analysis['id']}/record",json=record)
     assert response.status_code == 201,response.text
@@ -323,7 +323,7 @@ def test_unsupported_model_source_is_not_saved(tmp_path):
     client=make_client(tmp_path,raw);base,payload=prepare(client)
     assert client.post(base+'/agents/comparison/analyses',json=payload).status_code == 409
     assert client.get(base).json()['agent_analyses'] == []
-    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v3-shared-pages'", (base.split('/')[-1],))
+    calls = client.app.state.repository.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND prompt_version='commercial-extraction-v4-verified-questions'", (base.split('/')[-1],))
     assert len(calls) == 1 and calls[0]['status'] == 'failed'
 
 def test_research_records_exact_search_and_preserves_discovery_boundary(tmp_path):
@@ -392,10 +392,14 @@ def test_table_review_bounds_model_work_and_keeps_facts_in_code(repository):
     class ReviewModel(ReplayModelService):
         def complete(self, request):
             assert request.task == 'commercial_review'
-            assert request.max_output_tokens == 4096 and request.reasoning_effort == 'low'
+            from saqr.language.extraction.commercial import QUESTION_REVIEW_VERSION
+            assert request.max_output_tokens == (1024 if request.prompt_version==QUESTION_REVIEW_VERSION else 4096) and request.reasoning_effort == 'low'
             assert 'lines' not in request.response_schema['properties']
             import json
             inputs = json.loads(request.prompt.split('\n',1)[1])
+            if request.prompt_version==QUESTION_REVIEW_VERSION:
+                return ModelResponse({'items':{key:dict(text_support='supported',materiality='material',source_association='supported')
+                    for key in inputs['questions']}},'development_replay','fixture','1',1)
             assert inputs['source_pages'] == table_pages()
             assert inputs['open_buyer_questions'] == ['Confirm the required buyer scope']
             source = next(item for item in inputs['source_passages'] if 'Minimum 50%' in item['excerpt'])
@@ -407,7 +411,7 @@ def test_table_review_bounds_model_work_and_keeps_facts_in_code(repository):
     assert len(offer_data.lines) == 1 and offer_data.lines[0].quantity == '170'
     assert len(offer_data.conditions) == 2 and all('Signature' not in c.text for c in offer_data.conditions)
     assert offer_data.observations[0].dimension == 'terms'
-    assert attribution['fact_method'] == 'explicit_table' and attribution['prompt_version'] == 'commercial-review-v7-current-table-context'
+    assert attribution['fact_method'] == 'explicit_table' and attribution['prompt_version'] == 'commercial-review-v11-verified-question-batches'
 
 
 def test_model_failure_and_table_fallback_have_separate_ledger_records(tmp_path):
@@ -478,9 +482,11 @@ def test_review_cannot_select_a_missing_source_id(repository):
     from saqr.language.extraction.commercial import extract_offer
     model=ReplayModelService({'commercial_review':{'observations':[
         {'dimension':'terms','question':'Confirm the fee scope?','source_ids':['invented_source']}]}})
-    with pytest.raises(ValueError,match='unknown source passage'):
+    from saqr.language.extraction.commercial import CommercialQuestionsWithheld
+    with pytest.raises(CommercialQuestionsWithheld) as withheld:
         from conftest import create_case
         extract_offer(model,table_pages(),create_case(repository),repository=repository,operation_key='source-review')
+    assert withheld.value.reason=='verification_invalid'
 
 
 def test_buyer_currency_date_survive_reopen_without_upgrading_supplier_evidence(tmp_path):

@@ -1,0 +1,14 @@
+/* Only these two document panels use the shared 1040 px composition. A4 readers stay exact. */
+@media screen {
+  #app.project-frame:has(.sourcing-workspace:is([data-active-panel="software-review"],[data-active-panel="professor-handoff"])) {--workspace-canvas-width:1040px!important}
+  #app.project-frame:has(#workspace-header .project-tile-rail:not([hidden])) #main-content .sourcing-workspace[data-project-tile-rail]:is([data-active-panel="software-review"],[data-active-panel="professor-handoff"]) {
+    --project-columns:minmax(0,1fr)!important;
+    width:calc(var(--workspace-canvas-width) - 2 * var(--project-content-gutter))!important;
+    min-width:calc(var(--workspace-canvas-width) - 2 * var(--project-content-gutter))!important;
+    max-width:calc(var(--workspace-canvas-width) - 2 * var(--project-content-gutter))!important;
+  }
+  #app.project-frame #main-content .sourcing-workspace:is([data-active-panel="software-review"],[data-active-panel="professor-handoff"]) .sourcing-panels {display:block!important;width:100%!important;min-width:0;margin:0!important;padding:0 0 30px!important}
+  .project-document-panel {display:block;min-width:0;padding:0!important;background:transparent!important;border:0!important}
+  .project-document-panel[hidden] {display:none!important}
+  [data-project-software-review],[data-project-professor-handoff] {display:block;width:100%;min-width:0}
+}

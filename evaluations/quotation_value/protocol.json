@@ -1,0 +1,34 @@
+{
+  "schema_version": "quotation-value-manifest-v1",
+  "version": 1,
+  "predecessor_digest": null,
+  "status": "DRAFT_NOT_APPROVED_OR_FROZEN",
+  "execution_authority": false,
+  "threshold_status": "PROPOSED_ONLY",
+  "objective": "Test whether AI adds reliable, useful quotation understanding beyond a competent library-only approach.",
+  "stages": {"development": 3, "pilot": 6, "main": 60},
+  "proposed_gates": {
+    "precision": "98% overall factual precision",
+    "f1": "90% mean per-quotation F1",
+    "advantage": "10 percentage points; AI better on 4/6 pilot or 40/60 main quotations",
+    "critical_claims": "Zero critical misstatements; retain omissions and failures",
+    "usable_delivery": "5/6 pilot or 50/60 main; native acceptance alone earns no factual credit",
+    "resources": "One initial call per quotation; zero automatic retries; 60 seconds and AED 0.10 proposed per quotation",
+    "uncertainty": "Predeclare paired main-stage 95% interval and supplier/template clustering; separate main go/no-go"
+  },
+  "selection_rules": "Not approved. Freeze implementation, competent baseline, coverage, selection/replacement and template rules before selecting unseen sources. Never reuse development/pilot material in main. Unsupported cases and failures remain in the record.",
+  "review_guide": "Draft only. Judge all factual claims, critical omissions and question premises/materiality/usefulness against complete originals. Exact excerpts validate binding, not meaning or completeness. Record unsupported extra claims and failed outputs. Preserve independent original judgments before adjudication.",
+  "implementation": {"revision": "", "source_hashes": {}, "model_revision": ""},
+  "baseline": {"description": "", "competence_evidence": ""},
+  "sources": [],
+  "reviewers": [],
+  "contamination": [
+    {"id": "01-be-solutions-microsoft", "original_sha256": "cc77a3928a5518337feba15ad1620a045e2949daa5f27935f38b9dfa85bac9a9", "url": null, "exposure": "known_development", "note": "Previously inspected Brown/Microsoft development quotation; never unseen."},
+    {"id": "02-playpower-playground", "original_sha256": "778203c359b76e4b33e7cac4ee53b96f12971c83ac4a9c3da09e60c676f91716", "url": null, "exposure": "known_development", "note": "Previously inspected PlayPower development quotation; never unseen."},
+    {"id": "03-sovereign-playground", "original_sha256": "2b5411b1802a1084c0f62743006d91824f9bc04f96ce664a6ec3b2ecddafe817", "url": null, "exposure": "known_development", "note": "Previously inspected Sovereign development quotation; never unseen."},
+    {"id": "04-dell-ohio", "original_sha256": null, "url": "https://api.obm.ohio.gov/files/download/44/2987d184-7e10-4f5a-b24b-f8605301d905/inline", "exposure": "failed_candidate", "note": "Prior candidate skipped: robots/access could not be established. No renewed access or use permission."},
+    {"id": "05-rolloffs-containers", "original_sha256": null, "url": "https://killeen.legistar.com/View.ashx?GUID=49D62100-119F-48CB-AAA6-11FDA6B0C3AE&ID=1337484&M=PA", "exposure": "failed_candidate", "note": "Prior candidate exceeded the 8 MiB acquisition bound; not an admitted unseen source."},
+    {"id": "previous-texas-airsystems-candidate", "original_sha256": null, "url": null, "exposure": "previously_exposed", "note": "Historical candidate excluded after HTTP 403; source identity/content not established here."},
+    {"id": "previous-hollywood-empire-candidate", "original_sha256": null, "url": null, "exposure": "previously_exposed", "note": "Historical candidate excluded after HTTP 410; source identity/content not established here."}
+  ]
+}

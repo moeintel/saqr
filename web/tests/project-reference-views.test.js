@@ -23,7 +23,7 @@ test('project destinations keep native panels and group the assignments in the s
   assert.match(rail,/role="tablist"[^>]*aria-orientation="horizontal"/);
   const railTiles=[...rail.matchAll(/data-sourcing-tab="([^"]+)"[^>]*><span>(\d+)<\/span>/g)];
   assert.deepEqual(railTiles.map(([,id,number])=>[id,number]),[
-   ['implementation','01'],['agents','02'],['course-map','03'],
+   ['implementation','01'],['agents','02'],['course-map','03'],['software-review','04'],['professor-handoff','05'],
   ]);
   const dropdown=rail.match(/<details class="project-assignments"[^>]*>([\s\S]+?)<\/details>/)[1];
   const assignmentChoices=[...dropdown.matchAll(/data-sourcing-tab="([^"]+)"[^>]*data-assignment-tile/g)];
@@ -50,7 +50,7 @@ test('project destinations keep native panels and group the assignments in the s
   assert.match(native,/id="sourcing-panel-course-map"[^>]*><div data-course-introduction/);
 
   const html=workspace.render({section});
-  assert.equal((html.match(/role="tab"/g)||[]).length,7);
+  assert.equal((html.match(/role="tab"/g)||[]).length,9);
   assert.equal((html.match(/aria-selected="true"/g)||[]).length,1);
   assert.match(html,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
   assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));

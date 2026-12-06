@@ -15,7 +15,6 @@ export const workspaceLinks = [
   ['usage-analyst-nav','Usage Analyst','/?view=usage'],
   ['introduction-nav','About','/?view=about'],
   ['ai-project-nav','Fall 2026 Project','/src/ai-project/index.html'],
-  ['software-review-nav','Software review','/?view=software-review'],
   ['capstone-nav','Capstone','/src/ai-project/index.html#view=projects&project=inference-autopilot'],
 ];
 export const portfolioHeadings = {
@@ -62,8 +61,7 @@ export function renderWorkspaceNavigation({project=false}={}) {
           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
           <button id="usage-analyst-nav" type="button" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="nav-copy">Usage Analyst<small>Tokens · calls · coverage</small></span></button>
           <button id="introduction-nav" type="button" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="nav-copy">About</span></button>
-          <button id="ai-project-nav" type="button" aria-label="Fall 2026 Project" title="Fall 2026 Project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">Fall 2026 Project<small>Proposal · agents · course map</small></span></button>
-          <button id="software-review-nav" type="button" aria-label="Software review" title="Software review"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="nav-copy">Software review<small>Locked choices · evidence · remaining work</small></span></button>
+          <button id="ai-project-nav" type="button" aria-label="Fall 2026 Project" title="Fall 2026 Project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">Fall 2026 Project<small>Proposal · agents · course map · review · handoff</small></span></button>
           <button id="capstone-nav" type="button" aria-label="Capstone" title="Capstone"><span class="nav-icon aixora-strata-nav" aria-hidden="true">${strataSymbol}</span><span class="nav-copy">Capstone<small>AIXORA</small></span></button>
         </nav>
         <div class="nav-foot">

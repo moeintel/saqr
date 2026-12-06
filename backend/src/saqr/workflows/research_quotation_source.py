@@ -84,7 +84,7 @@ def _projection(repository, evidence):
                    if not any(c.get('text') == text for c in conditions)]
     validity = quotation_validity({**quote, 'commercial':{'conditions':conditions}})
     if not clauses and validity['status'] == 'valid':
-        validity.update(status='unspecified', reason='No quotation validity term is stated in the verified original.')
+        validity.update(status='unspecified', reason='No supported quotation expiry has been verified; review the retained source terms.')
     until = validity['effective_valid_until']
     existing = evidence.get('valid_until')
     if until:

@@ -57,7 +57,7 @@ def prepare():
     assert digest(ROOT / predecessor['archive']) == predecessor['sha256'], 'Predecessor custody changed'
     prior_current=json.loads((ROOT/review['previous_current_edition']).read_text())
     assert digest(ROOT/prior_current['archive'])==prior_current['sha256'], 'Previous editable edition custody changed'
-    assert len(review['stale_references_reviewed']) == len({r['path'] for r in review['stale_references_reviewed']}) == 22
+    assert len(review['stale_references_reviewed']) == len({r['path'] for r in review['stale_references_reviewed']}) == 23
     for row in review['stale_references_reviewed']:
         assert digest(ROOT / row['path']) == row['successor_source_sha256'], 'Review stale: ' + row['path']
         lines=(ROOT/row['path']).read_text().splitlines()

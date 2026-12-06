@@ -119,7 +119,7 @@ def test_ai_receives_the_same_complete_page_text_and_cell_geometry(tmp_path):
         repository=client.app.state.repository,operation_key='shared-page-test')
     assert len(captured)==1
     request=captured[0]
-    assert request.prompt_version=='commercial-extraction-v3-shared-pages'
+    assert request.prompt_version=='commercial-extraction-v4-verified-questions'
     assert json.loads(request.prompt.split('\n',1)[1])['source_pages']==pages
 
 
@@ -297,7 +297,12 @@ def test_native_paid_accounting_wrapper_keeps_schema_evidence_out_of_receipts(tm
     assert response.status_code==201,response.text
     saved=diagnostic(client,base,payload).json()['diagnostic']
     assert (saved is not None)==retain
-    if saved:assert saved['content']==raw and saved['state']=='rejected'
+    if saved:
+        # A rejected transport response has no attested original publication
+        # permit. Opt-in does not invent one: retain only its safe hash/status.
+        assert 'content' not in saved and saved['state']=='rejected'
+        assert saved['stages'][0]['raw_retention']=='withheld'
+        assert len(saved['stages'][0]['content_sha256'])==64
     calls=repo.database.fetch_all("SELECT * FROM model_calls WHERE case_id=? AND dispatch_state='attempted'",(cid,))
     assert len(calls)==1 and calls[0]['usage_state']=='reported'
     budget=repo.database.fetch_one('SELECT * FROM budget_reservations WHERE id=?',(calls[0]['budget_reservation_id'],))

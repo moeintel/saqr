@@ -8,7 +8,7 @@ from conftest import create_case
 from integration.test_commercial_intelligence import table_pages
 from integration.test_commercial_advisory_currentness import draft, saved_rows
 from saqr.contracts.commercial import CommercialObservation, CommercialOffer, CommercialReviewQuestion
-from saqr.language.extraction.commercial import REVIEW_VERSION, extract_offer, extract_table_offer, validate_sources
+from saqr.language.extraction.commercial import REVIEW_VERSION, QUESTION_REVIEW_VERSION, extract_offer, extract_table_offer, validate_sources
 from saqr.model_service.service import ModelResponse, ReplayModelService
 from saqr.storage.database import read_json, json_text
 
@@ -26,6 +26,9 @@ class Review(ReplayModelService):
     def complete(self, request):
         self.calls.append(request)
         inputs=json.loads(request.prompt.split('\n',1)[1])
+        if request.prompt_version==QUESTION_REVIEW_VERSION:
+            return ModelResponse({'items':{key:dict(text_support='supported',materiality='material',source_association='supported')
+                for key in inputs['questions']}},'development_replay','fixture','1',0,1,1)
         return ModelResponse({'observations':[self.select(inputs)]},'development_replay','fixture','1',0,1,1)
 
 
@@ -50,7 +53,7 @@ def test_multiple_native_passages_cover_separate_term_and_customer_context(repos
         {'page':3,'excerpt':'Prepared for: Authored Town Council.'}]
     validate_sources(offer,pages())
     assert offer.model_dump(exclude={'observations'})==extract_table_offer(pages()).model_dump(exclude={'observations'})
-    assert len(model.calls)==1 and attribution['prompt_version']==REVIEW_VERSION=='commercial-review-v7-current-table-context'
+    assert len(model.calls)==2 and attribution['prompt_version']==REVIEW_VERSION=='commercial-review-v11-verified-question-batches'
     schema=model.calls[0].response_schema['$defs']['CommercialReviewQuestion']
     inputs=json.loads(model.calls[0].prompt.split('\n',1)[1])
     assert schema['properties']['source_ids']['items']['enum']==[p['source_id'] for p in inputs['source_passages']]

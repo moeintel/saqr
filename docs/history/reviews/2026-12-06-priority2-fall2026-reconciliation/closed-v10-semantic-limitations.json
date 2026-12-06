@@ -1,0 +1,75 @@
+{
+  "edition": "closed-v10-development-limitations",
+  "recorded_on": "2026-12-06",
+  "scope": "Repeated three public PDFs and three authored replies. Assistant engineering audit, not independent/unseen research.",
+  "software": {
+    "backend_passed": 5336,
+    "backend_inapplicable_skips": 2,
+    "frontend_passed": 1527,
+    "check_build": "PASSED",
+    "source_freeze_sha256": "631f5bef95ee564696a0613bcad015b28b3075518c8eaf05678ba16dc19c0045"
+  },
+  "comparison": {
+    "AI_UI_preparations": 6,
+    "deterministic_native_HTTP_preparations": 6,
+    "paid_initial_calls": 6,
+    "provider_retries": 0,
+    "configured_service_charges_aed": "0.10345775",
+    "unknown_usage_calls": 0,
+    "unresolved_reservations": 0,
+    "permissions": "REVOKED",
+    "runtime": "DRAINED",
+    "owned_server_exit_code": 0,
+    "listener_and_owner_exit_verified": true,
+    "quotations_recorded": 0,
+    "outbox_count": 0
+  },
+  "semantic_acceptance": "REJECTED",
+  "findings": [
+    {
+      "severity": "material",
+      "source": "Sovereign",
+      "problem": "The question assigned the Bicycle card\u2019s EN16630 caveat to Sky Stepper; it also re-asked explicit inclusion and lacked the separate quotation citation.",
+      "impact": "A source link can be exact while its product association is false. The draft is unsafe as a source-supported supplier question."
+    },
+    {
+      "severity": "caution",
+      "source": "PlayPower",
+      "problem": "A current schedule question refers ambiguously to the required completion date, although the source date is historical and no current buyer deadline was supplied.",
+      "impact": "The buyer could read an old requirement as current."
+    },
+    {
+      "severity": "caution",
+      "source": "PlayPower",
+      "problem": "Surfacing area, depth, fall height and color/pattern are largely already stated; confirming them again blurs buyer needs and supplier facts.",
+      "impact": "Extra supplier questions can add work without new decision information."
+    },
+    {
+      "severity": "minor_caution",
+      "source": "Brown/Microsoft",
+      "problem": "The current coverage-period request is useful; broad price-basis wording partly overlaps existing price columns.",
+      "impact": "Question usefulness remains uneven despite source support."
+    }
+  ],
+  "bounded_preservation": {
+    "PDF_question_count": 5,
+    "exact_native_citations": 13,
+    "PDF_financial_pairs_equal_except_questions": 3,
+    "priced_rows": 14,
+    "unpriced_children": 6,
+    "bounded_literal_checks": 25,
+    "literal_condition_records": 80,
+    "all_HOLD": true,
+    "reply_types": 3,
+    "reply_literal_lines": 10,
+    "actual_counteroffer_DOM_source_fields_exact": 6,
+    "counteroffer_description_and_LF_exact": true,
+    "page_errors": 0,
+    "capture_errors": 0,
+    "actual_AI_serialized_save": "NOT TESTED; separate manual fictional LF native-save200 test remains distinct."
+  },
+  "audit_sha256": "0bfd21ec0597dfe66ec46ea6c2a5c20d868b711c7338b71eb04326aebbff17d0",
+  "next_action": "Complete v11 conservative source admission and whole-batch source/usefulness verification; retest with fresh finite permissions. No old allowance is reopened.",
+  "independent_quality": "NOT_ESTABLISHED",
+  "no_new_execution_authority": true
+}

@@ -469,6 +469,13 @@ def create_app(
             **({'code':exc.code} if isinstance(exc, MoneyError) else {}),
             **({'conversation':exc.conversation} if hasattr(exc,'conversation') else {})})
 
+    from saqr.language.extraction.commercial import CommercialQuestionsWithheld
+
+    @app.exception_handler(CommercialQuestionsWithheld)
+    async def commercial_questions_withheld(_request: Any, exc: CommercialQuestionsWithheld):
+        return JSONResponse(status_code=409, content={'code':exc.code, 'review_status':exc.review_status,
+            'reason':exc.reason, 'detail':str(exc)})
+
     from saqr.model_service.readiness import AssistanceBlocked, assistance_status
 
     @app.exception_handler(AssistanceBlocked)
@@ -1459,10 +1466,13 @@ def create_app(
         case_id: str, repository: Repo, request: Request, file: UploadFile = File(...),
         agent: AgentSelector | None = Query(default=None), capability: Capability | None = Query(default=None), supplier_id: str | None = Query(default=None),
         request_key: str | None = Query(default=None, min_length=3, max_length=160),
+        image_pages: str = Query(default='', max_length=200),
     ) -> dict[str, Any]:
         agent, capability = resolve_role(agent, capability, allow_unassigned=True)
         if repository.require_case(case_id)["status"] == "stopped":
             raise ValueError("Stopped cases cannot upload documents")
+        from saqr.integrations.documents.parser import parse_image_pages
+        image_pages = tuple(sorted(parse_image_pages(image_pages)))
         if supplier_id:
             repository.require_supplier(case_id, supplier_id)
         safe_name = (
@@ -1492,7 +1502,8 @@ def create_app(
                     output.write(chunk)
             try:
                 def read_complete_document():
-                    extracted=extract_pages(destination,file.content_type or 'application/octet-stream')
+                    options = {'image_pages': image_pages} if image_pages else {}
+                    extracted=extract_pages(destination,file.content_type or 'application/octet-stream', **options)
                     return extracted,retained_document_text(destination,file.content_type or 'application/octet-stream',extracted)
                 # Keep the source lease until the local reader actually exits; no
                 # cancellation may release capacity while its thread is still reading.
@@ -1521,9 +1532,16 @@ def create_app(
                     prior = con.execute('SELECT * FROM documents WHERE case_id=? AND upload_request_key=?', (case_id, request_key)).fetchone()
                     if prior:
                         destination.unlink(missing_ok=True)
+                        receipts = con.execute("SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='document_uploaded' AND json_extract(detail_json,'$.document_id')=?",
+                                               (case_id, prior['id'])).fetchall()
+                        if len(receipts) != 1:
+                            from saqr.storage.working_brief import BriefConflict
+                            raise BriefConflict('The original upload reading receipt needs review; use a fresh upload key.')
+                        prior_selection = read_json(receipts[0]['detail_json']).get('image_pages', [])
                         if (prior['sha256'] != digest.hexdigest() or prior['filename'] != (file.filename or safe_name)
                                 or prior['media_type'] != (file.content_type or 'application/octet-stream')
-                                or role_identity(prior) != (agent, capability) or prior['supplier_id'] != supplier_id):
+                                or role_identity(prior) != (agent, capability) or prior['supplier_id'] != supplier_id
+                                or list(image_pages) != prior_selection):
                             from saqr.storage.working_brief import BriefConflict
                             raise BriefConflict('This upload key belongs to a different file or destination')
                         complete=True
@@ -1550,7 +1568,8 @@ def create_app(
                 ),
             )
                 repository._audit(con, case_id, request.state.principal.id, 'document_uploaded',
-                                  {'document_id': document_id, 'filename': file.filename, 'status': status})
+                                  {'document_id': document_id, 'filename': file.filename, 'status': status,
+                                   'image_pages': list(image_pages)})
                 from saqr.storage.working_brief import workspace
                 goal_state = workspace(repository.database, case_id, con)
                 if goal_state:
@@ -1588,7 +1607,41 @@ def create_app(
         if not row:
             raise KeyError("Document not found in this case")
         row['pages'] = read_json(row.pop('pages_json'), [])
+        from urllib.parse import quote
+        row['original_url'] = f'/api/cases/{quote(case_id, safe="")}/documents/{quote(document_id, safe="")}/original'
         return project_role(row)
+
+    @app.get('/api/cases/{case_id}/documents/{document_id}/original')
+    def original_document(case_id: str, document_id: str, repository: Repo):
+        """Download verified retained bytes inside current native case access."""
+        def current():
+            repository.require_result_read(case_id)
+            repository.require_case(case_id)
+            row = repository.database.fetch_one('SELECT * FROM documents WHERE id=? AND case_id=?', (document_id, case_id))
+            if not row:
+                raise KeyError('Document not found in this case')
+            if row.get('supplier_id'):
+                repository.require_supplier(case_id, row['supplier_id'])
+            return row
+        row = current()
+        try:
+            source = Path(row['storage_path'])
+            expected = app.state.documents.resolve() / case_id
+            if (source.is_symlink() or expected.is_symlink() or source.resolve().parent != expected
+                    or not source.name.startswith(document_id+'-')):
+                raise HTTPException(status_code=409, detail='The retained original is unavailable; review the source again.')
+            with source.open('rb') as stream:
+                raw = stream.read(25*1024*1024+1)
+        except (OSError, RuntimeError):
+            raise HTTPException(status_code=409, detail='The retained original is unavailable; review the source again.') from None
+        latest = current()
+        if (len(raw)>25*1024*1024 or hashlib.sha256(raw).hexdigest()!=row['sha256']
+                or any(latest[key]!=row[key] for key in ('storage_path','sha256','supplier_id','filename'))):
+            raise HTTPException(status_code=409, detail='The retained original changed; review the source again.')
+        filename = re.sub(r'[^A-Za-z0-9._-]+','-', row['filename']).strip('-') or 'original'
+        return Response(raw, media_type='application/octet-stream', headers={
+            'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff',
+            'Content-Disposition':f'attachment; filename="{filename}"'})
 
     @app.post("/api/cases/{case_id}/agents/{agent}/conversation")
     def agent_conversation(request: Request, case_id: str, agent: AgentSelector, payload: AgentConversationInput, repository: Repo, workflow: Flow):

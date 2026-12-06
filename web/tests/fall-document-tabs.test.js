@@ -1,0 +1,170 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {projectEntryPath} from '../src/ai-project/navigation.js';
+import {projectDocumentHash,projectDocumentSelection} from '../src/ai-project/project-document-navigation.js';
+import {loadTileOrder,tileOrderKey} from '../src/ai-project/tile-order.js';
+import {mountProjectDocuments} from '../src/ai-project/project-document-views.js';
+import {validateHandoff,handoffSection,handoffLink,handoffSectionNavigation,handoffSectionTarget,mountProfessorHandoff} from '../src/ai-project/handoff-view.js';
+
+const root=new URL('../../',import.meta.url),read=name=>readFileSync(new URL(name,root),'utf8');
+const tick=()=>new Promise(resolve=>setImmediate(resolve));
+const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
+
+function mounts(options={}) {
+  const elements=()=>({setAttribute(){},addEventListener(type,fn){this[type]=fn;}});
+  const owner={createElement:elements};
+  const review={ownerDocument:owner,replaceChildren(...nodes){this.nodes=nodes;}};
+  const handoff={ownerDocument:owner,replaceChildren(...nodes){this.nodes=nodes;}};
+  const root={querySelector:key=>key.includes('software-review')?review:handoff};
+  const reads=[],events=[],readers=[];let params=new URLSearchParams();
+  const loader=async(host,settings)=>{
+    reads.push({host,settings});
+    if(options.load)return options.load(host,settings);
+    const reader={select:value=>events.push(['select',value]),setActive:value=>events.push(['active',value]),focus:()=>events.push(['focus']),destroy:()=>events.push(['destroy'])};
+    readers.push(reader);return reader;
+  };
+  const controller=mountProjectDocuments(root,{readParams:()=>params,onNavigate:hash=>events.push(['navigate',hash]),mountReview:loader,mountHandoff:loader});
+  return {controller,review,handoff,reads,events,readers,setParams:value=>{params=new URLSearchParams(value);}};
+}
+
+test('Fall document hashes preserve the exact topic/section and safe return destination',()=>{
+  const review=projectDocumentHash('software-review','d20-source & scope');
+  assert.equal(new URLSearchParams(review.slice(1)).get('topic'),'d20-source & scope');
+  assert.equal(projectDocumentSelection('software-review',new URLSearchParams(review.slice(1))),'d20-source & scope');
+  const handoff=projectDocumentHash('professor-handoff','developer-checks');
+  assert.equal(new URLSearchParams(handoff.slice(1)).get('section'),'developer-checks');
+  assert.equal(projectDocumentSelection('professor-handoff',new URLSearchParams(review.slice(1))),'install');
+  assert.throws(()=>projectDocumentHash('external','https://example.com'),/Unknown/);
+  assert.equal(new URL(projectEntryPath('https://example.com'),'http://saqr.local').searchParams.get('return'),'/?view=desk');
+});
+
+test('older custom tile order retains every relative choice and assignment group when the peers arrive',()=>{
+  const defaults=['implementation','agents','course-map','software-review','professor-handoff','nlp-proposal','assignment-2','assignment-3'];
+  const assignments=['nlp-proposal','assignment-2','assignment-3'];
+  const values=new Map([[tileOrderKey,JSON.stringify(['assignment-3','course-map','agents','assignment-2','implementation','nlp-proposal'])],['other-choice','kept']]);
+  assert.deepEqual(loadTileOrder(defaults,{getItem:key=>values.get(key)},assignments),['course-map','agents','implementation','software-review','professor-handoff','assignment-3','assignment-2','nlp-proposal']);
+  assert.equal(values.get('other-choice'),'kept');
+  assert.equal(values.size,2,'Reading a layout creates no preference write');
+});
+
+test('both native peers are real labelled panels while old assignments and source routes remain',()=>{
+  const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
+  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
+  const workspace=context.window.MAAI_PROJECT_WORKSPACE;
+  for(const section of ['software-review','professor-handoff']) {
+    assert.equal(workspace.sectionId(section),section);
+    const html=workspace.render({standalone:true,section,tileRail:true});
+    const rail=html.match(/<aside class="project-tile-rail">([\s\S]+?)<\/aside>/)[1];
+    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','agents','course-map','software-review','professor-handoff']);
+    assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*aria-labelledby="sourcing-tab-'+section+'"[^>]*(?<! hidden)>'));
+    assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
+    for(const id of ['nlp-proposal','assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));
+    assert.equal(workspace.assignmentDownload(section),null);
+  }
+  for(const id of ['implementation','agents','course-map','nlp-proposal','assignment-2','assignment-3','academic','production-proposal','inference-autopilot'])assert.equal(workspace.sectionId(id),id);
+});
+
+test('the existing keyboard tab handler navigates all five primary peers including Home/End',()=>{
+  const source=read('web/src/ai-project/project-workspace.js');
+  const start=source.indexOf("    tabEvents.addEventListener('keydown',event=>{");
+  const end=source.indexOf("    tabEvents.addEventListener('click'",start);
+  const ids=['implementation','agents','course-map','software-review','professor-handoff'],selected=[];let handler;
+  const list={getAttribute:()=> 'horizontal',querySelectorAll:()=>ids.map(id=>({dataset:{sourcingTab:id}}))};
+  const context=vm.createContext({tabEvents:{addEventListener:(type,fn)=>{handler=fn;}},select:id=>selected.push(id)});
+  vm.runInContext(source.slice(start,end),context);
+  function key(id,value){let prevented=false;const tab={dataset:{sourcingTab:id},closest:()=>list};handler({key:value,target:{closest:()=>tab},preventDefault:()=>{prevented=true;}});return prevented;}
+  assert.ok(key('course-map','ArrowRight'));assert.ok(key('software-review','ArrowRight'));assert.ok(key('professor-handoff','Home'));assert.ok(key('implementation','End'));
+  assert.deepEqual(selected,['software-review','professor-handoff','implementation','professor-handoff']);
+  assert.equal(key('agents','Enter'),false);
+});
+
+test('static readers mount lazily, restore exact selections and deactivate on another tab',async()=>{
+  const app=mounts();app.setParams('project=software-review&topic=decision-20');
+  await app.controller.activate('implementation');assert.equal(app.reads.length,0);
+  await app.controller.activate('software-review');assert.equal(app.reads.length,1);assert.equal(app.reads[0].settings.topic,'decision-20');
+  app.reads[0].settings.onNavigate('d20-source');
+  assert.equal(app.events.at(-1)[1],projectDocumentHash('software-review','d20-source'));
+  app.setParams('project=course-map');await app.controller.activate('course-map');
+  assert.deepEqual(app.events.at(-1),['active',false]);
+  app.reads[0].settings.onNavigate('remaining');assert.notEqual(app.events.at(-1)[0],'navigate');
+  await app.controller.activate('software-review');assert.equal(app.reads.length,1);
+  assert.equal(app.controller.route('software-review'),projectDocumentHash('software-review','remaining'));
+  app.controller.destroy();await app.controller.activate('professor-handoff');assert.equal(app.reads.length,1);
+});
+
+test('switching away aborts a pending document and a late successful reader is destroyed without focus',async()=>{
+  const pending=deferred(),events=[];
+  const app=mounts({load:()=>pending.promise});
+  const opening=app.controller.activate('software-review');await tick();
+  await app.controller.activate('agents');assert.ok(app.reads[0].settings.signal.aborted);
+  pending.resolve({select:()=>events.push('select'),setActive:()=>events.push('active'),focus:()=>events.push('focus'),destroy:()=>events.push('destroy')});
+  await opening;assert.deepEqual(events,['destroy']);
+});
+
+test('destroy aborts pending document work and cannot publish a later reader',async()=>{
+  const pending=deferred(),events=[],app=mounts({load:()=>pending.promise});
+  const opening=app.controller.activate('professor-handoff');await tick();app.controller.destroy();
+  assert.ok(app.reads[0].settings.signal.aborted);
+  pending.resolve({destroy:()=>events.push('destroy')});await opening;assert.deepEqual(events,['destroy']);
+});
+
+test('a failed static mount offers an explicit retry without a hidden second request',async()=>{
+  let count=0;const app=mounts({load:async()=>{++count;throw new Error('Source unavailable');}});
+  await app.controller.activate('professor-handoff');assert.equal(count,1);
+  assert.equal(app.handoff.nodes[0].textContent,'Source unavailable');
+  app.handoff.nodes[1].click();await tick();assert.equal(count,2);
+});
+
+test('handoff keyboard navigation is bounded and never changes a supplier or case selection',()=>{
+  const ids=['install','demonstrate','ai-setup','evidence','developer-checks'];
+  assert.deepEqual(handoffSectionNavigation(ids,'ai-setup'),{index:2,previous:'demonstrate',next:'evidence'});
+  assert.equal(handoffSectionTarget(ids,'install','ArrowLeft'),null);
+  assert.equal(handoffSectionTarget(ids,'developer-checks','ArrowRight'),null);
+  assert.equal(handoffSectionTarget(ids,'ai-setup','Home'),'install');
+  assert.equal(handoffSectionTarget(ids,'ai-setup','End'),'developer-checks');
+  assert.equal(handoffSectionTarget(ids,'ai-setup','ArrowRight'),'evidence');
+  assert.equal(handoffSectionTarget(ids,'ai-setup','Enter'),null);
+  assert.equal(handoffSectionNavigation(ids,'not-a-section'),null);
+});
+
+test('handoff links retain original same-origin documentation authority and reject executable URLs',()=>{
+  assert.equal(handoffLink('README.txt','http://saqr.local'),'http://saqr.local/api/documentation/docs/handoff/README.txt');
+  assert.equal(handoffLink('../reference/status/index.html','http://saqr.local'),'http://saqr.local/api/documentation/docs/reference/status/index.html');
+  assert.equal(handoffLink('https://docs.astral.sh/uv/','http://saqr.local'),'https://docs.astral.sh/uv/');
+  for(const value of ['javascript:alert(1)','data:text/html,unsafe','file:///private/source'])assert.throws(()=>handoffLink(value,'http://saqr.local'),/unsupported/);
+});
+
+test('unavailable handoff assets fail before publishing and request only static files',async()=>{
+  const prior=globalThis.fetch,calls=[];globalThis.fetch=async(url,options)=>{calls.push({url:String(url),options});return {ok:false};};
+  try {
+    await assert.rejects(mountProfessorHandoff({ownerDocument:{defaultView:{}}}),/could not be loaded/);
+    assert.equal(calls.length,2);assert.ok(calls.every(({url,options})=>!url.includes('/api/')&&options.credentials==='omit'&&options.cache==='no-store'&&!options.method));
+  } finally {globalThis.fetch=prior;}
+});
+
+test('incomplete or duplicate handoff sections cannot be treated as a complete source',()=>{
+  const base={schema_version:'handoff-reader-v2',source_path:'docs/handoff/index.html',source_sha256:'a'.repeat(64),guide_sha256:'b'.repeat(64),introduction_html:'',resources_html:'',preface:'',sections:[{id:'install',label:'Install',heading:'1. INSTALL',text:'1. INSTALL\nExact source',blocks:[{type:'prose',text:'Exact source'}]}]};
+  assert.equal(validateHandoff(base),base);
+  for(const changed of [{...base,sections:[]},{...base,source_path:'private/source'},{...base,sections:[...base.sections,...base.sections]},{...base,sections:[{...base.sections[0],id:null}]},{...base,sections:[{...base.sections[0],text:'Missing source heading'}]}])assert.throws(()=>validateHandoff(changed),/incomplete/);
+});
+
+
+test('handoff stages render one original heading, reflowing prose and literal command text nodes',()=>{
+  const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);},set innerHTML(value){throw new Error('Source text became active markup');}})};
+  const prose='Literal <script>unsafe()</script>\nsource line.\n\n',command='printf \"<value>\"\nsecond-command --literal\n';
+  const section=handoffSection(owner,{id:'install',heading:'1. EXACT ORIGINAL HEADING',blocks:[{type:'prose',text:prose},{type:'command',text:command}]});
+  assert.equal(section.children[0].tag,'h2');assert.equal(section.children[0].textContent,'1. EXACT ORIGINAL HEADING');
+  const body=section.children[1];assert.equal(body.children[0].tag,'p');assert.equal(body.children[0].textContent,prose);
+  assert.equal(body.children[1].tag,'pre');assert.equal(body.children[1].children[0].tag,'code');assert.equal(body.children[1].children[0].textContent,command);
+  assert.equal(section.children.filter(item=>item.tag==='h2').length,1);
+});
+
+test('unsupported source markup is rejected before any handoff reader is published',async()=>{
+  const prior=globalThis.fetch;
+  const payload={schema_version:'handoff-reader-v2',source_path:'docs/handoff/index.html',source_sha256:'a'.repeat(64),guide_sha256:'b'.repeat(64),introduction_html:'<script>unsafe()</script>',resources_html:'',preface:'',sections:[{id:'install',label:'Install',heading:'1. INSTALL',text:'1. INSTALL\nExact source',blocks:[{type:'prose',text:'Exact source'}]}]};
+  const host={ownerDocument:{defaultView:{location:{origin:'http://saqr.local'}},createElement:()=>({content:{querySelectorAll:()=>[{tagName:'SCRIPT',attributes:[]}]}})},attachShadow(){throw new Error('Incomplete source was published');}};
+  globalThis.fetch=async()=>({ok:true,json:async()=>payload,text:async()=>''});
+  try{await assert.rejects(mountProfessorHandoff(host),/unsupported document markup/);}finally{globalThis.fetch=prior;}
+});
