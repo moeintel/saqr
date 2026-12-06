@@ -158,16 +158,16 @@
       "description": "The target is specified, but the checked evidence does not establish its qualified deployment."
     },
     "active-built": {
-      "label": "MERGED · BUILT",
-      "description": "The bounded implementation is present in merged main. Dated earlier activation and development results remain historical; fresh software checks cover the current source. No independent quality, financial authority or production-readiness claim follows."
+      "label": "BUILT",
+      "description": "The bounded implementation is present. The current status separately records exact checks, merge and activation. This is not independent quality, financial authority or deployment acceptance."
     },
     "active-fix": {
-      "label": "FIXED · MERGED",
-      "description": "The bounded implementation is present in merged main. Dated earlier activation and development results remain historical; fresh software checks cover the current source. No independent quality, financial authority or production-readiness claim follows."
+      "label": "SOURCE FIX PRESENT",
+      "description": "The bounded source fix is present. Exact-source tests, native results, merge and activation are separately recorded; this stamp does not qualify arbitrary documents or target hosts."
     },
     "quality-open": {
-      "label": "BUILT · ACCURACY UNPROVEN",
-      "description": "The bounded workflow, software checks and known-source audit are complete; the implementation is merged and active in the normal local app. This edition records the evidence. Precision and usefulness cautions remain, and unfamiliar-source accuracy is unproven."
+      "label": "BUILT · QUALITY UNPROVEN",
+      "description": "The workflow is implemented, while reliable understanding and usefulness remain unproven. The current status records exact software/native findings and any merge/activation; correct references alone are not semantic accuracy."
     },
     "excluded": {
       "label": "HISTORICAL SCOPE",
@@ -699,7 +699,7 @@
       "group": "capture",
       "capability": "Read supplier documents",
       "verdict": "active-fix",
-      "verdict_meaning": "The bounded source-reading repairs are merged. Software and actual-app checks were recorded on 1 December; this source audit makes no new live-health or independent accuracy claim. Historical attempts remain preserved.",
+      "verdict_meaning": "Document-reading code and source-review controls are implemented. Frozen software checks passed; the live OCR case was withheld, and its private draft still had a wrong-item association. General mixed-image/drawing accuracy and exact-image qualification remain open.",
       "locked_bullets": [
         "Status: ADD IF MISSING (original lock)",
         "pdfplumber",
@@ -708,18 +708,21 @@
       ],
       "code_bullets": [
         "pdfplumber / Docling: No direct application usage found",
-        "pypdf replacement: Yes · retained",
-        "Local Tesseract / PDFium OCR: Yes · optional",
-        "Current complete original/text review before OCR money: Required",
-        "Arbitrary / mixed scans / handwriting: Not qualified"
+        "pypdf replacement: Implemented · retained",
+        "Optional local PDFium/Tesseract: Implemented · pinned local prerequisites required",
+        "Offer Model Service input: Retained page text, row/cell layout and OCR metadata serialized as prompt text; no direct image payload",
+        "Explicit finite image-page selection and original download: Implemented",
+        "Reading-metadata/source guards and fresh original review: Required",
+        "General mixed-image/drawing/handwriting accuracy: Not qualified",
+        "Direct image/drawing model inference: Not wired in this offer path or demonstrated"
       ],
       "proposal_bullets": [
         "v0.10 document reading: Described",
         "v0.10 pdfplumber / Docling / pypdf: Not named",
         "3 Dec status successor: Bounded English OCR; Tesseract / PDFium named"
       ],
-      "difference": "The named pdfplumber/Docling runtime is replaced by retained pypdf and optional local PDFium/Tesseract. Bounded English image-only scans are supported; arbitrary layouts, mixed pages and handwriting remain unqualified.",
-      "impact": "Supported PDFs and scans can enter buyer review. Incorrect or unsupported text still needs a readable source; it cannot safely supply a price or condition for a buying decision.",
+      "difference": "The named pdfplumber/Docling runtime is replaced by retained pypdf and optional local PDFium/Tesseract. Supported scans and explicitly selected image-bearing PDF pages can receive a new reading. General mixed-image, drawing and handwriting completeness remain unqualified. This offer path sends extracted text/layout/OCR metadata as prompt text, not images to the model.",
+      "impact": "A readable text layer can hide an exclusion or interleave item text. Attaching a caveat to the wrong product can mislead the buying comparison or supplier questions. Complete original review is required; missing machine text and a nearby label do not establish absence or item identity. Bounded local OCR is not proof of reliable visual or drawing understanding.",
       "source_record": {
         "number": 6,
         "capability": "Read supplier documents",
@@ -846,8 +849,8 @@
       "plan": {
         "number": 6,
         "kind": "keep",
-        "title": "Fixed · bounded local scan reading",
-        "action": "Install/check local OCR when needed. Review every original page and selected text segment. Use a readable successor source when text is wrong or unsupported; do not claim universal OCR."
+        "title": "Next · review the complete original and selected reading",
+        "action": "Use supported local OCR or explicit image-page selection when needed. Inspect complete originals, alternatives and item associations; obtain a readable successor where needed. Old readings stay saved, and a new reading requires explicit upload, review and source selection."
       },
       "locked_gap_kind": "accepted-choice"
     },
@@ -1971,27 +1974,27 @@
       "group": "engage",
       "capability": "Understand supplier replies",
       "verdict": "quality-open",
-      "verdict_meaning": "The bounded workflow, software checks and known-source audit are complete; the implementation is merged and active in the normal local app. This edition records the evidence. Precision and usefulness cautions remain, and unfamiliar-source accuracy is unproven.",
+      "verdict_meaning": "Seven reply types and buyer review are implemented. The earlier bounded multiline save remains dated evidence. This fresh round delivered labelled fallback after a decline timeout; two replies and the actual current AI counteroffer save were not tested. Unknown usage remains held and unfamiliar-reply accuracy is unproven.",
       "locked_bullets": [
         "Status: STRENGTHEN (original lock)",
         "LLM / structured intent extraction",
         "Clarifications / counteroffers / revised terms"
       ],
       "code_bullets": [
-        "Seven structured reply types and copied buyer requests: Implemented",
-        "Neutral copied prerequisites: Source implemented · no assigned provider or satisfaction inferred",
-        "Other uncategorized literal source blocks: Retained · not semantic completeness",
-        "Current saved-reply admission / original-permit final-save checks: Retained",
-        "Known replies: 3/3 kinds and 10/10 literal lines retained · no wrong-direction questions",
-        "Local implementation: Merged and active · independent unseen reply accuracy not established"
+        "Seven structured reply types and requests addressed to the buyer: Implemented",
+        "Neutral copied prerequisites and uncategorized literal context: Retained · no responsibility or satisfaction inferred",
+        "Exact pending saved-reply admission and original-permit final-save checks: Retained",
+        "Copied multiline source passages: Preserved in form/payload; one native save checked with financial HOLD",
+        "Fresh reply outcomes: Decline timed out into labelled local fallback; clarification/counteroffer and actual AI save untested",
+        "Independent unfamiliar-reply accuracy and supplier outcomes: Not established"
       ],
       "proposal_bullets": [
-        "Preserved v0.10 reply interpretation: Described",
-        "6 Dec v1: Exact prior known-development results remain historical",
-        "6 Dec v2: Neutral prerequisites and retained literal context implemented; known-source checks complete; independent accuracy unproven"
+        "Preserved v0.10 reply interpretation and frozen methods: Unchanged",
+        "Previous v1/v2 known-development findings: Exact dated history",
+        "Current v3 software, verification and remaining work: Separate companion; no independent result implied"
       ],
-      "difference": "The planned reply-reading workflow is built. It separates requests to the buyer, questions for the supplier and stated prerequisites. Reliable understanding of unfamiliar replies is not yet proven.",
-      "impact": "Quoted text helps the buyer spot work that needs attention. It does not make the terms accepted or assign responsibility for the drawing.",
+      "difference": "Reply review is built: it separates requests to the buyer, supplier questions and copied prerequisites. Reliable understanding of unfamiliar replies remains unproven.",
+      "impact": "Quoted context helps the buyer see what needs attention. It does not accept terms, assign drawing responsibility or prove a prerequisite is satisfied.",
       "source_record": {
         "number": 17,
         "capability": "Understand supplier replies",
@@ -2089,7 +2092,7 @@
         "number": 17,
         "kind": "verify",
         "title": "Next · record verified facts and keep open questions",
-        "action": "Review the complete reply, record verified facts and keep unconfirmed drawing responsibility or satisfaction as open questions. Independent unseen reply testing is still required."
+        "action": "Review the complete reply, record supported facts and keep unconfirmed responsibility or satisfaction open. Use separately approved genuine independent review before claiming reliable understanding."
       },
       "locked_gap_kind": "quality-open"
     },
@@ -2449,29 +2452,30 @@
       "group": "commercial",
       "capability": "Understand quotations",
       "verdict": "quality-open",
-      "verdict_meaning": "The bounded workflow, software checks and known-source audit are complete; the implementation is merged and active in the normal local app. This edition records the evidence. Precision and usefulness cautions remain, and unfamiliar-source accuracy is unproven.",
+      "verdict_meaning": "The implemented question-batch control passed frozen software checks. The live comparison closed partial: two useful PDF questions, an OCR-withheld batch with an unreliable private draft, and a reply timeout. Automatic acceptance does not guarantee correctness or usefulness; independent unseen quality is unproven.",
       "locked_bullets": [
         "Status: STRENGTHEN (original lock)",
         "LLM and Pydantic",
         "Prices, tax, delivery, warranty, exclusions"
       ],
       "code_bullets": [
-        "Explicit financial facts and HOLD: Retained",
-        "Known native page16 +VAT: Retained · no inferred tax charge",
-        "Known PDF comparison: Three paired financial outputs match except questions · not exhaustive original facts",
-        "Questions and source links: 12 questions/27 citations displayed exactly · precision and usefulness cautions remain",
-        "Current date and existing table groups: Implemented within the same Model Service question branch",
-        "Older AI table-question recording guard: Implemented · history and recorded-request compatibility retained",
-        "Final checks: 5,198 backend passes / 2 skips; 1,503 frontend/check/build; 40 publication checks · merged/local app active",
-        "General OCR/currency accuracy and independent unseen quality: Not established"
+        "Code-checked explicit financial facts and HOLD: Retained",
+        "Selected image-page reading and complete original/text review: Implemented; general OCR or direct image understanding not qualified",
+        "Current date, table context and exact supporting citations: Retained in the same Model Service",
+        "Question batch check: Implemented code checks every proposed question against the complete supplied source",
+        "Cited OCR alternatives or unsuccessful question check: Whole batch withheld; buyer explicitly chooses any new review",
+        "Dispatched question check: One additional separately accounted call; no automatic retry",
+        "Original generation/check permits and current source: Rechecked before publication and final recording",
+        "Question correctness, usefulness, visual meaning and independent human quality: Not guaranteed or established",
+        "Frozen software checks: Passed; live comparison partial; unknown usage retained; merge/activation pending"
       ],
       "proposal_bullets": [
-        "Preserved v0.10 quotation interpretation / frozen study: Unchanged",
-        "6 Dec v1: Prior OCR/citation findings and 12-call results remain historical",
-        "6 Dec v2: OCR/VAT and supporting citations checked; merged and locally active; question-quality and independent-accuracy limits remain"
+        "Preserved v0.10 quotation intent and academic methods: Unchanged",
+        "Earlier known-source rounds, costs and cautions: Retained as exact history",
+        "Current v3 companion: Built behavior, exact verification and seven remaining groups; no universal quality claim"
       ],
-      "difference": "The planned quotation workflow is built for supported formats: code reads explicit price tables and AI drafts questions with source links. Reliable understanding of unfamiliar quotations is still unproven. Mixed text/image pages and drawings need original review.",
-      "impact": "A missed tax note, changed payment trigger or compressed condition can change the buying decision. Source links alone do not prove a question is correct, so unresolved offers stay on hold.",
+      "difference": "Quotation review and code-checked tables are built. The candidate adds a complete-source automatic check for proposed questions, withholds a batch that does not pass, and leaves any new review to the buyer. This can require two model calls and does not meet the original proposed one-request product-evaluation gate. Reliable understanding of unfamiliar quotations, mixed-image pages and drawings remains unproven.",
+      "impact": "A wrong item association, lost qualifier or redundant question can mislead a buying comparison despite an exact citation. The additional check adds cost and can leave no AI question batch to show; it does not change prices, financial eligibility, HOLD or buyer authority.",
       "source_record": {
         "number": 20,
         "capability": "Understand quotations",
@@ -2578,8 +2582,8 @@
       "plan": {
         "number": 20,
         "kind": "verify",
-        "title": "Next · address wording limits and test unfamiliar offers",
-        "action": "Review the stated payment and schedule cautions against the originals; avoid low-value questions. Obtain a readable source where content is missing. Separately authorize independent unseen testing. Keep unclear costs and conditions unresolved."
+        "title": "Next · verify the current control, then measure buying value",
+        "action": "Retain the closed partial round, failed/withheld outcomes, all charges and the positive unknown hold. Obtain genuine exact provider-completion evidence before any native reconciliation or separately approved continuation. Review complete originals and keep ambiguous facts open. Separately approve genuine human review and a competent library-only baseline under unchanged proposed resource/quality gates before any unseen pilot or main study."
       },
       "locked_gap_kind": "quality-open"
     },
@@ -2911,29 +2915,27 @@
       "group": "commercial",
       "capability": "Recommend a decision package",
       "verdict": "in-place",
-      "verdict_meaning": "Bounded implementation is present and accepted. Exact proposal naming may be less specific; this is not an independent quality PASS.",
+      "verdict_meaning": "Decision-package software is implemented. Current candidate merge, activation and exact delivered archive verification remain pending; earlier evidence keeps its own date. No independent buying-value result follows.",
       "locked_bullets": [
         "Status: KEEP / REFINE (original lock)",
         "LLM explanation",
         "Verified comparison / unknowns"
       ],
       "code_bullets": [
-        "Optional LLM explanation: Yes · existing Model Service",
-        "Verified comparison / unknowns: Yes",
-        "Buyer decision authority: Yes",
-        "Extracted merged package / native demo: Checked 3 Dec",
-        "Real purchasing benefit: Not established",
-        "3 Dec normal app source: Merged main 6f87fc85",
-        "3 Dec saved cases / permissions / deadlines / usage: Preserved",
-        "5 Dec macOS handoff: exact source archive, fresh install and native demo checked locally"
+        "Optional LLM explanation: Implemented through shared Model Service",
+        "Code-checked comparison, source links and explicit unknowns: Implemented",
+        "Buyer decision authority and explicit unknowns/HOLD: Retained",
+        "Earlier source/archive/preparer-Mac checks: Dated history, not current-package proof",
+        "Current merge/activation/handoff identity: See current status and archive’s external receipts",
+        "Professor receiving Mac and independent purchasing benefit: Not established"
       ],
       "proposal_bullets": [
         "v0.10 supported/incomplete result and buyer authority: Described",
         "3 Dec status successor: Fictional demo; external AI disabled",
         "Real purchasing benefit / savings: Not established"
       ],
-      "difference": "The full source handoff is prepared and its clean macOS install, native comparison and offer-review flow are checked locally. The professor’s separate Mac is still unverified. Existing buyer restrictions, real AI/service setup and independent buying-benefit evidence remain separate open work.",
-      "impact": "The professor can inspect and run the delivered fictional software without receiving private cases or credentials. The saved supported offer is AED 83,200; the new PDF draft keeps source-review holds. Local functional success does not prove AI accuracy, a real saving or readiness on the receiving Mac.",
+      "difference": "Decision-package software is built. Earlier exact source archives and preparer-Mac checks retain their dates; the current release/activation/handoff has its own evidence. The professor’s receiving Mac, real service setup and independent buying benefit remain separate gates.",
+      "impact": "A supported package can help the buyer review a decision, but an older install/demo receipt does not qualify a new archive or a different machine. The buyer retains commitments and unresolved evidence.",
       "source_record": {
         "number": 24,
         "capability": "Recommend a decision package",
@@ -3051,8 +3053,8 @@
       "plan": {
         "number": 24,
         "kind": "verify",
-        "title": "P1 · run the prepared package on the receiving Mac",
-        "action": "Use the exact archive and its PACKAGE.json/verification receipt, run doctor and repeat the macOS walkthrough. Confirm whether an external AI demonstration is required and configure it through existing native permissions only. Preserve the disclosed evidence gaps and buyer authority."
+        "title": "Next · verify the exact delivered package on its receiving machine",
+        "action": "Use the archive identified by its accompanying PACKAGE.json and install/demo receipt, run doctor and repeat the native walkthrough. Keep source, implementation activation and archive identities separate. Qualify external AI/services only through current permissions; disclose independent-quality and full-project gaps."
       },
       "locked_gap_kind": "match"
     },

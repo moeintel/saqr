@@ -119,7 +119,7 @@ def quotation_validity(quote, *, as_of=None):
         status, reason = 'unresolved', 'Recorded and supplier-stated validity dates conflict; confirm current terms'
     else:
         status = 'valid' if boundaries else 'unspecified'
-        reason = 'Current explicit quotation validity' if boundaries else 'No validity term is stated'
+        reason = 'Current explicit quotation validity' if boundaries else 'No supported quotation expiry has been verified; review the retained source terms.'
     return {'status': status, 'reason': reason,
             'effective_valid_until': effective.isoformat() if effective else None,
             'sources': sources}

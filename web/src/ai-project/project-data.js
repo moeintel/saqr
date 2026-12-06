@@ -14,7 +14,7 @@ window.MAAI_PROJECTS = {
       "deliverable": "One PDF: 1–2 main proposal pages in Times New Roman with justified body text, plus an optional references page; use the five required sections in the stated order.",
       "deadline": "30 September 2026 · 15:59 LMS time",
       "deadlineAt": "2026-09-30T15:59:00",
-      "status": "Working proposal adopted 24 October 2026; submission and faculty acceptance unconfirmed.",
+      "status": "Working proposal first adopted 24 October 2026; R6 Scholar robot-arm / Abu Dhabi scope successor adopted 17 November 2026. Submission and faculty acceptance remain unconfirmed.",
       "next": "Confirm permitted data, independent review, exact served revision and a finite capture allowance before real study execution.",
       "href": "/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md",
       "official": "/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md",

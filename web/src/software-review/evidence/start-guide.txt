@@ -10,14 +10,21 @@ Extract into a new folder. Keep HANDOFF_MANIFEST.json at the extracted Saqr root
 This is the full source distribution: application, locked reference assets, tests,
 configuration examples and guides. Install its dependencies before first use.
 
-The 6 December v2 status companion records the three-gap source follow-up,
-seven remaining groups and 17 delivery/evaluation areas. Read it with the preserved v0.10 / Architecture r1
-proposal. The proposal-and-current-status ZIP is a reading package containing the exact
-existing PDF plus companion; use the separate full source archive for installation.
-The repairs, final software checks and actual-app known-source comparison/audit are complete.
-Question precision/usefulness and mixed-image/drawing limits remain explicit.
-Merged implementation and local activation verified; this edition records the evidence. The separately identified handoff package records its own install/demo verification. Independent accuracy remains unproven. Earlier install/results
-retain their own source receipts. This creates no new PDF, manuscript revision, research result or permission.
+The 6 December v3 status content is adopted and its reading package generated.
+Frozen software checks passed: 5,386 backend tests with two inapplicable skips,
+and all 1,533 frontend tests, syntax checks and build. The live round used four
+AI UI preparations and six initial provider dispatches, without retry. Two PDF
+questions were useful in bounded assistant review; one OCR batch was withheld
+and a reply timed out into labelled local fallback. Two replies and the actual
+current AI counteroffer save were not tested. Known charges and a positive
+unknown hold remain; native completion evidence blocks continuation.
+Merge, normal-app activation and exact final handoff verification remain pending.
+The v2 predecessor and earlier checks keep their own dates and source scope.
+The paired proposal/status ZIP is for reading, not software installation.
+The separate full software archive and its external PACKAGE/install-demo receipts
+own delivery identity. Receiving-Mac and independent unseen human quality remain
+unverified. The extra development call does not revise the proposed one-request,
+60-second, AED 0.10 product gate. All seven groups and 17 areas remain visible.
 
 Prerequisites: uv; Python >=3.12 whose actual SQLite binding is >=3.51.3 with FTS5.
 Node/npm and Git are needed only for the optional full software checks below.
@@ -68,8 +75,8 @@ D. Optional failure example: use fictional-quotation.txt. A plain-text table has
    column geometry, so this fallback returns zero priced rows and HOLD. This is a
    disclosed format limit, not successful extraction. Start a new review and confirm
    deliberately before changing retained inputs; earlier attempts stay in history.
-E. Open Software review above Capstone. Read Purpose & evidence and Before submission.
-   Visit Fall 2026 Project for the preserved proposal and 6 December v2 status companion.
+E. In Fall 2026 Project, open Software Review. Read Purpose & evidence and Before submission.
+   Visit Fall 2026 Project for the preserved proposal and 6 December v3 status companion.
    New documents/revisions stale earlier comparisons; refresh and complete current source
    review before relying on them. A newly read draft need not be decision-ready.
 

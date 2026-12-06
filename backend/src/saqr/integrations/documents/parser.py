@@ -111,15 +111,46 @@ def extract_text(path: str | Path, media_type: str) -> str:
     raise UnsupportedDocument(f"Unsupported document type: {media_type or suffix}")
 
 
-def extract_pages(path: str | Path, media_type: str) -> list[dict]:
+def parse_image_pages(value: str) -> tuple[int, ...]:
+    """Decode an explicit finite list of one-based PDF pages to read as images."""
+    from .ocr import MAX_OCR_PAGES
+    if not isinstance(value, str):
+        raise UnsupportedDocument('Image page selection must be a comma-separated list of page numbers')
+    if not value.strip():
+        return ()
+    parts = [part.strip() for part in value.split(',')]
+    if len(parts) > MAX_OCR_PAGES or any(not re.fullmatch(r'[1-9][0-9]*', part) for part in parts):
+        raise UnsupportedDocument('Select at most twenty distinct positive PDF page numbers')
+    try:
+        pages = tuple(int(part) for part in parts)
+    except ValueError as exc:
+        raise UnsupportedDocument('Image page selection contains an invalid page number') from exc
+    if len(set(pages)) != len(pages):
+        raise UnsupportedDocument('Image page selection contains duplicate page numbers')
+    return pages
+
+
+def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, ...] = ()) -> list[dict]:
     """Retain visible PDF table rows and page locations without flattening groups."""
     file_path = Path(path)
-    if file_path.suffix.lower() == ".pdf" or media_type == "application/pdf":
+    from .ocr import MAX_OCR_PAGES
+    if (not isinstance(image_pages, (tuple, list)) or len(image_pages) > MAX_OCR_PAGES
+            or any(type(number) is not int or number < 1 for number in image_pages)
+            or len(set(image_pages)) != len(image_pages)):
+        raise UnsupportedDocument('Select at most twenty distinct positive PDF page numbers')
+    selected_pages = set(image_pages)
+    is_pdf = file_path.suffix.lower() == ".pdf" or media_type == "application/pdf"
+    if selected_pages and not is_pdf:
+        raise UnsupportedDocument('Image page selection is supported only for PDF documents')
+    if is_pdf:
         from time import monotonic
         from .ocr import OCR_SECONDS, image_resource, read_page
         ocr_budget={'pages':0,'pixels':0,'deadline':monotonic()+OCR_SECONDS}
+        reader = PdfReader(str(file_path))
+        if selected_pages and max(selected_pages) > len(reader.pages):
+            raise UnsupportedDocument('Image page selection is outside this PDF document')
         result = []
-        for number, page in enumerate(PdfReader(str(file_path)).pages, 1):
+        for number, page in enumerate(reader.pages, 1):
             cells = []
             identity = (1, 0, 0, 1, 0, 0)
 
@@ -225,14 +256,6 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
                 page.extract_xform_text = original_form_reader
             if form_failures:
                 raise UnsupportedDocument('A PDF form could not be completely read; source review is required')
-            if not cells and image_resource(page):
-                try:
-                    result.append(read_page(file_path,number-1,ocr_budget))
-                except UnsupportedDocument:
-                    raise
-                except Exception as exc:
-                    raise UnsupportedDocument('The complete image page could not be read locally; no partial extraction was accepted') from exc
-                continue
             rows = []
             for cell in sorted(cells, key=lambda c: (-c["y"], c["x"])):
                 row = next((r for r in rows[-2:] if abs(r["y"]-cell["y"]) < 1.8), None)
@@ -244,7 +267,25 @@ def extract_pages(path: str | Path, media_type: str) -> list[dict]:
                 row["cells"].sort(key=lambda c: c["x"])
                 row['cells']=_money_fragments(row['cells'],ordinary)
                 row["text"] = " | ".join(c["text"] for c in row["cells"])
-            result.append({"page": number, "label": f"Page {number}", "text": "\n".join(r["text"] for r in rows), "rows": rows})
+            native = {"page": number, "label": f"Page {number}", "text": "\n".join(r["text"] for r in rows), "rows": rows}
+            selected = number in selected_pages
+            has_images = image_resource(page) if not selected else False
+            if selected or (not cells and has_images):
+                try:
+                    reading = read_page(file_path, number-1, ocr_budget)
+                except UnsupportedDocument:
+                    raise
+                except Exception as exc:
+                    raise UnsupportedDocument('The complete image page could not be read locally; no partial extraction was accepted') from exc
+                if selected:
+                    reading['reading'].update(selection='explicit_page',
+                        native_text_layer={'text': native['text'], 'rows': native['rows']})
+                result.append(reading)
+            else:
+                if has_images:
+                    native['reading'] = {'method': 'native_pdf', 'image_text': 'not_read',
+                                         'original_review_required': True}
+                result.append(native)
         if ocr_budget['pages']:
             from .ocr import engine_identity
             _,identity=engine_identity(deadline=ocr_budget['deadline'])

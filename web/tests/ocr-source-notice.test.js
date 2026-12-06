@@ -22,3 +22,23 @@ test('reader disagreements are explicit source context, escaped and never extra 
 test('legacy and malformed alternative metadata do not invent disagreements',()=>{
  assert.doesNotMatch(renderDocumentSource({pages:[{reading:{alternate_readings:{}}}]}),/Reader disagreements/);
 });
+
+test('mixed pages disclose unread images and keep the chosen native layer separate',()=>{
+ const doc={filename:'mixed.pdf',original_url:'/api/cases/case_a/documents/document_b/original',extracted_text:'Image reading: 1500 mm',pages:[
+  {page:1,reading:{method:'native_pdf',image_text:'not_read',original_review_required:true}},
+  {page:2,reading:{method:'local_ocr',selection:'explicit_page',native_text_layer:{text:'Native <layer> GBP 100'}}}
+ ]};
+ const html=renderDocumentSource(doc);
+ assert.match(html,/images whose text has not been read/);
+ assert.match(html,/Download retained original file/);
+ assert.match(html,/Native text from selected pages · comparison only/);
+ assert.match(html,/not a second price list/);
+ assert.match(html,/Native &lt;layer&gt; GBP 100/);
+ assert.doesNotMatch(html,/<details|<script|Native <layer>/);
+});
+
+test('original download links stay inside the native case document boundary',()=>{
+ for(const original_url of ['javascript:alert(1)','https://outside.example/original','/private/case.db']){
+  assert.doesNotMatch(renderDocumentSource({original_url,pages:[]}),/Download retained original/);
+ }
+});

@@ -1,0 +1,1709 @@
+{
+  "edition": "source-update-r3",
+  "reviewed_on": "2026-12-06",
+  "baseline": "023eee74604645966c9115948aa8fbf453d86629",
+  "kind": "Documentation/code semantic reconciliation, not independent research or new software acceptance",
+  "stale_references_reviewed": [
+    {
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "predecessor_sha256": "c842cf39041ba83a0a1850f07681d61b2c0e0d605273e37a0842f45f622d8ef0",
+      "merged_baseline_sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+      "successor_source_sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+      "reviewed_functions": [
+        {
+          "function": "compare",
+          "line": 35
+        }
+      ],
+      "decision": "Native comparison now receives reconstructed financial context, gates ordinary quotation applicability, exact Money and mandatory lifecycle unknowns. Keep independent qualification/comparable minima and buyer authority; expand financial explanation, retain arrows."
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_ranking.py",
+      "predecessor_sha256": "ad8ffa90ce2dc6906cb57f5c0bba904fbf1a458cd23008fb4e46ab877f621b20",
+      "merged_baseline_sha256": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
+      "successor_source_sha256": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
+      "reviewed_functions": [
+        {
+          "function": "preference_scores",
+          "line": 9
+        },
+        {
+          "function": "lifecycle_cost",
+          "line": 27
+        },
+        {
+          "function": "rank",
+          "line": 71
+        },
+        {
+          "function": "rank_tender",
+          "line": 94
+        }
+      ],
+      "decision": "Reviewed current scoped lifecycle evidence and eligible same-currency scoring. Preserve formulas/tie semantics; explain that unresolved mandatory cost cannot be bypassed by ranking."
+    },
+    {
+      "path": "backend/src/saqr/agents/qualification.py",
+      "predecessor_sha256": "1d4f425d91359e170d25b7fab757eb2c442b964d92b62ba146c392c47b3646ce",
+      "merged_baseline_sha256": "6224989256d90f82e221d94936138bddd956ba934e1947cd506ea1c66c63b4a2",
+      "successor_source_sha256": "6224989256d90f82e221d94936138bddd956ba934e1947cd506ea1c66c63b4a2",
+      "reviewed_functions": [
+        {
+          "function": "evidence_gates",
+          "line": 14
+        },
+        {
+          "function": "qualification_row",
+          "line": 103
+        }
+      ],
+      "decision": "Qualification consumes bound_value with governing Money source context and rejects Money/nonfinancial mismatch. Preserve independent Supplier Intelligence tool and Unknown rather than inferred pass/exclusion."
+    },
+    {
+      "path": "backend/src/saqr/controls/provider_data.py",
+      "predecessor_sha256": "2b805b4005dd037622e36a52c3b3057d5a0c05c8fecc924fef9e9ffddf0ac680",
+      "merged_baseline_sha256": "af300324ee67e57f3e53d107ea40792a430712b4baa77dd50c304de40277adb7",
+      "successor_source_sha256": "a1964844209dbb6e050aaf1abf565f77cb8269d51af510ab00b0c7a325b7e643",
+      "reviewed_functions": [
+        {
+          "function": "source_material",
+          "line": 15
+        },
+        {
+          "function": "source_digest",
+          "line": 38
+        },
+        {
+          "function": "require",
+          "line": 274
+        }
+      ],
+      "decision": "Current Engagement processing permission binds the exact saved snapshot or verified bounded mail thread, receiver/plan/profile/current rights, instruction version and original expiry. Dialogue v3 requires fresh consent instead of reusing an older instruction scope; original grants, attempts, limits and history remain intact. Each MIME source is reconstructed before processing; attachments/manual sources inherit no thread permission."
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "predecessor_sha256": "4488e0f00fd0de04823a56c0e260a711e8dfa95e681785006336406ae5b1621c",
+      "merged_baseline_sha256": "e6b26e31fd41303e4794744b368631aa7da687f09e463641ca8f280cd3beb3c8",
+      "successor_source_sha256": "87b5ca43e944730b1cd4e8249373482d438ab6e5635b6d3b870bb26419b464fd",
+      "reviewed_functions": [
+        {
+          "function": "price_applicability_issues",
+          "line": 99
+        },
+        {
+          "function": "validate_sources",
+          "line": 535
+        },
+        {
+          "function": "extract_offer",
+          "line": 656
+        },
+        {
+          "function": "fixed_charge_amounts",
+          "line": 344
+        }
+      ],
+      "decision": "Closed source conditions/applicability and complete source validation precede exact commercial facts. Expand ordinary quotation original-source disclosure; no claim of universal quotation understanding. Proposed extraction-v2 follow-up: explicit existing output contracts and currency-symbol amount recognition, shared with the fallback; no new live result or activation. QX-01 correction: preserve a single explicit calculation base separately from a fixed charge, retain conflict rejection and complete-source/HOLD controls; no live execution or research-method change. Source-reading repair follow-up, 30 November: local candidate based on main dc42ba15; existing architecture/source/authority boundaries preserved. Updated exact source pin and function coordinates only; no frozen study or diagram change. Quotation reliability candidate, 1 December: same native pages/geometry for both methods; explicit deterministic selection and opt-in private diagnostics under existing native controls. No normal activation, independent quality result, role, diagram, proposal or frozen-study change. Candidate charge follow-up: preserve composite source clauses as Unknown/HOLD, reject false point charges and price-as-tax attribution; r18 preserves and invalidates earlier derived results. No financial or buyer-authority promotion. Post-run r19 review, 1 December: preserve native financial reconciliation while reusing exact-original verification for unvalidated diagnostics; schema-rejected JSON is ephemeral outside receipts and opt-in for private retention; aggregate/charge rows are not duplicated as products. Original paid result remains 0/3 accepted AI drafts; no new model call or quality promotion. Final freight regression: retain an existing explicit priced freight service once rather than demanding a duplicate fee; reject line/charge duplication and preserve every governing conditional clause. Offer/reply review, 1 December: exact source selection within existing extraction; buyer records saved replies; no role, financial DTO, proposal, frozen study or automatic supplier-action change. Offer/reply review, 1 December: exact source selection within existing extraction; buyer records saved replies; no role, financial DTO, proposal, frozen study or automatic supplier-action change. Offer/reply review, 1 December: exact source selection within existing extraction; buyer records saved replies; no role, financial DTO, proposal, frozen study or automatic supplier-action change.",
+      "dependency_successors": [
+        {
+          "recorded_on": "2026-12-06",
+          "previous_sha256": "7e985c86bb8442de419a54b1fd7bbb4d7663193c2f06da908530847b150c92cf",
+          "reason": "Reviewed v7 to v8 question-only successor: material unresolved decisions, zero-to-two preference/four maximum, complete qualifications and existing native_unresolved context; deterministic financial parsing remains common code."
+        }
+      ]
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "predecessor_sha256": "e4f3617a19e7169993fe38dc98a62c4442f77632e25f0b97565b136aee74aaa5",
+      "merged_baseline_sha256": "c994055c362d984ea032f4c0564d2fe61df229f014b0dfba191cdef5d6fbee5b",
+      "successor_source_sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf",
+      "reviewed_functions": [
+        {
+          "function": "model_cost_aed",
+          "line": 126
+        },
+        {
+          "function": "configured_prices",
+          "line": 132
+        },
+        {
+          "function": "request_cost",
+          "line": 141
+        },
+        {
+          "function": "complete",
+          "line": 268
+        }
+      ],
+      "decision": "Finite Engagement uses the same replaceable accounted Model Service, case budget, current provider-data permission, sealed requests and atomic outcome publication. No separate role/provider, hidden retry, zero unknown charge or deployment authority is introduced."
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "predecessor_sha256": "7f6f95a8abaf88b372931ec51abb3f718da8b2a8e6da6d41762e0455fe01275d",
+      "merged_baseline_sha256": "530b30413d7f2fbc3fc43847ed686d854177957d55240da87262bd0f3420c370",
+      "successor_source_sha256": "c6882b530d8257c4b12d2b30d674364aaa83f104abd39de6c009e070c9fc96a4",
+      "reviewed_functions": [
+        {
+          "function": "reconciled_money_document_text",
+          "line": 1708
+        },
+        {
+          "function": "retained_financial_source",
+          "line": 1739
+        },
+        {
+          "function": "money_source_context",
+          "line": 1811
+        },
+        {
+          "function": "financial_source_contexts",
+          "line": 1886
+        },
+        {
+          "function": "_context_fingerprint",
+          "line": 2420
+        },
+        {
+          "function": "verified_document_pages",
+          "line": 1832
+        }
+      ],
+      "decision": "Current same-case reply/offer/source, exact financial context and complete original verification remain authority. Added Engagement attention is a projection for buyer intervention, never a new commitment or readiness criterion. Historical financial/source invariants and immutable observations remain. OR-01 completion dependency review,5December: Reviewed the minimal diff: require_result_read gains keyword-only timeout=10 and forwards it to a fresh permission snapshot. verified_document_pages gains keyword-only read_timeout=10, forwarding only to its existing initial/final current-rights proofs. Ordinary callers retain the same10-second defaults, original-byte/page verification and finance/qualification contracts. The Research-origin helper supplies the narrower50ms bound.",
+      "dependency_successors": [
+        {
+          "recorded_on": "2026-12-06",
+          "previous_sha256": "e1c600e3f88f3d3cab874f053ab25b0c5ebe20393dfbbffd3501269cf203e55b",
+          "reason": "Reviewed r24 to r25 successor and exact selected-page/audit receipt verification before original re-reading; unread image content retains existing financial source-review gates."
+        }
+      ]
+    },
+    {
+      "path": "backend/src/saqr/storage/supplier_index.py",
+      "predecessor_sha256": "a5066804a34126e88ba2d9644de1fe4a996bd77e06245c3c16bc721d2e96d58a",
+      "merged_baseline_sha256": "b56fccd608e2ef7398c7de9f6888667e049441a16ec8b404462c54025f453c01",
+      "successor_source_sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
+      "reviewed_functions": [
+        {
+          "function": "publish",
+          "line": 108
+        },
+        {
+          "function": "search",
+          "line": 166
+        },
+        {
+          "function": "document_current",
+          "line": 203
+        }
+      ],
+      "decision": "Reviewed flat feed captures use existing source/version/currentness and complete finite-job receipts. Added market-feed bounds/inventory do not grant paid collection, infer supplier identities or bypass profile/robots/access controls."
+    },
+    {
+      "path": "backend/src/saqr/storage/working_brief.py",
+      "predecessor_sha256": "c85d220ac737567f18eca30771b466c7511bc1fae8d64c4bab612192b005410f",
+      "merged_baseline_sha256": "021f7e824c35e2dd88f3da30255e635e5545c563e41a1442adb5f310c6aae0c8",
+      "successor_source_sha256": "021f7e824c35e2dd88f3da30255e635e5545c563e41a1442adb5f310c6aae0c8",
+      "reviewed_functions": [
+        {
+          "function": "purchase_budget_aed",
+          "line": 96
+        },
+        {
+          "function": "_sources",
+          "line": 304
+        },
+        {
+          "function": "_confirmation",
+          "line": 522
+        },
+        {
+          "function": "projection",
+          "line": 580
+        }
+      ],
+      "decision": "Fact validation and full retained sources at confirmation guard exact Money; AED purchase cap needs explicit total proof and its two-place guard. Expand Brief financial meaning without altering nonfinancial requirements."
+    },
+    {
+      "path": "backend/src/saqr/worker.py",
+      "predecessor_sha256": "ca681fd4dc1e968f30e21ff323ffcd4edc23f65c742ce40b57433f4cc60541f7",
+      "merged_baseline_sha256": "9787851e09ec3d440f2ae4d8959c8512cc639ef5db16652abe84596b7f79f86e",
+      "successor_source_sha256": "f62f3ebab1749acc4b867f10a0a785d3d2ef7758eef5c2debf89cbb78f40d8da",
+      "reviewed_functions": [
+        {
+          "function": "_open_flow",
+          "line": 26
+        },
+        {
+          "function": "run_once",
+          "line": 35
+        },
+        {
+          "function": "_run",
+          "line": 55
+        }
+      ],
+      "decision": "The existing worker advances admitted finite Engagement runs and controlled outbox/mail polling. Original mandate, source, permission, time/cost/attempt limits, uncertain delivery and interventions remain binding. Collection still has its separate finite job path."
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "predecessor_sha256": "f91b24de258c5eb6ae111eca51586ee8e8640cc8ae533cf9bcea1f65cf618903",
+      "merged_baseline_sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+      "successor_source_sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+      "reviewed_functions": [
+        {
+          "function": "_evaluation_inputs",
+          "line": 615
+        },
+        {
+          "function": "qualify_case",
+          "line": 630
+        },
+        {
+          "function": "compare_case",
+          "line": 653
+        }
+      ],
+      "decision": "Snapshot binds pages, Money contexts, financial sources and as_of to both qualification and comparison. Keep feedback/requalification arrows and independent minima; expand source/control fidelity."
+    },
+    {
+      "path": "backend/src/saqr/workflows/goal_runner.py",
+      "predecessor_sha256": "45868f15b86260b47f02e687b592c9d934415607a01567b8b8f9748be042639f",
+      "merged_baseline_sha256": "8475e4ff5333aaf58f72aa8fbcbd9f547998090beb50f47287ed151166a21916",
+      "successor_source_sha256": "8475e4ff5333aaf58f72aa8fbcbd9f547998090beb50f47287ed151166a21916",
+      "reviewed_functions": [
+        {
+          "function": "snapshot",
+          "line": 77
+        },
+        {
+          "function": "_lead_packet",
+          "line": 312
+        },
+        {
+          "function": "_publish",
+          "line": 502
+        },
+        {
+          "function": "advance",
+          "line": 554
+        }
+      ],
+      "decision": "Lead consumes current affordability/package state, original finite mandate and scope/receipt/version/rights checks. Keep direct specialist entry separate; no new automatic purchasing."
+    },
+    {
+      "path": "backend/src/saqr/workflows/lead_decision.py",
+      "predecessor_sha256": "d8326868e3c9513a2c3d403aa1a7d862e31db3dd04bd07f302184e9576d0ad97",
+      "merged_baseline_sha256": "bb3ed6a1b848195d32e9b5a3c5504e9620e49f0787b7803c34eac39f7e3280cc",
+      "successor_source_sha256": "bb3ed6a1b848195d32e9b5a3c5504e9620e49f0787b7803c34eac39f7e3280cc",
+      "reviewed_functions": [
+        {
+          "function": "packet",
+          "line": 24
+        },
+        {
+          "function": "support_review",
+          "line": 133
+        },
+        {
+          "function": "decide",
+          "line": 158
+        }
+      ],
+      "decision": "Current Lead packet receives native safe commercial facts and opaque choices without Research private prose. Preserve separate complete support review and deterministic continuation; no new role or permission."
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "predecessor_sha256": "ba200c37f7b3dafc057d35e13317c16d996913fd7036cf0e7a3fa9a7e6237348",
+      "merged_baseline_sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5",
+      "successor_source_sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+      "reviewed_functions": [
+        {
+          "function": "_direct_review_limit",
+          "line": 1337
+        },
+        {
+          "function": "_draft_context_limit",
+          "line": 1618
+        },
+        {
+          "function": "_model_request_native",
+          "line": 1639
+        },
+        {
+          "function": "save_candidate",
+          "line": 2291
+        }
+      ],
+      "decision": "Current IFM request profiles use high-effort intake, streamed transport, 128000-byte drafts and 64000-byte direct review; bounded fallback/review and supplier evidence remain required. Correct stale 25KiB-only description; no changed runtime limit. OR-01 completion dependency review,5December: Reviewed the existing tool-result merge around lines903–960: the previous-source match now requires exact case_evidence_id in addition to existing directory identity,URL,content hash and type. Equal wording from different native evidence records remains separate; repeated reads of one exact native origin retain its stable ID/binding. Existing rights, profile/admission, limits, truncation and public-source logic are unchanged."
+    },
+    {
+      "path": "backend/src/saqr/workflows/outbox.py",
+      "predecessor_sha256": "63fb5ded7385eca8faf5c1f58fd5be3b1a664ccb84579f21b358310682e11f59",
+      "merged_baseline_sha256": "63fb5ded7385eca8faf5c1f58fd5be3b1a664ccb84579f21b358310682e11f59",
+      "reviewed_functions": [
+        {
+          "function": "_record_delivery",
+          "line": 119
+        },
+        {
+          "function": "deliver_pending",
+          "line": 158
+        },
+        {
+          "function": "reconcile_uncertain",
+          "line": 250
+        }
+      ],
+      "decision": "One immutable native outgoing intent still owns every submission. Finite Engagement binds its exact sealed approved message and current mandate to dispatch, supports explicit read-only sent-copy reconciliation and preserves uncertain attempts/charges. Optional SMTP acceptance is not recipient delivery; no implicit retry or autonomous commitment. Concurrent sandbox routing follow-up: a lost native claim returns no new result; the router forwards only actual delivery receipts. The same saved intent, transaction claim, attempts, permissions and transport remain unchanged.",
+      "successor_source_sha256": "fe57f38dc941ca428f5701313c04281f1da59edb4c4c4d59a5014639c2c1207c"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_methods.py",
+      "predecessor_sha256": "ec3e0f7c42054f4157cd241f32c639e2d337893f76a1a802fe6434bae91302b3",
+      "merged_baseline_sha256": "ec3e0f7c42054f4157cd241f32c639e2d337893f76a1a802fe6434bae91302b3",
+      "successor_source_sha256": "e4ca8cea4cf81a0bcc5b3d2841ac3472486cdb1b6bbcff09c3e5a127fe91f701",
+      "reviewed_functions": [
+        {
+          "function": "internal_case_source_allowed",
+          "line": 260
+        },
+        {
+          "function": "prepare_records",
+          "line": 271
+        }
+      ],
+      "decision": "F50 follow-up, 30 November: bind the explicit native Research actor to the guarded successor before historical candidate limits; share the current actor/source-case/all-destination-viewer access rule. Preserve fixture class, index-first flow, BM25 defaults, current roles and complete source review. No model or source acquisition authority is added. 5 December six-repair successor review: Reviewed all new quotation-origin projection calls in preparation/refresh/answers, inclusion in review bindings and final transactional answer recheck. Native actor/source/destination rights still precede reads and historical/undated/expired origins cannot become current merely through upload/review. Existing source passages, source-only questions and finite review limits remain."
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_order.py",
+      "predecessor_sha256": "8bac0de9d9b5d1e3190d2e146ae8b91631178a57f72f0bdcc060e152d561909f",
+      "merged_baseline_sha256": "7f2c88d9be32ca89412cb8b61f9c97024227d31cfebfb0a923e3f5ae0d75ebfc",
+      "successor_source_sha256": "9bf3471a395cd7de5ae11ccdf02423c0df55e06e0e1d64f4379a3c1873f1dd44",
+      "reviewed_functions": [
+        {
+          "function": "conditions",
+          "line": 55
+        },
+        {
+          "function": "scope_hash",
+          "line": 77
+        },
+        {
+          "function": "binding",
+          "line": 87
+        },
+        {
+          "function": "apply_assessment",
+          "line": 386
+        }
+      ],
+      "decision": "Read-only expected-currency annotation is version/case/requirement-bound; Money screening remains Unknown with exclusion_applied=false. Preserve index-first receipt and supplier-only questions; no supplier currency inferred. 5 December six-repair successor review: Reviewed source_fingerprint addition binding native quotation_origin; all other screening, expected-currency, source-permission and supplier-question semantics are retained. apply_assessment moves one line; existing function pins relocate by their exact definitions."
+    },
+    {
+      "path": "backend/src/saqr/workflows/supplier_collection.py",
+      "predecessor_sha256": "fba6559e1ee409dd8baf711061816d47149fa8634a01d981d7779d4b0823fe3c",
+      "merged_baseline_sha256": "4e9fefadfb4fa2049b7dd5e818956e7baff06c74a21eedbdaeb428c4207302f4",
+      "successor_source_sha256": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611",
+      "reviewed_functions": [
+        {
+          "function": "start",
+          "line": 37
+        },
+        {
+          "function": "_step",
+          "line": 203
+        },
+        {
+          "function": "_start_automatic",
+          "line": 618
+        },
+        {
+          "function": "_auto_apply",
+          "line": 925
+        }
+      ],
+      "decision": "The existing finite collector admits reviewed JSON/CSV market_feed work with fixed 3-request/1 MiB/60-second caps, no recursion and complete captures. It retains cache/robots/source/accounting controls and never opens a buyer case, model or mailbox."
+    },
+    {
+      "path": "course-map.html",
+      "predecessor_sha256": "49c516e47f055404fd3242a4f7b1cdab18d716282978a9e821cada74cdf94fbe",
+      "merged_baseline_sha256": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b",
+      "successor_source_sha256": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b",
+      "reviewed_functions": [],
+      "decision": "Current course map remains the 98-topic source with preserved choices, dated coverage and separate execution evidence; v0.10 editorial authority does not revise scores or academic results. Keep link/crosswalk, no map edits."
+    },
+    {
+      "path": "docs/architecture.md",
+      "predecessor_sha256": "10143766773681f2fbcc2b24804f9a9d61c312a701adfa02b8b25d8fcb2fe378",
+      "merged_baseline_sha256": "f5f6b0c8524f79b4f4e6ec0bc9d763c0b92e3cab35fb157c94fb8cc8f9392897",
+      "successor_source_sha256": "73365ba915fc6852d0ff1e5d47f73962ab3e350aeedc633a08f662eb2154495d",
+      "reviewed_functions": [],
+      "decision": "Reviewed the dated finite Engagement, optional controlled mail/MIME/recovery and separate benchmark/history additions against current code. Preserve one case/four roles/five capabilities, shared replaceable Model Service/ACC, original source/money/access/accounting invariants and buyer authority. Controlled software tests do not establish live service qualification or independent results. Dialogue v3 source-review/resume and fresh instruction-bound processing consent are explained without resetting original limits or changing buyer authority. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December six-repair successor review: Reviewed the new six-repair/status introduction against current source. Historical excerpts remain exact and move twelve lines; current wording preserves roles/architecture, unchanged local workflow restrictions and unqualified exact image/host/OCR/research gates."
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "predecessor_sha256": "eb03d20326f2dffa4362b429ccd4b434823f8e0b0290a74aecae8aab6ec79c01",
+      "merged_baseline_sha256": "b02f67d9fe6f002a71502878075bf836ba23109ab8175895fa8d5d54e1f920b3",
+      "successor_source_sha256": "f0d701ed638dc8ca06553f279f3213d925717e6a88ca6931d5d5f70dbf850340",
+      "reviewed_functions": [],
+      "decision": "Reviewed the 3 December current-source record and its exact implementation/setup/drafting/recovery/MIME/pricing/journey checkpoints. Software implementation, controlled checks, final verification/publication and missing operational/independent evidence are explicitly distinct. Earlier trial results and frozen studies retain event-time meaning. Final software record: full backend/frontend and controlled automatic-worker evidence now point to merged PR182. Preserve historical gate acceptance and original diagram geometry; no live/research promotion follows. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December professor handoff: clean macOS installation, source-only test prerequisites and successful document-review marker repair explained; architecture and diagram unchanged. 5 December six-repair successor review: Reviewed the added six-repair table, seven remaining groups and17-area limits against source/status. The two retained quotation development-result excerpts are exact at+19 lines and retain their historical evidence dates. Candidate/full-check/merge/activation evidence stays separately owned."
+    },
+    {
+      "path": "docs/runbook.md",
+      "predecessor_sha256": "598bc327a279446b86d1bf5840f7cd9cec3a2802025b078805b006b9fc886330",
+      "merged_baseline_sha256": "7a8638ab1f06180d48e72041c49b0887104361c1cf40f69150cdf4ff32e54702",
+      "successor_source_sha256": "a980811593b401cb78b87bd963b12b9410736da69c1a25200daab73e332c813c",
+      "reviewed_functions": [],
+      "decision": "Reviewed actual native approval/monitoring/recheck/recovery controls and separate feed/history workflow. Sandbox/default-off operation, exact receiving-service/source permissions, original deadlines/cost holds, no automatic resend, normal-store drain/backup/owner-exit migration controls and buyer commitments remain binding. Dialogue v3 source-review/resume and fresh instruction-bound processing consent are explained without resetting original limits or changing buyer authority. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December professor handoff: clean macOS installation, source-only test prerequisites and successful document-review marker repair explained; architecture and diagram unchanged. 5 December six-repair successor review: Reviewed the new bounded operating section: original-message/Stop publication, historical quotation origins, numerical duplicate support, native container shutdown and production Secure cookies. Personal login remains loopback-only; new image/host qualification and unchanged live/source/accounting permissions remain gates."
+    },
+    {
+      "path": "backend/src/saqr/storage/document_coverage.py",
+      "predecessor_sha256": "ac9fe9495fdd413d942c1cb3b9f8a6fd2147dafd6ddfa9f153d363eeded3bb48",
+      "merged_baseline_sha256": "ac9fe9495fdd413d942c1cb3b9f8a6fd2147dafd6ddfa9f153d363eeded3bb48",
+      "successor_source_sha256": "09c7608f7af43a3bc4419727f6a266d1fcc50f1ba230556e7517935135b29a91",
+      "reviewed_functions": [
+        {
+          "function": "inventory",
+          "line": 44
+        },
+        {
+          "function": "status",
+          "line": 115
+        },
+        {
+          "function": "save_draft",
+          "line": 156
+        },
+        {
+          "function": "confirm",
+          "line": 201
+        }
+      ],
+      "decision": "The coverage inventory now hashes each retained page’s reading metadata as well as visible text into its existing review basis. Identical visible text with a changed image/OCR reading or selection no longer matches an earlier coverage review: status becomes incomplete and current original-document/text review is required. Existing saved coverage reviews, draft progress and audit history are retained; stale progress is not accepted against the new basis. Confirmation still checks current buyer control, requirements and every text segment; this review establishes no diagram completeness, tax/financial eligibility or purchasing approval. No runtime or drawing change is introduced by this metadata correction.",
+      "predecessor_custody": {
+        "edition": "docs/history/journey-map/2026-11-03/EDITION.json",
+        "archive": "docs/history/journey-map/2026-11-03/predecessor.tar.gz",
+        "archive_sha256": "e9618adcafa276ae4b9cef3386ad62301fdc3fc3b79b189d4b5e3b3df5c7a43e",
+        "source_manifest_member": "docs/journey-map/SOURCE.json"
+      }
+    }
+  ],
+  "diagram_relationships": [
+    {
+      "relationship": "four roles; Research and Qualification nested",
+      "disposition": "KEEP",
+      "reason": "Single role contract and separate callable tools unchanged"
+    },
+    {
+      "relationship": "one shared case and Model Service",
+      "disposition": "KEEP",
+      "reason": "Native workflow/storage/service remain shared; task profiles are separate contracts"
+    },
+    {
+      "relationship": "optional Research handoff; direct Qualification",
+      "disposition": "KEEP",
+      "reason": "Qualification callable independently; candidate relevance is not a pass"
+    },
+    {
+      "relationship": "separate collection → index → explicit re-search",
+      "disposition": "KEEP",
+      "reason": "Finite approved model-free job does not implicitly continue private Research"
+    },
+    {
+      "relationship": "Engagement → Qualification feedback",
+      "disposition": "KEEP",
+      "reason": "New replies/revisions invalidate dependent evidence checks"
+    },
+    {
+      "relationship": "Commercial → Engagement unresolved terms",
+      "disposition": "KEEP",
+      "reason": "Missing prices/conditions require controlled questions, not invented financial authority"
+    },
+    {
+      "relationship": "buyer outside four roles; requirement change → new confirmation",
+      "disposition": "KEEP",
+      "reason": "Human commitments and native version checks remain final"
+    }
+  ],
+  "projection_changes": [
+    "Current v0.10 authority and separately frozen original methods",
+    "Exact Money full-source and Unknown/HOLD boundaries",
+    "R5 operating accounting distinct from commercial cents and Directory strings",
+    "Current IFM profile and separate unverified Production/NLP model targets",
+    "Accepted main/closeout status distinct from research, operations and this pending correction candidate"
+  ],
+  "predecessor": "docs/history/journey-map/2026-11-03/EDITION.json",
+  "quotation_reading_followup": {
+    "date": "2026-11-30",
+    "baseline_main": "dc42ba154429c2cc6e2626878326bd423b167072",
+    "scope": "Current source-reference metadata for authorized quotation-reading repair; not new architecture, proposal, activation or research authority.",
+    "updated_paths": [
+      {
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "before": "e9d78963a12a06d69986ae011a18091eac01a5e4ea79eea9b83665103b796ea5",
+        "after": "c43871029ae9f93150761f8dc084d700d0ef71bb038b64b8995dbf3891e543b3"
+      },
+      {
+        "path": "backend/src/saqr/storage/repository.py",
+        "before": "530b30413d7f2fbc3fc43847ed686d854177957d55240da87262bd0f3420c370",
+        "after": "3c07671de585559ef7b5a261104d5399f90e21cb6ae455990975b979a8fe05ac"
+      },
+      {
+        "path": "docs/architecture.md",
+        "before": "3fa062c335aabc997da64045dced536cf759f05f69628bfdb3373f6c56fea359",
+        "after": "61708f56cb0b61b67255255ad08a439d197adeab920f5e09c18c9cbcc656b4a2"
+      },
+      {
+        "path": "docs/implementation-status.md",
+        "before": "46a329a926c62640b0fc8a11e27272c33bf3ee1c25ae35f50187f5824bc7ac89",
+        "after": "60529d617897e3d5441113703bb6ef6b952175eb5623810a1cd4675b47aa018a"
+      },
+      {
+        "path": "docs/runbook.md",
+        "before": "4e01332a59bb8178ec02212ead501c122f71d1decef12830561b0398d4f9971b",
+        "after": "b58a6ec317460396faed2656d57ead025555b51a463d185b075f1430a3c7b335"
+      }
+    ]
+  },
+  "pricing_foundations_followup": {
+    "date": "2026-11-30",
+    "baseline_main": "dc42ba154429c2cc6e2626878326bd423b167072",
+    "status": "local-source-candidate",
+    "changed_reviewed_paths": [
+      "backend/src/saqr/storage/repository.py",
+      "docs/architecture.md",
+      "docs/implementation-status.md",
+      "docs/runbook.md",
+      "backend/src/saqr/workflows/research_methods.py"
+    ],
+    "new_components": [
+      "backend/src/saqr/contracts/pricing.py",
+      "backend/src/saqr/storage/pricing.py",
+      "backend/src/saqr/api/pricing.py",
+      "backend/migrations/041_pricing_history.sql",
+      "web/src/cases/pricing.js",
+      "backend/src/saqr/evidence/controlled_reuse.py"
+    ],
+    "diagram": "Four-role geometry and flows preserved; current foundation-status prose synchronized",
+    "no_proposal_or_runtime_change": true
+  },
+  "pricing_activation_followup": {
+    "date": "2026-11-30",
+    "execution_source_main": "aeaec610769197a81cb123c06039b8783e8fa88b",
+    "verification": "docs/history/reviews/2026-11-30-pricing-activation/VERIFICATION.json",
+    "updated_current_guides": [
+      "docs/architecture.md",
+      "docs/implementation-status.md",
+      "docs/runbook.md",
+      "web/src/agents/guide-content.js"
+    ],
+    "scope": "Current operation/status reconciliation after explicit local activation; no new architecture, manuscript or study revision."
+  },
+  "quotation_reliability_followup": {
+    "date": "2026-12-01",
+    "baseline_main": "386c921050d50850a75d713b1a811822bc7c2eeb",
+    "status": "local-candidate; normal workspace unchanged",
+    "reviewed_current_sources": [
+      "backend/src/saqr/language/extraction/commercial.py",
+      "docs/architecture.md",
+      "docs/implementation-status.md",
+      "docs/runbook.md"
+    ],
+    "preserved": "Role/diagram/manuscript/study bytes and existing native state; no authority promotion from software tests."
+  },
+  "offer_review_followup": {
+    "date": "2026-12-01",
+    "baseline_main": "386c921050d50850a75d713b1a811822bc7c2eeb",
+    "reviewed_current_sources": [
+      "backend/src/saqr/model_service/service.py",
+      "docs/architecture.md",
+      "docs/implementation-status.md",
+      "docs/runbook.md"
+    ],
+    "preserved": "Frozen authority, roles, financial contracts, original records and source/accounting controls."
+  },
+  "handoff_reading_followup": {
+    "date": "2026-12-01",
+    "reviewed_paths": [
+      "backend/src/saqr/language/extraction/commercial.py",
+      "backend/src/saqr/storage/repository.py",
+      "docs/architecture.md",
+      "docs/implementation-status.md",
+      "docs/runbook.md"
+    ],
+    "meaning": "Same source-bound commercial path; explicit price columns and finite optional local OCR. OCR financial support requires the current existing original/text review. Shared source admission, deterministic finance and buyer authority remain; no diagram/role or frozen-study change. Separate handoff fixture is not AI accuracy.",
+    "additional_sources": [
+      "backend/src/saqr/integrations/documents/ocr.py",
+      "backend/src/saqr/language/extraction/price_tables.py",
+      "backend/src/saqr/handoff.py",
+      "docs/handoff/ACCURACY_REVIEW.json"
+    ]
+  },
+  "source_implementation_checkpoint": "ea4d9a39",
+  "previous_current_edition": "docs/history/journey-map/2026-12-03-before-four-capabilities/EDITION.json",
+  "new_implementation_sources_reviewed": [
+    {
+      "path": "backend/src/saqr/agents/pricing_intelligence.py",
+      "sha256": "2f13bb220c650952538127b51f2c7517bc634872aa98873ec8e5ca85b7e4450d",
+      "reviewed_functions": [
+        {
+          "function": "analyse_history",
+          "line": 12
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits. 5 December six-repair successor review: Reviewed the two-line source diff and complete analyse_history consumer: the grouping key now uses existing Money identity for numerically equal spellings from the same supplier/evidence/source date. It retains original observations and price spelling; different sources and original comparable-stratum/rights/freshness controls remain. No financial or independent-savings authority is added."
+    },
+    {
+      "path": "backend/src/saqr/contracts/engagement.py",
+      "sha256": "1809ac9afb94c17905743161ceadf126ababc0c6c8cfaa2e74e5413da564e82e",
+      "reviewed_functions": [
+        {
+          "function": "literal_text",
+          "line": 28
+        },
+        {
+          "function": "single_subject",
+          "line": 35
+        },
+        {
+          "function": "non_binding_wording",
+          "line": 42
+        },
+        {
+          "function": "explicit_time",
+          "line": 149
+        },
+        {
+          "function": "one_address",
+          "line": 75
+        },
+        {
+          "function": "exact_budget",
+          "line": 83
+        },
+        {
+          "function": "explicit_approval",
+          "line": 89
+        },
+        {
+          "function": "distinct_positions",
+          "line": 95
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/contracts/market_feed.py",
+      "sha256": "36fb10e0da46cfa78c64f2e5786bf9b2621ddf997e811671ef715b795618557f",
+      "reviewed_functions": [
+        {
+          "function": "zoned_timestamp",
+          "line": 15
+        },
+        {
+          "function": "exact_amount",
+          "line": 54
+        },
+        {
+          "function": "stated_date",
+          "line": 61
+        },
+        {
+          "function": "stated_expiry",
+          "line": 68
+        },
+        {
+          "function": "chronology",
+          "line": 72
+        },
+        {
+          "function": "explicit_mapping",
+          "line": 95
+        },
+        {
+          "function": "explicit_review",
+          "line": 118
+        },
+        {
+          "function": "explicit_time",
+          "line": 125
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/contracts/money.py",
+      "sha256": "2c78bf82806bc5979fbd2129e7a31504337533d298278737e8abfe9508f6a23b",
+      "reviewed_functions": [
+        {
+          "function": "currency_code",
+          "line": 27
+        },
+        {
+          "function": "admitted",
+          "line": 35
+        },
+        {
+          "function": "decimal_string",
+          "line": 46
+        },
+        {
+          "function": "financial_context",
+          "line": 56
+        },
+        {
+          "function": "cents",
+          "line": 67
+        },
+        {
+          "function": "ratio",
+          "line": 77
+        },
+        {
+          "function": "identity",
+          "line": 83
+        },
+        {
+          "function": "source_amount",
+          "line": 106
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/controls/mailbox.py",
+      "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+      "reviewed_functions": [
+        {
+          "function": "now",
+          "line": 12
+        },
+        {
+          "function": "active_mailbox",
+          "line": 15
+        },
+        {
+          "function": "snapshot",
+          "line": 32
+        },
+        {
+          "function": "approve_release",
+          "line": 57
+        },
+        {
+          "function": "require_release",
+          "line": 77
+        },
+        {
+          "function": "approve_run",
+          "line": 87
+        },
+        {
+          "function": "require_run",
+          "line": 119
+        },
+        {
+          "function": "begin",
+          "line": 142
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/integrations/mailbox/mime.py",
+      "sha256": "51e7105ab150797169741fc783954d09f9959a78b38b28d9844c57f26c19e3aa",
+      "reviewed_functions": [
+        {
+          "function": "html_text",
+          "line": 51
+        },
+        {
+          "function": "leaves",
+          "line": 58
+        },
+        {
+          "function": "project",
+          "line": 82
+        },
+        {
+          "function": "attachment_bytes",
+          "line": 125
+        },
+        {
+          "function": "handle_starttag",
+          "line": 24
+        },
+        {
+          "function": "handle_endtag",
+          "line": 33
+        },
+        {
+          "function": "handle_startendtag",
+          "line": 38
+        },
+        {
+          "function": "handle_data",
+          "line": 42
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+      "sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
+      "reviewed_functions": [
+        {
+          "function": "message_id",
+          "line": 32
+        },
+        {
+          "function": "folder_name",
+          "line": 36
+        },
+        {
+          "function": "outgoing",
+          "line": 40
+        },
+        {
+          "function": "incoming",
+          "line": 62
+        },
+        {
+          "function": "native_process_guard",
+          "line": 268
+        },
+        {
+          "function": "execute_child",
+          "line": 308
+        },
+        {
+          "function": "send",
+          "line": 110
+        },
+        {
+          "function": "reconcile",
+          "line": 117
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/integrations/search/market_feed.py",
+      "sha256": "4ba5796fc87d989c5af5e509f7551cb3f9238d6471a43a8b40f7a7ba2cced090",
+      "reviewed_functions": [
+        {
+          "function": "distinct_object",
+          "line": 19
+        },
+        {
+          "function": "source_text",
+          "line": 80
+        },
+        {
+          "function": "parse_feed",
+          "line": 107
+        },
+        {
+          "function": "reject_constant",
+          "line": 29
+        },
+        {
+          "function": "leaves",
+          "line": 87
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/language/engagement.py",
+      "sha256": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e",
+      "reviewed_functions": [
+        {
+          "function": "available_positions",
+          "line": 11
+        },
+        {
+          "function": "compose",
+          "line": 16
+        }
+      ],
+      "decision": "Deterministic composition copies at most one buyer-approved commercial position plus bounded typed source questions, retaining exact source clauses only when approved. Dialogue v3 identifies the updated instruction scope; source wording, disclosure/use limits, complete history and no-commitment boundaries remain."
+    },
+    {
+      "path": "backend/src/saqr/language/matching/facts.py",
+      "sha256": "d70e42caa6ce01e33241abcc0a23dd699bfe584d7371278b2a715ea3442bf827",
+      "reviewed_functions": [
+        {
+          "function": "unit_name",
+          "line": 19
+        },
+        {
+          "function": "finite_scalar",
+          "line": 24
+        },
+        {
+          "function": "value_signature",
+          "line": 35
+        },
+        {
+          "function": "unknown_gate",
+          "line": 46
+        },
+        {
+          "function": "bound_value",
+          "line": 55
+        },
+        {
+          "function": "combine_gates",
+          "line": 100
+        },
+        {
+          "function": "line_units",
+          "line": 132
+        },
+        {
+          "function": "structured_quantity",
+          "line": 160
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/storage/market_feeds.py",
+      "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+      "reviewed_functions": [
+        {
+          "function": "load_feed",
+          "line": 25
+        },
+        {
+          "function": "feed_document_context",
+          "line": 81
+        },
+        {
+          "function": "guard_feed_document",
+          "line": 106
+        },
+        {
+          "function": "record_terms",
+          "line": 111
+        },
+        {
+          "function": "listing",
+          "line": 137
+        },
+        {
+          "function": "preview",
+          "line": 157
+        },
+        {
+          "function": "attach",
+          "line": 170
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/storage/pricing.py",
+      "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+      "reviewed_functions": [
+        {
+          "function": "source",
+          "line": 164
+        },
+        {
+          "function": "save_product",
+          "line": 225
+        },
+        {
+          "function": "save_price",
+          "line": 262
+        },
+        {
+          "function": "catalogue",
+          "line": 345
+        },
+        {
+          "function": "history",
+          "line": 371
+        },
+        {
+          "function": "reuse",
+          "line": 401
+        },
+        {
+          "function": "analysis",
+          "line": 404
+        },
+        {
+          "function": "save",
+          "line": 265
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/workflows/engagement.py",
+      "sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164",
+      "reviewed_functions": [
+        {
+          "function": "conversation_context",
+          "line": 24
+        },
+        {
+          "function": "validate_conversation_context",
+          "line": 54
+        },
+        {
+          "function": "request_identity",
+          "line": 58
+        },
+        {
+          "function": "mandate_actor",
+          "line": 66
+        },
+        {
+          "function": "now",
+          "line": 76
+        },
+        {
+          "function": "material_context",
+          "line": 80
+        },
+        {
+          "function": "dispatch_guard",
+          "line": 86
+        },
+        {
+          "function": "advance_approved_runs",
+          "line": 502
+        }
+      ],
+      "decision": "Finite runs remain inside Engagement with complete source/context/request seals and current buyer controls. Dialogue v3 distinguishes new or still-unreviewed material from reviewed history after explicit source review, Qualification/Comparison recheck and resume. It may pursue the next already-approved position without treating retained reviewed clauses as a new reply; new revisions still stop for review. No concession, commitment, deadline or allowance is silently changed. Follow-up audit: ordinary pause/resume retains waiting unless a reviewed material turn was rechecked; unsolicited follow-ups require the approved follow_up position and original known native message submission time, with unknown time held. Source questions cannot bypass the cap."
+    },
+    {
+      "path": "backend/src/saqr/workflows/mailbox.py",
+      "sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab",
+      "reviewed_functions": [
+        {
+          "function": "adapter",
+          "line": 19
+        },
+        {
+          "function": "deliver",
+          "line": 42
+        },
+        {
+          "function": "reconcile",
+          "line": 68
+        },
+        {
+          "function": "poll",
+          "line": 154
+        },
+        {
+          "function": "ingest",
+          "line": 193
+        },
+        {
+          "function": "recover",
+          "line": 213
+        },
+        {
+          "function": "guard",
+          "line": 21
+        },
+        {
+          "function": "saved",
+          "line": 29
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_requirements.py",
+      "sha256": "e3a06fa51e71e9a7feb4c8f6b20c39e3203c18d834e4cb763f1dc5dcd481f34a",
+      "reviewed_functions": [
+        {
+          "function": "enabled",
+          "line": 28
+        },
+        {
+          "function": "current",
+          "line": 33
+        },
+        {
+          "function": "pool_name",
+          "line": 43
+        },
+        {
+          "function": "subject",
+          "line": 47
+        },
+        {
+          "function": "selected_check",
+          "line": 51
+        },
+        {
+          "function": "identity_matches",
+          "line": 62
+        },
+        {
+          "function": "handover_allowed",
+          "line": 70
+        },
+        {
+          "function": "unknown_check",
+          "line": 77
+        }
+      ],
+      "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_quotation_source.py",
+      "sha256": "f02d4ad2b518ec5d262dc2a6aa52d648b9aafda09d45755e4e134f273810ab50",
+      "reviewed_functions": [
+        {
+          "function": "projection",
+          "line": 11
+        },
+        {
+          "function": "_projection",
+          "line": 27
+        }
+      ],
+      "decision": "Reviewed complete helper: current read rights before origin lookup, exact retained document/commercial-source validation, supported original date precision, original validity/latest revision and final source access. No upload-date promotion or changed finance/qualification authority. OR-01 completion dependency review,5December: Reviewed complete helper against its previously reviewed version: projection now binds related reads to one read_snapshot(timeout=.05); initial/final require_result_read and verified_document_pages receive that same bound for fresh rights proofs. Original date/expiry/latest-revision/document validation and actor precedence are unchanged. This bounds lock waits, not total parser/I/O execution or target-host performance."
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_policy.py",
+      "sha256": "1943481f2c40655bd9572f51d5230c29e32119e3445f5a8f12b1fd38483ce5b0",
+      "reviewed_functions": [
+        {
+          "function": "source_check",
+          "line": 46
+        }
+      ],
+      "decision": "Reviewed new quotation-origin gate before ordinary freshness checks: noncurrent originals stay lead-only. Existing source date/class/condition rules remain."
+    },
+    {
+      "path": "backend/src/saqr/storage/specialist_conversations.py",
+      "sha256": "4f681f98e8c698b43bba7722811dadea3ee7dcfd70b9d52bbe470fb7c5415901",
+      "reviewed_functions": [
+        {
+          "function": "finish",
+          "line": 158
+        }
+      ],
+      "decision": "Reviewed final bound write transaction: native publication controls rechecked for AI case replies, followed by exact permission callback before pending-turn update. Local evidence controls remain distinct; late withholding keeps model accounting."
+    },
+    {
+      "path": "backend/src/saqr/workflows/specialist_chat.py",
+      "sha256": "99ff17d71e31e598bd845676786cb4370e4dd1209ab8e37a304bde4fd79958dd",
+      "reviewed_functions": [
+        {
+          "function": "require_permission",
+          "line": 99
+        },
+        {
+          "function": "_language_turn",
+          "line": 131
+        },
+        {
+          "function": "turn",
+          "line": 203
+        }
+      ],
+      "decision": "Reviewed original permission admission binding and final callback closure using the same approval ID/request digest/provider/task/deadline. Callback is passed only to AI publication; current case controls are checked by native storage. No implicit retry or renewed consent."
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "sha256": "e1acff2be204355ef2cd4dcebbc27bd8c09bae5a1432696b082b669b1f6b3633",
+      "reviewed_functions": [
+        {
+          "function": "create_app",
+          "line": 124
+        },
+        {
+          "function": "run",
+          "line": 1960
+        },
+        {
+          "function": "upload_document",
+          "line": 1458
+        },
+        {
+          "function": "original_document",
+          "line": 1608
+        }
+      ],
+      "decision": "Reviewed only changed auth-resolution order and native entrypoint tail plus surrounding existing guards: insecure production OIDC fails before storage; explicit container mode refuses personal workspace/login and shares native drain/timer, while default loopback invocation remains. No full1870-route semantic audit is claimed.",
+      "dependency_successors": [
+        {
+          "recorded_on": "2026-12-06",
+          "previous_sha256": "0c8e9846fa94ee05e49cb23966d8c88fddcde1b409f4a19d68e86c3de967db14",
+          "reason": "Reviewed explicit image_pages admission, exact replay/audit binding, and case/supplier/current-hash/path/bounds checked retained-original download. No new processing permission or collection authority."
+        }
+      ]
+    },
+    {
+      "path": "backend/src/saqr/controls/identity.py",
+      "sha256": "496999403bf24acd579bf16c6d6241d7fdf003a7880cc5526558a1dd1ccb88aa",
+      "reviewed_functions": [
+        {
+          "function": "__post_init__",
+          "line": 63
+        },
+        {
+          "function": "from_env",
+          "line": 68
+        }
+      ],
+      "decision": "Reviewed production OIDC Secure-cookie invariant and environment defaults against unchanged local/development readiness and cookie construction. Real IdP/TLS acceptance remains separate."
+    },
+    {
+      "path": "deploy/Dockerfile",
+      "sha256": "0dd00c92c5c9a39b8f34d1fbf03d33b558eb130efa9f2aec153d50cf5151c592",
+      "reviewed_functions": [],
+      "decision": "Reviewed the sole changed CMD: saqr-api --container replaces bare uvicorn so existing native lifecycle controls apply. No image build/host acceptance was performed because Docker daemon was stopped."
+    },
+    {
+      "path": ".dockerignore",
+      "sha256": "32828bd4a37144f7b7bd98b008760eea6bc78cfb3f09f0eefacbf56912e2ee4f",
+      "reviewed_functions": [],
+      "decision": "Reviewed exact adopted/current companion publication and package admissions against finite documentation manifest; ancestor-directory exceptions retain default deny and explicit private/runtime exclusions. No broad history admission."
+    },
+    {
+      "path": "docs/proposal-status/build.py",
+      "sha256": "ad1f8867323f8a098863b5997e15efe3a3eb44587b25bffe106a629da15487c6",
+      "reviewed_functions": [
+        {
+          "function": "render",
+          "line": 28
+        },
+        {
+          "function": "outputs",
+          "line": 44
+        }
+      ],
+      "decision": "Reviewed complete deterministic paired-publication generator and --check: exact protected original manuscript/PDF hashes, seven flat public members/full hashes, source companion only, no PDF generation or private runtime inputs. Current output integrity and native download tests are separate software checks."
+    },
+    {
+      "path": "backend/src/saqr/integrations/documents/parser.py",
+      "sha256": "30849bcbd16563e4bfddf5a94b2450dbdc7151b93e7a248708f324f0acfaff06",
+      "predecessor_source_sha256": "bb47a1defb9ebc02f8318e5e8f690404f4534b85a13caf14c39bda6a66632fc7",
+      "reviewed_functions": [
+        {
+          "function": "parse_image_pages",
+          "line": 114
+        },
+        {
+          "function": "extract_pages",
+          "line": 133
+        }
+      ],
+      "decision": "Explicit finite PDF image-page selection preserves the original native layer as comparison context, uses the existing shared OCR bounds, and marks unread image content for original review; no diagram interpretation/completeness claim."
+    }
+  ],
+  "source_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+  "native_software_review_followup": {
+    "reviewed_on": "2026-12-05",
+    "kind": "Required derived-document source identity synchronization",
+    "changed": [
+      {
+        "path": "docs/architecture.md",
+        "before_sha256": "12b6d5a4fc0a5190e9af7589d2bd2f707acf0cb5746cbfbb72a005e281c35d3e",
+        "after_sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec"
+      },
+      {
+        "path": "docs/implementation-status.md",
+        "before_sha256": "d36afdf671c595653e782c4e0a7b74b0cd0f1e4183ac1c5f2e6e35e9817bd8de",
+        "after_sha256": "86de326416e8633ddb1427c52830b243ee736c699cf45579b1f02e4e555c864d"
+      },
+      {
+        "path": "docs/runbook.md",
+        "before_sha256": "c8226a431226cac3346dbfe9d65c123195a0fbc8d058a2c3aafde56c53956070",
+        "after_sha256": "9768ed6b96bd361a430c9e4c493f2529a6f0f50bd75b912867e28ee47de8a89c"
+      }
+    ],
+    "drawing_changed": false,
+    "canonical_proposal_changed": false,
+    "previous_exact_sources": "docs/history/reviews/2026-12-05-software-review/JOURNEY_PREDECESSORS.json"
+  },
+  "professor_handoff_followup": {
+    "reviewed_on": "2026-12-05",
+    "source_documents": [
+      "docs/implementation-status.md",
+      "docs/runbook.md"
+    ],
+    "scope": "Handoff instructions and dated UI-repair evidence; no diagram,role,core commercial,permission or model architecture change."
+  },
+  "six_repair_followup": {
+    "reviewed_on": "2026-12-05",
+    "source_base_main": "142d42c694622788a866c1740eeea883f3f40609",
+    "source_candidate_status": "Hash-bound source review based on merged main142d42c6. Final merge, activation and handoff are recorded in the separately paired release verification. This source receipt does not assert a deployed revision or target-host readiness.",
+    "scope": "Current-source/reference metadata after bounded repairs; diagram/page/source manuscript and frozen methods unchanged. No independent research, exact image or operational acceptance.",
+    "previous_receipt": {
+      "path": "docs/history/reviews/2026-12-05-six-repairs/before/docs/journey-map/SEMANTIC_REVIEW.json",
+      "sha256": "3588751ab21d50373d6b7266cb649eab3ea06d4a25a49443d8fedb1409b7eee8"
+    },
+    "changed_reviewed_paths": [
+      {
+        "path": "backend/src/saqr/workflows/research_methods.py",
+        "before_sha256": "90cdc89a6fe5d9f2e5f645cda0a2bde36c08eada7b09f0d2d7deb08595348b6b",
+        "after_sha256": "e4ca8cea4cf81a0bcc5b3d2841ac3472486cdb1b6bbcff09c3e5a127fe91f701",
+        "review": "Reviewed all new quotation-origin projection calls in preparation/refresh/answers, inclusion in review bindings and final transactional answer recheck. Native actor/source/destination rights still precede reads and historical/undated/expired origins cannot become current merely through upload/review. Existing source passages, source-only questions and finite review limits remain."
+      },
+      {
+        "path": "backend/src/saqr/workflows/research_order.py",
+        "before_sha256": "7f2c88d9be32ca89412cb8b61f9c97024227d31cfebfb0a923e3f5ae0d75ebfc",
+        "after_sha256": "9bf3471a395cd7de5ae11ccdf02423c0df55e06e0e1d64f4379a3c1873f1dd44",
+        "review": "Reviewed source_fingerprint addition binding native quotation_origin; all other screening, expected-currency, source-permission and supplier-question semantics are retained. apply_assessment moves one line; existing function pins relocate by their exact definitions."
+      },
+      {
+        "path": "docs/architecture.md",
+        "before_sha256": "756209fd705e045f5c38c2db1f10149675bf409fc6c12ea058cc0d8325ce62ec",
+        "after_sha256": "3934da2b716e9b8b7c82fd21f2921477c08c19bd20b03b193a822813e5b90521",
+        "review": "Reviewed the new six-repair/status introduction against current source. Historical excerpts remain exact and move twelve lines; current wording preserves roles/architecture, unchanged local workflow restrictions and unqualified exact image/host/OCR/research gates."
+      },
+      {
+        "path": "docs/implementation-status.md",
+        "before_sha256": "e0b14a313e93e739ca9d314557ba2b7f5c12cd114c78c7658dad5e1f732c2ec5",
+        "after_sha256": "1d9c9d5e217ac5668640569ac88f06c8bfe873008d236b329ac5a9d63bd432e7",
+        "review": "Reviewed the added six-repair table, seven remaining groups and17-area limits against source/status. The two retained quotation development-result excerpts are exact at+19 lines and retain their historical evidence dates. Candidate/full-check/merge/activation evidence stays separately owned."
+      },
+      {
+        "path": "docs/runbook.md",
+        "before_sha256": "c450d6469b53c403d79e6d4d5195d2d7d42d032028435d130a611bebf6ff5749",
+        "after_sha256": "8075b405dd7995f594bb7c979b2b63abbee4fb8908a0d1a1b904637a4f77d74d",
+        "review": "Reviewed the new bounded operating section: original-message/Stop publication, historical quotation origins, numerical duplicate support, native container shutdown and production Secure cookies. Personal login remains loopback-only; new image/host qualification and unchanged live/source/accounting permissions remain gates."
+      },
+      {
+        "path": "backend/src/saqr/agents/pricing_intelligence.py",
+        "before_sha256": "4d5426e678a1d8c5fe0c18cc09a981bb61ac29a2f29937b1d041b9bca7afb502",
+        "after_sha256": "2f13bb220c650952538127b51f2c7517bc634872aa98873ec8e5ca85b7e4450d",
+        "review": "Reviewed the two-line source diff and complete analyse_history consumer: the grouping key now uses existing Money identity for numerically equal spellings from the same supplier/evidence/source date. It retains original observations and price spelling; different sources and original comparable-stratum/rights/freshness controls remain. No financial or independent-savings authority is added."
+      }
+    ],
+    "additional_current_sources": [
+      "backend/src/saqr/workflows/research_quotation_source.py",
+      "backend/src/saqr/workflows/research_policy.py",
+      "backend/src/saqr/storage/specialist_conversations.py",
+      "backend/src/saqr/workflows/specialist_chat.py",
+      "backend/src/saqr/api/app.py",
+      "backend/src/saqr/controls/identity.py",
+      "deploy/Dockerfile",
+      ".dockerignore",
+      "docs/proposal-status/build.py"
+    ],
+    "current_status": {
+      "path": "docs/reference/fall-2026-software-status-2026-12-05/status.json",
+      "sha256": "1722bc69a48a82556c8048ea8c4bdee8151627ac6a69217d11fbc6e824f7c67c"
+    },
+    "proposal_package_export": {
+      "path": "docs/exports/fall-2026-status-2026-12-05/EXPORT.json",
+      "sha256": "1bab13d8588677417496e40f9406f3dda4d6bb1e899a6afd2a37c62479f2e560"
+    },
+    "drawing_changed": false,
+    "manuscript_or_PDF_changed": false,
+    "methods_or_locks_changed": false,
+    "exact_image_qualified": false
+  },
+  "or01_completion_followup": {
+    "reviewed_on": "2026-12-05",
+    "source_base_main": "142d42c694622788a866c1740eeea883f3f40609",
+    "source_candidate_status": "UNMERGED codex/six-audit-repairs-2026-12-05 working-tree candidate; checks, merge and activation are recorded separately. No deployed revision is asserted.",
+    "previous_current_semantic_review_sha256": "26448d204100dbbe332e8d2badf33c17a2245c87f8a34184909823c6acd3d1c8",
+    "archival_previous_receipt_preserved": {
+      "path": "docs/history/reviews/2026-12-05-six-repairs/before/docs/journey-map/SEMANTIC_REVIEW.json",
+      "sha256": "3588751ab21d50373d6b7266cb649eab3ea06d4a25a49443d8fedb1409b7eee8"
+    },
+    "changed_reviewed_dependencies": [
+      {
+        "path": "backend/src/saqr/storage/repository.py",
+        "before_sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391",
+        "after_sha256": "55615e623b058d1109085396b9e1a4f3de90504f8c32fc265cc292b22716d0b3",
+        "review": "Reviewed the minimal diff: require_result_read gains keyword-only timeout=10 and forwards it to a fresh permission snapshot. verified_document_pages gains keyword-only read_timeout=10, forwarding only to its existing initial/final current-rights proofs. Ordinary callers retain the same10-second defaults, original-byte/page verification and finance/qualification contracts. The Research-origin helper supplies the narrower50ms bound."
+      },
+      {
+        "path": "backend/src/saqr/workflows/market_research.py",
+        "before_sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5",
+        "after_sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+        "review": "Reviewed the existing tool-result merge around lines903–960: the previous-source match now requires exact case_evidence_id in addition to existing directory identity,URL,content hash and type. Equal wording from different native evidence records remains separate; repeated reads of one exact native origin retain its stable ID/binding. Existing rights, profile/admission, limits, truncation and public-source logic are unchanged."
+      },
+      {
+        "path": "backend/src/saqr/workflows/research_quotation_source.py",
+        "before_sha256": "96a67a7bd028d457864f346678db794dc3ac727ce3d9ba90ba40e5e0973ecac1",
+        "after_sha256": "f02d4ad2b518ec5d262dc2a6aa52d648b9aafda09d45755e4e134f273810ab50",
+        "review": "Reviewed complete helper against its previously reviewed version: projection now binds related reads to one read_snapshot(timeout=.05); initial/final require_result_read and verified_document_pages receive that same bound for fresh rights proofs. Original date/expiry/latest-revision/document validation and actor precedence are unchanged. This bounds lock waits, not total parser/I/O execution or target-host performance."
+      }
+    ],
+    "status_projection_review": [
+      {
+        "path": "docs/reference/fall-2026-software-status-2026-12-05/status.json",
+        "before_sha256": "01fbcee014069370bdd531bfa3c1324f8da75b5b1e73bd649d91f9d038461aa4",
+        "after_sha256": "1722bc69a48a82556c8048ea8c4bdee8151627ac6a69217d11fbc6e824f7c67c",
+        "review": "Reviewed current status readability labels/seven remaining groups and the paired export: same approved source-only companion, exact unchanged originalPDF, unqualified image/host/GPU/study gates. No method or authority revision."
+      },
+      {
+        "path": "docs/exports/fall-2026-status-2026-12-05/EXPORT.json",
+        "before_sha256": "d78f0591bcdda93d50ffad1d87f72223abab981873a86eed6ef058942ceb1212",
+        "after_sha256": "1bab13d8588677417496e40f9406f3dda4d6bb1e899a6afd2a37c62479f2e560",
+        "review": "Reviewed current status readability labels/seven remaining groups and the paired export: same approved source-only companion, exact unchanged originalPDF, unqualified image/host/GPU/study gates. No method or authority revision."
+      }
+    ],
+    "dependency_note": "Exact native evidence identity remains part of the existing Research source merge. Optional repository read bounds preserve ordinary10-second defaults; the new helper uses50ms shared/fresh read waits. No native evidence/manuscript/diagram/source date, financial contract, allowance or study method is rewritten. Expanded fixture regression results are owned separately.",
+    "drawing_changed": false,
+    "manuscript_or_PDF_changed": false,
+    "exact_image_qualified": false
+  },
+  "offer_reply_understanding_followup": {
+    "reviewed_on": "2026-12-06",
+    "source_base_main": "660c2ec1eec0fcdcbc4220085aca552d7ab03a70",
+    "scope": "Current offer/reply source reading, exact local task admission and native final-publication permission. Same case/roles/ModelService/ACC/commercial/buyer boundaries. No drawing geometry or manuscript revision.",
+    "sources": [
+      {
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "sha256": "87b5ca43e944730b1cd4e8249373482d438ab6e5635b6d3b870bb26419b464fd",
+        "previous_reviewed_sha256": [
+          "7e985c86bb8442de419a54b1fd7bbb4d7663193c2f06da908530847b150c92cf"
+        ]
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/offer_selection.py",
+        "sha256": "76b7f75ebe9671fd82f9ddbe04ae4cbb25d1e4191d46d82d4eedc012eb783519"
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/price_tables.py",
+        "sha256": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9"
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/reply.py",
+        "sha256": "9c4d264898689d8b412a730cc67c25317c19e2a7313d07af08c2a4bde3d3239d"
+      },
+      {
+        "path": "backend/src/saqr/model_service/local_workspace.py",
+        "sha256": "d93455fe8ba7b03f400b809027cd8d9b9b0208765ef5a1c0cc568482f2efa3e8"
+      },
+      {
+        "path": "backend/src/saqr/model_service/service.py",
+        "sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf"
+      },
+      {
+        "path": "backend/src/saqr/controls/local_workspace.py",
+        "sha256": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1"
+      },
+      {
+        "path": "backend/src/saqr/controls/provider_data.py",
+        "sha256": "a1964844209dbb6e050aaf1abf565f77cb8269d51af510ab00b0c7a325b7e643"
+      },
+      {
+        "path": "backend/src/saqr/workflows/agent_documents.py",
+        "sha256": "47def2c0fcf59c98ca84e02eb592da0ab0a64342e014bd948669c13c92505e86",
+        "previous_reviewed_sha256": [
+          "5512a14064bbb7678d5f7fa37ffe5818f83fb085534f7adfd6e02610339e973d"
+        ]
+      },
+      {
+        "path": "backend/src/saqr/workflows/reply_offer.py",
+        "sha256": "853be4c4153152e33535d667e2802819a602d30fa1da25999940be3c09bdb83a"
+      },
+      {
+        "path": "docs/reference/fall-2026-software-status-2026-12-06/status.json",
+        "sha256": "d0e6459bb766c1ddcbad20c83bb4d423af0ecb1ea84e6cb4135ca1681a5faf8c"
+      },
+      {
+        "path": "docs/reference/fall-2026-software-status-2026-12-06/ADOPTION.json",
+        "sha256": "1fe8172318fc2f3dc1b1e8d208deb68b0d6417d6d8bc66c78c670b7f135a553e"
+      }
+    ],
+    "drawing_changed": false,
+    "manuscript_or_PDF_changed": false,
+    "independent_quality_established": false
+  },
+  "ocr_citation_prerequisite_followup": {
+    "recorded_on": "2026-12-06",
+    "source_base_main": "4783c9faa05d2b4557ac517ba47548ff3c205c28",
+    "scope": "Source/evidence refresh only; unchanged diagram geometry and four-role/five-capability ownership. Exact actual comparison, full software checks and merge/activation remain separately recorded.",
+    "sources": [
+      {
+        "path": "backend/src/saqr/contracts/commercial.py",
+        "sha256": "b9bab73fc185c740c67970f04b018ec3feeaf6c1bba62ba1dcbc1f5f2a33eede"
+      },
+      {
+        "path": "backend/src/saqr/integrations/documents/ocr.py",
+        "sha256": "c8c47169dcc697952d43a6e885ed64d7920b735a9bf124b3d57aefa87c53940d"
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "sha256": "87b5ca43e944730b1cd4e8249373482d438ab6e5635b6d3b870bb26419b464fd",
+        "previous_reviewed_sha256": [
+          "7e985c86bb8442de419a54b1fd7bbb4d7663193c2f06da908530847b150c92cf"
+        ]
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/reply.py",
+        "sha256": "9c4d264898689d8b412a730cc67c25317c19e2a7313d07af08c2a4bde3d3239d"
+      },
+      {
+        "path": "backend/src/saqr/storage/repository.py",
+        "sha256": "c6882b530d8257c4b12d2b30d674364aaa83f104abd39de6c009e070c9fc96a4",
+        "previous_reviewed_sha256": [
+          "e1c600e3f88f3d3cab874f053ab25b0c5ebe20393dfbbffd3501269cf203e55b"
+        ]
+      },
+      {
+        "path": "docs/history/reviews/2026-12-06-ocr-citation-prerequisites/sprint.json",
+        "sha256": "c95fc6276cefd81f06422d2cf0eed5f9957fcec67601449fa1d5a08dcf416712"
+      },
+      {
+        "path": "docs/reference/fall-2026-software-status-2026-12-06-v2/ADOPTION.json",
+        "sha256": "15e1ce0572541175885d7c057ee0503625e1f0091f623aa7f67ebefee4601fc9"
+      },
+      {
+        "path": "docs/reference/fall-2026-software-status-2026-12-06-v2/status.json",
+        "sha256": "e2e83c720c8e6818cc638e75b64145a42817221082c85797579bcbc7080a6c82"
+      },
+      {
+        "path": "web/src/components/source-inspector.js",
+        "sha256": "35235508280a547f12ddebec3acee134373e81ed63fac6cb57d6a69244e240db",
+        "previous_reviewed_sha256": [
+          "fe0475199f9837f5d25b14c720d6ac17ee567633813e826e4063eb1d1e8b6752"
+        ]
+      },
+      {
+        "path": "web/src/software-review/evidence/ocr-citation-prerequisite-verification.json",
+        "sha256": "b87a92aea9d3c99e206a0dd58465c9267331d2cba82b6d628f3705eedcde0819"
+      }
+    ]
+  },
+  "priority2_reconciliation_followup": {
+    "recorded_on": "2026-12-06",
+    "source_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+    "candidate_status": "UNMERGED",
+    "prior_semantic_receipt": {
+      "path": "docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/before/docs/journey-map/SEMANTIC_REVIEW.json",
+      "sha256": "b220a1d27a645e07375ca7f7f82a35d70d06b082b3638759e923400ee17b0030"
+    },
+    "scope": "Only semantically reviewed current dependency hashes/function-line offsets and additional source anchors are refreshed. Exact original journey HTML/SVG/content/style, four-role/five-capability architecture, manuscript/PDF and frozen methods remain unchanged.",
+    "sources": [
+      {
+        "path": "backend/src/saqr/integrations/documents/parser.py",
+        "sha256": "30849bcbd16563e4bfddf5a94b2450dbdc7151b93e7a248708f324f0acfaff06",
+        "review": "Explicit finite PDF image-page selection preserves the original native layer as comparison context, uses the existing shared OCR bounds, and marks unread image content for original review; no diagram interpretation/completeness claim."
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "sha256": "87b5ca43e944730b1cd4e8249373482d438ab6e5635b6d3b870bb26419b464fd",
+        "review": "Reviewed v7 to v8 question-only successor: material unresolved decisions, zero-to-two preference/four maximum, complete qualifications and existing native_unresolved context; deterministic financial parsing remains common code. Fallback currency assignment now uses the existing stated_currencies monetary/declaration-context check per source block, retaining the existing five supported fallback codes. An isolated OCR code-like word is not adopted merely because it occurs on the page; current validation/conflict handling and unknown currency remain intact. This is a generic development repair, not universal OCR/currency qualification."
+      },
+      {
+        "path": "backend/src/saqr/storage/repository.py",
+        "sha256": "c6882b530d8257c4b12d2b30d674364aaa83f104abd39de6c009e070c9fc96a4",
+        "review": "Reviewed r24 to r25 successor and exact selected-page/audit receipt verification before original re-reading; unread image content retains existing financial source-review gates."
+      },
+      {
+        "path": "backend/src/saqr/api/app.py",
+        "sha256": "e1acff2be204355ef2cd4dcebbc27bd8c09bae5a1432696b082b669b1f6b3633",
+        "review": "Reviewed explicit image_pages admission, exact replay/audit binding, and case/supplier/current-hash/path/bounds checked retained-original download. No new processing permission or collection authority."
+      },
+      {
+        "path": "backend/src/saqr/storage/document_coverage.py",
+        "sha256": "09c7608f7af43a3bc4419727f6a266d1fcc50f1ba230556e7517935135b29a91",
+        "review": "Reading metadata digest joins the existing coverage basis so changed OCR selections/unread-image metadata cannot retain an older text-only review basis."
+      },
+      {
+        "path": "backend/src/saqr/workflows/agent_documents.py",
+        "sha256": "47def2c0fcf59c98ca84e02eb592da0ab0a64342e014bd948669c13c92505e86",
+        "review": "Unread image flags expose original-review-required advisory warnings without financial eligibility or automatic correction."
+      },
+      {
+        "path": "web/src/components/source-inspector.js",
+        "sha256": "35235508280a547f12ddebec3acee134373e81ed63fac6cb57d6a69244e240db",
+        "review": "Reviewed original-download and selected-page native-layer comparison furniture; alternative readings are not additional prices or accepted terms."
+      },
+      {
+        "path": "web/src/agents/workspace.js",
+        "sha256": "5355037bfa46350cc43ce4fa03f82a0126c011e44ecdea15362c99d47d7d032c",
+        "review": "Reviewed optional explicit PDF image-page selection on the existing document upload; old saved readings remain unchanged."
+      }
+    ],
+    "literal_successors": [
+      {
+        "path": "backend/src/saqr/integrations/documents/parser.py",
+        "prior_line": 114,
+        "prior_expected_line": "def extract_pages(path: str | Path, media_type: str) -> list[dict]:",
+        "prior_sha256": "bb47a1defb9ebc02f8318e5e8f690404f4534b85a13caf14c39bda6a66632fc7",
+        "successor_expected_line": "def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, ...] = ()) -> list[dict]:",
+        "reason": "Explicitly reviewed keyword-only optional image-page selection; default empty selection preserves the established call path."
+      },
+      {
+        "path": "backend/src/saqr/storage/repository.py",
+        "prior_line": 2469,
+        "prior_expected_line": "            inputs['commercial_controls_revision'] = '2026-12-06-ocr-citations-prerequisites-r24'",
+        "prior_sha256": "e1c600e3f88f3d3cab874f053ab25b0c5ebe20393dfbbffd3501269cf203e55b",
+        "successor_expected_line": "            inputs['commercial_controls_revision'] = '2026-12-06-material-decisions-image-pages-r25'",
+        "reason": "Explicit r25 derived-key invalidation for material decisions and selected image readings; old outputs/history are retained, never rerun automatically."
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "prior_line": 18,
+        "prior_expected_line": "REVIEW_VERSION = 'commercial-review-v7-current-table-context'",
+        "prior_sha256": "7e985c86bb8442de419a54b1fd7bbb4d7663193c2f06da908530847b150c92cf",
+        "successor_expected_line": "REVIEW_VERSION = 'commercial-review-v8-material-decisions'",
+        "reason": "Explicit v8 material-decision question-only successor under the same Model Service and financial controls; not actual-model quality evidence."
+      },
+      {
+        "kind": "new_currency_behavior_anchor",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "prior_line": 933,
+        "prior_expected_lines": [
+          "        match = re.search(r\"\\b(AED|USD|EUR|GBP|SAR)\\b\", page[\"text\"], re.I)",
+          "        if match and currency is None:",
+          "            currency = match[1].upper()",
+          "            currency_source = {\"page\":page[\"page\"], \"excerpt\":next(l for l in page[\"text\"].splitlines() if match[0] in l)}"
+        ],
+        "prior_sha256": "7e985c86bb8442de419a54b1fd7bbb4d7663193c2f06da908530847b150c92cf",
+        "successor_line": 942,
+        "successor_expected_line": "                declared = stated_currencies(block) & {'AED', 'USD', 'EUR', 'GBP', 'SAR'}",
+        "successor_sha256": "87b5ca43e944730b1cd4e8249373482d438ab6e5635b6d3b870bb26419b464fd",
+        "reason": "Explicitly reviewed the old page-wide code regex successor to existing stated_currencies(block), without expanding the five-code fallback set, guessing a monetary value or bypassing validate_currency."
+      }
+    ],
+    "verification_limit": "Selected parser/API/guard/coverage checks are development engineering evidence, not full current software verification or an actual-model/unseen/independent quality result. Full checks, merge, activation and final current status remain separately recorded.",
+    "currency_successor_review": "Fallback currency assignment now uses the existing stated_currencies monetary/declaration-context check per source block, retaining the existing five supported fallback codes. An isolated OCR code-like word is not adopted merely because it occurs on the page; current validation/conflict handling and unknown currency remain intact. This is a generic development repair, not universal OCR/currency qualification.",
+    "source_cutoff_utc": "2026-12-06T02:49:20.258087+00:00",
+    "selected_development_checkpoints": {
+      "generic_currency": 90,
+      "negative_native_HTTP": 11,
+      "parser": 77,
+      "v8_owned": 24,
+      "product_review": 34,
+      "scope": "Separately reported development checkpoints; counts may overlap, are not added and do not establish a complete current suite or actual-model quality."
+    },
+    "coverage_predecessor_correction": {
+      "reason": "The exact original source manifest already pinned document_coverage.py, so this changed dependency belongs in stale_references_reviewed rather than only new_implementation_sources_reviewed.",
+      "source_review": "Read the complete current file and exact old-source diff; the retained baseline bytes match the archived predecessor manifest hash.",
+      "before": {
+        "docs/journey-map/SEMANTIC_REVIEW.json": {
+          "path": "docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/before-newcoverage-row/docs/journey-map/SEMANTIC_REVIEW.json",
+          "sha256": "21147b1b1072c64ab4300be8c6bfbfb66c862ba82ac1070272ba9c797ddd315d"
+        },
+        "docs/journey-map/SOURCE.json": {
+          "path": "docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/before-newcoverage-row/docs/journey-map/SOURCE.json",
+          "sha256": "6d2b9c3cbd1bba93f66e87091265f33458047d803bbf1e3cb891c9c4024b9952"
+        },
+        "docs/journey-map/build.py": {
+          "path": "docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/before-newcoverage-row/docs/journey-map/build.py",
+          "sha256": "c796f76ad10c13845d8c99a809a95076a2716cead8ca5b2d20b9793876054e2e"
+        },
+        "tests/unit/test_journey_map_projection.py": {
+          "path": "docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/before-newcoverage-row/tests/unit/test_journey_map_projection.py",
+          "sha256": "5a28b37529fc425f35d3b40c04821d45aa858fb74f81d7fcbcd2ae7c8f30670d"
+        }
+      },
+      "current_stale_source_count": 23,
+      "original_archive_unchanged": true,
+      "scope": "Current review classification and count synchronization only; no full-suite pass, source/helper, role, style, diagram or runtime change."
+    }
+  }
+}

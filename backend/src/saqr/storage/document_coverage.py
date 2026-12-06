@@ -74,7 +74,10 @@ def inventory(connection, case_id):
                 raise ValueError('Selected extracted text exceeds the coverage inventory limit')
             page_id = str(page['page']) if page.get('page') is not None else None
             page_hash = hashlib.sha256(text.encode()).hexdigest()
-            page_records.append({'page': page_id, 'index': number, 'sha256': page_hash})
+            page_record = {'page': page_id, 'index': number, 'sha256': page_hash}
+            if page.get('reading') is not None:
+                page_record['reading_sha256'] = json_digest(page['reading'])
+            page_records.append(page_record)
             start = 0
             while start < len(text):
                 end = min(start + CHUNK_CHARS, len(text))

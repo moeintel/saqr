@@ -5,10 +5,12 @@ import {mountProjectReferenceViews} from './project-reference-views.js?v=2026110
 import {mountAssignmentView} from './assignment-view.js?v=20261112-fall-final';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
-import {projectReturnPath} from './navigation.js';
+import {projectReturnPath} from './navigation.js?v=20261009-integration-repairs';
+import {projectDocumentHash,projectDocumentSelection} from './project-document-navigation.js?v=20261206-fall-documents';
+import {mountProjectDocuments} from './project-document-views.js?v=20261206-fall-documents';
 import {api} from '../api.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261205-software-review';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261206-fall-documents';
 import {renderWorkspaceControls,syncWorkspaceControls,bindWorkspaceControls} from '../components/workspace-controls.js?v=20261015-sidebar-usage';
 import {bindWorkspaceAiSwitch} from '../components/workspace-ai-switch.js';
 
@@ -44,6 +46,7 @@ let shellThemeSaving = false;
 let documentAppearance;
 let verifiedProfile = null;
 let references;
+let documents;
 let workspaceAi;
 const controlsHost = document.getElementById('workspace-header-controls');
 function mountSectionDownload(section) {
@@ -193,6 +196,7 @@ function currentSection() {
   return workspace.sectionId(project);
 }
 function sectionHash(section) {
+  if(['software-review','professor-handoff'].includes(section))return documents?.route(section)||projectDocumentHash(section,projectDocumentSelection(section,new URLSearchParams(location.hash.slice(1))));
   const params = new URLSearchParams({view:'projects', project:isCapstoneSection(section)?'inference-autopilot':section});
   if (section==='capstone-final-slides') params.set('tab','final-slides');
   return `#${params}`;
@@ -226,6 +230,8 @@ try {
   references=mountProjectReferenceViews(root,{preferences:()=>verifiedProfile||{}});
   const assignment=mountAssignmentView(root);
   const proposal=mountAssignmentView(root,{proposal:true});
+  documents=mountProjectDocuments(root,{onNavigate:hash=>{if(location.hash!==hash)history.pushState(null,'',hash);}});
+  window.addEventListener('pagehide',()=>documents.destroy(),{once:true});
   function activateSection(section) {
     syncProjectIdentity(section);
     mountSectionDownload(section);
@@ -236,6 +242,7 @@ try {
       tab.tabIndex = active?0:-1;
     }
     references.activate(section);
+    documents.activate(section);
     assignment.activate(section);
     proposal.activate(section);
     capstone.activate(section);

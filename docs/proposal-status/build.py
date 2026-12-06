@@ -12,8 +12,8 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-06-v2'
-EXPORT = ROOT / 'docs/exports/fall-2026-status-2026-12-06-v2'
+STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-06-v3'
+EXPORT = ROOT / 'docs/exports/fall-2026-status-2026-12-06-v3'
 PACKAGE = 'saqr-proposal-and-current-status.zip'
 
 
@@ -31,6 +31,8 @@ def render(data, *, bundle=False):
     pdf_href = pdf if bundle else '/api/documentation/' + data['original_proposal']['PDF_path']
     actions = ('' if bundle else '<a href="/api/documentation/' + EXPORT.relative_to(ROOT).as_posix() + '/' + PACKAGE + '" download>Download proposal + current status</a> · ')
     actions += '<a href="' + pdf_href + '">Preserved v0.10 / Architecture r1 PDF</a> · <a href="status.json">Structured status</a>'
+    reconciliation_href=('https://github.com/moeintel/saqr/blob/main/docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/all-tab-reconciliation.json' if bundle else '/api/documentation/docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/all-tab-reconciliation.json')
+    actions += ' · <a href="' + reconciliation_href + '">All-tab reconciliation · 12 findings</a>'
     repaired = ''.join('<tr><td><strong>' + h(r['id']) + '</strong><br>' + h(r['title']) + '</td><td>' + h(r['behavior']) + '</td><td>' + h(r['remaining']) + '</td></tr>' for r in data['repairs'])
     missing = ''.join('<section><h3>' + h(r['title']) + '</h3><p>' + h(r['missing']) + '</p><p><strong>Business impact.</strong> ' + h(r['impact']) + '</p><p><strong>Next action.</strong> ' + h(r['next_action']) + '</p></section>' for r in data['remaining_groups'])
     quality = '<h2>Known development limitations</h2><ul>' + ''.join('<li>' + h(x) + '</li>' for x in data.get('known_development_limits', [])) + '</ul>'
@@ -44,6 +46,7 @@ def render(data, *, bundle=False):
 def outputs():
     raw = (STATUS / 'status.json').read_bytes()
     data = json.loads(raw)
+    assert data.get('publication_state', 'APPROVED') == 'APPROVED', 'Draft status cannot generate an approved adoption or reading package'
     original = data['original_proposal']
     assert sha((ROOT / original['path']).read_bytes()) == original['sha256']
     pdf = (ROOT / original['PDF_path']).read_bytes()

@@ -26,7 +26,7 @@ def snapshot(repo,cid):
             for table in ('agent_analyses','evidence','quotations','outbox','model_calls')}
 
 
-@pytest.mark.parametrize('version',['commercial-review-v2','commercial-review-v3-complete-source','commercial-review-v4-exact-source-questions','commercial-review-v5-supporting-sources','commercial-review-v6-complete-qualifiers'])
+@pytest.mark.parametrize('version',['commercial-review-v2','commercial-review-v3-complete-source','commercial-review-v4-exact-source-questions','commercial-review-v5-supporting-sources','commercial-review-v6-complete-qualifiers','commercial-review-v7-current-table-context','commercial-review-v8-material-decisions','commercial-review-v9-specific-unanswered-decisions','commercial-review-v10-uncertain-item-association'])
 def test_obsolete_review_is_historical_in_case_view_and_cannot_be_recorded(client,version):
     repo,actor,cid,base,doc,analysis=review(client)
     set_version(repo,analysis['id'],version)
@@ -43,7 +43,7 @@ def test_obsolete_review_is_historical_in_case_view_and_cannot_be_recorded(clien
     assert snapshot(repo,cid)==before
 
 
-@pytest.mark.parametrize('obsolete_version',['commercial-review-v4-exact-source-questions','commercial-review-v5-supporting-sources','commercial-review-v6-complete-qualifiers'])
+@pytest.mark.parametrize('obsolete_version',['commercial-review-v4-exact-source-questions','commercial-review-v5-supporting-sources','commercial-review-v6-complete-qualifiers','commercial-review-v7-current-table-context','commercial-review-v8-material-decisions','commercial-review-v9-specific-unanswered-decisions','commercial-review-v10-uncertain-item-association'])
 def test_final_writer_rechecks_version_after_a_current_analysis_read(client,monkeypatch,obsolete_version):
     repo,actor,cid,base,doc,analysis=review(client)
     module=importlib.import_module('saqr.api.app');original=module.get_analysis;observed={}
@@ -80,7 +80,7 @@ def test_current_and_existing_local_review_paths_can_still_record(client,method,
     assert not repo.database.fetch_all('SELECT * FROM outbox WHERE case_id=?',(cid,))
 
 
-@pytest.mark.parametrize('obsolete_version',['commercial-review-v4-exact-source-questions','commercial-review-v5-supporting-sources','commercial-review-v6-complete-qualifiers'])
+@pytest.mark.parametrize('obsolete_version',['commercial-review-v4-exact-source-questions','commercial-review-v5-supporting-sources','commercial-review-v6-complete-qualifiers','commercial-review-v7-current-table-context','commercial-review-v8-material-decisions','commercial-review-v9-specific-unanswered-decisions','commercial-review-v10-uncertain-item-association'])
 def test_already_recorded_history_keeps_its_idempotent_return(client,obsolete_version):
     repo,actor,cid,base,doc,analysis=review(client)
     payload={'offer':analysis['body']['offer'],'review_note':'Buyer retains this source-backed version with unresolved financial checks.'}
@@ -94,3 +94,28 @@ def test_already_recorded_history_keeps_its_idempotent_return(client,obsolete_ve
     assert again.status_code==201,again.text
     assert (again.json()['id'],again.json()['revision'])==(first.json()['id'],first.json()['revision'])
     assert snapshot(repo,cid)==before
+
+
+@pytest.mark.parametrize('obsolete_version',['commercial-review-v7-current-table-context','commercial-review-v8-material-decisions','commercial-review-v9-specific-unanswered-decisions','commercial-review-v10-uncertain-item-association'])
+def test_unrecorded_history_needs_a_fresh_key_without_replaying_or_rewriting_old_usage(client,obsolete_version):
+    repo,actor,cid,base,doc,analysis=review(client)
+    set_version(repo,analysis['id'],obsolete_version)
+    preserved=repo.database.fetch_one('SELECT * FROM agent_analyses WHERE id=?',(analysis['id'],))
+    calls=repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=? ORDER BY rowid',(cid,))
+    payload={'capability':'comparison','method':'ai','document_id':doc,
+             'supplier_id':analysis['supplier_id'],'request_key':analysis['request_key']}
+    endpoint=base+'/agents/commercial_intelligence/analyses'
+    repeated=client.post(endpoint,json=payload)
+    assert repeated.status_code==201,repeated.text
+    assert repeated.json()['id']==analysis['id'] and repeated.json()['is_stale'] is True
+    assert repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=? ORDER BY rowid',(cid,))==calls
+    fresh=client.post(endpoint,json={**payload,'request_key':'fresh-uncertain-item-association-v10'})
+    assert fresh.status_code==201,fresh.text
+    assert fresh.json()['id']!=analysis['id'] and fresh.json()['is_stale'] is False
+    assert fresh.json()['model']['prompt_version']==REVIEW_VERSION=='commercial-review-v11-verified-question-batches'
+    assert fresh.json()['body']['assessment']['commercial_action']=='HOLD'
+    assert fresh.json()['body']['offer']==analysis['body']['offer']
+    assert repo.database.fetch_one('SELECT * FROM agent_analyses WHERE id=?',(analysis['id'],))==preserved
+    current_calls=repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=? ORDER BY rowid',(cid,))
+    assert len(current_calls)==len(calls)+1 and current_calls[:len(calls)]==calls
+    assert not repo.quotations(cid) and not repo.database.fetch_all('SELECT * FROM outbox WHERE case_id=?',(cid,))

@@ -33,7 +33,22 @@ def stated_condition_kinds(text: str) -> set[str]:
         'delivery': r'\bdelivery\s+(?:date|deadline|time|within|by|subject)|\bdelivered\s+(?:by|within)|\bdelivery\b[^\n]*(?:confirm|TBD|unknown)',
         'validity': r'\bvalid(?:ity)?\b|\bexpir\w*',
     }
-    return {kind for kind, pattern in patterns.items() if re.search(pattern, text, re.I)}
+    # Mask only a document-execution phrase for delivery classification. Other
+    # physical-delivery occurrences in this same source remain independently visible.
+    execution = (
+        r'(?:^|(?<=[.!?;:\n]))\s*(?:(?:this|the|a|an)\s+)?'
+        r'(?:quote|quotation|contract|agreement|document)\s+'
+        r'(?:(?:is|was|(?:must|shall|will)\s+be)\s+|'
+        r'(?:(?:shall|will)\s+not\s+(?:be|become)|is\s+not)\s+'
+        r'(?:(?:a\s+)?binding(?:\s+(?:contract|agreement))?|valid|effective)\s+until\s+)?'
+        r'signed\s+and\s+(delivered\s+(?:by|within))\b'
+    )
+    delivery_text = re.sub(execution, lambda match: match[0][:-len(match[1])] + ' ' * len(match[1]), text, flags=re.I)
+    kinds = {kind for kind, pattern in patterns.items()
+             if re.search(pattern, delivery_text if kind == 'delivery' else text, re.I)}
+    if delivery_text != text:
+        kinds.add('other')  # Retain document execution without interpreting its effect.
+    return kinds
 
 
 def stated_charge_kind(text: str) -> str | None:
@@ -46,8 +61,9 @@ def stated_charge_kind(text: str) -> str | None:
 
 
 def material_source_conditions(text: str) -> set[str]:
-    conditions = stated_condition_kinds(text) & {'exclusion', 'availability', 'delivery', 'start'}
-    if re.search(r'\b(?:TBD|unknown|unconfirmed|unless|if)\b|to be confirmed|not specified|subject to|confirmation (?:is )?required|not (?:payable|applicable)|no charge', text, re.I):
+    kinds = stated_condition_kinds(text)
+    conditions = kinds & {'exclusion', 'availability', 'delivery', 'start'}
+    if 'other' in kinds or re.search(r'\b(?:TBD|unknown|unconfirmed|unless|if)\b|to be confirmed|not specified|subject to|confirmation (?:is )?required|not (?:payable|applicable)|no charge', text, re.I):
         conditions.add('unresolved condition')
     return conditions
 
@@ -147,6 +163,22 @@ class CommercialReviewQuestion(CommercialRecord):
 class CommercialReview(CommercialRecord):
     """Language questions select sources; code retains the original passages."""
     observations: list[CommercialReviewQuestion] = Field(default_factory=list, max_length=4)
+
+
+class CommercialQuestionVerdict(CommercialRecord):
+    """Internal source/usefulness review; never a financial or buyer verdict."""
+    text_support: Literal['supported', 'unsupported', 'contradicted', 'unclear']
+    materiality: Literal['material', 'redundant', 'unclear']
+    source_association: Literal['supported', 'not_applicable', 'unclear']
+
+
+class CommercialQuestionCandidate(CommercialReviewQuestion):
+    """Internal adapter preserves the existing non-table observation capacity."""
+    question: str = Field(min_length=3, max_length=1000)
+
+
+class CommercialQuestionBatch(CommercialRecord):
+    observations: list[CommercialQuestionCandidate] = Field(max_length=50)
 
 
 class BuyerCommercialAssumptions(CommercialRecord):

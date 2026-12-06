@@ -44,7 +44,8 @@ async function request(path, options = {}) {
       : typeof payload?.detail === "string"
         ? payload.detail
         : `Request failed (${response.status}).`;
-    throw Object.assign(new Error(detail), {status: response.status, code: payload?.code, aiAssistance: payload?.ai_assistance, conversation:payload?.conversation});
+    throw Object.assign(new Error(detail), {status: response.status, code: payload?.code, aiAssistance: payload?.ai_assistance, conversation:payload?.conversation,
+      ...(payload?.code==='commercial_questions_withheld'?{reviewReason:payload.reason}: {})});
   }
   return payload;
 }

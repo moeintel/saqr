@@ -27,7 +27,7 @@ def test_current_projection_and_every_original_stale_source_have_reviewed_identi
     assert manifest['publication']['pages'] == 26
     assert manifest['original_frozen_proposal']['pages'] == 19
     review = json.loads((JOURNEY / 'SEMANTIC_REVIEW.json').read_text())
-    assert len(review['stale_references_reviewed']) == 22
+    assert len(review['stale_references_reviewed']) == 23
     for row in review['stale_references_reviewed']:
         text = (ROOT / row['path']).read_text()
         assert sha256(text.encode()).hexdigest() == row['successor_source_sha256']

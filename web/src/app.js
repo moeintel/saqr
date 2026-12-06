@@ -1,8 +1,8 @@
 import {pricingPayload, populateFeedForms, populateRecordedConditions, restorePricingQuery, feedReviewRequestKey} from './cases/pricing.js';
 import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
 import {researchEvidenceSource,currentResearchSource} from './agents/research-evidence.js';
-import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js';
-import {createEngageInbox} from './engage/inbox.js';
+import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js?v=20261206-exact-passage-fields';
+import {createEngageInbox} from './engage/inbox.js?v=20261206-exact-passage-fields';
 import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261108-fit-canvas-r5';
 import {markResultsStale} from './comparisons/table.js';
 import {addTenderSource,tenderAssessmentPayload} from './comparisons/tender.js';
@@ -15,7 +15,7 @@ import {renderGoalInputSettlement} from './cases/brief-chat.js';
 import {directoryPayload} from './directory.js';
 import {ROLE_ROSTER,ownerOf,capabilityOf} from './agents/roles.js';
 import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
-import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261205-software-review';
+import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261206-fall-documents';
 import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspace-controls.js?v=20261015-sidebar-usage';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261017-static-orbit-plugs';
 import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
@@ -2982,6 +2982,13 @@ async function mutation(button, container, operation, {conversation=false}={}) {
     clearAgentPending();
     controls.forEach(([node, disabled]) => { if (node.isConnected) node.disabled = disabled; });
     if (button?.isConnected) { button.disabled = controls.find(([node])=>node===button)?.[1]??false; if(!chatSend)button.textContent = old; }
+    if(container?.id==='agent-document-form'){
+      const primary=container.querySelector('[data-submit-offer-review]');
+      if(primary?.dataset.withheldLock==='true'){
+        primary.disabled=container.dataset.reviewWithheld==='true'||state.current?.status==='stopped';
+        if(container.dataset.reviewWithheld!=='true')delete primary.dataset.withheldLock;
+      }
+    }
     if(['agent-conversation-form','research-prepare-form','research-chat-reply','research-fresh-form'].includes(container?.id)) {
       const composer=document.querySelector(`#${container.id} textarea[name="message"]`);
       if(composer&&!composer.disabled&&(!conversation||container.contains(document.activeElement)||document.activeElement===document.body))composer.focus({preventScroll:true});
@@ -3352,6 +3359,12 @@ async function contentClick(event) {
   if (action === "compare") { await mutation(button, null, async () => { await api.compare(state.current.id); await openCase(state.current.id, "decision", false); toast("Comparison refreshed against current sources and requirements."); }); return; }
   if (action === "controller") await mutation(button, null, async () => { const result = await api.controller(state.current.id); await refreshCurrent(); revealCaseSection("case-activity"); toast(`${label(result.decision.response)} — ${result.decision.reason}`); });
 }
+const withheldOfferReasons = {
+  source_reading_unresolved:'The source reading is unresolved or contains conflicting OCR.',
+  verification_rejected:'The complete-source and usefulness check did not pass.',
+  verification_invalid:'The complete-source and usefulness check did not return a valid result.',
+  verification_unavailable:'The complete-source and usefulness check could not be completed.',
+};
 function loadOfferReviewAttempt(caseId) {
   let raw;
   try { raw = window.sessionStorage.getItem(`saqr.offerReview:${caseId}`); }
@@ -3360,7 +3373,8 @@ function loadOfferReviewAttempt(caseId) {
   try {
     const attempt = JSON.parse(raw);
     if (typeof attempt.request_key !== "string" || attempt.request_key.length < 3 || attempt.request_key.length > 160 ||
-        !["supplier_id", "document_id", "instruction"].every(key => typeof attempt.inputs?.[key] === "string")) throw new Error();
+        !["supplier_id", "document_id", "instruction"].every(key => typeof attempt.inputs?.[key] === "string") ||
+        attempt.review_status!==undefined && (attempt.review_status!=='withheld'||!Object.hasOwn(withheldOfferReasons,attempt.withheld_reason))) throw new Error();
     return attempt;
   } catch { throw new Error("Saved review information cannot be read. Check your saved reviews, then choose Start a new review if needed."); }
 }
@@ -3368,11 +3382,26 @@ function saveOfferReviewAttempt(caseId, attempt) {
   try { window.sessionStorage.setItem(`saqr.offerReview:${caseId}`, JSON.stringify(attempt)); }
   catch { throw new Error("Could not retain this review for a safe retry. Free browser session storage before reviewing the offer."); }
 }
+function archiveOfferReviewAttempt(caseId, attempt) {
+  if(!attempt?.request_key)return;
+  const saved={request_key:attempt.request_key,inputs:attempt.inputs,
+    ...(attempt.review_status==='withheld'?{review_status:'withheld',withheld_reason:attempt.withheld_reason}:{})};
+  try { window.sessionStorage.setItem(`saqr.offerReviewHistory:${caseId}:${attempt.request_key}`,JSON.stringify(saved)); }
+  catch { throw new Error('Could not preserve the earlier review key and inputs. Keep this review and restore browser session storage before starting another.'); }
+}
 function showOfferReviewAttempt(form) {
+  const attempt=loadOfferReviewAttempt(state.current.id),withheld=attempt?.review_status==='withheld';
   form.querySelector("[data-new-offer-review]").hidden = false;
-  form.querySelector("[data-offer-review-status]").textContent = "Review offer retries the same review. To change its inputs or run it again, choose Start a new review.";
+  form.querySelector("[data-offer-review-status]").textContent = withheld
+    ? `Questions withheld. ${withheldOfferReasons[attempt.withheld_reason]} No questions or offer from this request were published. Earlier attempts and costs remain saved. Choose Deterministic fallback, then Start a new review to review this source without AI; or upload a readable successor and Start a new review. The old request will not be sent again.`
+    : "Review offer retries the same review. To change its inputs or run it again, choose Start a new review.";
+  const primary=form.querySelector('[data-submit-offer-review]');
+  if(withheld){form.dataset.reviewWithheld='true';if(primary){primary.dataset.withheldLock='true';primary.disabled=true;}}
+  else delete form.dataset.reviewWithheld;
+  const usage=form.querySelector('[data-offer-review-usage]');
+  if(usage){usage.hidden=false;usage.href=`/?view=usage&case_id=${encodeURIComponent(state.current.id)}`;}
   const link=form.querySelector('[data-offer-diagnostic]');
-  if(link){const attempt=loadOfferReviewAttempt(state.current.id);link.hidden=!attempt?.inputs.retain_diagnostics;link.href=`/api/cases/${encodeURIComponent(state.current.id)}/agent-analysis-requests/${encodeURIComponent(attempt?.request_key||'')}`;}
+  if(link){link.hidden=!attempt?.inputs.retain_diagnostics;link.href=`/api/cases/${encodeURIComponent(state.current.id)}/agent-analysis-requests/${encodeURIComponent(attempt?.request_key||'')}`;}
 }
 function restoreOfferReviewForm() {
   const form = $("agent-document-form");
@@ -3578,7 +3607,11 @@ async function contentSubmit(event) {
       let attempt;
       try { attempt = loadOfferReviewAttempt(id); }
       catch (error) { if (!fresh) throw error; attempt = {}; }
-      if (fresh && attempt && !window.confirm("Start another review? Check the saved reviews first. The earlier review may have already used the model. A new review may add cost.")) return;
+      if (fresh && attempt && !window.confirm(data.get('method')==='deterministic'
+        ? 'Start deterministic fallback as a new review? Earlier attempts and costs stay saved. No AI request will be sent.'
+        : 'Start another review? Check the saved reviews first. The earlier review may have already used the model. A new review may add cost.')) return;
+      if(attempt?.review_status==='withheld'&&!fresh)throw new Error('Questions were withheld for this request. Select deterministic fallback or a readable successor, then choose Start a new review.');
+      if(fresh)archiveOfferReviewAttempt(id,attempt);
       const inputs = {supplier_id:data.get("supplier_id"), document_id:data.get("document_id"), instruction:data.get("instruction") || ""};
       if(data.get('method')==='deterministic')inputs.method='deterministic';
       if(data.get('retain_diagnostics')&&inputs.method!=='deterministic')inputs.retain_diagnostics=true;
@@ -3595,9 +3628,12 @@ async function contentSubmit(event) {
       if (!supplierId) throw new Error("Choose the supplier that owns this offer.");
       const file = data.get("file");
       let documentId = data.get("document_id");
+      const imagePages = String(data.get('image_pages') || '').trim();
+      if (imagePages && !file?.size) throw new Error('Re-upload the original PDF to choose pages for image reading. A saved document keeps its existing reading.');
       if (file?.size) {
-        const uploaded = await api.uploadDocument(id, file, { agent: "comparison", supplier_id: supplierId });
+        const uploaded = await api.uploadDocument(id, file, { agent: "comparison", supplier_id: supplierId, ...(imagePages ? {image_pages:imagePages} : {}) });
         documentId = uploaded.id; form.elements.file.value = "";
+        if (form.elements.image_pages) form.elements.image_pages.value = '';
         const savedDocumentOption = new Option(uploaded.filename, documentId, true, true);
         savedDocumentOption.dataset.owner = supplierId;
         form.elements.document_id.add(savedDocumentOption);
@@ -3610,7 +3646,15 @@ async function contentSubmit(event) {
         saveOfferReviewAttempt(id, attempt);
       }
       showOfferReviewAttempt(form);
-      await api.analyseAgent(id, "comparison", { ...attempt.inputs, request_key:attempt.request_key });
+      try { await api.analyseAgent(id, "comparison", { ...attempt.inputs, request_key:attempt.request_key }); }
+      catch(error) {
+        if(error.code==='commercial_questions_withheld'){
+          attempt={...attempt,review_status:'withheld',withheld_reason:Object.hasOwn(withheldOfferReasons,error.reviewReason)?error.reviewReason:'verification_unavailable'};
+          saveOfferReviewAttempt(id,attempt);showOfferReviewAttempt(form);
+          form.querySelector('[data-offer-review-status]')?.scrollIntoView?.({block:'center'});
+        }
+        throw error;
+      }
       state.supplier = supplierId;
     } else if (form.classList.contains("record-offer-form")) {
       const analysis = state.current.agent_analyses.find((item) => item.id === form.dataset.analysis);
@@ -3814,7 +3858,7 @@ function bindEvents() {
   });
   $("settings-nav").addEventListener("click", () => openSettings("personal"));
   $("usage-analyst-nav").addEventListener("click", () => openUsage());
-  $("software-review-nav").addEventListener("click",()=>openSoftwareReview());
+  $("software-review-nav")?.addEventListener("click",()=>openSoftwareReview());
   $("ai-project-nav").addEventListener("click", openProjectDocuments);
   $("capstone-nav").addEventListener("click", () => {
     if (!canNavigate()) return;

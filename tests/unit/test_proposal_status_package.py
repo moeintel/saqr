@@ -82,8 +82,8 @@ def test_paired_package_has_seven_exact_public_members_and_complete_hashes():
                 for private_marker in ('/Users/', '/private/var/', 'BEGIN PRIVATE KEY', 'BEGIN OPENSSH PRIVATE KEY'):
                     assert private_marker not in text
         assert 'No private runtime data' in archive.read('README.txt').decode()
-        assert 'No Docker daemon' in status['deployment_boundary']
-        assert 'do not qualify the image' in status['deployment_boundary']
+        assert any(text in status['deployment_boundary'].lower() for text in ('exact image', 'exact-image'))
+        assert any(text in status['deployment_boundary'].lower() for text in ('open', 'unqualified'))
 
         class Links(HTMLParser):
             def __init__(self): super().__init__(); self.hrefs = []
@@ -92,7 +92,11 @@ def test_paired_package_has_seven_exact_public_members_and_complete_hashes():
 
         links = Links()
         links.feed(archive.read('START_HERE.html').decode())
-        assert set(links.hrefs) == {pdf_name, 'status.json'}
+        assert set(links.hrefs) == {
+            pdf_name, 'status.json',
+            'https://github.com/moeintel/saqr/blob/main/docs/history/reviews/'
+            '2026-12-06-priority2-fall2026-reconciliation/all-tab-reconciliation.json',
+        }
 
 
 def test_generator_is_deterministic_and_check_preserves_all_sources():
@@ -125,4 +129,23 @@ def test_generator_rejects_changed_locked_source_in_disposable_copy(tmp_path, mo
     monkeypatch.setattr(builder, 'STATUS', status_root)
     monkeypatch.setattr(builder, 'EXPORT', tmp_path / 'not-written')
     with pytest.raises(AssertionError): builder.outputs()
+    assert not builder.EXPORT.exists()
+
+
+def test_previous_6dec_v2_publication_is_byte_exact():
+    expected = {'docs/reference/fall-2026-software-status-2026-12-06-v2/status.json': 'e2e83c720c8e6818cc638e75b64145a42817221082c85797579bcbc7080a6c82', 'docs/reference/fall-2026-software-status-2026-12-06-v2/status.txt': '2b1653f667406a329f9ca0c4905dbaf9886182c5701adbd9d83e4b0449e5a5cf', 'docs/reference/fall-2026-software-status-2026-12-06-v2/index.html': '0739f9b903516836943208804a06fd71e3b30e3b294da45818d9fd0bd5d5e852', 'docs/reference/fall-2026-software-status-2026-12-06-v2/ADOPTION.json': '15e1ce0572541175885d7c057ee0503625e1f0091f623aa7f67ebefee4601fc9', 'docs/exports/fall-2026-status-2026-12-06-v2/EXPORT.json': '590545ab798e80e778086afaf29cc16255361f8ce900e6bb39954d7c25491fa1', 'docs/exports/fall-2026-status-2026-12-06-v2/saqr-proposal-and-current-status.zip': 'a61643c8d14d7b3f3e6960fc4b213910a7a18512c53147f82ef08a4001b03bfd'}
+    for relative, expected_sha in expected.items():
+        assert digest((ROOT / relative).read_bytes()) == expected_sha, relative
+
+
+def test_unadopted_draft_cannot_generate_an_approved_package(tmp_path, monkeypatch):
+    status = json.loads((builder.STATUS / "status.json").read_bytes())
+    status["publication_state"] = "DRAFT_PENDING_VERIFICATION"
+    draft_root = tmp_path / "draft"
+    draft_root.mkdir()
+    (draft_root / "status.json").write_text(json.dumps(status))
+    monkeypatch.setattr(builder, "STATUS", draft_root)
+    monkeypatch.setattr(builder, "EXPORT", tmp_path / "not-written")
+    with pytest.raises(AssertionError, match="Draft status cannot generate"):
+        builder.outputs()
     assert not builder.EXPORT.exists()

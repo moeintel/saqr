@@ -1182,7 +1182,11 @@ class CaseRepository:
         from saqr.language.extraction.commercial import obsolete_commercial_review
         for analysis in case['agent_analyses']:
             analysis['is_stale'] = (analysis['context_fingerprint'] != case['context_fingerprint']
-                or capability_of(analysis) == 'comparison' and obsolete_commercial_review(analysis['model']))
+                or capability_of(analysis) == 'comparison' and obsolete_commercial_review(analysis['model'],analysis['body'].get('offer')))
+            source_hash = analysis['model'].get('question_review', {}).get('source_pages_sha256')
+            if source_hash:
+                original = self.database.fetch_one('SELECT pages_json FROM documents WHERE id=? AND case_id=?', (analysis['document_id'],case_id))
+                analysis['is_stale'] |= not original or source_hash != json_digest(read_json(original['pages_json'], []))
         from saqr.workflows.agent_conversation import conversations
         case["agent_conversations"] = conversations(self, case_id)
         case["drafts"] = [
@@ -1755,7 +1759,8 @@ class CaseRepository:
             if text is None:
                 return None
             retained_pages=read_json(doc['pages_json'],[])
-            if any(p.get('reading',{}).get('method')=='local_ocr' for p in retained_pages):
+            if any(p.get('reading',{}).get('method')=='local_ocr'
+                   or p.get('reading',{}).get('original_review_required') is True for p in retained_pages):
                 from saqr.storage.document_coverage import inventory, status
                 with self.database.read_snapshot() as review_con:
                     reviewed=inventory(review_con,case_id)
@@ -1859,7 +1864,16 @@ class CaseRepository:
                 snapshot = Path(folder)/('source'+source.suffix)
                 snapshot.write_bytes(raw)
                 snapshot.chmod(0o600)
-                pages = extract_pages(snapshot, doc['media_type'])
+                retained = read_json(doc['pages_json'], [])
+                selected = tuple(p['page'] for p in retained if p.get('reading', {}).get('selection') == 'explicit_page')
+                receipts = self.database.fetch_all("SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='document_uploaded' AND json_extract(detail_json,'$.document_id')=?",
+                                                   (case_id, document_id))
+                recorded = [read_json(row['detail_json']) for row in receipts]
+                if selected or any('image_pages' in item for item in recorded):
+                    if len(recorded) != 1 or recorded[0].get('image_pages') != sorted(selected):
+                        return None
+                options = {'image_pages': selected} if selected else {}
+                pages = extract_pages(snapshot, doc['media_type'], **options)
                 text = retained_document_text(snapshot, doc['media_type'], pages)
             retained = read_json(doc['pages_json'], [])
             if (not pages or not text.strip() or text.split() != doc['extracted_text'].split() or len(pages) != len(retained)
@@ -2062,11 +2076,19 @@ class CaseRepository:
                         raise ValueError('This analysis was already recorded. Analyse the revised offer to create a new quotation version.')
                     return prior_quote['id'],prior_quote['revision']
                 from saqr.language.extraction.commercial import obsolete_commercial_review
-                if obsolete_commercial_review(read_json(analysis['model_json'])):
+                analysis_model = read_json(analysis['model_json'])
+                analysis_offer = read_json(analysis['body_json'])['offer']
+                if obsolete_commercial_review(analysis_model,analysis_offer):
                     raise ValueError('A current commercial review is required before recording; the earlier review and usage remain saved.')
+                if (analysis_model.get('provider') != 'deterministic_table_extraction'
+                        and record.get('commercial', {}).get('observations', []) != analysis_offer.get('observations', [])):
+                    raise ValueError('Edited AI questions require a fresh complete source review; the saved review cannot approve changed questions.')
                 if analysis['context_fingerprint'] != self.context_fingerprint(case_id):
                     raise ValueError('Case inputs changed after extraction. Analyse the current offer again.')
                 doc = connection.execute('SELECT * FROM documents WHERE id=? AND case_id=?',(analysis['document_id'],case_id)).fetchone()
+                source_hash = analysis_model.get('question_review', {}).get('source_pages_sha256')
+                if source_hash and (not doc or source_hash != json_digest(read_json(doc['pages_json'], []))):
+                    raise ValueError('A current commercial review is required for the changed complete source reading.')
                 record = dict(record)
                 record['source_evidence_id'] = new_id('evidence')
                 connection.execute(
@@ -2466,7 +2488,7 @@ class CaseRepository:
             inputs['generic_financial_evidence'] = json_digest([e for e in evidence
                 if e['claim_type'] == 'commercial_benchmark' or e['claim_key'] in cost_keys])
         if any(quote.get('commercial') for quote in quotes):
-            inputs['commercial_controls_revision'] = '2026-12-06-ocr-citations-prerequisites-r24'
+            inputs['commercial_controls_revision'] = '2026-12-06-verified-question-batches-r28'
             inputs['quotation_source_contexts'] = json_digest(self.financial_source_contexts(case_id, as_of=as_of))
             inputs['quotation_payloads'] = json_digest(quotes)
         # Never revive old work when an amendment restores the same authority values.

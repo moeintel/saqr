@@ -1,0 +1,111 @@
+{
+  "edition": "closed-known-source-v11-partial-2026-12-06",
+  "status": "CLOSED PARTIAL; LIVE COMPARISON NOT COMPLETE",
+  "source_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+  "software": {
+    "backend_passed": 5386,
+    "backend_inapplicable_skips": 2,
+    "backend_current_test_files": 305,
+    "frontend_passed": 1533,
+    "check": "PASSED",
+    "build": "PASSED",
+    "source_freeze_sha256": "3bdb3ab839a11080c26b67d4efe57fa95f60e89d9437ed16ba5ff44ccaaf7406",
+    "meaning": "Exact frozen-source software behavior only; no merge, activation or independent quality proof."
+  },
+  "native_scope": {
+    "intended_known_inputs": 6,
+    "actual_AI_UI_preparations": 4,
+    "independent_fallback_preparations": 4,
+    "actual_provider_dispatches": 6,
+    "successful_provider_stages": 5,
+    "failed_provider_stages": 1,
+    "provider_retries": 0,
+    "all_native_ledger_rows": 11,
+    "local_not_sent_rows": 5,
+    "maximum_parent_dispatches": 9,
+    "fresh_case_caps_aed": "1.02",
+    "remaining_two_sources": "UNCALLED; NOT TESTED IN THIS FRESH ROUND"
+  },
+  "outcomes": [
+    {
+      "source": "Brown/Microsoft known quotation",
+      "status": "AI DRAFT 201",
+      "model_calls": 2,
+      "published_questions": 1,
+      "exact_native_citations": 4,
+      "assistant_review": "Useful request for a current replacement quotation; no confirmed question fault in this bounded source review. Full financial offer excluding observations equals fallback; HOLD remains."
+    },
+    {
+      "source": "PlayPower known quotation",
+      "status": "AI DRAFT 201",
+      "model_calls": 2,
+      "published_questions": 1,
+      "exact_native_citations": 3,
+      "assistant_review": "Useful current quotation/lead-time question; historical completion date is not treated as a current buyer deadline and written allocations are not re-asked. Full financial offer excluding observations equals fallback; HOLD remains."
+    },
+    {
+      "source": "Sovereign known quotation",
+      "status": "QUESTIONS WITHHELD 409",
+      "model_calls": 1,
+      "published_questions": 0,
+      "assistant_review": "Cited OCR disagreement withheld the whole batch before the extra check. The retained private draft still has an unreliable product/caveat association. This is prevention of publication, not successful AI understanding or a financial-pair equality result."
+    },
+    {
+      "source": "Authored decline reply",
+      "status": "LABELLED LOCAL FALLBACK AFTER PROVIDER TIMEOUT",
+      "model_calls": 1,
+      "wall_seconds": "60.268",
+      "assistant_review": "No AI interpretation was delivered. A current HTTP201 local fallback is not successful decline understanding. The dispatched failed call has unknown token usage and cost."
+    },
+    {
+      "source": "Authored clarification reply",
+      "status": "UNCALLED",
+      "model_calls": 0
+    },
+    {
+      "source": "Authored counteroffer reply",
+      "status": "UNCALLED; ACTUAL AI SAVE NOT PERFORMED",
+      "model_calls": 0
+    }
+  ],
+  "accounting": {
+    "known_settled_configured_service_charges_aed": "0.12697905",
+    "unknown_booked_hold_aed": "0.0196267",
+    "known_plus_unknown_booked_aed": "0.14660575",
+    "unknown_usage_calls": 1,
+    "uncertain_reservations": 1,
+    "uncertain_runtime_operations": 1,
+    "cost_complete": false,
+    "meaning": "The positive unknown hold is retained conservatively. It is not a measured provider invoice or proof of zero cost."
+  },
+  "cleanup": {
+    "all_processing_grants_revoked": true,
+    "runtime": "DRAINING; UNCERTAIN OPERATION RETAINED",
+    "owned_server_exit_code": 0,
+    "process_listener_and_native_owner_exit_verified": true,
+    "all_execution_owner_locks_reacquirable": true,
+    "quotations_recorded": 0,
+    "outbox_count": 0,
+    "normal_profile_unchanged": true,
+    "remote_completion_or_cancellation_proven": false
+  },
+  "continuation": {
+    "status": "BLOCKED BY NATIVE COMPLETION-EVIDENCE REQUIREMENT",
+    "missing": "Supported same-case billing evidence that the exact unknown provider operation completed. Local process exit and unused call room are insufficient.",
+    "next_action": "Retain the failed request, unknown usage, reservation and closed plan. Obtain genuine exact provider-completion evidence before native capacity reconciliation or any separately bounded continuation of the two uncalled cases. Never fabricate proof, retry the failed source or bypass the hold with another store."
+  },
+  "tooling_incidents": [
+    "The private comparison helper incorrectly compared the native reply identity binding to the raw-body hash. Both original source and native binding were correct; the failed assertion is preserved. Even after correcting that helper, the timeout/fallback cannot pass an AI-success gate.",
+    "Two sessionStorage exceptions were recorded after opening the auxiliary Usage page; the test-only browser seed lacked an opaque-origin guard and original stack attribution was not retained. This round makes no zero-browser-error claim. No extra provider request resulted."
+  ],
+  "unchanged_original_product_gate": "One initial request, no more than 60 seconds and AED0.10 per quotation remains the original proposed resource criterion. Two-call PDF checking does not satisfy or revise it; the decline timeout exceeded60seconds.",
+  "quality_boundary": "Known repeated inputs and assistant audits only. The narrow current fallback is not a qualified general library-only baseline. Independent unseen accuracy, completeness and buying benefit remain NOT ESTABLISHED.",
+  "evidence_sha256": {
+    "software_verification": "18c811c224aa1337eced6925699a7fc7e56290dab9c6cf7be71efd8103e04d92",
+    "pre_output_input_audit": "b7b53f024fd97e2ac4d79c996b4c0197e23a4723bc0767c1aa885402ab98828f",
+    "partial_semantic_accounting_audit": "630c8269527f86eb492317c9985c02fe5b2c4fd997e75d623abfc2efce7111d5",
+    "recovery_authority_audit": "167018ba7bc66b6dc2693744af927c6213d430b65696dc5f42270ae6e7dc6bd4",
+    "server_owner_exit": "edc151e05b08b3f78f1728ea14ab93e8cf4a5738a2e63a9338063913a6c71010"
+  },
+  "no_new_execution_authority": true
+}

@@ -1,0 +1,2391 @@
+{
+  "schema_version": "saqr-all-tab-reconciliation-v1",
+  "recorded_at_utc": "2026-12-06T05:13:34.859268+00:00",
+  "status": "CURRENT SOURCE/ADOPTION LABELS APPLIED; FINAL NATIVE UI/PUBLICATION BINDING/MAIN VERIFICATION PENDING",
+  "source_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+  "scope": "Current-source successor after explicit v3 content adoption, initial reading/report generation and synchronized current publication/peer-placement labels. The twelve findings, all original observations, verified historical/working-copy links and dated follow-ups remain exact. This record does not establish final generated binding/native UI, merge, activation, exact handoff or independent human quality.",
+  "source_audit_sha256": "0459a2ce4cabac47e6bbd07343d6a28a70f36803c7ba360e24f1b35392de1f16",
+  "master_reference": {
+    "public_projection": "docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/sprint.json",
+    "canonical_edition": "editions/2026-12-06-priority2-fall2026-reconciliation-v1",
+    "ledger": "final-programme-ledgers/master-completion-ledger.json",
+    "json_pointer": "/sprints/0",
+    "canonical_ledger_sha256_at_staging": "e6c0c353d65c6a71740f9bd3f0a61fe93817b3435f3622a8fe8996d906c94c27",
+    "authority": "Canonical master owns Done/Remaining and the portable sprint identifies its current exact source. The at_staging digest above is preserved historical staging custody, not a claim about the later master or final publication.",
+    "current": {
+      "recorded_on": "2026-12-06",
+      "recorded_utc": "2026-12-06T06:13:04.466616+00:00",
+      "canonical_ledger_sha256": "ad6e85bdbf5cfa053cdb0e5dab12fa4ae0f58a89dc354964e1eae07c8eb025ff",
+      "canonical_edition": "editions/2026-12-06-priority2-fall2026-reconciliation-v1",
+      "ledger": "final-programme-ledgers/master-completion-ledger.json",
+      "json_pointer": "/sprints/0",
+      "scope": "CURRENT root-confirmed canonical master after current verification labels were reconciled. The exact at_staging digest remains historical custody; this reference grants no execution, merge or activation authority."
+    }
+  },
+  "findings": [
+    {
+      "id": "T1",
+      "title": "Keep current notices consistent with dated verification",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "Dated v2 status/receipts own completed predecessor checks and activation; later candidates need separate evidence.",
+      "current_code_or_projection": "Current README, Software Review and Handoff notices now identify the v3 implementation-status content as adopted and its initial paired reading artifacts as generated. They separate the closed partial live result from dated v2 evidence and from still-pending final native UI/link checks, merge, activation and exact delivery. The former root-sidebar placement wording now identifies Software Review and Professor Handoff as Fall 2026 peer tabs. Both current Project Proposal presentation status links now select v3; the preserved proposal reader and manuscript remain separate unchanged sources.",
+      "difference_from_locked_or_current_presentation": "Maintained status wording disagrees across guides; canonical proposal/history are not the defect.",
+      "business_impact": "A reader can mistake an old pending notice for unfinished predecessor work, or treat earlier passing checks as proof of new source.",
+      "bounded_resolution": "Retain the synchronized current adoption labels and exact historical bodies. Rebind this current-source successor, regenerate its downstream status/report/Handoff projections, and verify actual final native UI and publication links. Final-main, activation and exact archive identities remain separate.",
+      "current_source_disposition": "CURRENT ADOPTION/PEER-PLACEMENT LABELS APPLIED; REBIND/REGENERATION AND FINAL UI/MAIN CHECKS PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/software-review/README.md",
+          "line": 3,
+          "needle": "Actual comparison, full checks, merge and activation are pending",
+          "observed_line_sha256": "96628cdf71963fd9672e66de30f77b6cc8f4da5a27154709a35d3e84ae6801d1",
+          "observed_file_sha256": "b421b755fd1db50e9f8be85ebc4903919d0ec10836b85dc8f22b55b6a8d89073",
+          "current_exact_needle_lines": [],
+          "current_file_sha256": "028e94ca49110a721cfa65c91babd954aa83e560799adbb920a982957c7cd462",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/handoff/index.html",
+          "line": 1,
+          "needle": "pending verification",
+          "observed_line_sha256": "e85ccf7bf4eebbf7b59b7623cd5d9a65756db06ca85c6a327840648b7eac3b5b",
+          "observed_file_sha256": "16462aebc2d4b6db29198e8862ecf3510d9c1f56414cc05b57d0885393f94404",
+          "current_exact_needle_lines": [
+            1
+          ],
+          "current_file_sha256": "17c51b255af213112369d7e3c72e5a03ebb1fcb2dfa4ae6e782250c737e52184",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "README.md",
+          "line": 3,
+          "needle": "The code repairs, software checks, actual-app comparison",
+          "observed_line_sha256": "68aadc53576cac810089b808e49a10765394c21cd15b5049f461441e8c7720ee",
+          "observed_file_sha256": "159f88dfff3daae2e188e994c7743fcfc85d9e412e23ed462ea6cb8a95b9e903",
+          "current_exact_needle_lines": [],
+          "current_file_sha256": "5fb52eb3c2c5237a752e9e2f87434cad71af221989656a2b5e231f43be8ba706",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/handoff/README.txt",
+          "line": 17,
+          "needle": "The repairs, final software checks",
+          "observed_line_sha256": "8ad4b8ed1cda41f61b568cd57ac98d776397f1d82cd45c947250b2b398db30bf",
+          "observed_file_sha256": "42c67148cf3872ae1957f7338ea259843faee6375524e01033180a06d28e1628",
+          "current_exact_needle_lines": [
+            17
+          ],
+          "current_file_sha256": "33cf0ceaabb14761ef47c541398583e8a78e1b91c7679509d72fcb5295ba588c",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "README.md",
+          "line": 5,
+          "needle": "**Current source and partial result:**",
+          "line_sha256": "0ea59d82364b93712db818df8f3ee81b9eb673d3bc7aaaf96168ee0a556bce7c",
+          "file_sha256": "3937a4c500274621e989f6ebf3e9d578f363f7770081f044a99f32938b420f5d"
+        },
+        {
+          "path": "docs/software-review/README.md",
+          "line": 5,
+          "needle": "**Current source and partial result:**",
+          "line_sha256": "b17e1016bf2454e626ced4c7c718129cd8a9cfc7e5496d39cc9cea74663bbbf0",
+          "file_sha256": "96dba81bd2448312ec5e9160093c8cc3ac19ba0c045089c92b3802977882c16f"
+        },
+        {
+          "path": "docs/handoff/index.html",
+          "line": 1,
+          "needle": "Frozen-source software checks passed; the known-source comparison",
+          "line_sha256": "12d12c8a391f23c200e83b2fe2efd224ec1557d09a2341e4cb11835c202d149b",
+          "file_sha256": "7f1c68d09716fc2f989e6dbf337f22b1a044ee96257479037d78387c23a82da2"
+        }
+      ],
+      "original_title": "Current v2 notices disagree about completed verification",
+      "original_source_links": [
+        {
+          "finding_id": "T1",
+          "observation_index": 0,
+          "original_observation_sha256": "f4bc5d498edf1f9a938f7c963a6d883064cda62aa780775a754ba11cf6b4c983",
+          "original_path": "docs/software-review/README.md",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/software-review/README.md",
+          "line": 3,
+          "file_sha256": "b421b755fd1db50e9f8be85ebc4903919d0ec10836b85dc8f22b55b6a8d89073",
+          "line_sha256": "96628cdf71963fd9672e66de30f77b6cc8f4da5a27154709a35d3e84ae6801d1",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T1",
+          "observation_index": 1,
+          "original_observation_sha256": "bd6b10396e6517fca4c4c3454be22ea66577becd139b966de7d0216c732dd54c",
+          "original_path": "docs/handoff/index.html",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/handoff/index.html",
+          "line": 1,
+          "file_sha256": "16462aebc2d4b6db29198e8862ecf3510d9c1f56414cc05b57d0885393f94404",
+          "line_sha256": "e85ccf7bf4eebbf7b59b7623cd5d9a65756db06ca85c6a327840648b7eac3b5b",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T1",
+          "observation_index": 2,
+          "original_observation_sha256": "671d039f889be6b6de9f329d4705e187892c51a14f3662aa138ff0f50fbffb79",
+          "original_path": "README.md",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "README.md",
+          "line": 3,
+          "file_sha256": "159f88dfff3daae2e188e994c7743fcfc85d9e412e23ed462ea6cb8a95b9e903",
+          "line_sha256": "68aadc53576cac810089b808e49a10765394c21cd15b5049f461441e8c7720ee",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T1",
+          "observation_index": 3,
+          "original_observation_sha256": "f22477f17e43c58b3e4fc4354d51a45f6aa7b38d809769970dd6e9c56774dda3",
+          "original_path": "docs/handoff/README.txt",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/handoff/README.txt",
+          "line": 17,
+          "file_sha256": "42c67148cf3872ae1957f7338ea259843faee6375524e01033180a06d28e1628",
+          "line_sha256": "8ad4b8ed1cda41f61b568cd57ac98d776397f1d82cd45c947250b2b398db30bf",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Distinguish the R6 reader from the historical NLP PDF",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "Applied NLP has the adopted 17 November R6 editable proposal; the October photography PDF is historical. No approved current R6 PDF exists.",
+      "current_code_or_projection": "The NLP download control and shared project footer now explicitly distinguish the adopted 17 November R6 reader from the preserved historical October PDF. They state that no approved current R6 PDF exists; the historical PDF and export receipts remain unchanged.",
+      "difference_from_locked_or_current_presentation": "A preserved old physical export is not the current R6 reader or a new approved export.",
+      "business_impact": "The professor may open or submit the wrong assessment edition.",
+      "bounded_resolution": "Retain the applied reader-versus-PDF labels and footer boundary. Verify them in the final native UI. Keep the original PDF/export bytes exact; any new R6 PDF still needs separate design/export approval.",
+      "current_source_disposition": "DIRECT CONTROL AND FOOTER COPY APPLIED; FINAL NATIVE UI CHECK PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 814,
+          "needle": "Adopted NLP PDFs retain their separate current verification records",
+          "observed_line_sha256": "9e9090f285bf1612d6de9f23d8000cb5a93a94f8a988adf35028429b071d0261",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            818
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 78,
+          "needle": "No approved current R6 PDF exists",
+          "observed_line_sha256": "c02e40720a8d99cb0c3d2bcac2ed1664847a788fc29d972eb0bbdf98f089e8aa",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            80
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/assessments/applied_nlp/requirements-checklist.md",
+          "line": 5,
+          "needle": "No approved current R6 PDF exists",
+          "observed_line_sha256": "aa9bc80619e970c8c85b5019f12502041b8ed541f6a4e9c82d10ac393881cced",
+          "observed_file_sha256": "8adaee5c464b39ce7050f241f31b55cf3133c16c944daf0e67b8ebc7232bf4ba",
+          "current_exact_needle_lines": [
+            5
+          ],
+          "current_file_sha256": "8adaee5c464b39ce7050f241f31b55cf3133c16c944daf0e67b8ebc7232bf4ba",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 80,
+          "needle": "Historical October photography proposal PDF; the current R6 proposal is in the reader. No approved current R6 PDF exists.",
+          "line_sha256": "c02e40720a8d99cb0c3d2bcac2ed1664847a788fc29d972eb0bbdf98f089e8aa",
+          "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+        },
+        {
+          "path": "docs/assessments/applied_nlp/requirements-checklist.md",
+          "line": 5,
+          "needle": "No approved current R6 PDF exists",
+          "line_sha256": "aa9bc80619e970c8c85b5019f12502041b8ed541f6a4e9c82d10ac393881cced",
+          "file_sha256": "8adaee5c464b39ce7050f241f31b55cf3133c16c944daf0e67b8ebc7232bf4ba"
+        }
+      ],
+      "original_title": "Generic footer blurs historical NLP PDF and current R6 reader",
+      "original_source_links": [
+        {
+          "finding_id": "T2",
+          "observation_index": 0,
+          "original_observation_sha256": "46bd6305470517f96fd4764b3a389cda5e1fa85ca7d5d9f52d8b550f6510ce19",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 814,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "9e9090f285bf1612d6de9f23d8000cb5a93a94f8a988adf35028429b071d0261",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T2",
+          "observation_index": 1,
+          "original_observation_sha256": "7b5ed6116fa2bf574900ae2e09e835cc85b986d5f779b355f2de22e4e93bf2a0",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 78,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "c02e40720a8d99cb0c3d2bcac2ed1664847a788fc29d972eb0bbdf98f089e8aa",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T2",
+          "observation_index": 2,
+          "original_observation_sha256": "db5a1d3c8cc36e0e9b0b6815a7a50dc6c34a4572fd56230373dd9d5ecbaf710a",
+          "original_path": "docs/assessments/applied_nlp/requirements-checklist.md",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/assessments/applied_nlp/requirements-checklist.md",
+          "line": 5,
+          "file_sha256": "8adaee5c464b39ce7050f241f31b55cf3133c16c944daf0e67b8ebc7232bf4ba",
+          "line_sha256": "aa9bc80619e970c8c85b5019f12502041b8ed541f6a4e9c82d10ac393881cced",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Preserve the dated Course map",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "The Course map is the preserved24 October snapshot of 98 topics and 392 components snapshot with saved choices, not a current quality or readiness percentage.",
+      "current_code_or_projection": "The native Course map wrapper now identifies the dated component record: all 98 topics and saved choices are preserved, component coverage was audited on 24 October 2026, and the earlier percentage baseline remains in History. It directs readers to current Agents and Software Review without changing original rows or percentages.",
+      "difference_from_locked_or_current_presentation": "Current code and source-reading changes do not rewrite historical course scores or choices.",
+      "business_impact": "A historical percentage could be mistaken for current implementation, hardware or independent study acceptance.",
+      "bounded_resolution": "Retain the applied short dated-history boundary and all original topic bodies, IDs, order, choices and evidence. Verify the final native wrapper and both course selections; no historical percentage is promoted to current software, deployment or independent-study acceptance.",
+      "current_source_disposition": "DATED CURRENT WRAPPER APPLIED; HISTORICAL MAP/CHOICES PRESERVED; FINAL UI PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "course-map.html",
+          "line": 3,
+          "needle": "Current implementation · 24 October component audit",
+          "observed_line_sha256": "9bcd251a2d63301297462c85ad7807f16bd3f4cff670b64fca35edc74b8347e7",
+          "observed_file_sha256": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b",
+          "current_exact_needle_lines": [
+            3
+          ],
+          "current_file_sha256": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/course-map/2026-10-24/map.json",
+          "line": 8205,
+          "needle": "All 98 course topics",
+          "observed_line_sha256": "b0c611165d9d59c4be8a9ed3d303da2146b02c63252545b5733322c53f569b1d",
+          "observed_file_sha256": "7c74e468d0a90812ebfa910cf01414d96731303920e48eb3be4caf3f8b8f583a",
+          "current_exact_needle_lines": [
+            8205
+          ],
+          "current_file_sha256": "7c74e468d0a90812ebfa910cf01414d96731303920e48eb3be4caf3f8b8f583a",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/course-map-view.js",
+          "line": 73,
+          "needle": "Keep the dated source notes intact",
+          "observed_line_sha256": "70611a272980a3fd3da2c889115e395fc1dd75ca0d74dfb449355f1ee3841433",
+          "observed_file_sha256": "9e53b1b1d84d88a3260b3174a0e7a71bff91660b1bac561373f67df7e5e145b4",
+          "current_exact_needle_lines": [
+            73
+          ],
+          "current_file_sha256": "9e53b1b1d84d88a3260b3174a0e7a71bff91660b1bac561373f67df7e5e145b4",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "course-map.html",
+          "line": 3,
+          "needle": "Current implementation · 24 October component audit",
+          "line_sha256": "9bcd251a2d63301297462c85ad7807f16bd3f4cff670b64fca35edc74b8347e7",
+          "file_sha256": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b"
+        },
+        {
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 793,
+          "needle": "Dated course record: 98 topics and saved choices are preserved.",
+          "line_sha256": "b54c143c5b0e02088f55cf08fe2495db67dd570101b2f46616d296f36458f363",
+          "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+        }
+      ],
+      "original_title": "Course map is a dated98topic snapshot",
+      "original_source_links": [
+        {
+          "finding_id": "T3",
+          "observation_index": 0,
+          "original_observation_sha256": "cb8df1a7533f8d3815d70ec60404aa17e7f056b69882e5b1761694ec1220cedd",
+          "original_path": "course-map.html",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "course-map.html",
+          "line": 3,
+          "file_sha256": "a9bac2af6aa8109a599c9b293c1efc4308a20f60a091b7c93237b28420ee924b",
+          "line_sha256": "9bcd251a2d63301297462c85ad7807f16bd3f4cff670b64fca35edc74b8347e7",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T3",
+          "observation_index": 1,
+          "original_observation_sha256": "f09e775f6a18cf0f8448fcf613a0619e5da7a170c22b2663182fafa41c2a7e30",
+          "original_path": "docs/course-map/2026-10-24/map.json",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/course-map/2026-10-24/map.json",
+          "line": 8205,
+          "file_sha256": "7c74e468d0a90812ebfa910cf01414d96731303920e48eb3be4caf3f8b8f583a",
+          "line_sha256": "b0c611165d9d59c4be8a9ed3d303da2146b02c63252545b5733322c53f569b1d",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T3",
+          "observation_index": 2,
+          "original_observation_sha256": "da6ef94c77bf67f92b3dd3501bce04ecbc494c3a45cad63630b99eebb43b7b47",
+          "original_path": "web/src/ai-project/course-map-view.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/course-map-view.js",
+          "line": 73,
+          "file_sha256": "9e53b1b1d84d88a3260b3174a0e7a71bff91660b1bac561373f67df7e5e145b4",
+          "line_sha256": "70611a272980a3fd3da2c889115e395fc1dd75ca0d74dfb449355f1ee3841433",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Identify the historical Assignment 3 pack",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "AIP Assignment 3 is the12 November eight-deliverable engineering pack at 496d1691; its original fixture/results remain dated.",
+      "current_code_or_projection": "The Assignment 3 status, wrapper and link caption now name the historical 12 November 2026 source tag, photography fixture, eight deliverables and release 496d1691. They distinguish that release’s 19-page proposal from current R6 Scholar study results and leave submission/faculty acceptance unconfirmed. The original pack and receipts are unchanged.",
+      "difference_from_locked_or_current_presentation": "Historical photography engineering evidence does not establish the later robot-arm study result or submission.",
+      "business_impact": "An assessor could infer current research completion or faculty acceptance from an older prepared pack.",
+      "bounded_resolution": "Retain the applied historical engineering-pack wrapper and original eight deliverables. Verify the final native link and displayed source boundary; do not infer current study results, LMS submission or faculty acceptance.",
+      "current_source_disposition": "HISTORICAL PACK WRAPPER APPLIED; ORIGINAL PACK PRESERVED; FINAL UI PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 809,
+          "needle": "Implementation and validation · Eight deliverables · Release 496d1691",
+          "observed_line_sha256": "533af49822e64845d57590f2541f004363a1ae709943d8fe5d73ff48ebdc8c95",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            813
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/assessments/ai_in_production/assignment-3/index.html",
+          "line": 3,
+          "needle": "Evidence baseline",
+          "observed_line_sha256": "e6987a0b2177ceaea5d9a23a166ca00f63f44538c68b4b65bbcbca1b0ee74e33",
+          "observed_file_sha256": "edcbab93d6b875c94739fda3177fad79259904e86931da4e0f3d4d83078392f0",
+          "current_exact_needle_lines": [
+            3
+          ],
+          "current_file_sha256": "edcbab93d6b875c94739fda3177fad79259904e86931da4e0f3d4d83078392f0",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/assessments/ai_in_production/assignment-3/01-source.html",
+          "line": 3,
+          "needle": "496d16913faa3a294a0668512eea753055e9afb6",
+          "observed_line_sha256": "727bc95d19c2296fb8f3de49b05f98712beafc7319ab886abf875f9849032444",
+          "observed_file_sha256": "44db997646354491bec1b45e92f7facfaf363838cf0a07682fb79e7bf57c3afd",
+          "current_exact_needle_lines": [
+            3
+          ],
+          "current_file_sha256": "44db997646354491bec1b45e92f7facfaf363838cf0a07682fb79e7bf57c3afd",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 813,
+          "needle": "<p>Historical Assignment 3 engineering pack · 12 November 2026 source tag",
+          "line_sha256": "d87173e464469d5140b81fab07d469e7e61ae10314e49b150e0d747ebb8ea762",
+          "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+        },
+        {
+          "path": "docs/assessments/ai_in_production/assignment-3/01-source.html",
+          "line": 3,
+          "needle": "496d16913faa3a294a0668512eea753055e9afb6",
+          "line_sha256": "727bc95d19c2296fb8f3de49b05f98712beafc7319ab886abf875f9849032444",
+          "file_sha256": "44db997646354491bec1b45e92f7facfaf363838cf0a07682fb79e7bf57c3afd"
+        }
+      ],
+      "original_title": "Assignment3 is the old pinned engineering pack",
+      "original_source_links": [
+        {
+          "finding_id": "T4",
+          "observation_index": 0,
+          "original_observation_sha256": "6c2c90cbf911794881ac1184629ee720130e57f9baed764f5951fc4fe85df063",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 809,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "533af49822e64845d57590f2541f004363a1ae709943d8fe5d73ff48ebdc8c95",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T4",
+          "observation_index": 1,
+          "original_observation_sha256": "5eae31565b2dad0458403ed4ff1bc60cc8b0593e053d892443c49ccfde275252",
+          "original_path": "docs/assessments/ai_in_production/assignment-3/index.html",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/assessments/ai_in_production/assignment-3/index.html",
+          "line": 3,
+          "file_sha256": "edcbab93d6b875c94739fda3177fad79259904e86931da4e0f3d4d83078392f0",
+          "line_sha256": "e6987a0b2177ceaea5d9a23a166ca00f63f44538c68b4b65bbcbca1b0ee74e33",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T4",
+          "observation_index": 2,
+          "original_observation_sha256": "80f810b559f2043866233b41ca38adac2e843c652ba6923cdd6131f5f10a2ed9",
+          "original_path": "docs/assessments/ai_in_production/assignment-3/01-source.html",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/assessments/ai_in_production/assignment-3/01-source.html",
+          "line": 3,
+          "file_sha256": "44db997646354491bec1b45e92f7facfaf363838cf0a07682fb79e7bf57c3afd",
+          "line_sha256": "727bc95d19c2296fb8f3de49b05f98712beafc7319ab886abf875f9849032444",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Show the separate NLP adoption dates",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "The original working NLP proposal was adopted24 October; its R6 scope successor was adopted17 November under a separate exact receipt.",
+      "current_code_or_projection": "NLP-specific catalogue metadata now preserves first adoption on 24 October 2026 and separately names the R6 Scholar robot-arm / Abu Dhabi scope successor adopted on 17 November 2026. The global catalogue updated date remains unchanged; neither date establishes submission, faculty acceptance or a new PDF.",
+      "difference_from_locked_or_current_presentation": "First adoption and successor scope adoption are different events; neither proves faculty acceptance or a current PDF.",
+      "business_impact": "Readers can date the R6revision incorrectly or confuse historical source with current assessment scope.",
+      "bounded_resolution": "Retain the applied NLP-only dual-date metadata and immutable adoption receipts. Verify the final native metadata; do not invent a global update date or export.",
+      "current_source_disposition": "NLP DUAL-ADOPTION METADATA APPLIED; GLOBAL DATE/RECEIPTS PRESERVED; FINAL UI PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-data.js",
+          "line": 3,
+          "needle": "\"updated\": \"3 November 2026\"",
+          "observed_line_sha256": "b39450f840e9345b8dd5d80abb3eb6b2adb57212679792128ec0bbfc15563b3b",
+          "observed_file_sha256": "e72fa10d2a67b2b1fc1ae67b7c47ed044e2fe5e22e2c3d4935114c6474ed72f1",
+          "current_exact_needle_lines": [
+            3
+          ],
+          "current_file_sha256": "e72fa10d2a67b2b1fc1ae67b7c47ed044e2fe5e22e2c3d4935114c6474ed72f1",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-data.js",
+          "line": 17,
+          "needle": "Working proposal adopted 24 October 2026",
+          "observed_line_sha256": "cfe90a72dbd556dab581e88ad8a86b679a6f7f9c37f867c41f7285aa83b7d0d7",
+          "observed_file_sha256": "e72fa10d2a67b2b1fc1ae67b7c47ed044e2fe5e22e2c3d4935114c6474ed72f1",
+          "current_exact_needle_lines": [
+            17
+          ],
+          "current_file_sha256": "e72fa10d2a67b2b1fc1ae67b7c47ed044e2fe5e22e2c3d4935114c6474ed72f1",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/governance/applied-nlp-r6-2026-11-17/APPROVAL.json",
+          "line": 2,
+          "needle": "\"recorded\": \"2026-11-17\"",
+          "observed_line_sha256": "a204a6dab0f75f17080f5d79aa8632eabe83e7283784894d1331f24e5e7af108",
+          "observed_file_sha256": "2e6a63b8754429b49bbc6f88b39cb405d0e7765397240485e02406ae8226a436",
+          "current_exact_needle_lines": [
+            2
+          ],
+          "current_file_sha256": "2e6a63b8754429b49bbc6f88b39cb405d0e7765397240485e02406ae8226a436",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/assessments/applied_nlp/README.md",
+          "line": 4,
+          "needle": "Working proposal revised",
+          "observed_line_sha256": "1dc9db244ca7ab82f36f101b06f9fabd5f5513270f7b4508f33d7ba38e75793f",
+          "observed_file_sha256": "13e73497bd79fa9c8a3de939b982fd0447aac20aa18ae534afb390c0e72e1844",
+          "current_exact_needle_lines": [
+            4
+          ],
+          "current_file_sha256": "13e73497bd79fa9c8a3de939b982fd0447aac20aa18ae534afb390c0e72e1844",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "web/src/ai-project/project-data.js",
+          "line": 17,
+          "needle": "Working proposal first adopted 24 October 2026; R6 Scholar robot-arm / Abu Dhabi scope successor adopted 17 November 2026.",
+          "line_sha256": "e454fbdff9a03c6cba21c92b5cdbbd0897a76e74fd113d305030073173911ee5",
+          "file_sha256": "0f2c1fa324fcb587ebba1017dddfbc2c98e8303f2728d357b931e5c36dcc460d"
+        },
+        {
+          "path": "docs/governance/applied-nlp-r6-2026-11-17/APPROVAL.json",
+          "line": 2,
+          "needle": "\"recorded\": \"2026-11-17\"",
+          "line_sha256": "a204a6dab0f75f17080f5d79aa8632eabe83e7283784894d1331f24e5e7af108",
+          "file_sha256": "2e6a63b8754429b49bbc6f88b39cb405d0e7765397240485e02406ae8226a436"
+        }
+      ],
+      "original_title": "NLP adoption metadata lacks the R6successor date",
+      "original_source_links": [
+        {
+          "finding_id": "T5",
+          "observation_index": 0,
+          "original_observation_sha256": "c5b468c4cdeeeef6cf3543c777fda961c7f1466de31e6132d7c795716bdf334b",
+          "original_path": "web/src/ai-project/project-data.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-data.js",
+          "line": 3,
+          "file_sha256": "e72fa10d2a67b2b1fc1ae67b7c47ed044e2fe5e22e2c3d4935114c6474ed72f1",
+          "line_sha256": "b39450f840e9345b8dd5d80abb3eb6b2adb57212679792128ec0bbfc15563b3b",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T5",
+          "observation_index": 1,
+          "original_observation_sha256": "42e2392e7b7423bd60c0034cd7c7c2180ed1b4e47779dde57185abf3a5fd9dfb",
+          "original_path": "web/src/ai-project/project-data.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-data.js",
+          "line": 17,
+          "file_sha256": "e72fa10d2a67b2b1fc1ae67b7c47ed044e2fe5e22e2c3d4935114c6474ed72f1",
+          "line_sha256": "cfe90a72dbd556dab581e88ad8a86b679a6f7f9c37f867c41f7285aa83b7d0d7",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T5",
+          "observation_index": 2,
+          "original_observation_sha256": "c230b2412ed8e509cb161bf9e759b4aaaee1deb4a825a615bc4907e3341ab47e",
+          "original_path": "docs/governance/applied-nlp-r6-2026-11-17/APPROVAL.json",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/history/governance/applied-nlp-r6-2026-11-17/APPROVAL.json",
+          "line": 2,
+          "file_sha256": "2e6a63b8754429b49bbc6f88b39cb405d0e7765397240485e02406ae8226a436",
+          "line_sha256": "a204a6dab0f75f17080f5d79aa8632eabe83e7283784894d1331f24e5e7af108",
+          "link_resolution": "verified_canonical_alias"
+        },
+        {
+          "finding_id": "T5",
+          "observation_index": 3,
+          "original_observation_sha256": "1debb14c08e16c5751d132cc3ca216fc3b5e6425e5eb6a850cce409584c76f18",
+          "original_path": "docs/assessments/applied_nlp/README.md",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/assessments/applied_nlp/README.md",
+          "line": 4,
+          "file_sha256": "13e73497bd79fa9c8a3de939b982fd0447aac20aa18ae534afb390c0e72e1844",
+          "line_sha256": "1dc9db244ca7ab82f36f101b06f9fabd5f5513270f7b4508f33d7ba38e75793f",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "Bind handoff claims to the exact package and machine",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "Every delivered archive owns its exact PACKAGE/source/SHA/install/demo proof. Preparer-Mac evidence is not receiving Mac or independent quality acceptance.",
+      "current_code_or_projection": "Current source actions distinguish the paired proposal/status reading ZIP from the separately identified installable source archive. Earlier preparer-Mac checks remain tied to their dated source and machine; the archive’s external PACKAGE/install-demo receipts own its identity. Current final handoff and receiving-Mac verification remain unconfirmed.",
+      "difference_from_locked_or_current_presentation": "A preserved older receipt cannot qualify a new candidate archive or a different machine. Follow-up review of the proposed reading page also found current install/demo wording beside a proposal/status reading ZIP; that ZIP is not the installable full source archive.",
+      "business_impact": "A package may appear ready even though its exact files, prerequisites or receiving host were never checked. A reader could mistake a reading ZIP or an older machine check for a verified current software installer.",
+      "bounded_resolution": "Retain the applied reading-versus-installation labels and exact external archive identity. Verify the current generated links and source-identified install/demo separately; the receiving professor Mac remains its own gate. Preserve all earlier package records.",
+      "current_source_disposition": "SOURCE DELIVERY LABELS APPLIED; FINAL ARCHIVE/RECEIVING-MAC GATES OPEN",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "External exact archive source/SHA and install/demo/owner-exit receipts, plus separate receiving-professor-Mac verification. Current final delivery is not established by source copy.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/handoff/VERIFICATION.json",
+          "line": 2,
+          "needle": "\"checked_date\"",
+          "observed_line_sha256": "7c0d74f06b8468a0de20dd9be061bd8c3bffdbb6a4038d9baaf4f80d23e6072b",
+          "observed_file_sha256": "92948d0f4afe44b2d068a537ad3fc4f9ef0c98db49488ba05085b86d56058f8c",
+          "current_exact_needle_lines": [
+            2
+          ],
+          "current_file_sha256": "92948d0f4afe44b2d068a537ad3fc4f9ef0c98db49488ba05085b86d56058f8c",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/handoff/VERIFICATION.json",
+          "line": 27,
+          "needle": "Existing macOS Python/SQLite/Node/Tesseract installations",
+          "observed_line_sha256": "e188738f4f05a7768b543a91a1250cb78cb63f045d76ebadc690c3703f94b9f9",
+          "observed_file_sha256": "92948d0f4afe44b2d068a537ad3fc4f9ef0c98db49488ba05085b86d56058f8c",
+          "current_exact_needle_lines": [
+            27
+          ],
+          "current_file_sha256": "92948d0f4afe44b2d068a537ad3fc4f9ef0c98db49488ba05085b86d56058f8c",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/handoff/ACCURACY_REVIEW.json",
+          "line": 2,
+          "needle": "INDEPENDENT HUMAN REVIEW NOT COMPLETED",
+          "observed_line_sha256": "ddf756dd8294f846930da0e33a6828adea763d8b1ff3506031e981c4a3fd5f8c",
+          "observed_file_sha256": "debfac0e01a93071336857ccb8ac02e9cd528d62e0be9825db2fe9550353d137",
+          "current_exact_needle_lines": [
+            2
+          ],
+          "current_file_sha256": "debfac0e01a93071336857ccb8ac02e9cd528d62e0be9825db2fe9550353d137",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/handoff/README.txt",
+          "line": 8,
+          "needle": "including when two packages share the same calendar date",
+          "observed_line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
+          "observed_file_sha256": "42c67148cf3872ae1957f7338ea259843faee6375524e01033180a06d28e1628",
+          "current_exact_needle_lines": [
+            8
+          ],
+          "current_file_sha256": "33cf0ceaabb14761ef47c541398583e8a78e1b91c7679509d72fcb5295ba588c",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "docs/handoff/README.txt",
+          "line": 8,
+          "needle": "including when two packages share the same calendar date.",
+          "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
+          "file_sha256": "2c83c55dff2402a3c9048c24fbac826639a0197bdc0b35abf816ed6d88f46405"
+        },
+        {
+          "path": "docs/handoff/ACCURACY_REVIEW.json",
+          "line": 2,
+          "needle": "INDEPENDENT HUMAN REVIEW NOT COMPLETED",
+          "line_sha256": "ddf756dd8294f846930da0e33a6828adea763d8b1ff3506031e981c4a3fd5f8c",
+          "file_sha256": "debfac0e01a93071336857ccb8ac02e9cd528d62e0be9825db2fe9550353d137"
+        }
+      ],
+      "original_title": "Handoff verification belongs to its exact package and host",
+      "follow_up_observations": [
+        {
+          "recorded_at_utc": "2026-12-06T05:29:27.962466+00:00",
+          "discovered_after": "Original twelve-finding source audit; this is a later private-v7 UI review, not a retroactive original observation.",
+          "finding": "Current Overview/Before submission actions described a checked full source package while the action linked the new v3 proposal/status reading ZIP.",
+          "source_anchors": [
+            {
+              "path": "docs/software-review/content.json",
+              "line": 4314,
+              "needle": "The source-only package and a fresh macOS install/demo have been checked locally.",
+              "line_sha256": "b9bf41fd816ba05c67c48ae4f4801c474d756ee88c5a471c0b87f016e0182e79",
+              "file_sha256": "facb77e391c88f1b1c67a2cb3c1c480161da90807339cdb13ef7f8c7d85fe5e7",
+              "observation_context": "proposed private v7 source before application"
+            },
+            {
+              "path": "docs/software-review/content.json",
+              "line": 4357,
+              "needle": "\"title\": \"Use the prepared current source package\"",
+              "line_sha256": "b7edfedc9108e9f32186c1eedf0bb59809c7cca3463c904ac0dfb7a3d8bc558b",
+              "file_sha256": "facb77e391c88f1b1c67a2cb3c1c480161da90807339cdb13ef7f8c7d85fe5e7",
+              "observation_context": "proposed private v7 source before application"
+            },
+            {
+              "path": "docs/software-review/build.py",
+              "line": 85,
+              "needle": "for i,x in enumerate(CTX['actions'],1):actions+=",
+              "line_sha256": "0d5fb7cb9a1aee5b8ef9a94de91076060c3cfdfa809e9d746567b94df39532ba",
+              "file_sha256": "d813b484308bd62c2c3369d24eb4f717e0008686898ec39e69b5c2938042598a",
+              "observation_context": "proposed private v7 current-action renderer"
+            }
+          ],
+          "proposed_correction": "Source-bound archive wording and explicit reading-ZIP label; no claim that a new archive/install/demo is complete. Original source_record/historical notices are unchanged.",
+          "application": "PENDING_ROOT_APPLICATION"
+        }
+      ],
+      "original_source_links": [
+        {
+          "finding_id": "T6",
+          "observation_index": 0,
+          "original_observation_sha256": "9ff8aac1f35f6757ebf5c6995108d23022be0af65bbb5d0d3ba1f49e47afefc8",
+          "original_path": "docs/handoff/VERIFICATION.json",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/handoff/VERIFICATION.json",
+          "line": 2,
+          "file_sha256": "92948d0f4afe44b2d068a537ad3fc4f9ef0c98db49488ba05085b86d56058f8c",
+          "line_sha256": "7c0d74f06b8468a0de20dd9be061bd8c3bffdbb6a4038d9baaf4f80d23e6072b",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T6",
+          "observation_index": 1,
+          "original_observation_sha256": "3de636dfdc84f3582e4830f2d16be24d9d7cefcbad002ef62e9ed384910755a0",
+          "original_path": "docs/handoff/VERIFICATION.json",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/handoff/VERIFICATION.json",
+          "line": 27,
+          "file_sha256": "92948d0f4afe44b2d068a537ad3fc4f9ef0c98db49488ba05085b86d56058f8c",
+          "line_sha256": "e188738f4f05a7768b543a91a1250cb78cb63f045d76ebadc690c3703f94b9f9",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T6",
+          "observation_index": 2,
+          "original_observation_sha256": "8d40d3c40c8ea5950b4aa89bf0125d8fa265e4f2c41d6eb416d7e508e768f090",
+          "original_path": "docs/handoff/ACCURACY_REVIEW.json",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/handoff/ACCURACY_REVIEW.json",
+          "line": 2,
+          "file_sha256": "debfac0e01a93071336857ccb8ac02e9cd528d62e0be9825db2fe9550353d137",
+          "line_sha256": "ddf756dd8294f846930da0e33a6828adea763d8b1ff3506031e981c4a3fd5f8c",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "T6",
+          "observation_index": 3,
+          "original_observation_sha256": "f365f96ced74bcd22c091ef40b27ed00ed3f9c6c5b691f06f6952f60050d3e4f",
+          "original_path": "docs/handoff/README.txt",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/handoff/README.txt",
+          "line": 8,
+          "file_sha256": "42c67148cf3872ae1957f7338ea259843faee6375524e01033180a06d28e1628",
+          "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "title": "Label earlier supporting plans and illustrations",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "Current v0.10/four-role architecture, separate frozen R6NLP methods and separate AIXORA Capstone govern their own scopes.",
+      "current_code_or_projection": "Native Supporting and Academic plan captions and wrappers now identify earlier planning and illustrations. They point to the current one-case, four-role, five-capability product and separate adopted assessed-study sources; SFT/DPO references remain later planning, not execution or results. Original bodies, illustrations, methods and PDFs are unchanged.",
+      "difference_from_locked_or_current_presentation": "Earlier educational material is not a competing current product or assessment method.",
+      "business_impact": "Readers may infer unapproved training, extra roles or changed study scope.",
+      "bounded_resolution": "Retain the applied earlier-planning/current-authority boundary and unchanged historical bodies, images and methods. Verify the final native supporting views; do not reinterpret earlier illustrations as current roles, another product or a revised assessment protocol.",
+      "current_source_disposition": "EARLIER-PLANNING WRAPPERS APPLIED; HISTORICAL BODIES PRESERVED; FINAL UI PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 24,
+          "needle": "if(panel==='academic')return 'Academic plan · Supporting material'",
+          "observed_line_sha256": "468491f4fd6bdc416f2cf6efc6da3007894b4a31e80693b6f0b487b7c9ba47e3",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            26
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 146,
+          "needle": "The study will compare lexical with semantic or hybrid retrieval",
+          "observed_line_sha256": "0e6401c352ca69c3a6c95d63516213e39067396b32b262010fe2022994ad1fb4",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            148
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 168,
+          "needle": "heading(2,'4. Full individual capstone')",
+          "observed_line_sha256": "c73b31a4c3d02d135b3e3580ea7f236bc8745cf109e7d06c2d6acb70f57707da",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            170
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/sourcing-reference-appendix.js",
+          "line": 2,
+          "needle": "const markup=",
+          "observed_line_sha256": "4ab913a0ccd42871d16c7df4f72a58382a322b29ea34737381f3f74af0300a5d",
+          "observed_file_sha256": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1",
+          "current_exact_needle_lines": [
+            2
+          ],
+          "current_file_sha256": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/REPOSITORY_AUTHORITY.md",
+          "line": 24,
+          "needle": "AIXORA has its own scope",
+          "observed_line_sha256": "280f62892b80ed8a138ee69c0e8b921953f50803dee1761ebcb0e528e53e643d",
+          "observed_file_sha256": "30d357b468ae2192c7fbf64d66e07c69b6b8c67fd99ef4b2b37a062ca2966edd",
+          "current_exact_needle_lines": [
+            26
+          ],
+          "current_file_sha256": "8b602008284fcb60fed95fe70fe0387d14889ebe6027ad47c4f287fbb3a7935a",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 34,
+          "needle": "Earlier planning text and illustrations are preserved here.",
+          "line_sha256": "0e85747933ff465589053abe8c904e26f88d7cdeab7ad4e78a8302f1c4fface9",
+          "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+        },
+        {
+          "path": "docs/REPOSITORY_AUTHORITY.md",
+          "line": 28,
+          "needle": "AIXORA has its own scope",
+          "line_sha256": "280f62892b80ed8a138ee69c0e8b921953f50803dee1761ebcb0e528e53e643d",
+          "file_sha256": "751f4384a04968697a133ec964c193d8c011c8f7b70ef26be93b9cb9a1b4cc1d"
+        }
+      ],
+      "original_title": "Supporting Academic plan and illustrations need an explicit earlier-context boundary",
+      "original_source_links": [
+        {
+          "finding_id": "S1",
+          "observation_index": 0,
+          "original_observation_sha256": "b6d5b11de0adb85f72a20ed288e38aeeda7296ec61bc00179060192f4623d2b6",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 24,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "468491f4fd6bdc416f2cf6efc6da3007894b4a31e80693b6f0b487b7c9ba47e3",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "S1",
+          "observation_index": 1,
+          "original_observation_sha256": "609722521452e2cb42e7467ca44a670a7911544910ff0fa92cc5c4f0edb76122",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 146,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "0e6401c352ca69c3a6c95d63516213e39067396b32b262010fe2022994ad1fb4",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "S1",
+          "observation_index": 2,
+          "original_observation_sha256": "47948dab117f6aa5be29fd779cbe05ef26892a63be017c8aef04fd4a0738b3cd",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 168,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "c73b31a4c3d02d135b3e3580ea7f236bc8745cf109e7d06c2d6acb70f57707da",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "S1",
+          "observation_index": 3,
+          "original_observation_sha256": "412eaea7a8c3f13d90c1dde08ef42ab1576c524842b2ff875808ce734000fb3b",
+          "original_path": "web/src/ai-project/sourcing-reference-appendix.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/history/reviews/2026-10-09-integration-repairs/before/web/src/ai-project/sourcing-reference-appendix.js",
+          "line": 2,
+          "file_sha256": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1",
+          "line_sha256": "4ab913a0ccd42871d16c7df4f72a58382a322b29ea34737381f3f74af0300a5d",
+          "link_resolution": "verified_canonical_alias"
+        },
+        {
+          "finding_id": "S1",
+          "observation_index": 4,
+          "original_observation_sha256": "92f73e62d7826ce1006e15819412ec0a20ee7848130f5c59de206e805963ec17",
+          "original_path": "docs/REPOSITORY_AUTHORITY.md",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/REPOSITORY_AUTHORITY.md",
+          "line": 24,
+          "file_sha256": "30d357b468ae2192c7fbf64d66e07c69b6b8c67fd99ef4b2b37a062ca2966edd",
+          "line_sha256": "280f62892b80ed8a138ee69c0e8b921953f50803dee1761ebcb0e528e53e643d",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Serve the adopted current reading package",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "The current reading action must identify the adopted status edition and pair the unchanged approved PDF with it.",
+      "current_code_or_projection": "The current proposal-package control, companion builder selector and finite documentation routes select the v3 reading edition. Root adopted its content and generated the initial ADOPTION/index/text/ZIP and report/Handoff projections. This current-source successor still needs downstream rebinding/regeneration and final authenticated link/native UI checks. Earlier ZIPs, EXPORT records and original PDF bytes remain preserved.",
+      "difference_from_locked_or_current_presentation": "This is a maintained-link mismatch; the old5 December export itself remains valid history.",
+      "business_impact": "The professor can download a stale status while believing it is current.",
+      "bounded_resolution": "Bind this exact current-source successor in the adopted v3 status, regenerate dependent reading/report/Handoff artifacts, and verify exact authenticated current links and older packages. Content publication does not establish an installable archive, implementation merge or normal-app activation.",
+      "current_source_disposition": "V3 CONTENT ADOPTED/INITIAL READING ARTIFACTS GENERATED; FINAL BINDING/FETCH/UI CHECKS PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/software-review/content.json",
+          "line": 4360,
+          "needle": "\"text\": \"Current proposal/status package",
+          "observed_line_sha256": "8a85220e52169fd24148b320768f4e54d9ebfd1e8b02f4824ab1c74c12515da2",
+          "observed_file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c",
+          "current_exact_needle_lines": [
+            4360
+          ],
+          "current_file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/software-review/content.json",
+          "line": 4361,
+          "needle": "/docs/exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.zip",
+          "observed_line_sha256": "96882add118276a0355b91a15085c130b990938479ec7591d793f28385f04e49",
+          "observed_file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c",
+          "current_exact_needle_lines": [
+            4361
+          ],
+          "current_file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/software-review/content.json",
+          "line": 4677,
+          "needle": "\"current_status_path\"",
+          "observed_line_sha256": "e77c6affd41fce54bc5001cbbb9b88619e2fdcc44a5c6107675a99a11f732676",
+          "observed_file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c",
+          "current_exact_needle_lines": [
+            4677
+          ],
+          "current_file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 55,
+          "needle": "const proposalPackage=",
+          "observed_line_sha256": "266fb84cbc14de20289bfa9324a0c8b3db377770481533e0953bc52747e429f7",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            57
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "backend/src/saqr/api/documentation-files.json",
+          "line": 352,
+          "needle": "\"docs/exports/fall-2026-status-2026-12-06-v3/saqr-proposal-and-current-status.zip\"",
+          "line_sha256": "0edeaabd2a33f0b87106f829a13819a8e9434c991db7af5f247a8f36d686d72a",
+          "file_sha256": "c39e1c1491fb859772fad316b7ab4ed98ff4ca46dac0ec1deadf7185cf6dd352"
+        },
+        {
+          "path": "docs/proposal-status/build.py",
+          "line": 15,
+          "needle": "STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-06-v3'",
+          "line_sha256": "9a4c8dd0d2ee493a3b5c5c372665fe912207dd53ad1b021d6ca25e511aefc564",
+          "file_sha256": "4a2bfefc59afb90848ba264675ae270ee028957f9b913745cd61aa779789a0e0"
+        },
+        {
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 57,
+          "needle": "const proposalPackage=",
+          "line_sha256": "03d47620150a2cf3250207cd23dc6724e4676742265cb4d5e891818987dbe3fb",
+          "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+        }
+      ],
+      "original_title": "Software Review current-package action serves the5December edition",
+      "original_source_links": [
+        {
+          "finding_id": "S2",
+          "observation_index": 0,
+          "original_observation_sha256": "1d3b7194e72fb59a26e140a6458032b8f675bd2553705f4af2253cc2cff88267",
+          "original_path": "docs/software-review/content.json",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/software-review/content.json",
+          "line": 4360,
+          "file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c",
+          "line_sha256": "8a85220e52169fd24148b320768f4e54d9ebfd1e8b02f4824ab1c74c12515da2",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "S2",
+          "observation_index": 1,
+          "original_observation_sha256": "66832f9df913dbec104c1815025b8d583bb6dc76c1abdec33a097b044db1317a",
+          "original_path": "docs/software-review/content.json",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/software-review/content.json",
+          "line": 4361,
+          "file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c",
+          "line_sha256": "96882add118276a0355b91a15085c130b990938479ec7591d793f28385f04e49",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "S2",
+          "observation_index": 2,
+          "original_observation_sha256": "560c7e3055ae491f034d80c347ee3b81622beefb8be6e60605941e41920e117f",
+          "original_path": "docs/software-review/content.json",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/software-review/content.json",
+          "line": 4677,
+          "file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c",
+          "line_sha256": "e77c6affd41fce54bc5001cbbb9b88619e2fdcc44a5c6107675a99a11f732676",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "S2",
+          "observation_index": 3,
+          "original_observation_sha256": "5a779ff53c959519287d7228f56fa605e87e0cf173b0319a4951086f8f824b58",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 55,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "266fb84cbc14de20289bfa9324a0c8b3db377770481533e0953bc52747e429f7",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Name the current Fall 2026 reader in metadata",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "The main current reader is v0.10/Architecture r1; archived Master sources retain historical names.",
+      "current_code_or_projection": "The current Fall page description now names the v0.10 / Architecture r1 proposal, Agents, Course map, assignments, Software Review, Professor Handoff and separate AIXORA destination. Loading copy names the Fall 2026 source. Historical Master source labels and downloads remain unchanged.",
+      "difference_from_locked_or_current_presentation": "Current page metadata is stale, not a reason to rename historical downloads or rewrite the manuscript.",
+      "business_impact": "Search/browser descriptions can misidentify what the professor is reading.",
+      "bounded_resolution": "Retain the applied current metadata/loading copy and verify the final native page. Preserve historical Master documents, labels and exports; no manuscript rename or new PDF follows.",
+      "current_source_disposition": "CURRENT PAGE METADATA/LOADING COPY APPLIED; HISTORICAL SOURCES PRESERVED; FINAL UI PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/index.html",
+          "line": 6,
+          "needle": "name=\"description\"",
+          "observed_line_sha256": "cffe103513f9b94fc58746970ba5d7bc20b619d441058c5c13e026c4c79973f3",
+          "observed_file_sha256": "779b8872e621c072bd84fb3272c3d5fa299668f27216c897056c7f4d5c75d283",
+          "current_exact_needle_lines": [
+            6
+          ],
+          "current_file_sha256": "e0bc291afeb5c5d2351d4ee6f962acf37d97cb567635e2c3540cc12c93949fdc",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 81,
+          "needle": "Fall 2026 successor v0.10 · Architecture r1 · 26 pages",
+          "observed_line_sha256": "369b4d7e7e1ceaffc91cae10dbeea678b32e570f9774483f28c483e030696900",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            83,
+            818
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "web/src/ai-project/index.html",
+          "line": 6,
+          "needle": "name=\"description\"",
+          "line_sha256": "007238553ae031399bc1d644652bf60688d2e169096755ddeef1b68ddfb9882c",
+          "file_sha256": "527c7509aba6b12c0fcdd0fc360042c464667bfdf3771ab30a1faeabcc2664d4"
+        },
+        {
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 83,
+          "needle": "return 'Fall 2026 successor v0.10 · Architecture r1 · 26 pages",
+          "line_sha256": "369b4d7e7e1ceaffc91cae10dbeea678b32e570f9774483f28c483e030696900",
+          "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+        }
+      ],
+      "original_title": "Fall entry metadata still calls the main reader Master Proposal",
+      "original_source_links": [
+        {
+          "finding_id": "S3",
+          "observation_index": 0,
+          "original_observation_sha256": "36ee014d9185c781be3deb0c14e39e14f84315abd8556a58d31993c3135e2777",
+          "original_path": "web/src/ai-project/index.html",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/index.html",
+          "line": 6,
+          "file_sha256": "779b8872e621c072bd84fb3272c3d5fa299668f27216c897056c7f4d5c75d283",
+          "line_sha256": "cffe103513f9b94fc58746970ba5d7bc20b619d441058c5c13e026c4c79973f3",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "S3",
+          "observation_index": 1,
+          "original_observation_sha256": "b906d08b61a1ddf87d9a842b1a095da4d7873c90596bc2f279ce1a575fee9a8d",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 81,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "369b4d7e7e1ceaffc91cae10dbeea678b32e570f9774483f28c483e030696900",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "title": "Require separate evidence for each revision",
+      "original_change_class": "wording_or_link_only",
+      "locked_or_adopted_authority": "Each exact source/model/prompt/control revision needs its own software/native/source audit. Known-source repair evidence is separate from unseen human value and frozen studies.",
+      "current_code_or_projection": "The earlier frozen v11/r28 software checkpoint passed 5,386 backend tests with two inapplicable skips and all 1,533 frontend tests, check and build. The live known-source round is CLOSED PARTIAL: four AI and four independent-fallback preparations, six provider dispatches and zero retries. Brown and PlayPower published two PDF questions with seven exact citations in bounded assistant review. Sovereign’s OCR-conflicted batch was withheld; its retained raw draft still had a wrong item/caveat association. A decline reply timed out into labelled local fallback, with unknown usage and a retained AED 0.0196267 booked hold. Two replies were uncalled and no current actual AI counteroffer save occurred. That checkpoint predates the final publication-boundary guard hardening; it is not final-runtime proof.",
+      "difference_from_locked_or_current_presentation": "Exact citations and structured output do not establish correct or useful question meaning. This additional candidate safeguard may use two model calls and does not meet the unchanged proposed one-request product resource gate. A later renderer review also found that a recorded base commit did not identify four literal historical links: two paths were aliases and two observations were uncommitted working-copy snapshots.",
+      "business_impact": "Wrong item associations, lost qualifiers and redundant questions can mislead buying comparison. Withholding leaves no accepted AI batch, while completed generation/check charges remain. An automatic pass can still be wrong.",
+      "bounded_resolution": "Preserve the root-maintained closed-v11-partial record, failures, withheld raw fault, settled charges and positive unknown reservation. Local fallback201 is not delivered AI understanding; the withheld Sovereign result is not a financial-pair equality result. Obtain genuine exact provider-completion evidence before native reconciliation or separately bounded continuation. Do not retry, reset the closed allowance or bypass the hold with another store. Keep the original proposed one-request/60-second/AED0.10 product gate, competent library-only baseline and independent unseen human study requirements unchanged. Current source corrections are applied; final native UI/publication/main checks remain separate.",
+      "current_source_disposition": "EARLIER FROZEN SOFTWARE PASSED; LIVE CLOSED PARTIAL; FINAL PUBLICATION-GUARD/FRESH SOFTWARE/UI/MAIN CHECKS PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Keep closed-v11-partial.json authoritative for the completed frozen software and partial live round. Genuine exact provider-completion evidence, independent unseen quality and any separately bounded continuation remain missing; no current actual AI counteroffer save is claimed.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "backend/src/saqr/language/extraction/commercial.py",
+          "line": 18,
+          "needle": "REVIEW_VERSION = 'commercial-review-v8-material-decisions'",
+          "observed_line_sha256": "f3d9670c00645553530b2f2210c9b4527c1541cb12f1f843c36e009e269f1730",
+          "observed_file_sha256": "87b5ca43e944730b1cd4e8249373482d438ab6e5635b6d3b870bb26419b464fd",
+          "current_exact_needle_lines": [],
+          "current_file_sha256": "20e5ea6dd17cf12254d25b491305c3de9d946a67553cdf4d8aa21d96fa8bf5db",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "backend/src/saqr/storage/repository.py",
+          "line": 2479,
+          "needle": "2026-12-06-material-decisions-image-pages-r25",
+          "observed_line_sha256": "57ee781ea2437655ad3e93c142e924c5a93e9041bd16e73ea396d2861b857085",
+          "observed_file_sha256": "c6882b530d8257c4b12d2b30d674364aaa83f104abd39de6c009e070c9fc96a4",
+          "current_exact_needle_lines": [],
+          "current_file_sha256": "9aba52ce4aba18c7d8b91db3ebf32e13401c6aa29e6bcc87457990e0e2f99877",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "docs/reference/fall-2026-software-status-2026-12-06-v2/status.json",
+          "line": 7,
+          "needle": "The final v7 comparison",
+          "observed_line_sha256": "aa06332f1938e38869e7fc87a4a12b7986220d0a6d233a4e1d4b6dacc280168b",
+          "observed_file_sha256": "e2e83c720c8e6818cc638e75b64145a42817221082c85797579bcbc7080a6c82",
+          "current_exact_needle_lines": [
+            7,
+            508,
+            571
+          ],
+          "current_file_sha256": "e2e83c720c8e6818cc638e75b64145a42817221082c85797579bcbc7080a6c82",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "backend/src/saqr/language/extraction/commercial.py",
+          "line": 21,
+          "needle": "REVIEW_VERSION = 'commercial-review-v11-verified-question-batches'",
+          "line_sha256": "ff1fd7cb59a4dd89336b62373bf8c9515eec61e4ab469a1865056788ceee1580",
+          "file_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1"
+        },
+        {
+          "path": "backend/src/saqr/language/extraction/commercial.py",
+          "line": 42,
+          "needle": "def question_review_request(",
+          "line_sha256": "f80287993ff44a60a91ec89764979fb98baeb52eb47e0c93532ac1da18d68375",
+          "file_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1"
+        },
+        {
+          "path": "backend/src/saqr/language/extraction/commercial.py",
+          "line": 92,
+          "needle": "if reading.get('method') == 'local_ocr' and reading.get('alternate_readings'):",
+          "line_sha256": "82e289efebcf2888ec8fdc99755e2306b0cd9d15d31c40df0cd4c512d9939377",
+          "file_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1"
+        },
+        {
+          "path": "backend/src/saqr/language/extraction/commercial.py",
+          "line": 101,
+          "needle": "operation_key=operation_key+':question-review'",
+          "line_sha256": "3dd6344a569e68424018461d2eef1cfc88ab7740ab80f6f5d20a5ebeb2148256",
+          "file_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1"
+        },
+        {
+          "path": "backend/src/saqr/storage/repository.py",
+          "line": 2491,
+          "needle": "2026-12-06-verified-question-batches-r28",
+          "line_sha256": "6e3ff9b4ab459b061b6c0fed647132c971d499727e691d8ae3c695ad4b4326bd",
+          "file_sha256": "7a5f4dc7433bd85bad26222313a80dc0f818fb70828f5066d0261ab6736eb969"
+        },
+        {
+          "path": "backend/src/saqr/api/app.py",
+          "line": 475,
+          "needle": "async def commercial_questions_withheld(",
+          "line_sha256": "67e6e94efed870ca4c5b428cfdf7395c394df246b4b6c754af7eda5ae66b4774",
+          "file_sha256": "0baa36e92d451bc679ebb3b76c0da2cfd12e51ebee0feea31cf220bbdb69de23"
+        },
+        {
+          "path": "backend/src/saqr/model_service/service.py",
+          "line": 16,
+          "needle": "    prompt: str",
+          "line_sha256": "6e91c2030d1ea58487404974bea08d541622dce72e14555a4506017942965bed",
+          "file_sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf"
+        },
+        {
+          "path": "backend/src/saqr/model_service/providers/openai.py",
+          "line": 129,
+          "needle": "{'role':'user','content':request.prompt}",
+          "line_sha256": "c4e43a89ff92d68c956b74786fce427facf74c120fde0152f3c3f332751f01aa",
+          "file_sha256": "d0afbf58b68dadfeecc3230314aa1eb4f15330ca9e9e03a7098fff8b2d5171d9"
+        },
+        {
+          "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "line": 248,
+          "needle": "{\"role\": \"user\", \"content\": request.prompt}",
+          "line_sha256": "3422861ddca25517390c48082d75536b6b7b002be89edd30fb50f19eb87bcd4b",
+          "file_sha256": "ec1f4c47db7ca2c4f88959d433aac46af76da8ce69e62a141ff322a4accd48cc"
+        }
+      ],
+      "original_title": "The v8/r25candidate must not inherit v7proof",
+      "previous_current_source_anchors": [
+        {
+          "path": "backend/src/saqr/language/extraction/commercial.py",
+          "line": 18,
+          "needle": "REVIEW_VERSION = 'commercial-review-v10-uncertain-item-association'",
+          "line_sha256": "9fe5092211ba7001212a71cd83bb2804f383877a9c962d015f6db2311ff1bf73",
+          "file_sha256": "20e5ea6dd17cf12254d25b491305c3de9d946a67553cdf4d8aa21d96fa8bf5db"
+        },
+        {
+          "path": "backend/src/saqr/storage/repository.py",
+          "line": 2479,
+          "needle": "2026-12-06-uncertain-item-association-r27",
+          "line_sha256": "913bd648ba6a6fb7df3ed2a20b3ba6640c62a0420a6932e09f65d6d43ea2bb09",
+          "file_sha256": "9aba52ce4aba18c7d8b91db3ebf32e13401c6aa29e6bcc87457990e0e2f99877"
+        },
+        {
+          "path": "backend/src/saqr/model_service/service.py",
+          "line": 16,
+          "needle": "    prompt: str",
+          "line_sha256": "6e91c2030d1ea58487404974bea08d541622dce72e14555a4506017942965bed",
+          "file_sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf"
+        },
+        {
+          "path": "backend/src/saqr/model_service/providers/openai.py",
+          "line": 129,
+          "needle": "{'role':'user','content':request.prompt}",
+          "line_sha256": "c4e43a89ff92d68c956b74786fce427facf74c120fde0152f3c3f332751f01aa",
+          "file_sha256": "d0afbf58b68dadfeecc3230314aa1eb4f15330ca9e9e03a7098fff8b2d5171d9"
+        },
+        {
+          "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "line": 248,
+          "needle": "{\"role\": \"user\", \"content\": request.prompt}",
+          "line_sha256": "3422861ddca25517390c48082d75536b6b7b002be89edd30fb50f19eb87bcd4b",
+          "file_sha256": "ec1f4c47db7ca2c4f88959d433aac46af76da8ce69e62a141ff322a4accd48cc"
+        }
+      ],
+      "reviewed_successors": [
+        {
+          "previous_expected_line": "REVIEW_VERSION = 'commercial-review-v10-uncertain-item-association'",
+          "current_expected_line": "REVIEW_VERSION = 'commercial-review-v11-verified-question-batches'",
+          "reason": "Approved same-role complete-source question-batch check, typed whole-batch withholding and separate verifier accounting; no new role or financial verdict."
+        },
+        {
+          "previous_expected_line": "2026-12-06-uncertain-item-association-r27",
+          "current_expected_line": "2026-12-06-verified-question-batches-r28",
+          "reason": "Current review semantics require new derived currentness; prior reviews/calls/costs remain history and are not rerun."
+        }
+      ],
+      "original_source_links": [
+        {
+          "finding_id": "G1",
+          "observation_index": 0,
+          "original_observation_sha256": "1a7790ee22d75df927982a0176bd7384ac20b5c2bff7e01146701d8a38ab4a9c",
+          "original_path": "backend/src/saqr/language/extraction/commercial.py",
+          "status": "uncommitted_working_copy",
+          "recorded_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "recorded_path": "backend/src/saqr/language/extraction/commercial.py",
+          "recorded_line": 18,
+          "recorded_file_sha256": "87b5ca43e944730b1cd4e8249373482d438ab6e5635b6d3b870bb26419b464fd",
+          "recorded_line_sha256": "f3d9670c00645553530b2f2210c9b4527c1541cb12f1f843c36e009e269f1730",
+          "recorded_needle": "REVIEW_VERSION = 'commercial-review-v8-material-decisions'",
+          "scope": "Recorded v8/r25 working-copy observation relative to the stated base main. The captured file and line hashes do not identify the blob at that commit/path; no exact committed-source link or new observation date is inferred."
+        },
+        {
+          "finding_id": "G1",
+          "observation_index": 1,
+          "original_observation_sha256": "6e47cdccff824c44aa82599a1ccf343af1f0ec89278da51d0a5cccc4ceedab11",
+          "original_path": "backend/src/saqr/storage/repository.py",
+          "status": "uncommitted_working_copy",
+          "recorded_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "recorded_path": "backend/src/saqr/storage/repository.py",
+          "recorded_line": 2479,
+          "recorded_file_sha256": "c6882b530d8257c4b12d2b30d674364aaa83f104abd39de6c009e070c9fc96a4",
+          "recorded_line_sha256": "57ee781ea2437655ad3e93c142e924c5a93e9041bd16e73ea396d2861b857085",
+          "recorded_needle": "2026-12-06-material-decisions-image-pages-r25",
+          "scope": "Recorded v8/r25 working-copy observation relative to the stated base main. The captured file and line hashes do not identify the blob at that commit/path; no exact committed-source link or new observation date is inferred."
+        },
+        {
+          "finding_id": "G1",
+          "observation_index": 2,
+          "original_observation_sha256": "a3a1ce990e2e223d6eea04369aa4b69e61a169b9e4c38d47f2a9a577befe93a9",
+          "original_path": "docs/reference/fall-2026-software-status-2026-12-06-v2/status.json",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "docs/reference/fall-2026-software-status-2026-12-06-v2/status.json",
+          "line": 7,
+          "file_sha256": "e2e83c720c8e6818cc638e75b64145a42817221082c85797579bcbc7080a6c82",
+          "line_sha256": "aa06332f1938e38869e7fc87a4a12b7986220d0a6d233a4e1d4b6dacc280168b",
+          "link_resolution": "as_recorded"
+        }
+      ],
+      "follow_up_observations": [
+        {
+          "recorded_at_utc": "2026-12-06T05:30:54.026483+00:00",
+          "discovered_after": "Original twelve-finding audit and private-v7 renderer preparation. This is a later source-link verification defect, not a retroactive original-audit finding.",
+          "finding": "The private-v7 table inferred exact committed source links from observed_at_base_main. Read-only Git verification found forty exact blobs only after two alias paths were resolved, plus two uncommitted v8/r25 observations.",
+          "source_anchors": [
+            {
+              "path": "docs/software-review/build.py",
+              "line": 106,
+              "needle": "href='https://github.com/moeintel/saqr/blob/'+ref['observed_at_base_main']",
+              "file_sha256": "d813b484308bd62c2c3369d24eb4f717e0008686898ec39e69b5c2938042598a",
+              "observation_context": "Private-v7 proposed renderer; not an implementation-main observation"
+            }
+          ],
+          "verification_receipt_sha256": "17296312c2df3f650bbf3c74baa8a9bdce60f0ced6fab2c622ee5c09638edab4",
+          "counts": {
+            "original_observations": 42,
+            "verified_committed_blobs": 40,
+            "as_recorded_paths": 38,
+            "canonical_aliases": 2,
+            "uncommitted_working_copy": 2
+          },
+          "proposed_correction": "Separate verified-link metadata without rewriting original observations; render only verified canonical Git links and label working-copy snapshots without a commit link.",
+          "application": "PENDING_ROOT_APPLICATION"
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "Do not invent a separate AIP Assignment 1",
+      "original_change_class": "new_content_or_navigation_requires_source_and_confirmation",
+      "locked_or_adopted_authority": "ANLP Assignment1, AIP Assignment2 and AIP Assignment 3 retain distinct supplied identities. The inspected official Production brief is Assigned2.",
+      "current_code_or_projection": "The existing rail and official-source inventory preserve distinct ANLP Assignment 1, AIP Assignment 2 and AIP Assignment 3 identities. No separate AIP Assignment 1 source was found in that scoped inventory; this does not claim none exists elsewhere. No invented tab or deliverable was added.",
+      "difference_from_locked_or_current_presentation": "ANLP 1 must not be relabelled AIP1, and absent content must not be fabricated.",
+      "business_impact": "An invented deliverable could misrepresent course requirements or submission work.",
+      "bounded_resolution": "Retain the correct source/course identities. A genuinely new AIP Assignment 1 destination still requires its actual supplied source and bounded confirmation. Verify the final native labels without relabelling ANLP 1 or fabricating missing content.",
+      "current_source_disposition": "SOURCE IDENTITIES PRESERVED; NEW AIP1 SOURCE REQUIRED; NO INVENTED TAB",
+      "application": "EXISTING IDENTITIES PRESERVED; NO UNSOURCED AIP1 ADDED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 5,
+          "needle": "const tabs =",
+          "observed_line_sha256": "c11b5e9dca9834b0e6eff556587d782510e3e592fb44f6138eb36f633bec6f73",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            5
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 8,
+          "needle": "const assignmentTabs =",
+          "observed_line_sha256": "6ffe8b7385e2a49263cdd67cc2a834a63fb21024067f20787c971d4795a2e8df",
+          "observed_file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "current_exact_needle_lines": [
+            8
+          ],
+          "current_file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md",
+          "line": 1,
+          "needle": "# Assigned 2: Project Proposal Deliverable",
+          "observed_line_sha256": "629dba280d570f2133dee426b8bd38dac0add0ceafcf72d92b4c79c2d43760f2",
+          "observed_file_sha256": "cd55bdeabe70f7f07cc5eb89f4b159646218d5489604b8a270fd50048cba946b",
+          "current_exact_needle_lines": [
+            1
+          ],
+          "current_file_sha256": "cd55bdeabe70f7f07cc5eb89f4b159646218d5489604b8a270fd50048cba946b",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 5,
+          "needle": "const tabs =",
+          "line_sha256": "5282d5e7d9d6cb825a0c809488b464fd0f4391d86bb42a4b05b56fac503e98ed",
+          "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+        },
+        {
+          "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md",
+          "line": 1,
+          "needle": "# Assigned 2: Project Proposal Deliverable",
+          "line_sha256": "629dba280d570f2133dee426b8bd38dac0add0ceafcf72d92b4c79c2d43760f2",
+          "file_sha256": "cd55bdeabe70f7f07cc5eb89f4b159646218d5489604b8a270fd50048cba946b"
+        }
+      ],
+      "original_title": "There is no separate AIPAssignment1in the active rail",
+      "original_source_links": [
+        {
+          "finding_id": "G2",
+          "observation_index": 0,
+          "original_observation_sha256": "669e8a7087073042e0d56f19c6ac721aea3f37103f42f8f39427a020bac48806",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 5,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "c11b5e9dca9834b0e6eff556587d782510e3e592fb44f6138eb36f633bec6f73",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "G2",
+          "observation_index": 1,
+          "original_observation_sha256": "80f87cf821cc7623e96ac09e8c9d5c5c58457c1f0b08240b81e1a4cf6d87f0bb",
+          "original_path": "web/src/ai-project/project-workspace.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-workspace.js",
+          "line": 8,
+          "file_sha256": "fe30f054fa12d80f7f285e82b090603ecc53fd3d1740b6af187b9b4ff76da8dc",
+          "line_sha256": "6ffe8b7385e2a49263cdd67cc2a834a63fb21024067f20787c971d4795a2e8df",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "G2",
+          "observation_index": 2,
+          "original_observation_sha256": "77ae32772e0840dc50f163ad47d0c8fd67c5eddcc431bc094fc742f58bc89ce1",
+          "original_path": "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md",
+          "line": 1,
+          "file_sha256": "cd55bdeabe70f7f07cc5eb89f4b159646218d5489604b8a270fd50048cba946b",
+          "line_sha256": "629dba280d570f2133dee426b8bd38dac0add0ceafcf72d92b4c79c2d43760f2",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Verify the two native document peers",
+      "original_change_class": "already_authorized_P2_navigation_implementation_dependency",
+      "locked_or_adopted_authority": "The approved native desktop shell uses a 1,040 px composition; the existing Software Review formatting and saved choices/URL semantics stay intact.",
+      "current_code_or_projection": "The two Fall document peers retain their existing hosts, lifecycle, routes, styles, 1,040 px composition and saved choices. Applied source fixes now admit only the three linked Handoff files in the finite map/default-deny context and distinguish 40 verified canonical historical Git links from two uncommitted working-copy observations. Final generated/current-tab and final-main verification remain pending.",
+      "difference_from_locked_or_current_presentation": "A broader native paper frame can distort the review unless the new peers receive their own scoped existing-shell fit/lifecycle. Follow-up native-link review also found three Handoff source links absent from the finite document map, so they would return 404.",
+      "business_impact": "Content may clip, lose state, leave listeners running or alter saved navigation unexpectedly. The buyer cannot open the plain start guide, OCR licenses or independent-review limits through those native links.",
+      "bounded_resolution": "Retain the applied peer and narrow link/provenance source corrections. Verify authenticated exact Handoff fetches, private/unlisted denial, both sidebar modes, keyboard/deep links, source blocks, abort/destroy and unclipped final native views. No directory mount, wider source access, model call or architecture change follows.",
+      "current_source_disposition": "PEER/LINK/PROVENANCE SOURCE FIXES APPLIED; FINAL GENERATED/NATIVE UI/MAIN CHECKS PENDING",
+      "application": "BOUNDED CURRENT SOURCE COPY/METADATA/LINK CORRECTION APPLIED",
+      "final_main_verification": "PENDING ACTUAL FINAL NATIVE UI, GENERATED PUBLICATION AND FINAL-MAIN CHECKS; NO MERGE/ACTIVATION CLAIM",
+      "required_evidence": "Verify the source-identified final generated/native view and exact final-main result. Field-specific study, receiving-machine and execution gates remain open.",
+      "original_observation_anchors": [
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/components/workspace-shell.css",
+          "line": 138,
+          "needle": "--workspace-canvas-width:1040px",
+          "observed_line_sha256": "d28def72d2d97382dcc50f075ac04bc4f6e1e000ea365d0582650ed955da7468",
+          "observed_file_sha256": "6a38608570263142bcb984b2b19f633fa0c832d4b7526202a26d03448f8d0bfe",
+          "current_exact_needle_lines": [
+            138
+          ],
+          "current_file_sha256": "6a38608570263142bcb984b2b19f633fa0c832d4b7526202a26d03448f8d0bfe",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/project-body.css",
+          "line": 732,
+          "needle": "--workspace-canvas-width:calc(var(--project-paper-width)",
+          "observed_line_sha256": "c0fce52b0dea462dd3cfcfd75009a1354b48391540ce47dda9baefd899b115de",
+          "observed_file_sha256": "a8975c41e6cf61007ceff9a8d6d550df4320f9a2f12bc64cee54332ec71a30f4",
+          "current_exact_needle_lines": [
+            732
+          ],
+          "current_file_sha256": "a8975c41e6cf61007ceff9a8d6d550df4320f9a2f12bc64cee54332ec71a30f4",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/ai-project/tile-order.js",
+          "line": 2,
+          "needle": "tileOrderKey=",
+          "observed_line_sha256": "3eaa8207003a9466593cc0660a479ed937d095bdf771b715bca2d522e91c34b6",
+          "observed_file_sha256": "b238935faa284c35bd88f919148816a51dc5da60f184fb8c0c78f80bf591e5bb",
+          "current_exact_needle_lines": [
+            2
+          ],
+          "current_file_sha256": "b238935faa284c35bd88f919148816a51dc5da60f184fb8c0c78f80bf591e5bb",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        },
+        {
+          "observed_at_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "path": "web/src/software-review/view.js",
+          "line": 52,
+          "needle": "setActive(value)",
+          "observed_line_sha256": "40d6e535a72327bee561e677fc8c7b26779561cfad98dda277316595f4dcfa72",
+          "observed_file_sha256": "520612579643baf863d945bcc0012c62f9bbbeeda047a6e1c465abb64beec7f9",
+          "current_exact_needle_lines": [
+            52
+          ],
+          "current_file_sha256": "520612579643baf863d945bcc0012c62f9bbbeeda047a6e1c465abb64beec7f9",
+          "meaning": "Original dated observation retained. Current matches are literal locations only; changed/absent lines are not silently reinterpreted."
+        }
+      ],
+      "current_source_anchors": [
+        {
+          "path": "web/src/ai-project/project-workspace.js",
+          "line": 5,
+          "needle": "['software-review','08','Software Review']",
+          "line_sha256": "5282d5e7d9d6cb825a0c809488b464fd0f4391d86bb42a4b05b56fac503e98ed",
+          "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+        },
+        {
+          "path": "web/src/ai-project/project-document-views.js",
+          "line": 2,
+          "needle": "import {mountProfessorHandoff}",
+          "line_sha256": "f6f8157888b33ea547dc3cb59d78937076cf3481b23db2a84cbbf096e4c31f19",
+          "file_sha256": "7fd977c7255e8b440ca23f3827d9163c114b04bf887597db4aec072460774f6c"
+        },
+        {
+          "path": "backend/src/saqr/api/documentation-files.json",
+          "line": 358,
+          "needle": "\"docs/handoff/README.txt\": \"docs/handoff/README.txt\"",
+          "line_sha256": "3c0f7ebbef3ec58ab1d025e764e0a6dc5e793fe6d98211345f673dba71e535b3",
+          "file_sha256": "c39e1c1491fb859772fad316b7ab4ed98ff4ca46dac0ec1deadf7185cf6dd352"
+        },
+        {
+          "path": ".dockerignore",
+          "line": 252,
+          "needle": "!docs/handoff/ACCURACY_REVIEW.json",
+          "line_sha256": "108f355cad86772f934765315623c445bc89b7212b2b830465bf1754638de098",
+          "file_sha256": "d177ab1572b2deafc968e4e4e52d2ba44e9869609f29ef6168c7efad3967a6f5"
+        }
+      ],
+      "original_title": "New review/handoff peers need scoped1040layout and lifecycle",
+      "follow_up_observations": [
+        {
+          "recorded_at_utc": "2026-12-06T05:29:27.964073+00:00",
+          "discovered_after": "Original twelve-finding source audit; later native-link follow-up, not an original-audit claim.",
+          "finding": "Native relative Handoff links resolve under /api/documentation/docs/handoff/, but the three exact checked-in targets were absent from the map and container exceptions.",
+          "targets": [
+            "docs/handoff/README.txt",
+            "docs/handoff/LICENSES.json",
+            "docs/handoff/ACCURACY_REVIEW.json"
+          ],
+          "source_anchors": [
+            {
+              "path": "web/src/ai-project/handoff-view.js",
+              "line": 40,
+              "needle": "const url=new URL(value,origin+'/api/documentation/docs/handoff/index.html');",
+              "line_sha256": "6b03340df74003ee243bfb945cb0b1adbc08acc7d29c0ee3fe7eea955587c41a",
+              "file_sha256": "5987f07e9ea31f0ee15a9c1958bc6f4acf982d2816186cb7f31738eb8ef50e4c",
+              "observation_context": "current source before proposed correction"
+            },
+            {
+              "path": "backend/src/saqr/api/documentation.py",
+              "line": 33,
+              "needle": "target = PUBLISHED_FILES.get(name)",
+              "line_sha256": "e4719273f070284a0c8da0377e7be7d6d19e4c8f2631ed3b2ede47801a3f2917",
+              "file_sha256": "4c9edebff769156291fd99001b1242362c63ff460a43e0feba28353351ebb76f",
+              "observation_context": "current source before proposed correction"
+            },
+            {
+              "path": "docs/handoff/index.html",
+              "line": 1,
+              "needle": "href=\"README.txt\"",
+              "line_sha256": "777209a1ef888667fa253f31509bd08a80e5acfd0853cf512dd054368d459ca8",
+              "file_sha256": "17c51b255af213112369d7e3c72e5a03ebb1fcb2dfa4ae6e782250c737e52184",
+              "observation_context": "current source before proposed correction"
+            },
+            {
+              "path": "docs/handoff/index.html",
+              "line": 136,
+              "needle": "href=\"LICENSES.json\"",
+              "line_sha256": "959bbd3326b44bfc4dd4fa54ec5fdd845b771cdc6f8c3eb4788480aa89019833",
+              "file_sha256": "17c51b255af213112369d7e3c72e5a03ebb1fcb2dfa4ae6e782250c737e52184",
+              "observation_context": "current source before proposed correction"
+            },
+            {
+              "path": "docs/handoff/index.html",
+              "line": 136,
+              "needle": "href=\"ACCURACY_REVIEW.json\"",
+              "line_sha256": "959bbd3326b44bfc4dd4fa54ec5fdd845b771cdc6f8c3eb4788480aa89019833",
+              "file_sha256": "17c51b255af213112369d7e3c72e5a03ebb1fcb2dfa4ae6e782250c737e52184",
+              "observation_context": "current source before proposed correction"
+            }
+          ],
+          "absence_proof": {
+            "map_path": "backend/src/saqr/api/documentation-files.json",
+            "map_sha256": "4b20c0a48f5b79e4c51cdb9e551b62f3fb66ebf1aeed529082e972067cb40491",
+            "all_three_targets_absent": true,
+            "container_path": ".dockerignore",
+            "container_sha256": "32828bd4a37144f7b7bd98b008760eea6bc78cfb3f09f0eefacbf56912e2ee4f",
+            "all_three_exceptions_absent": true
+          },
+          "proposed_correction": "Three exact aliases/targets and finite parent/file context exceptions; source bodies and all earlier admissions retained.",
+          "application": "PENDING_ROOT_APPLICATION"
+        }
+      ],
+      "original_source_links": [
+        {
+          "finding_id": "G3",
+          "observation_index": 0,
+          "original_observation_sha256": "3d0ab4c7225afc034bb34e28689ff547d5eccb5ecc4f2d2879846c9d0f62c0a7",
+          "original_path": "web/src/components/workspace-shell.css",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/components/workspace-shell.css",
+          "line": 138,
+          "file_sha256": "6a38608570263142bcb984b2b19f633fa0c832d4b7526202a26d03448f8d0bfe",
+          "line_sha256": "d28def72d2d97382dcc50f075ac04bc4f6e1e000ea365d0582650ed955da7468",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "G3",
+          "observation_index": 1,
+          "original_observation_sha256": "00971d95fd0e568927a64c15e18559365de7716d25bae92af967fc56b96f35eb",
+          "original_path": "web/src/ai-project/project-body.css",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/project-body.css",
+          "line": 732,
+          "file_sha256": "a8975c41e6cf61007ceff9a8d6d550df4320f9a2f12bc64cee54332ec71a30f4",
+          "line_sha256": "c0fce52b0dea462dd3cfcfd75009a1354b48391540ce47dda9baefd899b115de",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "G3",
+          "observation_index": 2,
+          "original_observation_sha256": "042867444ecb6e5e75ba16b9641939624b131f6f82f8f035e9a1fa875d4a74f8",
+          "original_path": "web/src/ai-project/tile-order.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/ai-project/tile-order.js",
+          "line": 2,
+          "file_sha256": "b238935faa284c35bd88f919148816a51dc5da60f184fb8c0c78f80bf591e5bb",
+          "line_sha256": "3eaa8207003a9466593cc0660a479ed937d095bdf771b715bca2d522e91c34b6",
+          "link_resolution": "as_recorded"
+        },
+        {
+          "finding_id": "G3",
+          "observation_index": 3,
+          "original_observation_sha256": "42cd572f93b2a572b7a218116a0955e7f75098d2397c5434388399fc8e10aa92",
+          "original_path": "web/src/software-review/view.js",
+          "status": "verified_committed_blob",
+          "commit": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
+          "canonical_path": "web/src/software-review/view.js",
+          "line": 52,
+          "file_sha256": "520612579643baf863d945bcc0012c62f9bbbeeda047a6e1c465abb64beec7f9",
+          "line_sha256": "40d6e535a72327bee561e677fc8c7b26779561cfad98dda277316595f4dcfa72",
+          "link_resolution": "as_recorded"
+        }
+      ]
+    }
+  ],
+  "coverage_preserved": {
+    "decisions": 32,
+    "locked_cells": 192,
+    "course_topics": 98,
+    "four_part_course_components": 392,
+    "remaining_groups": 7,
+    "delivery_evaluation_areas": 17,
+    "meaning": "Structural source inventories, not readiness or quality percentages."
+  },
+  "shared_boundaries": [
+    "Original v0.10/manuscript/Architecture r1 PDF/readers, locks/annexes and frozen NLP/Production methods remain unchanged.",
+    "One case/four roles/five capabilities/shared Model Service/ACC where connected/deterministic money/final buyer authority remain.",
+    "Offer processing uses extracted text, layout and OCR metadata in a string prompt; no direct model image payload is wired here. Visual/drawing understanding and MoVA integration are unproven.",
+    "Stock-container OCR/exact image/target service/host/HTTPS/IdP/monitoring/load/recovery/retention/deletion/old-writer/release gates remain open. GPU work stays included in full-project reporting even when execution is excluded.",
+    "NLP/Production source seals, permitted data/served revisions, genuine human custody and independent results remain separate gates. Offline product review prep is DRAFT; unseen six-document pilot/60-document fresh main not approved/completed by this record.",
+    "Receiving professor Mac, independent buying benefit, real supplier outcomes and faculty acceptance remain unconfirmed.",
+    "No raw private AI output, runtime cases, credentials or absolute private paths are included."
+  ],
+  "verification": {
+    "source_reconciliation": "ALL35 CURRENT ANCHORS VERIFIED AFTER NARROW CURRENT LABEL CORRECTION; EARLIER SOFTWARE CHECKPOINT IS DATED EVIDENCE",
+    "application": "SOURCE CORRECTIONS/ADOPTION LABELS APPLIED; INITIAL READING ARTIFACTS GENERATED; FINAL REBIND/REGENERATION AND ACTUAL UI CHECKS PENDING",
+    "final_main": "PENDING SOURCE-IDENTIFIED MERGE/FINAL-MAIN VERIFICATION; ACTIVATION/DELIVERY SEPARATE",
+    "current_receiving_Mac": "UNVERIFIED",
+    "independent_unseen_quality": "NOT ESTABLISHED",
+    "execution_authority": "NONE"
+  },
+  "root_next_action": "Bind this exact current-source successor and regenerate dependent reading/report/Handoff artifacts. Finish the separately owned final publication guard, then refresh exact source receipts and run fresh final software/native all-tab checks before final-main/activation/delivery. Preserve the current ad6 master authority, the closed partial round and unknown hold. No retry, allowance reset or further model work follows.",
+  "candidate_revision": "The earlier v11/r28 frozen checkpoint passed 5,386 backend tests with two inapplicable skips and all 1,533 frontend tests, check and build; the known-source live comparison is CLOSED PARTIAL. Current publication labels and both proposal status selectors identify adopted v3 content. Final publication-guard hardening and fresh final software/native UI/main checks remain separate; earlier results are not proof of the new guard.",
+  "closed_development_rounds": {
+    "rounds": [
+      "v8",
+      "v9",
+      "v10"
+    ],
+    "initial_provider_calls": 18,
+    "provider_retries": 0,
+    "configured_service_charges_aed": "0.30942845",
+    "acceptance": "REJECTED source-specific semantics; repeated same six known inputs, not unseen evidence",
+    "latest_public_receipt": "docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/closed-v10-semantic-limitations.json"
+  },
+  "original_product_resource_gate": {
+    "status": "PROPOSED ORIGINAL GATE; NOT REVISED OR SATISFIED HERE",
+    "initial_requests_per_quotation": 1,
+    "maximum_seconds": 60,
+    "maximum_booked_model_cost_aed": "0.10",
+    "source": "docs/software-review/content.json#/payload/originalIntent/proposed_gates",
+    "tradeoff": "This development safeguard may use two model requests per PDF. It does not satisfy or revise the original proposed product gate of one initial request per quotation, no more than 60 seconds and AED 0.10. Keep that protocol unchanged and define a competent library-only baseline before any unseen pilot or main study; equality with the current format-specific fallback alone is not general evidence of AI value."
+  },
+  "candidate_anchor_review": {
+    "recorded_utc": "2026-12-06T06:34:10.323732+00:00",
+    "source_freeze": "ALL 35 CURRENT ANCHORS VERIFIED; TWO HANDOFF HASH SUCCESSORS; FINAL RUNTIME GUARD/FRESH CHECKS STILL PENDING",
+    "current_anchor_count": 35,
+    "reviewed_changed_anchors": [
+      {
+        "finding_id": "T1",
+        "anchor_index": 2,
+        "previous": {
+          "path": "docs/handoff/index.html",
+          "line": 1,
+          "needle": "Frozen-source software checks passed; the known-source comparison",
+          "line_sha256": "12d12c8a391f23c200e83b2fe2efd224ec1557d09a2341e4cb11835c202d149b",
+          "file_sha256": "69819fbc2ef33fcdfcce2fff6b898bd10a47592dbde0b31f7f3217da768b66da"
+        },
+        "current": {
+          "path": "docs/handoff/index.html",
+          "line": 1,
+          "needle": "Frozen-source software checks passed; the known-source comparison",
+          "line_sha256": "12d12c8a391f23c200e83b2fe2efd224ec1557d09a2341e4cb11835c202d149b",
+          "file_sha256": "7f1c68d09716fc2f989e6dbf337f22b1a044ee96257479037d78387c23a82da2"
+        },
+        "semantic_review": "The current demonstration instruction label now says 6 December v3, with an exact HTML mirror. This narrow current navigation label supersedes the earlier internal retained-body scope; commands, source assets and other historical wording remain unchanged."
+      },
+      {
+        "finding_id": "T6",
+        "anchor_index": 0,
+        "previous": {
+          "path": "docs/handoff/README.txt",
+          "line": 8,
+          "needle": "including when two packages share the same calendar date.",
+          "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
+          "file_sha256": "c0255df8172fab1892a57270a913e4bb3550dad51411e9042be0b2dfb381ad11"
+        },
+        "current": {
+          "path": "docs/handoff/README.txt",
+          "line": 8,
+          "needle": "including when two packages share the same calendar date.",
+          "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
+          "file_sha256": "2c83c55dff2402a3c9048c24fbac826639a0197bdc0b35abf816ed6d88f46405"
+        },
+        "semantic_review": "The current demonstration instruction label now says 6 December v3, with an exact HTML mirror. This narrow current navigation label supersedes the earlier internal retained-body scope; commands, source assets and other historical wording remain unchanged."
+      }
+    ],
+    "unchanged_current_anchor_count": 33,
+    "current_proposal_wrapper_labels": {
+      "path": "web/src/ai-project/project-presentation.js",
+      "sha256": "1adf499daeeb186c5172e1922d718e049bbceebb0459f47195c9670faf60c28a",
+      "scope": "Two current status hrefs and two visible labels point to v3. Original manuscript/reader bodies are separate protected sources; no final runtime readiness is inferred."
+    },
+    "previous_review": {
+      "recorded_utc": "2026-12-06T06:26:33.746821+00:00",
+      "source_freeze": "ALL35 CURRENT ANCHORS VERIFIED AFTER ELEVEN-SOURCE ADOPTION-LABEL FREEZE; FINAL DOWNSTREAM BINDING/NATIVE UI/MAIN CHECKS PENDING",
+      "current_anchor_count": 35,
+      "reviewed_changed_anchors": [
+        {
+          "finding_id": "T1",
+          "anchor_index": 0,
+          "previous": {
+            "path": "README.md",
+            "line": 5,
+            "needle": "**Current source and partial result:**",
+            "line_sha256": "be2ff97e44ffa44669f7abea2e404ab139cdb46444531f72a99cfc2ba617fc7f",
+            "file_sha256": "ef0b10b55d6325000c5e15dfdeeb98c22570eda361335112cbc7a6b91bf04d87"
+          },
+          "current": {
+            "path": "README.md",
+            "line": 5,
+            "needle": "**Current source and partial result:**",
+            "line_sha256": "0ea59d82364b93712db818df8f3ee81b9eb673d3bc7aaaf96168ee0a556bce7c",
+            "file_sha256": "3937a4c500274621e989f6ebf3e9d578f363f7770081f044a99f32938b420f5d"
+          },
+          "semantic_review": "Current adoption/publication labels now match approved v3 content and generated reading artifacts; closed partial/unknown hold and pending final native UI/main/delivery gates remain unchanged. Historical bodies and AI/study draft language remain exact."
+        },
+        {
+          "finding_id": "T1",
+          "anchor_index": 1,
+          "previous": {
+            "path": "docs/software-review/README.md",
+            "line": 5,
+            "needle": "**Current source and partial result:**",
+            "line_sha256": "0e68e10f9b1b438a89082cc4f906701db383c197e1f513dc35f41a007644a0c7",
+            "file_sha256": "483532e17c271aa43967b21a5d1cdf5250ae5532f254a0e67a3ad7151cf7fe47"
+          },
+          "current": {
+            "path": "docs/software-review/README.md",
+            "line": 5,
+            "needle": "**Current source and partial result:**",
+            "line_sha256": "b17e1016bf2454e626ced4c7c718129cd8a9cfc7e5496d39cc9cea74663bbbf0",
+            "file_sha256": "96dba81bd2448312ec5e9160093c8cc3ac19ba0c045089c92b3802977882c16f"
+          },
+          "semantic_review": "Current adoption/publication labels now match approved v3 content and generated reading artifacts; closed partial/unknown hold and pending final native UI/main/delivery gates remain unchanged. Historical bodies and AI/study draft language remain exact."
+        },
+        {
+          "finding_id": "T1",
+          "anchor_index": 2,
+          "previous": {
+            "path": "docs/handoff/index.html",
+            "line": 1,
+            "needle": "Frozen-source software checks passed; the known-source comparison",
+            "line_sha256": "68fa36787b8f8adf3d402b493fee0c878cd57a8c99f2b78347d88469ba9333d2",
+            "file_sha256": "301213ade28cde730b26cd769ce189e579c1029b426f06ea60126d2152edf447"
+          },
+          "current": {
+            "path": "docs/handoff/index.html",
+            "line": 1,
+            "needle": "Frozen-source software checks passed; the known-source comparison",
+            "line_sha256": "12d12c8a391f23c200e83b2fe2efd224ec1557d09a2341e4cb11835c202d149b",
+            "file_sha256": "69819fbc2ef33fcdfcce2fff6b898bd10a47592dbde0b31f7f3217da768b66da"
+          },
+          "semantic_review": "Current adoption/publication labels now match approved v3 content and generated reading artifacts; closed partial/unknown hold and pending final native UI/main/delivery gates remain unchanged. Historical bodies and AI/study draft language remain exact."
+        },
+        {
+          "finding_id": "T6",
+          "anchor_index": 0,
+          "previous": {
+            "path": "docs/handoff/README.txt",
+            "line": 8,
+            "needle": "including when two packages share the same calendar date.",
+            "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
+            "file_sha256": "e40ece5577aa185f758bad15ff532f42474c5ace6c757bb36d2bb66e92f84885"
+          },
+          "current": {
+            "path": "docs/handoff/README.txt",
+            "line": 8,
+            "needle": "including when two packages share the same calendar date.",
+            "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
+            "file_sha256": "c0255df8172fab1892a57270a913e4bb3550dad51411e9042be0b2dfb381ad11"
+          },
+          "semantic_review": "Current adoption/publication labels now match approved v3 content and generated reading artifacts; closed partial/unknown hold and pending final native UI/main/delivery gates remain unchanged. Historical bodies and AI/study draft language remain exact."
+        },
+        {
+          "finding_id": "S1",
+          "anchor_index": 1,
+          "previous": {
+            "path": "docs/REPOSITORY_AUTHORITY.md",
+            "line": 28,
+            "needle": "AIXORA has its own scope",
+            "line_sha256": "280f62892b80ed8a138ee69c0e8b921953f50803dee1761ebcb0e528e53e643d",
+            "file_sha256": "33f1f3e3ce06c520b04b2986f65e78b236653accb912972591569a8f47c29a0d"
+          },
+          "current": {
+            "path": "docs/REPOSITORY_AUTHORITY.md",
+            "line": 28,
+            "needle": "AIXORA has its own scope",
+            "line_sha256": "280f62892b80ed8a138ee69c0e8b921953f50803dee1761ebcb0e528e53e643d",
+            "file_sha256": "751f4384a04968697a133ec964c193d8c011c8f7b70ef26be93b9cb9a1b4cc1d"
+          },
+          "semantic_review": "Current adoption/publication labels now match approved v3 content and generated reading artifacts; closed partial/unknown hold and pending final native UI/main/delivery gates remain unchanged. Historical bodies and AI/study draft language remain exact."
+        }
+      ],
+      "unchanged_current_anchor_count": 30,
+      "previous_review": {
+        "recorded_utc": "2026-12-06T06:13:04.466616+00:00",
+        "source_freeze": "CURRENT SOURCE ANCHORS VERIFIED AFTER APPLIED WRAPPER-COPY FREEZE; ACTUAL FINAL UI/PUBLICATION/MAIN CHECKS REMAIN PENDING",
+        "current_anchor_count": 35,
+        "reviewed_changed_anchors": [
+          {
+            "finding_id": "T1",
+            "anchor_index": 0,
+            "previous": {
+              "path": "README.md",
+              "line": 3,
+              "needle": "**Published status:**",
+              "line_sha256": "0c150c51e79b6c3a5d775004f477984116b6cb88dabb4703834a09f45c6a091d",
+              "file_sha256": "5fb52eb3c2c5237a752e9e2f87434cad71af221989656a2b5e231f43be8ba706"
+            },
+            "current": {
+              "path": "README.md",
+              "line": 5,
+              "needle": "**Current source and partial result:**",
+              "line_sha256": "be2ff97e44ffa44669f7abea2e404ab139cdb46444531f72a99cfc2ba617fc7f",
+              "file_sha256": "ef0b10b55d6325000c5e15dfdeeb98c22570eda361335112cbc7a6b91bf04d87"
+            },
+            "semantic_review": "Current README, Software Review and Handoff source copy separates the v3 content and closed partial live result from the dated v2 predecessor. Root has adopted the truthful v3 content; generated publication, actual final native UI, merge, activation and exact delivery checks remain separate and pending."
+          },
+          {
+            "finding_id": "T1",
+            "anchor_index": 1,
+            "previous": {
+              "path": "docs/software-review/README.md",
+              "line": 3,
+              "needle": "its earlier pending notice was stale.",
+              "line_sha256": "bf9cb8cae5aa6202d83bf5e9a37f091f3ef76f0d40995b3aa56ff378e035b223",
+              "file_sha256": "028e94ca49110a721cfa65c91babd954aa83e560799adbb920a982957c7cd462"
+            },
+            "current": {
+              "path": "docs/software-review/README.md",
+              "line": 5,
+              "needle": "**Current source and partial result:**",
+              "line_sha256": "0e68e10f9b1b438a89082cc4f906701db383c197e1f513dc35f41a007644a0c7",
+              "file_sha256": "483532e17c271aa43967b21a5d1cdf5250ae5532f254a0e67a3ad7151cf7fe47"
+            },
+            "semantic_review": "Current README, Software Review and Handoff source copy separates the v3 content and closed partial live result from the dated v2 predecessor. Root has adopted the truthful v3 content; generated publication, actual final native UI, merge, activation and exact delivery checks remain separate and pending."
+          },
+          {
+            "finding_id": "T1",
+            "anchor_index": 2,
+            "previous": {
+              "path": "docs/handoff/index.html",
+              "line": 1,
+              "needle": "pending verification",
+              "line_sha256": "777209a1ef888667fa253f31509bd08a80e5acfd0853cf512dd054368d459ca8",
+              "file_sha256": "17c51b255af213112369d7e3c72e5a03ebb1fcb2dfa4ae6e782250c737e52184"
+            },
+            "current": {
+              "path": "docs/handoff/index.html",
+              "line": 1,
+              "needle": "Frozen-source software checks passed; the known-source comparison",
+              "line_sha256": "68fa36787b8f8adf3d402b493fee0c878cd57a8c99f2b78347d88469ba9333d2",
+              "file_sha256": "301213ade28cde730b26cd769ce189e579c1029b426f06ea60126d2152edf447"
+            },
+            "semantic_review": "Current README, Software Review and Handoff source copy separates the v3 content and closed partial live result from the dated v2 predecessor. Root has adopted the truthful v3 content; generated publication, actual final native UI, merge, activation and exact delivery checks remain separate and pending."
+          },
+          {
+            "finding_id": "T2",
+            "anchor_index": 0,
+            "previous": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 80,
+              "needle": "No approved current R6 PDF exists",
+              "line_sha256": "c02e40720a8d99cb0c3d2bcac2ed1664847a788fc29d972eb0bbdf98f089e8aa",
+              "file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b"
+            },
+            "current": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 80,
+              "needle": "Historical October photography proposal PDF; the current R6 proposal is in the reader. No approved current R6 PDF exists.",
+              "line_sha256": "c02e40720a8d99cb0c3d2bcac2ed1664847a788fc29d972eb0bbdf98f089e8aa",
+              "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+            },
+            "semantic_review": "The NLP download control and shared project footer now explicitly distinguish the adopted 17 November R6 reader from the preserved historical October PDF. They state that no approved current R6 PDF exists; the historical PDF and export receipts remain unchanged."
+          },
+          {
+            "finding_id": "T3",
+            "anchor_index": 1,
+            "previous": {
+              "path": "web/src/ai-project/course-map-view.js",
+              "line": 73,
+              "needle": "Keep the dated source notes intact",
+              "line_sha256": "70611a272980a3fd3da2c889115e395fc1dd75ca0d74dfb449355f1ee3841433",
+              "file_sha256": "9e53b1b1d84d88a3260b3174a0e7a71bff91660b1bac561373f67df7e5e145b4"
+            },
+            "current": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 793,
+              "needle": "Dated course record: 98 topics and saved choices are preserved.",
+              "line_sha256": "b54c143c5b0e02088f55cf08fe2495db67dd570101b2f46616d296f36458f363",
+              "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+            },
+            "semantic_review": "The native Course map wrapper now identifies the dated component record: all 98 topics and saved choices are preserved, component coverage was audited on 24 October 2026, and the earlier percentage baseline remains in History. It directs readers to current Agents and Software Review without changing original rows or percentages."
+          },
+          {
+            "finding_id": "T4",
+            "anchor_index": 0,
+            "previous": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 813,
+              "needle": "Implementation and validation · Eight deliverables · Release 496d1691",
+              "line_sha256": "533af49822e64845d57590f2541f004363a1ae709943d8fe5d73ff48ebdc8c95",
+              "file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b"
+            },
+            "current": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 813,
+              "needle": "<p>Historical Assignment 3 engineering pack · 12 November 2026 source tag",
+              "line_sha256": "d87173e464469d5140b81fab07d469e7e61ae10314e49b150e0d747ebb8ea762",
+              "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+            },
+            "semantic_review": "The Assignment 3 status, wrapper and link caption now name the historical 12 November 2026 source tag, photography fixture, eight deliverables and release 496d1691. They distinguish that release’s 19-page proposal from current R6 Scholar study results and leave submission/faculty acceptance unconfirmed. The original pack and receipts are unchanged."
+          },
+          {
+            "finding_id": "T5",
+            "anchor_index": 0,
+            "previous": {
+              "path": "web/src/ai-project/project-data.js",
+              "line": 17,
+              "needle": "Working proposal adopted 24 October 2026",
+              "line_sha256": "cfe90a72dbd556dab581e88ad8a86b679a6f7f9c37f867c41f7285aa83b7d0d7",
+              "file_sha256": "e72fa10d2a67b2b1fc1ae67b7c47ed044e2fe5e22e2c3d4935114c6474ed72f1"
+            },
+            "current": {
+              "path": "web/src/ai-project/project-data.js",
+              "line": 17,
+              "needle": "Working proposal first adopted 24 October 2026; R6 Scholar robot-arm / Abu Dhabi scope successor adopted 17 November 2026.",
+              "line_sha256": "e454fbdff9a03c6cba21c92b5cdbbd0897a76e74fd113d305030073173911ee5",
+              "file_sha256": "0f2c1fa324fcb587ebba1017dddfbc2c98e8303f2728d357b931e5c36dcc460d"
+            },
+            "semantic_review": "NLP-specific catalogue metadata now preserves first adoption on 24 October 2026 and separately names the R6 Scholar robot-arm / Abu Dhabi scope successor adopted on 17 November 2026. The global catalogue updated date remains unchanged; neither date establishes submission, faculty acceptance or a new PDF."
+          },
+          {
+            "finding_id": "T6",
+            "anchor_index": 0,
+            "previous": {
+              "path": "docs/handoff/README.txt",
+              "line": 8,
+              "needle": "including when two packages share the same calendar date.",
+              "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
+              "file_sha256": "33cf0ceaabb14761ef47c541398583e8a78e1b91c7679509d72fcb5295ba588c"
+            },
+            "current": {
+              "path": "docs/handoff/README.txt",
+              "line": 8,
+              "needle": "including when two packages share the same calendar date.",
+              "line_sha256": "7fd31578cdcbc18e0f7b696e7055b0d86f522f0a64f60678dd344605ef040e29",
+              "file_sha256": "e40ece5577aa185f758bad15ff532f42474c5ace6c757bb36d2bb66e92f84885"
+            },
+            "semantic_review": "Current source actions distinguish the paired proposal/status reading ZIP from the separately identified installable source archive. Earlier preparer-Mac checks remain tied to their dated source and machine; the archive’s external PACKAGE/install-demo receipts own its identity. Current final handoff and receiving-Mac verification remain unconfirmed."
+          },
+          {
+            "finding_id": "S1",
+            "anchor_index": 0,
+            "previous": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 26,
+              "needle": "if(panel==='academic')return 'Academic plan · Supporting material'",
+              "line_sha256": "468491f4fd6bdc416f2cf6efc6da3007894b4a31e80693b6f0b487b7c9ba47e3",
+              "file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b"
+            },
+            "current": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 34,
+              "needle": "Earlier planning text and illustrations are preserved here.",
+              "line_sha256": "0e85747933ff465589053abe8c904e26f88d7cdeab7ad4e78a8302f1c4fface9",
+              "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+            },
+            "semantic_review": "Native Supporting and Academic plan captions and wrappers now identify earlier planning and illustrations. They point to the current one-case, four-role, five-capability product and separate adopted assessed-study sources; SFT/DPO references remain later planning, not execution or results. Original bodies, illustrations, methods and PDFs are unchanged."
+          },
+          {
+            "finding_id": "S1",
+            "anchor_index": 1,
+            "previous": {
+              "path": "docs/REPOSITORY_AUTHORITY.md",
+              "line": 26,
+              "needle": "AIXORA has its own scope",
+              "line_sha256": "280f62892b80ed8a138ee69c0e8b921953f50803dee1761ebcb0e528e53e643d",
+              "file_sha256": "8b602008284fcb60fed95fe70fe0387d14889ebe6027ad47c4f287fbb3a7935a"
+            },
+            "current": {
+              "path": "docs/REPOSITORY_AUTHORITY.md",
+              "line": 28,
+              "needle": "AIXORA has its own scope",
+              "line_sha256": "280f62892b80ed8a138ee69c0e8b921953f50803dee1761ebcb0e528e53e643d",
+              "file_sha256": "33f1f3e3ce06c520b04b2986f65e78b236653accb912972591569a8f47c29a0d"
+            },
+            "semantic_review": "Native Supporting and Academic plan captions and wrappers now identify earlier planning and illustrations. They point to the current one-case, four-role, five-capability product and separate adopted assessed-study sources; SFT/DPO references remain later planning, not execution or results. Original bodies, illustrations, methods and PDFs are unchanged."
+          },
+          {
+            "finding_id": "S2",
+            "anchor_index": 0,
+            "previous": {
+              "path": "docs/software-review/content.json",
+              "line": 4361,
+              "needle": "/docs/exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.",
+              "line_sha256": "96882add118276a0355b91a15085c130b990938479ec7591d793f28385f04e49",
+              "file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c"
+            },
+            "current": {
+              "path": "backend/src/saqr/api/documentation-files.json",
+              "line": 352,
+              "needle": "\"docs/exports/fall-2026-status-2026-12-06-v3/saqr-proposal-and-current-status.zip\"",
+              "line_sha256": "0edeaabd2a33f0b87106f829a13819a8e9434c991db7af5f247a8f36d686d72a",
+              "file_sha256": "c39e1c1491fb859772fad316b7ab4ed98ff4ca46dac0ec1deadf7185cf6dd352"
+            },
+            "semantic_review": "The current proposal-package control, companion builder selector and finite documentation routes now select the v3 reading edition. Source changes are applied; generated publication and authenticated current-link checks remain pending. Previous ZIPs, EXPORT records and original PDF bytes remain preserved."
+          },
+          {
+            "finding_id": "S2",
+            "anchor_index": 1,
+            "previous": {
+              "path": "docs/software-review/content.json",
+              "line": 4677,
+              "needle": "\"current_status_path\"",
+              "line_sha256": "e77c6affd41fce54bc5001cbbb9b88619e2fdcc44a5c6107675a99a11f732676",
+              "file_sha256": "e57ba7435cee518420d034906448355430fe077e4519e37e5ba58037a93b6f7c"
+            },
+            "current": {
+              "path": "docs/proposal-status/build.py",
+              "line": 15,
+              "needle": "STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-06-v3'",
+              "line_sha256": "9a4c8dd0d2ee493a3b5c5c372665fe912207dd53ad1b021d6ca25e511aefc564",
+              "file_sha256": "4a2bfefc59afb90848ba264675ae270ee028957f9b913745cd61aa779789a0e0"
+            },
+            "semantic_review": "The current proposal-package control, companion builder selector and finite documentation routes now select the v3 reading edition. Source changes are applied; generated publication and authenticated current-link checks remain pending. Previous ZIPs, EXPORT records and original PDF bytes remain preserved."
+          },
+          {
+            "finding_id": "S2",
+            "anchor_index": 2,
+            "previous": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 57,
+              "needle": "const proposalPackage=",
+              "line_sha256": "266fb84cbc14de20289bfa9324a0c8b3db377770481533e0953bc52747e429f7",
+              "file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b"
+            },
+            "current": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 57,
+              "needle": "const proposalPackage=",
+              "line_sha256": "03d47620150a2cf3250207cd23dc6724e4676742265cb4d5e891818987dbe3fb",
+              "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+            },
+            "semantic_review": "The current proposal-package control, companion builder selector and finite documentation routes now select the v3 reading edition. Source changes are applied; generated publication and authenticated current-link checks remain pending. Previous ZIPs, EXPORT records and original PDF bytes remain preserved."
+          },
+          {
+            "finding_id": "S3",
+            "anchor_index": 0,
+            "previous": {
+              "path": "web/src/ai-project/index.html",
+              "line": 6,
+              "needle": "name=\"description\"",
+              "line_sha256": "cffe103513f9b94fc58746970ba5d7bc20b619d441058c5c13e026c4c79973f3",
+              "file_sha256": "e0bc291afeb5c5d2351d4ee6f962acf37d97cb567635e2c3540cc12c93949fdc"
+            },
+            "current": {
+              "path": "web/src/ai-project/index.html",
+              "line": 6,
+              "needle": "name=\"description\"",
+              "line_sha256": "007238553ae031399bc1d644652bf60688d2e169096755ddeef1b68ddfb9882c",
+              "file_sha256": "527c7509aba6b12c0fcdd0fc360042c464667bfdf3771ab30a1faeabcc2664d4"
+            },
+            "semantic_review": "The current Fall page description now names the v0.10 / Architecture r1 proposal, Agents, Course map, assignments, Software Review, Professor Handoff and separate AIXORA destination. Loading copy names the Fall 2026 source. Historical Master source labels and downloads remain unchanged."
+          },
+          {
+            "finding_id": "S3",
+            "anchor_index": 1,
+            "previous": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 83,
+              "needle": "return 'Fall 2026 successor v0.10 · Architecture r1 · 26 pages",
+              "line_sha256": "369b4d7e7e1ceaffc91cae10dbeea678b32e570f9774483f28c483e030696900",
+              "file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b"
+            },
+            "current": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 83,
+              "needle": "return 'Fall 2026 successor v0.10 · Architecture r1 · 26 pages",
+              "line_sha256": "369b4d7e7e1ceaffc91cae10dbeea678b32e570f9774483f28c483e030696900",
+              "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+            },
+            "semantic_review": "The current Fall page description now names the v0.10 / Architecture r1 proposal, Agents, Course map, assignments, Software Review, Professor Handoff and separate AIXORA destination. Loading copy names the Fall 2026 source. Historical Master source labels and downloads remain unchanged."
+          },
+          {
+            "finding_id": "G2",
+            "anchor_index": 0,
+            "previous": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 5,
+              "needle": "const tabs =",
+              "line_sha256": "5282d5e7d9d6cb825a0c809488b464fd0f4391d86bb42a4b05b56fac503e98ed",
+              "file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b"
+            },
+            "current": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 5,
+              "needle": "const tabs =",
+              "line_sha256": "5282d5e7d9d6cb825a0c809488b464fd0f4391d86bb42a4b05b56fac503e98ed",
+              "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+            },
+            "semantic_review": "The existing rail and official-source inventory preserve distinct ANLP Assignment 1, AIP Assignment 2 and AIP Assignment 3 identities. No separate AIP Assignment 1 source was found in that scoped inventory; this does not claim none exists elsewhere. No invented tab or deliverable was added."
+          },
+          {
+            "finding_id": "G3",
+            "anchor_index": 0,
+            "previous": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 5,
+              "needle": "['software-review','08','Software Review']",
+              "line_sha256": "5282d5e7d9d6cb825a0c809488b464fd0f4391d86bb42a4b05b56fac503e98ed",
+              "file_sha256": "3418735f569bb114d7c116f35bd49f219eb4b503090115011568bb798de9282b"
+            },
+            "current": {
+              "path": "web/src/ai-project/project-workspace.js",
+              "line": 5,
+              "needle": "['software-review','08','Software Review']",
+              "line_sha256": "5282d5e7d9d6cb825a0c809488b464fd0f4391d86bb42a4b05b56fac503e98ed",
+              "file_sha256": "fff74b00f9e89d26441e535e238526831a855bf55da467da82a0e31993b60fe3"
+            },
+            "semantic_review": "The two Fall document peers retain their existing hosts, lifecycle, routes, styles, 1,040 px composition and saved choices. Applied source fixes now admit only the three linked Handoff files in the finite map/default-deny context and distinguish 40 verified canonical historical Git links from two uncommitted working-copy observations. Final generated/current-tab and final-main verification remain pending."
+          },
+          {
+            "finding_id": "G3",
+            "anchor_index": 2,
+            "previous": {
+              "path": "web/src/components/workspace-shell.css",
+              "line": 138,
+              "needle": "--workspace-canvas-width:1040px",
+              "line_sha256": "d28def72d2d97382dcc50f075ac04bc4f6e1e000ea365d0582650ed955da7468",
+              "file_sha256": "6a38608570263142bcb984b2b19f633fa0c832d4b7526202a26d03448f8d0bfe"
+            },
+            "current": {
+              "path": "backend/src/saqr/api/documentation-files.json",
+              "line": 358,
+              "needle": "\"docs/handoff/README.txt\": \"docs/handoff/README.txt\"",
+              "line_sha256": "3c0f7ebbef3ec58ab1d025e764e0a6dc5e793fe6d98211345f673dba71e535b3",
+              "file_sha256": "c39e1c1491fb859772fad316b7ab4ed98ff4ca46dac0ec1deadf7185cf6dd352"
+            },
+            "semantic_review": "The two Fall document peers retain their existing hosts, lifecycle, routes, styles, 1,040 px composition and saved choices. Applied source fixes now admit only the three linked Handoff files in the finite map/default-deny context and distinguish 40 verified canonical historical Git links from two uncommitted working-copy observations. Final generated/current-tab and final-main verification remain pending."
+          },
+          {
+            "finding_id": "G3",
+            "anchor_index": 3,
+            "previous": {
+              "path": "web/src/ai-project/tile-order.js",
+              "line": 2,
+              "needle": "tileOrderKey=",
+              "line_sha256": "3eaa8207003a9466593cc0660a479ed937d095bdf771b715bca2d522e91c34b6",
+              "file_sha256": "b238935faa284c35bd88f919148816a51dc5da60f184fb8c0c78f80bf591e5bb"
+            },
+            "current": {
+              "path": ".dockerignore",
+              "line": 252,
+              "needle": "!docs/handoff/ACCURACY_REVIEW.json",
+              "line_sha256": "108f355cad86772f934765315623c445bc89b7212b2b830465bf1754638de098",
+              "file_sha256": "d177ab1572b2deafc968e4e4e52d2ba44e9869609f29ef6168c7efad3967a6f5"
+            },
+            "semantic_review": "The two Fall document peers retain their existing hosts, lifecycle, routes, styles, 1,040 px composition and saved choices. Applied source fixes now admit only the three linked Handoff files in the finite map/default-deny context and distinguish 40 verified canonical historical Git links from two uncommitted working-copy observations. Final generated/current-tab and final-main verification remain pending."
+          }
+        ],
+        "unchanged_current_anchor_count": 16,
+        "previous_review": {
+          "recorded_utc": "2026-12-06T05:16:40.472731+00:00",
+          "source_freeze": "NOT_FINAL; root must recheck after final owner cutoff",
+          "reviewed_changed_anchors": []
+        },
+        "hash_direction": "Current anchors bind source code, maintained source furniture and immutable source authority. No current self/status/sprint/generated-report artifact is an anchor; adopted status/report generation binds this record downstream."
+      },
+      "hash_direction": "Current source anchors exclude self/status/sprint/generated-report artifacts. Source furniture feeds this record; adopted status and derived publication bind it downstream."
+    },
+    "hash_direction": "No current self/status/sprint/generated-report anchors; status and report bind this source record downstream."
+  },
+  "original_source_link_verification": {
+    "verified_at_utc": "2026-12-06T05:29:32.846702+00:00",
+    "method": "Read-only local git show; every linked blob, canonical path, line, SHA256 and original needle verified against the named commit. No source/history fields rewritten; no network, build or runtime action.",
+    "receipt_sha256": "17296312c2df3f650bbf3c74baa8a9bdce60f0ced6fab2c622ee5c09638edab4",
+    "source_record_sha256_at_review": "19a568f3240a85bed378bc070b262001fb0195b8d130479344159ad3a74737b6",
+    "counts": {
+      "original_observations": 42,
+      "verified_committed_blobs": 40,
+      "as_recorded_paths": 38,
+      "canonical_aliases": 2,
+      "uncommitted_working_copy": 2
+    },
+    "scope": "Separate follow-up verification of original observations. Forty exact committed blobs have verified canonical paths/lines/hashes; two recorded v8/r25 observations are uncommitted working-copy snapshots. The original observation objects remain unchanged."
+  },
+  "closed_v11_partial": {
+    "path": "docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/closed-v11-partial.json",
+    "sha256": "b85d80192c622179c238ca5156d0b59e48ab12d8fe1ed41fb7ffa584c1ced199",
+    "status": "CLOSED PARTIAL; LIVE COMPARISON NOT COMPLETE",
+    "known_settled_configured_service_charges_aed": "0.12697905",
+    "unknown_booked_hold_aed": "0.0196267",
+    "cost_complete": false,
+    "remaining_two_replies": "UNCALLED; NOT TESTED",
+    "actual_AI_counteroffer_save": "NOT PERFORMED",
+    "continuation": "BLOCKED BY NATIVE COMPLETION-EVIDENCE REQUIREMENT"
+  }
+}
