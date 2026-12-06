@@ -2935,6 +2935,13 @@ input:focus-visible {
   color: var(--warning);
   font-weight: 500;
 }
+.quote-facts.quote-facts-structured {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.quote-facts-structured > div { min-width: 0; }
+.quote-facts-structured > .quote-fact-wide { grid-column: 1 / -1; }
+.quote-facts-structured dd { overflow-wrap: anywhere; }
+.offer-sheet .quote-facts-structured > .quote-fact-wide { border-right: 0; }
 .offer-sheet .quote-delta,
 .offer-sheet > .small-note {
   margin: 0;

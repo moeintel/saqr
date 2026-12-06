@@ -222,6 +222,14 @@ def financial_background(text):
     return False
 
 
+def complete_charge_source(text, currency):
+    """Existing closed charge grammar; additional governing prose stays unresolved."""
+    from saqr.contracts.money import SOURCE_NUMBER
+    amount = rf'(?:{re.escape(currency or "")}\s+)?{SOURCE_NUMBER}'
+    charge = rf'(?:VAT|Tax|(?:Management )?fees?|Discount)\s*[:|]?\s*(?:{amount}|{SOURCE_NUMBER}%\s+(?:on subtotal(?: plus fees)?|added to final price))'
+    return bool(re.fullmatch(charge + r'\.?', text, re.I))
+
+
 def price_applicability_issues(offer, pages, *, as_of=None, validity_timezone=None,
                                supplier_name=None, requirements=(), calculated_before_tax=None):
     """Account for complete source blocks using supported quotation forms.
@@ -420,8 +428,7 @@ def price_applicability_issues(offer, pages, *, as_of=None, validity_timezone=No
                        {calculated_before_tax,Decimal(cents(calculated_before_tax))}
                        for value in stated_before_tax):
                     continue
-            charge = rf'(?:VAT|Tax|(?:Management )?fees?|Discount)\s*[:|]?\s*(?:{amount}|{SOURCE_NUMBER}%\s+(?:on subtotal(?: plus fees)?|added to final price))'
-            if re.fullmatch(charge + r'\.?', text, re.I):
+            if complete_charge_source(text, offer.currency):
                 continue
             issues.append({'page':page['page'], 'excerpt':block})
     return issues

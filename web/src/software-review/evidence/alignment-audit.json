@@ -1,8 +1,8 @@
 {
   "checked_date": "2026-12-06",
-  "source_base_main": "17a017c0c2018bc6d8f26151e51d340ce920936d",
+  "source_base_main": "b7620aae714861bb22c483a61474121c0de01070",
   "prior_evidence_main": "6f87fc851676c793d1cb0de071479471d0c319cf",
-  "scope": "Reviewed current separate-case controls, native article-copy projection and adopted v5 content. Original216 exact literal references/70files,32source records/192cells,12protected identities and all prior publications retain exact scope. Current familiar-reply tests are bounded development evidence, not independent quality or release acceptance.",
+  "scope": "Current bounded question/structured-summary source and adopted v6 focused/local evidence. Original216literal coverage/70files,32originalrecords192cells,12protected identities and prior editions remain exact. No fresh external AI, independent quality, GPU or receiving-Mac acceptance.",
   "references": [
     {
       "row": 1,
@@ -256,7 +256,7 @@
       "prior_line": 94,
       "line": 177,
       "expected_line": "Both methods received the identical complete page-preserving derivatives used previously: 1,809, 18,256 and 52,902 recovered characters across one, six and twenty original pages. Native page/text equality and a reversible reconstruction of all recovered text were checked. The same 30 source-anchored assistant-authored criteria were retained before dispatch. These previously inspected historical quotations remain exploratory examples outside frozen R6, not independent labels or unseen test evidence.",
-      "sha256": "928af46fca5643aaf74a1fb9a54c45b3d73a22a915f99284e542d43104e82fed",
+      "sha256": "5bb232052f85da0016f0282728f226cbc26f879caa8da58eb0054efeb1b100d3",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup.",
       "source_successor_history": [
@@ -1238,9 +1238,9 @@
       "kind": "code",
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "prior_line": 576,
-      "line": 782,
+      "line": 789,
       "expected_line": "def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None, retry_of=None, response_observer=None) -> tuple[CommercialOffer, dict]:",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "source_unchanged": false,
       "source_successor_history": [
         {
@@ -1294,7 +1294,7 @@
       "prior_line": 96,
       "line": 179,
       "expected_line": "Exactly three new initial `commercial-extraction-v2` calls ran in a separate comparison case, with no retry or old allowance reset. All returned terminal provider responses and reported usage, then failed native validation: Brown at quantity/unit consistency with the cited source; PlayPower at missing or duplicated complete price-row coverage; Sovereign at a reported source-currency conflict. No AI offer was published. Only the first rejection is observed; rejected full response bodies remain unavailable under the existing metadata-only receipt design, so their partial semantic accuracy and complete causes are not reconstructed.",
-      "sha256": "928af46fca5643aaf74a1fb9a54c45b3d73a22a915f99284e542d43104e82fed",
+      "sha256": "5bb232052f85da0016f0282728f226cbc26f879caa8da58eb0054efeb1b100d3",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup.",
       "source_successor_history": [
@@ -1426,9 +1426,9 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 555,
-      "line": 627,
+      "line": 629,
       "expected_line": "Comparison presentation resolves each saved row against its recorded supplier and quotation revision, including historical packages. It never combines an earlier calculated total with newer offer fields. Shared writing controls use provider-neutral AI wording; recorded generation details retain the actual provider and model. Historical byte checks retain exact old inputs separately from current behavior tests.",
-      "sha256": "89dd438af61801a852e64f328733e2152e51d9dc5a48b0fca2a0dee5b0dcd5c6",
+      "sha256": "64f6918fda8d1513f90cfbdd7507a1347571355b422aae2dd3d23318894ad557",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup.",
       "source_successor_history": [
@@ -1519,9 +1519,9 @@
       "kind": "code",
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "prior_line": 462,
-      "line": 661,
+      "line": 668,
       "expected_line": "def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "source_unchanged": false,
       "source_successor_history": [
         {
@@ -1619,8 +1619,10 @@
       "prior_line": 6,
       "line": 6,
       "expected_line": "from decimal import Decimal",
-      "sha256": "84ac1a2bca4c8c49b6f18af46a4e4f548156dbfebee52e47ee81a2a57d5b0f2c",
-      "source_unchanged": true
+      "sha256": "58eb8d68b4d2a10e88630957c8b0526586ea1a08999af50ec7dfecc437587f52",
+      "source_unchanged": false,
+      "literal_unchanged": true,
+      "reviewed_source_change": "Approved bounded native assessment validity/zero-tax equivalence and mismatch checks; literal excerpt unchanged. Final shared complete-charge grammar preserves all54 full-applicability outputs."
     },
     {
       "row": 23,
@@ -2158,9 +2160,9 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 197,
-      "line": 269,
+      "line": 271,
       "expected_line": "The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex A–1 through A–7 specifies the Production target. The CPU app, worker and SQLite own the case and execution controls. The shared Model Service targets a private Dynamo/vLLM route serving one MoVA 36B BF16 model across two same-host A100 80 GB GPUs (TP=2). [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) records the remaining integration and acceptance work.",
-      "sha256": "89dd438af61801a852e64f328733e2152e51d9dc5a48b0fca2a0dee5b0dcd5c6",
+      "sha256": "64f6918fda8d1513f90cfbdd7507a1347571355b422aae2dd3d23318894ad557",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup.",
       "source_successor_history": [
@@ -2191,9 +2193,9 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 531,
-      "line": 603,
+      "line": 605,
       "expected_line": "Explicit `SAQR_MODEL_ID=gpt-6-luna` and the direct OpenAI endpoint select the temporary economical candidate; explicit `gpt-6.1-sol` remains compatible. A saved key or failed request never selects another model. Root and `/v1` endpoints normalize once. The adapter reuses the accounted bounded Model Service with Chat Completions, `max_completion_tokens`, top-level `reasoning_effort`, terminal streamed usage, `store=false` and the default service tier. It adds no hosted tools, IFM sampling fields, session routing or automatic retries. Actor/source rights, exact permissions, versions and deterministic commercial controls remain binding.",
-      "sha256": "89dd438af61801a852e64f328733e2152e51d9dc5a48b0fca2a0dee5b0dcd5c6",
+      "sha256": "64f6918fda8d1513f90cfbdd7507a1347571355b422aae2dd3d23318894ad557",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup.",
       "source_successor_history": [
@@ -2404,9 +2406,9 @@
       "kind": "code",
       "path": "docs/architecture.md",
       "prior_line": 309,
-      "line": 381,
+      "line": 383,
       "expected_line": "`GoalRunner` is the sole case executor. `fixed_policy.py` selects the legacy deterministic workflow without owning a second queue or lease. Goal-first cases require an explicit coordination envelope in the existing `case_runs` state. It records actor, current configuration/policy, permitted work, scope, an absolute deadline, and independent decision/work-item ceilings. Existing `actions` rows retain decisions and admitted work. No new scheduler or background agent service is introduced.",
-      "sha256": "89dd438af61801a852e64f328733e2152e51d9dc5a48b0fca2a0dee5b0dcd5c6",
+      "sha256": "64f6918fda8d1513f90cfbdd7507a1347571355b422aae2dd3d23318894ad557",
       "source_unchanged": false,
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup.",
       "source_successor_history": [
@@ -2626,9 +2628,9 @@
       "id": "handoff_limit",
       "finding": "Fictional local macOS checks are not professor-machine or independent accuracy evidence.",
       "path": "docs/handoff/README.txt",
-      "line": 29,
+      "line": 33,
       "expected_line": "The application venv and fictional store were new; this was not a fresh OS installation. A Python",
-      "sha256": "3426741378427392cedde179d498e11536906c8c47e3f0f69c7bc32304ee5402",
+      "sha256": "c6dbabb834e0867b09e5b1934b2cb999c05fd6fadc8aa05cf1dc23f3d9966e60",
       "current_recheck": "Exact excerpt retained; changed file reviewed in six_repair_followup.",
       "source_successor_history": [
         {
@@ -2692,7 +2694,7 @@
       "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
     }
   ],
-  "source_candidate_status": "CURRENT SOURCE/CONTENT RECONCILED; exact final whole-software/merged/served/archive identities separately receipt-owned.",
+  "source_candidate_status": "Reviewed current source/content. Exact complete-source software/committed/served/archive identities are separately receipt-owned.",
   "current_repair_checks": [
     {
       "id": "OR-01-origin-date",
@@ -2817,7 +2819,7 @@
       "path": ".dockerignore",
       "line": 207,
       "expected_line": "!docs/reference/fall-2026-software-status-2026-12-05/status.json",
-      "sha256": "480b366070b71862676cde40c3a96bd375b1046a9491163ac282ee66b6443a19",
+      "sha256": "4eeeb4996d5f9eafc328f6e32bd776cc3d3a44887fc027e747ab7a965b97057a",
       "finding": "Current companion is admitted by exact path under the retained default-deny/private-data exclusions.",
       "source_successor_history": [
         {
@@ -2834,7 +2836,7 @@
       "path": ".dockerignore",
       "line": 210,
       "expected_line": "!docs/exports/fall-2026-status-2026-12-05/saqr-proposal-and-current-status.zip",
-      "sha256": "480b366070b71862676cde40c3a96bd375b1046a9491163ac282ee66b6443a19",
+      "sha256": "4eeeb4996d5f9eafc328f6e32bd776cc3d3a44887fc027e747ab7a965b97057a",
       "finding": "Paired reading package has exact finite context admission; no history/private tree wildcard.",
       "source_successor_history": [
         {
@@ -2859,7 +2861,7 @@
       "path": "docs/proposal-status/build.py",
       "line": 54,
       "expected_line": "    assert sha(pdf) == original['PDF_sha256'] == '87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a'",
-      "sha256": "d789ba56fdd74a6b52cb3806b6217cb24c5cd71d01553bc25fd24d19b99e9ebd",
+      "sha256": "5d3eb3ee2def3fb107973ca3a985b141e47e41f872266a060ced91a3eb00e966",
       "finding": "Package generator verifies exact original Architecture r1 PDF and renders no PDF.",
       "source_successor_history": [
         {
@@ -2883,7 +2885,7 @@
       "path": "web/src/ai-project/project-workspace.js",
       "line": 72,
       "expected_line": "    if(section==='implementation'||section==='assignment-2')return {...proposalPackage};",
-      "sha256": "5c4c72e5830560329afa25b5ac334c34ecb282e08f4d9bb6f075e03e01b2c057",
+      "sha256": "bc0b9a644b9b3dc85c9b6d045146a4c8ae672af69282afd362b53b64b4f26d6e",
       "finding": "Both primary proposal/AIP Assignment2 toolbar routes return the paired package; original PDF remains separately available.",
       "source_successor_history": [
         {
@@ -3258,7 +3260,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 184,
       "expected_line": "def price_field_text(line):",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "source_successor_history": [
         {
           "id": "OR-03-native-identifiers",
@@ -3293,9 +3295,9 @@
     {
       "id": "OR-04-unclassified-context",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 1010,
+      "line": 1017,
       "expected_line": "def _retain_source_context(conditions, pages, sources):",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "source_successor_history": [
         {
           "id": "OR-04-unclassified-context",
@@ -3374,7 +3376,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 21,
       "expected_line": "REVIEW_VERSION = 'commercial-review-v11-verified-question-batches'",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "previous_expected_line": "REVIEW_VERSION = 'commercial-review-v4-exact-source-questions'",
       "reviewed_successor_lines": [
         "REVIEW_VERSION = 'commercial-review-v5-supporting-sources'",
@@ -3480,9 +3482,9 @@
     {
       "id": "VAT-base-is-not-tax",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 599,
+      "line": 606,
       "expected_line": "    tax_suffix = re.search(rf'{NUMBER_PATTERN}[.\\s]*(?:\\+|plus|excluding|excl\\.?|exclusive of)\\s*(?:VAT|tax)\\b', text, re.I)",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "source_successor_history": [
         {
           "id": "VAT-base-is-not-tax",
@@ -3556,9 +3558,9 @@
     {
       "id": "question-native-binding",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 932,
+      "line": 939,
       "expected_line": "                supporting_sources=[review_sources[source_id] for source_id in item.source_ids[1:]]) for item in review.observations]",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "source_successor_history": [
         {
           "id": "question-native-binding",
@@ -3588,7 +3590,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 135,
       "expected_line": "def obsolete_commercial_review(model, offer=None):",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "source_successor_history": [
         {
           "id": "question-version-shared-guard",
@@ -3619,9 +3621,9 @@
     {
       "id": "question-native-current-time",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 889,
+      "line": 896,
       "expected_line": "        inputs['as_of_utc'] = clock().isoformat()",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "source_successor_history": [
         {
           "id": "question-native-current-time",
@@ -3649,9 +3651,9 @@
     {
       "id": "question-native-table-context",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 890,
+      "line": 897,
       "expected_line": "        inputs['native_table_lines'] = [line.model_dump(mode='json') for line in table.lines]",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "source_successor_history": [
         {
           "id": "question-native-table-context",
@@ -4024,9 +4026,9 @@
     {
       "id": "P2-material-question-preference",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 841,
+      "line": 848,
       "expected_line": "            'Prefer zero to two questions; four remains the maximum, not a target or a quota across dimensions. Return an empty observations array when no useful decision gap remains. '",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed v7 to v8 question-only successor: material unresolved decisions, zero-to-two preference/four maximum, complete qualifications and existing native_unresolved context; deterministic financial parsing remains common code.",
       "verification_scope": "Reviewed candidate source only; development checks are not full software verification or independent/current AI quality proof.",
       "source_successor_history": [
@@ -4056,9 +4058,9 @@
     {
       "id": "P2-native-unresolved-context",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 891,
+      "line": 898,
       "expected_line": "        inputs['native_unresolved'] = list(table.unresolved)",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed v7 to v8 question-only successor: material unresolved decisions, zero-to-two preference/four maximum, complete qualifications and existing native_unresolved context; deterministic financial parsing remains common code.",
       "verification_scope": "Reviewed candidate source only; development checks are not full software verification or independent/current AI quality proof.",
       "source_successor_history": [
@@ -4115,9 +4117,9 @@
     {
       "id": "P2-contextual-currency-code",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 1100,
+      "line": 1107,
       "expected_line": "                declared = stated_currencies(block) & {'AED', 'USD', 'EUR', 'GBP', 'SAR'}",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Fallback currency assignment now uses the existing stated_currencies monetary/declaration-context check per source block, retaining the existing five supported fallback codes. An isolated OCR code-like word is not adopted merely because it occurs on the page; current validation/conflict handling and unknown currency remain intact. This is a generic development repair, not universal OCR/currency qualification.",
       "verification_scope": "Source review and selected development checks only; actual new-source model generation, full checks and independent quality are not established by this receipt.",
       "source_successor_history": [
@@ -4147,9 +4149,9 @@
     {
       "id": "P2-specific-unanswered-supplier-facts",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 854,
+      "line": 861,
       "expected_line": "            'Ask an additional scope question only when you can identify a specific unresolved supplier fact, a conflict between exact source passages, or a conflict with a confirmed buyer requirement. An unknown buyer preference or site fact is not such a conflict. '",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the current question-only extract_offer branch and exact successor diff: request specific supplier-knowable unanswered facts, keep missing buyer/site preferences for buyer review, and prioritize exact adverse item wording. Existing full pages, exact multi-citation binding, native clock/hierarchy, shared table financial facts, validation and fallback remain. Prompt wording is not a proof of model usefulness or factual accuracy.",
       "verification_scope": "Current candidate source review only; not a full-suite, new actual-model, independent quality, merge or activation claim.",
       "source_successor_history": [
@@ -4172,9 +4174,9 @@
     {
       "id": "P2-supplier-knowable-questions",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 866,
+      "line": 873,
       "expected_line": "            'Keep missing buyer/site facts and choices for buyer review; do not ask the supplier to determine unrecorded buyer preferences, site facilities or requirements. Supplier questions must request information the supplier can substantiate. '",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the current question-only extract_offer branch and exact successor diff: request specific supplier-knowable unanswered facts, keep missing buyer/site preferences for buyer review, and prioritize exact adverse item wording. Existing full pages, exact multi-citation binding, native clock/hierarchy, shared table financial facts, validation and fallback remain. Prompt wording is not a proof of model usefulness or factual accuracy.",
       "verification_scope": "Current candidate source review only; not a full-suite, new actual-model, independent quality, merge or activation claim.",
       "source_successor_history": [
@@ -4197,9 +4199,9 @@
     {
       "id": "P2-adverse-item-wording-priority",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 857,
+      "line": 864,
       "expected_line": "            'Give explicit adverse product wording priority over routine contractual questions: for example, a supplier-stated limitation or non-compliance caveat linked to a quoted item. Cite the exact item and caveat and ask only about their applicability or current evidence. Do not infer that a similar product is identical or give a qualification, safety or legal verdict. '",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the current question-only extract_offer branch and exact successor diff: request specific supplier-knowable unanswered facts, keep missing buyer/site preferences for buyer review, and prioritize exact adverse item wording. Existing full pages, exact multi-citation binding, native clock/hierarchy, shared table financial facts, validation and fallback remain. Prompt wording is not a proof of model usefulness or factual accuracy.",
       "verification_scope": "Current candidate source review only; not a full-suite, new actual-model, independent quality, merge or activation claim.",
       "source_successor_history": [
@@ -4312,9 +4314,9 @@
     {
       "id": "P2-uncertain-item-association",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 858,
+      "line": 865,
       "expected_line": "            'An exact citation can contain several products without proving which one a clause describes. Never assign an unnamed clause to a product from heading proximity or flattened reading order. If columns, pronouns or OCR leave that association uncertain, ask which quoted item the complete cited caveat applies to and request a readable current specification; do not name a guessed item or re-ask an explicit inclusion. '",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the v9→v10 question-only prompt diff/current explicit-table branch: ambiguous OCR/interleaved citations cannot assign an unnamed caveat to a guessed product, and known quantities/payment milestones or invented package labels are not recapped as new gaps. Shared native source facts, exact citations, fallback, financial validation, Model Service and permissions remain. This wording is not quality proof.",
       "verification_scope": "Current source and bounded software/UI checks only; not independent quality, full backend acceptance, new model result, merge, activation or authority.",
       "source_successor_history": [
@@ -4330,9 +4332,9 @@
     {
       "id": "P2-no-known-quantity-recap",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 856,
+      "line": 863,
       "expected_line": "            'Do not ask for quantities, inclusions or payment milestones already stated merely to request a current replacement. Keep the replacement request to current pricing, validity and genuinely unresolved supplier facts. Do not invent package labels for separate summaries or cost headings. '",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the v9→v10 question-only prompt diff/current explicit-table branch: ambiguous OCR/interleaved citations cannot assign an unnamed caveat to a guessed product, and known quantities/payment milestones or invented package labels are not recapped as new gaps. Shared native source facts, exact citations, fallback, financial validation, Model Service and permissions remain. This wording is not quality proof.",
       "verification_scope": "Current source and bounded software/UI checks only; not independent quality, full backend acceptance, new model result, merge, activation or authority.",
       "source_successor_history": [
@@ -4377,7 +4379,7 @@
       "path": "web/src/ai-project/project-workspace.js",
       "line": 7,
       "expected_line": "  const railOrder = ['implementation','agents','course-map','software-review','professor-handoff','nlp-proposal','assignment-2','assignment-3'];",
-      "sha256": "5c4c72e5830560329afa25b5ac334c34ecb282e08f4d9bb6f075e03e01b2c057",
+      "sha256": "bc0b9a644b9b3dc85c9b6d045146a4c8ae672af69282afd362b53b64b4f26d6e",
       "finding": "Reviewed the owned navigation/render/selection diff and current route controls. Two peer Fall document tiles follow Course map, assignment IDs/orders and old routes remain, new static hosts have no generated PDF action. Frozen editorial bodies and source package binding remain; presentation creates no operating authority.",
       "verification_scope": "Current source and bounded software/UI checks only; not independent quality, full backend acceptance, new model result, merge, activation or authority.",
       "source_successor_history": [
@@ -4422,7 +4424,7 @@
       "path": "docs/proposal-status/build.py",
       "line": 50,
       "expected_line": "    assert data.get('publication_state', 'APPROVED') == 'APPROVED', 'Draft status cannot generate an approved adoption or reading package'",
-      "sha256": "d789ba56fdd74a6b52cb3806b6217cb24c5cd71d01553bc25fd24d19b99e9ebd",
+      "sha256": "5d3eb3ee2def3fb107973ca3a985b141e47e41f872266a060ced91a3eb00e966",
       "finding": "Reviewed the guarded builder diff/current outputs. Explicit draft publication_state cannot emit approved adoption/package projections; earlier approved/default-compatible inputs and locked PDF/manuscript identities remain. No v3 adoption or export was performed.",
       "verification_scope": "Current source and bounded software/UI checks only; not independent quality, full backend acceptance, new model result, merge, activation or authority.",
       "source_successor_history": [
@@ -4440,7 +4442,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 42,
       "expected_line": "def question_review_request(case_id, inputs, review, *, task='commercial_review'):",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the complete new question-review helpers and affected explicit-table/non-table extraction paths against the preserved r27 source, including original source/financial validation. Nonempty batches require one keyed complete-source automatic review; cited conflicting OCR or invalid/unsupported/redundant/unclear verdicts withhold the entire batch without rewriting, regenerating or partially accepting questions. Zero questions skip that call. Non-table50/1000 capacity and original task/permit remain; explicit-table4/500 remains. Source-page and exact question/citation hashes bind the outcome. This is an automatic software control, not independent semantic quality proof; existing ModelUnavailable financial fallback remains.",
       "verification_scope": "Current implementation and bounded software/native fictional replay checks only; automatic review is not independent language quality, release, adoption, activation or supplier authority."
     },
@@ -4449,7 +4451,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 75,
       "expected_line": "def _verify_question_batch(model, repository, case_id, operation_key, review, sources, inputs, attribution,",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the complete new question-review helpers and affected explicit-table/non-table extraction paths against the preserved r27 source, including original source/financial validation. Nonempty batches require one keyed complete-source automatic review; cited conflicting OCR or invalid/unsupported/redundant/unclear verdicts withhold the entire batch without rewriting, regenerating or partially accepting questions. Zero questions skip that call. Non-table50/1000 capacity and original task/permit remain; explicit-table4/500 remains. Source-page and exact question/citation hashes bind the outcome. This is an automatic software control, not independent semantic quality proof; existing ModelUnavailable financial fallback remains.",
       "verification_scope": "Current implementation and bounded software/native fictional replay checks only; automatic review is not independent language quality, release, adoption, activation or supplier authority."
     },
@@ -4458,7 +4460,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 92,
       "expected_line": "            if reading.get('method') == 'local_ocr' and reading.get('alternate_readings'):",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the complete new question-review helpers and affected explicit-table/non-table extraction paths against the preserved r27 source, including original source/financial validation. Nonempty batches require one keyed complete-source automatic review; cited conflicting OCR or invalid/unsupported/redundant/unclear verdicts withhold the entire batch without rewriting, regenerating or partially accepting questions. Zero questions skip that call. Non-table50/1000 capacity and original task/permit remain; explicit-table4/500 remains. Source-page and exact question/citation hashes bind the outcome. This is an automatic software control, not independent semantic quality proof; existing ModelUnavailable financial fallback remains.",
       "verification_scope": "Current implementation and bounded software/native fictional replay checks only; automatic review is not independent language quality, release, adoption, activation or supplier authority."
     },
@@ -4467,7 +4469,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 101,
       "expected_line": "        response = accounted_model(model, repository).complete(request, operation_key=operation_key+':question-review')",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the complete new question-review helpers and affected explicit-table/non-table extraction paths against the preserved r27 source, including original source/financial validation. Nonempty batches require one keyed complete-source automatic review; cited conflicting OCR or invalid/unsupported/redundant/unclear verdicts withhold the entire batch without rewriting, regenerating or partially accepting questions. Zero questions skip that call. Non-table50/1000 capacity and original task/permit remain; explicit-table4/500 remains. Source-page and exact question/citation hashes bind the outcome. This is an automatic software control, not independent semantic quality proof; existing ModelUnavailable financial fallback remains.",
       "verification_scope": "Current implementation and bounded software/native fictional replay checks only; automatic review is not independent language quality, release, adoption, activation or supplier authority."
     },
@@ -4476,7 +4478,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 23,
       "expected_line": "EXTRACTION_VERSION = 'commercial-extraction-v4-verified-questions'",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the complete new question-review helpers and affected explicit-table/non-table extraction paths against the preserved r27 source, including original source/financial validation. Nonempty batches require one keyed complete-source automatic review; cited conflicting OCR or invalid/unsupported/redundant/unclear verdicts withhold the entire batch without rewriting, regenerating or partially accepting questions. Zero questions skip that call. Non-table50/1000 capacity and original task/permit remain; explicit-table4/500 remains. Source-page and exact question/citation hashes bind the outcome. This is an automatic software control, not independent semantic quality proof; existing ModelUnavailable financial fallback remains.",
       "verification_scope": "Current implementation and bounded software/native fictional replay checks only; automatic review is not independent language quality, release, adoption, activation or supplier authority."
     },
@@ -4485,7 +4487,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 80,
       "expected_line": "    bindings = {'source_pages_sha256':json_digest(inputs['source_pages']), 'questions_sha256':json_digest([",
-      "sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+      "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
       "finding": "Reviewed the complete new question-review helpers and affected explicit-table/non-table extraction paths against the preserved r27 source, including original source/financial validation. Nonempty batches require one keyed complete-source automatic review; cited conflicting OCR or invalid/unsupported/redundant/unclear verdicts withhold the entire batch without rewriting, regenerating or partially accepting questions. Zero questions skip that call. Non-table50/1000 capacity and original task/permit remain; explicit-table4/500 remains. Source-page and exact question/citation hashes bind the outcome. This is an automatic software control, not independent semantic quality proof; existing ModelUnavailable financial fallback remains.",
       "verification_scope": "Current implementation and bounded software/native fictional replay checks only; automatic review is not independent language quality, release, adoption, activation or supplier authority."
     },
@@ -4638,7 +4640,7 @@
       "path": "backend/src/saqr/api/documentation-files.json",
       "line": 358,
       "expected_line": "  \"docs/handoff/README.txt\": \"docs/handoff/README.txt\",",
-      "sha256": "25270c9bfcce39097987f07e3750fe125aad37b41456219a81cc1ebd55790444",
+      "sha256": "1c3de466f6e1fbbb8dcc96dced577952e05840aadf61d38ddf4c90be04453b2e",
       "finding": "Reviewed every one of14new exact map entries against the preserved pre-adoption map, actual public targets and container context. All previous names/aliases/targets remain exact. No directory mount, traversal, private case or credential exposure is added; native role/default-deny routes remain unchanged.",
       "verification_scope": "Current source/content-publication checkpoint. Earlier full software/livev11 remain dated; final freshfull/UI/main/activation and independent quality are not claimed."
     },
@@ -4647,7 +4649,7 @@
       "path": ".dockerignore",
       "line": 253,
       "expected_line": "!docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/closed-v11-partial.json",
-      "sha256": "480b366070b71862676cde40c3a96bd375b1046a9491163ac282ee66b6443a19",
+      "sha256": "4eeeb4996d5f9eafc328f6e32bd776cc3d3a44887fc027e747ab7a965b97057a",
       "finding": "Reviewed the complete exact-file successor to default-deny context. Fourteen bounded new document targets and required directory parents are admitted, including only3namedHandoff files and closed-v11partial. No wildcard/history-tree/private-runtime broadening; declared source context is not an exact built-image acceptance.",
       "verification_scope": "Current source/content-publication checkpoint. Earlier full software/livev11 remain dated; final freshfull/UI/main/activation and independent quality are not claimed."
     },
@@ -4776,7 +4778,7 @@
       "path": "web/src/ai-project/project-workspace.js",
       "line": 793,
       "expected_line": "    const courseIntroduction=`<div data-course-introduction${active==='course-map'?'':' hidden'}><h2 class=\"project-course-title\">How I apply your course to my project</h2><p class=\"small-note\">Dated course record: 98 topics and saved choices are preserved. Component coverage was audited 24 October 2026; the earlier percentage baseline remains in History. This record does not establish current software, deployment or independent study results. Use SAQR’s Agents and Software Review for current source and limits.</p><nav class=\"project-course-switcher\" aria-label=\"Choose a course\"><a href=\"#view=projects&amp;project=course-map&amp;course=nlp\" data-course-choice=\"nlp\"><strong>Applied NLP</strong><span>${esc(facultyNames.nlp)}</span></a><a href=\"#view=projects&amp;project=course-map&amp;course=production\" data-course-choice=\"production\"><strong>AI in Production</strong><span>${esc(facultyNames.production)}</span></a></nav></div>`;",
-      "sha256": "5c4c72e5830560329afa25b5ac334c34ecb282e08f4d9bb6f075e03e01b2c057",
+      "sha256": "bc0b9a644b9b3dc85c9b6d045146a4c8ae672af69282afd362b53b64b4f26d6e",
       "finding": "Reviewed the current package selector and14bounded display/metadata replacements against preserved source. Peer/tile/assignment IDs and saved ordering remain; historicalOctoberPDF/currentR6reader, dated98-topic coverage, earlier supporting plans and12Novphotography engineering pack now have explicit wrappers. Underlying document bodies, artwork, routes and styles remain; actual final all-tab QA is a separate record.",
       "verification_scope": "Current source/content-publication checkpoint. Earlier full software/livev11 remain dated; final freshfull/UI/main/activation and independent quality are not claimed."
     },
@@ -4784,24 +4786,25 @@
       "id": "P2-r29-proposal-wrapper-current-status",
       "path": "web/src/ai-project/project-presentation.js",
       "line": 37,
-      "expected_line": "    if(idea.completeProposal?.submission)return '<aside class=\"proposal-contents\" aria-label=\"Proposal contents\"><p class=\"proposal-index-heading\">Explore the project</p><nav data-proposal-publication-contents aria-label=\"Project sections index\"></nav><p class=\"small-note\" data-proposal-pages></p><div class=\"assignment-links\"><a href=\"/api/documentation/docs/reference/fall-2026-software-status-2026-12-06-v5/index.html\" target=\"_blank\" rel=\"noopener\">Current software status · 6 December v5</a><a href=\"/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html\" target=\"_blank\" rel=\"noopener\">Open full document</a><a href=\"/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf\" target=\"_blank\" rel=\"noopener\">Archived v0.10 PDF</a><a href=\"/src/ai-project/assets/publication-v3.1/technical-reference.html\" target=\"_blank\" rel=\"noopener\">Full Master v3.1 source and technical notes</a><a href=\"/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md\" target=\"_blank\" rel=\"noopener\">Prior v3.1 Markdown source</a></div></aside>';",
-      "sha256": "aa28c4f56cb2e6f3b61d8317f11bfe649efc7b5cf82f582bfc6f83d84799ec37",
+      "expected_line": "    if(idea.completeProposal?.submission)return '<aside class=\"proposal-contents\" aria-label=\"Proposal contents\"><p class=\"proposal-index-heading\">Explore the project</p><nav data-proposal-publication-contents aria-label=\"Project sections index\"></nav><p class=\"small-note\" data-proposal-pages></p><div class=\"assignment-links\"><a href=\"/api/documentation/docs/reference/fall-2026-software-status-2026-12-06-v6/index.html\" target=\"_blank\" rel=\"noopener\">Current software status · 6 December v6</a><a href=\"/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html\" target=\"_blank\" rel=\"noopener\">Open full document</a><a href=\"/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf\" target=\"_blank\" rel=\"noopener\">Archived v0.10 PDF</a><a href=\"/src/ai-project/assets/publication-v3.1/technical-reference.html\" target=\"_blank\" rel=\"noopener\">Full Master v3.1 source and technical notes</a><a href=\"/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md\" target=\"_blank\" rel=\"noopener\">Prior v3.1 Markdown source</a></div></aside>';",
+      "sha256": "ab1b1bc93939f04033cb584cfe8a8781895e755b7d5da3a21eda0d775a687387",
       "finding": "Reviewed the two current status hrefs/two labels changed fromv2tov3 in the mutable wrapper. It is separate from protected manuscript/reader/PDF assets and historical copies. Body generators, source grouping, document target and other original labels remain; no manuscript or layout redesign.",
       "verification_scope": "Current source/content-publication checkpoint. Earlier full software/livev11 remain dated; final freshfull/UI/main/activation and independent quality are not claimed.",
       "reviewed_expected_line_predecessors": [
         "    if(idea.completeProposal?.submission)return '<aside class=\"proposal-contents\" aria-label=\"Proposal contents\"><p class=\"proposal-index-heading\">Explore the project</p><nav data-proposal-publication-contents aria-label=\"Project sections index\"></nav><p class=\"small-note\" data-proposal-pages></p><div class=\"assignment-links\"><a href=\"/api/documentation/docs/reference/fall-2026-software-status-2026-12-06-v3/index.html\" target=\"_blank\" rel=\"noopener\">Current software status · 6 December v3</a><a href=\"/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html\" target=\"_blank\" rel=\"noopener\">Open full document</a><a href=\"/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf\" target=\"_blank\" rel=\"noopener\">Archived v0.10 PDF</a><a href=\"/src/ai-project/assets/publication-v3.1/technical-reference.html\" target=\"_blank\" rel=\"noopener\">Full Master v3.1 source and technical notes</a><a href=\"/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md\" target=\"_blank\" rel=\"noopener\">Prior v3.1 Markdown source</a></div></aside>';",
-        "    if(idea.completeProposal?.submission)return '<aside class=\"proposal-contents\" aria-label=\"Proposal contents\"><p class=\"proposal-index-heading\">Explore the project</p><nav data-proposal-publication-contents aria-label=\"Project sections index\"></nav><p class=\"small-note\" data-proposal-pages></p><div class=\"assignment-links\"><a href=\"/api/documentation/docs/reference/fall-2026-software-status-2026-12-06-v4/index.html\" target=\"_blank\" rel=\"noopener\">Current software status · 6 December v4</a><a href=\"/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html\" target=\"_blank\" rel=\"noopener\">Open full document</a><a href=\"/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf\" target=\"_blank\" rel=\"noopener\">Archived v0.10 PDF</a><a href=\"/src/ai-project/assets/publication-v3.1/technical-reference.html\" target=\"_blank\" rel=\"noopener\">Full Master v3.1 source and technical notes</a><a href=\"/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md\" target=\"_blank\" rel=\"noopener\">Prior v3.1 Markdown source</a></div></aside>';"
+        "    if(idea.completeProposal?.submission)return '<aside class=\"proposal-contents\" aria-label=\"Proposal contents\"><p class=\"proposal-index-heading\">Explore the project</p><nav data-proposal-publication-contents aria-label=\"Project sections index\"></nav><p class=\"small-note\" data-proposal-pages></p><div class=\"assignment-links\"><a href=\"/api/documentation/docs/reference/fall-2026-software-status-2026-12-06-v4/index.html\" target=\"_blank\" rel=\"noopener\">Current software status · 6 December v4</a><a href=\"/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html\" target=\"_blank\" rel=\"noopener\">Open full document</a><a href=\"/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf\" target=\"_blank\" rel=\"noopener\">Archived v0.10 PDF</a><a href=\"/src/ai-project/assets/publication-v3.1/technical-reference.html\" target=\"_blank\" rel=\"noopener\">Full Master v3.1 source and technical notes</a><a href=\"/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md\" target=\"_blank\" rel=\"noopener\">Prior v3.1 Markdown source</a></div></aside>';",
+        "    if(idea.completeProposal?.submission)return '<aside class=\"proposal-contents\" aria-label=\"Proposal contents\"><p class=\"proposal-index-heading\">Explore the project</p><nav data-proposal-publication-contents aria-label=\"Project sections index\"></nav><p class=\"small-note\" data-proposal-pages></p><div class=\"assignment-links\"><a href=\"/api/documentation/docs/reference/fall-2026-software-status-2026-12-06-v5/index.html\" target=\"_blank\" rel=\"noopener\">Current software status · 6 December v5</a><a href=\"/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html\" target=\"_blank\" rel=\"noopener\">Open full document</a><a href=\"/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf\" target=\"_blank\" rel=\"noopener\">Archived v0.10 PDF</a><a href=\"/src/ai-project/assets/publication-v3.1/technical-reference.html\" target=\"_blank\" rel=\"noopener\">Full Master v3.1 source and technical notes</a><a href=\"/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md\" target=\"_blank\" rel=\"noopener\">Prior v3.1 Markdown source</a></div></aside>';"
       ],
       "previous_v3_expected_line": "    if(idea.completeProposal?.submission)return '<aside class=\"proposal-contents\" aria-label=\"Proposal contents\"><p class=\"proposal-index-heading\">Explore the project</p><nav data-proposal-publication-contents aria-label=\"Project sections index\"></nav><p class=\"small-note\" data-proposal-pages></p><div class=\"assignment-links\"><a href=\"/api/documentation/docs/reference/fall-2026-software-status-2026-12-06-v3/index.html\" target=\"_blank\" rel=\"noopener\">Current software status · 6 December v3</a><a href=\"/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html\" target=\"_blank\" rel=\"noopener\">Open full document</a><a href=\"/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf\" target=\"_blank\" rel=\"noopener\">Archived v0.10 PDF</a><a href=\"/src/ai-project/assets/publication-v3.1/technical-reference.html\" target=\"_blank\" rel=\"noopener\">Full Master v3.1 source and technical notes</a><a href=\"/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md\" target=\"_blank\" rel=\"noopener\">Prior v3.1 Markdown source</a></div></aside>';",
-      "reviewed_successor_reason": "Approved maintained current wrapper selector/label v4→v5; manuscript and archived editions unchanged.",
-      "previous_expected_line": "    if(idea.completeProposal?.submission)return '<aside class=\"proposal-contents\" aria-label=\"Proposal contents\"><p class=\"proposal-index-heading\">Explore the project</p><nav data-proposal-publication-contents aria-label=\"Project sections index\"></nav><p class=\"small-note\" data-proposal-pages></p><div class=\"assignment-links\"><a href=\"/api/documentation/docs/reference/fall-2026-software-status-2026-12-06-v4/index.html\" target=\"_blank\" rel=\"noopener\">Current software status · 6 December v4</a><a href=\"/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html\" target=\"_blank\" rel=\"noopener\">Open full document</a><a href=\"/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf\" target=\"_blank\" rel=\"noopener\">Archived v0.10 PDF</a><a href=\"/src/ai-project/assets/publication-v3.1/technical-reference.html\" target=\"_blank\" rel=\"noopener\">Full Master v3.1 source and technical notes</a><a href=\"/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md\" target=\"_blank\" rel=\"noopener\">Prior v3.1 Markdown source</a></div></aside>';"
+      "reviewed_successor_reason": "Approved current v6 selector/notice/manifest-prefix successor after actual focused/local evidence; exact v5source retained.",
+      "previous_expected_line": "    if(idea.completeProposal?.submission)return '<aside class=\"proposal-contents\" aria-label=\"Proposal contents\"><p class=\"proposal-index-heading\">Explore the project</p><nav data-proposal-publication-contents aria-label=\"Project sections index\"></nav><p class=\"small-note\" data-proposal-pages></p><div class=\"assignment-links\"><a href=\"/api/documentation/docs/reference/fall-2026-software-status-2026-12-06-v5/index.html\" target=\"_blank\" rel=\"noopener\">Current software status · 6 December v5</a><a href=\"/src/ai-project/assets/fall-2026-v0.10-architecture-r1-reader/proposal.html\" target=\"_blank\" rel=\"noopener\">Open full document</a><a href=\"/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf\" target=\"_blank\" rel=\"noopener\">Archived v0.10 PDF</a><a href=\"/src/ai-project/assets/publication-v3.1/technical-reference.html\" target=\"_blank\" rel=\"noopener\">Full Master v3.1 source and technical notes</a><a href=\"/docs/reference/SAQR_MASTER_PROPOSAL_V3_1_2026-11-03.md\" target=\"_blank\" rel=\"noopener\">Prior v3.1 Markdown source</a></div></aside>';"
     },
     {
       "id": "P2-r29-current-peer-instructions",
       "path": "docs/software-review/README.md",
       "line": 9,
       "expected_line": "Open **Software Review** or **Professor Handoff** as peer tabs in **Fall 2026 Project**. The existing direct Software Review shortcut is `/?view=software-review&topic=purpose` on the same Saqr origin.",
-      "sha256": "aaaeaf57fdccbde626822fbcdfd1261452b84d6bcaeb43d00660c5c81445e03a",
+      "sha256": "a0804540e8afae63557aa20dcc5d5615d934bdef8b2bec44c0c8d4fa30e39fdd",
       "finding": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed.",
       "verification_scope": "Current source/content-publication checkpoint. Earlier full software/livev11 remain dated; final freshfull/UI/main/activation and independent quality are not claimed.",
       "source_successor_history": [
@@ -4821,8 +4824,8 @@
       "id": "P2-r29-lossless-Handoff-adoption-boundary",
       "path": "docs/handoff/reader-sections.json",
       "line": 15,
-      "expected_line": "          \"starts_with\": \"The 6 December v5 status content is adopted and its reading package generated.\"",
-      "sha256": "2abdf469b6eb3b8391a6129483bc3e95a20e532a61ddd01e8b8267f3af8fdd5e",
+      "expected_line": "          \"starts_with\": \"The 6 December v6 status content is adopted and its reading package generated.\"",
+      "sha256": "436c249f7c71953a28abf9017dcdfa5c0c4cdb5ff946eddef84d76e43d23f5ed",
       "finding": "Re-read exact source boundary successor: one approved OCR starts_with now names image-only scans or explicitly selected pages.5sections22lossless blocks/two commands remain, all other boundaries exact and missing/ambiguous input still fails.",
       "verification_scope": "Current source/content-publication checkpoint. Earlier full software/livev11 remain dated; final freshfull/UI/main/activation and independent quality are not claimed.",
       "source_successor_history": [
@@ -4839,11 +4842,12 @@
       "current_semantic_review": "Re-read exact source boundary successor: one approved OCR starts_with now names image-only scans or explicitly selected pages.5sections22lossless blocks/two commands remain, all other boundaries exact and missing/ambiguous input still fails.",
       "reviewed_expected_line_predecessors": [
         "          \"starts_with\": \"The 6 December v3 status content is adopted and its reading package generated.\"",
-        "          \"starts_with\": \"The 6 December v4 status content is adopted and its reading package generated.\""
+        "          \"starts_with\": \"The 6 December v4 status content is adopted and its reading package generated.\"",
+        "          \"starts_with\": \"The 6 December v5 status content is adopted and its reading package generated.\""
       ],
       "previous_v3_expected_line": "          \"starts_with\": \"The 6 December v3 status content is adopted and its reading package generated.\"",
-      "reviewed_successor_reason": "Lossless current guide intro prefix synchronized; all five sections/22 blocks/two commands retained.",
-      "previous_expected_line": "          \"starts_with\": \"The 6 December v4 status content is adopted and its reading package generated.\""
+      "reviewed_successor_reason": "Approved current v6 selector/notice/manifest-prefix successor after actual focused/local evidence; exact v5source retained.",
+      "previous_expected_line": "          \"starts_with\": \"The 6 December v5 status content is adopted and its reading package generated.\""
     },
     {
       "id": "P2-r29-explicit-source-link-rendering",
@@ -4858,8 +4862,8 @@
       "id": "P2-r30-current-implementation-software",
       "path": "README.md",
       "line": 5,
-      "expected_line": "Explicit Review independent work can reopen other eligible cases after Release Owner and Operator review, while the old uncertain case stays blocked and its hold remains counted. Two known authored reply AI/fallback checks and one unchanged GBP 20,000 HOLD save succeeded in the actual UI. This does not resolve old usage or establish general accuracy. Conservative questions and legacy-card quantity/validity omissions remain open. Current source, app and archive acceptance belong to separately paired release receipts.",
-      "sha256": "fd58e22ab7c4f3ffb14bd897fad4684d6ef9c9ade1cfba8fbff687e56575f76e",
+      "expected_line": "Two targeted software gaps are repaired and checked locally: redundant known-validity/unconditional-zero-tax questions in the native offer assessment, and source-backed quantities/conditional validity in saved-offer cards and revisions. Conditional tax wording retains its question and HOLD. The app checks used local development_replay of known earlier facts plus explicit fallback, with zero fresh external calls. The editor does not display every calculated assessment question. This is not independent quality or new price evidence. Exact complete-source software, current app and archive acceptance belong to separately paired receipts.",
+      "sha256": "a7c2678a14ca865ab028a3421ba6ff4c89cb669793c628d643e273414ad9599f",
       "finding": "Re-read the applied current notice/authority prefix and exact dated-body boundary. Actual implementation PR195/I and safe normal activation/UI are verified; latest software5398+2/1537 is source-bound to c84/be682. The later notice-only successor has separate publication checks, and external paired PACKAGE/install-demo receipts own archive identity/acceptance. Earlier v11/livepartial/unknownhold/twouncalled/noAI-save and all independent/target/study gates remain exact; no historical body or architecture changed.",
       "verification_scope": "Actual source-bound implementation/software checkpoint distinguished from later documentary source and independent quality.",
       "reviewed_expected_line_predecessors": [
@@ -4868,18 +4872,20 @@
         "The v4 follow-up adds final-write recovery checks, future request correlation and advisory OCR geometry within the same architecture. It has offline authored/software evidence, not a new live-AI result. Genuine completion evidence for the earlier uncertain provider operation is still missing; continuation and hold release remain blocked. The current companion owns exact checks and the final verification, merge and app-update state. Earlier v3 results retain their own dates and source. A delivered software archive owns its separate paired PACKAGE/install/demo identity.",
         "The v4 follow-up adds final-write recovery checks, future request correlation and advisory OCR geometry within the same architecture. It has offline authored/software evidence, not a new live-AI result. Genuine completion evidence for the earlier uncertain provider operation is still missing; continuation and hold release remain blocked. The complete corrected software checkpoint passed; exact counts and the frozen source are recorded in the current companion. I2 merge and normal-app update remain pending. Existing API-key use for confirmation is authorized; genuine provider-completion evidence, not additional key consent, blocks the old timeout. Earlier v3 results retain their own dates and source. A delivered software archive owns its separate paired PACKAGE/install/demo identity.",
         "The v4 follow-up adds final-write recovery checks, future request correlation and advisory OCR geometry within the same architecture. It has offline authored/software evidence, not a new live-AI result. Genuine completion evidence for the earlier uncertain provider operation is still missing; continuation and hold release remain blocked. The complete software checkpoint, PR 197 implementation merge and safe normal-app update are verified in the current companion. Bounded native reader checks have a separate receipt; final documentary/static and final publication navigation checks remain separate. Existing API-key use for confirmation is authorized; genuine provider-completion evidence, not additional key consent, blocks the old timeout. Earlier v3 results retain their own dates and source. A delivered software archive owns its separate paired PACKAGE/install/demo identity.",
-        "The v4 follow-up adds final-write recovery checks, future request correlation and advisory OCR geometry within the same architecture. It has offline authored/software evidence, not a new live-AI result. Genuine completion evidence for the earlier uncertain provider operation is still missing; continuation and hold release remain blocked. The complete software checkpoint, PR 197 implementation merge and safe normal-app update are verified in the current companion. Separately paired release receipts own exact documentary/static, final UI and software archive/install/demo verification. Existing API-key use for confirmation is authorized; genuine provider-completion evidence, not additional key consent, blocks the old timeout. Earlier v3 results retain their own dates and source. A delivered software archive owns its separate paired PACKAGE/install/demo identity."
+        "The v4 follow-up adds final-write recovery checks, future request correlation and advisory OCR geometry within the same architecture. It has offline authored/software evidence, not a new live-AI result. Genuine completion evidence for the earlier uncertain provider operation is still missing; continuation and hold release remain blocked. The complete software checkpoint, PR 197 implementation merge and safe normal-app update are verified in the current companion. Separately paired release receipts own exact documentary/static, final UI and software archive/install/demo verification. Existing API-key use for confirmation is authorized; genuine provider-completion evidence, not additional key consent, blocks the old timeout. Earlier v3 results retain their own dates and source. A delivered software archive owns its separate paired PACKAGE/install/demo identity.",
+        "Explicit Review independent work can reopen other eligible cases after Release Owner and Operator review, while the old uncertain case stays blocked and its hold remains counted. Two known authored reply AI/fallback checks and one unchanged GBP 20,000 HOLD save succeeded in the actual UI. This does not resolve old usage or establish general accuracy. Conservative questions and legacy-card quantity/validity omissions remain open. Current source, app and archive acceptance belong to separately paired release receipts.",
+        "Two targeted software gaps are repaired and checked locally: redundant known-validity/zero-tax questions, and source-backed quantities/conditional validity in saved-offer cards and revisions. The actual app check used local development_replay of earlier known AI facts plus explicit fallback, with zero fresh external calls. HOLD and buyer authority remain unchanged; this is not independent quality or new price evidence. Exact complete-source software, current app and archive acceptance belong to separately paired receipts."
       ],
       "previous_v3_expected_line": "**Current source and partial result:** The implementation checks each proposed question against the complete source before showing the batch. If a cited OCR page still carries alternative readings, or any question fails the automatic source and usefulness check, the whole batch is withheld. The buyer can review the original and explicitly start a deterministic review. A new AI review is a separate action requiring current permission and remaining approved allowance; the closed request key cannot call again. A dispatched check is one additional, separately recorded model call, not a retry. The generation’s original processing permit is rechecked before the extra request; each dispatched request’s original permit is checked again before publication. This automatic check does not guarantee correct or useful questions, accepted financial facts, cleared HOLD or independent human quality. Frozen-source software checks passed. The known-source live comparison closed partial: two PDF questions were useful in bounded assistant review, an OCR-conflicted batch was withheld, and a reply timed out. Two reply cases and the actual current AI counteroffer save were not tested. Known charges and a positive unknown hold remain recorded. Continuation remains blocked until genuine provider-completion evidence is available. Implementation merge and safe normal-app activation are verified in the current status companion, with saved data and original accounting preserved. Latest full-suite checkpoint: 5,398 backend passes / 2 inapplicable skips and all 1,537 frontend tests, syntax checks and build. This notice-only update has separate publication checks. Earlier failed rounds keep their own dates and costs. Read the [exact partial-round evidence](docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/closed-v11-partial.json). The v3 implementation-status content is adopted and its seven-member paired reading package has been generated. The separately identified full software archive and its paired PACKAGE.json and install/demo receipt own its exact source and verification status.",
-      "reviewed_successor_reason": "Current adopted separate-case controls and actual known-reply evidence replace the old globally blocked/no-live-result notice; exact old v4 remains archived.",
-      "previous_expected_line": "The v4 follow-up adds final-write recovery checks, future request correlation and advisory OCR geometry within the same architecture. It has offline authored/software evidence, not a new live-AI result. Genuine completion evidence for the earlier uncertain provider operation is still missing; continuation and hold release remain blocked. The complete software checkpoint, PR 197 implementation merge and safe normal-app update are verified in the current companion. Separately paired release receipts own exact documentary/static, final UI and software archive/install/demo verification. Existing API-key use for confirmation is authorized; genuine provider-completion evidence, not additional key consent, blocks the old timeout. Earlier v3 results retain their own dates and source. A delivered software archive owns its separate paired PACKAGE/install/demo identity."
+      "reviewed_successor_reason": "Approved current v6 selector/notice/manifest-prefix successor after actual focused/local evidence; exact v5source retained.",
+      "previous_expected_line": "Two targeted software gaps are repaired and checked locally: redundant known-validity/zero-tax questions, and source-backed quantities/conditional validity in saved-offer cards and revisions. The actual app check used local development_replay of earlier known AI facts plus explicit fallback, with zero fresh external calls. HOLD and buyer authority remain unchanged; this is not independent quality or new price evidence. Exact complete-source software, current app and archive acceptance belong to separately paired receipts."
     },
     {
       "id": "P2-r30-bounded-selected-page-reading",
       "path": "docs/handoff/README.txt",
-      "line": 107,
+      "line": 111,
       "expected_line": "OCR is bounded English local reading for image-only scans or explicitly selected",
-      "sha256": "3426741378427392cedde179d498e11536906c8c47e3f0f69c7bc32304ee5402",
+      "sha256": "c6dbabb834e0867b09e5b1934b2cb999c05fd6fadc8aa05cf1dc23f3d9966e60",
       "finding": "Re-read complete current guide: explicit selected-page/image-only OCR instructions match existing bounded implementation; no automatic mixed-page/global vision claim. Dated v11 counts and fresh5398+2/1537 are separate. Exact commands/two code blocks and5sections22blocks remain; paired readingZIP differs from installable source archive, whose external receipt owns source/SHA/install/demo. Normal implementation and localUI proof do not qualify receiving Mac or independent quality.",
       "verification_scope": "Actual source-bound implementation/software checkpoint distinguished from later documentary source and independent quality."
     },
@@ -5005,7 +5011,7 @@
       "path": "docs/runbook.md",
       "line": 14,
       "expected_line": "4. **Recover the old call through its own proof.** Execution-capacity retirement needs genuine exact-call completion evidence in the same case, proven owner exit and current recovery/case authority, rechecked with unchanged call/evidence at the final write. Monetary reconciliation separately requires exact supported billing evidence. Keep unknown tokens/charges unknown; completion is not a bill or proof of zero charge.",
-      "sha256": "5c0622881606b6a104f8b47a6c9979c115cc7ef4ce16cd0679322d02727e1bd0",
+      "sha256": "65ebc0acd92533989ee5e7eab5e6b1d1ab5086a609f684568e6eeb5f3464bd47",
       "review": "Current binding operation steps remain above historical records; exact proof/owner/authority/capacity-vs-money boundaries explicit.",
       "source_scope": "UNMERGED WORKING COPY; no tested-commit or deployment link claimed",
       "reviewed_expected_line_predecessors": [
@@ -5027,10 +5033,15 @@
       "id": "v5-current-authority",
       "path": "docs/REPOSITORY_AUTHORITY.md",
       "line": 9,
-      "expected_line": "**Current completion checklist:** Engineering Evidence `START_HERE.txt` points to the current recovery edition’s master ledger, `/sprints/0`. That is the single Done/Remaining authority. The [current recovery sprint projection](history/reviews/2026-12-06-independent-ai-validation/sprint.json) identifies its exact edition and hash; it is a projection, not another plan. Proposal v0.10 owns editorial/architecture scope, while implementation receipts own dated verification and the delivered archive owns its separate package/install identity.",
-      "sha256": "311d24c84c9bb4a545229a3a96956b2aa70d8075398fcb19c1407ee7c8455239",
+      "expected_line": "**Current completion checklist:** Engineering Evidence `START_HERE.txt` points to the current recovery edition’s master ledger, `/sprints/0`. That is the single Done/Remaining authority. The [current recovery sprint projection](history/reviews/2026-12-06-offer-summary-questions/sprint.json) identifies its exact edition and hash; it is a projection, not another plan. Proposal v0.10 owns editorial/architecture scope, while implementation receipts own dated verification and the delivered archive owns its separate package/install identity.",
+      "sha256": "41cbde6d96012ca5834e06e8be2bcd4a92749dcc0038c7f13ad8f620e36b973c",
       "review": "Current pointer selects the one additive canonical master, not a duplicated authority.",
-      "source_scope": "Reviewed current source bytes; actual software/merge/served identities retain separately paired receipt scope."
+      "source_scope": "Reviewed current source bytes; actual software/merge/served identities retain separately paired receipt scope.",
+      "reviewed_expected_line_predecessors": [
+        "**Current completion checklist:** Engineering Evidence `START_HERE.txt` points to the current recovery edition’s master ledger, `/sprints/0`. That is the single Done/Remaining authority. The [current recovery sprint projection](history/reviews/2026-12-06-independent-ai-validation/sprint.json) identifies its exact edition and hash; it is a projection, not another plan. Proposal v0.10 owns editorial/architecture scope, while implementation receipts own dated verification and the delivered archive owns its separate package/install identity."
+      ],
+      "previous_expected_line": "**Current completion checklist:** Engineering Evidence `START_HERE.txt` points to the current recovery edition’s master ledger, `/sprints/0`. That is the single Done/Remaining authority. The [current recovery sprint projection](history/reviews/2026-12-06-independent-ai-validation/sprint.json) identifies its exact edition and hash; it is a projection, not another plan. Proposal v0.10 owns editorial/architecture scope, while implementation receipts own dated verification and the delivered archive owns its separate package/install identity.",
+      "reviewed_successor_reason": "Approved current v6 selector/notice/manifest-prefix successor after actual focused/local evidence; exact v5source retained."
     },
     {
       "id": "v5-held-case-background-block",
@@ -5058,6 +5069,51 @@
       "sha256": "eb3d5a04c1d40b29dc488a123495fc0697c096022e52f65016f33d04a4ff8779",
       "review": "Same DOM clone path copies current and disclosed historical content with resolved source URLs; actual clipboard QA belongs to root.",
       "source_scope": "Reviewed current source bytes; actual software/merge/served identities retain separately paired receipt scope."
+    },
+    {
+      "id": "v6-zero-tax-consistency",
+      "path": "backend/src/saqr/agents/commercial_analysis.py",
+      "line": 283,
+      "expected_line": "    zero_tax_equivalent = bool(taxes and tax_complete and before_tax is not None and tax_total == 0",
+      "sha256": "58eb8d68b4d2a10e88630957c8b0526586ea1a08999af50ec7dfecc437587f52",
+      "review": "Supported explicit fixed zero tax can reconcile unknown-basis grand totals; mismatches remain flagged/cited, unknown basis/HOLD retained.",
+      "source_scope": "Reviewed current source bytes; exact complete-source/committed/served identities separately receipt-owned."
+    },
+    {
+      "id": "v6-validity-question",
+      "path": "backend/src/saqr/agents/commercial_analysis.py",
+      "line": 317,
+      "expected_line": "            'validity':None if validity['status'] == 'valid' else 'Please confirm the quotation validity and expiry.',",
+      "sha256": "58eb8d68b4d2a10e88630957c8b0526586ea1a08999af50ec7dfecc437587f52",
+      "review": "Suppress only the already resolved validity question; unresolved/expired native validity retains its question.",
+      "source_scope": "Reviewed current source bytes; exact complete-source/committed/served identities separately receipt-owned."
+    },
+    {
+      "id": "v6-structured-terms",
+      "path": "web/src/cases/workspace.js",
+      "line": 237,
+      "expected_line": "function quotationTerm(quote, key) {",
+      "sha256": "cd92d8e330aec7dc4eaaef768cc2e4af75899e67eaae9e8ed307b2f97cd76453",
+      "review": "Current structured line quantities/duration/stated units/full validity are display projections; legacy facts stay separately labelled.",
+      "source_scope": "Reviewed current source bytes; exact complete-source/committed/served identities separately receipt-owned."
+    },
+    {
+      "id": "v6-revision-line-details",
+      "path": "web/src/cases/workspace.js",
+      "line": 272,
+      "expected_line": "function quoteDelta(latest, prior) {",
+      "sha256": "cd92d8e330aec7dc4eaaef768cc2e4af75899e67eaae9e8ed307b2f97cd76453",
+      "review": "Revision Line details compare exact retained structured values; no stored data/authority change.",
+      "source_scope": "Reviewed current source bytes; exact complete-source/committed/served identities separately receipt-owned."
+    },
+    {
+      "id": "v6-current-status",
+      "path": "docs/reference/fall-2026-software-status-2026-12-06-v6/status.json",
+      "line": 2,
+      "expected_line": "  \"edition\": \"software-status-2026-12-06-v6\",",
+      "sha256": "0d13e5166ae2887b8a99ee2a0ddd1b44c03fb696b86c0c96966ec1bdc57394f3",
+      "review": "Adopted content for focused/local evidence; exact whole-source/merge/app/archive acceptance separately paired.",
+      "source_scope": "Reviewed current source bytes; exact complete-source/committed/served identities separately receipt-owned."
     }
   ],
   "gap_repair_followup": {
@@ -5116,6 +5172,30 @@
     {
       "path": "docs/exports/fall-2026-status-2026-12-06-v4/saqr-proposal-and-current-status.zip",
       "sha256": "e477f06672e88532edf72add8b9de1ec9461d2d2ce52a33a591298f226399fcc"
+    },
+    {
+      "path": "docs/reference/fall-2026-software-status-2026-12-06-v5/status.json",
+      "sha256": "d0363a95c34d08312a16920e10943d13e7faeb9f2429ee9824b147a76655fbe8"
+    },
+    {
+      "path": "docs/reference/fall-2026-software-status-2026-12-06-v5/index.html",
+      "sha256": "d496bc2529b474435a6eea8d8d4116a2adb3ff0278467b85ceb2c3686f12a05f"
+    },
+    {
+      "path": "docs/reference/fall-2026-software-status-2026-12-06-v5/status.txt",
+      "sha256": "fa82512ecb0d55cf7de89b47d2eeedf2fc2834a9db2d9669bd7078d0ed3ff4fe"
+    },
+    {
+      "path": "docs/reference/fall-2026-software-status-2026-12-06-v5/ADOPTION.json",
+      "sha256": "629c958f6cdcf00a8ac514d5b994c370560ca5a129fb04c491dbe1699c4eea4f"
+    },
+    {
+      "path": "docs/exports/fall-2026-status-2026-12-06-v5/EXPORT.json",
+      "sha256": "3a05e467295f85d230a1fee50dc2a68440704f8ce167a28df179815cbf6a1e72"
+    },
+    {
+      "path": "docs/exports/fall-2026-status-2026-12-06-v5/saqr-proposal-and-current-status.zip",
+      "sha256": "7b962e973b37956d4ecf66efa9799dd96aff37f1206edbe0c422b1b42d6bdee6"
     }
   ],
   "priority2_reconciliation_followup": {
@@ -8254,5 +8334,413 @@
       "v5-complete-article-copy"
     ],
     "original216_literals_unchanged": true
+  },
+  "offer_summary_questions_follow_up": {
+    "predecessor_current_receipt_sha256": "4703aff82d400b298e683ee0b5c1de7fe09d6080cb39ee9165284927a70fc397",
+    "source_base_main": "b7620aae714861bb22c483a61474121c0de01070",
+    "dated_initial_local_receipt_sha256": "50011667bc9bbc11ad7d64c02d34fb887fd12989e7971fe5311e1e988417d5a4",
+    "final_tax_boundary_local_receipt_sha256": "56f1fa40ff06792cf96817438eccd904f81704d3ba38e76c82dda58fc0795174",
+    "reviewed_changes": [
+      {
+        "group": "references",
+        "path": "docs/implementation-status.md",
+        "old_line": 177,
+        "line": 177,
+        "previous_sha256": "f0b49de0cfd23629d4c60c3b627d96944b5ea1494ddc9f0d92fa9f9031f35113",
+        "sha256": "5bb232052f85da0016f0282728f226cbc26f879caa8da58eb0054efeb1b100d3",
+        "literal_changed": false
+      },
+      {
+        "group": "references",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 782,
+        "line": 789,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "references",
+        "path": "docs/implementation-status.md",
+        "old_line": 179,
+        "line": 179,
+        "previous_sha256": "f0b49de0cfd23629d4c60c3b627d96944b5ea1494ddc9f0d92fa9f9031f35113",
+        "sha256": "5bb232052f85da0016f0282728f226cbc26f879caa8da58eb0054efeb1b100d3",
+        "literal_changed": false
+      },
+      {
+        "group": "references",
+        "path": "docs/architecture.md",
+        "old_line": 629,
+        "line": 629,
+        "previous_sha256": "329e3704dee0f79c0adc5f8cb6df0f5f8ecd00102905f7cc50203202adc68954",
+        "sha256": "64f6918fda8d1513f90cfbdd7507a1347571355b422aae2dd3d23318894ad557",
+        "literal_changed": false
+      },
+      {
+        "group": "references",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 661,
+        "line": 668,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "references",
+        "path": "backend/src/saqr/agents/commercial_analysis.py",
+        "old_line": 6,
+        "line": 6,
+        "previous_sha256": "b99de15654d98cd7cff4993e5a1cdb4f3138aedbf3fc5d072ec55cb046b392d3",
+        "sha256": "58eb8d68b4d2a10e88630957c8b0526586ea1a08999af50ec7dfecc437587f52",
+        "literal_changed": false
+      },
+      {
+        "group": "references",
+        "path": "docs/architecture.md",
+        "old_line": 271,
+        "line": 271,
+        "previous_sha256": "329e3704dee0f79c0adc5f8cb6df0f5f8ecd00102905f7cc50203202adc68954",
+        "sha256": "64f6918fda8d1513f90cfbdd7507a1347571355b422aae2dd3d23318894ad557",
+        "literal_changed": false
+      },
+      {
+        "group": "references",
+        "path": "docs/architecture.md",
+        "old_line": 605,
+        "line": 605,
+        "previous_sha256": "329e3704dee0f79c0adc5f8cb6df0f5f8ecd00102905f7cc50203202adc68954",
+        "sha256": "64f6918fda8d1513f90cfbdd7507a1347571355b422aae2dd3d23318894ad557",
+        "literal_changed": false
+      },
+      {
+        "group": "references",
+        "path": "docs/architecture.md",
+        "old_line": 383,
+        "line": 383,
+        "previous_sha256": "329e3704dee0f79c0adc5f8cb6df0f5f8ecd00102905f7cc50203202adc68954",
+        "sha256": "64f6918fda8d1513f90cfbdd7507a1347571355b422aae2dd3d23318894ad557",
+        "literal_changed": false
+      },
+      {
+        "group": "fact_checks",
+        "path": "docs/handoff/README.txt",
+        "old_line": 29,
+        "line": 33,
+        "previous_sha256": "4b515489eba8b994cf968adaa903a1f90aa8c8ee60eb36a3c0334bc32d6dde21",
+        "sha256": "c6dbabb834e0867b09e5b1934b2cb999c05fd6fadc8aa05cf1dc23f3d9966e60",
+        "literal_changed": false
+      },
+      {
+        "group": "offer_reply_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 184,
+        "line": 184,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "offer_reply_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 1010,
+        "line": 1017,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "offer_reply_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 21,
+        "line": 21,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 599,
+        "line": 606,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 932,
+        "line": 939,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 135,
+        "line": 135,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 889,
+        "line": 896,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 890,
+        "line": 897,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 841,
+        "line": 848,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 891,
+        "line": 898,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 1100,
+        "line": 1107,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 854,
+        "line": 861,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 866,
+        "line": 873,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 857,
+        "line": 864,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 858,
+        "line": 865,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 856,
+        "line": 863,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 42,
+        "line": 42,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 75,
+        "line": 75,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 92,
+        "line": 92,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 101,
+        "line": 101,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 23,
+        "line": 23,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "old_line": 80,
+        "line": 80,
+        "previous_sha256": "f7c36174d719daba864e676e9121e871634658af9b0f859f7f51a689617a2ed1",
+        "sha256": "96ac98997367dd17c782ebb87eccddd63e857b7cf44154659dce7f507a919ca4",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "docs/software-review/README.md",
+        "old_line": 9,
+        "line": 9,
+        "previous_sha256": "49a0a2edfac4e48587efc4f91aa42b0d039ba818bfd94905aa5ba8a8126c9d71",
+        "sha256": "a0804540e8afae63557aa20dcc5d5615d934bdef8b2bec44c0c8d4fa30e39fdd",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "README.md",
+        "old_line": 5,
+        "line": 5,
+        "previous_sha256": "478e430def88fd8afec26a36855883aa82a7e579b4956c37cf2c2e567cb0059b",
+        "sha256": "a7c2678a14ca865ab028a3421ba6ff4c89cb669793c628d643e273414ad9599f",
+        "literal_changed": true
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "docs/handoff/README.txt",
+        "old_line": 107,
+        "line": 111,
+        "previous_sha256": "4b515489eba8b994cf968adaa903a1f90aa8c8ee60eb36a3c0334bc32d6dde21",
+        "sha256": "c6dbabb834e0867b09e5b1934b2cb999c05fd6fadc8aa05cf1dc23f3d9966e60",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "docs/runbook.md",
+        "old_line": 14,
+        "line": 14,
+        "previous_sha256": "4ea2a7b3f2636b05911423dbbc74cebea0d6f73b858b25d6eb9c2f0d180b9097",
+        "sha256": "65ebc0acd92533989ee5e7eab5e6b1d1ab5086a609f684568e6eeb5f3464bd47",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "docs/REPOSITORY_AUTHORITY.md",
+        "old_line": 9,
+        "line": 9,
+        "previous_sha256": "a18bfd0f3e456de22d649e4d273ceac3f846bbc10b8d481b0dac60bdd935df90",
+        "sha256": "41cbde6d96012ca5834e06e8be2bcd4a92749dcc0038c7f13ad8f620e36b973c",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/agents/commercial_analysis.py",
+        "old_line": 283,
+        "line": 283,
+        "previous_sha256": "b99de15654d98cd7cff4993e5a1cdb4f3138aedbf3fc5d072ec55cb046b392d3",
+        "sha256": "58eb8d68b4d2a10e88630957c8b0526586ea1a08999af50ec7dfecc437587f52",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "backend/src/saqr/agents/commercial_analysis.py",
+        "old_line": 314,
+        "line": 317,
+        "previous_sha256": "b99de15654d98cd7cff4993e5a1cdb4f3138aedbf3fc5d072ec55cb046b392d3",
+        "sha256": "58eb8d68b4d2a10e88630957c8b0526586ea1a08999af50ec7dfecc437587f52",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "web/src/cases/workspace.js",
+        "old_line": 237,
+        "line": 237,
+        "previous_sha256": "06cfe33847963b5d3acc5c94007cace6e08515cf1eff363a2a2e7c53a474b5bb",
+        "sha256": "cd92d8e330aec7dc4eaaef768cc2e4af75899e67eaae9e8ed307b2f97cd76453",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "web/src/cases/workspace.js",
+        "old_line": 272,
+        "line": 272,
+        "previous_sha256": "06cfe33847963b5d3acc5c94007cace6e08515cf1eff363a2a2e7c53a474b5bb",
+        "sha256": "cd92d8e330aec7dc4eaaef768cc2e4af75899e67eaae9e8ed307b2f97cd76453",
+        "literal_changed": false
+      },
+      {
+        "group": "gap_repair_checks",
+        "path": "docs/reference/fall-2026-software-status-2026-12-06-v6/status.json",
+        "old_line": 2,
+        "line": 2,
+        "previous_sha256": "e9693f1a4686094d81ef8040f0d99d0fedc1ac89787af7463ee8cc1b54b4034b",
+        "sha256": "14424c5d17e9aeb10f290e37d98889cb041ef787beca2e57fefcceb76144732b",
+        "literal_changed": false
+      }
+    ],
+    "new_anchor_ids": [
+      "v6-zero-tax-consistency",
+      "v6-validity-question",
+      "v6-structured-terms",
+      "v6-revision-line-details",
+      "v6-current-status"
+    ],
+    "original216_literals_unchanged": true
+  },
+  "current_status_label_correction": {
+    "scope": "Only current download-action wording loses the obsolete version number; href and v6 content are unchanged. Exact original/protocol/32records192cells/216literal coverage retained. No new result or authority.",
+    "content_source_before_sha256": "151c61eea91c8487400ba60b363c2782fe2e16312e1e886bb331fe12ec090678",
+    "content_source_sha256": "cfb29908e9bf805b941b054b1ac30153638f55f361cc574ac4fc244dd4f25172",
+    "reviewed_current_pin_changes": [
+      {
+        "group": "gap_repair_checks",
+        "path": "docs/reference/fall-2026-software-status-2026-12-06-v6/status.json",
+        "before": "14424c5d17e9aeb10f290e37d98889cb041ef787beca2e57fefcceb76144732b",
+        "sha256": "0d13e5166ae2887b8a99ee2a0ddd1b44c03fb696b86c0c96966ec1bdc57394f3",
+        "literal_unchanged": true
+      }
+    ]
   }
 }
