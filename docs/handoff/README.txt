@@ -11,14 +11,16 @@ This is the full source distribution: application, locked reference assets, test
 configuration examples and guides. Install its dependencies before first use.
 
 The 6 December v3 status content is adopted and its reading package generated.
-Frozen software checks passed: 5,386 backend tests with two inapplicable skips,
+Dated v11 software checkpoint: 5,386 backend tests with two inapplicable skips,
 and all 1,533 frontend tests, syntax checks and build. The live round used four
 AI UI preparations and six initial provider dispatches, without retry. Two PDF
 questions were useful in bounded assistant review; one OCR batch was withheld
 and a reply timed out into labelled local fallback. Two replies and the actual
 current AI counteroffer save were not tested. Known charges and a positive
-unknown hold remain; native completion evidence blocks continuation.
-Merge, normal-app activation and exact final handoff verification remain pending.
+unknown hold remain. Continuation remains blocked until genuine
+provider-completion evidence is available.
+Implementation merge and safe normal-app activation are verified in the current status companion, with saved data and original accounting preserved.
+Latest full-suite checkpoint: 5,398 backend passes / 2 inapplicable skips and all 1,537 frontend tests, syntax checks and build. This notice-only update has separate publication checks.
 The v2 predecessor and earlier checks keep their own dates and source scope.
 The paired proposal/status ZIP is for reading, not software installation.
 The separate full software archive and its external PACKAGE/install-demo receipts
@@ -108,11 +110,15 @@ The frozen academic studies retain their own approved data, metrics and custody 
 Name real independent reviewers; AI self-checks cannot be passed off as human review.
 Complete the study code/data/served-model binding, including agent_roles.json, before
 running that study. Faculty acceptance is unconfirmed. Read ACCURACY_REVIEW.json.
-OCR remains bounded English image-only scan reading with full original/text review;
-arbitrary layouts, mixed pages and handwriting are not independently qualified.
-The stock container lacks those optional OCR prerequisites. Its startup now uses the
-native drain path and production OIDC rejects insecure cookies before storage, but the
-Docker daemon was stopped during this repair review: exact-image qualification is open.
+OCR is bounded English local reading for image-only scans or explicitly selected
+PDF pages (at most 20), within the original time and pixel limits. Review the
+complete original and extracted text. General mixed layouts, handwriting and
+drawings are not independently qualified. This offer path does not send page
+images directly to the model.
+The stock container lacks those optional OCR prerequisites. Its startup uses the
+native drain path and production OIDC rejects insecure cookies before storage.
+The earlier 5 December repair check found no accessible Docker daemon; it does
+not establish current daemon status. Exact-image qualification remains open.
 The companion keeps target MoVA setup, university hosting, backup/retention/recovery,
 stock-image OCR, Production campaign binding, NLP evidence/version binding and the
 separate product quotation-value comparison as seven remaining groups.

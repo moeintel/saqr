@@ -6,7 +6,7 @@
     "entry": "Engineering Evidence/START_HERE.txt",
     "edition": "editions/2026-12-06-priority2-fall2026-reconciliation-v1",
     "ledger": "final-programme-ledgers/master-completion-ledger.json",
-    "ledger_sha256": "ad6e85bdbf5cfa053cdb0e5dab12fa4ae0f58a89dc354964e1eae07c8eb025ff",
+    "ledger_sha256": "16291151cdb1cdc3bdd9b6a32c0e5d2af7e20ea9534c6ea7ac35f7092cbe734f",
     "json_pointer": "/sprints/0",
     "authority": "Canonical master owns Done/Remaining. This selected-field projection grants no new authority."
   },
@@ -14,33 +14,33 @@
     "id": "priority2-fall2026-reconciliation",
     "title": "Offer/reply reliability, Fall 2026 tabs and master reconciliation",
     "recorded_on": "2026-12-06",
-    "status": "IN PROGRESS · CURRENT SOURCE APPLIED; FINAL PUBLICATION CHECKS PENDING; UNMERGED",
+    "status": "IMPLEMENTATION MERGED AND LOCALLY ACTIVE · QUALITY AND LIVE FOLLOW-UP OPEN",
     "source_base_main": "40af74693a6248b1e66c6dc3aeebeb91021c4eda",
     "stages": [
       {
         "id": "1",
         "title": "Reproduce and fix remaining reliability gaps",
-        "status": "SOURCE FIXES VERIFIED ON FROZEN V11/R28"
+        "status": "CURRENT SOURCE AND FINAL WRITER GUARDS VERIFIED BY FRESH SOFTWARE CHECKPOINT"
       },
       {
         "id": "2",
         "title": "Full checks and actual-app matched comparison",
-        "status": "FULL SOFTWARE PASSED; LIVE ROUND PARTIAL WITH RETAINED UNKNOWN USAGE"
+        "status": "FRESH FULL SOFTWARE PASSED; LIVE V11 REMAINS CLOSED PARTIAL WITH UNKNOWN HOLD"
       },
       {
         "id": "3",
         "title": "Integrate Software review and Professor handoff tabs",
-        "status": "PEER TABS AND LAYOUT VERIFIED; FINAL V3 LINKS/CONTENT QA PENDING"
+        "status": "PEER TABS AND NORMAL-APP UI/LINKS VERIFIED; 98 TOPICS/32 DECISIONS/192 CELLS PRESERVED"
       },
       {
         "id": "4",
         "title": "Reconcile every Fall 2026 tab against code and locked sources",
-        "status": "ALL-TAB CURRENT COPY CORRECTED; FINAL ANCHOR/PROJECTION/UI CHECKS PENDING"
+        "status": "CURRENT SOURCE/PROJECTION RECONCILIATION APPLIED; FINAL DOCUMENTATION SUCCESSOR BOUND SEPARATELY"
       },
       {
         "id": "5",
         "title": "Merge, safely activate and verify final-main professor handoff",
-        "status": "NOT MERGED OR ACTIVATED; FINAL HANDOFF PENDING"
+        "status": "IMPLEMENTATION MERGED AND NORMAL APP SAFELY ACTIVE; EXTERNAL PACKAGE OWNS DELIVERY ACCEPTANCE"
       }
     ],
     "done": [
@@ -53,45 +53,80 @@
       "Fresh v9/r26 full source verification: 5,330 backend tests passed with two inapplicable skips; all 1,505 frontend tests, syntax checks and build passed.",
       "Closed fresh v9 actual-app six-case comparison: 6 initial calls, zero retries, AED0.10299910 settled configured service charges; permissions withdrawn, no supplier actions or recorded offers; drain/listener/process/owner lock verified. Assistant audit rejected one wrong product/caveat association despite exact broad citation and HOLD. This failure remains preserved.",
       "Completed source reconciliation covering all Fall 2026 tabs and nested assignments; identified 12 wording/link findings and seven remaining project groups spanning 17 delivery/evaluation areas.",
-      "6 December v11/r28: final 247 focused checks and complete fresh 5,386+2-skip backend / 1,533 frontend/check/build checkpoint passed. Four actual AI UI preparations yielded two accepted PDF drafts, one safe OCR withholding and one timeout/fallback; all six provider attempts, unknown usage and positive hold retained. Full six-source comparison did not complete."
+      "6 December v11/r28: final 247 focused checks and complete fresh 5,386+2-skip backend / 1,533 frontend/check/build checkpoint passed. Four actual AI UI preparations yielded two accepted PDF drafts, one safe OCR withholding and one timeout/fallback; all six provider attempts, unknown usage and positive hold retained. Full six-source comparison did not complete.",
+      "Final current source checkpoint: Fresh final-source software checks passed 5,398 backend tests with 2 recorded skips and 1,537 frontend tests, syntax checks and build; complete test identities and source freeze are receipt-bound. Implementation merge and safe local activation are separately receipt-bound; closed livev11 remains partial and no independent quality or delivery acceptance follows."
     ],
     "remaining": [
-      "Refresh exact current source anchors, generate and test the adopted Software Review/status/Handoff projections and links, then verify their final source and single master consistency.",
-      "Merge verified source, safely update the normal app with complete data/owner-exit/backup/restore proofs, then build and verify the separately identified final-main macOS handoff.",
-      "Retain the unknown provider call and reservation. Exact provider-completion evidence is required before native capacity recovery and any separately bounded continuation of the two uncalled reply cases; the current live AI counteroffer save is not verified.",
-      "Receiving-professor-Mac acceptance and independent unseen accuracy/buying-benefit evidence remain open. Preserve the original proposed one-request/60-second/AED0.10 gate; two-call checking does not satisfy it.",
-      "Keep all seven deployment/research groups and 17 areas explicit. GPU operation, supplier actions, collection and wider sharing remain excluded; the optional unrelated CLI exit cleanup is unchanged pending its separate approval."
+      "Retain the unknown provider call and AED0.0196267 hold. Genuine exact same-case provider-completion proof is required before native capacity recovery or any separately approved continuation. Settling the unknown cost separately requires exact billing evidence. Two reply cases and the actual current AI counteroffer save remain unverified; unused capacity and owner exit do not authorize retry.",
+      "Independent unseen accuracy/buying benefit, qualified matched competent baseline, genuine named human review, frozen pilot/main custody and execution authority remain missing. Preserve the original proposed one-request/60-second/AED0.10 gate; two-call question checking does not satisfy it.",
+      "Receiving-professor-Mac doctor/demo acceptance remains separate from preparer-machine and local-app proof. Exact archive source, SHA, install/demo result and delivery acceptance belong to the external paired PACKAGE.json and its verification receipts. This source summary makes no assertion about the identity or acceptance of its containing archive.",
+      "Keep all seven project groups and 17 delivery/evaluation areas open with their specific gates. GPU/Production execution, NLP study, institutional/HTTPS/identity, target-image/OCR/operations/recovery qualification, supplier actions, collection and wider sharing remain excluded or require their own bounded authority. Optional unrelated CLI cleanup remains unchanged pending separate approval."
     ],
     "verification": {
-      "full_backend": "V11 PASSED: 5386; TWO INAPPLICABLE SKIPS",
+      "full_backend": "FINAL CURRENT SOURCE PASSED: 5398; 2 RECORDED SKIPS",
       "frontend": {
-        "checkpoint": "V11/R28 frozen source before later document projections",
-        "passed": 1533,
+        "checkpoint": "FINAL CURRENT SOURCE AFTER R29 AND FINAL WRITER GUARD",
+        "passed": 1537,
         "check": "PASSED",
         "build": "PASSED",
         "failures": 0,
-        "prior_dated_checkpoints": {
-          "v8": {
-            "passed": 1505,
-            "check": "PASSED",
-            "build": "PASSED"
-          },
-          "v9": {
-            "passed": 1505,
-            "check": "PASSED",
-            "build": "PASSED"
-          },
-          "v10": {
-            "passed": 1527,
-            "check": "PASSED",
-            "build": "PASSED"
-          }
+        "receipt": {
+          "artifact": "Final software verification",
+          "sha256": "c84d8def0a9a204418ad3a06eed25d44477e64be4de4f15000dac204aa479748",
+          "scope": "Owner-retained verification receipt; excluded from the source archive."
         },
-        "scope": "All current frontend files at the recorded frozen v11 cutoff; later wrapper/document changes have separate checks and final publication verification."
+        "scope": "Fresh source-bound software checkpoint only; dated prior counts remain below and do not establish current AI or receiving-host quality.",
+        "recorded_v11_frontend_checkpoint": {
+          "checkpoint": "V11/R28 frozen source before later document projections",
+          "passed": 1533,
+          "check": "PASSED",
+          "build": "PASSED",
+          "failures": 0,
+          "prior_dated_checkpoints": {
+            "v8": {
+              "passed": 1505,
+              "check": "PASSED",
+              "build": "PASSED"
+            },
+            "v9": {
+              "passed": 1505,
+              "check": "PASSED",
+              "build": "PASSED"
+            },
+            "v10": {
+              "passed": 1527,
+              "check": "PASSED",
+              "build": "PASSED"
+            }
+          },
+          "scope": "All current frontend files at the recorded frozen v11 cutoff; later wrapper/document changes have separate checks and final publication verification."
+        }
       },
       "actual_comparison": "V11 CLOSED PARTIAL: TWO AI PDF DRAFTS; ONE WITHHELD; ONE PROVIDER TIMEOUT/FALLBACK; TWO UNCALLED",
-      "merge": "NOT MERGED",
-      "normal_app": "UNCHANGED",
+      "merge": {
+        "PR": "https://github.com/moeintel/saqr/pull/195",
+        "implementation_main": "cd408afa8d5b5fa80bfddcd55251e2a99ccd5e47",
+        "merged_at_utc": "2026-12-06T06:57:26Z",
+        "receipt": {
+          "artifact": "Implementation merge receipt",
+          "sha256": "3198c5bcceff2629f210729508a7975c10cf777e8b477233c85fc574cb07ec26",
+          "scope": "Owner-retained verification receipt; excluded from the source archive."
+        }
+      },
+      "normal_app": {
+        "status": "VERIFIED SAFE LOCAL ACTIVATION",
+        "implementation_main": "cd408afa8d5b5fa80bfddcd55251e2a99ccd5e47",
+        "receipt": {
+          "artifact": "Controlled activation verification",
+          "sha256": "054eb4b0cf71ea9a506db9e032a28de76f75bc4dff738c9687fdfb905241e3ab",
+          "scope": "Owner-retained verification receipt; excluded from the source archive."
+        },
+        "normal_UI_receipt": {
+          "artifact": "Normal application UI verification",
+          "sha256": "b817149d69c1abdc45c2ff6f70d1cb19f821d9112f7642ee45d952474828059e",
+          "scope": "Owner-retained verification receipt; excluded from the source archive."
+        }
+      },
       "independent_accuracy": "NOT ESTABLISHED",
       "closed_v8_checkpoint": {
         "software_backend_passed": 5287,
@@ -194,16 +229,84 @@
         "unknown_booked_hold_aed": "0.0196267",
         "cost_complete": false,
         "scope": "Repeated known inputs, including separate PDF generation/check stages; not 24 unique or unseen documents. Earlier P1/v5-v7 tasks remain separate."
+      },
+      "current_final_software_checkpoint": {
+        "status": "PASSED",
+        "backend_unique_tests": 5400,
+        "backend_outcomes": {
+          "passed": 5398,
+          "skipped": 2
+        },
+        "backend_current_test_files": 306,
+        "frontend_passed": 1537,
+        "frontend_check": "PASSED",
+        "frontend_build": "PASSED",
+        "source_freeze_sha256": "be68256269f7f41d6d22abffd2e2cca583cc83c12fd7a8f0e0b925be20eb5aba",
+        "receipt": {
+          "artifact": "Final software verification",
+          "sha256": "c84d8def0a9a204418ad3a06eed25d44477e64be4de4f15000dac204aa479748",
+          "scope": "Owner-retained verification receipt; excluded from the source archive."
+        },
+        "scope": "Exact source-bound software checkpoint only; no raw receipt bodies, runtime details or independent quality claim."
+      },
+      "superseded_first_cut_checkpoint": {
+        "frontend_passed": 1536,
+        "frontend_failed": 1,
+        "meaning": "Stale Current-vs-Earlier academic-plan assertion; all four initial backend processes stopped. Retained raw exit codes2/2/1/2 are not a completed backend result. Only the corrected fresh edition above supplies current full coverage.",
+        "evidence_refs": {
+          "frontend_results": {
+            "artifact": "Superseded frontend command results",
+            "sha256": "d67875a8b3a1ee32ba2b40a980504afb59558682603723239cf794f76b4fc63f",
+            "scope": "Owner-retained verification receipt; excluded from the source archive."
+          },
+          "backend_results": {
+            "artifact": "Superseded backend command results",
+            "sha256": "65eeb28fc23915ff13424438f0b5aae5d19400e5c7d8940e6c9a5cb35806b443",
+            "scope": "Owner-retained verification receipt; excluded from the source archive."
+          },
+          "frontend_log": {
+            "artifact": "Superseded frontend terminal log",
+            "sha256": "bfaabfb9e08e79a3d728f949d645f545cfb21245f2792aeecb592461eb642dac",
+            "scope": "Owner-retained verification receipt; excluded from the source archive."
+          }
+        }
       }
     },
     "no_new_execution_authority": true,
     "current_done": [
-      "Offer-question checks, explicit withholding, original/source-reading guards and copied reply fields are implemented. Fresh frozen-source checks passed 5,386 backend tests with two inapplicable skips, plus all 1,533 frontend tests, syntax checks and build.",
-      "The live known-source round is closed and partial: two useful PDF questions passed assistant source review, one OCR-conflicted batch was withheld, and a reply call timed out. Its unknown usage and positive reservation remain intact; there was no retry.",
-      "Both Fall 2026 document peers are integrated and checked at the requested desktop sizes/sidebar modes. All 98 topics, 32 decisions and 192 original locked cells remain.",
-      "The all-tab source audit and bounded copy/link repairs are implemented, including the remaining historical/R6 wrapper labels. Source links distinguish committed files from working snapshots. Final publication/UI checks remain pending; larger work remains seven groups spanning 17 areas."
+      "Implemented selected-page image reading, exact source/citation and reply passage controls, explicit withholding and final original-permit publication guards within the locked architecture. Automatic checks are not independent semantic quality. Fresh final-source software checks passed 5,398 backend tests with 2 recorded skips and 1,537 frontend tests, syntax checks and build; complete test identities and source freeze are receipt-bound.",
+      "Frozen-source software checks passed. The live round is partial: Brown and PlayPower each delivered one useful source-linked question; Sovereign was withheld for conflicted OCR while its private draft still had an unreliable item association. The decline request timed out and returned labelled local fallback, with unknown provider usage held. Two reply cases and the actual current AI counteroffer save are untested. Native completion evidence is required before continuation. Independent unseen buying value is not established.",
+      "All-tab source and wrapper/link corrections are applied. Normal-app UI checks cover peer tabs, old deep links, five Handoff sections/22 blocks/two commands, 98 topics, 32 decisions and 192 original locked cells.",
+      "The implementation merge and safe normal-app activation have exact receipts: controlled owner exit, restricted backup/restore, schema/data/source preservation, readiness and zero new inference/supplier actions/allowance changes. Exact archive source, SHA, install/demo result and delivery acceptance belong to the external paired PACKAGE.json and its verification receipts. This source summary makes no assertion about the identity or acceptance of its containing archive."
     ],
-    "current_comparison_summary": "Frozen-source software checks passed. The live round is partial: Brown and PlayPower each delivered one useful source-linked question; Sovereign was withheld for conflicted OCR while its private draft still had an unreliable item association. The decline request timed out and returned labelled local fallback, with unknown provider usage held. Two reply cases and the actual current AI counteroffer save are untested. Native completion evidence is required before continuation. Independent unseen buying value is not established."
+    "current_comparison_summary": "Frozen-source software checks passed. The live round is partial: Brown and PlayPower each delivered one useful source-linked question; Sovereign was withheld for conflicted OCR while its private draft still had an unreliable item association. The decline request timed out and returned labelled local fallback, with unknown provider usage held. Two reply cases and the actual current AI counteroffer save are untested. Native completion evidence is required before continuation. Independent unseen buying value is not established.",
+    "current_stage_evidence": {
+      "full_software": {
+        "artifact": "Final software verification",
+        "sha256": "c84d8def0a9a204418ad3a06eed25d44477e64be4de4f15000dac204aa479748",
+        "scope": "Owner-retained verification receipt; excluded from the source archive."
+      },
+      "source_freeze": {
+        "artifact": "Tested source inventory",
+        "sha256": "be68256269f7f41d6d22abffd2e2cca583cc83c12fd7a8f0e0b925be20eb5aba",
+        "scope": "Owner-retained verification receipt; excluded from the source archive."
+      },
+      "implementation_merge": {
+        "artifact": "Implementation merge receipt",
+        "sha256": "3198c5bcceff2629f210729508a7975c10cf777e8b477233c85fc574cb07ec26",
+        "scope": "Owner-retained verification receipt; excluded from the source archive."
+      },
+      "activation_input": {
+        "artifact": "Controlled activation verification",
+        "sha256": "054eb4b0cf71ea9a506db9e032a28de76f75bc4dff738c9687fdfb905241e3ab",
+        "scope": "Owner-retained verification receipt; excluded from the source archive."
+      },
+      "normal_ui": {
+        "artifact": "Normal application UI verification",
+        "sha256": "b817149d69c1abdc45c2ff6f70d1cb19f821d9112f7642ee45d952474828059e",
+        "scope": "Owner-retained verification receipt; excluded from the source archive."
+      }
+    }
   },
   "semantic_reconciliation": {
     "source_audit_sha256": "0459a2ce4cabac47e6bbd07343d6a28a70f36803c7ba360e24f1b35392de1f16",
@@ -221,7 +324,7 @@
       "G2",
       "G3"
     ],
-    "current_wording": "IN PROGRESS",
+    "current_wording": "CURRENT SOURCE APPLIED; IMPLEMENTATION MERGED AND NORMAL APP VERIFIED; LIVE/QUALITY LIMITS OPEN",
     "locked_decisions": 32,
     "locked_cells": 192,
     "remaining_groups": 7,
