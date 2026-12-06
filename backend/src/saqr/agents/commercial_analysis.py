@@ -280,13 +280,31 @@ def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None,
     if not taxes:
         unknowns.append('Tax treatment is not explicitly recorded')
     payable = before_tax + tax_total if before_tax is not None and tax_complete else None
-    expected_total = before_tax if offer.quoted_total_basis == 'before_tax' else payable if offer.quoted_total_basis == 'including_tax' and taxes else None
+    zero_tax_equivalent = bool(taxes and tax_complete and before_tax is not None and tax_total == 0
+        and all(c.percent is None and c.amount is not None and Decimal(c.amount) == 0
+                and not material_source_conditions(c.source.excerpt) for c in taxes)
+        and not any(material_source_conditions(c.text) for c in offer.conditions))
+    if zero_tax_equivalent:
+        from saqr.language.extraction.commercial import complete_charge_source, validate_charge
+        try:
+            for charge in taxes:
+                if not complete_charge_source(charge.source.excerpt.strip().lstrip('-*• ').strip(), offer.currency):
+                    zero_tax_equivalent = False
+                    break
+                validate_charge(charge)
+        except ValueError:
+            zero_tax_equivalent = False
+    zero_tax_basis_note = 'Quoted grand-total tax inclusion is not classified; explicit zero tax does not change the payable amount.'
+    expected_total = before_tax if offer.quoted_total_basis == 'before_tax' or zero_tax_equivalent else payable if offer.quoted_total_basis == 'including_tax' and taxes else None
     if offer.quoted_grand_total is not None:
         if offer.quoted_total_basis == 'unknown':
-            unknowns.append('Confirm whether the quoted grand total includes tax')
-        elif expected_total is not None and money(expected_total) != money(Decimal(offer.quoted_grand_total)):
-            unknowns.append('Quoted grand total does not reconcile with its stated tax basis')
-            flag('grand_total_mismatch','Quoted grand total does not reconcile with its stated tax basis.',offer.total_source,'High')
+            unknowns.append(zero_tax_basis_note if zero_tax_equivalent else 'Confirm whether the quoted grand total includes tax')
+        if expected_total is not None and money(expected_total) != money(Decimal(offer.quoted_grand_total)):
+            reason = ('Quoted grand total does not reconcile with the supported amount and explicit zero tax'
+                      if zero_tax_equivalent and offer.quoted_total_basis == 'unknown' else
+                      'Quoted grand total does not reconcile with its stated tax basis')
+            unknowns.append(reason)
+            flag('grand_total_mismatch',reason + '.',offer.total_source,'High')
     for condition in offer.conditions:
         questions = {
             'advance':'Please confirm the advance-payment base, remaining milestones and any agreed protection.',
@@ -296,7 +314,7 @@ def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None,
             'ownership':'Please identify rented items, retained assets and any ownership exceptions.',
             'start':'Please confirm the production-start trigger and the resulting schedule.',
             'delivery':'Please confirm the delivery deadline and the event that starts its clock.',
-            'validity':'Please confirm the quotation validity and expiry.',
+            'validity':None if validity['status'] == 'valid' else 'Please confirm the quotation validity and expiry.',
         }
         flag(condition.kind,condition.text,condition.source,question=questions.get(condition.kind))
         material = material_source_conditions(condition.text) | ({condition.kind} & {'exclusion','availability','delivery','start'})
@@ -368,7 +386,7 @@ def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None,
         'Benchmark observations retained but unsupported for financial comparison' if any(
             row.get('claim_type') == 'commercial_benchmark' for row in benchmarks or []) else
         'No verified comparable benchmark available')
-    return {'validity':validity,'lines':lines,'category_totals':{k:money(v) for k,v in categories.items()},'known_subtotal':money(subtotal),'quoted_total_basis':offer.quoted_total_basis,'quoted_subtotal':offer.quoted_subtotal,'subtotal_complete':complete,'charges':charge_results,'before_tax':money(before_tax),'tax':money(tax_total) if taxes and tax_complete else None,'conditional_total':money(payable),'currency':currency,'supplier_currency':offer.currency,'buyer_assumptions':assumptions.model_dump() if assumptions else None,'unknowns':list(dict.fromkeys(unknowns)),'flags':flags,'questions':list(dict.fromkeys([f['question'] for f in flags if f.get('question')]+unknowns)),'benchmarks':benchmark_results,'benchmark_status':benchmark_status,'commercial_action':'HOLD' if unknowns else 'NEGOTIATE' if flags else 'APPROVE','buyer_authority':'APPROVE recommends buyer approval; no award, purchase or supplier message is executed.'}
+    return {'validity':validity,'lines':lines,'category_totals':{k:money(v) for k,v in categories.items()},'known_subtotal':money(subtotal),'quoted_total_basis':offer.quoted_total_basis,'quoted_subtotal':offer.quoted_subtotal,'subtotal_complete':complete,'charges':charge_results,'before_tax':money(before_tax),'tax':money(tax_total) if taxes and tax_complete else None,'conditional_total':money(payable),'currency':currency,'supplier_currency':offer.currency,'buyer_assumptions':assumptions.model_dump() if assumptions else None,'unknowns':list(dict.fromkeys(unknowns)),'flags':flags,'questions':list(dict.fromkeys([f['question'] for f in flags if f.get('question')]+[text for text in unknowns if text != zero_tax_basis_note])),'benchmarks':benchmark_results,'benchmark_status':benchmark_status,'commercial_action':'HOLD' if unknowns else 'NEGOTIATE' if flags else 'APPROVE','buyer_authority':'APPROVE recommends buyer approval; no award, purchase or supplier message is executed.'}
 
 
 def analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None, *, as_of=None, validity=None, financial_source_contexts=None, source_context=None) -> dict:

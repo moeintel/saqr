@@ -220,11 +220,11 @@ export function supplierDetail(data, id) {
     : ["Please confirm price, delivery charge, lead time, minimum order and quotation validity."];
   const rfq = `Please quote against the current requirements (v${data.active_requirement_version}):\n${data.requirements.requirements.map((item) => `${item.value_type==='money'?requirementText(item):`${item.label}: ${valueText(item.value)} ${item.unit || ""}`} (${item.mandatory ? "mandatory" : "preference"})`).join("\n")}\nPlease state all conditions. No purchase commitment is made.`;
   const clarification = `Thank you for your quotation. Please confirm:\n${unresolved.map((item) => `- ${item}`).join("\n")}\nNo purchase commitment is made.`;
-  return `<header class="supplier-command-head"><div><span class="eyebrow">SELECTED SUPPLIER</span><h2>${e(supplier.name)}</h2><p>${e(label(supplier.data_label))} · Thread owner: Outreach &amp; Negotiation Agent</p></div>${statusBadge(focus.label, focus.tone)}</header>
+  return `<header class="supplier-command-head"><div><span class="eyebrow">SELECTED SUPPLIER</span><h2>${e(supplier.name)}</h2><p>${e(label(supplier.data_label))} · Thread owner: ${e(AGENTS.find(agent => agent.stage === "outreach").name)}</p></div>${statusBadge(focus.label, focus.tone)}</header>
     <section class="supplier-focus ${e(focus.tone)}" aria-label="Next supplier action"><span class="eyebrow">WHAT MATTERS NOW</span><strong>${e(focus.title)}</strong><p>${e(focus.reason)}</p></section>
-    ${latest ? `<section class="current-quote offer-sheet" data-quotation-id="${e(latest.id)}" tabindex="-1"><div class="offer-heading"><div><span class="eyebrow">CURRENT OFFER · REVISION ${latest.revision}</span><div class="offer-price"><strong>${latest.commercial?.lines ? money(latest.commercial.quoted_grand_total, latest.currency) : latest.unit_price == null ? "Price unknown" : `${e(latest.currency)} ${e(latest.unit_price)}`}</strong>${latest.commercial?.lines ? "<span>quoted grand total · review tax treatment</span>" : latest.unit_price == null ? "" : "<span>per unit</span>"}</div></div><div class="offer-source"><span>Recorded ${date(latest.created_at)}</span>${latest.source_evidence_id ? `<button class="text-button" data-evidence="${latest.source_evidence_id}">Inspect source →</button>` : '<span class="source-warning">Source link not recorded</span>'}</div></div>${buyerPlanningText(latest) ? `<p class="small-note">${e(buyerPlanningText(latest))}</p>` : ""}<dl class="quote-facts">${quoteFacts(latest)}</dl>${prior ? quoteDelta(latest, prior) : '<p class="small-note">This is the first recorded quotation revision.</p>'}</section>` : '<p class="empty-note">No quotation is recorded. The sourcing run can prepare a routine RFQ within the mandate.</p>'}
+    ${latest ? `<section class="current-quote offer-sheet" data-quotation-id="${e(latest.id)}" tabindex="-1"><div class="offer-heading"><div><span class="eyebrow">CURRENT OFFER · REVISION ${latest.revision}</span><div class="offer-price"><strong>${latest.commercial?.lines ? money(latest.commercial.quoted_grand_total, latest.currency) : latest.unit_price == null ? "Price unknown" : `${e(latest.currency)} ${e(latest.unit_price)}`}</strong>${latest.commercial?.lines ? "<span>quoted grand total · review tax treatment</span>" : latest.unit_price == null ? "" : "<span>per unit</span>"}</div></div><div class="offer-source"><span>Recorded ${date(latest.created_at)}</span>${latest.source_evidence_id ? `<button class="text-button" data-evidence="${latest.source_evidence_id}">Inspect source →</button>` : '<span class="source-warning">Source link not recorded</span>'}</div></div>${buyerPlanningText(latest) ? `<p class="small-note">${e(buyerPlanningText(latest))}</p>` : ""}<dl class="quote-facts${latest.commercial ? " quote-facts-structured" : ""}">${quoteFacts(latest)}</dl>${prior ? quoteDelta(latest, prior) : '<p class="small-note">This is the first recorded quotation revision.</p>'}</section>` : '<p class="empty-note">No quotation is recorded. The sourcing run can prepare a routine RFQ within the mandate.</p>'}
     ${gates ? `<section class="supplier-gates"><div class="condition-heading"><div><span class="eyebrow">CURRENT REQUEST</span><h3>Mandatory-condition ledger</h3></div><div class="condition-counts"><span class="pass">${gateCounts.pass} supported</span><span class="fail">${gateCounts.fail} failed</span><span class="unknown">${gateCounts.unknown} unknown</span></div></div>${gates.gates.map((gate) => `<div class="supplier-gate ${gate.status}"><span aria-hidden="true">${gate.status === "pass" ? "✓" : gate.status === "fail" ? "×" : "?"}</span><div><strong>${e(gate.label)}</strong><small>${e(qualificationExplanation(data, gate))}</small></div>${gateSources(gate) || '<span class="source-missing">Not linked</span>'}</div>`).join("")}</section>` : ""}
-    ${quotes.length > 1 ? `<section data-record-section class="editor-section"><h3 class="record-section-heading">Earlier quotation revisions · ${quotes.length - 1}</h3><div class="revision-stack">${quotes.slice(1).map((quote) => `<article class="revision" data-quotation-id="${e(quote.id)}" tabindex="-1"><div class="revision-head"><strong>Revision ${quote.revision}</strong><span>${date(quote.created_at)}</span></div><dl class="quote-facts">${quoteFacts(quote, {includeTotal: true})}</dl>${quote.source_evidence_id ? `<button class="text-button" data-evidence="${quote.source_evidence_id}">Open supporting passage →</button>` : ""}</article>`).join("")}</div></section>` : ""}
+    ${quotes.length > 1 ? `<section data-record-section class="editor-section"><h3 class="record-section-heading">Earlier quotation revisions · ${quotes.length - 1}</h3><div class="revision-stack">${quotes.slice(1).map((quote) => `<article class="revision" data-quotation-id="${e(quote.id)}" tabindex="-1"><div class="revision-head"><strong>Revision ${quote.revision}</strong><span>${date(quote.created_at)}</span></div><dl class="quote-facts${quote.commercial ? " quote-facts-structured" : ""}">${quoteFacts(quote, {includeTotal: true})}</dl>${quote.source_evidence_id ? `<button class="text-button" data-evidence="${quote.source_evidence_id}">Open supporting passage →</button>` : ""}</article>`).join("")}</div></section>` : ""}
     <section data-record-section class="editor-section"><h3 class="record-section-heading">Record a supplier reply or revised quotation</h3>${replyForm(id, data.status === "stopped")}</section>
     <section data-record-section class="editor-section"><h3 class="record-section-heading">Supplier assessment wording</h3>${renderK2Field(data, { surface: "assessment", supplierId: id, title: "Supplier assessment", text: `Current qualification: ${label(supplier.qualification_status)}. ${unresolved.join(" ")}`, hint: "Use supported claims and preserve unresolved conditions." })}</section>
     <section data-record-section class="editor-section"><h3 class="record-section-heading">RFQ wording</h3>${renderK2Field(data, { surface: "rfq", supplierId: id, title: "RFQ wording", text: rfq, hint: "Generate a draft for this supplier using the current brief." })}</section>
@@ -234,30 +234,54 @@ export function supplierDetail(data, id) {
     <h3 class="subheading">Supporting claims</h3><div class="evidence-items">${evidence.length ? evidence.map((item) => `<button type="button" data-evidence="${item.id}"><span>${e(item.source_label)} · v${item.version}</span><strong>${e(humanClaim(item.claim_key))} · ${e(valueText(item.value))}</strong><small>${e(label(item.evidence_status))} · ${e(item.scope)}</small></button>`).join("") : '<p class="muted">No supplier claim is linked yet.</p>'}</div>`;
 }
 
+function quotationTerm(quote, key) {
+  if (key === "quantity") {
+    const lines = quote.commercial?.lines || [];
+    // A stated unit can belong to duration; keep the stored fields separate.
+    const values = lines.map(line => `${line.description}${line.rate_basis === "component" ? " (component)" : ""}: quantity ${line.quantity ?? "not stated"}${line.duration == null ? "" : `; duration ${line.duration}`}; ${line.unit ? `stated unit ${line.unit}` : "unit not stated"}`);
+    if (quote.quantity != null) values.push(`${lines.length ? "Recorded quantity: " : ""}${quote.quantity} units`);
+    return values.length ? values.join("\n") : "Unknown";
+  }
+  if (key === "valid_until") {
+    if (!quote.commercial) return quote.valid_until ? date(quote.valid_until) : "Not recorded";
+    const values = (quote.commercial?.conditions || []).filter(item => item.kind === "validity").map(item => item.text);
+    if (quote.valid_until) values.push(`Recorded valid-until: ${quote.valid_until}`);
+    return values.length ? values.join("\n") : quote.commercial ? "Validity not classified; inspect the retained source." : "Not recorded";
+  }
+  return String(quote[key] ?? "");
+}
+
+function quotationTermChanged(latest, prior, key) {
+  if ((key === "quantity" || key === "valid_until") && (latest.commercial || prior.commercial))
+    return quotationTerm(latest, key) !== quotationTerm(prior, key);
+  return String(latest[key] ?? "") !== String(prior[key] ?? "");
+}
+
 function quoteFacts(quote, {includeTotal = false} = {}) {
+  const structured = Boolean(quote.commercial);
   return [
-    ...(includeTotal && quote.commercial ? [["Quoted total", quote.commercial.quoted_grand_total == null ? "Not recorded" : money(quote.commercial.quoted_grand_total, quote.currency)]] : []),
-    ["Quoted quantity", quote.quantity == null ? "Unknown" : `${quote.quantity} units`],
+    ...(includeTotal && structured ? [["Quoted total", quote.commercial.quoted_grand_total == null ? "Not recorded" : money(quote.commercial.quoted_grand_total, quote.currency), true]] : []),
+    [quote.commercial?.lines?.length ? "Line quantities" : "Quoted quantity", quotationTerm(quote, "quantity"), structured],
     ["Lead time", quote.lead_time_days == null ? "Unknown" : `${quote.lead_time_days} days`],
     ["Minimum order", quote.minimum_order_quantity == null ? "Unknown" : `${quote.minimum_order_quantity} units`],
     ["Delivery charge", quote.delivery_charge == null ? "Unknown" : `${quote.currency} ${quote.delivery_charge}`],
-    ["Valid until", quote.valid_until ? date(quote.valid_until) : "Not recorded"],
-  ].map(([term, value]) => `<div class="${value === "Unknown" || value === "Not recorded" ? "unknown" : ""}"><dt>${term}</dt><dd>${e(value)}</dd></div>`).join("");
+    [structured ? "Stated validity" : "Valid until", quotationTerm(quote, "valid_until"), structured],
+  ].map(([term, value, wide]) => `<div class="${value === "Unknown" || value === "Not recorded" ? "unknown" : ""}${wide ? " quote-fact-wide" : ""}"><dt>${term}</dt><dd>${e(value).replaceAll("\n", "<br>")}</dd></div>`).join("");
 }
 
 function quoteDelta(latest, prior) {
   const fields = [
     ["Unit price", "unit_price", (value, quote) => value == null ? "Unknown" : `${quote.currency} ${value}`],
-    ["Quoted quantity", "quantity", valueText],
+    [latest.commercial || prior.commercial ? "Line details" : "Quoted quantity", "quantity", (value, quote) => quote.commercial ? quotationTerm(quote, "quantity") : valueText(value)],
     ["Delivery charge", "delivery_charge", (value, quote) => value == null ? "Unknown" : `${quote.currency} ${value}`],
     ["Lead time", "lead_time_days", (value) => value == null ? "Unknown" : `${value} days`],
     ["Minimum order", "minimum_order_quantity", valueText],
-    ["Validity", "valid_until", (value) => value ? date(value) : "Not recorded"],
+    ["Validity", "valid_until", (_, quote) => quotationTerm(quote, "valid_until")],
   ];
   const totalChange = quotedTotalChange(latest, prior);
   const termChanges = fields
-    .filter(([, key]) => String(latest[key] ?? "") !== String(prior[key] ?? ""))
-    .map(([name, key, format]) => `<li><strong>${name}</strong><span>${e(format(prior[key], prior))} → ${e(format(latest[key], latest))}</span></li>`)
+    .filter(([, key]) => quotationTermChanged(latest, prior, key))
+    .map(([name, key, format]) => `<li><strong>${name}</strong><span>${e(format(prior[key], prior)).replaceAll("\n", "<br>")} → ${e(format(latest[key], latest)).replaceAll("\n", "<br>")}</span></li>`)
     .join("");
   const changes = (totalChange ? `<li><strong>Quoted total</strong><span>${e(totalChange)}</span></li>` : "") + termChanges;
   return changes ? `<div class="quote-delta"><h3>What changed from revision ${prior.revision}</h3><ul>${changes}</ul></div>` : '<p class="small-note">The terms shown here are unchanged from the preceding revision.</p>';
@@ -351,7 +375,7 @@ function quotationChanges(data) {
     const prior = latest && previousQuote(data, supplier.id, latest.revision);
     if (!latest || !prior) return "";
     const fields = ["unit_price", "quantity", "delivery_charge", "lead_time_days", "minimum_order_quantity", "valid_until"];
-    const count = fields.filter((key) => String(latest[key] ?? "") !== String(prior[key] ?? "")).length;
+    const count = fields.filter((key) => quotationTermChanged(latest, prior, key)).length;
     return count ? `<div class="change-entry"><time>${date(latest.created_at)}</time><div><strong>${e(supplier.name)} · quotation v${latest.revision}</strong><small>${count} recorded commercial ${count === 1 ? "field changed" : "fields changed"}. Inspect the supplier for exact terms and source.</small></div></div>` : "";
   }).join("");
 }

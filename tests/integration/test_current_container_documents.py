@@ -17,6 +17,8 @@ CURRENT_ROOTS = (
     'docs/exports/fall-2026-status-2026-12-06-v3/',
     'docs/exports/fall-2026-status-2026-12-06-v4/',
     'docs/exports/fall-2026-status-2026-12-06-v5/',
+    'docs/exports/fall-2026-status-2026-12-06-v6/',
+    'docs/history/reviews/2026-12-06-offer-summary-questions/',
     'docs/history/reviews/2026-12-06-independent-ai-validation/',
     'docs/history/reviews/2026-12-06-offer-reply-recovery/',
     'docs/history/reviews/2026-12-06-priority2-fall2026-reconciliation/',

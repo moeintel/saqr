@@ -10,17 +10,21 @@ Extract into a new folder. Keep HANDOFF_MANIFEST.json at the extracted Saqr root
 This is the full source distribution: application, locked reference assets, tests,
 configuration examples and guides. Install its dependencies before first use.
 
-The 6 December v5 status content is adopted and its reading package generated.
-Explicit Review independent work can reopen other eligible cases after owner
-and Operator review. The earlier uncertain case stays blocked; its positive
-hold remains saved and counted. Two known authored reply AI/fallback checks
-and one unchanged GBP 20,000 HOLD save succeeded in the actual native UI.
-Conservative questions and legacy-card quantity/validity omissions remain.
-These familiar-source checks do not establish independent or unseen accuracy.
-Exact current software/app and full-source archive/install/demo acceptance
-belongs to separately paired release receipts. The proposal/status ZIP is a
-reading package, not an installer. All seven project groups and 17 areas, old
-provider-completion proof and receiving-Mac acceptance remain open.
+The 6 December v6 status content is adopted and its reading package generated.
+Two targeted native-assessment/card corrections have focused and actual local
+development_replay/fallback UI evidence. This reused earlier known AI facts;
+there was no fresh external AI call or new price evidence. Structured quantities,
+units, durations and full conditional validity remain source-backed. HOLD and
+buyer authority remain unchanged. One explicit fictional comparison created a
+HOLD package with zero comparable offers, not a supplier selection or approval.
+The b762 app/archive checks are dated predecessor evidence. Separately paired
+receipts own exact current complete-source software/app/archive acceptance. The
+proposal/status ZIP is a reading package, not an installer. Independent quality,
+old provider proof, receiving Mac and all seven groups and 17 areas remain open.
+Qualified zero-tax wording keeps its native assessment question and HOLD. The
+editor shows its complete source, but not every calculated assessment question.
+The final local scope created no new comparison package; its seeded package
+became stale. The earlier fixture’s explicit HOLD package remains a separate check.
 
 Prerequisites: uv; Python >=3.12 whose actual SQLite binding is >=3.51.3 with FTS5.
 Node/npm and Git are needed only for the optional full software checks below.
@@ -72,7 +76,7 @@ D. Optional failure example: use fictional-quotation.txt. A plain-text table has
    disclosed format limit, not successful extraction. Start a new review and confirm
    deliberately before changing retained inputs; earlier attempts stay in history.
 E. In Fall 2026 Project, open Software Review. Read Purpose & evidence and Before submission.
-   Visit Fall 2026 Project for the preserved proposal and 6 December v5 status companion.
+   Visit Fall 2026 Project for the preserved proposal and 6 December v6 status companion.
    New documents/revisions stale earlier comparisons; refresh and complete current source
    review before relying on them. A newly read draft need not be decision-ready.
 
