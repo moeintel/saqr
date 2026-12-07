@@ -121,7 +121,11 @@ def main():
         if args.doctor:print(json.dumps(checks,indent=2));return
         if args.workspace is None:parser.error('Supply a new private --workspace folder')
         if not 1024<=args.port<=65535:parser.error('Choose an unprivileged loopback port')
-        listener=socket.socket();listener.bind(('127.0.0.1',args.port));listener.listen(128)
+        listener=socket.socket()
+        # Reopen after a clean stop even while old connections are in TIME_WAIT.
+        # SO_REUSEPORT stays disabled: an active listener must still block startup.
+        listener.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+        listener.bind(('127.0.0.1',args.port));listener.listen(128)
         app,actor,marker=demonstration_app(args.workspace,args.port)
         from saqr.controls.operations import RuntimeControl
         from saqr.model_service.lifecycle import execution_owner
