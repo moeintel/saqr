@@ -95,9 +95,12 @@ function handoffTable(owner,caption,headings,rows,className='') {
   table.append(body);return table;
 }
 
-function handoffRecordHeading(owner,label,id,stamp='OPEN') {
+function handoffRecordHeading(owner,label,id,stamp='OPEN',serial=null) {
   const {node}=handoffNodes(owner),wrap=node('div',undefined,'handoff-record-heading');
-  wrap.append(node('span',stamp,'handoff-stamp '+(stamp==='OPEN'?'open':'recorded')),node('strong',label));
+  const badge=node('span',stamp,'handoff-stamp '+(stamp==='OPEN'?'open':'recorded'));
+  if(serial!==null){const top=node('div',undefined,'handoff-record-top');top.append(node('span',String(serial).padStart(2,'0'),'handoff-record-serial'),badge);wrap.append(top);}
+  else wrap.append(badge);
+  wrap.append(node('strong',label));
   if(id)wrap.append(node('span',id,'meta'));return wrap;
 }
 
@@ -137,20 +140,27 @@ export function handoffStatusContent(owner,source,origin) {
   const value=validateHandoffStatus(source),{node,field}=handoffNodes(owner),root=node('div',undefined,'handoff-current');
   root.append(node('p','Reviewed '+value.date_label+' · published source, not a live code audit','meta'));
   const toolbar=node('nav',undefined,'handoff-register-tabs');toolbar.setAttribute('aria-label','Checklist registers');toolbar.setAttribute('role','tablist');
-  const registers=[['open','Open records',value.remaining.length],['done','Completed',value.done.length],['groups','Project groups',value.groups.length],['areas','Delivery areas',value.areas.length],['proof','Evidence',null]];
+  const registers=[['all','Full series',value.remaining.length+value.done.length],['open','Open records',value.remaining.length],['done','Completed',value.done.length],['groups','Project groups',value.groups.length],['areas','Delivery areas',value.areas.length],['proof','Evidence',null]];
   const panels=new Map(),buttons=new Map();
   for(const [id,label,count]of registers){const button=node('button');button.type='button';button.id='handoff-register-tab-'+id;button.setAttribute('role','tab');button.setAttribute('aria-controls','handoff-register-'+id);button.setAttribute('data-handoff-register',id);button.append(node('span',label));if(count!==null)button.append(node('span',String(count).padStart(2,'0'),'handoff-register-count'));toolbar.append(button);buttons.set(id,button);
     const panel=node('section',undefined,'handoff-register');panel.id='handoff-register-'+id;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',button.id);panels.set(id,panel);}
   root.append(toolbar,node('p','Each register preserves the complete recorded wording. Counts describe entries, not project completion or approval.','handoff-small'));
-  const openRows=handoffPriorityRows(value.remaining).map(row=>{
+  const openCells=(row,serial=null)=>{
     const position=node('div');field(position,'Current.',row.current);const group=value.groups.find(group=>group.id===row.id);if(group)field(position,'Business impact.',group.impact);
     const action=node('div');field(action,'Next action.',row.next_action);field(action,'Evidence needed.',row.required_evidence);
-    return {attribute:['data-handoff-remaining',row.id],cells:[handoffRecordHeading(owner,row.item,row.id),position,action]};
-  });panels.get('open').append(handoffTable(owner,'All remaining records · full programme',['Open item','Current position & business impact','Next action & required evidence'],openRows));
-  const doneRows=value.done.map(row=>{
+    return [handoffRecordHeading(owner,row.item,row.id,'OPEN',serial),position,action];
+  };
+  const doneCells=(row,serial=null)=>{
     const links=node('div',undefined,'handoff-source-links');for(const source of row.evidence||[]){const a=node('a',source.label);a.href=handoffLink(source.href,origin);links.append(a);}
-    return {attribute:['data-handoff-done',row.id],cells:[handoffRecordHeading(owner,row.item,row.id,'RECORDED'),row.outcome,links]};
-  });panels.get('done').append(handoffTable(owner,'Completed software · '+value.done.length+' recorded items',['Recorded item','Outcome & limits','Source evidence'],doneRows));
+    return [handoffRecordHeading(owner,row.item,row.id,'RECORDED',serial),row.outcome,links];
+  };
+  const orderedOpen=handoffPriorityRows(value.remaining);
+  const seriesRows=[...orderedOpen.map((row,index)=>({attribute:['data-handoff-series',row.id],cells:openCells(row,index+1)})),...value.done.map((row,index)=>({attribute:['data-handoff-series',row.id],cells:doneCells(row,orderedOpen.length+index+1)}))];
+  panels.get('all').append(node('p','All '+seriesRows.length+' current checklist entries in one numbered series: open work first, followed by recorded work.','handoff-series-note'),handoffTable(owner,'Full series · '+seriesRows.length+' current items',['Item / status','Current position / recorded outcome','Next action / evidence'],seriesRows,'handoff-series-table'));
+  const openRows=orderedOpen.map(row=>({attribute:['data-handoff-remaining',row.id],cells:openCells(row)}));
+  panels.get('open').append(handoffTable(owner,'All remaining records · full programme',['Open item','Current position & business impact','Next action & required evidence'],openRows));
+  const doneRows=value.done.map(row=>({attribute:['data-handoff-done',row.id],cells:doneCells(row)}));
+  panels.get('done').append(handoffTable(owner,'Completed software · '+value.done.length+' recorded items',['Recorded item','Outcome & limits','Source evidence'],doneRows));
   const groupRows=value.groups.map(row=>{const position=node('div');field(position,'Missing.',row.missing);field(position,'Business impact.',row.impact);const action=node('div');field(action,'Next action.',row.next_action);if(row.required_gate_evidence)field(action,'Evidence needed.',row.required_gate_evidence);return {attribute:['data-handoff-group',row.id],cells:[handoffRecordHeading(owner,row.title,row.id),position,action]};});
   panels.get('groups').append(handoffTable(owner,'Full project · '+value.groups.length+' open groups',['Project group','What is missing & why it matters','Next action'],groupRows));
   const areaRows=value.areas.map((row,index)=>{const position=node('div');field(position,'State.',row.status);field(position,'Limit.',row.limit);field(position,'Business impact.',row.business_impact);const action=node('div');field(action,'Next action.',row.next_action);field(action,'Evidence needed.',row.required_gate_evidence);return {attribute:['data-handoff-area',row.area],cells:[handoffRecordHeading(owner,row.area,String(index+1).padStart(2,'0'),'RECORDED STATE'),position,action]};});
@@ -160,7 +170,7 @@ export function handoffStatusContent(owner,source,origin) {
   const select=(id,focus=false)=>{for(const [key,panel]of panels){panel.hidden=key!==id;buttons.get(key).setAttribute('aria-selected',String(key===id));buttons.get(key).tabIndex=key===id?0:-1;}if(focus)buttons.get(id).focus();};
   toolbar.addEventListener('click',event=>{const id=event.target.closest('[data-handoff-register]')?.dataset.handoffRegister;if(id)select(id);});
   toolbar.addEventListener('keydown',event=>{const tab=event.target.closest('[data-handoff-register]');if(!tab)return;const id=handoffSectionTarget(registers.map(([id])=>id),tab.dataset.handoffRegister,event.key);if(id){event.preventDefault();event.stopPropagation();select(id,true);}});
-  for(const panel of panels.values())root.append(panel);select('open');
+  for(const panel of panels.values())root.append(panel);select('all');
   const links=node('p',undefined,'handoff-source-links');for(const [label,path]of [['Full Software Review','/src/ai-project/index.html#view=projects&project=software-review&topic=project'],['Reviewed status source','/api/documentation/'+value.source_path]]){const a=node('a',label);a.href=new URL(path,origin).href;links.append(a);}root.append(links);return root;
 }
 
@@ -237,7 +247,7 @@ export async function mountProfessorHandoff(host,{section='status',onNavigate=()
   article.addEventListener('click',event=>{
     const target=event.target.closest('[data-handoff-target]')?.dataset.handoffTarget;if(target){go(target);return;}
     const id=event.target.closest('[data-handoff-record-link]')?.dataset.handoffRecordLink;
-    if(id){go('checklist');root.querySelector('[data-handoff-register="open"]')?.click();const record=[...root.querySelectorAll('[data-handoff-remaining]')].find(item=>item.dataset.handoffRemaining===id);if(record){record.scrollIntoView({block:'nearest'});record.tabIndex=-1;record.focus({preventScroll:true});}}
+    if(id){go('checklist');root.querySelector('[data-handoff-register="all"]')?.click();const record=[...root.querySelectorAll('[data-handoff-series]')].find(item=>item.dataset.handoffSeries===id);if(record){record.scrollIntoView({block:'nearest'});record.tabIndex=-1;record.focus({preventScroll:true});}}
   },{signal:listeners.signal});
   async function refreshStatus(){
     const epoch=++statusEpoch;statusController?.abort();statusController=new win.AbortController();refresh.disabled=true;date.textContent='Loading reviewed status…';

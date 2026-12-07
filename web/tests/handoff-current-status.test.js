@@ -75,11 +75,39 @@ test('checklist records render as text nodes with every source fact retained',()
 test('the compact registers retain every complete record, business impact and required evidence',()=>{
  const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);},addEventListener(){}})};
  const value=current(),nodes=[];const walk=n=>{nodes.push(n);n.children?.forEach(walk);};walk(handoffStatusContent(owner,value,'http://saqr.local'));
- assert.equal(nodes.filter(n=>n.role==='tab').length,5);
- assert.equal(nodes.filter(n=>n.role==='tabpanel').length,5);
+ assert.equal(nodes.filter(n=>n.role==='tab').length,6);
+ assert.equal(nodes.filter(n=>n.role==='tabpanel').length,6);
  assert.equal(nodes.filter(n=>n.role==='tabpanel'&&!n.hidden).length,1);
- assert.equal(nodes.filter(n=>n.tag==='table').length,5);
+ assert.equal(nodes.filter(n=>n.role==='tabpanel'&&!n.hidden)[0].id,'handoff-register-all');
+ assert.equal(nodes.filter(n=>n.tag==='table').length,6);
  for(const [rows,keys]of [[value.done,['item','outcome']],[value.remaining,['item','current','next_action','required_evidence']],[value.groups,['title','missing','impact','next_action','required_gate_evidence']],[value.areas,['area','status','limit','business_impact','next_action','required_gate_evidence']]]){
   for(const row of rows)for(const key of keys)if(row[key])assert.ok(nodes.some(n=>n.textContent===row[key]),row.id+' / '+key);
  }
+});
+
+test('Full series is first and retains every open and recorded entry in one continuous numbered table',()=>{
+ const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);},addEventListener(){}})};
+ const value=current(),nodes=[];const walk=n=>{nodes.push(n);n.children?.forEach(walk);};walk(handoffStatusContent(owner,value,'http://saqr.local'));
+ const tabs=nodes.filter(n=>n.role==='tab');assert.equal(tabs[0]['data-handoff-register'],'all');assert.equal(tabs[0]['aria-selected'],'true');
+ const records=nodes.filter(n=>n['data-handoff-series']);
+ const expected=[...handoffPriorityRows(value.remaining),...value.done];
+ assert.deepEqual(records.map(n=>n['data-handoff-series']),expected.map(row=>row.id));
+ assert.equal(new Set(records.map(n=>n['data-handoff-series'])).size,expected.length);
+ records.forEach((record,index)=>{
+  const children=[];const collect=n=>{children.push(n);n.children?.forEach(collect);};collect(record);
+  assert.equal(children.find(n=>n.className==='handoff-record-serial').textContent,String(index+1).padStart(2,'0'));
+  const source=expected[index];for(const key of ['item','current','next_action','required_evidence','outcome'])if(source[key])assert.ok(children.some(n=>n.textContent===source[key]),source.id+' / '+key);
+  for(const evidence of source.evidence||[])assert.ok(children.some(n=>n.tag==='a'&&n.textContent===evidence.label));
+ });
+});
+
+test('Full series derives its size and numbers from the source, including future unfamiliar records',()=>{
+ const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);},addEventListener(){}})};
+ const value=structuredClone(current());value.presentation=null;
+ value.remaining.push({id:'FUTURE-REVIEWED-RECORD',item:'Future reviewed entry',current:'Literal current position',next_action:'Literal next action',required_evidence:'Literal required evidence'});
+ const before=structuredClone(value),nodes=[];const walk=n=>{nodes.push(n);n.children?.forEach(walk);};walk(handoffStatusContent(owner,value,'http://saqr.local'));
+ const records=nodes.filter(n=>n['data-handoff-series']);assert.equal(records.length,value.remaining.length+value.done.length);
+ assert.equal(records[value.remaining.length-1]['data-handoff-series'],'FUTURE-REVIEWED-RECORD');
+ assert.equal(nodes.filter(n=>n.className==='handoff-record-serial').at(-1).textContent,String(records.length).padStart(2,'0'));
+ assert.deepEqual(value,before);
 });

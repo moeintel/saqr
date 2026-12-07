@@ -4858,7 +4858,7 @@
       "path": "web/src/ai-project/handoff-view.js",
       "line": 21,
       "expected_line": "    else node.textContent=block.text;",
-      "sha256": "fc693af6324c3b01f24c5757d1fb4ee37766bb24bff58961d62ee8079a5b8c06",
+      "sha256": "b0d60e5e6972aeb4b3e6e00e4baa48e5f002aa04e60af07b1ad999f8f61753f1",
       "finding": "Read the complete static Handoff reader: full-source/block coverage validation, safe markup/text nodes, all five stages, compact keyboard/anchor controls, abort and resize cleanup. Actual rendered guide LF hash matched its source; 1040 authored composition was tested at1186/1440 with both sidebar modes.",
       "verification_scope": "Current source and bounded software/UI checks only; not independent quality, full backend acceptance, new model result, merge, activation or authority.",
       "source_unchanged": false
@@ -9865,5 +9865,12 @@
       }
     ],
     "review": "All216 original comparison references and32 locked source records retained. Current literals/hash-verified committed links rechecked after bounded successor. Unchanged flags remain tied to stable original source, never promoted by repeated refresh."
+  },
+  "handoff_full_series_review": {
+    "source_base_main": "a46dd16a32b1185fea0472b4cf1d0b5195a55548",
+    "reference": "P2-handoff-safe-source-text",
+    "previous_sha256": "fc693af6324c3b01f24c5757d1fb4ee37766bb24bff58961d62ee8079a5b8c06",
+    "sha256": "b0d60e5e6972aeb4b3e6e00e4baa48e5f002aa04e60af07b1ad999f8f61753f1",
+    "review": "The complete source/block validation and safe text publication remain unchanged. Full series adds all current open/recorded records, continuous display numbering and first-register selection; existing views and complete source fields remain. Actual software/native/merge acceptance stays separately evidenced."
   }
 }

@@ -1614,9 +1614,9 @@
     },
     {
       "path": "web/src/ai-project/handoff-view.js",
-      "sha256": "fc693af6324c3b01f24c5757d1fb4ee37766bb24bff58961d62ee8079a5b8c06",
+      "sha256": "b0d60e5e6972aeb4b3e6e00e4baa48e5f002aa04e60af07b1ad999f8f61753f1",
       "reviewed_functions": [],
-      "decision": "Read the complete static Handoff reader: full-source/block coverage validation, safe markup/text nodes, all five stages, compact keyboard/anchor controls, abort and resize cleanup. Actual rendered guide LF hash matched its source; 1040 authored composition was tested at1186/1440 with both sidebar modes. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged."
+      "decision": "Read the complete static Handoff reader: full-source/block coverage validation, safe markup/text nodes, all five stages, compact keyboard/anchor controls, abort and resize cleanup. Actual rendered guide LF hash matched its source; 1040 authored composition was tested at1186/1440 with both sidebar modes. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged. Full series follow-up: reviewed the bounded first-register/continuous-numbering change, checklist-only table styling and unchanged source records; main views, architecture and evidence limits remain unchanged."
     },
     {
       "path": "web/scripts/handoff.mjs",
@@ -2681,9 +2681,9 @@
     },
     {
       "path": "web/src/ai-project/handoff-view.css",
-      "sha256": "786f1833ff8ce7f0fbed8ea2b1dac1c76ba00194b81aa0c2a6c007d7d36ecef3",
+      "sha256": "85ee059d5e33f72875d81de9f0e50aaf16747d83eb72401cdd0cd7425dc0370c",
       "reviewed_functions": [],
-      "decision": "Reviewed bounded native Handoff source projection and presentation. Exact status/adoption/guide semantics remain; no case/model/policy/architecture or independent evidence promotion. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged."
+      "decision": "Reviewed bounded native Handoff source projection and presentation. Exact status/adoption/guide semantics remain; no case/model/policy/architecture or independent evidence promotion. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged. Full series follow-up: reviewed the bounded first-register/continuous-numbering change, checklist-only table styling and unchanged source records; main views, architecture and evidence limits remain unchanged."
     },
     {
       "path": "web/tests/documentation-navigation.test.js",
@@ -2705,9 +2705,9 @@
     },
     {
       "path": "web/tests/handoff-current-status.test.js",
-      "sha256": "f7553f34f759f05dbd1a4c71cba480d4d41b8e73d9414e2685cceee5cf3db9a7",
+      "sha256": "124004d47ab81650e7cff48a612a1f8b24ada568c1f08f7b02bee4c81a97de82",
       "reviewed_functions": [],
-      "decision": "Reviewed bounded native Handoff source projection and presentation. Exact status/adoption/guide semantics remain; no case/model/policy/architecture or independent evidence promotion. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged."
+      "decision": "Reviewed bounded native Handoff source projection and presentation. Exact status/adoption/guide semantics remain; no case/model/policy/architecture or independent evidence promotion. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged. Full series follow-up: reviewed the bounded first-register/continuous-numbering change, checklist-only table styling and unchanged source records; main views, architecture and evidence limits remain unchanged."
     },
     {
       "path": "docs/design/handoff-current-status-2026-12-07/REVIEW.json",
@@ -5135,5 +5135,28 @@
       }
     ],
     "review": "Preserved prior geometry, canonical proposal and role/method authority. A genuine packaged-demo clean-stop/immediate-restart failure is retained; SO_REUSEADDR and occupied-port checks repair it. Approved compact native Handoff retains every source field, all guide lines/22blocks/two commands, all7groups/17areas. Current master adds the two bounded completed items; all8remaining stay open. Generated Handoff assets were built before this review. Exact final software, native UI, merge, activation and delivered-install receipts remain separately required."
+  },
+  "handoff_full_series_followup": {
+    "source_base_main": "a46dd16a32b1185fea0472b4cf1d0b5195a55548",
+    "review": "docs/design/handoff-full-series-2026-12-07/REVIEW.json",
+    "previous_semantic_sha256": "c922f40eea19b6fa49dd51fe79491b7212838e058b93764f21161d0a0c10aaf8",
+    "sources_reviewed": [
+      {
+        "path": "web/src/ai-project/handoff-view.js",
+        "previous_sha256": "fc693af6324c3b01f24c5757d1fb4ee37766bb24bff58961d62ee8079a5b8c06",
+        "sha256": "b0d60e5e6972aeb4b3e6e00e4baa48e5f002aa04e60af07b1ad999f8f61753f1"
+      },
+      {
+        "path": "web/src/ai-project/handoff-view.css",
+        "previous_sha256": "786f1833ff8ce7f0fbed8ea2b1dac1c76ba00194b81aa0c2a6c007d7d36ecef3",
+        "sha256": "85ee059d5e33f72875d81de9f0e50aaf16747d83eb72401cdd0cd7425dc0370c"
+      },
+      {
+        "path": "web/tests/handoff-current-status.test.js",
+        "previous_sha256": "f7553f34f759f05dbd1a4c71cba480d4d41b8e73d9414e2685cceee5cf3db9a7",
+        "sha256": "124004d47ab81650e7cff48a612a1f8b24ada568c1f08f7b02bee4c81a97de82"
+      }
+    ],
+    "decision": "Keep the existing CRISP Handoff shell and four main views. The additive Full series register retains all14 recorded and8 open entries in continuous display order, all source text/evidence and existing filters. Source-record links select that full register. Current master, proposal, roles, frozen methods and map geometry remain unchanged. Exact software/native/merge/activation checks are separate."
   }
 }

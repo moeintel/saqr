@@ -1,0 +1,24 @@
+{
+  "recorded_date": "2026-12-07",
+  "approval": "Keep this design, but improve the checklist table and make Full series its first tab, showing all 22 items in one numbered list without losing any content.",
+  "previous_source": "a46dd16a32b1185fea0472b4cf1d0b5195a55548",
+  "before": "The current CRISP Handoff has four main views and five checklist registers, starting with Open records. Open and recorded work require separate registers.",
+  "after": "The same four main views remain. Full series is the first of six checklist registers and shows every current open and recorded item in one continuously numbered table. Existing filtered registers, complete source wording, evidence links, guide blocks and evidence limits remain.",
+  "source_order": "Existing open-work priority order, followed by the original recorded-work order. Numbers are display positions, not replacement source IDs or completion percentages.",
+  "current_source_counts": {"open": 8, "recorded": 14, "full_series": 22, "project_groups": 7, "delivery_areas": 17},
+  "required_synchronization": [
+    "Handoff renderer and checklist-only stylesheet rules",
+    "Focused complete-series, source-preservation and future-record tests",
+    "Exact Software Review source reference and generated report",
+    "Journey source review and generated manifest",
+    "Applicable software checks, actual desktop UI, merged-source and saved-state-preserving local activation evidence"
+  ],
+  "exclusions": [
+    "The three rejected whole-page design proposals",
+    "Existing main-view layout, branding and other application navigation",
+    "Canonical proposal, locked architecture, roles and frozen methods",
+    "Master checklist records, source permissions, cases, deadlines, usage and operating limits",
+    "Model/provider requests, supplier actions, deployment or PDF generation"
+  ],
+  "verification_boundary": "This receipt records the approved presentation scope. Exact software checks, actual native UI, merge and activation acceptance require their separate execution receipts. It establishes no independent AI quality or receiving-host acceptance."
+}
