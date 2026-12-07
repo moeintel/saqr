@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {handoffStatusProjection} from '../scripts/handoff.mjs';
-import {validateHandoffStatus,handoffPriorityRows,handoffStatusContent} from '../src/ai-project/handoff-view.js';
+import {validateHandoffStatus,handoffPriorityRows,handoffStatusContent,handoffOverviewContent,handoffActionsContent} from '../src/ai-project/handoff-view.js';
 const root=new URL('../../',import.meta.url),read=name=>readFileSync(new URL(name,root),'utf8');
 const selector=JSON.parse(read('docs/software-review/content.json'));
 const sourcePath=selector.payload.current_status_path,statusRaw=read(sourcePath),status=JSON.parse(statusRaw);
 const adoption=JSON.parse(read(sourcePath.replace(/status\.json$/,'ADOPTION.json')));
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const source={source_path:sourcePath,source_sha256:hash(statusRaw),selector_sha256:hash(read('docs/software-review/content.json'))};
-const current=()=>handoffStatusProjection(status,adoption,source);
+const presentation=JSON.parse(read('docs/handoff/reader-sections.json')).status_presentation;
+const current=()=>handoffStatusProjection(status,adoption,source,presentation);
 
 test('Handoff and Software Review retain the same complete adopted checklist and project coverage',()=>{
  const value=current();assert.equal(validateHandoffStatus(value),value);
@@ -25,10 +26,26 @@ test('a future reviewed change updates content/counts without another manually c
  const changed=structuredClone(status),old=changed.current_sprint.full_checklist.remaining.shift();
  changed.current_sprint.full_checklist.done.push({id:old.id,item:'Future reviewed repair',outcome:'New evidence remains literal.'});
  const updatedSource={...source,source_sha256:hash(JSON.stringify(changed))};
- const updated=handoffStatusProjection(changed,{...adoption,source_sha256:updatedSource.source_sha256},updatedSource);
+ const updated=handoffStatusProjection(changed,{...adoption,source_sha256:updatedSource.source_sha256},updatedSource,presentation);
  assert.equal(updated.done.length,current().done.length+1);assert.equal(updated.remaining.length,current().remaining.length-1);
  assert.equal(validateHandoffStatus(updated).done.at(-1).item,'Future reviewed repair');
+ assert.equal(updated.presentation,null,'An old plain summary must not be reused after source changes');
  assert.equal(current().remaining[0].id,old.id,'source fixture is not mutated');
+});
+
+test('plain-language copy requires exact source identity and currently remaining record references',()=>{
+ const good=current();assert.equal(good.presentation.source_sha256,good.source_sha256);
+ for(const change of [{...good.presentation,source_sha256:'0'.repeat(64)},{...good.presentation,repairs:[{...good.presentation.repairs[0],source_ids:['UNRECOGNIZED']}]}])assert.throws(()=>validateHandoffStatus({...good,presentation:change}),/summary/);
+});
+
+test('software repairs and submission checks remain separate and preserve their source links',()=>{
+ const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);}})};
+ const nodes=[];const walk=n=>{nodes.push(n);n.children?.forEach(walk);};walk(handoffActionsContent(owner,current()));
+ const headings=nodes.filter(n=>n.tag==='h3').map(n=>n.textContent);assert.deepEqual(headings,['Software fixes','Operating setup','Submission checks']);
+ assert.equal(nodes.filter(n=>n['data-handoff-action']).length,5);
+ assert.deepEqual(nodes.filter(n=>n['data-handoff-record-link']).map(n=>n['data-handoff-record-link']),['DEP-07','EVAL-01','DEP-05','DEP-05','EVAL-01']);
+ const newer={...current(),presentation:null};const fallback=[];const collect=n=>{fallback.push(n);n.children?.forEach(collect);};collect(handoffOverviewContent(owner,newer));
+ assert.ok(fallback.some(n=>n.textContent==='The reviewed source has changed'));assert.ok(!fallback.some(n=>n.textContent===current().presentation.headline));
 });
 
 test('unadopted or mismatched status cannot publish a current handoff claim',()=>{

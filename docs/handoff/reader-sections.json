@@ -124,5 +124,84 @@
         }
       ]
     }
-  ]
+  ],
+  "status_presentation": {
+    "schema_version": "handoff-presentation-v1",
+    "source_sha256": "04c166a1fe765bca9a76ec064db38f2410e887874ea5068717b52635ee46dff2",
+    "headline": "A checked local demo. Offer understanding still needs work.",
+    "intro": "Use the software demonstration with its stated limits. Fix the known offer-reading problems before claiming reliable understanding of unfamiliar offers.",
+    "verdicts": [
+      {
+        "title": "Software demonstration",
+        "stamp": "CHECKED LOCALLY",
+        "text": "Software checks and a fictional buying-decision demo are recorded on the preparer’s Mac. The professor’s Mac still needs its own run."
+      },
+      {
+        "title": "Offer understanding",
+        "stamp": "FIXES REMAIN",
+        "text": "Mixed PDFs can lose dimensions and critical notes. Clear expiry wording can still trigger an unnecessary question."
+      },
+      {
+        "title": "Full project",
+        "stamp": "EVIDENCE STILL OPEN",
+        "text": "Independent accuracy studies, target hosting/GPU operation and complete recovery/retention are still unfinished."
+      }
+    ],
+    "repairs": [
+      {
+        "id": "document-reading",
+        "source_ids": [
+          "DEP-07"
+        ],
+        "title": "Read mixed PDFs and drawings reliably",
+        "missing": "The mixed PDF reading missed printed dimensions and critical notes. A diameter reading is still noisy.",
+        "impact": "A measurement or condition may be absent from the buyer’s assessment.",
+        "next_action": "Keep every printed dimension and critical note visible as supported or uncertain. Find why the checker accepted a generic reading, then retest the original against explicit fallback."
+      },
+      {
+        "id": "validity",
+        "source_ids": [
+          "EVAL-01"
+        ],
+        "title": "Ask useful validity questions",
+        "missing": "A clear expiry date can still produce an unnecessary question because the cited passage covers too much of the page.",
+        "impact": "The buyer receives extra questions instead of a clear explanation of the actual open terms.",
+        "next_action": "Use the complete expiry clause and retain its conditions. Test the plain 2099 date alongside genuinely conditional expiry."
+      }
+    ],
+    "handover": [
+      {
+        "id": "receiving-mac",
+        "source_ids": [
+          "DEP-05"
+        ],
+        "title": "Run the delivered package on the professor’s Mac",
+        "missing": "A demonstration on the preparer’s Mac does not check the receiving machine.",
+        "impact": "Dependencies or browser differences could stop the demonstration.",
+        "next_action": "Use the delivered package’s doctor/start commands. Repeat the buying-decision and PDF fallback walkthrough on the receiving Mac."
+      },
+      {
+        "id": "quality-claim",
+        "source_ids": [
+          "EVAL-01"
+        ],
+        "title": "Describe the AI evidence honestly",
+        "missing": "Known authored examples and assistant audits do not establish independent accuracy or buying benefit.",
+        "impact": "A working software demonstration supports a narrower claim than reliable understanding of unfamiliar offers.",
+        "next_action": "Present it as checked development software. Complete genuine human/unseen testing against a competent library-only reader before claiming measured AI accuracy or buying value."
+      }
+    ],
+    "setup": [
+      {
+        "id": "image-capacity",
+        "source_ids": [
+          "DEP-05"
+        ],
+        "title": "Review normal image capacity",
+        "missing": "The exact tested image requests exceed the normal app’s preserved usage limits.",
+        "impact": "Those requests would be denied in the normal app, although they ran in the separately approved test workspace.",
+        "next_action": "Review complete request bounds, source permissions, case budget and capacity in Settings → Operations. Keep old usage and holds. Any limit change needs its own approved review."
+      }
+    ]
+  }
 }
