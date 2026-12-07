@@ -6,7 +6,7 @@ import {projectDocumentHash,projectDocumentSelection} from './project-document-n
 export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new URLSearchParams(location.hash.slice(1)),mountReview=mountSoftwareReview,mountHandoff=mountProfessorHandoff}={}) {
   const records={
     'software-review':{host:root.querySelector('[data-project-software-review]'),mount:mountReview,value:'overview'},
-    'professor-handoff':{host:root.querySelector('[data-project-professor-handoff]'),mount:mountHandoff,value:'install'},
+    'professor-handoff':{host:root.querySelector('[data-project-professor-handoff]'),mount:mountHandoff,value:'status'},
   };
   let active='',destroyed=false,epoch=0;
   function valueFor(id) {

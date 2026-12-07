@@ -41,6 +41,10 @@ test('the existing build preserves relative publication aliases and their origin
       mkdirSync(dirname(resolve(fixture,name)),{recursive:true});
       copyFileSync(new URL(name,root),resolve(fixture,name));
     }
+    const selectedStatus=JSON.parse(read('docs/software-review/content.json')).payload.current_status_path;
+    for(const name of ['docs/software-review/content.json',selectedStatus,selectedStatus.replace(/status\.json$/,'ADOPTION.json')]){
+      mkdirSync(dirname(resolve(fixture,name)),{recursive:true});copyFileSync(new URL(name,root),resolve(fixture,name));
+    }
     const published=JSON.parse(readFileSync(new URL('backend/src/saqr/api/documentation-files.json',root)));
     const aliases=Object.entries(published).filter(([name,target])=>name.startsWith('web/src/')&&name!==target);
     assert.ok(aliases.length);
@@ -53,6 +57,7 @@ test('the existing build preserves relative publication aliases and their origin
     execFileSync(process.execPath,[resolve(fixture,'web/scripts/build.mjs')]);
     for(const name of ['content.json','topic-icons.png'])assert.deepEqual(readFileSync(resolve(fixture,'web/dist/ai-project/assets/course-map',name)),readFileSync(new URL('web/src/ai-project/assets/course-map/'+name,root)),name+' reproducible publication');
     assert.deepEqual(readFileSync(resolve(fixture,'web/dist/ai-project/assets/handoff/content.json')),readFileSync(new URL('web/src/ai-project/assets/handoff/content.json',root)),'complete handoff projection reproducible');
+    assert.deepEqual(readFileSync(resolve(fixture,'web/dist/ai-project/assets/handoff/current-status.json')),readFileSync(new URL('web/src/ai-project/assets/handoff/current-status.json',root)),'current handoff status follows the selected adopted source');
     for(const [name,target] of aliases){
       const built=resolve(fixture,name.replace('web/src/','web/dist/'));
       assert.ok(lstatSync(built).isSymbolicLink(),name);

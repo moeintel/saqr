@@ -35,7 +35,8 @@ test('Fall document hashes preserve the exact topic/section and safe return dest
   assert.equal(projectDocumentSelection('software-review',new URLSearchParams(review.slice(1))),'d20-source & scope');
   const handoff=projectDocumentHash('professor-handoff','developer-checks');
   assert.equal(new URLSearchParams(handoff.slice(1)).get('section'),'developer-checks');
-  assert.equal(projectDocumentSelection('professor-handoff',new URLSearchParams(review.slice(1))),'install');
+  assert.equal(projectDocumentSelection('professor-handoff',new URLSearchParams(review.slice(1))),'status');
+  assert.equal(projectDocumentSelection('professor-handoff',new URLSearchParams('project=professor-handoff&section=install')),'install','earlier install links remain exact');
   assert.throws(()=>projectDocumentHash('external','https://example.com'),/Unknown/);
   assert.equal(new URL(projectEntryPath('https://example.com'),'http://saqr.local').searchParams.get('return'),'/?view=desk');
 });
@@ -118,11 +119,11 @@ test('a failed static mount offers an explicit retry without a hidden second req
 });
 
 test('handoff keyboard navigation is bounded and never changes a supplier or case selection',()=>{
-  const ids=['install','demonstrate','ai-setup','evidence','developer-checks'];
-  assert.deepEqual(handoffSectionNavigation(ids,'ai-setup'),{index:2,previous:'demonstrate',next:'evidence'});
-  assert.equal(handoffSectionTarget(ids,'install','ArrowLeft'),null);
+  const ids=['status','install','demonstrate','ai-setup','evidence','developer-checks'];
+  assert.deepEqual(handoffSectionNavigation(ids,'ai-setup'),{index:3,previous:'demonstrate',next:'evidence'});
+  assert.equal(handoffSectionTarget(ids,'status','ArrowLeft'),null);
   assert.equal(handoffSectionTarget(ids,'developer-checks','ArrowRight'),null);
-  assert.equal(handoffSectionTarget(ids,'ai-setup','Home'),'install');
+  assert.equal(handoffSectionTarget(ids,'ai-setup','Home'),'status');
   assert.equal(handoffSectionTarget(ids,'ai-setup','End'),'developer-checks');
   assert.equal(handoffSectionTarget(ids,'ai-setup','ArrowRight'),'evidence');
   assert.equal(handoffSectionTarget(ids,'ai-setup','Enter'),null);
