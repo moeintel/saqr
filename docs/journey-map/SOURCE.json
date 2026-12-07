@@ -44,7 +44,7 @@
   },
   "semantic_review": {
     "path": "docs/journey-map/SEMANTIC_REVIEW.json",
-    "sha256": "ca21bd8cd058c091bf54dde19b7a4043f6b7203d91d9b7399fb88a524ffa8d7a"
+    "sha256": "0994a3129874ff0be3a4e46c138545a85f35283887455742a23f876453c0dc7b"
   },
   "predecessor": "docs/history/journey-map/2026-11-03/EDITION.json",
   "historical_master_crosswalk": {
@@ -108,19 +108,19 @@
     "backend/src/saqr/integrations/mailbox/smtp_imap.py": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
     "backend/src/saqr/integrations/search/market_feed.py": "4ba5796fc87d989c5af5e509f7551cb3f9238d6471a43a8b40f7a7ba2cced090",
     "backend/src/saqr/language/engagement.py": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e",
-    "backend/src/saqr/language/extraction/commercial.py": "21435d9be5a217174c0d86f1a9c50089912ddac7836a173c0eae62eb4d7bcd93",
-    "backend/src/saqr/language/extraction/commercial_images.py": "ebcbe0edde94b4b005e142faba0fc955b0f4d7aada846da8885a3ea8f278b428",
-    "backend/src/saqr/language/extraction/offer_selection.py": "9d69de29e262aa15db909dc84700f64d19468e8c94ad1cefbf93d2b4ae811b01",
+    "backend/src/saqr/language/extraction/commercial.py": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
+    "backend/src/saqr/language/extraction/commercial_images.py": "3418595796fc9445107160ed6feac743286d3d550b57cb721cd897686f62489a",
+    "backend/src/saqr/language/extraction/offer_selection.py": "32915384825a55280b85a05f12376d1106916f6f3716d7a2448a8a6dec3597bc",
     "backend/src/saqr/language/extraction/price_tables.py": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
     "backend/src/saqr/language/extraction/reply.py": "9c4d264898689d8b412a730cc67c25317c19e2a7313d07af08c2a4bde3d3239d",
     "backend/src/saqr/language/matching/facts.py": "d70e42caa6ce01e33241abcc0a23dd699bfe584d7371278b2a715ea3442bf827",
     "backend/src/saqr/model_service/images.py": "e0ab480bbf84ee371abe0dea2cada6061e600ab8a662286349a8e2d2037811d8",
     "backend/src/saqr/model_service/local_workspace.py": "d93455fe8ba7b03f400b809027cd8d9b9b0208765ef5a1c0cc568482f2efa3e8",
-    "backend/src/saqr/model_service/providers/openai.py": "98ec354b2eeba60b11bb16315e97d3d48c0e56db7e1ab9019b10a371b410d107",
+    "backend/src/saqr/model_service/providers/openai.py": "abd1a4edd7497bddcaab50c8cb18220d861599cad2d654d4ed4ad53e0b784719",
     "backend/src/saqr/model_service/providers/openai_compatible.py": "70db09a079a39871718427d0fe7033ed1d99ae65c3e04d87c39e06f43777e645",
     "backend/src/saqr/model_service/readiness.py": "7cb718e69be3c6f6c90f8096d19ff3afa5c0efb0acf8370319d011f10628f670",
     "backend/src/saqr/model_service/reranking.py": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
-    "backend/src/saqr/model_service/service.py": "279f87f741916c6291405ea56dbe244a966eeddaf976f9aec72dbad15fa693ca",
+    "backend/src/saqr/model_service/service.py": "340f8213e5f0a0e9b32588f99bdb2c7021c30b6b5108cee6536abdcb4d332b78",
     "backend/src/saqr/storage/database.py": "9d0fb1c34af8361b9f3e0ca9426924326164a3418aaad34923ebf96bb6f1d4dc",
     "backend/src/saqr/storage/directory.py": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
     "backend/src/saqr/storage/document_coverage.py": "09c7608f7af43a3bc4419727f6a266d1fcc50f1ba230556e7517935135b29a91",
@@ -135,7 +135,7 @@
     "backend/src/saqr/storage/working_brief.py": "021f7e824c35e2dd88f3da30255e635e5545c563e41a1442adb5f310c6aae0c8",
     "backend/src/saqr/worker.py": "f62f3ebab1749acc4b867f10a0a785d3d2ef7758eef5c2debf89cbb78f40d8da",
     "backend/src/saqr/workflows/action_readiness.py": "ccc312225b3189823fe7dfd66019e5df37754cdb642d48c4e78651c49d3aff53",
-    "backend/src/saqr/workflows/agent_documents.py": "e0f73f3a4d89f9ff1ec5387affe195d164e183f5a3538dd7d7def4644b6c0919",
+    "backend/src/saqr/workflows/agent_documents.py": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
     "backend/src/saqr/workflows/case_flow.py": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
     "backend/src/saqr/workflows/coordination.py": "ee7dbc4cd0f098e355b341c4c457327e645582ad92fc3fc7eb02d36d4cdc5b68",
     "backend/src/saqr/workflows/coordination_acc.py": "76f11c8158b4a97c8728c2b3ed1e26485084ed4e507925f4a80ca7121839253e",
@@ -266,6 +266,6 @@
     "styles.css": "575d6921112adad69f6579a57cf5e38475a0a5f7c1b07248fccf2fd71088401f",
     "journey.js": "1f278a1c14e8025b4a765e084438fd0154c603ec926b4f2e5efdbd3bf89e5330",
     "README.md": "1079f46a5d1e8f1fd4610c7933212b813c513b54469315e75c2b90966719ed7b",
-    "SEMANTIC_REVIEW.json": "ca21bd8cd058c091bf54dde19b7a4043f6b7203d91d9b7399fb88a524ffa8d7a"
+    "SEMANTIC_REVIEW.json": "0994a3129874ff0be3a4e46c138545a85f35283887455742a23f876453c0dc7b"
   }
 }

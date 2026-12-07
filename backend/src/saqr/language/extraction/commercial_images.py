@@ -4,8 +4,8 @@ from pydantic import Field
 from .offer_selection import Selection, OfferSelection, PriceSelection
 from .commercial import CommercialQuestionsWithheld
 
-IMAGE_VERSION='commercial-source-selection-v2-images'
-IMAGE_REVIEW_VERSION='commercial-review-verification-v2-images'
+IMAGE_VERSION='commercial-source-selection-v4-image-question-sources'
+IMAGE_REVIEW_VERSION='commercial-review-verification-v4-image-match'
 IMAGE_HOLD='Selected original images require manual review. Pixel-only readings are not verified prices, requirements or satisfied prerequisites.'
 
 
@@ -27,6 +27,15 @@ class VisualFinding(Selection):
     image: int = Field(strict=True,ge=0,le=3)
     readability: Literal['readable','partial','unreadable']
     observations: list[VisualObservation] = Field(max_length=8)
+
+
+class ImageReviewVerdict(Selection):
+    """Support and coverage are separate checks; neither establishes truth."""
+    text_support: Literal['supported','unsupported','contradicted','unclear']
+    materiality: Literal['material','redundant','unclear']
+    image_match: Literal['same_image','unclear']
+    coverage: Literal['complete','incomplete','unclear']
+    missing_details: list[str] = Field(max_length=16)
 
 
 class ImageOfferSelection(OfferSelection):

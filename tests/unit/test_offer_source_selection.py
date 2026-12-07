@@ -52,6 +52,50 @@ def test_insurance_limit_is_preserved_but_real_premium_cannot_disappear():
     with pytest.raises(ValueError):assemble(raw,pages,refs)
 
 
+@pytest.mark.parametrize('expiry,status', [
+    ('Valid until 2099-12-31 UTC.', 'valid'),
+    ('Valid until 2099-12-31 UTC unless the specification changes.', 'unresolved'),
+    ('Valid until 2099-12-31 UTC. Valid until 2098-12-31 UTC.', 'unresolved'),
+])
+def test_background_context_cannot_replace_the_complete_classified_validity_clause(expiry,status):
+    background='Public liability insurance limit AED 5000000.'
+    pages,refs,raw=data(TEXT.replace('Valid until 2099-12-31 UTC.',expiry)+'\n'+background)
+    original=deepcopy(pages)
+    result=assemble(raw,pages,refs)
+    assessment=analyse_offer(result,source_context={})
+    assert assessment['validity']['status']==status
+    assert ('Please confirm the quotation validity and expiry.' in assessment['questions'])==(status!='valid')
+    assert any(background in c.text for c in result.conditions)
+    assert not any(background in c.text and 'Valid until' in c.text for c in result.conditions)
+    assert result.lines[0].quoted_total=='200' and result.quoted_grand_total=='220'
+    assert assessment['commercial_action']=='HOLD' and pages==original
+
+
+@pytest.mark.parametrize('expiry,status', [
+    ('Valid until 2099-12-31 UTC.', 'valid'),
+    ('Valid until 2099-12-31 UTC unless the specification changes.', 'unresolved'),
+])
+def test_selected_range_of_independent_native_terms_does_not_relabel_scope_as_expiry(expiry,status):
+    text=TEXT.replace('Valid until 2099-12-31 UTC.',expiry)+'\nDelivery requires site-access confirmation; responsibility is not assigned here.'
+    pages,refs,raw=data(text)
+    raw['conditions']=[{'first':6,'last':len(refs)-1}]
+    result=assemble(raw,pages,refs);assessment=analyse_offer(result,source_context={})
+    assert assessment['validity']['status']==status
+    assert ('Please confirm the quotation validity and expiry.' in assessment['questions'])==(status!='valid')
+    assert any('Installation excluded.' in c.text for c in result.conditions)
+    assert any('responsibility is not assigned here.' in c.text for c in result.conditions)
+    assert assessment['commercial_action']=='HOLD'
+
+
+def test_model_selected_dependent_continuation_is_kept_with_its_expiry():
+    pages,refs,raw=data(TEXT+'\nUnless delivery availability changes.')
+    raw['conditions']=[{'first':6,'last':len(refs)-1}]
+    result=assemble(raw,pages,refs);assessment=analyse_offer(result,source_context={})
+    assert assessment['validity']['status']=='unresolved'
+    assert 'Please confirm the quotation validity and expiry.' in assessment['questions']
+    assert any('Valid until' in c.text and 'Unless delivery availability changes.' in c.text for c in result.conditions)
+
+
 def test_section_subtotals_and_conditional_discount_never_become_whole_offer_price():
     text='Furniture AED 200\nSubtotal AED 200\nOther subtotal AED 150\nPrompt payment offer AED 300\nTax not stated.'
     pages=[{'page':1,'text':text,'rows':[]}];refs=catalogue(pages)
@@ -151,3 +195,37 @@ def test_model_selected_heading_never_renames_the_priced_item():
     pages,refs,raw=data();raw['lines'][0]['description_source']=0
     result=assemble(raw,pages,refs)
     assert result.lines[0].description==TEXT.splitlines()[1]
+
+
+def test_image_question_schema_excludes_ambiguous_OCR_without_removing_full_context(monkeypatch):
+    import json
+    from integration.test_commercial_image_inputs import image_request
+    from saqr.language.extraction import offer_selection as selection
+    from saqr.language.extraction.commercial import question_citation_eligible
+    from saqr.model_service import service
+    pages=[{'page':1,'text':'Delivery deadline needs clarification.','rows':[]},
+           {'page':2,'text':'Drawing diameter has competing OCR readings.','rows':[],
+            'reading':{'method':'local_ocr','alternate_readings':[{'text':'ambiguous symbol'}]}}]
+    before=deepcopy(pages)
+    class Captured(Exception):pass
+    class Probe:
+        def complete(self,request,**kwargs):self.request=request;raise Captured()
+    probe=Probe();monkeypatch.setattr(service,'accounted_model',lambda *args:probe)
+    with pytest.raises(Captured):selection.extract(probe,pages,'case_authored',repository=None,
+        operation_key='authored-first-request',images=image_request().images)
+    request=probe.request;packet=json.loads(request.prompt.rsplit('\n',1)[1])
+    assert packet['source_pages']==pages==before
+    assert len(packet['source_refs'])==2 and packet['eligible_question_source_ids']==[0]
+    assert request.response_schema['$defs']['QuestionSelection']['properties']['source']['enum']==[0]
+    assert question_citation_eligible(pages[0]) and not question_citation_eligible(pages[1])
+    assert 'cannot supply an exact question citation' in request.prompt
+
+
+def test_no_eligible_question_source_forces_empty_batch_and_never_changes_financial_bounds():
+    from saqr.language.extraction.commercial_images import ImageOfferSelection
+    refs=catalogue([{'page':1,'text':'Authored source block.','rows':[]}])
+    schema=selection_schema(refs,ImageOfferSelection.model_json_schema(),question_sources=[])
+    assert schema['properties']['observations']['maxItems']==0
+    assert schema['$defs']['PriceSelection']['properties']['source']['maximum']==0
+    with pytest.raises(ValueError):selection_schema(refs,question_sources=[True])
+    with pytest.raises(ValueError):selection_schema(refs,question_sources=[1])

@@ -64,7 +64,7 @@ def catalogue(pages):
     return refs
 
 
-def selection_schema(refs, schema=None):
+def selection_schema(refs, schema=None, *, question_sources=None):
     schema=schema or OfferSelection.model_json_schema()
     # Integer positions name existing native blocks; never arbitrary supplier IDs.
     def bound(node,key=''):
@@ -75,6 +75,13 @@ def selection_schema(refs, schema=None):
         elif isinstance(node,list):
             for value in node:bound(value,key)
     bound(schema)
+    if question_sources is not None:
+        if any(type(i) is not int or not 0<=i<len(refs) for i in question_sources):
+            raise ValueError('Question citations must name exact eligible native blocks')
+        if question_sources:
+            schema['$defs']['QuestionSelection']['properties']['source']['enum']=list(question_sources)
+        else:
+            schema['properties']['observations']['maxItems']=0
     return schema
 
 
@@ -82,7 +89,8 @@ def assemble(raw,pages,refs,*,selection_type=OfferSelection,preserve_native_tabl
     from saqr.contracts.commercial import CommercialOffer, OfferLine, stated_condition_kinds, CommercialObservation
     from saqr.language.matching.facts import line_units, unit_name
     from .commercial import (extract_table_offer, compact, validate_sources, NUMBER_PATTERN, currency_pattern,
-        _pack_unknown_conditions, point_charge_source, financial_background, identifier_slots, price_field_text, _retain_source_context)
+        _pack_unknown_conditions, point_charge_source, financial_background, identifier_slots, price_field_text, _retain_source_context,
+        source_blocks)
     selected=selection_type.model_validate(raw)
     lookup={p['page']:p['text'] for p in pages}
     def ref(index):
@@ -115,6 +123,17 @@ def assemble(raw,pages,refs,*,selection_type=OfferSelection,preserve_native_tabl
     def condition(source):
         text=source['excerpt'];key=compact(text)
         if any(page==source['page'] and key in existing for page,existing in seen):return
+        blocks=source_blocks(text)
+        # A model range can select several already-retained independent terms.
+        # Keep their native boundaries instead of relabelling scope/delivery as
+        # part of expiry. Unknown text or a dependent continuation stays whole.
+        independent={'validity','exclusion','delivery'}
+        retained={(c['source']['page'],compact(c['text'])) for c in conditions
+                  if c['kind'] in independent and stated_condition_kinds(c['text'])<=independent}
+        continuation=re.compile(r'^\s*(?:[-*•]\s*)?(?:if|unless|provided|subject|only|except|however|otherwise|but|and)\b',re.I)
+        if (len(blocks)>1 and all((source['page'],compact(block)) in retained for block in blocks)
+                and not any(continuation.match(block) for block in blocks[1:])):
+            return
         kinds=stated_condition_kinds(text)
         kind=next((k for k in ['validity','advance','exclusion','cancellation','ownership','delivery','availability','start'] if k in kinds),'other')
         percent=re.search(r'(\d+(?:\.\d+)?)\s*%',text)
@@ -125,26 +144,10 @@ def assemble(raw,pages,refs,*,selection_type=OfferSelection,preserve_native_tabl
             and c.get('percent')==(percent[1] if percent else None))]
         conditions.append({'kind':kind,'text':text,'source':source,'percent':percent[1] if percent else None})
         seen.clear();seen.update((c['source']['page'],compact(c['text'])) for c in conditions)
-    # Background financial prose (insurance limits, illustrations, legal price
-    # references) is retained in complete source frames, not invented products.
+    # The final literal-context pass retains financial background too. A
+    # whole-page background frame must not replace a classified expiry clause.
     background_pages={r['page'] for r in refs if financial_background(passage(r['id'])['excerpt'])}
-    frames=[]
-    for page in pages:
-        if page['page'] not in background_pages:continue
-        blocks=[r for r in refs if r['page']==page['page']]
-        start=end=None
-        for r in blocks:
-            if r['end']-r['start']>4000:raise ValueError('A complete source clause exceeds the native condition bound')
-            if start is not None and r['end']-start>4000:
-                frames.append({'page':page['page'],'excerpt':page['text'][start:end]});start=None
-            if start is None:start=r['start']
-            end=r['end']
-        if start is not None:frames.append({'page':page['page'],'excerpt':page['text'][start:end]})
-    conditions[:]=[c for c in conditions if not (c['kind']=='other' and c.get('percent') is None
-        and any(c['source']['page']==f['page'] and c['source']['excerpt'] in f['excerpt'] for f in frames))]
-    seen.clear();seen.update((c['source']['page'],compact(c['text'])) for c in conditions)
-    for frame in frames:condition(frame)
-    if frames:base['unresolved'].append('Financial background and qualification text is retained for review; it is not a quoted payable line or total.')
+    if background_pages:base['unresolved'].append('Financial background and qualification text is retained for review; it is not a quoted payable line or total.')
     # Preserve governing clauses natively, whether or not the model selected them.
     for r in refs:
         src=passage(r['id']);text=src['excerpt']
@@ -320,11 +323,25 @@ def extract(model,pages,case_id,*,repository,operation_key,retry_of=None,respons
             'never transcribe pixel-only amounts or dimensions into financial facts or text citations. '
             'Report each image exactly once in visual_findings, selecting its zero-based image index. '
             'Report readable, partial or unreadable honestly. Keep complete conditional/alternative wording. '
+            'Inventory all material visible identifiers/revisions, dimensions and units, diameter symbols, hole counts/centres, '
+            'thicknesses, tolerances and critical notes. Preserve BEFORE/ONLY IF/UNLESS and responsibility disclaimers together. '
+            'Group related dimensions within an observation rather than omitting them. Identify any unreadable or ambiguous '
+            'symbol/value explicitly; do not silently choose an OCR alternative or summarize a detailed drawing generically. '
             'Visual observations and visible_text are provisional model readings, not exact native quotations. '
             'Do not infer item association, responsibility, compliance or satisfaction from proximity or a drawing. '
             'Do not propose supplier questions from unverified visual readings. Empty observations are allowed; '
             'never invent observations to fill the list. A blank/text-free original may have zero financial lines.\n')
-    schema=selection_schema(refs,selection_type.model_json_schema())
+    question_sources=None
+    if images:
+        from .commercial import question_citation_eligible
+        eligible_pages={page['page'] for page in pages if question_citation_eligible(page)}
+        question_sources=[ref['id'] for ref in refs if ref['page'] in eligible_pages]
+        inputs['eligible_question_source_ids']=question_sources
+        instruction += ('Question citations may select ONLY eligible_question_source_ids. '
+            'Pages with unresolved OCR alternatives remain in the complete context and images, but cannot supply an exact question citation. '
+            'Do not infer absent information from citation ineligibility. Keep their visual readings provisional; '
+            'return no supplier question when no eligible complete source supports its premises.\n')
+    schema=selection_schema(refs,selection_type.model_json_schema(),question_sources=question_sources)
     if images:
         schema['$defs']['VisualFinding']['properties']['image']['maximum']=len(images)-1
         schema['properties']['visual_findings'].update(minItems=len(images),maxItems=len(images))

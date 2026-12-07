@@ -69,7 +69,7 @@ def offline_transport(monkeypatch, provider, *, during_read=None, during_send=No
                                       'visible_text': None}]}]}
         else:
             keys = schema['properties']['items']['properties']
-            content = {'items': {key: dict(PASS) for key in keys}}
+            content = {'items': {key: ({'text_support':'supported','materiality':'material','image_match':'same_image','coverage':'complete','missing_details':[]} if key.startswith('image') else dict(PASS)) for key in keys}}
         observed.setdefault('contents', []).append(content)
         return Reply(json.dumps({'id': 'authored-image-response', 'model': 'offline-revision',
             'usage': {'prompt_tokens': 13, 'completion_tokens': 7, 'total_tokens': 20},

@@ -72,7 +72,9 @@ def get_analysis(repository, case_id, analysis_id):
                 if current_images != row['body']['visual_review']['images']:
                     raise ValueError('The original image representation changed')
                 if row['body']['visual_review']['status'] != 'not_read':
-                    if (reading.get('version') != 'commercial-review-verification-v2-images'
+                    from saqr.language.extraction.commercial_images import IMAGE_VERSION, IMAGE_REVIEW_VERSION
+                    if (row['model'].get('prompt_version') != IMAGE_VERSION
+                            or reading.get('version') != IMAGE_REVIEW_VERSION
                             or reading.get('visual_findings_sha256') != json_digest(row['body']['visual_review']['readings'])
                             or reading.get('image_inputs_sha256') != json_digest(current_images)):
                         raise ValueError('The complete original image review binding changed')

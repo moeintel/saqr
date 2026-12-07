@@ -139,7 +139,7 @@ class OpenAIProvider(OpenAICompatibleProvider):
         if request.images:
             from saqr.model_service.images import image_content
             if request.task != 'commercial_extraction' or request.prompt_version not in {
-                    'commercial-source-selection-v2-images', 'commercial-review-verification-v2-images'}:
+                    'commercial-source-selection-v4-image-question-sources', 'commercial-review-verification-v4-image-match'}:
                 raise ModelUnavailable('Image input belongs to the bounded commercial review only', attribution={'not_sent':True})
             body['messages'][1]['content'] = image_content(request.prompt, request.images)
         from saqr.workflows.goal_first import SHORT_BRIEF_VERSIONS
@@ -148,7 +148,7 @@ class OpenAIProvider(OpenAICompatibleProvider):
         research_intake = self._research_intake_schema_request(request)
         research_review = request.task == 'research_review' and request.prompt_version in KEYED_RESEARCH_REVIEW_VERSIONS
         research_draft = request.task == 'research_plan' and request.prompt_version in FLAT_RESEARCH_DRAFT_VERSIONS
-        commercial_selection = request.task=='commercial_extraction' and request.prompt_version in {'commercial-source-selection-v1', 'commercial-source-selection-v2-images'}
+        commercial_selection = request.task=='commercial_extraction' and request.prompt_version in {'commercial-source-selection-v1', 'commercial-source-selection-v4-image-question-sources'}
         reply_selection = request.task=='clarification' and request.prompt_version in {
             'reply-understanding-v1-source-selection', 'reply-understanding-v2-buyer-context',
             'reply-understanding-v3-buyer-requests', 'reply-understanding-v4-prerequisites'}

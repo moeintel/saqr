@@ -84,49 +84,49 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "predecessor_sha256": "4488e0f00fd0de04823a56c0e260a711e8dfa95e681785006336406ae5b1621c",
       "merged_baseline_sha256": "e6b26e31fd41303e4794744b368631aa7da687f09e463641ca8f280cd3beb3c8",
-      "successor_source_sha256": "21435d9be5a217174c0d86f1a9c50089912ddac7836a173c0eae62eb4d7bcd93",
+      "successor_source_sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
       "reviewed_functions": [
         {
           "function": "price_applicability_issues",
-          "line": 251,
+          "line": 278,
           "pre_v6_line": 225,
           "pre_direct_images_line": 233
         },
         {
           "function": "validate_sources",
-          "line": 686,
+          "line": 713,
           "pre_v6_line": 661,
           "pre_direct_images_line": 668
         },
         {
           "function": "extract_offer",
-          "line": 807,
+          "line": 834,
           "pre_v6_line": 782,
           "pre_direct_images_line": 789
         },
         {
           "function": "fixed_charge_amounts",
-          "line": 495,
+          "line": 522,
           "pre_v6_line": 470,
           "pre_direct_images_line": 477
         },
         {
           "function": "question_review_request",
-          "line": 42
+          "line": 48
         },
         {
           "function": "_verify_question_batch",
-          "line": 86,
+          "line": 107,
           "pre_direct_images_line": 75
         },
         {
           "function": "obsolete_commercial_review",
-          "line": 153,
+          "line": 180,
           "pre_direct_images_line": 135
         },
         {
           "function": "complete_charge_source",
-          "line": 243,
+          "line": 270,
           "pre_direct_images_line": 225
         }
       ],
@@ -162,7 +162,7 @@
       "path": "backend/src/saqr/model_service/service.py",
       "predecessor_sha256": "e4f3617a19e7169993fe38dc98a62c4442f77632e25f0b97565b136aee74aaa5",
       "merged_baseline_sha256": "c994055c362d984ea032f4c0564d2fe61df229f014b0dfba191cdef5d6fbee5b",
-      "successor_source_sha256": "279f87f741916c6291405ea56dbe244a966eeddaf976f9aec72dbad15fa693ca",
+      "successor_source_sha256": "340f8213e5f0a0e9b32588f99bdb2c7021c30b6b5108cee6536abdcb4d332b78",
       "reviewed_functions": [
         {
           "function": "model_cost_aed",
@@ -1779,7 +1779,7 @@
     },
     {
       "path": "backend/src/saqr/workflows/agent_documents.py",
-      "sha256": "e0f73f3a4d89f9ff1ec5387affe195d164e183f5a3538dd7d7def4644b6c0919",
+      "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
       "reviewed_functions": [
         {
           "function": "get_analysis_diagnostic",
@@ -1791,27 +1791,27 @@
         },
         {
           "function": "_reserve_analysis_request",
-          "line": 91,
+          "line": 93,
           "pre_direct_images_line": 81
         },
         {
           "function": "analyse_document",
-          "line": 117,
+          "line": 119,
           "pre_direct_images_line": 107
         },
         {
           "function": "retain_response",
-          "line": 168,
+          "line": 170,
           "pre_direct_images_line": 153
         },
         {
           "function": "_record_model_call",
-          "line": 362,
+          "line": 364,
           "pre_direct_images_line": 338
         },
         {
           "function": "require_original_permits",
-          "line": 303,
+          "line": 305,
           "pre_direct_images_line": 280
         }
       ],
@@ -2275,7 +2275,7 @@
     },
     {
       "path": "backend/src/saqr/model_service/providers/openai.py",
-      "sha256": "98ec354b2eeba60b11bb16315e97d3d48c0e56db7e1ab9019b10a371b410d107",
+      "sha256": "abd1a4edd7497bddcaab50c8cb18220d861599cad2d654d4ed4ad53e0b784719",
       "reviewed_functions": [],
       "decision": "Reviewed current bounded recovery/request correlation/advisory geometry or exact current v4 source projection. No new role/provider route, live work, financial approval, general vision, independent quality or target acceptance.",
       "pre_direct_images_source_sha256": "2a3ab95c3c2ed1693b5d716de3c2afe14d8db1063ed902e339e44e3e0cfe4546",
@@ -2530,15 +2530,15 @@
     },
     {
       "path": "backend/src/saqr/language/extraction/commercial_images.py",
-      "sha256": "ebcbe0edde94b4b005e142faba0fc955b0f4d7aada846da8885a3ea8f278b428",
+      "sha256": "3418595796fc9445107160ed6feac743286d3d550b57cb721cd897686f62489a",
       "reviewed_functions": [
         {
           "function": "visual_result",
-          "line": 37
+          "line": 46
         },
         {
           "function": "extract_image_offer",
-          "line": 49
+          "line": 58
         }
       ],
       "decision": "Every selected image receives one distinct advisory reading and a separate same-pixel automatic batch check. Readability and item association remain explicit/unverified; no pixel transcription becomes exact native text, price, requirements or satisfied prerequisite. Manual image HOLD is mandatory; rejected/unavailable stages retain accounting without automatic retry.",
@@ -2546,7 +2546,7 @@
     },
     {
       "path": "backend/src/saqr/language/extraction/offer_selection.py",
-      "sha256": "9d69de29e262aa15db909dc84700f64d19468e8c94ad1cefbf93d2b4ae811b01",
+      "sha256": "32915384825a55280b85a05f12376d1106916f6f3716d7a2448a8a6dec3597bc",
       "reviewed_functions": [
         {
           "function": "selection_schema",
@@ -2554,11 +2554,11 @@
         },
         {
           "function": "assemble",
-          "line": 81
+          "line": 88
         },
         {
           "function": "extract",
-          "line": 276
+          "line": 279
         }
       ],
       "decision": "The image branch separates provisional visual readings from exact native text block/number selections. Existing native table financial facts cannot be replaced by the model; blank visual sources have no fabricated financial lines. Current time/table context remain; image failures never silently become text-only fallback.",
@@ -2881,7 +2881,7 @@
     "sources": [
       {
         "path": "backend/src/saqr/language/extraction/commercial.py",
-        "sha256": "21435d9be5a217174c0d86f1a9c50089912ddac7836a173c0eae62eb4d7bcd93",
+        "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
         "previous_reviewed_sha256": [
           "7e985c86bb8442de419a54b1fd7bbb4d7663193c2f06da908530847b150c92cf"
         ],
@@ -2907,7 +2907,7 @@
       },
       {
         "path": "backend/src/saqr/language/extraction/offer_selection.py",
-        "sha256": "9d69de29e262aa15db909dc84700f64d19468e8c94ad1cefbf93d2b4ae811b01",
+        "sha256": "32915384825a55280b85a05f12376d1106916f6f3716d7a2448a8a6dec3597bc",
         "pre_direct_images_sha256": "76b7f75ebe9671fd82f9ddbe04ae4cbb25d1e4191d46d82d4eedc012eb783519"
       },
       {
@@ -2924,7 +2924,7 @@
       },
       {
         "path": "backend/src/saqr/model_service/service.py",
-        "sha256": "279f87f741916c6291405ea56dbe244a966eeddaf976f9aec72dbad15fa693ca",
+        "sha256": "340f8213e5f0a0e9b32588f99bdb2c7021c30b6b5108cee6536abdcb4d332b78",
         "pre_recovery_sha256": "e38fe57bb49401a52e8b9e5fff281d1e3e004130666df82e06675987949407bf",
         "pre_direct_images_sha256": "7fd1df97660d5b9f11ead29c0c8b68e2e44117e52dfb01795399008e6fa97ce7"
       },
@@ -2938,7 +2938,7 @@
       },
       {
         "path": "backend/src/saqr/workflows/agent_documents.py",
-        "sha256": "e0f73f3a4d89f9ff1ec5387affe195d164e183f5a3538dd7d7def4644b6c0919",
+        "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
         "previous_reviewed_sha256": [
           "5512a14064bbb7678d5f7fa37ffe5818f83fb085534f7adfd6e02610339e973d"
         ],
@@ -3002,7 +3002,7 @@
       },
       {
         "path": "backend/src/saqr/language/extraction/commercial.py",
-        "sha256": "21435d9be5a217174c0d86f1a9c50089912ddac7836a173c0eae62eb4d7bcd93",
+        "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
         "previous_reviewed_sha256": [
           "7e985c86bb8442de419a54b1fd7bbb4d7663193c2f06da908530847b150c92cf"
         ],
@@ -4826,5 +4826,54 @@
       }
     ],
     "scope": "Presentation only: immediate repairs, setup, submission checks and full programme separated; same locked architecture and source authority."
+  },
+  "image_coverage_validity_followup": {
+    "source_base_main": "88da52d3ef9dd3d24af9741bbca73c57cbf6e2a8",
+    "previous_review_sha256": "ca21bd8cd058c091bf54dde19b7a4043f6b7203d91d9b7399fb88a524ffa8d7a",
+    "changes": [
+      {
+        "path": "backend/src/saqr/language/extraction/commercial.py",
+        "previous_sha256": "21435d9be5a217174c0d86f1a9c50089912ddac7836a173c0eae62eb4d7bcd93",
+        "sha256": "f19e8dc12036dd5165568d326d3538a77fc0bcd5c4a479b106e754505333fdbf"
+      },
+      {
+        "path": "backend/src/saqr/model_service/service.py",
+        "previous_sha256": "279f87f741916c6291405ea56dbe244a966eeddaf976f9aec72dbad15fa693ca",
+        "sha256": "19728633c2e752adf214e9d8aea2884f178085df95e1eb6197034d7485319d86"
+      },
+      {
+        "path": "backend/src/saqr/workflows/agent_documents.py",
+        "previous_sha256": "e0f73f3a4d89f9ff1ec5387affe195d164e183f5a3538dd7d7def4644b6c0919",
+        "sha256": "595972854c985d377b34ce6706ce3067117f37968fbefe1c11a858a99174d8a9"
+      },
+      {
+        "path": "backend/src/saqr/model_service/providers/openai.py",
+        "previous_sha256": "98ec354b2eeba60b11bb16315e97d3d48c0e56db7e1ab9019b10a371b410d107",
+        "sha256": "295482befc8e4d99af2911a40df1d0eadab68122820539e3ac742f255f5ca6f6"
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/commercial_images.py",
+        "previous_sha256": "ebcbe0edde94b4b005e142faba0fc955b0f4d7aada846da8885a3ea8f278b428",
+        "sha256": "07a80896954c5afcffaf32a1db1786547ca90ac9fcde5aa460876bd318e283db"
+      },
+      {
+        "path": "backend/src/saqr/language/extraction/offer_selection.py",
+        "previous_sha256": "9d69de29e262aa15db909dc84700f64d19468e8c94ad1cefbf93d2b4ae811b01",
+        "sha256": "948830a65aedfb0a785686ae90e9293328bad722e7424fdb4c3f95ee2355e9eb"
+      }
+    ],
+    "review": "Existing two-stage image path now checks omissions separately from support. Literal source context stops at classified clauses; strict expiry and all source wording remain. Protected architecture, methods, roles and geometry are unchanged. Actual-app qualification pending.",
+    "second_assembly_repair": {
+      "previous_review_sha256": "3167bd149585dae24cdc996c3424c89732b05d3eaf173185758d7649fa1a3e9f",
+      "review": "Actual known-source AI output exposed a second background/selected-range reframing path. Remove redundant whole-page background classification; keep already-retained independent native validity/scope/delivery boundaries. Unknown/dependent continuations stay whole; strict expiry, complete source context, money and HOLD remain. Exact retained selection replay is fixed; final actual-app rerun pending."
+    },
+    "question_source_eligibility": {
+      "previous_review_sha256": "e29edac6f3d1213afa39b2fc30ae9a8047e9586008970624ddc95b528818dad5",
+      "review": "Actual mixed-source image generation selected an OCR citation already prohibited by the native whole-batch guard. The image-only source-selection schema now offers only question source IDs admitted by that unchanged OCR ambiguity rule. Complete source pages/images remain in context; no invalid returned question is silently dropped. Generation version4 and verification version3 remain separate, accounted and zero-retry. Prior image generation versions stay historical; original/source/rights/financial/HOLD controls remain. Actual-app rerun pending."
+    },
+    "image_match_separation": {
+      "previous_review_sha256": "f3877d1eaf2bdad2dbf9150fb7e9f4e8ec5272b3085911b3a9fac1dc23f06800",
+      "review": "Actual v4 generation contained all material details; the old verifier returned support/coverage complete but source_association unclear. Image verificationv4 now uses explicit image_match instead of the commercial-question association field. Same-image matching is required; commercial item identity/responsibility remain unverified. Text support, omissions, strict rejection, identical pixels, current native rights, accounting, no retry and HOLD remain. No old failed verdict is reinterpreted. Actual-app rerun pending."
+    }
   }
 }
