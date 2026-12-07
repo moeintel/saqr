@@ -41,9 +41,9 @@ test('plain-language copy requires exact source identity and currently remaining
 test('software repairs and submission checks remain separate and preserve their source links',()=>{
  const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);}})};
  const nodes=[];const walk=n=>{nodes.push(n);n.children?.forEach(walk);};walk(handoffActionsContent(owner,current()));
- const headings=nodes.filter(n=>n.tag==='h3').map(n=>n.textContent);assert.deepEqual(headings,['Software fixes','Operating setup','Submission checks']);
- assert.equal(nodes.filter(n=>n['data-handoff-action']).length,5);
- assert.deepEqual(nodes.filter(n=>n['data-handoff-record-link']).map(n=>n['data-handoff-record-link']),['DEP-07','EVAL-01','DEP-05','DEP-05','EVAL-01']);
+ const headings=nodes.filter(n=>n.tag==='h3').map(n=>n.textContent);assert.deepEqual(headings,['Operating setup','Submission checks']);
+ assert.equal(nodes.filter(n=>n['data-handoff-action']).length,3);
+ assert.deepEqual(nodes.filter(n=>n['data-handoff-record-link']).map(n=>n['data-handoff-record-link']),['DEP-05','DEP-05','EVAL-01']);
  const newer={...current(),presentation:null};const fallback=[];const collect=n=>{fallback.push(n);n.children?.forEach(collect);};collect(handoffOverviewContent(owner,newer));
  assert.ok(fallback.some(n=>n.textContent==='The reviewed source has changed'));assert.ok(!fallback.some(n=>n.textContent===current().presentation.headline));
 });

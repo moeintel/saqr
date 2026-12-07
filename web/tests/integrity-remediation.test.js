@@ -29,7 +29,7 @@ test('the current proposal reader uses the final PDF independently of historical
   const path=publication.publication_pdf.path;
   const url='/api/documentation/'+path;
   assert.ok(current.includes(`data-project-pdf="${url}"`));
-  assert.equal(workspace.assignmentDownload('implementation').href,'/api/documentation/docs/exports/fall-2026-status-2026-12-07/saqr-proposal-and-current-status.zip');
+  assert.equal(workspace.assignmentDownload('implementation').href,'/api/documentation/docs/exports/fall-2026-status-2026-12-07-v2/saqr-proposal-and-current-status.zip');
   assert.equal(workspace.assignmentDownload('assignment-2').href,workspace.assignmentDownload('implementation').href);
   assert.match(current,/Project record[\s\S]*?Fall 2026 successor v0\.10 · Architecture r1 · 26 pages/);
   assert.doesNotMatch(current,/The current v3\.1 proposal/);

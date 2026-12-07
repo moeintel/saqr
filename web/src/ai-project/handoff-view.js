@@ -99,6 +99,7 @@ export function handoffActionsContent(owner,source) {
   const value=validateHandoffStatus(source),{node,field,jump}=handoffNodes(owner),root=node('div',undefined,'handoff-actions');
   if(!value.presentation){root.append(node('p','The source has changed. Read its current exact next actions in Full checklist.'),jump('Read current next actions','checklist'));return root;}
   for(const [key,title,description] of [['repairs','Software fixes','These are the immediate engineering repairs. They fit the locked architecture.'],['setup','Operating setup','Review capacity and permissions before the exact tested image requests run in the normal app.'],['handover','Submission checks','These are demonstration and evidence checks, separate from software defects.']]){
+    if(!value.presentation[key].length)continue;
     const group=node('section',undefined,'handoff-action-group');group.append(node('h3',title),node('p',description,'handoff-small'));
     value.presentation[key].forEach((row,index)=>{
       const card=node('section',undefined,'handoff-action-card');card.setAttribute('data-handoff-action',row.id);

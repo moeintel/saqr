@@ -11,21 +11,16 @@ This is the full source distribution: application, locked reference assets, test
 configuration examples and guides. Install its dependencies before first use.
 
 The 7 December status content is adopted and its reading package generated.
-Bounded original-image input and complete Engage draft warnings have software
-and actual known-source evidence. Visual readings stay advisory; the mixed PDF
-reading is incomplete. Original review and HOLD remain. All actual calls, the
-first withheld scope, configured charges and old test-ledger uncertainty remain
-recorded. This is not independent visual/reply accuracy or buying approval.
-The complete software checkpoint passed 5,620 backend tests with two skips
-and 1,607 frontend tests, check and build. PR202 merged the tested tree; controlled
-normal activation and saved-data preservation were verified with no model calls.
-The earlier 7ee source/app/archive checks retain their dates. Separately paired
-receipts own exact documentary refresh and archive/install/demo acceptance. The proposal/status ZIP is a reading package, not an installer.
-Normal image operation still needs reviewed capacity: the exact PNG/PDF bounds
-exceed the unchanged 1M buyer/2M shared units. Review Settings → Operations;
-no policy increase or normal image inference was performed.
-All seven project groups and 17 areas, genuine human/unseen study evidence,
-target operation and receiving-professor-Mac acceptance remain open.
+Known-source offer-reading repairs passed in the actual app: the standalone drawing and mixed PDF retain the printed dimensions and critical conditions; a clear UTC expiry no longer creates a redundant question. The conditional reply retains its buyer request, prerequisites, unresolved tax/expiry/payment terms and HOLD. Complete original review remains required. These are development checks, not independent accuracy or buying approval.
+
+PR206 merged the tested offer-reading implementation from main afe4379a. The complete core checkpoint passed 5,635 backend tests (two existing inapplicable skips), 1,614 frontend tests, syntax and build. Final actual native AI PNG/PDF/reply and fresh fallback runs passed the known-source checks; five paid stages, zero retries, AED 0.01461315 configured charges, revoked grants and proven owner exit. Earlier failures and the positive unknown hold remain. Final documentary source, normal activation, delivered archive and preparer-Mac clean install/demo acceptance are owned by exact paired release receipts; receiving-Mac and independent quality acceptance remain open.
+
+The separately approved normal policy now allows 30,000,000 buyer reservation units and 60,000,000 shared units per rolling 24 hours. Only those two policy fields changed; case budgets, calls, concurrency, permissions, old usage, holds and deadlines were preserved. The current first-stage bounds are 1,557,950 units for the PNG and 3,967,167 for the mixed PDF; they fit the unit ceilings before earlier usage. Other current guards can still deny a request. No inference ran on the normal private cases. Fresh installs retain the conservative 1,000,000 / 2,000,000 defaults. Reservation units are not billed token counts.
+All seven project groups and 17 areas remain in the current checklist. The
+professor elected to run the receiving-Mac checks; that execution is NOT RUN.
+Use RECEIVING_MAC_CHECKS.txt beside the delivered archive to record the result.
+The proposal/status ZIP is a reading package, not an installer. Earlier exact
+source/package checks and all prior failures remain dated history.
 
 Prerequisites: uv; Python >=3.12 whose actual SQLite binding is >=3.51.3 with FTS5.
 Node/npm and Git are needed only for the optional full software checks below.
