@@ -45,6 +45,28 @@ def test_current_explicit_validity_keeps_cited_flag_without_redundant_question()
 
 
 @pytest.mark.parametrize('expiry,status', [
+    ('Valid until 2027-01-01 UTC.', 'valid'),
+    ('Valid until 2027-01-01 UTC if stock remains available.', 'unresolved'),
+    ('Valid until 2027-01-01 UTC. Valid until 2028-01-01 UTC.', 'unresolved'),
+])
+def test_literal_context_does_not_span_classified_expiry_but_retains_every_uncovered_word(expiry,status):
+    from saqr.language.extraction.commercial import _retain_source_context
+    value=offer(expiry=expiry,basis='unknown')
+    before='FICTIONAL QUOTATION — source header.'
+    after='Drawing on the following page has additional notes.'
+    pages=[{'page':1,'text':'\n'.join([before,expiry,after])}]
+    conditions,retained=_retain_source_context([c.model_dump() for c in value.conditions],pages,[])
+    assert retained
+    assert [c['text'] for c in conditions if c['kind']=='other']==[before,after]
+    assert conditions[0]['text']==expiry
+    raw=value.model_dump();raw['conditions']=conditions
+    result=analyse_offer(CommercialOffer.model_validate(raw),as_of=NOW)
+    assert result['validity']['status']==status
+    assert (VALIDITY_QUESTION in result['questions'])==(status!='valid')
+    assert result['commercial_action']=='HOLD'
+
+
+@pytest.mark.parametrize('expiry,status', [
     ('Valid until 2020-01-01 UTC.', 'expired'),
     ('Valid until 2027-01-01 UTC if stock remains available.', 'unresolved'),
     ('Valid until 2027-01-01.', 'unresolved'),

@@ -340,8 +340,8 @@ class AccountedModelService:
             validate_request(request)
             if request.images:
                 if (not self.image_input or request.task != 'commercial_extraction'
-                        or request.prompt_version not in {'commercial-source-selection-v2-images',
-                                                          'commercial-review-verification-v2-images'}):
+                        or request.prompt_version not in {'commercial-source-selection-v4-image-question-sources',
+                                                          'commercial-review-verification-v4-image-match'}):
                     raise ValueError('This model or task does not support the selected original images; choose explicit fallback or another permitted review')
                 require_current_images(self.repository, request.case_id, request.images)
         except ValueError as exc:
