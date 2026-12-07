@@ -237,6 +237,8 @@ class OpenAICompatibleProvider:
         return request.task in {'lead_decision', 'lead_review'}
 
     def request_body(self, request):
+        if request.images:
+            raise ModelUnavailable('The selected compatible provider has no reviewed image transport', attribution={'not_sent':True})
         body = {
             "model": self.model_id,
             "messages": [
@@ -392,7 +394,7 @@ class OpenAICompatibleProvider:
             body['stream_options'] = {'include_usage':True}
         return body
 
-    def _complete(self, request: ModelRequest, *, capture_usage, attempt_id=None) -> ModelResponse:
+    def _complete(self, request: ModelRequest, *, capture_usage, attempt_id=None, before_dispatch=None) -> ModelResponse:
         if not callable(capture_usage):
             raise ModelUnavailable('Usage capture is required before provider transport')
         started = time.perf_counter()
@@ -453,6 +455,8 @@ class OpenAICompatibleProvider:
             },
             method="POST",
         )
+        if before_dispatch is not None:
+            before_dispatch()
         try:
             timeout_seconds = request.timeout_seconds or self.timeout_seconds
             transport = bounded_urlopen if urlopen is _DEFAULT_URLOPEN else urlopen

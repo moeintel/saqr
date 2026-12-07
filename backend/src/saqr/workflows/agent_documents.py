@@ -66,6 +66,16 @@ def get_analysis(repository, case_id, analysis_id):
             reading = row['model'].get('question_review', {})
             if reading.get('source_pages_sha256') and reading['source_pages_sha256'] != json_digest(pages):
                 raise ValueError('Question review source context changed')
+            if row['body'].get('visual_review'):
+                from saqr.integrations.documents.images import document_images
+                current_images=[image.metadata() for image in document_images(repository,case_id,row['document_id'])]
+                if current_images != row['body']['visual_review']['images']:
+                    raise ValueError('The original image representation changed')
+                if row['body']['visual_review']['status'] != 'not_read':
+                    if (reading.get('version') != 'commercial-review-verification-v2-images'
+                            or reading.get('visual_findings_sha256') != json_digest(row['body']['visual_review']['readings'])
+                            or reading.get('image_inputs_sha256') != json_digest(current_images)):
+                        raise ValueError('The complete original image review binding changed')
             validate_sources(offer, pages)
             current = analyse_offer(offer, repository.evidence(case_id),
                 financial_source_contexts=sources, source_context=context)
@@ -136,7 +146,12 @@ def analyse_document(repository, model, case_id, agent, payload):
             raise ValueError('Request key was already used for different agent inputs')
         return get_analysis(repository,case_id,prior['id'])
     pages = read_json(document['pages_json'],[])
-    if not pages or not any(p['text'].strip() for p in pages):
+    from saqr.integrations.documents.images import document_images
+    from saqr.model_service.images import require_current_images
+    images = document_images(repository,case_id,document['id']) if any(p.get('reading',{}).get('image_input') for p in pages) else ()
+    if images and repository.verified_document_pages(case_id,document['id']) != pages:
+        raise ValueError('The complete selected image source is no longer verified')
+    if not pages or not any(p['text'].strip() for p in pages) and not images:
         raise ValueError('Document has no readable source pages. Use a text-bearing PDF, DOCX, XLSX, CSV or text file.')
     if sum(len(p['text']) for p in pages) > 150000:
         raise ValueError('Document exceeds this analysis budget. Split it into coherent sections with their conditions.')
@@ -199,6 +214,7 @@ def analyse_document(repository, model, case_id, agent, payload):
                     raise ValueError('The private diagnostic exceeds its one MiB bound; no partial draft was saved')
             if 'content' in stage:
                 try:
+                    require_current_images(repository,case_id,images)
                     repository.require_result_publication(case_id, connection)
                     if (fingerprint != repository.context_fingerprint(case_id)
                             or connection.execute('SELECT status FROM cases WHERE id=?',(case_id,)).fetchone()[0]=='stopped'):
@@ -233,7 +249,7 @@ def analyse_document(repository, model, case_id, agent, payload):
                 offer, attribution = extract_offer(model,pages,case_id,requirements=requirements,
                     buyer_questions=[q['question'] for q in view['questions'] if q['status'] == 'open' and not q['supplier_id']],
                     buyer_instruction=payload.get('instruction',''), repository=repository, operation_key='commercial:'+payload['request_key'], retry_of=payload.get('retry_of'),
-                    response_observer=retain_response)
+                    response_observer=retain_response,images=images)
         except CommercialQuestionsWithheld as exc:
             for attempt in exc.attempts:
                 _record_model_call(repository, case_id, attempt['attribution'], attempt['status'],
@@ -250,7 +266,14 @@ def analyse_document(repository, model, case_id, agent, payload):
             _record_model_call(repository, case_id, attribution, 'failed', str(exc), model=model)
             raise
         financial_sources = repository.financial_source_contexts(case_id)
+        if images:
+            from saqr.language.extraction.commercial_images import IMAGE_HOLD
+            if IMAGE_HOLD not in offer.unresolved:offer.unresolved.append(IMAGE_HOLD)
         body = {'offer':offer.model_dump(),'assessment':analyse_offer(offer,repository.evidence(case_id), financial_source_contexts=financial_sources, source_context=financial_sources.get(document['id'], {}))}
+        if images:
+            body['visual_review']=attribution.get('visual_review') or {
+                'status':'not_read','images':[image.metadata() for image in images],'readings':[],
+                'notice':'Deterministic fallback does not interpret pixels. Review the selected complete original images manually; missing text is not proof that the original lacks a term.'}
         if any(p.get('reading',{}).get('method')=='local_ocr'
                or p.get('reading',{}).get('original_review_required') is True for p in pages):
             body['source_reading_notice']='This source has machine-read or unread image content. Complete the existing original-document and extracted-text review before relying on its money values; unclear text needs a readable successor source. Unread images are not proof that the original lacks information.'
@@ -278,6 +301,7 @@ def analyse_document(repository, model, case_id, agent, payload):
             from saqr.model_service.service import accounted_model
 
             def require_original_permits():
+                require_current_images(repository,case_id,images)
                 originals = [attribution] + ([verification] if verification else [])
                 for original in originals:
                     provider_data.ProviderDataPermissions(repository).require_publication(case_id,model,original,

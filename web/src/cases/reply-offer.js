@@ -39,6 +39,7 @@ export function handleReplyOfferClick(event) {
     form.querySelector('[data-reply-offer-rows]').append(row);
     row.querySelector('input:not([type="hidden"]), select, textarea').focus();
   }
+  invalidateReplyAssessment(form);
   form.dispatchEvent(new Event('input',{bubbles:true}));
 }
 
@@ -49,6 +50,11 @@ export function renderReplyOffer(requirements, messageId, {prepare=false}={}) {
     <button type="button" class="text-button" data-new-reply-offer-review hidden>Start a new reply review</button></div>
     <p data-reply-offer-status role="status" aria-live="polite"></p>`:''}
     <section data-reply-interpretation hidden aria-label="Proposed reply interpretation"></section>
+    <section data-reply-assessment hidden aria-label="Draft native commercial assessment">
+      <h3>Draft offer assessment</h3>
+      <p data-reply-assessment-state role="status" aria-live="polite"></p>
+      <div data-reply-assessment-content></div>
+    </section>
     <button type="button" class="button button-secondary" data-reply-section aria-expanded="false" aria-controls="${offerId}">Review an itemized offer</button>
     <section id="${offerId}" hidden>
     <ul data-reply-offer-issues aria-label="Unresolved offer details"></ul>
@@ -79,12 +85,13 @@ export function renderReplyOffer(requirements, messageId, {prepare=false}={}) {
   </section>`;
 }
 
-export function populateReplyOffer(form, offer) {
+export function populateReplyOffer(form, offer, assessment=null) {
   form.replyOfferDraft=offer;
   const issues=form.querySelector('[data-reply-offer-issues]');
-  issues.replaceChildren(...(offer.unresolved||[]).map(text=>{const node=document.createElement('li');node.textContent=text;return node;}));
-  const questions=form.querySelector('[data-reply-offer-questions]');questions.hidden=!(offer.observations||[]).length;
-  questions.querySelector('ul').replaceChildren(...(offer.observations||[]).map(item=>{const node=document.createElement('li');node.textContent=item.question+' — '+item.source.excerpt;return node;}));
+  issues.hidden=Boolean(assessment);
+  issues.replaceChildren(...(assessment?[]:offer.unresolved||[]).map(text=>{const node=document.createElement('li');node.textContent=text;return node;}));
+  const questions=form.querySelector('[data-reply-offer-questions]');questions.hidden=Boolean(assessment)||!(offer.observations||[]).length;
+  questions.querySelector('ul').replaceChildren(...(assessment?[]:offer.observations||[]).map(item=>{const node=document.createElement('li');node.textContent=item.question+' — '+item.source.excerpt;return node;}));
   const set=(root,name,value)=>{const input=root.querySelector(`[name="${name}"]`);if(input)input.value=value??'';};
   for(const [name,value] of Object.entries({offer_currency:offer.currency,currency_excerpt:offer.currency_source?.excerpt,
     offer_subtotal:offer.quoted_subtotal,offer_grand_total:offer.quoted_grand_total,offer_total_excerpt:offer.total_source?.excerpt}))set(form,name,value);
@@ -98,6 +105,64 @@ export function populateReplyOffer(form, offer) {
   const opener=form.querySelector('[data-reply-section]');
   const panel=form.querySelector(`#${opener.getAttribute('aria-controls')}`);panel.hidden=!offer.lines.length;opener.setAttribute('aria-expanded',String(!panel.hidden));
   form.dispatchEvent(new Event('input',{bubbles:true}));
+  populateReplyAssessment(form,assessment,offer);
+}
+
+export function populateReplyAssessment(form, assessment, offer={}) {
+  const host=form.querySelector('[data-reply-assessment]');
+  const state=host.querySelector('[data-reply-assessment-state]');
+  const content=host.querySelector('[data-reply-assessment-content]');
+  content.replaceChildren();host.hidden=!assessment;
+  if(!assessment)return;
+  content.hidden=false;
+  state.textContent='Draft recommendation: '+(assessment.commercial_action||'Unresolved')+' · buyer decision required';
+  const add=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;};
+  add(content,'p','Based on the last prepared draft. No approval, supplier message or purchase is performed. Complete source review and current save checks remain required.');
+  const amounts=add(content,'dl','');
+  for(const [label,value] of [
+    ['Known line subtotal'+(assessment.subtotal_complete?'':' · incomplete'),assessment.known_subtotal],
+    ['Calculated before tax',assessment.before_tax],['Calculated tax',assessment.tax],
+    ['Conditional calculated total · not approved',assessment.conditional_total],
+  ]){
+    add(amounts,'dt',label);
+    add(amounts,'dd',value==null?'Unresolved':(assessment.currency?assessment.currency+' ':'Currency unresolved · ')+value);
+  }
+  const warnings=new Map();
+  const warning=(text,label,sources=[])=>{
+    if(typeof text!=='string'||!text)return;
+    if(!warnings.has(text))warnings.set(text,{labels:new Set(),sources:new Map()});
+    const entry=warnings.get(text);entry.labels.add(label);
+    for(const source of sources)if(source?.excerpt)entry.sources.set(JSON.stringify([source.page,source.excerpt]),source);
+  };
+  for(const flag of assessment.flags||[]){
+    warning(flag.text,flag.severity ? flag.severity+' priority' : 'Review warning',[flag.source]);
+    warning(flag.question,'Review question',[flag.source]);
+  }
+  for(const text of [...(assessment.unknowns||[]),...(offer.unresolved||[])])warning(text,'Unresolved detail');
+  for(const text of assessment.questions||[])warning(text,'Review question');
+  for(const item of offer.observations||[])warning(item.question,'Review question',[item.source,...(item.supporting_sources||[])]);
+  for(const charge of offer.charges||[])warning(charge.source?.excerpt,'Quoted charge',[charge.source]);
+  if(warnings.size){
+    add(content,'h3','Warnings and review questions');
+    const list=add(content,'ul','');
+    for(const [text,entry] of warnings){
+      const item=add(list,'li','');add(item,'strong',[...entry.labels].join(' · '));
+      if(![...entry.sources.values()].some(source=>source.excerpt===text))add(item,'p',text);
+      for(const source of entry.sources.values()){
+        add(item,'small','Copied reply source'+(source.page==null?'':' · page '+source.page));
+        add(item,'blockquote',source.excerpt);
+      }
+    }
+  }
+}
+
+export function invalidateReplyAssessment(form, target=null, notice='Draft assessment out of date. Previous amounts and warnings are hidden. Prepare a new review to see a fresh draft; saving still uses current checks.') {
+  if(target&&!target.matches('[name="offer_currency"],[name="currency_excerpt"],[name="offer_subtotal"],[name="offer_grand_total"],[name="offer_total_excerpt"]')
+      &&!target.closest('[data-offer-row],[data-reply-requirement]'))return;
+  const host=form?.querySelector('[data-reply-assessment]');
+  if(!host||host.hidden)return;
+  host.querySelector('[data-reply-assessment-content]').hidden=true;
+  host.querySelector('[data-reply-assessment-state]').textContent=notice;
 }
 
 export function replyReviewStatus(review,method) {

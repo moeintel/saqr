@@ -56,7 +56,11 @@ def validate_conversation_context(repository,run,context):
 
 
 def request_identity(request):
-    return asdict(request)
+    if request.images:
+        raise ValueError('Finite supplier conversations do not admit image input')
+    # Preserve the exact pre-image text-only seal, including existing grants
+    # and pending operations. Images belong to the separate commercial review.
+    return {key:value for key,value in asdict(request).items() if key!='images'}
 
 
 class DeliveryHeld(PermissionError):

@@ -706,7 +706,7 @@
           "group": "capture",
           "capability": "Read supplier documents",
           "verdict": "active-fix",
-          "verdict_meaning": "Document-reading code and source-review controls are implemented. Frozen software checks passed; the live OCR case was withheld, and its private draft still had a wrong-item association. General mixed-image/drawing accuracy and exact-image qualification remain open.",
+          "verdict_meaning": "Native document/image reading and late source controls are implemented and exercised on known authored examples. Exact-image qualification and complete visual meaning remain unproven.",
           "locked_bullets": [
             "Status: ADD IF MISSING (original lock)",
             "pdfplumber",
@@ -715,22 +715,21 @@
           ],
           "code_bullets": [
             "pdfplumber / Docling: No direct application usage found",
-            "pypdf replacement: Implemented · retained",
-            "Optional local PDFium/Tesseract: Implemented · pinned local prerequisites required",
-            "Offer Model Service input: Retained page text, row/cell layout and OCR metadata serialized as prompt text; no direct image payload",
-            "Explicit finite image-page selection and original download: Implemented",
-            "Advisory word extents / native image-region geometry: Implemented in new readings; no semantic product association inferred",
-            "Reading-metadata/source guards and fresh original review: Required",
-            "General mixed-image/drawing/handwriting accuracy: Not qualified",
-            "Direct image/drawing model inference: Not wired in this offer path or demonstrated"
+            "pypdf replacement and optional local PDFium/Tesseract: Retained",
+            "Bounded native PNG/JPEG and explicit PDF-pixel input: Implemented in the shared commercial Model Service",
+            "Visual advisory generation and separate same-image check: Implemented; current source/permission/hash bindings required",
+            "Exact native text and financial facts: Separate; pixel readings cannot create verified prices",
+            "Manual original review and HOLD: Required; old readings/grants are not promoted",
+            "Mixed PDF visual reading: Incomplete; retained OCR uncertainty remains",
+            "General drawing/handwriting/source completeness and target-provider/image qualification: Not established"
           ],
           "proposal_bullets": [
             "v0.10 document reading: Described",
             "v0.10 pdfplumber / Docling / pypdf: Not named",
             "3 Dec status successor: Bounded English OCR; Tesseract / PDFium named"
           ],
-          "difference": "The named pdfplumber/Docling runtime is replaced by retained pypdf and optional local PDFium/Tesseract. Supported scans and explicitly selected image-bearing PDF pages can receive a new reading. General mixed-image, drawing and handwriting completeness remain unqualified. This offer path sends extracted text/layout/OCR metadata as prompt text, not images to the model. New readings retain bounded word extents and physical image-region metadata; this is advisory layout information. Saved v2 readings are verified against their exact original representation and returned unchanged; transient comparison does not auto-upgrade them or grant geometry/financial authority.",
-          "impact": "A readable text layer can hide an exclusion or interleave item text. Attaching a caveat to the wrong product can mislead the buying comparison or supplier questions. Complete original review is required; missing machine text and a nearby label do not establish absence or item identity. Bounded local OCR is not proof of reliable visual or drawing understanding.",
+          "difference": "The named pdfplumber/Docling path is replaced by pypdf and optional local PDFium/Tesseract. A bounded native-pixel path is now built for PNG/JPEG and fresh explicitly selected PDF pages. It supplies separately checked advisory readings; it does not turn visual text into exact native quotations or prices. Complete visual meaning remains unqualified.",
+          "impact": "The buyer can inspect original images without losing native financial boundaries. A generic or incomplete reading can still omit dimensions or conditions, so automatic checking and correct hashes do not replace complete original review.",
           "source_record": {
             "number": 6,
             "capability": "Read supplier documents",
@@ -858,7 +857,7 @@
             "number": 6,
             "kind": "keep",
             "title": "Next · review the complete original and selected reading",
-            "action": "Use supported local OCR or explicit image-page selection when needed. Inspect complete originals, alternatives and item associations; obtain a readable successor where needed. Old readings stay saved, and a new reading requires explicit upload, review and source selection."
+            "action": "Investigate the known mixed-PDF omitted dimensions/critical notes and why its generic advisory passed checking. Keep the noisy diameter-8 OCR reading and all qualifiers visible against the original. Then separately qualify unfamiliar-image completeness and exact prerequisites; no new financial authority follows."
           },
           "locked_gap_kind": "accepted-choice"
         },
@@ -1982,27 +1981,27 @@
           "group": "engage",
           "capability": "Understand supplier replies",
           "verdict": "quality-open",
-          "verdict_meaning": "Seven structured reply types and original source/publication guards are built. The two targeted question/card display gaps have focused and actual local replay/fallback evidence. These are known authored software examples, not fresh model understanding or independent accuracy.",
+          "verdict_meaning": "Seven structured reply types and native publication guards are built. Complete prepared assessment warnings and quoted charge context are visible outside the price editor, including zero-line drafts. Known authored native flows are functional evidence, not independent reply accuracy.",
           "locked_bullets": [
             "Status: STRENGTHEN (original lock)",
             "LLM / structured intent extraction",
             "Clarifications / counteroffers / revised terms"
           ],
           "code_bullets": [
-            "Seven structured reply types and requests addressed to the buyer: Implemented",
-            "Neutral copied prerequisites and uncategorized literal context: Retained · no responsibility or satisfaction inferred",
-            "Exact pending saved-reply admission and original-permit final-save checks: Retained",
-            "Copied multiline source passages: Preserved in form/payload; one native save checked with financial HOLD",
-            "Question/card corrections: Native-assessment known-validity/unconditional-zero-tax question suppression and source-backed line/conditional-validity/revision display checked locally",
+            "Seven structured reply types / buyer requests / neutral prerequisites: Retained",
+            "Native flags, questions, unknowns and complete quoted charges: Visible before save, including zero-line drafts",
+            "Relevant edits: Hide old draft amounts/warnings until a fresh review",
+            "Exact source, late permission and unchanged native save checks: Retained",
+            "Known authored current reply: Conditional tax/prerequisite/request context retained with HOLD",
             "Independent unfamiliar-reply accuracy and supplier outcomes: Not established"
           ],
           "proposal_bullets": [
             "Preserved v0.10 reply interpretation and frozen methods: Unchanged",
             "Previous v1/v2 known-development findings: Exact dated history",
-            "Current v6 software, verification and remaining work: Separate companion; no independent result implied"
+            "Current 7 December software, verification and remaining work: Separate companion; no independent result implied"
           ],
-          "difference": "Reply review separates buyer requests, supplier questions and neutral prerequisites. The two known assessment/card gaps have bounded software and local replay checks; qualified tax wording remains unresolved. The Engage editor shows copied source, offer observations and interpretation questions, but not every calculated assessment question. The retained conditional-tax question is proven in the native response; this stage adds no editor warning-display feature. Reliable understanding of unfamiliar replies remains unproven.",
-          "impact": "The buyer can read retained quantities, durations, units and full validity conditions without losing them in a legacy display. Removing answered questions reduces unnecessary follow-up; unknown tax basis, source ambiguity and HOLD remain visible.",
+          "difference": "Reply interpretation is built, and the previous warning-display gap is corrected in the actual native flow. Prepared warnings are no longer limited to the collapsed price editor. Unknown responsibility, conditional terms and broader meaning remain open.",
+          "impact": "The buyer sees the complete tax condition and current warnings before saving. Edits cannot leave the previous assessment looking current. Displaying a draft does not approve its terms.",
           "source_record": {
             "number": 17,
             "capability": "Understand supplier replies",
@@ -2100,7 +2099,7 @@
             "number": 17,
             "kind": "verify",
             "title": "Next · record verified facts and keep open questions",
-            "action": "Review complete originals and current line/source/revision details. Keep genuinely unresolved terms, responsibility and qualification open; do not treat local replay or correct display as new AI quality, prices or buying authority. Use genuine human/unseen evaluation and the competent baseline before broader reliability claims."
+            "action": "Read the complete original, the separate buyer request/prerequisite and all native warnings. Keep unknown responsibility and applicability open; obtain source-backed clarification. Measure unfamiliar-reply accuracy and useful questions with genuine human review, not these familiar authored checks."
           },
           "locked_gap_kind": "quality-open"
         },
@@ -2460,31 +2459,28 @@
           "group": "commercial",
           "capability": "Understand quotations",
           "verdict": "quality-open",
-          "verdict_meaning": "The implemented question-batch control passed frozen software checks. The live comparison closed partial: two useful PDF questions, an OCR-withheld batch with an unreliable private draft, and a reply timeout. Automatic acceptance does not guarantee correctness or usefulness; independent unseen quality is unproven.",
+          "verdict_meaning": "The guarded native commercial/image flow is implemented and checked in three known authored examples. The mixed visual interpretation remains incomplete and conservative questions remain. Independent unfamiliar-document accuracy and useful buying value are not established.",
           "locked_bullets": [
             "Status: STRENGTHEN (original lock)",
             "LLM and Pydantic",
             "Prices, tax, delivery, warranty, exclusions"
           ],
           "code_bullets": [
-            "Code-checked explicit financial facts and HOLD: Retained",
-            "Selected image-page reading and complete original/text review: Implemented; general OCR or direct image understanding not qualified",
-            "Current date, table context and exact supporting citations: Retained in the same Model Service",
-            "Question batch check: Implemented code checks every proposed question against the complete supplied source",
-            "Cited OCR alternatives or unsuccessful question check: Whole batch withheld; buyer explicitly chooses any new review",
-            "Dispatched question check: One additional separately accounted call; no automatic retry",
-            "Original generation/check permits and current source: Rechecked before publication and final recording",
-            "Question correctness, usefulness, visual meaning and independent human quality: Not guaranteed or established",
-            "Two targeted assessment/card corrections: Final positive/conditional-tax local replay and fallback checked; no fresh AI or price evidence",
-            "Current complete-source software/app/archive acceptance: Separately paired exact receipts; b762 evidence remains dated predecessor"
+            "Native financial text and exact decimal controls: Retained",
+            "Bounded direct image advisories plus same-image automatic check: Implemented",
+            "Current source, image and original processing permissions: Rechecked before publication/recording",
+            "Current native AI PNG/PDF/reply responses: Inspected against explicit same-source fallback lineage",
+            "Mixed PDF visual meaning: Incomplete; generic bracket/title reading and OCR uncertainty retained",
+            "Unknown charging/validity/tax terms and manual original review: HOLD",
+            "Automatic checking / native201: No independent quality or buying approval guarantee"
           ],
           "proposal_bullets": [
             "Preserved v0.10 quotation intent and academic methods: Unchanged",
             "Earlier known-source rounds, costs and cautions: Retained as exact history",
-            "Current v6 companion: Built behavior, exact verification and seven remaining groups; no universal quality claim"
+            "Current 7 December companion: Built behavior, exact verification and seven remaining groups; no universal quality claim"
           ],
-          "difference": "Quotation review and code-checked tables are built. The implemented review adds a complete-source automatic check for proposed questions, withholds a batch that does not pass, and leaves any new review to the buyer. This can require two model calls and does not meet the original proposed one-request product-evaluation gate. Reliable understanding of unfamiliar quotations, mixed-image pages and drawings remains unproven.",
-          "impact": "A wrong item association, lost qualifier or redundant question can mislead a buying comparison despite an exact citation. The additional check adds cost and can leave no AI question batch to show; it does not change prices, financial eligibility, HOLD or buyer authority.",
+          "difference": "Quotation review supports exact native text facts and separate checked image advisories. Generation plus checking can require two calls, which does not meet the original proposed one-request product-evaluation gate. A current accepted advisory can still be incomplete; mixed-image/drawing completeness and unfamiliar buying value remain unproven.",
+          "impact": "A buyer can inspect images and native warnings while exact price authority stays guarded. A generic visual reading, omitted detail or redundant question can still waste follow-up or mislead understanding. Manual original review and HOLD remain.",
           "source_record": {
             "number": 20,
             "capability": "Understand quotations",
@@ -2592,7 +2588,7 @@
             "number": 20,
             "kind": "verify",
             "title": "Next · verify the current control, then measure buying value",
-            "action": "Retain closed PDF/live failures, costs and the positive unknown hold. Use current rights/budgets for eligible separate cases; old recovery still needs exact completion/billing proof. Broader question usefulness, original/image completeness and unfamiliar-document buying value need genuine human review and a competent library-only baseline under the unchanged proposed resource gates. The Engage editor shows copied source, offer observations and interpretation questions, but not every calculated assessment question. The retained conditional-tax question is proven in the native response; this stage adds no editor warning-display feature."
+            "action": "Target the known mixed drawing omissions and overbroad native validity source first: preserve the actual complete validity clause without redundant expiry follow-up for a plain 2099 UTC date, while retaining genuinely qualified expiry. Then perform permitted unseen/human value evaluation against a competent library-only baseline under the original resource gates."
           },
           "locked_gap_kind": "quality-open"
         },
@@ -4367,7 +4363,7 @@
           "links": [
             {
               "text": "Paired proposal/status reading ZIP ↗",
-              "href": "/api/documentation/docs/exports/fall-2026-status-2026-12-06-v6/saqr-proposal-and-current-status.zip"
+              "href": "/api/documentation/docs/exports/fall-2026-status-2026-12-07/saqr-proposal-and-current-status.zip"
             },
             {
               "text": "Full project & deployment →",
@@ -4683,7 +4679,7 @@
       "threshold_status": "These were proposed product gates in the original request. This report does not claim they were approved, executed or passed. They do not replace either frozen academic protocol.",
       "source_sha256": "29adb282455e393c6999efd3a3a07fd091ab231919fefb906eb923142901c3bf"
     },
-    "current_status_path": "docs/reference/fall-2026-software-status-2026-12-06-v6/status.json"
+    "current_status_path": "docs/reference/fall-2026-software-status-2026-12-07/status.json"
   },
   "presentation": {
     "SHORT": [
@@ -4728,13 +4724,39 @@
     "6 December question-batch preparation (historical): complete-source automatic checks, whole-batch withholding, deliberate fallback and public all-tab links were prepared. Candidate outcomes were pending at that stage; the later v11 round closed partial. Current implemented controls and fixed I2/local proof are recorded separately, and the original one-request product gate remains unchanged.",
     "6 December independent-work follow-up: old uncertain cases and counted holds remain blocked; explicit review can reopen unrelated eligible cases. Two known authored reply UI checks and an exact HOLD save are separately recorded, with conservative questions and legacy-card omissions still open.",
     "6 December v6: deterministic redundant-known-validity/explicit-zero-tax questions and structured summary/revision display corrected with focused/local development_replay/fallback evidence. Prior paid tests stay dated; no fresh AI/price, independent quality, current release or old hold release follows.",
-    "Final conditional-tax boundary: complete original charge grammar is reused unchanged. The native assessment keeps the tax question for unsupported qualifiers; the editor retains full source but does not show every calculated question. Final related checks passed 549/28; local positive/qualified replay/fallback closed without external calls."
+    "6 December v6 historical checkpoint: Final conditional-tax boundary: complete original charge grammar is reused unchanged. The native assessment keeps the tax question for unsupported qualifiers; the editor retains full source but does not show every calculated question. Final related checks passed 549/28; local positive/qualified replay/fallback closed without external calls.",
+    "7 December: bounded original-pixel advisories and complete native Engage warnings/source readers are checked with three known authored sources. The first withheld scope/cost is retained; mixed visual completeness remains open. Exact final-source and release acceptance are separately paired."
   ],
   "protected_locked_cells_sha256": "cd414d2f6aa583226320bc10d0755da3f17afbe34d3f7ce1de1a38670326087c",
   "implementation_recheck": {
+    "source_base_main": "7ee3639ecd0615ed2cb6eb49c111121b09f55b18",
+    "current_status_path": "docs/reference/fall-2026-software-status-2026-12-07/status.json",
+    "current_receipt": "web/src/software-review/evidence/direct-images-engage-warnings-verification.json",
+    "verification_scope": "The complete pre-live source passed 5,618 backend tests with two inapplicable skips and 1,607 frontend tests, check and build. Three actual native AI responses returned 201 in the deliberate successor, using five new stages and AED 0.01378230 configured booked charges. Including the retained first withheld scope: six provider dispatches, seven AI-stage rows, zero retries and AED 0.01533110 known configured charges. Four explicit fallback runs cover three known authored sources. Permissions were revoked; native drain and genuine owner/process/listener closure passed with exit 0. Final complete-source documentation checks, merge, normal-app update and delivered archive acceptance are separately receipt-owned.",
+    "source_boundary": "Current candidate source and actual known-source behavior are separately recorded from original dated source_records. Exact final complete-source/merge/normal-app/archive acceptance is separately paired.",
+    "assistant_audit": {
+      "state": "CLOSED_WITH_BOUNDED_POSITIVE_RESULTS_AND_MATERIAL_LIMITS",
+      "scope": "Three known assistant-authored sources, actual native application responses and retained UI/closure/usage artifacts. Never independent human/unseen quality evidence or provider invoice proof.",
+      "new_stages": 5,
+      "new_reported_input_units": 21319,
+      "new_reported_output_units": 1688,
+      "new_configured_booked_aed": "0.01378230",
+      "cumulative_dispatches": 6,
+      "cumulative_AI_stage_rows": 7,
+      "cumulative_configured_booked_aed": "0.01533110",
+      "old_unknown_test_ledger_hold_aed": "0.0196267",
+      "independent_human_accuracy": "NOT ESTABLISHED",
+      "receipt": {
+        "artifact": "Closed known-source semantic and accounting assistant audit",
+        "sha256": "75c4d02dce2c7d4cd1a0f37f0dea651fd8d79d4e8360a250cca7d3cc3cbe0398",
+        "scope": "Assistant source audit, not independent human/unseen quality or invoice proof; owner-retained raw artifacts excluded."
+      }
+    }
+  },
+  "dated_v6_implementation_recheck": {
     "recorded_date": "2026-12-06",
     "source_base_main": "b7620aae714861bb22c483a61474121c0de01070",
-    "receipt": "web/src/software-review/evidence/offer-summary-questions-verification.json",
+    "receipt": "web/src/software-review/evidence/direct-images-engage-warnings-verification.json",
     "source_scope": "Current focused/local source checks; exact full-source/merged/served/archive identities separately paired.",
     "original_decision_snapshot_preserved": true,
     "previous_implementation_receipt": "web/src/software-review/evidence/independent-ai-validation-verification.json",
@@ -4742,6 +4764,7 @@
       "artifact": "Final-source local positive and conditional-tax native UI check",
       "sha256": "56f1fa40ff06792cf96817438eccd904f81704d3ba38e76c82dda58fc0795174",
       "scope": "Owner-retained evidence; raw paths, bodies and native identifiers excluded."
-    }
+    },
+    "current_7dec_verification": "web/src/software-review/evidence/direct-images-engage-warnings-verification.json"
   }
 }

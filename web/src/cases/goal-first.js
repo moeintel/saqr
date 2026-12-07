@@ -65,7 +65,7 @@ export function bindGoalFirst({api,getCase,getPreferences=()=>({}),openCase,refr
   let limitsPanel = null;
   const limitsSignature = () => JSON.stringify(Array.from(editor.querySelector('form')?.elements || [])
     .filter(field=>field.name).map(field=>[field.name,/^(checkbox|radio)$/.test(field.type)?field.checked:field.value]));
-  function showEditor(inChat=false,focus=true){
+  function showEditor(inChat=false,focus=true,readOnly=false){
     const main=document.querySelector('[data-goal-workspace] .goal-main');
     if(!main)return;
     const thread=main.querySelector('#goal-thread-scroll'),composer=main.querySelector('#goal-chat-form');
@@ -77,7 +77,7 @@ export function bindGoalFirst({api,getCase,getPreferences=()=>({}),openCase,refr
     editor.hidden=false;editor.className='goal-dialog goal-inline-editor'+(inChat?' goal-chat-editor':'');main.dataset.goalView=inChat?'edit':'details';
     const back=editor.querySelector('header [data-goal-editor-close]');
     if(back){back.className='text-button goal-view-back';back.textContent=inChat?'Cancel edit':'← Back to chat';back.setAttribute('aria-label',inChat?'Cancel brief edit':'Back to chat');}
-    editorOwnsDirty=Boolean(editor.querySelector('form'));
+    editorOwnsDirty=!readOnly&&Boolean(editor.querySelector('form'));
     for(const form of main.querySelectorAll('form'))if(!editor.contains(form))form.inert=editorOwnsDirty;
     onEditing?.(editorOwnsDirty);
     const details=main.closest('[data-goal-workspace]')?.querySelector('[data-goal-action="details"]');
@@ -119,7 +119,7 @@ export function bindGoalFirst({api,getCase,getPreferences=()=>({}),openCase,refr
     if(!document.querySelector('[data-goal-workspace] .goal-main'))return false;
     if(!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing this source.');return true;}
     editor.innerHTML=`<header><button type="button" class="text-button" data-goal-editor-close aria-label="Back to chat">← Back to chat</button></header>${html}`;
-    showEditor(false,focus);if(focus&&trigger)editorReturn=trigger;
+    showEditor(false,focus,true);if(focus&&trigger)editorReturn=trigger;
     return true;
   }
 
@@ -213,6 +213,9 @@ export function bindGoalFirst({api,getCase,getPreferences=()=>({}),openCase,refr
     if (section) event.target.form.elements.limits_section.value = section;
   }, true);
   editor.addEventListener('click',async event=>{
+    const sourceButton=event.target.closest('button[data-document],button[data-evidence],button[data-advisory-source]');
+    if(!editorOwnsDirty&&sourceButton?.type==='button'&&Object.keys(sourceButton.dataset).length===1
+      &&(sourceButton.dataset.document||sourceButton.dataset.evidence||sourceButton.dataset.advisorySource))return;
     event.stopPropagation();
     if(event.target.closest('[data-coverage-save]')){
       const form=event.target.closest('#goal-coverage-form');if(isBusy()||!form||!coverageDraft)return;
