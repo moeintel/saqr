@@ -1,0 +1,67 @@
+SAQR — PROFESSOR'S macOS ACCEPTANCE CHECKS
+Status: NOT RUN ON THE RECEIVING MAC
+
+Use the exact full-source archive beside PACKAGE.json and SHA256SUMS. This is
+different from the proposal/status reading ZIP. No private cases, API keys,
+permissions or allowances are included. Keep your existing software/data separate.
+
+1. VERIFY AND INSTALL
+In the delivered package folder, run: shasum -a 256 -c SHA256SUMS
+Record the archive name/SHA and PACKAGE.json source_commit. Extract into a NEW
+folder. Keep HANDOFF_MANIFEST.json at the extracted Saqr root.
+Use uv and Python >=3.12 with actual SQLite >=3.51.3 and FTS5. The doctor checks
+the actual binding; a Python version alone is insufficient. See README.txt for
+official prerequisite links. This is a new application environment, not a fresh OS.
+In Saqr/backend:
+  uv sync --all-extras --frozen
+  uv run --frozen saqr-demo --doctor
+Doctor must report packaged_release:true, the same exact source_commit,
+verified_files and the required SQLite/FTS5. Record optional OCR availability.
+If a check fails, retain the error; do not report PASS or alter saved cases to fix it.
+
+2. RUN THE OFFLINE FICTIONAL DEMONSTRATION
+In Saqr/backend:
+  uv run --frozen saqr-demo --workspace "$PWD/../../professor-demo-data" --port 4314 --resume
+Use that NEW dedicated folder only. Open the URL printed in Terminal. No external
+AI key is needed. In Commercial Intelligence open the decision and refresh it.
+Check the supported fictional Supplier B amount: AED 83,200. Other offers must
+remain non-comparable where terms/qualification are missing. Buyer decides.
+Follow README.txt's complete PDF fallback walkthrough and record its HOLD/terms.
+Open Fall 2026 Project -> Software Review and Professor Handoff. Confirm the
+known-source fixes, remaining checklist and seven project groups are readable.
+Check a desktop window at 1440 and 1186 pixels with sidebar expanded/collapsed;
+confirm text, controls and original-document links are accessible without clipping.
+
+3. STOP AND RESUME
+Use Ctrl+C in the launching Terminal. Wait for its genuine exit. Run the same
+command with the SAME professor-demo-data folder. Confirm the same fictional case,
+recorded quotation/history and review notes remain. Stop again with Ctrl+C.
+Do not point an older source release at this store or delete usage/owner receipts.
+
+4. OPTIONAL KNOWN-SOURCE / REAL-AI CHECKS
+The separately delivered example inputs, when present, are AUTHORED DEVELOPMENT
+EXAMPLES. Expected results are a walkthrough, not independent accuracy labels.
+Text-only fallback does not interpret pixels. Original review and HOLD remain.
+Optional real AI requires a separately configured receiving service/revision,
+private credential, exact current source/use/receiver consent, finite case budget
+and complete native request headroom. Fresh installs keep 1M buyer/2M shared
+reservation-unit defaults; Moe's approved 30M/60M local setting does not ship.
+Do not bypass guards or clear an old hold to admit an image. No supplier sending,
+purchase, public collection, wider deployment or GPU experiment follows here.
+
+5. RECORD THE RESULT
+Archive name / SHA:
+PACKAGE.json source_commit:
+macOS / architecture / browser:
+uv / Python / actual SQLite / FTS5:
+Doctor result / verified_files / optional OCR:
+Fictional AED 83,200 buying decision and non-comparable offers:
+PDF fallback / original review / HOLD:
+Review and Handoff readability at both widths/sidebar modes:
+Genuine stop/resume and preserved case/history:
+Failures and exact error text:
+Professor / date / result: NOT RUN | PASS IN STATED SCOPE | FAILED
+
+A PASS here checks this receiving-Mac software demonstration only. Independent
+AI accuracy/buying benefit, frozen studies, target GPU/host operation, full
+recovery/retention and faculty acceptance remain separate evidence gates.

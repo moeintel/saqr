@@ -1,0 +1,68 @@
+{
+  "schema_version": "offer-reading-completeness-verification-v1",
+  "recorded_date": "2026-12-07",
+  "source_base_main": "afe4379a8f21b9ace100277a103f20a4a47bcb9a",
+  "implementation_PR": 206,
+  "core_software_checks": {
+    "core_backend_passed": 5635,
+    "existing_inapplicable_skips": 2,
+    "frontend_passed": 1614,
+    "syntax": "passed",
+    "build": "passed",
+    "scope": "Exact pre-live core checkpoint; final documentary source acceptance is separately paired."
+  },
+  "known_source_checks": {
+    "summary": "Known-source offer-reading repairs passed in the actual app: the standalone drawing and mixed PDF retain the printed dimensions and critical conditions; a clear UTC expiry no longer creates a redundant question. The conditional reply retains its buyer request, prerequisites, unresolved tax/expiry/payment terms and HOLD. Complete original review remains required. These are development checks, not independent accuracy or buying approval.",
+    "final_ai_workflows": 3,
+    "final_fallback_workflows": 3,
+    "final_external_dispatches": 5,
+    "final_charged_aed": "0.01461315",
+    "automatic_retries": 0,
+    "final_native_grants_revoked": true,
+    "owner_exit_verified": true,
+    "cumulative_preserved_external_dispatches": 21,
+    "cumulative_preserved_ai_stage_rows": 22,
+    "cumulative_configured_charges_aed": "0.05670170",
+    "cumulative_scope": "Includes earlier authored-example task rounds and retained failures; not provider invoice proof or independent accuracy."
+  },
+  "normal_policy": {
+    "status": "APPROVED TWO-FIELD NATIVE POLICY APPLIED; OTHER GUARDS STILL APPLY",
+    "buyer_units_24h": 30000000,
+    "shared_units_24h": 60000000,
+    "exact_png_first_stage_reserve_units": 1557950,
+    "exact_mixed_pdf_first_stage_reserve_units": 3967167,
+    "normal_image_inference_attempted": false,
+    "policy_changed": true,
+    "description": "The separately approved normal policy now allows 30,000,000 buyer reservation units and 60,000,000 shared units per rolling 24 hours. Only those two policy fields changed; case budgets, calls, concurrency, permissions, old usage, holds and deadlines were preserved. The current first-stage bounds are 1,557,950 units for the PNG and 3,967,167 for the mixed PDF; they fit the unit ceilings before earlier usage. Other current guards can still deny a request. No inference ran on the normal private cases. Fresh installs retain the conservative 1,000,000 / 2,000,000 defaults. Reservation units are not billed token counts.",
+    "next_action": "The professor should run the supplied receiving-Mac checklist on the exact delivered archive and record doctor, demonstration, stop/resume and failures. For optional AI, review their own current provider/source permissions, credentials, case budget and complete request headroom. Qualify institutional hosting and real services separately."
+  },
+  "limits": [
+    "Three known authored examples are development checks. No independent human/unseen accuracy, question-usefulness or buying-benefit result is established.",
+    "The same-model checker can omit details, reject a useful reading or accept a transcription error. Earlier incomplete, withheld and false-positive outcomes remain in history; a corrected known-source run does not prove general reliability.",
+    "The original OCR diameter alternative remains noisy. Current image readings recover the printed detail provisionally; they do not repair the OCR original, establish commercial item identity/responsibility or create exact financial quotations.",
+    "Generation plus image verification uses two accounted requests. This does not satisfy or revise the frozen proposed one-initial-request, 60-second, AED 0.10 product-evaluation gate.",
+    "The professor will run the receiving-Mac checks. Preparation and a clean install on the preparer Mac cannot establish receiving-Mac acceptance.",
+    "The old uncertain request and positive AED 0.0196267 / 17,135-unit hold remain intact. No elapsed time, policy change or successful fresh test proves the old request completed."
+  ],
+  "desktop_checks": {
+    "widths": [
+      1440,
+      1186
+    ],
+    "sidebar_modes": [
+      "expanded",
+      "collapsed"
+    ],
+    "layout_states": 4,
+    "document_horizontal_overflow": false,
+    "page_errors": 0
+  },
+  "preserved_architecture": "One durable case; four roles/five capabilities; shared Model Service; ACC interventions; deterministic commercial controls; buyer authority. No new schema, dependency, model route, proposal or study design.",
+  "private_proof_hashes": {
+    "native_ui_match/CLOSED.json": "80884140bf691573d3e5c02f9b40eec52354a8c63e130f7fe8152d27ceb35152",
+    "native_ui_match/READING_AUDIT.json": "e65847a1f3dbd09c84b53a1e90165521f31ca68b65d9b01098fed01285243e5f",
+    "SOFTWARE_GATE_R5.json": "e08a628faa1a8ea90dd34c8829174eb8f55a16a90eaf5fe6d157d88c4ca83319",
+    "activation/APPROVED_UNIT_POLICY_APPLIED.json": "797f51f9c8563a767f4d9ca1bcfb7782311dd36c45f87086f3ccddb0b4e4afb5"
+  },
+  "release_scope": "Final documentary checks, normal activation and exact archive/install/demo have separate paired receipts. No receiving-Mac or target-host PASS implied."
+}

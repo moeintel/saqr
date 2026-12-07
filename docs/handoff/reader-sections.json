@@ -127,48 +127,27 @@
   ],
   "status_presentation": {
     "schema_version": "handoff-presentation-v1",
-    "source_sha256": "04c166a1fe765bca9a76ec064db38f2410e887874ea5068717b52635ee46dff2",
-    "headline": "A checked local demo. Offer understanding still needs work.",
-    "intro": "Use the software demonstration with its stated limits. Fix the known offer-reading problems before claiming reliable understanding of unfamiliar offers.",
+    "source_sha256": "103a55c9084564667cc1b8855bff1ee0d988d46e6788754f1f61014e8cf14e8c",
+    "headline": "Known offer-reading bugs fixed. Final acceptance checks remain.",
+    "intro": "Demonstrate the checked local software with its limits. The professor should run the receiving-Mac checklist; independent AI accuracy and full-project deployment evidence remain open.",
     "verdicts": [
       {
         "title": "Software demonstration",
-        "stamp": "CHECKED LOCALLY",
-        "text": "Software checks and a fictional buying-decision demo are recorded on the preparer’s Mac. The professor’s Mac still needs its own run."
+        "stamp": "LOCAL CHECKS RECORDED",
+        "text": "The merged implementation and known-source native AI/fallback workflows have recorded checks. Exact final package/install/demo acceptance is in the paired delivery receipts; the professor’s Mac remains untested."
       },
       {
         "title": "Offer understanding",
-        "stamp": "FIXES REMAIN",
-        "text": "Mixed PDFs can lose dimensions and critical notes. Clear expiry wording can still trigger an unnecessary question."
+        "stamp": "KNOWN BUGS FIXED",
+        "text": "The known dimensions/critical notes and clear-expiry question are corrected. Original review and HOLD remain; unfamiliar-offer accuracy is unproven."
       },
       {
         "title": "Full project",
         "stamp": "EVIDENCE STILL OPEN",
-        "text": "Independent accuracy studies, target hosting/GPU operation and complete recovery/retention are still unfinished."
+        "text": "Independent studies, target hosting/GPU operation and complete recovery/retention remain unfinished."
       }
     ],
-    "repairs": [
-      {
-        "id": "document-reading",
-        "source_ids": [
-          "DEP-07"
-        ],
-        "title": "Read mixed PDFs and drawings reliably",
-        "missing": "The mixed PDF reading missed printed dimensions and critical notes. A diameter reading is still noisy.",
-        "impact": "A measurement or condition may be absent from the buyer’s assessment.",
-        "next_action": "Keep every printed dimension and critical note visible as supported or uncertain. Find why the checker accepted a generic reading, then retest the original against explicit fallback."
-      },
-      {
-        "id": "validity",
-        "source_ids": [
-          "EVAL-01"
-        ],
-        "title": "Ask useful validity questions",
-        "missing": "A clear expiry date can still produce an unnecessary question because the cited passage covers too much of the page.",
-        "impact": "The buyer receives extra questions instead of a clear explanation of the actual open terms.",
-        "next_action": "Use the complete expiry clause and retain its conditions. Test the plain 2099 date alongside genuinely conditional expiry."
-      }
-    ],
+    "repairs": [],
     "handover": [
       {
         "id": "receiving-mac",
@@ -178,7 +157,7 @@
         "title": "Run the delivered package on the professor’s Mac",
         "missing": "A demonstration on the preparer’s Mac does not check the receiving machine.",
         "impact": "Dependencies or browser differences could stop the demonstration.",
-        "next_action": "Use the delivered package’s doctor/start commands. Repeat the buying-decision and PDF fallback walkthrough on the receiving Mac."
+        "next_action": "The professor should verify the exact archive, run doctor/start, complete the fictional buying-decision and PDF fallback walkthrough, stop/resume and record the result using the supplied check pack. Status remains NOT RUN until then."
       },
       {
         "id": "quality-claim",
@@ -193,14 +172,14 @@
     ],
     "setup": [
       {
-        "id": "image-capacity",
+        "id": "optional-ai",
         "source_ids": [
           "DEP-05"
         ],
-        "title": "Review normal image capacity",
-        "missing": "The exact tested image requests exceed the normal app’s preserved usage limits.",
-        "impact": "Those requests would be denied in the normal app, although they ran in the separately approved test workspace.",
-        "next_action": "Review complete request bounds, source permissions, case budget and capacity in Settings → Operations. Keep old usage and holds. Any limit change needs its own approved review."
+        "title": "Check the professor’s optional AI setup",
+        "missing": "Their receiving service, credentials, exact source permissions, case budget and image capacity have not been checked.",
+        "impact": "The fictional offline demo can run without API keys; optional AI needs separate current operating permission and capacity.",
+        "next_action": "Use the receiving-Mac pack. Fresh installs retain 1M/2M default reservation-unit ceilings. Review complete bounds before optional image inference. Moe’s approved normal policy is 30M/60M; no private configuration or allowance ships in the archive."
       }
     ]
   }
