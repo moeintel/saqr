@@ -53,6 +53,27 @@ export function handoffProjection(html,guide,manifest) {
 export async function publishHandoff(destination,{root=repository}={}) {
   const [html,guide,manifest]=await Promise.all(['index.html','README.txt','reader-sections.json'].map(name=>readFile(resolve(root,'docs/handoff',name),'utf8')));
   const payload=handoffProjection(html,guide,JSON.parse(manifest));
+  const selectorRaw=await readFile(resolve(root,'docs/software-review/content.json'),'utf8');
+  const statusPath=JSON.parse(selectorRaw).payload?.current_status_path;
+  if(typeof statusPath!=='string'||!/^docs\/reference\/[a-z0-9-]+\/status\.json$/.test(statusPath))throw new Error('The selected current status source is invalid.');
+  const [statusRaw,adoptionRaw]=await Promise.all([statusPath,statusPath.replace(/status\.json$/,'ADOPTION.json')].map(path=>readFile(resolve(root,path),'utf8')));
+  const current=handoffStatusProjection(JSON.parse(statusRaw),JSON.parse(adoptionRaw),{source_path:statusPath,source_sha256:hash(statusRaw),selector_sha256:hash(selectorRaw)});
   await mkdir(destination,{recursive:true});
   await writeFile(resolve(destination,'content.json'),JSON.stringify(payload)+'\n');
+  await writeFile(resolve(destination,'current-status.json'),JSON.stringify(current)+'\n');
+}
+
+// Software Review selects the adopted status. Handoff copies its facts, never a second checklist.
+export function handoffStatusProjection(status,adoption,source) {
+  const sprint=status?.current_sprint,checklist=sprint?.full_checklist;
+  if(!adoption?.status?.startsWith('APPROVED')||adoption.source_sha256!==source.source_sha256
+    ||checklist?.schema_version!=='software-review-current-checklist-v1'
+    ||!Array.isArray(checklist.done)||!Array.isArray(checklist.remaining)
+    ||!Array.isArray(status.remaining_groups)||!Array.isArray(status.delivery_areas)
+    ||!/^[a-f0-9]{64}$/.test(sprint.canonical_ledger_sha256))throw new Error('The current handoff status is not bound to its adopted source.');
+  return {schema_version:'handoff-status-v1',...source,selected_by:'docs/software-review/content.json',
+    date_label:status.date_label,status:sprint.status,canonical_ledger_sha256:sprint.canonical_ledger_sha256,
+    verification:status.verification,comparison_summary:sprint.current_comparison_summary,
+    done:checklist.done,remaining:checklist.remaining,groups:status.remaining_groups,areas:status.delivery_areas,
+    quality_boundary:status.quality_boundary,receiving_machine:status.receiving_machine,deployment_boundary:status.deployment_boundary};
 }

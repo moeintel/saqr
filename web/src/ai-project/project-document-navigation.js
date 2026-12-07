@@ -7,7 +7,7 @@ export function projectDocumentHash(project, value='') {
   return '#'+params;
 }
 export function projectDocumentSelection(project,params) {
-  const fallback=project==='software-review'?'overview':'install';
+  const fallback=project==='software-review'?'overview':'status';
   if(params.get('project')!==project)return fallback;
   return params.get(project==='software-review'?'topic':'section')||fallback;
 }

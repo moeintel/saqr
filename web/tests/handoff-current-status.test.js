@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {handoffStatusProjection} from '../scripts/handoff.mjs';
+import {validateHandoffStatus,handoffPriorityRows,handoffStatusContent} from '../src/ai-project/handoff-view.js';
+const root=new URL('../../',import.meta.url),read=name=>readFileSync(new URL(name,root),'utf8');
+const selector=JSON.parse(read('docs/software-review/content.json'));
+const sourcePath=selector.payload.current_status_path,statusRaw=read(sourcePath),status=JSON.parse(statusRaw);
+const adoption=JSON.parse(read(sourcePath.replace(/status\.json$/,'ADOPTION.json')));
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const source={source_path:sourcePath,source_sha256:hash(statusRaw),selector_sha256:hash(read('docs/software-review/content.json'))};
+const current=()=>handoffStatusProjection(status,adoption,source);
+
+test('Handoff and Software Review retain the same complete adopted checklist and project coverage',()=>{
+ const value=current();assert.equal(validateHandoffStatus(value),value);
+ assert.deepEqual(value.done,status.current_sprint.full_checklist.done);
+ assert.deepEqual(value.remaining,status.current_sprint.full_checklist.remaining);
+ assert.deepEqual(value.groups,status.remaining_groups);assert.deepEqual(value.areas,status.delivery_areas);
+ assert.deepEqual(JSON.parse(read('web/src/ai-project/assets/handoff/current-status.json')),value);
+ assert.equal(value.canonical_ledger_sha256,status.current_sprint.canonical_ledger_sha256);
+});
+
+test('a future reviewed change updates content/counts without another manually copied checklist',()=>{
+ const changed=structuredClone(status),old=changed.current_sprint.full_checklist.remaining.shift();
+ changed.current_sprint.full_checklist.done.push({id:old.id,item:'Future reviewed repair',outcome:'New evidence remains literal.'});
+ const updatedSource={...source,source_sha256:hash(JSON.stringify(changed))};
+ const updated=handoffStatusProjection(changed,{...adoption,source_sha256:updatedSource.source_sha256},updatedSource);
+ assert.equal(updated.done.length,current().done.length+1);assert.equal(updated.remaining.length,current().remaining.length-1);
+ assert.equal(validateHandoffStatus(updated).done.at(-1).item,'Future reviewed repair');
+ assert.equal(current().remaining[0].id,old.id,'source fixture is not mutated');
+});
+
+test('unadopted or mismatched status cannot publish a current handoff claim',()=>{
+ for(const record of [{...adoption,status:'DRAFT'},{...adoption,source_sha256:'0'.repeat(64)}])assert.throws(()=>handoffStatusProjection(status,record,source),/adopted source/);
+ for(const bad of [{...current(),source_path:'../private/status.json'},{...current(),done:null},{...current(),areas:[{area:'Missing its evidence'}]},{...current(),remaining:[{...current().remaining[0],next_action:''}]},{...current(),remaining:[...current().remaining,...current().remaining]}])assert.throws(()=>validateHandoffStatus(bad),/incomplete|duplicate/);
+});
+
+test('priorities show the known reading work first and never drop future unfamiliar records',()=>{
+ const rows=[{id:'NEW',item:'Future requirement'},{id:'DEP-05'},{id:'EVAL-01'},{id:'DEP-07'}];
+ assert.deepEqual(handoffPriorityRows(rows).map(x=>x.id),['DEP-07','EVAL-01','DEP-05','NEW']);
+ assert.equal(rows[0].id,'NEW');
+});
+
+test('checklist records render as text nodes with every source fact retained',()=>{
+ const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);},set innerHTML(value){throw new Error('Data became active markup');}})};
+ const value=structuredClone(current());value.remaining[0].next_action='<script>literal unsafe source</script>';
+ const rendered=handoffStatusContent(owner,value,'http://saqr.local');
+ const nodes=[];const walk=n=>{nodes.push(n);n.children?.forEach(walk);};walk(rendered);
+ assert.ok(nodes.some(n=>n.textContent==='<script>literal unsafe source</script>'));
+ assert.equal(nodes.filter(n=>n['data-handoff-remaining']).length,value.remaining.length);
+ assert.equal(nodes.filter(n=>n['data-handoff-done']).length,value.done.length);
+ assert.equal(nodes.filter(n=>n['data-handoff-group']).length,value.groups.length);
+ assert.equal(nodes.filter(n=>n['data-handoff-area']).length,value.areas.length);
+ for(const a of nodes.filter(n=>n.tag==='a'))assert.equal(new URL(a.href).origin,'http://saqr.local');
+});
