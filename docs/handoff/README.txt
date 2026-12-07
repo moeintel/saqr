@@ -16,9 +16,14 @@ and actual known-source evidence. Visual readings stay advisory; the mixed PDF
 reading is incomplete. Original review and HOLD remain. All actual calls, the
 first withheld scope, configured charges and old test-ledger uncertainty remain
 recorded. This is not independent visual/reply accuracy or buying approval.
-The earlier source/app/archive checks retain their dates. Separately paired
-receipts own exact current software, merge, normal-app and archive/install/demo
-acceptance. The proposal/status ZIP is a reading package, not an installer.
+The complete software checkpoint passed 5,620 backend tests with two skips
+and 1,607 frontend tests, check and build. PR202 merged the tested tree; controlled
+normal activation and saved-data preservation were verified with no model calls.
+The earlier 7ee source/app/archive checks retain their dates. Separately paired
+receipts own exact documentary refresh and archive/install/demo acceptance. The proposal/status ZIP is a reading package, not an installer.
+Normal image operation still needs reviewed capacity: the exact PNG/PDF bounds
+exceed the unchanged 1M buyer/2M shared units. Review Settings → Operations;
+no policy increase or normal image inference was performed.
 All seven project groups and 17 areas, genuine human/unseen study evidence,
 target operation and receiving-professor-Mac acceptance remain open.
 
@@ -107,8 +112,13 @@ running that study. Faculty acceptance is unconfirmed. Read ACCURACY_REVIEW.json
 OCR is bounded English local reading for image-only scans or explicitly selected
 PDF pages (at most 20), within the original time and pixel limits. Review the
 complete original and extracted text. General mixed layouts, handwriting and
-drawings are not independently qualified. This offer path does not send page
-images directly to the model. New readings may retain word extents and
+drawings are not independently qualified. Text/OCR-only reading does not send
+page images. Opt-in image review can send bounded PNG/JPEG originals or up to
+four explicitly selected PDF pages through the permitted shared Commercial
+Model Service. Visual findings are advisory, not verified financial facts;
+manual original review and HOLD remain. The fictional installer demonstration
+uses no model. Current provider/source permissions and normal unit-capacity
+review still apply. New readings may retain word extents and
 physical image-region cells as advisory metadata. These bounds do not prove
 which product a caveat concerns.
 The stock container lacks those optional OCR prerequisites. Its startup uses the

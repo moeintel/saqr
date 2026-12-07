@@ -1,10 +1,10 @@
 # Native Software review
 
-**Current status companion:** [7 December](reference/fall-2026-software-status-2026-12-07/index.html) and the [single master projection](history/reviews/2026-12-07-direct-images-engage-warnings/sprint.json) record bounded source/native results and the complete checklist. The [6 December v6 predecessor](reference/fall-2026-software-status-2026-12-06-v6/index.html) and all earlier results remain exact dated history.
+**Current status companion:** [7 December](../reference/fall-2026-software-status-2026-12-07/index.html) and the [single master projection](../history/reviews/2026-12-07-direct-images-engage-warnings/sprint.json) record bounded source/native results and the complete checklist. The [6 December v6 predecessor](../reference/fall-2026-software-status-2026-12-06-v6/index.html) and all earlier results remain exact dated history.
 
 Bounded original-image input and complete Engage draft warnings are implemented and checked in the actual native app. The three known authored examples returned current results; original/source checks, manual review and HOLD remain. The mixed PDF visual reading is incomplete. These are bounded functional checks, not independent accuracy or buying approval.
 
-The pre-live checkpoint and actual reply results retain their exact source and evidence limits. The old run remains closed; its uncertain operation and positive hold are retained. Missing old completion/billing proof does not block explicitly reviewed unrelated cases. Earlier v4 and other results remain exact dated history.
+Implementation PR202 is merged and normal activation/preservation is verified. The complete source passed 5,620 backend tests with two inapplicable skips and 1,607 frontend tests, check and build. These exact image requests still exceed the unchanged normal unit policy; review Settings → Operations before separately approved image work. Delivered archive/install/demo acceptance remains owned by its external paired receipts. The pre-live checkpoint and actual reply results retain their exact source and evidence limits. The old run remains closed; its uncertain operation and positive hold are retained. Missing old completion/billing proof does not block explicitly reviewed unrelated cases. Earlier v4 and other results remain exact dated history.
 
 Open **Software Review** or **Professor Handoff** as peer tabs in **Fall 2026 Project**. The existing direct Software Review shortcut is `/?view=software-review&topic=purpose` on the same Saqr origin.
 
