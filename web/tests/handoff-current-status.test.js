@@ -60,7 +60,7 @@ test('priorities show the known reading work first and never drop future unfamil
 });
 
 test('checklist records render as text nodes with every source fact retained',()=>{
- const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);},set innerHTML(value){throw new Error('Data became active markup');}})};
+ const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);},addEventListener(){},set innerHTML(value){throw new Error('Data became active markup');}})};
  const value=structuredClone(current());value.remaining[0].next_action='<script>literal unsafe source</script>';
  const rendered=handoffStatusContent(owner,value,'http://saqr.local');
  const nodes=[];const walk=n=>{nodes.push(n);n.children?.forEach(walk);};walk(rendered);
@@ -70,4 +70,16 @@ test('checklist records render as text nodes with every source fact retained',()
  assert.equal(nodes.filter(n=>n['data-handoff-group']).length,value.groups.length);
  assert.equal(nodes.filter(n=>n['data-handoff-area']).length,value.areas.length);
  for(const a of nodes.filter(n=>n.tag==='a'))assert.equal(new URL(a.href).origin,'http://saqr.local');
+});
+
+test('the compact registers retain every complete record, business impact and required evidence',()=>{
+ const owner={createElement:tag=>({tag,children:[],setAttribute(key,value){this[key]=value;},append(...nodes){this.children.push(...nodes);},addEventListener(){}})};
+ const value=current(),nodes=[];const walk=n=>{nodes.push(n);n.children?.forEach(walk);};walk(handoffStatusContent(owner,value,'http://saqr.local'));
+ assert.equal(nodes.filter(n=>n.role==='tab').length,5);
+ assert.equal(nodes.filter(n=>n.role==='tabpanel').length,5);
+ assert.equal(nodes.filter(n=>n.role==='tabpanel'&&!n.hidden).length,1);
+ assert.equal(nodes.filter(n=>n.tag==='table').length,5);
+ for(const [rows,keys]of [[value.done,['item','outcome']],[value.remaining,['item','current','next_action','required_evidence']],[value.groups,['title','missing','impact','next_action','required_gate_evidence']],[value.areas,['area','status','limit','business_impact','next_action','required_gate_evidence']]]){
+  for(const row of rows)for(const key of keys)if(row[key])assert.ok(nodes.some(n=>n.textContent===row[key]),row.id+' / '+key);
+ }
 });

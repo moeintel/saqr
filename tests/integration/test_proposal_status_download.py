@@ -17,7 +17,7 @@ PDF = 'docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architectur
 PDF_SHA = '87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a'
 
 
-@pytest.mark.parametrize('edition_date', ['2026-12-07-v2', '2026-12-07', '2026-12-06-v6', '2026-12-06-v5', '2026-12-06-v4', '2026-12-06-v3', '2026-12-06-v2', '2026-12-06', '2026-12-05'])
+@pytest.mark.parametrize('edition_date', ['2026-12-07-v3', '2026-12-07-v2', '2026-12-07', '2026-12-06-v6', '2026-12-06-v5', '2026-12-06-v4', '2026-12-06-v3', '2026-12-06-v2', '2026-12-06', '2026-12-05'])
 def test_native_package_and_original_pdf_are_authenticated_exact_and_read_only(tmp_path, edition_date):
     STATUS = f'docs/reference/fall-2026-software-status-{edition_date}/'
     EXPORT = f'docs/exports/fall-2026-status-{edition_date}/'

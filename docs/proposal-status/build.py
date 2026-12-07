@@ -12,8 +12,8 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-07-v2'
-EXPORT = ROOT / 'docs/exports/fall-2026-status-2026-12-07-v2'
+STATUS = ROOT / 'docs/reference/fall-2026-software-status-2026-12-07-v3'
+EXPORT = ROOT / 'docs/exports/fall-2026-status-2026-12-07-v3'
 PACKAGE = 'saqr-proposal-and-current-status.zip'
 
 

@@ -1,6 +1,6 @@
 # Native Software review
 
-**Current status companion:** [7 December](../reference/fall-2026-software-status-2026-12-07-v2/index.html) and the [single master projection](../history/reviews/2026-12-07-offer-reading-completeness/sprint.json) record bounded source/native results and the complete checklist. The [6 December v6 predecessor](../reference/fall-2026-software-status-2026-12-06-v6/index.html) and all earlier results remain exact dated history.
+**Current status companion:** [7 December](../reference/fall-2026-software-status-2026-12-07-v3/index.html) and the [single master projection](../history/reviews/2026-12-07-handoff-restart-crisp/sprint.json) record bounded source/native results and the complete checklist. The [6 December v6 predecessor](../reference/fall-2026-software-status-2026-12-06-v6/index.html) and all earlier results remain exact dated history.
 
 Known-source offer-reading repairs passed in the actual app: the standalone drawing and mixed PDF retain the printed dimensions and critical conditions; a clear UTC expiry no longer creates a redundant question. The conditional reply retains its buyer request, prerequisites, unresolved tax/expiry/payment terms and HOLD. Complete original review remains required. These are development checks, not independent accuracy or buying approval.
 

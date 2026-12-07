@@ -16,6 +16,9 @@ Known-source offer-reading repairs passed in the actual app: the standalone draw
 PR206 merged the tested offer-reading implementation from main afe4379a. The complete core checkpoint passed 5,635 backend tests (two existing inapplicable skips), 1,614 frontend tests, syntax and build. Final actual native AI PNG/PDF/reply and fresh fallback runs passed the known-source checks; five paid stages, zero retries, AED 0.01461315 configured charges, revoked grants and proven owner exit. Earlier failures and the positive unknown hold remain. Final documentary source, normal activation, delivered archive and preparer-Mac clean install/demo acceptance are owned by exact paired release receipts; receiving-Mac and independent quality acceptance remain open.
 
 The separately approved normal policy now allows 30,000,000 buyer reservation units and 60,000,000 shared units per rolling 24 hours. Only those two policy fields changed; case budgets, calls, concurrency, permissions, old usage, holds and deadlines were preserved. The current first-stage bounds are 1,557,950 units for the PNG and 3,967,167 for the mixed PDF; they fit the unit ceilings before earlier usage. Other current guards can still deny a request. No inference ran on the normal private cases. Fresh installs retain the conservative 1,000,000 / 2,000,000 defaults. Reservation units are not billed token counts.
+The preparer-Mac packaged demo exposed an immediate-restart failure after a genuine clean stop: a closed TCP connection kept the port unavailable. The loopback launcher now uses SO_REUSEADDR before binding. Two real-process tests verify immediate same-port resume with retained fictional data and refusal of an active foreign listener before opening a workspace. Active-listener, owner-exit and native drain checks remain binding.
+The approved CRISP Professor Handoff uses compact numbered tabs, an evidence rail and submission-path graphic, plus complete tables for open records, completed work, seven project groups,17 delivery areas and evidence. All guide sections,22 blocks and two command blocks remain. It uses the existing shared desktop canvas and read-only document lifecycle.
+
 All seven project groups and 17 areas remain in the current checklist. The
 professor elected to run the receiving-Mac checks; that execution is NOT RUN.
 Use RECEIVING_MAC_CHECKS.txt beside the delivered archive to record the result.
@@ -59,7 +62,7 @@ A. In Commercial Intelligence choose Open decision. Choose Refresh comparison an
    comparison table scrolls horizontally; its last column remains part of the record.
 B. Choose Upload and review commercial offers, then Review an offer. Select Fixture
    Supplier B, upload docs/handoff/fixtures/supported-price-columns.pdf and choose
-   Deterministic fallback — no AI call. Choose Review offer. Expect two priced lines:
+   Deterministic fallback — no AI call. Choose Review offer. In this retained fictional case, that explicit action prepares and reviews the chosen PDF; goal-first cases use separate selected-input/resume controls. Expect two priced lines:
    200 x 410.00 = 82,000.00 AED; 1 x 1,200.00 = 1,200.00 AED; total 83,200.00 AED.
    The original-source review and unresolved terms remain HOLD. Correct arithmetic does
    not approve an offer. Open the original and inspect every retained clause.
