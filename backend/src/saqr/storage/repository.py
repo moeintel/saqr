@@ -1873,12 +1873,22 @@ class CaseRepository:
                     if len(recorded) != 1 or recorded[0].get('image_pages') != sorted(selected):
                         return None
                 options = {'image_pages': selected} if selected else {}
+                if any('image_input' in p.get('reading', {}) for p in retained):
+                    options['image_inputs'] = True
                 pages = extract_pages(snapshot, doc['media_type'], **options)
                 text = retained_document_text(snapshot, doc['media_type'], pages)
             retained = read_json(doc['pages_json'], [])
             comparison_pages = pages
             for index, (fresh, saved) in enumerate(zip(pages, retained)):
                 current_reading, old_reading = fresh.get('reading', {}), saved.get('reading', {})
+                if 'image_input' in current_reading and 'image_input' not in old_reading:
+                    from copy import deepcopy
+                    if comparison_pages is pages:
+                        comparison_pages = list(pages)
+                    fresh = deepcopy(fresh)
+                    fresh['reading'].pop('image_input')
+                    comparison_pages[index] = fresh
+                    current_reading = fresh['reading']
                 if (current_reading.get('method') == old_reading.get('method') == 'local_ocr'
                         and type(current_reading.get('version')) is int and current_reading['version'] == 3
                         and type(old_reading.get('version')) is int and old_reading['version'] == 2):
@@ -1896,7 +1906,8 @@ class CaseRepository:
                     projected['reading'].pop('layout_geometry', None)
                     projected['reading']['version'] = 2
                     comparison_pages[index] = projected
-            if (not pages or not text.strip() or text.split() != doc['extracted_text'].split() or len(pages) != len(retained)
+            visual_only = any('image_input' in p.get('reading', {}) for p in retained)
+            if (not pages or (not text.strip() and not visual_only) or text.split() != doc['extracted_text'].split() or len(pages) != len(retained)
                     or any(str(a['page']) != str(b['page']) or a['text'].split() != b['text'].split()
                            or a.get('rows', []) != b.get('rows', [])
                            or a.get('reading') != b.get('reading')
@@ -2085,10 +2096,35 @@ class CaseRepository:
                 == "stopped"
             ):
                 raise ValueError("The buyer stopped this case")
+            image_review = None
+
+            def require_current_image_source():
+                if image_review is None:
+                    return
+                from saqr.integrations.documents.images import document_images
+                current = [image.metadata() for image in document_images(self, case_id, analysis['document_id'])]
+                if not current or json_digest(current) != json_digest(image_review.get('images')):
+                    raise ValueError('The original image representation changed before quotation recording')
+                self.require_result_publication(case_id, connection)
+                if connection.execute('SELECT status FROM cases WHERE id=?', (case_id,)).fetchone()[0] == 'stopped':
+                    raise ValueError('The buyer stopped this case')
+
             if analysis_id:
                 analysis = connection.execute("SELECT * FROM agent_analyses WHERE id=? AND case_id=?", (analysis_id,case_id)).fetchone()
                 if not analysis or capability_of(analysis) != 'comparison' or analysis['supplier_id'] != supplier['id']:
                     raise PermissionError('Commercial analysis belongs to another case, supplier or role')
+                analysis_body = read_json(analysis['body_json'])
+                if 'visual_review' in analysis_body:
+                    image_review = analysis_body['visual_review']
+                    if (not isinstance(image_review, dict) or not isinstance(image_review.get('images'), list)
+                            or not image_review['images']):
+                        raise ValueError('The original image review binding is unavailable')
+                    if not analysis_body['offer']['lines']:
+                        raise ValueError('This saved image review has no source-linked financial lines. Review the original or upload a readable quotation before recording prices.')
+                    from saqr.language.extraction.commercial_images import IMAGE_HOLD
+                    if (not isinstance(record.get('commercial'), dict)
+                            or IMAGE_HOLD not in record['commercial'].get('unresolved', [])):
+                        raise ValueError('Keep the original-image review warning. A visual reading cannot clear source uncertainty; use a reviewed readable successor for financial facts.')
                 if analysis['status'] == 'recorded':
                     from saqr.contracts.commercial import CommercialOffer
                     prior_quote = connection.execute('SELECT id,revision,commercial_json FROM quotations WHERE id=?',(analysis['quotation_id'],)).fetchone()
@@ -2097,7 +2133,7 @@ class CaseRepository:
                     return prior_quote['id'],prior_quote['revision']
                 from saqr.language.extraction.commercial import obsolete_commercial_review
                 analysis_model = read_json(analysis['model_json'])
-                analysis_offer = read_json(analysis['body_json'])['offer']
+                analysis_offer = analysis_body['offer']
                 if obsolete_commercial_review(analysis_model,analysis_offer):
                     raise ValueError('A current commercial review is required before recording; the earlier review and usage remain saved.')
                 if (analysis_model.get('provider') != 'deterministic_table_extraction'
@@ -2155,6 +2191,9 @@ class CaseRepository:
                 raise PermissionError(
                     "Quotation evidence is outside this supplier/case"
                 )
+            terms_json = json_text(record.get('terms', {}))
+            commercial_json = json_text(record['commercial']) if record.get('commercial') else None
+            require_current_image_source()
             connection.execute(
                 """INSERT INTO quotations(
                     id,case_id,supplier_id,revision,currency,unit_price,quantity,delivery_charge,
@@ -2173,11 +2212,11 @@ class CaseRepository:
                     record.get("lead_time_days"),
                     record.get("minimum_order_quantity"),
                     record.get("valid_until"),
-                    json_text(record.get("terms", {})),
+                    terms_json,
                     record.get("source_evidence_id"),
                     latest["id"] if latest else None,
                     now,
-                    json_text(record['commercial']) if record.get('commercial') else None,
+                    commercial_json,
                 ),
             )
             if analysis_id:
@@ -2188,7 +2227,9 @@ class CaseRepository:
                 reviewed['offer'] = record['commercial']
                 financial_sources = self.financial_source_contexts(case_id)
                 reviewed['assessment'] = analyse_offer(offer, self.evidence(case_id), financial_source_contexts=financial_sources, source_context=financial_sources.get(quotation_id, {}))
-                connection.execute("UPDATE agent_analyses SET status='recorded',recorded_at=?,quotation_id=?,body_json=? WHERE id=?",(now,quotation_id,json_text(reviewed),analysis_id))
+                reviewed_json = json_text(reviewed)
+                require_current_image_source()
+                connection.execute("UPDATE agent_analyses SET status='recorded',recorded_at=?,quotation_id=?,body_json=? WHERE id=?",(now,quotation_id,reviewed_json,analysis_id))
                 self._audit(connection,case_id,ROLE_GUIDANCE_LABELS['comparison'],'commercial_extraction_recorded',{'analysis_id':analysis_id,'quotation_id':quotation_id,'review_note':review_note})
             connection.execute(
                 "UPDATE suppliers SET status='quoted', updated_at=? WHERE id=?",

@@ -39,9 +39,11 @@ class CommercialQuestionsWithheld(ValueError):
                          'Completed model usage and charges remain recorded; no retry was made.')
 
 
-def question_review_request(case_id, inputs, review, *, task='commercial_review'):
+def question_review_request(case_id, inputs, review, *, task='commercial_review', images=(), visual_findings=()):
     """Pure bounded request construction, also used by offline cost preflight."""
     items = {f'q{number}': item.model_dump(mode='json') for number, item in enumerate(review.observations, 1)}
+    if images:
+        items.update({f'image{number}': item for number,item in enumerate(visual_findings,1)})
     verdict_schema = CommercialQuestionVerdict.model_json_schema()
     schema = {'type': 'object', 'additionalProperties': False, 'required': ['items'], 'properties': {
         'items': {'type': 'object', 'additionalProperties': False, 'required': list(items),
@@ -65,22 +67,34 @@ def question_review_request(case_id, inputs, review, *, task='commercial_review'
         'Return exactly the supplied keyed verdicts. Do not rewrite questions, supply new citations, infer money, '
         'approve an offer, or propose a retry. This automatic review is not independent human evidence.'
     )
+    if images:
+        instruction += (' Image items are provisional visual readings, not exact native text quotations. '
+            'Inspect the SAME complete original pixels for every image item, including its readability and ALL observations. '
+            'Judge text_support as support in the visible pixels; partial, blurred or absent context cannot support a guessed reading. '
+            'Judge materiality as relevance to reviewing this selected source, including an honest unreadable/partial warning. '
+            'Judge source_association supported only if all claims belong to the named native image and no item ownership, '
+            'responsibility, dimension, financial eligibility, compliance or satisfied prerequisite is inferred. '
+            'A visual reading remains advisory even when automatically checked. Never create a native text citation from pixels.')
     if task not in {'commercial_review', 'commercial_extraction'}:
         raise ValueError('Question verification retains its original commercial task')
     return ModelRequest(task=task, agent='commercial_intelligence', capability='comparison', case_id=case_id,
-        prompt_version=QUESTION_REVIEW_VERSION, prompt=instruction+'\n'+json.dumps({**inputs, 'questions': items}),
-        response_schema=schema, max_output_tokens=1024 if len(items)<=4 else 4096, reasoning_effort='low')
+        prompt_version='commercial-review-verification-v2-images' if images else QUESTION_REVIEW_VERSION,
+        prompt=instruction+'\n'+json.dumps({**inputs, 'questions': items}),
+        response_schema=schema, max_output_tokens=1024 if len(items)<=4 else 4096, reasoning_effort='low',images=images)
 
 
 def _verify_question_batch(model, repository, case_id, operation_key, review, sources, inputs, attribution,
-                           response_observer=None):
+                           response_observer=None, *, images=(), visual_findings=()):
     """One complete-source review, without revising or partially accepting a batch."""
     attempts = [{'attribution': attribution, 'status': 'succeeded'}]
     questions = review.observations
     bindings = {'source_pages_sha256':json_digest(inputs['source_pages']), 'questions_sha256':json_digest([
         CommercialObservation(dimension=item.dimension,question=item.question,source=sources[item.source_ids[0]],
             supporting_sources=[sources[key] for key in item.source_ids[1:]]).model_dump(mode='json') for item in questions])}
-    if not questions:
+    if images:
+        bindings.update(image_inputs_sha256=json_digest([image.metadata() for image in images]),
+                        visual_findings_sha256=json_digest(visual_findings))
+    if not questions and not images:
         return {'status': 'not_needed', 'question_count': 0, **bindings}
     texts = [compact(item.question) for item in questions]
     if len(texts) != len(set(texts)):
@@ -92,7 +106,7 @@ def _verify_question_batch(model, repository, case_id, operation_key, review, so
             if reading.get('method') == 'local_ocr' and reading.get('alternate_readings'):
                 raise CommercialQuestionsWithheld('source_reading_unresolved', attempts=attempts)
     task = 'commercial_review' if attribution['fact_method']=='explicit_table' else 'commercial_extraction'
-    request = question_review_request(case_id, inputs, review, task=task)
+    request = question_review_request(case_id, inputs, review, task=task,images=images,visual_findings=visual_findings)
     items = request.response_schema['properties']['items']['properties']
     try:
         if repository is not None:
@@ -111,6 +125,7 @@ def _verify_question_batch(model, repository, case_id, operation_key, review, so
         raise CommercialQuestionsWithheld(reason, attempts=attempts, stage_hashes=hashes) from exc
     verification = {**model_attribution(response), 'prompt_version': QUESTION_REVIEW_VERSION,
                     'review_stage': 'verification'}
+    verification['prompt_version']=request.prompt_version
     try:
         if response_observer is not None:
             response_observer(response.content, verification)
@@ -128,7 +143,10 @@ def _verify_question_batch(model, repository, case_id, operation_key, review, so
     if any(item.text_support != 'supported' or item.materiality != 'material'
            or item.source_association == 'unclear' for item in verdicts.values()):
         raise CommercialQuestionsWithheld('verification_rejected', attempts=attempts)
-    return {'status': 'verified', 'version': QUESTION_REVIEW_VERSION, 'question_count': len(items), **bindings,
+    if images and any(item.source_association != 'supported' for key,item in verdicts.items() if key.startswith('image')):
+        raise CommercialQuestionsWithheld('verification_rejected', attempts=attempts)
+    return {'status': 'verified', 'version': request.prompt_version, 'question_count': len(questions),
+            **({'image_count':len(images)} if images else {}), **bindings,
             'attribution': verification}
 
 
@@ -786,11 +804,16 @@ def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:
             raise ValueError('Retain supplier conditions once with their stated percentages and source pages')
 
 
-def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None, retry_of=None, response_observer=None) -> tuple[CommercialOffer, dict]:
+def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None, retry_of=None, response_observer=None,images=()) -> tuple[CommercialOffer, dict]:
     import json
     if sum(len(p["text"]) for p in pages) > 150000:
         raise ValueError("Offer is too large for this extraction. Split it into coherent sections with their terms.")
     service=accounted_model(model,repository)
+    if images:
+        from .commercial_images import extract_image_offer
+        return extract_image_offer(service,pages,case_id,images=images,repository=repository,operation_key=operation_key,
+            retry_of=retry_of,response_observer=response_observer,requirements=requirements,
+            buyer_questions=buyer_questions,buyer_instruction=buyer_instruction)
     if getattr(service,'commercial_source_selection',False) and not extract_table_offer(pages).lines:
         from .offer_selection import extract
         return extract(service,pages,case_id,repository=repository,operation_key=operation_key,

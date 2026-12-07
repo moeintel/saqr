@@ -124,6 +124,15 @@ html[data-appearance=dark] .engage-inbox {
 .engage-editor fieldset {min-width:0;margin:5px 0;border:1px solid var(--line);border-radius:4px}
 .engage-editor .form-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:5px}
 .engage-editor .button-secondary {justify-self:start}
+.engage-editor [data-reply-assessment] {min-width:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0;overflow-wrap:anywhere}
+.engage-editor [data-reply-assessment] :is(p,h3,ul) {margin:4px 0}
+.engage-editor [data-reply-assessment-state] {color:var(--wine);font-weight:600}
+.engage-editor [data-reply-assessment] dl {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 10px;margin:6px 0}
+.engage-editor [data-reply-assessment] dd {margin:0;font-family:ui-monospace,monospace}
+.engage-editor [data-reply-assessment] ul {padding-left:18px}
+.engage-editor [data-reply-assessment] li {margin:7px 0}
+.engage-editor [data-reply-assessment] small {display:block;color:var(--mute);margin-top:2px}
+.engage-editor [data-reply-assessment] blockquote {margin:4px 0;padding:0 0 0 8px;border-left:2px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 .engage-error {color:var(--wine);margin-top:4px!important}
 .engage-empty {padding:15px;color:var(--mute)}
 

@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
 from typing import Any
+from saqr.model_service.images import ModelImage, validate_images, require_current_images
 
 
 @dataclass(frozen=True)
@@ -27,8 +28,10 @@ class ModelRequest:
     session_id: str | None = None
     capability: str | None = None
     role_contract_version: int = 2
+    images: tuple[ModelImage, ...] = ()
 
     def __post_init__(self):
+        validate_images(self.images)
         from saqr.contracts.roles import resolve, VERSION
         if self.role_contract_version != VERSION:
             raise ValueError('New requests require the current role contract')
@@ -56,6 +59,7 @@ class ModelResponse:
     provider_total_units: int | None = None
     reasoning_accounting_anomaly: bool = False
     publication_permission: dict[str, str] | None = None
+    image_inputs: tuple[dict, ...] = ()
 
 
 class ModelUnavailable(RuntimeError):
@@ -139,9 +143,13 @@ def configured_prices(*, research=False):
 
 
 def request_cost(request, prices):
+    return model_cost_aed(*prices, request_input_bound(request), request.max_output_tokens)
+
+
+def request_input_bound(request):
     from saqr.storage.database import json_text
-    input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
-    return model_cost_aed(*prices, input_bound, request.max_output_tokens)
+    return (len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
+            + sum(image.input_units_bound for image in request.images))
 
 
 class AccountedModelService:
@@ -237,6 +245,10 @@ class AccountedModelService:
     def commercial_source_selection(self):
         return getattr(self._provider,'commercial_source_selection',False) is True
 
+    @property
+    def image_input(self):
+        return getattr(self._provider, 'image_input', False) is True
+
     def record_outcome(self, case_id, data, status, error=None, *, connection=None):
         """Retain a local accounting fault even if its durable marker cannot be saved."""
         from saqr.model_service.receipts import AccountingUnavailable
@@ -326,6 +338,12 @@ class AccountedModelService:
                            provider=type(self).__name__, prompt_version=request.prompt_version)
         try:
             validate_request(request)
+            if request.images:
+                if (not self.image_input or request.task != 'commercial_extraction'
+                        or request.prompt_version not in {'commercial-source-selection-v2-images',
+                                                          'commercial-review-verification-v2-images'}):
+                    raise ValueError('This model or task does not support the selected original images; choose explicit fallback or another permitted review')
+                require_current_images(self.repository, request.case_id, request.images)
         except ValueError as exc:
             raise ModelUnavailable(str(exc), attribution=attribution) from exc
         if self.kind == 'live' and not request.case_id and not request.requested_by:
@@ -359,7 +377,7 @@ class AccountedModelService:
             actor=actor_for(self.repository,request.case_id,request.requested_by)
             request=replace(request,requested_by=actor)
             permission=permissions.require(request,self.binding_id)
-            units=len(request.prompt.encode())+len(json_text(request.response_schema).encode())+2048+request.max_output_tokens
+            units=request_input_bound(request)+request.max_output_tokens
             operation=operation or runtime.acquire(self.repository,kind='model',key=operation_key,case_id=request.case_id,actor=actor,units=units)
             span=start_span(self.repository,request.case_id,operation,'model') if request.case_id else None
         except Exception as exc:
@@ -376,14 +394,17 @@ class AccountedModelService:
         def guard():
             try:
                 runtime.guard(self.repository,operation)
+                require_current_images(self.repository, request.case_id, request.images)
                 if permissions.require(request,self.binding_id,approval_id=permission['id'])!=permission:
                     raise PermissionError('Data-processing permission changed before dispatch')
+                if request.images:runtime.guard(self.repository,operation)
             except Exception as exc:
                 raise ModelUnavailable(str(exc), attribution={**unsent,'input_units':0,'output_units':0,'cost':'0'}) from exc
         try:
             response=self._provider_recorded(request,operation_key=operation_key,origin=origin,reservation=reservation,
                                              runtime_operation=operation,before_dispatch=guard)
             runtime.guard(self.repository,operation,publication=True)
+            require_current_images(self.repository, request.case_id, request.images)
             try:
                 if permissions.require(request,self.binding_id,approval_id=permission['id'])!=permission:
                     raise PermissionError('Case sources changed')
@@ -398,7 +419,8 @@ class AccountedModelService:
             if span:end_span(self.repository,span)
             return replace(response, publication_permission={
                 'id':permission['id'], 'source_digest':permission['source_digest'],
-                'provider_binding':self.binding_id, 'task':request.task})
+                'provider_binding':self.binding_id, 'task':request.task},
+                image_inputs=tuple(image.metadata() for image in request.images))
         except BaseException as exc:
             data=dict(getattr(exc,'attribution',{}))
             if response is not None:
@@ -439,7 +461,8 @@ class AccountedModelService:
         try:
             body = self._provider.request_body(request) if type(self._provider).complete is OpenAICompatibleProvider.complete else dict(
                 task=request.task, prompt=request.prompt, schema=request.response_schema,
-                max_output_tokens=request.max_output_tokens, reasoning_effort=request.reasoning_effort)
+                max_output_tokens=request.max_output_tokens, reasoning_effort=request.reasoning_effort,
+                **({'image_inputs':[image.metadata() for image in request.images]} if request.images else {}))
             identity=[self.binding_id,body]
             if request.session_id is not None:identity.append(request.session_id)
             fingerprint = json_digest(identity)
@@ -493,12 +516,16 @@ class AccountedModelService:
                 transport_options['attempt_id'] = attempt_id
             if before_dispatch:
                 before_dispatch()
+                if request.images:
+                    transport_options['before_dispatch'] = before_dispatch
             if type(self._provider).complete is OpenAICompatibleProvider.complete:
                 response = self._provider._complete(request, capture_usage=capture, **transport_options)
             else:
                 response = self._provider.complete(request)
             # Only the shared native permission check can attest publication.
             response = replace(response, publication_permission=None)
+            if request.images:
+                response = replace(response, image_inputs=tuple(image.metadata() for image in request.images))
             if not captured:
                 capture(model_attribution(response))
         except Exception as exc:
@@ -572,7 +599,7 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
                 'requested_by': request.requested_by}) from exc
         # UTF-8 bytes plus schema and envelope overhead deliberately overestimate
         # tokenized input. Output is bounded by the actual provider request.
-        input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
+        input_bound = request_input_bound(request)
         maximum = request_cost(request, prices)
         binding=policy_binding(prices)
         from saqr.controls.operations import RuntimeControl
@@ -691,6 +718,7 @@ def model_attribution(response: ModelResponse) -> dict[str, Any]:
         "provider_total_units": response.provider_total_units,
         "reasoning_accounting_anomaly": response.reasoning_accounting_anomaly,
         **({'publication_permission':dict(response.publication_permission)} if response.publication_permission is not None else {}),
+        **({'image_inputs':list(response.image_inputs)} if response.image_inputs else {}),
         "label": "Development replay"
         if response.provider == "development_replay"
         else "Powered by K2"

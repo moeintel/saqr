@@ -178,6 +178,7 @@ def create_app(
     app.state.repository = repository
     app.state.flow = flow
     app.state.documents = documents
+    database.document_root = documents.resolve()
     app.state.mailbox = mailbox
     app.state.access = access
     app.state.identity = identity
@@ -1504,7 +1505,7 @@ def create_app(
                     output.write(chunk)
             try:
                 def read_complete_document():
-                    options = {'image_pages': image_pages} if image_pages else {}
+                    options = {'image_pages': image_pages, 'image_inputs':True} if image_pages else {}
                     extracted=extract_pages(destination,file.content_type or 'application/octet-stream', **options)
                     return extracted,retained_document_text(destination,file.content_type or 'application/octet-stream',extracted)
                 # Keep the source lease until the local reader actually exits; no

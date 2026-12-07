@@ -1,8 +1,8 @@
 import {pricingPayload, populateFeedForms, populateRecordedConditions, restorePricingQuery, feedReviewRequestKey} from './cases/pricing.js';
 import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
 import {researchEvidenceSource,currentResearchSource} from './agents/research-evidence.js';
-import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js?v=20261206-exact-passage-fields';
-import {createEngageInbox} from './engage/inbox.js?v=20261206-exact-passage-fields';
+import {handleReplyOfferClick, itemizedReplyOffer} from './cases/reply-offer.js?v=20261207-native-assessment-warnings';
+import {createEngageInbox} from './engage/inbox.js?v=20261207-native-assessment-warnings';
 import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261108-fit-canvas-r5';
 import {markResultsStale} from './comparisons/table.js';
 import {addTenderSource,tenderAssessmentPayload} from './comparisons/tender.js';
@@ -29,7 +29,7 @@ import { mountAuthGate, signOut, removePrivateOverlays } from './auth.js?v=20261
 import { researchSource, researchActivity, researchAllowance, researchPending, syncResearchPlan } from "./agents/research.js?v=20261011-icon-placement";
 import { deliveryAreaUndecided } from "./agents/research-chat.js";
 import { prepareSavedDiscovery, researchRequestGoal, startSavedResearch } from "./agents/research-discovery.js";
-import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob, renderAdvisorySource, renderSpecialistSearch } from "./agents/workspace.js?v=20261017-command-final";
+import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob, renderAdvisorySource, renderSpecialistSearch } from "./agents/workspace.js?v=20261207-direct-images";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
 import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261108-descriptive-headings";
 import { badgeAvatarTheme, badgeCaseKey, badgeConnectionSummary, badgeMetrics, renderBadgeMetrics, renderBadgeMetricsPopout, renderAgentBadgeDetails, renderBadgeAutonomyPopout, renderBadgeAuthorityEditor, renderBadgeConnectionsPopout, renderAgentContext } from "./agents/badges.js?v=20261017-command-final";
@@ -3614,6 +3614,7 @@ async function contentSubmit(event) {
     } else if (form.id === "agent-research-form") {
       await api.researchSearch(id, data.get("query"));
     } else if (form.id === "agent-document-form") {
+      const offerEpoch=state.openEpoch,offerEditEpoch=state.editEpoch;
       const fresh = event.submitter?.dataset.newOfferReview !== undefined;
       let attempt;
       try { attempt = loadOfferReviewAttempt(id); }
@@ -3648,15 +3649,31 @@ async function contentSubmit(event) {
         const savedDocumentOption = new Option(uploaded.filename, documentId, true, true);
         savedDocumentOption.dataset.owner = supplierId;
         form.elements.document_id.add(savedDocumentOption);
-        form.querySelector(".agent-upload-status").textContent = "Document saved. Reading the offer…";
-        showAgentPending("Reading the saved offer");
+        form.querySelector(".agent-upload-status").textContent = state.current?.goal_first ? "Document saved. Checking selected inputs…" : "Document saved. Reading the offer…";
+        showAgentPending(state.current?.goal_first ? "Checking selected inputs" : "Reading the saved offer");
       }
       if (!documentId) throw new Error("Upload an offer or choose a saved document.");
       if (!attempt || fresh) {
         attempt = {request_key:`analysis-${crypto.randomUUID()}`, inputs:{...inputs,supplier_id:supplierId, document_id:documentId}};
         saveOfferReviewAttempt(id, attempt);
       }
+      if(state.current?.id!==id||state.openEpoch!==offerEpoch||state.editEpoch!==offerEditEpoch)return;
       showOfferReviewAttempt(form);
+      if(state.current.goal_first&&(file?.size||state.current.goal_first.input_state!=='ready'||state.current.goal_first.control_state!=='active')){
+        // Inputs are retained above; leave the native selection/resume decision to the buyer.
+        delete form.dataset.unsaved;
+        state.dirty=false;
+        if(await refreshCurrent()===false||state.current?.id!==id||state.openEpoch!==offerEpoch||state.editEpoch!==offerEditEpoch)return;
+        const notice=state.current.goal_first?.input_state!=='ready'
+          ? 'Offer and review inputs saved. Choose Use these documents to finalize the selected inputs, then choose Review offer to continue this saved review.'
+          : state.current.goal_first?.control_state!=='active'
+            ? 'Offer and review inputs saved. Resume this case, then choose Review offer to continue this saved review.'
+            : 'Offer and review inputs saved. Choose Review offer to continue this saved review.';
+        const status=$('agent-document-form')?.querySelector('[data-offer-review-status]');
+        if(status)status.textContent=notice;
+        toast(notice);
+        return;
+      }
       try { await api.analyseAgent(id, "comparison", { ...attempt.inputs, request_key:attempt.request_key }); }
       catch(error) {
         if(error.code==='commercial_questions_withheld'){

@@ -264,7 +264,14 @@ def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None,
     tax_total = Decimal(0)
     taxes = [c for c in offer.charges if c.kind == 'tax']
     tax_complete = True
+    from saqr.language.extraction.commercial import complete_charge_source
     for charge in taxes:
+        if not complete_charge_source(charge.source.excerpt.strip().lstrip('-*• ').strip(), offer.currency):
+            reason = 'Tax applicability unresolved: ' + charge.source.excerpt
+            unknowns.append(reason)
+            flag('tax_applicability_unresolved', reason, charge.source, 'High',
+                 question='Please clarify the quoted tax condition, the evidence or decision it depends on, '
+                          'and the tax amount or rate if that condition is not met.')
         amount = Decimal(charge.amount) if charge.amount is not None else None
         base = subtotal if charge.base == 'subtotal' and complete else before_tax if charge.base == 'subtotal_plus_fees' else None
         if charge.percent is not None and base is not None:
@@ -285,7 +292,7 @@ def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None,
                 and not material_source_conditions(c.source.excerpt) for c in taxes)
         and not any(material_source_conditions(c.text) for c in offer.conditions))
     if zero_tax_equivalent:
-        from saqr.language.extraction.commercial import complete_charge_source, validate_charge
+        from saqr.language.extraction.commercial import validate_charge
         try:
             for charge in taxes:
                 if not complete_charge_source(charge.source.excerpt.strip().lstrip('-*• ').strip(), offer.currency):

@@ -76,10 +76,13 @@ def _progress(out):
 def bounded_urlopen(request,*,timeout,expected_tool=None,diagnostics=False):
     if expected_tool is not None:
         _check_tool_request(json.loads(request.data),expected_tool)
-    process=subprocess.Popen([sys.executable,'-m','saqr.model_service.providers.transport'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     data={'url':request.full_url,'headers':dict(request.header_items()),'body':request.data.decode(),'timeout':timeout,'expected_tool':expected_tool,'diagnostics':diagnostics is True}
+    encoded = json.dumps(data).encode()
+    if len(encoded) > 1000000:
+        raise ValueError('The complete provider request exceeds the existing one MB transport bound')
+    process=subprocess.Popen([sys.executable,'-m','saqr.model_service.providers.transport'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     try:
-        out,_=process.communicate(json.dumps(data).encode(),timeout=timeout)
+        out,_=process.communicate(encoded,timeout=timeout)
     except subprocess.TimeoutExpired:
         process.kill();out,_=process.communicate()
         progress=_progress(out)

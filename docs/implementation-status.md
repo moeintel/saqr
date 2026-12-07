@@ -1,24 +1,26 @@
 # Saqr implementation status
 
-## Independent work with retained uncertain cases · 6 December 2026
+## Original-image review and complete draft warnings · 7 December 2026
 
-The [adopted v6 companion](reference/fall-2026-software-status-2026-12-06-v6/index.html), [master projection](history/reviews/2026-12-06-offer-summary-questions/sprint.json) and [recovery receipt](../web/src/software-review/evidence/offer-summary-questions-verification.json) record the bounded current source corrections and local replay/fallback checks. V5’s actual paid tests retain their dated scope. They do not establish general or independent quality. Separately paired release receipts own exact source, app and delivered archive/install/demo identities.
+The [adopted 7 December companion](reference/fall-2026-software-status-2026-12-07/index.html), [single master projection](history/reviews/2026-12-07-direct-images-engage-warnings/sprint.json) and [bounded native verification](../web/src/software-review/evidence/direct-images-engage-warnings-verification.json) record the current source and known authored results, including explicit fallback, complete warning display and the retained first withheld scope. The mixed visual reading remains incomplete. Pre-live software, final complete-source checks and exact release acceptance have separate scopes; no independent human quality or future merge/activation result is asserted.
 
-The earlier v11 run remains closed; its uncertain operation and positive unknown hold are retained. Future request correlation cannot identify it retroactively. Existing API-key use for confirmation is authorized; genuine same-operation evidence and native recovery checks are still needed to retire the old operation.
+The earlier v11 operation and AED 0.0196267 uncertainty remain in the preserved full test ledger; future request correlation cannot identify that request retroactively. The normal app has its own native-state/activation receipt. Current source, provider permission and finite budgets govern every fresh request.
 
 ### Done
 
-1. The native offer assessment omits the two redundant questions only when current facts establish valid future expiry or complete unconditional explicit zero tax. Qualified zero-tax wording keeps its question and HOLD. Supported zero-tax totals with unknown stated basis still get a consistency check: mismatches remain flagged with their source citation. No stored amounts or amount formulas changed; unknown tax basis remains unknown.
-2. Saved-offer cards and revisions now show source-backed line quantities, stated units, durations and full conditional validity, with separately labelled legacy facts. Structured-only offers remain readable; missing facts remain Unknown. No stored facts or amount formulas changed; totals still face consistency checks. The separately approved Thread owner caption now uses the existing locked Supplier Engagement & Negotiation label.
-3. Checked known authored facts through local development_replay and explicit fallback, with unchanged positive saves and source-backed quantities/full conditional validity. The earlier fixture explicitly created one fictional HOLD comparison package with zero comparable offers. The final two-input positive/qualified-tax scope created no new package; its one seeded package became stale after the positive save. No supplier selection or purchase approval occurred.
-4. Passed 549 related backend checks (28 new), with 54 unchanged full-applicability outputs. The pre-caption 286 related frontend checks (18 new) remain dated; the caption-only successor passed 19 focused cases including those 18. Earlier UI covered four desktop combinations; separate caption/final-source reads supplement it. Both local scopes drained and exited 0 with owners/listeners closed, zero external calls/outbox. Complete-source/release acceptance is separately paired.
+1. Built bounded PNG/JPEG and explicitly selected PDF-pixel review through the shared commercial Model Service. Native source/hash/permission checks and a separate advisory check preserve original review, exact financial boundaries and HOLD.
+2. Displayed complete native Engage warnings, including zero-line drafts; relevant edits hide stale assessments. Explicit input confirmation and read-only original views/downloads are verified without automatic resume or model dispatch.
+3. Checked three known authored examples through the actual native AI flow and four explicit fallback runs. The deliberate successor completed five stages; cumulative usage retains the first withheld attempt. Mixed visual meaning remains incomplete, not silently accepted as accurate.
+4. Passed the complete pre-live software checkpoint and protected-source checks. Final complete-source, merge, saved-data-preserving normal-app and delivery acceptance are owned by separately paired receipts; no future release result is asserted here.
 
 ### Remaining
 
-1. Retain the earlier uncertain operation, affected-case block and positive AED 0.0196267 unknown hold. Exact same-operation completion and separate billing proof remain missing; eligible other cases still require explicit native review, current rights and full finite budgets.
-2. Measure broader question usefulness and complete understanding of unfamiliar documents, mixed images and drawings. These narrow deterministic/replay checks are not fresh AI extraction, new prices or independent accuracy. Original review, financial HOLD, qualification and buyer decisions remain separate.
-3. Obtain permitted unseen sources, genuine human custody/review and a competent library-only baseline before an approved six-unseen pilot and 60-fresh main study. Preserve the original one-request, 60-second and AED 0.10 proposed gate; two-call PDF review does not satisfy or revise it. Frozen NLP/Production studies remain separate.
-4. Complete all seven project groups and 17 delivery/evaluation areas, including target GPU/CPU/image and real-service qualification, identity/HTTPS, recovery/retention and receiving-professor-Mac acceptance. The b762 app/archive checks are dated predecessor evidence; paired receipts own exact current software/source/app/archive acceptance.
+1. Known regression follow-up: the mixed-PDF visual advisory missed printed dimensions and critical notes; OCR retains three qualifier notes with a noisy diameter-8 reading. Its overbroad whole-page validity source also produced a redundant expiry question despite a plain 2099 UTC clause. These need targeted same-source fixes/checks before broader independent study.
+2. Run only an approved permitted unseen/human study with a competent library-only baseline; preserve the original one-request / 60-second / AED 0.10 gate and separate frozen NLP/Production/ACC methods.
+3. Complete the seven project groups and 17 delivery/evaluation areas, including GPU/CPU/real-service/identity/HTTPS/recovery/retention and receiving-professor-Mac qualification.
+4. Preserve old test-ledger uncertainty and all known/unknown usage. Exact complete-source, implementation/main, normal-app and archive/install/demo identities remain owned by separately paired actual receipts.
+
+The [complete current checklist](../docs/history/reviews/2026-12-07-direct-images-engage-warnings/sprint.json) and native Software Review → Full project show every current item, all seven groups and17areas with concrete next actions and required evidence.
 
 ## Historical records
 

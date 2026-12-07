@@ -1,6 +1,6 @@
 import {renderChatChoices} from '../agents/conversation.js';
 import {escapeHtml as e} from '../comparisons/table.js';
-import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer, populateReplyOffer, replyReviewStatus, populateReplyInterpretation} from '../cases/reply-offer.js?v=20261206-exact-passage-fields';
+import {handleReplyOfferClick, itemizedReplyOffer, renderReplyOffer, populateReplyOffer, replyReviewStatus, populateReplyInterpretation, invalidateReplyAssessment} from '../cases/reply-offer.js?v=20261207-native-assessment-warnings';
 import {quotedTotalChange} from '../cases/quotation-revision.js';
 import {supplierThreadParams} from './thread-link.js';
 import {renderEngagement,addEngagementPosition,engagementPayload,engagementPermissionPayload} from './mandate.js';
@@ -409,6 +409,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
     try {sessionStorage.setItem(identity,key);} catch { /* Never repeat implicitly after a failed request. */ }
     const controls=[...root.querySelectorAll('button,input,textarea,select')].filter(control=>!control.disabled);
     busy(true);form.setAttribute('aria-busy','true');controls.forEach(control=>{control.disabled=true;});
+    invalidateReplyAssessment(form,null,'A new review was requested. Previous amounts and warnings are hidden until a current draft returns.');
     status.textContent='Preparing source-linked offer facts…';
     try {
       const review=await api.prepareReplyOffer(thread.case_id,form.dataset.message,{request_key:key,method});
@@ -416,7 +417,7 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
       if(!review.current||!review.body) throw new Error(review.notice||'This offer review is no longer current.');
       if(review.requirement_version!==thread.requirement_version) throw new Error('Case requirements changed. Refresh the conversation before reviewing this offer.');
       populateReplyInterpretation(form,review.body.interpretation);
-      populateReplyOffer(form,review.body.offer||{lines:[],charges:[],conditions:[],unresolved:[],observations:[]});
+      populateReplyOffer(form,review.body.offer||{lines:[],charges:[],conditions:[],unresolved:[],observations:[]},review.body.assessment);
       status.textContent=replyReviewStatus(review,method);
       fresh.hidden=false;
     } catch(error) {
@@ -493,6 +494,8 @@ export function createEngageInbox(root,{api,navigateCase,canNavigate,dirty,busy,
   });
   root.addEventListener('input',event=>{
     if (!view) return;
+    const reviewForm=event.target.closest('#engage-review');
+    if(reviewForm)invalidateReplyAssessment(reviewForm,event.target);
     if (!event.target.matches('.engage-search')) {if(event.target.closest('#engage-compose,#engage-review,#engage-mandate,[data-engagement-control],[data-engagement-permission],[data-engagement-reconcile]'))dirty(true);return;}
     clearTimeout(searchTimer);
     const query=event.target.value.trim();

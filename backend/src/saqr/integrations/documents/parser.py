@@ -130,7 +130,7 @@ def parse_image_pages(value: str) -> tuple[int, ...]:
     return pages
 
 
-def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, ...] = ()) -> list[dict]:
+def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, ...] = (), image_inputs: bool = False) -> list[dict]:
     """Retain visible PDF table rows and page locations without flattening groups."""
     file_path = Path(path)
     from .ocr import MAX_OCR_PAGES
@@ -139,9 +139,14 @@ def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, 
             or len(set(image_pages)) != len(image_pages)):
         raise UnsupportedDocument('Select at most twenty distinct positive PDF page numbers')
     selected_pages = set(image_pages)
+    if type(image_inputs) is not bool:
+        raise UnsupportedDocument('Image input selection must be explicit')
     is_pdf = file_path.suffix.lower() == ".pdf" or media_type == "application/pdf"
     if selected_pages and not is_pdf:
         raise UnsupportedDocument('Image page selection is supported only for PDF documents')
+    from .images import is_raster, raster_page
+    if is_raster(file_path, media_type):
+        return [raster_page(file_path, media_type)]
     if is_pdf:
         from time import monotonic
         from .ocr import OCR_SECONDS, image_resource, read_page
@@ -149,6 +154,13 @@ def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, 
         reader = PdfReader(str(file_path))
         if selected_pages and max(selected_pages) > len(reader.pages):
             raise UnsupportedDocument('Image page selection is outside this PDF document')
+        image_descriptors = {}
+        if image_inputs:
+            from .images import render_inputs, MAX_ORIGINAL_BYTES
+            with file_path.open('rb') as stream:
+                image_original = stream.read(MAX_ORIGINAL_BYTES + 1)
+            image_descriptors = {number: descriptor for number, _, descriptor in
+                render_inputs(image_original, media_type, file_path.suffix, pages=tuple(sorted(selected_pages)))}
         result = []
         for number, page in enumerate(reader.pages, 1):
             cells = []
@@ -273,13 +285,26 @@ def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, 
             if selected or (not cells and has_images):
                 try:
                     reading = read_page(file_path, number-1, ocr_budget)
-                except UnsupportedDocument:
-                    raise
+                except UnsupportedDocument as exc:
+                    unavailable = str(exc) in {
+                        'Image-only PDF needs local Tesseract with English data; no OCR was attempted',
+                        'The local OCR installation could not be verified',
+                        'Local English OCR data is unavailable; no download was attempted',
+                        'Local English OCR data cannot be verified',
+                    }
+                    if not image_inputs or not unavailable or 'engine' in ocr_budget:
+                        raise
+                    reading = {**native, 'reading': {
+                        'method': 'native_image' if selected else 'native_pdf',
+                        'image_text': 'not_read', 'original_review_required': True,
+                        'notice': 'Local OCR is unavailable. Native text, if present, and the original page remain; no image text was extracted.'}}
                 except Exception as exc:
                     raise UnsupportedDocument('The complete image page could not be read locally; no partial extraction was accepted') from exc
                 if selected:
                     reading['reading'].update(selection='explicit_page',
                         native_text_layer={'text': native['text'], 'rows': native['rows']})
+                    if image_inputs:
+                        reading['reading']['image_input'] = image_descriptors[number]
                 result.append(reading)
             else:
                 if has_images:
@@ -333,6 +358,6 @@ def _workbook_pages(path: Path) -> list[dict]:
 
 def retained_document_text(path,media_type,pages):
     """OCR has no independent PDF text layer; retain its complete page draft."""
-    if Path(path).suffix.lower()=='.xlsx' or any(p.get('reading',{}).get('method')=='local_ocr' for p in pages):
+    if Path(path).suffix.lower()=='.xlsx' or any(p.get('reading',{}).get('method') in {'local_ocr', 'native_image'} for p in pages):
         return '\n\n'.join(p['text'] for p in pages)
     return extract_text(path,media_type)
