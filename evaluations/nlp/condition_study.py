@@ -73,6 +73,7 @@ def implementation():
                     *root.joinpath('backend/migrations').glob('*.sql'),
                     *root.joinpath('evaluations/research').glob('*.py'),
                     *root.joinpath('evaluations/nlp').glob('*.py'),
+                    root/'backend/src/saqr/contracts/agent_roles.json',
                     root/'backend/pyproject.toml', root/'backend/uv.lock'})
     return digest({'dependencies': {str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest() for p in paths},
                    'schema': SCHEMA, 'base': BASE, 'treatment': TREATMENT})

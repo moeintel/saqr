@@ -35,3 +35,16 @@
 .handoff-current .handoff-table .handoff-source-links{gap:10px}
 .handoff-current .handoff-proof-table thead th:first-child{width:24%}
 .handoff-current .handoff-proof-table thead th:nth-child(2){width:76%}
+
+/* Approved current-position/action reading layout; canonical field wording stays exact. */
+.handoff-current .handoff-table{font-size:13px;line-height:1.65}
+.handoff-current .handoff-table thead th{font-size:9px;letter-spacing:.025em;text-transform:none;padding:12px 16px}
+.handoff-current .handoff-table thead th:first-child{width:23%}
+.handoff-current .handoff-table thead th:nth-child(2),.handoff-current .handoff-table thead th:nth-child(3){width:38.5%}
+.handoff-current .handoff-table tbody th,.handoff-current .handoff-table tbody td{padding:19px 16px;overflow-wrap:break-word}
+.handoff-current .handoff-field p{margin:0 0 12px;text-wrap:pretty}
+.handoff-current .handoff-field p:last-child{margin-bottom:0}
+.handoff-current .handoff-field+.handoff-field{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+.handoff-current .handoff-field-label{display:block;margin-bottom:8px;color:var(--action);font:650 10px/1.4 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.handoff-current .handoff-record-heading>strong{font-size:14px;line-height:1.4}
+.handoff-current .handoff-record-heading>.meta{font-size:10px}

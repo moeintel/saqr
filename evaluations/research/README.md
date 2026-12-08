@@ -71,6 +71,10 @@ Scale probe: `uv run --directory backend --extra retrieval python ../evaluations
 Add `--fresh-query-encoder` to include fresh artifact verification and encoder initialization at each checkpoint. The audited 100k-window run (20 samples) recorded 835.2 ms first checkpoint and 278.9 ms warm p95, with all hybrid/no fallback. Its process RSS peaked near 1.02 GB including setup; this is not query-only RAM or cold filesystem/deployment proof. See `docs/governance/implementation/hybrid-search-audit-2026-10-19/SCALE_100K_FRESH_ENCODER.json`.
 
 <!-- reranking-implementation-2026-10-19:start -->
+## Role-contract binding candidate · 8 December 2026
+
+The native evaluator's implementation digest now includes the exact active `backend/src/saqr/contracts/agent_roles.json` bytes alongside its existing Python, migration and project/dependency locks. The four-way comparison uses that same digest. A missing contract fails identity construction; changed bytes invalidate held-out calibration. Preserve earlier reports and calibrations as dated history. A fresh development freeze requires separately authorized, permitted inputs and custody; this candidate runs no study and grants no model provisioning, runtime promotion or source access. Independent labels, target measurements and complete study admission remain open. See [the independent NLP tools](../nlp/README.md#implementation-binding-candidate--8-december-2026).
+
 ## Native-preserving reranking comparison · current offline implementation
 
 The historical `index_benchmark.py` and unreranked hybrid comparison remain separate baselines. `reranking.py` runs the approved native-preserving five-arm comparison against a **permitted, checkpointed frozen SQLite backup**. It clones privately, does not migrate/activate/build/relabel the original, blocks sockets and makes no language-model calls. Both native indexes, candidate preparation, scorer and delivery functions are reused. Private inputs, snapshots, calibration files and reports stay outside Git.

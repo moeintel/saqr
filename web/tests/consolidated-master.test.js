@@ -116,8 +116,9 @@ test('the approved reader keeps delivery and conclusion on the same closing page
   const proposal = read(base+'assets/'+route).toString();
   const finalRoute = 'fall-2026-final-reader/proposal.html';
   const currentRoute = 'fall-2026-v0.10-architecture-r1-reader/proposal.html';
-  assert.ok(read(base+'assignment-view.js').toString().includes(currentRoute));
-  assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+currentRoute));
+  const loadedRoute='fall-2026-v0.11-reader/proposal.html';
+  assert.ok(read(base+'assignment-view.js').toString().includes(loadedRoute));
+  assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+loadedRoute));
   const current = read(base+'assets/'+currentRoute).toString();
   assert.equal([...current.matchAll(/<article class="sheet\b/g)].length, 26);
   // Revised diagram labels retain declared canonical provenance, not a false

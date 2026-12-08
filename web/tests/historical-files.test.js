@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
-import {snapshot} from './helpers/historical-files.js';
+import {snapshot,roleBindingPredecessor} from './helpers/historical-files.js';
 const root=new URL('../../',import.meta.url);
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
@@ -41,4 +41,25 @@ test('the original transition records remain exact independently of current sour
   assert.equal(data.records.length,17);
   for(const record of data.records)
     assert.equal(hash(readFileSync(new URL(record.file,root))),record.sha256,record.file);
+});
+
+
+test('RES-02 dated inputs retain exact predecessors and reject unreviewed current drift',()=>{
+  const manifest=JSON.parse(readFileSync(new URL('web/tests/fixtures/res02-role-binding-predecessors.json',root)));
+  assert.deepEqual(Object.keys(manifest.files).sort(),[
+    'evaluations/nlp/condition_study.py','evaluations/research/reranking.py',
+    'tests/unit/test_nlp_condition_study.py','tests/unit/test_reranking_evaluation.py',
+    'tests/unit/test_synthetic_completion.py',
+  ].sort());
+  for(const [key,entry] of Object.entries(manifest.files)){
+    const current=readFileSync(new URL(key,root));
+    assert.equal(hash(current),entry.successor_sha256,key);
+    const prior=roleBindingPredecessor(key,current);
+    assert.equal(hash(prior),entry.sha256,key);
+    assert.notEqual(hash(prior),hash(current),key);
+    prior.fill(0);
+    assert.equal(hash(roleBindingPredecessor(key,current)),entry.sha256,key+' independent binary read');
+    assert.throws(()=>roleBindingPredecessor(key,Buffer.concat([current,Buffer.from('unreviewed')])),/exact reviewed RES-02 successor/);
+  }
+  assert.equal(roleBindingPredecessor('unrelated/path',Buffer.from('untouched')),undefined);
 });

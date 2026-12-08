@@ -23,7 +23,7 @@ test('project destinations keep native panels and group the assignments in the s
   assert.match(rail,/role="tablist"[^>]*aria-orientation="horizontal"/);
   const railTiles=[...rail.matchAll(/data-sourcing-tab="([^"]+)"[^>]*><span>(\d+)<\/span>/g)];
   assert.deepEqual(railTiles.map(([,id,number])=>[id,number]),[
-   ['implementation','01'],['agents','02'],['course-map','03'],['software-review','04'],['professor-handoff','05'],
+   ['implementation','01'],['agents','02'],['course-map','03'],['software-review','04'],['refactor-journey','05'],['professor-handoff','06'],
   ]);
   const dropdown=rail.match(/<details class="project-assignments"[^>]*>([\s\S]+?)<\/details>/)[1];
   const assignmentChoices=[...dropdown.matchAll(/data-sourcing-tab="([^"]+)"[^>]*data-assignment-tile/g)];
@@ -50,7 +50,7 @@ test('project destinations keep native panels and group the assignments in the s
   assert.match(native,/id="sourcing-panel-course-map"[^>]*><div data-course-introduction/);
 
   const html=workspace.render({section});
-  assert.equal((html.match(/role="tab"/g)||[]).length,9);
+  assert.equal((html.match(/role="tab"/g)||[]).length,10);
   assert.equal((html.match(/aria-selected="true"/g)||[]).length,1);
   assert.match(html,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
   assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
@@ -80,7 +80,7 @@ test('project destinations keep native panels and group the assignments in the s
   assert.equal(downloads.length,section==='assignment-3'?0:2);
   for(const [,attributes,body] of downloads){
    assert.match(body,/<svg[^>]*class="project-download-artwork"[^>]*aria-hidden="true"/);
-   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : section==='nlp-proposal' ? /<span data-pdf-label>OCTOBER PDF<\/span>/ : ['appendix','assignment-2'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>Final PDF<\/span>/);
+   assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : section==='nlp-proposal' ? /<span data-pdf-label>OCTOBER PDF<\/span>/ : ['appendix','assignment-2'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>Previous PDF<\/span>/);
    assert.match(attributes,/data-pdf-filename="[^"<>]+\.(?:pdf|pptx)"/);
   }
   if(section==='assignment-3') assert.match(html,/href="\/api\/documentation\/docs\/assessments\/ai_in_production\/assignment-3\/index\.html"/);

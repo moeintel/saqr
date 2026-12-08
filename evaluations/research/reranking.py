@@ -40,6 +40,7 @@ def implementation_digest():
     paths=sorted({*root.joinpath('backend/src/saqr').rglob('*.py'),
                   *root.joinpath('evaluations/research').glob('*.py'),
                   *root.joinpath('backend/migrations').glob('*.sql'),
+                  root/'backend/src/saqr/contracts/agent_roles.json',
                   root/'backend/pyproject.toml',root/'backend/uv.lock'})
     return digest({str(p.relative_to(root)):sha256(p.read_bytes()).hexdigest() for p in paths})
 

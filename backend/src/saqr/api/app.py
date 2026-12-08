@@ -1945,6 +1945,8 @@ def create_app(
     install_pricing_routes(app)
     from saqr.api.engagement import install_engagement_routes
     install_engagement_routes(app)
+    from saqr.api.refactor_journey import install_refactor_journey_routes
+    install_refactor_journey_routes(app)
     from saqr.api.documentation import install_documentation_routes
     web_files = StaticFiles(directory=static_path) if static_path.exists() else None
     install_documentation_routes(

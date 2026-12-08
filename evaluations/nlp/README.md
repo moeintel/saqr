@@ -6,6 +6,10 @@
 
 Initialize a private R6 intake with `evaluations/research/benchmark.py init --workspace /private/r6-nlp`. Then use `benchmark_compare.py` with the four-way-calibration-v2 custody rules, exact candidate passages, @8 denominators and lexical controls. The frozen case and index must match the declared Research Robotics, Abu Dhabi, English scope, with the index purchase set to `R6 Scholar robot arms`. The MiniLM encoder is distinct from the larger MiniLM reranker. No promotion or runtime scope change follows from a report.
 
+## Implementation binding candidate · 8 December 2026
+
+The bounded successor adds the active `backend/src/saqr/contracts/agent_roles.json` bytes to both the condition-study implementation digest and the native retrieval evaluator's digest, which the four-way comparison also uses. Python, migration and dependency/project-lock coverage remains. A missing role contract raises an error; a changed contract changes the identity and invalidates earlier freezes/calibrations. Preserve old captures, reports and freezes. Any fresh development capture, calibration or held-out study still needs its own academic, source, custody, served-revision and finite-execution authority. This source candidate is not a complete research admission seal or an independent result.
+
 ## Condition comparison
 
 `condition_study.py` accepts an injected existing accounted Model Service for explicitly authorized finite capture; it constructs no live provider and opens no runtime database. The caller must admit a real native case, source permissions and the actual served model revision/attestation. CLI actions are offline only:

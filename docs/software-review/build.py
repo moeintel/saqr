@@ -47,12 +47,16 @@ def link(value):
 
 def refs(row):
  out=[];seen=set()
+ for ref in row.get('current_proposal_evidence',[]):
+  assert hashlib.sha256((ROOT/ref['path']).read_bytes()).hexdigest()==ref['sha256']
+  assert (ROOT/ref['path']).read_text().splitlines()[ref['line']-1]==ref['expected_line']
+  out.append('<li><a href="/api/documentation/'+h(ref['path'])+'"><strong>Current v0.11 proposal · line '+str(ref['line'])+'</strong><span>'+h(ref['expected_line'])+'</span></a></li>')
  for kind,key in [('Code','code'),('Proposal','proposal')]:
   for r in [ref for ref in SOURCE_AUDIT['references'] if ref['row']==row['number'] and ref['kind']==key]:
    ident=(r['path'],r.get('line'))
    if ident in seen:continue
    seen.add(ident)
-   label='<strong>'+kind+' · line '+str(r['line'])+'</strong><span>'+h(r['path'])+'</span>'
+   label='<strong>'+('5 December proposal' if kind=='Proposal' else kind)+' · line '+str(r['line'])+'</strong><span>'+h(r['path'])+'</span>'
    if r.get('verified_blob_commit'):
     url='https://github.com/moeintel/saqr/blob/'+r['verified_blob_commit']+'/'+r['path']+'#L'+str(r['line'])
     out.append('<li><a target="_blank" rel="noopener" href="'+h(url)+'">'+label+' ↗</a></li>')

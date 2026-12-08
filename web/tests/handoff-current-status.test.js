@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {handoffStatusProjection} from '../scripts/handoff.mjs';
-import {validateHandoffStatus,handoffPriorityRows,handoffStatusContent,handoffOverviewContent,handoffActionsContent} from '../src/ai-project/handoff-view.js';
+import {validateHandoffStatus,handoffPriorityRows,handoffStatusContent,handoffOverviewContent,handoffActionsContent,handoffParagraphs} from '../src/ai-project/handoff-view.js';
 const root=new URL('../../',import.meta.url),read=name=>readFileSync(new URL(name,root),'utf8');
 const selector=JSON.parse(read('docs/software-review/content.json'));
 const sourcePath=selector.payload.current_status_path,statusRaw=read(sourcePath),status=JSON.parse(statusRaw);
@@ -12,6 +12,7 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 const source={source_path:sourcePath,source_sha256:hash(statusRaw),selector_sha256:hash(read('docs/software-review/content.json'))};
 const presentation=JSON.parse(read('docs/handoff/reader-sections.json')).status_presentation;
 const current=()=>handoffStatusProjection(status,adoption,source,presentation);
+const preserves=(nodes,text)=>nodes.some(n=>n.textContent===text||(n.className==='handoff-field'&&n.children.filter(child=>child.tag==='p').map(child=>child.textContent).join(' ')===text));
 
 test('Handoff and Software Review retain the same complete adopted checklist and project coverage',()=>{
  const value=current();assert.equal(validateHandoffStatus(value),value);
@@ -81,7 +82,7 @@ test('the compact registers retain every complete record, business impact and re
  assert.equal(nodes.filter(n=>n.role==='tabpanel'&&!n.hidden)[0].id,'handoff-register-all');
  assert.equal(nodes.filter(n=>n.tag==='table').length,6);
  for(const [rows,keys]of [[value.done,['item','outcome']],[value.remaining,['item','current','next_action','required_evidence']],[value.groups,['title','missing','impact','next_action','required_gate_evidence']],[value.areas,['area','status','limit','business_impact','next_action','required_gate_evidence']]]){
-  for(const row of rows)for(const key of keys)if(row[key])assert.ok(nodes.some(n=>n.textContent===row[key]),row.id+' / '+key);
+  for(const row of rows)for(const key of keys)if(row[key])assert.ok(preserves(nodes,row[key]),row.id+' / '+key);
  }
 });
 
@@ -96,7 +97,7 @@ test('Full series is first and retains every open and recorded entry in one cont
  records.forEach((record,index)=>{
   const children=[];const collect=n=>{children.push(n);n.children?.forEach(collect);};collect(record);
   assert.equal(children.find(n=>n.className==='handoff-record-serial').textContent,String(index+1).padStart(2,'0'));
-  const source=expected[index];for(const key of ['item','current','next_action','required_evidence','outcome'])if(source[key])assert.ok(children.some(n=>n.textContent===source[key]),source.id+' / '+key);
+  const source=expected[index];for(const key of ['item','current','next_action','required_evidence','outcome'])if(source[key])assert.ok(preserves(children,source[key]),source.id+' / '+key);
   for(const evidence of source.evidence||[])assert.ok(children.some(n=>n.tag==='a'&&n.textContent===evidence.label));
  });
 });
@@ -110,4 +111,14 @@ test('Full series derives its size and numbers from the source, including future
  assert.equal(records[value.remaining.length-1]['data-handoff-series'],'FUTURE-REVIEWED-RECORD');
  assert.equal(nodes.filter(n=>n.className==='handoff-record-serial').at(-1).textContent,String(records.length).padStart(2,'0'));
  assert.deepEqual(value,before);
+});
+
+test('paragraph formatting reconstructs exact source fields and refuses stale or changed text',()=>{
+ const value=current();let split=0;
+ for(const row of [...value.done,...value.remaining])for(const key of ['outcome','current','next_action','required_evidence'])if(row[key]){
+  const parts=handoffParagraphs(value,row.id,key,row[key]);assert.equal(parts.join(' '),row[key]);if(parts.length>1)split++;
+  assert.deepEqual(handoffParagraphs(value,row.id,key,row[key]+' changed'),[row[key]+' changed']);
+ }
+ assert.ok(split>0);const first=value.remaining[0];value.presentation.source_sha256='0'.repeat(64);
+ assert.deepEqual(handoffParagraphs(value,first.id,'current',first.current),[first.current]);
 });

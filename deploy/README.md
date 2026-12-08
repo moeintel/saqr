@@ -1,5 +1,28 @@
 # Local container deployment
 
+## DEP-07 TSV output config · follow-up source candidate, 7 December 2026
+
+The engine-only runtime copy omitted Tesseract's `configs/tsv` output file. The follow-up adds exactly that file from the same hash-checked 5.5.3 compiler stage to the runtime's existing `TESSDATA_PREFIX`; the reader already requests it. No distribution CLI, new dependency, Python lock, reader logic or reading format is added. The build's COPY fails if the source config is missing. The unchanged offline smoke and OCR regressions remain the operational acceptance checks.
+
+[Implementation status](../docs/implementation-status.md) records the exact final-image failure and read-only mounted-file control. The one-file control is diagnostic evidence; the corrected production/verification recipe still needs fresh builds and the same checks after approval. Preserve prior failed images and all saved readings. No application activation, ledger closure or independent quality claim follows from this candidate.
+
+
+## DEP-07 Linux engine pin · source candidate, 7 December 2026
+
+The follow-up candidate replaces the distribution Tesseract CLI with a source-built 5.5.3 binary from the SHA-256-checked upstream archive. A separate compiler stage supplies only that executable to the runtime; runtime packages supply Leptonica, archive, C++ and OpenMP libraries plus the existing English data. The build rejects an unexpected engine version or English-data hash. PDFium, Python locks, the bounded reader and its reading format remain unchanged. OS dependency repositories are still mutable; retain the tested image ID, binary/data hashes and package manifest.
+
+The exact Linux failure, identical-input control and 107 passing existing checks are recorded in [Implementation status](../docs/implementation-status.md). Those checks used a disposable engine-only control. This proposed production/verification recipe still requires fresh exact-image builds, offline smoke and regression checks after approval. Runtime startup and queries download nothing. No service activation, saved-source reread, ledger closure or unfamiliar-source qualification follows from this candidate.
+
+
+## DEP-07 container OCR candidate · 7 December 2026
+
+The bounded source candidate adds the existing locked `pypdfium2==5.15.2` dependency and Debian Tesseract/English data to the runtime image. The build calls the existing engine-identity check after installation. Runtime startup and document queries download nothing. Reader logic, source review, finite bounds, financial HOLD and native operating permissions retain their existing contracts.
+
+This source candidate has no Linux image qualification yet. After approval, build production and verification targets for an explicit platform, retain their immutable IDs and actual OS/package/engine/data identities, then run `deploy/verify_ocr.py` against the production image with network disabled, a read-only root and temporary scratch space. Run the existing OCR/source-authority tests against the verification image using only a source-only test bundle, never the private checkout/runtime tree. Reject skipped required OCR checks. Keep the live localhost service and its stores outside these containers.
+
+A passing local Linux arm64 image check closes only that image's prerequisite and bounded synthetic-operation subcheck. Receiving hosts/platforms, target MoVA image capability, unfamiliar-source completeness and independent human quality remain open under DEP-07. No master-checklist completion or UI publication is part of this source candidate. OS repository contents are not fully frozen; retain the exact tested image ID and package manifest rather than assuming identical rebuilds.
+
+
 ## Current container source and unclosed qualification · 5 December 2026
 
 The [5 December v3 status companion](../docs/reference/fall-2026-software-status-2026-12-05/index.html) records the six approved repairs and seven remaining groups across 17 delivery/evaluation areas. The container now invokes `saqr-api --container`: it shares native drain, process-owner and bounded shutdown handling, binds on the container interface, and refuses personal local-login/workspace modes. Production OIDC rejects `SAQR_COOKIE_SECURE=false` before opening or migrating storage. Real HTTPS, identity-provider, secret and target-host qualification remain separate.

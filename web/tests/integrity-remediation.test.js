@@ -22,16 +22,16 @@ test('the current proposal reader uses the final PDF independently of historical
   const {workspace,catalog}=currentWorkspace();
   const idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
   assert.equal(idea.completeProposal.referenceVersion,'3.1');
-  assert.match(workspace.currentEditionLabel(),/^Fall 2026 successor v0\.10 · Architecture r1 · 26 pages/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.11 · 10 sections \/ 7 architecture annexes/);
   const current=workspace.render({section:'implementation'});
   const publication=JSON.parse(read('docs/exports/fall-2026-architecture-r1/EXPORT.json'));
   assert.equal(publication.publication_pdf.pages,26);
   const path=publication.publication_pdf.path;
   const url='/api/documentation/'+path;
   assert.ok(current.includes(`data-project-pdf="${url}"`));
-  assert.equal(workspace.assignmentDownload('implementation').href,'/api/documentation/docs/exports/fall-2026-status-2026-12-07-v2/saqr-proposal-and-current-status.zip');
+  assert.equal(workspace.assignmentDownload('implementation').href,'/api/documentation/docs/exports/fall-2026-status-2026-12-07-v3/saqr-proposal-and-current-status.zip');
   assert.equal(workspace.assignmentDownload('assignment-2').href,workspace.assignmentDownload('implementation').href);
-  assert.match(current,/Project record[\s\S]*?Fall 2026 successor v0\.10 · Architecture r1 · 26 pages/);
+  assert.match(current,/Source and previous editions[\s\S]*?Project Proposal v0\.11/);
   assert.doesNotMatch(current,/The current v3\.1 proposal/);
   assert.match(current,/data-proposal-document/);
   assert.match(workspace.currentEditionLabel(),/acceptance unconfirmed/);
@@ -43,7 +43,7 @@ test('the current proposal reader uses the final PDF independently of historical
   assert.match(html,/Supplier Intelligence \(research and qualification\)/);
   assert.doesNotMatch(html,/Five bounded specialist agents|five specialist roles/);
   idea.completeProposal.referenceVersion='test-edition';
-  assert.match(workspace.currentEditionLabel(),/^Fall 2026 successor v0\.10/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.11/);
   assert.doesNotMatch(read('web/src/ai-project/index.html'),/Reference 2.8/);
 });
 
