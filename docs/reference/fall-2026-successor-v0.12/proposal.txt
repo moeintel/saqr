@@ -1,0 +1,690 @@
+SAQR — AUTONOMOUS SOURCING INTELLIGENCE
+Formal research title: Autonomous Supply Market Research and Commercial Sourcing
+Fall 2026 · Project Proposal · v0.12 · 8 December 2026
+Author: Abu Jafar
+
+Opening note
+
+Imagine a procurement team spending days researching suppliers, chasing quotations, negotiating terms, and comparing offers, only to repeat much of the same work for the next purchase.
+
+That's the problem Saqr aims to solve.
+
+Saqr investigates supplier markets, identifies suitable options, and is designed to manage back-and-forth supplier discussions and negotiations within buyer-approved limits. It evaluates commercial offers, identifies gaps and recommends the strongest supported value.
+
+But the real ambition goes further. Every sourcing exercise contributes to a growing body of supplier, pricing and commercial intelligence, making future decisions smarter rather than starting from zero.
+
+My research focuses on two foundations: whether AI can accurately understand supplier information, and whether the entire system can operate reliably, safely and economically.
+
+Ultimately, Saqr is about turning procurement from repetitive transactions into continuously improving sourcing intelligence.
+
+Abu Jafar
+
+1. Executive Summary
+
+Saqr is a buyer-controlled AI sourcing platform designed to research supplier markets, identify suitable suppliers, conduct authorized supplier engagement and negotiation, compare commercial offers, and build reusable supplier and pricing intelligence.
+
+How Saqr turns sourcing evidence into a buyer decision
+
+Requirements, supplier evidence and quotations feed a shared sourcing case. After evidence and authority checks, the buyer receives a supported decision package or an explained incomplete outcome.
+
+01 · SOURCING INPUTS
+
+02 · ONE SHARED CASE
+
+03 · BUYER REVIEW
+
+Requirements
+
+Supplier evidence
+
+Quotations
+
+Shared sourcing case
+
+Evidence and authority checks
+
+Supported buyer
+
+decision package
+
+Explained incomplete
+
+outcome
+
+The buyer retains authority over commercial decisions.
+
+Buyer outcomes
+
+Its aim is to reduce sourcing costs and purchasing cycle times, strengthen negotiation leverage, reduce repetitive buyer work and improve commercial decisions.
+
+Operating model
+
+Saqr combines four specialist AI roles delivering five capabilities. They operate on one shared sourcing case, use common evidence and follow buyer-defined limits.
+
+Long-term vision
+
+The long-term product vision includes autonomous supplier conversations supervised through a buyer workspace and the responsible reuse of knowledge accumulated from previous sourcing cases.
+
+Academic scope
+
+The current academic project establishes a narrower foundation: an evidence-grounded sourcing service that produces a supported buyer decision package, or an explained incomplete outcome, while preserving commercial authority and measuring quality, reliability and cost.
+
+Two studies
+
+Two academic studies contribute to this foundation.
+
+Applied NLP evaluates supplier evidence retrieval and quotation understanding.
+
+AI in Production evaluates service correctness, controlled execution, model serving, recovery and the potential benefit of adaptive context repair.
+
+2. Business Problem, Existing Solutions and Research Opportunity
+
+Choosing a supplier should come down to who can do the job and which offer gives the best value. Buyers spend time digging through websites, emails and old files, chasing replies, and working out what each quote actually covers. It’s easy to miss a better offer or overlook a costly condition. When the next purchase comes around, much of that work starts over.
+
+2.1 Industry evidence
+
+Deloitte's 2025 Global CPO Survey reported siloed working practices (57%) and execution capability (40%) as procurement barriers.
+
+The Hackett Group's 2026 Procurement Key Issues Study projected an 8% increase in procurement workload amid resource pressure.
+
+These findings motivate the problem. They do not prove Saqr's own efficiency or financial impact.
+
+2.2 Existing alternatives
+
+Solution | Documented capabilities | Implication for Saqr
+
+SAP Ariba Sourcing Assistant | Supplier discovery, event creation, bid analysis, policy-based counteroffers and explainable recommendations | AI-assisted sourcing already exists
+
+Keelvar Autonomous Sourcing | Automated intake, supplier selection, bidding and award-related workflows under configured rules | Autonomous sourcing is not itself a novel contribution
+
+Conventional sourcing | Buyer-led research, supplier correspondence, quotation review and comparison | Provides a practical reference for buyer effort and sourcing quality
+
+The SAP and Keelvar descriptions are vendor-reported capabilities recorded in the original master proposal, reviewed on 3 November 2026. Saqr does not claim superiority over these products.
+
+2.3 Research opportunity
+
+Saqr's proposed contribution is an inspectable sourcing service that can maintain correct, evidence-supported results and buyer authority despite changing requirements, revised quotations, delayed supplier information and interrupted execution.
+
+Its research examines whether that service can produce usable outcomes at acceptable time and cost, and whether selected AI techniques provide measurable benefits over simpler alternatives.
+
+A head-to-head commercial evaluation against SAP or Keelvar is outside the current research scope.
+
+3. Product Vision, Scope and Capabilities
+
+3.1 Long-term vision
+
+Discover Markets
+
+Engage Suppliers
+
+Compare Offers
+
+Build Intelligence
+
+Improve Outcomes
+
+Saqr is intended to:
+
+Discover relevant suppliers, services, alternatives and market information.
+
+Conduct authorized supplier inquiries, follow-ups and negotiations.
+
+Evaluate quotations, commercial terms, exclusions and total value.
+
+Preserve usable supplier, pricing and sourcing history.
+
+Support stronger decisions through reliable intelligence and reduced repetitive work.
+
+3.2 Four roles and five capabilities
+
+Role | Capability | Main responsibility | Primary techniques
+
+Sourcing Lead | 1. Brief & Coordination | Understand requirements, clarify ambiguities and coordinate specialist tasks when expressly delegated | Language understanding, requirement extraction, structured planning
+
+Supplier Intelligence | 2. Research | Investigate markets, discover candidates and collect source-backed supplier information | Search, embeddings, hybrid retrieval, reranking, evidence-based synthesis
+
+3. Qualification | Check supplier suitability and mandatory offer conditions; identify pass, fail and unknown | Quotation interpretation, evidence checking and defined business rules
+
+Supplier Engagement & Negotiation | 4. Outreach | Prepare and manage RFQs, clarifications, follow-ups and negotiation exchanges | Conversational AI, reply interpretation and controlled communication
+
+Commercial Intelligence | 5. Comparison | Analyze eligible offers, supported prices, charges, conditions and negotiation opportunities | Language extraction, pricing analysis, exact calculations and commercial scoring
+
+Capability boundaries: Research does not grant qualification; Qualification does not waive mandatory conditions; Outreach cannot exceed buyer authority; Comparison does not award contracts; and the Sourcing Lead cannot assume unrestricted delegation.
+
+Specialists may be used independently. There is no mandatory sequence through all five capabilities.
+
+3.3 Current academic scope
+
+The Production study uses English-language desktop sourcing for two fictional R6 Scholar research robot arms, with delivery and commissioning in Abu Dhabi and saved or simulated supplier exchanges.
+
+The reference brief requires a 5 kg minimum payload, 900 mm minimum reach, the ROS 2 Jazzy SDK and a 24-month warranty. Delivery and commissioning are due within 42 calendar days. The buyer’s AED 160,000 cap covers both arms, freight, installation, operator training and VAT.
+
+Phase 1 tests an unsent RFQ and a buyer-reviewed decision package with two qualified suppliers and two comparable offers. Live correspondence, unrestricted negotiation, cross-case reuse, broad ERP integration, signing, orders and payment remain outside the release.
+
+4. System Architecture and Execution
+
+Saqr uses one shared sourcing case to preserve requirements, source evidence, supplier records, quotations, revisions, permissions, decisions and operational history.
+
+The buyer may invoke a specialist directly or grant limited coordination authority to the Sourcing Lead. Each proposed action is checked against the current case, permissions, evidence and execution limits.
+
+4.1 Core architecture
+
+Buyer Workspace
+
+Shared Sourcing Case
+
+Specialist Capability
+
+Evidence and Authority Checks
+
+Supported Result or HOLD
+
+All capabilities use common supporting components:
+
+Component | Purpose | Technology
+
+Buyer Interface | Enter requirements, review evidence, inspect results and make decisions | Web interface, FastAPI
+
+Workflow Engine | Run approved tasks, manage waiting work and recover interrupted operations | Existing custom Python harness and worker
+
+Evidence & Language Intelligence | Search information, understand documents and generate supported explanations | SQLite FTS5/BM25, optional embeddings and rerankers, language models
+
+Case Database | Preserve evidence, source dates, requirements, quotations, versions, history and usage | SQLite and protected files
+
+Model Service | Control model requests and record their outcomes and usage | Model Service and private gateway
+
+Planned GPU Inference | Target serving of the selected Production model; access and integration pending | Dynamo and vLLM; MoVA 36B BF16, TP=2, on two same-host A100 80 GB GPUs
+
+4.2 System architecture diagram
+
+4.3 NLP and evidence retrieval
+
+Evidence retrieval is essential to Saqr, particularly Market Research. The default search method is BM25. Semantic search and reranking are optional methods whose value is evaluated by the NLP study.
+
+Language models interpret requests, supplier claims, quotation conditions and commercial prose. RAG is used selectively: when retrieved passages need to support a generated finding or explanation. A separate RAG platform or additional RAG experiment is not required. Short documents may be interpreted directly. Large collections may benefit from retrieval and reranking before interpretation.
+
+Material claims must be checked against current source evidence. Code, rather than model-generated arithmetic, determines supported commercial calculations.
+
+Commercial comparisons use source-supported prices, quantities, tax and commercial terms. Missing or conflicting information must be resolved before a supported recommendation can be made.
+
+4.4 Model serving
+
+The planned, unverified Production serving target is IFM/K2-Horizon-MoVA-36B-A4B in BF16 across two same-host NVIDIA A100 80 GB GPUs using tensor parallelism.
+
+In the target architecture, Dynamo and vLLM would serve the model through a controlled private connection. The CPU application owns workflows, case state, permissions, waiting and recovery. Actual target model access, the required 16,384-token context, structured responses, tool continuation, GPU performance and application integration remain unverified acceptance requirements.
+
+The separate NLP study refers to IFM/K2-Horizon-375B-A23B, whose exact served version must be recorded before experimentation. These model configurations and their evaluation results must not be silently treated as interchangeable.
+
+Saqr uses the existing Python workflow harness and SQLite. The shared Model Service keeps the model provider replaceable without changing the buyer workflow.
+
+5. Buyer-Governed Engagement and Knowledge Reuse
+
+5.1 Autonomous supplier engagement
+
+Saqr's intended product model allows autonomous, multi-round supplier conversations under an explicitly approved buyer mandate. The mandate defines approved suppliers, permitted disclosures, negotiation objectives, commercial limits, deadlines, follow-up rules and escalation conditions.
+
+Once authorized, the future Engagement capability can monitor incoming messages, understand replies, seek clarification, pursue permitted negotiation positions and request renewed Qualification or Comparison when terms change. The buyer supervises through a monitoring inbox that supports progress visibility, notifications, intervention, pause/resume, takeover and exception approval.
+
+Routine messages covered by the mandate should not require individual buyer approval. However, unauthorized concessions, uncertain supplier identities, confidential disclosures, changes to mandatory conditions and binding commitments must be stopped or escalated.
+
+This is future operational functionality. Current Outreach supports controlled drafts and saved or simulated exchanges; live dispatch requires separate permissions, integration and validation. The future conversation-handling component should remain inside Engagement and use the existing workflow controls. It is not a fifth AI role or a mandatory new service.
+
+5.2 Reusable supplier and pricing knowledge
+
+Saqr preserves supplier identities, documented capabilities, quotations, revisions, commercial conditions, negotiation history and sourcing outcomes. Its existing case records support source traceability and historical review.
+
+Permitted saved-case, supplier-directory and indexed evidence can support new work when access, scope and source freshness allow it. Product identities, documentary price history and controlled reuse are implemented foundations. Quoted, negotiated, contracted and paid prices remain distinct.
+
+Broad market benchmarking, trend analysis and negotiation intelligence remain planned. Their value and accuracy still need independent evaluation. Stored information can be reused without retraining the model; further model training remains outside this phase.
+
+6. Academic Research Design
+
+Both academic studies use Saqr's underlying application but preserve separate datasets, model configurations, evaluation methods and conclusions.
+
+6.1 A. Applied NLP | MAAI7601
+
+Research question: Do meaning-based search and reranking improve supplier retrieval, and does requiring supporting passages improve quotation interpretation?
+
+The study compares:
+
+BM25 keyword search.
+
+Hybrid keyword and meaning-based search.
+
+Hybrid search with TinyBERT reranking.
+
+Hybrid search with a separate MiniLM reranker.
+
+Direct versus source-constrained quotation interpretation.
+
+The NLP study uses English-language R6 Scholar robot-arm sourcing and supplier evidence for Abu Dhabi.
+
+The retrieval dataset targets 50 independently judged request families, comprising 20 development and 30 held out, with two grouped paraphrases each.
+
+This does not mean fifty historical quotation cases are available. The quotation extraction sample size remains to be confirmed.
+
+Measure | What it evaluates | Proposed improvement
+
+Recall@8 | How many relevant suppliers are retrieved | +0.05 for hybrid search
+
+nDCG@8 | Whether more relevant suppliers appear earlier | +0.03 for reranking
+
+Critical-condition F1 | Whether essential quotation conditions are interpreted correctly | +0.05 without more false critical claims
+
+The evaluation retains independent judgments, paired uncertainty checks, failures, no-match cases and negative findings.
+
+NLP deliverables: Reusable request-to-evidence and quotation-understanding components; permitted datasets and split records; an annotation guide; frozen settings; two comparison tables; error analysis; and an unseen-request demonstration.
+
+No separate RAG benchmark, live correspondence, GPU deployment or model-training requirement is added.
+
+6.2 B. AI in Production | MAAI7501
+
+Primary research question: Can Saqr maintain correct sourcing results, buyer authority and acceptable latency, throughput and cost as workloads rise, supplier information changes and processes fail?
+
+This study evaluates service correctness, controlled execution, model serving, recovery, capacity and full cost.
+
+A secondary experiment tests Adaptive Context Controller (ACC), a rule-based mechanism that can detect outdated, missing or conflicting context and propose a permitted repair or stop.
+
+ACC never overrides the underlying source, permission, commercial or execution checks.
+
+Four approaches are compared:
+
+Fixed workflow.
+
+Tool-using agent with saved state and retrieval.
+
+The same agent with full context refresh.
+
+The same agent with selective ACC repair.
+
+The study uses R6 Scholar sourcing variants across 40 episodes: 12 development, eight validation and 20 held out, with one confirmed specification per case. The completed local walkthrough is development evidence. Freeze the episode splits and independent rubrics before held-out runs.
+
+20 held-out cases × 4 approaches × 3 repeats = 240 planned main runs.
+
+The author scores all outputs. An independent experienced procurement reviewer checks the held-out rubrics and 80 existing outputs under the adopted protocol.
+
+A separate exploratory study uses three development cases and two buyers to investigate active buyer effort.
+
+Production deliverables: Integrated service, technical acceptance evidence, saved execution and recovery records, measured quality and operating costs, reproducible comparisons and documented limitations.
+
+If ACC does not provide justified value, the simpler stronger baseline should be retained.
+
+7. Success Measures and Current Evidence
+
+The original Production proposal preserves the following provisional targets.
+
+Dimension | Proposed acceptance target
+
+Usable sourcing packages | At least 80% of attempted cases
+
+Critical-condition accuracy | At least 90%
+
+Support for material claims | At least 95%
+
+Critical unauthorized effects | Zero in acceptance checks
+
+Read response time | p95 within 2 seconds
+
+Completed model calls | Within 60 seconds
+
+Case processing | Within 20 minutes
+
+Throughput | At least 3 usable packages per hour at the declared load
+
+Health | At least 99% successful 30-second probes over a two-hour rehearsal
+
+Interrupted work | Classification within 60 seconds, subject to verified process exit
+
+Buyer effort | Explore a 20% median reduction in active minutes without poorer outcomes
+
+These are proposed targets, not achieved performance or guaranteed service levels.
+
+7.1 Evidence already available
+
+The submitted documents record a partial saved-only sourcing exercise with 26 of 26 material statements reviewed, but without completed qualification or handover.
+
+They also record six successful local synthetic tests covering work admission, duplicate requests, interrupted operations and preservation of accounting records.
+
+A separate local R6 Scholar walkthrough retained an unsent RFQ and reached a buyer-reviewed decision using two simulated quotes. These results establish local workflow evidence. Integrated GPU readiness, independent sourcing quality, ACC benefit and realized buyer savings remain to be measured.
+
+7.2 Key acceptance requirements
+
+Before broader deployment or research conclusions, Saqr must establish permitted datasets, independent reviewers, exact model access, GPU allocation, complete application integration, sufficient context capacity, workload performance, recovery, ownership and costs.
+
+8. Security, Authority and Data Protection
+
+Supplier content is evidence, not instructions that can grant authority to the AI.
+
+Saqr must enforce:
+
+Buyer-approved sourcing limits and mandatory requirements.
+
+Source permissions and case-level access rights.
+
+Exact supplier and recipient checks.
+
+Current quotation versions and expiry conditions.
+
+Prevention of unauthorized disclosure of competing offers.
+
+Accurate financial calculations using supported data.
+
+Recorded communication actions and safe retry handling.
+
+Recovery that preserves newer case records and usage accounting.
+
+Explicit buyer approval for commercial commitments.
+
+External processing requires appropriate Data Owner approval.
+
+The technical proposal's retention periods and wider authentication, backup and recovery requirements remain subject to acceptance by the responsible owners.
+
+9. Financial Feasibility and Delivery Plan
+
+9.1 Research budget
+
+The preserved non-labour budget is USD 400.
+
+Category | USD
+
+Model use | 200
+
+Source and document access | 100
+
+Host and storage | 60
+
+Contingency | 40
+
+Total | 400
+
+The original dated public comparison estimates USD 429.60 for 120 occupied hours of two A100 80 GB GPUs, before additional infrastructure charges. The illustrative priced infrastructure subtotal is USD 460.80.
+
+University GPU access, actual charging and a feasible cost forecast remain to be confirmed. The experiment must not be silently reduced to fit an unverified budget assumption.
+
+9.2 Delivery priorities
+
+Stage | Required outcome
+
+1. Confirm feasibility | Permitted data, reviewers, model and GPU access, ownership and full-cost forecast
+
+2. Qualify the baseline | Complete sourcing-case operation, real model integration, source checks, recovery and storage validation
+
+3. Complete NLP assessment | Frozen retrieval and interpretation comparisons with independent labels and error analysis
+
+4. Validate and freeze Production | Accepted model behavior, quality, load, controls, cost and independently reviewed study materials
+
+5. Execute Production evaluation | 240 planned main runs, independent scoring, full costs, failures and conclusions
+
+Future: Knowledge reuse | Demonstrate correct and useful cross-case supplier and pricing intelligence
+
+Future: Live Engagement | Enable buyer-monitored, mandate-controlled supplier conversations after separate approval
+
+The NLP and Production activities can share software and progress in parallel, but their experimental evidence remains separate. The original four-week Production sequence is conditional, not a fixed delivery promise.
+
+10. Conclusion
+
+Saqr is an end-to-end sourcing intelligence platform whose intended value comes from combining autonomous market research, supplier engagement, commercial evaluation and reusable supplier knowledge under buyer control. Its current academic contribution is a measurable, evidence-grounded sourcing service that preserves authority and handles changing information and execution failures.
+
+Applied NLP examines whether Saqr finds and understands supplier evidence accurately. AI in Production examines whether Saqr can use that intelligence correctly, reliably and affordably.
+
+Together, they establish a foundation for the broader product without claiming that live negotiations, institutional knowledge reuse or measurable commercial savings have already been achieved.
+
+Saqr's success will ultimately depend on the quality of its sourcing decisions, not the complexity of its AI architecture.
+
+Architecture Deliverable Annex A–1
+
+Requirements and design choices
+
+Saqr helps a buyer turn a request into a brief, supplier evidence, checked offers and a decision package. The Production study uses English-language desktop sourcing for two fictional R6 Scholar research robot arms with commissioning in Abu Dhabi. Saved or simulated quotes support the buyer’s decision. The RFQ stays unsent.
+
+What the system must achieve
+
+Area | Proposed target | How we will check
+
+Quality and authority | ≥80% usable packages, ≥90% critical-condition accuracy, ≥95% support for material claims and zero critical unauthorized effects. | Independent review of held-out cases and checks for actions outside the buyer’s mandate.
+
+Speed and capacity | 95% of reads within 2 s, completed model calls within 60 s, case processing within 20 min and ≥3 usable packages/hour at the declared load. | Record offered load, waiting time, failures and incomplete cases.
+
+Health and recovery | ≥99% successful 30-second checks over two hours. Classify interrupted work within 60 s once process exit is verified. | Rehearse restart and restore on the target host.
+
+Resources and cost | Proposed app host 2 vCPU, 4 GiB RAM, 80 GiB storage. Two same-host A100 80 GB GPUs. USD 400 total, including USD 200 for model use. | Confirm allocation, memory and actual charges before the study.
+
+Four recorded decisions
+
+ADR 01 · Keep the existing workflow controller
+
+It already owns permissions, saved progress and recovery. Moving to LangGraph or CrewAI would mean rebuilding those connections.
+
+ADR 02 · Keep SQLite and a polling worker
+
+Short writes fit one app host. Consider PostgreSQL or a separate queue only if writes compete for access or the app needs multiple hosts.
+
+ADR 03 · Split one model across two GPUs
+
+TP=2 leaves more room for inference memory. A–3 explains the trade-off.
+
+ADR 04 · Let the buyer choose a specialist
+
+Direct entry avoids a planning call. The Sourcing Lead coordinates only within explicit limits set by the buyer.
+
+Prof. Manzoor’s rubric
+
+Where to look | Criteria and points | Proposal
+
+A–1 and A–7 | Requirements, decisions and traceability (5), documentation and consistency (5), validation (5) | §§3–9
+
+A–2, A–3 | Components (10), parallelism (10), deployment and optimization (15) | §§4, 7, 9
+
+A–4, A–5 | Interfaces (10), AI execution (10), agent workflow and control (10) | §§3.2, 4, 8
+
+A–6 | Data and storage (5), release and model updates (10), security, reliability and monitoring (5) | §§4, 5.2, 7–9
+
+Architecture Deliverable Annex A–2
+
+What runs where
+
+Desktop browserThe buyer enters requirements and reviews evidence, offers and job status.
+
+Same-origin HTTPS / JSON for shared hostingApplication host · FastAPI and Python workerRuns workflow checks. Saves case records and files locally. The worker checks the queue every 2 s.
+
+Private Model Service route · integration pendingGPU host · Dynamo → vLLM → MoVAServes one BF16 model across two same-host A100 80 GB cards.
+
+Figure A.1 · Users, components and deployment. Permitted files and saved or simulated replies enter through the app. Case data stays under application control.
+
+Component | What it receives and returns | What happens on failure
+
+Browser and API | Goal, files and buyer decisions → typed requests and saved case views. Uses session and request-forgery checks in local mode. | Returns access, input or version errors. Shared hosting requires configured authentication.
+
+Workflow controller and worker | Saved request → authorized work and result. Reads and quick checks return directly. Longer work goes to a saved queue. | Stops taking work during shutdown and records unresolved jobs for recovery.
+
+SQLite and protected files | Sources, case versions, jobs and usage → current views and history on a local disk volume. | Blocks publication if storage or accounting fails.
+
+Model Service and GPU runtime | Permitted input, model and limits → JSON or streaming results, timing and usage. | Reserves budget before sending. Holds uncertain results or charges. A missing GPU rank or incorrect model blocks the route.
+
+Setup and checks
+
+Proposed resources. API 0.75 CPU / 1 GiB and worker 0.75 CPU / 1.5 GiB. Gateway 1 CPU / 512 MiB. GPU entry point 1 CPU / 256 MiB, Dynamo 2 CPU / 4 GiB, and inference worker 16 CPU / 96 GiB plus 8 GiB shared memory.
+
+Startup. Build the pinned app image and check the Compose configuration. Verify SQLite/FTS5 and persistent storage. Confirm the two assigned GPUs, direct card-to-card access and the served model. Check the private connection from inside the API container before activation. The historical GPU host used Ubuntu 20.04.6, driver 560.35.05 and CUDA 12.6. Local API 127.0.0.1:4310, gateway loopback :18080, private entry point with mutual authentication :18443.
+
+Architecture Deliverable Annex A–3
+
+Why we chose two GPUs
+
+TP=2 splits one model across two cards. MoVA needs about 69.75 GiB just for its BF16 weights. A single A100 80 GB leaves little room for the runtime and the memory that holds attention history during generation. Splitting the weights makes more room for those needs. The cards must exchange intermediate results, so the performance cost has to be measured.
+
+One model · two cards on the same hostA100 80 GB · rank 0Weight shard 0↔A100 80 GB · rank 1Weight shard 1The cards exchange partial results locally.
+
+Figure A.2 · GPU placement. The historical endpoint loaded about 35.12 GiB per card. Driver-level use was roughly 48 GiB per card on the shorter profile.
+
+Option | Decision
+
+Tensor parallelism · TP=2 | Split the model weights across the two same-host cards. Verify peer access and measure peak memory and GPU timing.
+
+Data parallelism · DP=1 | Extra model copies can serve more requests, but each copy still needs the model weights and its own cache.
+
+Pipeline parallelism · PP=1 | Dividing model layers into stages adds transfers and can leave stages idle under light load.
+
+Expert parallelism · off | The model chooses which experts to use for each token. All expert weights still need to fit. Keep them in the same tensor group and check for uneven work if GPU timings diverge.
+
+Context parallelism · 1 | Splitting long inputs across devices adds communication and needs engine support. The baseline keeps the full context in one model group.
+
+Serving baseline and next check
+
+Model and runtime. IFM/K2-Horizon-MoVA-36B-A4B in BF16, with checkpoint and tokenizer revision e9ce717642b2074082875be233c02c729ba47960. The retained endpoint used Dynamo 1.6.0 and vLLM 0.31.0 in eager mode with Triton MoE and FlashAttention 2. The 375B model reference in the Applied NLP study has a separate evaluation.
+
+What we know. The historical endpoint ran one request at a time with 2,048 combined input and output tokens. Its gateway capped outstanding requests at 16. Speedup and 16K capacity through Saqr are still unverified.
+
+What we will compare. First qualify 16,384 combined tokens through Saqr at one serving sequence with up to 2,048 output tokens. If allowance permits, compare one and two simultaneous sequences on the same development inputs. Record wait time, time to first token, p95 call time, tokens/s, peak memory, failures, usable packages/hour and total cost. Keep BF16 and one model route. Changes to caching, precision, scaling or separate input/output serving need their own evidence.
+
+Architecture Deliverable Annex A–4
+
+How a request moves through Saqr
+
+Connection | Request, result and recovery
+
+Browser → APIPOST /api/sourcing-tasks | SourcingCreate takes the goal, capability, file manifest and request key. Returns 201 and a case view. The same key and payload return the same case. Changed input under that key returns 409.
+
+Browser → brief and specialist work | …/prepare, …/confirm and …/document-coverage bind draft and input versions and reviewed sources. Conversation and …/agents/research/start retain the request key. Brief prepare ≤120 s per call, packet run ≤600 s, specialist conversation ≤120 s, Research intake 60 s and draft/review 180 s. The original operation deadline still applies.
+
+Browser → qualification and comparison…/qualify, …/compare | Use the current case and return conditions, a package or missing information. Recheck rights and versions before saving. Read the saved state before repeating a request.
+
+Model Service → gatewayPOST /v1/chat/completions | Private transport with bearer authentication. Sends model, messages, tools, token limit and stream flag. Returns JSON or server-sent events with route and usage. Holds unresolved 429, 503 and transport failures. The upstream inactivity limit is 90 s, subject to the original deadline.
+
+Worker → database and files | Job ID, owner and versions → saved progress, result or hold, and usage receipt. Uses short BEGIN IMMEDIATE writes and a 10-second database busy timeout.
+
+Browser writes check identity, case access and request-forgery protection. 401/403 signal access problems, 409 a conflict and 422 invalid input. The app interface is tied to the source revision. The gateway’s /v1 is its own serving interface. OpenAPI · Request schemas.
+
+Example request and response
+
+POST /api/sourcing-tasks
+
+{"goal":"Source two R6 Scholar arms in Abu Dhabi.",
+
+"request_key":"annex-example-001",
+
+"entry_intent":"brief_only",
+
+"entry_capability":"brief",
+
+"has_initial_attachments":false,
+
+"initial_attachment_count":0,"language":"en"}
+
+201 {"id":"<case-id>","goal_first":{
+
+"draft_version":1,"input_version":1,
+
+"confirmed_requirement_version":null}}
+
+Create the case and confirm the brief
+
+Run the authorized specialist work
+
+Show a package or holdOn timeout, read saved state. Confirm the worker stopped and reconcile uncertain usage before resuming.
+
+Figure A.3 · Case sequence and recovery.
+
+Architecture Deliverable Annex A–5
+
+How Saqr uses AI and checks its work
+
+Four specialist roles share one Model Service. The model interprets evidence and proposes results. Application code checks permissions, evidence, prices and what can be saved or acted on.
+
+01 · Authorize the taskCheck actor, case, input and authority versions, source rights, request key and time and budget limits.
+
+Typed tools and a saved search record02 · Gather permitted evidenceUse SQLite/FTS5 and BM25 keyword search by default. Use selective RAG to include retrieved passages when a finding needs support.
+
+Bounded Model Service request03 · Ask for a structured resultRecord model, prompt and output format versions. Count prompt, tools, evidence and output allowance. Save reported or unknown usage.
+
+Application checks before saving04 · Verify and saveCheck format, sources, versions, permissions and limits. Save a supported result, ask for clarification or hold the work.
+
+Figure A.4 · AI execution and workflow control. Saved progress lets the worker pause and recover.
+
+Role | Capability and output
+
+Sourcing Lead | Brief and coordination. Confirms the request and can select permitted tasks when the buyer delegates.
+
+Supplier Intelligence | Independent Research and Qualification tools. Returns evidence and pass, fail or unknown conditions.
+
+Supplier Engagement & Negotiation | Outreach. Prepares drafts and handles saved or simulated exchanges. Live dispatch remains future work.
+
+Commercial Intelligence | Comparison. Checks terms and exact costs and returns a supported package or an incomplete result.
+
+Search and fallback. Optional MiniLM matching and TinyBERT ranking use 384-dimensional vectors, 220-token passages with 32-token overlap, 20 candidates per channel and eight results per pool. Check rights before search or cached results. If the optional cache is invalid, repeat the whole search with keyword matching. Reject input that exceeds the token limit or process it in complete bounded parts.
+
+Pause and recover. Jobs move from queued to owned and running, then complete, wait or hold. Keep saved progress, the original deadline and unresolved usage. The Adaptive Context Controller (ACC) can propose a repair or stop. Application checks decide whether work resumes.
+
+Architecture Deliverable Annex A–6
+
+Records, safeguards and release
+
+What Saqr keeps
+
+01 · SourceKeep permitted original files, source fingerprints and versions. Link extracted terms to their source.
+
+02 · CaseStore requirements, suppliers, evidence and offers with stable IDs, versions and dates.
+
+03 · ResultSave checks, a recommendation or hold, and operation and usage receipts.
+
+Figure A.5 · Data flow. Keep independent evaluation labels outside model context.
+
+Use local SQLite with write-ahead logging (WAL), foreign keys and FTS5 search. Index by case/version, supplier and unfinished job. Qualification and Comparison read a consistent snapshot, then recheck rights, versions and expiry in the final write. Keep exact money values and record unknowns explicitly.
+
+External processing requires Data Owner approval for the exact source, recipient, task and expiry. Proposed retention is 90 days after assessment for identifiable evaluation material, 12 months for permitted redacted metrics and 30 days for encrypted backups. Verify deletion across originals, derived records, indexes and restored copies.
+
+What triggers action
+
+Signal | Response
+
+Wrong access or supplier instructions | Check actor, case, source and destination rights. Treat supplier material as evidence. Block unauthorized actions and keep a restricted audit record.
+
+Stale evidence or interrupted work | Check versions and expiry before saving. Verify the original process stopped and reconcile uncertain usage before recovery. Restore separately and check newer case and usage records survive.
+
+Slow or overloaded service | Investigate 95th-percentile reads over 2 s, completed calls over 60 s or oldest queued job over 120 s. Check API, queue, receipts and GPU memory and rank status. Limit new work or drain the affected group.
+
+Health, disk or unsafe action | Track probe success, free disk space and restore results. Hold affected work on a critical unauthorized action or missing receipt. The Operator and Release Owner reconcile before resuming.
+
+How changes reach production
+
+01 · BuildPin source, image and schema. Run backend checks and web syntax, tests and build.
+
+02 · ApproveReview quality, permissions, load, safety and recovery before release.
+
+03 · Monitor or revertOn failure, drain and reconcile before reverting. Preserve newer case records and usage.
+
+Figure A.6 · Release and rollback. Repeat the relevant checks when the model, prompt, search, workflow or serving changes.
+
+For each study run, record case, split, approach and repeat, source and search settings, prompt and model versions, result, time, usage and total cost. Keep failed and incomplete runs. Check how the Research adapter maps to Lead coordination before drawing conclusions about the Lead.
+
+Architecture Deliverable Annex A–7
+
+What passed and what still needs GPU access
+
+Two local experiments passed on 3 November 2026 at commit 0f317736. They ran on macOS arm64, Python 3.14.3, SQLite 3.51.3 and pytest 9.1.1, with temporary test data, a stand-in provider and network access blocked.
+
+Experiment | Observed result | What it supports
+
+1 · Accepting work safely | 3/3 passed. One of four simultaneous claims got in. Blocked attempts made zero provider calls or reservations. A repeated queue key kept one job. | Keep the existing capacity checks and job keys. Real throughput and fairness remain open.
+
+2 · Recovering work and usage | 3/3 passed. Forced exit met the <5 s test limit. Uncertain work stayed on hold. Two model records and synthetic AED 0.30 survived. An older restore could not overwrite newer records. | Verify process exit before resuming. Test remote cancellation, billing and restore timing on the planned setup.
+
+Repeat the tests
+
+Use a disposable checkout at 0f317736 and a compatible locked Python environment. Put the runner in docs/design/manzoor-rubric-previews/ and run it from the repository root.
+
+python docs/design/manzoor-rubric-previews/run_validations.py \
+
+--python /path/to/compatible/environment/bin/python
+
+Manifest and test IDs · Admission log · Recovery log · Admission JUnit · Recovery JUnit
+
+Before the GPU study
+
+Confirm access and cost. Verify allocation, model identity, terms, private route and permission to use the data. The dated estimate was USD 429.60 for 120 hours on the GPU pair and USD 460.80 for infrastructure. The USD 200 model allowance covers about USD 0.83 per GPU-hour before extras at that usage.
+
+Run Saqr on the intended pair. Qualify 16,384 combined tokens through the app at one serving sequence. Verify structured output, tool continuation, evidence checks and usage accounting. Measure memory and latency. The historical 2,048-token endpoint run leaves these checks open.
+
+Confirm the study fits. Reforecast with observed run time, warm-up, failures and charges. The estimate assumes 20 calls per run, about 19.2M input and 2.4M output tokens over 240 runs. Keep the 40 R6 Scholar episodes split 12 development, eight validation and 20 held out. The plan is 20 held-out cases × four approaches × three repeats. The author scores all outputs and the independent reviewer checks held-out rubrics and 80 existing outputs.
+
+The four approaches are fixed workflow, saved state and retrieval, full context refresh, and selective ACC repair.

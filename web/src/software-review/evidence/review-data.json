@@ -1,11 +1,12 @@
 {
   "remote_main": "6f87fc851676c793d1cb0de071479471d0c319cf",
   "proposal_identity": {
-    "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-    "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a",
-    "lock": "docs/governance/fall-2026-successor-v0.11/SOURCE_LOCK.json",
+    "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+    "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de",
+    "lock": "docs/governance/fall-2026-successor-v0.12/SOURCE_LOCK.json",
     "hash_matches_lock": true,
-    "wording_changed": true
+    "wording_changed": true,
+    "edition": "v0.12"
   },
   "groups": [
     {
@@ -342,10 +343,10 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 148,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 142,
           "expected_line": "Sourcing Lead | 1. Brief & Coordination | Understand requirements, clarify ambiguities and coordinate specialist tasks when expressly delegated | Language understanding, requirement extraction, structured planning",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -481,16 +482,16 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 268,
-          "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 170,
+          "expected_line": "4.1 Core architecture",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 696,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 632,
           "expected_line": "Use local SQLite with write-ahead logging (WAL), foreign keys and FTS5 search. Index by case/version, supplier and unfinished job. Qualification and Comparison read a consistent snapshot, then recheck rights, versions and expiry in the final write. Keep exact money values and record unknowns explicitly.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -595,16 +596,16 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 150,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 144,
           "expected_line": "Supplier Intelligence | 2. Research | Investigate markets, discover candidates and collect source-backed supplier information | Search, embeddings, hybrid retrieval, reranking, evidence-based synthesis",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 174,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 168,
           "expected_line": "The buyer may invoke a specialist directly or grant limited coordination authority to the Sourcing Lead. Each proposed action is checked against the current case, permissions, evidence and execution limits.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -702,16 +703,16 @@
       "locked_gap_kind": "accepted-choice",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 150,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 144,
           "expected_line": "Supplier Intelligence | 2. Research | Investigate markets, discover candidates and collect source-backed supplier information | Search, embeddings, hybrid retrieval, reranking, evidence-based synthesis",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 196,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 190,
           "expected_line": "Evidence & Language Intelligence | Search information, understand documents and generate supported explanations | SQLite FTS5/BM25, optional embeddings and rerankers, language models",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -808,16 +809,16 @@
       "locked_gap_kind": "accepted-choice",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 266,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 234,
           "expected_line": "Saqr preserves supplier identities, documented capabilities, quotations, revisions, commercial conditions, negotiation history and sourcing outcomes. Its existing case records support source traceability and historical review.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 172,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 166,
           "expected_line": "Saqr uses one shared sourcing case to preserve requirements, source evidence, supplier records, quotations, revisions, permissions, decisions and operational history.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -846,9 +847,9 @@
         "Normal buyer/shared reservation-unit ceilings: Approved 30M / 60M; other guards and all old usage remain"
       ],
       "proposal_bullets": [
-        "Document reading and bounded English OCR: Described",
-        "Original-image, complete-source and human review: Required",
-        "Local Linux prerequisites: Checked separately; independent unfamiliar-source quality open"
+        "Document reading: Described",
+        "Source-supported quotation interpretation and human review: Required",
+        "OCR prerequisites and unfamiliar-source quality: Detailed in implementation evidence"
       ],
       "difference": "The locked pdfplumber/Docling names differ from the implemented pypdf plus optional PDFium/Tesseract path. The bounded native-pixel path and separate support/coverage checker now retain the known drawing details. This is an implementation choice within the preserved architecture; general visual reliability remains unqualified.",
       "impact": "The known drawing omissions and unnecessary expiry question are corrected. The buyer can inspect the complete known example while original review, unknown charging bases and HOLD remain. Unfamiliar-document errors and independent buying value are still unmeasured.",
@@ -985,10 +986,10 @@
       "normal_operating_next_action": "The professor should run the supplied receiving-Mac checklist on the exact delivered archive and record doctor, demonstration, stop/resume and failures. For optional AI, review their own current provider/source permissions, credentials, case budget and complete request headroom. Qualify institutional hosting and real services separately.",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 396,
-          "expected_line": "Available implementation evidence",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 138,
+          "expected_line": "3.2 Four roles and five capabilities",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -1087,10 +1088,10 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 678,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 614,
           "expected_line": "Search and fallback. Optional MiniLM matching and TinyBERT ranking use 384-dimensional vectors, 220-token passages with 32-token overlap, 20 candidates per channel and eight results per pool. Check rights before search or cached results. If the optional cache is invalid, repeat the whole search with keyword matching. Reject input that exceeds the token limit or process it in complete bounded parts.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -1245,16 +1246,16 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 214,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 202,
           "expected_line": "Evidence retrieval is essential to Saqr, particularly Market Research. The default search method is BM25. Semantic search and reranking are optional methods whose value is evaluated by the NLP study.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 696,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 632,
           "expected_line": "Use local SQLite with write-ahead logging (WAL), foreign keys and FTS5 search. Index by case/version, supplier and unfinished job. Qualification and Comparison read a consistent snapshot, then recheck rights, versions and expiry in the final write. Keep exact money values and record unknowns explicitly.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -1373,16 +1374,16 @@
       "locked_gap_kind": "accepted-choice",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 286,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 252,
           "expected_line": "Hybrid keyword and meaning-based search.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 678,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 614,
           "expected_line": "Search and fallback. Optional MiniLM matching and TinyBERT ranking use 384-dimensional vectors, 220-token passages with 32-token overlap, 20 candidates per channel and eight results per pool. Check rights before search or cached results. If the optional cache is invalid, repeat the whole search with keyword matching. Reject input that exceeds the token limit or process it in complete bounded parts.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -1472,10 +1473,10 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 678,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 614,
           "expected_line": "Search and fallback. Optional MiniLM matching and TinyBERT ranking use 384-dimensional vectors, 220-token passages with 32-token overlap, 20 candidates per channel and eight results per pool. Check rights before search or cached results. If the optional cache is invalid, repeat the whole search with keyword matching. Reject input that exceeds the token limit or process it in complete bounded parts.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -1607,16 +1608,16 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 286,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 252,
           "expected_line": "Hybrid keyword and meaning-based search.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 284,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 250,
           "expected_line": "BM25 keyword search.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -1768,16 +1769,16 @@
       "locked_gap_kind": "accepted-choice",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 288,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 254,
           "expected_line": "Hybrid search with TinyBERT reranking.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 290,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 256,
           "expected_line": "Hybrid search with a separate MiniLM reranker.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -1882,10 +1883,10 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 216,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 204,
           "expected_line": "Language models interpret requests, supplier claims, quotation conditions and commercial prose. RAG is used selectively: when retrieved passages need to support a generated finding or explanation. A separate RAG platform or additional RAG experiment is not required. Short documents may be interpreted directly. Large collections may benefit from retrieval and reranking before interpretation.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -2014,16 +2015,16 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 266,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 234,
           "expected_line": "Saqr preserves supplier identities, documented capabilities, quotations, revisions, commercial conditions, negotiation history and sourcing outcomes. Its existing case records support source traceability and historical review.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 268,
-          "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 170,
+          "expected_line": "4.1 Core architecture",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -2116,16 +2117,16 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 152,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 146,
           "expected_line": "3. Qualification | Check supplier suitability and mandatory offer conditions; identify pass, fail and unknown | Quotation interpretation, evidence checking and defined business rules",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 158,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 152,
           "expected_line": "Capability boundaries: Research does not grant qualification; Qualification does not waive mandatory conditions; Outreach cannot exceed buyer authority; Comparison does not award contracts; and the Sourcing Lead cannot assume unrestricted delegation.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -2216,16 +2217,16 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 154,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 148,
           "expected_line": "Supplier Engagement & Negotiation | 4. Outreach | Prepare and manage RFQs, clarifications, follow-ups and negotiation exchanges | Conversational AI, reply interpretation and controlled communication",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 168,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 162,
           "expected_line": "Phase 1 tests an unsent RFQ and a buyer-reviewed decision package with two qualified suppliers and two comparable offers. Live correspondence, unrestricted negotiation, cross-case reuse, broad ERP integration, signing, orders and payment remain outside the release.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -2358,22 +2359,22 @@
       "locked_gap_kind": "quality-open",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 154,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 148,
           "expected_line": "Supplier Engagement & Negotiation | 4. Outreach | Prepare and manage RFQs, clarifications, follow-ups and negotiation exchanges | Conversational AI, reply interpretation and controlled communication",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 258,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 230,
           "expected_line": "This is future operational functionality. Current Outreach supports controlled drafts and saved or simulated exchanges; live dispatch requires separate permissions, integration and validation. The future conversation-handling component should remain inside Engagement and use the existing workflow controls. It is not a fifth AI role or a mandatory new service.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 396,
-          "expected_line": "Available implementation evidence",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 222,
+          "expected_line": "5.1 Autonomous supplier engagement",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -2581,16 +2582,16 @@
       "locked_gap_kind": "implemented-evidence-open",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 252,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 224,
           "expected_line": "Saqr's intended product model allows autonomous, multi-round supplier conversations under an explicitly approved buyer mandate. The mandate defines approved suppliers, permitted disclosures, negotiation objectives, commercial limits, deadlines, follow-up rules and escalation conditions.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 258,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 230,
           "expected_line": "This is future operational functionality. Current Outreach supports controlled drafts and saved or simulated exchanges; live dispatch requires separate permissions, integration and validation. The future conversation-handling component should remain inside Engagement and use the existing workflow controls. It is not a fifth AI role or a mandatory new service.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -2743,22 +2744,22 @@
       "locked_gap_kind": "implemented-evidence-open",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 252,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 224,
           "expected_line": "Saqr's intended product model allows autonomous, multi-round supplier conversations under an explicitly approved buyer mandate. The mandate defines approved suppliers, permitted disclosures, negotiation objectives, commercial limits, deadlines, follow-up rules and escalation conditions.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 256,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 228,
           "expected_line": "Routine messages covered by the mandate should not require individual buyer approval. However, unauthorized concessions, uncertain supplier identities, confidential disclosures, changes to mandatory conditions and binding commitments must be stopped or escalated.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 250,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 222,
           "expected_line": "5.1 Autonomous supplier engagement",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -2785,9 +2786,9 @@
         "Normal buyer/shared reservation-unit ceilings: Approved 30M / 60M; other guards and all old usage remain"
       ],
       "proposal_bullets": [
-        "Quotation interpretation and source-backed comparison: Described",
-        "Known-source local checks: Explicitly limited",
-        "Independent quality and buying benefit: Open"
+        "Quotation interpretation and source-supported comparison: Described",
+        "Known-source checks: Separate implementation evidence",
+        "Independent quality and buying benefit: Not established"
       ],
       "difference": "LLM/Pydantic quotation understanding and exact deterministic financial controls are built. Known mixed-drawing omissions and broad-expiry source framing are fixed. The two-stage image path does not meet the original proposed one-request product-evaluation gate; independent unfamiliar-document buying value remains unproven.",
       "impact": "The known drawing omissions and unnecessary expiry question are corrected. The buyer can inspect the complete known example while original review, unknown charging bases and HOLD remain. Unfamiliar-document errors and independent buying value are still unmeasured.",
@@ -2904,22 +2905,22 @@
       "normal_operating_next_action": "The professor should run the supplied receiving-Mac checklist on the exact delivered archive and record doctor, demonstration, stop/resume and failures. For optional AI, review their own current provider/source permissions, credentials, case budget and complete request headroom. Qualify institutional hosting and real services separately.",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 216,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 204,
           "expected_line": "Language models interpret requests, supplier claims, quotation conditions and commercial prose. RAG is used selectively: when retrieved passages need to support a generated finding or explanation. A separate RAG platform or additional RAG experiment is not required. Short documents may be interpreted directly. Large collections may benefit from retrieval and reranking before interpretation.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 292,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 258,
           "expected_line": "Direct versus source-constrained quotation interpretation.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 396,
-          "expected_line": "Available implementation evidence",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 206,
+          "expected_line": "Material claims must be checked against current source evidence. Code, rather than model-generated arithmetic, determines supported commercial calculations.",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -3016,16 +3017,16 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 172,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 166,
           "expected_line": "Saqr uses one shared sourcing case to preserve requirements, source evidence, supplier records, quotations, revisions, permissions, decisions and operational history.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 420,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 366,
           "expected_line": "Current quotation versions and expiry conditions.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -3050,9 +3051,9 @@
         "Final reply publication: Serialization occurs before the last original-permission check and write"
       ],
       "proposal_bullets": [
-        "Source / rights / versions / HOLD: Preserved",
-        "Complete original/text review before OCR money: Required",
-        "Unknown values and conditional offers: Preserved"
+        "Source rights and versioned evidence: Required",
+        "Missing or conflicting commercial terms: Must be resolved",
+        "Detailed source-authority rules: Maintained in implementation documentation"
       ],
       "difference": "The specialist advisory path now rechecks Stop, pause, current case access, runtime drain and the original model permit when saving the reply. Quotation research also rechecks original-source currentness. These repairs reuse the locked controls. The recovery write now rechecks unchanged call/completion evidence for every proof-required model recovery, retaining the existing current authority, owner and native job checks before capacity retirement. A separate explicit reopening path can admit other eligible cases while retaining old uncertain operations and counted holds. The affected case remains blocked. Final reply serialization precedes the original-permission write guard; neither change reconciles usage or releases money.",
       "impact": "A completed model response can be withheld when authority has ended. Its actual receipt, settled charges and uncertain reservations remain recorded; withholding cannot erase cost or permit an automatic retry.",
@@ -3145,28 +3146,28 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 218,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 206,
           "expected_line": "Material claims must be checked against current source evidence. Code, rather than model-generated arithmetic, determines supported commercial calculations.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 698,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 634,
           "expected_line": "External processing requires Data Owner approval for the exact source, recipient, task and expiry. Proposed retention is 90 days after assessment for identifiable evaluation material, 12 months for permitted redacted metrics and 30 days for encrypted backups. Verify deletion across originals, derived records, indexes and restored copies.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 696,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 632,
           "expected_line": "Use local SQLite with write-ahead logging (WAL), foreign keys and FTS5 search. Index by case/version, supplier and unfinished job. Qualification and Comparison read a consistent snapshot, then recheck rights, versions and expiry in the final write. Keep exact money values and record unknowns explicitly.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 220,
-          "expected_line": "Exact financial controls",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 208,
+          "expected_line": "Commercial comparisons use source-supported prices, quantities, tax and commercial terms. Missing or conflicting information must be resolved before a supported recommendation can be made.",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -3291,22 +3292,22 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 218,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 206,
           "expected_line": "Material claims must be checked against current source evidence. Code, rather than model-generated arithmetic, determines supported commercial calculations.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 156,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 150,
           "expected_line": "Commercial Intelligence | 5. Comparison | Analyze eligible offers, supported prices, charges, conditions and negotiation opportunities | Language extraction, pricing analysis, exact calculations and commercial scoring",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 158,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 152,
           "expected_line": "Capability boundaries: Research does not grant qualification; Qualification does not waive mandatory conditions; Outreach cannot exceed buyer authority; Comparison does not award contracts; and the Sourcing Lead cannot assume unrestricted delegation.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -3459,28 +3460,28 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 76,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 70,
           "expected_line": "The current academic project establishes a narrower foundation: an evidence-grounded sourcing service that produces a supported buyer decision package, or an explained incomplete outcome, while preserving commercial authority and measuring quality, reliability and cost.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 186,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 180,
           "expected_line": "Supported Result or HOLD",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 60,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 54,
           "expected_line": "The buyer retains authority over commercial decisions.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 260,
-          "expected_line": "Buyer authority",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 22,
+          "expected_line": "1. Executive Summary",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -3502,8 +3503,7 @@
         "Category: Bound to the native source case"
       ],
       "proposal_bullets": [
-        "SQLite product identity, specifications and units: Named",
-        "F47 implemented foundation: Explicit",
+        "Product identities and descriptive records: Implemented foundations described",
         "Independent category catalogue: Not claimed"
       ],
       "difference": "F47’s SQLite identity, specifications, units and reviewed revisions are implemented in merged main. Category is bound to the source case; a separate independent category catalogue is not implemented.",
@@ -3624,16 +3624,10 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 268,
-          "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
-        },
-        {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 228,
-          "expected_line": "Commercial source validation",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 232,
+          "expected_line": "5.2 Reusable supplier and pricing knowledge",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -3655,9 +3649,9 @@
         "Independent payment or savings proof: No"
       ],
       "proposal_bullets": [
-        "Separate price stages: Described",
-        "F48 documentary price-history foundation: Implemented",
-        "Historical prices: No current financial authority"
+        "Separate quoted, negotiated, contracted and paid stages: Described",
+        "Documentary price history: Implemented foundation",
+        "Historical prices: No automatic current financial authority"
       ],
       "difference": "F48’s source-linked benchmark, quoted, negotiated, contracted and paid records are all built. Independent transaction/payment verification is not supplied by a buyer’s stage label.",
       "impact": "A quotation cannot become a paid price or proof of savings by relabelling it. Dates, quantities and terms stay attached to each historical record.",
@@ -3749,16 +3743,10 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 228,
-          "expected_line": "Commercial source validation",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
-        },
-        {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 268,
-          "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 232,
+          "expected_line": "5.2 Reusable supplier and pricing knowledge",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -3782,9 +3770,8 @@
         "Complete feed parser: at most 350,000 UTF-8 bytes and 1,000 records"
       ],
       "proposal_bullets": [
-        "F49 broad benchmarks/trends: Future work",
-        "Bounded reviewed-feed software: Separate implementation evidence",
-        "Rights, freshness and comparability: Required"
+        "Broad benchmarking and market trends: Planned",
+        "Independent value and accuracy: Still required"
       ],
       "difference": "Permitted flat feed acquisition and normalized source-linked price records are implemented. Missing: a qualified real feed with current licence/rights, field mapping and useful comparable coverage. Unsupported formats are explicitly rejected.",
       "impact": "A buyer can inspect an external price and its complete original, then record it under the exact product, quantity, unit, currency, dates and terms. A partial catalogue or stale/incomparable price cannot support a claim about the whole market.",
@@ -3897,10 +3884,10 @@
       "locked_gap_kind": "implemented-evidence-open",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 228,
-          "expected_line": "Commercial source validation",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 232,
+          "expected_line": "5.2 Reusable supplier and pricing knowledge",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -3925,9 +3912,8 @@
         "Normal buyer analysis: Blocked by the unchanged local workspace rule"
       ],
       "proposal_bullets": [
-        "F49 broad negotiation intelligence: Future work",
-        "Exact historical analysis: Implemented separately",
-        "Independent buying benefit: Unproven"
+        "Broad negotiation intelligence: Planned",
+        "Independent value and accuracy: Still required"
       ],
       "difference": "SQLite, exact arithmetic and verified-source comparison are present. Equivalent numeric price spellings from the same source now count as one observation. The ordinary buyer profile still blocks new price analysis; historical lookup is separate. Independent buying benefit remains unmeasured.",
       "impact": "Trailing zeroes no longer inflate the displayed number of distinct same-source prices. Amounts and original records remain exact. The buyer cannot demonstrate the restricted analysis action in that profile without a separate admitted configuration.",
@@ -4057,10 +4043,10 @@
       "locked_gap_kind": "implemented-evidence-open",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 228,
-          "expected_line": "Commercial source validation",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 232,
+          "expected_line": "5.2 Reusable supplier and pricing knowledge",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -4083,9 +4069,9 @@
         "Current financial authority from a match: No"
       ],
       "proposal_bullets": [
-        "SQLite / FTS5 / BM25 / optional MiniLM: Named",
-        "F50 controlled reuse foundation: Implemented",
-        "Broad market coverage: Unproven"
+        "Permitted saved-case, supplier-directory and indexed evidence: Described",
+        "Controlled reuse: Implemented foundation",
+        "Access, scope and freshness: Required"
       ],
       "difference": "Saved evidence lookup and F50 comparable-price reuse are separate paths. Research now checks the original quotation date, expiry, revision and supporting bytes. F50 retains exact comparability and current source/access checks; semantic price equivalence is not implemented.",
       "impact": "Historical evidence remains available within its permissions without being relabelled current. Comparable-price reuse remains conditional on exact recorded terms, source rights and freshness; implementation alone does not prove better buying outcomes.",
@@ -4240,16 +4226,10 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 268,
-          "expected_line": "Current limited saved-case, Directory and indexed-source lookup can support discovery and evidence reuse only under current native actor/case/source rights, permitted destination scope and freshness checks. This limited retrieval is distinct from a future reusable commodity/product/service catalogue and comparable pricing-intelligence capability. Benchmark, supplier quote, negotiated offer, contract and paid amount require separate provenance, dates, scope and authority; one stage never establishes another.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
-        },
-        {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 228,
-          "expected_line": "Commercial source validation",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 232,
+          "expected_line": "5.2 Reusable supplier and pricing knowledge",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -4476,22 +4456,22 @@
       "locked_gap_kind": "deployment-open",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 176,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 170,
           "expected_line": "4.1 Core architecture",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 240,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 214,
           "expected_line": "In the target architecture, Dynamo and vLLM would serve the model through a controlled private connection. The CPU application owns workflows, case state, permissions, waiting and recovery. Actual target model access, the required 16,384-token context, structured responses, tool continuation, GPU performance and application integration remain unverified acceptance requirements.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 242,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 216,
           "expected_line": "The separate NLP study refers to IFM/K2-Horizon-375B-A23B, whose exact served version must be recorded before experimentation. These model configurations and their evaluation results must not be silently treated as interchangeable.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -4515,7 +4495,7 @@
       "proposal_bullets": [
         "Recall@8 / nDCG@8 / F1: Named",
         "ir-measures / scikit-learn: Not named",
-        "Incomplete study code/model binding: Explicitly disclosed"
+        "Exact adopted study methods: Preserved; readiness evidence separate"
       ],
       "difference": "Accepted native formulas replace the named metric libraries. The NLP condition-study and retrieval version checks now bind the separately loaded role JSON and reject changed/missing bytes through existing admission checks. A complete academically accepted code/data/model admission record, independent labels and completed results remain missing.",
       "impact": "Metric calculation exists, but the incomplete version check cannot establish which full implementation produced a research result. Software tests and known-document checks cannot establish the planned independent research claims.",
@@ -4638,28 +4618,28 @@
       "locked_gap_kind": "accepted-choice",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 302,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 268,
           "expected_line": "Recall@8 | How many relevant suppliers are retrieved | +0.05 for hybrid search",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 304,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 270,
           "expected_line": "nDCG@8 | Whether more relevant suppliers appear earlier | +0.03 for reranking",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 306,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 272,
           "expected_line": "Critical-condition F1 | Whether essential quotation conditions are interpreted correctly | +0.05 without more false critical claims",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 314,
-          "expected_line": "NLP study readiness",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 244,
+          "expected_line": "6.1 A. Applied NLP | MAAI7601",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     },
@@ -4806,16 +4786,16 @@
       "locked_gap_kind": "match",
       "current_proposal_evidence": [
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 314,
-          "expected_line": "NLP study readiness",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 170,
+          "expected_line": "4.1 Core architecture",
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         },
         {
-          "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
-          "line": 216,
+          "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+          "line": 204,
           "expected_line": "Language models interpret requests, supplier claims, quotation conditions and commercial prose. RAG is used selectively: when retrieved passages need to support a generated finding or explanation. A separate RAG platform or additional RAG experiment is not required. Short documents may be interpreted directly. Large collections may benefit from retrieval and reranking before interpretation.",
-          "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a"
+          "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
         }
       ]
     }
@@ -4826,5 +4806,14 @@
     "lock": "docs/governance/fall-2026-successor-v0.10/SOURCE_LOCK.json",
     "hash_matches_lock": true,
     "wording_changed": false
-  }
+  },
+  "proposal_identity_history": [
+    {
+      "path": "docs/reference/fall-2026-successor-v0.11/proposal.txt",
+      "sha256": "0cdf8e9e2883b621282bb803222e809468216f50a5e962fc29661087c7ba867a",
+      "lock": "docs/governance/fall-2026-successor-v0.11/SOURCE_LOCK.json",
+      "hash_matches_lock": true,
+      "wording_changed": true
+    }
+  ]
 }

@@ -6,11 +6,11 @@ const selectedStatus=JSON.parse(readFileSync(new URL('../../docs/software-review
 import {agentGuide} from '../src/agents/guide-content.js';
 import {renderAgentGuide} from '../src/agents/guide-view.js';
 
-test('both proposal readers add current context outside the preserved manuscript sheets',async()=>{
+test('both native proposal readers open the complete A4 document without status furniture',async()=>{
   const source=readFileSync(new URL('../src/ai-project/assignment-view.js',import.meta.url),'utf8');
   const start=source.indexOf('  async function activate(section)'),end=source.indexOf('  return {activate};',start);
   for(const proposal of [true,false]){
-    const pages={dataset:{readerMode:'flow',documentExtent:'10 sections · 7 architecture annexes'},children:Array(2),querySelector:()=>({}),querySelectorAll:()=>[]};
+    const pages={dataset:{readerMode:'a4',documentExtent:'19 A4 pages · proposal and seven architecture annexes'},children:Array(19),querySelector:()=>({}),querySelectorAll:()=>[]};
     let mounted;
     const shadow={replaceChildren(...items){mounted=items;queueMicrotask(()=>items[0].onload());},querySelectorAll:()=>[],querySelector:()=>pages,addEventListener(){}};
     const host={dataset:{},shadowRoot:shadow,closest:()=>({hidden:false}),replaceChildren(){},dispatchEvent(){}};
@@ -18,9 +18,10 @@ test('both proposal readers add current context outside the preserved manuscript
       location:{origin:'http://saqr.local'},createProposalStatus:()=>({element:{statusOutsideSource:true},refresh(){},cancel(){}}),proposalStatusStyles:'',document:{createElement:()=>({textContent:''})},fetch:async()=>({ok:true,text:async()=>''}),DOMParser:class{parseFromString(){return {querySelector:s=>s==='.sheets'?pages:null,querySelectorAll:()=>[]};}}});
     vm.runInContext(source.slice(start,end).replaceAll('import.meta.url',"'http://saqr.local/assignment-view.js'"),context);
     await vm.runInContext(`activate('${proposal?'implementation':'assignment-2'}')`,context);
-    assert.equal(host.dataset.pageCount,'');assert.equal(host.dataset.documentExtent,'10 sections · 7 architecture annexes');
+    assert.equal(host.dataset.pageCount,'19');assert.equal(host.dataset.documentExtent,'19 A4 pages · proposal and seven architecture annexes');
     assert.equal(mounted.at(-1),pages,'original sheets object stays separate and intact');
-    assert.equal(mounted[2].statusOutsideSource,true,'fresh status remains outside the approved manuscript');
+    assert.equal(mounted.length,3,'only stylesheet, fit rules and original A4 sheets mount');
+    assert.equal(mounted[2],pages,'no reading guide, status dashboard or engineering notes precede the cover');
   }
 });
 

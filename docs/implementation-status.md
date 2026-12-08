@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Proposal A4 restoration · review candidate,8 December2026
+
+The candidate restores the original 19-page A4 proposal composition and removes engineering/status furniture from the manuscript. It keeps the later approved Architecture r1, six annex figures, current R6 Scholar study domain and implemented-reuse boundaries. Both study methods, targets and budget retain exact source bytes. All prior proposal editions, frozen sources and evidence remain preserved. The unchanged selected master remains 14 Done / 8 Remaining. This entry records a review candidate; final approval, checks and normal activation require their own exact receipts.
+
 ## Fall 2026 journey and proposal · integration candidate, 8 December 2026
 
 The approved editable design/wording is prepared as a native integration candidate. The [catalogue](refactor-journey/README.md) accounts for 19 phases, 27 engineering editions, 35 distinct versioned ledger byte identities and 8,495 located evidence references. All 2,753 declared archive references match their retained manifest identities. Nine earlier Sprint 05 filemap identities differ from final bytes; eight earlier bodies were not located and 13 original filemap records declare no hash. These are explicit custody limits, not invented failed tests or repaired history.

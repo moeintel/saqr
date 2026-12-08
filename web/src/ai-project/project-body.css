@@ -814,13 +814,13 @@
   #workspace-header .project-section-navigation {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     column-gap: 18px;
   }
   #workspace-header .project-tile-rail .sourcing-tabs {
     position: static;
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
+    display: flex;
+    flex-wrap: nowrap;
     align-items: stretch;
     gap: 0 18px;
     margin: 0;
@@ -831,7 +831,9 @@
   #workspace-header .project-tile-rail [data-sourcing-tab] {
     position: relative;
     display: flex;
+    flex-shrink: 0;
     align-items: center;
+    white-space: nowrap;
     min-height: 37px;
     margin: 0;
     padding: 4px 0;
@@ -886,7 +888,7 @@
   #workspace-header .project-assignment-options {
     position: absolute;
     z-index: 1;
-    inset: 100% auto auto 12px;
+    inset: 100% 0 auto auto;
     min-width: max-content;
     padding: 4px;
     border: 1px solid var(--line);

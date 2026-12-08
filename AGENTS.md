@@ -10,7 +10,7 @@ This repository is the active source for **Saqr — Autonomous Sourcing Intellig
 
 Use the five main documents linked from [README](README.md):
 
-1. [Saqr Fall 2026 editorial v0.11](docs/reference/fall-2026-successor-v0.11/proposal.txt): current editorial proposal source only under its explicit versioned adoption receipt. The original locked PDF, seven annexes and separate frozen academic methods remain preserved; submission and faculty acceptance are unconfirmed.
+1. [Saqr Fall 2026 editorial v0.12](docs/reference/fall-2026-successor-v0.12/proposal.txt): current editorial proposal source only under its explicit versioned adoption receipt. The original locked PDF, seven annexes and separate frozen academic methods remain preserved; submission and faculty acceptance are unconfirmed.
 2. [Implementation status](docs/implementation-status.md): built, measured and missing work.
 3. [Architecture](docs/architecture.md): current implementation, explained against code/configuration.
 4. [Runbook](docs/runbook.md): controlled operation, stopping, recovery and upgrade.
@@ -24,7 +24,7 @@ Search `backend/src`, `web/src`, active configuration and current architecture f
 
 Use **Abu Jafar**, **Prof. Manzoor** and **Prof. Artem** in current and future writing. Preserve locked sources, dated approvals and historical quotations exactly. Naming does not imply faculty approval.
 
-The active editorial successor lock is `docs/governance/fall-2026-successor-v0.11/SOURCE_LOCK.json`, subject to its explicit adoption receipt. The original `docs/governance/fall-2026-final/SOURCE_LOCK.json` remains exact preserved authority for its frozen source and study design. Brand authority is `brand/BRAND_LOCK.json`. Original sources, older proposals, protocols, exports and locks remain exact. Preserve an approved source and its lock rather than rewriting history; a proposal revision needs separate approval.
+The active editorial successor lock is `docs/governance/fall-2026-successor-v0.12/SOURCE_LOCK.json`, subject to its explicit adoption receipt. The original `docs/governance/fall-2026-final/SOURCE_LOCK.json` remains exact preserved authority for its frozen source and study design. Brand authority is `brand/BRAND_LOCK.json`. Original sources, older proposals, protocols, exports and locks remain exact. Preserve an approved source and its lock rather than rewriting history; a proposal revision needs separate approval.
 
 All movable old records live in [History](docs/history/README.md). Five directory aliases preserve original governance/review/archive lookup paths without duplicate bodies. Protected originals and app-bound reader assets retain required paths. Current guides may cite a specific immutable plan or execution edition in History without making the whole archive current.
 

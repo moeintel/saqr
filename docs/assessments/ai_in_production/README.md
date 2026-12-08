@@ -1,6 +1,6 @@
 # AI in Production package
 
-**Current editorial/product proposal:** approved [Fall 2026 v0.11](../../reference/fall-2026-successor-v0.11/proposal.txt), with the unchanged Architecture r1 figure and seven annexes in the [native HTML reader](../../../web/src/ai-project/assets/fall-2026-v0.11-reader/proposal.html). The v0.10 PDF, original locked 19-page proposal and independently frozen methods remain preserved. The [selected complete checklist](../../reference/fall-2026-software-status-2026-12-08-res02-local/index.html) retains 14 Done / 8 Remaining. No v0.11 PDF, submission or faculty acceptance is claimed.
+**Current editorial/product proposal:** approved [Fall 2026 v0.12](../../reference/fall-2026-successor-v0.12/proposal.txt), with the unchanged Architecture r1 figure and seven annexes in the [native HTML reader](../../../web/src/ai-project/assets/fall-2026-v0.12-reader/proposal.html). The v0.10 PDF, original locked 19-page proposal and independently frozen methods remain preserved. The [selected complete checklist](../../reference/fall-2026-software-status-2026-12-08-res02-local/index.html) retains 14 Done / 8 Remaining. No v0.12 PDF, submission or faculty acceptance is claimed.
 
 AI in Production studies two fictional R6 Scholar research robot arms with delivery and commissioning in Abu Dhabi. The semester endpoint is an unsent RFQ and a buyer-reviewed decision package. The former eleven-section course companion is preserved in [History](../../history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md).
 
