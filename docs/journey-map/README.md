@@ -52,3 +52,5 @@ Independent quality, ACC benefit, target deployment/capacity, full cost, main st
 
 
 The separate native [Refactor Journey](../refactor-journey/README.md) is the complete sprint/ledger/log history. This technical map retains its exact SVG geometry and interactions. Its current proposal links/crosswalk and source pins are synchronized to v0.12; original 32-decision authority, frozen methods, previous editions and dated evidence are preserved. The latest selected master/Handoff checklist remains 14 Done / 8 Remaining.
+
+The current native proposal reader is the additive v0.12 / Cover r1 edition. Its [reader/cover record](../exports/fall-2026-v0.12-cover-r1/READER.json) preserves the same canonical manuscript, all 18 non-cover pages and all seven current figures. The earlier v0.12 reader and record remain exact. The separate ANLP final report is an assessment document, not another completion checklist.

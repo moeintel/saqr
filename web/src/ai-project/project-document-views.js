@@ -1,11 +1,13 @@
+import {mountAnlpFinalReport} from './anlp-final-report-view.js';
 import {mountSoftwareReview} from '../software-review/view.js';
 import {mountProfessorHandoff} from './handoff-view.js';
 import {mountRefactorJourney} from './refactor-journey-view.js';
 import {projectDocumentHash,projectDocumentSelection} from './project-document-navigation.js?v=20261206-fall-documents';
 
 // Fall documents share the existing lifecycle; no case or model operation.
-export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new URLSearchParams(location.hash.slice(1)),mountReview=mountSoftwareReview,mountHandoff=mountProfessorHandoff,mountJourney=mountRefactorJourney}={}) {
+export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new URLSearchParams(location.hash.slice(1)),mountReview=mountSoftwareReview,mountHandoff=mountProfessorHandoff,mountJourney=mountRefactorJourney,mountReport=mountAnlpFinalReport}={}) {
   const records={
+    'anlp-final-report':{host:root.querySelector('[data-project-anlp-final-report]'),mount:mountReport,value:'report'},
     'software-review':{host:root.querySelector('[data-project-software-review]'),mount:mountReview,value:'overview'},
     'professor-handoff':{host:root.querySelector('[data-project-professor-handoff]'),mount:mountHandoff,value:'status'},
     'refactor-journey':{host:root.querySelector('[data-project-refactor-journey]'),mount:mountJourney,value:'journey'},
