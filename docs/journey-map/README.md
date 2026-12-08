@@ -6,7 +6,7 @@ Bounded original-image input and complete Engage draft warnings are implemented 
 
 Implementation PR202 is merged and normal activation/preservation is verified. The complete source passed 5,620 backend tests with two inapplicable skips and 1,607 frontend tests, check and build. These exact image requests still exceed the unchanged normal unit policy; review Settings → Operations before separately approved image work. Delivered archive/install/demo acceptance remains owned by its external paired receipts. The pre-live checkpoint and actual reply results retain their exact source and evidence limits. The old run remains closed; its uncertain operation and positive hold are retained. Missing old completion/billing proof does not block explicitly reviewed unrelated cases. Earlier v4 and other results remain exact dated history.
 
-This is the professor-facing **derived implementation explainer** for Saqr — Autonomous Sourcing Intelligence. The formal research title remains *Autonomous Supply Market Research and Commercial Sourcing*. The adopted [v0.10 manuscript](../reference/fall-2026-successor-v0.10/proposal.txt) and [26-page publication · Architecture r1](../reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf) are current editorial/product authority. The [locked original 19-page proposal](../reference/fall-2026/saqr-fall-2026-final.pdf) retains its independently frozen academic scope; [Implementation status](../implementation-status.md) owns actual results and missing evidence.
+This is the professor-facing **derived implementation explainer** for Saqr — Autonomous Sourcing Intelligence. The formal research title remains *Autonomous Supply Market Research and Commercial Sourcing*. The approved [v0.11 manuscript](../reference/fall-2026-successor-v0.11/proposal.txt) governs current editorial wording; its native HTML reader retains the exact approved Architecture r1 figure. The [previous 26-page v0.10 PDF](../reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf) remains preserved; no v0.11 PDF has been generated. The [locked original 19-page proposal](../reference/fall-2026/saqr-fall-2026-final.pdf) retains its independently frozen academic scope; [Implementation status](../implementation-status.md) owns actual results and missing evidence.
 
 Open [index.html](index.html) from the repository in a browser. It works offline: CSS, JavaScript and embedded content are local. Click a role or nested tool; keyboard Enter/Space also selects it. Technical contracts, the 16-topic proposal and historical detail crosswalk and evidence boundaries follow the main map. Relative source links require the repository alongside this directory.
 
@@ -20,11 +20,11 @@ This successor began with the C01–C06 reconciliation of accepted main `023eee7
 
 | File | Purpose |
 | --- | --- |
-| `content.json` | Editable technical explanations, evidence boundaries and current v0.10 / historical Master / code crosswalk. No private case snapshot. |
+| `content.json` | Editable technical explanations, evidence boundaries and current v0.11 / historical Master / code crosswalk. No private case snapshot. |
 | `build.py` | Standard-library-only generator and source/semantic checks; no app imports or network/provider calls. |
 | `map.svg` | Generated editable vector journey; nested role/tool structure is machine-checkable. |
 | `index.html`, `styles.css`, `journey.js` | Offline interactive explanation; read-only selection, no runtime controls or storage. |
-| `SOURCE.json` | Adopted manuscript/current PDF, original frozen proposal, semantic review/predecessor custody, role ownership, authoring hashes and referenced source-file hashes. |
+| `SOURCE.json` | Approved manuscript/previous PDF, original frozen proposal, semantic review/predecessor custody, role ownership, authoring hashes and referenced source-file hashes. |
 
 ## Rebuild and check
 
@@ -49,3 +49,6 @@ This changes explanatory documentation only. It does not revise the Master, role
 Independent quality, ACC benefit, target deployment/capacity, full cost, main study runs and faculty acceptance remain unproven. Keep software evidence and research acceptance separate.
 
 [Historical predecessor verification](VERIFICATION.json) records the original edition’s source, ownership, browser and focused role checks; it is not a current-successor result. It is documentation/engineering evidence, not an independent research result.
+
+
+The separate native [Refactor Journey](../refactor-journey/README.md) is the complete sprint/ledger/log history. This technical map retains its exact SVG geometry and interactions. Its current proposal links/crosswalk and source pins are synchronized to v0.11; original 32-decision authority, frozen methods, previous editions and dated evidence are preserved. The latest selected master/Handoff checklist remains 14 Done / 8 Remaining.

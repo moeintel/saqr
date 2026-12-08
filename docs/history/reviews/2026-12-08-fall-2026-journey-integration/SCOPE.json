@@ -1,0 +1,148 @@
+{
+  "status": "PREPARED EXACT INTEGRATION — NOT APPLIED TO THE RUNNING CHECKOUT",
+  "recorded_at_utc": "2026-12-08T07:08:20.753250+00:00",
+  "source_base_commit": "35ee59f8f63b78fc34cc08fd1b52e00e88d5dcee",
+  "approval": {
+    "wording_and_design": "Approved by actual user message apprioved; exact receipt at docs/governance/fall-2026-successor-v0.11/APPROVAL.json.",
+    "additional_scope": "Owner-only archive API, complete required current-source synchronization, preservation archive, five new document admissions, one edition-header metadata transition and controlled normal activation await this exact review approval."
+  },
+  "affected_paths": [
+    "AGENTS.md",
+    "README.md",
+    "backend/src/saqr/api/app.py",
+    "backend/src/saqr/api/documentation-files.json",
+    "backend/src/saqr/api/refactor_journey.py",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "docs/architecture.md",
+    "docs/assessments/ai_in_production/README.md",
+    "docs/assessments/four-role-crosswalk.md",
+    "docs/exports/fall-2026-v0.11/READER.json",
+    "docs/handoff/reader-sections.json",
+    "docs/history/governance/fall-2026-successor-v0.11/APPROVAL.json",
+    "docs/history/governance/fall-2026-successor-v0.11/SOURCE_LOCK.json",
+    "docs/history/reviews/2026-12-08-fall-2026-journey-integration/PREDECESSORS.json.gz",
+    "docs/history/reviews/2026-12-08-fall-2026-journey-integration/SCOPE.json",
+    "docs/implementation-status.md",
+    "docs/journey-map/README.md",
+    "docs/journey-map/SEMANTIC_REVIEW.json",
+    "docs/journey-map/SOURCE.json",
+    "docs/journey-map/build.py",
+    "docs/journey-map/index.html",
+    "docs/refactor-journey/README.md",
+    "docs/refactor-journey/catalogue.json",
+    "docs/reference/fall-2026-successor-v0.11/proposal.txt",
+    "docs/runbook.md",
+    "docs/software-review/README.md",
+    "docs/software-review/build.py",
+    "docs/software-review/content.json",
+    "tests/unit/test_journey_map_projection.py",
+    "tests/unit/test_refactor_journey.py",
+    "web/package.json",
+    "web/scripts/build.mjs",
+    "web/scripts/refactor-journey.mjs",
+    "web/src/ai-project/assets/fall-2026-v0.11-reader/cover.svg",
+    "web/src/ai-project/assets/fall-2026-v0.11-reader/proposal.html",
+    "web/src/ai-project/assets/fall-2026-v0.11-reader/publication.css",
+    "web/src/ai-project/assets/fall-2026-v0.11-reader/reader.js",
+    "web/src/ai-project/assets/handoff/current-status.json",
+    "web/src/ai-project/assets/refactor-journey/catalogue.json",
+    "web/src/ai-project/assignment-view.js",
+    "web/src/ai-project/boot.js",
+    "web/src/ai-project/handoff-view.css",
+    "web/src/ai-project/handoff-view.js",
+    "web/src/ai-project/project-body.css",
+    "web/src/ai-project/project-document-navigation.js",
+    "web/src/ai-project/project-document-views.css",
+    "web/src/ai-project/project-document-views.js",
+    "web/src/ai-project/project-presentation.js",
+    "web/src/ai-project/project-workspace.js",
+    "web/src/ai-project/proposal-current-status.js",
+    "web/src/ai-project/refactor-journey-view.css",
+    "web/src/ai-project/refactor-journey-view.js",
+    "web/src/settings-center.js",
+    "web/src/software-review/evidence/alignment-audit.json",
+    "web/src/software-review/evidence/review-data.json",
+    "web/src/software-review/report.html",
+    "web/tests/assignment-loading.test.js",
+    "web/tests/capstone.test.js",
+    "web/tests/consolidated-master.test.js",
+    "web/tests/documentation-navigation.test.js",
+    "web/tests/fall-2026-current-wording.test.js",
+    "web/tests/fall-document-tabs.test.js",
+    "web/tests/full-project-review.test.js",
+    "web/tests/handoff-current-status.test.js",
+    "web/tests/integrity-remediation.test.js",
+    "web/tests/master-map-alignment.test.js",
+    "web/tests/project-download.test.js",
+    "web/tests/project-reference-views.test.js",
+    "web/tests/proposal-current-status.test.js",
+    "web/tests/proposal-v011.test.js",
+    "web/tests/publication-layout.test.js",
+    "web/tests/refactor-journey.test.js"
+  ],
+  "predecessor_archive": {
+    "path": "docs/history/reviews/2026-12-08-fall-2026-journey-integration/PREDECESSORS.json.gz",
+    "sha256": "e122736f803e36f8e5ecadc134f19dea3903fd32ccb7c8d0919dda8f623c9154",
+    "files": 50
+  },
+  "requested_deliverables": [
+    "Native Refactor Journey under Fall 2026 Project: 19 phases, 27 engineering editions, 35 ledger byte versions and 8,495 located references.",
+    "Remove Assignments header separator; preserve assignment choices, navigation and saved tile order.",
+    "Improve both Handoff table columns using exact source-bound paragraph breaks.",
+    "Clean approved v0.11 manuscript/cover and shared proposal reader; retain exact Architecture r1 and six original annex figures."
+  ],
+  "authority": {
+    "canonical_master_sha256": "7478d2e5aae2ffa560d61d5bd37f76cf53385d4685e04397cfdaa8ea73ed5c40",
+    "done": 14,
+    "remaining": 8,
+    "master_unchanged": true,
+    "DEP-07": "Remaining; recorded local passes retain external gates.",
+    "RES-02": "Remaining; recorded local role-binding passes retain academic gates.",
+    "previous_proposals_locks_exports_methods": "Preserved exactly."
+  },
+  "local_checks": {
+    "backend_unique_passed": 5660,
+    "backend_existing_skips": 2,
+    "backend_remaining_failed": 0,
+    "backend_evidence_limit": "Not a single clean full-suite invocation. Initial eight failures are retained: six macOS /tmp OCR-path harness failures, one unavailable locked Git-object fixture and one new document-admission alias error; corrected environment/admission checks pass. Tests establish software behavior only.",
+    "affected_backend_recheck_passed": 81,
+    "frontend_passed": 1629,
+    "frontend_syntax_and_build": "Passed; final package recheck recorded separately.",
+    "native_browser": {
+      "viewport_widths": [
+        1100,
+        1600
+      ],
+      "sidebar_modes": [
+        "expanded",
+        "collapsed"
+      ],
+      "canvas_px": 1040,
+      "active_panel_only": true,
+      "horizontal_overflow": false
+    }
+  },
+  "additional_archive_behavior": {
+    "routes": [
+      "GET /api/refactor-journey/catalogue",
+      "GET /api/refactor-journey/evidence/{reference_id}"
+    ],
+    "default": "Unavailable without an external mode-0600 index and exact configured SHA-256.",
+    "identity": "Existing loopback development identity plus matching owner principal ID. No role/account grants.",
+    "reads": "Exact admitted path, immutable ID, size and complete body SHA-256. HTML/SVG/code are inert text; binary assets attach. No arbitrary-path request.",
+    "private_index": "Outside the repository; no automatic raw-body reads or external sharing."
+  },
+  "exclusions": [
+    "No normal-source application or restart before additional bounded approval.",
+    "No case, supplier, financial, role, model, study, protocol, source-permission, budget, hold, deadline or policy change.",
+    "No new PDF, source export package, private external sharing, Git commit/push/merge or wider deployment."
+  ],
+  "historical_gaps": {
+    "declared_archive_references_matching": 2753,
+    "earlier_sprint05_hash_discrepancies": 9,
+    "earlier_bodies_not_located": 8,
+    "filemap_records_without_declared_hash": 13,
+    "changed_runtime_diagnostic_body_withheld": 1,
+    "missing_exports": "Initial architecture/challenge standalone exports and some early chat-only approvals remain explicit."
+  }
+}

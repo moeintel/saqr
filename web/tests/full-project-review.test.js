@@ -37,7 +37,7 @@ test('current reconciliation is visible and retains the original proposed resour
  assert.equal(record.master_reference.current.canonical_edition,'editions/2026-12-08-res02-local-binding');
  assert.equal(record.master_reference.dated_before_handoff_restart_reference.current.canonical_edition,'editions/2026-12-07-offer-reading-completeness-v2');
  assert.equal(record.master_reference.dated_predecessor_reference.dated_v3_predecessor_reference.current.canonical_ledger_sha256,'16291151cdb1cdc3bdd9b6a32c0e5d2af7e20ea9534c6ea7ac35f7092cbe734f');
- assert.ok(read('README.md').includes('bound by its [export record](docs/exports/fall-2026-status-2026-12-07-v3/EXPORT.json)'));
+ assert.ok(read('README.md').includes('[export record](docs/exports/fall-2026-status-2026-12-07-v3/EXPORT.json)'));assert.match(read('README.md'),/exact dated predecessors; they do not contain this new reader or later checklist/);
  assert.ok(read('docs/REPOSITORY_AUTHORITY.md').includes('[current recovery sprint projection](history/reviews/2026-12-08-res02-local-binding/sprint.json)'));
 
  assert.ok(report.includes('/api/documentation/'+path));

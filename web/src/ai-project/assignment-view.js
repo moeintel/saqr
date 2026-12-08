@@ -1,10 +1,11 @@
+import {createProposalStatus,proposalStatusStyles} from './proposal-current-status.js';
 // Same-origin static documents; no case or runtime API calls.
 export function mountAssignmentView(root,{proposal=false}={}) {
   const host=root.querySelector(proposal?'[data-proposal-document]':'[data-assignment-document]');
   const sectionId=proposal?'implementation':'assignment-2';
   if(host)host.dataset.publicationKind=proposal?'proposal':'assignment';
   let prepared=false,loaded=false,pending=false;
-  let pageLinks;
+  let pageLinks,statusView;
   const jump=id=>{
     const target=host.shadowRoot?.getElementById(id);if(!target)return;
     if(target.matches('details'))target.open=true;
@@ -23,21 +24,22 @@ export function mountAssignmentView(root,{proposal=false}={}) {
   });
   function renderContents() {
     const contents=root.querySelector(proposal?'[data-proposal-publication-contents]':'[data-assignment-contents]');
-    if(!contents||!host?.dataset.pageCount)return;
+    if(!contents||!host?.dataset.documentExtent)return;
     contents.replaceChildren(...pageLinks.map(link=>link.cloneNode(true)));
     const count=root.querySelector(proposal?'[data-proposal-pages]':'[data-assignment-pages]');
-    if(count&&host.dataset.pageCount)count.textContent=`${host.dataset.pageCount} pages · ${proposal?'Project proposal':'Main document and annex'}`;
+    if(count)count.textContent=host.dataset.documentExtent;
   }
   root.addEventListener('assignment-navigation-updated',renderContents);
   host?.addEventListener('assignment-ready',()=>{renderContents();});
   async function activate(section) {
     const panel=host?.closest('[data-sourcing-panel]');
-    if(section!==sectionId||pending||!panel)return;
-    if(loaded){renderContents();return;}
+    if(section!==sectionId){statusView?.cancel();return;}
+    if(pending||!panel)return;
+    if(loaded){renderContents();statusView?.refresh();return;}
     pending=true;
     try {
       if(!prepared){
-        const file='fall-2026-v0.10-architecture-r1-reader/proposal.html';
+        const file='fall-2026-v0.11-reader/proposal.html';
         const url=new URL(`./assets/${file}`,import.meta.url);
         const response=await fetch(url);
         if(!response.ok)throw new Error('Document unavailable');
@@ -61,24 +63,14 @@ export function mountAssignmentView(root,{proposal=false}={}) {
             margin-block-end: calc((var(--workspace-fit,1) - 1) * 297mm);
           }
         }`;
-        // Current explanatory furniture stays outside the preserved 26-page manuscript.
-        const current=document.createElement('aside');
-        current.className='current-software-status';
-        current.ariaLabel='Current software status, separate from preserved proposal';
-        current.innerHTML=`<h2>Read the proposal with the current software update</h2><p><strong>Adopted status content · 7 December 2026.</strong> The preserved 26-page v0.10 / Architecture r1 manuscript keeps its original date and exact PDF. No manuscript or frozen study is revised.</p><p>Known-source offer-reading repairs passed in the actual app: the standalone drawing and mixed PDF retain the printed dimensions and critical conditions; a clear UTC expiry no longer creates a redundant question. The conditional reply retains its buyer request, prerequisites, unresolved tax/expiry/payment terms and HOLD. Complete original review remains required. These are development checks, not independent accuracy or buying approval.</p><p>Existing software retains F47 product identities, F48 documentary price history and F50 controlled reuse. <strong>Still unverified:</strong> independent quotation/reply accuracy and buying benefit.</p><p>Old uncertain work is not retried, reconciled or released. Every fresh case still needs current source/provider permission and its full finite budget. Exact source/merge/app and delivered archive/install/demo identities are separately receipt-owned. Independent unseen human value, receiving-Mac acceptance, frozen studies, real services and all seven full-project groups remain open.</p><p><a href="/api/documentation/docs/reference/fall-2026-software-status-2026-12-07-v2/index.html">Current status, checks and remaining work</a> · <a href="/api/documentation/docs/exports/fall-2026-status-2026-12-07-v2/saqr-proposal-and-current-status.zip" download>Download proposal + current status</a> · <a href="/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf">Preserved original PDF</a> · <a href="/?view=software-review&topic=project">Full project and deployment</a></p>`;
-        fit.textContent+=`.current-software-status{box-sizing:border-box;margin:0 0 18px;padding:16px 18px;border:1px solid #d6d8d5;border-left:3px solid #742d3e;background:#fbf9f4;color:#2b2d2f;font:14px/1.5 system-ui,sans-serif}.current-software-status h2{margin:0 0 8px;color:#173b57;font-size:18px;line-height:1.25}.current-software-status p{margin:8px 0}.current-software-status a{color:#742d3e;text-underline-offset:3px}`;
-        shadow.replaceChildren(css,fit,current,pages);
+        statusView=createProposalStatus(document,location.origin);
+        fit.textContent+=proposalStatusStyles;
+        shadow.replaceChildren(css,fit,statusView.element,pages);
+        if(pages.dataset.readerMode==='flow')host.dataset.readerMode='flow';
         const sourceNotes=source.querySelector('.proposal-source-notes');
         if(sourceNotes)shadow.append(sourceNotes);
         for(const link of shadow.querySelectorAll('a[href]')){
-          // Publication furniture distinguishes current status from dated closeout.
-          // Approved manuscript blocks and immutable reader assets stay exact.
-          if(link.closest('[aria-label="Current editorial authority"],.proposal-source-notes')
-              && !link.closest('[data-source-id]')
-              && link.getAttribute('href')==='/api/documentation/docs/exports/fall-2026-successor-v0.10/EXPORT.json'){
-            link.href='/api/documentation/docs/refactor-closeout.json';
-            link.textContent='Historical 26 November closeout and publication records';
-          } else if(!link.getAttribute('href').startsWith('#'))link.href=new URL(link.getAttribute('href'),url).href;
+          if(!link.getAttribute('href').startsWith('#'))link.href=new URL(link.getAttribute('href'),url).href;
         }
         for(const image of pages.querySelectorAll('img[src]'))image.src=new URL(image.getAttribute('src'),url).href;
         shadow.addEventListener('click',event=>{
@@ -92,9 +84,10 @@ export function mountAssignmentView(root,{proposal=false}={}) {
       await Promise.all([...pages.querySelectorAll('img')].map(image=>image.decode()));
       if(panel.hidden)return;
       host.replaceChildren();
-      host.dataset.pageCount=String(pages.children.length);
+      host.dataset.pageCount=pages.dataset.readerMode==='flow'?'':String(pages.children.length);
+      host.dataset.documentExtent=pages.dataset.documentExtent||`${pages.children.length} pages · ${proposal?'Project proposal':'Main document and annex'}`;
       host.dispatchEvent(new CustomEvent('assignment-ready',{bubbles:true}));
-      loaded=true;
+      loaded=true;statusView.refresh();
     } catch {
       const notice=document.createElement('p');notice.setAttribute('role','status');
       notice.textContent=proposal

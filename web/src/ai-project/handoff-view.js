@@ -75,9 +75,22 @@ export function handoffPriorityRows(rows) {
   });
 }
 
+// Reviewed paragraph boundaries are formatting only. Stale or changed text falls
+// back to the complete current field; it never publishes an older wording copy.
+export function handoffParagraphs(value,id,key,text) {
+  const layout=value.presentation?.record_paragraphs;
+  const parts=layout?.source_sha256===value.source_sha256?layout.records?.[id]?.[key]:null;
+  return Array.isArray(parts)&&parts.length&&parts.every(part=>typeof part==='string'&&part.length)
+    &&parts.join(' ')===text?parts:[text];
+}
+
 function handoffNodes(owner) {
   const node=(tag,text,className)=>{const el=owner.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;};
-  const field=(parent,label,text)=>{const p=node('p');p.append(node('strong',label+' '),node('span',text));parent.append(p);};
+  const field=(parent,label,text,parts=null)=>{
+    if(!parts){const p=node('p');p.append(node('strong',label+' '),node('span',text));parent.append(p);return;}
+    const group=node('section',undefined,'handoff-field');group.append(node('strong',label,'handoff-field-label'));
+    for(const part of parts)group.append(node('p',part));parent.append(group);
+  };
   const jump=(label,target,className='handoff-link-button')=>{const button=node('button',label,className);button.type='button';button.setAttribute('data-handoff-target',target);return button;};
   return {node,field,jump};
 }
@@ -146,13 +159,14 @@ export function handoffStatusContent(owner,source,origin) {
     const panel=node('section',undefined,'handoff-register');panel.id='handoff-register-'+id;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',button.id);panels.set(id,panel);}
   root.append(toolbar,node('p','Each register preserves the complete recorded wording. Counts describe entries, not project completion or approval.','handoff-small'));
   const openCells=(row,serial=null)=>{
-    const position=node('div');field(position,'Current.',row.current);const group=value.groups.find(group=>group.id===row.id);if(group)field(position,'Business impact.',group.impact);
-    const action=node('div');field(action,'Next action.',row.next_action);field(action,'Evidence needed.',row.required_evidence);
+    const position=node('div');field(position,'Current position',row.current,handoffParagraphs(value,row.id,'current',row.current));const group=value.groups.find(group=>group.id===row.id);if(group)field(position,'Business impact',group.impact,[group.impact]);
+    const action=node('div');field(action,'Next action',row.next_action,handoffParagraphs(value,row.id,'next_action',row.next_action));field(action,'Evidence needed',row.required_evidence,handoffParagraphs(value,row.id,'required_evidence',row.required_evidence));
     return [handoffRecordHeading(owner,row.item,row.id,'OPEN',serial),position,action];
   };
   const doneCells=(row,serial=null)=>{
     const links=node('div',undefined,'handoff-source-links');for(const source of row.evidence||[]){const a=node('a',source.label);a.href=handoffLink(source.href,origin);links.append(a);}
-    return [handoffRecordHeading(owner,row.item,row.id,'RECORDED',serial),row.outcome,links];
+    const position=node('div');field(position,'Recorded outcome',row.outcome,handoffParagraphs(value,row.id,'outcome',row.outcome));
+    return [handoffRecordHeading(owner,row.item,row.id,'RECORDED',serial),position,links];
   };
   const orderedOpen=handoffPriorityRows(value.remaining);
   const seriesRows=[...orderedOpen.map((row,index)=>({attribute:['data-handoff-series',row.id],cells:openCells(row,index+1)})),...value.done.map((row,index)=>({attribute:['data-handoff-series',row.id],cells:doneCells(row,orderedOpen.length+index+1)}))];

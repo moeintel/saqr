@@ -58,7 +58,7 @@ test('both native peers are real labelled panels while old assignments and sourc
     assert.equal(workspace.sectionId(section),section);
     const html=workspace.render({standalone:true,section,tileRail:true});
     const rail=html.match(/<aside class="project-tile-rail">([\s\S]+?)<\/aside>/)[1];
-    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','agents','course-map','software-review','professor-handoff']);
+    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','agents','course-map','software-review','refactor-journey','professor-handoff']);
     assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*aria-labelledby="sourcing-tab-'+section+'"[^>]*(?<! hidden)>'));
     assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
     for(const id of ['nlp-proposal','assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));

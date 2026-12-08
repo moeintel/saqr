@@ -1,5 +1,11 @@
 # Saqr architecture
 
+## Fall 2026 documentation integration · 8 December 2026
+
+The [v0.11 proposal reader](../web/src/ai-project/assets/fall-2026-v0.11-reader/proposal.html) presents approved wording, the unchanged Architecture r1 figure and a separately refreshed published checklist. [Refactor Journey](refactor-journey/README.md) adds the complete located sprint/ledger catalogue within the existing 1,040 px desktop shell. Handoff paragraph formatting reconstructs the exact current record fields. No sourcing workflow, role contract, calculation, study method or checklist disposition changes.
+
+An optional two-route engineering archive reader is disabled without an external, mode-0600, SHA-bound index. It requires the existing loopback development owner and matching principal ID; another role or session does not grant access. Each selected body must match its admitted path, size and complete SHA-256 before release; markup is served inert. The [runbook](runbook.md#owner-refactor-archive--opt-in-local-reads) owns setup and activation boundaries. Earlier dated sections retain their original edition-specific claims.
+
 ## Local RES-02 role-contract checkpoint ·8 December 2026
 
 The existing offline condition-study and native retrieval implementation identities now include the exact active role JSON bytes. Missing bytes fail identity construction, and changed bytes invalidate earlier capture/freeze/calibration admission; the four-way comparison reuses the retrieval digest. Runtime role assignments, native workflows and frozen study methods remain unchanged. The [local software receipt](../web/src/software-review/evidence/res02-local-2026-12-08.json) and [Implementation status](implementation-status.md) own checked scope and results. Complete academic admission, independent human/data custody, exact served-model revision and formal results remain open. Earlier candidate/history entries below retain their dated scope.

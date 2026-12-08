@@ -10,21 +10,17 @@ test('both proposal readers add current context outside the preserved manuscript
   const source=readFileSync(new URL('../src/ai-project/assignment-view.js',import.meta.url),'utf8');
   const start=source.indexOf('  async function activate(section)'),end=source.indexOf('  return {activate};',start);
   for(const proposal of [true,false]){
-    const pages={children:Array(26),querySelector:()=>({}),querySelectorAll:()=>[]};
+    const pages={dataset:{readerMode:'flow',documentExtent:'10 sections · 7 architecture annexes'},children:Array(2),querySelector:()=>({}),querySelectorAll:()=>[]};
     let mounted;
     const shadow={replaceChildren(...items){mounted=items;queueMicrotask(()=>items[0].onload());},querySelectorAll:()=>[],querySelector:()=>pages,addEventListener(){}};
     const host={dataset:{},shadowRoot:shadow,closest:()=>({hidden:false}),replaceChildren(){},dispatchEvent(){}};
     const context=vm.createContext({prepared:false,loaded:false,pending:false,host,proposal,sectionId:proposal?'implementation':'assignment-2',URL,CustomEvent:class{},renderContents(){},
-      document:{createElement:()=>({textContent:''})},fetch:async()=>({ok:true,text:async()=>''}),DOMParser:class{parseFromString(){return {querySelector:s=>s==='.sheets'?pages:null,querySelectorAll:()=>[]};}}});
+      location:{origin:'http://saqr.local'},createProposalStatus:()=>({element:{statusOutsideSource:true},refresh(){},cancel(){}}),proposalStatusStyles:'',document:{createElement:()=>({textContent:''})},fetch:async()=>({ok:true,text:async()=>''}),DOMParser:class{parseFromString(){return {querySelector:s=>s==='.sheets'?pages:null,querySelectorAll:()=>[]};}}});
     vm.runInContext(source.slice(start,end).replaceAll('import.meta.url',"'http://saqr.local/assignment-view.js'"),context);
     await vm.runInContext(`activate('${proposal?'implementation':'assignment-2'}')`,context);
-    assert.equal(host.dataset.pageCount,'26');
+    assert.equal(host.dataset.pageCount,'');assert.equal(host.dataset.documentExtent,'10 sections · 7 architecture annexes');
     assert.equal(mounted.at(-1),pages,'original sheets object stays separate and intact');
-    const notice=mounted[2];assert.equal(notice.ariaLabel,'Current software status, separate from preserved proposal');
-    assert.match(notice.innerHTML,/F47 product identities.*F48 documentary price history.*F50 controlled reuse/s);
-    assert.match(notice.innerHTML,/Still unverified:.*independent quotation\/reply accuracy/s);
-    assert.match(notice.innerHTML,/original date/);
-    assert.doesNotMatch(notice.innerHTML,/<saqr-source|data-source-id/);
+    assert.equal(mounted[2].statusOutsideSource,true,'fresh status remains outside the approved manuscript');
   }
 });
 

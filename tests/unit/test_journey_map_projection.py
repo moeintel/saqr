@@ -35,10 +35,11 @@ def test_current_projection_and_every_original_stale_source_have_reviewed_identi
         for ref in row['reviewed_functions']:
             assert 'def ' + ref['function'] + '(' in text.splitlines()[ref['line']-1]
     page = output['index.html']
-    assert '26-page publication' in page and 'independently frozen academic authority' in page
+    assert 'previous 26-page v0.10 PDF' in page and 'independently frozen academic authority' in page
+    assert manifest['current_reader']['mode']=='flow' and 'Previous approved' in manifest['publication_scope']
     assert 'Money screening remains Unknown with exclusion_applied=false' in page
     assert 'operating-AED policy' in page and 'unsupported precision' in page
-    assert 'Current v0.10 sections' in page
+    assert 'Current v0.11 sections' in page
 
 
 def test_predecessor_archive_keeps_all_nine_original_files_and_source_manifest():

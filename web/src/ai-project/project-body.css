@@ -845,13 +845,7 @@
   }
   #workspace-header .project-assignments {
     position: relative;
-    padding-inline-start: 12px;
-  }
-  #workspace-header .project-assignments::before {
-    position: absolute;
-    inset: 8px auto 8px 0;
-    border-inline-start: 1px solid var(--line);
-    content: "";
+    padding-inline-start: 0;
   }
   #workspace-header .project-assignments > summary {
     display: flex;

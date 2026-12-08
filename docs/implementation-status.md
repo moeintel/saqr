@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Fall 2026 journey and proposal · integration candidate, 8 December 2026
+
+The approved editable design/wording is prepared as a native integration candidate. The [catalogue](refactor-journey/README.md) accounts for 19 phases, 27 engineering editions, 35 distinct versioned ledger byte identities and 8,495 located evidence references. All 2,753 declared archive references match their retained manifest identities. Nine earlier Sprint 05 filemap identities differ from final bytes; eight earlier bodies were not located and 13 original filemap records declare no hash. These are explicit custody limits, not invented failed tests or repaired history.
+
+The new proposal preserves every approved source paragraph, the exact Architecture r1 figure, all ten sections/seven annexes and the unchanged assessed methods. The current master/Handoff remains 14 Done / 8 Remaining; DEP-07 and RES-02 remain open for external evidence. This candidate does not establish normal activation, delivery, faculty acceptance or independent research results. Final isolated checks and any later activation require their own exact receipts; earlier failure logs remain retained.
+
 ## Local RES-02 enumeration checkpoint ·8 December 2026
 
 The known role-contract omission is repaired in both offline enumerators. Changed/missing bytes reject stale admission; the four-way comparison inherits its existing retrieval identity. The complete isolated sweep plus corrected-fixture recheck covers 5,645 unique tests:5643 pass, two existing skips and zero remaining failures. All 1,618 frontend tests, syntax/build and source projections pass. The original four fixture failures and 10 historical frontend failures remain retained diagnostic records. [Exact local evidence](../web/src/software-review/evidence/res02-local-2026-12-08.json) and the [current checklist projection](history/reviews/2026-12-08-res02-local-binding/sprint.json) own scope. Exact previous DEP-07 Linux arm64 images retain offline smoke and 107/0/0; no image rebuild/promotion. RES-02/DEP-07 stay Remaining;14/8 unchanged. No study, model request, source reread, live-case mutation, restart, package/PDF or deployment followed. Earlier candidate notes below retain their event-time scope.
