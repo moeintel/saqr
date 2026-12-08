@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Applied NLP final report and Cover r1 · prepared source review, 8 December 2026
+
+The separate [ANLP final report](assessments/applied_nlp/final-report-2026-12-08/SOURCE.json) presents only verified historical authored-fixture evidence in the supplied four-page format. The adopted R6 data/reviewer/model-revision/held-out gates remain open. [Cover r1](exports/fall-2026-v0.12-cover-r1/READER.json) restores the earlier sourcing mission with the buyer-mandate qualification, aligned title/paragraph and full faculty names; all 18 non-cover pages, seven figures, canonical manuscript, frozen methods and previous editions remain exact. These are documentation/reading successors, not independent results or checklist closure. Actual adoption, PDF export and normal page-refresh checks require their bounded receipts; the master remains 14 Done / 8 Remaining.
+
 ## Proposal A4 restoration · review candidate,8 December2026
 
 The candidate restores the original 19-page A4 proposal composition and removes engineering/status furniture from the manuscript. It keeps the later approved Architecture r1, six annex figures, current R6 Scholar study domain and implemented-reuse boundaries. Both study methods, targets and budget retain exact source bytes. All prior proposal editions, frozen sources and evidence remain preserved. The unchanged selected master remains 14 Done / 8 Remaining. This entry records a review candidate; final approval, checks and normal activation require their own exact receipts.

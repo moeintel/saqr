@@ -12,3 +12,9 @@ The study reuses Saqr for new requests. Its three main measures are supplier rec
 5. Actual historical files and independent reviewer participation are deferred by Abu Jafar. No independent quality result is available.
 
 The [data card](data-card-and-annotation.md), [methods](methods-and-results.md), [checklist](requirements-checklist.md), [demo](demo-script.md) and [presentation](presentation-outline.md) describe the same study. Old `evaluations/nlp/run.py` outputs remain historical authored fixtures, not a neural comparison.
+
+## Final report for Prof. Artem · separate report edition
+
+The [8 December final-report source](final-report-2026-12-08/report.json) follows the supplied four-page main-report brief. The native **Assignments → ANLP Final Report** reader provides the paper and a separate **What to submit** guide. Its source/evidence record distinguishes review/adoption and PDF-export status. The existing proposal, frozen study protocol and current master remain unchanged. This report uses only verified saved evidence: historical author-labelled fixtures, not independent R6 or neural/K2 study results.
+
+The main report contains four A4 pages, followed by one references page and one optional reproduction appendix. The exact assessed code commit is pinned separately from report publication. Rebuild or check the HTML reader with `python3 docs/assessments/applied_nlp/final-report-2026-12-08/build.py [--check]`. No PDF, faculty acceptance, late-submission permission, grader access or new experiment is established by this reader.

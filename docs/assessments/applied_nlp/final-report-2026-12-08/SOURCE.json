@@ -1,0 +1,107 @@
+{
+  "status": "APPROVED wording/design and ANLP PDF export — 8 December 2026; actual native publication verified separately",
+  "document_kind": "Applied NLP final report",
+  "assessed_code_commit": "834551dc179c46a27b777c332d401aeaad0e14f1",
+  "source": "docs/assessments/applied_nlp/final-report-2026-12-08/report.json",
+  "source_sha256": "550b27fc8ed7349216439e83f750d21fe91333676d166670d688f40aef703bce",
+  "build_sha256": "fcecbd18d21c68ea348c23e9370f9aff878b8f3a7a96c8f54021719aa307a51a",
+  "requirements_sha256": "b6028b2f46fb87e4c7ffbdfac5608a62ab3ebeb12c203aaa006bd958894d7ae1",
+  "reader": "web/src/ai-project/assets/anlp-final-report-2026-12-08/report.html",
+  "reader_sha256": "7c5fdb34b22eec5f8438e7d5df7aa7c1018bf5b6e0c4414082f4e4879e29e051",
+  "stylesheet_sha256": "79b8326cc30819ba9e51fed559b10f0a947b962beae648ded5a65e2c239aa740",
+  "main_pages": 4,
+  "references_pages": 1,
+  "appendix_pages": 1,
+  "format": {
+    "paper": "A4",
+    "columns": 1,
+    "margins_cm": 2.5,
+    "body_font": "Times New Roman",
+    "body_pt": 12,
+    "line_spacing": 1.15,
+    "paragraph_before_pt": 0,
+    "paragraph_after_pt": 6,
+    "first_line_indent": 0,
+    "title_pt": 16,
+    "section_pt": 14,
+    "subsection_pt": 12,
+    "heading_before_pt": 12,
+    "heading_after_pt": 6,
+    "table_pt": 10.5,
+    "code_pt": 10,
+    "page_numbers": "bottom right",
+    "separate_cover": false
+  },
+  "evidence": [
+    {
+      "path": "evaluations/nlp/run.py",
+      "sha256": "864ac15078a41f378d93aedef79d95520945da53101a37700ddc149ab01f9a39"
+    },
+    {
+      "path": "evaluations/nlp/data/development_fixture.json",
+      "sha256": "9e91c1300c93f502ee746081751f367dd37c9f34d9231badf5f4a4ca15950877"
+    },
+    {
+      "path": "evaluations/nlp/results/development_results.json",
+      "sha256": "c40c94d4f5e24a2c58db282dd1daa0b76e6233cdbaccc0459ebcaf5e3def5bd0"
+    },
+    {
+      "path": "evaluations/nlp/protocol.json",
+      "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
+    },
+    {
+      "path": "evaluations/nlp/condition_study.py",
+      "sha256": "6aafd17d5192a9b9dbf92b0217409f554f97dd731752a9a73d430cc001074ea3"
+    },
+    {
+      "path": "evaluations/research/benchmark_compare.py",
+      "sha256": "d3e93f249b6a4a505dd455e2805ae0269e38e59fcb8eb4030f6f94340ab6ff27"
+    },
+    {
+      "path": "backend/src/saqr/language/retrieval/baselines.py",
+      "sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8"
+    },
+    {
+      "path": "backend/src/saqr/workflows/hybrid_retrieval.py",
+      "sha256": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296"
+    },
+    {
+      "path": "backend/src/saqr/model_service/embeddings.py",
+      "sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f"
+    },
+    {
+      "path": "backend/src/saqr/workflows/reranking.py",
+      "sha256": "9721d0e4ed88aa70f9bb3615dcdf63a7026fb8d718d28793628197fae7a4cba9"
+    },
+    {
+      "path": "backend/src/saqr/model_service/reranking.py",
+      "sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f"
+    },
+    {
+      "path": "config/retrieval.example.json",
+      "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199"
+    },
+    {
+      "path": "config/reranking.example.json",
+      "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+    },
+    {
+      "path": "config/reranking-tinybert.example.json",
+      "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1"
+    }
+  ],
+  "evidence_boundary": "Historical authored fixtures only; no independent R6/neural/K2 result.",
+  "paper_sha256": "0b3212c577bc2cb10f3e0de4e5c08951ba04071c11ba36c889489278d887803e",
+  "pdf_generated": true,
+  "pdf": {
+    "filename": "Saqr_ANLP_Final_Report_Abu_Jafar.pdf",
+    "sha256": "0b3302c4e4ad4c487fd58200fa13f415ea33a493201b32e944984c7974ec6d1e",
+    "bytes": 106747,
+    "pages": 6,
+    "main_pages": 4,
+    "paper_sha256": "0b3212c577bc2cb10f3e0de4e5c08951ba04071c11ba36c889489278d887803e"
+  },
+  "original_proposal_protocols_and_master_changed": false,
+  "native_destination": "#view=projects&project=anlp-final-report&section=report",
+  "submission_destination": "#view=projects&project=anlp-final-report&section=submission"
+}

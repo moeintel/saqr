@@ -38,7 +38,7 @@ export function mountAssignmentView(root,{proposal=false}={}) {
     pending=true;
     try {
       if(!prepared){
-        const file='fall-2026-v0.12-reader/proposal.html';
+        const file='fall-2026-v0.12-cover-r1-reader/proposal.html';
         const url=new URL(`./assets/${file}`,import.meta.url);
         const response=await fetch(url);
         if(!response.ok)throw new Error('Document unavailable');

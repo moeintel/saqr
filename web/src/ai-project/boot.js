@@ -196,7 +196,7 @@ function currentSection() {
   return workspace.sectionId(project);
 }
 function sectionHash(section) {
-  if(['software-review','refactor-journey','professor-handoff'].includes(section))return documents?.route(section)||projectDocumentHash(section,projectDocumentSelection(section,new URLSearchParams(location.hash.slice(1))));
+  if(['software-review','refactor-journey','professor-handoff','anlp-final-report'].includes(section))return documents?.route(section)||projectDocumentHash(section,projectDocumentSelection(section,new URLSearchParams(location.hash.slice(1))));
   const params = new URLSearchParams({view:'projects', project:isCapstoneSection(section)?'inference-autopilot':section});
   if (section==='capstone-final-slides') params.set('tab','final-slides');
   return `#${params}`;

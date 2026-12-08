@@ -18,11 +18,11 @@ function currentWorkspace(){
   return {workspace:context.window.MAAI_PROJECT_WORKSPACE,catalog:context.window.MAAI_PROJECTS};
 }
 
-test('the current proposal reader uses the final PDF independently of historical Master data',()=>{
+test('the current A4 reader and previous PDF stay independent of historical Master data',()=>{
   const {workspace,catalog}=currentWorkspace();
   const idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
   assert.equal(idea.completeProposal.referenceVersion,'3.1');
-  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.11 · 10 sections \/ 7 architecture annexes/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.12 · Cover r1 · 19 A4 pages/);
   const current=workspace.render({section:'implementation'});
   const publication=JSON.parse(read('docs/exports/fall-2026-architecture-r1/EXPORT.json'));
   assert.equal(publication.publication_pdf.pages,26);
@@ -31,7 +31,7 @@ test('the current proposal reader uses the final PDF independently of historical
   assert.ok(current.includes(`data-project-pdf="${url}"`));
   assert.equal(workspace.assignmentDownload('implementation').href,'/api/documentation/docs/exports/fall-2026-status-2026-12-07-v3/saqr-proposal-and-current-status.zip');
   assert.equal(workspace.assignmentDownload('assignment-2').href,workspace.assignmentDownload('implementation').href);
-  assert.match(current,/Source and previous editions[\s\S]*?Project Proposal v0\.11/);
+  assert.match(current,/Source and previous editions[\s\S]*?Project Proposal v0\.12/);
   assert.doesNotMatch(current,/The current v3\.1 proposal/);
   assert.match(current,/data-proposal-document/);
   assert.match(workspace.currentEditionLabel(),/acceptance unconfirmed/);
@@ -43,7 +43,7 @@ test('the current proposal reader uses the final PDF independently of historical
   assert.match(html,/Supplier Intelligence \(research and qualification\)/);
   assert.doesNotMatch(html,/Five bounded specialist agents|five specialist roles/);
   idea.completeProposal.referenceVersion='test-edition';
-  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.11/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.12 · Cover r1/);
   assert.doesNotMatch(read('web/src/ai-project/index.html'),/Reference 2.8/);
 });
 

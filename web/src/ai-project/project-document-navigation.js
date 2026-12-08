@@ -1,5 +1,5 @@
 // Document selections stay in the Fall hash. Legacy root review URLs remain valid.
-const documents=Object.freeze({'software-review':{key:'topic',fallback:'overview'},'professor-handoff':{key:'section',fallback:'status'},'refactor-journey':{key:'section',fallback:'journey'}});
+const documents=Object.freeze({'anlp-final-report':{key:'section',fallback:'report'},'software-review':{key:'topic',fallback:'overview'},'professor-handoff':{key:'section',fallback:'status'},'refactor-journey':{key:'section',fallback:'journey'}});
 export function projectDocumentHash(project, value='') {
   const key=documents[project]?.key;
   if(!key)throw new Error('Unknown Fall document destination.');
