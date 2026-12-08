@@ -12,15 +12,3 @@
   .project-document-panel[hidden] {display:none!important}
   [data-project-software-review],[data-project-refactor-journey],[data-project-professor-handoff] {display:block;width:100%;min-width:0}
 }
-
-/* The approved continuous proposal uses the same authored desktop canvas. */
-@media screen {
-  #app.project-frame:has(.sourcing-workspace:is([data-active-panel="implementation"],[data-active-panel="assignment-2"]) .assignment-document[data-reader-mode="flow"]) {--workspace-canvas-width:1040px!important}
-  #app.project-frame:has(#workspace-header .project-tile-rail:not([hidden])) #main-content .sourcing-workspace[data-project-tile-rail]:is([data-active-panel="implementation"],[data-active-panel="assignment-2"]):has(.assignment-document[data-reader-mode="flow"]) {
-    --project-columns:minmax(0,1fr)!important;
-    width:calc(var(--workspace-canvas-width) - 2 * var(--project-content-gutter))!important;
-    min-width:calc(var(--workspace-canvas-width) - 2 * var(--project-content-gutter))!important;
-    max-width:calc(var(--workspace-canvas-width) - 2 * var(--project-content-gutter))!important;
-  }
-  #app.project-frame #main-content .sourcing-workspace:is([data-active-panel="implementation"],[data-active-panel="assignment-2"]):has(.assignment-document[data-reader-mode="flow"]) :is(.sourcing-panels,.sourcing-panel:not([hidden]),.project-full-document) {display:block!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0 0 30px!important}
-}

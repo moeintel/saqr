@@ -1,11 +1,10 @@
-import {createProposalStatus,proposalStatusStyles} from './proposal-current-status.js';
 // Same-origin static documents; no case or runtime API calls.
 export function mountAssignmentView(root,{proposal=false}={}) {
   const host=root.querySelector(proposal?'[data-proposal-document]':'[data-assignment-document]');
   const sectionId=proposal?'implementation':'assignment-2';
   if(host)host.dataset.publicationKind=proposal?'proposal':'assignment';
   let prepared=false,loaded=false,pending=false;
-  let pageLinks,statusView;
+  let pageLinks;
   const jump=id=>{
     const target=host.shadowRoot?.getElementById(id);if(!target)return;
     if(target.matches('details'))target.open=true;
@@ -33,13 +32,13 @@ export function mountAssignmentView(root,{proposal=false}={}) {
   host?.addEventListener('assignment-ready',()=>{renderContents();});
   async function activate(section) {
     const panel=host?.closest('[data-sourcing-panel]');
-    if(section!==sectionId){statusView?.cancel();return;}
+    if(section!==sectionId)return;
     if(pending||!panel)return;
-    if(loaded){renderContents();statusView?.refresh();return;}
+    if(loaded){renderContents();return;}
     pending=true;
     try {
       if(!prepared){
-        const file='fall-2026-v0.11-reader/proposal.html';
+        const file='fall-2026-v0.12-reader/proposal.html';
         const url=new URL(`./assets/${file}`,import.meta.url);
         const response=await fetch(url);
         if(!response.ok)throw new Error('Document unavailable');
@@ -63,10 +62,8 @@ export function mountAssignmentView(root,{proposal=false}={}) {
             margin-block-end: calc((var(--workspace-fit,1) - 1) * 297mm);
           }
         }`;
-        statusView=createProposalStatus(document,location.origin);
-        fit.textContent+=proposalStatusStyles;
-        shadow.replaceChildren(css,fit,statusView.element,pages);
-        if(pages.dataset.readerMode==='flow')host.dataset.readerMode='flow';
+        shadow.replaceChildren(css,fit,pages);
+        host.dataset.readerMode=pages.dataset.readerMode||'a4';
         const sourceNotes=source.querySelector('.proposal-source-notes');
         if(sourceNotes)shadow.append(sourceNotes);
         for(const link of shadow.querySelectorAll('a[href]')){
@@ -87,7 +84,7 @@ export function mountAssignmentView(root,{proposal=false}={}) {
       host.dataset.pageCount=pages.dataset.readerMode==='flow'?'':String(pages.children.length);
       host.dataset.documentExtent=pages.dataset.documentExtent||`${pages.children.length} pages · ${proposal?'Project proposal':'Main document and annex'}`;
       host.dispatchEvent(new CustomEvent('assignment-ready',{bubbles:true}));
-      loaded=true;statusView.refresh();
+      loaded=true;
     } catch {
       const notice=document.createElement('p');notice.setAttribute('role','status');
       notice.textContent=proposal

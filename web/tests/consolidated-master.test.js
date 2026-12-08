@@ -116,7 +116,7 @@ test('the approved reader keeps delivery and conclusion on the same closing page
   const proposal = read(base+'assets/'+route).toString();
   const finalRoute = 'fall-2026-final-reader/proposal.html';
   const currentRoute = 'fall-2026-v0.10-architecture-r1-reader/proposal.html';
-  const loadedRoute='fall-2026-v0.11-reader/proposal.html';
+  const loadedRoute='fall-2026-v0.12-reader/proposal.html';
   assert.ok(read(base+'assignment-view.js').toString().includes(loadedRoute));
   assert.ok(read(base+'project-presentation.js').toString().includes('/assets/'+loadedRoute));
   const current = read(base+'assets/'+currentRoute).toString();

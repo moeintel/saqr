@@ -2,7 +2,7 @@
 
 ## Fall 2026 documentation integration · 8 December 2026
 
-The [v0.11 proposal reader](../web/src/ai-project/assets/fall-2026-v0.11-reader/proposal.html) presents approved wording, the unchanged Architecture r1 figure and a separately refreshed published checklist. [Refactor Journey](refactor-journey/README.md) adds the complete located sprint/ledger catalogue within the existing 1,040 px desktop shell. Handoff paragraph formatting reconstructs the exact current record fields. No sourcing workflow, role contract, calculation, study method or checklist disposition changes.
+The [v0.12 proposal reader](../web/src/ai-project/assets/fall-2026-v0.12-reader/proposal.html) restores the original 19-page A4 composition: 12 proposal pages and seven annexes, with the exact approved Architecture r1 and six annex figures. Project Proposal and AIP Assignment #2 share it. Current completion and implementation records remain in Professor Handoff and Refactor Journey. The reader adds no status panel to the paper. Source, methods, budget and acceptance-target preservation are recorded in the versioned reader record. No sourcing workflow, role contract, calculation or checklist disposition changes.
 
 An optional two-route engineering archive reader is disabled without an external, mode-0600, SHA-bound index. It requires the existing loopback development owner and matching principal ID; another role or session does not grant access. Each selected body must match its admitted path, size and complete SHA-256 before release; markup is served inert. The [runbook](runbook.md#owner-refactor-archive--opt-in-local-reads) owns setup and activation boundaries. Earlier dated sections retain their original edition-specific claims.
 

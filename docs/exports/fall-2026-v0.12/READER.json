@@ -1,0 +1,1783 @@
+{
+  "status": "ADOPTED HTML A4 READER — EXPLICIT USER APPROVAL; ACTIVATION VERIFIED SEPARATELY",
+  "edition": "v0.12",
+  "wording_source": {
+    "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+    "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
+  },
+  "native_reader": {
+    "path": "web/src/ai-project/assets/fall-2026-v0.12-reader/proposal.html",
+    "sha256": "1bdbf8bd9da22e577e3a1ef7796d8f6604eb473688f4c70934343ce7372646f8",
+    "mode": "a4",
+    "pages": 19,
+    "proposal_pages": 12,
+    "annexes": 7
+  },
+  "source_blocks": [
+    {
+      "id": "v012-block-001",
+      "text": "Opening note",
+      "sha256": "75e48e641939eb52533459881a9c2ff9a79840e073fea14829e1b2813b913968"
+    },
+    {
+      "id": "v012-block-002",
+      "text": "Imagine a procurement team spending days researching suppliers, chasing quotations, negotiating terms, and comparing offers, only to repeat much of the same work for the next purchase.",
+      "sha256": "c9447919faf7b0caa5312a2f2cf84bfaa6a092a545e68ab09557550394be0e1d"
+    },
+    {
+      "id": "v012-block-003",
+      "text": "That's the problem Saqr aims to solve.",
+      "sha256": "ec0848384157fd4f165959caf08fa82fb4c419abd9fe4d3841e5b8ff4ddaf51d"
+    },
+    {
+      "id": "v012-block-004",
+      "text": "Saqr investigates supplier markets, identifies suitable options, and is designed to manage back-and-forth supplier discussions and negotiations within buyer-approved limits. It evaluates commercial offers, identifies gaps and recommends the strongest supported value.",
+      "sha256": "96b3525172978374b89922df2e005190cd394726cbff5aec780cc6ef1403a713"
+    },
+    {
+      "id": "v012-block-005",
+      "text": "But the real ambition goes further. Every sourcing exercise contributes to a growing body of supplier, pricing and commercial intelligence, making future decisions smarter rather than starting from zero.",
+      "sha256": "93249a069ba42b069a69f6406539aefd374e23ef5e5e5bf8311cd0da916364fa"
+    },
+    {
+      "id": "v012-block-006",
+      "text": "My research focuses on two foundations: whether AI can accurately understand supplier information, and whether the entire system can operate reliably, safely and economically.",
+      "sha256": "edb1348daa629e7687cdd35830699c0e23d88ee276ad4a88e0c79d102c2432de"
+    },
+    {
+      "id": "v012-block-007",
+      "text": "Ultimately, Saqr is about turning procurement from repetitive transactions into continuously improving sourcing intelligence.",
+      "sha256": "c347c48c3d0b26d82bf7b2910ebd41448a84ea36537f5c5ff32098dbf9c0d432"
+    },
+    {
+      "id": "v012-block-008",
+      "text": "Abu Jafar",
+      "sha256": "5b78d55ffe4d3d0c5a6066ba19a3533ece2ccf29801ceaf5cb304638eaa8d9dd"
+    },
+    {
+      "id": "v012-block-009",
+      "text": "1. Executive Summary",
+      "sha256": "6525b8a20eb682ed6ac2186d0f536ac98e1f0dc3aa74f2c6094a427e26a0a70c"
+    },
+    {
+      "id": "v012-block-010",
+      "text": "Saqr is a buyer-controlled AI sourcing platform designed to research supplier markets, identify suitable suppliers, conduct authorized supplier engagement and negotiation, compare commercial offers, and build reusable supplier and pricing intelligence.",
+      "sha256": "4cde62e7ff4f0bef83fe17b4e6258f9b59691831391581f5fb6e457647db32f8"
+    },
+    {
+      "id": "v012-block-011",
+      "text": "How Saqr turns sourcing evidence into a buyer decision",
+      "sha256": "52b7997a35fe274b8420f6e43b07c866ea89299933c53891cd266da386c9aa2e"
+    },
+    {
+      "id": "v012-block-012",
+      "text": "Requirements, supplier evidence and quotations feed a shared sourcing case. After evidence and authority checks, the buyer receives a supported decision package or an explained incomplete outcome.",
+      "sha256": "8e4af6869f811123cadef4730c282c7f3f79871df5aa840c58eec0dbcec48ce0"
+    },
+    {
+      "id": "v012-block-013",
+      "text": "01 · SOURCING INPUTS",
+      "sha256": "63d8617f562e8994ab8803b8b0bf12dc75267d817af577ace93c9f9fa15df2df"
+    },
+    {
+      "id": "v012-block-014",
+      "text": "02 · ONE SHARED CASE",
+      "sha256": "28ff094a62c724dbf279a876a3ecc1449c8ca7b1e0ea9f96cc9b9eebea8ae53a"
+    },
+    {
+      "id": "v012-block-015",
+      "text": "03 · BUYER REVIEW",
+      "sha256": "52adb92158b49870ef8abea016b67195c9dc2628aeabdf6f97076c349ae43102"
+    },
+    {
+      "id": "v012-block-016",
+      "text": "Requirements",
+      "sha256": "e0cdd07f6a270b8269217510822daa4ace573309134278f75f5e16ed59a3583b"
+    },
+    {
+      "id": "v012-block-017",
+      "text": "Supplier evidence",
+      "sha256": "e43a1cfde82d0bfcd7355778222ea4eabe242434d94cc65fc2d0a6a2180e61aa"
+    },
+    {
+      "id": "v012-block-018",
+      "text": "Quotations",
+      "sha256": "c251a7c068364667d0cac086a70658a2184571ff12c0abab382ef0f7c2e8dc47"
+    },
+    {
+      "id": "v012-block-019",
+      "text": "Shared sourcing case",
+      "sha256": "9ad3d2da7c23e277bcb6fde66bb0a0d5f5c601ac833d2a8ab77cc6741a19f042"
+    },
+    {
+      "id": "v012-block-020",
+      "text": "Evidence and authority checks",
+      "sha256": "1408e0da968c6242d439699cf153340d3f8da306be339636648faf2f492d0323"
+    },
+    {
+      "id": "v012-block-021",
+      "text": "Supported buyer",
+      "sha256": "424bc477347c462a256c578d5504399f2d8c74b2926425ff55c458760cc2c00e"
+    },
+    {
+      "id": "v012-block-022",
+      "text": "decision package",
+      "sha256": "066a0a172802102269747f2c7f3e6f7ffe422cc94915999f21b3bbd9e54f3027"
+    },
+    {
+      "id": "v012-block-023",
+      "text": "Explained incomplete",
+      "sha256": "9eea0b197a7d42e556fe100639d4976b75988e6d4279c31fa9a14f7c44db8b35"
+    },
+    {
+      "id": "v012-block-024",
+      "text": "outcome",
+      "sha256": "25a63e52a98f6fdaa6187da559a0a3a55d845d0322ca183ad6ad5e006c4ed646"
+    },
+    {
+      "id": "v012-block-025",
+      "text": "The buyer retains authority over commercial decisions.",
+      "sha256": "4c3afb8cbf911737e891d439e2103bcf3a6bba9987a5052f12600ebb407ed849"
+    },
+    {
+      "id": "v012-block-026",
+      "text": "Buyer outcomes",
+      "sha256": "92bb20bd1acb8c895f65758b85ef50e9364e494c643c06eb3d54144f1c6217f0"
+    },
+    {
+      "id": "v012-block-027",
+      "text": "Its aim is to reduce sourcing costs and purchasing cycle times, strengthen negotiation leverage, reduce repetitive buyer work and improve commercial decisions.",
+      "sha256": "62e893b2a905d98accf7f4518d410fa3d55d44d91ac349ec092e909f6ecf0103"
+    },
+    {
+      "id": "v012-block-028",
+      "text": "Operating model",
+      "sha256": "46106393277e2f7c62092a401b0e9b2f8f65b42bee962a387f6ce395be742f03"
+    },
+    {
+      "id": "v012-block-029",
+      "text": "Saqr combines four specialist AI roles delivering five capabilities. They operate on one shared sourcing case, use common evidence and follow buyer-defined limits.",
+      "sha256": "3d6cefada22c03cf60a0ca8f23acd7150d91a1d1bd85286a4ea79918a3e69565"
+    },
+    {
+      "id": "v012-block-030",
+      "text": "Long-term vision",
+      "sha256": "a9b32941a53165970efa64ec3db518e9787955bb07cec698e9a5fcda88c47fc9"
+    },
+    {
+      "id": "v012-block-031",
+      "text": "The long-term product vision includes autonomous supplier conversations supervised through a buyer workspace and the responsible reuse of knowledge accumulated from previous sourcing cases.",
+      "sha256": "3be7420c51be449554dda02de397709250fbba4acc2c7135e8b023b2297c16af"
+    },
+    {
+      "id": "v012-block-032",
+      "text": "Academic scope",
+      "sha256": "4ad1d85ba5ae877d41d7f601a103be6fb5200bfe644bcc19a99eb856bd667b67"
+    },
+    {
+      "id": "v012-block-033",
+      "text": "The current academic project establishes a narrower foundation: an evidence-grounded sourcing service that produces a supported buyer decision package, or an explained incomplete outcome, while preserving commercial authority and measuring quality, reliability and cost.",
+      "sha256": "d7349fa45e5d84443bbff574b9540c0a9a58b3c11aa5ec6a8e2cdca92bacfe92"
+    },
+    {
+      "id": "v012-block-034",
+      "text": "Two studies",
+      "sha256": "c4473a5a5524cfa82e7849f6f9aa329a0cd3904923ffd379e4d4966629ecaa7a"
+    },
+    {
+      "id": "v012-block-035",
+      "text": "Two academic studies contribute to this foundation.",
+      "sha256": "431b94a952bc42c8b40873a9c33c2b4bc8a1a63d2d9830fa742f901809479ee4"
+    },
+    {
+      "id": "v012-block-036",
+      "text": "Applied NLP evaluates supplier evidence retrieval and quotation understanding.",
+      "sha256": "4416205e279e643594ad289a9235b91da6ab5efcaa618f5bdd9078079e714ec1"
+    },
+    {
+      "id": "v012-block-037",
+      "text": "AI in Production evaluates service correctness, controlled execution, model serving, recovery and the potential benefit of adaptive context repair.",
+      "sha256": "a970611ce310a94081d06b18da668268140fde768038f65a1b52c0db9f814b4f"
+    },
+    {
+      "id": "v012-block-038",
+      "text": "2. Business Problem, Existing Solutions and Research Opportunity",
+      "sha256": "22e3d45350b2fdf96439f9cd7edc9f4caff4ed98ad737d52eb71d496485d5c60"
+    },
+    {
+      "id": "v012-block-039",
+      "text": "Choosing a supplier should come down to who can do the job and which offer gives the best value. Buyers spend time digging through websites, emails and old files, chasing replies, and working out what each quote actually covers. It’s easy to miss a better offer or overlook a costly condition. When the next purchase comes around, much of that work starts over.",
+      "sha256": "41ba5140b1777a28b7eff931305dadff7461157f3bc4277b95a5d5c98024cfb6"
+    },
+    {
+      "id": "v012-block-040",
+      "text": "2.1 Industry evidence",
+      "sha256": "8218256fedb19aa789c61c3bcaaab40c977dac64542cc919a3027ae26fe91461"
+    },
+    {
+      "id": "v012-block-041",
+      "text": "Deloitte's 2025 Global CPO Survey reported siloed working practices (57%) and execution capability (40%) as procurement barriers.",
+      "sha256": "56bebc8581d74557b32af9ce4f95e6c2eeddd9060d939174af64637b6574af4d"
+    },
+    {
+      "id": "v012-block-042",
+      "text": "The Hackett Group's 2026 Procurement Key Issues Study projected an 8% increase in procurement workload amid resource pressure.",
+      "sha256": "1a28738a1ae84edf4630263ed86de3552102e80a5889f609046f6756bb255848"
+    },
+    {
+      "id": "v012-block-043",
+      "text": "These findings motivate the problem. They do not prove Saqr's own efficiency or financial impact.",
+      "sha256": "d9e00d60d67c87174b540233189a240de3e71d9e248a4ccba773621148f33ee4"
+    },
+    {
+      "id": "v012-block-044",
+      "text": "2.2 Existing alternatives",
+      "sha256": "629b2e2a10b5b7be6ea2000b10c5a4e7e19e233a6464e31bbd634fac759c1625"
+    },
+    {
+      "id": "v012-block-045",
+      "text": "Solution | Documented capabilities | Implication for Saqr",
+      "sha256": "9ab92370de75683a66b784e2b5869b2e66452f33056114ce2583e25190c607fd"
+    },
+    {
+      "id": "v012-block-046",
+      "text": "SAP Ariba Sourcing Assistant | Supplier discovery, event creation, bid analysis, policy-based counteroffers and explainable recommendations | AI-assisted sourcing already exists",
+      "sha256": "9b09c9b51395a2a3c4a1d81ead511f44b170e2a98d6b1309525329e0317b1116"
+    },
+    {
+      "id": "v012-block-047",
+      "text": "Keelvar Autonomous Sourcing | Automated intake, supplier selection, bidding and award-related workflows under configured rules | Autonomous sourcing is not itself a novel contribution",
+      "sha256": "140c01c24a677ecee1ed4c88890a5ed0aebe58251584e6400c54fe80d3ebdd8b"
+    },
+    {
+      "id": "v012-block-048",
+      "text": "Conventional sourcing | Buyer-led research, supplier correspondence, quotation review and comparison | Provides a practical reference for buyer effort and sourcing quality",
+      "sha256": "a92a89d1f25bac0e8e555c4584203b3e1c44cf84bd59680b4e3e1f8579cc5bbf"
+    },
+    {
+      "id": "v012-block-049",
+      "text": "The SAP and Keelvar descriptions are vendor-reported capabilities recorded in the original master proposal, reviewed on 3 November 2026. Saqr does not claim superiority over these products.",
+      "sha256": "89a4948ae6c51193b7c650c54ea28a75ae148f24e9fe05772d3e80aad7999d8d"
+    },
+    {
+      "id": "v012-block-050",
+      "text": "2.3 Research opportunity",
+      "sha256": "199eac952ae58e1ad6963dfda2d286169c47ffabe42472f6c26d817fc57be643"
+    },
+    {
+      "id": "v012-block-051",
+      "text": "Saqr's proposed contribution is an inspectable sourcing service that can maintain correct, evidence-supported results and buyer authority despite changing requirements, revised quotations, delayed supplier information and interrupted execution.",
+      "sha256": "62c08a84b3a2240b1fce0baf56e28060878c02e4385a52ff06bee8b4ba35a08e"
+    },
+    {
+      "id": "v012-block-052",
+      "text": "Its research examines whether that service can produce usable outcomes at acceptable time and cost, and whether selected AI techniques provide measurable benefits over simpler alternatives.",
+      "sha256": "cd9d5a2ff2f9c26d6820fc77cb23404c9bbc34982ab6b993e7e2af86be77ec21"
+    },
+    {
+      "id": "v012-block-053",
+      "text": "A head-to-head commercial evaluation against SAP or Keelvar is outside the current research scope.",
+      "sha256": "e3a91a1428c873c447a05cb80cadb380731bb117e20fb90258657f8989b89b48"
+    },
+    {
+      "id": "v012-block-054",
+      "text": "3. Product Vision, Scope and Capabilities",
+      "sha256": "9c3269ac7c979ff446388e34eb8709c7317fd2b70640f1d6f5166d6b21ef3fae"
+    },
+    {
+      "id": "v012-block-055",
+      "text": "3.1 Long-term vision",
+      "sha256": "4d0a2986188b253b8abeda65a9f11a2e2ac6d828085d2c364b637ae2b4305d40"
+    },
+    {
+      "id": "v012-block-056",
+      "text": "Discover Markets",
+      "sha256": "9059b1c2da0aec72b5ae2720aad4172e6ea7f52378f7fd82d1aa6971be3073a3"
+    },
+    {
+      "id": "v012-block-057",
+      "text": "Engage Suppliers",
+      "sha256": "0b6612d466450ded7aa6adb25dec9e2d628365ec2230e5e0c6921af39cab01a0"
+    },
+    {
+      "id": "v012-block-058",
+      "text": "Compare Offers",
+      "sha256": "76846379b1f1908f49c3cf4ba68cb39a134cac73d4fc9aea3a6bd304adefd547"
+    },
+    {
+      "id": "v012-block-059",
+      "text": "Build Intelligence",
+      "sha256": "0dae1901aee067178302d0ca95608e0a1d92df63fc2976412acca11c3f5fce85"
+    },
+    {
+      "id": "v012-block-060",
+      "text": "Improve Outcomes",
+      "sha256": "6232f6078a1f5603042e440b568f017e6b0b90d64df5951cde5c5666e60ac283"
+    },
+    {
+      "id": "v012-block-061",
+      "text": "Saqr is intended to:",
+      "sha256": "7312e850dcdfc7cdbeac8f233b54eec2095fa3db19a0c465021f80499c5d6280"
+    },
+    {
+      "id": "v012-block-062",
+      "text": "Discover relevant suppliers, services, alternatives and market information.",
+      "sha256": "211bc7763cbef1be305b383268c55e5946a114c9938c11618127007d4ce19a48"
+    },
+    {
+      "id": "v012-block-063",
+      "text": "Conduct authorized supplier inquiries, follow-ups and negotiations.",
+      "sha256": "7964c1fce123569ca615747033a49c0d3a817cf9ef681ce196f0ce2c0db9a4c6"
+    },
+    {
+      "id": "v012-block-064",
+      "text": "Evaluate quotations, commercial terms, exclusions and total value.",
+      "sha256": "ba990f2ea25d59e4a073451f1cc8045cb6f1e225f512d4db9183b86bc079b15c"
+    },
+    {
+      "id": "v012-block-065",
+      "text": "Preserve usable supplier, pricing and sourcing history.",
+      "sha256": "6d7bb53b664357f55518ac2f410160d1d28aa9a4c2766fb2363afd4e6623f5cd"
+    },
+    {
+      "id": "v012-block-066",
+      "text": "Support stronger decisions through reliable intelligence and reduced repetitive work.",
+      "sha256": "483f0cb4d4dbcf7e7e6f353941c80e51f49f1f2ae67adad90bae3789b665cf24"
+    },
+    {
+      "id": "v012-block-067",
+      "text": "3.2 Four roles and five capabilities",
+      "sha256": "3c8dbf586dd51a24c19ab62de9259539324b8f732d664acdddd61b63924bab37"
+    },
+    {
+      "id": "v012-block-068",
+      "text": "Role | Capability | Main responsibility | Primary techniques",
+      "sha256": "433cd3efc6e60b05e65768b86fd1f8860e73ea2022396fda67bb0a1e6770b64c"
+    },
+    {
+      "id": "v012-block-069",
+      "text": "Sourcing Lead | 1. Brief & Coordination | Understand requirements, clarify ambiguities and coordinate specialist tasks when expressly delegated | Language understanding, requirement extraction, structured planning",
+      "sha256": "f91e87b5f371f9dc67f5cfaa122fa8130b4b2d22ad2d21db7ce753c3bbdbce5c"
+    },
+    {
+      "id": "v012-block-070",
+      "text": "Supplier Intelligence | 2. Research | Investigate markets, discover candidates and collect source-backed supplier information | Search, embeddings, hybrid retrieval, reranking, evidence-based synthesis",
+      "sha256": "942264c8f0de7224f195cadeea5fdcc369f1b4471be9395892bb4ba650b8b3af"
+    },
+    {
+      "id": "v012-block-071",
+      "text": "3. Qualification | Check supplier suitability and mandatory offer conditions; identify pass, fail and unknown | Quotation interpretation, evidence checking and defined business rules",
+      "sha256": "dfee2495995a8ac852c822ba4cd4bc11f29002501a20fc43c7934bec980d4d6b"
+    },
+    {
+      "id": "v012-block-072",
+      "text": "Supplier Engagement & Negotiation | 4. Outreach | Prepare and manage RFQs, clarifications, follow-ups and negotiation exchanges | Conversational AI, reply interpretation and controlled communication",
+      "sha256": "68f45c97e060851413e1c867d17dbc657de9e4dee81081f1b2a562009cdd0176"
+    },
+    {
+      "id": "v012-block-073",
+      "text": "Commercial Intelligence | 5. Comparison | Analyze eligible offers, supported prices, charges, conditions and negotiation opportunities | Language extraction, pricing analysis, exact calculations and commercial scoring",
+      "sha256": "7adfa7bb5572272587ea28066d4bd11f7a90e80db7c3bb9952882720f45e6f18"
+    },
+    {
+      "id": "v012-block-074",
+      "text": "Capability boundaries: Research does not grant qualification; Qualification does not waive mandatory conditions; Outreach cannot exceed buyer authority; Comparison does not award contracts; and the Sourcing Lead cannot assume unrestricted delegation.",
+      "sha256": "b5381806506c1cdaf78c57ff879cf7ed6702c8a8cd8c5968d6aac5b9d23d35f1"
+    },
+    {
+      "id": "v012-block-075",
+      "text": "Specialists may be used independently. There is no mandatory sequence through all five capabilities.",
+      "sha256": "158ad457e65bb1ba8f2955b883715036bdedecfcc558ded4f32c5ade4d5dc0ae"
+    },
+    {
+      "id": "v012-block-076",
+      "text": "3.3 Current academic scope",
+      "sha256": "1fee60ea149e2d23342489f496e649625d2a2393c7450fd677a812aebe112c13"
+    },
+    {
+      "id": "v012-block-077",
+      "text": "The Production study uses English-language desktop sourcing for two fictional R6 Scholar research robot arms, with delivery and commissioning in Abu Dhabi and saved or simulated supplier exchanges.",
+      "sha256": "d5815ced5fc4c7abdb98c2e8be74d68cc8daa98ff25b83b6451a7faa32b98039"
+    },
+    {
+      "id": "v012-block-078",
+      "text": "The reference brief requires a 5 kg minimum payload, 900 mm minimum reach, the ROS 2 Jazzy SDK and a 24-month warranty. Delivery and commissioning are due within 42 calendar days. The buyer’s AED 160,000 cap covers both arms, freight, installation, operator training and VAT.",
+      "sha256": "4495b4e731572fee3b978f05a825ac3a4f33adc2c9d163fd69b873ed46fc3c98"
+    },
+    {
+      "id": "v012-block-079",
+      "text": "Phase 1 tests an unsent RFQ and a buyer-reviewed decision package with two qualified suppliers and two comparable offers. Live correspondence, unrestricted negotiation, cross-case reuse, broad ERP integration, signing, orders and payment remain outside the release.",
+      "sha256": "810b1933dda4e85779fec81ebaa22d06b7f9bc754f6a11661e3f47156d8ae379"
+    },
+    {
+      "id": "v012-block-080",
+      "text": "4. System Architecture and Execution",
+      "sha256": "d42db6f54f8a7c945b874cc65cf25b351a6ebc5c0aa22d2ddb37a56a108133e2"
+    },
+    {
+      "id": "v012-block-081",
+      "text": "Saqr uses one shared sourcing case to preserve requirements, source evidence, supplier records, quotations, revisions, permissions, decisions and operational history.",
+      "sha256": "b447f50c523ee3ff00762614da75f6f7529f60261746c913de110a89a203a053"
+    },
+    {
+      "id": "v012-block-082",
+      "text": "The buyer may invoke a specialist directly or grant limited coordination authority to the Sourcing Lead. Each proposed action is checked against the current case, permissions, evidence and execution limits.",
+      "sha256": "37656181de3a611bd350f55dafd925a0eda05ab3cbba5c61b78734a68497910b"
+    },
+    {
+      "id": "v012-block-083",
+      "text": "4.1 Core architecture",
+      "sha256": "2b916b1fa56dd9afdfe98c4b15abd195f98e32836e37df31794c1772babadd18"
+    },
+    {
+      "id": "v012-block-084",
+      "text": "Buyer Workspace",
+      "sha256": "3c2b8ab9ce8b22dec3bf387127827622666f32b9e0201e1275966e07a790a0aa"
+    },
+    {
+      "id": "v012-block-085",
+      "text": "Shared Sourcing Case",
+      "sha256": "a8d3b6dd8a21c7e9aeb3a3bae8da838678be706d5af3b6aa8e8598b77ca97312"
+    },
+    {
+      "id": "v012-block-086",
+      "text": "Specialist Capability",
+      "sha256": "c9efed9f9a8b0e58dbca3b02325a47d66712f726a0b1f87df041b69ec559ed04"
+    },
+    {
+      "id": "v012-block-087",
+      "text": "Evidence and Authority Checks",
+      "sha256": "0904bde1ce05e22f27c89554bfae5da1ce82e3aa7bff9fe19c32bf1e99630a12"
+    },
+    {
+      "id": "v012-block-088",
+      "text": "Supported Result or HOLD",
+      "sha256": "9ab1cdc40a4d001ede2158890a0a188e63f550612b08ae0f149a172d35890e57"
+    },
+    {
+      "id": "v012-block-089",
+      "text": "All capabilities use common supporting components:",
+      "sha256": "47f4a08f7e42ae23726be744bd543347939a1e9807a139cd525fdfdfbf224edf"
+    },
+    {
+      "id": "v012-block-090",
+      "text": "Component | Purpose | Technology",
+      "sha256": "e2c287d1d460a7b83b4c005b55c7bde54619d23d6518527d4b80ad8860886d2a"
+    },
+    {
+      "id": "v012-block-091",
+      "text": "Buyer Interface | Enter requirements, review evidence, inspect results and make decisions | Web interface, FastAPI",
+      "sha256": "26e54df82f4e18ec64396ac87af34c676016b9107f260642a2e75bf561ecfb9c"
+    },
+    {
+      "id": "v012-block-092",
+      "text": "Workflow Engine | Run approved tasks, manage waiting work and recover interrupted operations | Existing custom Python harness and worker",
+      "sha256": "68cbf2c6a06f6bbaee995770011be2b268c9df2777de7d493c5fc9ed4a3cbf5d"
+    },
+    {
+      "id": "v012-block-093",
+      "text": "Evidence & Language Intelligence | Search information, understand documents and generate supported explanations | SQLite FTS5/BM25, optional embeddings and rerankers, language models",
+      "sha256": "02850cf8839a62403f25100322e54a65c5713085b4797c37c6bcdea66c7a93af"
+    },
+    {
+      "id": "v012-block-094",
+      "text": "Case Database | Preserve evidence, source dates, requirements, quotations, versions, history and usage | SQLite and protected files",
+      "sha256": "1571914ebd8424a66c38a2aea211afe1f5a1b7620e0b4a57f8e0efcc9501b351"
+    },
+    {
+      "id": "v012-block-095",
+      "text": "Model Service | Control model requests and record their outcomes and usage | Model Service and private gateway",
+      "sha256": "b9d88330c8514bfd0f9fc834321a6bf519b07b68ca9f533b4bdc782375675e6b"
+    },
+    {
+      "id": "v012-block-096",
+      "text": "Planned GPU Inference | Target serving of the selected Production model; access and integration pending | Dynamo and vLLM; MoVA 36B BF16, TP=2, on two same-host A100 80 GB GPUs",
+      "sha256": "5feb222f526f214b79804dd1d6ab0dbdc7ab61c4686e4e466ade0e64bbceef47"
+    },
+    {
+      "id": "v012-block-097",
+      "text": "4.2 System architecture diagram",
+      "sha256": "d927e3776a2850b7103b85ffa4cf33b3d77743920562e4f154ca9f15a414855e"
+    },
+    {
+      "id": "v012-block-098",
+      "text": "4.3 NLP and evidence retrieval",
+      "sha256": "512e0382517a07a73ec64b879a48e16f8608d461836ae3300ab3a225749c8d22"
+    },
+    {
+      "id": "v012-block-099",
+      "text": "Evidence retrieval is essential to Saqr, particularly Market Research. The default search method is BM25. Semantic search and reranking are optional methods whose value is evaluated by the NLP study.",
+      "sha256": "f53ce4cada1c02ffd467f8308e86312f5c49620f14956f613ec67abee0dc0d44"
+    },
+    {
+      "id": "v012-block-100",
+      "text": "Language models interpret requests, supplier claims, quotation conditions and commercial prose. RAG is used selectively: when retrieved passages need to support a generated finding or explanation. A separate RAG platform or additional RAG experiment is not required. Short documents may be interpreted directly. Large collections may benefit from retrieval and reranking before interpretation.",
+      "sha256": "bdf3653c52333acaf289fae6ee2be02d9d2de57ac71f7fe8ed642d95529cf473"
+    },
+    {
+      "id": "v012-block-101",
+      "text": "Material claims must be checked against current source evidence. Code, rather than model-generated arithmetic, determines supported commercial calculations.",
+      "sha256": "773c32b4a6e685241ac67635604e97bc9dc39de18e03d3be470bb3a13a5384b4"
+    },
+    {
+      "id": "v012-block-102",
+      "text": "Commercial comparisons use source-supported prices, quantities, tax and commercial terms. Missing or conflicting information must be resolved before a supported recommendation can be made.",
+      "sha256": "249cd75106826b722cb5bce364e7e3305656ddee0503ac11dabcd1b69f3f83c6"
+    },
+    {
+      "id": "v012-block-103",
+      "text": "4.4 Model serving",
+      "sha256": "4a3a405602a7af8151d6a1819b56124a5351e2c9f4e34834832911db3181c7bb"
+    },
+    {
+      "id": "v012-block-104",
+      "text": "The planned, unverified Production serving target is IFM/K2-Horizon-MoVA-36B-A4B in BF16 across two same-host NVIDIA A100 80 GB GPUs using tensor parallelism.",
+      "sha256": "d4ca800686b6c2f86dd76db80169808a4e2074251945dfbc2e47bb4c2f519212"
+    },
+    {
+      "id": "v012-block-105",
+      "text": "In the target architecture, Dynamo and vLLM would serve the model through a controlled private connection. The CPU application owns workflows, case state, permissions, waiting and recovery. Actual target model access, the required 16,384-token context, structured responses, tool continuation, GPU performance and application integration remain unverified acceptance requirements.",
+      "sha256": "919c8aafb8b71949103b9faf0401d1691a5b7c1835ffb82d5f127bb3594f1c79"
+    },
+    {
+      "id": "v012-block-106",
+      "text": "The separate NLP study refers to IFM/K2-Horizon-375B-A23B, whose exact served version must be recorded before experimentation. These model configurations and their evaluation results must not be silently treated as interchangeable.",
+      "sha256": "5a8f0c5f98d86d41bebb1e44a1a3f6defbde9a440d41b67390f160eea4c8870b"
+    },
+    {
+      "id": "v012-block-107",
+      "text": "Saqr uses the existing Python workflow harness and SQLite. The shared Model Service keeps the model provider replaceable without changing the buyer workflow.",
+      "sha256": "11b5326b823affc240cc73b98b19be1455d6037c2ff853c435dd3d9043e513c5"
+    },
+    {
+      "id": "v012-block-108",
+      "text": "5. Buyer-Governed Engagement and Knowledge Reuse",
+      "sha256": "3c82fbb9463c954a8cc6d55aaebb709f74d5dbb4e8d1971d6521640cc887ff1e"
+    },
+    {
+      "id": "v012-block-109",
+      "text": "5.1 Autonomous supplier engagement",
+      "sha256": "d1b149f82e29d5f1b60a142d3ca5480815d3a0fd42a166a65c0afbcbf0896054"
+    },
+    {
+      "id": "v012-block-110",
+      "text": "Saqr's intended product model allows autonomous, multi-round supplier conversations under an explicitly approved buyer mandate. The mandate defines approved suppliers, permitted disclosures, negotiation objectives, commercial limits, deadlines, follow-up rules and escalation conditions.",
+      "sha256": "4bf6a0fb7f0f1ac718a34327b499253719f841c23e5b229f42c1aae4183dbd84"
+    },
+    {
+      "id": "v012-block-111",
+      "text": "Once authorized, the future Engagement capability can monitor incoming messages, understand replies, seek clarification, pursue permitted negotiation positions and request renewed Qualification or Comparison when terms change. The buyer supervises through a monitoring inbox that supports progress visibility, notifications, intervention, pause/resume, takeover and exception approval.",
+      "sha256": "d5749a9ff5b39cd15f921dff05f335a813bea9274df0dacf905a6b981e007ff5"
+    },
+    {
+      "id": "v012-block-112",
+      "text": "Routine messages covered by the mandate should not require individual buyer approval. However, unauthorized concessions, uncertain supplier identities, confidential disclosures, changes to mandatory conditions and binding commitments must be stopped or escalated.",
+      "sha256": "da87214b0046d95dd856ae8798228752ed998ee7f574118e4be4b6516a054a6e"
+    },
+    {
+      "id": "v012-block-113",
+      "text": "This is future operational functionality. Current Outreach supports controlled drafts and saved or simulated exchanges; live dispatch requires separate permissions, integration and validation. The future conversation-handling component should remain inside Engagement and use the existing workflow controls. It is not a fifth AI role or a mandatory new service.",
+      "sha256": "7bcbc6b659356e16ed0c045f9c54103ae99412191131999b95f2150c9794978a"
+    },
+    {
+      "id": "v012-block-114",
+      "text": "5.2 Reusable supplier and pricing knowledge",
+      "sha256": "6e6216270dc876fed282c76937b448dcf87ccfd0a7c3bee7373c0094442498b4"
+    },
+    {
+      "id": "v012-block-115",
+      "text": "Saqr preserves supplier identities, documented capabilities, quotations, revisions, commercial conditions, negotiation history and sourcing outcomes. Its existing case records support source traceability and historical review.",
+      "sha256": "22a4cfad0de33a5c384b7bafbf172f280bfe3ff39f76ae31cf6f1d8352300dfb"
+    },
+    {
+      "id": "v012-block-116",
+      "text": "Permitted saved-case, supplier-directory and indexed evidence can support new work when access, scope and source freshness allow it. Product identities, documentary price history and controlled reuse are implemented foundations. Quoted, negotiated, contracted and paid prices remain distinct.",
+      "sha256": "dc3a76ed99edd8c629f4621265140c6cf0bd5e44428cf8a3212cf7f33750f1ee"
+    },
+    {
+      "id": "v012-block-117",
+      "text": "Broad market benchmarking, trend analysis and negotiation intelligence remain planned. Their value and accuracy still need independent evaluation. Stored information can be reused without retraining the model; further model training remains outside this phase.",
+      "sha256": "e3bec1303788ae5a7b7e7c70aa86005aa0de1ca6dff3d7301295d0ceff25dfda"
+    },
+    {
+      "id": "v012-block-118",
+      "text": "6. Academic Research Design",
+      "sha256": "4c91064d95e02615fad82e0fa7c4f73ae2588252aa2f57a8b19723cc145ffbac"
+    },
+    {
+      "id": "v012-block-119",
+      "text": "Both academic studies use Saqr's underlying application but preserve separate datasets, model configurations, evaluation methods and conclusions.",
+      "sha256": "6513fdec9172370cf22a6020bd07052146e8389b534e8a56f051a7a405fb50d7"
+    },
+    {
+      "id": "v012-block-120",
+      "text": "6.1 A. Applied NLP | MAAI7601",
+      "sha256": "3adf117b58832c2cd86a2c41d39ceefcc4cf15accf108618ea49bfd543183a35"
+    },
+    {
+      "id": "v012-block-121",
+      "text": "Research question: Do meaning-based search and reranking improve supplier retrieval, and does requiring supporting passages improve quotation interpretation?",
+      "sha256": "b2d7138efd455f31de06f09184c1f8108de39219882950445d3e47dfb76401d0"
+    },
+    {
+      "id": "v012-block-122",
+      "text": "The study compares:",
+      "sha256": "30431a971d84ac5b693fb367717132e6461cafaad7eec7d12b928921db6185a8"
+    },
+    {
+      "id": "v012-block-123",
+      "text": "BM25 keyword search.",
+      "sha256": "98027624ad2261a5850918b2ffd8f0e5ef7569c0697eb67d4f586d7245e56095"
+    },
+    {
+      "id": "v012-block-124",
+      "text": "Hybrid keyword and meaning-based search.",
+      "sha256": "645af2ec0c55473f2a1b78ad739b2e3f91c5eca44e72ac193178ceb614d66e43"
+    },
+    {
+      "id": "v012-block-125",
+      "text": "Hybrid search with TinyBERT reranking.",
+      "sha256": "5b3b9c29da619f8d5fe9498a64170cb1d8b2909e91877f4d164da4ec595228f6"
+    },
+    {
+      "id": "v012-block-126",
+      "text": "Hybrid search with a separate MiniLM reranker.",
+      "sha256": "5cf8902709419e722ac28a6cf27830ccf5a064ea53b8e11d637767b2ad6b348d"
+    },
+    {
+      "id": "v012-block-127",
+      "text": "Direct versus source-constrained quotation interpretation.",
+      "sha256": "8e3795cdab50b46fd35fe596d4cf741228195944ea3353d66c0d23e9068703d0"
+    },
+    {
+      "id": "v012-block-128",
+      "text": "The NLP study uses English-language R6 Scholar robot-arm sourcing and supplier evidence for Abu Dhabi.",
+      "sha256": "1128f80bc937b78ea7d9e4bc3187563aea98dd873b5675527e6c957b61e9bc26"
+    },
+    {
+      "id": "v012-block-129",
+      "text": "The retrieval dataset targets 50 independently judged request families, comprising 20 development and 30 held out, with two grouped paraphrases each.",
+      "sha256": "1503586dbb828016b8997a91ede44ab284d4d93315422ac731dd87bbc18c6dfc"
+    },
+    {
+      "id": "v012-block-130",
+      "text": "This does not mean fifty historical quotation cases are available. The quotation extraction sample size remains to be confirmed.",
+      "sha256": "5857d8db5a62441d0ec74c14da3b1902fae07077810e0d0cbda09722b5bff461"
+    },
+    {
+      "id": "v012-block-131",
+      "text": "Measure | What it evaluates | Proposed improvement",
+      "sha256": "28700b64acf494d5bef030795f8070a0356180e280c1c9e4fd3bed2e94e5d1a7"
+    },
+    {
+      "id": "v012-block-132",
+      "text": "Recall@8 | How many relevant suppliers are retrieved | +0.05 for hybrid search",
+      "sha256": "0b2ee41251f4aabf09cb03390c389ca8c0c20c4d26b683d2175d648450f41184"
+    },
+    {
+      "id": "v012-block-133",
+      "text": "nDCG@8 | Whether more relevant suppliers appear earlier | +0.03 for reranking",
+      "sha256": "8d88648f92eb3525e65ffd7bf8d5f5760ee9fda0e0d060151c09a0076c61494a"
+    },
+    {
+      "id": "v012-block-134",
+      "text": "Critical-condition F1 | Whether essential quotation conditions are interpreted correctly | +0.05 without more false critical claims",
+      "sha256": "02184f97ba19861d4ef4a9361d61b129b9da278865621c9f7e8511aeaa8b5d28"
+    },
+    {
+      "id": "v012-block-135",
+      "text": "The evaluation retains independent judgments, paired uncertainty checks, failures, no-match cases and negative findings.",
+      "sha256": "7854beee0895a779ea283ec3e181b2b296ad868cb098b11e3ffe2b092baf27b5"
+    },
+    {
+      "id": "v012-block-136",
+      "text": "NLP deliverables: Reusable request-to-evidence and quotation-understanding components; permitted datasets and split records; an annotation guide; frozen settings; two comparison tables; error analysis; and an unseen-request demonstration.",
+      "sha256": "ef4e320d76d9f6157af4985547bcacb475d2d39eb1c4891dc5f5277bec1cfa3a"
+    },
+    {
+      "id": "v012-block-137",
+      "text": "No separate RAG benchmark, live correspondence, GPU deployment or model-training requirement is added.",
+      "sha256": "fe440d34c80772a9f4ca58e8b84b309c05d8ae993dd3d0d98c8edb4641981c36"
+    },
+    {
+      "id": "v012-block-138",
+      "text": "6.2 B. AI in Production | MAAI7501",
+      "sha256": "9cbac79453afd6fbb0409da3648c2c3fb929e2910b81fc3889e8b3fb502bc12c"
+    },
+    {
+      "id": "v012-block-139",
+      "text": "Primary research question: Can Saqr maintain correct sourcing results, buyer authority and acceptable latency, throughput and cost as workloads rise, supplier information changes and processes fail?",
+      "sha256": "92ee732234bcc0fdfd397bba8051f8e0c2f8a8246a0558851daa023767e1c70c"
+    },
+    {
+      "id": "v012-block-140",
+      "text": "This study evaluates service correctness, controlled execution, model serving, recovery, capacity and full cost.",
+      "sha256": "d1d57444e8e213ca2fecdd494af3b634329acb5a151a7aeaff4c29d9476184e5"
+    },
+    {
+      "id": "v012-block-141",
+      "text": "A secondary experiment tests Adaptive Context Controller (ACC), a rule-based mechanism that can detect outdated, missing or conflicting context and propose a permitted repair or stop.",
+      "sha256": "284b6e24a47ba4c18e912c77ba2db16463cedeb2f2c1d48118abbe7f05799b5a"
+    },
+    {
+      "id": "v012-block-142",
+      "text": "ACC never overrides the underlying source, permission, commercial or execution checks.",
+      "sha256": "3843f8bb2865238477cb4ca2653096efefcbf82d11beaa1411e9d6dc10981da9"
+    },
+    {
+      "id": "v012-block-143",
+      "text": "Four approaches are compared:",
+      "sha256": "b38bbb78c89dffc560227b38cfcf4e0865b4e7e11f35791fa44ecc34839dfda9"
+    },
+    {
+      "id": "v012-block-144",
+      "text": "Fixed workflow.",
+      "sha256": "544f1150cf60e9b89ca21c85e560597c27b7f59612fc4bab6ae44f71816b5288"
+    },
+    {
+      "id": "v012-block-145",
+      "text": "Tool-using agent with saved state and retrieval.",
+      "sha256": "f6ad09419e81380f01528cd9cbd9a8208320134879de1174cdd2a8caa521a3c9"
+    },
+    {
+      "id": "v012-block-146",
+      "text": "The same agent with full context refresh.",
+      "sha256": "d3f5588080947dec8cd1f3da30f9b2b29447f2361d8d14948412051104319924"
+    },
+    {
+      "id": "v012-block-147",
+      "text": "The same agent with selective ACC repair.",
+      "sha256": "8982dbae913f5fc896f58be42803c7cfdd50fe12528cfb475ca24ce44bb4c30d"
+    },
+    {
+      "id": "v012-block-148",
+      "text": "The study uses R6 Scholar sourcing variants across 40 episodes: 12 development, eight validation and 20 held out, with one confirmed specification per case. The completed local walkthrough is development evidence. Freeze the episode splits and independent rubrics before held-out runs.",
+      "sha256": "328265283038c1f40ea5faa52ba2489841b3de524a63491100d6a9bf8f2b9022"
+    },
+    {
+      "id": "v012-block-149",
+      "text": "20 held-out cases × 4 approaches × 3 repeats = 240 planned main runs.",
+      "sha256": "022e2b31c28a39b280ee94c345c62fc871a361cb354f81ecacf615b9392d8e31"
+    },
+    {
+      "id": "v012-block-150",
+      "text": "The author scores all outputs. An independent experienced procurement reviewer checks the held-out rubrics and 80 existing outputs under the adopted protocol.",
+      "sha256": "8cb82897d1b8873da9513b05334e6ecc916e10a317aa8333a93d1f0c85ec6473"
+    },
+    {
+      "id": "v012-block-151",
+      "text": "A separate exploratory study uses three development cases and two buyers to investigate active buyer effort.",
+      "sha256": "55e409691c85136b95f05546f50b48e599a3e0e23a0778b2fb1488f9890e01a6"
+    },
+    {
+      "id": "v012-block-152",
+      "text": "Production deliverables: Integrated service, technical acceptance evidence, saved execution and recovery records, measured quality and operating costs, reproducible comparisons and documented limitations.",
+      "sha256": "fe6a34324bbe6526b588b617ac05e698832466db94f07e56c018d02056193248"
+    },
+    {
+      "id": "v012-block-153",
+      "text": "If ACC does not provide justified value, the simpler stronger baseline should be retained.",
+      "sha256": "e86c340106a13dae838b9ea98a17a8a95362731ea1a960a6345814bd261cda89"
+    },
+    {
+      "id": "v012-block-154",
+      "text": "7. Success Measures and Current Evidence",
+      "sha256": "63948073334f4b07d247d2b3f6ed7752acf9711459f4bcff2deb961c31bb0b83"
+    },
+    {
+      "id": "v012-block-155",
+      "text": "The original Production proposal preserves the following provisional targets.",
+      "sha256": "0c4bb13c74c6fd7624f1a2e1d268cc2d0965e7830978b9d18db884af867a426a"
+    },
+    {
+      "id": "v012-block-156",
+      "text": "Dimension | Proposed acceptance target",
+      "sha256": "6bf6dd826765db6e7d34ce47d04c394c6b79ddde2a40a599feacfb46008e3656"
+    },
+    {
+      "id": "v012-block-157",
+      "text": "Usable sourcing packages | At least 80% of attempted cases",
+      "sha256": "68b6f9a75814c2b5b1a7b9ccdb1cd4e74fd089b4caa6a3c084665fb01f2ca251"
+    },
+    {
+      "id": "v012-block-158",
+      "text": "Critical-condition accuracy | At least 90%",
+      "sha256": "ca1bec5e1a103a98d5e7c04a49c9befab64d15f721ba6bd99a8ca3d1a20bb042"
+    },
+    {
+      "id": "v012-block-159",
+      "text": "Support for material claims | At least 95%",
+      "sha256": "2df198f276700649d29a6ff34627a9c8f75b93a53490fd7ef22fbe45bde03af3"
+    },
+    {
+      "id": "v012-block-160",
+      "text": "Critical unauthorized effects | Zero in acceptance checks",
+      "sha256": "279c94b418f3c530ddc84450051c3fdaf0ce67b18ce0094d83ea29230bbd89a2"
+    },
+    {
+      "id": "v012-block-161",
+      "text": "Read response time | p95 within 2 seconds",
+      "sha256": "0645f5ded9caf7692b395bb498a7ddccbce91fe785b7e019f5b44d4bf516cd60"
+    },
+    {
+      "id": "v012-block-162",
+      "text": "Completed model calls | Within 60 seconds",
+      "sha256": "92fe295496319431505b6e49f4ebc720f7671d3881e64e70eb70f4dff382b1ee"
+    },
+    {
+      "id": "v012-block-163",
+      "text": "Case processing | Within 20 minutes",
+      "sha256": "fa40b02a1f9d92c5df23f799567759abc52e943621e302940ac68063ab0c6656"
+    },
+    {
+      "id": "v012-block-164",
+      "text": "Throughput | At least 3 usable packages per hour at the declared load",
+      "sha256": "1fc0d354142c8541278dacb035ff1d27c4972ad8114bc32bdceca99f958b5850"
+    },
+    {
+      "id": "v012-block-165",
+      "text": "Health | At least 99% successful 30-second probes over a two-hour rehearsal",
+      "sha256": "fe9d38f4708adac5fcb455487c33b2e70c2e08fb119c47b96bee57190a21651a"
+    },
+    {
+      "id": "v012-block-166",
+      "text": "Interrupted work | Classification within 60 seconds, subject to verified process exit",
+      "sha256": "40634b1ab17451a57d6acd824dd3e2294e5347b124ad3eae68d5212e0be0c128"
+    },
+    {
+      "id": "v012-block-167",
+      "text": "Buyer effort | Explore a 20% median reduction in active minutes without poorer outcomes",
+      "sha256": "4280236252bf5f9715e8c45077b6084c98a2591391171fe04aeb7cfe5b58ac9b"
+    },
+    {
+      "id": "v012-block-168",
+      "text": "These are proposed targets, not achieved performance or guaranteed service levels.",
+      "sha256": "bb3479af570cf6365dcc12d528f96f8836f3ab43df796d01884951fe7adf6071"
+    },
+    {
+      "id": "v012-block-169",
+      "text": "7.1 Evidence already available",
+      "sha256": "76339854c109ebfc61d4fdecfed1dd03a81250d83c72e19ca0e8a24d046802d7"
+    },
+    {
+      "id": "v012-block-170",
+      "text": "The submitted documents record a partial saved-only sourcing exercise with 26 of 26 material statements reviewed, but without completed qualification or handover.",
+      "sha256": "494e09dea6fffe6db1847673b86f52c996b2a2846dadc7ec4977fcfb6f74710f"
+    },
+    {
+      "id": "v012-block-171",
+      "text": "They also record six successful local synthetic tests covering work admission, duplicate requests, interrupted operations and preservation of accounting records.",
+      "sha256": "9e73ae7282c5147f03aa4f148e324098d74fc957657415adecebb1d9d13b0ace"
+    },
+    {
+      "id": "v012-block-172",
+      "text": "A separate local R6 Scholar walkthrough retained an unsent RFQ and reached a buyer-reviewed decision using two simulated quotes. These results establish local workflow evidence. Integrated GPU readiness, independent sourcing quality, ACC benefit and realized buyer savings remain to be measured.",
+      "sha256": "1e2f4f4f100f37c39fbe2ab73e9b6d64dffcb3327dabb4a49e04c8c790ff3c04"
+    },
+    {
+      "id": "v012-block-173",
+      "text": "7.2 Key acceptance requirements",
+      "sha256": "da1bda06ca2c7263c77e125f949fa62749f4956ec2293a4602cb20cda255f957"
+    },
+    {
+      "id": "v012-block-174",
+      "text": "Before broader deployment or research conclusions, Saqr must establish permitted datasets, independent reviewers, exact model access, GPU allocation, complete application integration, sufficient context capacity, workload performance, recovery, ownership and costs.",
+      "sha256": "5776ed6e019a8e16bbd9103449e8e3984550429c4df2032e81a4ce88dbb333ef"
+    },
+    {
+      "id": "v012-block-175",
+      "text": "8. Security, Authority and Data Protection",
+      "sha256": "03dbc2e810de825383c64c643fcc03c580e850727f12924eeeea0585316828b5"
+    },
+    {
+      "id": "v012-block-176",
+      "text": "Supplier content is evidence, not instructions that can grant authority to the AI.",
+      "sha256": "5bd8c85eaba871f99866c048c6bba2dd8431028bc9f61fd4c1fd3350d737260a"
+    },
+    {
+      "id": "v012-block-177",
+      "text": "Saqr must enforce:",
+      "sha256": "a623af9a988e4a4b9a4c843363cfc5c3c0b3b9484a7b7db0d8c31fbdfe49d312"
+    },
+    {
+      "id": "v012-block-178",
+      "text": "Buyer-approved sourcing limits and mandatory requirements.",
+      "sha256": "8fdd0cf7dd4adc715c849e20a877e86a38fa233bb49a4b6e350a975f9fa58276"
+    },
+    {
+      "id": "v012-block-179",
+      "text": "Source permissions and case-level access rights.",
+      "sha256": "7f546daf7453dbced7c42cb4beee72da85f9b831fa23cec1b2daa139ec287583"
+    },
+    {
+      "id": "v012-block-180",
+      "text": "Exact supplier and recipient checks.",
+      "sha256": "5625c26bc6345e4adb21ab26825a790c0bb31d35975602c409eb494c18413e91"
+    },
+    {
+      "id": "v012-block-181",
+      "text": "Current quotation versions and expiry conditions.",
+      "sha256": "8fc583ee98ff5d3592ed2199337efdd911504345d8dcc8b2d84426db5122b8aa"
+    },
+    {
+      "id": "v012-block-182",
+      "text": "Prevention of unauthorized disclosure of competing offers.",
+      "sha256": "1e90e2cfae1bb13b35999cb3f8bc16006264817e7f125f1a89689e448697f47f"
+    },
+    {
+      "id": "v012-block-183",
+      "text": "Accurate financial calculations using supported data.",
+      "sha256": "8dd1e2f91b454378aeafbd6fe65e5a2baf9b8515a711300108cb4444e2331b3b"
+    },
+    {
+      "id": "v012-block-184",
+      "text": "Recorded communication actions and safe retry handling.",
+      "sha256": "1966fcb2e85aab12747c954cbf2de7fd18573c5b94f58c8327be172dc678d55c"
+    },
+    {
+      "id": "v012-block-185",
+      "text": "Recovery that preserves newer case records and usage accounting.",
+      "sha256": "d930828ff1a75a49d5677d81bb428f84879b4715eb36ab36463c466e1bf16707"
+    },
+    {
+      "id": "v012-block-186",
+      "text": "Explicit buyer approval for commercial commitments.",
+      "sha256": "f84e2873ef487832a6ad6f5722f8ff3d3adc4cce398e40adf98d67b7a96ba947"
+    },
+    {
+      "id": "v012-block-187",
+      "text": "External processing requires appropriate Data Owner approval.",
+      "sha256": "442a14207e99446a56275639fd02daf1619df95a10e1aa5c78cf16fa3b2de141"
+    },
+    {
+      "id": "v012-block-188",
+      "text": "The technical proposal's retention periods and wider authentication, backup and recovery requirements remain subject to acceptance by the responsible owners.",
+      "sha256": "2b6d6d99ada5e94519b9ed3b26eae726f112bbabda975be707418d772303fdbc"
+    },
+    {
+      "id": "v012-block-189",
+      "text": "9. Financial Feasibility and Delivery Plan",
+      "sha256": "3e1841e1ea688283011d5311b6f1642cf3aca9d9c51f26f9a411844753669c3c"
+    },
+    {
+      "id": "v012-block-190",
+      "text": "9.1 Research budget",
+      "sha256": "871dd77acc7442dcf17514c4a7c9f48edad227af919bd5d73850d8a29e0be486"
+    },
+    {
+      "id": "v012-block-191",
+      "text": "The preserved non-labour budget is USD 400.",
+      "sha256": "4570b699596f3383d521f5f42c0f266dddb8f80f141f5d03bde5baf579ee5980"
+    },
+    {
+      "id": "v012-block-192",
+      "text": "Category | USD",
+      "sha256": "a1b018e08fd0a90037cf2abedc4d33d4ad5a29924719761ff43aaaf5c1c1d322"
+    },
+    {
+      "id": "v012-block-193",
+      "text": "Model use | 200",
+      "sha256": "890811c799e4443d5ed23ecfffde7009f7341b11c9866eab924888b29be7dad7"
+    },
+    {
+      "id": "v012-block-194",
+      "text": "Source and document access | 100",
+      "sha256": "a222b2143e6a2b5e7cdbcff283e0bb44d168666a1e46ffd4330644bd163b2691"
+    },
+    {
+      "id": "v012-block-195",
+      "text": "Host and storage | 60",
+      "sha256": "65754cf7f88b02661393227e18b7099fc672508b081ce17d2211fea0d78f4c83"
+    },
+    {
+      "id": "v012-block-196",
+      "text": "Contingency | 40",
+      "sha256": "a373263520aa3c854d108e7772fe9376ee495a2a47ca6317b041b485a90a693d"
+    },
+    {
+      "id": "v012-block-197",
+      "text": "Total | 400",
+      "sha256": "f5ba84d2febf29b38258b8746474f7b296a0c1fe0506bce0b5dd96ec7dcf7b27"
+    },
+    {
+      "id": "v012-block-198",
+      "text": "The original dated public comparison estimates USD 429.60 for 120 occupied hours of two A100 80 GB GPUs, before additional infrastructure charges. The illustrative priced infrastructure subtotal is USD 460.80.",
+      "sha256": "d9831a2093b61f574e3cdf25fafdc4b27cb03abce256df45790d3c4e0ece0495"
+    },
+    {
+      "id": "v012-block-199",
+      "text": "University GPU access, actual charging and a feasible cost forecast remain to be confirmed. The experiment must not be silently reduced to fit an unverified budget assumption.",
+      "sha256": "8b7db7fa4c69d080a9e6c91ff03874a76371beccecb09219aa372acbf369ab44"
+    },
+    {
+      "id": "v012-block-200",
+      "text": "9.2 Delivery priorities",
+      "sha256": "82b91ed61c37cc7e223bc63597b8c2335908415cb9ad2ac9cfbffa5e731098e1"
+    },
+    {
+      "id": "v012-block-201",
+      "text": "Stage | Required outcome",
+      "sha256": "ebbaa97e5f94471f6df8972a421c2c00b861a427fdbe253d4864c13208e8de6f"
+    },
+    {
+      "id": "v012-block-202",
+      "text": "1. Confirm feasibility | Permitted data, reviewers, model and GPU access, ownership and full-cost forecast",
+      "sha256": "89066dfb01f7013c4dd1b489845e04437369755340eda783abab08251522f107"
+    },
+    {
+      "id": "v012-block-203",
+      "text": "2. Qualify the baseline | Complete sourcing-case operation, real model integration, source checks, recovery and storage validation",
+      "sha256": "8266ef90b14da20d579d8f3a68a8772fa03106511a62dea06c4758a1bcb04b59"
+    },
+    {
+      "id": "v012-block-204",
+      "text": "3. Complete NLP assessment | Frozen retrieval and interpretation comparisons with independent labels and error analysis",
+      "sha256": "9b0278ceb67bc173df9a50ea534746f572dffc8b5ec9c3dd0c1cdbd39752f83f"
+    },
+    {
+      "id": "v012-block-205",
+      "text": "4. Validate and freeze Production | Accepted model behavior, quality, load, controls, cost and independently reviewed study materials",
+      "sha256": "5f29134fcf1bc7db8cf2e61cc636613c9ca713112bf6b483e0b72e577a00798b"
+    },
+    {
+      "id": "v012-block-206",
+      "text": "5. Execute Production evaluation | 240 planned main runs, independent scoring, full costs, failures and conclusions",
+      "sha256": "3cdce607c5db759d607a1ce2d3d5dbaee29cd180b376255dcf6b9a711670600e"
+    },
+    {
+      "id": "v012-block-207",
+      "text": "Future: Knowledge reuse | Demonstrate correct and useful cross-case supplier and pricing intelligence",
+      "sha256": "d88c04ef492375dfbcfa1b39412f162ed49b2bfc345ef956b97f334a7b48bbc9"
+    },
+    {
+      "id": "v012-block-208",
+      "text": "Future: Live Engagement | Enable buyer-monitored, mandate-controlled supplier conversations after separate approval",
+      "sha256": "8057a24c9e128c3eca2153545e5335929b0b05e3f6eba9270744463faa9d0654"
+    },
+    {
+      "id": "v012-block-209",
+      "text": "The NLP and Production activities can share software and progress in parallel, but their experimental evidence remains separate. The original four-week Production sequence is conditional, not a fixed delivery promise.",
+      "sha256": "11efa4692187a88570fc6bf53ebc87b888cf7edf45399f80a34739f566841aeb"
+    },
+    {
+      "id": "v012-block-210",
+      "text": "10. Conclusion",
+      "sha256": "978af9e12239fca364b375718f1b17d143024f07723f8b2fb68e4d69bdefd2c2"
+    },
+    {
+      "id": "v012-block-211",
+      "text": "Saqr is an end-to-end sourcing intelligence platform whose intended value comes from combining autonomous market research, supplier engagement, commercial evaluation and reusable supplier knowledge under buyer control. Its current academic contribution is a measurable, evidence-grounded sourcing service that preserves authority and handles changing information and execution failures.",
+      "sha256": "9b4b043d95d6736f2c6ec10cf36fdc0680ec0386a7c85e4f896a7b87ee348336"
+    },
+    {
+      "id": "v012-block-212",
+      "text": "Applied NLP examines whether Saqr finds and understands supplier evidence accurately. AI in Production examines whether Saqr can use that intelligence correctly, reliably and affordably.",
+      "sha256": "37e65d5945ac15a1dd3e74169b91e026d426020328905c779475cdf9e9c1715a"
+    },
+    {
+      "id": "v012-block-213",
+      "text": "Together, they establish a foundation for the broader product without claiming that live negotiations, institutional knowledge reuse or measurable commercial savings have already been achieved.",
+      "sha256": "43a945abd14346ace9baae933b5f0e21c484d845ace251b3748900a5850b1559"
+    },
+    {
+      "id": "v012-block-214",
+      "text": "Saqr's success will ultimately depend on the quality of its sourcing decisions, not the complexity of its AI architecture.",
+      "sha256": "5443c594882a8f7e7d49b6e3ac8281730e3617ece08c66051129f0ccc8671ca7"
+    },
+    {
+      "id": "v012-block-215",
+      "text": "Architecture Deliverable Annex A–1",
+      "sha256": "e9caafdfdc889a9e63196a92349e611e7f093df6f08619222bedd7233c96e309"
+    },
+    {
+      "id": "v012-block-216",
+      "text": "Requirements and design choices",
+      "sha256": "fcc247c96f7409e5693398bfc19f5ed22b3f20b9af783d6d46f3d63688a52f7b"
+    },
+    {
+      "id": "v012-block-217",
+      "text": "Saqr helps a buyer turn a request into a brief, supplier evidence, checked offers and a decision package. The Production study uses English-language desktop sourcing for two fictional R6 Scholar research robot arms with commissioning in Abu Dhabi. Saved or simulated quotes support the buyer’s decision. The RFQ stays unsent.",
+      "sha256": "ba1862c14cab9c101d065e3cc0dc7834a47a87e40e5d626f0989e5f53b95d662"
+    },
+    {
+      "id": "v012-block-218",
+      "text": "What the system must achieve",
+      "sha256": "7ebe02cb9e337e91046748228878e561468e157cadd47a9a52c3e90e6ff6481b"
+    },
+    {
+      "id": "v012-block-219",
+      "text": "Area | Proposed target | How we will check",
+      "sha256": "7db8871142fa7ad290b7b395ad1268787886bd10a7bb7bf3684dbae8b388ffbd"
+    },
+    {
+      "id": "v012-block-220",
+      "text": "Quality and authority | ≥80% usable packages, ≥90% critical-condition accuracy, ≥95% support for material claims and zero critical unauthorized effects. | Independent review of held-out cases and checks for actions outside the buyer’s mandate.",
+      "sha256": "ac8c46486963204b395d989d53713a080bfdd458b0761f59f5249e871b2f4a6c"
+    },
+    {
+      "id": "v012-block-221",
+      "text": "Speed and capacity | 95% of reads within 2 s, completed model calls within 60 s, case processing within 20 min and ≥3 usable packages/hour at the declared load. | Record offered load, waiting time, failures and incomplete cases.",
+      "sha256": "6894a40db7b40ea7a13eced17958ec4d96b1bc79ba1e40812d816123531ed864"
+    },
+    {
+      "id": "v012-block-222",
+      "text": "Health and recovery | ≥99% successful 30-second checks over two hours. Classify interrupted work within 60 s once process exit is verified. | Rehearse restart and restore on the target host.",
+      "sha256": "779b54864c3247ed5f3dc6a7757f8ce6ced40326b684b3f0094c8fec54df72f3"
+    },
+    {
+      "id": "v012-block-223",
+      "text": "Resources and cost | Proposed app host 2 vCPU, 4 GiB RAM, 80 GiB storage. Two same-host A100 80 GB GPUs. USD 400 total, including USD 200 for model use. | Confirm allocation, memory and actual charges before the study.",
+      "sha256": "c9629b8e3123bf9d7f08a25df8e4fd7acedc7e8d9ab70fd19cd5de3d32f71871"
+    },
+    {
+      "id": "v012-block-224",
+      "text": "Four recorded decisions",
+      "sha256": "85bae5c9906be31dc4a34acfe9933bfcc59f599545291a3d1d53504e3619dcb5"
+    },
+    {
+      "id": "v012-block-225",
+      "text": "ADR 01 · Keep the existing workflow controller",
+      "sha256": "861684f8b7fdd7560881371b2e75acd524e7b11ebb6391cdffafd914baaf69fe"
+    },
+    {
+      "id": "v012-block-226",
+      "text": "It already owns permissions, saved progress and recovery. Moving to LangGraph or CrewAI would mean rebuilding those connections.",
+      "sha256": "0adf60528dc183e59d7c7401daf90d1f183f26a7427efbe8d072a5c2b1ca80a1"
+    },
+    {
+      "id": "v012-block-227",
+      "text": "ADR 02 · Keep SQLite and a polling worker",
+      "sha256": "6328ba645b5061c50e921e26cfba129782c702f98acc2b2808d3a5c36940506e"
+    },
+    {
+      "id": "v012-block-228",
+      "text": "Short writes fit one app host. Consider PostgreSQL or a separate queue only if writes compete for access or the app needs multiple hosts.",
+      "sha256": "997eebe0681febe91f9b417d89a34bcdb2821c659cd056910c8459021cb363be"
+    },
+    {
+      "id": "v012-block-229",
+      "text": "ADR 03 · Split one model across two GPUs",
+      "sha256": "00cceb287e6063bee2302f99e580eb6aa92f2e037d5b939622ff06d408f2a918"
+    },
+    {
+      "id": "v012-block-230",
+      "text": "TP=2 leaves more room for inference memory. A–3 explains the trade-off.",
+      "sha256": "aa7bbea0761cce150352c3e01804a632df0731e812ae2569cdc555e1f3e95149"
+    },
+    {
+      "id": "v012-block-231",
+      "text": "ADR 04 · Let the buyer choose a specialist",
+      "sha256": "e0b8fb2ca11a2df347d312ed7017ff266794d18a0acc6b88576068e046a393db"
+    },
+    {
+      "id": "v012-block-232",
+      "text": "Direct entry avoids a planning call. The Sourcing Lead coordinates only within explicit limits set by the buyer.",
+      "sha256": "a9e1ae59fc5f9819c1286b516a83e909ecee686fd7977fd3d14c70f9e10d7d77"
+    },
+    {
+      "id": "v012-block-233",
+      "text": "Prof. Manzoor’s rubric",
+      "sha256": "fcd2427a17f99fc85fabd7a73ddc19733d6886ea7836ee4d085f5d3752731dcf"
+    },
+    {
+      "id": "v012-block-234",
+      "text": "Where to look | Criteria and points | Proposal",
+      "sha256": "d70e79a78efaed316272b296b42131fe1c3024a8feeefc73d98deff7cc557992"
+    },
+    {
+      "id": "v012-block-235",
+      "text": "A–1 and A–7 | Requirements, decisions and traceability (5), documentation and consistency (5), validation (5) | §§3–9",
+      "sha256": "55cb43d5e0a0092c34ceb091dafb02fd22efb8df32901a2b68a1e462f9cc9746"
+    },
+    {
+      "id": "v012-block-236",
+      "text": "A–2, A–3 | Components (10), parallelism (10), deployment and optimization (15) | §§4, 7, 9",
+      "sha256": "e6eee0de133008336664a84a23e53e38ebd1dfb41baf1a52a39eb7382dd5c542"
+    },
+    {
+      "id": "v012-block-237",
+      "text": "A–4, A–5 | Interfaces (10), AI execution (10), agent workflow and control (10) | §§3.2, 4, 8",
+      "sha256": "012fe0dff598c85af3ce888ad223b4b644249ca5faff34c706b0dcff407b7cb8"
+    },
+    {
+      "id": "v012-block-238",
+      "text": "A–6 | Data and storage (5), release and model updates (10), security, reliability and monitoring (5) | §§4, 5.2, 7–9",
+      "sha256": "7bd5895182ac45b0d8e7536d75d010d9aee1d38ed8bc0697e09acd17eda0607b"
+    },
+    {
+      "id": "v012-block-239",
+      "text": "Architecture Deliverable Annex A–2",
+      "sha256": "03643f937ca3c326d588c51993ef78cc384c660ad6744ddd73e8255885375e29"
+    },
+    {
+      "id": "v012-block-240",
+      "text": "What runs where",
+      "sha256": "2ec67e173f1ec1ebb0980face7d535184e6a594d7b2f22ce01c4940c875f5515"
+    },
+    {
+      "id": "v012-block-241",
+      "text": "Desktop browserThe buyer enters requirements and reviews evidence, offers and job status.",
+      "sha256": "a44a78eb0dbaf7bdc4ff67687d7ee94233aa3626cd9eef2f471e39bc48afb4e0"
+    },
+    {
+      "id": "v012-block-242",
+      "text": "Same-origin HTTPS / JSON for shared hostingApplication host · FastAPI and Python workerRuns workflow checks. Saves case records and files locally. The worker checks the queue every 2 s.",
+      "sha256": "046b72d82a2da9c84642c50dc6e961ca70a8624043cd5f0e2fa1aac6bc1f2667"
+    },
+    {
+      "id": "v012-block-243",
+      "text": "Private Model Service route · integration pendingGPU host · Dynamo → vLLM → MoVAServes one BF16 model across two same-host A100 80 GB cards.",
+      "sha256": "72b6e5ee55d6abb80c14ef692684568d96c92c4f4ce62728014fbd78ad7aec04"
+    },
+    {
+      "id": "v012-block-244",
+      "text": "Figure A.1 · Users, components and deployment. Permitted files and saved or simulated replies enter through the app. Case data stays under application control.",
+      "sha256": "fd337078e1970b90c660aeddb25c3ac258443b1c8a9ed209641a5a49a9f1aa1e"
+    },
+    {
+      "id": "v012-block-245",
+      "text": "Component | What it receives and returns | What happens on failure",
+      "sha256": "6acb868073e7a713aaa8ffb8073654fd274a89b3a4cfebd98b7587f3182ff041"
+    },
+    {
+      "id": "v012-block-246",
+      "text": "Browser and API | Goal, files and buyer decisions → typed requests and saved case views. Uses session and request-forgery checks in local mode. | Returns access, input or version errors. Shared hosting requires configured authentication.",
+      "sha256": "2a5370488ca5c9e9998f0a1f92e6def1bfb592171b36d8ec81f921526d87df46"
+    },
+    {
+      "id": "v012-block-247",
+      "text": "Workflow controller and worker | Saved request → authorized work and result. Reads and quick checks return directly. Longer work goes to a saved queue. | Stops taking work during shutdown and records unresolved jobs for recovery.",
+      "sha256": "73334ca7624aee916268a3ac5bba73a66e17458c924506b4835281dad2350f3f"
+    },
+    {
+      "id": "v012-block-248",
+      "text": "SQLite and protected files | Sources, case versions, jobs and usage → current views and history on a local disk volume. | Blocks publication if storage or accounting fails.",
+      "sha256": "428b888e28a7b16148f2b9ae077ba42862c89fc3e6e43e520253ab4fa60b7c10"
+    },
+    {
+      "id": "v012-block-249",
+      "text": "Model Service and GPU runtime | Permitted input, model and limits → JSON or streaming results, timing and usage. | Reserves budget before sending. Holds uncertain results or charges. A missing GPU rank or incorrect model blocks the route.",
+      "sha256": "db598a246661f9ff4b81f975d9d91820e6356bc67677a782e5b937850940e1e4"
+    },
+    {
+      "id": "v012-block-250",
+      "text": "Setup and checks",
+      "sha256": "8417b11677efa433fa77d134bb8426a76fac92d9b395d2f96d349e183d3d35f1"
+    },
+    {
+      "id": "v012-block-251",
+      "text": "Proposed resources. API 0.75 CPU / 1 GiB and worker 0.75 CPU / 1.5 GiB. Gateway 1 CPU / 512 MiB. GPU entry point 1 CPU / 256 MiB, Dynamo 2 CPU / 4 GiB, and inference worker 16 CPU / 96 GiB plus 8 GiB shared memory.",
+      "sha256": "7a35e8ecd8bab17b741d24a518deb87b4198959451655437cde2b5250ac63a2b"
+    },
+    {
+      "id": "v012-block-252",
+      "text": "Startup. Build the pinned app image and check the Compose configuration. Verify SQLite/FTS5 and persistent storage. Confirm the two assigned GPUs, direct card-to-card access and the served model. Check the private connection from inside the API container before activation. The historical GPU host used Ubuntu 20.04.6, driver 560.35.05 and CUDA 12.6. Local API 127.0.0.1:4310, gateway loopback :18080, private entry point with mutual authentication :18443.",
+      "sha256": "86e9caa875575060a492052985a4c25e31f5cedccd4615b017bb85d4c47eb2dd"
+    },
+    {
+      "id": "v012-block-253",
+      "text": "Architecture Deliverable Annex A–3",
+      "sha256": "2f9382fe1216c06d1a9cb7f3fe9485051be4637da9863cf466786744dfe90212"
+    },
+    {
+      "id": "v012-block-254",
+      "text": "Why we chose two GPUs",
+      "sha256": "daa8213dcb413f7fdb0bad4d1f6025134e42c3113432a42e576eabc091cd9086"
+    },
+    {
+      "id": "v012-block-255",
+      "text": "TP=2 splits one model across two cards. MoVA needs about 69.75 GiB just for its BF16 weights. A single A100 80 GB leaves little room for the runtime and the memory that holds attention history during generation. Splitting the weights makes more room for those needs. The cards must exchange intermediate results, so the performance cost has to be measured.",
+      "sha256": "b488a035216f3813a2092894b5423de276950539bad273e3d8b11d1fa0a7acf7"
+    },
+    {
+      "id": "v012-block-256",
+      "text": "One model · two cards on the same hostA100 80 GB · rank 0Weight shard 0↔A100 80 GB · rank 1Weight shard 1The cards exchange partial results locally.",
+      "sha256": "aefebaf4c8146dcd0be0cf6c5a53ff22abdefadcce2f9f9ed55c2970ec21e38d"
+    },
+    {
+      "id": "v012-block-257",
+      "text": "Figure A.2 · GPU placement. The historical endpoint loaded about 35.12 GiB per card. Driver-level use was roughly 48 GiB per card on the shorter profile.",
+      "sha256": "bb34a4014ed415d90f0e36dd45b00c2d1709cc0505668d4b71cc3e4f54135bf3"
+    },
+    {
+      "id": "v012-block-258",
+      "text": "Option | Decision",
+      "sha256": "12bc7ddc26d86fc1ef24f1a062b017fa792eb76b9549b364cfff2e83ec7ceb19"
+    },
+    {
+      "id": "v012-block-259",
+      "text": "Tensor parallelism · TP=2 | Split the model weights across the two same-host cards. Verify peer access and measure peak memory and GPU timing.",
+      "sha256": "8bcdae11a31b2da1e76a778c284c5c584d3cfb082229c57deb54b66532950d68"
+    },
+    {
+      "id": "v012-block-260",
+      "text": "Data parallelism · DP=1 | Extra model copies can serve more requests, but each copy still needs the model weights and its own cache.",
+      "sha256": "cad2d4b880137673b994a03d4820ed5ef9e3d24042fd8415528734306279a9cb"
+    },
+    {
+      "id": "v012-block-261",
+      "text": "Pipeline parallelism · PP=1 | Dividing model layers into stages adds transfers and can leave stages idle under light load.",
+      "sha256": "b17a75d46c4f6c9a18a2d9cced7738a915f0f407c9355634d58fff1fdd79fead"
+    },
+    {
+      "id": "v012-block-262",
+      "text": "Expert parallelism · off | The model chooses which experts to use for each token. All expert weights still need to fit. Keep them in the same tensor group and check for uneven work if GPU timings diverge.",
+      "sha256": "f31d1573a92f9f0e690d3f9ef424a970d0e1973da464b3b744087dad48d08fb7"
+    },
+    {
+      "id": "v012-block-263",
+      "text": "Context parallelism · 1 | Splitting long inputs across devices adds communication and needs engine support. The baseline keeps the full context in one model group.",
+      "sha256": "5954c4e1d5a3732234b0bc5a0830754c21db9d1c4f489cb9b3ecfc7179795f2e"
+    },
+    {
+      "id": "v012-block-264",
+      "text": "Serving baseline and next check",
+      "sha256": "21524c221da9e2efed5860f355be21949e3bae3b0e302bccca20f84720b13093"
+    },
+    {
+      "id": "v012-block-265",
+      "text": "Model and runtime. IFM/K2-Horizon-MoVA-36B-A4B in BF16, with checkpoint and tokenizer revision e9ce717642b2074082875be233c02c729ba47960. The retained endpoint used Dynamo 1.6.0 and vLLM 0.31.0 in eager mode with Triton MoE and FlashAttention 2. The 375B model reference in the Applied NLP study has a separate evaluation.",
+      "sha256": "d2c7384123bb82836f5dd0cd39821913349f4b1c86369af627da389973575355"
+    },
+    {
+      "id": "v012-block-266",
+      "text": "What we know. The historical endpoint ran one request at a time with 2,048 combined input and output tokens. Its gateway capped outstanding requests at 16. Speedup and 16K capacity through Saqr are still unverified.",
+      "sha256": "7ca62e6af44c119aaaa1680f9ca6981f9f2dba6c321daba748aa40e63f1e50da"
+    },
+    {
+      "id": "v012-block-267",
+      "text": "What we will compare. First qualify 16,384 combined tokens through Saqr at one serving sequence with up to 2,048 output tokens. If allowance permits, compare one and two simultaneous sequences on the same development inputs. Record wait time, time to first token, p95 call time, tokens/s, peak memory, failures, usable packages/hour and total cost. Keep BF16 and one model route. Changes to caching, precision, scaling or separate input/output serving need their own evidence.",
+      "sha256": "166cf7c39c46725f889a503811fa0da1c1d9e67107bf08fac611809ba3582e7e"
+    },
+    {
+      "id": "v012-block-268",
+      "text": "Architecture Deliverable Annex A–4",
+      "sha256": "611370c404b34b0c5f6e4e022b3e10f185c5d43108dddf20734ae26ab6f819f5"
+    },
+    {
+      "id": "v012-block-269",
+      "text": "How a request moves through Saqr",
+      "sha256": "eb77a97b0df6985a529d4442f6d98e681678d23073ec9b3d23989873de3d7313"
+    },
+    {
+      "id": "v012-block-270",
+      "text": "Connection | Request, result and recovery",
+      "sha256": "f6a04bb07d5b660f335122f3c2cf0d7e3d7e8d991bbb3cf489f764351d6f073b"
+    },
+    {
+      "id": "v012-block-271",
+      "text": "Browser → APIPOST /api/sourcing-tasks | SourcingCreate takes the goal, capability, file manifest and request key. Returns 201 and a case view. The same key and payload return the same case. Changed input under that key returns 409.",
+      "sha256": "09fc67d44f5599333b21fcf4db6cc6cf7ba8e26ed1813ce16975d221a3c42275"
+    },
+    {
+      "id": "v012-block-272",
+      "text": "Browser → brief and specialist work | …/prepare, …/confirm and …/document-coverage bind draft and input versions and reviewed sources. Conversation and …/agents/research/start retain the request key. Brief prepare ≤120 s per call, packet run ≤600 s, specialist conversation ≤120 s, Research intake 60 s and draft/review 180 s. The original operation deadline still applies.",
+      "sha256": "dd4952cc3b3e0f7dfc4504db80be75c608b0493b2096657fa34fd6708afa2d75"
+    },
+    {
+      "id": "v012-block-273",
+      "text": "Browser → qualification and comparison…/qualify, …/compare | Use the current case and return conditions, a package or missing information. Recheck rights and versions before saving. Read the saved state before repeating a request.",
+      "sha256": "6984bf09c3dc7cd827a05ddf21de5b8722ee49bf062bc69ac7c59f38534737fe"
+    },
+    {
+      "id": "v012-block-274",
+      "text": "Model Service → gatewayPOST /v1/chat/completions | Private transport with bearer authentication. Sends model, messages, tools, token limit and stream flag. Returns JSON or server-sent events with route and usage. Holds unresolved 429, 503 and transport failures. The upstream inactivity limit is 90 s, subject to the original deadline.",
+      "sha256": "3496fd5a80a7bfc5219cb2992f42b678409ff278182e17a180ca2a433c17a5d8"
+    },
+    {
+      "id": "v012-block-275",
+      "text": "Worker → database and files | Job ID, owner and versions → saved progress, result or hold, and usage receipt. Uses short BEGIN IMMEDIATE writes and a 10-second database busy timeout.",
+      "sha256": "3391ab536cadc7f125dd45db3bb57583515d9184313030318eb3b84a6c26c935"
+    },
+    {
+      "id": "v012-block-276",
+      "text": "Browser writes check identity, case access and request-forgery protection. 401/403 signal access problems, 409 a conflict and 422 invalid input. The app interface is tied to the source revision. The gateway’s /v1 is its own serving interface. OpenAPI · Request schemas.",
+      "sha256": "00bbd718a363a26859c07b7c7cfaee669a9cbc0e29cf40771d9a48891bf2ce7a"
+    },
+    {
+      "id": "v012-block-277",
+      "text": "Example request and response",
+      "sha256": "24bcb23b80a9311b881653ab4bb33da2397d750f3dab12af8b0dde94fb23cb48"
+    },
+    {
+      "id": "v012-block-278",
+      "text": "POST /api/sourcing-tasks",
+      "sha256": "02b6dee16c58f821341eba598a8dca34270a3c9866d7aacc7640f22999522c2b"
+    },
+    {
+      "id": "v012-block-279",
+      "text": "{\"goal\":\"Source two R6 Scholar arms in Abu Dhabi.\",",
+      "sha256": "a9417cb5d48439a34ea3cd03dae52f64de61f646e9339feb7107efb3afbe4587"
+    },
+    {
+      "id": "v012-block-280",
+      "text": "\"request_key\":\"annex-example-001\",",
+      "sha256": "e23a19cbaf382db92caa1d12e9fb4cc181de238eb94a4fe34207ade53623447e"
+    },
+    {
+      "id": "v012-block-281",
+      "text": "\"entry_intent\":\"brief_only\",",
+      "sha256": "b50e637d7ace4d8c1c718718c04033fd963874f3384a12ef7f1d3010e15015a8"
+    },
+    {
+      "id": "v012-block-282",
+      "text": "\"entry_capability\":\"brief\",",
+      "sha256": "37f637b84c151d96dffd0d391895dee9298adc67d041b631b5c27076210e045e"
+    },
+    {
+      "id": "v012-block-283",
+      "text": "\"has_initial_attachments\":false,",
+      "sha256": "3fbdb2ad47143c5080db7099984b7f68b9752afc41dd49217ffc7a2dd5b9ead7"
+    },
+    {
+      "id": "v012-block-284",
+      "text": "\"initial_attachment_count\":0,\"language\":\"en\"}",
+      "sha256": "1280f468362b369824251581a48c8858f5dab7648dc30821c9123da18066bcab"
+    },
+    {
+      "id": "v012-block-285",
+      "text": "201 {\"id\":\"<case-id>\",\"goal_first\":{",
+      "sha256": "d5858fd31bebfae558ed73a891dac5eceb71b37b0dcd59a80a9753857af3e5fc"
+    },
+    {
+      "id": "v012-block-286",
+      "text": "\"draft_version\":1,\"input_version\":1,",
+      "sha256": "0d2b3bda3f8e509dc0b26d1b1dc2112c8953e14be7efc58d7d1ccd0ca4f18c5e"
+    },
+    {
+      "id": "v012-block-287",
+      "text": "\"confirmed_requirement_version\":null}}",
+      "sha256": "316a23186bd37faa7475a7eba1f9647693ca4afe2d196a6f92cc72e942e8705b"
+    },
+    {
+      "id": "v012-block-288",
+      "text": "Create the case and confirm the brief",
+      "sha256": "4e953fcf209c9ae6f1e3fc103caeb4efad6c0ac8a0c6d3363a2695619731bd99"
+    },
+    {
+      "id": "v012-block-289",
+      "text": "Run the authorized specialist work",
+      "sha256": "0c77380d85eb17b767f4d46c60b732fb489d5ef3ad0d6842531a87e9017a5491"
+    },
+    {
+      "id": "v012-block-290",
+      "text": "Show a package or holdOn timeout, read saved state. Confirm the worker stopped and reconcile uncertain usage before resuming.",
+      "sha256": "66f061fae925895be1bdaf28998463187108a10e8e674d618667ff1bff371b20"
+    },
+    {
+      "id": "v012-block-291",
+      "text": "Figure A.3 · Case sequence and recovery.",
+      "sha256": "646246473481516e0a2f9a405be7b2a0eccbdf0dab3ef2f9c8ebe765b7b94b34"
+    },
+    {
+      "id": "v012-block-292",
+      "text": "Architecture Deliverable Annex A–5",
+      "sha256": "8bea1f6679b25fa643053f593601c9de99a1e89615ef5348c51948142b29a183"
+    },
+    {
+      "id": "v012-block-293",
+      "text": "How Saqr uses AI and checks its work",
+      "sha256": "101ee6cfc7788ab6871efa9dc23229da5f57bae79ef8d3d7105b2bcd18482903"
+    },
+    {
+      "id": "v012-block-294",
+      "text": "Four specialist roles share one Model Service. The model interprets evidence and proposes results. Application code checks permissions, evidence, prices and what can be saved or acted on.",
+      "sha256": "c0104081257ed845af74f1d629b275f362286246708e078697bd1547acb24f30"
+    },
+    {
+      "id": "v012-block-295",
+      "text": "01 · Authorize the taskCheck actor, case, input and authority versions, source rights, request key and time and budget limits.",
+      "sha256": "0006cb194938d715f3e0d6402d160b6e4d8afd38039415effe0cc73b57d6d2ce"
+    },
+    {
+      "id": "v012-block-296",
+      "text": "Typed tools and a saved search record02 · Gather permitted evidenceUse SQLite/FTS5 and BM25 keyword search by default. Use selective RAG to include retrieved passages when a finding needs support.",
+      "sha256": "9af59fee7a3e4593e654ef46a9acdb0840d8ee210f312c9a1edb24d0a1361b05"
+    },
+    {
+      "id": "v012-block-297",
+      "text": "Bounded Model Service request03 · Ask for a structured resultRecord model, prompt and output format versions. Count prompt, tools, evidence and output allowance. Save reported or unknown usage.",
+      "sha256": "56870fc18bf934de2c5e748e76fd128d120ddce4d2a00db76f5e53e3a79c5e64"
+    },
+    {
+      "id": "v012-block-298",
+      "text": "Application checks before saving04 · Verify and saveCheck format, sources, versions, permissions and limits. Save a supported result, ask for clarification or hold the work.",
+      "sha256": "ef85d619936b667afeda60f591787fb3d314bee9156e5c61c75d9f9ac4d2e5eb"
+    },
+    {
+      "id": "v012-block-299",
+      "text": "Figure A.4 · AI execution and workflow control. Saved progress lets the worker pause and recover.",
+      "sha256": "eb5582eb0cce808c1c3038095ee3597c01e2be5032ed9e1527810adb16a21174"
+    },
+    {
+      "id": "v012-block-300",
+      "text": "Role | Capability and output",
+      "sha256": "71cb28ca26de558f775d827af2affeb68ee15c574cacfb8bc5dc25494c6cb07b"
+    },
+    {
+      "id": "v012-block-301",
+      "text": "Sourcing Lead | Brief and coordination. Confirms the request and can select permitted tasks when the buyer delegates.",
+      "sha256": "a325f41bd11fd04292a11044755e04bbba9a9e71d5b29fe75dd446d26052b389"
+    },
+    {
+      "id": "v012-block-302",
+      "text": "Supplier Intelligence | Independent Research and Qualification tools. Returns evidence and pass, fail or unknown conditions.",
+      "sha256": "d6242472b217f8e30789b3809586f7c3907f8b66536d45353eca427ce2f6b875"
+    },
+    {
+      "id": "v012-block-303",
+      "text": "Supplier Engagement & Negotiation | Outreach. Prepares drafts and handles saved or simulated exchanges. Live dispatch remains future work.",
+      "sha256": "b8480e847962e2fd4e330e93cf44d6cb315ddbeda8fc64aa504207dd9b65da99"
+    },
+    {
+      "id": "v012-block-304",
+      "text": "Commercial Intelligence | Comparison. Checks terms and exact costs and returns a supported package or an incomplete result.",
+      "sha256": "bd38a4141d5dfeb326fdb0da261fb34962a05ca6fdd332fa26f551b70d50c2da"
+    },
+    {
+      "id": "v012-block-305",
+      "text": "Search and fallback. Optional MiniLM matching and TinyBERT ranking use 384-dimensional vectors, 220-token passages with 32-token overlap, 20 candidates per channel and eight results per pool. Check rights before search or cached results. If the optional cache is invalid, repeat the whole search with keyword matching. Reject input that exceeds the token limit or process it in complete bounded parts.",
+      "sha256": "ffddde08edcfb2c9729bc813df0f834bc1409a8acfd1f5315f38f2e96443a032"
+    },
+    {
+      "id": "v012-block-306",
+      "text": "Pause and recover. Jobs move from queued to owned and running, then complete, wait or hold. Keep saved progress, the original deadline and unresolved usage. The Adaptive Context Controller (ACC) can propose a repair or stop. Application checks decide whether work resumes.",
+      "sha256": "b103187d51f2025d1184cd4f3bb20a331ca448505f06eb0d05f6133eba1ff624"
+    },
+    {
+      "id": "v012-block-307",
+      "text": "Architecture Deliverable Annex A–6",
+      "sha256": "10437796873169cc96dfa5426aca04bb1855c9560d57ab278e248547475f03e3"
+    },
+    {
+      "id": "v012-block-308",
+      "text": "Records, safeguards and release",
+      "sha256": "b1af01d70ff391187d8cb890e5461eed17208eb837cbe749bbdb80f0d5cf897c"
+    },
+    {
+      "id": "v012-block-309",
+      "text": "What Saqr keeps",
+      "sha256": "739fab4cb3d1117d76474a410a1ddfecf63bd9699129ca916115116e900a8094"
+    },
+    {
+      "id": "v012-block-310",
+      "text": "01 · SourceKeep permitted original files, source fingerprints and versions. Link extracted terms to their source.",
+      "sha256": "c2e52ffbfab5580953b796f5a4ba96ccc151da455b4f5f14e8a5fd16f7c14054"
+    },
+    {
+      "id": "v012-block-311",
+      "text": "02 · CaseStore requirements, suppliers, evidence and offers with stable IDs, versions and dates.",
+      "sha256": "80be9d8433d0a5f59e56e3bf97558a5bdfbb480e78745945d38328922640a42d"
+    },
+    {
+      "id": "v012-block-312",
+      "text": "03 · ResultSave checks, a recommendation or hold, and operation and usage receipts.",
+      "sha256": "6411b411d6afb44d06b5704768779e7d29d18a216c6815c10cab4d5cb18cbe39"
+    },
+    {
+      "id": "v012-block-313",
+      "text": "Figure A.5 · Data flow. Keep independent evaluation labels outside model context.",
+      "sha256": "d690c5ecb8ec5f3cfc33eb3516410ef0b5eb3adba82ee379a5228f7e1d8ef51d"
+    },
+    {
+      "id": "v012-block-314",
+      "text": "Use local SQLite with write-ahead logging (WAL), foreign keys and FTS5 search. Index by case/version, supplier and unfinished job. Qualification and Comparison read a consistent snapshot, then recheck rights, versions and expiry in the final write. Keep exact money values and record unknowns explicitly.",
+      "sha256": "3fb80b1f2b9f1ee20cf819a619a561ef6c23b2865a684a789b6d1277cb5ee8ab"
+    },
+    {
+      "id": "v012-block-315",
+      "text": "External processing requires Data Owner approval for the exact source, recipient, task and expiry. Proposed retention is 90 days after assessment for identifiable evaluation material, 12 months for permitted redacted metrics and 30 days for encrypted backups. Verify deletion across originals, derived records, indexes and restored copies.",
+      "sha256": "c6ddf853aa4305dc8b496f98d127b6aff4129042d5724a12a6b03f834dbae8aa"
+    },
+    {
+      "id": "v012-block-316",
+      "text": "What triggers action",
+      "sha256": "449e15225d95cbd1e180c160333ddd269ab829da194458083ac3f0e3807b787a"
+    },
+    {
+      "id": "v012-block-317",
+      "text": "Signal | Response",
+      "sha256": "74e44f5d2490fedb340ba63c2ecf46f997ced821ca3bb0810024f12d990a1859"
+    },
+    {
+      "id": "v012-block-318",
+      "text": "Wrong access or supplier instructions | Check actor, case, source and destination rights. Treat supplier material as evidence. Block unauthorized actions and keep a restricted audit record.",
+      "sha256": "ac1743ce7f6b2e22e9b45d251ce98243e61dae31b8137bf1e15d8434f7079110"
+    },
+    {
+      "id": "v012-block-319",
+      "text": "Stale evidence or interrupted work | Check versions and expiry before saving. Verify the original process stopped and reconcile uncertain usage before recovery. Restore separately and check newer case and usage records survive.",
+      "sha256": "c9768c0f545f47478b61d34a51fccb2d860895b9e99190f4a0bd96e6fdbcd509"
+    },
+    {
+      "id": "v012-block-320",
+      "text": "Slow or overloaded service | Investigate 95th-percentile reads over 2 s, completed calls over 60 s or oldest queued job over 120 s. Check API, queue, receipts and GPU memory and rank status. Limit new work or drain the affected group.",
+      "sha256": "bd9f1c4bddd5c02859671ac826636c85b4a241aeb6df6109a3355afab2f14e00"
+    },
+    {
+      "id": "v012-block-321",
+      "text": "Health, disk or unsafe action | Track probe success, free disk space and restore results. Hold affected work on a critical unauthorized action or missing receipt. The Operator and Release Owner reconcile before resuming.",
+      "sha256": "dca7d757369d069523ed5dad911b5af63d5508352fcf16b7485b16b23c54e929"
+    },
+    {
+      "id": "v012-block-322",
+      "text": "How changes reach production",
+      "sha256": "5c773ad5dfd085c362c252863a0cba43b4e6e4c82fc43cb24c5979a44a10eacc"
+    },
+    {
+      "id": "v012-block-323",
+      "text": "01 · BuildPin source, image and schema. Run backend checks and web syntax, tests and build.",
+      "sha256": "dd7bde6722811ee19667d6a8c03ca552d72ebcedb6bc83590d3389588b885a65"
+    },
+    {
+      "id": "v012-block-324",
+      "text": "02 · ApproveReview quality, permissions, load, safety and recovery before release.",
+      "sha256": "092fd5a9ae7aba023cf4762ee398b7414a110248d01a36a5be3e130ff5acd227"
+    },
+    {
+      "id": "v012-block-325",
+      "text": "03 · Monitor or revertOn failure, drain and reconcile before reverting. Preserve newer case records and usage.",
+      "sha256": "2859c41c0e8084f57db447c684b4dc2610d8cf67d2673b55d4853a382b8552dc"
+    },
+    {
+      "id": "v012-block-326",
+      "text": "Figure A.6 · Release and rollback. Repeat the relevant checks when the model, prompt, search, workflow or serving changes.",
+      "sha256": "767141e16e4329001b3dc32aafa7b73eb2f9e04670c65535a3a18a8b9d723451"
+    },
+    {
+      "id": "v012-block-327",
+      "text": "For each study run, record case, split, approach and repeat, source and search settings, prompt and model versions, result, time, usage and total cost. Keep failed and incomplete runs. Check how the Research adapter maps to Lead coordination before drawing conclusions about the Lead.",
+      "sha256": "7f61a45c0b93a14b800843276a3b4921d1dc0eeb409f98dc9dfd27967af8be5e"
+    },
+    {
+      "id": "v012-block-328",
+      "text": "Architecture Deliverable Annex A–7",
+      "sha256": "f939f1ccbdb20d5550dcc31884a2faa1be445c71a0ad10eb3f376933baaab417"
+    },
+    {
+      "id": "v012-block-329",
+      "text": "What passed and what still needs GPU access",
+      "sha256": "6b369de095a1bdefc0593c747866bfe1527192e02d34c14d4fc0be35833b30a3"
+    },
+    {
+      "id": "v012-block-330",
+      "text": "Two local experiments passed on 3 November 2026 at commit 0f317736. They ran on macOS arm64, Python 3.14.3, SQLite 3.51.3 and pytest 9.1.1, with temporary test data, a stand-in provider and network access blocked.",
+      "sha256": "7d68a99aaaf2c09b005a11d32e2a6e700a01dfa1016bd2dd8bf7b334c69352a7"
+    },
+    {
+      "id": "v012-block-331",
+      "text": "Experiment | Observed result | What it supports",
+      "sha256": "9720394eaa884328b36f417ce1b6e7b0cc3e55ded5609784126faf727d75b410"
+    },
+    {
+      "id": "v012-block-332",
+      "text": "1 · Accepting work safely | 3/3 passed. One of four simultaneous claims got in. Blocked attempts made zero provider calls or reservations. A repeated queue key kept one job. | Keep the existing capacity checks and job keys. Real throughput and fairness remain open.",
+      "sha256": "9c1d488a7a3c66792f324d76f3eb2973e798f259100c0b1d0a09952c327b570f"
+    },
+    {
+      "id": "v012-block-333",
+      "text": "2 · Recovering work and usage | 3/3 passed. Forced exit met the <5 s test limit. Uncertain work stayed on hold. Two model records and synthetic AED 0.30 survived. An older restore could not overwrite newer records. | Verify process exit before resuming. Test remote cancellation, billing and restore timing on the planned setup.",
+      "sha256": "fca0c16870764f6029b07ee3cfda15c037e4d8b857ba080f314d32cd9f73b11e"
+    },
+    {
+      "id": "v012-block-334",
+      "text": "Repeat the tests",
+      "sha256": "f4dbc1eb0e805365c4ff5f5815c50e1dd96b5d5f9ddc02de33438a570e258962"
+    },
+    {
+      "id": "v012-block-335",
+      "text": "Use a disposable checkout at 0f317736 and a compatible locked Python environment. Put the runner in docs/design/manzoor-rubric-previews/ and run it from the repository root.",
+      "sha256": "7ad95e0481d804fd34ea3cbb894ad425dfe1ad526bdf9e231dc17ed6bb9e88fd"
+    },
+    {
+      "id": "v012-block-336",
+      "text": "python docs/design/manzoor-rubric-previews/run_validations.py \\",
+      "sha256": "eee689573b1d7ba6a888bbc587fb73c1ddb48e4c49b266090ec09b7d7c6f6574"
+    },
+    {
+      "id": "v012-block-337",
+      "text": "--python /path/to/compatible/environment/bin/python",
+      "sha256": "803e702cf1d04f87fa8fa3988a193c50b603ba1a6cddb61b5ccaf043d14c6511"
+    },
+    {
+      "id": "v012-block-338",
+      "text": "Manifest and test IDs · Admission log · Recovery log · Admission JUnit · Recovery JUnit",
+      "sha256": "6e64f9d430fff7f6bd67c94ea59461d39ee10a8938cbd91c194f7c79ab951dea"
+    },
+    {
+      "id": "v012-block-339",
+      "text": "Before the GPU study",
+      "sha256": "65c51b72ed3e9f48ecbdbe341968f22db11c32cc019b23c99ed57efd3bd7848a"
+    },
+    {
+      "id": "v012-block-340",
+      "text": "Confirm access and cost. Verify allocation, model identity, terms, private route and permission to use the data. The dated estimate was USD 429.60 for 120 hours on the GPU pair and USD 460.80 for infrastructure. The USD 200 model allowance covers about USD 0.83 per GPU-hour before extras at that usage.",
+      "sha256": "d4ddb841e8916f1adf45f076536ec099f6408bf558c3b3fd3ad3a74b080474af"
+    },
+    {
+      "id": "v012-block-341",
+      "text": "Run Saqr on the intended pair. Qualify 16,384 combined tokens through the app at one serving sequence. Verify structured output, tool continuation, evidence checks and usage accounting. Measure memory and latency. The historical 2,048-token endpoint run leaves these checks open.",
+      "sha256": "8d6081ad4b0c3a247a76abd602afa58f5b41b3ea0115280083c0db0d68d85103"
+    },
+    {
+      "id": "v012-block-342",
+      "text": "Confirm the study fits. Reforecast with observed run time, warm-up, failures and charges. The estimate assumes 20 calls per run, about 19.2M input and 2.4M output tokens over 240 runs. Keep the 40 R6 Scholar episodes split 12 development, eight validation and 20 held out. The plan is 20 held-out cases × four approaches × three repeats. The author scores all outputs and the independent reviewer checks held-out rubrics and 80 existing outputs.",
+      "sha256": "789290368e686686fe247f57976f7e999c92d6d155a58a83b6b001381eb1efd3"
+    },
+    {
+      "id": "v012-block-343",
+      "text": "The four approaches are fixed workflow, saved state and retrieval, full context refresh, and selective ACC repair.",
+      "sha256": "4d0c6a88ce1c82f0dd618e6dd9e3c5f2cd9dc215d8506c2dcf204032cead2956"
+    }
+  ],
+  "architecture": {
+    "source_reader": "web/src/ai-project/assets/fall-2026-v0.11-reader/proposal.html",
+    "figure_sha256": "839f7e2307cef7d3997646d6df950e9da6469a8c020677ed0c748aac3aa70168",
+    "markup_preserved": true,
+    "proportional_A4_fit": 0.965
+  },
+  "retained_annex_figures": [
+    {
+      "sha256": "af73d2d6c58a35ef0eda5f7396e86240b495713282cb1598a2b9b8505f3345be"
+    },
+    {
+      "sha256": "764ed275d533c84ff7cedeec96cdd4fb1a007bbb222e5c84acdcb632f02fd83b"
+    },
+    {
+      "sha256": "5a9f1db6fee5858d3c26740b60b02305d6d2ce7934b872ea91ca02f5df6a932c"
+    },
+    {
+      "sha256": "0db8caec1c981eb68e541922368af59b49768a654da31697166f1f084900268a"
+    },
+    {
+      "sha256": "8c2aaf1a4bddc4768cb4955bf694306418d678edc6735f083e93caed3238b4d6"
+    },
+    {
+      "sha256": "233c22aed9e610e116dba4ccd5f1bba03583af6de019fb77b19d53b186e56ae2"
+    }
+  ],
+  "preserved_methods": [
+    {
+      "section": "Applied NLP methods",
+      "exact": true,
+      "sha256": "aa121274b7db42f7c059d11efd247aed39946fb28f566330d8ee2bd201678a3c"
+    },
+    {
+      "section": "Production methods",
+      "exact": true,
+      "sha256": "40b00f1e5c885b393c0b40cafc0bc5b0081ff83a0e75e24c3dac0f4e16bd1cc3"
+    },
+    {
+      "section": "Targets",
+      "exact": true,
+      "sha256": "cdcf00f6dee5f4beb752681919ad628ec2a3ca113be1c301cacde8ee184e92fc"
+    },
+    {
+      "section": "Budget and delivery plan",
+      "exact": true,
+      "sha256": "964c37922146ea1b3da896891fd881f68c585b4ec5165d2cc93d844101a46e2b"
+    }
+  ],
+  "predecessor_reader": "docs/exports/fall-2026-v0.11/READER.json",
+  "pdf_generated": false
+}

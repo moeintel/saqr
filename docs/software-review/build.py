@@ -50,7 +50,7 @@ def refs(row):
  for ref in row.get('current_proposal_evidence',[]):
   assert hashlib.sha256((ROOT/ref['path']).read_bytes()).hexdigest()==ref['sha256']
   assert (ROOT/ref['path']).read_text().splitlines()[ref['line']-1]==ref['expected_line']
-  out.append('<li><a href="/api/documentation/'+h(ref['path'])+'"><strong>Current v0.11 proposal · line '+str(ref['line'])+'</strong><span>'+h(ref['expected_line'])+'</span></a></li>')
+  out.append('<li><a href="/api/documentation/'+h(ref['path'])+'"><strong>Current v0.12 proposal · line '+str(ref['line'])+'</strong><span>'+h(ref['expected_line'])+'</span></a></li>')
  for kind,key in [('Code','code'),('Proposal','proposal')]:
   for r in [ref for ref in SOURCE_AUDIT['references'] if ref['row']==row['number'] and ref['kind']==key]:
    ident=(r['path'],r.get('line'))
