@@ -1,12 +1,20 @@
 # Saqr working rules
 
-## Verify current state before reporting status
+## Mandatory source verification before current work
 
-Before reporting current Saqr status, identify the running process's checkout and commit, follow its README to the latest authoritative completion checklist or ledger, and check native runtime/case state. State the running checkout, active commit and checklist identity first. If sources disagree, resolve the discrepancy before calling anything current. Never infer current authority from the chat folder or document date alone. If the running app or its source identity cannot be verified, state that limit explicitly rather than presenting repository records as verified live state.
+1. Before current Saqr status, planning, code, documentation or Git work, identify the normal app's listener on loopback port 4310, its process, owning checkout and Git commit. Record local edits as well as HEAD. A review server, health response, chat folder, document date or remembered path does not establish source identity.
+2. Use the verified owning checkout for current work and read its AGENTS.md and README first. If this chat starts elsewhere, use that checkout explicitly for file and command operations; do not silently treat the chat's starting folder as current. Resolve a source disagreement before editing or reporting a current conclusion.
+3. Follow that README and the selected Software Review/Handoff pointer to the latest authoritative master checklist or ledger. Verify its exact identity/hash and check native runtime, permitted actor/case rights and case state through read-only access. Dated source-base commits and historical receipts retain their event-time scope; they do not override the verified running source or renew execution authority.
+4. State the running checkout, commit plus any local edits, checklist identity and native verification result first when reporting current status. If the normal app is unavailable or its identity cannot be verified, state that limit and restrict claims to verified repository evidence. Do not start, restart, switch, reset or clean a checkout merely to make this check pass.
+5. Preserve recovery changes, historical records, shared Git metadata and private runtime data. Changing project routing does not move this chat's working directory or reconcile an old checkout. No overwrite, folder move, deployment or live-case action follows from this verification rule.
+
+## Local project routing
+
+On Moe's current host, the approved primary Saqr source folder is `/Users/moe/.codex/worktrees/saqr-submission-active-main-2026-12-03`. The Desktop folder `/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr` is a preserved recovery checkout, not the source for current work. These paths are routing locators, not proof of live state or permanent commit pins; verify the normal process every time. On another host, verify that host's checkout and report any live-verification limit instead of assuming these paths exist.
 
 ## Read current sources first
 
-This repository is the active source for **Saqr — Autonomous Sourcing Intelligence**. The formal research title remains **Autonomous Supply Market Research and Commercial Sourcing**.
+This repository contains the implementation and history of **Saqr — Autonomous Sourcing Intelligence**. Current authority belongs to the checkout verified above. The formal research title remains **Autonomous Supply Market Research and Commercial Sourcing**.
 
 Use the five main documents linked from [README](README.md):
 
