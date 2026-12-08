@@ -1,5 +1,28 @@
 # Saqr architecture
 
+## Local RES-02 role-contract checkpoint ·8 December 2026
+
+The existing offline condition-study and native retrieval implementation identities now include the exact active role JSON bytes. Missing bytes fail identity construction, and changed bytes invalidate earlier capture/freeze/calibration admission; the four-way comparison reuses the retrieval digest. Runtime role assignments, native workflows and frozen study methods remain unchanged. The [local software receipt](../web/src/software-review/evidence/res02-local-2026-12-08.json) and [Implementation status](implementation-status.md) own checked scope and results. Complete academic admission, independent human/data custody, exact served-model revision and formal results remain open. Earlier candidate/history entries below retain their dated scope.
+
+## RES-02 role-contract binding · source candidate, 8 December 2026
+
+The offline condition-study and native retrieval implementation digests include the exact active role JSON contract alongside their existing Python, migration and dependency/project locks. The four-way comparison reuses the retrieval digest. Missing contract bytes fail identity construction; changed bytes invalidate existing capture/freeze/calibration admission. No runtime workflow, role assignment or study method changes. This closes only the proposed enumeration gap after verification; a complete study admission seal, independent data/review custody and actual served-revision evidence remain separate. See [Implementation status](implementation-status.md) and [the NLP tools](../evaluations/nlp/README.md).
+
+## DEP-07 required TSV config · follow-up source candidate, 7 December 2026
+
+The pinned-engine runtime also needs the upstream `configs/tsv` file under its existing `TESSDATA_PREFIX`. The proposed packaging correction copies this single file from the same hash-checked Tesseract build stage as the executable. The unchanged reader requests TSV word/geometry records and rejects plain text when that config is absent. Failure/control results and remaining qualification are owned by [Implementation status](implementation-status.md). Reader logic, version, bounds, model routes, source authority and financial controls remain unchanged.
+
+
+## DEP-07 Linux OCR engine candidate · 7 December 2026
+
+The packaging successor proposes a hash-checked Tesseract 5.5.3 build in a separate compiler stage and copies only its executable into the runtime, with explicit shared-library packages and the existing English data. Build-time checks bind the engine version and data hash. PDFium, OCR selection/recovery logic, reading version, finite limits and retained alternatives remain unchanged. The observed engine-only control and remaining qualification are owned by [Implementation status](implementation-status.md); a proposed recipe is separate from a qualified image or target host. No model route, source authority, financial rule, migration or automatic reread is added.
+
+
+## DEP-07 container packaging candidate · 7 December 2026
+
+The runtime-image candidate packages the already locked PDFium dependency and system Tesseract with English data, and verifies the existing engine identity during build. It reuses the unchanged bounded OCR reader; no service, model route, schema, source authority or numerical rule is added. Runtime startup and queries download nothing. Local exact-image checks remain pending. They can establish prerequisite availability and bounded authored-input behavior on the tested platform; target-host/MoVA image support and independent unfamiliar-source quality remain separate DEP-07 gates.
+
+
 
 **Handoff follow-up:** The preparer-Mac packaged demo exposed an immediate-restart failure after a genuine clean stop: a closed TCP connection kept the port unavailable. The loopback launcher now uses SO_REUSEADDR before binding. Two real-process tests verify immediate same-port resume with retained fictional data and refusal of an active foreign listener before opening a workspace. Active-listener, owner-exit and native drain checks remain binding. The approved CRISP Professor Handoff uses compact numbered tabs, an evidence rail and submission-path graphic, plus complete tables for open records, completed work, seven project groups,17 delivery areas and evidence. All guide sections,22 blocks and two command blocks remain. It uses the existing shared desktop canvas and read-only document lifecycle. Final whole-source and delivery acceptance use the exact paired release receipts.
 ## Original-image review and complete draft warnings · 7 December 2026

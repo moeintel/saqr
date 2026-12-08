@@ -1,5 +1,9 @@
 # Saqr working rules
 
+## Verify current state before reporting status
+
+Before reporting current Saqr status, identify the running process's checkout and commit, follow its README to the latest authoritative completion checklist or ledger, and check native runtime/case state. State the running checkout, active commit and checklist identity first. If sources disagree, resolve the discrepancy before calling anything current. Never infer current authority from the chat folder or document date alone. If the running app or its source identity cannot be verified, state that limit explicitly rather than presenting repository records as verified live state.
+
 ## Read current sources first
 
 This repository is the active source for **Saqr — Autonomous Sourcing Intelligence**. The formal research title remains **Autonomous Supply Market Research and Commercial Sourcing**.

@@ -1,5 +1,28 @@
 # Saqr operating and recovery runbook
 
+## RES-02 version-binding review · source candidate, 8 December 2026
+
+Verify the offline condition-study and retrieval digests against the exact active role JSON contract in a source-only isolated copy. Required checks reject changed/missing contract bytes and stale captures/freezes/calibrations. Use constructed inputs and replay scorers only; do not open the normal private workspace, provision models or execute a study. Preserve every existing capture, calibration and report. Do not replace their digests to make them pass: any fresh development freeze requires separately reviewed academic/source/custody/model-revision authority and a finite execution allowance. This candidate needs no running-app restart and does not promote retrieval or change live permissions. [Implementation status](implementation-status.md) owns the local result and remaining gates.
+
+## DEP-07 TSV prerequisite · follow-up source candidate, 7 December 2026
+
+The final image must contain `/usr/share/tesseract-ocr/5/tessdata/configs/tsv` from the same pinned source build as its executable. Engine version and English-data identity alone do not prove usable TSV output. A `Can't open tsv` warning, plain-text output or invalid complete-page record fails OCR acceptance; preserve the failure rather than accepting or repairing the output. After approval of the single-file packaging correction, rebuild both targets and rerun the unchanged offline smoke, 107 OCR/PDF/source-authority checks and identical 3999 + VAT fixture with original alternatives and unresolved-tax controls.
+
+The [Implementation status](implementation-status.md) control used a read-only mounted upstream config; it does not qualify an image without that mount. Keep the running app and private stores outside verification, preserve all old reading identities, and retain target-host/MoVA and independent-quality gates. No automatic reread, retry, source selection or financial HOLD release is authorized.
+
+
+## DEP-07 pinned-engine verification · source candidate, 7 December 2026
+
+After bounded approval, rebuild both exact image targets for the selected platform. Verify Tesseract 5.5.3 and English-data SHA-256 `7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2`, retain the binary hash and runtime package manifest, then run the offline production smoke and all 107 existing OCR/PDF/source-authority checks without skips. Replay the identical authored 3999 + VAT PDF and retain its PDF/render hashes, primary reading, alternatives and unresolved-tax checks. The disposable control results are recorded in [Implementation status](implementation-status.md); they do not qualify a fresh build.
+
+Use only source-only tests and constructed inputs with networking disabled, a read-only root and temporary scratch. Keep the normal app and private stores outside the checks. Preserve every old reading and engine identity; no automatic reread, rebinding, source selection or HOLD release is permitted. An eventual engine change requires the existing explicit new-upload/original-review process for affected sources. Receiving-host/MoVA support and independent unfamiliar-source review remain separate gates.
+
+
+## DEP-07 isolated image checks · source candidate, 7 December 2026
+
+After bounded approval, build an explicitly selected CPU platform and record exact production/verification image IDs, OS/package versions, PDFium version and engine/English-data hashes. Run `deploy/verify_ocr.py` against that production image with network disabled, a read-only root and temporary scratch space. Use only constructed inputs and source-only test files; never mount the normal private workspace or pass provider credentials. Required OCR checks must pass without dependency skips. Keep the running app, workers, saved sources, permissions, budgets, deadlines and old usage untouched. A missing dependency, stale identity, timeout or incomplete page remains unsupported. Original review and financial HOLD stay mandatory. Exact-host acceptance, target MoVA image support and independent unfamiliar-image review remain open.
+
+
 
 **Handoff follow-up:** The preparer-Mac packaged demo exposed an immediate-restart failure after a genuine clean stop: a closed TCP connection kept the port unavailable. The loopback launcher now uses SO_REUSEADDR before binding. Two real-process tests verify immediate same-port resume with retained fictional data and refusal of an active foreign listener before opening a workspace. Active-listener, owner-exit and native drain checks remain binding. The approved CRISP Professor Handoff uses compact numbered tabs, an evidence rail and submission-path graphic, plus complete tables for open records, completed work, seven project groups,17 delivery areas and evidence. All guide sections,22 blocks and two command blocks remain. It uses the existing shared desktop canvas and read-only document lifecycle. Final whole-source and delivery acceptance use the exact paired release receipts.
 ## Original-image review and complete draft warnings · 7 December 2026

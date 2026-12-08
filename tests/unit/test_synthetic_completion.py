@@ -78,6 +78,9 @@ def test_expired_preparation_never_leaves_a_success_manifest(tmp_path,monkeypatc
 def test_freeze_covers_new_modules_schema_and_dependency_lock(tmp_path,monkeypatch,dependency):
     evaluator=tmp_path/'evaluations/research/reranking.py';evaluator.parent.mkdir(parents=True);evaluator.write_text('# fixture evaluator')
     (tmp_path/'backend/src/saqr').mkdir(parents=True);(tmp_path/'backend/migrations').mkdir()
+    role_contract=tmp_path/'backend/src/saqr/contracts/agent_roles.json'
+    role_contract.parent.mkdir()
+    role_contract.write_bytes((Path(__file__).parents[2]/'backend/src/saqr/contracts/agent_roles.json').read_bytes())
     (tmp_path/'backend/pyproject.toml').write_text('# fixture project');(tmp_path/'backend/uv.lock').write_text('# fixture lock')
     monkeypatch.setattr(native,'__file__',str(evaluator))
     before=native.implementation_digest();target=tmp_path/dependency;target.write_text('# changed local implementation')

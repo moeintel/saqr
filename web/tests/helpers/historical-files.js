@@ -34,6 +34,24 @@ const moneyBefore=JSON.parse(gunzipSync(moneyPacked)).files;
 const r5TestsPacked=readFileSync(new URL('../fixtures/r5-test-contract-predecessors.json.gz',import.meta.url));
 assert.equal(hash(r5TestsPacked),'4abeeceebf92d3fa7b2ecae5f3b127b304b9a67a8e72933bc8ee7aa5cadd5bde','exact pre-R5 test inputs');
 const r5TestsBefore=JSON.parse(gunzipSync(r5TestsPacked)).files;
+// Exact RES-02 predecessors retain dated audits and require the reviewed current bytes.
+const roleBindingPacked=readFileSync(new URL('../fixtures/res02-role-binding-predecessors.json',import.meta.url));
+assert.equal(hash(roleBindingPacked),'26b2ac2bd93ba538b2485fe6267784f7d713dd9dd745ae349bc55536f1468633','exact RES-02 role-binding predecessors');
+const roleBindingBefore=JSON.parse(roleBindingPacked).files;
+export function roleBindingPredecessor(key,current){
+ const entry=roleBindingBefore[key];if(!entry)return undefined;
+ assert.equal(hash(current),entry.successor_sha256,key+' exact reviewed RES-02 successor');
+ const bytes=Buffer.from(entry.base64,'base64');
+ assert.equal(hash(bytes),entry.sha256,key+' exact pre-RES-02 historical input');
+ return bytes;
+}
+function readBeforeRoleBinding(path,key,options){
+ const current=readFileSync(path,...options);
+ const bytes=roleBindingPredecessor(key,Buffer.isBuffer(current)?current:Buffer.from(current));
+ if(!bytes)return current;
+ const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
+ return encoding?bytes.toString(encoding):bytes;
+}
 export function beforeNovemberRecovery(path,...options){
  const key=relative(fileURLToPath(root),path instanceof URL?fileURLToPath(path):resolve(path)).split('\\').join('/');
  if(key==='backend/src/saqr/storage/case_measurements.py'||key==='deploy/README.md'){
@@ -41,12 +59,12 @@ export function beforeNovemberRecovery(path,...options){
   const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
  }
  const entry=novemberBefore[key];
- if(!entry)return readFileSync(path,...options);
+ if(!entry)return readBeforeRoleBinding(path,key,options);
  const bytes=Buffer.from(entry.base64,'base64');assert.equal(hash(bytes),entry.sha256,key+' exact pre-recovery input');
  const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
 }
 const readBeforeFourRole=(path,key,options)=>{
- const entry=fourRoleBefore[key]||integrityBefore[key]||novemberBefore[key]||moneyBefore[key]||r5TestsBefore[key];if(!entry)return readFileSync(path,...options);
+ const entry=fourRoleBefore[key]||integrityBefore[key]||novemberBefore[key]||moneyBefore[key]||r5TestsBefore[key];if(!entry)return readBeforeRoleBinding(path,key,options);
  const bytes=Buffer.from(entry.base64,'base64');assert.equal(hash(bytes),entry.sha256,key+' exact four-role predecessor');
  const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
 };

@@ -32,7 +32,7 @@ test('shared role explanations distinguish implementation, setup and unverified 
   for(const group of Object.keys(agentGuide)){
     const html=renderAgentGuide({group,combined:true});
     assert.match(html,/Implemented software:/);assert.match(html,/Still unverified or requires setup:/);
-    assert.match(html,/Current implementation status · 7 December 2026/);
+    assert.match(html,/Current implementation status · 8 December 2026/);
     assert.ok(html.includes('href="/api/documentation/'+selectedStatus.replace(/status\.json$/,'index.html')+'">current proposal/status companion</a>'));
     assert.ok(html.includes('href="/api/documentation/docs/reference/fall-2026-software-status-2026-12-06/index.html">6 December v1 software update</a>'));
     assert.match(html,/exact submission gaps/);

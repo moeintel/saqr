@@ -1,0 +1,72 @@
+{
+  "schema_version": "res02-local-software-verification-v1",
+  "id": "RES02-LOCAL-2026-12-08",
+  "recorded_at_dubai": "2026-12-08T06:10:20.128333+04:00",
+  "status": "LOCAL ROLE-CONTRACT ENUMERATION SUBCHECK PASSED; FULL RES-02 REMAINS OPEN",
+  "source": {
+    "committed_base": "35ee59f8f63b78fc34cc08fd1b52e00e88d5dcee",
+    "working_copy": "Approved local DEP-07 and RES-02 source; no commit or push.",
+    "files": {
+      "evaluations/nlp/condition_study.py": "6aafd17d5192a9b9dbf92b0217409f554f97dd731752a9a73d430cc001074ea3",
+      "evaluations/research/reranking.py": "0dd85cea7158b8e93dba1df2a69d9c2032c2bb3e9153bf011321cca44a9e5d1d",
+      "tests/unit/test_nlp_condition_study.py": "86d99a5b9c075711798d084b05af775d1e3ec304f34bf02edacfb62cfcd52499",
+      "tests/unit/test_reranking_evaluation.py": "7e3536505a924dc920a0f8991ae006b60dc24b9109826a10b20c7d2ebb47253d",
+      "tests/unit/test_synthetic_completion.py": "bab39c84359ac5a733fdef5b3cb389cc4e6de6a21e7a043761afbd9934ed8a6b",
+      "backend/src/saqr/contracts/agent_roles.json": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
+      "web/tests/helpers/historical-files.js": "bf5b139a39a9b442f25742f25e5fbec052361af17f2f72c43d30ef821c63519d",
+      "web/tests/fixtures/res02-role-binding-predecessors.json": "26b2ac2bd93ba538b2485fe6267784f7d713dd9dd745ae349bc55536f1468633",
+      "web/tests/historical-files.test.js": "cb5b20d9856899cb92270bb853325422a94bee162d706435c6f34b883bf7b386"
+    }
+  },
+  "checks": {
+    "backend": {
+      "tests": 5645,
+      "passed": 5643,
+      "skipped": 2,
+      "failed": 0,
+      "errors": 0,
+      "coverage": "Complete four-group disjoint sweep plus the corrected 18-test fixture-file recheck; unique tests counted once.",
+      "initial_sweep_failures_retained": 4,
+      "corrected_fixture_recheck_passed": 18
+    },
+    "frontend": {
+      "passed": 1618,
+      "failed": 0,
+      "skipped": 0,
+      "syntax": "passed",
+      "build": "passed"
+    },
+    "red_control": {
+      "tests": 5,
+      "expected_failures_on_pre_repair_enumerators": 5
+    },
+    "software_alignment_and_journey_projections": "passed; journey HTML/SVG unchanged"
+  },
+  "behavior": "Both existing enumerators bind exact active role JSON bytes; changed bytes invalidate earlier admission and missing bytes fail. Four-way retrieval inherits its existing shared digest.",
+  "historical_preservation": "Exact predecessor bytes retained; historical tests also require exact approved successor hashes and reject unreviewed drift. Old manifests, protocols, reports and calibrations unchanged.",
+  "native_preservation": {
+    "pid": 12589,
+    "state": "accepting",
+    "runtime_version": 468,
+    "policy_version": 2,
+    "cases": 132,
+    "model_rows": 173,
+    "tables_and_schema_exact": 124,
+    "private_files_exact": 395,
+    "restart": false,
+    "model_calls_added": 0
+  },
+  "dep07_carry_forward": {
+    "receipt": "web/src/software-review/evidence/dep07-local-2026-12-08.json",
+    "sha256": "ed1db338dad391b9d2c37b46198b37ae497f7251b71e1a48f17c0cac84920214",
+    "scope": "Exact previous Linux arm64 images only; offline smoke and 107/0/0 retained; selected OCR sources/runtime Python/deploy and six execution receipts rechecked; no new build or promotion."
+  },
+  "still_open": [
+    "Complete academically accepted source/admission seal",
+    "Permitted pools and extraction sample",
+    "Independent labels, reviewers/custody and development calibration",
+    "Exact served IFM/K2-Horizon-375B-A23B revision and finite execution authority",
+    "Formal failure-inclusive study results"
+  ],
+  "no_new_execution_authority": true
+}

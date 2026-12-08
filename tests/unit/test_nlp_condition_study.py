@@ -196,7 +196,7 @@ def test_symlink_to_missing_file_is_rejected(tmp_path):
     assert not target.exists()
 
 
-@pytest.mark.parametrize('dependency',['model_service/service.py','model_service/providers/openai_compatible.py','model_service/receipts.py','contracts/commercial.py'])
+@pytest.mark.parametrize('dependency',['model_service/service.py','model_service/providers/openai_compatible.py','model_service/receipts.py','contracts/commercial.py','contracts/agent_roles.json'])
 def test_model_adapter_and_native_dependency_changes_invalidate_freeze(monkeypatch,dependency):
     before=s.implementation();original=Path.read_bytes
     target=Path(__file__).parents[2]/'backend/src/saqr'/dependency
@@ -263,3 +263,30 @@ def test_non_list_conditions_remain_in_whole_offer_review_without_guessed_facts(
     out=s.score(d,r,g,v)
     assert 'Invented purchase commitment or supplier qualification' in out['gaps']
     assert not out['comparison_gate_met']
+
+
+
+def test_role_contract_change_rejects_frozen_capture(repository,tmp_path,monkeypatch):
+    d=inputs('test');g=gold_for(d);f=frozen(d,g)
+    r=capture(d,repository,tmp_path,freeze=f)
+    original=Path.read_bytes
+    target=Path(__file__).parents[2]/'backend/src/saqr/contracts/agent_roles.json'
+    def changed(path):
+        value=original(path)
+        return value+b'\n' if path==target else value
+    monkeypatch.setattr(Path,'read_bytes',changed)
+    with pytest.raises(ValueError,match='Frozen data, model or implementation changed'):
+        s.validate_freeze(f,s.validate_inputs(d),f['model_identity'])
+    with pytest.raises(ValueError,match='Capture implementation changed'):
+        s.checked_report(d,r)
+
+
+def test_missing_role_contract_blocks_implementation_identity(monkeypatch):
+    original=Path.read_bytes
+    target=Path(__file__).parents[2]/'backend/src/saqr/contracts/agent_roles.json'
+    def missing(path):
+        if path==target:raise FileNotFoundError('Missing role contract')
+        return original(path)
+    monkeypatch.setattr(Path,'read_bytes',missing)
+    with pytest.raises(FileNotFoundError,match='Missing role contract'):
+        s.implementation()

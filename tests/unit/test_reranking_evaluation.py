@@ -45,12 +45,18 @@ def test_paraphrase_or_exact_query_leakage_rejected(hybrid,repository,field):
     with pytest.raises(ValueError,match='leakage'):eval.validate(labels)
 
 
-def test_changed_code_invalidates_heldout_calibration(hybrid,repository,monkeypatch):
+def test_role_contract_change_invalidates_heldout_calibration(hybrid,repository,monkeypatch):
     case,labels=frozen(repository,hybrid);scorer=Scorer()
     report=eval.evaluate(repository.database.path,labels,scorer.manifest.model_dump(),case_id=case,actor=OWNER,scorer=scorer)
     calibration={k:report[k] for k in ('snapshot_hash','label_snapshot_hash','manifest_digest','primary_base','scoring_protocol')}
     assert len(calibration['scoring_protocol']['implementation_digest'])==64
-    labels['split']='test';monkeypatch.setattr(eval,'implementation_digest',lambda:'changed-code')
+    labels['split']='test'
+    original=Path.read_bytes
+    target=Path(__file__).parents[2]/'backend/src/saqr/contracts/agent_roles.json'
+    def changed(path):
+        value=original(path)
+        return value+b'\n' if path==target else value
+    monkeypatch.setattr(Path,'read_bytes',changed)
     with pytest.raises(ValueError,match='Freeze'):
         eval.evaluate(repository.database.path,labels,scorer.manifest.model_dump(),case_id=case,actor=OWNER,scorer=scorer,calibration=calibration)
 
@@ -108,3 +114,15 @@ def test_frozen_stage_cannot_publish_expired_deep_private_scores(hybrid,reposito
         with pytest.raises(PermissionError,match='eligibility expired'):
             stage.run('camera',docs,docs[:8],pool_count=1,fixture=True)
     assert scorer.calls
+
+
+
+def test_missing_role_contract_blocks_implementation_identity(monkeypatch):
+    original=Path.read_bytes
+    target=Path(__file__).parents[2]/'backend/src/saqr/contracts/agent_roles.json'
+    def missing(path):
+        if path==target:raise FileNotFoundError('Missing role contract')
+        return original(path)
+    monkeypatch.setattr(Path,'read_bytes',missing)
+    with pytest.raises(FileNotFoundError,match='Missing role contract'):
+        eval.implementation_digest()
