@@ -33,5 +33,5 @@ test('historical publication bundles remain sealed and the current loader opens 
   for(const item of [record.bundle,record.source_bundle])assert.equal(sha(read(item.path)),item.sha256);
   const loader=read('web/src/ai-project/assignment-view.js').toString();
   assert.doesNotMatch(loader,/publication-v3\.1-r3\/paginate\.js/);
-  assert.match(loader,/fall-2026-v0\.12-cover-r2-reader\/proposal\.html/);
+  assert.match(loader,/fall-2026-v0\.12-cover-r3-reader\/proposal\.html/);
 });

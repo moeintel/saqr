@@ -22,7 +22,7 @@ test('the current A4 reader and previous PDF stay independent of historical Mast
   const {workspace,catalog}=currentWorkspace();
   const idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
   assert.equal(idea.completeProposal.referenceVersion,'3.1');
-  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.12 · Cover r2 · 19 A4 pages/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.12 · Cover r3 · 19 A4 pages/);
   const current=workspace.render({section:'implementation'});
   const publication=JSON.parse(read('docs/exports/fall-2026-architecture-r1/EXPORT.json'));
   assert.equal(publication.publication_pdf.pages,26);
@@ -43,7 +43,7 @@ test('the current A4 reader and previous PDF stay independent of historical Mast
   assert.match(html,/Supplier Intelligence \(research and qualification\)/);
   assert.doesNotMatch(html,/Five bounded specialist agents|five specialist roles/);
   idea.completeProposal.referenceVersion='test-edition';
-  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.12 · Cover r2/);
+  assert.match(workspace.currentEditionLabel(),/^Fall 2026 Project Proposal v0\.12 · Cover r3/);
   assert.doesNotMatch(read('web/src/ai-project/index.html'),/Reference 2.8/);
 });
 

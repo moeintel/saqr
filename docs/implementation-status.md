@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Approved Cover r3 presentation · 9 December 2026
+
+The [Cover r3 record](exports/fall-2026-v0.12-cover-r3/READER.json) binds the approved preview: both displayed cover title blocks are removed; the shorter sourcing paragraph uses burgundy, 25 px text and four lines with 39 px leading. All eighteen non-cover pages, artwork, full names, canonical proposal, methods and prior editions remain preserved. Current Project Proposal and its shared AIP Assignment #2 reader use this edition through static page refresh. No PDF, service restart, case work or research result is included. The master remains 14 Done / 8 Remaining; all external gates remain open.
+
 ## Academic identity and cover presentation · 9 December 2026 review
 
 The separate [Cover r2](exports/fall-2026-v0.12-cover-r2/READER.json) candidate aligns the title, research subtitle and mission and expands the cover/first-page attribution to Mohammad Abu Jafar. The [ANLP submission identity successor](assessments/applied_nlp/submission-2026-12-09/SOURCE.json) adds the full student, professor and course names while preserving the scientific body and four main pages. ANLP Proposal returns to Assignments; ANLP Submission remains a direct tab. Prior editions/PDFs and all methods remain preserved. Final wording/design approval, PDF export and static publication have separate exact receipts; no restart, live-case work, research result or checklist closure follows. The master stays 14 Done / 8 Remaining.

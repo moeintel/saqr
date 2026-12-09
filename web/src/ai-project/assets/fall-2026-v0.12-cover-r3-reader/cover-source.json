@@ -1,0 +1,36 @@
+{
+  "status": "APPROVED cover presentation — 9 December 2026; publication checks recorded separately",
+  "edition": "v0.12 / Cover r3",
+  "student": "Mohammad Abu Jafar",
+  "canonical_record": "docs/exports/fall-2026-v0.12-cover-r3/READER.json",
+  "canonical_record_sha256": "f3113b89a638dfd4914ad615c4eee1c3ef9137cdc98e3e1215814953e2864692",
+  "canonical_manuscript": {
+    "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+    "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
+  },
+  "cover_sha256": "b0cb80e72c32e1ea2e01529289731ad316a639d318b5b78c897e0f42c7f0db6c",
+  "reader_sha256": "ef7459d4914bee42f0994d8a50b3464f2ed14bd4a99eaa557cd3b142d1aa651f",
+  "canonical_record_is_repo_source": true,
+  "no_new_backend_document_admission": true,
+  "previous_record": {
+    "commit": "4e7fd06bf4651693dad3d08b82d7818e8c6b9be7",
+    "record": "docs/exports/fall-2026-v0.12-cover-r2/READER.json",
+    "record_sha256": "03df4e334204cbbdf22e21ae1ab7da690521d8eeeb71e00bc3f8f62dacbc5363",
+    "reader_sha256": "09d2b2e318f60a743d17042b5c06cd400dc2ce80e04548a808b00ddbacf0786b",
+    "cover_sha256": "3c0fcaaf8011e01eb22f426946a025ecd44915cbd776498a4cb3908921c06736"
+  },
+  "approval_record": {
+    "approved_on": "2026-12-09",
+    "recorded_at_utc": "2026-12-09T17:49:31.520587+00:00",
+    "source": "Explicit user approval in this chat",
+    "answer": "approved, apply this cover to the main Project Proposal, run checks, then commit, push and merge. No server restart or live-case changes. Verify Desktop main and the running app match.",
+    "approved_preview_revision": 3,
+    "approved_cover_sha256": "b0cb80e72c32e1ea2e01529289731ad316a639d318b5b78c897e0f42c7f0db6c",
+    "design_approved": true,
+    "static_reload_only": true,
+    "git_promotion_authorized": true,
+    "pdf_export_authorized": false,
+    "restart_authorized": false,
+    "live_case_changes_authorized": false
+  }
+}
