@@ -53,7 +53,7 @@ test('both native readers load the clean A4 edition and preserve historical link
     vm.runInContext(source.slice(start,end).replaceAll('import.meta.url',"'http://saqr.local/assignment-view.js'"),context);
     await vm.runInContext(`activate('${proposal?'implementation':'assignment-2'}')`,context);
     assert.equal(host.dataset.pageCount,'');assert.equal(host.dataset.documentExtent,'10 sections · 7 architecture annexes');
-    assert.equal(requests[0],'http://saqr.local/assets/fall-2026-v0.12-cover-r1-reader/proposal.html');
+    assert.equal(requests[0],'http://saqr.local/assets/fall-2026-v0.12-cover-r2-reader/proposal.html');
     for(const link of links.slice(0,2)){assert.equal(link.href,'http://saqr.local'+exportUrl);assert.equal(link.textContent,'original text');}
     assert.equal(links[2].href,'http://saqr.local'+exportUrl);assert.equal(links[2].textContent,'original text');
     assert.equal(links[3].href,'#source-b001');assert.equal(links[4].href,'http://saqr.local/api/documentation/original.pdf');

@@ -13,7 +13,7 @@ const stored=JSON.parse(read('evaluations/nlp/results/development_results.json')
 const fixture=JSON.parse(read('evaluations/nlp/data/development_fixture.json'));
 const html=read('web/src/ai-project/assets/anlp-final-report-2026-12-08/report.html');
 const css=read('web/src/ai-project/assets/anlp-final-report-2026-12-08/publication.css');
-test('the report keeps four main pages and reports the exact authored-fixture evidence',()=>{
+test('the preserved 8 December report keeps its exact authored-fixture evidence',()=>{
   assert.deepEqual(report.pages.map(p=>p.kind),['main','main','main','main','references','appendix']);
   assert.equal(report.pages[0].html.includes('<h1>'+report.title+'</h1>'),true);
   assert.match(report.pages[0].html,/class="student">Abu Jafar/);
@@ -72,7 +72,7 @@ test('an unavailable static report rejects before touching a host or any case AP
     globalThis.fetch=async url=>{requests.push(String(url));return {ok:false};};
     await assert.rejects(mountAnlpFinalReport({}),/could not be opened/);
     assert.equal(requests.length,1);
-    assert.match(requests[0],/assets\/anlp-final-report-2026-12-08\/report\.html$/);
+    assert.match(requests[0],/assets\/anlp-submission-2026-12-09\/report\.html$/);
     assert.ok(!requests[0].includes('/api/'));
   }finally{globalThis.fetch=original;}
 });

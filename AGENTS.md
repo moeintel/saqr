@@ -30,7 +30,7 @@ Search `backend/src`, `web/src`, active configuration and current architecture f
 
 ## Naming and preserved authority
 
-Use **Abu Jafar**, **Prof. Manzoor** and **Prof. Artem** in current and future writing. Preserve locked sources, dated approvals and historical quotations exactly. Naming does not imply faculty approval.
+Use **Abu Jafar**, **Prof. Manzoor** and **Prof. Artem** in current and future writing. Preserve locked sources, dated approvals and historical quotations exactly. Student and academic author fields use the full identity **Mohammad Abu Jafar**. The Applied NLP submission title block uses the full course title **Applied Natural Language Processing** and professor name **Artem Shelmanov**. Existing short narrative references and historical records remain preserved. Naming does not imply faculty approval.
 
 The active editorial successor lock is `docs/governance/fall-2026-successor-v0.12/SOURCE_LOCK.json`, subject to its explicit adoption receipt. The original `docs/governance/fall-2026-final/SOURCE_LOCK.json` remains exact preserved authority for its frozen source and study design. Brand authority is `brand/BRAND_LOCK.json`. Original sources, older proposals, protocols, exports and locks remain exact. Preserve an approved source and its lock rather than rewriting history; a proposal revision needs separate approval.
 

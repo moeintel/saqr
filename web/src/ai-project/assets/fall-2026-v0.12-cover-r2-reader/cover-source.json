@@ -1,0 +1,40 @@
+{
+  "status": "APPROVED cover presentation and academic identity — 9 December 2026; native publication verified separately",
+  "edition": "v0.12 / Cover r2",
+  "student": "Mohammad Abu Jafar",
+  "canonical_record": "docs/exports/fall-2026-v0.12-cover-r2/READER.json",
+  "canonical_record_sha256": "03df4e334204cbbdf22e21ae1ab7da690521d8eeeb71e00bc3f8f62dacbc5363",
+  "canonical_manuscript": {
+    "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+    "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
+  },
+  "cover_sha256": "3c0fcaaf8011e01eb22f426946a025ecd44915cbd776498a4cb3908921c06736",
+  "reader_sha256": "09d2b2e318f60a743d17042b5c06cd400dc2ce80e04548a808b00ddbacf0786b",
+  "canonical_record_is_repo_source": true,
+  "no_new_backend_document_admission": true,
+  "previous_record": {
+    "commit": "d564a3e04a9408e1982cbfedafd291080b69ed1b",
+    "record": "docs/exports/fall-2026-v0.12-cover-r1/READER.json",
+    "record_sha256": "f997be72b837a26b89fb2f10e662daa752b991b702e3a0030e4a3e051b2329de",
+    "reader_sha256": "b167ae170dc12962af1b90e26fbe26e732de33688c9aae839a6fa598dad23cce",
+    "cover_sha256": "55ca5781c44e2d48863c63702c740ec1ffc557048ce6f29e92d3240de45077a3"
+  },
+  "approval_record": {
+    "approved_on": "2026-12-09",
+    "approved_at_utc": "2026-12-09T13:06:20.089172+00:00",
+    "approved_at_dubai": "2026-12-09T17:06:20.089281+04:00",
+    "source": "Explicit user approval in this chat",
+    "answer": "approved, apply the reviewed 34-path update, export the ANLP Submission PDF, run checks, then commit, push and merge. Keep live cases untouched, no server restart, and verify Desktop main, the running app and master ledger match.",
+    "design_approved": true,
+    "pdf_export_authorized": false,
+    "paper_sha256": "8351274aded62422a59381de522f2b784dbaf048a22c9875ea800c829e821381",
+    "source_patch_sha256": "6dc90ddf4e45970de90180e5e5c3d8c80b56d32436c730ef63f416f44b5debf5",
+    "source_paths": 33,
+    "total_paths_with_pdf": 34,
+    "static_reload_only": true,
+    "restart_authorized": false,
+    "live_case_changes_authorized": false,
+    "git_promotion_authorized": true,
+    "pdf_export_scope": "Cover r2 presentation only; ANLP PDF authorization recorded in its separate submission record"
+  }
+}
