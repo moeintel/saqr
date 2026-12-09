@@ -734,3 +734,7 @@ Project Proposal and AIP Assignment #2 share the v0.12 HTML A4 reader. It opens 
 ## Applied NLP submission and Cover r3 reader
 
 The direct ANLP Submission tab opens the additional final paper. Assignments contains ANLP Proposal and AIP Assignments #2 and #3. The submission identifies Mohammad Abu Jafar, Professor Artem Shelmanov and Applied Natural Language Processing. It contains four main pages plus references and an optional reproduction appendix; its submission guide is outside the printed paper. PDF export requires approval of the current wording/design and validates the fixed paper, links, fonts and page limit before enabling Download PDF. The separate Cover r3 reader updates the cover and first-page student attribution while preserving the v0.12 manuscript, all other 17 pages and previous editions. Existing read-only static serving loads both editions by page refresh; this addition grants no restart, study, model, supplier, sharing or deployment authority. Original readers, PDFs and locks stay preserved.
+
+## Current Project Proposal PDF · 9 December 2026
+
+Project Proposal and its shared AIP Assignment #2 reader use **Download proposal PDF** for the current 19-page v0.12 / Cover r3 file. The old 7 December ZIP stays linked in the documented history. Static page refresh loads the new link; no normal server restart or document API admission is required.

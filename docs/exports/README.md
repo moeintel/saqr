@@ -1,6 +1,10 @@
 # Preserved approved exports
 
-The current local app edition is [v0.10 / Architecture r1](../reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf), bound by its [source/export record](fall-2026-architecture-r1/EXPORT.json) and explicit approval. It uses the accepted page 8 diagram and preserves every other PDF page, the canonical manuscript and all earlier exports. No commit, deployment or academic acceptance is implied.
+The current Project Proposal download is the [19-page v0.12 / Cover r3 PDF](../../web/src/ai-project/assets/fall-2026-v0.12-cover-r3-pdf/Saqr_Project_Proposal_Mohammad_Abu_Jafar_v0.12_Cover_r3.pdf), bound to the current native reader by its [export record](fall-2026-v0.12-cover-r3/EXPORT.json). It preserves the approved cover, all proposal/annex pages, source text and document links. The current completion checklist remains in Professor Handoff; submission and faculty acceptance are unconfirmed.
+
+## Preserved v0.10 / Architecture r1 export
+
+The preserved earlier app PDF is [v0.10 / Architecture r1](../reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf), bound by its [source/export record](fall-2026-architecture-r1/EXPORT.json) and explicit approval. It uses the accepted page 8 diagram and preserves every other PDF page, the canonical manuscript and all earlier exports. No commit, deployment or academic acceptance is implied.
 
 The archived [original v0.10 proposal PDF](../reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10.pdf) and native reader are physical projections of the [adopted editorial source](../reference/fall-2026-successor-v0.10/proposal.txt). The [publication record](fall-2026-successor-v0.10/EXPORT.json) binds actual source, reader and PDF hashes and the explicit publication receipt. Preserved pre-adoption statements are historical; current projection notices and the receipt govern publication status. The [original 19-page locked PDF](../reference/fall-2026/saqr-fall-2026-final.pdf), its source lock and all prior URLs remain exact historical references. Publication does not establish faculty acceptance, independent research or operating authority.
 

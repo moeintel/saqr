@@ -19,7 +19,7 @@ This repository is the active source for Saqr code, configuration, tests, curren
 
 | Question | Authority |
 |---|---|
-| What is the current editorial/product proposal? | [approved v0.12 source](reference/fall-2026-successor-v0.12/proposal.txt), [successor source/approval lock](governance/fall-2026-successor-v0.12/SOURCE_LOCK.json); no v0.12 PDF; original locked PDF and frozen methods preserved |
+| What is the current editorial/product proposal? | [approved v0.12 source](reference/fall-2026-successor-v0.12/proposal.txt), [successor source/approval lock](governance/fall-2026-successor-v0.12/SOURCE_LOCK.json); [matching Cover r3 PDF/export record](exports/fall-2026-v0.12-cover-r3/EXPORT.json); original locked PDF and frozen methods preserved |
 | What updates its software and remaining-work statements? | [8 December selected checklist](reference/fall-2026-software-status-2026-12-08-res02-local/index.html), its adoption receipt and Software Review selector; 14 Done / 8 Remaining. Earlier PDF packages retain their dated content |
 | What does the current implementation do? | `backend/src/`, `web/src/`, migrations and active configuration; [architecture](architecture.md) explains them |
 | What has actually been measured? | [Implementation status](implementation-status.md), linked immutable/datable result records and test logs |

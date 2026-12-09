@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Current Project Proposal PDF · 9 December 2026
+
+The [current Cover r3 PDF export](exports/fall-2026-v0.12-cover-r3/EXPORT.json) binds all nineteen A4 pages to the approved native reader, including the complete nested architecture diagram. Exact browser page pixels, positioned selectable source text and all 27 document links are checked. The main proposal button and shared Assignment #2 reader download this file; the old ZIP, reader record, canonical manuscript and master remain exact. No restart, case work, research result or checklist closure is included; 14 Done / 8 Remaining is unchanged.
+
 ## Approved Cover r3 presentation · 9 December 2026
 
 The [Cover r3 record](exports/fall-2026-v0.12-cover-r3/READER.json) binds the approved preview: both displayed cover title blocks are removed; the shorter sourcing paragraph uses burgundy, 25 px text and four lines with 39 px leading. All eighteen non-cover pages, artwork, full names, canonical proposal, methods and prior editions remain preserved. Current Project Proposal and its shared AIP Assignment #2 reader use this edition through static page refresh. No PDF, service restart, case work or research result is included. The master remains 14 Done / 8 Remaining; all external gates remain open.

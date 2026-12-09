@@ -18,7 +18,7 @@ function currentWorkspace(){
   return {workspace:context.window.MAAI_PROJECT_WORKSPACE,catalog:context.window.MAAI_PROJECTS};
 }
 
-test('the current A4 reader and previous PDF stay independent of historical Master data',()=>{
+test('the current A4 reader and matching PDF stay independent of historical Master data',()=>{
   const {workspace,catalog}=currentWorkspace();
   const idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
   assert.equal(idea.completeProposal.referenceVersion,'3.1');
@@ -29,7 +29,7 @@ test('the current A4 reader and previous PDF stay independent of historical Mast
   const path=publication.publication_pdf.path;
   const url='/api/documentation/'+path;
   assert.ok(current.includes(`data-project-pdf="${url}"`));
-  assert.equal(workspace.assignmentDownload('implementation').href,'/api/documentation/docs/exports/fall-2026-status-2026-12-07-v3/saqr-proposal-and-current-status.zip');
+  assert.equal(workspace.assignmentDownload('implementation').href,'/src/ai-project/assets/fall-2026-v0.12-cover-r3-pdf/Saqr_Project_Proposal_Mohammad_Abu_Jafar_v0.12_Cover_r3.pdf');
   assert.equal(workspace.assignmentDownload('assignment-2').href,workspace.assignmentDownload('implementation').href);
   assert.match(current,/Source and previous editions[\s\S]*?Project Proposal v0\.12/);
   assert.doesNotMatch(current,/The current v3\.1 proposal/);

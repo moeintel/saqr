@@ -56,7 +56,7 @@
   const pdfFilename=file=>pdfDownloadNames[file.href]||file.filename;
   const implementationPdf={href:'/api/documentation/docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf',filename:'saqr-fall-2026-v0.10-architecture-r1.pdf',title:'Previous approved PDF · v0.10 / Architecture r1; the current v0.12 / Cover r1 reader is in Project Proposal'};
   const assignmentPdf={...implementationPdf,filename:'saqr-aip-assignment-2-v0.10-architecture-r1.pdf',title:'Previous approved AIP Assignment #2 PDF · v0.10 / Architecture r1'};
-  const proposalPackage={href:'/api/documentation/docs/exports/fall-2026-status-2026-12-07-v3/saqr-proposal-and-current-status.zip',filename:'saqr-proposal-and-current-status.zip',visibleLabel:'Previous PDF package',label:'Download previous approved PDF package',title:'Preserved v0.10 / Architecture r1 PDF with its dated 7 December companion; the current reader and checklist are in the app'};
+  const proposalPdf={href:'/src/ai-project/assets/fall-2026-v0.12-cover-r3-pdf/Saqr_Project_Proposal_Mohammad_Abu_Jafar_v0.12_Cover_r3.pdf',filename:'Saqr_Project_Proposal_Mohammad_Abu_Jafar_v0.12_Cover_r3.pdf',visibleLabel:'Download proposal PDF',label:'Download current Project Proposal PDF',title:'Current Project Proposal · v0.12 / Cover r3 · 19 A4 pages; the dated checklist remains in Professor Handoff'};
   const aixoraPdf={href:'/src/ai-project/assets/aixora/demand-capacity/AIXORA_Capstone_Proposal.pdf?v=20261108-cover-16',filename:'AIXORA_Capstone_Proposal.pdf',title:'Download AIXORA proposal PDF · Cover + 6 A4 pages'};
   const pendingDownloads=new WeakMap();
   const academicPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-academic-plan.pdf',filename:'autonomous-sourcing-academic-plan.pdf'};
@@ -71,7 +71,7 @@
   }).join('');
   const project = () => P.ideas.find(i => i.slug === P.projectFocus.id && i.collection === 'current');
   function assignmentDownload(section) {
-    if(section==='implementation'||section==='assignment-2')return {...proposalPackage};
+    if(section==='implementation'||section==='assignment-2')return {...proposalPdf};
     if(['assignment-3','software-review','refactor-journey','professor-handoff','anlp-final-report'].includes(section))return null;
     if (section !== 'nlp-proposal' && !assignmentTabs.has(section)) return null;
     const file = section === 'assignment-2'
