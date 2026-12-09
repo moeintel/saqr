@@ -2,10 +2,10 @@
   const P = window.MAAI_PROJECTS;
   const tracks = ['nlp', 'production', 'capstone'];
   const facultyNames = {nlp:'Professor Artem Shelmanov',production:'Professor Manzoor Khan'};
-  const tabs = [['implementation','01','Project Proposal'],['nlp-proposal','02','ANLP Assignment #1'],['anlp-final-report','11','ANLP Final Report'],['appendix','03','Supporting'],['agents','04',"SAQR's Agents"],['course-map','05','Course map'],['software-review','08','Software Review'],['refactor-journey','10','Refactor Journey'],['professor-handoff','09','Professor Handoff'],['assignment-2','06','AIP Assignment #2'],['assignment-3','07','AIP Assignment #3']];
+  const tabs = [['implementation','01','Project Proposal'],['nlp-proposal','02','ANLP Proposal'],['anlp-final-report','11','ANLP Report'],['appendix','03','Supporting'],['agents','04',"SAQR's Agents"],['course-map','05','Course map'],['software-review','08','Software Review'],['refactor-journey','10','Refactor Journey'],['professor-handoff','09','Professor Handoff'],['assignment-2','06','AIP Assignment #2'],['assignment-3','07','AIP Assignment #3']];
   const assignment3Index = '/api/documentation/docs/assessments/ai_in_production/assignment-3/index.html';
-  const railOrder = ['implementation','agents','course-map','software-review','refactor-journey','professor-handoff','nlp-proposal','anlp-final-report','assignment-2','assignment-3'];
-  const assignmentTabs = new Set(['nlp-proposal','anlp-final-report','assignment-2','assignment-3']);
+  const railOrder = ['implementation','nlp-proposal','anlp-final-report','agents','course-map','software-review','refactor-journey','professor-handoff','assignment-2','assignment-3'];
+  const assignmentTabs = new Set(['assignment-2','assignment-3']);
   const sections = ['software-review', 'refactor-journey', 'professor-handoff', 'inference-autopilot', 'capstone-final-slides', 'assignment-3', 'assignment-2', 'agents', 'course-map', 'appendix', 'proposal', 'academic', 'presentation', 'implementation', 'blueprint', 'production-proposal', 'nlp-proposal', 'anlp-final-report', 'versions', 'requirements', 'overview', ...tracks];
   const sectionId = section => section === 'overview' ? 'proposal' : sections.includes(section) ? section : 'implementation';
   const panelId = section => ['blueprint','proposal','overview'].includes(section) ? 'implementation' : ['inference-autopilot','capstone-final-slides','assignment-3','assignment-2','agents','course-map','software-review','refactor-journey','professor-handoff','appendix','presentation','implementation','production-proposal','nlp-proposal', 'anlp-final-report'].includes(section) ? section : tracks.includes(section) || ['academic','versions','requirements'].includes(section) ? 'academic' : 'implementation';
@@ -23,7 +23,7 @@
     if(panel==='professor-handoff')return 'Professor Handoff · Source package, installation and demonstration';
     if(panel==='implementation')return 'AI in Production · Fall 2026 Final Proposal · Submission unconfirmed';
     if(panel==='anlp-final-report')return 'ANLP Final Report · 4-page main report, references and appendix · Submission unconfirmed';
-    if(panel==='nlp-proposal')return 'ANLP Assignment #1 · NLP study within Saqr · Submission unconfirmed';
+    if(panel==='nlp-proposal')return 'ANLP Proposal · Assignment #1 · NLP study within Saqr · Submission unconfirmed';
     if(panel==='production-proposal')return 'Historical AI in Production course companion';
     if(panel==='academic')return 'Academic plan · Earlier supporting material';
     if(panel==='appendix')return 'Supporting · Earlier appendix and planning material';
@@ -73,7 +73,7 @@
   function assignmentDownload(section) {
     if(section==='implementation'||section==='assignment-2')return {...proposalPackage};
     if(['assignment-3','software-review','refactor-journey','professor-handoff','anlp-final-report'].includes(section))return null;
-    if (!assignmentTabs.has(section)) return null;
+    if (section !== 'nlp-proposal' && !assignmentTabs.has(section)) return null;
     const file = section === 'assignment-2'
       ? assignmentPdf
       : project()?.proposalDownloads.find(item => item.track === 'nlp');
@@ -807,8 +807,8 @@
       <section class="sourcing-panel sourcing-presentation-panel" role="tabpanel" id="sourcing-panel-presentation" aria-label="Sourcing presentation" tabindex="0" data-sourcing-panel="presentation" ${active==='presentation'?'':'hidden'}><div data-sourcing-deck></div></section>
       <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-implementation" aria-labelledby="sourcing-tab-implementation" tabindex="0" data-sourcing-panel="implementation" ${active==='implementation'?'':'hidden'}>${window.MAAI_PROJECT_PRESENTATION.completeProposal(i,{inlineDocument:true})}${i.completeProposal.format==='approved-master-v2'?'':`<section data-record-section class="sourcing-study sourcing-references"><h3 class="record-section-heading">Supporting research references </h3><p>These sources inform the supporting study. They do not establish novelty or measured advantage.</p><ul>${i.sources.map(s=>`<li><a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join('')}</ul></section>`}</section>
       <section class="sourcing-panel production-proposal-panel" role="tabpanel" id="sourcing-panel-production-proposal" ${supportingLabel('Historical AI in Production course companion')} tabindex="0" data-sourcing-panel="production-proposal" ${active==='production-proposal'?'':'hidden'}>${supportingNavigation('production-proposal')}${productionDocument()}</section>
-      <section class="sourcing-panel nlp-proposal-panel" role="${tileRail ? 'region' : 'tabpanel'}" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
-      <section class="sourcing-panel project-document-panel" role="${tileRail ? 'region' : 'tabpanel'}" id="sourcing-panel-anlp-final-report" aria-labelledby="sourcing-tab-anlp-final-report" tabindex="0" data-sourcing-panel="anlp-final-report" ${active==='anlp-final-report'?'':'hidden'}><div data-project-anlp-final-report></div></section>
+      <section class="sourcing-panel nlp-proposal-panel" role="tabpanel" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
+      <section class="sourcing-panel project-document-panel" role="tabpanel" id="sourcing-panel-anlp-final-report" aria-labelledby="sourcing-tab-anlp-final-report" tabindex="0" data-sourcing-panel="anlp-final-report" ${active==='anlp-final-report'?'':'hidden'}><div data-project-anlp-final-report></div></section>
       <section class="sourcing-panel project-document-panel" role="tabpanel" id="sourcing-panel-software-review" aria-labelledby="sourcing-tab-software-review" tabindex="0" data-sourcing-panel="software-review" ${active==='software-review'?'':'hidden'}><div data-project-software-review></div></section>
       <section class="sourcing-panel project-document-panel" role="tabpanel" id="sourcing-panel-refactor-journey" aria-labelledby="sourcing-tab-refactor-journey" tabindex="0" data-sourcing-panel="refactor-journey" ${active==='refactor-journey'?'':'hidden'}><div data-project-refactor-journey></div></section>
       <section class="sourcing-panel project-document-panel" role="tabpanel" id="sourcing-panel-professor-handoff" aria-labelledby="sourcing-tab-professor-handoff" tabindex="0" data-sourcing-panel="professor-handoff" ${active==='professor-handoff'?'':'hidden'}><div data-project-professor-handoff></div></section>

@@ -53,3 +53,13 @@ test('unavailable or corrupt browser storage retains a usable default and report
   assert.deepEqual(loadTileOrder(ids,undefined),ids);
   assert.equal(saveTileOrder(ids,undefined),false);
 });
+
+test('promoting ANLP keeps saved relative choices and leaves only AIP items in the assignment group',()=>{
+  const defaults=['implementation','nlp-proposal','anlp-final-report','agents','course-map','software-review','refactor-journey','professor-handoff','assignment-2','assignment-3'];
+  const saved=Object.freeze(['assignment-3','agents','implementation','course-map','software-review','refactor-journey','professor-handoff','nlp-proposal','anlp-final-report','assignment-2']);
+  const result=normalizeTileOrder(saved,defaults,['assignment-2','assignment-3']);
+  assert.deepEqual(result.slice(0,8),saved.filter(id=>!id.startsWith('assignment-')));
+  assert.deepEqual(result.slice(8),['assignment-3','assignment-2']);
+  assert.equal(new Set(result).size,10);
+  assert.equal(saved[0],'assignment-3');
+});
