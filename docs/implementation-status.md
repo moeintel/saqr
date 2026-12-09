@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Academic identity and cover presentation · 9 December 2026 review
+
+The separate [Cover r2](exports/fall-2026-v0.12-cover-r2/READER.json) candidate aligns the title, research subtitle and mission and expands the cover/first-page attribution to Mohammad Abu Jafar. The [ANLP submission identity successor](assessments/applied_nlp/submission-2026-12-09/SOURCE.json) adds the full student, professor and course names while preserving the scientific body and four main pages. ANLP Proposal returns to Assignments; ANLP Submission remains a direct tab. Prior editions/PDFs and all methods remain preserved. Final wording/design approval, PDF export and static publication have separate exact receipts; no restart, live-case work, research result or checklist closure follows. The master stays 14 Done / 8 Remaining.
+
 ## Applied NLP final report and Cover r1 · prepared source review, 8 December 2026
 
 The separate [ANLP final report](assessments/applied_nlp/final-report-2026-12-08/SOURCE.json) presents only verified historical authored-fixture evidence in the supplied four-page format. The adopted R6 data/reviewer/model-revision/held-out gates remain open. [Cover r1](exports/fall-2026-v0.12-cover-r1/READER.json) restores the earlier sourcing mission with the buyer-mandate qualification, aligned title/paragraph and full faculty names; all 18 non-cover pages, seven figures, canonical manuscript, frozen methods and previous editions remain exact. These are documentation/reading successors, not independent results or checklist closure. Actual adoption, PDF export and normal page-refresh checks require their bounded receipts; the master remains 14 Done / 8 Remaining.

@@ -1,0 +1,258 @@
+{
+  "status": "APPROVED cover presentation and academic identity — 9 December 2026; native publication verified separately",
+  "edition": "v0.12 / Cover r2",
+  "scope": "Cover typography, restored formal research subtitle and full student identity; the first-page quote attribution uses the full name. All remaining 17 non-cover pages and canonical manuscript are exact.",
+  "wording_source": {
+    "path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+    "sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de"
+  },
+  "inherited_source_blocks": {
+    "record": "docs/exports/fall-2026-v0.12/READER.json",
+    "sha256": "b8de7251ba712996d7607e8ad2b6e7594aa31ee802e1e2366949e0ba7e9e096b",
+    "count": 343,
+    "unchanged": true
+  },
+  "native_reader": {
+    "path": "web/src/ai-project/assets/fall-2026-v0.12-cover-r2-reader/proposal.html",
+    "sha256": "09d2b2e318f60a743d17042b5c06cd400dc2ce80e04548a808b00ddbacf0786b",
+    "mode": "a4",
+    "pages": 19,
+    "proposal_pages": 12,
+    "annexes": 7
+  },
+  "cover": {
+    "path": "web/src/ai-project/assets/fall-2026-v0.12-cover-r2-reader/cover.svg",
+    "sha256": "3c0fcaaf8011e01eb22f426946a025ecd44915cbd776498a4cb3908921c06736",
+    "previous_cover": "web/src/ai-project/assets/fall-2026-v0.12-cover-r1-reader/cover.svg",
+    "previous_sha256": "55ca5781c44e2d48863c63702c740ec1ffc557048ce6f29e92d3240de45077a3",
+    "recovered_paragraph_source": "web/src/ai-project/assets/fall-2026-approved-reader/cover.svg",
+    "recovered_source_sha256": "ff9378a7b4643b6956821365afb9905dd13b0e1c633d8925269c467181419968",
+    "recovered_paragraph": "AI that researches markets, engages suppliers autonomously, gathers and compares commercial offers, and builds reusable supplier and pricing knowledge, with the aim of reducing sourcing costs, shortening purchasing cycles, improving negotiation leverage, and strengthening commercial decisions.",
+    "proposed_paragraph": "AI that researches markets, engages suppliers autonomously within the buyer’s mandate, gathers and compares commercial offers, and builds reusable supplier and pricing knowledge, with the aim of reducing sourcing costs, shortening purchasing cycles, improving negotiation leverage, and strengthening commercial decisions.",
+    "only_wording_addition": "within the buyer’s mandate",
+    "product_title_words_unchanged": true,
+    "full_names": [
+      "Prof. Artem Shelmanov",
+      "Prof. Manzoor Ahmed Khan"
+    ],
+    "official_name_sources": [
+      "https://mbzuai.ac.ae/academics/faculty-directory/artem-shelmanov",
+      "https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan"
+    ],
+    "photo_logo_icon_and_embedded_font_bytes_preserved": true,
+    "heading_font": "Original Arial/Helvetica sans-serif stack, 39px bold; shared left edge x59",
+    "student": "Mohammad Abu Jafar",
+    "research_subtitle": "Autonomous Supply Market Research and Commercial Sourcing",
+    "layout": {
+      "title_baselines": [
+        712,
+        758
+      ],
+      "subtitle_baselines": [
+        809,
+        835
+      ],
+      "paragraph_baselines": [
+        890,
+        915,
+        940,
+        965,
+        990,
+        1015,
+        1040
+      ],
+      "paragraph_font_px": 19.5,
+      "paragraph_leading_px": 25,
+      "common_left_edge": 59
+    }
+  },
+  "stylesheet": {
+    "path": "web/src/ai-project/assets/fall-2026-v0.12-cover-r2-reader/publication.css",
+    "sha256": "45b635126dfda0aac30ce3ae0a46936f65f75ee9dc2fba01afb40982e66c4f5e",
+    "inherits_exact": "web/src/ai-project/assets/fall-2026-v0.12-cover-r1-reader/publication.css",
+    "inherited_sha256": "45b635126dfda0aac30ce3ae0a46936f65f75ee9dc2fba01afb40982e66c4f5e"
+  },
+  "non_cover_pages": [
+    {
+      "id": "page-1",
+      "sha256": "4876cbeac11e1308206fd6f9dc550b22f4140ad36e337d1f1c8dcfffb9b742fa",
+      "exact": false,
+      "identity_only_change": "Quote attribution expanded to full student name; quotation and remaining content exact."
+    },
+    {
+      "id": "page-2",
+      "sha256": "37faf43d959e748ec08cad3e76b81ea4b13141089a143e8a2129eb404218cd02",
+      "exact": true
+    },
+    {
+      "id": "page-3",
+      "sha256": "81a98814b69254a6d78ec2bbeaf244df90eb678c3afe254cbfc343ebd5347b8a",
+      "exact": true
+    },
+    {
+      "id": "page-4",
+      "sha256": "588f8c1d14b1823eaca9c4b6b01f26435033e5f674a44d9343bed2dc4ff7a56f",
+      "exact": true
+    },
+    {
+      "id": "page-5",
+      "sha256": "24defc1ac77eb418cdd19751e835141bdfe4a64e56fd862a3ae17b4da7861fe2",
+      "exact": true
+    },
+    {
+      "id": "page-6",
+      "sha256": "5ae3cb62683c6386bf2ec498c3d8c63c26b365e2fd572b042b7f81acab5ac8d8",
+      "exact": true
+    },
+    {
+      "id": "page-7",
+      "sha256": "eabe25cdf58e559ff50016f967387cc37285bf1eebee445ecb6dae455378bd3b",
+      "exact": true
+    },
+    {
+      "id": "page-8",
+      "sha256": "ff5787f32de63292497936791a6c41f31c43e1db8cf6cc066926b2f96ab28234",
+      "exact": true
+    },
+    {
+      "id": "page-9",
+      "sha256": "7bd989032d9312d5964f0fae6b8f86e48b7382242b7ae1c587375ca27e1ed42c",
+      "exact": true
+    },
+    {
+      "id": "page-10",
+      "sha256": "277dbc85ef60d73ba70e0b7c673aa3fd7f18a6c8c37a98ab2c5ce31a18758bd6",
+      "exact": true
+    },
+    {
+      "id": "page-11",
+      "sha256": "0b03e75de42f0d8ce7a4d9a0e2ee069b83ff0cbef2072042f52e6df6d2478733",
+      "exact": true
+    },
+    {
+      "id": "annex-1",
+      "sha256": "caedb477c1d4d84f2ebcba6db6b6e155028e8ab164ec8953b8a6496bfe8bede7",
+      "exact": true
+    },
+    {
+      "id": "annex-2",
+      "sha256": "87a7a48b8957a9e2a0f83491727783f9b34f3cc24af7bea9f306ccf8e69cabb9",
+      "exact": true
+    },
+    {
+      "id": "annex-3",
+      "sha256": "4cc46e8c9b286b7a6841faaaf05e0527d05d4d5d2022d412c8c6cd56c49c56b1",
+      "exact": true
+    },
+    {
+      "id": "annex-4",
+      "sha256": "1fb451b35cad2b2f7d08ab35d2b99a8c156fa98b5305c517b5c5a7ff2d607505",
+      "exact": true
+    },
+    {
+      "id": "annex-5",
+      "sha256": "eb9387dff2a14ae0188d3cc12e0e74a0045da0ec5c39a1e1609c9589742b0863",
+      "exact": true
+    },
+    {
+      "id": "annex-6",
+      "sha256": "e15e6947ee8b38d6a9a809e4cd471200822108aef0ba0ce10b14dc26ce226efc",
+      "exact": true
+    },
+    {
+      "id": "annex-7",
+      "sha256": "1ecf04c5c146a6f8ac40c11888a437f7090fcc77242872bfe50ffbeda872bd26",
+      "exact": true
+    }
+  ],
+  "architecture": {
+    "source_reader": "web/src/ai-project/assets/fall-2026-v0.11-reader/proposal.html",
+    "figure_sha256": "839f7e2307cef7d3997646d6df950e9da6469a8c020677ed0c748aac3aa70168",
+    "markup_preserved": true,
+    "proportional_A4_fit": 0.965
+  },
+  "retained_annex_figures": [
+    {
+      "sha256": "af73d2d6c58a35ef0eda5f7396e86240b495713282cb1598a2b9b8505f3345be"
+    },
+    {
+      "sha256": "764ed275d533c84ff7cedeec96cdd4fb1a007bbb222e5c84acdcb632f02fd83b"
+    },
+    {
+      "sha256": "5a9f1db6fee5858d3c26740b60b02305d6d2ce7934b872ea91ca02f5df6a932c"
+    },
+    {
+      "sha256": "0db8caec1c981eb68e541922368af59b49768a654da31697166f1f084900268a"
+    },
+    {
+      "sha256": "8c2aaf1a4bddc4768cb4955bf694306418d678edc6735f083e93caed3238b4d6"
+    },
+    {
+      "sha256": "233c22aed9e610e116dba4ccd5f1bba03583af6de019fb77b19d53b186e56ae2"
+    }
+  ],
+  "preserved_methods": [
+    {
+      "section": "Applied NLP methods",
+      "exact": true,
+      "sha256": "aa121274b7db42f7c059d11efd247aed39946fb28f566330d8ee2bd201678a3c"
+    },
+    {
+      "section": "Production methods",
+      "exact": true,
+      "sha256": "40b00f1e5c885b393c0b40cafc0bc5b0081ff83a0e75e24c3dac0f4e16bd1cc3"
+    },
+    {
+      "section": "Targets",
+      "exact": true,
+      "sha256": "cdcf00f6dee5f4beb752681919ad628ec2a3ca113be1c301cacde8ee184e92fc"
+    },
+    {
+      "section": "Budget and delivery plan",
+      "exact": true,
+      "sha256": "964c37922146ea1b3da896891fd881f68c585b4ec5165d2cc93d844101a46e2b"
+    }
+  ],
+  "pdf_generated": false,
+  "normal_restart_required": false,
+  "canonical_manuscript_lock_rewritten": false,
+  "previous_readers_locks_and_exports_unchanged": true,
+  "faculty_acceptance_implied": false,
+  "static_metadata": "web/src/ai-project/assets/fall-2026-v0.12-cover-r2-reader/cover-source.json",
+  "predecessor": {
+    "commit": "d564a3e04a9408e1982cbfedafd291080b69ed1b",
+    "record": "docs/exports/fall-2026-v0.12-cover-r1/READER.json",
+    "record_sha256": "f997be72b837a26b89fb2f10e662daa752b991b702e3a0030e4a3e051b2329de",
+    "reader_sha256": "b167ae170dc12962af1b90e26fbe26e732de33688c9aae839a6fa598dad23cce",
+    "cover_sha256": "55ca5781c44e2d48863c63702c740ec1ffc557048ce6f29e92d3240de45077a3"
+  },
+  "identity_display_override": {
+    "canonical_short_name": "Abu Jafar",
+    "display_name": "Mohammad Abu Jafar",
+    "locations": [
+      "cover SVG student field",
+      "cover accessible label",
+      "first-page quote attribution"
+    ],
+    "quote_text_changed": false,
+    "canonical_manuscript_changed": false
+  },
+  "approval_record": {
+    "approved_on": "2026-12-09",
+    "approved_at_utc": "2026-12-09T13:06:20.089172+00:00",
+    "approved_at_dubai": "2026-12-09T17:06:20.089281+04:00",
+    "source": "Explicit user approval in this chat",
+    "answer": "approved, apply the reviewed 34-path update, export the ANLP Submission PDF, run checks, then commit, push and merge. Keep live cases untouched, no server restart, and verify Desktop main, the running app and master ledger match.",
+    "design_approved": true,
+    "pdf_export_authorized": false,
+    "paper_sha256": "8351274aded62422a59381de522f2b784dbaf048a22c9875ea800c829e821381",
+    "source_patch_sha256": "6dc90ddf4e45970de90180e5e5c3d8c80b56d32436c730ef63f416f44b5debf5",
+    "source_paths": 33,
+    "total_paths_with_pdf": 34,
+    "static_reload_only": true,
+    "restart_authorized": false,
+    "live_case_changes_authorized": false,
+    "git_promotion_authorized": true,
+    "pdf_export_scope": "Cover r2 presentation only; ANLP PDF authorization recorded in its separate submission record"
+  }
+}

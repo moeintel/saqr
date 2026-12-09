@@ -12,7 +12,7 @@ const read=name=>readFileSync(new URL(name,root),'utf8');
 const map=JSON.parse(read('docs/course-map/2026-10-24/map.json'));
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 
-test('ANLP proposal and report are direct project tabs while AIP assignments retain their menu',()=>{
+test('ANLP Submission is a direct tab and the proposal is under Assignments',()=>{
  const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
  const workspace=context.window.MAAI_PROJECT_WORKSPACE;
@@ -23,20 +23,20 @@ test('ANLP proposal and report are direct project tabs while AIP assignments ret
   assert.match(rail,/role="tablist"[^>]*aria-orientation="horizontal"/);
   const railTiles=[...rail.matchAll(/data-sourcing-tab="([^"]+)"[^>]*><span>(\d+)<\/span>/g)];
   assert.deepEqual(railTiles.map(([,id,number])=>[id,number]),[
-   ['implementation','01'],['nlp-proposal','02'],['anlp-final-report','03'],['agents','04'],['course-map','05'],['software-review','06'],['refactor-journey','07'],['professor-handoff','08'],
+   ['implementation','01'],['anlp-final-report','02'],['agents','03'],['course-map','04'],['software-review','05'],['refactor-journey','06'],['professor-handoff','07'],
   ]);
   const dropdown=rail.match(/<details class="project-assignments"[^>]*>([\s\S]+?)<\/details>/)[1];
   const assignmentChoices=[...dropdown.matchAll(/data-sourcing-tab="([^"]+)"[^>]*data-assignment-tile/g)];
-  assert.deepEqual(assignmentChoices.map(([,id])=>id),['assignment-2','assignment-3']);
+  assert.deepEqual(assignmentChoices.map(([,id])=>id),['nlp-proposal','assignment-2','assignment-3']);
   assert.match(rail, /<strong>ANLP Proposal<\/strong>/);
-  assert.match(rail, /<strong>ANLP Report<\/strong>/);
-  assert.equal(dropdown.includes('aria-current="page"'), ['assignment-2','assignment-3'].includes(section));
+  assert.match(rail, /<strong>ANLP Submission<\/strong>/);
+  assert.equal(dropdown.includes('aria-current="page"'), ['nlp-proposal','assignment-2','assignment-3'].includes(section));
   if(section==='appendix'){
    assert.match(native,/id="sourcing-panel-appendix" aria-label="Supporting Appendix"/);
    assert.doesNotMatch(rail,/aria-selected="true"/);
    assert.match(rail,/id="sourcing-tab-implementation"[^>]*tabindex="0"/);
-  }else if(['assignment-2','assignment-3'].includes(section)){
-   const label=section==='assignment-2'?'AIP Assignment #2':'AIP Assignment #3';
+  }else if(['nlp-proposal','assignment-2','assignment-3'].includes(section)){
+   const label=section==='nlp-proposal'?'ANLP Proposal':section==='assignment-2'?'AIP Assignment #2':'AIP Assignment #3';
    assert.match(dropdown,new RegExp('data-assignment-label>'+label+'<'));
    assert.match(dropdown,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-current="page"'));
    assert.match(native,new RegExp('role="region" id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
@@ -44,7 +44,7 @@ test('ANLP proposal and report are direct project tabs while AIP assignments ret
   }else{
    assert.match(dropdown,/data-assignment-label>Assignments</);
    assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
-   if(['nlp-proposal','anlp-final-report'].includes(section))assert.match(native,new RegExp('role="tabpanel" id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
+   if(section==='anlp-final-report')assert.match(native,new RegExp('role="tabpanel" id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
   }
   assert.doesNotMatch(native,/<header class="sourcing-header"|data-project-(?:pdf|ppt)=|data-shared-navigation|data-implementation-navigation/);
   assert.match(native,/id="sourcing-panel-agents"[^>]*><div data-project-agent-guide>/);

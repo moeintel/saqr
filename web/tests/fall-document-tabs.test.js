@@ -58,26 +58,26 @@ test('both native peers are real labelled panels while old assignments and sourc
     assert.equal(workspace.sectionId(section),section);
     const html=workspace.render({standalone:true,section,tileRail:true});
     const rail=html.match(/<aside class="project-tile-rail">([\s\S]+?)<\/aside>/)[1];
-    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','nlp-proposal','anlp-final-report','agents','course-map','software-review','refactor-journey','professor-handoff']);
+    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','anlp-final-report','agents','course-map','software-review','refactor-journey','professor-handoff']);
     assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*aria-labelledby="sourcing-tab-'+section+'"[^>]*(?<! hidden)>'));
     assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
-    for(const id of ['assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));
+    for(const id of ['nlp-proposal','assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));
     assert.equal(workspace.assignmentDownload(section),null);
   }
   for(const id of ['implementation','agents','course-map','nlp-proposal','assignment-2','assignment-3','academic','production-proposal','inference-autopilot'])assert.equal(workspace.sectionId(id),id);
 });
 
-test('the keyboard tab handler reaches both ANLP tabs, wraps, and retains Home/End',()=>{
+test('the keyboard tab handler reaches ANLP Submission, wraps, and retains Home/End',()=>{
   const source=read('web/src/ai-project/project-workspace.js');
   const start=source.indexOf("    tabEvents.addEventListener('keydown',event=>{");
   const end=source.indexOf("    tabEvents.addEventListener('click'",start);
-  const ids=['implementation','nlp-proposal','anlp-final-report','agents','course-map','software-review','refactor-journey','professor-handoff'],selected=[];let handler;
+  const ids=['implementation','anlp-final-report','agents','course-map','software-review','refactor-journey','professor-handoff'],selected=[];let handler;
   const list={getAttribute:()=> 'horizontal',querySelectorAll:()=>ids.map(id=>({dataset:{sourcingTab:id}}))};
   const context=vm.createContext({tabEvents:{addEventListener:(type,fn)=>{handler=fn;}},select:id=>selected.push(id)});
   vm.runInContext(source.slice(start,end),context);
   function key(id,value){let prevented=false;const tab={dataset:{sourcingTab:id},closest:()=>list};handler({key:value,target:{closest:()=>tab},preventDefault:()=>{prevented=true;}});return prevented;}
-  assert.ok(key('implementation','ArrowRight'));assert.ok(key('nlp-proposal','ArrowRight'));assert.ok(key('anlp-final-report','ArrowLeft'));assert.ok(key('professor-handoff','ArrowRight'));assert.ok(key('implementation','ArrowLeft'));assert.ok(key('professor-handoff','Home'));assert.ok(key('implementation','End'));
-  assert.deepEqual(selected,['nlp-proposal','anlp-final-report','nlp-proposal','implementation','professor-handoff','implementation','professor-handoff']);
+  assert.ok(key('implementation','ArrowRight'));assert.ok(key('anlp-final-report','ArrowLeft'));assert.ok(key('professor-handoff','ArrowRight'));assert.ok(key('implementation','ArrowLeft'));assert.ok(key('professor-handoff','Home'));assert.ok(key('implementation','End'));
+  assert.deepEqual(selected,['anlp-final-report','implementation','implementation','professor-handoff','implementation','professor-handoff']);
   assert.equal(key('agents','Enter'),false);
 });
 
