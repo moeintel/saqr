@@ -10,7 +10,7 @@
 
 ## Local project routing
 
-On Moe's current host, the approved primary Saqr source folder is `/Users/moe/.codex/worktrees/saqr-submission-active-main-2026-12-03`. The Desktop folder `/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr` is a preserved recovery checkout, not the source for current work. These paths are routing locators, not proof of live state or permanent commit pins; verify the normal process every time. On another host, verify that host's checkout and report any live-verification limit instead of assuming these paths exist.
+On Moe's current host, the approved primary Saqr source folder is `/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr`, kept on verified published `main`. The previous checkout `/Users/moe/.codex/worktrees/saqr-submission-active-main-2026-12-03` is retained as secondary recovery. Use it for current work only if a separately approved rollback makes it the verified running source. Keep the existing Saqr project, with Desktop as its primary folder and the previous checkout as secondary recovery. These paths and branch names are routing locators, not proof of live state or permanent commit pins; verify the normal process every time. Preserve the Desktop `.git` directory, all recovery source checkpoints and the existing private workspace. On another host, verify that host's checkout and report any live-verification limit instead of assuming these paths exist.
 
 ## Read current sources first
 
