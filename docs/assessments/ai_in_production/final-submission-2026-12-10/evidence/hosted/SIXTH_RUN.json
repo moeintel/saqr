@@ -1,0 +1,89 @@
+{
+  "run_id": 48576628391,
+  "run_url": "https://github.com/moeintel/saqr/actions/runs/48576628391",
+  "job_id": 149258796270,
+  "source_commit": "3d9bcb662a7f6d5585273e6ba69ed003469719e1",
+  "workflow_sha256": "94827da51040c39da93589542f8a96891ae12c258aa5ee7b2b7b3004adb22205",
+  "conclusion": "success",
+  "syntax": "passed",
+  "frontend": {
+    "passed": 1645,
+    "failed": 0
+  },
+  "static_build": "passed",
+  "verification_image_build": "passed",
+  "test_environment_build": "passed",
+  "required_predecessor_archive": "passed",
+  "collection_preflight": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "backend": {
+    "passed": 5668,
+    "failed": 0,
+    "skipped": 2,
+    "errors": 0,
+    "collected": 5670
+  },
+  "backend_test_execution_started": true,
+  "full_backend_completed": true,
+  "artifact_id": 16424042531,
+  "artifact_zip_sha256": "f008bcf1129db73cd6cc49e199429cd46942fb28d22b87d69dac25feafb55c18",
+  "artifact_created_at_UTC": "2026-12-10T16:01:54Z",
+  "artifact_expires_at_UTC": "2026-12-17T16:01:54Z",
+  "files": [
+    {
+      "path": "backend-tests.log",
+      "bytes": 7534,
+      "sha256": "e9e95044c536e951f2a2d36c27b7702cc14168041c204155e1ec137ba411592f"
+    },
+    {
+      "path": "backend.xml",
+      "bytes": 983107,
+      "sha256": "5455cfee1da99e7486cf93190e6c733911f608725e49d6801edd3a22c9fbd44f"
+    },
+    {
+      "path": "collection-preflight.log",
+      "bytes": 835,
+      "sha256": "907a3af70eb3b131057ce08879477bd4bc54014452a513e7a0289878313702c5"
+    },
+    {
+      "path": "collection-preflight.xml",
+      "bytes": 473,
+      "sha256": "167aea62aef6e750f243847fe982eb02195342358cb20d3ed6f783bb488adecb"
+    },
+    {
+      "path": "container-build.log",
+      "bytes": 141329,
+      "sha256": "b42233f9a1206746b978d93f64827d03ed2623b610e6ff82028ce16ea390b0ab"
+    },
+    {
+      "path": "frontend-build.log",
+      "bytes": 112,
+      "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+    },
+    {
+      "path": "frontend-syntax.log",
+      "bytes": 2638,
+      "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+    },
+    {
+      "path": "frontend-tests.log",
+      "bytes": 388174,
+      "sha256": "e16a70634a2cb49ac8ce0edd4c7d2dfb8f7cab74fe81b8482ad48265bf4a51c7"
+    },
+    {
+      "path": "ripgrep-version.log",
+      "bytes": 155,
+      "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+    },
+    {
+      "path": "test-environment-build.log",
+      "bytes": 26418,
+      "sha256": "1486b6e003a9a8b1b89ffa8e792c7f80e36fe7741607167000c47702acadef62"
+    }
+  ],
+  "preserved": true,
+  "claim_limit": "Full offline software validation only; no independent quality, target-host qualification or programme-master closure"
+}

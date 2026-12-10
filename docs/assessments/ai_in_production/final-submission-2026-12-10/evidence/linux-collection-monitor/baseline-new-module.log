@@ -1,0 +1,281 @@
+.....................FF..F...                                            [100%]
+=================================== FAILURES ===================================
+___ test_linux_collection_child_exit_race_preserves_completed_output[no_rss] ___
+
+self = <test_collection_memory_monitor.test_linux_collection_child_exit_race_preserves_completed_output.<locals>.Process object at 0xf129592c9940>
+args = (b'{}',), kwargs = {'timeout': 0.25}
+
+    def communicate(self,*args,**kwargs):
+        self.calls+=1
+>       if self.calls==1:raise subprocess.TimeoutExpired('fixture',.25)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       subprocess.TimeoutExpired: Command 'fixture' timed out after 0.25 seconds
+
+../tests/unit/test_collection_memory_monitor.py:12: TimeoutExpired
+
+During handling of the above exception, another exception occurred:
+
+process = <test_collection_memory_monitor.test_linux_collection_child_exit_race_preserves_completed_output.<locals>.Process object at 0xf129592c9940>
+payload = b'{}'
+
+    def _communicate_collection(process, payload):
+        """Supervise total duration and RSS on the validated macOS/Linux runtimes."""
+        started=monotonic();first=True
+        while True:
+            remaining=20-(monotonic()-started)
+            if remaining<=0:
+                process.kill();process.communicate();raise ValueError('Collection process exceeded total time')
+            try:return process.communicate(payload if first else None,timeout=min(.25,remaining))
+            except subprocess.TimeoutExpired:
+                first=False
+                try:
+                    if sys.platform.startswith('linux'):
+                        try:
+                            with open(f'/proc/{process.pid}/status') as source:status=source.read()
+>                           rss=next(int(line.split()[1]) for line in status.splitlines() if line.startswith('VmRSS:'))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                           StopIteration
+
+src/saqr/integrations/search/reader.py:253: StopIteration
+
+During handling of the above exception, another exception occurred:
+
+process = <test_collection_memory_monitor.test_linux_collection_child_exit_race_preserves_completed_output.<locals>.Process object at 0xf129592c9940>
+payload = b'{}'
+
+    def _communicate_collection(process, payload):
+        """Supervise total duration and RSS on the validated macOS/Linux runtimes."""
+        started=monotonic();first=True
+        while True:
+            remaining=20-(monotonic()-started)
+            if remaining<=0:
+                process.kill();process.communicate();raise ValueError('Collection process exceeded total time')
+            try:return process.communicate(payload if first else None,timeout=min(.25,remaining))
+            except subprocess.TimeoutExpired:
+                first=False
+                try:
+                    if sys.platform.startswith('linux'):
+                        try:
+                            with open(f'/proc/{process.pid}/status') as source:status=source.read()
+                            rss=next(int(line.split()[1]) for line in status.splitlines() if line.startswith('VmRSS:'))
+                        except (FileNotFoundError,StopIteration):
+>                           if process.poll() is None:raise ValueError('Process memory measurement is unavailable')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                           ValueError: Process memory measurement is unavailable
+
+src/saqr/integrations/search/reader.py:255: ValueError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xf12959397770>
+status_kind = 'no_rss'
+
+    @pytest.mark.parametrize('status_kind',['no_rss','missing_file'])
+    def test_linux_collection_child_exit_race_preserves_completed_output(monkeypatch,status_kind):
+        import io,subprocess
+        import saqr.integrations.search.reader as reader
+        class Process:
+            pid=123;killed=False;exited=False;calls=0;waits=[]
+            def communicate(self,*args,**kwargs):
+                self.calls+=1
+                if self.calls==1:raise subprocess.TimeoutExpired('fixture',.25)
+                return b'{"documents":[]}',b''
+            def poll(self):return 0 if self.exited else None
+            def wait(self,*,timeout):self.waits.append(timeout);self.exited=True;return 0
+            def kill(self):self.killed=True
+        process=Process()
+        def status(*args,**kwargs):
+            if status_kind=='missing_file':raise FileNotFoundError('child exiting')
+            return io.StringIO('Name:\tpython\nState:\tR (running)\n')
+        monkeypatch.setattr(reader.sys,'platform','linux');monkeypatch.setattr(reader,'open',status,raising=False)
+>       assert reader._communicate_collection(process,b'{}')==(b'{"documents":[]}',b'')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_collection_memory_monitor.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+process = <test_collection_memory_monitor.test_linux_collection_child_exit_race_preserves_completed_output.<locals>.Process object at 0xf129592c9940>
+payload = b'{}'
+
+    def _communicate_collection(process, payload):
+        """Supervise total duration and RSS on the validated macOS/Linux runtimes."""
+        started=monotonic();first=True
+        while True:
+            remaining=20-(monotonic()-started)
+            if remaining<=0:
+                process.kill();process.communicate();raise ValueError('Collection process exceeded total time')
+            try:return process.communicate(payload if first else None,timeout=min(.25,remaining))
+            except subprocess.TimeoutExpired:
+                first=False
+                try:
+                    if sys.platform.startswith('linux'):
+                        try:
+                            with open(f'/proc/{process.pid}/status') as source:status=source.read()
+                            rss=next(int(line.split()[1]) for line in status.splitlines() if line.startswith('VmRSS:'))
+                        except (FileNotFoundError,StopIteration):
+                            if process.poll() is None:raise ValueError('Process memory measurement is unavailable')
+                            rss=0
+                    elif sys.platform=='darwin':
+                        result=subprocess.run(['/bin/ps','-o','rss=','-p',str(process.pid)],capture_output=True,text=True,timeout=min(2,remaining))
+                        value=result.stdout.strip()
+                        if not value and process.poll() is None:raise ValueError('Process memory measurement is unavailable')
+                        rss=int(value or '0')
+                    else:raise ValueError('Unsupported memory-monitor platform')
+                except (OSError,ValueError,subprocess.SubprocessError) as exc:
+                    process.kill();process.communicate()
+>                   raise ValueError('Collection memory monitor is unavailable; child stopped') from exc
+E                   ValueError: Collection memory monitor is unavailable; child stopped
+
+src/saqr/integrations/search/reader.py:265: ValueError
+_ test_linux_collection_child_exit_race_preserves_completed_output[missing_file] _
+
+self = <test_collection_memory_monitor.test_linux_collection_child_exit_race_preserves_completed_output.<locals>.Process object at 0xf129592c8ec0>
+args = (b'{}',), kwargs = {'timeout': 0.25}
+
+    def communicate(self,*args,**kwargs):
+        self.calls+=1
+>       if self.calls==1:raise subprocess.TimeoutExpired('fixture',.25)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       subprocess.TimeoutExpired: Command 'fixture' timed out after 0.25 seconds
+
+../tests/unit/test_collection_memory_monitor.py:12: TimeoutExpired
+
+During handling of the above exception, another exception occurred:
+
+args = ('/proc/123/status',), kwargs = {}
+
+    def status(*args,**kwargs):
+>       if status_kind=='missing_file':raise FileNotFoundError('child exiting')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: child exiting
+
+../tests/unit/test_collection_memory_monitor.py:19: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+process = <test_collection_memory_monitor.test_linux_collection_child_exit_race_preserves_completed_output.<locals>.Process object at 0xf129592c8ec0>
+payload = b'{}'
+
+    def _communicate_collection(process, payload):
+        """Supervise total duration and RSS on the validated macOS/Linux runtimes."""
+        started=monotonic();first=True
+        while True:
+            remaining=20-(monotonic()-started)
+            if remaining<=0:
+                process.kill();process.communicate();raise ValueError('Collection process exceeded total time')
+            try:return process.communicate(payload if first else None,timeout=min(.25,remaining))
+            except subprocess.TimeoutExpired:
+                first=False
+                try:
+                    if sys.platform.startswith('linux'):
+                        try:
+                            with open(f'/proc/{process.pid}/status') as source:status=source.read()
+                            rss=next(int(line.split()[1]) for line in status.splitlines() if line.startswith('VmRSS:'))
+                        except (FileNotFoundError,StopIteration):
+>                           if process.poll() is None:raise ValueError('Process memory measurement is unavailable')
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                           ValueError: Process memory measurement is unavailable
+
+src/saqr/integrations/search/reader.py:255: ValueError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xf12957bde190>
+status_kind = 'missing_file'
+
+    @pytest.mark.parametrize('status_kind',['no_rss','missing_file'])
+    def test_linux_collection_child_exit_race_preserves_completed_output(monkeypatch,status_kind):
+        import io,subprocess
+        import saqr.integrations.search.reader as reader
+        class Process:
+            pid=123;killed=False;exited=False;calls=0;waits=[]
+            def communicate(self,*args,**kwargs):
+                self.calls+=1
+                if self.calls==1:raise subprocess.TimeoutExpired('fixture',.25)
+                return b'{"documents":[]}',b''
+            def poll(self):return 0 if self.exited else None
+            def wait(self,*,timeout):self.waits.append(timeout);self.exited=True;return 0
+            def kill(self):self.killed=True
+        process=Process()
+        def status(*args,**kwargs):
+            if status_kind=='missing_file':raise FileNotFoundError('child exiting')
+            return io.StringIO('Name:\tpython\nState:\tR (running)\n')
+        monkeypatch.setattr(reader.sys,'platform','linux');monkeypatch.setattr(reader,'open',status,raising=False)
+>       assert reader._communicate_collection(process,b'{}')==(b'{"documents":[]}',b'')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_collection_memory_monitor.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+process = <test_collection_memory_monitor.test_linux_collection_child_exit_race_preserves_completed_output.<locals>.Process object at 0xf129592c8ec0>
+payload = b'{}'
+
+    def _communicate_collection(process, payload):
+        """Supervise total duration and RSS on the validated macOS/Linux runtimes."""
+        started=monotonic();first=True
+        while True:
+            remaining=20-(monotonic()-started)
+            if remaining<=0:
+                process.kill();process.communicate();raise ValueError('Collection process exceeded total time')
+            try:return process.communicate(payload if first else None,timeout=min(.25,remaining))
+            except subprocess.TimeoutExpired:
+                first=False
+                try:
+                    if sys.platform.startswith('linux'):
+                        try:
+                            with open(f'/proc/{process.pid}/status') as source:status=source.read()
+                            rss=next(int(line.split()[1]) for line in status.splitlines() if line.startswith('VmRSS:'))
+                        except (FileNotFoundError,StopIteration):
+                            if process.poll() is None:raise ValueError('Process memory measurement is unavailable')
+                            rss=0
+                    elif sys.platform=='darwin':
+                        result=subprocess.run(['/bin/ps','-o','rss=','-p',str(process.pid)],capture_output=True,text=True,timeout=min(2,remaining))
+                        value=result.stdout.strip()
+                        if not value and process.poll() is None:raise ValueError('Process memory measurement is unavailable')
+                        rss=int(value or '0')
+                    else:raise ValueError('Unsupported memory-monitor platform')
+                except (OSError,ValueError,subprocess.SubprocessError) as exc:
+                    process.kill();process.communicate()
+>                   raise ValueError('Collection memory monitor is unavailable; child stopped') from exc
+E                   ValueError: Collection memory monitor is unavailable; child stopped
+
+src/saqr/integrations/search/reader.py:265: ValueError
+______ test_linux_collection_exit_wait_preserves_original_total_deadline _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xf12957bdfd90>
+
+    def test_linux_collection_exit_wait_preserves_original_total_deadline(monkeypatch):
+        import io,subprocess
+        import saqr.integrations.search.reader as reader
+        clock=[0.0]
+        class Process:
+            pid=123;killed=False;waits=[]
+            def communicate(self,*args,**kwargs):
+                if self.killed:return b'',b''
+                clock[0]=19.8;raise subprocess.TimeoutExpired('fixture',.25)
+            def poll(self):return None
+            def wait(self,*,timeout):self.waits.append(timeout);clock[0]=20.01;return 0
+            def kill(self):self.killed=True
+        process=Process();monkeypatch.setattr(reader.sys,'platform','linux');monkeypatch.setattr(reader,'monotonic',lambda:clock[0]);monkeypatch.setattr(reader,'open',lambda *a,**k:io.StringIO('State:\tR (running)\n'),raising=False)
+>       with pytest.raises(ValueError,match='exceeded total time'):reader._communicate_collection(process,b'{}')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'exceeded total time'
+E         Actual message: 'Collection memory monitor is unavailable; child stopped'
+
+../tests/unit/test_collection_memory_monitor.py:60: AssertionError
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+::test_idn_normalization_and_company_caps_use_offline_suffix_data
+  /usr/local/lib/python3.14/site-packages/tld/utils.py:209: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    local_file = codecs_open(local_path, "r", encoding="utf8")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ::test_linux_collection_child_exit_race_preserves_completed_output[no_rss]
+FAILED ::test_linux_collection_child_exit_race_preserves_completed_output[missing_file]
+FAILED ::test_linux_collection_exit_wait_preserves_original_total_deadline - ...
+3 failed, 26 passed, 2 warnings in 0.27s

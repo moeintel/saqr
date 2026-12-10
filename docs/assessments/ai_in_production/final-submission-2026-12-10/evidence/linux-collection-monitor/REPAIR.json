@@ -1,0 +1,58 @@
+{
+  "repair_PR": "https://github.com/moeintel/saqr/pull/224",
+  "repair_commit": "dca89acb3f82a363be86db80c03af5178ccd1889",
+  "assessed_merge_commit": "3d9bcb662a7f6d5585273e6ba69ed003469719e1",
+  "baseline_commit": "156bb678a48ff99bb36299d53e901de6f8973a88",
+  "reader_before_sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536",
+  "reader_after_sha256": "e1757b6da226c5264876766b669405a6766d3cfb13a5570e49c98bed3ecda8f6",
+  "cause": "Linux removes VmRSS before the parser exit becomes visible to waitpid; old monitoring rejected completed valid output",
+  "repair": "Observe this same child exit for at most 0.25 seconds capped by the original 20-second deadline; stop a still-live child with unavailable RSS and keep other monitor errors/512-MiB overrun blocking",
+  "Darwin_branch_unchanged": true,
+  "new_boundary_regressions": 8,
+  "existing_historical_tests_preserved": true,
+  "unit_checks": {
+    "Linux_arm64": 29,
+    "macOS": 29
+  },
+  "native_fixture_checks": {
+    "baseline_passed": 6,
+    "fixed_passed": 6,
+    "limit": "One baseline fixture run also passed because the issue is intermittent; not used alone as proof"
+  },
+  "stress": {
+    "interval_seconds": 0.001,
+    "baseline_trials": 171,
+    "baseline_failures": 3,
+    "fixed_trials": 512,
+    "fixed_failures": 0,
+    "limit": "Shortened sampling stress of the exact supervisor decisions; not independent quality or target-host qualification"
+  },
+  "full_test_collection": 5670,
+  "full_hosted_evidence": "../hosted/SIXTH_RUN.json; hosted-ci.json is the outcome authority",
+  "normal_PID": 98207,
+  "normal_restart": false,
+  "ANLP_paths_preserved": 13,
+  "private_runtime_data_used": false,
+  "files": {
+    "proposed-code.patch": "fdaf64eb3df851809ff26e26ea06d33c8f0cf657ffaa7e7b8d88587455bae089",
+    "baseline-new-module.log": "550838b90166a557a0c4d44c24c0fe3427260492379e937b829f4aff5e023b2a",
+    "native-baseline.log": "2d1f7a01c065508246972090580a073a2e36ef160ec1bde2e2eab17207121acd",
+    "baseline-supervisor-stress.log": "4b84ca9e8ebacca5425f2a3d50640a3fb09f5135a3845a243c6d95e389aec5f3",
+    "probe_supervisor.py": "32c0102be621cdff06481000641f682a5f5f5b7b40218463f1210834f85a5915",
+    "native-fixed.log": "527e35e31236e85eaca3e3eea9dc067f2a4575c5bdc2a338b047e2c8d03d87bd",
+    "fixed-supervisor-stress.json": "d8f9e9adc6da00ca84b2b6b3ce87ee891a386f68a27bb6145c8e46cea9eb9273",
+    "MAC_BOUNDARY_CHECKS.xml": "59548947b2fba54d2d9fec4728f3d5ad0241dec54d0381761d2f93af382db1a8",
+    "fixed-new-module.log": "3825620a83776bfe48c70fecd31a19c2d7a8cc836de3159fd4e3501c5cbc1e8a",
+    "CHECKS.json": "afcc729ef7dc810179ffe14e79574af69fbdc0bb29e87a7932f72530a8ec0f91",
+    "fixed-supervisor-stress.log": "6d1920bb7b89218258c72d885200e77610ecd1ac346ca2124888b412bc0550f6",
+    "baseline-supervisor-stress.json": "1b75d57c11806d4f553b87d6def31249467df4dbb43bf71bae161f5cbd6eeff0",
+    "MAC_BOUNDARY_CHECKS.log": "d030fa96d7fc304a5105f79b794fcc056d2ba8e2f5ac75963fe471ab41b37f41",
+    "fixed-new-module.xml": "3611c2ce392512705700f4d166cb2780b9ad46b4b41ddc20bb2bdab7aace30cb",
+    "MANIFEST.json": "6dc58a114d02cfd49e6669c7475517f3f176bf4797ce1c9f4a579ada0ab0ca21",
+    "baseline-new-module.xml": "028775244540ef0648d468c21b85b9c8bb4fe6d035964d0b43657a6afbc38015",
+    "ENVIRONMENT.json": "321463ca5ddaa2d877f134dddc9bbfb76732828c925da2bb28dd3b58121a4d39",
+    "native-baseline.xml": "9b0f77507b305c8f0fda2a7b111f3d2e19a865750141068a50c6672b90849ec1",
+    "native-fixed.xml": "da3763f4ea64b29117144ffe1f879d54947f2f3bd14f304a6c38598ce734ee30"
+  },
+  "preapproval_records": "MANIFEST.json and CHECKS.json preserve the exact pre-application review; their event-time pending states do not override current source/hosted receipts"
+}

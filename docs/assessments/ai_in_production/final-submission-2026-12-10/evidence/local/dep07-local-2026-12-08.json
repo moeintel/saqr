@@ -1,0 +1,119 @@
+{
+  "schema_version": "dep07-local-image-verification-v1",
+  "id": "DEP07-LOCAL-2026-12-08",
+  "recorded_at_dubai": "2026-12-08T00:03:20.645861+04:00",
+  "status": "LOCAL BOUNDED CHECKS PASSED; FULL DEP-07 REMAINS OPEN",
+  "source_identity": {
+    "committed_base": "35ee59f8f63b78fc34cc08fd1b52e00e88d5dcee",
+    "working_copy": "Separately approved local DEP-07 packaging, engine pin and TSV config changes; not committed, deployed or installed in the running native service.",
+    "candidate_manifest_sha256": "c753452d4bcf2f6309bfdfbfbdce1d8450c44377438451c0d2c6375c4e86e3e4",
+    "approved_patch_sha256": [
+      "ddd1c1010742a69b8bffaf563db15ff88e5ddb98684bac470684814eea83a987",
+      "6f7397bf2dec02d7de2d77087d5594f707cb376f10ed0c906ddca7d613e037b6"
+    ]
+  },
+  "platform": "linux/arm64",
+  "images": {
+    "production": "sha256:8ba2d3b3d97fb41e8ef376e3ca4bedc21c3f8a8615373698f5ec2fd9f37c3485",
+    "verification": "sha256:8692e310e87dd81da66f91e7294f54513023cc33d4cba7451a2f08014a3880c7"
+  },
+  "qualified_scope": {
+    "production_build": "passed",
+    "verification_build": "passed",
+    "production_offline_smoke": "passed",
+    "verification_ocr_pdf_source_authority": {
+      "passed": 107,
+      "failed": 0,
+      "skipped": 0
+    },
+    "identical_fixture": {
+      "sha256": "b6afeeb41056a157497119e9060937b58f7c6b0a897b3cdbee5730a8c73be826",
+      "full_page_rgba_sha256": "e06ae64fd7ff8aa9c3dfde61ecb191e11b90dfeeda9f5a844ad8c575e21d05d9",
+      "retained_fields": [
+        "3999",
+        "+ VAT"
+      ],
+      "original_noisy_alternative_retained": true,
+      "original_review_required": true,
+      "invented_tax_amount": false
+    }
+  },
+  "runtime": {
+    "python": "3.14.3",
+    "sqlite": "3.51.3",
+    "pdfium": "5.15.2",
+    "pillow": "12.3.0",
+    "engine": {
+      "data_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "engine": "tesseract 5.5.3",
+      "engine_sha256": "319897325a1c900b050b3da2e5f1c1fa572bbe467e5fa90c63e61431c50adcd4",
+      "language": "eng"
+    },
+    "tsv_config_sha256": "59d079bb75d8b3d7c839a3564580cb559e362c93a9d70f234e421c0c3e767e04",
+    "compiler_tools_in_runtime": false
+  },
+  "software_checks": {
+    "isolated_macos_backend": {
+      "tests": 5641,
+      "passed": 5639,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    "affected_backend_document_checks_after_correction": 21,
+    "backend_and_test_paths_unchanged_after_full_checkpoint": 580,
+    "frontend": {
+      "passed": 1617,
+      "failed": 0,
+      "skipped": 0,
+      "syntax": "passed",
+      "build": "passed"
+    },
+    "alignment_and_projections": "passed; rendered journey unchanged"
+  },
+  "preserved_failures": {
+    "initial_distribution_engine": {
+      "ocr_passed": 106,
+      "ocr_failed": 1,
+      "ocr_skipped": 0,
+      "failure": "Identical 3999 + VAT qualifier loss on Linux Tesseract 5.5.0."
+    },
+    "engine_only_recipe": {
+      "smoke": "failed; missing configs/tsv",
+      "focused_passed": 101,
+      "focused_failed": 6,
+      "skipped": 0,
+      "evidence_retained": "Owner-retained original execution records; no private data is published."
+    },
+    "mounted_tsv_control": "Diagnostic only. Corrected final images passed without that mount."
+  },
+  "native_preservation": {
+    "listener_pid": 73979,
+    "cases": 132,
+    "model_rows": 173,
+    "tables_and_schema_unchanged": 124,
+    "private_files_unchanged": 394,
+    "active_operations": 0,
+    "in_flight": 0,
+    "writer_leases": 0,
+    "app_restart": false,
+    "native_source_reread": false,
+    "permissions_budgets_usage_deadlines_changed": false
+  },
+  "still_open": [
+    "Receiving/university host and platform acceptance",
+    "Approved target MoVA image capability and serving integration",
+    "Genuine independent unfamiliar-source completeness and quality, including drawings, handwriting and layouts"
+  ],
+  "limits": [
+    "Exact retained Linux arm64 images and authored inputs only; not arbitrary rebuilds or other platforms.",
+    "No complete Compose/service/auth/worker rollout, deployment, faculty acceptance or independent accuracy/buying benefit is established.",
+    "Original review, provisional readings, alternatives, source permissions and financial HOLD remain binding.",
+    "Earlier failed images, old unknown usage/holds and all prior receipts remain exact."
+  ],
+  "execution_receipt": {
+    "sha256": "d0dd5809cedd1972b6644e3ea2b6c096c9f915129ffbcdb1587d3d73c624f885",
+    "custody": "Owner-retained original execution receipt and complete logs; this is a public-safe factual projection."
+  },
+  "no_new_execution_authority": true
+}

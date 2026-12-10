@@ -1,0 +1,55 @@
+{
+  "run_id": 48538619358,
+  "run_url": "https://github.com/moeintel/saqr/actions/runs/48538619358",
+  "source_commit": "51affef949e0c3d8295afbd245caa079c4e5ee26",
+  "conclusion": "failure",
+  "syntax": "passed",
+  "frontend": {
+    "passed": 1645,
+    "failed": 0
+  },
+  "static_build": "passed",
+  "verification_image_build": "passed",
+  "backend_test_execution_started": false,
+  "backend_failure": "Collection aborted: runtime image omits /app/scripts/dev_source.py",
+  "artifact_id": 16402232814,
+  "artifact_zip_sha256": "7431ee86c79bd1e4463e40e0cd3c7a10945f8dcb14f81057859e682c7babb4f1",
+  "files": [
+    {
+      "path": "backend-tests.log",
+      "bytes": 1398,
+      "sha256": "4e13a348c4c23fbb57554a65b04d1039209f9c1747c79149ffcab0c3445cf510"
+    },
+    {
+      "path": "backend.xml",
+      "bytes": 889,
+      "sha256": "2facfa4314c0f3f9a07215594e51370648fec1ae9f0b85c4058456e98ce027e3"
+    },
+    {
+      "path": "container-build.log",
+      "bytes": 141525,
+      "sha256": "88e4d4fe5b4187ef88a454fa04475a78f609560a17b6a74ea5947950371beb9d"
+    },
+    {
+      "path": "frontend-build.log",
+      "bytes": 112,
+      "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+    },
+    {
+      "path": "frontend-syntax.log",
+      "bytes": 2638,
+      "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+    },
+    {
+      "path": "frontend-tests.log",
+      "bytes": 388256,
+      "sha256": "73c9b058cdd9be038564a8b5cff8a31559c432ed34dee7ac7559dbf3dbefcc01"
+    },
+    {
+      "path": "ripgrep-version.log",
+      "bytes": 155,
+      "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+    }
+  ],
+  "preserved": true
+}

@@ -1,0 +1,6 @@
+# Preserve exact downloaded CI evidence, including diagnostic CR/trailing whitespace.
+evidence/hosted/** -text -whitespace
+
+# Preserve exact Linux baseline/fixed diagnostic logs.
+evidence/linux-collection-monitor/*.log -text -whitespace
+evidence/linux-collection-monitor/*.xml -text -whitespace

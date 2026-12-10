@@ -1,0 +1,67 @@
+{
+  "run_id": 48569988981,
+  "run_url": "https://github.com/moeintel/saqr/actions/runs/48569988981",
+  "source_commit": "156bb678a48ff99bb36299d53e901de6f8973a88",
+  "conclusion": "failure",
+  "syntax": "passed",
+  "frontend": {
+    "passed": 1645,
+    "failed": 0
+  },
+  "static_build": "passed",
+  "verification_image_build": "passed",
+  "test_environment_build": "passed",
+  "required_predecessor_archive": "passed in actual test container",
+  "collection_preflight": {
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0
+  },
+  "backend_tests": "skipped after failed early preflight",
+  "backend_failure": "Synthetic collection stopped with ValueError: Collection memory monitor is unavailable; child stopped",
+  "artifact_id": 16417772182,
+  "artifact_zip_sha256": "a50dfdd2d9c805787aef36c2c762b3d4b698ae3ecd5322f13901236852f04a42",
+  "files": [
+    {
+      "path": "collection-preflight.log",
+      "bytes": 2114,
+      "sha256": "51b3b3aef646a9ca9a3a6c97f82b7ee2d3607bd0dde0df0a243798a39972b804"
+    },
+    {
+      "path": "collection-preflight.xml",
+      "bytes": 1345,
+      "sha256": "72f1b4c882d547a3c1339ff6625f6aeb44bda0d3f2f73a8cb6eaeca726f751f1"
+    },
+    {
+      "path": "container-build.log",
+      "bytes": 141468,
+      "sha256": "535b35dff768aef05c8d3bf82baa571745799e3b9ada8dde7b90ae704dd0bfab"
+    },
+    {
+      "path": "frontend-build.log",
+      "bytes": 112,
+      "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+    },
+    {
+      "path": "frontend-syntax.log",
+      "bytes": 2638,
+      "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+    },
+    {
+      "path": "frontend-tests.log",
+      "bytes": 388285,
+      "sha256": "12afb66553817d7d0aee8ead52a7e2291423ee71d36a37324fccdc4e54531264"
+    },
+    {
+      "path": "ripgrep-version.log",
+      "bytes": 155,
+      "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+    },
+    {
+      "path": "test-environment-build.log",
+      "bytes": 26539,
+      "sha256": "3b32f4038903f32610495dceb94cb4b525a613671ee6f61064325a73a8c542f5"
+    }
+  ],
+  "preserved": true
+}

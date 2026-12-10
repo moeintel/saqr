@@ -1,0 +1,204 @@
+1. [20066.202610](https://lms.mbzuai.ac.ae/course/view.php?id=2644 "Fall 2026/2027 Artificial Intelligence in Production (MAAI7501-001\)")
+2. [2 - 6 Nov Week](https://lms.mbzuai.ac.ae/course/section.php?id=19486)
+3. Validation and Implementation Deliverable Final
+Completion requirements
+To do: Make a submission
+Opened: Tuesday, 1 December 2026, 12:00 AM
+Due: Wednesday, 9 December 2026, 11:59 PM
+The Final Implementation and Deployment Deliverable is the last stage of the course project. You are expected to turn the initial implementation into a complete, tested, deployed and well-documented AI system that realises the core of your Proposal and Architecture Document.
+
+This deliverable builds directly on your Initial Implementation. It should show what has been completed since then, how you acted on the feedback you received, and how the system behaves when it is deployed, under load and when things go wrong.
+
+You may use AI-assisted development tools, including code generators, coding agents and LLM-based programming assistants, and you are encouraged to do so. The evaluation focuses on the quality and reliability of the system, your technical decisions, and your understanding of what you have built.
+
+The central evaluation question: Can you demonstrate that you have engineered, deployed, validated and understood a working AI system that meaningfully realises your proposed architecture?
+By completing this deliverable, you should show that you can:
+
+•          Turn an architectural design into a complete, integrated and deployed software system.
+
+•          Apply software engineering principles to build maintainable, modular and reliable code.
+
+•          Integrate AI/ML models, APIs, databases and services into end-to-end user workflows.
+
+•          Deploy and operate the system reproducibly, with configuration, monitoring, logging and recovery.
+
+•          Evaluate correctness, performance, robustness and model quality against the targets set in your proposal.
+
+•          Use AI-assisted development tools responsibly and effectively.
+
+•          Explain, justify and defend your technical decisions, including changes to the architecture.
+Area
+Initial Implementation
+Final Implementation and Deployment
+Scope
+A working, tested core; completeness not required
+The core functional requirements complete and integrated; remaining gaps justified
+Workflows
+A partial pipeline was acceptable
+Main user workflows demonstrated end to end
+Testing
+Unit and integration tests; preliminary metrics
+Adds end-to-end and failure-case testing, and evaluation against proposal targets
+Deployment
+Not graded
+Graded: a working, reproducible deployment with operations in place
+Feedback
+–
+A clear response to the feedback on your Initial Implementation
+The system must implement the core functional requirements and architectural components of your proposal. The architecture is not fixed: you may improve it, but every significant change must be documented and justified.
+
+•          Update the Proposal-to-Implementation Traceability Matrix: for each proposed component give its final status (Completed, Modified, Partial, Not implemented) and the evidence or justification.
+
+•          Include a short Response to Feedback table: each main point from your Initial Implementation evaluation, what you changed, and where the evidence is.
+
+•          Identify any feature that is not implemented, explain why, and state its impact on the system.
+•          Core features must be operational and demonstrable in the deployed system.
+
+•          Major components must be integrated into a coherent system; independently working components are not sufficient.
+
+•          The main user workflows must work end to end, from user input to the final output.
+
+•          Inputs and outputs must be handled correctly, including invalid input and unexpected conditions.
+
+•          External dependencies and infrastructure requirements must be clearly identified.
+
+•          Any mocked or simulated component must be clearly identified and must not be presented as real.
+Code quality is assessed with the same standard whether the code is written by hand or generated with AI tools.
+Quality dimension
+Expected standard
+Readability
+Clear naming, consistent formatting, understandable logic
+Modularity and maintainability
+Logical separation of components; easy to modify, extend and debug
+Reusability
+No unnecessary duplication; shared components where appropriate
+Documentation
+Meaningful comments, docstrings and API documentation
+Error handling
+Appropriate exceptions, validation, logging and failure handling across the system
+Configuration
+Configuration files or environment variables, not hard-coded values
+Security
+No hard-coded credentials or exposed secrets; least privilege; authentication where the system is shared
+Dependencies
+Pinned, reproducible dependency versions
+Version control
+Meaningful commits, an organised repository and a visible development history
+Testing
+Automated tests for important functionality, run in CI
+A large codebase, a complex architecture or heavy use of frameworks does not by itself indicate quality. A simpler, well-engineered system may be evaluated more highly than a complex but unreliable or poorly understood one.
+•          Provide a final architecture diagram of the deployed system, showing components, interfaces, data flows and the deployment environment. Do not reuse the proposal diagram.
+
+•          Show appropriate interfaces, separation of responsibilities and dependency management between components.
+
+•          Justify the main technologies, design patterns and trade-offs, especially where they differ from the architecture document.
+Testing is mandatory. You must provide measurable evidence that the system works and identify the conditions under which it fails.
+Category
+What is expected
+Unit testing
+Individual functions, modules and components
+Integration testing
+Interactions between services, models, APIs and databases
+End-to-end testing
+Complete user workflows on the deployed system
+Failure-case testing
+Invalid inputs, unavailable dependencies, crashes and recovery
+Performance evaluation
+Response time, throughput and resource use, measured against the targets in your proposal
+Model evaluation (AI/ML)
+Model quality metrics, comparison with a baseline, inference behaviour, data quality and limitations
+Report results against the targets you set in your proposal, state which targets were met and which were not, and explain why. Screenshots or statements that the system works are not sufficient on their own.
+•          Deploy the system in a reproducible way: for example Dockerfiles, Docker Compose, deployment scripts, infrastructure-as-code or a documented cloud or on-premises deployment.
+
+•          Put basic operations in place: health checks, logging, monitoring of key metrics, and a way to roll back or recover (for example backups and restore).
+
+•          Provide a README that explains how to install dependencies, configure the environment, deploy and start the system, run the tests, execute representative examples, and troubleshoot common problems.
+
+•          Document any required cloud services, GPU resources, API keys, datasets or other external dependencies.
+
+•          Never include credentials in the submitted repository.
+AI-assisted development is explicitly permitted. You are not penalised for using AI-generated code, but the following principles apply:
+
+•          Understanding and ownership. You are responsible for all submitted code. You must be able to explain its purpose, logic, interfaces, dependencies and key decisions.
+
+•          Verification. Generated code must be reviewed, tested and validated. You are responsible for finding and correcting errors, security issues and poor design choices.
+
+•          Engineering judgement. Show that you chose appropriate tools, architectures and algorithms rather than accepting generated solutions without evaluation.
+
+•          Transparency. Identify the main AI-assisted tools you used and explain briefly how you used them and how you validated their output.
+
+•          Individual accountability. You may be asked to explain, debug or modify any component you claim responsibility for.
+#
+Artifact
+Description
+1
+Source code repository
+All source files, configuration, dependencies, tests and deployment scripts, with Git history (a repository link the instructors can access, or a zip including the .git folder)
+2
+Implementation report
+The report should describe the implemented system, the key technical decisions taken, the results obtained, the system's limitations, and how you responded to feedback received. It must follow the structure set out in Section 6.1.
+- Length: The main body of the report must not exceed 6–8 pages.
+- Appendices: Put any extra material in clearly labelled appendices. This includes additional figures, tables, code excerpts, logs and extended results. Appendices do not count toward the page limit.
+- Academic integrity: You must write the report yourself. Using large language models (LLMs) or other AI writing tools to write any part of the report is not permitted.
+3
+Final architecture diagram
+Deployed components, interfaces, data flows and environment
+4
+Proposal-to-implementation matrix
+Final status of every proposed component, with evidence or justification
+5
+README and setup instructions
+Installation, configuration, deployment, execution, testing and troubleshooting
+6
+Testing and evaluation evidence
+Test cases and results, end-to-end and failure-case results, performance and model metrics
+7
+DEMO
+A recorded demonstration of the deployed system running the main workflows end to end, showing the architecture and key decisions, test and evaluation results, how the system handles failures, and what changed since the Initial Implementation
+8
+Contribution and AI usage declaration
+Individual responsibilities and contributions, and the AI tools used and how
+The report should be concise but technically substantive: about 10–15 pages, excluding appendices.
+Section
+Required content
+1. Executive summary
+Project objective, the deployed solution, main outcomes against targets
+2. Proposal alignment and response to feedback
+Implemented requirements, deviations and justifications, response to Initial Implementation feedback
+3. System architecture
+Final diagram, component responsibilities, integration
+4. Implementation details
+Technologies, algorithms, APIs, models, databases, key engineering decisions
+5. Testing and evaluation
+Method, unit, integration, end-to-end and failure-case results, performance and model metrics against targets
+6. Deployment and operations
+Environment, configuration, deployment steps, monitoring, logging, rollback and recovery
+7. AI-assisted development
+Tools used, purpose, how generated code was validated
+8. Limitations and future work
+Known issues, missing functionality, technical trade-offs
+9. Individual contributions
+Responsibilities and evidence of your own work
+Submissions will be rigorously evaluated on criteria including, but not limited to:
+
+•          the quality of the code;
+
+•          the extent to which the code reflects your own work rather than output from code generators;
+
+•          deployment readiness;
+
+•          scalability;
+
+•          reliability;
+
+•          user-friendliness, as experienced by the system’s users.
+•          Functionality alone is not sufficient. A system that runs but has poorly structured code, limited testing, weak documentation or significant security issues will not receive full marks. An elegant architecture without a working implementation does not satisfy the deliverable.
+
+•          Evidence over claims. Results must be measurable and reproducible. Unsupported claims of completeness or performance will not be credited.
+
+•          Complexity is not a criterion. More services, agents, frameworks or models are not rewarded in themselves. Complexity must be justified by the problem.
+
+•          AI-generated code meets the same standard. It must satisfy the same quality, security, testing and maintainability requirements as code written by hand. Students who cannot explain important parts of their implementation may lose marks.
+
+•          Transparency about incomplete work. Clearly distinguish completed, partial, simulated and planned functionality. An incomplete but honestly documented and well-evaluated system is preferable to unsupported claims of completeness.
+The final deliverable should show that you have taken ownership of a complete engineering solution, from architectural decisions to implementation, testing, evaluation, deployment and operation. Use AI-assisted development as much as it helps you, but remain responsible for the correctness, quality, reliability and technical justification of your work.

@@ -1,0 +1,68 @@
+{
+  "run_id": 48553577772,
+  "run_url": "https://github.com/moeintel/saqr/actions/runs/48553577772",
+  "source_commit": "38e74709fdd4a40f92cd3be4ae346eed2d7591b6",
+  "conclusion": "failure",
+  "syntax": "passed",
+  "frontend": {
+    "passed": 1645,
+    "failed": 0
+  },
+  "static_build": "passed",
+  "verification_image_build": "passed",
+  "test_environment_build": "passed",
+  "backend_test_execution_started": true,
+  "backend": {
+    "passed": 5438,
+    "failed": 207,
+    "skipped": 17,
+    "errors": 0,
+    "collected": 5662
+  },
+  "backend_failure": "200 missing-NumPy failures; five missing Git history/lsof fixture-environment failures; two synthetic collection outcomes need diagnosis. Exact original logs retained.",
+  "artifact_id": 16412612755,
+  "artifact_zip_sha256": "e3184110bdd85dd5e25dcf747f31dfc844d915eda5c4e0b82bf96b1e3f6dc5b6",
+  "files": [
+    {
+      "path": "backend-tests.log",
+      "bytes": 602380,
+      "sha256": "df05e8f91dac6d041f631592e0995a4468803b83ce0b030ebceafc009e60e825"
+    },
+    {
+      "path": "backend.xml",
+      "bytes": 1561347,
+      "sha256": "2424eb8265dbfd4cdfc6123b0fb21bf13050943db81ff04bc86d98b0da18b7d5"
+    },
+    {
+      "path": "container-build.log",
+      "bytes": 141650,
+      "sha256": "87c0d2f097f8737f38dbe37b168809fff3775125310810b66429f6fab14337c3"
+    },
+    {
+      "path": "frontend-build.log",
+      "bytes": 112,
+      "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+    },
+    {
+      "path": "frontend-syntax.log",
+      "bytes": 2638,
+      "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+    },
+    {
+      "path": "frontend-tests.log",
+      "bytes": 388163,
+      "sha256": "2d2b1250b97b7aa0620878b8c980427dcd1ab58032ac5db06d633267865931d6"
+    },
+    {
+      "path": "ripgrep-version.log",
+      "bytes": 155,
+      "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+    },
+    {
+      "path": "test-environment-build.log",
+      "bytes": 23361,
+      "sha256": "c409d253ad3b300dfcdbb62a6c6a62a662ec346b63602d66009153773c29e691"
+    }
+  ],
+  "preserved": true
+}

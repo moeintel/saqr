@@ -1,0 +1,23 @@
+{
+  "base_commit": "156bb678a48ff99bb36299d53e901de6f8973a88",
+  "paths": [
+    "backend/src/saqr/integrations/search/reader.py",
+    "tests/unit/test_collection_memory_monitor.py"
+  ],
+  "files": {
+    "backend/src/saqr/integrations/search/reader.py": {
+      "before_sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536",
+      "after_sha256": "e1757b6da226c5264876766b669405a6766d3cfb13a5570e49c98bed3ecda8f6"
+    },
+    "tests/unit/test_collection_memory_monitor.py": {
+      "before_sha256": null,
+      "after_sha256": "c1b2f66e6e18d95dc613e4272d7636ca1d3d82f21a03456f64f2543e3a34a8e4"
+    }
+  },
+  "patch_sha256": "fdaf64eb3df851809ff26e26ea06d33c8f0cf657ffaa7e7b8d88587455bae089",
+  "existing_historical_test_files_unchanged": true,
+  "new_boundary_tests": 8,
+  "normal_restart": false,
+  "ANLP_paths_exact": 13,
+  "source_files_applied": false
+}
