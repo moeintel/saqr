@@ -61,6 +61,8 @@ jobs:
           RUN printf '%s\n' 'numpy==2.5.4 --hash=sha256:d549420b8858885cea8838a727842249218b9c1da24dd517e25c9c7a948310a3' > /tmp/ci-numpy.lock \
               && python -m pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r /tmp/ci-numpy.lock \
               && rm /tmp/ci-numpy.lock
+          # Only the read-only public-source mount crosses runner/container ownership.
+          RUN git config --global --add safe.directory /source
           RUN git --version && node --version && command -v lsof && python -c 'import numpy; assert numpy.__version__ == "2.5.4"; print(numpy.__version__)'
           DOCKERFILE
       - name: Diagnose the two synthetic collection outcomes
@@ -75,6 +77,8 @@ jobs:
             saqr-aip-test-environment:${{ github.sha }} -B - <<'PY' 2>&1 | tee ci-artifacts/collection-preflight.log
           import json
           import pytest
+          import subprocess
+          subprocess.run(["git", "-C", "/source", "archive", "f80d53692a0f4afb2fcee9b693924affaae254c9", "backend/src"], check=True, stdout=subprocess.DEVNULL)
           class OutcomeProbe:
               def pytest_runtest_call(self, item):
                   original = item.module.drive
