@@ -1,0 +1,133 @@
+{
+  "status": "Completed exposed synthetic diagnostic; publication review candidate",
+  "run_date": "2026-12-10",
+  "review_date": "2026-12-09",
+  "evaluated_source_base": "6d21d8daca90b802035944672ced5235885a0d17",
+  "evaluated_local_source": {
+    "docs/architecture.md": "0c2ac9b2d8d2e002249b6a3368d8e07dfd80ddf2a376abd27084581bcf9c4fbd",
+    "docs/assessments/applied_nlp/README.md": "ff85de8c4496516ed2355f7f45f0fb00001ae1e58295a83ad3f7ea29c3be7e04",
+    "docs/assessments/applied_nlp/data-card-and-annotation.md": "569075de2b609a79c25eaa27e6fa62db7171802704ee1ee9b9ee4e82aed23263",
+    "docs/assessments/applied_nlp/requirements-checklist.md": "fe2f51f10e4de371c35486f5d5372fa5a110a742530a9513085825d2d1d832b8",
+    "docs/implementation-status.md": "b3625b84b27d91f01cd8dfefb4d11be6200c9791da1d4079b12edce43f2a44e8",
+    "docs/journey-map/SEMANTIC_REVIEW.json": "fc4d1379e3d4382244fb2f36debdeb476a7686777a5f041edaced09b7a15ff72",
+    "docs/journey-map/SOURCE.json": "39d40b67d4a088886b9cc596bf8f72df2a1be0365478ffe2a115cdfab0f47d6a",
+    "docs/runbook.md": "dfae1a0e9450d7ded2c08125852a327106716efbb244981de966aee1a0b6e091",
+    "evaluations/nlp/README.md": "1535bc4ddb13e8550a424265b74031677435e2678933777c4c8461f9a10bbc64",
+    "docs/assessments/applied_nlp/diagnostic-pilot-methods.md": "2e0fd92aac3638a0455651e9e09194f2e59963da4185c22f95a4c9f387e97744",
+    "evaluations/nlp/diagnostic_pilot.py": "ec5877e33ee6f1d10972b2f982f59c80588b709f1925bcb6ca85b1d086b405b5",
+    "evaluations/nlp/diagnostic_pilot_protocol.json": "60179c1bb61913c0bfc4ac07057fa19c29a95b392afe1da9b4b54cfa542795ed",
+    "tests/unit/test_nlp_diagnostic_pilot.py": "160294216adca8c53bd6289bb1dbb0946f62d9cf2f3b87b7598f2061cfb1e212"
+  },
+  "identity": {
+    "protocol_sha256": "60179c1bb61913c0bfc4ac07057fa19c29a95b392afe1da9b4b54cfa542795ed",
+    "implementation_digest": "96c0b883308e6ffa17522e2461565c1dcbdf24d91f16f3775c4de4a97105ace9",
+    "driver_sha256": "ec5877e33ee6f1d10972b2f982f59c80588b709f1925bcb6ca85b1d086b405b5",
+    "historical_results_sha256": "c40c94d4f5e24a2c58db282dd1daa0b76e6233cdbaccc0459ebcaf5e3def5bd0"
+  },
+  "source_patch_sha256": "fa5ab7f9655a2ebd7e40023e31aa0ff42c3ef796d0f3912f07b915f37fa19dbd",
+  "result_sha256": "294af50ef71a512b6af974c1a3eb0434a9d73cfb01711db4b103fa402e3f2fd5",
+  "review_file_sha256": "5d1cf54a7dec33ff0cb0329b08a7f700615b8838495f54158ea764ef44cb45a0",
+  "review_object_digest": "7e096e353dfd42028072c27cc73f17e8b88ec2e5d23865fbf1a405d8f9f2f4d9",
+  "review_digest_note": "review_file_sha256 hashes the original JSON bytes; review_object_digest hashes canonical JSON using the pilot digest function. They deliberately differ.",
+  "elapsed_seconds": 1.3104073330177926,
+  "original_allowance_seconds": 600,
+  "attempts": 1,
+  "retries": 0,
+  "allowance_closed": true,
+  "dispatch_counts": {
+    "encoder_texts": 20,
+    "reranker_pairs": 200,
+    "rule_outputs": 10
+  },
+  "external_provider_calls": 0,
+  "downloads": 0,
+  "blocked_network_attempts": 0,
+  "local_compute_and_assistant_cost": "unmeasured",
+  "input_copies": [
+    {
+      "source": "evaluations/research/supplier-index-fixture.json",
+      "copy": "inputs/supplier-index-fixture.json",
+      "sha256": "5929c814e100abe46a09df4f4b0f86a59a7f7716b6b5081e72e4e1ff404e4d52"
+    },
+    {
+      "source": "evaluations/nlp/data/development_fixture.json",
+      "copy": "inputs/development_fixture.json",
+      "sha256": "9e91c1300c93f502ee746081751f367dd37c9f34d9231badf5f4a4ca15950877"
+    },
+    {
+      "source": "config/retrieval.example.json",
+      "copy": "inputs/retrieval.example.json",
+      "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199"
+    },
+    {
+      "source": "config/reranking-tinybert.example.json",
+      "copy": "inputs/reranking-tinybert.example.json",
+      "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1"
+    },
+    {
+      "source": "config/reranking.example.json",
+      "copy": "inputs/reranking.example.json",
+      "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+    }
+  ],
+  "software_verification": {
+    "backend_passed": 5684,
+    "backend_skipped": 2,
+    "frontend_passed": 1645,
+    "web_check": "passed",
+    "web_build": "passed",
+    "scope": "Earlier isolated source checks, not independent research. Initial failures, corrected runs and partition accounting retained in the original private receipts. No new model run was performed for publication."
+  },
+  "independent_validation": false,
+  "held_out": false,
+  "formal_R6_complete": false,
+  "runtime_promoted": false,
+  "review_custody": "Source-bound completeness is code-validated. Actual chronological independent custody is not code-certified; review is unblinded and shared-role AI.",
+  "published_files": {
+    "DISAGREEMENTS.json": {
+      "sha256": "19a70c6b3a0f4e53477c21ed35170eb9ce3ff4479a69f934363cbee28fc28088",
+      "bytes": 7803
+    },
+    "INTERPRETATION.json": {
+      "sha256": "28bcebe0c2e30fb23ed6de06dee32a45594b93765316e8291b4cbc91168f5e8b",
+      "bytes": 2404
+    },
+    "README.md": {
+      "sha256": "ccafe7343944135eb86c26a1346db47d912efaaa13029c324056b59d8d041b95",
+      "bytes": 3779
+    },
+    "REVIEW_PROMPT.json": {
+      "sha256": "6e71f8d115e0dd1d229182da72893096304e6bd6cc5f85e29638347125b9fafe",
+      "bytes": 18453
+    },
+    "REVIEW_RESPONSE.json": {
+      "sha256": "388298981500bb4a75c08ed78d298cbdaa0d73cabf794f8be837589b9845834d",
+      "bytes": 63319
+    },
+    "REVIEW_VALIDATION.json": {
+      "sha256": "227468bb92f3dfd6b82c64c42f1548488a6eacb247f47beeeb7c46fd4cc7a360",
+      "bytes": 1253
+    },
+    "events.jsonl": {
+      "sha256": "ab79f8aa8856cd3b8723ccd7f642ae4ccd8058a9590b8bafde1bddaf0e11354e",
+      "bytes": 42509
+    },
+    "journey-semantic-review-predecessor.json": {
+      "sha256": "fc4d1379e3d4382244fb2f36debdeb476a7686777a5f041edaced09b7a15ff72",
+      "bytes": 454477
+    },
+    "protocol.json": {
+      "sha256": "60179c1bb61913c0bfc4ac07057fa19c29a95b392afe1da9b4b54cfa542795ed",
+      "bytes": 10317
+    },
+    "result.json": {
+      "sha256": "294af50ef71a512b6af974c1a3eb0434a9d73cfb01711db4b103fa402e3f2fd5",
+      "bytes": 269013
+    },
+    "review.json": {
+      "sha256": "5d1cf54a7dec33ff0cb0329b08a7f700615b8838495f54158ea764ef44cb45a0",
+      "bytes": 151787
+    }
+  },
+  "manifest_digest_location": "The report SOURCE.json hashes this manifest; the manifest does not hash itself."
+}

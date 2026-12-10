@@ -724,3 +724,9 @@ The read-only **Fall 2026 Project → ANLP Submission** destination adds a four-
 ## Current Project Proposal PDF · 9 December 2026
 
 The Project Proposal header downloads the matching 19-page Cover r3 PDF through existing static serving. Its separate export record preserves the original reader record and dated PDF package; no case workflow or native authority changes.
+
+## Separate synthetic NLP diagnostic driver
+
+The offline `evaluations/nlp/diagnostic_pilot.py` reads only the two hashed repository fixtures, pinned manifests and a private source-linked AI-audit file. It reuses the existing FTS5 BM25 query rule, RRF helper, local encoder/reranker wrappers and quotation-rule functions. A parent process owns the finite deadline; a network-denied child writes an append-only private journal. Complete results are deadline-checked before atomic publication. No application route, native case/index, worker, provider adapter or formal independent-quality gate is changed.
+
+This exposed synthetic diagnostic scores document Recall@3, binary nDCG@3, MRR and separate quotation-field behavior. Its AI audit is unblinded and non-independent. The existing complete-source digest includes the new Python file, so old academic captures/calibrations retain their old identities. [Protocol and operation](../evaluations/nlp/README.md#diagnostic-driver-and-source-linked-ai-audit) remain separate from actual execution/results.

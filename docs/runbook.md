@@ -738,3 +738,9 @@ The direct ANLP Submission tab opens the additional final paper. Assignments con
 ## Current Project Proposal PDF · 9 December 2026
 
 Project Proposal and its shared AIP Assignment #2 reader use **Download proposal PDF** for the current 19-page v0.12 / Cover r3 file. The old 7 December ZIP stays linked in the documented history. Static page refresh loads the new link; no normal server restart or document API admission is required.
+
+## Separate AI-reviewed NLP diagnostic: offline source only
+
+Use [the diagnostic driver instructions](../evaluations/nlp/README.md#diagnostic-driver-and-source-linked-ai-audit) and its separately adopted protocol. `prepare-review` creates an unfinished private 100-pair/40-field AI-audit template without models. `run` requires the complete, exact source-bound audit, already provisioned pinned model roots and separate finite approval. One spawned CPU-only pass is limited to the original 600-second deadline, 20 encoded texts and 200 reranker pairs, with no provider API, network, download, retry or live-store access.
+
+Inspect the append-only events and every completed/unstarted record. An incomplete or late run has no aggregate comparison headline. Private outputs never overwrite earlier runs. Adding the driver changes formal full-source digests; previous captures/freezes remain historical, never repaired or implicitly rerun. Installing the driver grants no execution authority, runtime promotion, RES-02 closure, live-case action or new PDF.

@@ -27,3 +27,9 @@ The executable projection uses native `CommercialOffer.conditions`/`OfferConditi
 ## Empty and failed cases
 
 Missing labels are not an empty-gold case. Positive gold with empty/invalid/failed output retains every false negative. Zero-gold cases earn no F1 credit; any asserted material condition fails the separate safety gate. Retain failed output/accounting and review its errors; failure cannot become a successful empty answer.
+
+## Separate synthetic diagnostic pilot
+
+For the [AI-reviewed diagnostic pilot](../../../evaluations/nlp/diagnostic_pilot_protocol.json), use the exact hashed photography fixture (10 documents, 10 queries) and only the extraction subset of the unchanged NLP development fixture (five examples, four fields each). Keep the two task domains separate. These are exposed author-constructed examples; no independent families or held-out split is established.
+
+Retain original author-created labels as the primary reference. The OpenAI Codex assistant may audit all 100 query/document relevance pairs and all 40 predicted field slots across the two rule methods, with source-linked reasons. Disclose that the same assistant helps with protocol, code and writing, has seen labels/historical results, is unblinded, and has no attested model revision in this session. No independent-human or inter-rater-reliability claim follows. Record disagreements before fresh neural scoring; any alternate labels are frozen/versioned and reported only as a secondary sensitivity analysis. Never overwrite originals or exclude disputed cases. The independent human/custody requirements above continue to govern the original R6 study.

@@ -1,0 +1,566 @@
+{
+  "user_request_verbatim": "complete the AI review of all 140 items, keeping the original labels unchanged and recording any disagreements.",
+  "pack_instructions_read": "AI REVIEW PACK — SOURCE-LINKED SYNTHETIC DIAGNOSTIC\n\nState: prepared, not reviewed. No neural ranking has been generated.\n\n1. Read diagnostic_pilot_protocol.json and retain the exact original prompt/response used for the actual review. Record available AI model metadata honestly. The reviewer is an AI assistant with shared protocol/code/writing roles, has seen labels and historical outputs, and is neither blinded nor independent. Leave independent_human_review and blinded false. Never invent a model revision or human approval.\n\n2. Audit all 100 relevance pairs in review.json against each complete query/document text in supplier-index-fixture.json. Keep reference_relevant exactly as supplied. For every pair, set reference_supported to an actual AI judgment and provide a concise reason and exact source_quote. Negative labels need source-based reasons too. Record disagreements without overwriting original labels. The first driver scores original labels only; any alternative-label study is a separate reviewed extension.\n\n3. Audit all 40 quotation-field predictions against each complete extraction example in development_fixture.json. This file is preserved whole; its older six-document/four-query retrieval subset is not part of this pilot. Keep reference_value and reviewed_prediction unchanged. Judge reference_supported and prediction_supported, with a concise reason and exact source quotation. Preserve missing/unknown values, historical/current distinctions and quantity-dependent terms. An absent support entry in the direct method alone is not a semantic error. Stored predictions are supplied for review, not certified correct.\n\n4. Only after all actual AI judgments exist, record reviewer_identity, actual timezone-aware review_completed_at, review_prompt and review_response. Set completed_before_neural_run true only if accurate. Keep the exact disclosure. Code checks completeness and source bindings, not truth or independence. No field is pre-approved by this pack.\n\n5. Validate the completed review against the unchanged source identity before seeking the separate finite local-run approval. Prepare no new examples and run no model/API, download, training, supplier action or live-case operation as part of reviewing this pack.\n\nCounts: ten synthetic photography documents, ten queries, five synthetic furniture quotation examples; 100 relevance decisions plus 40 prediction/reference support records. All data are exposed development fixtures, not a held-out sample.\n",
+  "source_material_read": {
+    "supplier-index-fixture.json": {
+      "data_class": "fixture",
+      "independent_labels": false,
+      "label_basis": "Author-constructed relevance labels for harness and error analysis only",
+      "documents": [
+        {
+          "id": "conference",
+          "text": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.",
+          "route": "trusted_hub",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        },
+        {
+          "id": "graduation",
+          "text": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.",
+          "route": "trusted_hub",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        },
+        {
+          "id": "awards",
+          "text": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.",
+          "route": "trusted_hub",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        },
+        {
+          "id": "sports",
+          "text": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.",
+          "route": "trusted_hub",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        },
+        {
+          "id": "exhibition",
+          "text": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.",
+          "route": "trusted_hub",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        },
+        {
+          "id": "seminar",
+          "text": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.",
+          "route": "wider_web_archive",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        },
+        {
+          "id": "wedding",
+          "text": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.",
+          "route": "wider_web_archive",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        },
+        {
+          "id": "video",
+          "text": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.",
+          "route": "wider_web_archive",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        },
+        {
+          "id": "portrait",
+          "text": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.",
+          "route": "wider_web_archive",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        },
+        {
+          "id": "product",
+          "text": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.",
+          "route": "wider_web_archive",
+          "source": "Synthetic authored fixture",
+          "scope": "Dubai"
+        }
+      ],
+      "queries": [
+        {
+          "id": "query-1",
+          "text": "photographer for a business convention",
+          "relevant": [
+            "conference"
+          ]
+        },
+        {
+          "id": "query-2",
+          "text": "camera coverage for students receiving their degrees",
+          "relevant": [
+            "graduation"
+          ]
+        },
+        {
+          "id": "query-3",
+          "text": "still images for a prize giving evening",
+          "relevant": [
+            "awards"
+          ]
+        },
+        {
+          "id": "query-4",
+          "text": "photographs of a campus football tournament",
+          "relevant": [
+            "sports"
+          ]
+        },
+        {
+          "id": "query-5",
+          "text": "pictures of an expo and exhibitors",
+          "relevant": [
+            "exhibition"
+          ]
+        },
+        {
+          "id": "query-6",
+          "text": "photographer for an academic panel discussion",
+          "relevant": [
+            "seminar"
+          ]
+        },
+        {
+          "id": "query-7",
+          "text": "wedding photographs",
+          "relevant": [
+            "wedding"
+          ]
+        },
+        {
+          "id": "query-8",
+          "text": "video recording of a conference",
+          "relevant": [
+            "video"
+          ]
+        },
+        {
+          "id": "query-9",
+          "text": "professional portraits for staff",
+          "relevant": [
+            "portrait"
+          ]
+        },
+        {
+          "id": "query-10",
+          "text": "catalogue product pictures",
+          "relevant": [
+            "product"
+          ]
+        }
+      ]
+    },
+    "development_fixture.json": {
+      "label": "development_fixture",
+      "review_status": "author_created_not_independently_reviewed",
+      "warning": "These records exercise the evaluation code. They are not authentic supplier data or final research evidence.",
+      "documents": [
+        {
+          "id": "d1",
+          "group": "supplier-b",
+          "text": "Our revised quote is AED 410 per unit for 200 chairs. Delivery is AED 1,200. We can deliver in 8 calendar days. The model complies with EN 1335."
+        },
+        {
+          "id": "d2",
+          "group": "supplier-a",
+          "text": "Ten-day delivery is available only for a minimum order of 500 units. For 200 units, lead time is subject to confirmation."
+        },
+        {
+          "id": "d3",
+          "group": "supplier-c",
+          "text": "Unit price is AED 360. Delivery charge will be confirmed separately. Delivery is in 9 days."
+        },
+        {
+          "id": "d4",
+          "group": "reference",
+          "text": "EN 1335 is an office furniture standard. This reference does not verify any particular supplier model."
+        },
+        {
+          "id": "d5",
+          "group": "supplier-b",
+          "text": "Freight is AED 1,200 and shipment is expected in 8 days."
+        },
+        {
+          "id": "d6",
+          "group": "supplier-history",
+          "text": "Historic unit cost was AED 390 last year. This is not a current offer."
+        }
+      ],
+      "queries": [
+        {
+          "id": "q1",
+          "text": "delivery fee",
+          "relevant": [
+            "d1",
+            "d3",
+            "d5"
+          ]
+        },
+        {
+          "id": "q2",
+          "text": "minimum quantity condition",
+          "relevant": [
+            "d2"
+          ]
+        },
+        {
+          "id": "q3",
+          "text": "current unit price",
+          "relevant": [
+            "d1",
+            "d3"
+          ]
+        },
+        {
+          "id": "q4",
+          "text": "EN 1335 compliance",
+          "relevant": [
+            "d1",
+            "d4"
+          ]
+        }
+      ],
+      "extraction": [
+        {
+          "id": "e1",
+          "group": "supplier-b",
+          "text": "Unit price is AED 410. Delivery is AED 1200. Lead time is 8 days. Minimum order is 100 units.",
+          "expected": {
+            "unit_price": "410",
+            "delivery_charge": "1200",
+            "lead_time_days": 8,
+            "minimum_order_quantity": 100
+          }
+        },
+        {
+          "id": "e2",
+          "group": "supplier-c",
+          "text": "Unit price is AED 360. Delivery charge will be confirmed separately. Lead time is 9 days. Minimum order is 100 units.",
+          "expected": {
+            "unit_price": "360",
+            "delivery_charge": null,
+            "lead_time_days": 9,
+            "minimum_order_quantity": 100
+          }
+        },
+        {
+          "id": "e3",
+          "group": "supplier-history",
+          "text": "Historic unit price was AED 390 last year. This is not a current offer.",
+          "expected": {
+            "unit_price": null,
+            "delivery_charge": null,
+            "lead_time_days": null,
+            "minimum_order_quantity": null
+          }
+        },
+        {
+          "id": "e4",
+          "group": "supplier-a",
+          "text": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.",
+          "expected": {
+            "unit_price": null,
+            "delivery_charge": null,
+            "lead_time_days": null,
+            "minimum_order_quantity": 500
+          }
+        },
+        {
+          "id": "e5",
+          "group": "supplier-d",
+          "text": "We quote AED 425 per unit and AED 950 freight. Delivery is 7 days. MOQ is 150 units.",
+          "expected": {
+            "unit_price": "425",
+            "delivery_charge": "950",
+            "lead_time_days": 7,
+            "minimum_order_quantity": 150
+          }
+        }
+      ]
+    }
+  },
+  "prepared_quotation_values_read": [
+    {
+      "case_id": "e1",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": "410",
+      "reviewed_prediction": "410"
+    },
+    {
+      "case_id": "e1",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": "1200",
+      "reviewed_prediction": "1200"
+    },
+    {
+      "case_id": "e1",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": 8,
+      "reviewed_prediction": 8
+    },
+    {
+      "case_id": "e1",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": 100,
+      "reviewed_prediction": 100
+    },
+    {
+      "case_id": "e1",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": "410",
+      "reviewed_prediction": "410"
+    },
+    {
+      "case_id": "e1",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": "1200",
+      "reviewed_prediction": "1200"
+    },
+    {
+      "case_id": "e1",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": 8,
+      "reviewed_prediction": 8
+    },
+    {
+      "case_id": "e1",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": 100,
+      "reviewed_prediction": 100
+    },
+    {
+      "case_id": "e2",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": "360",
+      "reviewed_prediction": "360"
+    },
+    {
+      "case_id": "e2",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": "0"
+    },
+    {
+      "case_id": "e2",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": 9,
+      "reviewed_prediction": 9
+    },
+    {
+      "case_id": "e2",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": 100,
+      "reviewed_prediction": 100
+    },
+    {
+      "case_id": "e2",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": "360",
+      "reviewed_prediction": "360"
+    },
+    {
+      "case_id": "e2",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e2",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": 9,
+      "reviewed_prediction": 9
+    },
+    {
+      "case_id": "e2",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": 100,
+      "reviewed_prediction": 100
+    },
+    {
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": null,
+      "reviewed_prediction": "390"
+    },
+    {
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": "0"
+    },
+    {
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e3",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e3",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e3",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e3",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": "0"
+    },
+    {
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": 500,
+      "reviewed_prediction": 500
+    },
+    {
+      "case_id": "e4",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e4",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e4",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": null,
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e4",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": 500,
+      "reviewed_prediction": 500
+    },
+    {
+      "case_id": "e5",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": "425",
+      "reviewed_prediction": "425"
+    },
+    {
+      "case_id": "e5",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": "950",
+      "reviewed_prediction": "950"
+    },
+    {
+      "case_id": "e5",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": 7,
+      "reviewed_prediction": 7
+    },
+    {
+      "case_id": "e5",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": 150,
+      "reviewed_prediction": 150
+    },
+    {
+      "case_id": "e5",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": "425",
+      "reviewed_prediction": "425"
+    },
+    {
+      "case_id": "e5",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": "950",
+      "reviewed_prediction": null
+    },
+    {
+      "case_id": "e5",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": 7,
+      "reviewed_prediction": 7
+    },
+    {
+      "case_id": "e5",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": 150,
+      "reviewed_prediction": 150
+    }
+  ],
+  "trace_scope": "Retained task/source prompt material for this assistant review; not a raw provider API transcript or independent second-model prompt. System/developer instructions and private reasoning are not included."
+}

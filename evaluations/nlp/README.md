@@ -39,3 +39,31 @@ PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py
 The historical command above overwrites the published `results/development_results.json`; it has no output-path flag. Do not run it in this checkout as a routine documentation check. Use the repository test suite, or rerun a separately isolated copy with its fixture data while preserving the original result.
 
 They do not execute the actual MiniLM/TinyBERT/K2 study. Do not report those results as independent sourcing quality. See the assessment data card for exact annotation and scope limits.
+
+## Separate AI-reviewed diagnostic pilot
+
+[diagnostic_pilot_protocol.json](diagnostic_pilot_protocol.json) defines a limited comparison on two existing public repository fixtures. It proposes one local CPU pass of BM25, hybrid and hybrid plus each pinned reranker on 10 documents/10 queries, followed by the two existing rule functions on five quotation examples. The pilot driver must reuse manifest-verified LocalEncoder/LocalReranker and existing BM25/RRF/rule functions, deny networking, retain every result/failure, enforce an original 600-second deadline and write only new private outputs outside Git. Proposed bounds are at most 20 encoded texts and 200 scored pairs, with zero provider API calls/downloads. No pilot runner or completed run is established by this protocol adoption.
+
+AI review is explicitly unblinded and non-independent; original author-created labels stay primary. It is not admitted as the formal study's human review, and `condition_study.py`, native benchmark evaluators and their independent-quality gates must remain unchanged. A separately reviewed implementation and finite run receipt are required. Do not execute the historical overwriting `run.py` entry point; call its pure functions when implementing the pilot.
+
+### Diagnostic driver and source-linked AI audit
+
+`diagnostic_pilot.py` is a separate offline driver; it does not change the formal R6 evaluators. First prepare a new private audit template, without loading a model:
+
+```bash
+PYTHONPATH=.:backend/src backend/.venv/bin/python -m evaluations.nlp.diagnostic_pilot prepare-review --output-dir /absolute/private/anlp-review-new
+```
+
+The template contains every query/document pair (100) and every field prediction across the two quotation rules (40). The quotation predictions come from the preserved historical result only to prepare the audit; fresh execution must reproduce them exactly. Complete every decision with an exact source quotation and reason. Record the exact review prompt and response, actual AI identity/date, unavailable reviewer revision when applicable, shared roles, known exposure and the supplied disclosure. Keep `independent_human_review` and `blinded` false. Original author labels remain primary. This first driver records disputes but scores only those original labels; a secondary alternative-label analysis needs a separately reviewed extension. Code checks completeness and source bindings, not semantic truth or independence.
+
+After exact source/audit review and a separate finite run approval, use two existing model-parent directories (not individual model folders):
+
+```bash
+PYTHONPATH=.:backend/src backend/.venv/bin/python -m evaluations.nlp.diagnostic_pilot run --review /absolute/private/anlp-review-new/review.json --output-dir /absolute/private/anlp-run-new --embedding-root /absolute/local/encoder-parent --reranker-root /absolute/local/reranker-parent --seconds 600
+```
+
+The spawned child denies networking and uses only manifest-verified local wrappers. The parent enforces the original wall-clock deadline. Every dispatch/result/failure is journalled. Missing/late models or changed source/review identity never become lexical success; incomplete work retains 40 explicit ranking states and 10 quotation-output states, with all aggregate comparison headlines withheld. Outputs refuse existing directories and remain private outside all Git checkouts. Completed results are staged privately and deadline-checked before atomic publication. Adding this Python source changes the existing complete-source study digest; preserve old captures/calibrations and do not rewrite their identities or reopen them. No run follows from source installation.
+
+## Completed diagnostic receipt · 10 December 2026
+
+The [single completed pilot and reproducibility record](results/diagnostic-pilot-2026-12-10/README.md) preserves every method, original label, AI disagreement and source/model identity. It supersedes only the execution-pending meaning of the dated preparation notes above. The original protocol and pre-run review records retain their exact event-time wording. No further execution allowance, independent validation, native promotion or original R6 completion follows from this receipt.

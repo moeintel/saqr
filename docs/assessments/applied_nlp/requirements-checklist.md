@@ -9,3 +9,11 @@
 | Fair controls and reproducibility | Equal inputs/budgets, retained failed/empty cases, grouped splits, private capture/review/score tools | Authorized model capture, independent custody and observed full costs |
 
 Preliminary results are not required for the proposal. Historical authored fixtures are engineering evidence only. Actual historical files and independent reviewer were deferred by Moe; no commitment, labels or research result is invented. Master v2.6, Production and saved course choices remain unchanged by this NLP revision.
+
+## Final-report diagnostic successor: separate from proposal requirements above
+
+The [AI-reviewed pilot protocol](../../../evaluations/nlp/diagnostic_pilot_protocol.json) is a smaller diagnostic scope for a future final-report successor. The supplied final-report brief requires up to four main pages, not the earlier proposal's one-to-two-page limit. Execution, result provenance, exact submitted commit, grader access and final PDF remain separate checks. Disclose authored synthetic data, exposed examples, original labels, shared AI reviewer/code/writing roles and absent independent validation. Keep essential results and data-adequacy limits in the main report. The original R6 commitments remain explicitly uncompleted.
+
+## Completed diagnostic and submission successor · 10 December 2026
+
+The [published diagnostic record](../../../evaluations/nlp/results/diagnostic-pilot-2026-12-10/README.md) supplies the completed four-way comparison, separate rule outputs and 140 disclosed AI reviews with unchanged labels. The [new paper](submission-2026-12-10/report.html) keeps results, data adequacy, exposure, disagreements and original-study deviations in its four-page main report. Exact assessed-source publication, current design approval and PDF validation are recorded separately in that edition. No independent R6 or same-model K2 result is claimed.
