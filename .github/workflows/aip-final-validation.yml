@@ -44,17 +44,53 @@ jobs:
         run: |
           set -euo pipefail
           ci_source="$RUNNER_TEMP/saqr-ci-source"
-          mkdir -p "$ci_source"
-          git archive "$GITHUB_SHA" | tar -x -C "$ci_source"
+          # Fresh clone copies public history, not checkout credentials/config.
+          git clone --no-hardlinks --no-checkout "$GITHUB_WORKSPACE" "$ci_source"
+          git -C "$ci_source" remote set-url origin https://github.com/moeintel/saqr.git
+          git -C "$ci_source" checkout --detach "$GITHUB_SHA"
+          git -C "$ci_source" cat-file -e f80d53692a0f4afb2fcee9b693924affaae254c9^{commit}
           cp -a web/dist "$ci_source/web/dist"
           test -f "$ci_source/scripts/dev_source.py"
-          test ! -e "$ci_source/.git"
+          test -d "$ci_source/.git"
+          test -z "$(git -C "$ci_source" config --local --get-regexp 'extraheader|credential|sshcommand' || true)"
           docker build --build-arg BASE_IMAGE="saqr-aip-validation:${{ github.sha }}" -t "saqr-aip-test-environment:${{ github.sha }}" - <<'DOCKERFILE' 2>&1 | tee ci-artifacts/test-environment-build.log
           ARG BASE_IMAGE
           FROM ${BASE_IMAGE}
-          RUN apt-get update && apt-get install -y --no-install-recommends git nodejs && rm -rf /var/lib/apt/lists/*
-          RUN git --version && node --version
+          RUN apt-get update && apt-get install -y --no-install-recommends git nodejs lsof && rm -rf /var/lib/apt/lists/*
+          # Existing backend/uv.lock pin and CPython 3.14 Linux amd64 wheel hash.
+          RUN printf '%s\n' 'numpy==2.5.4 --hash=sha256:d549420b8858885cea8838a727842249218b9c1da24dd517e25c9c7a948310a3' > /tmp/ci-numpy.lock \
+              && python -m pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r /tmp/ci-numpy.lock \
+              && rm /tmp/ci-numpy.lock
+          RUN git --version && node --version && command -v lsof && python -c 'import numpy; assert numpy.__version__ == "2.5.4"; print(numpy.__version__)'
           DOCKERFILE
+      - name: Diagnose the two synthetic collection outcomes
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -i --network none --security-opt no-new-privileges \
+            -v "$RUNNER_TEMP/saqr-ci-source:/source:ro" \
+            -v "$PWD/ci-artifacts:/evidence" \
+            -e PYTHONPATH=/source/backend/src -e SAQR_WEB_PATH=/source/web/src \
+            -w /source/backend --entrypoint python \
+            saqr-aip-test-environment:${{ github.sha }} -B - <<'PY' 2>&1 | tee ci-artifacts/collection-preflight.log
+          import json
+          import pytest
+          class OutcomeProbe:
+              def pytest_runtest_call(self, item):
+                  original = item.module.drive
+                  def observed(*args, **kwargs):
+                      result = original(*args, **kwargs)
+                      print("SYNTHETIC_COLLECTION_OUTCOME", json.dumps({key: result.get(key) for key in ("status", "reason")}))
+                      return result
+                  item.module.drive = observed
+          raise SystemExit(pytest.main([
+              "-c", "/source/backend/pyproject.toml",
+              "/source/tests/integration/test_automatic_supplier_discovery.py::test_live_scope_hint_never_becomes_service_area_evidence",
+              "/source/tests/integration/test_collection_request_accounting.py::test_inflight_content_result_keeps_usage_without_late_publication[page-stop]",
+              "-o", "cache_dir=/tmp/pytest-preflight-cache",
+              "--junitxml=/evidence/collection-preflight.xml",
+          ], plugins=[OutcomeProbe()]))
+          PY
       - name: Full offline backend checks
         shell: bash
         run: |
