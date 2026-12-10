@@ -17,6 +17,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22.22.3
+      - name: Install test prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-artifacts
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ripgrep
+          rg --version | tee ci-artifacts/ripgrep-version.log
       - name: Browser checks and static build
         shell: bash
         run: |
