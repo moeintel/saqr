@@ -1,0 +1,90 @@
+{
+  "state": "REVIEW CANDIDATE \u2014 not submission ready",
+  "course": "Artificial Intelligence in Production",
+  "course_code": "MAAI7501",
+  "student": "Mohammad Abu Jafar",
+  "professor": "Professor Manzoor Ahmed Khan",
+  "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+  "proposal_edition": "v0.12 / Cover r3",
+  "master_done": 14,
+  "master_remaining": 8,
+  "master_ledger_sha256": "7478d2e5aae2ffa560d61d5bd37f76cf53385d4685e04397cfdaa8ea73ed5c40",
+  "artifacts": [
+    {
+      "id": 1,
+      "name": "Source repository",
+      "status": "Access confirmation needed",
+      "file": "repository-and-release.md",
+      "owner_action": "Confirm instructor clone access"
+    },
+    {
+      "id": 2,
+      "name": "Implementation report",
+      "status": "Student report needed",
+      "file": "REPORT_AUTHOR_WORKSHEET.md",
+      "owner_action": "Write the report or obtain an explicit faculty exception"
+    },
+    {
+      "id": 3,
+      "name": "As-built architecture",
+      "status": "Editable design for review",
+      "file": "architecture.html",
+      "owner_action": "Review actual local versus target boundaries; PDF waits for design approval"
+    },
+    {
+      "id": 4,
+      "name": "Traceability and feedback",
+      "status": "Technical matrix prepared; feedback missing",
+      "file": "traceability.csv",
+      "owner_action": "Review final statuses and provide original feedback"
+    },
+    {
+      "id": 5,
+      "name": "Setup and operations",
+      "status": "Reproduction guide prepared",
+      "file": "setup-and-operations.md",
+      "owner_action": "Confirm a current evaluator installation"
+    },
+    {
+      "id": 6,
+      "name": "Tests and evaluation",
+      "status": "Local checks complete; hosted CI/target results open",
+      "file": "evidence-index.json",
+      "owner_action": "Approve first hosted CI run; retain unmet targets"
+    },
+    {
+      "id": 7,
+      "name": "Recorded demonstration",
+      "status": "Current recording needed",
+      "file": "demo-recording-plan.md",
+      "owner_action": "Record and explain the current fictional deployment"
+    },
+    {
+      "id": 8,
+      "name": "Contributions and AI use",
+      "status": "Student confirmation needed",
+      "file": "contributions-and-AI-use.csv",
+      "owner_action": "Confirm personal work, assistance and understanding"
+    }
+  ],
+  "report_AI_rule": "Student-authored report required; AI reference draft is excluded from the submission package",
+  "page_limit_conflict": [
+    "6\u20138 main pages",
+    "10\u201315 pages later in the supplied brief"
+  ],
+  "LMS_deadline_as_pasted": "9 December 2026 23:59; LMS timezone/latest status not independently verified",
+  "feedback_received": false,
+  "current_demo_received": false,
+  "self_written_report_received": false,
+  "CI_pass": false,
+  "faculty_acceptance": "unconfirmed",
+  "normal_app_or_live_case_changes": false,
+  "local_validation": {
+    "backend_unique_passed": 5660,
+    "backend_skipped": 2,
+    "affected_recheck_passed": 72,
+    "frontend_passed": 1645,
+    "method": "Full offline backend run followed by affected documentation revalidation; not a second uninterrupted full-suite pass",
+    "unresolved_local_failures": 0
+  }
+}

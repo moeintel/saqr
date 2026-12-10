@@ -1,0 +1,45 @@
+name: AIP final validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aip-final-validation
+  cancel-in-progress: false
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22.22.3
+      - name: Browser checks and static build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-artifacts
+          cd web
+          npm run check 2>&1 | tee ../ci-artifacts/frontend-syntax.log
+          npm test 2>&1 | tee ../ci-artifacts/frontend-tests.log
+          npm run build 2>&1 | tee ../ci-artifacts/frontend-build.log
+      - name: Build the pinned verification image
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build --target verification -f deploy/Dockerfile -t saqr-aip-validation:${{ github.sha }} . 2>&1 | tee ci-artifacts/container-build.log
+      - name: Full offline backend checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --security-opt no-new-privileges -v "$PWD/ci-artifacts:/evidence" --entrypoint python saqr-aip-validation:${{ github.sha }} -B -m pytest -c /app/backend/pyproject.toml /app/tests --junitxml=/evidence/backend.xml 2>&1 | tee ci-artifacts/backend-tests.log
+      - name: Retain validation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: aip-validation-${{ github.sha }}
+          path: ci-artifacts/
+          retention-days: 7

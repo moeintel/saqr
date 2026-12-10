@@ -1,0 +1,95 @@
+{
+  "title": "Saqr \u2014 As-built local deployment",
+  "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+  "scope": "Observed native local CPU application and implemented interfaces; alternative container definitions and unqualified GPU target labelled separately",
+  "proposal_diagram_reused": false,
+  "sources": [
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "sha256": "657b2cd463872f5dbb5d32b05ac4273426682b862f8b71a1994cbc6ea422bc17"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0"
+    },
+    {
+      "path": "backend/src/saqr/workflows/goal_runner.py",
+      "sha256": "b2d5c11d967a2ff0a118dcc4e346cdd7ae074dcf463e8456d2b922272800112d"
+    },
+    {
+      "path": "backend/src/saqr/contracts/agent_roles.json",
+      "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac"
+    },
+    {
+      "path": "backend/src/saqr/storage/database.py",
+      "sha256": "9d0fb1c34af8361b9f3e0ca9426924326164a3418aaad34923ebf96bb6f1d4dc"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "sha256": "d488e3fd5ff038e966daa6cfd31ab81f732419e590114fa18e822132f37f8644"
+    },
+    {
+      "path": "backend/src/saqr/controls/identity.py",
+      "sha256": "496999403bf24acd579bf16c6d6241d7fdf003a7880cc5526558a1dd1ccb88aa"
+    },
+    {
+      "path": "backend/src/saqr/controls/provider_data.py",
+      "sha256": "a1964844209dbb6e050aaf1abf565f77cb8269d51af510ab00b0c7a325b7e643"
+    },
+    {
+      "path": "backend/src/saqr/controls/operations.py",
+      "sha256": "2cd3b932f6159e46ab0a12e71fd4e990e586813d30c9b4d22ead74c3579766cd"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "340f8213e5f0a0e9b32588f99bdb2c7021c30b6b5108cee6536abdcb4d332b78"
+    },
+    {
+      "path": "backend/src/saqr/handoff.py",
+      "sha256": "d953191171e1c20fb5def8e022a88f66d527b7e145466560edad7149621a8c04"
+    },
+    {
+      "path": "backend/src/saqr/worker.py",
+      "sha256": "f62f3ebab1749acc4b867f10a0a785d3d2ef7758eef5c2debf89cbb78f40d8da"
+    },
+    {
+      "path": "deploy/Dockerfile",
+      "sha256": "0fc78705aa98d1655086010a2dfaadc81f4f62916db18bc8b52b80173884c307"
+    },
+    {
+      "path": "deploy/docker-compose.yml",
+      "sha256": "7cf3998b0f4e24c011aecaf90bdc730caf2970504b5fc5836f70afed240e89e4"
+    }
+  ],
+  "observed": {
+    "normal_process": "Existing native local Python service",
+    "listener": "127.0.0.1:4310",
+    "active_operations_at_review": 0,
+    "review_dispatched_work": false
+  },
+  "boundaries": [
+    "One durable versioned case",
+    "Four roles / five independent capabilities",
+    "Shared replaceable Model Service",
+    "Deterministic native permission, commercial and accounting controls",
+    "Buyer controls final actions",
+    "Confirmed native buyer workspace rejects separate background workers"
+  ],
+  "alternative": "Docker/Compose API and explicit worker profiles share a volume; not asserted to be the observed running topology",
+  "target": "MoVA 36B BF16, two same-host A100 80 GB GPUs, Dynamo/vLLM; application/host qualification remains open",
+  "diagram_PDF_generated": false,
+  "presentation_authority": {
+    "path": "docs/design/architecture-style/STYLE_LOCK.json",
+    "sha256": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae",
+    "reference_assets": {
+      "reference.svg": {
+        "path": "docs/design/architecture-style/reference.svg",
+        "sha256": "f8b7d9678cb059f1f66fab830f77ebfbe2b757bf547f242a8f7b4c50fba3be51"
+      },
+      "reference.png": {
+        "path": "docs/design/architecture-style/reference.png",
+        "sha256": "f75e3c797f6d1e9bd29d3ed0eddf840609aac34561294ef53a400daa9ba1b6c3"
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+  "recorded_at_utc": "2026-12-09T19:22:22.086710+00:00",
+  "method": "Full offline backend run followed by affected documentation revalidation; not a second uninterrupted full-suite pass",
+  "initial_full_run": {
+    "total": 5662,
+    "passed": 5650,
+    "failed": 10,
+    "skipped": 2,
+    "duration_seconds": 1913.75
+  },
+  "review_setup_corrections": [
+    "Built the missing web/dist assets",
+    "Restored global README to exact baseline, leaving programme source pins unchanged",
+    "Updated one existing current-guide assertion to the already-approved Cover r3 PDF fact"
+  ],
+  "affected_recheck": {
+    "passed": 72,
+    "failed": 0,
+    "resolved_original_failure_ids": [
+      "integration.test_documentation_navigation::test_current_architecture_guide_preserves_prior_bytes_and_serves_current_source[dist]",
+      "integration.test_documentation_navigation::test_current_guide_is_served_without_rewriting_its_historical_original[dist]",
+      "integration.test_documentation_navigation::test_preserved_mind_map_module_keeps_exact_script_and_mime[dist]",
+      "integration.test_documentation_navigation::test_preserved_runtime_modules_keep_exact_script_and_mime[agents/guide.js-b9bb8fc34a7f264e424df51fc3c8aaecf0591be3bebcfc8a324f0904c14697b7-dist]",
+      "integration.test_documentation_navigation::test_preserved_runtime_modules_keep_exact_script_and_mime[ai-project/sourcing-reference-appendix.js-bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1-dist]",
+      "integration.test_documentation_navigation::test_preserved_runtime_modules_keep_exact_script_and_mime[introduction.js-3ea44103a0306e751dd07a05e837e1374f6167adf7919a1ca64130a00f15328f-dist]",
+      "unit.test_journey_map_projection::test_current_projection_and_every_original_stale_source_have_reviewed_identities",
+      "unit.test_journey_map_projection::test_predecessor_archive_keeps_all_nine_original_files_and_source_manifest",
+      "unit.test_journey_map_projection::test_same_four_role_containers_nested_capabilities_and_buyer_boundary",
+      "unit.test_journey_map_projection::test_successor_check_rejects_unreviewed_source_change_and_role_drift"
+    ]
+  },
+  "combined_distinct_cases": {
+    "total": 5662,
+    "passed": 5660,
+    "skipped": 2,
+    "unresolved_failures": 0
+  },
+  "frontend": {
+    "passed": 1645,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "current_source_doctor": {
+    "scope": "Current source in isolated copy; existing local dependency environment, not a clean installation",
+    "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+    "result": {
+      "python": "3.14.3",
+      "sqlite": "3.51.3",
+      "fts5": true,
+      "node_available": true,
+      "local_ocr": {
+        "available": true,
+        "engine": "tesseract 5.5.3"
+      },
+      "packaged_release": false
+    }
+  },
+  "CI": "No hosted run performed",
+  "model_inference": "No new provider or supplier connection; offline test guard active",
+  "claim_limit": "Local software behaviour, not independent quality, target load or faculty acceptance"
+}

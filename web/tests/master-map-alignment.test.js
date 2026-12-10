@@ -119,7 +119,7 @@ test('current Production package has one active proposal and eleven final propos
  assert.equal(existsSync(new URL('docs/assessments/ai_in_production/proposal-draft.md',root)),false);
  assert.ok(existsSync(new URL('docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md',root)));
  const guide=read('docs/assessments/ai_in_production/README.md').toString();
- assert.match(guide,/Current editorial\/product proposal/);assert.match(guide,/Fall 2026 v0\.12/);assert.match(guide,/previous 26-page|v0\.10 PDF/);assert.match(guide,/original locked 19-page proposal/);assert.match(guide,/independently frozen methods remain preserved/);assert.match(guide,/No v0\.12 PDF, submission or faculty acceptance is claimed/);
+ assert.match(guide,/Current editorial\/product proposal/);assert.match(guide,/Fall 2026 v0\.12/);assert.match(guide,/previous 26-page|v0\.10 PDF/);assert.match(guide,/original locked 19-page proposal/);assert.match(guide,/independently frozen methods remain preserved/);assert.match(guide,/Cover r3 PDF has a separate approved export record; submission and faculty acceptance remain unconfirmed/);
  const checklist=read('docs/assessments/ai_in_production/requirements-checklist.md').toString();
  const rows=checklist.split('\n').filter(x=>/^\| \d/.test(x));assert.equal(rows.length,11);
  for(const row of rows){const cells=row.split('|');assert.equal(cells.length,5);assert.match(cells[2],/§/);}

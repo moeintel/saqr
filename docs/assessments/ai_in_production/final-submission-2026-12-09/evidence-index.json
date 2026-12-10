@@ -1,0 +1,164 @@
+{
+  "status": "Current local software validation complete; original review failures retained; hosted CI and owner/target gates remain open",
+  "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+  "items": [
+    {
+      "id": "frontend",
+      "kind": "Local software check",
+      "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+      "path": "evidence/frontend-publication-check.log",
+      "result": "1645 passed",
+      "original_sha256": "935e1a61b7e4bc86cc87f3459b83bbf72cf9de6905e2a1bc3f1ac2d0cdc65606",
+      "distributed_sha256": "935e1a61b7e4bc86cc87f3459b83bbf72cf9de6905e2a1bc3f1ac2d0cdc65606",
+      "sanitization": "Local source/review/private-test path prefixes replaced; result content unchanged",
+      "claim_limit": "Not hosted CI, target-host performance or independent quality"
+    },
+    {
+      "id": "backend-document",
+      "kind": "Local software check",
+      "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+      "path": "evidence/backend-document-publication-check.log",
+      "result": "72 passed",
+      "original_sha256": "d729073434bc306415d6b6f6fb3b9cd73e54a35878b453066f9737fbf5a7d3cd",
+      "distributed_sha256": "79ce90b6399dca09f17b66d2cad23356ecb5af0328bbeeaf207f6bb2a2e1508c",
+      "sanitization": "Local source/review/private-test path prefixes replaced; result content unchanged",
+      "claim_limit": "Not hosted CI, target-host performance or independent quality"
+    },
+    {
+      "id": "syntax",
+      "kind": "Local software check",
+      "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+      "path": "evidence/syntax-publication-check.log",
+      "result": "passed",
+      "original_sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6",
+      "distributed_sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6",
+      "sanitization": "Local source/review/private-test path prefixes replaced; result content unchanged",
+      "claim_limit": "Not hosted CI, target-host performance or independent quality"
+    },
+    {
+      "id": "build",
+      "kind": "Local software check",
+      "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+      "path": "evidence/build-publication-check.log",
+      "result": "passed",
+      "original_sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "distributed_sha256": "dab034c2a6d86093ff6c78efc60a5e21af4d459b613a40f1e05a6a918c915375",
+      "sanitization": "Local source/review/private-test path prefixes replaced; result content unchanged",
+      "claim_limit": "Not hosted CI, target-host performance or independent quality"
+    },
+    {
+      "id": "dep07",
+      "kind": "Preserved dated bounded receipt",
+      "repository_path": "web/src/software-review/evidence/dep07-local-2026-12-08.json",
+      "sha256": "ed1db338dad391b9d2c37b46198b37ae497f7251b71e1a48f17c0cac84920214",
+      "result": "LOCAL BOUNDED CHECKS PASSED; FULL DEP-07 REMAINS OPEN",
+      "claim_limit": "The original receipt retains its exact source/image/role-repair scope; master item remains open"
+    },
+    {
+      "id": "res02",
+      "kind": "Preserved dated bounded receipt",
+      "repository_path": "web/src/software-review/evidence/res02-local-2026-12-08.json",
+      "sha256": "245c798c80da3c5b6582182f925c171c5a510840724e3eb5bdb61ab38f4be798",
+      "result": "LOCAL ROLE-CONTRACT ENUMERATION SUBCHECK PASSED; FULL RES-02 REMAINS OPEN",
+      "claim_limit": "The original receipt retains its exact source/image/role-repair scope; master item remains open"
+    },
+    {
+      "id": "backend-full-current",
+      "kind": "Fresh isolated full backend run",
+      "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+      "result": "5660 distinct cases passed / 2 skipped across full run + 72 affected recheck; original 10 setup failures resolved",
+      "path": "evidence/backend-full-initial.log",
+      "claim_limit": "Local offline tests only; actual outcome will be recorded, including failures",
+      "validation_summary": "validation-summary.json",
+      "initial_failures_preserved": true
+    },
+    {
+      "id": "current-frontend",
+      "kind": "Fresh local review-copy check",
+      "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+      "result": "1645 passed; one existing guide assertion synchronized",
+      "claim_limit": "Runtime browser source unchanged; technical wrapper and test metadata only",
+      "path": "evidence/frontend-current-final.log",
+      "original_sha256": "626ce35ece947dd8e8ae7c61aad9aa0e9652f27a5504b2f23bb6047a9af447d4",
+      "distributed_sha256": "237568a8ee7ff89e842a0b96f921dab63c1dbd2291c3dcb5be122b344584c866",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained"
+    },
+    {
+      "id": "documentation-revalidation",
+      "kind": "Affected local backend/document recheck",
+      "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+      "result": "72 passed; all 10 initial setup failures covered and resolved",
+      "claim_limit": "Not an uninterrupted second full run or a CI pass",
+      "path": "evidence/backend-document-recheck.log",
+      "original_sha256": "f33a76852894159aefc5dca1015baba8bbb0e0096c191a1394793500b207ea29",
+      "distributed_sha256": "620e46f52005f70edf450c9a6c53608dec4a625d7ae1e65af339f36cc78fd071",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained"
+    },
+    {
+      "id": "current-doctor",
+      "kind": "Current-source prerequisite check",
+      "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+      "result": "Python 3.14.3 / SQLite3.51.3 / FTS5 / Tesseract5.5.3 available",
+      "claim_limit": "Existing dependency environment; not a new receiving-host clean install",
+      "path": "evidence/current-source-doctor.json",
+      "original_sha256": "34d0cc0ba4d8d5aa3f45d240eb01fbcad467ea8dfcb2907af65ec93732b854ea",
+      "distributed_sha256": "34d0cc0ba4d8d5aa3f45d240eb01fbcad467ea8dfcb2907af65ec93732b854ea",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained"
+    }
+  ],
+  "no_new_model_inference": true,
+  "no_independent_research_result_created": true,
+  "CI_status": "No hosted run yet",
+  "performance_and_model_quality": "Use dated bounded records; target/load/independent results remain unmeasured or unqualified",
+  "distributed_files": {
+    "backend-full.log": {
+      "path": "evidence/backend-full-initial.log",
+      "original_sha256": "d65331d5df8cf2eec8167b667d3ca8967b33012cd778d74c53e43c7857435efb",
+      "distributed_sha256": "c4aeedcb7f02ddfbd58d19d15b8c1870c7f061cab6b0abbb49c22bba47250cf0",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained; distributed line endings normalized to LF and trailing whitespace removed; raw originals preserved outside packet"
+    },
+    "backend-full.xml": {
+      "path": "evidence/backend-full-initial.xml",
+      "original_sha256": "341f0add23aeeb26cb472061662e01e93f54ecfde145113d624778e39a19443d",
+      "distributed_sha256": "989eaf664403663866d546d9b853dc37435798e8f8f17f8f7b95c1fcc8246f37",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained; distributed line endings normalized to LF and trailing whitespace removed; raw originals preserved outside packet"
+    },
+    "backend-document-recheck.log": {
+      "path": "evidence/backend-document-recheck.log",
+      "original_sha256": "f33a76852894159aefc5dca1015baba8bbb0e0096c191a1394793500b207ea29",
+      "distributed_sha256": "620e46f52005f70edf450c9a6c53608dec4a625d7ae1e65af339f36cc78fd071",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained"
+    },
+    "backend-document-recheck.xml": {
+      "path": "evidence/backend-document-recheck.xml",
+      "original_sha256": "338829eb2fa05d5779b0d34ca9cbfa398c3684c459577d4de921119cb638a558",
+      "distributed_sha256": "338829eb2fa05d5779b0d34ca9cbfa398c3684c459577d4de921119cb638a558",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained"
+    },
+    "frontend-current-final.log": {
+      "path": "evidence/frontend-current-final.log",
+      "original_sha256": "626ce35ece947dd8e8ae7c61aad9aa0e9652f27a5504b2f23bb6047a9af447d4",
+      "distributed_sha256": "237568a8ee7ff89e842a0b96f921dab63c1dbd2291c3dcb5be122b344584c866",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained"
+    },
+    "syntax-current.log": {
+      "path": "evidence/syntax-current.log",
+      "original_sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6",
+      "distributed_sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained"
+    },
+    "build-current-final.log": {
+      "path": "evidence/build-current-final.log",
+      "original_sha256": "a34121ec8a4d5924f384fac100aa97d817d72d9adcc03c97784b792d4b29903f",
+      "distributed_sha256": "dab034c2a6d86093ff6c78efc60a5e21af4d459b613a40f1e05a6a918c915375",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained"
+    },
+    "doctor-current-source.json": {
+      "path": "evidence/current-source-doctor.json",
+      "original_sha256": "34d0cc0ba4d8d5aa3f45d240eb01fbcad467ea8dfcb2907af65ec93732b854ea",
+      "distributed_sha256": "34d0cc0ba4d8d5aa3f45d240eb01fbcad467ea8dfcb2907af65ec93732b854ea",
+      "sanitization": "Local source, dependency, review and private test path prefixes replaced; results/failures retained"
+    }
+  },
+  "validation_summary": "validation-summary.json"
+}
