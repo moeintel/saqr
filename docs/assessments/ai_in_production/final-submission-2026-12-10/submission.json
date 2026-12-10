@@ -1,0 +1,498 @@
+{
+  "state": "Verified final submission artifacts; LMS upload remains with Mohammad",
+  "source_commit": "3d9bcb662a7f6d5585273e6ba69ed003469719e1",
+  "report_permission": "Owner confirms faculty permission for AI-written text",
+  "video": "Owner-reported waiver; no video required",
+  "original_feedback": "Mohammad confirms unavailable; accurate disclosure included",
+  "personal_declaration": "Confirmed by Mohammad in the recorded final design/publication approval",
+  "uploaded": false,
+  "new_PDF_generated": true,
+  "master_done": 14,
+  "master_remaining": 8,
+  "hosted_CI": {
+    "complete_success": true,
+    "attempts": [
+      {
+        "run_id": 48536295273,
+        "run_url": "https://github.com/moeintel/saqr/actions/runs/48536295273",
+        "source_commit": "6d21d8daca90b802035944672ced5235885a0d17",
+        "conclusion": "failure",
+        "syntax": "passed",
+        "frontend": {
+          "passed": 1644,
+          "failed": 1,
+          "failure": "spawnSync rg ENOENT"
+        },
+        "image_build": "skipped",
+        "backend_tests": "skipped",
+        "artifact_id": 16400144422,
+        "artifact_zip_sha256": "2fc572a0c4bbaa1e1cd469ed2831dad9d87973598f6d7429bd518ae587367f3f",
+        "files": [
+          {
+            "path": "frontend-syntax.log",
+            "bytes": 2638,
+            "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+          },
+          {
+            "path": "frontend-tests.log",
+            "bytes": 388994,
+            "sha256": "10037dd2e9b696dd50f8c934a3dc1d33a50c3b5942b83acad92aae8f66073838"
+          }
+        ],
+        "preserved": true
+      },
+      {
+        "run_id": 48538619358,
+        "run_url": "https://github.com/moeintel/saqr/actions/runs/48538619358",
+        "source_commit": "51affef949e0c3d8295afbd245caa079c4e5ee26",
+        "conclusion": "failure",
+        "syntax": "passed",
+        "frontend": {
+          "passed": 1645,
+          "failed": 0
+        },
+        "static_build": "passed",
+        "verification_image_build": "passed",
+        "backend_test_execution_started": false,
+        "backend_failure": "Collection aborted: runtime image omits /app/scripts/dev_source.py",
+        "artifact_id": 16402232814,
+        "artifact_zip_sha256": "7431ee86c79bd1e4463e40e0cd3c7a10945f8dcb14f81057859e682c7babb4f1",
+        "files": [
+          {
+            "path": "backend-tests.log",
+            "bytes": 1398,
+            "sha256": "4e13a348c4c23fbb57554a65b04d1039209f9c1747c79149ffcab0c3445cf510"
+          },
+          {
+            "path": "backend.xml",
+            "bytes": 889,
+            "sha256": "2facfa4314c0f3f9a07215594e51370648fec1ae9f0b85c4058456e98ce027e3"
+          },
+          {
+            "path": "container-build.log",
+            "bytes": 141525,
+            "sha256": "88e4d4fe5b4187ef88a454fa04475a78f609560a17b6a74ea5947950371beb9d"
+          },
+          {
+            "path": "frontend-build.log",
+            "bytes": 112,
+            "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+          },
+          {
+            "path": "frontend-syntax.log",
+            "bytes": 2638,
+            "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+          },
+          {
+            "path": "frontend-tests.log",
+            "bytes": 388256,
+            "sha256": "73c9b058cdd9be038564a8b5cff8a31559c432ed34dee7ac7559dbf3dbefcc01"
+          },
+          {
+            "path": "ripgrep-version.log",
+            "bytes": 155,
+            "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+          }
+        ],
+        "preserved": true
+      },
+      {
+        "run_id": 48553577772,
+        "run_url": "https://github.com/moeintel/saqr/actions/runs/48553577772",
+        "source_commit": "38e74709fdd4a40f92cd3be4ae346eed2d7591b6",
+        "conclusion": "failure",
+        "syntax": "passed",
+        "frontend": {
+          "passed": 1645,
+          "failed": 0
+        },
+        "static_build": "passed",
+        "verification_image_build": "passed",
+        "test_environment_build": "passed",
+        "backend_test_execution_started": true,
+        "backend": {
+          "passed": 5438,
+          "failed": 207,
+          "skipped": 17,
+          "errors": 0,
+          "collected": 5662
+        },
+        "backend_failure": "200 missing-NumPy failures; five missing Git history/lsof fixture-environment failures; two synthetic collection outcomes need diagnosis. Exact original logs retained.",
+        "artifact_id": 16412612755,
+        "artifact_zip_sha256": "e3184110bdd85dd5e25dcf747f31dfc844d915eda5c4e0b82bf96b1e3f6dc5b6",
+        "files": [
+          {
+            "path": "backend-tests.log",
+            "bytes": 602380,
+            "sha256": "df05e8f91dac6d041f631592e0995a4468803b83ce0b030ebceafc009e60e825"
+          },
+          {
+            "path": "backend.xml",
+            "bytes": 1561347,
+            "sha256": "2424eb8265dbfd4cdfc6123b0fb21bf13050943db81ff04bc86d98b0da18b7d5"
+          },
+          {
+            "path": "container-build.log",
+            "bytes": 141650,
+            "sha256": "87c0d2f097f8737f38dbe37b168809fff3775125310810b66429f6fab14337c3"
+          },
+          {
+            "path": "frontend-build.log",
+            "bytes": 112,
+            "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+          },
+          {
+            "path": "frontend-syntax.log",
+            "bytes": 2638,
+            "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+          },
+          {
+            "path": "frontend-tests.log",
+            "bytes": 388163,
+            "sha256": "2d2b1250b97b7aa0620878b8c980427dcd1ab58032ac5db06d633267865931d6"
+          },
+          {
+            "path": "ripgrep-version.log",
+            "bytes": 155,
+            "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+          },
+          {
+            "path": "test-environment-build.log",
+            "bytes": 23361,
+            "sha256": "c409d253ad3b300dfcdbb62a6c6a62a662ec346b63602d66009153773c29e691"
+          }
+        ],
+        "preserved": true
+      },
+      {
+        "run_id": 48566716653,
+        "run_url": "https://github.com/moeintel/saqr/actions/runs/48566716653",
+        "source_commit": "96d6f33d41aedc7cbb8a1bd5e717f91b5e37f01c",
+        "conclusion": "cancelled",
+        "cancellation": "Explicit user-approved replacement to add the CI-only Git ownership/history guard",
+        "syntax": "passed",
+        "frontend": {
+          "passed": 1645,
+          "failed": 0
+        },
+        "static_build": "passed",
+        "verification_image_build": "passed",
+        "test_environment_build": "passed",
+        "collection_preflight": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        "backend_test_execution_started": true,
+        "full_backend_completed": false,
+        "backend_failure": "Cancelled full run; partial progress has failure markers. No full backend pass or final count is claimed.",
+        "artifact_id": 16414854782,
+        "artifact_zip_sha256": "a563104085ece830b688b9f9c96999710adbdf7cba8a5cf0c4ebb9781e8f5890",
+        "files": [
+          {
+            "path": "backend-tests.log",
+            "bytes": 673,
+            "sha256": "9835b0e9aba51a29a6d3a03d2d87b30ccda02bfe6665e8ad1a7ab6c7a3065412"
+          },
+          {
+            "path": "collection-preflight.log",
+            "bytes": 835,
+            "sha256": "a5ce61d62382398d8730cac96bd0e5db8f170888c9316bdd4132dbf74a9b4c01"
+          },
+          {
+            "path": "collection-preflight.xml",
+            "bytes": 473,
+            "sha256": "f8d7ccc214099141584960c282a0cc085b6e3aaed0b1b707be2a3b98f3592e7c"
+          },
+          {
+            "path": "container-build.log",
+            "bytes": 141499,
+            "sha256": "553db83df0c282d7163c4034adc33259d5f1ccde56633abcf2f46c3778348438"
+          },
+          {
+            "path": "frontend-build.log",
+            "bytes": 112,
+            "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+          },
+          {
+            "path": "frontend-syntax.log",
+            "bytes": 2638,
+            "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+          },
+          {
+            "path": "frontend-tests.log",
+            "bytes": 388203,
+            "sha256": "d4531c033ee805b562817dc3ec6103398a60623eed2b29dc151bc4fad20799c3"
+          },
+          {
+            "path": "ripgrep-version.log",
+            "bytes": 155,
+            "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+          },
+          {
+            "path": "test-environment-build.log",
+            "bytes": 26495,
+            "sha256": "ddba8fa978a2ac83656871943010141da92ef840ec6f291767979ac417814551"
+          }
+        ],
+        "preserved": true
+      },
+      {
+        "run_id": 48569988981,
+        "run_url": "https://github.com/moeintel/saqr/actions/runs/48569988981",
+        "source_commit": "156bb678a48ff99bb36299d53e901de6f8973a88",
+        "conclusion": "failure",
+        "syntax": "passed",
+        "frontend": {
+          "passed": 1645,
+          "failed": 0
+        },
+        "static_build": "passed",
+        "verification_image_build": "passed",
+        "test_environment_build": "passed",
+        "required_predecessor_archive": "passed in actual test container",
+        "collection_preflight": {
+          "passed": 1,
+          "failed": 1,
+          "skipped": 0
+        },
+        "backend_tests": "skipped after failed early preflight",
+        "backend_failure": "Synthetic collection stopped with ValueError: Collection memory monitor is unavailable; child stopped",
+        "artifact_id": 16417772182,
+        "artifact_zip_sha256": "a50dfdd2d9c805787aef36c2c762b3d4b698ae3ecd5322f13901236852f04a42",
+        "files": [
+          {
+            "path": "collection-preflight.log",
+            "bytes": 2114,
+            "sha256": "51b3b3aef646a9ca9a3a6c97f82b7ee2d3607bd0dde0df0a243798a39972b804"
+          },
+          {
+            "path": "collection-preflight.xml",
+            "bytes": 1345,
+            "sha256": "72f1b4c882d547a3c1339ff6625f6aeb44bda0d3f2f73a8cb6eaeca726f751f1"
+          },
+          {
+            "path": "container-build.log",
+            "bytes": 141468,
+            "sha256": "535b35dff768aef05c8d3bf82baa571745799e3b9ada8dde7b90ae704dd0bfab"
+          },
+          {
+            "path": "frontend-build.log",
+            "bytes": 112,
+            "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+          },
+          {
+            "path": "frontend-syntax.log",
+            "bytes": 2638,
+            "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+          },
+          {
+            "path": "frontend-tests.log",
+            "bytes": 388285,
+            "sha256": "12afb66553817d7d0aee8ead52a7e2291423ee71d36a37324fccdc4e54531264"
+          },
+          {
+            "path": "ripgrep-version.log",
+            "bytes": 155,
+            "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+          },
+          {
+            "path": "test-environment-build.log",
+            "bytes": 26539,
+            "sha256": "3b32f4038903f32610495dceb94cb4b525a613671ee6f61064325a73a8c542f5"
+          }
+        ],
+        "preserved": true
+      },
+      {
+        "run_id": 48576628391,
+        "run_url": "https://github.com/moeintel/saqr/actions/runs/48576628391",
+        "job_id": 149258796270,
+        "source_commit": "3d9bcb662a7f6d5585273e6ba69ed003469719e1",
+        "workflow_sha256": "94827da51040c39da93589542f8a96891ae12c258aa5ee7b2b7b3004adb22205",
+        "conclusion": "success",
+        "syntax": "passed",
+        "frontend": {
+          "passed": 1645,
+          "failed": 0
+        },
+        "static_build": "passed",
+        "verification_image_build": "passed",
+        "test_environment_build": "passed",
+        "required_predecessor_archive": "passed",
+        "collection_preflight": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        "backend": {
+          "passed": 5668,
+          "failed": 0,
+          "skipped": 2,
+          "errors": 0,
+          "collected": 5670
+        },
+        "backend_test_execution_started": true,
+        "full_backend_completed": true,
+        "artifact_id": 16424042531,
+        "artifact_zip_sha256": "f008bcf1129db73cd6cc49e199429cd46942fb28d22b87d69dac25feafb55c18",
+        "artifact_created_at_UTC": "2026-12-10T16:01:54Z",
+        "artifact_expires_at_UTC": "2026-12-17T16:01:54Z",
+        "files": [
+          {
+            "path": "backend-tests.log",
+            "bytes": 7534,
+            "sha256": "e9e95044c536e951f2a2d36c27b7702cc14168041c204155e1ec137ba411592f"
+          },
+          {
+            "path": "backend.xml",
+            "bytes": 983107,
+            "sha256": "5455cfee1da99e7486cf93190e6c733911f608725e49d6801edd3a22c9fbd44f"
+          },
+          {
+            "path": "collection-preflight.log",
+            "bytes": 835,
+            "sha256": "907a3af70eb3b131057ce08879477bd4bc54014452a513e7a0289878313702c5"
+          },
+          {
+            "path": "collection-preflight.xml",
+            "bytes": 473,
+            "sha256": "167aea62aef6e750f243847fe982eb02195342358cb20d3ed6f783bb488adecb"
+          },
+          {
+            "path": "container-build.log",
+            "bytes": 141329,
+            "sha256": "b42233f9a1206746b978d93f64827d03ed2623b610e6ff82028ce16ea390b0ab"
+          },
+          {
+            "path": "frontend-build.log",
+            "bytes": 112,
+            "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+          },
+          {
+            "path": "frontend-syntax.log",
+            "bytes": 2638,
+            "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+          },
+          {
+            "path": "frontend-tests.log",
+            "bytes": 388174,
+            "sha256": "e16a70634a2cb49ac8ce0edd4c7d2dfb8f7cab74fe81b8482ad48265bf4a51c7"
+          },
+          {
+            "path": "ripgrep-version.log",
+            "bytes": 155,
+            "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+          },
+          {
+            "path": "test-environment-build.log",
+            "bytes": 26418,
+            "sha256": "1486b6e003a9a8b1b89ffa8e792c7f80e36fe7741607167000c47702acadef62"
+          }
+        ],
+        "preserved": true,
+        "claim_limit": "Full offline software validation only; no independent quality, target-host qualification or programme-master closure"
+      }
+    ],
+    "next_step": "Approved final PDF/archive export and publication; LMS upload remains with Mohammad.",
+    "no_private_case_or_provider_data_used": true,
+    "claim_limit": "Actual hosted stages only; skipped or collection-aborted backend is not a pass",
+    "summary": "Run 48576628391 passed on source 3d9bcb66: 5,668 backend tests passed, two existing inapplicable cases skipped, no failures/errors; 1,645 frontend tests, syntax/build, both image builds, historical archive and the Linux preflight passed. All earlier failed/cancelled attempts remain exact.",
+    "current_run": {
+      "run_id": 48576628391,
+      "source_commit": "3d9bcb662a7f6d5585273e6ba69ed003469719e1",
+      "run_url": "https://github.com/moeintel/saqr/actions/runs/48576628391",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "latest_pass": {
+      "run_id": 48576628391,
+      "run_url": "https://github.com/moeintel/saqr/actions/runs/48576628391",
+      "job_id": 149258796270,
+      "source_commit": "3d9bcb662a7f6d5585273e6ba69ed003469719e1",
+      "workflow_sha256": "94827da51040c39da93589542f8a96891ae12c258aa5ee7b2b7b3004adb22205",
+      "conclusion": "success",
+      "syntax": "passed",
+      "frontend": {
+        "passed": 1645,
+        "failed": 0
+      },
+      "static_build": "passed",
+      "verification_image_build": "passed",
+      "test_environment_build": "passed",
+      "required_predecessor_archive": "passed",
+      "collection_preflight": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backend": {
+        "passed": 5668,
+        "failed": 0,
+        "skipped": 2,
+        "errors": 0,
+        "collected": 5670
+      },
+      "backend_test_execution_started": true,
+      "full_backend_completed": true,
+      "artifact_id": 16424042531,
+      "artifact_zip_sha256": "f008bcf1129db73cd6cc49e199429cd46942fb28d22b87d69dac25feafb55c18",
+      "artifact_created_at_UTC": "2026-12-10T16:01:54Z",
+      "artifact_expires_at_UTC": "2026-12-17T16:01:54Z",
+      "files": [
+        {
+          "path": "backend-tests.log",
+          "bytes": 7534,
+          "sha256": "e9e95044c536e951f2a2d36c27b7702cc14168041c204155e1ec137ba411592f"
+        },
+        {
+          "path": "backend.xml",
+          "bytes": 983107,
+          "sha256": "5455cfee1da99e7486cf93190e6c733911f608725e49d6801edd3a22c9fbd44f"
+        },
+        {
+          "path": "collection-preflight.log",
+          "bytes": 835,
+          "sha256": "907a3af70eb3b131057ce08879477bd4bc54014452a513e7a0289878313702c5"
+        },
+        {
+          "path": "collection-preflight.xml",
+          "bytes": 473,
+          "sha256": "167aea62aef6e750f243847fe982eb02195342358cb20d3ed6f783bb488adecb"
+        },
+        {
+          "path": "container-build.log",
+          "bytes": 141329,
+          "sha256": "b42233f9a1206746b978d93f64827d03ed2623b610e6ff82028ce16ea390b0ab"
+        },
+        {
+          "path": "frontend-build.log",
+          "bytes": 112,
+          "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+        },
+        {
+          "path": "frontend-syntax.log",
+          "bytes": 2638,
+          "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+        },
+        {
+          "path": "frontend-tests.log",
+          "bytes": 388174,
+          "sha256": "e16a70634a2cb49ac8ce0edd4c7d2dfb8f7cab74fe81b8482ad48265bf4a51c7"
+        },
+        {
+          "path": "ripgrep-version.log",
+          "bytes": 155,
+          "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+        },
+        {
+          "path": "test-environment-build.log",
+          "bytes": 26418,
+          "sha256": "1486b6e003a9a8b1b89ffa8e792c7f80e36fe7741607167000c47702acadef62"
+        }
+      ],
+      "preserved": true,
+      "claim_limit": "Full offline software validation only; no independent quality, target-host qualification or programme-master closure"
+    }
+  }
+}

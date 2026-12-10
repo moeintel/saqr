@@ -1,0 +1,19 @@
+{
+  "format": "Submission ZIP after current design approval",
+  "source": "Public GitHub repository with history; link in archive",
+  "report": "Eight-page report PDF plus editable sources",
+  "as_built": "Standalone editable SVG with updated source/date captions; original topology preserved, plus an approved one-page A4 PDF",
+  "traceability": "40-row matrix and original-feedback disclosure",
+  "reproduction": "Setup/operation/recovery guide",
+  "tests": "Local source/evidence receipts and exact hosted CI logs/artifacts including initial failure",
+  "declaration": "Contribution/AI-use and owner-reported AI permission/video waiver",
+  "reference": "Existing approved proposal PDF, unchanged",
+  "exclusions": [
+    "Private live cases/databases/mailbox/credentials",
+    "Pending ANLP work",
+    "Invented professor feedback/approval/independent results",
+    "Historical video relabelled as current"
+  ],
+  "PDF_production": "Current design approved; two actual PDFs verified in PDF_EXPORT.json",
+  "state": "All contents specified for verified final archive; exact archive identity is in the external PACKAGE.json sidecar"
+}

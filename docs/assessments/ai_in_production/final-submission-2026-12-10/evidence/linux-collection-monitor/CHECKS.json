@@ -1,0 +1,40 @@
+{
+  "syntax": "passed",
+  "frontend": {
+    "passed": 1645,
+    "failed": 0
+  },
+  "build": "passed",
+  "boundary_checks": {
+    "linux_arm64": 29,
+    "macOS": 29
+  },
+  "baseline_regression_control": {
+    "tests": 29,
+    "passed": 26,
+    "failed": 3,
+    "scope": "new race/deadline regressions detect the old behavior"
+  },
+  "linux_native_collection_checks": {
+    "baseline_passed": 6,
+    "fixed_passed": 6,
+    "scope": "single fixture run; baseline issue is intermittent, not inferred fixed from this check alone"
+  },
+  "linux_sampling_stress": {
+    "baseline_trials": 171,
+    "baseline_failures": 3,
+    "fixed_trials": 512,
+    "fixed_failures": 0,
+    "sampling_interval_seconds": 0.001,
+    "scope": "stress timing is shorter than production sampling; exact supervisor decision code and pinned Python3.14.3"
+  },
+  "live_child_unavailable_monitor": "still blocks",
+  "RSS_limit_KiB": 524288,
+  "total_deadline_seconds": 20,
+  "exit_observation_cap_seconds": 0.25,
+  "normal_PID": 98207,
+  "ANLP_paths_exact": 13,
+  "master": "14 Done /8 Remaining",
+  "hosted_fix_validation": "pending approval and one actual run",
+  "complete_test_collection": 5670
+}

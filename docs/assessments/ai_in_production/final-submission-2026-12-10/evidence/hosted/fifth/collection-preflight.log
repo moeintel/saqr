@@ -1,0 +1,33 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+___________ test_live_scope_hint_never_becomes_service_area_evidence ___________
+
+repository = <saqr.storage.repository.CaseRepository object at 0x7fecc9a4ecf0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fecc9a6a650>
+
+    def test_live_scope_hint_never_becomes_service_area_evidence(repository,monkeypatch):
+        flow,fixture,job,config=automatic(repository,monkeypatch)
+        fixture.pages['https://amber.ae/']=fixture.pages['https://amber.ae/'].replace(b'Dubai',b'London')
+>       done=drive(flow,job);assert done['status']=='completed'
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'partial' == 'completed'
+E         
+E         - completed
+E         + partial
+
+../tests/integration/test_automatic_supplier_discovery.py:170: AssertionError
+----------------------------- Captured stdout call -----------------------------
+SYNTHETIC_COLLECTION_OUTCOME {"status": "partial", "reason": "ValueError: Collection memory monitor is unavailable; child stopped"}
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+::test_live_scope_hint_never_becomes_service_area_evidence
+  /usr/local/lib/python3.14/site-packages/tld/utils.py:209: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    local_file = codecs_open(local_path, "r", encoding="utf8")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ::test_live_scope_hint_never_becomes_service_area_evidence - Assertion...
+1 failed, 1 passed, 2 warnings in 13.16s

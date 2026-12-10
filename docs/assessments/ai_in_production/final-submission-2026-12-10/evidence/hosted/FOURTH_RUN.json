@@ -1,0 +1,73 @@
+{
+  "run_id": 48566716653,
+  "run_url": "https://github.com/moeintel/saqr/actions/runs/48566716653",
+  "source_commit": "96d6f33d41aedc7cbb8a1bd5e717f91b5e37f01c",
+  "conclusion": "cancelled",
+  "cancellation": "Explicit user-approved replacement to add the CI-only Git ownership/history guard",
+  "syntax": "passed",
+  "frontend": {
+    "passed": 1645,
+    "failed": 0
+  },
+  "static_build": "passed",
+  "verification_image_build": "passed",
+  "test_environment_build": "passed",
+  "collection_preflight": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "backend_test_execution_started": true,
+  "full_backend_completed": false,
+  "backend_failure": "Cancelled full run; partial progress has failure markers. No full backend pass or final count is claimed.",
+  "artifact_id": 16414854782,
+  "artifact_zip_sha256": "a563104085ece830b688b9f9c96999710adbdf7cba8a5cf0c4ebb9781e8f5890",
+  "files": [
+    {
+      "path": "backend-tests.log",
+      "bytes": 673,
+      "sha256": "9835b0e9aba51a29a6d3a03d2d87b30ccda02bfe6665e8ad1a7ab6c7a3065412"
+    },
+    {
+      "path": "collection-preflight.log",
+      "bytes": 835,
+      "sha256": "a5ce61d62382398d8730cac96bd0e5db8f170888c9316bdd4132dbf74a9b4c01"
+    },
+    {
+      "path": "collection-preflight.xml",
+      "bytes": 473,
+      "sha256": "f8d7ccc214099141584960c282a0cc085b6e3aaed0b1b707be2a3b98f3592e7c"
+    },
+    {
+      "path": "container-build.log",
+      "bytes": 141499,
+      "sha256": "553db83df0c282d7163c4034adc33259d5f1ccde56633abcf2f46c3778348438"
+    },
+    {
+      "path": "frontend-build.log",
+      "bytes": 112,
+      "sha256": "ad743508b482fbfdab76247789765439f3e9b1eda7da498e2d645c44c56c653d"
+    },
+    {
+      "path": "frontend-syntax.log",
+      "bytes": 2638,
+      "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+    },
+    {
+      "path": "frontend-tests.log",
+      "bytes": 388203,
+      "sha256": "d4531c033ee805b562817dc3ec6103398a60623eed2b29dc151bc4fad20799c3"
+    },
+    {
+      "path": "ripgrep-version.log",
+      "bytes": 155,
+      "sha256": "100bf49b23f1041f11bb4543e25dbb4254c0e93a74ad80d8b6cc371d61a23ef3"
+    },
+    {
+      "path": "test-environment-build.log",
+      "bytes": 26495,
+      "sha256": "ddba8fa978a2ac83656871943010141da92ef840ec6f291767979ac417814551"
+    }
+  ],
+  "preserved": true
+}

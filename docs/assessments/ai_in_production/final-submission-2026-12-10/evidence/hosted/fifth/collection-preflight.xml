@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="13.167" timestamp="2026-12-10T14:43:48.320196+00:00" hostname="b5460a9458e2"><testcase classname="" name="test_live_scope_hint_never_becomes_service_area_evidence" time="5.640"><failure message="AssertionError: assert 'partial' == 'completed'&#10;  &#10;  - completed&#10;  + partial">repository = &lt;saqr.storage.repository.CaseRepository object at 0x7fecc9a4ecf0&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fecc9a6a650&gt;
+
+    def test_live_scope_hint_never_becomes_service_area_evidence(repository,monkeypatch):
+        flow,fixture,job,config=automatic(repository,monkeypatch)
+        fixture.pages['https://amber.ae/']=fixture.pages['https://amber.ae/'].replace(b'Dubai',b'London')
+&gt;       done=drive(flow,job);assert done['status']=='completed'
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'partial' == 'completed'
+E         
+E         - completed
+E         + partial
+
+../tests/integration/test_automatic_supplier_discovery.py:170: AssertionError</failure></testcase><testcase classname="" name="test_inflight_content_result_keeps_usage_without_late_publication[page-stop]" time="7.239" /></testsuite></testsuites>

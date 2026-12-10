@@ -1,0 +1,43 @@
+{
+  "platform": "linux",
+  "python": "3.14.3 (main, Apr  7 2026, 02:22:44) [GCC 14.2.0]",
+  "trials": 171,
+  "sampling_interval_stress_seconds": 0.001,
+  "supervisor_source_sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536",
+  "label": "baseline",
+  "failures": [
+    {
+      "trial": 67,
+      "error": "Collection memory monitor is unavailable; child stopped",
+      "cause": "ValueError('Process memory measurement is unavailable')",
+      "poll_after_cleanup": 0,
+      "final_stdout": "123\n",
+      "last_status": [
+        "Name:\tpython",
+        "State:\tR (running)"
+      ]
+    },
+    {
+      "trial": 96,
+      "error": "Collection memory monitor is unavailable; child stopped",
+      "cause": "ValueError('Process memory measurement is unavailable')",
+      "poll_after_cleanup": 0,
+      "final_stdout": "123\n",
+      "last_status": [
+        "Name:\tpython",
+        "State:\tR (running)"
+      ]
+    },
+    {
+      "trial": 170,
+      "error": "Collection memory monitor is unavailable; child stopped",
+      "cause": "ValueError('Process memory measurement is unavailable')",
+      "poll_after_cleanup": 0,
+      "final_stdout": "123\n",
+      "last_status": [
+        "Name:\tpython",
+        "State:\tR (running)"
+      ]
+    }
+  ]
+}

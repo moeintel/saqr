@@ -1,0 +1,29 @@
+{
+  "run_id": 48536295273,
+  "run_url": "https://github.com/moeintel/saqr/actions/runs/48536295273",
+  "source_commit": "6d21d8daca90b802035944672ced5235885a0d17",
+  "conclusion": "failure",
+  "syntax": "passed",
+  "frontend": {
+    "passed": 1644,
+    "failed": 1,
+    "failure": "spawnSync rg ENOENT"
+  },
+  "image_build": "skipped",
+  "backend_tests": "skipped",
+  "artifact_id": 16400144422,
+  "artifact_zip_sha256": "2fc572a0c4bbaa1e1cd469ed2831dad9d87973598f6d7429bd518ae587367f3f",
+  "files": [
+    {
+      "path": "frontend-syntax.log",
+      "bytes": 2638,
+      "sha256": "586580ca89b45b90d5dca222b69b1e0f27339e044e0f67ca1e7e4369330895b6"
+    },
+    {
+      "path": "frontend-tests.log",
+      "bytes": 388994,
+      "sha256": "10037dd2e9b696dd50f8c934a3dc1d33a50c3b5942b83acad92aae8f66073838"
+    }
+  ],
+  "preserved": true
+}

@@ -18,6 +18,10 @@ The Saved-only functional test reviewed 26/26 material statements and returned P
 
 Use the [audited course plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) for the concrete additions and the [execution record](../../reviews/2026-10-24-course-runtime-completion/index.html) for progress. Earlier PDF/PPT files keep prior approved content. This package is not a completed study or production-readiness certificate.
 
-## Final implementation and deployment — 9 December review
+## Preserved preparation edition — 9 December review
 
 The [final submission supporting package](final-submission-2026-12-09/index.html) is a separately governed preparation edition pinned to published runtime code 0df1d7f8. It maps all eight supplied artifacts and identifies the student report, original feedback, current recording, personal declarations, access and hosted-CI evidence still needed. Its technical support material is AI-assisted; an AI reference draft is excluded from the submission package. The earlier Assignment #3 pack remains exact dated history. No submission, full readiness, service restart or master-item closure is claimed.
+
+## Current final implementation submission — 10 December
+
+The [final submission package](final-submission-2026-12-10/index.html) adds the complete eight-page implementation report, as-built figure, traceability and feedback disclosure, exact local/hosted evidence, reproduction guide and contribution/AI-use declaration. Mohammad confirms permission for AI-written report text and a video waiver; the owner statements are preserved without inventing a faculty document. The [9 December preparation edition](final-submission-2026-12-09/index.html), its full logs and all earlier assignments remain exact. The final artifact receipt owns CI/export/publication outcomes. Submission upload and student confirmation remain owner actions; programme gates remain open.
