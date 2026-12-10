@@ -252,7 +252,11 @@ def _communicate_collection(process, payload):
                         with open(f'/proc/{process.pid}/status') as source:status=source.read()
                         rss=next(int(line.split()[1]) for line in status.splitlines() if line.startswith('VmRSS:'))
                     except (FileNotFoundError,StopIteration):
-                        if process.poll() is None:raise ValueError('Process memory measurement is unavailable')
+                        if process.poll() is None:
+                            # Linux can drop VmRSS before waitpid reports child exit.
+                            # Observe exit within one sampling interval and the original deadline.
+                            try:process.wait(timeout=min(.25,max(0,20-(monotonic()-started))))
+                            except subprocess.TimeoutExpired:raise ValueError('Process memory measurement is unavailable') from None
                         rss=0
                 elif sys.platform=='darwin':
                     result=subprocess.run(['/bin/ps','-o','rss=','-p',str(process.pid)],capture_output=True,text=True,timeout=min(2,remaining))
