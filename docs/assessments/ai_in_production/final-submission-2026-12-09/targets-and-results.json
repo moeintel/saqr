@@ -1,0 +1,96 @@
+{
+  "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+  "proposal_path": "docs/reference/fall-2026-successor-v0.12/proposal.txt",
+  "proposal_sha256": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de",
+  "rows": [
+    {
+      "metric": "Usable sourcing packages",
+      "proposal_target": "At least 80% of attempted cases",
+      "source_line": 318,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Critical-condition accuracy",
+      "proposal_target": "At least 90%",
+      "source_line": 320,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Support for material claims",
+      "proposal_target": "At least 95%",
+      "source_line": 322,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Critical unauthorized effects",
+      "proposal_target": "Zero in acceptance checks",
+      "source_line": 324,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Read response time",
+      "proposal_target": "p95 within 2 seconds",
+      "source_line": 326,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Completed model calls",
+      "proposal_target": "Within 60 seconds",
+      "source_line": 328,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Case processing",
+      "proposal_target": "Within 20 minutes",
+      "source_line": 330,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Throughput",
+      "proposal_target": "At least 3 usable packages per hour at the declared load",
+      "source_line": 332,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Health",
+      "proposal_target": "At least 99% successful 30-second probes over a two-hour rehearsal",
+      "source_line": 334,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Interrupted work",
+      "proposal_target": "Classification within 60 seconds, subject to verified process exit",
+      "source_line": 336,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    },
+    {
+      "metric": "Buyer effort",
+      "proposal_target": "Explore a 20% median reduction in active minutes without poorer outcomes",
+      "source_line": 338,
+      "current_status": "Not established by current independent/target evidence",
+      "available_evidence": "Bounded local software/fixture results only; see evidence index",
+      "needed_evidence": "Protocol-matched observations, complete failures/costs and target/load or independent review as relevant"
+    }
+  ],
+  "inference": "Passing local tests is not a measurement of the declared acceptance targets"
+}

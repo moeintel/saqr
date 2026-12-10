@@ -1,0 +1,1630 @@
+{
+  "status": "Proposed technical matrix; student must validate final dispositions",
+  "source_commit": "0df1d7f8d1f84f0744e408f0a1c4719aa250c192",
+  "coverage": "32 preserved locked software decisions plus 8 deployment/evaluation/final-deliverable rows",
+  "allowed_statuses": [
+    "Completed",
+    "Modified",
+    "Partial",
+    "Not implemented"
+  ],
+  "rows": [
+    {
+      "id": "SW-01",
+      "component": "Understand requirements",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "LLM and Pydantic: Yes; Buyer confirmation: Yes.",
+      "gap_or_qualification": "Locked components present: LLM, Pydantic and buyer confirmation. Missing evidence: accuracy on independent new requests.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/storage/goal_first.py",
+          "line": 11,
+          "needle": "class SourcingEntry",
+          "resolved": true,
+          "sha256": "f52655aeeb5147caa15b4c12e8a1e99e2396173e2f5d0c97411d9dbdf1b3bef5",
+          "dated_audit_sha256": "f52655aeeb5147caa15b4c12e8a1e99e2396173e2f5d0c97411d9dbdf1b3bef5"
+        },
+        {
+          "path": "backend/src/saqr/workflows/case_flow.py",
+          "line": 63,
+          "needle": "def generate_draft",
+          "resolved": true,
+          "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+          "dated_audit_sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-02",
+      "component": "Search own supplier directory",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "SQLite / FTS5: Yes; Persistent Directory: Yes; Access checks: Yes.",
+      "gap_or_qualification": "Locked components present: SQLite, FTS5 and persistent supplier records. No missing directory-search component.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/storage/directory.py",
+          "line": 55,
+          "needle": "class InternalDirectory",
+          "resolved": true,
+          "sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
+          "dated_audit_sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56"
+        },
+        {
+          "path": "backend/src/saqr/storage/directory.py",
+          "line": 660,
+          "needle": "bm25(directory_passages)",
+          "resolved": true,
+          "sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
+          "dated_audit_sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-03",
+      "component": "Discover suppliers",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "Controlled discovery adapters: Yes; httpx client: Yes; Live collection: Separate current approval required.",
+      "gap_or_qualification": "Discovery and httpx exist. The proposal describes discovery but omits the httpx package name; no discovery component is missing for that reason.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/workflows/research_online.py",
+          "line": 3,
+          "needle": "import",
+          "resolved": true,
+          "sha256": "d10d4d2807788fd54f5750696f8deea49aaaff01494acd5335d5c08d0b07859c",
+          "dated_audit_sha256": "d10d4d2807788fd54f5750696f8deea49aaaff01494acd5335d5c08d0b07859c"
+        },
+        {
+          "path": "backend/src/saqr/integrations/search/reader.py",
+          "line": 15,
+          "needle": "import trafilatura",
+          "resolved": true,
+          "sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536",
+          "dated_audit_sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536"
+        },
+        {
+          "path": "backend/src/saqr/integrations/search/reader.py",
+          "line": 14,
+          "needle": "import httpx",
+          "resolved": true,
+          "sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536",
+          "dated_audit_sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-04",
+      "component": "Read websites",
+      "proposed_status": "Modified",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "retained",
+      "implementation_evidence": "Collection adapters: Yes; trafilatura / html.parser: Yes; BeautifulSoup4: No direct application usage found.",
+      "gap_or_qualification": "No direct BeautifulSoup4 application usage was found. It was conditional in the locked table; the accepted implementation uses trafilatura and Python HTML parsing.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/integrations/search/reader.py",
+          "line": 222,
+          "needle": "trafilatura.extract",
+          "resolved": true,
+          "sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536",
+          "dated_audit_sha256": "aba573bbda5e9b62c3d0c437a15843f91bb00a17a369c0256908ad48dd692536"
+        },
+        {
+          "path": "backend/src/saqr/integrations/search/supplier_catalogue.py",
+          "line": 2,
+          "needle": "from html.parser import HTMLParser",
+          "resolved": true,
+          "sha256": "91b47f588755bc36d7158cc35012be4e68124439a1fd040248b4e0789e65662a",
+          "dated_audit_sha256": "91b47f588755bc36d7158cc35012be4e68124439a1fd040248b4e0789e65662a"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-05",
+      "component": "Identify duplicate suppliers",
+      "proposed_status": "Modified",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "retained",
+      "implementation_evidence": "Reviewed identity links: Yes; difflib: No direct application usage found.",
+      "gap_or_qualification": "difflib candidate matching is not implemented. Verified identity/domain checks and reviewed links exist; the later bounded identity work was accepted.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/storage/supplier_index.py",
+          "line": 148,
+          "needle": "identity = json_digest",
+          "resolved": true,
+          "sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
+          "dated_audit_sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49"
+        },
+        {
+          "path": "backend/src/saqr/integrations/search/directory_reader.py",
+          "line": 95,
+          "needle": "registration number",
+          "resolved": true,
+          "sha256": "97c05f9f4a27ff99937fec8408daa438f2ea6451e3ec8ca4802a656d068fb9e0",
+          "dated_audit_sha256": "97c05f9f4a27ff99937fec8408daa438f2ea6451e3ec8ca4802a656d068fb9e0"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-06",
+      "component": "Read supplier documents",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "quality-open",
+      "implementation_evidence": "pdfplumber / Docling: No direct application usage found; pypdf replacement: Yes · retained; Local Tesseract / PDFium OCR: Yes · optional; Current complete original/text review before OCR money: Required; Arbitrary / mixed scans / handwriting: Not qualified.",
+      "gap_or_qualification": "The locked pdfplumber/Docling names differ from the implemented pypdf plus optional PDFium/Tesseract path. The bounded native-pixel path and separate support/coverage checker now retain the known drawing details. This is an implementation choice within the preserved architecture; general visual reliability remains unqualified.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/integrations/documents/parser.py",
+          "line": 15,
+          "needle": "from pypdf import PdfReader",
+          "resolved": true,
+          "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
+          "dated_audit_sha256": "bb47a1defb9ebc02f8318e5e8f690404f4534b85a13caf14c39bda6a66632fc7"
+        },
+        {
+          "path": "backend/pyproject.toml",
+          "line": 17,
+          "needle": "pypdf",
+          "resolved": true,
+          "sha256": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1",
+          "dated_audit_sha256": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1"
+        },
+        {
+          "path": "backend/src/saqr/integrations/documents/parser.py",
+          "line": 133,
+          "needle": "def extract_pages",
+          "resolved": true,
+          "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
+          "dated_audit_sha256": "bb47a1defb9ebc02f8318e5e8f690404f4534b85a13caf14c39bda6a66632fc7"
+        },
+        {
+          "path": "docs/implementation-status.md",
+          "line": 244,
+          "needle": "Both methods received the identical complete page-preserving derivatives",
+          "resolved": true,
+          "sha256": "cc4b45558f41d54f2f791c5e347b10d476afc66fcee71c41699c592a065e6ad1",
+          "dated_audit_sha256": "d36afdf671c595653e782c4e0a7b74b0cd0f1e4183ac1c5f2e6e35e9817bd8de"
+        },
+        {
+          "path": "backend/src/saqr/integrations/documents/parser.py",
+          "line": 199,
+          "needle": "def read_form(",
+          "resolved": true,
+          "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
+          "dated_audit_sha256": "bb47a1defb9ebc02f8318e5e8f690404f4534b85a13caf14c39bda6a66632fc7"
+        },
+        {
+          "path": "backend/src/saqr/integrations/documents/ocr.py",
+          "line": 301,
+          "needle": "def read_page(",
+          "resolved": true,
+          "sha256": "99b3537fb06dcfffe2dd476b2a232b2d46d28e0213ccae00d02a8663179688c9",
+          "dated_audit_sha256": "210540ba67a3df74a73d1aa4a9d962d7aaee7e0e470e280d2a8ae762b15e3510"
+        },
+        {
+          "path": "backend/src/saqr/storage/repository.py",
+          "line": 1913,
+          "needle": "or a.get('reading') != b.get('reading')",
+          "resolved": true,
+          "sha256": "d488e3fd5ff038e966daa6cfd31ab81f732419e590114fa18e822132f37f8644",
+          "dated_audit_sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-07",
+      "component": "Prepare searchable passages",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "Semantic windows: 220 tokens / 32 overlap; Lexical helper default: 2,200 characters / 400 overlap; Source bindings: Yes.",
+      "gap_or_qualification": "Source-linked passage building exists. Semantic passages use 220/32 tokens; the separate keyword helper uses 2,200/400 characters. Complete condition coverage is unmeasured.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/contracts/retrieval.py",
+          "line": 23,
+          "needle": "content_tokens: Literal[220]",
+          "resolved": true,
+          "sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
+          "dated_audit_sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad"
+        },
+        {
+          "path": "backend/src/saqr/model_service/embeddings.py",
+          "line": 45,
+          "needle": "def windows",
+          "resolved": true,
+          "sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
+          "dated_audit_sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f"
+        },
+        {
+          "path": "backend/src/saqr/workflows/research_retrieval.py",
+          "line": 60,
+          "needle": "def passages(text, size=2200):",
+          "resolved": true,
+          "sha256": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe",
+          "dated_audit_sha256": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe"
+        },
+        {
+          "path": "backend/src/saqr/workflows/research_retrieval.py",
+          "line": 61,
+          "needle": "range(0, len(text), size - 400)",
+          "resolved": true,
+          "sha256": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe",
+          "dated_audit_sha256": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-08",
+      "component": "Search exact terms",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "SQLite / FTS5: Yes; BM25: Yes, native SQL.",
+      "gap_or_qualification": "No missing component: SQLite FTS5 and BM25 are in the locked table, proposal and code.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/storage/directory.py",
+          "line": 660,
+          "needle": "bm25(directory_passages)",
+          "resolved": true,
+          "sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
+          "dated_audit_sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56"
+        },
+        {
+          "path": "backend/src/saqr/storage/supplier_index.py",
+          "line": 173,
+          "needle": "bm25(index_passages)",
+          "resolved": true,
+          "sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
+          "dated_audit_sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-09",
+      "component": "Search by meaning",
+      "proposed_status": "Modified",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "retained",
+      "implementation_evidence": "all-MiniLM-L6-v2 integration / manifest: Yes; FastEmbed / ONNX runtime: Yes; sentence-transformers API: No direct application usage found; Checked-in default: BM25; semantic search off; Model weights: Reviewed local artifacts required.",
+      "gap_or_qualification": "The locked MiniLM model is supported through the accepted FastEmbed/ONNX runtime. The sentence-transformers API is not used directly. Checked-in examples keep semantic search off and do not bundle model weights.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/model_service/embeddings.py",
+          "line": 38,
+          "needle": "from fastembed import TextEmbedding",
+          "resolved": true,
+          "sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
+          "dated_audit_sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f"
+        },
+        {
+          "path": "backend/src/saqr/contracts/retrieval.py",
+          "line": 14,
+          "needle": "model: Literal['sentence-transformers/all-MiniLM-L6-v2']",
+          "resolved": true,
+          "sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
+          "dated_audit_sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-10",
+      "component": "Compare vectors",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "Cosine calculation: Yes; Local NumPy vectors: Yes.",
+      "gap_or_qualification": "Cosine comparison exists in code. The proposal describes vectors but does not name the formula; no comparison method is missing.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/model_service/embeddings.py",
+          "line": 19,
+          "needle": "Encoder vector must be normalized",
+          "resolved": true,
+          "sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
+          "dated_audit_sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f"
+        },
+        {
+          "path": "backend/src/saqr/storage/vector_index.py",
+          "line": 180,
+          "needle": "scores=np.max(np.einsum",
+          "resolved": true,
+          "sha256": "042bbd00759c1f48d3e0ba5ea23d5f33f58b5539cd689ac10ea27b902c1e42a2",
+          "dated_audit_sha256": "042bbd00759c1f48d3e0ba5ea23d5f33f58b5539cd689ac10ea27b902c1e42a2"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-11",
+      "component": "Hybrid search",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "BM25 / MiniLM fusion implementation: Yes; Python RRF: Yes, k=60; Checked-in default: BM25; hybrid off.",
+      "gap_or_qualification": "BM25, MiniLM and Python RRF are implemented. The base proposal names the hybrid approach but omits RRF. Hybrid is not the checked-in default; independent benefit over BM25 remains unmeasured.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/workflows/hybrid_retrieval.py",
+          "line": 14,
+          "needle": "def fuse",
+          "resolved": true,
+          "sha256": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296",
+          "dated_audit_sha256": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296"
+        },
+        {
+          "path": "backend/src/saqr/contracts/retrieval.py",
+          "line": 110,
+          "needle": "rrf_k: Literal[60]",
+          "resolved": true,
+          "sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
+          "dated_audit_sha256": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-12",
+      "component": "Rerank evidence",
+      "proposed_status": "Modified",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "retained",
+      "implementation_evidence": "TinyBERT / MiniLM candidate manifests: Yes; Native scorer: ONNX Runtime; sentence-transformers.CrossEncoder: No direct application usage found; Checked-in reranking: Off; Model weights: Reviewed local artifacts required.",
+      "gap_or_qualification": "Both locked candidates have manifests and accepted direct ONNX scoring. sentence-transformers.CrossEncoder is not used directly. Reranking examples stay off; independent ranking-quality evidence is missing.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/model_service/reranking.py",
+          "line": 37,
+          "needle": "import onnxruntime as ort",
+          "resolved": true,
+          "sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+          "dated_audit_sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f"
+        },
+        {
+          "path": "config/reranking-tinybert.example.json",
+          "line": 7,
+          "needle": "Xenova/ms-marco-TinyBERT-L-2-v2",
+          "resolved": true,
+          "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1",
+          "dated_audit_sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1"
+        },
+        {
+          "path": "config/reranking.example.json",
+          "line": 7,
+          "needle": "Xenova/ms-marco-MiniLM-L-6-v2",
+          "resolved": true,
+          "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58",
+          "dated_audit_sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+        },
+        {
+          "path": "backend/src/saqr/model_service/reranking.py",
+          "line": 49,
+          "needle": "self._session=ort.InferenceSession",
+          "resolved": true,
+          "sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+          "dated_audit_sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f"
+        },
+        {
+          "path": "evaluations/research/index_benchmark.py",
+          "line": 52,
+          "needle": "from fastembed.rerank.cross_encoder import TextCrossEncoder",
+          "resolved": true,
+          "sha256": "8ef7addfc8d89d2e3038c49dda2b6bd49ebdc712495cea084416538e4f53cb72",
+          "dated_audit_sha256": "8ef7addfc8d89d2e3038c49dda2b6bd49ebdc712495cea084416538e4f53cb72"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-13",
+      "component": "Generate supported answers",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "Source-constrained RAG / LLM: Yes; Shared Model Service: Yes.",
+      "gap_or_qualification": "Selective RAG, retrieved evidence and the shared Model Service exist. Newly recorded quotation evidence now retains the original source date and validity; old, undated or unverifiable quotations cannot become current merely because they were recorded again.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/workflows/market_research.py",
+          "line": 25,
+          "needle": "accounted_model",
+          "resolved": true,
+          "sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+          "dated_audit_sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5"
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 417,
+          "needle": "RAG is used selectively",
+          "resolved": true,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "dated_audit_sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-14",
+      "component": "Build supplier profiles",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "LLM-assisted supplier findings: Yes; Pydantic records: Yes; Evidence references / Directory: Yes.",
+      "gap_or_qualification": "LLM-assisted supplier findings, Pydantic records and evidence references exist. The proposal is less explicit about package-to-profile mapping.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/contracts/research.py",
+          "line": 15,
+          "needle": "class",
+          "resolved": true,
+          "sha256": "32eb2588403f00504ca55ae61d0240096c6634dbeaf3ad9d50bc143cb0ccf878",
+          "dated_audit_sha256": "32eb2588403f00504ca55ae61d0240096c6634dbeaf3ad9d50bc143cb0ccf878"
+        },
+        {
+          "path": "backend/src/saqr/contracts/directory.py",
+          "line": 25,
+          "needle": "class",
+          "resolved": true,
+          "sha256": "2f246aad94f50582fa405f10529e9f56fbdd4fe8e8aec121fddf801ce44f516e",
+          "dated_audit_sha256": "2f246aad94f50582fa405f10529e9f56fbdd4fe8e8aec121fddf801ce44f516e"
+        },
+        {
+          "path": "backend/src/saqr/storage/directory.py",
+          "line": 55,
+          "needle": "class InternalDirectory",
+          "resolved": true,
+          "sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
+          "dated_audit_sha256": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56"
+        },
+        {
+          "path": "backend/src/saqr/contracts/research.py",
+          "line": 102,
+          "needle": "class ResearchCandidate(",
+          "resolved": true,
+          "sha256": "32eb2588403f00504ca55ae61d0240096c6634dbeaf3ad9d50bc143cb0ccf878",
+          "dated_audit_sha256": "32eb2588403f00504ca55ae61d0240096c6634dbeaf3ad9d50bc143cb0ccf878"
+        },
+        {
+          "path": "backend/src/saqr/workflows/market_research.py",
+          "line": 2046,
+          "needle": "return ModelRequest(task='research_plan'",
+          "resolved": true,
+          "sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+          "dated_audit_sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-15",
+      "component": "Qualify suppliers",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "AI-assisted source facts: Yes · Research; Python qualification rules: Yes; Pass / Fail / Unknown: Yes; Research money excludes suppliers: No · intentional.",
+      "gap_or_qualification": "AI-assisted source facts and custom Python qualification rules exist. Missing or unsupported facts remain Unknown.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/agents/qualification.py",
+          "line": 14,
+          "needle": "def ",
+          "resolved": true,
+          "sha256": "6224989256d90f82e221d94936138bddd956ba934e1947cd506ea1c66c63b4a2",
+          "dated_audit_sha256": "6224989256d90f82e221d94936138bddd956ba934e1947cd506ea1c66c63b4a2"
+        },
+        {
+          "path": "backend/src/saqr/language/matching/gates.py",
+          "line": 14,
+          "needle": "def evaluate_gate",
+          "resolved": true,
+          "sha256": "46a20e6f05e010d5fd75494ce480b425c45a59bb9dae601606d9fb1296064ba6",
+          "dated_audit_sha256": "46a20e6f05e010d5fd75494ce480b425c45a59bb9dae601606d9fb1296064ba6"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-16",
+      "component": "Prepare RFQs",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "Templates / model drafting: Yes; Requirement/context checks: Yes.",
+      "gap_or_qualification": "LLM drafting, RFQ templates and confirmed-requirement checks exist. Real supplier sending is not part of this implemented drafting step.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/agents/outreach_negotiation.py",
+          "line": 14,
+          "needle": "def draft_rfq",
+          "resolved": true,
+          "sha256": "4dd6ef99fdf23e9ee3b4282949e9e56b8f56d56111b01725fd366aa82168700b",
+          "dated_audit_sha256": "4dd6ef99fdf23e9ee3b4282949e9e56b8f56d56111b01725fd366aa82168700b"
+        },
+        {
+          "path": "backend/src/saqr/workflows/case_flow.py",
+          "line": 177,
+          "needle": "sourcing-narrative-v4-json",
+          "resolved": true,
+          "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+          "dated_audit_sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-17",
+      "component": "Understand supplier replies",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "quality-open",
+      "implementation_evidence": "LLM / seven structured reply types: Yes; Clarifications / counteroffers / revised terms: Yes; Source-linked terms / optional offer: Yes; No-AI price fallback: Yes; reply type unclassified; Independent reply accuracy: Not established.",
+      "gap_or_qualification": "Reply interpretation is built, and the previous warning-display gap is corrected in the actual native flow. Prepared warnings are no longer limited to the collapsed price editor. Unknown responsibility, conditional terms and broader meaning remain open.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/language/extraction/reply.py",
+          "line": 15,
+          "needle": "class ReplySelection(",
+          "resolved": true,
+          "sha256": "9c4d264898689d8b412a730cc67c25317c19e2a7313d07af08c2a4bde3d3239d",
+          "dated_audit_sha256": "10e6e37feb204b7a3592137faedbbd482e371b87f95c81cfa09053f707f0b046"
+        },
+        {
+          "path": "backend/src/saqr/language/extraction/reply.py",
+          "line": 25,
+          "needle": "def assemble_reply(",
+          "resolved": true,
+          "sha256": "9c4d264898689d8b412a730cc67c25317c19e2a7313d07af08c2a4bde3d3239d",
+          "dated_audit_sha256": "10e6e37feb204b7a3592137faedbbd482e371b87f95c81cfa09053f707f0b046"
+        },
+        {
+          "path": "backend/src/saqr/workflows/reply_offer.py",
+          "line": 51,
+          "needle": "def prepare(",
+          "resolved": true,
+          "sha256": "20b8366cb74dcd1acab32e8079a028ea69c75c814b56098e04675df119c433a8",
+          "dated_audit_sha256": "96f9ef3f3c06de5e24b9c5165ba252502c3de46e08708cd54233f98e5f01df14"
+        },
+        {
+          "path": "web/src/cases/reply-offer.js",
+          "line": 180,
+          "needle": "export function populateReplyInterpretation(",
+          "resolved": true,
+          "sha256": "894d65cdd973b2a075a903fd3635114a67c1e5d1d28a60f7dc2d801dcbb225df",
+          "dated_audit_sha256": "83f345443f414bed7e790b68322fd83f8f85ef79299152e39902fd09aa728321"
+        },
+        {
+          "path": "tests/integration/test_saved_reply_interpretation.py",
+          "line": 54,
+          "needle": "def test_priced_revision_uses_one_engagement_call_and_only_buyer_can_record_it(tmp_path):",
+          "resolved": true,
+          "sha256": "1d2b9dbd6c6ca9820f06f5d58ceda1e71de85a8eeccd0871077fcf7c3acdd293",
+          "dated_audit_sha256": "565126f40ce9f2889eb496dca154c3674f8f4df1b04ca51d4b61f1723e6b6c7b"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-18",
+      "component": "Communicate autonomously",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "built-gated",
+      "implementation_evidence": "Workflow and persisted runs/turns: Yes; Shared LLM and approved wording/questions: Yes; Optional SMTP/IMAP connector: Yes; Real account/service qualification: Not established; Normal buyer execution: Blocked by existing workspace/task restrictions.",
+      "gap_or_qualification": "The locked software components are implemented inside existing Engagement. The preserved buyer-workspace rules still block finite run creation and general Engagement clarification inference. The exact current saved reply awaiting review has its own narrowly admitted interpretation path; current source/use permission and budget still apply. Real mail-account qualification and supplier outcomes remain unproven.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "line": 200,
+          "needle": "def start(",
+          "resolved": true,
+          "sha256": "9074ea9c8fd27158c22fee91a7a1e9709522c58a802f26d5243fa07b17b224ae",
+          "dated_audit_sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164"
+        },
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "line": 302,
+          "needle": "def step(",
+          "resolved": true,
+          "sha256": "9074ea9c8fd27158c22fee91a7a1e9709522c58a802f26d5243fa07b17b224ae",
+          "dated_audit_sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164"
+        },
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "line": 246,
+          "needle": "def control(",
+          "resolved": true,
+          "sha256": "9074ea9c8fd27158c22fee91a7a1e9709522c58a802f26d5243fa07b17b224ae",
+          "dated_audit_sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164"
+        },
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "line": 90,
+          "needle": "def dispatch_guard(",
+          "resolved": true,
+          "sha256": "9074ea9c8fd27158c22fee91a7a1e9709522c58a802f26d5243fa07b17b224ae",
+          "dated_audit_sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164"
+        },
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "line": 506,
+          "needle": "def advance_approved_runs(",
+          "resolved": true,
+          "sha256": "9074ea9c8fd27158c22fee91a7a1e9709522c58a802f26d5243fa07b17b224ae",
+          "dated_audit_sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164"
+        },
+        {
+          "path": "backend/src/saqr/workflows/mailbox.py",
+          "line": 42,
+          "needle": "def deliver(",
+          "resolved": true,
+          "sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab",
+          "dated_audit_sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab"
+        },
+        {
+          "path": "backend/src/saqr/workflows/mailbox.py",
+          "line": 154,
+          "needle": "def poll(",
+          "resolved": true,
+          "sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab",
+          "dated_audit_sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab"
+        },
+        {
+          "path": "backend/src/saqr/workflows/mailbox.py",
+          "line": 68,
+          "needle": "def reconcile(",
+          "resolved": true,
+          "sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab",
+          "dated_audit_sha256": "0b1f5c876a03b1884888616034a1b5e680d214ba7b4925dcc62a8868f65989ab"
+        },
+        {
+          "path": "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+          "line": 62,
+          "needle": "def incoming(",
+          "resolved": true,
+          "sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
+          "dated_audit_sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9"
+        },
+        {
+          "path": "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+          "line": 268,
+          "needle": "def native_process_guard(",
+          "resolved": true,
+          "sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
+          "dated_audit_sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9"
+        },
+        {
+          "path": "backend/src/saqr/integrations/mailbox/smtp_imap.py",
+          "line": 308,
+          "needle": "def execute_child(",
+          "resolved": true,
+          "sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9",
+          "dated_audit_sha256": "b46e5d56493c92f29cc97b477810f45856c30bcae2f47c111b6884355a6abdd9"
+        },
+        {
+          "path": "backend/src/saqr/controls/mailbox.py",
+          "line": 57,
+          "needle": "def approve_release(",
+          "resolved": true,
+          "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+          "dated_audit_sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980"
+        },
+        {
+          "path": "backend/src/saqr/controls/mailbox.py",
+          "line": 87,
+          "needle": "def approve_run(",
+          "resolved": true,
+          "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+          "dated_audit_sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980"
+        },
+        {
+          "path": "backend/src/saqr/controls/mailbox.py",
+          "line": 119,
+          "needle": "def require_run(",
+          "resolved": true,
+          "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+          "dated_audit_sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980"
+        },
+        {
+          "path": "backend/src/saqr/controls/mailbox.py",
+          "line": 142,
+          "needle": "def begin(",
+          "resolved": true,
+          "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+          "dated_audit_sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980"
+        },
+        {
+          "path": "backend/src/saqr/controls/mailbox.py",
+          "line": 209,
+          "needle": "def guard(",
+          "resolved": true,
+          "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+          "dated_audit_sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980"
+        },
+        {
+          "path": "backend/src/saqr/controls/mailbox.py",
+          "line": 221,
+          "needle": "def finish(",
+          "resolved": true,
+          "sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980",
+          "dated_audit_sha256": "67870185567d1d246317590e6ad9c9553fa7223775b200766f8c64ad3282d980"
+        },
+        {
+          "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+          "line": 1,
+          "needle": "{",
+          "resolved": true,
+          "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44",
+          "dated_audit_sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-19",
+      "component": "Negotiate autonomously",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "built-gated",
+      "implementation_evidence": "LLM planning and source-bound drafting: Yes; Persisted negotiation state: Yes; Python action/round/time/cost checks: Yes; Changed-term review and rechecks: Yes; Real negotiation outcome: Not established; Normal buyer execution: Not enabled under the preserved local profile.",
+      "gap_or_qualification": "Reasoning/drafting, saved negotiation state and authority checks are implemented. The preserved local buyer profile blocks finite run creation and general Engagement clarification inference; its narrow current saved-reply review does not enable negotiation. Independent usefulness and successful real supplier negotiation remain unproven.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/language/engagement.py",
+          "line": 16,
+          "needle": "def compose(",
+          "resolved": true,
+          "sha256": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e",
+          "dated_audit_sha256": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e"
+        },
+        {
+          "path": "backend/src/saqr/language/engagement.py",
+          "line": 11,
+          "needle": "def available_positions(",
+          "resolved": true,
+          "sha256": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e",
+          "dated_audit_sha256": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e"
+        },
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "line": 246,
+          "needle": "def control(",
+          "resolved": true,
+          "sha256": "9074ea9c8fd27158c22fee91a7a1e9709522c58a802f26d5243fa07b17b224ae",
+          "dated_audit_sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164"
+        },
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "line": 302,
+          "needle": "def step(",
+          "resolved": true,
+          "sha256": "9074ea9c8fd27158c22fee91a7a1e9709522c58a802f26d5243fa07b17b224ae",
+          "dated_audit_sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164"
+        },
+        {
+          "path": "backend/src/saqr/workflows/engagement.py",
+          "line": 471,
+          "needle": "def _request(",
+          "resolved": true,
+          "sha256": "9074ea9c8fd27158c22fee91a7a1e9709522c58a802f26d5243fa07b17b224ae",
+          "dated_audit_sha256": "feec0f7089f3a1b14b31ca4c4350e659cb853cdcbe08261eeaed30c6e6ad6164"
+        },
+        {
+          "path": "backend/src/saqr/controls/mandate.py",
+          "line": 18,
+          "needle": "def validate_action(",
+          "resolved": true,
+          "sha256": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
+          "dated_audit_sha256": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a"
+        },
+        {
+          "path": "backend/src/saqr/workflows/outbox.py",
+          "line": 42,
+          "needle": "def stage_message(",
+          "resolved": true,
+          "sha256": "fe57f38dc941ca428f5701313c04281f1da59edb4c4c4d59a5014639c2c1207c",
+          "dated_audit_sha256": "fe57f38dc941ca428f5701313c04281f1da59edb4c4c4d59a5014639c2c1207c"
+        },
+        {
+          "path": "backend/src/saqr/workflows/outbox.py",
+          "line": 158,
+          "needle": "def deliver_pending(",
+          "resolved": true,
+          "sha256": "fe57f38dc941ca428f5701313c04281f1da59edb4c4c4d59a5014639c2c1207c",
+          "dated_audit_sha256": "fe57f38dc941ca428f5701313c04281f1da59edb4c4c4d59a5014639c2c1207c"
+        },
+        {
+          "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+          "line": 1,
+          "needle": "{",
+          "resolved": true,
+          "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44",
+          "dated_audit_sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-20",
+      "component": "Understand quotations",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "quality-open",
+      "implementation_evidence": "LLM / Pydantic: Yes; Price / tax / delivery / warranty / exclusions: Yes · fields; No-AI explicit-column price rows: Yes; 1 Dec known-source check: Brown 3 / PlayPower 2 / Sovereign 9 price rows; Independent accuracy / completeness: Not established.",
+      "gap_or_qualification": "LLM/Pydantic quotation understanding and exact deterministic financial controls are built. Known mixed-drawing omissions and broad-expiry source framing are fixed. The two-stage image path does not meet the original proposed one-request product-evaluation gate; independent unfamiliar-document buying value remains unproven.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/language/extraction/commercial.py",
+          "line": 834,
+          "needle": "def extract_offer",
+          "resolved": true,
+          "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
+          "dated_audit_sha256": "0226f489df76402231f0f4c784d277414a82f1fc920021d3455bd5ff241c080c"
+        },
+        {
+          "path": "backend/src/saqr/contracts/commercial.py",
+          "line": 204,
+          "needle": "class CommercialOffer",
+          "resolved": true,
+          "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
+          "dated_audit_sha256": "8646a1b791b1181ba9d969543dd03f62b7ebcecfcf41843c40ed5f0d8a4129a5"
+        },
+        {
+          "path": "docs/implementation-status.md",
+          "line": 246,
+          "needle": "All returned terminal provider responses",
+          "resolved": true,
+          "sha256": "cc4b45558f41d54f2f791c5e347b10d476afc66fcee71c41699c592a065e6ad1",
+          "dated_audit_sha256": "d36afdf671c595653e782c4e0a7b74b0cd0f1e4183ac1c5f2e6e35e9817bd8de"
+        },
+        {
+          "path": "backend/src/saqr/language/extraction/price_tables.py",
+          "line": 128,
+          "needle": "def explicit_price_rows(",
+          "resolved": true,
+          "sha256": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
+          "dated_audit_sha256": "8e42e2309e056f65eb050a961a2aa75a63c8eaa9dbe775d4739ed53dd3798d08"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-21",
+      "component": "Handle revised offers",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "Revision bindings: Yes; Source checks / re-evaluation: Yes.",
+      "gap_or_qualification": "Version checks, buyer-reviewed revisions and requalification exist. Draft reply terms do not automatically establish a before/after difference from an older offer. Finite Engagement also holds changed material for original review, renewed Qualification/Comparison and separate buyer resume.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/storage/repository.py",
+          "line": 1743,
+          "needle": "def retained_financial_source",
+          "resolved": true,
+          "sha256": "d488e3fd5ff038e966daa6cfd31ab81f732419e590114fa18e822132f37f8644",
+          "dated_audit_sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391"
+        },
+        {
+          "path": "backend/src/saqr/agents/commercial_comparison.py",
+          "line": 96,
+          "needle": "CommercialOffer.model_validate",
+          "resolved": true,
+          "sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+          "dated_audit_sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3"
+        },
+        {
+          "path": "docs/architecture.md",
+          "line": 662,
+          "needle": "recorded supplier and quotation revision",
+          "resolved": true,
+          "sha256": "c4ae0ced30c9dbb6842f6f9eefa398b029fe1fd75d09e34b070efd7c8bc1ca74",
+          "dated_audit_sha256": "12b6d5a4fc0a5190e9af7589d2bd2f707acf0cb5746cbfbb72a005e281c35d3e"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-22",
+      "component": "Verify evidence and authority",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "active-fix",
+      "implementation_evidence": "Current source / rights / version checks: Yes; Complete-source financial controls: Yes; Unknown values remain Unknown: Yes.",
+      "gap_or_qualification": "The specialist advisory path now rechecks Stop, pause, current case access, runtime drain and the original model permit when saving the reply. Quotation research also rechecks original-source currentness. These repairs reuse the locked controls. The recovery write now rechecks unchanged call/completion evidence for every proof-required model recovery, retaining the existing current authority, owner and native job checks before capacity retirement. A separate explicit reopening path can admit other eligible cases while retaining old uncertain operations and counted holds. The affected case remains blocked. Final reply serialization precedes the original-permission write guard; neither change reconciles usage or releases money.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/storage/repository.py",
+          "line": 1836,
+          "needle": "def verified_document_pages(",
+          "resolved": true,
+          "sha256": "d488e3fd5ff038e966daa6cfd31ab81f732419e590114fa18e822132f37f8644",
+          "dated_audit_sha256": "7acb29fed5334658e182c38573d228ce54ad3ddfdf4e6922a5618912935d6391"
+        },
+        {
+          "path": "backend/src/saqr/language/extraction/commercial.py",
+          "line": 713,
+          "needle": "def validate_sources(",
+          "resolved": true,
+          "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
+          "dated_audit_sha256": "0226f489df76402231f0f4c784d277414a82f1fc920021d3455bd5ff241c080c"
+        },
+        {
+          "path": "web/src/agents/workspace.js",
+          "line": 459,
+          "needle": "const subtotalKnown=",
+          "resolved": true,
+          "sha256": "e0ee87d9f55fccf77063999375acb07c151a1f39a838c581eb5c372beeff82f8",
+          "dated_audit_sha256": "a1d0dd3989e3376152e52798619998ee2f9ca6495a573fb75b572a3725ed55c5"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-23",
+      "component": "Calculate and compare offers",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "decimal.Decimal: Yes; Comparison controls: Yes; QX01 tax-base probe: Pass.",
+      "gap_or_qualification": "Decimal arithmetic, comparable-cost calculation and eligibility controls exist. The supported tax-base bug is fixed.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/agents/commercial_comparison.py",
+          "line": 7,
+          "needle": "from decimal import Decimal",
+          "resolved": true,
+          "sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+          "dated_audit_sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3"
+        },
+        {
+          "path": "backend/src/saqr/agents/commercial_analysis.py",
+          "line": 6,
+          "needle": "from decimal import",
+          "resolved": true,
+          "sha256": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
+          "dated_audit_sha256": "84ac1a2bca4c8c49b6f18af46a4e4f548156dbfebee52e47ee81a2a57d5b0f2c"
+        },
+        {
+          "path": "backend/src/saqr/agents/commercial_ranking.py",
+          "line": 2,
+          "needle": "from decimal import",
+          "resolved": true,
+          "sha256": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
+          "dated_audit_sha256": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-24",
+      "component": "Recommend a decision package",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "Optional LLM explanation: Yes · existing Model Service; Verified comparison / unknowns: Yes; Buyer decision authority: Yes; Extracted merged package / native demo: Checked 3 Dec; Real purchasing benefit: Not established; Normal app on port 4310: Current merged main 6f87fc85; Saved cases / permissions / deadlines / usage: Preserved.",
+      "gap_or_qualification": "Decision-package software is built. Earlier exact source archives and preparer-Mac checks retain their dates; the current release/activation/handoff has its own evidence. The professor’s receiving Mac, real service setup and independent buying benefit remain separate gates.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/workflows/case_flow.py",
+          "line": 653,
+          "needle": "def compare_case(",
+          "resolved": true,
+          "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+          "dated_audit_sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0"
+        },
+        {
+          "path": "backend/src/saqr/agents/commercial_comparison.py",
+          "line": 35,
+          "needle": "def compare(",
+          "resolved": true,
+          "sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+          "dated_audit_sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3"
+        },
+        {
+          "path": "docs/history/reviews/2026-12-01-offer-understanding/VERIFICATION.json",
+          "line": 31,
+          "needle": "\"buying_decision\":",
+          "resolved": true,
+          "sha256": "f84df6e6443b23c37d15f619a5c490f7eb7010da4ca754253bc0a230b9a72ce7",
+          "dated_audit_sha256": "f84df6e6443b23c37d15f619a5c490f7eb7010da4ca754253bc0a230b9a72ce7"
+        },
+        {
+          "path": "backend/src/saqr/workflows/case_flow.py",
+          "line": 63,
+          "needle": "def generate_draft(",
+          "resolved": true,
+          "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+          "dated_audit_sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0"
+        },
+        {
+          "path": "backend/src/saqr/workflows/case_flow.py",
+          "line": 102,
+          "needle": "Refresh the deterministic comparison before generating its explanation",
+          "resolved": true,
+          "sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+          "dated_audit_sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0"
+        },
+        {
+          "path": "backend/src/saqr/handoff.py",
+          "line": 52,
+          "needle": "def demonstration_app(",
+          "resolved": true,
+          "sha256": "d953191171e1c20fb5def8e022a88f66d527b7e145466560edad7149621a8c04",
+          "dated_audit_sha256": "a5880f4fa84a7e0ee814c61b8319d2d045259c5f69b0dd233d8e7995875faeef"
+        },
+        {
+          "path": "scripts/build_handoff.py",
+          "line": 15,
+          "needle": "def build(",
+          "resolved": true,
+          "sha256": "c7194d35decfdb60f256aaf75ed45ffb2ff239f3f9d93484818ca3aaca51d9e2",
+          "dated_audit_sha256": "c7194d35decfdb60f256aaf75ed45ffb2ff239f3f9d93484818ca3aaca51d9e2"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-25",
+      "component": "Reusable product catalog",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "active-built",
+      "implementation_evidence": "SQLite product foundation: Yes; Product / service / commodity identity: Yes; Specs / units / revisions: Yes; Category: Bound to the native source case.",
+      "gap_or_qualification": "F47’s SQLite identity, specifications, units and reviewed revisions are implemented in merged main. Category is bound to the source case; a separate independent category catalogue is not implemented.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/contracts/pricing.py",
+          "line": 53,
+          "needle": "class ProductInput(Record):",
+          "resolved": true,
+          "sha256": "eab169df9ed3247ac0dae3a31ab4a9a3293c85d70fc4320719266cc2d900913f",
+          "dated_audit_sha256": "eab169df9ed3247ac0dae3a31ab4a9a3293c85d70fc4320719266cc2d900913f"
+        },
+        {
+          "path": "backend/migrations/041_pricing_history.sql",
+          "line": 1,
+          "needle": "CREATE TABLE product_revisions",
+          "resolved": true,
+          "sha256": "d4c6d5a857750e868dbc8cd26d06bcfaf86c391df25a923e25023e18b2e3c704",
+          "dated_audit_sha256": "d4c6d5a857750e868dbc8cd26d06bcfaf86c391df25a923e25023e18b2e3c704"
+        },
+        {
+          "path": "backend/src/saqr/storage/pricing.py",
+          "line": 225,
+          "needle": "def save_product(",
+          "resolved": true,
+          "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+          "dated_audit_sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43"
+        },
+        {
+          "path": "backend/src/saqr/storage/pricing.py",
+          "line": 185,
+          "needle": "def _product(",
+          "resolved": true,
+          "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+          "dated_audit_sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43"
+        },
+        {
+          "path": "docs/history/reviews/2026-11-30-pricing-activation/VERIFICATION.json",
+          "line": 2,
+          "needle": "\"status\": \"merged-and-activated-locally\"",
+          "resolved": true,
+          "sha256": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8",
+          "dated_audit_sha256": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-26",
+      "component": "Historical pricing intelligence",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "active-built",
+      "implementation_evidence": "SQLite price history: Yes; Benchmark / quoted / negotiated / contracted / paid: Yes · separate records; Exact amounts / source custody: Yes; Independent payment or savings proof: No.",
+      "gap_or_qualification": "F48’s source-linked benchmark, quoted, negotiated, contracted and paid records are all built. Independent transaction/payment verification is not supplied by a buyer’s stage label.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/contracts/pricing.py",
+          "line": 64,
+          "needle": "class PriceInput(Record):",
+          "resolved": true,
+          "sha256": "eab169df9ed3247ac0dae3a31ab4a9a3293c85d70fc4320719266cc2d900913f",
+          "dated_audit_sha256": "eab169df9ed3247ac0dae3a31ab4a9a3293c85d70fc4320719266cc2d900913f"
+        },
+        {
+          "path": "backend/migrations/041_pricing_history.sql",
+          "line": 15,
+          "needle": "CREATE TABLE price_observations",
+          "resolved": true,
+          "sha256": "d4c6d5a857750e868dbc8cd26d06bcfaf86c391df25a923e25023e18b2e3c704",
+          "dated_audit_sha256": "d4c6d5a857750e868dbc8cd26d06bcfaf86c391df25a923e25023e18b2e3c704"
+        },
+        {
+          "path": "backend/src/saqr/storage/pricing.py",
+          "line": 262,
+          "needle": "def save_price(",
+          "resolved": true,
+          "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+          "dated_audit_sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43"
+        },
+        {
+          "path": "backend/src/saqr/storage/pricing.py",
+          "line": 371,
+          "needle": "def history(",
+          "resolved": true,
+          "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+          "dated_audit_sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43"
+        },
+        {
+          "path": "docs/history/reviews/2026-11-30-pricing-activation/VERIFICATION.json",
+          "line": 2,
+          "needle": "\"status\": \"merged-and-activated-locally\"",
+          "resolved": true,
+          "sha256": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8",
+          "dated_audit_sha256": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-27",
+      "component": "External market benchmarks",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "built-gated",
+      "implementation_evidence": "Reviewed flat JSON/CSV feeds: Yes; Finite capture and complete original: Yes; Source-linked F47/F48/F50 records: Yes; Every vendor/format or whole-market coverage: No; Real feed/provider qualification: Not established.",
+      "gap_or_qualification": "Permitted flat feed acquisition and normalized source-linked price records are implemented. Missing: a qualified real feed with current licence/rights, field mapping and useful comparable coverage. Unsupported formats are explicitly rejected.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/workflows/supplier_collection.py",
+          "line": 37,
+          "needle": "def start(",
+          "resolved": true,
+          "sha256": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611",
+          "dated_audit_sha256": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611"
+        },
+        {
+          "path": "backend/src/saqr/workflows/supplier_collection.py",
+          "line": 178,
+          "needle": "def step(",
+          "resolved": true,
+          "sha256": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611",
+          "dated_audit_sha256": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611"
+        },
+        {
+          "path": "backend/src/saqr/storage/market_feeds.py",
+          "line": 25,
+          "needle": "def load_feed(",
+          "resolved": true,
+          "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+          "dated_audit_sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970"
+        },
+        {
+          "path": "backend/src/saqr/storage/market_feeds.py",
+          "line": 106,
+          "needle": "def guard_feed_document(",
+          "resolved": true,
+          "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+          "dated_audit_sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970"
+        },
+        {
+          "path": "backend/src/saqr/storage/market_feeds.py",
+          "line": 157,
+          "needle": "def preview(",
+          "resolved": true,
+          "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+          "dated_audit_sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970"
+        },
+        {
+          "path": "backend/src/saqr/storage/market_feeds.py",
+          "line": 170,
+          "needle": "def attach(",
+          "resolved": true,
+          "sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
+          "dated_audit_sha256": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970"
+        },
+        {
+          "path": "backend/src/saqr/storage/supplier_index.py",
+          "line": 203,
+          "needle": "def document_current(",
+          "resolved": true,
+          "sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
+          "dated_audit_sha256": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49"
+        },
+        {
+          "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+          "line": 1,
+          "needle": "{",
+          "resolved": true,
+          "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44",
+          "dated_audit_sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-28",
+      "component": "Price trends and negotiation intelligence",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "benefit-open",
+      "implementation_evidence": "SQLite and exact Decimal history: Yes; Comparable trends and peer price gaps: Yes; pandas: Not used; conditional in the lock; Source rights, dates and freshness: Enforced; Forecast or realized-saving claim: No; Normal buyer analysis: Blocked by the unchanged local workspace rule.",
+      "gap_or_qualification": "SQLite, exact arithmetic and verified-source comparison are present. Equivalent numeric price spellings from the same source now count as one observation. The ordinary buyer profile still blocks new price analysis; historical lookup is separate. Independent buying benefit remains unmeasured.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/agents/pricing_intelligence.py",
+          "line": 12,
+          "needle": "def analyse_history(",
+          "resolved": true,
+          "sha256": "2f13bb220c650952538127b51f2c7517bc634872aa98873ec8e5ca85b7e4450d",
+          "dated_audit_sha256": "4d5426e678a1d8c5fe0c18cc09a981bb61ac29a2f29937b1d041b9bca7afb502"
+        },
+        {
+          "path": "backend/src/saqr/storage/pricing.py",
+          "line": 404,
+          "needle": "def analysis(",
+          "resolved": true,
+          "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+          "dated_audit_sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43"
+        },
+        {
+          "path": "backend/src/saqr/storage/pricing.py",
+          "line": 419,
+          "needle": "def _reuse(",
+          "resolved": true,
+          "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+          "dated_audit_sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43"
+        },
+        {
+          "path": "docs/reference/fall-2026-software-status-2026-12-03/status.json",
+          "line": 1,
+          "needle": "{",
+          "resolved": true,
+          "sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44",
+          "dated_audit_sha256": "5786012b5eebf9eba3ec26f2bf832169dac22d2bb6149184f5b3c0dc12f37a44"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-29",
+      "component": "Reuse knowledge across cases",
+      "proposed_status": "Completed",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "active-built",
+      "implementation_evidence": "Saved-case search: SQLite FTS5 / BM25; optional MiniLM; Checked-in default: BM25; MiniLM off; Source-bound knowledge candidates: Yes · native rights / freshness checks; Price reuse: Exact revision / quantity / unit / currency / terms / date; Current financial authority from a match: No.",
+      "gap_or_qualification": "Saved evidence lookup and F50 comparable-price reuse are separate paths. Research now checks the original quotation date, expiry, revision and supporting bytes. F50 retains exact comparability and current source/access checks; semantic price equivalence is not implemented.",
+      "current_anchors": [
+        {
+          "path": "backend/src/saqr/controls/access.py",
+          "line": 249,
+          "needle": "def reusable_case_ids(",
+          "resolved": true,
+          "sha256": "13e9611511d34d67a94e2cba1b51d6e9074754fd9d575e7b8e04cd2eb900fa9f",
+          "dated_audit_sha256": "13e9611511d34d67a94e2cba1b51d6e9074754fd9d575e7b8e04cd2eb900fa9f"
+        },
+        {
+          "path": "backend/src/saqr/evidence/controlled_reuse.py",
+          "line": 37,
+          "needle": "def find_reusable_knowledge(",
+          "resolved": true,
+          "sha256": "c1b0153a7b8cabfc02a2aafd858bf98fc3685b801592ee2526ba84a8ec2e3ca7",
+          "dated_audit_sha256": "c1b0153a7b8cabfc02a2aafd858bf98fc3685b801592ee2526ba84a8ec2e3ca7"
+        },
+        {
+          "path": "backend/src/saqr/storage/pricing.py",
+          "line": 401,
+          "needle": "def reuse(",
+          "resolved": true,
+          "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+          "dated_audit_sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43"
+        },
+        {
+          "path": "backend/src/saqr/storage/pricing.py",
+          "line": 137,
+          "needle": "def _guard(",
+          "resolved": true,
+          "sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
+          "dated_audit_sha256": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43"
+        },
+        {
+          "path": "backend/src/saqr/workflows/saved_case_retrieval.py",
+          "line": 23,
+          "needle": "def lexical(",
+          "resolved": true,
+          "sha256": "5f2b8333d5ca7cbe2705dfbd8336836e12e83325f5e208f6b0ac20a7261b9a1b",
+          "dated_audit_sha256": "5f2b8333d5ca7cbe2705dfbd8336836e12e83325f5e208f6b0ac20a7261b9a1b"
+        },
+        {
+          "path": "docs/history/reviews/2026-11-30-pricing-activation/VERIFICATION.json",
+          "line": 2,
+          "needle": "\"status\": \"merged-and-activated-locally\"",
+          "resolved": true,
+          "sha256": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8",
+          "dated_audit_sha256": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-30",
+      "component": "Main model serving",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "deployment-open",
+      "implementation_evidence": "Shared Model Service: Yes; Checked-in runtime model: Not configured; Either target deployment: Not verified; Documented quote rerun: Temporary OpenAI.",
+      "gap_or_qualification": "The shared Model Service exists. A bounded MoVA application profile, private GPU route, exact served revision and target-host qualification are missing. Both locked model targets remain unchanged. Future OpenAI requests carry the existing native attempt identity for correlation. This cannot identify a previous pre-header timeout retroactively and adds no retry or provider permission.",
+      "current_anchors": [
+        {
+          "path": "docs/architecture.md",
+          "line": 304,
+          "needle": "MoVA 36B BF16",
+          "resolved": true,
+          "sha256": "c4ae0ced30c9dbb6842f6f9eefa398b029fe1fd75d09e34b070efd7c8bc1ca74",
+          "dated_audit_sha256": "12b6d5a4fc0a5190e9af7589d2bd2f707acf0cb5746cbfbb72a005e281c35d3e"
+        },
+        {
+          "path": "docs/architecture.md",
+          "line": 638,
+          "needle": "Explicit `SAQR_MODEL_ID=gpt-6-luna`",
+          "resolved": true,
+          "sha256": "c4ae0ced30c9dbb6842f6f9eefa398b029fe1fd75d09e34b070efd7c8bc1ca74",
+          "dated_audit_sha256": "12b6d5a4fc0a5190e9af7589d2bd2f707acf0cb5746cbfbb72a005e281c35d3e"
+        },
+        {
+          "path": "backend/src/saqr/model_service/providers/openai.py",
+          "line": 13,
+          "needle": "MODEL_ID = 'gpt-6-luna'",
+          "resolved": true,
+          "sha256": "abd1a4edd7497bddcaab50c8cb18220d861599cad2d654d4ed4ad53e0b784719",
+          "dated_audit_sha256": "8fb88507ed0e43ad79185bad5df862c604b854e91a3f4e79f95ec77d8801c3c8"
+        },
+        {
+          "path": "config/current-scope.json",
+          "line": 9,
+          "needle": "\"runtime_model\": \"not configured\"",
+          "resolved": true,
+          "sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+          "dated_audit_sha256": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-31",
+      "component": "NLP evaluation",
+      "proposed_status": "Modified",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "retained",
+      "implementation_evidence": "Native Recall@8 / nDCG@8 / F1 formulas: Yes; ir-measures / scikit-learn: No direct evaluator usage found; Study code-version check: Role JSON omitted; Independent study / results: Not established.",
+      "gap_or_qualification": "Accepted native formulas replace the named metric libraries. The NLP condition-study and retrieval version checks now bind the separately loaded role JSON and reject changed/missing bytes through existing admission checks. A complete academically accepted code/data/model admission record, independent labels and completed results remain missing.",
+      "current_anchors": [
+        {
+          "path": "evaluations/research/hybrid_search.py",
+          "line": 62,
+          "needle": "def metrics",
+          "resolved": true,
+          "sha256": "23225fc7905bc00be293c6ca54d413d676c78e170be19c41e8029091421b29b0",
+          "dated_audit_sha256": "23225fc7905bc00be293c6ca54d413d676c78e170be19c41e8029091421b29b0"
+        },
+        {
+          "path": "evaluations/nlp/condition_study.py",
+          "line": 377,
+          "needle": "counts['f1'] =",
+          "resolved": true,
+          "sha256": "6aafd17d5192a9b9dbf92b0217409f554f97dd731752a9a73d430cc001074ea3",
+          "dated_audit_sha256": "8236864d15645b6377ba83213714216f0b0345d2448b9b4dbf462fa003c2be12"
+        },
+        {
+          "path": "docs/reference/fall-2026-successor-v0.10/proposal.txt",
+          "line": 525,
+          "needle": "Current-source evaluators and capture/review/score paths exist",
+          "resolved": true,
+          "sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4",
+          "dated_audit_sha256": "9f3cdf54996fa556e71b7940074ce4bec603c79d88327c6b6b7d1e21ada60cb4"
+        },
+        {
+          "path": "backend/src/saqr/language/retrieval/baselines.py",
+          "line": 36,
+          "needle": "def score(query:",
+          "resolved": true,
+          "sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8",
+          "dated_audit_sha256": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8"
+        },
+        {
+          "path": "evaluations/nlp/condition_study.py",
+          "line": 69,
+          "needle": "def implementation():",
+          "resolved": true,
+          "sha256": "6aafd17d5192a9b9dbf92b0217409f554f97dd731752a9a73d430cc001074ea3",
+          "dated_audit_sha256": "8236864d15645b6377ba83213714216f0b0345d2448b9b4dbf462fa003c2be12"
+        },
+        {
+          "path": "evaluations/research/reranking.py",
+          "line": 36,
+          "needle": "def implementation_digest():",
+          "resolved": true,
+          "sha256": "0dd85cea7158b8e93dba1df2a69d9c2032c2bb3e9153bf011321cca44a9e5d1d",
+          "dated_audit_sha256": "a088e6213479e304c581e5897f1962c33f6ea38215874db494aa8db7b497ac17"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "SW-32",
+      "component": "Additional AI infrastructure",
+      "proposed_status": "Partial",
+      "scope": "Bounded local software component; this status grants no independent quality or operating acceptance",
+      "dated_review_verdict": "in-place",
+      "implementation_evidence": "Custom harness / SQLite: Yes; Extra required platform / NER: No usage identified.",
+      "gap_or_qualification": "The custom harness and SQLite exist. No extra agent/RAG/vector database/NER platform is required by the locked approach.",
+      "current_anchors": [
+        {
+          "path": "backend/pyproject.toml",
+          "line": 11,
+          "needle": "dependencies =",
+          "resolved": true,
+          "sha256": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1",
+          "dated_audit_sha256": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1"
+        },
+        {
+          "path": "docs/architecture.md",
+          "line": 416,
+          "needle": "`GoalRunner` is the sole case executor",
+          "resolved": true,
+          "sha256": "c4ae0ced30c9dbb6842f6f9eefa398b029fe1fd75d09e34b070efd7c8bc1ca74",
+          "dated_audit_sha256": "12b6d5a4fc0a5190e9af7589d2bd2f707acf0cb5746cbfbb72a005e281c35d3e"
+        },
+        {
+          "path": "backend/src/saqr/model_service/service.py",
+          "line": 15,
+          "needle": "class ModelRequest",
+          "resolved": true,
+          "sha256": "340f8213e5f0a0e9b32588f99bdb2c7021c30b6b5108cee6536abdcb4d332b78",
+          "dated_audit_sha256": "02ea579d9f29e612f97695ca7a1f10c1b97b7f32cc74a9e7c91b3950955c4108"
+        }
+      ],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "DEP-NATIVE",
+      "component": "Local deployment and safe reproduction",
+      "proposed_status": "Partial",
+      "scope": "Final-deliverable requirement; status requires student review",
+      "implementation_evidence": "backend/src/saqr/handoff.py",
+      "gap_or_qualification": "Current native process/source verified; a new current-release clean evaluator install and recording remain needed.",
+      "current_anchors": [],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "DEP-CONTAINER",
+      "component": "Linux container deployment",
+      "proposed_status": "Partial",
+      "scope": "Final-deliverable requirement; status requires student review",
+      "implementation_evidence": "deploy/Dockerfile",
+      "gap_or_qualification": "Exact 8 December Linux arm64 OCR images passed bounded checks. The new publication commit has not been rebuilt or qualified on its final target host.",
+      "current_anchors": [],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "OPS-RECOVERY",
+      "component": "Admission, health, logging and recovery",
+      "proposed_status": "Completed",
+      "scope": "Final-deliverable requirement; status requires student review",
+      "implementation_evidence": "backend/src/saqr/controls/operations.py",
+      "gap_or_qualification": "Local control/recovery implementation and fixture evidence; receiving-host acceptance and broader operational load remain open.",
+      "current_anchors": [],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "CI-RUN",
+      "component": "Automated tests executed in CI",
+      "proposed_status": "Not implemented",
+      "scope": "Final-deliverable requirement; status requires student review",
+      "implementation_evidence": ".github/workflows/aip-final-validation.yml",
+      "gap_or_qualification": "No workflow or run at the pinned source commit. A manual, bounded workflow is proposed separately; first successful hosted run is missing.",
+      "current_anchors": [],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "PERF-TARGET",
+      "component": "Latency, throughput and resource targets",
+      "proposed_status": "Partial",
+      "scope": "Final-deliverable requirement; status requires student review",
+      "implementation_evidence": "docs/implementation-status.md",
+      "gap_or_qualification": "Local software checks and historical bounded measurements are not target-host load qualification. Report proposal targets not yet measured.",
+      "current_anchors": [],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "MODEL-QUALITY",
+      "component": "Independent model quality and buyer value",
+      "proposed_status": "Partial",
+      "scope": "Final-deliverable requirement; status requires student review",
+      "implementation_evidence": "docs/implementation-status.md",
+      "gap_or_qualification": "Known examples, authored fixtures and deterministic regressions do not establish unfamiliar-source quality, useful savings or independent reviewer acceptance.",
+      "current_anchors": [],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "ACC-STUDY",
+      "component": "Production controller campaign",
+      "proposed_status": "Partial",
+      "scope": "Final-deliverable requirement; status requires student review",
+      "implementation_evidence": "evaluations/acc/runner.py",
+      "gap_or_qualification": "Four-policy runner software exists; 40 frozen episodes, 240 main observations and 80 independent first-repeat reviews remain open.",
+      "current_anchors": [],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    },
+    {
+      "id": "FINAL-FEEDBACK",
+      "component": "Response to Initial Implementation feedback",
+      "proposed_status": "Not implemented",
+      "scope": "Final-deliverable requirement; status requires student review",
+      "implementation_evidence": "feedback-response.csv",
+      "gap_or_qualification": "The original faculty feedback was not supplied for this review. Do not substitute earlier proposal feedback or invent resolved points.",
+      "current_anchors": [],
+      "student_review_required": true,
+      "proposal_source": "docs/reference/fall-2026-successor-v0.12/proposal.txt"
+    }
+  ],
+  "master_dispositions_unchanged": true
+}
