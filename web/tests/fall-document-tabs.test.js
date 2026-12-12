@@ -34,7 +34,7 @@ test('Fall document hashes preserve the exact topic/section and safe return dest
   assert.equal(new URLSearchParams(review.slice(1)).get('topic'),'d20-source & scope');
   assert.equal(projectDocumentSelection('software-review',new URLSearchParams(review.slice(1))),'d20-source & scope');
   const handoff=projectDocumentHash('professor-handoff','developer-checks');
-  assert.equal(new URLSearchParams(handoff.slice(1)).get('section'),'developer-checks');
+  assert.equal(new URLSearchParams(handoff.slice(1)).get('topic'),'handoff-developer-checks');
   assert.equal(projectDocumentSelection('professor-handoff',new URLSearchParams(review.slice(1))),'status');
   assert.equal(projectDocumentSelection('professor-handoff',new URLSearchParams('project=professor-handoff&section=install')),'install','earlier install links remain exact');
   assert.throws(()=>projectDocumentHash('external','https://example.com'),/Unknown/);
@@ -54,30 +54,30 @@ test('both native peers are real labelled panels while old assignments and sourc
   const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
   for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
   const workspace=context.window.MAAI_PROJECT_WORKSPACE;
-  for(const section of ['software-review','professor-handoff']) {
+  for(const section of ['software-review']) {
     assert.equal(workspace.sectionId(section),section);
     const html=workspace.render({standalone:true,section,tileRail:true});
     const rail=html.match(/<aside class="project-tile-rail">([\s\S]+?)<\/aside>/)[1];
-    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','anlp-final-report','agents','course-map','software-review','refactor-journey','professor-handoff']);
+    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','agents','course-map','software-review']);
     assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*aria-labelledby="sourcing-tab-'+section+'"[^>]*(?<! hidden)>'));
     assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
-    for(const id of ['nlp-proposal','assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));
+    for(const id of ['nlp-proposal','anlp-final-report','assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));
     assert.equal(workspace.assignmentDownload(section),null);
   }
   for(const id of ['implementation','agents','course-map','nlp-proposal','assignment-2','assignment-3','academic','production-proposal','inference-autopilot'])assert.equal(workspace.sectionId(id),id);
 });
 
-test('the keyboard tab handler reaches ANLP Submission, wraps, and retains Home/End',()=>{
+test('the main keyboard tab group wraps while ANLP Submission remains in Assignments',()=>{
   const source=read('web/src/ai-project/project-workspace.js');
   const start=source.indexOf("    tabEvents.addEventListener('keydown',event=>{");
   const end=source.indexOf("    tabEvents.addEventListener('click'",start);
-  const ids=['implementation','anlp-final-report','agents','course-map','software-review','refactor-journey','professor-handoff'],selected=[];let handler;
+  const ids=['implementation','agents','course-map','software-review'],selected=[];let handler;
   const list={getAttribute:()=> 'horizontal',querySelectorAll:()=>ids.map(id=>({dataset:{sourcingTab:id}}))};
   const context=vm.createContext({tabEvents:{addEventListener:(type,fn)=>{handler=fn;}},select:id=>selected.push(id)});
   vm.runInContext(source.slice(start,end),context);
   function key(id,value){let prevented=false;const tab={dataset:{sourcingTab:id},closest:()=>list};handler({key:value,target:{closest:()=>tab},preventDefault:()=>{prevented=true;}});return prevented;}
-  assert.ok(key('implementation','ArrowRight'));assert.ok(key('anlp-final-report','ArrowLeft'));assert.ok(key('professor-handoff','ArrowRight'));assert.ok(key('implementation','ArrowLeft'));assert.ok(key('professor-handoff','Home'));assert.ok(key('implementation','End'));
-  assert.deepEqual(selected,['anlp-final-report','implementation','implementation','professor-handoff','implementation','professor-handoff']);
+  assert.ok(key('implementation','ArrowRight'));assert.ok(key('agents','ArrowLeft'));assert.ok(key('software-review','ArrowRight'));assert.ok(key('implementation','ArrowLeft'));assert.ok(key('software-review','Home'));assert.ok(key('implementation','End'));
+  assert.deepEqual(selected,['agents','implementation','implementation','software-review','implementation','software-review']);
   assert.equal(key('agents','Enter'),false);
 });
 
@@ -114,8 +114,8 @@ test('destroy aborts pending document work and cannot publish a later reader',as
 test('a failed static mount offers an explicit retry without a hidden second request',async()=>{
   let count=0;const app=mounts({load:async()=>{++count;throw new Error('Source unavailable');}});
   await app.controller.activate('professor-handoff');assert.equal(count,1);
-  assert.equal(app.handoff.nodes[0].textContent,'Source unavailable');
-  app.handoff.nodes[1].click();await tick();assert.equal(count,2);
+  assert.equal(app.review.nodes[0].textContent,'Source unavailable');
+  app.review.nodes[1].click();await tick();assert.equal(count,2);
 });
 
 test('handoff keyboard navigation is bounded and never changes a supplier or case selection',()=>{

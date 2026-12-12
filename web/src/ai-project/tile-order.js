@@ -3,8 +3,8 @@ export const tileOrderKey='saqr.projectTileOrder.v1';
 
 export function normalizeTileOrder(value,defaults,assignments=[]) {
   if(!Array.isArray(value)||new Set(value).size!==value.length)return [...defaults];
-  // Old Fall layouts can include the retired Supporting tile.
-  const saved=value.filter(id=>id!=='appendix'||defaults.includes(id));
+  // Retired tiles do not reset the user's order of the remaining documents.
+  const saved=value.filter(id=>!['appendix','refactor-journey','professor-handoff'].includes(id)||defaults.includes(id));
   if(saved.some(id=>!defaults.includes(id)))return [...defaults];
   const order=[...saved,...defaults.filter(id=>!saved.includes(id))];
   return [...order.filter(id=>!assignments.includes(id)),...order.filter(id=>assignments.includes(id))];

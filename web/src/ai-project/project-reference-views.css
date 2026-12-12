@@ -117,3 +117,91 @@
  #main-content .sourcing-workspace:is([data-active-panel="agents"],[data-active-panel="course-map"]) .sourcing-header-abstract{-webkit-mask-image:linear-gradient(#000 calc(var(--sourcing-frozen-header-h) - 16px),rgba(0,0,0,.06) var(--sourcing-frozen-header-h));mask-image:linear-gradient(#000 calc(var(--sourcing-frozen-header-h) - 16px),rgba(0,0,0,.06) var(--sourcing-frozen-header-h))}
  #main-content .sourcing-workspace:is([data-active-panel="agents"],[data-active-panel="course-map"]) .sourcing-header-actions>.sourcing-download{visibility:hidden;pointer-events:none}
 }
+
+
+/* Compact Executive presentation; two fixed A4 pages scaled as one composition. */
+#sourcing-panel-agents .agent-presentation-guide{--project-body-size:12.5px;--project-section-size:14px}
+#sourcing-panel-agents .agent-presentation-guide .project-a4-sheet{padding:10mm 12mm 9mm!important;background:#fbf9f4;box-shadow:none}
+#sourcing-panel-agents .agent-presentation-guide .project-a4-sheet:first-child{padding:6mm 12mm 9mm!important}
+#sourcing-panel-agents .agent-presentation-guide .project-a4-sheet-body{overflow:visible}
+#sourcing-panel-agents .agent-presentation-guide .agent-guide-heading{padding:0 0 15px;padding-bottom:10px}
+#sourcing-panel-agents .agent-presentation-guide .agent-guide-heading h2{font-size:23px!important;line-height:1.15;margin:4px 0 8px;max-width:none;letter-spacing:-.03em;color:#173b57}
+#sourcing-panel-agents .agent-presentation-guide .agent-guide-heading>p:last-child{font-size:12.5px;line-height:1.4;color:#6d6b67}
+#sourcing-panel-agents .agent-presentation-guide .agent-guide-eyebrow{font:9px/1.4 ui-monospace,monospace;letter-spacing:.06em}
+#sourcing-panel-agents .agent-presentation-guide p{margin:6px 0 0}
+#sourcing-panel-agents .agent-presentation-page{font-size:12.5px;line-height:1.43}
+#sourcing-panel-agents .agent-presentation-main .project-agent-overview{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:22px;margin:0}
+#sourcing-panel-agents .agent-presentation-main .project-agent-explanation>section{margin-bottom:12px}
+#sourcing-panel-agents .agent-presentation-main .project-agent-explanation h3{font-size:13px;margin:0 0 6px;margin-bottom:5px}
+#sourcing-panel-agents .agent-presentation-main .project-agent-explanation ul{margin:6px 0;padding-left:16px}
+#sourcing-panel-agents .agent-presentation-main .project-agent-explanation li{margin-bottom:5px}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-authority{padding:9px 11px;background:#f4edef;border-left:2px solid #742d3e;border-radius:2px}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-pairs>div{display:block;padding:7px 0;border-bottom:1px solid #d6d8d5;padding-block:6px}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-pairs dt{font-size:11.75px;line-height:1.3}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-pairs dd{font-size:11.75px;line-height:1.4;margin-top:3px}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-map-heading{padding:0 0 8px}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-map-heading h3{font-size:13px;line-height:1.3;margin:0}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-map{padding:12px 13px 10px;border-radius:3px;background:#fbf9f4;border-color:#d6d8d5}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-map :is(h4,h5){font-size:12.5px;line-height:1.25;margin:0 0 4px;font-weight:650;letter-spacing:-.015em}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-map p{font-size:11.5px;line-height:1.38;margin:0}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-map .agent-guide-stage-detail{font-size:10.5px;line-height:1.35;margin-top:4px}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-map :is(.agent-guide-map-meta,.agent-guide-stage-note){font:8.5px/1.4 ui-monospace,monospace;margin-top:5px}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-stages>li{margin-top:19px;padding:6px;min-height:0}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-result{padding:10px;margin:19px 0 0}
+#sourcing-panel-agents .agent-presentation-main :is(.agent-guide-stages>li,.agent-guide-result)::before{height:8px;top:-16px}
+#sourcing-panel-agents .agent-presentation-main :is(.agent-guide-stages>li,.agent-guide-result)::after{top:-11px}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-branch{padding:9px 6px;border-radius:3px}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-map figcaption{font-size:9px;line-height:1.35;margin-top:10px;text-align:left;border-top:1px solid #d6d8d5;padding-top:8px;color:#6d6b67}
+#sourcing-panel-agents .agent-presentation-detail-heading{border-top:3px solid #173b57;padding-top:13px;margin-bottom:15px}
+#sourcing-panel-agents .agent-presentation-detail-heading h3{font-size:20px;line-height:1.2;margin:5px 0 8px;letter-spacing:-.025em}
+#sourcing-panel-agents .agent-presentation-detail-heading>p:last-child{font-size:10px;color:#6d6b67}
+#sourcing-panel-agents .agent-presentation-status{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#sourcing-panel-agents .agent-presentation-status>section{min-width:0;border:1px solid #d6d8d5;border-top:2px solid #173b57;padding:13px 14px;border-radius:2px;background:#fbf9f4}
+#sourcing-panel-agents .agent-presentation-status>section+section{border-top-color:#89651f;background:#f8f4ea}
+#sourcing-panel-agents .agent-presentation-detail h4{font-size:12.5px;line-height:1.3;margin:0 0 7px;font-weight:650;letter-spacing:-.015em}
+#sourcing-panel-agents .agent-presentation-detail ul{padding-left:15px;margin:0}
+#sourcing-panel-agents .agent-presentation-detail li{margin-bottom:7px}
+#sourcing-panel-agents .agent-presentation-detail li:last-child{margin:0}
+#sourcing-panel-agents .agent-presentation-next{padding:10px 14px;margin:14px 0;background:#f4edef;border-left:2px solid #742d3e;border-radius:2px;margin-block:13px;padding-block:9px}
+#sourcing-panel-agents .agent-presentation-next h4{margin:0}
+#sourcing-panel-agents .agent-presentation-notes{columns:2;column-gap:24px;margin-top:12px}
+#sourcing-panel-agents .agent-presentation-notes>section{break-inside:avoid;margin-bottom:12px}
+#sourcing-panel-agents .agent-presentation-notes h3{font-size:13px;margin:0 0 6px}
+#sourcing-panel-agents .agent-presentation-notes .agent-guide-pairs>div{display:block;padding:5px 0;border:0}
+#sourcing-panel-agents .agent-presentation-notes .agent-guide-pairs dt{font-size:11.5px}
+#sourcing-panel-agents .agent-presentation-notes .agent-guide-pairs dd{font-size:11.5px;margin-top:3px}
+#sourcing-panel-agents .agent-presentation-shared{border-top:1px solid #d6d8d5;padding-top:12px;margin-top:10px}
+#sourcing-panel-agents .agent-presentation-shared>h3{font-size:13px;margin:0 0 9px}
+#sourcing-panel-agents .agent-presentation-shared>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#sourcing-panel-agents .agent-presentation-shared h4{font-size:11.5px}
+#sourcing-panel-agents .agent-presentation-shared p{font-size:10.5px;line-height:1.4}
+#sourcing-panel-agents .agent-presentation-evidence{margin-top:12px;padding-top:10px;border-top:1px solid #d6d8d5;font-size:10.5px;line-height:1.45;color:#6d6b67}
+#sourcing-panel-agents .agent-presentation-evidence nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:10px}
+#sourcing-panel-agents [data-agent-presentation="research"] .agent-guide-stages>li{margin-top:12px;padding:4px 6px}
+#sourcing-panel-agents [data-agent-presentation="research"] .agent-guide-stages>.agent-guide-branch-stage{padding:0}
+#sourcing-panel-agents [data-agent-presentation="research"] :is(.agent-guide-stages>li,.agent-guide-result)::before{height:4px;top:-10px}
+#sourcing-panel-agents [data-agent-presentation="research"] :is(.agent-guide-stages>li,.agent-guide-result)::after{top:-8px}
+#main-content .sourcing-workspace[data-project-tile-rail][data-active-panel="agents"]:has(.agent-presentation-guide){width:210mm!important;min-width:210mm!important;max-width:210mm!important}
+#main-content .sourcing-workspace[data-project-tile-rail][data-active-panel="agents"]:has(.agent-presentation-guide)>.sourcing-panels{grid-template-columns:210mm!important}
+#main-content #sourcing-panel-agents:has(.agent-presentation-guide){width:210mm!important;min-width:210mm!important;max-width:210mm!important}
+#main-content #sourcing-panel-agents .agent-presentation-guide .project-a4-sheet{width:210mm!important;min-width:210mm!important;max-width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important}
+#main-content #sourcing-panel-agents .agent-presentation-guide .project-a4-sheet:first-child{padding:6mm 12mm 9mm!important}
+#sourcing-panel-agents .agent-presentation-main .project-agent-explanation>section:last-child{margin-bottom:0}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-map .agent-guide-result{background:#eef1f2;border-color:#173b57}
+#sourcing-panel-agents .agent-presentation-main .agent-guide-stages>.agent-guide-stage-check{background:#f7f4ed}
+#sourcing-panel-agents .agent-presentation-guide .project-a4-sheet-body>[data-project-agent-navigation]{margin-bottom:8px;padding-bottom:6px}
+#sourcing-panel-agents .agent-presentation-guide .project-a4-sheet-body>.capability-tabs{margin-bottom:8px}
+#sourcing-panel-agents .agent-presentation-guide .agent-guide-heading>.agent-guide-eyebrow{margin-top:0}
+#sourcing-panel-agents .agent-presentation-guide .project-agent-name{font:600 10.8px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em}
+#sourcing-panel-agents .agent-presentation-detail{line-height:1.4}
+#sourcing-panel-agents .agent-presentation-terms{border-top:1px solid #d6d8d5;padding-top:8px;margin:9px 0;font:10px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#6d6b67}
+#sourcing-panel-agents .agent-presentation-guide .agent-guide-map{border-color:transparent;background:#fbf9f4;box-shadow:inset 0 3px #173b57}
+#sourcing-panel-agents .agent-presentation-guide .agent-guide-map .agent-guide-start{background:#eef1f2;border-radius:2px}
+#sourcing-panel-agents .agent-presentation-guide .agent-guide-stages>.agent-guide-stage-check{background:#f7f4ed}
+#sourcing-panel-agents .agent-presentation-guide .agent-presentation-status>section{box-shadow:none}
+#sourcing-panel-agents .agent-presentation-guide .agent-presentation-detail-heading{border-color:#173b57}
+
+/* Keep the next action beside the open work, using the space inside that card. */
+#sourcing-panel-agents .agent-presentation-status .agent-presentation-next{margin:11px 0 0;padding:9px 10px;background:#f4edef}
+#sourcing-panel-agents .agent-presentation-status .agent-presentation-next h4{font-size:11.75px;margin:0}
+#sourcing-panel-agents .agent-presentation-status .agent-presentation-next p{font-size:11.75px;line-height:1.4}

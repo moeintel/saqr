@@ -3,6 +3,7 @@ const guideKey=role=>({lead:'brief',supplier_intelligence:'research',commercial_
 import {mountOriginalCourseMap} from './course-map-view.js?v=20261109-a4-controls';
 import {renderAgentGuide,resolveAgentGuide} from '../agents/guide-view.js';
 import {agentGuide} from '../agents/guide-content.js';
+import {agentPresentation,renderProjectAgentReading} from './agent-presentation.js';
 import {agentAvatar} from '../agents/personas.js';
 
 const escape=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -31,11 +32,17 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
       const selection=resolveAgentGuide(new URL(link.getAttribute('href'),location.href).searchParams);
       link.setAttribute('href',route('agents',{agent:selection.group}));
     }
-    guideHost.querySelector('.agent-guide').classList.add('project-agent-combined');
+    guideHost.querySelector('.agent-guide').classList.add('project-agent-combined','agent-presentation-guide');
     guideHost.querySelector('.agent-guide-breadcrumb')?.remove();
     guideHost.querySelector('.agent-guide-roles').remove();
     const reading=guideHost.querySelector('.agent-guide-reading');
-    reading.prepend(guideHost.querySelector('.agent-guide-heading'));
+    reading.innerHTML=renderProjectAgentReading(guideRoute.group);
+    const heading=guideHost.querySelector('.agent-guide-heading');
+    const summary=guideHost.querySelector('.agent-guide-heading > p:last-child');
+    if(summary)summary.textContent=agentPresentation[guideRoute.group].summary;
+    const toolLabel=guideHost.querySelector('.agent-guide-eyebrow');
+    if(toolLabel&&['research','qualification'].includes(guideRoute.group))toolLabel.textContent='Supplier Intelligence / '+(guideRoute.group==='research'?'Research':'Qualification');
+    reading.prepend(heading);
     const controls=renderProjectAgentNavigation(guideRoute,values);
     if(guideNavigation)guideNavigation.innerHTML=controls;
     else{

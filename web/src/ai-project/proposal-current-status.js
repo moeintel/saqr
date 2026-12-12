@@ -10,7 +10,7 @@ export function proposalStatusContent(owner,published,origin) {
   right.append(node('p','PUBLISHED CHECKLIST · '+value.date_label,'proposal-state-label'),node('h2',value.done.length+' Done / '+value.remaining.length+' Remaining'),
     node('p',value.presentation?.intro||value.quality_boundary));
   const links=node('nav');links.setAttribute('aria-label','Proposal evidence and history');
-  for(const [label,path]of [['Professor Handoff','/src/ai-project/index.html#view=projects&project=professor-handoff&section=checklist'],['Refactor Journey','/src/ai-project/index.html#view=projects&project=refactor-journey&section=journey']]){const a=node('a',label);a.href=new URL(path,origin).href;links.append(a);}right.append(links);
+  for(const [label,path]of [['Full master checklist','/src/ai-project/index.html#view=projects&project=software-review&topic=handoff-checklist'],['Refactor Journey','/src/ai-project/index.html#view=projects&project=software-review&topic=journey']]){const a=node('a',label);a.href=new URL(path,origin).href;links.append(a);}right.append(links);
   return [left,right];
 }
 

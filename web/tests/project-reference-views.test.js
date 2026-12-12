@@ -12,7 +12,7 @@ const read=name=>readFileSync(new URL(name,root),'utf8');
 const map=JSON.parse(read('docs/course-map/2026-10-24/map.json'));
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 
-test('ANLP Submission is a direct tab and the proposal is under Assignments',()=>{
+test('both ANLP documents are under Assignments and older routes remain',()=>{
  const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
  const workspace=context.window.MAAI_PROJECT_WORKSPACE;
@@ -23,20 +23,20 @@ test('ANLP Submission is a direct tab and the proposal is under Assignments',()=
   assert.match(rail,/role="tablist"[^>]*aria-orientation="horizontal"/);
   const railTiles=[...rail.matchAll(/data-sourcing-tab="([^"]+)"[^>]*><span>(\d+)<\/span>/g)];
   assert.deepEqual(railTiles.map(([,id,number])=>[id,number]),[
-   ['implementation','01'],['anlp-final-report','02'],['agents','03'],['course-map','04'],['software-review','05'],['refactor-journey','06'],['professor-handoff','07'],
+   ['implementation','01'],['agents','02'],['course-map','03'],['software-review','04'],
   ]);
   const dropdown=rail.match(/<details class="project-assignments"[^>]*>([\s\S]+?)<\/details>/)[1];
   const assignmentChoices=[...dropdown.matchAll(/data-sourcing-tab="([^"]+)"[^>]*data-assignment-tile/g)];
-  assert.deepEqual(assignmentChoices.map(([,id])=>id),['nlp-proposal','assignment-2','assignment-3']);
+  assert.deepEqual(assignmentChoices.map(([,id])=>id),['nlp-proposal','anlp-final-report','assignment-2','assignment-3']);
   assert.match(rail, /<strong>ANLP Proposal<\/strong>/);
   assert.match(rail, /<strong>ANLP Submission<\/strong>/);
-  assert.equal(dropdown.includes('aria-current="page"'), ['nlp-proposal','assignment-2','assignment-3'].includes(section));
+  assert.equal(dropdown.includes('aria-current="page"'), ['nlp-proposal','anlp-final-report','assignment-2','assignment-3'].includes(section));
   if(section==='appendix'){
    assert.match(native,/id="sourcing-panel-appendix" aria-label="Supporting Appendix"/);
    assert.doesNotMatch(rail,/aria-selected="true"/);
    assert.match(rail,/id="sourcing-tab-implementation"[^>]*tabindex="0"/);
-  }else if(['nlp-proposal','assignment-2','assignment-3'].includes(section)){
-   const label=section==='nlp-proposal'?'ANLP Proposal':section==='assignment-2'?'AIP Assignment #2':'AIP Assignment #3';
+  }else if(['nlp-proposal','anlp-final-report','assignment-2','assignment-3'].includes(section)){
+   const label=section==='nlp-proposal'?'ANLP Proposal':section==='anlp-final-report'?'ANLP Submission':section==='assignment-2'?'AIP Assignment #2':'AIP Assignment #3';
    assert.match(dropdown,new RegExp('data-assignment-label>'+label+'<'));
    assert.match(dropdown,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-current="page"'));
    assert.match(native,new RegExp('role="region" id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
@@ -53,7 +53,7 @@ test('ANLP Submission is a direct tab and the proposal is under Assignments',()=
   assert.match(native,/id="sourcing-panel-course-map"[^>]*><div data-course-introduction/);
 
   const html=workspace.render({section});
-  assert.equal((html.match(/role="tab"/g)||[]).length,11);
+  assert.equal((html.match(/role="tab"/g)||[]).length,9);
   assert.equal((html.match(/aria-selected="true"/g)||[]).length,1);
   assert.match(html,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
   assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));

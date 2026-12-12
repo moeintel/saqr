@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {normalizeJourneyHash,normalizeHandoffHash} from '../src/ai-project/project-document-navigation.js';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {renderCapstoneDiagram,capstonePalette} from '../src/ai-project/capstone-diagram.js';
@@ -43,7 +44,7 @@ test('Fall contains the review peers while Capstone keeps its separate destinati
   assert.match(html,/data-sourcing-panel="inference-autopilot" ><div data-capstone-document><\/div><footer class="capstone-download">/);
   assert.match(html,/<a href="\/src\/ai-project\/assets\/aixora\/demand-capacity\/AIXORA_Capstone_Proposal\.pdf\?v=20261108-cover-16" download="AIXORA_Capstone_Proposal\.pdf"[^>]+>Download PDF<\/a>/);
   assert.doesNotMatch(workspace.render({section:'implementation'}),/<header class="sourcing-header" hidden>/);
-  assert.equal((html.match(/role="tab"/g)||[]).length,11);
+  assert.equal((html.match(/role="tab"/g)||[]).length,9);
   assert.doesNotMatch(html,/data-sourcing-tab="inference-autopilot"/);
   assert.match(workspace.render({section:'capstone'}),/data-active-panel="academic"/,'Preserve the earlier academic capstone route');
   assert.equal(workspaceHeading({page:'capstone'}).title,'Capstone');
@@ -218,7 +219,7 @@ test('Capstone slide tabs round-trip through the Capstone route and accept the o
   const start=source.indexOf('function currentSection()'),end=source.indexOf('function recordSection(',start);
   const location={hash:''};
   const workspace={sectionId:section=>section};
-  const context=vm.createContext({URLSearchParams,location,history:{replaceState:(_state,_title,hash)=>{location.hash=hash;}},workspace,isCapstoneSection:section=>['inference-autopilot','capstone-final-slides'].includes(section)});
+  const context=vm.createContext({URLSearchParams,location,normalizeJourneyHash,normalizeHandoffHash,history:{replaceState:(_state,_title,hash)=>{location.hash=hash;}},workspace,isCapstoneSection:section=>['inference-autopilot','capstone-final-slides'].includes(section)});
   vm.runInContext(source.slice(start,end)+'\nthis.readTab=currentSection;this.writeTab=sectionHash;this.normalizeTab=normalizeFinalDeckHash;',context);
   const finalHash='#view=projects&project=inference-autopilot&tab=final-slides';
   const oldTabs=['slides','full-slides','compare'].map(tab=>'#view=projects&project=inference-autopilot&tab='+tab);

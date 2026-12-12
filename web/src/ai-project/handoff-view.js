@@ -200,7 +200,7 @@ function fragment(markup,owner,origin) {
 }
 
 // Read-only views share the existing Fall document lifecycle and source projection.
-export async function mountProfessorHandoff(host,{section='status',onNavigate=()=>{},signal}={}) {
+export async function mountProfessorHandoff(host,{section='status',embedded=false,onNavigate=()=>{},signal}={}) {
   const owner=host.ownerDocument,win=owner.defaultView;
   const [payload,css]=await Promise.all([
     fetch(new URL('./assets/handoff/content.json',import.meta.url),{credentials:'omit',cache:'no-store',signal}).then(async response=>{if(!response.ok)throw new Error('The saved handoff guide could not be loaded.');return validateHandoff(await response.json());}),
@@ -209,13 +209,13 @@ export async function mountProfessorHandoff(host,{section='status',onNavigate=()
   signal?.throwIfAborted();
   const intro=fragment(payload.introduction_html,owner,win.location.origin),resources=fragment(payload.resources_html,owner,win.location.origin);
   const root=host.shadowRoot||host.attachShadow({mode:'open'}),listeners=new win.AbortController();
-  const {node}=handoffNodes(owner),style=node('style',css),article=node('article',undefined,'handoff-reader');
-  const header=node('header',undefined,'handoff-header'),heading=node('div');heading.append(node('p','SUBMISSION GUIDE','meta'),node('h1','Professor handoff'));
+  const {node}=handoffNodes(owner),style=node('style',css),article=node('article',undefined,'handoff-reader'+(embedded?' is-embedded':''));
+  const header=node('header',undefined,'handoff-header'),heading=node('div');heading.append(node('p','SUBMISSION GUIDE','meta'),node('h1',embedded?'Handoff & demo':'Professor handoff'));
   const refresh=node('button','Refresh status','handoff-refresh');refresh.type='button';refresh.title='Reload the latest published status. This does not run AI or audit code.';
-  header.append(heading,refresh);article.append(header,node('p','What works, what to fix next, and how to demonstrate the software.','handoff-subtitle'));
+  header.append(heading,refresh);article.append(header,node('p',embedded?'Installation, demonstration instructions and the complete project checklist.':'What works, what to fix next, and how to demonstrate the software.','handoff-subtitle'));
   const date=node('p','Loading reviewed status…','handoff-source-date');article.append(date);
   const tabs=node('nav',undefined,'handoff-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Professor Handoff views');
-  const tabDefinitions=[['status','Overview'],['actions','Next actions'],['guide','Install & demo'],['checklist','Full checklist']];
+  const tabDefinitions=embedded?[['guide','Install & demo'],['checklist','Full checklist']]:[['status','Overview'],['actions','Next actions'],['guide','Install & demo'],['checklist','Full checklist']];
   const views=new Map(),sections=new Map(),bodies=new Map(),buttons=new Map();
   for(const [id,label] of tabDefinitions){
     const tab=node('button',label);tab.type='button';tab.id='handoff-tab-'+id;tab.setAttribute('role','tab');tab.setAttribute('aria-label',label);tab.setAttribute('data-handoff-view',id);tab.setAttribute('aria-controls','handoff-panel-'+id);tabs.append(tab);buttons.set(id,tab);
@@ -242,12 +242,12 @@ export async function mountProfessorHandoff(host,{section='status',onNavigate=()
   const guideIds=payload.sections.map(item=>item.id);let current='status',lastGuide=guideIds[0],active=false,destroyed=false,statusController=null,statusEpoch=0;
   function measure(){if(active&&!destroyed&&host.offsetWidth){const scale=host.getBoundingClientRect().width/host.offsetWidth;host.style.setProperty('--handoff-top',Math.max(0,owner.getElementById('workspace-header')?.getBoundingClientRect().bottom||0)/scale+'px');}}
   function select(value,{scroll=true}={}){
-    const known=sections.has(value);current=known?value:'status';const viewId=guideIds.includes(current)?'guide':current;
-    notice.hidden=known;notice.textContent=known?'':'That section is unavailable. Submission overview is shown; the complete guide remains in Install & demo.';
+    const known=sections.has(value);current=known?value:(embedded?guideIds[0]:'status');const viewId=guideIds.includes(current)?'guide':current;
+    notice.hidden=known;notice.textContent=known?'':embedded?'That section is unavailable. Install & demo is shown; the full checklist remains available.':'That section is unavailable. Submission overview is shown; the complete guide remains in Install & demo.';
     for(const [id,view] of views){view.hidden=id!==viewId;const tab=buttons.get(id);tab.setAttribute('aria-selected',String(id===viewId));tab.tabIndex=id===viewId?0:-1;}
     for(const id of guideIds)sections.get(id).hidden=id!==current;
     if(viewId==='guide'){lastGuide=current;const state=handoffSectionNavigation(guideIds,current);selector.value=current;previous.disabled=state.previous===null;next.disabled=state.next===null;position.textContent=String(state.index+1).padStart(2,'0')+' / '+guideIds.length;}
-    if(active&&scroll)article.scrollIntoView({block:'start',behavior:'instant'});
+    if(active&&scroll&&!embedded)article.scrollIntoView({block:'start',behavior:'instant'});
   }
   function go(value){if(active&&value){select(value);onNavigate(current);sections.get(current).querySelector('h2').focus({preventScroll:true});}}
   tabs.addEventListener('click',event=>{const id=event.target.closest('[data-handoff-view]')?.dataset.handoffView;if(id)go(id==='guide'?lastGuide:id);},{signal:listeners.signal});
@@ -270,8 +270,9 @@ export async function mountProfessorHandoff(host,{section='status',onNavigate=()
       const response=await fetch(new URL('./assets/handoff/current-status.json',import.meta.url),{credentials:'omit',cache:'no-store',signal:statusController.signal});if(!response.ok)throw new Error('The current published status could not be loaded.');
       const record=validateHandoffStatus(await response.json());if(destroyed||!active||epoch!==statusEpoch)return;
       // Prepare every view before replacing any current content.
-      const content=[handoffOverviewContent(owner,record),handoffActionsContent(owner,record),handoffStatusContent(owner,record,win.location.origin)];
-      ['status','actions','checklist'].forEach((id,index)=>bodies.get(id).replaceChildren(content[index]));date.textContent='Source reviewed '+record.date_label;date.title='Review date of the shared published source. A refresh is not a new code audit.';
+      const builders={status:()=>handoffOverviewContent(owner,record),actions:()=>handoffActionsContent(owner,record),checklist:()=>handoffStatusContent(owner,record,win.location.origin)};
+      const content=[...bodies.keys()].map(id=>[id,builders[id]()]);
+      for(const [id,view]of content)bodies.get(id).replaceChildren(view);date.textContent='Source reviewed '+record.date_label;date.title='Review date of the shared published source. A refresh is not a new code audit.';
     }catch(error){
       if(destroyed||!active||epoch!==statusEpoch||statusController.signal.aborted)return;date.textContent='Current status unavailable';
       for(const body of bodies.values()){const failed=node('p',error.message+' Previous status is withheld. Use Refresh status to try again. The saved instructions remain in Install & demo.','handoff-status-error');failed.setAttribute('role','alert');body.replaceChildren(failed);}

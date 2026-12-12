@@ -1,0 +1,196 @@
+{
+  "schema_version": "saqr-refactor-presentation-v1",
+  "recorded_on": "13 December 2026",
+  "historical_catalogue_sha256": "ab0c8b2d56cb62ba393565d7d188f96a666ecc59d1cf302ae8ccfd8503ca9f22",
+  "canonical_ledger_sha256": "7478d2e5aae2ffa560d61d5bd37f76cf53385d4685e04397cfdaa8ea73ed5c40",
+  "scope": "Presentation summary of the preserved refactor catalogue, with separately identified published source and CI evidence through 10 December. The historical archive and programme checklist are unchanged.",
+  "title": "How I built Saqr",
+  "intro": "I shaped the requirements and design. Codex, an AI assistant, helped with the code, tests and documentation.",
+  "chapters": [
+    {
+      "id": "architecture",
+      "period": "Starting point",
+      "label": "The idea",
+      "headline": "I started with the buyer’s problem.",
+      "change": "I wanted one place to manage a buying request, supplier information and offers.",
+      "value": "The buyer keeps the final decision. AI helps with the work.",
+      "technical": [
+        "One saved case connects the request, evidence and offers.",
+        "Four roles cover five tasks, including separate supplier research and suitability checks.",
+        "The buyer controls commitments and purchases."
+      ],
+      "proof": "32 design choices formed the starting plan.",
+      "limit": "The first review found gaps. It did not mean the application was finished.",
+      "phase_ids": [
+        "phase-01",
+        "phase-02"
+      ],
+      "edition_ids": [],
+      "links": []
+    },
+    {
+      "id": "contracts",
+      "period": "Early build work",
+      "label": "Reliable records",
+      "headline": "I made prices and evidence easier to trust.",
+      "change": "I improved how Saqr handles prices, changed offers and the sources behind each fact.",
+      "value": "Missing charges stay unknown. Old prices cannot quietly become current facts.",
+      "technical": [
+        "That stage recorded 4,096 application checks and 1,383 interface checks passing, with two checks skipped.",
+        "Exact amounts keep their currency and commercial conditions.",
+        "Changes to a source or offer must be checked again before reuse."
+      ],
+      "proof": "Checks covered prices, changed offers and source records.",
+      "limit": "These were software checks. They did not prove accuracy on unfamiliar supplier documents.",
+      "phase_ids": [
+        "phase-03",
+        "phase-04",
+        "phase-05",
+        "phase-06",
+        "phase-07",
+        "phase-08",
+        "phase-09",
+        "phase-10",
+        "phase-11"
+      ],
+      "edition_ids": [],
+      "links": []
+    },
+    {
+      "id": "sprints",
+      "period": "Build work",
+      "label": "Seven rounds",
+      "headline": "I improved it through seven rounds of fixes.",
+      "change": "I tackled price errors, changing offers, charges and interrupted work in seven focused rounds.",
+      "value": "The app keeps clear records when information changes or work stops.",
+      "technical": [
+        "Closure Sprints 01–04 were followed by Execution Sprints 05–07.",
+        "Sprint 07 recorded 4,458 application checks and 1,425 interface checks passing, with two checks skipped.",
+        "The exact sprint records retain the original problems, fixes and approval limits."
+      ],
+      "proof": "The seventh round passed its recorded application and interface checks.",
+      "limit": "Earlier failures stayed in the record. Live messages and purchases still need separate approval.",
+      "phase_ids": [
+        "phase-12",
+        "phase-13",
+        "phase-14",
+        "phase-15",
+        "phase-16",
+        "phase-17",
+        "phase-18",
+        "phase-19"
+      ],
+      "edition_ids": [],
+      "links": []
+    },
+    {
+      "id": "workflows",
+      "period": "27 Nov–7 Dec",
+      "label": "Working screens",
+      "headline": "I brought offer review into the app.",
+      "change": "I focused next on reviewing offers, drawings and supplier replies inside the buyer’s screens.",
+      "value": "Buyers can inspect the original document and see what is still missing.",
+      "technical": [
+        "Three AI workflows and three checks without an AI call were recorded.",
+        "Unclear tax, delivery and payment terms remain unresolved.",
+        "The buyer still reviews the original evidence before acting."
+      ],
+      "proof": "The same saved examples were checked with AI and without an AI call.",
+      "limit": "These were known examples. Accuracy on unfamiliar supplier documents is still unproven.",
+      "phase_ids": [],
+      "edition_ids": [
+        "2026-12-06-independent-ai-validation-v1",
+        "2026-12-06-offer-reply-recovery-v1",
+        "2026-12-06-offer-summary-questions-v1",
+        "2026-12-06-offer-understanding-gap-repairs-v1",
+        "2026-12-06-priority-1-offer-reply-understanding-v1",
+        "2026-12-06-priority2-fall2026-reconciliation-v1",
+        "2026-12-07-direct-images-engage-warnings-v1",
+        "2026-12-07-handoff-restart-crisp",
+        "2026-12-07-offer-reading-completeness-v2"
+      ],
+      "links": [
+        {
+          "label": "View the offer-reading changes",
+          "href": "https://github.com/moeintel/saqr/pull/206"
+        },
+        {
+          "label": "See the implementation review",
+          "href": "/src/ai-project/index.html#view=projects&project=software-review&topic=overview"
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "period": "8–9 Dec",
+      "label": "Demo package",
+      "headline": "I prepared the demo for review.",
+      "change": "I focused on installation, reading scanned files and keeping the study roles consistent.",
+      "value": "The handoff explains how to start the demo, inspect results and recover after a clean stop.",
+      "technical": [
+        "The recorded document-reading checks ran in the named Linux packages.",
+        "The offline study checks use the same four roles as the application.",
+        "The two wider handoff and study items remain open in the project checklist."
+      ],
+      "proof": "All 107 recorded checks for reading text from scanned files passed.",
+      "limit": "The professor’s installation, planned servers and independent studies still need to be checked.",
+      "phase_ids": [],
+      "edition_ids": [
+        "2026-12-08-dep07-local-ocr",
+        "2026-12-08-res02-local-binding"
+      ],
+      "links": [
+        {
+          "label": "View the scanned-file checks",
+          "href": "/src/software-review/evidence/dep07-local-2026-12-08.json"
+        },
+        {
+          "label": "View the study-role checks",
+          "href": "/src/software-review/evidence/res02-local-2026-12-08.json"
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "period": "10 Dec",
+      "label": "Final package",
+      "headline": "I checked Linux and prepared the submission.",
+      "change": "A Linux process could finish successfully but be reported as failed. The fix now recognises that exit correctly.",
+      "value": "Successful work is no longer rejected by that timing error.",
+      "technical": [
+        "The original time and memory limits were kept.",
+        "29 focused checks ran on Linux and Mac, with 512 repeated Linux timing checks.",
+        "The eight-page report, architecture diagram and checked submission ZIP were published in the saved release."
+      ],
+      "proof": "Final Linux run: 5,668 application tests and 1,645 interface tests passed; two known checks were skipped.",
+      "limit": "This checks the software. It does not prove sourcing accuracy, cost savings or readiness on another machine.",
+      "phase_ids": [],
+      "edition_ids": [],
+      "links": [
+        {
+          "label": "View the successful Linux checks",
+          "href": "https://github.com/moeintel/saqr/actions/runs/48576628391"
+        },
+        {
+          "label": "View the Linux fix",
+          "href": "https://github.com/moeintel/saqr/pull/224"
+        },
+        {
+          "label": "View the submission package",
+          "href": "https://github.com/moeintel/saqr/pull/225"
+        }
+      ]
+    }
+  ],
+  "followup": {
+    "date": "10 December 2026",
+    "source_commit": "3d9bcb662a7f6d5585273e6ba69ed003469719e1",
+    "publication_commit": "2d9773bfd54e0040426a2e81759068d26cfe95cf",
+    "ci_run": 48576628391,
+    "backend_passed": 5668,
+    "backend_skipped": 2,
+    "frontend_passed": 1645,
+    "source_path": "docs/assessments/ai_in_production/final-submission-2026-12-10/hosted-ci.json",
+    "source_sha256": "5117cbb317e22075b9850ca9e5a40c0ed4b2e2f6e94e8826cc6162497aa89010"
+  }
+}

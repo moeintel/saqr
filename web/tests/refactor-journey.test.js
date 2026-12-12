@@ -34,10 +34,11 @@ test('owner results require the exact catalogue and every reference; another edi
 
 test('journey deep links retain the exact register and preserve older document routes',()=>{
   const hash=projectDocumentHash('refactor-journey','evidence');
-  assert.equal(hash,'#view=projects&project=refactor-journey&section=evidence');
-  assert.equal(projectDocumentSelection('refactor-journey',new URLSearchParams(hash.slice(1))),'evidence');
+  assert.equal(hash,'#view=projects&project=software-review&topic=journey-evidence');
+  assert.equal(projectDocumentSelection('software-review',new URLSearchParams(hash.slice(1))),'journey-evidence');
+  assert.equal(projectDocumentSelection('software-review',new URLSearchParams('project=refactor-journey&section=evidence')),'journey-evidence');
   assert.equal(projectDocumentSelection('refactor-journey',new URLSearchParams('project=implementation')),'journey');
-  assert.equal(projectDocumentHash('professor-handoff','install'),'#view=projects&project=professor-handoff&section=install');
+  assert.equal(projectDocumentHash('professor-handoff','install'),'#view=projects&project=software-review&topic=handoff');
 });
 
 test('saved tile order keeps all earlier choices and adds journey before the assignment group',()=>{

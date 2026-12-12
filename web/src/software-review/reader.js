@@ -1,4 +1,4 @@
-export function initializeReview(root,host,{initialTopic='overview',onNavigate=()=>{},signal}={}) {
+export function initializeReview(root,host,{initialTopic='overview',onNavigate=()=>{},onSelect=()=>{},articleNode=()=>null,signal}={}) {
  const owner=host.ownerDocument;
 
  'use strict';
@@ -32,16 +32,22 @@ export function initializeReview(root,host,{initialTopic='overview',onNavigate=(
   else if(hash.startsWith('remaining-'))pageKey='remaining';
   else if(hash.startsWith('term-'))pageKey='glossary';
   else if(hash.startsWith('purpose-'))pageKey='purpose';
-  if(!/^decision-\d+$/.test(pageKey)&&!['overview','purpose','remaining','project','glossary','not-found'].includes(pageKey)){
+  else if(/^journey(?:-(?:ledgers|evidence|gaps))?$/.test(hash))pageKey='journey';
+  else if(/^handoff(?:-(?:checklist|demonstrate|ai-setup|evidence|developer-checks))?$/.test(hash))pageKey='handoff';
+  if(!/^decision-\d+$/.test(pageKey)&&!['journey','handoff','overview','purpose','remaining','project','glossary','not-found'].includes(pageKey)){
    const node=root.getElementById(hash);pageKey=node?.closest('.doc-page')?.dataset.page||'not-found';
   }
   const changed=pageKey!==current;selectPage(pageKey,{scroll:changed});
+  if(pageKey==='handoff')root.querySelector('.doc-main').scrollTo({top:0,behavior:'instant'});
+  onSelect(hash);
   if(history)onNavigate(hash);
   const element=root.getElementById(target);
   if(element&&element!==pageElement()){for(let parent=element.parentElement;parent&&parent!==pageElement();parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;element.scrollIntoView({block:'start',behavior:'instant'});}
   else if(element===pageElement()){root.querySelector('.doc-main').scrollTo({top:0,behavior:'instant'});}
  }
  const corpus=[
+  {key:'journey',title:'Refactor Journey',group:'Build history',snippet:'Card timeline, architecture, sprints, progress records and saved evidence.',text:normalize('refactor journey timeline architecture sprints ledger logs evidence history')},
+  {key:'handoff',title:'Handoff & demo',group:'Install and review',snippet:'Installation, demonstration instructions and the complete master checklist.',text:normalize('handoff professor install demo demonstration setup master checklist evidence')},
   {key:'purpose',title:'Purpose and evidence',group:'Original intent',snippet:'Known development documents,separate unseen pilot/main,and evidence limits.',text:normalize(JSON.stringify(payload.originalIntent))},
   {key:'overview',title:'Understand Saqr',group:'Start here',snippet:'One durable case, four roles and five independently usable capabilities.',text:normalize('overview '+Object.values(payload.roles.labels).join(' ')+' '+payload.context.hero+' '+data.groups.map(g=>g.objective).join(' '))},
   {key:'remaining',title:'What still needs doing',group:'Before submission',snippet:'Restricted demo setup, receiving machine, independent evidence and exact package.',text:normalize(payload.context.actions.map(a=>a.title+' '+a.text).join(' ')+' '+payload.context.limits.join(' '))},
@@ -79,7 +85,7 @@ export function initializeReview(root,host,{initialTopic='overview',onNavigate=(
   else if(control.tagName==='A'&&control.getAttribute('href')?.startsWith('#')){event.preventDefault();navigate(control.getAttribute('href'));}
  },{signal});
  function copyArticle(){
-  const copy=pageElement().cloneNode(true);
+  const copy=(articleNode(current)||pageElement()).cloneNode(true);
   copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   copy.querySelectorAll('details').forEach(el=>el.open=true);
   copy.querySelectorAll('a[href]').forEach(el=>{const href=el.getAttribute('href');if(href&&!href.startsWith('#'))el.append(owner.createTextNode(' ('+el.href+')'));});
