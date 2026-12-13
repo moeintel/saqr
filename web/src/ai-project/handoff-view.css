@@ -48,3 +48,15 @@
 .handoff-current .handoff-field-label{display:block;margin-bottom:8px;color:var(--action);font:650 10px/1.4 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}
 .handoff-current .handoff-record-heading>strong{font-size:14px;line-height:1.4}
 .handoff-current .handoff-record-heading>.meta{font-size:10px}
+
+/* Software Review supplies the outer frame and the only scroll container. */
+.handoff-reader.is-embedded{padding:0;background:transparent;--handoff-top:0px}
+.is-embedded .handoff-header h1{font-size:32px;color:#0a0a0a;line-height:1.15;margin:0}
+.is-embedded .handoff-header .meta{display:none}
+.is-embedded .handoff-subtitle{font-size:13px;line-height:1.6;margin-top:12px}
+.is-embedded .handoff-tabs{position:static;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px}
+.is-embedded .handoff-navigation{position:static}
+.is-embedded .handoff-current .handoff-table{font-size:12px;line-height:1.65}
+.is-embedded .handoff-current .handoff-table tbody th,.is-embedded .handoff-current .handoff-table tbody td{padding:14px 10px}
+.is-embedded .handoff-current .handoff-table thead th{padding:10px}
+.is-embedded .handoff-current .handoff-record-heading>strong{font-size:12px}

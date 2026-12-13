@@ -1,24 +1,21 @@
 import {mountAnlpFinalReport} from './anlp-final-report-view.js';
 import {mountSoftwareReview} from '../software-review/view.js';
-import {mountProfessorHandoff} from './handoff-view.js';
-import {mountRefactorJourney} from './refactor-journey-view.js';
 import {projectDocumentHash,projectDocumentSelection} from './project-document-navigation.js?v=20261206-fall-documents';
 
 // Fall documents share the existing lifecycle; no case or model operation.
-export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new URLSearchParams(location.hash.slice(1)),mountReview=mountSoftwareReview,mountHandoff=mountProfessorHandoff,mountJourney=mountRefactorJourney,mountReport=mountAnlpFinalReport}={}) {
+export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new URLSearchParams(location.hash.slice(1)),mountReview=mountSoftwareReview,mountReport=mountAnlpFinalReport}={}) {
   const records={
     'anlp-final-report':{host:root.querySelector('[data-project-anlp-final-report]'),mount:mountReport,value:'report'},
     'software-review':{host:root.querySelector('[data-project-software-review]'),mount:mountReview,value:'overview'},
-    'professor-handoff':{host:root.querySelector('[data-project-professor-handoff]'),mount:mountHandoff,value:'status'},
-    'refactor-journey':{host:root.querySelector('[data-project-refactor-journey]'),mount:mountJourney,value:'journey'},
   };
   let active='',destroyed=false,epoch=0;
   function valueFor(id) {
     const params=readParams();
-    return params.get('project')===id?projectDocumentSelection(id,params):records[id].value;
+    return params.get('project')===id||(id==='software-review'&&['refactor-journey','professor-handoff'].includes(params.get('project')))?projectDocumentSelection(id,params):records[id].value;
   }
   async function activate(section) {
     if(destroyed)return;
+    if(['refactor-journey','professor-handoff'].includes(section))section='software-review';
     const current=++epoch;active=Object.hasOwn(records,section)?section:'';
     for(const [id,record] of Object.entries(records)) {
       record.reader?.setActive(id===active);
@@ -51,7 +48,7 @@ export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new
   }
   return {
     activate,
-    route(id){return projectDocumentHash(id,valueFor(id));},
+    route(id){if(['refactor-journey','professor-handoff'].includes(id))id='software-review';return projectDocumentHash(id,valueFor(id));},
     destroy(){destroyed=true;active='';++epoch;for(const record of Object.values(records)){record.controller?.abort();record.reader?.destroy();}},
   };
 }

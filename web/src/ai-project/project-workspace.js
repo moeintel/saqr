@@ -2,12 +2,12 @@
   const P = window.MAAI_PROJECTS;
   const tracks = ['nlp', 'production', 'capstone'];
   const facultyNames = {nlp:'Professor Artem Shelmanov',production:'Professor Manzoor Khan'};
-  const tabs = [['implementation','01','Project Proposal'],['nlp-proposal','02','ANLP Proposal'],['anlp-final-report','11','ANLP Submission'],['appendix','03','Supporting'],['agents','04',"SAQR's Agents"],['course-map','05','Course map'],['software-review','08','Software Review'],['refactor-journey','10','Refactor Journey'],['professor-handoff','09','Professor Handoff'],['assignment-2','06','AIP Assignment #2'],['assignment-3','07','AIP Assignment #3']];
+  const tabs = [['implementation','01','Project Proposal'],['nlp-proposal','02','ANLP Proposal'],['anlp-final-report','11','ANLP Submission'],['appendix','03','Supporting'],['agents','04',"SAQR's Agents"],['course-map','05','Course map'],['software-review','08','Software Review'],['assignment-2','06','AIP Assignment #2'],['assignment-3','07','AIP Assignment #3']];
   const assignment3Index = '/api/documentation/docs/assessments/ai_in_production/assignment-3/index.html';
-  const railOrder = ['implementation','anlp-final-report','agents','course-map','software-review','refactor-journey','professor-handoff','nlp-proposal','assignment-2','assignment-3'];
-  const assignmentTabs = new Set(['nlp-proposal','assignment-2','assignment-3']);
+  const railOrder = ['implementation','agents','course-map','software-review','nlp-proposal','anlp-final-report','assignment-2','assignment-3'];
+  const assignmentTabs = new Set(['nlp-proposal','anlp-final-report','assignment-2','assignment-3']);
   const sections = ['software-review', 'refactor-journey', 'professor-handoff', 'inference-autopilot', 'capstone-final-slides', 'assignment-3', 'assignment-2', 'agents', 'course-map', 'appendix', 'proposal', 'academic', 'presentation', 'implementation', 'blueprint', 'production-proposal', 'nlp-proposal', 'anlp-final-report', 'versions', 'requirements', 'overview', ...tracks];
-  const sectionId = section => section === 'overview' ? 'proposal' : sections.includes(section) ? section : 'implementation';
+  const sectionId = section => ['refactor-journey','professor-handoff'].includes(section) ? 'software-review' : section === 'overview' ? 'proposal' : sections.includes(section) ? section : 'implementation';
   const panelId = section => ['blueprint','proposal','overview'].includes(section) ? 'implementation' : ['inference-autopilot','capstone-final-slides','assignment-3','assignment-2','agents','course-map','software-review','refactor-journey','professor-handoff','appendix','presentation','implementation','production-proposal','nlp-proposal', 'anlp-final-report'].includes(section) ? section : tracks.includes(section) || ['academic','versions','requirements'].includes(section) ? 'academic' : 'implementation';
   const isAixora = panel => ['inference-autopilot','capstone-final-slides'].includes(panel);
   const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
@@ -567,6 +567,12 @@
       contentsBody.dataset.presentationOnly='true';current=null;
     }
     for(const [sourceIndex,node] of source.entries()){
+      // Fixed two-page specialist reading: role/workflow first, evidence and limits second.
+      if(panel==='agents'&&node.dataset.agentReadingPage){
+        if(node.dataset.agentReadingPage==='2'&&current?.children.length)newPage();
+        current ||=newPage();
+        pages.at(-1).dataset.agentReadingPage=node.dataset.agentReadingPage;
+      }
       if(panel==='implementation'&&node.matches('.proposal-back-top')){
         current ||=newPage();
         const footer=pages.at(-1).querySelector('.project-a4-sheet-folio');
@@ -808,10 +814,8 @@
       <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-implementation" aria-labelledby="sourcing-tab-implementation" tabindex="0" data-sourcing-panel="implementation" ${active==='implementation'?'':'hidden'}>${window.MAAI_PROJECT_PRESENTATION.completeProposal(i,{inlineDocument:true})}${i.completeProposal.format==='approved-master-v2'?'':`<section data-record-section class="sourcing-study sourcing-references"><h3 class="record-section-heading">Supporting research references </h3><p>These sources inform the supporting study. They do not establish novelty or measured advantage.</p><ul>${i.sources.map(s=>`<li><a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join('')}</ul></section>`}</section>
       <section class="sourcing-panel production-proposal-panel" role="tabpanel" id="sourcing-panel-production-proposal" ${supportingLabel('Historical AI in Production course companion')} tabindex="0" data-sourcing-panel="production-proposal" ${active==='production-proposal'?'':'hidden'}>${supportingNavigation('production-proposal')}${productionDocument()}</section>
       <section class="sourcing-panel nlp-proposal-panel" role="${tileRail ? 'region' : 'tabpanel'}" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
-      <section class="sourcing-panel project-document-panel" role="tabpanel" id="sourcing-panel-anlp-final-report" aria-labelledby="sourcing-tab-anlp-final-report" tabindex="0" data-sourcing-panel="anlp-final-report" ${active==='anlp-final-report'?'':'hidden'}><div data-project-anlp-final-report></div></section>
+      <section class="sourcing-panel project-document-panel" role="${tileRail?'region':'tabpanel'}" id="sourcing-panel-anlp-final-report" aria-labelledby="sourcing-tab-anlp-final-report" tabindex="0" data-sourcing-panel="anlp-final-report" ${active==='anlp-final-report'?'':'hidden'}><div data-project-anlp-final-report></div></section>
       <section class="sourcing-panel project-document-panel" role="tabpanel" id="sourcing-panel-software-review" aria-labelledby="sourcing-tab-software-review" tabindex="0" data-sourcing-panel="software-review" ${active==='software-review'?'':'hidden'}><div data-project-software-review></div></section>
-      <section class="sourcing-panel project-document-panel" role="tabpanel" id="sourcing-panel-refactor-journey" aria-labelledby="sourcing-tab-refactor-journey" tabindex="0" data-sourcing-panel="refactor-journey" ${active==='refactor-journey'?'':'hidden'}><div data-project-refactor-journey></div></section>
-      <section class="sourcing-panel project-document-panel" role="tabpanel" id="sourcing-panel-professor-handoff" aria-labelledby="sourcing-tab-professor-handoff" tabindex="0" data-sourcing-panel="professor-handoff" ${active==='professor-handoff'?'':'hidden'}><div data-project-professor-handoff></div></section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-agents" aria-labelledby="sourcing-tab-agents" tabindex="0" data-sourcing-panel="agents" ${active==='agents'?'':'hidden'}><div data-project-agent-guide></div></section>
       <section class="sourcing-panel assignment-panel" role="${tileRail ? 'region' : 'tabpanel'}" id="sourcing-panel-assignment-2" aria-labelledby="sourcing-tab-assignment-2" tabindex="0" data-sourcing-panel="assignment-2" ${active==='assignment-2'?'':'hidden'}>${assignmentDocument()}</section>
       <section class="sourcing-panel" role="${tileRail ? 'region' : 'tabpanel'}" id="sourcing-panel-assignment-3" aria-labelledby="sourcing-tab-assignment-3" tabindex="0" data-sourcing-panel="assignment-3" ${active==='assignment-3'?'':'hidden'}><article class="fall-proposal-reader"><h2>AIP Assignment #3</h2><p>Historical Assignment 3 engineering pack · 12 November 2026 source tag · photography fixture · Eight deliverables · Release 496d1691. It accompanies that release’s 19-page proposal, not current R6 Scholar study results. Submission and faculty acceptance remain unconfirmed.</p><a class="sourcing-button is-primary" href="${assignment3Index}" target="_blank" rel="noopener">Open historical engineering pack ↗</a></article></section>

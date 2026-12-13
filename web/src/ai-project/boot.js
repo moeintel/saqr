@@ -6,7 +6,7 @@ import {mountAssignmentView} from './assignment-view.js?v=20261112-fall-final';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js?v=20261009-integration-repairs';
-import {projectDocumentHash,projectDocumentSelection} from './project-document-navigation.js?v=20261206-fall-documents';
+import {projectDocumentHash,projectDocumentSelection,normalizeJourneyHash,normalizeHandoffHash} from './project-document-navigation.js?v=20261206-fall-documents';
 import {mountProjectDocuments} from './project-document-views.js?v=20261206-fall-documents';
 import {api} from '../api.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
@@ -189,7 +189,9 @@ api.authStatus().then(async session=>{
 }).catch(()=>{controlsNotice('Your session could not be verified.');mountDocumentAppearance();});
 
 function currentSection() {
-  const params = new URLSearchParams(location.hash.slice(1));
+  const canonical=normalizeHandoffHash(normalizeJourneyHash(location.hash));
+  if(canonical!==location.hash)history.replaceState(history.state,'',canonical);
+  const params = new URLSearchParams(canonical.slice(1));
   const project = params.get('project') || 'implementation';
   if (project==='capstone-slides'||(project==='inference-autopilot'&&
     ['slides','full-slides','compare','final-slides'].includes(params.get('tab')))) return 'capstone-final-slides';
