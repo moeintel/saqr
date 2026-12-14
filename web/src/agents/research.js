@@ -242,10 +242,11 @@ function renderIndustryChoices(online) {
 function savedPublicPages(pages) {
   if(!pages?.length)return '';
   return `<section class="research-panel-section"><h3>Saved public pages (${pages.length})</h3>
-    <p>These pages came from this case’s saved records. Ask “Include the saved pages” to add them to an earlier comparison.</p>
+    <p>Research automatically includes eligible saved pages. A question about “those suppliers” keeps the earlier sources.</p>
     ${pages.map(page=>`<article class="research-evidence-supplier">
       <strong>${researchSourceLink(page.url,page.name)}</strong>
       <p class="small-note">${e(page.item)} · Checked ${e(shortDate(page.checked_at))}</p>
+      ${page.broader_area?'<p class="small-note">UAE-wide page · Local delivery and service unconfirmed</p>':''}
       ${page.kind==='partial'?`<p>Partial match · These details may describe different options.</p>
         ${page.excerpts.map(line=>`<blockquote>${e(line)}</blockquote>`).join('')}`:''}
       ${page.comparison?.rate_note?`<p>Published rate · <q>${e(page.comparison.rate_note)}</q> Confirm the total.</p>`:''}

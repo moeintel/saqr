@@ -836,6 +836,7 @@ def saved_pages(repository, case, actor, online):
     from saqr.workflows.case_web_sources import eligible_supplier_page
     from saqr.workflows.research_methods import indexed_source_current
     from saqr.workflows.research_order import scope_hash
+    from saqr.workflows.unified_retrieval import discovery_areas
     from saqr.workflows.research_subject import case_search, routed_items
 
     database = repository.database
@@ -883,6 +884,7 @@ def saved_pages(repository, case, actor, online):
                 continue
             profile = index.profile(ref['source_profile_id'], connection, version=ref['source_profile_version'])
             if (not profile.case_discovered or not eligible_supplier_page(config, profile)
+                    or profile.area not in discovery_areas(state.get('location'))
                     or profile.purchase not in kinds or profile.language != case['language']):
                 continue
             partials = []
@@ -892,6 +894,9 @@ def saved_pages(repository, case, actor, online):
                         or page['checked_at'] != ref.get('checked_at')):
                     continue
                 page.get('comparison', {}).pop('photo', None)
+                if profile.area != state['location']:
+                    page['broader_area'] = profile.area
+                    page.get('comparison', {}).pop('delivery', None)
                 pages.append({**page, 'saved_page': True, 'may_review': False,
                               'service': kinds[profile.purchase] != 'product'})
                 seen.add(ident)

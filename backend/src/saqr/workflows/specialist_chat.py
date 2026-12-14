@@ -184,6 +184,21 @@ def _language_turn(repository, model, actor, payload):
         if connection.execute("""SELECT 1 FROM audit_log WHERE case_id IS ? AND actor=? AND event_type=?
             AND json_extract(detail_json,'$.operation')=?""", (payload.case_id, actor, EVENT, operation)).fetchone():
             raise ValueError('This message was already submitted. Check usage before sending again.')
+        if capability == 'research' and request.case_id and model.kind == 'live':
+            from saqr.controls.budget import budget_view, operating_amount
+            from saqr.model_service.service import request_cost
+            budget = budget_view(connection, request.case_id)
+            if budget['accounting_status'] == 'supported' and not budget['needs_reconciliation']:
+                remaining = operating_amount(budget['remaining_aed'], derived=True)
+                if request_cost(request, model.operating_prices()) > remaining:
+                    # No permission event or reservation for an unsent message. The model service
+                    # still enforces the actual prices and allowance atomically at admission.
+                    return ({'intent': 'conversation', 'provider': 'local', 'model': None, 'shareable': False,
+                             'reply': f'This question needs AI. The case has AED {remaining} available, '
+                                      'which is below the maximum cost of this reply. Nothing was sent. '
+                                      'I can still recap your request, calculate pack totals or check saved pages here.',
+                             'content': {'type': 'research_note', 'version': 1, 'case_id': request.case_id,
+                                         'purpose': 'allowance'}}, None)
         repository._audit(connection, payload.case_id, actor, EVENT, {
             'operation': operation, 'digest': _digest(request, model.binding_id),
             'conversation_id': payload.conversation_id,
@@ -263,7 +278,8 @@ def turn(repository, model, actor, payload):
             if _saved_evidence_reply(repository, actor, thread, payload.message) != contextual:
                 raise ValueError('The checked supplier evidence changed before publication. Ask again using the current sources.')
         chats.finish(actor, ident, turn_id, result,
-                     local=not payload.use_model or contextual is not None or setup is not None,
+                     local=not payload.use_model or contextual is not None or setup is not None
+                     or (result.get('content') or {}).get('type') == 'research_note',
                      publish_check=check_evidence if contextual is not None else publish_check)
         # Keep sourcing hints in the bound turn. Only the reviewed choices belong in chat.
         result.pop('item_kinds', None)
@@ -300,5 +316,11 @@ def _scope_reply(repository, model, actor, thread, message):
 
 
 def _saved_evidence_reply(repository, actor, thread, message):
-    from saqr.workflows.research_evidence_reply import reply
+    from saqr.workflows.research_evidence_reply import reply, supplied_offer
+    from saqr.workflows import research_memory
+    if thread['capability'] == 'research' and thread['case_id'] and not supplied_offer(message):
+        note = research_memory.reply(repository.database, thread, message)
+        if note:
+            return {'reply': note, 'content': {'type': 'research_note', 'version': 1,
+                    'case_id': thread['case_id'], 'purpose': 'request'}}
     return reply(repository, actor, thread, message)

@@ -24,12 +24,15 @@ export function renderResearchHistory(thread, values={}, {phase='all', formId='r
   return earlier+turns.map(turn => {
     const action=turn.id===thread.turns.at(-1)?.id&&turn.intent==='sourcing'&&!thread.case_id
       ? `<div class="chat-actions"><button class="button button-secondary" type="submit" form="${formId}" value="confirm-research-topic" formnovalidate>Continue research</button></div>` : '';
+    const review=turn.id===thread.turns.at(-1)?.id&&turn.status==='local'&&turn.content?.type==='research_note'
+      &&turn.content.purpose==='allowance'&&thread.case_id&&turn.content.case_id===thread.case_id&&turn.case_context_id===thread.case_id
+      ? '<div class="chat-actions"><button type="button" class="button button-secondary" data-goal-action="limits" aria-controls="goal-case-editor" aria-expanded="false">Review working limits</button></div>' : '';
     const structured=turn.case_context_id===thread.case_id&&turn.content?.case_id===thread.case_id
       ?renderResearchEvidence(turn.content,turn.id):'';
     const legacy=turn.status==='local'&&turn.shareable===false&&turn.reply?.length>1500&&/^Source: https:\/\//m.test(turn.reply);
     const reply=turn.reply?(structured|| (legacy
       ? `<section class="research-saved-prose"><button type="button" class="text-button" data-explore-gap="research-legacy-${e(turn.id)}" aria-controls="research-legacy-${e(turn.id)}" aria-expanded="false">Earlier saved comparison <span>Read original reply</span></button><div id="research-legacy-${e(turn.id)}" hidden>${formatReply(turn.reply)}</div></section>`
-      : `<div data-reply-prose>${formatReply(turn.reply)}</div>`))+action:turn.status==='pending'
+      : `<div data-reply-prose>${formatReply(turn.reply)}</div>`))+action+review:turn.status==='pending'
       ? '<p>Reply pending. Your message is saved; no second request was sent.</p>'
       : failedReply(turn);
     return renderMessage('research',values,formatReply(turn.message),{buyer:true,key:turn.id+'-buyer'})+

@@ -330,3 +330,65 @@ def test_only_explicit_saved_page_request_expands_an_existing_answer(client, mon
     assert earlier['content']==result['conversation']['turns'][-3]['content']
     next_turn = chat(client,'Can they deliver?',thread,case_id=view['id']).raise_for_status().json()
     assert 'OlderPage' in next_turn['reply'] and 'LaterPage' not in next_turn['reply']
+
+
+@pytest.mark.parametrize('question', [
+    'What do they say about warranty and how much memory does each one have?',
+    'Do any of them actually list the pack size I asked for, or are these just directory listings?',
+    'How much space does each one have?',
+])
+def test_specification_is_not_a_price_or_buyer_revision(client, monkeypatch, question):
+    _, view, thread, _ = setup(client, monkeypatch)
+    answer = chat(client, question, thread, case_id=view['id']).raise_for_status().json()
+    assert answer['provider'] == 'local' and answer['content']['purpose'] == 'specification'
+    assert 'unconfirmed' in answer['reply'] and 'branded pens' in answer['reply']
+
+
+def test_saved_refresh_keeps_pinned_pronouns_across_private_recap(client, monkeypatch):
+    _, view, thread, sources = setup(client, monkeypatch)
+    def ask(message):
+        return chat(client, message, thread, case_id=view['id']).raise_for_status().json()
+    ask('Compare these suppliers')
+    saved = {**source('branded pens','SavedStationer',price='AED 65'),'saved_page':True}
+    monkeypatch.setattr(research_online,'saved_pages',lambda *_:[saved])
+    sources.append(source('branded pens','Unrelated'))
+    assert ask('Quick recap of my request')['content']['purpose']=='request'
+    assert 'Unrelated' not in ask('What are their rates?')['reply']
+    fresh = ask('Which supplier would you recommend?')
+    assert 'SavedStationer' in fresh['reply'] and 'Unrelated' not in fresh['reply']
+
+
+def test_revision_numbers_need_an_exact_target_and_pack_totals_need_unit_evidence():
+    from saqr.workflows.research_memory import current_request, calculate, check_sizes
+    def row(text):
+        return {'message':text, 'created_at':'2026-12-15T18:00:00+00:00', 'intent':'conversation'}
+    initial = row('We need 8 stools and 4 benches in Dubai.')
+    assert current_request([initial, row('Make it 7 stools and 9 benches instead.')]) == (
+        'We need 7 stools and 9 benches in Dubai.', [])
+    for correction in ('Make that 15 instead.', 'Change my budget to AED 75.', 'Change it to 10 or 20.'):
+        text, notes = current_request([initial, row(correction)])
+        assert text == initial['message'] and notes
+    assert calculate('We need 4 trays of cakes and 2 trays of bread. 12 pieces per tray.') is None
+    assert '1.6 kg' in calculate('I need 5 boxes, 8 bars per box, 40 g each.')
+    target = 'I need 4 cases of juice, 10 bottles per case, 200 ml each.'
+    assert 'No single' in check_sizes(target, [('juice', [source('juice','A',offering='10 bottles'),
+                                                       source('juice','B',offering='200 ml')])])
+    assert 'A mentions' in check_sizes(target, [('juice', [source('juice','A',offering='10 bottles of juice, 200 ml')])])
+
+
+def test_request_memory_distinguishes_buyer_language_from_supplier_questions():
+    from saqr.workflows.research_memory import current_request, question
+    for message in ('What are my current requirements?', 'What did we change?', 'Did I ask for a warranty?',
+                    'How many are we ordering now?', 'When is it due?', 'What is my budget?'):
+        assert question(message) == 'recap'
+    for message in ('Summarize their prices', 'How many can they supply?', 'Send my order details to them',
+                    'Which of these actually meet my requirements, and what are their prices?',
+                    'Do those options meet my requirements?'):
+        assert question(message) is None
+    def row(text):
+        return {'message':text, 'created_at':'2026-12-15T18:00:00+00:00', 'intent':'conversation'}
+    request = row('I need 15 boxes in Dubai.')
+    text, notes = current_request([request, row('Make it 12 instead, ideally with handles.')])
+    assert '12 boxes' in text and 'handles' in notes[0]
+    text, notes = current_request([request, row('Add 5 boxes.')])
+    assert '15 boxes' in text and notes

@@ -331,8 +331,9 @@ def test_partial_pages_survive_clarification_without_becoming_shortlist_entries(
     ('interpreters', 'service', 'Our interpreters work across the UAE. Interpreters start at AED 220 per hour.', 'AED 220'),
     ('insulated steel water bottles', 'product', 'Insulated water bottles for events\nStainless steel bottles in different sizes', 'Partial match only'),
 ])
+@pytest.mark.parametrize('initial_area', ['Dubai', 'UAE'])
 def test_repeat_case_rechecks_only_selected_public_pages_without_new_search_on_followup(
-        client, monkeypatch, tmp_path, item, kind, text, expected):
+        client, monkeypatch, tmp_path, item, kind, text, expected, initial_area):
     from copy import deepcopy
     from saqr.workflows import research_online
     database = setup_discovery(client, monkeypatch, tmp_path)
@@ -350,7 +351,8 @@ def test_repeat_case_rechecks_only_selected_public_pages_without_new_search_on_f
     monkeypatch.setattr(tavily, 'search', search)
     client.app.state.online_collection_reader = Reader()
     for attempt in (1, 2):
-        view, thread, sent = request_case(client, monkeypatch, 'I need '+item+' in Dubai', [item], [kind])
+        location = initial_area if attempt == 1 else 'Dubai'
+        view, thread, sent = request_case(client, monkeypatch, 'I need '+item+' in '+location, [item], [kind])
         base='/api/cases/'+view['id']
         client.post(base+'/agents/research/chat/start', json={'expected_basis':view['research_chat']['basis'],
                     'terms_confirmed':False, 'saved_records_only':True}).raise_for_status()
@@ -361,10 +363,14 @@ def test_repeat_case_rechecks_only_selected_public_pages_without_new_search_on_f
     page = result['research_saved_pages'][0]
     assert page['saved_page'] and not page['may_review'] and page['item']==item
     assert page['service'] == (kind=='service')
+    assert bool(page.get('broader_area')) == (initial_area == 'UAE')
     before = list(searches)
     answer = chat(client, 'Which of these can supply us next week and how much would it cost?', thread,
                   case_id=view['id'], terms_confirmed=True, use_model=True).raise_for_status().json()
     assert expected in answer['reply'] and answer['provider']=='local'
+    if initial_area == 'UAE':
+        assert 'Local service and delivery are unconfirmed' in answer['reply']
+        assert 'delivery' not in answer['content']['groups'][0]['sources'][0]['facts']
     assert answer['content']['groups'][0]['sources'][0]['facts']['saved_page']
     assert len(sent)==1 and searches==before and not database.fetch_all('SELECT * FROM outbox')
     repo = client.app.state.repository
@@ -391,3 +397,45 @@ def test_repeat_case_rechecks_only_selected_public_pages_without_new_search_on_f
     assert not client.get(base).raise_for_status().json()['research_saved_pages']
     later=chat(client, 'What are their prices?', thread, case_id=view['id']).raise_for_status().json()
     assert later['content']['support_changed'] and expected not in later['reply']
+
+
+@pytest.mark.parametrize('goal,item,change,question,expected,old', [
+    ('I need 80 printed badges delivered to Ajman by 9 February 2027.', 'printed badges',
+     'Actually, we now need 130 instead. We can wait an extra week. Can they still do it?',
+     'Before I ask for a quote, can you remind me how many we settled on, where they’re going and the new deadline?',
+     ['130 printed badges', 'Ajman', '16 February 2027'], ['80 printed','9 February']),
+    ('We need 6 cartons of juice in Dubai. We want 8 bottles per carton, 250 ml each.', 'juice',
+     'Actually we only need 5 cartons now. Keep the pack size the same. Can they supply that?',
+     'Can you work out how many bottles that is now and the total volume in litres?',
+     ['5 × 8', '40 bottles', '10 litres'], ['6 cartons']),
+    ('I need a new tablet with at least 256 GB of storage and local support in Dubai.', 'tablet',
+     'What if I can accept 128 GB instead, but still need the other conditions? Would that work?',
+     'Quick recap. What is my minimum storage and what else do I require?',
+     ['128 GB', 'new tablet', 'local support'], ['256 GB']),
+    ('We need 4 interpreters in Sharjah by 2027-03-22.', 'interpreters',
+     'Change the quantity to 7 and move it to Dubai instead.',
+     'What is my revised quantity and location?', ['7 interpreters', 'Dubai'], ['4 interpreters', 'Sharjah']),
+])
+def test_private_request_recap_after_intervening_turns_at_zero_allowance(
+        client, monkeypatch, tmp_path, goal, item, change, question, expected, old):
+    db = setup_discovery(client, monkeypatch, tmp_path)
+    view, thread, sent = request_case(client, monkeypatch, goal, [item], ['product'])
+    case_id = view['id']
+    for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):
+        monkeypatch.setenv(key,'1')
+    before = db.fetch_all('SELECT * FROM model_calls')
+    def ask(text):
+        return chat(client, text, thread, case_id=case_id, terms_confirmed=True, use_model=True).raise_for_status().json()
+    ask(change)
+    for _ in range(3):
+        ask('What are their prices?')
+    restored = client.get('/api/cases/'+case_id).raise_for_status().json()
+    assert restored['specialist_chats']['research']['id'] == thread
+    result = ask(question)
+    assert result['provider'] == 'local' and result['content']['purpose'] == 'request'
+    assert all(term in result['reply'] for term in expected), result['reply']
+    assert all(term not in result['reply'] for term in old), result['reply']
+    assert ask('Give me some general sourcing advice')['content']['purpose'] == 'allowance'
+    assert view['description'] == restored['description'] and view['mandate'] == restored['mandate']
+    assert len(sent) == 1 and before == db.fetch_all('SELECT * FROM model_calls')
+    assert not db.fetch_all('SELECT * FROM outbox') and not db.fetch_all('SELECT * FROM budget_reservations')

@@ -1,5 +1,12 @@
 # Saqr architecture
 
+## Research conversation memory and saved evidence · 15 December 2026
+
+1. **Keep proposed changes private.** Research reads the signed-in buyer’s attached conversation in case order. It uses the original request and successful buyer turns to reconstruct unambiguous corrections to counts, units, delivery area and dates. Relative dates use the saved turn in Dubai time. Ambiguous changes remain visible for confirmation. A thread over 200 case turns needs a restatement. Local recaps, calculations and evidence replies stay out of the assistant history sent to AI. The buyer’s brief, sourcing scope and previous replies stay intact.
+2. **Recheck pages automatically.** For supported UAE locations the public discovery pool checks exact-area and UAE-wide pages within the same per-item quota. Reviewed sources, private records, language and case access keep their existing rules. Exact selected documents require current passage, item, profile, permission and check-time verification. Wider scope leaves local delivery and service open. A reference to earlier suppliers retains their exact snapshots. A new comparison can include eligible saved pages without substituting changed evidence.
+3. **Answer locally when possible.** Research distinguishes buyer recaps from supplier evidence and distinguishes physical measures from prices. A single explicit pack count and quantity per pack support a count. A compatible per-unit amount also supports a total volume or mass. These are buyer quantities. A price, capacity, warranty or availability needs separate support.
+4. **Check the allowance before requesting AI.** The specialist compares the exact bounded prompt and output cost to the current supported, settled case balance. If insufficient it records a private local note and offers a limit review. No permission event, reservation, inference or retry follows from that note. Provider permissions, final atomic admission, accounting and late publication checks remain mandatory.
+
 ## Supplier Intelligence request handling · 14 December 2026
 
 1. **Keep the request.** The existing typed chat call uses `specialist-chat-v7`. Research adds a product, remote service, on-site service or booking type per literal item and an optional spelling suggestion. The native owner, successful turn, unchanged wording and attached case bind the suggestion. The original buyer message stays intact. Its acknowledgement is shown once in the private conversation.

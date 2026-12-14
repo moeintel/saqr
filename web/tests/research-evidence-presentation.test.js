@@ -79,3 +79,15 @@ test('reused public pages retain their check time in the reply and source inspec
   }
   assert.doesNotMatch(renderResearchEvidence(content,'turn'),/Saved public page · checked/i);
 });
+
+test('private allowance review stays case bound and country pages do not promise local delivery',()=>{
+  const note={type:'research_note',case_id:'case-one',purpose:'allowance',version:1};
+  const turn={id:'t',case_context_id:'case-one',status:'local',content:note,message:'Explain this',reply:'Nothing was sent.'};
+  const page={...source, facts:{...source.facts,broader_area:'UAE',saved_page:true}};
+  const spec={...content,purpose:'specification',groups:[{item:'Pens',sources:[page]}]};
+  assert.match(renderResearchHistory({case_id:'case-one',turns:[turn]}),/data-goal-action="limits"/);
+  assert.doesNotMatch(renderResearchHistory({case_id:'case-two',turns:[turn]}),/data-goal-action="limits"/);
+  assert.match(renderResearchEvidence(spec,'t'),/Local delivery and service unconfirmed/);
+  assert.match(renderResearchEvidence(spec,'t'),/Branded pens<\/q>/);
+  assert.match(researchEvidenceSource(spec,'native-page'),/Local delivery and service unconfirmed/);
+});
