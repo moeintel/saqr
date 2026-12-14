@@ -102,7 +102,21 @@ def _covers_discovery_terms(text, terms):
     return True
 
 
+def discovery_terms(profile):
+    # SourceProfile removes duplicates, including the repeated term for a single-word topic.
+    return profile.terms[1:] or [profile.purchase]
+
+
+def discovery_words(terms):
+    """Literal variants for the same singular/plural forms accepted by page admission."""
+    return list(dict.fromkeys(word for term in terms for word in (
+        (term, term.removesuffix('s'), term.removesuffix('s') + 's')
+        if len(term.removesuffix('s')) >= 3 and not term.endswith('ss') else (term,))))
+
+
 def discovery_source_text(source, terms):
+    if not terms:
+        return None
     text = source['text']
     if _covers_discovery_terms(text, terms):
         return text
@@ -148,12 +162,15 @@ def plan(database, case, actor, config_id, config, research, state, goal, *, exc
     if not (config.case_web_pages and limits.get('discover_web')):
         return []
     with database.read_snapshot() as connection:
-        from saqr.workflows.research_subject import case_items
-        items = case_items(connection, case['id'], goal['original_goal'])
+        from saqr.workflows.research_subject import case_search, routed_items
+        search = case_search(connection, case['id'], goal['original_goal'])
+        if search['spelling']:
+            return []
+        items = routed_items(search)
         grant = case_public_grant(connection, case['id'], case['active_authority_version'], limits)
         if not grant:
             return []
-        basis = json_digest([case['id'], actor, config_id, *web_scope(case, grant, research, goal, items=items)])
+        basis = json_digest([case['id'], actor, config_id, *web_scope(case, grant, research, goal, items=items, kinds=search['kinds'])])
         row = connection.execute("""
             SELECT detail_json FROM audit_log WHERE case_id=? AND actor=? AND event_type=?
               AND json_extract(detail_json,'$.basis')=?
@@ -174,12 +191,16 @@ def plan(database, case, actor, config_id, config, research, state, goal, *, exc
         if whole_count < 1:
             return []
         groups = []
-        for item in items:
+        for item, kind in zip(items, search['kinds'], strict=True):
             query = public_query(item, '')
             if not query:
                 return []
             topic = query.removesuffix(' suppliers')
             links = [link for link in result['links'] if len(items) == 1 or link.get('item') == item]
+            if kind != 'product':
+                # Prioritize actual service mentions without treating titles as evidence.
+                words = product_terms(topic)
+                links.sort(key=lambda link: not _covers_discovery_terms(link.get('title', ''), words))
             groups.append((topic, links))
         # One candidate per item first, then additional already-admitted search links.
         candidates = [(topic, links[rank]) for rank in range(6) for topic, links in groups if rank < len(links)]

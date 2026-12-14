@@ -21,7 +21,7 @@ from saqr.integrations.search.supplier_catalogue import (
 from saqr.storage.database import json_digest, json_text,read_json,utc_now
 from saqr.storage.repository import new_id
 from saqr.workflows.case_web_sources import (
-    admission_version, allowed_page, discovery_source_text, eligible_supplier_page, supplier_page_url, zero_cost_case_pages,
+    admission_version, allowed_page, discovery_source_text, discovery_terms, eligible_supplier_page, supplier_page_url, zero_cost_case_pages,
 )
 from saqr.storage.supplier_index import SupplierIndex
 
@@ -464,7 +464,7 @@ class SupplierCollection:
                         raise ValueError('Publisher restricts indexing or automated use')
                     source_text = source['text']
                     if profile.case_discovered:
-                        source_text = discovery_source_text(source, profile.terms[1:])
+                        source_text = discovery_source_text(source, discovery_terms(profile))
                         if source_text is None:
                             raise ValueError('The checked page does not cover the requested product or service')
                     if not bytes_known:

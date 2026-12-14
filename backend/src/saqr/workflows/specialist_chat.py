@@ -13,8 +13,8 @@ from saqr.model_service.service import ModelRequest, model_attribution
 from saqr.storage.database import json_digest, json_text, read_json
 
 LEGACY_PROMPT_VERSION = 'specialist-chat-v1'
-PREVIOUS_PROMPT_VERSIONS = {'specialist-chat-v2', 'specialist-chat-v3', 'specialist-chat-v4', 'specialist-chat-v5'}
-PROMPT_VERSION = 'specialist-chat-v6'
+PREVIOUS_PROMPT_VERSIONS = {'specialist-chat-v2', 'specialist-chat-v3', 'specialist-chat-v4', 'specialist-chat-v5', 'specialist-chat-v6'}
+PROMPT_VERSION = 'specialist-chat-v7'
 EVENT = 'specialist_message_approved'
 MAX_OUTPUT_TOKENS = 256
 RESEARCH_OUTPUT_TOKENS = 512
@@ -34,7 +34,8 @@ SPECIALISTS = {
         'A stated present buying need is sourcing, even inside a longer event or business context: '
         'the buyer does not have to say search, find suppliers, or start. Missing quantity or city does not '
         'turn a real buying need into conversation. Discussion, advice, hypotheticals and questions about prior results are conversation. '
-        'When intent is sourcing, acknowledge the request briefly: the application continues into native Research '
+        'When sourcing, acknowledge quantities, purpose and timing in one short sentence. Do not promise action '
+        'or ask questions in this acknowledgement. The application continues into native Research '
         'in this same conversation, checking saved knowledge first and public sources only within current case limits. '
         'Do not ask whether to start or ask the buyer to click a separate search button. '
         'For sourcing, set search_subject to a short contiguous product/service phrase copied literally from the '
@@ -43,7 +44,12 @@ SPECIALISTS = {
         'Also return search_items: one ordered literal phrase per distinct requested product or service, '
         'including every item, at most six. Copy contiguous phrases from search_subject; do not repeat a shared '
         'modifier on items where the buyer did not repeat it. A multi-item need stays in one case and conversation. '
-        'For conversation use a null search_subject and an empty search_items list. Supplier sending still needs buyer approval.'
+        'Return item_kinds in the same order. product means goods, service means remote or location independent, '
+        'onsite needs a location, booking needs a location, date and hours. Treat people needed at an event as a booking. '
+        'Exclude counts, dates and places from items. Keep typos in the literal fields. For a clear typo only, put the '
+        'complete list with spelling fixed in spelling for buyer review. Never change a brand, code or meaning. '
+        'Otherwise spelling is []. When search_subject is null (including conversation) all lists must be empty. '
+        'Never send messages to suppliers.'
     ),
     'qualification': (
         'Help the buyer check each mandatory requirement against current supplier evidence. Show what passes, '
@@ -85,6 +91,11 @@ class SpecialistReply(Input):
     search_items: list[str] = Field(default_factory=list, max_length=6)
 
 
+class ResearchReply(SpecialistReply):
+    item_kinds: list[Literal['product', 'service', 'onsite', 'booking']] = Field(default_factory=list, max_length=6)
+    spelling: list[str] = Field(default_factory=list, max_length=6)
+
+
 def _digest(request, provider):
     return json_digest({
         'provider': provider, 'actor': request.requested_by,
@@ -102,7 +113,7 @@ def require_permission(repository, request, provider, *, approval_id=None):
             or request.task != 'agent_conversation' or request.capability not in SPECIALISTS
             or not request.requested_by or not request.operation_key
             or not 1 <= request.max_output_tokens <= (RESEARCH_OUTPUT_TOKENS
-                if request.prompt_version == PROMPT_VERSION and request.capability == 'research' else MAX_OUTPUT_TOKENS)
+                if request.prompt_version in {PROMPT_VERSION, 'specialist-chat-v6'} and request.capability == 'research' else MAX_OUTPUT_TOKENS)
             or not request.timeout_seconds or request.timeout_seconds > TIMEOUT_SECONDS
             or len(request.prompt.encode()) > 6800):
         raise PermissionError('This request has no pre-case specialist chat permission')
@@ -159,9 +170,10 @@ def _language_turn(repository, model, actor, payload):
     )
     if len(prompt.encode()) > 6800:
         raise ValueError('This chat turn is too long. Shorten the current message.')
+    schema = ResearchReply if capability == 'research' else SpecialistReply
     request = ModelRequest(
         task='agent_conversation', capability=capability, prompt=prompt,
-        response_schema=SpecialistReply.model_json_schema(), requested_by=actor, case_id=payload.case_id,
+        response_schema=schema.model_json_schema(), requested_by=actor, case_id=payload.case_id,
         operation_key=operation, prompt_version=PROMPT_VERSION,
         timeout_seconds=TIMEOUT_SECONDS,
         max_output_tokens=RESEARCH_OUTPUT_TOKENS if capability == 'research' else MAX_OUTPUT_TOKENS,
@@ -181,14 +193,23 @@ def _language_turn(repository, model, actor, payload):
     response = model.complete(request, operation_key=operation, origin='case_assistance')
     attribution = model_attribution(response)
     try:
-        result = SpecialistReply.model_validate(response.content)
+        result = schema.model_validate(response.content)
+        # Discard search hints for supplied offers. No public query may be built from the figures.
+        if capability == 'research' and result.intent == 'sourcing':
+            from saqr.workflows.research_evidence_reply import supplied_offer
+            if supplied_offer(message):
+                result = ResearchReply(intent='conversation', reply=result.reply)
         if result.search_subject is not None:
             if capability != 'research' or result.intent != 'sourcing':
                 raise ValueError('Only a Research sourcing turn can propose a public search subject.')
             from saqr.workflows.research_subject import validate_subject, validate_items
             result.search_subject = validate_subject(message, result.search_subject)
             result.search_items = validate_items(message, result.search_subject, result.search_items)
-        elif result.search_items:
+            from saqr.workflows.research_subject import checked_spelling
+            if result.item_kinds and len(result.item_kinds) != len(result.search_items):
+                raise ValueError('Each item needs its own search type.')
+            result.spelling = checked_spelling(result.search_items, result.spelling)
+        elif result.search_items or getattr(result, 'item_kinds', []) or getattr(result, 'spelling', []):
             raise ValueError('Requested items need their bound public subject.')
     except (ValidationError, ValueError) as error:
         model.record_outcome(payload.case_id, attribution, 'failed', error)
@@ -244,6 +265,9 @@ def turn(repository, model, actor, payload):
         chats.finish(actor, ident, turn_id, result,
                      local=not payload.use_model or contextual is not None or setup is not None,
                      publish_check=check_evidence if contextual is not None else publish_check)
+        # Keep sourcing hints in the bound turn. Only the reviewed choices belong in chat.
+        result.pop('item_kinds', None)
+        result.pop('spelling', None)
         return {**result, 'conversation': chats.project(actor, ident)}
     except Exception as error:
         chats.fail(ident, turn_id, error)
@@ -261,6 +285,11 @@ def _scope_reply(repository, model, actor, thread, message):
     from saqr.workflows import research_chat, research_event
     current = research_chat.project(repository, thread['case_id'], model, actor)
     if not current:
+        return None
+    if current['needs_scope_answers']:
+        from saqr.storage.database import utc_now
+        if research_chat._detail_answer(current['pending_details'], message, utc_now()):
+            return research_chat.reply(repository, thread['case_id'], model, actor, message, require_current_actor=True)
         return None
     date_answer = current['awaiting_event_date'] and (
         research_event.exact_date(message) or research_event.date_is_open(message))

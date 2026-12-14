@@ -40,6 +40,20 @@ def public_query(original, area):
     return request + ' suppliers'
 
 
+def item_query(item, kind, area, *, occasion=False, multiple=False):
+    query = public_query(item, area)
+    if not query:
+        return None
+    if kind != 'product':
+        topic = query.removesuffix(' suppliers')
+        if occasion and kind in ('booking', 'onsite') and not re.search(r'\bevents?\b', topic, re.I):
+            return 'event ' + topic
+        return topic if re.search(r'\bservices?\b', topic, re.I) else topic + ' services'
+    if multiple and re.match(r'^(?:branded|custom\w*|printed|promotional|personal\w*)\b', item):
+        return query.removesuffix(' suppliers') + ' custom logo suppliers'
+    return query
+
+
 def case_public_grant(connection, case_id, authority_version, limits):
     grant = None
     for row in connection.execute("""
@@ -52,11 +66,12 @@ def case_public_grant(connection, case_id, authority_version, limits):
     return grant
 
 
-def web_scope(case, grant, research, goal, *, items=()):
+def web_scope(case, grant, research, goal, *, items=(), kinds=()):
     return [grant['version'], research['request_key'], case['active_authority_version'],
             case['active_requirement_version'],
             [goal[k] for k in ('control_version', 'input_version', 'draft_version')],
-            *([{'items': list(items)}] if len(items) > 1 else [])]
+            *([{'items': list(items)}] if len(items) > 1 else []),
+            *([{'kinds': list(kinds), 'terms': list(items)}] if any(k != 'product' for k in kinds) else [])]
 
 
 def _current(repository, case, actor, connection):
@@ -78,7 +93,8 @@ def _current(repository, case, actor, connection):
             or pools.get('public_index', {}).get('status') not in allowed | {'out_of_scope'}):
         return None
     from saqr.workflows.case_web_sources import zero_cost_case_pages
-    from saqr.workflows.research_subject import case_items
+    from saqr.workflows.research_subject import case_search, routed_items
+    from saqr.workflows.research_event import event_request
     if (not zero_cost_case_pages(config, grant_limits)
             and ((research.get('report') or {}).get('suppliers') or state.get('candidates'))):
         return None
@@ -88,8 +104,11 @@ def _current(repository, case, actor, connection):
     if grant is None:
         return None
     expiry = datetime.fromisoformat(grant['created_at']) + timedelta(minutes=grant_limits['minutes'])
-    items = case_items(connection, case['id'], goal['original_goal'])
-    scope = web_scope(case, grant, research, goal, items=items)
+    plan = case_search(connection, case['id'], goal['original_goal'])
+    if plan['spelling']:
+        return None
+    items = routed_items(plan)
+    scope = web_scope(case, grant, research, goal, items=items, kinds=plan['kinds'])
     from saqr.workflows.case_web_sources import allowed_page
     excluded_domains = set()
     for source in state.get('sources', []):
@@ -100,18 +119,15 @@ def _current(repository, case, actor, connection):
             host=urlsplit(public['url']).hostname.encode('idna').decode('ascii').removeprefix('www.')
             if re.fullmatch(r'[a-z0-9.-]+',host):
                 excluded_domains.add(host)
-    queries = [public_query(item, state.get('location', '')) for item in items]
-    if len(items) > 1:
-        # Disambiguate business customization from fashion brands. This is query vocabulary,
-        # not a confirmed printing method or supplier fact.
-        queries = [query.removesuffix(' suppliers') + ' custom logo suppliers'
-                   if query and re.match(r'^(?:branded|custom\w*|printed|promotional|personal\w*)\b', item)
-                   else query for item, query in zip(items, queries, strict=True)]
+    occasion = event_request(goal['original_goal'])
+    queries = [item_query(item, kind, state.get('location', ''), occasion=occasion, multiple=len(items) > 1)
+               for item, kind in zip(items, plan['kinds'], strict=True)]
     return {
         'basis': json_digest([case['id'], actor, config_id, *scope]), 'scope': scope,
         'grant_version': grant['version'], 'expiry': expiry,
         'query': queries[0] if all(queries) else None,
         'items': [{'item': item, 'query': query} for item, query in zip(items, queries, strict=True)],
+        'service_items': [item for item, kind in zip(items, plan['kinds'], strict=True) if kind != 'product'],
         'max_requests': grant_limits['max_requests'],
         'exclude_domains': sorted(excluded_domains)[:12] if len(items) == 1 else [],
     }
@@ -161,6 +177,8 @@ def project(repository, case, actor):
             return None
         events = _events(connection, case['id'], actor, plan['basis'])
         if FINISHED in events:
+            if plan['service_items']:
+                return {**events[FINISHED], 'service_items': plan['service_items']}
             return events[FINISHED]
         if EVENT in events:
             active = connection.execute('SELECT state FROM runtime_operations WHERE id=?',

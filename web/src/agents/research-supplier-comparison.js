@@ -70,14 +70,14 @@ function renderTable(suppliers) {
 
 function renderInspectedCards(suppliers,groupIndex) {
   return `<div class="research-supplier-card-grid" aria-label="Public supplier details">${suppliers.map((supplier,supplierIndex)=>{
-    const facts=[['area','Area'],['delivery','Delivery'],['price','Listed price']];
+    const facts=[['area','Area'],supplier.service?['availability','Availability']:['delivery','Delivery'],['price','Listed price']];
     const productId=`research-product-${groupIndex}-${supplierIndex}-${encodeURIComponent(supplier.product||supplier.item||'missing')}`;
     return `<article class="research-supplier-card">${supplierHeader(supplier,'header')}
       <dl class="research-supplier-card-facts">${facts.map(([key,label])=>{
-        const value=key==='price'?publishedPrice(supplier):supplier[key]?.[0];
+        const value=key==='price'?(publishedPrice(supplier)||(supplier.rateNote?'See rate below':null)):supplier[key]?.[0];
         const unknown=key==='price'?'Not listed':'Unconfirmed';
         return `<div${!value?' class="research-supplier-unknown"':''}><dt>${label}</dt><dd>${value?`<span class="research-supplier-fact" tabindex="0" title="${e(value)}" aria-label="${e(value)}">${e(value)}</span>`:unknown}</dd></div>`;
-      }).join('')}</dl>${supplier.offering?`<div class="research-supplier-product"><button class="text-button" type="button" data-explore-gap="${e(productId)}" aria-controls="${e(productId)}" aria-expanded="false">Product details</button><p id="${e(productId)}" hidden>${e(supplier.offering[0])}</p></div>`:''}
+      }).join('')}</dl>${supplier.rateNote?`<p class="small-note">Published rate · <q>${e(supplier.rateNote)}</q> Confirm your total.</p>`:''}${supplier.offering?`<div class="research-supplier-product"><button class="text-button" type="button" data-explore-gap="${e(productId)}" aria-controls="${e(productId)}" aria-expanded="false">${supplier.service?'Service details':'Product details'}</button><p id="${e(productId)}" hidden>${e(supplier.offering[0])}</p></div>`:''}
       ${supplier.reviewId?`<button type="button" class="research-supplier-review" data-online-lead="${e(supplier.reviewId)}">Review fit</button>`:''}
     </article>`;
   }).join('')}</div>`;
@@ -93,7 +93,7 @@ function comparisonHeader(title, area, context = '') {
   </header>`;
 }
 
-export function renderInspectedSupplierComparison(sources, area, requestedItems = []) {
+export function renderInspectedSupplierComparison(sources, area, requestedItems = [], serviceItems = []) {
   const checked = sources.filter(source => source.kind === 'supplier' && source.comparison);
   const items = requestedItems.length > 1 ? requestedItems : [...new Set(checked.map(source => source.item).filter(Boolean))];
   const selected = items.length > 1 ? items.map(item => {
@@ -102,14 +102,16 @@ export function renderInspectedSupplierComparison(sources, area, requestedItems 
       || {item,name:'No checked supplier yet',comparison:{}};
   }) : checked.slice(0, 3);
   const suppliers = selected.map(source => {
+      const service = source.service || serviceItems.includes(source.item);
       const photo = source.comparison.photo;
       const facts = Object.fromEntries(rows.flatMap(([key, label]) =>
         source.comparison[key] ? [[key, [source.comparison[key], label]]] : []));
       return {
-        ...facts, product: source.url, name: source.name, checked: Boolean(source.url), checkedAt: source.checked_at,
+        ...facts, service, rateNote:source.comparison.rate_note, product: source.url, name: source.name, checked: Boolean(source.url), checkedAt: source.checked_at,
+        ...(service && source.passage ? {offering:[source.passage]} : {}),
         reviewId:source.may_review===false?null:source.id,
         ...(items.length > 1 ? {item: source.item} : {}),
-        ...(photo ? {photo: {...photo, alt: `Product photo from ${source.name}`}} : {}),
+        ...(photo ? {photo: {...photo, alt: `${service?'Service':'Product'} photo from ${source.name}`}} : {}),
       };
     });
   if (!suppliers.length) return '';
@@ -131,10 +133,15 @@ export function renderPublicSupplierComparison(links, area, historical) {
     else other.push(link);
   }
   const suppliers = [...reviewed];
-  const extra = suppliers.length ? other : other.slice(3);
   if (!suppliers.length) {
-    suppliers.push(...other.slice(0, 3).map(link => ({name: link.title || link.url, product: link.url, searchResult: true})));
+    const results=other.map(link=>'<li>'+researchSourceLink(link.url,link.title||link.url)+'</li>').join('');
+    return '<button type="button" class="text-button research-supplier-more" data-explore-gap="research-more-web-results" ' +
+      'aria-controls="research-more-web-results" aria-expanded="false">' +
+      (historical?'Saved web links':'Web links') + ' (' + other.length + ') · supplier fit unverified</button>' +
+      '<div id="research-more-web-results" hidden><p>These search results may be unrelated. They do not establish capability or availability.</p>' +
+      '<ul class="explore-source-list">' + results + '</ul></div>';
   }
+  const extra = other;
   const otherLinks = extra.map(link => `<li>${researchSourceLink(link.url, link.title || link.url)}</li>`).join('');
   const sourceNotes = suppliers.flatMap(supplier => [supplier.area, supplier.delivery]
     .filter(fact => fact?.[2] && fact[2] !== supplier.product)
@@ -142,7 +149,7 @@ export function renderPublicSupplierComparison(links, area, historical) {
   const context = [historical ? 'Saved web results' : '',
     reviewed.size ? 'Checked ' + supplierCatalogueChecked : ''].filter(Boolean).join(' · ');
   return `<section class="research-supplier-comparison" aria-label="Supplier comparison" style="--supplier-columns:${suppliers.length}">
-    ${comparisonHeader(reviewed.size ? 'Supplier comparison' : 'Public supplier links to check', area, context)}
+    ${comparisonHeader('Supplier comparison', area, context)}
     ${renderTable(suppliers)}
     ${sourceNotes || otherLinks ? `<footer>
       ${sourceNotes ? `<p class="research-supplier-source-note">${sourceNotes}</p>` : ''}

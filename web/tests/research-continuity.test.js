@@ -12,6 +12,16 @@ const thread={id:'conversation_0123456789abcdef',case_id:'case',earlier_before:n
 ]};
 const record={id:'case',title:'Flags',description:'I need flags in Abu Dhabi',goal_first:{},status:'active',
   category:'',jurisdiction:'',requirements:{requirements:[]},suppliers:[],activity:[],specialist_chats:{research:thread}};
+test('pre-case history distinguishes an authentication failure from an unsent message',()=>{
+  const render=error=>renderResearchHistory({turns:[{id:'one',message:'hi',status:'failed',error}]});
+  const denied=render('OpenAI request failed: HTTP 401 (invalid_request_error)');
+  assert.match(denied,/Check the configured key/);
+  assert.doesNotMatch(denied,/invalid_request_error/);
+  const blocked=render('Active or uncertain work occupies the account/shared capacity');
+  assert.match(blocked,/never sent to AI/);
+  assert.doesNotMatch(blocked,/usage are retained/);
+  assert.match(render('OpenAI request failed: HTTP 500'),/did not complete/);
+});
 test('earlier chat, native request and follow-up appear once around the same saved Research result',()=>{
   const html=renderResearch(record,{goal_first_entry:true});
   const before=html.indexOf('How are you?'),goal=html.indexOf('I need flags in Abu Dhabi'),after=html.indexOf('Thanks for the results');
@@ -82,4 +92,31 @@ test('the active case connections show its own saved check instead of the global
   assert.match(html,/Saved knowledge checked/);assert.match(html,/Search area · Dubai/);assert.doesNotMatch(html,/cupcakes|Abu Dhabi/);
   const denied=renderSpecialistSearch(health,null,{...current,research:{...current.research,state:{...current.research.state,report_retrieval:{pools:{...pools,public_index:{status:'denied'}}}}}});
   assert.match(denied,/Saved check recorded/);assert.doesNotMatch(denied,/Saved knowledge checked/);
+});
+
+test('a service acknowledgement stays between the original request and its native question on reopen',()=>{
+  const original='Two interpreters tomorrow';
+  const acknowledgement='You need two interpreters tomorrow.';
+  const question='Which city and hours should I use for 15 December 2026?';
+  const turns=[{role:'buyer',text:original},{role:'saqr',text:question}];
+  const session={...record,description:original,specialist_chats:{research:{...thread,turns:[
+    thread.turns[0],{id:'answer',intent:'sourcing',status:'succeeded',message:original,reply:acknowledgement},
+    {...thread.turns[1],message:original},
+  ]}}};
+  const pending={...session,research_chat:{original,conversation:turns,pending_details:{area:true,hours:true}}};
+  const saved={...session,research:{status:'diminishing_returns',actions:[],usage:{requests:0},state:{
+    goal:original,location:'Dubai',limits:{max_requests:20},conversation:[...turns,{role:'buyer',text:'Dubai 4–8 pm'}],
+    sources:[],candidates:[],findings:[]}}};
+  for(const view of [pending,saved,pending]){
+    const html=renderResearch(view,{}).split('<aside class="agent-work-column')[0];
+    assert.ok(html.indexOf(original)>html.indexOf('How are you?'));
+    assert.ok(html.indexOf(acknowledgement)>html.indexOf(original));
+    assert.ok(html.indexOf(question)>html.indexOf(acknowledgement));
+    assert.equal(html.split(acknowledgement).length,2);
+    assert.equal(html.split(original).length,2);
+    assert.doesNotMatch(html,/Continue research/);
+  }
+  assert.equal(turns.length,2);
+  const foreign={...pending,specialist_chats:{research:{...session.specialist_chats.research,case_id:'other'}}};
+  assert.ok(!renderResearch(foreign,{}).includes(acknowledgement));
 });

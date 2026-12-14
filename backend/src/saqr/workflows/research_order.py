@@ -24,7 +24,8 @@ def confirmed_request_facts(state):
     intake=state.get('intake') or {}
     text='\n'.join(m['text'] for m in state.get('conversation',[]) if m['role']=='buyer')
     facts=[]
-    event_date = (state.get('event') or {}).get('date')
+    event = state.get('event') or {}
+    event_date = event.get('date_passage') or event.get('date')
     details = list(intake.get('known_details', [])) if intake.get('goal') == state['goal'] else []
     if event_date:
         details.append({'role':'buyer_fact','label':'Event date','value':event_date,'passage':event_date})

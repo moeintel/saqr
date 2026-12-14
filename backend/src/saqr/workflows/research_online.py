@@ -21,12 +21,12 @@ from saqr.integrations.search.supplier_catalogue import (
     CATALOGUE_BYTES, allows_catalogue_page, catalogue_pages, catalogue_passage, catalogue_requests,
     directory_listing, topic_matches,
 )
-from saqr.integrations.search.supplier_preview import CASE_IMAGE_BYTES, MAX_IMAGE_BYTES, supplier_facts
+from saqr.integrations.search.supplier_preview import CASE_IMAGE_BYTES, MAX_IMAGE_BYTES, published_rate_note, supplier_facts
 from saqr.storage.database import json_digest, read_json
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.storage.working_brief import BriefConflict, workspace
 from saqr.workflows.supplier_collection import SupplierCollection
-from saqr.workflows.case_web_sources import PAGE_REDIRECTS
+from saqr.workflows.case_web_sources import PAGE_REDIRECTS, discovery_terms, discovery_words, _covers_discovery_terms
 from saqr.workflows.unified_research import infer_mode
 
 REQUESTS_PER_SOURCE = 3
@@ -325,12 +325,18 @@ def _latest_event(database, case_id, actor, basis, event):
     return read_json(row['detail_json']) if row else None
 
 
-def _service_passage(text, terms, supplier, *, purchase=''):
+def _service_passage(text, terms, supplier, *, purchase='', required=()):
     """Use the exact line most likely to describe what the supplier offers."""
     phrases = [' ' + _terms(term) + ' ' for term in terms]
     lines = [line.strip().lstrip('- ').strip() for line in text.splitlines()]
     matches = [line for line in lines if 30 <= len(line) <= 500 and not line.startswith('#')
                and any(term in (' ' + _terms(line) + ' ') for term in phrases)]
+    if required:
+        # A keyword in navigation, a denial or an accessory for the requested item is insufficient.
+        topic = r'\b' + r'\s+'.join(re.escape(t.removesuffix('s')) + 's?' for t in required) + r'\b'
+        incidental = re.compile(r'\b(?:for|compatible with|used by|designed for|sold to)\s+(?:professional\s+)?' + topic
+                                + r'|\b(?:no|without|not|never|do not|cannot|don.t)\s+(?:\w+\s+){0,3}' + topic, re.I)
+        matches = [line for line in matches if _covers_discovery_terms(line, required) and not incidental.search(line)]
     if not matches:
         return ''
     identity = _terms(supplier).split()[0]
@@ -439,13 +445,44 @@ def _supplier_photo(database, profile, document_id, checked_at):
 
 def _supplier_comparison(database, profile, hit):
     comparison = supplier_facts(hit.get('original_text', ''), hit['text'])
+    if profile.case_discovered and not comparison.get('price'):
+        note = published_rate_note(hit['text'], discovery_terms(profile))
+        if note:
+            comparison['rate_note'] = note
     photo = _supplier_photo(database, profile, hit['id'], hit['checked_at'])
     if photo:
         comparison['photo'] = {'url': photo['url'], 'webp': photo['thumbnail']}
     return comparison
 
 
-def _shortlist_sources(database, profile, ids, *, choices=None, catalogue_term=None):
+def _partial_excerpts(text, required):
+    """Separate literal fragments from different lines. Never combine them into a supplier claim."""
+    terms = [t for t in required if t not in {'with','and','the','for','from','our','your'}]
+    if len(terms) < 3 or not _covers_discovery_terms(text, terms):
+        return []
+    candidates = []
+    for line in text.splitlines():
+        line = line.strip()
+        if re.match(r'^(?:#+\s*)?(?:related|similar|you may also like|you might also like)\b', line, re.I):
+            break
+        if not 8 <= len(line) <= 240 or '://' in line or re.search(
+                r"\b(?:no|not|without|never|cannot|don.t|discontinued|unavailable|out of stock|compatible with|designed for)\b", line, re.I):
+            continue
+        hits = {term for term in terms if _covers_discovery_terms(line, [term])}
+        if len(hits) >= 2:
+            candidates.append((hits, line))
+    missing, excerpts = set(terms), []
+    # Retain complementary evidence for the item and its modifiers, in complete lines.
+    while candidates and missing and len(excerpts) < 3:
+        hits, line = max(candidates, key=lambda pair: (len(pair[0] & missing), -len(pair[1])))
+        if not hits & missing:
+            break
+        excerpts.append(line)
+        missing -= hits
+    return excerpts if len(terms) - len(missing) >= 3 else []
+
+
+def _shortlist_sources(database, profile, ids, *, choices=None, catalogue_term=None, partials=None):
     index = SupplierIndex(database)
     if not ids:
         return []
@@ -519,7 +556,9 @@ def _shortlist_sources(database, profile, ids, *, choices=None, catalogue_term=N
             and index.document_current(hit['id'], hit['content_hash'], require_current_check=True)
             for entry in hit['discovery'].get('entries', [])
         ]
-    hits = index.search(profile.purchase, category=profile.category, area=profile.area,
+    required = discovery_terms(profile) if profile.case_discovered else ()
+    query = ' '.join(discovery_words(required)) if required else profile.purchase
+    hits = index.search(query, category=profile.category, area=profile.area,
                         language=profile.language, ids=ids, limit=len(ids))
     choices = _facets(profile.purchase)[1] if choices is None else choices
     sources = []
@@ -536,19 +575,29 @@ def _shortlist_sources(database, profile, ids, *, choices=None, catalogue_term=N
             if explicit:
                 fit['certification'] = explicit
         service_terms = [profile.purchase, *profile.terms] if profile.comparison_image else [profile.purchase]
-        passage = _service_passage(hit['text'], service_terms, name, purchase=profile.purchase) or next(iter(fit.values()), '')
+        if required:
+            service_terms = discovery_words(required)
+        passage = _service_passage(hit['text'], service_terms, name, purchase=profile.purchase, required=required)
+        if not required:
+            passage = passage or next(iter(fit.values()), '')
         if passage:
             sources.append({'id': hit['id'], 'document_id': hit['id'], 'name': name, 'title': hit['title'],
                             'url': hit['url'], 'source_url': hit['url'], 'kind': 'supplier',
                             'checked_at': hit['checked_at'], 'passage': passage, 'fit': fit,
                             'comparison': _supplier_comparison(database, profile, hit), 'item': profile.purchase,
                             **({'may_review': bool(hit['supplier_name'])} if profile.case_discovered else {})})
+        elif required and partials is not None:
+            excerpts = _partial_excerpts(hit['text'], required)
+            if excerpts:
+                partials.append({'id': hit['id'], 'document_id': hit['id'], 'name': name, 'url': hit['url'],
+                                 'kind': 'partial', 'checked_at': hit['checked_at'], 'item': profile.purchase,
+                                 'excerpts': excerpts, 'may_review': False})
     return sources
 
 
-def _read_sources(database, job, profile, *, choices=None):
+def _read_sources(database, job, profile, *, choices=None, partials=None):
     return _shortlist_sources(database, profile, _published_ids(database, job['id']), choices=choices,
-                              catalogue_term=job['input'].get('catalogue_term') if profile.catalogue_paths else None)
+                              catalogue_term=job['input'].get('catalogue_term') if profile.catalogue_paths else None, partials=partials)
 
 
 def _attach_registry_details(sources):
@@ -782,6 +831,74 @@ def _run_history(database, case_id, actor):
         })
     return history
 
+def saved_pages(repository, case, actor, online):
+    """Display current public evidence already selected for this case. Never renew a search or admit a lead."""
+    from saqr.workflows.case_web_sources import eligible_supplier_page
+    from saqr.workflows.research_methods import indexed_source_current
+    from saqr.workflows.research_order import scope_hash
+    from saqr.workflows.research_subject import case_search, routed_items
+
+    database = repository.database
+    with database.read_snapshot() as connection:
+        checkpoint = _public_checkpoint(database, case, actor)
+        if not checkpoint or not _authorized(database, actor, case['id']):
+            return []
+        research, state, pools, goal = checkpoint
+        access = AccessService(database)
+        refinement = (online or {}).get('refinement') or {}
+        if (pools.get('public_index', {}).get('status') != 'results' or state.get('directory_actor_id') != actor
+                or state.get('directory_invalidated') or refinement.get('choice') not in (None, 'all')
+                or not access.permits(access.get_principal(actor), 'research:read', case['id'])[0]):
+            return []
+        # A corpus update can retire the planning receipt. Only inspect public references
+        # still visible in the case report and revalidate each page independently.
+        order = state.get('order') or {}
+        report = state.get('report_retrieval') or {}
+        bound = report.get('context_binding') or {}
+        selected = report.get('context_selection') or []
+        if not selected or order.get('confirmed') is not True:
+            return []
+        index = SupplierIndex(database)
+        config_id, config = index.configuration(connection)
+        scope = scope_hash(repository, case['id'], state)
+        if (not config.enabled or bound.get('configuration') != config_id or scope != bound.get('scope_hash')
+                or scope != order.get('confirmed_scope_hash') or not any(
+                    a['id'] == order.get('retrieval_action_id') and a['kind'] == 'search' and a['status'] == 'completed'
+                    and a['request_key'] == order.get('investigation_key') and a['input'].get('scope_hash') == scope
+                    for a in research.get('actions', []))):
+            return []
+        search = case_search(connection, case['id'], goal['original_goal'])
+        kinds = dict(zip(routed_items(search), search['kinds'], strict=True))
+        shown = [page for key in ('sources', 'partial_sources') for page in (online or {}).get(key, [])]
+        seen = {p.get('document_id') for p in shown}
+        urls = {p.get('url') for p in shown}
+        pages = []
+        for ref in state.get('sources', []):
+            ident = ref.get('index_document_id')
+            if (not ident or ident in seen or ident not in selected or ident != ref.get('retrieval_ref')
+                    or ref.get('retrieval_action_id') != order['retrieval_action_id']
+                    or ref.get('type') != 'page' or ref.get('fixture') is not False or ref.get('expired')
+                    or ref.get('source_family') != 'supplier' or ref.get('url') in urls
+                    or not indexed_source_current(database, ref)):
+                continue
+            profile = index.profile(ref['source_profile_id'], connection, version=ref['source_profile_version'])
+            if (not profile.case_discovered or not eligible_supplier_page(config, profile)
+                    or profile.purchase not in kinds or profile.language != case['language']):
+                continue
+            partials = []
+            matches = _shortlist_sources(database, profile, [ident], partials=partials)
+            for page in matches + partials:
+                if (page['id'] != ident or page['url'] != ref.get('url')
+                        or page['checked_at'] != ref.get('checked_at')):
+                    continue
+                page.get('comparison', {}).pop('photo', None)
+                pages.append({**page, 'saved_page': True, 'may_review': False,
+                              'service': kinds[profile.purchase] != 'product'})
+                seen.add(ident)
+                urls.add(page['url'])
+        return pages
+
+
 def project(repository, case, actor):
     database = repository.database
     with database.read_snapshot():
@@ -806,12 +923,12 @@ def project(repository, case, actor):
             jobs = {}
             try:offer = _offer(database, plan, saved)
             except OperatingAccountingError as exc:offer={'accounting_error':exc.code}
-        sources, checks = [], []
+        sources, checks, partials = [], [], []
         for profile in profiles:
             check = _profile_check(profile)
             if profile.id in jobs:
                 job = jobs[profile.id]
-                sources.extend(_read_sources(database, job, profile, choices=choices))
+                sources.extend(_read_sources(database, job, profile, choices=choices, partials=partials))
                 checks.append({**check, 'status': job['status'], 'published': job['usage']['published']})
             elif recorded := saved.get(profile.id):
                 document_ids = recorded if isinstance(recorded, list) else [recorded]
@@ -822,7 +939,7 @@ def project(repository, case, actor):
                     if snapshot and index.document_current(document_id, snapshot['content_hash'], require_current_check=True):
                         current.append(document_id)
                 sources.extend(_shortlist_sources(database, profile, current, choices=choices,
-                                                  catalogue_term=plan['catalogue_term']))
+                                                  catalogue_term=plan['catalogue_term'], partials=partials))
                 checks.append({**check, 'status': 'saved' if current else 'needs_refresh', 'published': len(current)})
             elif not (_case_funded(config, plan) or config.window_permits(profile.id)):
                 checks.append({**check, 'status': 'outside_window', 'published': 0})
@@ -878,6 +995,16 @@ def project(repository, case, actor):
                 sources, unknown, absent = _industry_matches(sources, industry_code)
                 result['industry'] = {'options': industries, 'selected': industry_code, 'unknown': len(unknown),
                                       'absent': len(absent), 'pending_sources': unknown, 'checked_without_sector': absent}
+        if plan['discovered'] and sources:
+            from saqr.workflows.research_subject import case_search, routed_items
+            with database.read_snapshot() as connection:
+                search = case_search(connection, case['id'], workspace(database, case['id'])['original_goal'])
+            services = {item for item, kind in zip(routed_items(search), search['kinds'], strict=True) if kind != 'product'}
+            for source in sources:
+                if source.get('item') in services:
+                    source['service'] = True
+        if partials and not choices:
+            result['partial_sources'] = partials
         return {**result, 'status': status, 'checks': checks, 'sources': sources,
                 'run_history': _run_history(database, case['id'], actor)}
 

@@ -24,36 +24,90 @@ _CONTACT = re.compile(r"(?:what(?:s| is| are|'s)|show me|give me|can you (?:show
 _BOUNDARY = 'A match explains inclusion. It does not establish supplier quality, cheapest price, availability or a delivery promise.'
 
 
+def supplied_offer(message):
+    """Recognize buyer-supplied offer analysis before interpreting pronouns as page references."""
+    terms = re.search(r'\b(?:quotes?|quotations?|offers?|bids?|proposals?|estimates?|invoices?)\b', message, re.I)
+    figures = re.search(r'(?:[$€£]\s*\d|\b[A-Z]{3}\s*\d|\d[\d,.]*\s*(?:%|(?i:per|each)\b|[A-Z]{3}\b))', message)
+    analysis = re.search(r'\b(?:compar\w*|calculat\w*|review|analy[sz]e|check|totals?|cheaper|pay|pasted|below|above|breakdown|maths?)\b', message, re.I)
+    if re.match(r'^(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:find|source|search|send|request|contact|order|buy)\b', message.strip(), re.I):
+        return False
+    return bool(terms and analysis and (figures or re.search(r'\b(?:pasted|attached|below|above)\b', message, re.I)))
+
+
+_SAVED_PAGES = re.compile(r'\b(?:saved|previously checked|earlier) (?:public )?(?:pages?|results?|sources?|matches|links?)\b', re.I)
+
+
 def _purpose(message):
     """Classify an evidence question, never an instruction to acquire or send."""
     text = message.strip().casefold().replace('’', "'")
     words = set(re.findall(r"[a-z]+", text))
+    if supplied_offer(message):
+        return None
     if _CONTACT.fullmatch(text):
         return 'contacts'
     if _QUESTION.fullmatch(text):
         return 'comparison'
-    if re.match(r'^(?:please\s+)?(?:send|email|contact|call|find|search|source|buy|purchase|order|i need|i want|we need|we want)\b', text):
+    if re.match(r'^(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:send|email|contact|call|find|search|source|buy|purchase|order|book|place|message)\b', text):
         return None
-    referenced = bool(words & {'these', 'those', 'them', 'their', 'they', 'its'}) or bool(
-        re.search(r'\b(?:this|that) (?:supplier|vendor|option)|\b(?:the|your) (?:shortlist|selection|choice)', text))
-    if not referenced:
+    if re.match(r'^(?:i|we) (?:only|now) (?:need|want)\b', text) and re.search(r'\b(?:now|instead|same)\b', text):
+        return 'refinement'
+    if re.match(r'^(?:i need|i want|we need|we want)\b', text):
+        return None
+    # Match the kind of follow-up, independently of the purchase vocabulary.
+    if re.search(r'\b(?:optional|no longer (?:need|required|necessary)|can wait|can drop|can skip|flexible on|'
+                 r'can (?:relax|extend)|what if (?:i|we|the|they)|how about instead|not (?:essential|required)|instead of|'
+                 r'change (?:the |my |our )?(?:quantity|deadline|date|location|specification|size)|can be flexible)\b', text):
+        return 'refinement'
+    referenced = bool(words & {'these', 'those', 'them', 'their', 'they', 'its', 'ones', 'both', 'either'}) or bool(
+        re.search(r'\b(?:this|that) (?:supplier|vendor|option)|\b(?:the|your) (?:shortlist|selection|choice)|'
+                  r'\b(?:my|our|the|your) (?:results|suppliers|options|matches|vendors|leads)|'
+                  r'\b(?:pages|results|links|sources) (?:you|we) (?:checked|found|saved)|'
+                  r'\b(?:for (?:my|our|this) (?:request|case|order|needs?|event)|on (?:the|your) list)\b', text))
+    saved_reference = _SAVED_PAGES.search(text)
+    if not referenced and not saved_reference:
+        if re.match(r'^(?:are any (?:available|in stock)|who can (?:deliver|supply|provide)|how (?:soon|quickly) can|any in stock)\b', text):
+            return 'availability'
+        if re.match(r"^(?:how much|what(?:'s| is) the (?:cost|price|total)|any (?:prices|rates))\b", text):
+            return 'price'
+        if re.match(r'^(?:any availability|available (?:on|for|tomorrow|today)|can anyone (?:provide|supply|deliver))\b', text):
+            return 'availability'
         return None
     if words & {'contact', 'contacts', 'phone', 'email', 'whatsapp'}:
         return 'contacts'
-    if words & {'price', 'prices', 'pricing', 'cost', 'costs', 'expensive'}:
+    price = bool(words & {'price','prices','pricing','rate','rates','cost','costs','expensive','total','charge','charges'}) or 'how much' in text
+    delivery = bool(words & {'delivery','deliver','shipping','ship','location','locations','where','area','arrive'})
+    availability = bool(words & {'available','availability','stock','provide','supply','accommodate','capacity','book','free','handle','meet','fulfil','fulfill'}) or bool(
+        re.search(r'\b(?:can|could|would) (?:they|these|either|both|any of them) (?:do|make|cover|manage|take)\b', text))
+    if availability or (delivery and price):
+        return 'availability'
+    if price:
         return 'price'
-    if words & {'delivery', 'deliver', 'shipping', 'location', 'locations', 'where', 'area'}:
+    if delivery:
         return 'delivery'
-    if words & {'why', 'reason', 'reasons', 'basis', 'evidence', 'supports', 'support', 'fit', 'match', 'matches', 'included', 'selected', 'chosen', 'chose'}:
+    if words & {'why', 'reason', 'reasons', 'basis', 'evidence', 'supports', 'support', 'fit', 'match', 'matches', 'included', 'selected', 'chosen', 'chose','specs','features','requirements','suitable','have'}:
         return 'rationale'
-    if words & {'compare', 'comparison', 'best', 'better', 'cheapest', 'fastest', 'choose', 'recommend'}:
+    if words & {'compare', 'comparison', 'best', 'better', 'cheapest', 'fastest', 'choose', 'recommend', 'prefer','pick','recommendation'}:
         return 'comparison'
-    return None
+    if re.search(r'\b(?:would|will|does|do|can|could|is|are)\b', text) and re.search(r'\b(?:work|enough|possible|ready|sufficient|time|deadline|soon)\b', text):
+        return 'availability'
+    return 'rationale' if saved_reference else None
 
 
 def _facts(source):
     comparison = source.get('comparison') or {}
     facts = {key: comparison[key] for key in ('offering', 'area', 'delivery', 'price') if comparison.get(key)}
+    if source.get('saved_page'):
+        facts['saved_page'] = True
+    if source.get('service'):
+        facts.pop('delivery', None)
+        facts['service'] = True
+        if source.get('passage'):
+            facts['offering'] = source['passage']
+    if comparison.get('rate_note'):
+        facts['rate_note'] = comparison['rate_note']
+    if source.get('kind') == 'partial':
+        facts['partial'] = True
+        facts['excerpts'] = source['excerpts']
     contact = comparison.get('contact') or (source.get('registry_detail') or {}).get('contacts') or {}
     if contact:
         facts['contact'] = {key: contact[key] for key in ('email', 'phone', 'address') if contact.get(key)}
@@ -114,15 +168,46 @@ def _content(case, purpose, groups, online, prior, changed):
             rows.append({**snapshot, 'snapshot_digest': json_digest(snapshot)})
         payload_groups.append({'item': item, 'sources': rows})
     intros = {
+        'refinement': 'Here is what the saved pages show for the revised request. Supplier fit remains open. The original brief is unchanged. No new search ran.',
+        'availability': 'The checked pages do not confirm the requested quantity or timing. Any published rate is a guide, not a quote for your request.',
         'comparison': 'These are the supported leads for each item. The saved pages do not establish a best supplier.',
         'rationale': 'Their checked pages match the items you asked for. Here is what supports including them.',
         'contacts': 'Here are the contact details from their checked pages.',
         'price': 'Here are the listed prices in the saved pages. Unlisted prices and price reasons remain unknown.',
         'delivery': 'Here is the published delivery and location evidence. It does not confirm availability for a particular date.',
     }
+    partial = sum(s.get('kind') == 'partial' for _, rows in groups for s in rows)
+    count = sum(len(rows) for _, rows in groups)
+    summary = intros[purpose]
+    if purpose != 'contacts':
+        if not count:
+            summary = ('I found no current page evidence for this question. ' +
+                       ('Some public checks were incomplete.' if online.get('status') == 'partial' else 'Supplier fit remains open.'))
+            if purpose == 'refinement':
+                summary += ' Your proposed change is saved in chat. The brief and search are unchanged.'
+        elif partial:
+            if partial == count and purpose in ('delivery', 'availability'):
+                summary = 'These pages mention some requested features. They do not confirm the full specification, quantity or timing.'
+            elif partial == count and purpose in ('comparison','rationale','price'):
+                summary = 'The pages support parts of your request. No complete match or comparable quote is confirmed.'
+            else:
+                summary += ' The excerpts below cover only part of your request.'
+        reused = sum(bool(s.get('saved_page')) for _, rows in groups for s in rows)
+        if reused:
+            summary += f' This includes {reused} saved ' + ('page.' if reused == 1 else 'pages.')
+        rates = sum(bool(s.get('comparison', {}).get('rate_note')) for _, rows in groups for s in rows)
+        if rates and purpose in ('price','availability','comparison'):
+            summary += f' {rates} ' + ('page gives a starting rate.' if rates == 1 else 'pages give starting rates.')
+        if any(s.get('service') for _, rows in groups for s in rows):
+            if purpose == 'delivery':
+                summary = 'A published area does not confirm service at your location or availability for your time.'
+            elif purpose in ('comparison','price','rationale','refinement'):
+                summary += ' Availability for the requested time still needs supplier confirmation.'
+        if purpose == 'refinement' and count:
+            summary += ' Ask the supplier to confirm the revised requirements and timing in writing.'
     return {'type': 'research_evidence', 'version': 1, 'case_id': case['id'], 'purpose': purpose,
             'context_turn_id': prior['id'] if prior else None, 'support_changed': changed,
-            'intro': intros[purpose], 'boundary': _BOUNDARY, 'groups': payload_groups,
+            'intro': summary, 'boundary': _BOUNDARY, 'groups': payload_groups,
             'scope_basis': online.get('basis')}
 
 
@@ -157,6 +242,8 @@ def reply(repository, actor, thread, message):
     if not purpose:
         return None
     if not thread['case_id']:
+        if purpose not in ('comparison', 'contacts') or (purpose == 'comparison' and not _QUESTION.fullmatch(message.strip())):
+            return None  # No case to supply a referent. The existing chat handles advice and pasted text.
         return {'reply': 'Tell me which suppliers you mean, or open their saved Research case.' if purpose == 'contacts'
                 else 'Open the suppliers’ saved Research case so I can compare its checked evidence.'}
     from saqr.workflows import research_online
@@ -165,11 +252,18 @@ def reply(repository, actor, thread, message):
     with database.read_snapshot() as connection:
         case = repository.get_case_view(thread['case_id'])
         online = research_online.project(repository, case, actor) or {}
+        saved = research_online.saved_pages(repository, case, actor, online)
         prior = _previous_answer(database, thread)
         explicit_reference = re.search(r'\b(?:supplier|suppliers|vendor|vendors|shortlist|selection|choice|options)\b', message, re.I)
-        if purpose != 'comparison' and not explicit_reference and not _CONTACT.fullmatch(message.strip()) and (
-                not prior or prior['status'] != 'local' or prior['shareable']):
-            return None  # A bare pronoun after unrelated model chat has no native evidence referent.
+        # The first result cards come from the case, not a specialist turn. Later answers
+        # remain pinned to their own snapshots. An unrelated conversation breaks that link.
+        displayed = bool(saved or online.get('sources') or online.get('partial_sources') or online.get('checks')
+                         or online.get('status') in {'running', 'completed', 'blocked', 'partial'})
+        if not explicit_reference and not _CONTACT.fullmatch(message.strip()) and not _QUESTION.fullmatch(message.strip()):
+            if (prior and (prior['status'] != 'local' or prior['shareable'])) or (not prior and not displayed):
+                return None
+        if not saved and not prior and online.get('status') == 'running' and not online.get('sources') and not online.get('partial_sources'):
+            return {'reply': 'The page checks are still running. No supplier has been confirmed yet. I’ll keep the results here as they arrive.'}
         goal = workspace(database, case['id'])
         original = goal['original_goal'] if goal else case['description']
         items = case_items(connection, case['id'], original)
@@ -181,11 +275,19 @@ def reply(repository, actor, thread, message):
         # discovery links, saved matches awaiting review or registry listings into fit.
         sources = [source for source in online.get('sources', []) if source.get('kind') in (
             {'supplier', 'register'} if purpose == 'contacts' else {'supplier'})]
-        sources, changed = _referenced_sources(prior, sources, case['id'])
+        if purpose != 'contacts':
+            sources.extend(s for s in online.get('partial_sources', []) if s.get('kind') == 'partial')
+        saved = [s for s in saved if purpose != 'contacts' or s['kind'] == 'supplier']
+        sources, changed = _referenced_sources(prior, sources + saved, case['id'])
+        # A pronoun stays pinned. Only an explicit request can add saved pages to an earlier answer.
+        if prior and not changed and _SAVED_PAGES.search(message):
+            included = {s['id'] for s in sources}
+            sources.extend(s for s in saved if s['id'] not in included)
         if purpose == 'contacts':
             groups = [('Supplier contacts', sources)]
         else:
-            sources = [source for source in sources if source.get('url') and source.get('comparison') and source.get('checked_at')]
+            sources = [s for s in sources if s.get('url') and s.get('checked_at')
+                       and (s.get('comparison') or (s.get('kind') == 'partial' and s.get('excerpts')))]
             groups = []
         for item in items if purpose != 'contacts' else []:
             seen, matches = set(), []
@@ -201,7 +303,9 @@ def reply(repository, actor, thread, message):
             groups.append((item, matches))
 
         content = _content(case, purpose, groups, online, prior, changed)
-        if purpose == 'comparison':
+        if purpose == 'comparison' and all(
+                not s.get('saved_page') and not s.get('service') and s['kind'] != 'partial' and not s['comparison'].get('rate_note')
+                for _, rows in groups for s in rows):
             text = _comparison_text(groups)
         elif purpose == 'contacts':
             text = '\n'.join(f"- {source['name']} · " + (' · '.join(str(value) for key, value in
@@ -218,9 +322,21 @@ def reply(repository, actor, thread, message):
                 for source in group['sources']:
                     facts = source['facts']
                     lines.append('- **' + source['name'] + '**')
-                    if purpose == 'rationale':
+                    if facts.get('saved_page'):
+                        lines.append('From the saved public pages in this case.')
+                    if facts.get('partial'):
+                        lines.append('Partial match only. These excerpts may describe different options.')
+                        lines.extend(facts['excerpts'])
+                    if not facts.get('partial') and (purpose == 'rationale' or facts.get('service')):
                         lines.append('The checked page lists: ' + (facts.get('offering') or 'Product match not established.'))
                     for key, label in (('area','Area'),('delivery','Delivery'),('price','Listed price')):
+                        if key == 'delivery' and facts.get('service'):
+                            lines.append('Availability: Unconfirmed')
+                            continue
+                        if key == 'price' and facts.get('rate_note') and purpose != 'delivery':
+                            lines.append('Published rate wording: ' + facts['rate_note'])
+                            if not facts.get('price'):
+                                continue
                         if purpose == 'price' and key != 'price' or purpose == 'delivery' and key == 'price':
                             continue
                         lines.append(label + ': ' + (facts.get(key) or 'Not established by the checked page'))

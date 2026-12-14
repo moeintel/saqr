@@ -92,6 +92,60 @@ class UsageReceipts:
                 self._atomic_write(target, raw)
         return receipt, digest
 
+    def chat_auth_rejection(self, con, operation, *, expected_digest=None):
+        """Verify a pre-case OpenAI rejection without settling usage or replaying a receipt."""
+        from saqr.model_service.providers.openai import MODEL_IDS
+        from saqr.workflows.specialist_chat import EVENT, PROMPT_VERSION
+
+        attempt = operation['attempt_id']
+        if (operation['case_id'] is not None or operation['kind'] != 'model'
+                or operation['job_table'] or operation['job_id'] or not operation['owner_id']
+                or operation['actual_units'] is not None or not re.fullmatch(r'model_[0-9a-f]{16}', attempt or '')):
+            return False
+        # The generic adapter also records openai_compatible. Only the direct
+        # OpenAI adapter prepares a native client request ID before sending.
+        call = con.execute("""SELECT m.* FROM model_calls m
+            JOIN audit_log a ON a.case_id IS NULL AND a.actor=m.requested_by
+                AND a.event_type='model_request_identity_prepared'
+                AND json_extract(a.detail_json,'$.attempt_id')=m.id
+                AND json_extract(a.detail_json,'$.client_request_id')=m.id
+                AND json_extract(a.detail_json,'$.request_fingerprint')=m.request_fingerprint
+            JOIN audit_log approval ON approval.case_id IS NULL AND approval.actor=m.requested_by
+                AND approval.event_type=? AND json_extract(approval.detail_json,'$.operation')=m.operation_key
+            JOIN specialist_conversations c ON c.id=json_extract(approval.detail_json,'$.conversation_id')
+                AND c.owner_id=m.requested_by AND c.capability=m.capability AND c.case_id IS NULL
+            JOIN specialist_chat_turns t ON t.conversation_id=c.id AND t.case_context_id IS NULL
+                AND 'specialist-message-'||t.request_key=m.operation_key AND t.status IN ('failed','pending')
+            WHERE m.id=? AND m.case_id IS NULL AND m.origin='case_assistance' AND m.accounting_version=2
+                AND m.scope_key='owner:'||m.requested_by AND m.requested_by=? AND m.execution_owner_id=?
+                AND 'intake:'||m.operation_key=? AND m.task='agent_conversation' AND m.prompt_version=?
+                AND m.provider='openai_compatible' AND m.dispatch_state='attempted' AND m.status='failed'
+                AND m.provider_outcome='http_error' AND m.http_status=401 AND length(m.provider_request_id)>0
+                AND m.error='model_request_failed' AND m.interrupted_at IS NULL AND m.finished_at IS NOT NULL
+                AND m.finish_reason IS NULL AND m.provider_response_id IS NULL AND m.budget_reservation_id IS NULL
+                AND m.usage_state='unknown' AND m.cost IS NULL AND m.input_units IS NULL AND m.output_units IS NULL
+            LIMIT 2""", (EVENT, attempt, operation['actor_id'], operation['owner_id'],
+                          operation['operation_key'], PROMPT_VERSION)).fetchall()
+        if len(call) != 1 or call[0]['model_id'] not in MODEL_IDS:
+            return False
+        row = call[0]
+        if expected_digest is not None and row['usage_receipt_sha256'] != expected_digest:
+            return False
+        path = self.path / (attempt + '.json')
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > 65536:
+                return False
+            raw = path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != row['usage_receipt_sha256']:
+                return False
+            receipt = json.loads(raw)
+        except (OSError, ValueError):
+            return False
+        return (isinstance(receipt, dict) and receipt.get('version') == 1
+                and receipt.get('attempt_id') == attempt and receipt.get('status') == 'failed'
+                and receipt.get('request_fingerprint') == row['request_fingerprint']
+                and receipt.get('fields') == {k: row[k] for k in self.normalized({})})
+
     def apply(self, receipt, digest):
         if (receipt.get('version') != 1 or receipt.get('status') not in {'returned', 'failed'}
                 or not isinstance(receipt.get('fields'), dict)):

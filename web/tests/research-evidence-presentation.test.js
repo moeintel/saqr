@@ -51,3 +51,31 @@ test('new evidence uses structured cards while original replies and failures rem
   assert.doesNotMatch(foreign,/data-native-evidence/);
   assert.match(foreign,/Original retained text/);
 });
+
+test('service rates and partial evidence stay qualified in the reply and its source',()=>{
+  const rate={...source,facts:{service:true,rate_note:'Starting from AED 180 <per hour>.'}};
+  const partial={...source,id:'second',facts:{partial:true,excerpts:['<Steel> parts','Custom sizes']}};
+  const answer={...content,purpose:'availability',groups:[
+    {item:'Repairs',sources:[rate]},{item:'Parts',sources:[partial]},{item:'Tools',sources:[]}]};
+  const html=renderResearchEvidence(answer,'follow-up');
+  for(const view of [html,researchEvidenceSource(answer,rate.id)]){
+    assert.match(view,/AED 180 &lt;per hour&gt;/);
+    assert.doesNotMatch(view,/Delivery coverage|Price not listed|<per hour>/);
+  }
+  for(const view of [html,researchEvidenceSource(answer,partial.id)]){
+    assert.match(view,/Partial match/);
+    assert.match(view,/&lt;Steel&gt; parts/);
+  }
+  assert.match(html,/Availability unconfirmed/);
+  assert.match(html,/No supporting page/);
+  assert.doesNotMatch(html,/0 checked pages/);
+});
+
+test('reused public pages retain their check time in the reply and source inspector',()=>{
+  const saved={...source,facts:{...source.facts,saved_page:true}};
+  const answer={...content,groups:[{item:'pens',sources:[saved]}]};
+  for(const html of [renderResearchEvidence(answer,'turn'),researchEvidenceSource(answer,saved.id)]){
+    assert.match(html,/Saved public page · checked 21 Nov 2026, 16:00 GST/i);
+  }
+  assert.doesNotMatch(renderResearchEvidence(content,'turn'),/Saved public page · checked/i);
+});

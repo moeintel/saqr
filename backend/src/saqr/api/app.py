@@ -1404,6 +1404,7 @@ def create_app(
                     research['label'] = research['blockers'][0]['title']
                 view['research_chat'] = research_chat.project(repository, case_id, flow.model, actor)
                 view['research_online'] = research_online.project(repository, view, actor)
+                view['research_saved_pages'] = research_online.saved_pages(repository, view, actor, view['research_online'])
                 view['research_web_search'] = research_web_search.project(repository, view, actor)
                 view['research_browser_search'] = research_online.browser_search_available(repository, view, actor)
             from saqr.workflows.goal_runner import GoalRunner

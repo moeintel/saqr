@@ -4,7 +4,7 @@ from time import monotonic
 from saqr.storage.database import utc_now
 from saqr.storage.vector_index import configuration,source_id
 from saqr.storage.directory import InternalDirectory
-from saqr.workflows.case_web_sources import saved_product_terms
+from saqr.workflows.case_web_sources import saved_product_terms, discovery_words
 from saqr.workflows.hybrid_retrieval import HybridRetrieval
 from saqr.workflows import research_order as order
 from saqr.workflows.research_methods import directory_scope
@@ -35,7 +35,7 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
             goal = workspace(db, case_id)
             if goal:
                 items = case_items(connection, case_id, goal['original_goal'])
-                if len(items) > 1:
+                if items != [goal['original_goal']]:
                     query = ' '.join(items)
         _,control=configuration(db);scope=directory_scope(case,state)
         deadline=begin+control.query_deadline_ms/1000
@@ -104,9 +104,11 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
                     item_hits = {}
                     categories = {'Public supplier discovery': eligible_ids, **reviewed}
                     for category, ids in categories.items():
-                        found = flow.search.index.search(' '.join(group), category=category,
+                        # The public inventory has already passed the complete item coverage check.
+                        terms = discovery_words(group) if category == 'Public supplier discovery' else group
+                        found = flow.search.index.search(' '.join(terms), category=category,
                             area=state['location'], language=case['language'], limit=quota-len(item_hits),
-                            require_all=category == 'Public supplier discovery', ids=sorted(set(ids) & eligible_ids))
+                            ids=sorted(set(ids) & eligible_ids))
                         item_hits.update((hit['id'],hit) for hit in found)
                         if len(item_hits) >= quota:
                             break
