@@ -1,6 +1,6 @@
 // Static assessed report only. No case, runtime or model endpoint is used.
 export async function mountAnlpFinalReport(host,{section='report',signal,onNavigate=()=>{}}={}) {
-  const url=new URL('./assets/anlp-submission-2026-12-09/report.html',import.meta.url);
+  const url=new URL('./assets/anlp-submission-2026-12-10/report.html',import.meta.url);
   const response=await fetch(url,{signal});
   if(!response.ok)throw new Error('The Applied NLP submission could not be opened.');
   const source=new DOMParser().parseFromString(await response.text(),'text/html');
@@ -26,7 +26,7 @@ export async function mountAnlpFinalReport(host,{section='report',signal,onNavig
   }
   const extent=owner.createElement('span');extent.textContent='4 main pages · references · appendix';nav.append(extent);
   for(const link of source.querySelectorAll('a[href]'))link.href=new URL(link.getAttribute('href'),url).href;
-  const pdf=source.querySelector('[data-report-pdf]');if(pdf){pdf.style.cssText='color:#742d3e;font:inherit;padding:6px 0';nav.append(pdf);}
+  const pdf=source.querySelector('[data-report-pdf],.review-toolbar a[download]');if(pdf){pdf.style.cssText='color:#742d3e;font:inherit;padding:6px 0';nav.append(pdf);}
   host.dataset.mainPages='4';host.dataset.totalPages='6';host.dataset.readerMode='a4';
   shadow.replaceChildren(css,fit,nav,sheets,guide);
   const owns=()=>shadow.contains(nav);

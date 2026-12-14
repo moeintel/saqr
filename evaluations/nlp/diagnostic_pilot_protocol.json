@@ -1,0 +1,156 @@
+{
+  "schema_version": "saqr-ai-reviewed-diagnostic-pilot-v1",
+  "title": "Synthetic diagnostic evaluation of supplier-evidence retrieval and quotation rules",
+  "relationship": {
+    "preserved_protocol": {
+      "path": "evaluations/nlp/protocol.json",
+      "sha256": "959cb34f762914f9600b9835acff4ccc159c9daf9c68df26297ba186c75c59c8"
+    },
+    "mode": "Separate limited pilot; the original R6 study remains uncompleted and unchanged.",
+    "proposal_deviation": "Course report may present this smaller completed diagnostic and explicitly disclose the uncompleted proposed independent neural/K2 R6 study.",
+    "formal_RES_02_closed": false,
+    "research_quality_promotion": false
+  },
+  "preparation_state": "Review candidate. User adoption, implementation and finite execution have not occurred.",
+  "data": {
+    "retrieval": {
+      "path": "evaluations/research/supplier-index-fixture.json",
+      "sha256": "5929c814e100abe46a09df4f4b0f86a59a7f7716b6b5081e72e4e1ff404e4d52",
+      "origin": "author-constructed synthetic Dubai photography fixture",
+      "documents": 10,
+      "queries": 10,
+      "independent_families_established": false,
+      "relevance": "Existing binary document IDs; audit all 100 query-document pairs.",
+      "domain_claim": "This synthetic corpus only; no real supplier, Abu Dhabi or R6 inference."
+    },
+    "quotation": {
+      "path": "evaluations/nlp/data/development_fixture.json",
+      "sha256": "9e91c1300c93f502ee746081751f367dd37c9f34d9231badf5f4a4ca15950877",
+      "subset": "extraction; retain the complete original fixture unchanged",
+      "origin": "author-constructed synthetic office-furniture quotations",
+      "examples": 5,
+      "fields_per_example": 4,
+      "field_slots": 20,
+      "reference_non_null_slots": 12,
+      "reference_null_slots": 8,
+      "domain_claim": "These five rule-extraction examples only; no K2 or material-condition-F1 claim."
+    },
+    "selection": "Use every record in the two declared task subsets; no outcome-based exclusion, new examples or paraphrase multiplication.",
+    "split": "All examples are exposed development diagnostics. No held-out, unseen, blind or independently sampled test set is claimed.",
+    "training": "No task-specific training or fine-tuning. External pretrained artifacts only; training-corpus overlap is unknown."
+  },
+  "review": {
+    "reviewer_type": "AI",
+    "reviewer_identity": "OpenAI Codex assistant in the current chat; exact served model revision is unavailable in this session.",
+    "human_independent_review": false,
+    "blinded": false,
+    "independent_custody": false,
+    "shared_assistant_roles": [
+      "protocol drafting",
+      "implementation assistance",
+      "report assistance",
+      "AI review"
+    ],
+    "reference_labels": "Retain original author-created labels and expected values as the primary reference; these are not independently validated gold.",
+    "source_first_audit": "Before fresh neural scoring, record a reason and exact source quotation for each proposed label disagreement; do not supply newly computed rankings to this audit.",
+    "exposure": "The assistant has seen source labels and historical outputs. Source-first ordering does not establish blinding or independence.",
+    "label_policy": "Preserve the primary reference. Any AI-proposed alternative labels must be versioned and frozen before fresh scoring; if evaluated, report a secondary sensitivity analysis over all cases with both label versions. Never overwrite original labels or drop disputed examples.",
+    "quotation_audit": "Inspect all 40 predicted field slots across both existing rule methods. Audit correctness, unknown preservation and whether each non-null value is supported by the complete example. A missing support entry in the direct method alone is not a semantic error.",
+    "retain": [
+      "review prompts and responses",
+      "date and available model metadata",
+      "source-linked decisions",
+      "known exposure and shared roles",
+      "author decisions if supplied; no invented human approval"
+    ],
+    "disclosure": "The evaluation uses small author-constructed development fixtures. An OpenAI Codex assistant audited labels and output support. The same assistant assisted the protocol, implementation and report, had access to labels and historical outputs, and was not a blinded or independent human evaluator. The exact reviewer model revision was unavailable. Original author-created labels remain the primary reference; any AI-suggested alternatives are reported separately. No held-out generalization, real-supplier accuracy or independent validation is claimed."
+  },
+  "retrieval": {
+    "arms": [
+      "SQLite FTS5 BM25",
+      "BM25 + MiniLM encoder via RRF",
+      "same hybrid + TinyBERT-L2 reranker",
+      "same hybrid + larger MiniLM-L6 reranker"
+    ],
+    "implementation": "Reuse existing FTS5 BM25/RRF logic and manifest-verified LocalEncoder/LocalReranker in a small separate offline pilot driver. Do not change native retrieval, formal benchmark evaluators or their quality gates.",
+    "manifests": [
+      {
+        "path": "config/retrieval.example.json",
+        "sha256": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199"
+      },
+      {
+        "path": "config/reranking-tinybert.example.json",
+        "sha256": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1"
+      },
+      {
+        "path": "config/reranking.example.json",
+        "sha256": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58"
+      }
+    ],
+    "rrf_k": 60,
+    "candidate_set": "Same 10 complete source documents. Dense retrieval ranks all 10; both rerankers receive the same 10-document hybrid candidate set per query.",
+    "bounds": "Require one complete encoder window per text and complete valid query-document pairs; fail rather than truncate. Score reranker pairs in native batches of at most 8.",
+    "tie_break": "Ascending immutable document ID after descending score; preserve this rule across methods.",
+    "metrics": {
+      "document_recall_at_3": "Relevant document IDs among first three / all relevant document IDs for that query.",
+      "binary_ndcg_at_3": "Binary gain 1 for each relevant document, discounted by log2(rank+1), divided by ideal DCG at 3.",
+      "mrr": "Reciprocal rank of first relevant result in the complete returned ranking; zero if no relevant result is returned."
+    },
+    "reporting": "All 40 query-method rankings and per-query scores; four-method mean scores and paired query differences. Scores concern documents, not supplier Recall@8.",
+    "selection": "No parameter search, preferred-winner calibration, method selection or post-output label correction. Report every declared method."
+  },
+  "quotation": {
+    "arms": [
+      "existing direct_extract",
+      "existing evidence_constrained_extract"
+    ],
+    "implementation": "Call existing pure functions without executing run.py main or rewriting its saved output.",
+    "fields": [
+      "unit_price",
+      "delivery_charge",
+      "lead_time_days",
+      "minimum_order_quantity"
+    ],
+    "metrics": [
+      "exact accuracy over all 20 slots",
+      "correct-null count out of 8",
+      "non-null exact-match TP/FP/FN and precision/recall",
+      "unsupported non-null values in reference-null slots",
+      "AI-audited source support and error examples"
+    ],
+    "wrong_value": "A non-null value different from a non-null reference contributes one FP and one FN. A non-null prediction against null contributes FP; null against non-null contributes FN.",
+    "limits": "Rule diagnostics only. Whole-example support entries are not proof of citation validity. No same-model generative comparison or critical-condition F1 is performed."
+  },
+  "analysis": {
+    "adequacy": "Explain synthetic origins, tiny size, narrow vocabulary, original label limitations, exposure during development, two different task domains and unknown pretraining overlap. No development/test separation is manufactured.",
+    "uncertainty": "Descriptive results only. No confidence-based superiority claim, population inference or significance gate on these exposed, non-random fixtures.",
+    "failures": "Retain failed, late, missing-model and unstarted method rows; do not convert unavailable work into zero relevance or lexical success. A partial run has no complete-comparison headline.",
+    "report_fidelity": "Publish negative/tied results and every case. Preserve original and alternative references and failure logs.",
+    "completion": "A complete diagnostic has all declared outputs, inspectable inputs, exact source/model identities, AI disclosure, error analysis and reproducible code. Completion does not require a positive improvement."
+  },
+  "proposed_execution": {
+    "runs": 1,
+    "wall_clock_seconds": 600,
+    "encoder_texts_max": 20,
+    "reranker_pairs_max": 200,
+    "quotation_rule_outputs": 10,
+    "external_model_api_calls": 0,
+    "network_requests": 0,
+    "downloads": 0,
+    "training_runs": 0,
+    "live_database_access": false,
+    "network_guard": "Deny network in the pilot process and require local model files. No automatic provisioning, retries or fallback models.",
+    "publication": "Use a new owner-private output directory outside every Git checkout; never overwrite historical results. Check the original deadline before publishing.",
+    "cost": "Zero external provider dispatches; local compute and assistant-review platform costs remain unmeasured, not zero total cost.",
+    "approval": "Exact protocol/source adoption and a finite execution approval are required before this proposed run. This review artifact grants neither."
+  },
+  "exclusions": [
+    "Original R6 benchmark completion",
+    "human-independent labels or held-out custody",
+    "new K2 calls or same-model extraction claims",
+    "new data collection, supplier contact or private source reuse",
+    "runtime promotion, master checklist closure or live-case changes",
+    "new training, GPU serving, deployment or PDF export"
+  ],
+  "report_update": "After results, create a separate editable report successor with the two task-specific tables, AI disclosure, limitations and exact assessed code snapshot. Preserve existing report/PDF and obtain design approval before a new PDF."
+}
