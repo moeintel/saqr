@@ -173,7 +173,8 @@ class SpecialistConversations:
             if content and (not local or result.get('shareable', True)
                             or thread['capability'] != 'research'
                             or content.get('case_id') != thread['case_id']
-                            or content.get('type') != 'research_evidence' or content.get('version') != 1):
+                            or content.get('type') not in {'research_evidence', 'research_note'}
+                            or content.get('version') != 1):
                 raise ValueError('Structured Research evidence must remain local in its exact case.')
             if len(json_text(content).encode()) > 524288:
                 raise ValueError('The saved evidence reply exceeds its local content bound. Inspect the native sources.')

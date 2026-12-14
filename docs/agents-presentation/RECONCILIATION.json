@@ -38,7 +38,7 @@
       "docs/runbook.md",
       "web/src/agents/guide-content.js"
     ],
-    "drift_resolution": "The source review includes verified pre-case authentication failures, Research chat, item and service matching, and separately identified saved public evidence. The original assessment and role contract are unchanged.",
+    "drift_resolution": "The source review includes verified pre-case authentication failures, Research chat, item and service matching, and separately identified saved public evidence. The original assessment and role contract are unchanged. Conversation recaps and pack totals stay private. Research rechecks wider saved public evidence, preserves local delivery uncertainty and offers allowance review before unaffordable AI replies.",
     "software_decisions_with_code_anchors": 32,
     "delivery_evaluation_rows_reviewed_separately": 8
   },
@@ -67,14 +67,14 @@
     "backend/src/saqr/storage/goal_first.py": "f52655aeeb5147caa15b4c12e8a1e99e2396173e2f5d0c97411d9dbdf1b3bef5",
     "backend/src/saqr/workflows/case_flow.py": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
     "backend/src/saqr/storage/directory.py": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
-    "backend/src/saqr/workflows/research_online.py": "281fcbeeb76b2c0d05e2052393b9606dc6b5cc02c1df73926ad2f89bcb6e31be",
+    "backend/src/saqr/workflows/research_online.py": "02de3f5790fd69f2b6d565b763d775bdc8f46ef20dae8639fc811c1f11bba96e",
     "backend/src/saqr/integrations/search/reader.py": "e1757b6da226c5264876766b669405a6766d3cfb13a5570e49c98bed3ecda8f6",
     "backend/src/saqr/integrations/search/supplier_catalogue.py": "91b47f588755bc36d7158cc35012be4e68124439a1fd040248b4e0789e65662a",
     "backend/src/saqr/storage/supplier_index.py": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
     "backend/src/saqr/integrations/search/directory_reader.py": "97c05f9f4a27ff99937fec8408daa438f2ea6451e3ec8ca4802a656d068fb9e0",
     "backend/src/saqr/integrations/documents/parser.py": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
     "backend/pyproject.toml": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1",
-    "docs/implementation-status.md": "57f3faa39f2b103edcac12d13dc62fa5853ed18463940e47029cd219d2781554",
+    "docs/implementation-status.md": "b3f8053ce6c2de85cdf493e461df9be1dfaf489cdf713dabcd5ce468afff972f",
     "backend/src/saqr/integrations/documents/ocr.py": "99b3537fb06dcfffe2dd476b2a232b2d46d28e0213ccae00d02a8663179688c9",
     "backend/src/saqr/storage/repository.py": "d488e3fd5ff038e966daa6cfd31ab81f732419e590114fa18e822132f37f8644",
     "backend/src/saqr/contracts/retrieval.py": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
@@ -109,7 +109,7 @@
     "backend/src/saqr/contracts/commercial.py": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
     "backend/src/saqr/language/extraction/price_tables.py": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
     "backend/src/saqr/agents/commercial_comparison.py": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
-    "docs/architecture.md": "04084d28977cb829e0b6e31e66bcc1f6dd7fc17001f9535e8be291037bdb02a1",
+    "docs/architecture.md": "04d5091e9e0e0cc78310f9ade4811ff0d69090bd116b797d5199a44b7a7cb1aa",
     "web/src/agents/workspace.js": "e0ee87d9f55fccf77063999375acb07c151a1f39a838c581eb5c372beeff82f8",
     "backend/src/saqr/agents/commercial_analysis.py": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
     "backend/src/saqr/agents/commercial_ranking.py": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
@@ -135,7 +135,7 @@
     "backend/src/saqr/model_service/service.py": "09a661b3514e5d5aacaf70b2d6599a39f0990c4d992e98aae95ee6f074051589",
     "README.md": "ee866f90579e2cb982dcb2a53a47425f8e695ae68bd04874c9dbcdfe1e4ea936",
     "docs/REPOSITORY_AUTHORITY.md": "6c66368126912218260509e4db16c33d746ea79f2c1f5f785c6b11f65989dc47",
-    "docs/runbook.md": "0d638fbec9e4b53f73065e80ce92740af98eb9687dc7e907e99fc3ca7415992b",
+    "docs/runbook.md": "cd5d6e0be416f29b1d2767dafb67acbe72620d9085000ed403139d74187a9a5f",
     "backend/src/saqr/contracts/agent_roles.json": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
     "backend/src/saqr/model_service/local_workspace.py": "d93455fe8ba7b03f400b809027cd8d9b9b0208765ef5a1c0cc568482f2efa3e8",
     "backend/src/saqr/controls/local_workspace.py": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1",
@@ -158,7 +158,7 @@
     "docs/assessments/ai_in_production/final-submission-2026-12-10/hosted-ci.json": "5117cbb317e22075b9850ca9e5a40c0ed4b2e2f6e94e8826cc6162497aa89010",
     "docs/assessments/ai_in_production/final-submission-2026-12-10/report.md": "b30d2a66ab9703b9727cf50e2880be4808cd3e1b791408027d2aeb50e3830184",
     "docs/assessments/ai_in_production/final-submission-2026-12-10/traceability.json": "ef8377ad644e7466cfc021d43e3dfb20fa84bdd175c4242c4b13386db2d81737",
-    "web/src/agents/guide-content.js": "c0d611f64103b0294a2297ad54eea1cae1750179eaa55e0bd283e3f5a99efebf",
+    "web/src/agents/guide-content.js": "d2b804a36feb3930d5b7c66631a01a581c92cb02824fda3ae8d21ea80deedb09",
     "web/src/agents/guide-architecture.js": "81214a4eea2d69b93ed0e5a25bd77e5e63a02d0f57ae4513f9f954df919bc5b5",
     "web/src/agents/guide-view.js": "22b3e6651c6d98e9d248f3d78efee1831606d7b0958d301014855114c95693e4",
     "web/src/ai-project/agent-presentation.js": "a9c01c3fd58aa3f4f7e071b576bdec7aca017866b7276ca88a5697d8d7433b2b",
@@ -255,7 +255,7 @@
     {
       "decision": "SW-06",
       "path": "docs/implementation-status.md",
-      "line": 260,
+      "line": 266,
       "needle": "Both methods received the identical complete page-preserving derivatives"
     },
     {
@@ -651,7 +651,7 @@
     {
       "decision": "SW-20",
       "path": "docs/implementation-status.md",
-      "line": 262,
+      "line": 268,
       "needle": "All returned terminal provider responses"
     },
     {
@@ -675,7 +675,7 @@
     {
       "decision": "SW-21",
       "path": "docs/architecture.md",
-      "line": 682,
+      "line": 689,
       "needle": "recorded supplier and quotation revision"
     },
     {
@@ -927,13 +927,13 @@
     {
       "decision": "SW-30",
       "path": "docs/architecture.md",
-      "line": 324,
+      "line": 331,
       "needle": "MoVA 36B BF16"
     },
     {
       "decision": "SW-30",
       "path": "docs/architecture.md",
-      "line": 658,
+      "line": 665,
       "needle": "Explicit `SAQR_MODEL_ID=gpt-6-luna`"
     },
     {
@@ -993,7 +993,7 @@
     {
       "decision": "SW-32",
       "path": "docs/architecture.md",
-      "line": 436,
+      "line": 443,
       "needle": "`GoalRunner` is the sole case executor"
     },
     {

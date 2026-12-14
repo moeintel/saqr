@@ -154,17 +154,22 @@ def test_native_history_replaces_client_history_and_case_calls_use_case_budget(c
     assert db.fetch_all('SELECT * FROM outbox')==[]
 
 
-def test_case_chat_cannot_escape_zero_operating_budget_or_retry_a_saved_failure(client,monkeypatch):
+def test_case_chat_checks_zero_operating_budget_locally_without_dispatch_or_retry(client,monkeypatch):
     enable(client);sent=offline_model(client,monkeypatch)
     view,_=case(client);thread=view['specialist_chats']['research']['id']
     for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):
         monkeypatch.setenv(key,'1')
     request=str(uuid4())
     response=chat(client,'Explain sourcing',thread,case_id=view['id'],terms_confirmed=True,use_model=True,request_key=request)
-    assert response.status_code==503,response.text
+    assert response.status_code==200,response.text
     assert not sent
     saved=response.json()['conversation']
-    assert saved['turns'][-1]['status']=='failed' and saved['turns'][-1]['message']=='Explain sourcing'
+    turn=saved['turns'][-1]
+    assert turn['status']=='local' and turn['message']=='Explain sourcing'
+    assert not turn['shareable'] and turn['content']['purpose']=='allowance' and 'AED 0' in turn['reply']
+    db=client.app.state.database
+    assert not db.fetch_all('SELECT * FROM budget_reservations')
+    assert not db.fetch_all('SELECT * FROM model_calls')
     replay=chat(client,'Explain sourcing',thread,case_id=view['id'],terms_confirmed=True,use_model=True,request_key=request)
     assert replay.status_code==409 and not sent
 

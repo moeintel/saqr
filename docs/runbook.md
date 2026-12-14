@@ -1,5 +1,13 @@
 # Saqr operating and recovery runbook
 
+## Following up in Research · 15 December 2026
+
+1. Enter a request, then suggest a change in the same conversation. Ask “What did we settle on?” or “How many units is that altogether?” Use an explicit count, units per pack and size per unit for totals. Check ambiguous edits before relying on the recap. Use **Review the brief** to change confirmed requirements.
+2. Eligible saved pages appear automatically. A UAE-wide result leaves delivery and local service open. “Those suppliers” keeps the previous references. Ask for a new comparison to consider other eligible saved pages. Review exact passages for pack sizes, specifications and warranty terms.
+3. Recaps, supported calculations and saved evidence can work at AED 0. When a reply needs more AI allowance, **Review working limits** opens the case controls. Check remaining usage, permission and the proposed ceiling. Only the authorized buyer can change limits. Reopening or reviewing does not resend anything.
+
+The dated instructions below describe the earlier workflow. Current automatic reuse does not require a special phrase.
+
 ## Supplier Intelligence requests
 
 1. Enter a purchase or service request in Research. The original message and acknowledgement stay in the same conversation.

@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Research conversation follow-ups · 15 December 2026
+
+Research reconstructs proposed changes from the owner’s attached thread. Local recaps, single-pack arithmetic and specification questions can work within a zero case allowance. The public checkpoint also considers UAE-wide discovery pages for supported local requests. It retains the confirmed area and labels wider coverage as unconfirmed. If a priced AI response would exceed the settled allowance, a local note offers review before any dispatch. Focused checks exercised changes to quantities, dates, measurements and cities, exact source references and unchanged commercial controls. Ambiguous edits and unsupported offer terms still need confirmation. These checks do not establish general language accuracy, supplier suitability or release readiness.
+
+Three fresh Research conversations on 15 December retained revised requirements after reload. Each reused four current public pages automatically. The 12 document identities, original check times and content hashes matched the pre-test inventory. All 16 follow-ups stayed local, including one allowance notice. Three opening AI calls succeeded with unreported cost. Case limits stayed unchanged. The checked pages left some product terms and service coverage open.
+
 ## Saved public pages in repeat requests · 14 December 2026
 
 The three-conversation retest kept the two purchasing conversations and the separate pasted quote discussion intact. Repeat discovery avoided previously covered domains. The answers omitted selected public evidence when the fresh check returned different pages or failed. Research now projects the eligible saved pages separately in chat and Sources. Partial excerpts remain unqualified. Explicit requests can include those pages in a follow-up while ordinary replies retain their previous evidence. No change to the shared model, search budget, source admission or purchase authority.

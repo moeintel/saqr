@@ -16,6 +16,12 @@ MODES={'all':('saved_case','internal_directory','public_index'),
        'private':('internal_directory',)}
 
 
+def discovery_areas(area):
+    """The approved city remains the search target. Country pages are context only."""
+    from saqr.workflows.research_chat import AREAS
+    return (area, 'UAE') if area in AREAS and area != 'UAE' else (area,)
+
+
 def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
     from saqr.model_service.embeddings import EncoderUnavailable
     from saqr.workflows.research_requirements import RequirementScreen, enabled, current
@@ -74,8 +80,9 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
                 elif pool=='internal_directory':
                     inventories[pool]=directory.research_inventory(case_id=case_id,fixture=case['data_label']=='development_fixture',meaningful_leads=True,**scope)
                 elif not pilot_match and discovered_scope:
-                    hits = flow.search.index.inventory(category='Public supplier discovery',
-                                                       area=state['location'], language=case['language']) if topic_terms else []
+                    hits = [hit for area in discovery_areas(state['location'])
+                            for hit in flow.search.index.inventory(category='Public supplier discovery',
+                                                                   area=area, language=case['language'])] if topic_terms else []
                     from saqr.workflows.case_web_sources import _covers_discovery_terms
                     relevant = [hit for hit in hits if any(_covers_discovery_terms(hit['text'], group) for group in term_groups)]
                     for category, ids in reviewed.items():
@@ -106,10 +113,14 @@ def search(flow,case_id,state,query,*,exploratory=False,reranking_work=None):
                     for category, ids in categories.items():
                         # The public inventory has already passed the complete item coverage check.
                         terms = discovery_words(group) if category == 'Public supplier discovery' else group
-                        found = flow.search.index.search(' '.join(terms), category=category,
-                            area=state['location'], language=case['language'], limit=quota-len(item_hits),
-                            ids=sorted(set(ids) & eligible_ids))
-                        item_hits.update((hit['id'],hit) for hit in found)
+                        areas = discovery_areas(state['location']) if category == 'Public supplier discovery' else (state['location'],)
+                        for area in areas:
+                            found = flow.search.index.search(' '.join(terms), category=category,
+                                area=area, language=case['language'], limit=quota-len(item_hits),
+                                ids=sorted(set(ids) & eligible_ids))
+                            item_hits.update((hit['id'],hit) for hit in found)
+                            if len(item_hits) >= quota:
+                                break
                         if len(item_hits) >= quota:
                             break
                     hits_by_id.update(item_hits)
