@@ -1,0 +1,24 @@
+{
+  "data": "10 authored, exposed photography queries/documents; five separate authored quotation examples. Original labels retained.",
+  "retrieval": [
+    "Hybrid found the original relevant document in the first three for 8/10 queries versus 6/10 for BM25.",
+    "TinyBERT placed the original relevant document first for all 10 queries; this is not perfect precision of the whole returned list.",
+    "The larger MiniLM reranker missed the original top-three reference only for query-3 (prize-giving evening): awards was fourth.",
+    "Hybrid still missed query-3 and query-4 at rank 3 and worsened the wedding reference from first to second.",
+    "The original query-1/exhibition negative was disputed before execution. Larger MiniLM ranks exhibition second; no alternative relevance scores are computed.",
+    "TinyBERT query-1 ranks video second despite the source explicitly excluding still photography. Top-one/reference metrics do not establish safe supplier recommendations."
+  ],
+  "baseline_limit": "The reused offline FTS5 query rule retains function words and has no stemming. In query-1 and query-2, the lexical result product shares the token for; these toy lexical misses can overstate neural benefit. This baseline is the existing offline harness rule, not a validation of every native retrieval stage. No after-result tuning was performed.",
+  "quotation": [
+    "Direct rules match 16/20 original field labels; constrained rules match 19/20.",
+    "The AI audit flags three unsupported delivery zeros and one historic price as current in direct output, plus one omitted explicit freight amount in constrained output.",
+    "Both methods match the disputed e4 minimum-order reference of 500. The source ties 500 units to ten-day delivery, so raw field accuracy alone does not establish correct condition scope."
+  ],
+  "limits": [
+    "Synthetic exposed development fixtures; non-independent and unblinded AI review; no confidence-based generalization.",
+    "One positive reference per retrieval query and all ten documents supplied to each reranker. No market coverage, large-corpus or target-host claim.",
+    "Single batch elapsed time is not p95 latency or a cold-system benchmark.",
+    "Quotation comparison uses existing rules, not K2 or same-model constrained generation.",
+    "The original R6 independent study and all existing release/permission gates remain open."
+  ]
+}

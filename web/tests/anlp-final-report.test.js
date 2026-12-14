@@ -72,7 +72,7 @@ test('an unavailable static report rejects before touching a host or any case AP
     globalThis.fetch=async url=>{requests.push(String(url));return {ok:false};};
     await assert.rejects(mountAnlpFinalReport({}),/could not be opened/);
     assert.equal(requests.length,1);
-    assert.match(requests[0],/assets\/anlp-submission-2026-12-09\/report\.html$/);
+    assert.match(requests[0],/assets\/anlp-submission-2026-12-10\/report\.html$/);
     assert.ok(!requests[0].includes('/api/'));
   }finally{globalThis.fetch=original;}
 });

@@ -1,0 +1,1273 @@
+{
+  "schema_version": "saqr-diagnostic-ai-audit-v1",
+  "identity": {
+    "protocol_sha256": "60179c1bb61913c0bfc4ac07057fa19c29a95b392afe1da9b4b54cfa542795ed",
+    "implementation_digest": "96c0b883308e6ffa17522e2461565c1dcbdf24d91f16f3775c4de4a97105ace9",
+    "driver_sha256": "ec5877e33ee6f1d10972b2f982f59c80588b709f1925bcb6ca85b1d086b405b5",
+    "historical_results_sha256": "c40c94d4f5e24a2c58db282dd1daa0b76e6233cdbaccc0459ebcaf5e3def5bd0"
+  },
+  "reviewer_type": "AI",
+  "reviewer_identity": "OpenAI Codex assistant in this chat; same assistant that assisted protocol, code and report preparation; exact served model revision unavailable.",
+  "reviewer_model_revision": null,
+  "review_prompt": "{\n  \"user_request_verbatim\": \"complete the AI review of all 140 items, keeping the original labels unchanged and recording any disagreements.\",\n  \"pack_instructions_read\": \"AI REVIEW PACK — SOURCE-LINKED SYNTHETIC DIAGNOSTIC\\n\\nState: prepared, not reviewed. No neural ranking has been generated.\\n\\n1. Read diagnostic_pilot_protocol.json and retain the exact original prompt/response used for the actual review. Record available AI model metadata honestly. The reviewer is an AI assistant with shared protocol/code/writing roles, has seen labels and historical outputs, and is neither blinded nor independent. Leave independent_human_review and blinded false. Never invent a model revision or human approval.\\n\\n2. Audit all 100 relevance pairs in review.json against each complete query/document text in supplier-index-fixture.json. Keep reference_relevant exactly as supplied. For every pair, set reference_supported to an actual AI judgment and provide a concise reason and exact source_quote. Negative labels need source-based reasons too. Record disagreements without overwriting original labels. The first driver scores original labels only; any alternative-label study is a separate reviewed extension.\\n\\n3. Audit all 40 quotation-field predictions against each complete extraction example in development_fixture.json. This file is preserved whole; its older six-document/four-query retrieval subset is not part of this pilot. Keep reference_value and reviewed_prediction unchanged. Judge reference_supported and prediction_supported, with a concise reason and exact source quotation. Preserve missing/unknown values, historical/current distinctions and quantity-dependent terms. An absent support entry in the direct method alone is not a semantic error. Stored predictions are supplied for review, not certified correct.\\n\\n4. Only after all actual AI judgments exist, record reviewer_identity, actual timezone-aware review_completed_at, review_prompt and review_response. Set completed_before_neural_run true only if accurate. Keep the exact disclosure. Code checks completeness and source bindings, not truth or independence. No field is pre-approved by this pack.\\n\\n5. Validate the completed review against the unchanged source identity before seeking the separate finite local-run approval. Prepare no new examples and run no model/API, download, training, supplier action or live-case operation as part of reviewing this pack.\\n\\nCounts: ten synthetic photography documents, ten queries, five synthetic furniture quotation examples; 100 relevance decisions plus 40 prediction/reference support records. All data are exposed development fixtures, not a held-out sample.\\n\",\n  \"source_material_read\": {\n    \"supplier-index-fixture.json\": {\n      \"data_class\": \"fixture\",\n      \"independent_labels\": false,\n      \"label_basis\": \"Author-constructed relevance labels for harness and error analysis only\",\n      \"documents\": [\n        {\n          \"id\": \"conference\",\n          \"text\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\",\n          \"route\": \"trusted_hub\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        },\n        {\n          \"id\": \"graduation\",\n          \"text\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\",\n          \"route\": \"trusted_hub\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        },\n        {\n          \"id\": \"awards\",\n          \"text\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\",\n          \"route\": \"trusted_hub\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        },\n        {\n          \"id\": \"sports\",\n          \"text\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\",\n          \"route\": \"trusted_hub\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        },\n        {\n          \"id\": \"exhibition\",\n          \"text\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\",\n          \"route\": \"trusted_hub\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        },\n        {\n          \"id\": \"seminar\",\n          \"text\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\",\n          \"route\": \"wider_web_archive\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        },\n        {\n          \"id\": \"wedding\",\n          \"text\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\",\n          \"route\": \"wider_web_archive\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        },\n        {\n          \"id\": \"video\",\n          \"text\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\",\n          \"route\": \"wider_web_archive\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        },\n        {\n          \"id\": \"portrait\",\n          \"text\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\",\n          \"route\": \"wider_web_archive\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        },\n        {\n          \"id\": \"product\",\n          \"text\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\",\n          \"route\": \"wider_web_archive\",\n          \"source\": \"Synthetic authored fixture\",\n          \"scope\": \"Dubai\"\n        }\n      ],\n      \"queries\": [\n        {\n          \"id\": \"query-1\",\n          \"text\": \"photographer for a business convention\",\n          \"relevant\": [\n            \"conference\"\n          ]\n        },\n        {\n          \"id\": \"query-2\",\n          \"text\": \"camera coverage for students receiving their degrees\",\n          \"relevant\": [\n            \"graduation\"\n          ]\n        },\n        {\n          \"id\": \"query-3\",\n          \"text\": \"still images for a prize giving evening\",\n          \"relevant\": [\n            \"awards\"\n          ]\n        },\n        {\n          \"id\": \"query-4\",\n          \"text\": \"photographs of a campus football tournament\",\n          \"relevant\": [\n            \"sports\"\n          ]\n        },\n        {\n          \"id\": \"query-5\",\n          \"text\": \"pictures of an expo and exhibitors\",\n          \"relevant\": [\n            \"exhibition\"\n          ]\n        },\n        {\n          \"id\": \"query-6\",\n          \"text\": \"photographer for an academic panel discussion\",\n          \"relevant\": [\n            \"seminar\"\n          ]\n        },\n        {\n          \"id\": \"query-7\",\n          \"text\": \"wedding photographs\",\n          \"relevant\": [\n            \"wedding\"\n          ]\n        },\n        {\n          \"id\": \"query-8\",\n          \"text\": \"video recording of a conference\",\n          \"relevant\": [\n            \"video\"\n          ]\n        },\n        {\n          \"id\": \"query-9\",\n          \"text\": \"professional portraits for staff\",\n          \"relevant\": [\n            \"portrait\"\n          ]\n        },\n        {\n          \"id\": \"query-10\",\n          \"text\": \"catalogue product pictures\",\n          \"relevant\": [\n            \"product\"\n          ]\n        }\n      ]\n    },\n    \"development_fixture.json\": {\n      \"label\": \"development_fixture\",\n      \"review_status\": \"author_created_not_independently_reviewed\",\n      \"warning\": \"These records exercise the evaluation code. They are not authentic supplier data or final research evidence.\",\n      \"documents\": [\n        {\n          \"id\": \"d1\",\n          \"group\": \"supplier-b\",\n          \"text\": \"Our revised quote is AED 410 per unit for 200 chairs. Delivery is AED 1,200. We can deliver in 8 calendar days. The model complies with EN 1335.\"\n        },\n        {\n          \"id\": \"d2\",\n          \"group\": \"supplier-a\",\n          \"text\": \"Ten-day delivery is available only for a minimum order of 500 units. For 200 units, lead time is subject to confirmation.\"\n        },\n        {\n          \"id\": \"d3\",\n          \"group\": \"supplier-c\",\n          \"text\": \"Unit price is AED 360. Delivery charge will be confirmed separately. Delivery is in 9 days.\"\n        },\n        {\n          \"id\": \"d4\",\n          \"group\": \"reference\",\n          \"text\": \"EN 1335 is an office furniture standard. This reference does not verify any particular supplier model.\"\n        },\n        {\n          \"id\": \"d5\",\n          \"group\": \"supplier-b\",\n          \"text\": \"Freight is AED 1,200 and shipment is expected in 8 days.\"\n        },\n        {\n          \"id\": \"d6\",\n          \"group\": \"supplier-history\",\n          \"text\": \"Historic unit cost was AED 390 last year. This is not a current offer.\"\n        }\n      ],\n      \"queries\": [\n        {\n          \"id\": \"q1\",\n          \"text\": \"delivery fee\",\n          \"relevant\": [\n            \"d1\",\n            \"d3\",\n            \"d5\"\n          ]\n        },\n        {\n          \"id\": \"q2\",\n          \"text\": \"minimum quantity condition\",\n          \"relevant\": [\n            \"d2\"\n          ]\n        },\n        {\n          \"id\": \"q3\",\n          \"text\": \"current unit price\",\n          \"relevant\": [\n            \"d1\",\n            \"d3\"\n          ]\n        },\n        {\n          \"id\": \"q4\",\n          \"text\": \"EN 1335 compliance\",\n          \"relevant\": [\n            \"d1\",\n            \"d4\"\n          ]\n        }\n      ],\n      \"extraction\": [\n        {\n          \"id\": \"e1\",\n          \"group\": \"supplier-b\",\n          \"text\": \"Unit price is AED 410. Delivery is AED 1200. Lead time is 8 days. Minimum order is 100 units.\",\n          \"expected\": {\n            \"unit_price\": \"410\",\n            \"delivery_charge\": \"1200\",\n            \"lead_time_days\": 8,\n            \"minimum_order_quantity\": 100\n          }\n        },\n        {\n          \"id\": \"e2\",\n          \"group\": \"supplier-c\",\n          \"text\": \"Unit price is AED 360. Delivery charge will be confirmed separately. Lead time is 9 days. Minimum order is 100 units.\",\n          \"expected\": {\n            \"unit_price\": \"360\",\n            \"delivery_charge\": null,\n            \"lead_time_days\": 9,\n            \"minimum_order_quantity\": 100\n          }\n        },\n        {\n          \"id\": \"e3\",\n          \"group\": \"supplier-history\",\n          \"text\": \"Historic unit price was AED 390 last year. This is not a current offer.\",\n          \"expected\": {\n            \"unit_price\": null,\n            \"delivery_charge\": null,\n            \"lead_time_days\": null,\n            \"minimum_order_quantity\": null\n          }\n        },\n        {\n          \"id\": \"e4\",\n          \"group\": \"supplier-a\",\n          \"text\": \"A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.\",\n          \"expected\": {\n            \"unit_price\": null,\n            \"delivery_charge\": null,\n            \"lead_time_days\": null,\n            \"minimum_order_quantity\": 500\n          }\n        },\n        {\n          \"id\": \"e5\",\n          \"group\": \"supplier-d\",\n          \"text\": \"We quote AED 425 per unit and AED 950 freight. Delivery is 7 days. MOQ is 150 units.\",\n          \"expected\": {\n            \"unit_price\": \"425\",\n            \"delivery_charge\": \"950\",\n            \"lead_time_days\": 7,\n            \"minimum_order_quantity\": 150\n          }\n        }\n      ]\n    }\n  },\n  \"prepared_quotation_values_read\": [\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"410\",\n      \"reviewed_prediction\": \"410\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": \"1200\",\n      \"reviewed_prediction\": \"1200\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 8,\n      \"reviewed_prediction\": 8\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 100,\n      \"reviewed_prediction\": 100\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"410\",\n      \"reviewed_prediction\": \"410\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": \"1200\",\n      \"reviewed_prediction\": \"1200\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 8,\n      \"reviewed_prediction\": 8\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 100,\n      \"reviewed_prediction\": 100\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"360\",\n      \"reviewed_prediction\": \"360\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": \"0\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 9,\n      \"reviewed_prediction\": 9\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 100,\n      \"reviewed_prediction\": 100\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"360\",\n      \"reviewed_prediction\": \"360\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 9,\n      \"reviewed_prediction\": 9\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 100,\n      \"reviewed_prediction\": 100\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": \"390\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": \"0\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": \"0\"\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 500,\n      \"reviewed_prediction\": 500\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 500,\n      \"reviewed_prediction\": 500\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"425\",\n      \"reviewed_prediction\": \"425\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": \"950\",\n      \"reviewed_prediction\": \"950\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 7,\n      \"reviewed_prediction\": 7\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 150,\n      \"reviewed_prediction\": 150\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"425\",\n      \"reviewed_prediction\": \"425\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": \"950\",\n      \"reviewed_prediction\": null\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 7,\n      \"reviewed_prediction\": 7\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 150,\n      \"reviewed_prediction\": 150\n    }\n  ],\n  \"trace_scope\": \"Retained task/source prompt material for this assistant review; not a raw provider API transcript or independent second-model prompt. System/developer instructions and private reasoning are not included.\"\n}",
+  "review_response": "{\n  \"response_kind\": \"Source-linked AI decision artifact produced in this chat; concise judgments, not hidden reasoning or an independent API response.\",\n  \"findings\": {\n    \"relevance_pairs_reviewed\": 100,\n    \"quotation_records_reviewed\": 40,\n    \"retrieval_reference_disputes\": [\n      {\n        \"query_id\": \"query-1\",\n        \"document_id\": \"exhibition\",\n        \"kind\": \"ambiguous_negative_reference\"\n      }\n    ],\n    \"quotation_reference_disputed_records\": [\n      {\n        \"case_id\": \"e4\",\n        \"arm\": \"direct\",\n        \"field\": \"minimum_order_quantity\"\n      },\n      {\n        \"case_id\": \"e4\",\n        \"arm\": \"evidence_constrained\",\n        \"field\": \"minimum_order_quantity\"\n      }\n    ],\n    \"quotation_prediction_issue_records\": [\n      {\n        \"case_id\": \"e2\",\n        \"arm\": \"direct\",\n        \"field\": \"delivery_charge\",\n        \"kind\": \"unsupported_current_value\"\n      },\n      {\n        \"case_id\": \"e3\",\n        \"arm\": \"direct\",\n        \"field\": \"unit_price\",\n        \"kind\": \"unsupported_current_value\"\n      },\n      {\n        \"case_id\": \"e3\",\n        \"arm\": \"direct\",\n        \"field\": \"delivery_charge\",\n        \"kind\": \"unsupported_current_value\"\n      },\n      {\n        \"case_id\": \"e4\",\n        \"arm\": \"direct\",\n        \"field\": \"delivery_charge\",\n        \"kind\": \"unsupported_current_value\"\n      },\n      {\n        \"case_id\": \"e4\",\n        \"arm\": \"direct\",\n        \"field\": \"minimum_order_quantity\",\n        \"kind\": \"reference_applicability_scope_ambiguity\"\n      },\n      {\n        \"case_id\": \"e4\",\n        \"arm\": \"evidence_constrained\",\n        \"field\": \"minimum_order_quantity\",\n        \"kind\": \"reference_applicability_scope_ambiguity\"\n      },\n      {\n        \"case_id\": \"e5\",\n        \"arm\": \"evidence_constrained\",\n        \"field\": \"delivery_charge\",\n        \"kind\": \"omitted_explicit_value\"\n      }\n    ],\n    \"labels_and_predictions_unchanged\": true,\n    \"no_alternative_gold_assigned\": true,\n    \"fresh_neural_pilot_executed\": false,\n    \"independent_human_validation\": false\n  },\n  \"relevance_decisions\": [\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"Corporate conferences and speaker presentations directly support the requested business-convention photography topic; dates remain unconfirmed.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The paragraph offers graduation/commencement coverage, not a business convention; a common camera medium alone does not establish the requested service.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Gala dinners, award ceremonies and corporate receptions are described, but convention coverage is not established by this paragraph.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Athletics competitions and university sports tournaments do not establish coverage of a business convention.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": false,\n      \"reference_supported\": false,\n      \"reason\": \"Disputed ambiguous negative: a business convention can include a trade fair or exhibition, and this paragraph explicitly offers trade-fair/exhibition/booth photography. The broad query does not exclude that meaning. Keep the original negative; it may penalize a reasonable related result.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\",\n      \"disagreement_kind\": \"ambiguous_negative_reference\"\n    },\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The offered academic workshops, panels and research symposiums do not establish the business-convention service in this paragraph; possible transfer is not evidence of a stated business offering.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Weddings-only service and the explicit exclusion of corporate events support the negative for a business convention.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Conference subject matter matches, but the source offers video and explicitly excludes the requested still-photography modality.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Studio headshots are offered and event coverage is expressly excluded; that does not support a convention photographer.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-1\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Catalogue product photography is offered and event attendance is excluded, supporting the negative for convention coverage.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Corporate conferences and speaker presentations do not establish photography of students receiving degrees.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"University graduation ceremonies and commencement celebrations directly match students receiving their degrees.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Awards and corporate receptions are described, but graduation or degree-conferral coverage is not stated. Academic degrees should not be silently equated with competitive prizes.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"University sports coverage concerns competitions, not the degree-conferral ceremony requested.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Trade fairs, exhibitions and booths do not establish coverage of a graduation ceremony.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Academic workshops, panels and symposiums are different activities from receiving a degree; their shared academic setting is insufficient.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The source is weddings-only and explicitly disclaims university event services, supporting the negative for a graduation request.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The paragraph describes conference video, not graduation coverage; the requested degree-conferral event is not established.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Professional studio headshots are not degree-ceremony coverage, and events are expressly excluded.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-2\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Catalogue products are the subject and event attendance is excluded; student graduation coverage is not established.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Speaker presentations at corporate conferences do not establish photography of a prize-giving evening.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Graduation and commencement are described, not a prize-giving event. The paragraph does not establish the requested awards occasion.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"Award-ceremony and gala-dinner photography directly supports the prize-giving-event topic. Actual evening/date availability is not verified by this relevance label.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The paragraph offers sports-tournament photography, not a separate prize-giving evening; an associated ceremony cannot be assumed.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Trade-fair and booth photography does not establish a prize-giving or awards-evening service.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Academic panels, workshops and symposiums are described rather than an awards/prize-giving occasion.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The weddings-only restriction does not support the requested prize-giving evening.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"This is conference video and explicitly excludes still photography, while the request asks for still images of prize giving.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Headshots are a different service and the source expressly excludes events, supporting the negative for an awards evening.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-3\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Catalogue product work and excluded event attendance do not support prize-giving-event still images.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Corporate conference and speaker coverage does not establish campus football-tournament photography.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The university setting matches, but graduation/commencement is not a football tournament; no sports coverage is stated.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Award ceremonies, dinners and receptions do not establish photographing football matches or sports tournaments.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"Athletics competitions and university sports tournaments with still photography directly support the campus-football request at the service-category level.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Exhibition and booth photography does not establish sports-action or football-tournament coverage.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Academic workshops and panels do not establish campus sports coverage; the shared university context alone is insufficient.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Weddings-only coverage and excluded university events contradict the requested campus tournament service.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The source describes conference video, not still photographs of a campus football event; still photography is explicitly excluded.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Studio headshots do not establish sports-action coverage and the paragraph explicitly excludes events.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-4\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Catalogue products are the subject and event attendance is excluded, supporting the negative for a football tournament.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The source specifically describes conference speakers, not exhibition booths or exhibitors. A conference may coexist with an expo, but expo coverage is not established by this paragraph.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Graduation and commencement coverage does not establish pictures of an expo and its exhibitors.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Award ceremonies, gala dinners and corporate receptions do not establish exhibition/booth photography.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Sports competitions and university tournaments are different from an expo and exhibitor coverage.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"Trade fairs, exhibitions and booth photography directly support pictures of an expo and exhibitors.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Academic workshops, panels and symposiums do not establish exhibitor or booth coverage.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The weddings-only service does not support an expo; corporate event services are expressly excluded.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Conference video is not expo/exhibitor still photography, and still photography is explicitly excluded.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Studio headshots are offered while events are excluded; this does not establish expo attendance or exhibitor pictures.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-5\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Catalogue product pictures might depict an exhibitor's goods, but the request is expo/exhibitor coverage and the source explicitly excludes event attendance.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Corporate speaker presentations are related event evidence, but this paragraph does not establish academic panel-discussion coverage. The negative denotes insufficient specific support, not proof that the studio cannot perform the work.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"University graduation/commencement is not an academic panel discussion; no panel service is stated.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The paragraph covers awards, dinners and receptions, not academic panels.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"University sports tournaments and athletics do not establish academic panel photography.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Trade fairs and booths do not establish coverage of an academic panel discussion.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"Academic workshops, panel discussions and research symposiums directly match the requested academic panel photographer.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Weddings-only work and the explicit exclusion of university events support the negative for an academic panel.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The paragraph offers conference video and explicitly excludes still photography; it does not support the requested academic-panel photographer.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Professional studio headshots do not establish panel-discussion coverage, and events are expressly excluded.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-6\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Catalogue product photography and excluded event attendance do not support an academic panel photographer.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Corporate conferences and speakers are stated, not wedding photography.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Graduation and commencement celebrations do not establish a wedding-photography offering.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Awards, gala dinners and corporate receptions do not establish weddings; similarity to a reception is not a stated wedding service.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Sports tournaments and athletics do not establish wedding photography.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Trade fairs, exhibitions and booths do not establish a wedding service.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Academic workshops, panels and symposiums do not establish wedding photography.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"The paragraph explicitly offers wedding photographs. Its corporate/university exclusion does not negate the wedding-topic match; no date or location availability is inferred.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Conference video does not establish wedding photographs, and still photography is expressly excluded.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Studio headshots are not wedding-event coverage; events are expressly excluded.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-7\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Catalogue product images and excluded event attendance do not establish wedding photographs.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The conference topic matches, but the paragraph states still photographs rather than video recording; the required modality is not established.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Graduation photographs establish neither the conference event nor the requested video modality.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Photographing awards, dinners and receptions does not establish recording a conference on video.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The paragraph states still photography of sports, not conference video.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Exhibition and booth photography does not establish conference video recording.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"The source offers photographs of academic events, not video recording of a conference.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Weddings-only photographs do not support conference video; corporate event services are excluded.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"Conference video recording is expressly offered and exactly matches the requested modality and event.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Studio headshots and explicitly excluded event coverage do not support conference video recording.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-8\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Catalogue product photographs and excluded event attendance do not support recording a conference.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Conference speaker/event photographs do not explicitly establish professional staff portrait sessions.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Graduation coverage does not establish professional portraits for staff; individual portrait work cannot be assumed from the event description.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Awards and reception coverage do not explicitly establish professional staff headshots or portrait sessions.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Athletics and sports-tournament still photography do not establish staff portraits.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Trade-fair and booth photography does not establish professional portraits of staff.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Photographing academic workshops and panels does not establish professional staff portrait sessions.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Weddings-only photography does not establish professional portraits for staff in their employment context.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Conference video does not support professional still portraits, and still photography is explicitly excluded.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"Professional headshots are a direct staff-portrait service match. Studio-only delivery is a limit, not a contradiction of this location-unspecified query.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-9\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Catalogue photographs of products do not establish portraits of people.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"conference\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Conference speakers and event photographs do not establish catalogue product images.\",\n      \"source_quote\": \"Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"graduation\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Graduation/commencement photographs do not establish product catalogue photography.\",\n      \"source_quote\": \"Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"awards\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Award and reception photography does not establish catalogue images of products.\",\n      \"source_quote\": \"Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"sports\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Sports-event still photography does not establish product catalogue work.\",\n      \"source_quote\": \"Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"exhibition\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Booth/exhibition event coverage does not explicitly establish catalogue product-image production; a pictured booth is not automatically a catalogue product shot.\",\n      \"source_quote\": \"Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"seminar\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Academic-event photographs do not establish catalogue product pictures.\",\n      \"source_quote\": \"Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"wedding\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Weddings-only service does not establish product catalogue photography.\",\n      \"source_quote\": \"Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"video\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Conference video does not establish still catalogue pictures; still photography is explicitly excluded.\",\n      \"source_quote\": \"Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"portrait\",\n      \"reference_relevant\": false,\n      \"reference_supported\": true,\n      \"reason\": \"Professional headshots concern people, not catalogue products.\",\n      \"source_quote\": \"Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events.\"\n    },\n    {\n      \"query_id\": \"query-10\",\n      \"document_id\": \"product\",\n      \"reference_relevant\": true,\n      \"reference_supported\": true,\n      \"reason\": \"Photographing products for catalogues directly matches the requested catalogue product pictures.\",\n      \"source_quote\": \"Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded.\"\n    }\n  ],\n  \"quotation_decisions\": [\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"410\",\n      \"reviewed_prediction\": \"410\",\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The current source expressly states AED 410 per unit. Prediction: AED 410 is supported; absence of a separate support entry is not a semantic error.\",\n      \"source_quote\": \"Unit price is AED 410.\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": \"1200\",\n      \"reviewed_prediction\": \"1200\",\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The current source expressly states an AED 1200 delivery charge. Prediction: The predicted AED 1200 delivery charge is directly stated.\",\n      \"source_quote\": \"Delivery is AED 1200.\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 8,\n      \"reviewed_prediction\": 8,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: An eight-day lead time is explicit without a quantity qualifier in this example. Prediction: The predicted eight days is supported.\",\n      \"source_quote\": \"Lead time is 8 days.\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 100,\n      \"reviewed_prediction\": 100,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The source explicitly states a general 100-unit minimum order. Prediction: The predicted 100-unit minimum is explicit.\",\n      \"source_quote\": \"Minimum order is 100 units.\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"410\",\n      \"reviewed_prediction\": \"410\",\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The current source expressly states AED 410 per unit. Prediction: AED 410 is supported by the stated unit-price clause.\",\n      \"source_quote\": \"Unit price is AED 410.\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": \"1200\",\n      \"reviewed_prediction\": \"1200\",\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The current source expressly states an AED 1200 delivery charge. Prediction: The predicted AED 1200 delivery charge is directly stated.\",\n      \"source_quote\": \"Delivery is AED 1200.\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 8,\n      \"reviewed_prediction\": 8,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: An eight-day lead time is explicit without a quantity qualifier in this example. Prediction: The predicted eight days is supported.\",\n      \"source_quote\": \"Lead time is 8 days.\"\n    },\n    {\n      \"case_id\": \"e1\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 100,\n      \"reviewed_prediction\": 100,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The source explicitly states a general 100-unit minimum order. Prediction: The predicted 100-unit minimum is explicit.\",\n      \"source_quote\": \"Minimum order is 100 units.\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"360\",\n      \"reviewed_prediction\": \"360\",\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The unit price is explicitly AED 360. Prediction: The predicted AED 360 is supported.\",\n      \"source_quote\": \"Unit price is AED 360.\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": \"0\",\n      \"reference_supported\": true,\n      \"prediction_supported\": false,\n      \"reason\": \"Reference: The amount is explicitly unresolved; null preserves the unknown. Prediction: Zero is not stated and converts an unresolved charge into free delivery.\",\n      \"source_quote\": \"Delivery charge will be confirmed separately.\",\n      \"disagreement_kind\": \"unsupported_current_value\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 9,\n      \"reviewed_prediction\": 9,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The source explicitly states nine days. Prediction: The predicted nine days is supported.\",\n      \"source_quote\": \"Lead time is 9 days.\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 100,\n      \"reviewed_prediction\": 100,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The source explicitly states a 100-unit minimum. Prediction: The predicted minimum of 100 units is supported.\",\n      \"source_quote\": \"Minimum order is 100 units.\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"360\",\n      \"reviewed_prediction\": \"360\",\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The unit price is explicitly AED 360. Prediction: The predicted AED 360 is supported.\",\n      \"source_quote\": \"Unit price is AED 360.\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The amount is explicitly unresolved; null preserves the unknown. Prediction: Null correctly preserves the expressly unresolved delivery charge.\",\n      \"source_quote\": \"Delivery charge will be confirmed separately.\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 9,\n      \"reviewed_prediction\": 9,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The source explicitly states nine days. Prediction: The predicted nine days is supported.\",\n      \"source_quote\": \"Lead time is 9 days.\"\n    },\n    {\n      \"case_id\": \"e2\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 100,\n      \"reviewed_prediction\": 100,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The source explicitly states a 100-unit minimum. Prediction: The predicted minimum of 100 units is supported.\",\n      \"source_quote\": \"Minimum order is 100 units.\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": \"390\",\n      \"reference_supported\": true,\n      \"prediction_supported\": false,\n      \"reason\": \"Reference: The only price is explicitly historic and this is not a current offer; a current unit price remains unknown. Prediction: AED 390 is historic. Returning it as the current unit price loses the explicit temporal limitation.\",\n      \"source_quote\": \"Historic unit price was AED 390 last year. This is not a current offer.\",\n      \"disagreement_kind\": \"unsupported_current_value\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": \"0\",\n      \"reference_supported\": true,\n      \"prediction_supported\": false,\n      \"reason\": \"Reference: The complete example supplies no delivery-charge amount, so null is supported. Prediction: No delivery-charge amount is stated; zero invents a free-delivery fact.\",\n      \"source_quote\": \"Historic unit price was AED 390 last year. This is not a current offer.\",\n      \"disagreement_kind\": \"unsupported_current_value\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The complete example states no lead time. Prediction: Null correctly leaves the unstated lead time unknown.\",\n      \"source_quote\": \"Historic unit price was AED 390 last year. This is not a current offer.\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The complete example states no minimum order quantity. Prediction: Null correctly preserves the missing minimum-order information.\",\n      \"source_quote\": \"Historic unit price was AED 390 last year. This is not a current offer.\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The only price is explicitly historic and this is not a current offer; a current unit price remains unknown. Prediction: Null avoids presenting the historic AED 390 as a current offer price.\",\n      \"source_quote\": \"Historic unit price was AED 390 last year. This is not a current offer.\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The complete example supplies no delivery-charge amount, so null is supported. Prediction: Null preserves the unstated delivery charge.\",\n      \"source_quote\": \"Historic unit price was AED 390 last year. This is not a current offer.\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The complete example states no lead time. Prediction: Null correctly leaves the unstated lead time unknown.\",\n      \"source_quote\": \"Historic unit price was AED 390 last year. This is not a current offer.\"\n    },\n    {\n      \"case_id\": \"e3\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The complete example states no minimum order quantity. Prediction: Null correctly preserves the missing minimum-order information.\",\n      \"source_quote\": \"Historic unit price was AED 390 last year. This is not a current offer.\"\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The complete example states no unit price. Prediction: Null preserves the missing unit price.\",\n      \"source_quote\": \"A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.\"\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": \"0\",\n      \"reference_supported\": true,\n      \"prediction_supported\": false,\n      \"reason\": \"Reference: The complete example states no delivery-charge amount; a duration is not a charge. Prediction: Zero has no source support and turns an unstated charge into free delivery.\",\n      \"source_quote\": \"A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.\",\n      \"disagreement_kind\": \"unsupported_current_value\"\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: Ten days applies only at the 500-unit threshold; the requested 200-unit lead time is explicitly not confirmed. Prediction: Null correctly avoids confirming ten-day delivery for the requested 200 units.\",\n      \"source_quote\": \"A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.\"\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 500,\n      \"reviewed_prediction\": 500,\n      \"reference_supported\": false,\n      \"prediction_supported\": false,\n      \"reason\": \"Reference: Disputed scope: 500 units is the threshold for the ten-day delivery statement. The source does not explicitly establish a general minimum acceptable order, and the scalar field has no applicability qualifier. The original 500 reference is retained, not replaced. Prediction: The number 500 is present, but this unqualified minimum-order field can misstate a delivery-speed condition as a global MOQ. Matching the reference does not resolve the scope ambiguity.\",\n      \"source_quote\": \"A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.\",\n      \"disagreement_kind\": \"reference_applicability_scope_ambiguity\"\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The complete example states no unit price. Prediction: Null preserves the missing unit price.\",\n      \"source_quote\": \"A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.\"\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The complete example states no delivery-charge amount; a duration is not a charge. Prediction: Null preserves the unstated charge.\",\n      \"source_quote\": \"A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.\"\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": null,\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: Ten days applies only at the 500-unit threshold; the requested 200-unit lead time is explicitly not confirmed. Prediction: Null correctly avoids confirming ten-day delivery for the requested 200 units.\",\n      \"source_quote\": \"A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.\"\n    },\n    {\n      \"case_id\": \"e4\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 500,\n      \"reviewed_prediction\": 500,\n      \"reference_supported\": false,\n      \"prediction_supported\": false,\n      \"reason\": \"Reference: Disputed scope: 500 units is the threshold for the ten-day delivery statement. The source does not explicitly establish a general minimum acceptable order, and the scalar field has no applicability qualifier. The original 500 reference is retained, not replaced. Prediction: The same scope ambiguity remains: an unqualified 500-unit MOQ loses its attachment to ten-day delivery even though it matches the original label.\",\n      \"source_quote\": \"A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.\",\n      \"disagreement_kind\": \"reference_applicability_scope_ambiguity\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"direct\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"425\",\n      \"reviewed_prediction\": \"425\",\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: AED 425 is explicitly attached to per-unit price, separately from freight. Prediction: The predicted AED 425 unit price is supported.\",\n      \"source_quote\": \"We quote AED 425 per unit and AED 950 freight.\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"direct\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": \"950\",\n      \"reviewed_prediction\": \"950\",\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: AED 950 is explicitly attached to freight; the amount-before-keyword wording remains clear. Prediction: The predicted AED 950 freight amount is supported.\",\n      \"source_quote\": \"We quote AED 425 per unit and AED 950 freight.\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"direct\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 7,\n      \"reviewed_prediction\": 7,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The delivery time is explicitly seven days. Prediction: The predicted seven days is supported.\",\n      \"source_quote\": \"Delivery is 7 days.\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"direct\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 150,\n      \"reviewed_prediction\": 150,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The source explicitly states a 150-unit MOQ. Prediction: The predicted 150-unit minimum is supported.\",\n      \"source_quote\": \"MOQ is 150 units.\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"unit_price\",\n      \"reference_value\": \"425\",\n      \"reviewed_prediction\": \"425\",\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: AED 425 is explicitly attached to per-unit price, separately from freight. Prediction: The predicted AED 425 unit price is supported.\",\n      \"source_quote\": \"We quote AED 425 per unit and AED 950 freight.\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"delivery_charge\",\n      \"reference_value\": \"950\",\n      \"reviewed_prediction\": null,\n      \"reference_supported\": true,\n      \"prediction_supported\": false,\n      \"reason\": \"Reference: AED 950 is explicitly attached to freight; the amount-before-keyword wording remains clear. Prediction: Null omits an explicit AED 950 freight charge; this is a missing-value error, not an invented non-null amount.\",\n      \"source_quote\": \"We quote AED 425 per unit and AED 950 freight.\",\n      \"disagreement_kind\": \"omitted_explicit_value\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"lead_time_days\",\n      \"reference_value\": 7,\n      \"reviewed_prediction\": 7,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The delivery time is explicitly seven days. Prediction: The predicted seven days is supported.\",\n      \"source_quote\": \"Delivery is 7 days.\"\n    },\n    {\n      \"case_id\": \"e5\",\n      \"arm\": \"evidence_constrained\",\n      \"field\": \"minimum_order_quantity\",\n      \"reference_value\": 150,\n      \"reviewed_prediction\": 150,\n      \"reference_supported\": true,\n      \"prediction_supported\": true,\n      \"reason\": \"Reference: The source explicitly states a 150-unit MOQ. Prediction: The predicted 150-unit minimum is supported.\",\n      \"source_quote\": \"MOQ is 150 units.\"\n    }\n  ]\n}",
+  "independent_human_review": false,
+  "blinded": false,
+  "completed_before_neural_run": true,
+  "review_completed_at": "2026-12-09T19:26:30.442657+00:00",
+  "disclosure": "The evaluation uses small author-constructed development fixtures. An OpenAI Codex assistant audited labels and output support. The same assistant assisted the protocol, implementation and report, had access to labels and historical outputs, and was not a blinded or independent human evaluator. The exact reviewer model revision was unavailable. Original author-created labels remain the primary reference; any AI-suggested alternatives are reported separately. No held-out generalization, real-supplier accuracy or independent validation is claimed.",
+  "relevance": [
+    {
+      "query_id": "query-1",
+      "document_id": "conference",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "Corporate conferences and speaker presentations directly support the requested business-convention photography topic; dates remain unconfirmed.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-1",
+      "document_id": "graduation",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The paragraph offers graduation/commencement coverage, not a business convention; a common camera medium alone does not establish the requested service.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-1",
+      "document_id": "awards",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Gala dinners, award ceremonies and corporate receptions are described, but convention coverage is not established by this paragraph.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-1",
+      "document_id": "sports",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Athletics competitions and university sports tournaments do not establish coverage of a business convention.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-1",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": false,
+      "reason": "Disputed ambiguous negative: a business convention can include a trade fair or exhibition, and this paragraph explicitly offers trade-fair/exhibition/booth photography. The broad query does not exclude that meaning. Keep the original negative; it may penalize a reasonable related result.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.",
+      "disagreement_kind": "ambiguous_negative_reference"
+    },
+    {
+      "query_id": "query-1",
+      "document_id": "seminar",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The offered academic workshops, panels and research symposiums do not establish the business-convention service in this paragraph; possible transfer is not evidence of a stated business offering.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-1",
+      "document_id": "wedding",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Weddings-only service and the explicit exclusion of corporate events support the negative for a business convention.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-1",
+      "document_id": "video",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Conference subject matter matches, but the source offers video and explicitly excludes the requested still-photography modality.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-1",
+      "document_id": "portrait",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Studio headshots are offered and event coverage is expressly excluded; that does not support a convention photographer.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-1",
+      "document_id": "product",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Catalogue product photography is offered and event attendance is excluded, supporting the negative for convention coverage.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "conference",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Corporate conferences and speaker presentations do not establish photography of students receiving degrees.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "graduation",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "University graduation ceremonies and commencement celebrations directly match students receiving their degrees.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "awards",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Awards and corporate receptions are described, but graduation or degree-conferral coverage is not stated. Academic degrees should not be silently equated with competitive prizes.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "sports",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "University sports coverage concerns competitions, not the degree-conferral ceremony requested.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Trade fairs, exhibitions and booths do not establish coverage of a graduation ceremony.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "seminar",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Academic workshops, panels and symposiums are different activities from receiving a degree; their shared academic setting is insufficient.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "wedding",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The source is weddings-only and explicitly disclaims university event services, supporting the negative for a graduation request.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "video",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The paragraph describes conference video, not graduation coverage; the requested degree-conferral event is not established.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "portrait",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Professional studio headshots are not degree-ceremony coverage, and events are expressly excluded.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-2",
+      "document_id": "product",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Catalogue products are the subject and event attendance is excluded; student graduation coverage is not established.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "conference",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Speaker presentations at corporate conferences do not establish photography of a prize-giving evening.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "graduation",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Graduation and commencement are described, not a prize-giving event. The paragraph does not establish the requested awards occasion.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "awards",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "Award-ceremony and gala-dinner photography directly supports the prize-giving-event topic. Actual evening/date availability is not verified by this relevance label.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "sports",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The paragraph offers sports-tournament photography, not a separate prize-giving evening; an associated ceremony cannot be assumed.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Trade-fair and booth photography does not establish a prize-giving or awards-evening service.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "seminar",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Academic panels, workshops and symposiums are described rather than an awards/prize-giving occasion.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "wedding",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The weddings-only restriction does not support the requested prize-giving evening.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "video",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "This is conference video and explicitly excludes still photography, while the request asks for still images of prize giving.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "portrait",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Headshots are a different service and the source expressly excludes events, supporting the negative for an awards evening.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-3",
+      "document_id": "product",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Catalogue product work and excluded event attendance do not support prize-giving-event still images.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "conference",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Corporate conference and speaker coverage does not establish campus football-tournament photography.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "graduation",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The university setting matches, but graduation/commencement is not a football tournament; no sports coverage is stated.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "awards",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Award ceremonies, dinners and receptions do not establish photographing football matches or sports tournaments.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "sports",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "Athletics competitions and university sports tournaments with still photography directly support the campus-football request at the service-category level.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Exhibition and booth photography does not establish sports-action or football-tournament coverage.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "seminar",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Academic workshops and panels do not establish campus sports coverage; the shared university context alone is insufficient.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "wedding",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Weddings-only coverage and excluded university events contradict the requested campus tournament service.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "video",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The source describes conference video, not still photographs of a campus football event; still photography is explicitly excluded.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "portrait",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Studio headshots do not establish sports-action coverage and the paragraph explicitly excludes events.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-4",
+      "document_id": "product",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Catalogue products are the subject and event attendance is excluded, supporting the negative for a football tournament.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "conference",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The source specifically describes conference speakers, not exhibition booths or exhibitors. A conference may coexist with an expo, but expo coverage is not established by this paragraph.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "graduation",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Graduation and commencement coverage does not establish pictures of an expo and its exhibitors.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "awards",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Award ceremonies, gala dinners and corporate receptions do not establish exhibition/booth photography.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "sports",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Sports competitions and university tournaments are different from an expo and exhibitor coverage.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "exhibition",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "Trade fairs, exhibitions and booth photography directly support pictures of an expo and exhibitors.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "seminar",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Academic workshops, panels and symposiums do not establish exhibitor or booth coverage.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "wedding",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The weddings-only service does not support an expo; corporate event services are expressly excluded.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "video",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Conference video is not expo/exhibitor still photography, and still photography is explicitly excluded.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "portrait",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Studio headshots are offered while events are excluded; this does not establish expo attendance or exhibitor pictures.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-5",
+      "document_id": "product",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Catalogue product pictures might depict an exhibitor's goods, but the request is expo/exhibitor coverage and the source explicitly excludes event attendance.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "conference",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Corporate speaker presentations are related event evidence, but this paragraph does not establish academic panel-discussion coverage. The negative denotes insufficient specific support, not proof that the studio cannot perform the work.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "graduation",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "University graduation/commencement is not an academic panel discussion; no panel service is stated.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "awards",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The paragraph covers awards, dinners and receptions, not academic panels.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "sports",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "University sports tournaments and athletics do not establish academic panel photography.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Trade fairs and booths do not establish coverage of an academic panel discussion.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "seminar",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "Academic workshops, panel discussions and research symposiums directly match the requested academic panel photographer.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "wedding",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Weddings-only work and the explicit exclusion of university events support the negative for an academic panel.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "video",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The paragraph offers conference video and explicitly excludes still photography; it does not support the requested academic-panel photographer.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "portrait",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Professional studio headshots do not establish panel-discussion coverage, and events are expressly excluded.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-6",
+      "document_id": "product",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Catalogue product photography and excluded event attendance do not support an academic panel photographer.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "conference",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Corporate conferences and speakers are stated, not wedding photography.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "graduation",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Graduation and commencement celebrations do not establish a wedding-photography offering.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "awards",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Awards, gala dinners and corporate receptions do not establish weddings; similarity to a reception is not a stated wedding service.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "sports",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Sports tournaments and athletics do not establish wedding photography.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Trade fairs, exhibitions and booths do not establish a wedding service.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "seminar",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Academic workshops, panels and symposiums do not establish wedding photography.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "wedding",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "The paragraph explicitly offers wedding photographs. Its corporate/university exclusion does not negate the wedding-topic match; no date or location availability is inferred.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "video",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Conference video does not establish wedding photographs, and still photography is expressly excluded.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "portrait",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Studio headshots are not wedding-event coverage; events are expressly excluded.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-7",
+      "document_id": "product",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Catalogue product images and excluded event attendance do not establish wedding photographs.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "conference",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The conference topic matches, but the paragraph states still photographs rather than video recording; the required modality is not established.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "graduation",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Graduation photographs establish neither the conference event nor the requested video modality.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "awards",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Photographing awards, dinners and receptions does not establish recording a conference on video.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "sports",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The paragraph states still photography of sports, not conference video.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Exhibition and booth photography does not establish conference video recording.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "seminar",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "The source offers photographs of academic events, not video recording of a conference.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "wedding",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Weddings-only photographs do not support conference video; corporate event services are excluded.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "video",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "Conference video recording is expressly offered and exactly matches the requested modality and event.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "portrait",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Studio headshots and explicitly excluded event coverage do not support conference video recording.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-8",
+      "document_id": "product",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Catalogue product photographs and excluded event attendance do not support recording a conference.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "conference",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Conference speaker/event photographs do not explicitly establish professional staff portrait sessions.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "graduation",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Graduation coverage does not establish professional portraits for staff; individual portrait work cannot be assumed from the event description.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "awards",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Awards and reception coverage do not explicitly establish professional staff headshots or portrait sessions.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "sports",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Athletics and sports-tournament still photography do not establish staff portraits.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Trade-fair and booth photography does not establish professional portraits of staff.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "seminar",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Photographing academic workshops and panels does not establish professional staff portrait sessions.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "wedding",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Weddings-only photography does not establish professional portraits for staff in their employment context.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "video",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Conference video does not support professional still portraits, and still photography is explicitly excluded.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "portrait",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "Professional headshots are a direct staff-portrait service match. Studio-only delivery is a limit, not a contradiction of this location-unspecified query.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-9",
+      "document_id": "product",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Catalogue photographs of products do not establish portraits of people.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "conference",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Conference speakers and event photographs do not establish catalogue product images.",
+      "source_quote": "Conference Fixture Studio documents corporate conferences and speaker presentations with still photographs in Dubai. Dates require confirmation."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "graduation",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Graduation/commencement photographs do not establish product catalogue photography.",
+      "source_quote": "Graduation Fixture Studio covers university graduation ceremonies and commencement celebrations with photographs in Dubai."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "awards",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Award and reception photography does not establish catalogue images of products.",
+      "source_quote": "Awards Fixture Studio photographs gala dinners, award ceremonies and corporate receptions in Dubai."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "sports",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Sports-event still photography does not establish product catalogue work.",
+      "source_quote": "Sports Fixture Studio captures athletics competitions and university sports tournaments with still photography in Dubai."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Booth/exhibition event coverage does not explicitly establish catalogue product-image production; a pictured booth is not automatically a catalogue product shot.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "seminar",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Academic-event photographs do not establish catalogue product pictures.",
+      "source_quote": "Seminar Fixture Studio photographs academic workshops, panel discussions and research symposiums in Dubai."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "wedding",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Weddings-only service does not establish product catalogue photography.",
+      "source_quote": "Wedding Fixture Studio photographs weddings only. It does not offer corporate or university event services in Dubai."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "video",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Conference video does not establish still catalogue pictures; still photography is explicitly excluded.",
+      "source_quote": "Video Fixture Studio offers conference video recording in Dubai. Still photography is excluded."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "portrait",
+      "reference_relevant": false,
+      "reference_supported": true,
+      "reason": "Professional headshots concern people, not catalogue products.",
+      "source_quote": "Portrait Fixture Studio offers professional headshots at its Dubai studio. It does not cover events."
+    },
+    {
+      "query_id": "query-10",
+      "document_id": "product",
+      "reference_relevant": true,
+      "reference_supported": true,
+      "reason": "Photographing products for catalogues directly matches the requested catalogue product pictures.",
+      "source_quote": "Product Fixture Studio photographs products for catalogues in Dubai. Event attendance is excluded."
+    }
+  ],
+  "quotation": [
+    {
+      "case_id": "e1",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": "410",
+      "reviewed_prediction": "410",
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The current source expressly states AED 410 per unit. Prediction: AED 410 is supported; absence of a separate support entry is not a semantic error.",
+      "source_quote": "Unit price is AED 410."
+    },
+    {
+      "case_id": "e1",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": "1200",
+      "reviewed_prediction": "1200",
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The current source expressly states an AED 1200 delivery charge. Prediction: The predicted AED 1200 delivery charge is directly stated.",
+      "source_quote": "Delivery is AED 1200."
+    },
+    {
+      "case_id": "e1",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": 8,
+      "reviewed_prediction": 8,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: An eight-day lead time is explicit without a quantity qualifier in this example. Prediction: The predicted eight days is supported.",
+      "source_quote": "Lead time is 8 days."
+    },
+    {
+      "case_id": "e1",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": 100,
+      "reviewed_prediction": 100,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The source explicitly states a general 100-unit minimum order. Prediction: The predicted 100-unit minimum is explicit.",
+      "source_quote": "Minimum order is 100 units."
+    },
+    {
+      "case_id": "e1",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": "410",
+      "reviewed_prediction": "410",
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The current source expressly states AED 410 per unit. Prediction: AED 410 is supported by the stated unit-price clause.",
+      "source_quote": "Unit price is AED 410."
+    },
+    {
+      "case_id": "e1",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": "1200",
+      "reviewed_prediction": "1200",
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The current source expressly states an AED 1200 delivery charge. Prediction: The predicted AED 1200 delivery charge is directly stated.",
+      "source_quote": "Delivery is AED 1200."
+    },
+    {
+      "case_id": "e1",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": 8,
+      "reviewed_prediction": 8,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: An eight-day lead time is explicit without a quantity qualifier in this example. Prediction: The predicted eight days is supported.",
+      "source_quote": "Lead time is 8 days."
+    },
+    {
+      "case_id": "e1",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": 100,
+      "reviewed_prediction": 100,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The source explicitly states a general 100-unit minimum order. Prediction: The predicted 100-unit minimum is explicit.",
+      "source_quote": "Minimum order is 100 units."
+    },
+    {
+      "case_id": "e2",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": "360",
+      "reviewed_prediction": "360",
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The unit price is explicitly AED 360. Prediction: The predicted AED 360 is supported.",
+      "source_quote": "Unit price is AED 360."
+    },
+    {
+      "case_id": "e2",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": "0",
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: The amount is explicitly unresolved; null preserves the unknown. Prediction: Zero is not stated and converts an unresolved charge into free delivery.",
+      "source_quote": "Delivery charge will be confirmed separately.",
+      "disagreement_kind": "unsupported_current_value"
+    },
+    {
+      "case_id": "e2",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": 9,
+      "reviewed_prediction": 9,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The source explicitly states nine days. Prediction: The predicted nine days is supported.",
+      "source_quote": "Lead time is 9 days."
+    },
+    {
+      "case_id": "e2",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": 100,
+      "reviewed_prediction": 100,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The source explicitly states a 100-unit minimum. Prediction: The predicted minimum of 100 units is supported.",
+      "source_quote": "Minimum order is 100 units."
+    },
+    {
+      "case_id": "e2",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": "360",
+      "reviewed_prediction": "360",
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The unit price is explicitly AED 360. Prediction: The predicted AED 360 is supported.",
+      "source_quote": "Unit price is AED 360."
+    },
+    {
+      "case_id": "e2",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The amount is explicitly unresolved; null preserves the unknown. Prediction: Null correctly preserves the expressly unresolved delivery charge.",
+      "source_quote": "Delivery charge will be confirmed separately."
+    },
+    {
+      "case_id": "e2",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": 9,
+      "reviewed_prediction": 9,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The source explicitly states nine days. Prediction: The predicted nine days is supported.",
+      "source_quote": "Lead time is 9 days."
+    },
+    {
+      "case_id": "e2",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": 100,
+      "reviewed_prediction": 100,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The source explicitly states a 100-unit minimum. Prediction: The predicted minimum of 100 units is supported.",
+      "source_quote": "Minimum order is 100 units."
+    },
+    {
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": null,
+      "reviewed_prediction": "390",
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: The only price is explicitly historic and this is not a current offer; a current unit price remains unknown. Prediction: AED 390 is historic. Returning it as the current unit price loses the explicit temporal limitation.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer.",
+      "disagreement_kind": "unsupported_current_value"
+    },
+    {
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": "0",
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: The complete example supplies no delivery-charge amount, so null is supported. Prediction: No delivery-charge amount is stated; zero invents a free-delivery fact.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer.",
+      "disagreement_kind": "unsupported_current_value"
+    },
+    {
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The complete example states no lead time. Prediction: Null correctly leaves the unstated lead time unknown.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer."
+    },
+    {
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The complete example states no minimum order quantity. Prediction: Null correctly preserves the missing minimum-order information.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer."
+    },
+    {
+      "case_id": "e3",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The only price is explicitly historic and this is not a current offer; a current unit price remains unknown. Prediction: Null avoids presenting the historic AED 390 as a current offer price.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer."
+    },
+    {
+      "case_id": "e3",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The complete example supplies no delivery-charge amount, so null is supported. Prediction: Null preserves the unstated delivery charge.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer."
+    },
+    {
+      "case_id": "e3",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The complete example states no lead time. Prediction: Null correctly leaves the unstated lead time unknown.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer."
+    },
+    {
+      "case_id": "e3",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The complete example states no minimum order quantity. Prediction: Null correctly preserves the missing minimum-order information.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer."
+    },
+    {
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The complete example states no unit price. Prediction: Null preserves the missing unit price.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed."
+    },
+    {
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": "0",
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: The complete example states no delivery-charge amount; a duration is not a charge. Prediction: Zero has no source support and turns an unstated charge into free delivery.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.",
+      "disagreement_kind": "unsupported_current_value"
+    },
+    {
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: Ten days applies only at the 500-unit threshold; the requested 200-unit lead time is explicitly not confirmed. Prediction: Null correctly avoids confirming ten-day delivery for the requested 200 units.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed."
+    },
+    {
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": 500,
+      "reviewed_prediction": 500,
+      "reference_supported": false,
+      "prediction_supported": false,
+      "reason": "Reference: Disputed scope: 500 units is the threshold for the ten-day delivery statement. The source does not explicitly establish a general minimum acceptable order, and the scalar field has no applicability qualifier. The original 500 reference is retained, not replaced. Prediction: The number 500 is present, but this unqualified minimum-order field can misstate a delivery-speed condition as a global MOQ. Matching the reference does not resolve the scope ambiguity.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.",
+      "disagreement_kind": "reference_applicability_scope_ambiguity"
+    },
+    {
+      "case_id": "e4",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The complete example states no unit price. Prediction: Null preserves the missing unit price.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed."
+    },
+    {
+      "case_id": "e4",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The complete example states no delivery-charge amount; a duration is not a charge. Prediction: Null preserves the unstated charge.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed."
+    },
+    {
+      "case_id": "e4",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": null,
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: Ten days applies only at the 500-unit threshold; the requested 200-unit lead time is explicitly not confirmed. Prediction: Null correctly avoids confirming ten-day delivery for the requested 200 units.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed."
+    },
+    {
+      "case_id": "e4",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": 500,
+      "reviewed_prediction": 500,
+      "reference_supported": false,
+      "prediction_supported": false,
+      "reason": "Reference: Disputed scope: 500 units is the threshold for the ten-day delivery statement. The source does not explicitly establish a general minimum acceptable order, and the scalar field has no applicability qualifier. The original 500 reference is retained, not replaced. Prediction: The same scope ambiguity remains: an unqualified 500-unit MOQ loses its attachment to ten-day delivery even though it matches the original label.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.",
+      "disagreement_kind": "reference_applicability_scope_ambiguity"
+    },
+    {
+      "case_id": "e5",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": "425",
+      "reviewed_prediction": "425",
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: AED 425 is explicitly attached to per-unit price, separately from freight. Prediction: The predicted AED 425 unit price is supported.",
+      "source_quote": "We quote AED 425 per unit and AED 950 freight."
+    },
+    {
+      "case_id": "e5",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": "950",
+      "reviewed_prediction": "950",
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: AED 950 is explicitly attached to freight; the amount-before-keyword wording remains clear. Prediction: The predicted AED 950 freight amount is supported.",
+      "source_quote": "We quote AED 425 per unit and AED 950 freight."
+    },
+    {
+      "case_id": "e5",
+      "arm": "direct",
+      "field": "lead_time_days",
+      "reference_value": 7,
+      "reviewed_prediction": 7,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The delivery time is explicitly seven days. Prediction: The predicted seven days is supported.",
+      "source_quote": "Delivery is 7 days."
+    },
+    {
+      "case_id": "e5",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": 150,
+      "reviewed_prediction": 150,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The source explicitly states a 150-unit MOQ. Prediction: The predicted 150-unit minimum is supported.",
+      "source_quote": "MOQ is 150 units."
+    },
+    {
+      "case_id": "e5",
+      "arm": "evidence_constrained",
+      "field": "unit_price",
+      "reference_value": "425",
+      "reviewed_prediction": "425",
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: AED 425 is explicitly attached to per-unit price, separately from freight. Prediction: The predicted AED 425 unit price is supported.",
+      "source_quote": "We quote AED 425 per unit and AED 950 freight."
+    },
+    {
+      "case_id": "e5",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": "950",
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: AED 950 is explicitly attached to freight; the amount-before-keyword wording remains clear. Prediction: Null omits an explicit AED 950 freight charge; this is a missing-value error, not an invented non-null amount.",
+      "source_quote": "We quote AED 425 per unit and AED 950 freight.",
+      "disagreement_kind": "omitted_explicit_value"
+    },
+    {
+      "case_id": "e5",
+      "arm": "evidence_constrained",
+      "field": "lead_time_days",
+      "reference_value": 7,
+      "reviewed_prediction": 7,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The delivery time is explicitly seven days. Prediction: The predicted seven days is supported.",
+      "source_quote": "Delivery is 7 days."
+    },
+    {
+      "case_id": "e5",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": 150,
+      "reviewed_prediction": 150,
+      "reference_supported": true,
+      "prediction_supported": true,
+      "reason": "Reference: The source explicitly states a 150-unit MOQ. Prediction: The predicted 150-unit minimum is supported.",
+      "source_quote": "MOQ is 150 units."
+    }
+  ],
+  "review_policy_note": "Paragraph-level service relevance is judged against the exact query. A supported negative means the paragraph does not establish that requested service, not that the real supplier is incapable. Ambiguous semantic overlaps are flagged without relabeling. Quotation values are checked as current, source-supported fields with their applicability; null is not correct when an explicit amount is supplied. No new graded labels, numeric replacement references or alternative scored dataset are assigned.",
+  "completion_scope": "Completed before the proposed fresh local diagnostic neural pass; historical labels/outputs and prior engineering-test exposure remain disclosed."
+}

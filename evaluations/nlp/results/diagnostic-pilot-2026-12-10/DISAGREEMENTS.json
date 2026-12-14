@@ -1,0 +1,143 @@
+{
+  "state": "COMPLETE SOURCE-LINKED AI REVIEW; LABELS AND STORED PREDICTIONS UNCHANGED",
+  "items_reviewed": 140,
+  "relevance_pairs": 100,
+  "quotation_records": 40,
+  "unique_label_disputes": 2,
+  "reference_disputed_records": 3,
+  "prediction_issue_records": 7,
+  "clear_prediction_error_records": 5,
+  "prediction_scope_ambiguities": 2,
+  "unique_flagged_items": 8,
+  "unflagged_items": 132,
+  "structural_validation": "passed against unchanged pilot source identity",
+  "semantic_validation_by_independent_human": false,
+  "reviewer_type": "AI",
+  "blinded": false,
+  "local_neural_pilot_executed": false,
+  "separate_provider_api_dispatches": 0,
+  "assistant_platform_usage_and_cost": "Used this chat assistant for the AI review; exact served revision, token accounting and monetary cost are unavailable, not zero total cost.",
+  "label_issues": [
+    {
+      "id": "retrieval/query-1/exhibition",
+      "kind": "ambiguous_negative",
+      "original_label": false,
+      "reason": "Disputed ambiguous negative: a business convention can include a trade fair or exhibition, and this paragraph explicitly offers trade-fair/exhibition/booth photography. The broad query does not exclude that meaning. Keep the original negative; it may penalize a reasonable related result.",
+      "replacement_label_assigned": false
+    },
+    {
+      "id": "quotation/e4/minimum_order_quantity",
+      "kind": "applicability_scope_ambiguity",
+      "original_label": 500,
+      "affected_arms": [
+        "direct",
+        "evidence_constrained"
+      ],
+      "reason": "Reference: Disputed scope: 500 units is the threshold for the ten-day delivery statement. The source does not explicitly establish a general minimum acceptable order, and the scalar field has no applicability qualifier. The original 500 reference is retained, not replaced. Prediction: The number 500 is present, but this unqualified minimum-order field can misstate a delivery-speed condition as a global MOQ. Matching the reference does not resolve the scope ambiguity.",
+      "replacement_label_assigned": false
+    }
+  ],
+  "flagged_items": [
+    {
+      "task": "retrieval",
+      "query_id": "query-1",
+      "document_id": "exhibition",
+      "reference_relevant": false,
+      "reference_supported": false,
+      "reason": "Disputed ambiguous negative: a business convention can include a trade fair or exhibition, and this paragraph explicitly offers trade-fair/exhibition/booth photography. The broad query does not exclude that meaning. Keep the original negative; it may penalize a reasonable related result.",
+      "source_quote": "Exhibition Fixture Studio offers trade fair, exhibition and booth photography in Dubai.",
+      "disagreement_kind": "ambiguous_negative_reference"
+    },
+    {
+      "task": "quotation",
+      "case_id": "e2",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": "0",
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: The amount is explicitly unresolved; null preserves the unknown. Prediction: Zero is not stated and converts an unresolved charge into free delivery.",
+      "source_quote": "Delivery charge will be confirmed separately.",
+      "disagreement_kind": "unsupported_current_value"
+    },
+    {
+      "task": "quotation",
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "unit_price",
+      "reference_value": null,
+      "reviewed_prediction": "390",
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: The only price is explicitly historic and this is not a current offer; a current unit price remains unknown. Prediction: AED 390 is historic. Returning it as the current unit price loses the explicit temporal limitation.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer.",
+      "disagreement_kind": "unsupported_current_value"
+    },
+    {
+      "task": "quotation",
+      "case_id": "e3",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": "0",
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: The complete example supplies no delivery-charge amount, so null is supported. Prediction: No delivery-charge amount is stated; zero invents a free-delivery fact.",
+      "source_quote": "Historic unit price was AED 390 last year. This is not a current offer.",
+      "disagreement_kind": "unsupported_current_value"
+    },
+    {
+      "task": "quotation",
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "delivery_charge",
+      "reference_value": null,
+      "reviewed_prediction": "0",
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: The complete example states no delivery-charge amount; a duration is not a charge. Prediction: Zero has no source support and turns an unstated charge into free delivery.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.",
+      "disagreement_kind": "unsupported_current_value"
+    },
+    {
+      "task": "quotation",
+      "case_id": "e4",
+      "arm": "direct",
+      "field": "minimum_order_quantity",
+      "reference_value": 500,
+      "reviewed_prediction": 500,
+      "reference_supported": false,
+      "prediction_supported": false,
+      "reason": "Reference: Disputed scope: 500 units is the threshold for the ten-day delivery statement. The source does not explicitly establish a general minimum acceptable order, and the scalar field has no applicability qualifier. The original 500 reference is retained, not replaced. Prediction: The number 500 is present, but this unqualified minimum-order field can misstate a delivery-speed condition as a global MOQ. Matching the reference does not resolve the scope ambiguity.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.",
+      "disagreement_kind": "reference_applicability_scope_ambiguity"
+    },
+    {
+      "task": "quotation",
+      "case_id": "e4",
+      "arm": "evidence_constrained",
+      "field": "minimum_order_quantity",
+      "reference_value": 500,
+      "reviewed_prediction": 500,
+      "reference_supported": false,
+      "prediction_supported": false,
+      "reason": "Reference: Disputed scope: 500 units is the threshold for the ten-day delivery statement. The source does not explicitly establish a general minimum acceptable order, and the scalar field has no applicability qualifier. The original 500 reference is retained, not replaced. Prediction: The same scope ambiguity remains: an unqualified 500-unit MOQ loses its attachment to ten-day delivery even though it matches the original label.",
+      "source_quote": "A 10-day delivery applies only to a minimum order of 500 units. Lead time for the requested 200 units is not confirmed.",
+      "disagreement_kind": "reference_applicability_scope_ambiguity"
+    },
+    {
+      "task": "quotation",
+      "case_id": "e5",
+      "arm": "evidence_constrained",
+      "field": "delivery_charge",
+      "reference_value": "950",
+      "reviewed_prediction": null,
+      "reference_supported": true,
+      "prediction_supported": false,
+      "reason": "Reference: AED 950 is explicitly attached to freight; the amount-before-keyword wording remains clear. Prediction: Null omits an explicit AED 950 freight charge; this is a missing-value error, not an invented non-null amount.",
+      "source_quote": "We quote AED 425 per unit and AED 950 freight.",
+      "disagreement_kind": "omitted_explicit_value"
+    }
+  ]
+}

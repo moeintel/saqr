@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const root=new URL('../../',import.meta.url);
+const bytes=p=>readFileSync(new URL(p,root));
+const json=p=>JSON.parse(bytes(p));
+const hash=p=>createHash('sha256').update(bytes(p)).digest('hex');
+const dir='evaluations/nlp/results/diagnostic-pilot-2026-12-10/';
+const report='docs/assessments/applied_nlp/submission-2026-12-10/';
+test('recovered neural results retain all cases, exact evidence and original quality limits',()=>{
+ const r=json(dir+'result.json'),m=json(dir+'MANIFEST.json');
+ assert.equal(hash(dir+'result.json'),m.result_sha256);
+ for(const [name,info] of Object.entries(m.published_files))assert.equal(hash(dir+name),info.sha256);
+ assert.equal(r.status,'completed');assert.equal(r.rankings.length,40);assert.equal(r.quotation_outputs.length,10);
+ assert.equal(new Set(r.rankings.map(x=>x.query_id+'/'+x.method)).size,40);
+ assert.equal(r.paired_query_differences.length,30);
+ assert.equal(r.independent_validation,false);assert.equal(r.held_out_evaluation,false);assert.equal(r.promoted,false);
+ assert.deepEqual(r.dispatch_counts,{encoder_texts:20,reranker_pairs:200,rule_outputs:10});
+ assert.equal(r.external_model_api_calls,0);assert.equal(r.model_downloads,0);
+ assert.deepEqual(Object.values(r.retrieval_summary).map(x=>x.document_recall_at_3),[.6,.8,1,.9]);
+});
+test('current report and PDF assets are exact recovered copies; earlier submission remains exact',()=>{
+ const p=json(report+'report.json'),record=json(report+'SOURCE.json');
+ assert.equal(p.assessed_code_commit,'e8246ef005244aa53c71869aec85ac23cbd1661e');
+ assert.equal(hash(report+'report.json'),record.source_sha256);
+ for(const name of ['report.html','publication.css',p.pdf.filename])assert.deepEqual(bytes(report+name),bytes('web/src/ai-project/assets/anlp-submission-2026-12-10/'+name));
+ assert.equal(hash(report+p.pdf.filename),p.pdf.sha256);
+ assert.equal(hash(p.predecessor.source),p.predecessor.source_sha256);
+ assert.equal(hash(p.predecessor.record),p.predecessor.record_sha256);
+ assert.deepEqual(p.pages.map(x=>x.kind),['main','main','main','main','references','appendix']);
+ const text=p.pages.map(x=>x.html).join('');assert.match(text,/unblinded/);assert.match(text,/two distinct reference disputes/);assert.match(text,/weak/);
+});
+test('static ANLP view selects the completed edition and exposes its matching PDF',()=>{
+ const source=bytes('web/src/ai-project/anlp-final-report-view.js').toString();
+ assert.match(source,/assets\/anlp-submission-2026-12-10\/report\.html/);
+ assert.ok(source.includes('.review-toolbar a[download]'));
+ const p=json(report+'report.json');assert.ok(bytes(report+'report.html').toString().includes(p.pdf.filename));
+ const binding=json(report+'NATIVE_PUBLICATION.json');assert.equal(binding.new_model_runs,0);assert.equal(binding.done,14);assert.equal(binding.remaining,8);
+});
