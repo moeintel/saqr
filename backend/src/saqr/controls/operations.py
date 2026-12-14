@@ -224,6 +224,30 @@ class RuntimeControl:
         from saqr.controls.access import AccessService
         from saqr.storage.repository import CaseRepository
         access=AccessService(self.database);principal=access.get_principal(actor)
+        if row['case_id'] is None and row['kind'] == 'model' and not row['job_table']:
+            from saqr.model_service.receipts import UsageReceipts
+            if row['actor_id'] != actor or not access.permits(principal, 'recovery:run')[0]:
+                raise PermissionError('Only the original chat owner with recovery authority can review this hold')
+            if not isinstance(completion_evidence_id, str) or not completion_evidence_id:
+                raise AdmissionDenied('Review the exact pre-case authentication rejection receipt')
+            receipts = UsageReceipts(CaseRepository(self.database))
+            with receipts.locked(), self.database.transaction() as con, self.database.bind_reads(con):
+                principal = access.get_principal(actor)
+                if not all(access.permits(principal, p)[0] for p in (
+                        'recovery:run', 'release:activate', 'cases:create', 'data:approve')):
+                    raise PermissionError('Current chat, recovery and release authority are required')
+                current = self.database.fetch_one('SELECT * FROM runtime_operations WHERE id=?', (ident,))
+                if (current != row or self.control(con)['state'] != 'draining'
+                        or not owner_has_exited(self.database.path, row['owner_id'])
+                        or (receipts.path / '.blocked').exists()
+                        or not receipts.chat_auth_rejection(con, row, expected_digest=completion_evidence_id)):
+                    raise AdmissionDenied('A drained workspace and the exact failed pre-case authentication receipt are required')
+                con.execute("UPDATE runtime_operations SET state='failed' WHERE id=? AND state='uncertain'", (ident,))
+                CaseRepository._audit(con, None, actor, 'runtime_capacity_reconciled', {
+                    'operation_id': ident, 'attempt_id': row['attempt_id'], 'reason': reason,
+                    'completion_evidence_id': completion_evidence_id, 'basis': 'precase_chat_auth_rejection',
+                    'units': None, 'budget_released': False})
+            return
         if row['job_table']:
             table=row['job_table'];permission='collection:operate' if table=='index_jobs' else 'retrieval:operate'
             native=self.database.fetch_one(f'SELECT * FROM {table} WHERE id=?',(row['job_id'],))

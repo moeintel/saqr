@@ -204,6 +204,29 @@ def _unit_price(sentences):
     return next(iter(prices)) if len(prices) == 1 else None
 
 
+_STARTING_RATE = re.compile(
+    rf'\b(?:from|starts? at|starting at|as low as)\s+(?:AED|USD|EUR|GBP|SAR|QAR|INR|CAD|AUD)\s*{_AMOUNT}(?![\d.,]\d)', re.I)
+_RATE_BASIS = re.compile(r'\b(?:per|each|hour[s]?|day[s]?|week[s]?|month[s]?|session[s]?|person|night[s]?|unit[s]?)\b', re.I)
+
+
+def published_rate_note(text, terms):
+    """Quote one applicable sentence intact. Never turn a starting rate into a unit price."""
+    topic = {word.casefold().removesuffix('s') for word in terms if len(word) >= 3}
+    topic -= {'the', 'with', 'and', 'for', 'from', 'service', 'product'}
+    candidates = []
+    for sentence in _sentences(text):
+        if not 12 <= len(sentence) <= 300 or sentence not in text or not _STARTING_RATE.search(sentence):
+            continue
+        if ('~~' in sentence or sentence.endswith('?') or re.search(
+                r"\b(?:not|never|was|formerly|expired|excludes?|save|discount|shipping fee|delivery fee|deposit)\b", sentence, re.I)):
+            continue
+        words = {word.removesuffix('s') for word in re.findall(r'[^\W_]+', sentence.casefold())}
+        overlap = topic & words
+        if overlap:
+            candidates.append(((len(overlap), bool(_RATE_BASIS.search(sentence))), sentence))
+    return max(candidates, key=lambda pair: pair[0])[1] if candidates else None
+
+
 def _structured_price(page, title):
     prices = set()
     for product in _json_ld_nodes(page):

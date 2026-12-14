@@ -234,3 +234,99 @@ def test_bare_pronoun_after_unrelated_model_reply_has_no_native_referent(client,
     offline_model(client, monkeypatch)
     chat(client, 'Tell me about films', thread, case_id=view['id'], use_model=True, terms_confirmed=True).raise_for_status()
     assert reply(client.app.state.repository, actor, {'id':thread,'case_id':view['id'],'capability':'research'}, 'why those?') is None
+
+
+@pytest.mark.parametrize('question,purpose', [
+    ('Which of these can provide two photographers tomorrow from 4 to 8 pm, and how much would it cost?', 'availability'),
+    ('Which supplier is best for my event based on the pages you checked?', 'comparison'),
+    ('Can they do all 12 next week?', 'availability'),
+    ('Are any of these in stock and how much are they?', 'availability'),
+    ('What are their rates?', 'price'),
+    ('What if I can wait a month instead?', 'refinement'),
+    ('Okay, adjustable armrests are optional. If I can wait two weeks instead, do we have any suitable options for the same 12 chairs?', 'refinement'),
+    ('Are either available on Tuesday?', 'availability'),
+])
+def test_result_cards_are_context_before_any_comparison(client, monkeypatch, question, purpose):
+    _, view, thread, sources = setup(client, monkeypatch)
+    before = client.app.state.database.fetch_all('SELECT * FROM model_calls')
+    result = chat(client, question, thread, case_id=view['id'], terms_confirmed=True, use_model=True).raise_for_status().json()
+    assert result['provider'] == 'local' and result['shareable'] is False
+    assert result['content']['purpose'] == purpose
+    assert result['content']['context_turn_id'] is None
+    assert len(result['content']['groups']) == 3
+    if purpose == 'refinement':
+        assert 'original brief is unchanged' in result['reply']
+    assert client.app.state.database.fetch_all('SELECT * FROM model_calls') == before
+    assert not client.app.state.database.fetch_all('SELECT * FROM outbox')
+
+
+def test_partial_page_is_not_a_lead_and_must_still_match_its_snapshot(client, monkeypatch):
+    _, view, thread, _ = setup(client, monkeypatch)
+    fragment = {**source('branded pens','PrintShop'),'kind':'partial','may_review':False,
+                'excerpts':['Steel pens with black ink','Branded gift packs available']}
+    del fragment['comparison']
+    monkeypatch.setattr(research_online, 'project', lambda *_: {'sources':[], 'partial_sources':[fragment]})
+    result = chat(client,'Can they deliver next week?',thread,case_id=view['id']).raise_for_status().json()
+    facts = result['content']['groups'][1]['sources'][0]['facts']
+    assert facts['partial'] and facts['excerpts'] == fragment['excerpts']
+    assert 'Partial match only' in result['reply']
+    fragment['excerpts'] = ['A changed line of public evidence']
+    next_reply = chat(client,'Which supplier is best?',thread,case_id=view['id']).raise_for_status().json()
+    assert next_reply['content']['support_changed'] and not next_reply['content']['groups'][1]['sources']
+    assert 'PrintShop' not in next_reply['reply']
+
+
+@pytest.mark.parametrize('text', [
+    'Compare two offers below. A AED 75 for 10, B AED 90 delivered. I need them on Friday. What will I pay?',
+    'Can you review these bids? A is USD 500. B is USD 430 plus 10% VAT. Include their shipping.',
+    'Here are two quotations. Check their prices including delivery. A £50, B £80.',
+])
+def test_supplied_figures_use_the_existing_chat_once_without_discovery(client, monkeypatch, text):
+    enable(client)
+    sent = offline_model(client,monkeypatch,intent='sourcing')
+    response = chat(client,text,terms_confirmed=True,use_model=True).raise_for_status().json()
+    assert response['intent']=='conversation' and response['provider']!='local'
+    assert len(sent)==1 and response['conversation']['case_id'] is None
+    for table in ('cases','index_jobs','outbox'):
+        assert not client.app.state.database.fetch_all('SELECT * FROM '+table)
+
+
+def test_complete_empty_check_keeps_first_followup_in_case(client, monkeypatch):
+    _, view, thread, _ = setup(client, monkeypatch)
+    monkeypatch.setattr(research_online, 'project', lambda *_: {'status':'completed', 'sources':[], 'checks':[]})
+    answer = chat(client, 'What are their rates?', thread, case_id=view['id']).raise_for_status().json()
+    assert answer['provider'] == 'local'
+    assert 'no current page evidence' in answer['content']['intro']
+    assert all(not group['sources'] for group in answer['content']['groups'])
+
+
+def test_pasted_offers_discard_model_search_hints_before_any_public_query(client, monkeypatch):
+    enable(client)
+    sent = offline_model(client, monkeypatch, intent='sourcing', search_subject='towels',
+                         search_items=['towels'], item_kinds=['product'])
+    result = chat(client, 'Compare these quotes for towels. A AED 45 each, B AED 50 including delivery.',
+                  terms_confirmed=True, use_model=True).raise_for_status().json()
+    assert result['intent'] == 'conversation' and result['search_subject'] is None
+    assert not result['search_items'] and 'item_kinds' not in result
+    assert len(sent) == 1 and not result['conversation']['case_id']
+
+
+def test_request_for_new_offers_is_not_supplied_arithmetic():
+    from saqr.workflows.research_evidence_reply import supplied_offer
+    assert not supplied_offer('Can you find and compare new offers for 12 boxes under AED 300?')
+    assert not supplied_offer('I need to compare offers for 12 tables.')
+
+
+def test_only_explicit_saved_page_request_expands_an_existing_answer(client, monkeypatch):
+    _, view, thread, sources = setup(client, monkeypatch)
+    earlier = chat(client,'Compare these suppliers',thread,case_id=view['id']).raise_for_status().json()
+    saved = {**source('branded pens','OlderPage',price='AED 53'),'saved_page':True}
+    monkeypatch.setattr(research_online,'saved_pages',lambda *_:[saved])
+    sources.append(source('branded pens','LaterPage'))
+    ordinary = chat(client,'What are their prices?',thread,case_id=view['id']).raise_for_status().json()
+    assert 'OlderPage' not in ordinary['reply'] and 'LaterPage' not in ordinary['reply']
+    result = chat(client,'Include the saved pages. What are their prices?',thread,case_id=view['id']).raise_for_status().json()
+    assert 'AED 53' in result['reply'] and 'LaterPage' not in result['reply']
+    assert earlier['content']==result['conversation']['turns'][-3]['content']
+    next_turn = chat(client,'Can they deliver?',thread,case_id=view['id']).raise_for_status().json()
+    assert 'OlderPage' in next_turn['reply'] and 'LaterPage' not in next_turn['reply']

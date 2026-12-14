@@ -2,7 +2,7 @@
   "schema_version": "saqr-agents-presentation-review-v1",
   "reviewed_on": "2026-12-13",
   "source_base_commit": "2d9773bfd54e0040426a2e81759068d26cfe95cf",
-  "source_scope": "Published main baseline 2d9773bf plus the approved Fall 2026 presentation/navigation changes. The separate pending local ANLP diagnostic draft is preserved outside this publication. This is a dated source review, not independent research or execution permission.",
+  "source_scope": "Published main a7aeefb6 and the approved specialist chat recovery and Supplier Intelligence changes. The presentation and its dated assessment remain unchanged.",
   "role_contract": {
     "roles": 4,
     "independent_specialist_tools": 5,
@@ -28,9 +28,17 @@
     "decisions_and_delivery_rows": 40,
     "anchors": 139,
     "all_anchors_present": true,
-    "moved_anchors": 0,
-    "historical_sha_drift": [],
-    "drift_resolution": "Published architecture and implementation-status sources retain the exact assessed baseline. Separately pending local ANLP diagnostic appendices and methodology are preserved outside this publication; the dated submission matrix is unchanged.",
+    "moved_anchors": 6,
+    "historical_sha_drift": [
+      "backend/src/saqr/model_service/service.py",
+      "backend/src/saqr/workflows/research_online.py",
+      "backend/src/saqr/workflows/supplier_collection.py",
+      "docs/architecture.md",
+      "docs/implementation-status.md",
+      "docs/runbook.md",
+      "web/src/agents/guide-content.js"
+    ],
+    "drift_resolution": "The source review includes verified pre-case authentication failures, Research chat, item and service matching, and separately identified saved public evidence. The original assessment and role contract are unchanged.",
     "software_decisions_with_code_anchors": 32,
     "delivery_evaluation_rows_reviewed_separately": 8
   },
@@ -59,14 +67,14 @@
     "backend/src/saqr/storage/goal_first.py": "f52655aeeb5147caa15b4c12e8a1e99e2396173e2f5d0c97411d9dbdf1b3bef5",
     "backend/src/saqr/workflows/case_flow.py": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
     "backend/src/saqr/storage/directory.py": "d42fe11535c1eb9d599996c7bff3649831f8a8b73d7f96e4be7d9ef63bc29c56",
-    "backend/src/saqr/workflows/research_online.py": "d10d4d2807788fd54f5750696f8deea49aaaff01494acd5335d5c08d0b07859c",
+    "backend/src/saqr/workflows/research_online.py": "281fcbeeb76b2c0d05e2052393b9606dc6b5cc02c1df73926ad2f89bcb6e31be",
     "backend/src/saqr/integrations/search/reader.py": "e1757b6da226c5264876766b669405a6766d3cfb13a5570e49c98bed3ecda8f6",
     "backend/src/saqr/integrations/search/supplier_catalogue.py": "91b47f588755bc36d7158cc35012be4e68124439a1fd040248b4e0789e65662a",
     "backend/src/saqr/storage/supplier_index.py": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
     "backend/src/saqr/integrations/search/directory_reader.py": "97c05f9f4a27ff99937fec8408daa438f2ea6451e3ec8ca4802a656d068fb9e0",
     "backend/src/saqr/integrations/documents/parser.py": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
     "backend/pyproject.toml": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1",
-    "docs/implementation-status.md": "cc4b45558f41d54f2f791c5e347b10d476afc66fcee71c41699c592a065e6ad1",
+    "docs/implementation-status.md": "e0cc60d1ba02123e27da7f5efd953dcedb8d02f23629ebad66a3ee462733e089",
     "backend/src/saqr/integrations/documents/ocr.py": "99b3537fb06dcfffe2dd476b2a232b2d46d28e0213ccae00d02a8663179688c9",
     "backend/src/saqr/storage/repository.py": "d488e3fd5ff038e966daa6cfd31ab81f732419e590114fa18e822132f37f8644",
     "backend/src/saqr/contracts/retrieval.py": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
@@ -101,7 +109,7 @@
     "backend/src/saqr/contracts/commercial.py": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
     "backend/src/saqr/language/extraction/price_tables.py": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
     "backend/src/saqr/agents/commercial_comparison.py": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
-    "docs/architecture.md": "c4ae0ced30c9dbb6842f6f9eefa398b029fe1fd75d09e34b070efd7c8bc1ca74",
+    "docs/architecture.md": "ef0bdbda8050748acfcdcd6647e359136c205d8cc09f9534b9728ba04951ee23",
     "web/src/agents/workspace.js": "e0ee87d9f55fccf77063999375acb07c151a1f39a838c581eb5c372beeff82f8",
     "backend/src/saqr/agents/commercial_analysis.py": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
     "backend/src/saqr/agents/commercial_ranking.py": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
@@ -112,7 +120,7 @@
     "backend/migrations/041_pricing_history.sql": "d4c6d5a857750e868dbc8cd26d06bcfaf86c391df25a923e25023e18b2e3c704",
     "backend/src/saqr/storage/pricing.py": "6053345afc25f2976653140904b963a02be47aa3bb2b73a9b29838ef5dfb3c43",
     "docs/history/reviews/2026-11-30-pricing-activation/VERIFICATION.json": "279b4538c456913383c9caee038b273bdb0a4ed7294281059cc55b46d48c26a8",
-    "backend/src/saqr/workflows/supplier_collection.py": "445ea36bc32edcc016e8817e6bb30431277f9fe5ebd299f11a1fa98f2a87f611",
+    "backend/src/saqr/workflows/supplier_collection.py": "84a3a9e488a0f171c190840f1706dd785fc2c63ff6f67b1a78ca57e9104a1361",
     "backend/src/saqr/storage/market_feeds.py": "f7e408512fa39314e4f416e6b9c529ad69566b27e638103b8a66acce88ee2970",
     "backend/src/saqr/agents/pricing_intelligence.py": "2f13bb220c650952538127b51f2c7517bc634872aa98873ec8e5ca85b7e4450d",
     "backend/src/saqr/controls/access.py": "13e9611511d34d67a94e2cba1b51d6e9074754fd9d575e7b8e04cd2eb900fa9f",
@@ -124,10 +132,10 @@
     "evaluations/nlp/condition_study.py": "6aafd17d5192a9b9dbf92b0217409f554f97dd731752a9a73d430cc001074ea3",
     "backend/src/saqr/language/retrieval/baselines.py": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8",
     "evaluations/research/reranking.py": "0dd85cea7158b8e93dba1df2a69d9c2032c2bb3e9153bf011321cca44a9e5d1d",
-    "backend/src/saqr/model_service/service.py": "340f8213e5f0a0e9b32588f99bdb2c7021c30b6b5108cee6536abdcb4d332b78",
+    "backend/src/saqr/model_service/service.py": "09a661b3514e5d5aacaf70b2d6599a39f0990c4d992e98aae95ee6f074051589",
     "README.md": "ee866f90579e2cb982dcb2a53a47425f8e695ae68bd04874c9dbcdfe1e4ea936",
     "docs/REPOSITORY_AUTHORITY.md": "6c66368126912218260509e4db16c33d746ea79f2c1f5f785c6b11f65989dc47",
-    "docs/runbook.md": "684bed94d69ba53ece8ae009304d3c2b8edc3ba4076a97cb0906fa6314ba0f78",
+    "docs/runbook.md": "87cadeab9b7d555716f1393aae45ad0946de7c551ac7c017a97264321c775a2b",
     "backend/src/saqr/contracts/agent_roles.json": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
     "backend/src/saqr/model_service/local_workspace.py": "d93455fe8ba7b03f400b809027cd8d9b9b0208765ef5a1c0cc568482f2efa3e8",
     "backend/src/saqr/controls/local_workspace.py": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1",
@@ -150,7 +158,7 @@
     "docs/assessments/ai_in_production/final-submission-2026-12-10/hosted-ci.json": "5117cbb317e22075b9850ca9e5a40c0ed4b2e2f6e94e8826cc6162497aa89010",
     "docs/assessments/ai_in_production/final-submission-2026-12-10/report.md": "b30d2a66ab9703b9727cf50e2880be4808cd3e1b791408027d2aeb50e3830184",
     "docs/assessments/ai_in_production/final-submission-2026-12-10/traceability.json": "ef8377ad644e7466cfc021d43e3dfb20fa84bdd175c4242c4b13386db2d81737",
-    "web/src/agents/guide-content.js": "afea198a9e9c3a06a4b73bbdf1b52661f43afce38e96b1a3d6fa4fa275cec34b",
+    "web/src/agents/guide-content.js": "c0d611f64103b0294a2297ad54eea1cae1750179eaa55e0bd283e3f5a99efebf",
     "web/src/agents/guide-architecture.js": "81214a4eea2d69b93ed0e5a25bd77e5e63a02d0f57ae4513f9f954df919bc5b5",
     "web/src/agents/guide-view.js": "22b3e6651c6d98e9d248f3d78efee1831606d7b0958d301014855114c95693e4",
     "web/src/ai-project/agent-presentation.js": "a9c01c3fd58aa3f4f7e071b576bdec7aca017866b7276ca88a5697d8d7433b2b",
@@ -246,7 +254,7 @@
     {
       "decision": "SW-06",
       "path": "docs/implementation-status.md",
-      "line": 244,
+      "line": 260,
       "needle": "Both methods received the identical complete page-preserving derivatives"
     },
     {
@@ -642,7 +650,7 @@
     {
       "decision": "SW-20",
       "path": "docs/implementation-status.md",
-      "line": 246,
+      "line": 262,
       "needle": "All returned terminal provider responses"
     },
     {
@@ -666,7 +674,7 @@
     {
       "decision": "SW-21",
       "path": "docs/architecture.md",
-      "line": 662,
+      "line": 682,
       "needle": "recorded supplier and quotation revision"
     },
     {
@@ -918,13 +926,13 @@
     {
       "decision": "SW-30",
       "path": "docs/architecture.md",
-      "line": 304,
+      "line": 324,
       "needle": "MoVA 36B BF16"
     },
     {
       "decision": "SW-30",
       "path": "docs/architecture.md",
-      "line": 638,
+      "line": 658,
       "needle": "Explicit `SAQR_MODEL_ID=gpt-6-luna`"
     },
     {
@@ -984,7 +992,7 @@
     {
       "decision": "SW-32",
       "path": "docs/architecture.md",
-      "line": 416,
+      "line": 436,
       "needle": "`GoalRunner` is the sole case executor"
     },
     {

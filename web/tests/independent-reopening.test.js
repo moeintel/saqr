@@ -25,6 +25,14 @@ function actions(admin=administration(),transport=null) {
 }
 const plain=value=>JSON.parse(JSON.stringify(value));
 
+test('a pre-case hold requires receipt review and cannot reopen independent work',()=>{
+  const admin=administration();
+  admin.runtime_control.reservations.items[0].case_id=null;
+  const html=render(admin);
+  assert.match(html,/verify the exact receipt and original process exit/);
+  assert.doesNotMatch(html,/data-settings-action="runtime-resume-independent"/);
+});
+
 test('Operations offers independent review for the complete retained model set and preserves ordinary reopening',()=>{
   const admin=administration(),before=structuredClone(admin),html=render(admin);
   assert.match(html,/data-settings-action="runtime-resume"[^>]*>Review reopening/);

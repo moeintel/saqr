@@ -80,7 +80,7 @@ export function discoveryScope(_config, message, area) {
 }
 
 export async function prepareSavedDiscovery(api, id, chat, { remaining = () => {} } = {}) {
-  if (!chat?.basis || chat.awaiting_event_date || !chat.original?.trim() || researchIntakeReply(chat.original)) return chat;
+  if (!chat?.basis || Object.keys(chat.pending_details || {}).length || chat.awaiting_event_date || !chat.original?.trim() || researchIntakeReply(chat.original)) return chat;
   if (chat.area) return chat;
   const scope = discoveryScope(null, chat.original, chat.area);
   const message = `Saqr discovery scope: check suppliers in ${scope.area}. The delivery city is still undecided.`;
@@ -89,7 +89,7 @@ export async function prepareSavedDiscovery(api, id, chat, { remaining = () => {
 }
 
 export async function startSavedResearch(api, id, chat, onStart = () => {}) {
-  if (!chat?.area || !chat.basis || chat.awaiting_event_date) return false;
+  if (!chat?.area || !chat.basis || Object.keys(chat.pending_details || {}).length || chat.awaiting_event_date) return false;
   const savedOnly = chat.can_check_saved === true;
   if (!savedOnly && (chat.index_only !== true || chat.blockers?.length !== 0)) return false;
   onStart();

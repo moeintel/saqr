@@ -1,5 +1,21 @@
 # Saqr implementation status
 
+## Saved public pages in repeat requests · 14 December 2026
+
+The three-conversation retest kept the two purchasing conversations and the separate pasted quote discussion intact. Repeat discovery avoided previously covered domains. The answers omitted selected public evidence when the fresh check returned different pages or failed. Research now projects the eligible saved pages separately in chat and Sources. Partial excerpts remain unqualified. Explicit requests can include those pages in a follow-up while ordinary replies retain their previous evidence. No change to the shared model, search budget, source admission or purchase authority.
+
+## Supplier Intelligence follow-ups · 14 December 2026
+
+The first live conversation review exposed three gaps. Questions about displayed results could reach paid chat and stop at the case allowance. Public pages with split descriptions or starting rates could lose useful evidence. A pasted quote comparison could be mistaken for a question about saved suppliers. Local follow-ups now recognize the displayed context, keep partial evidence separate and preserve price conditions. Supplied quote analysis uses the existing chat service. These changes do not expand source permissions, change case limits, establish fulfillment or validate formal commercial calculations. See the [architecture](architecture.md#supplier-intelligence-request-handling--14-december-2026) and [runbook](runbook.md#supplier-intelligence-requests).
+
+## Supplier Intelligence request handling · 14 December 2026
+
+Local software changes preserve the acknowledgement and separate products, services and bookings in one conversation. The buyer can accept a spelling suggestion or keep the original and answer material questions before saved checks. A public link alone cannot populate a new comparison. Focused offline checks used synthetic service, equipment, mixed-item and ordinary goods cases, including a relative date across midnight in Dubai and unchanged case limits. These checks exercise the workflow with simulated model and search responses. Live language accuracy, market coverage and supplier availability remain unverified. The adopted master and assessment results are unchanged.
+
+## Specialist chat authentication · 13 December 2026
+
+Before case creation, a verified OpenAI 401 now releases only the execution slot. Research history distinguishes a provider rejection from a message blocked locally. Settings explains why an older pre-case hold needs [explicit recovery](runbook.md#pre-case-chat-recovery). The [offline checks](../tests/integration/test_pre_case_chat_auth.py) cover all five capabilities, receipt and ownership failures, unchanged rolling reservations and case-bound isolation. These checks do not establish live credential validity or a known charge.
+
 ## Current Project Proposal PDF · 9 December 2026
 
 The [current Cover r3 PDF export](exports/fall-2026-v0.12-cover-r3/EXPORT.json) binds all nineteen A4 pages to the approved native reader, including the complete nested architecture diagram. Exact browser page pixels, positioned selectable source text and all 27 document links are checked. The main proposal button and shared Assignment #2 reader download this file; the old ZIP, reader record, canonical manuscript and master remain exact. No restart, case work, research result or checklist closure is included; 14 Done / 8 Remaining is unchanged.

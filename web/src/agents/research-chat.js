@@ -30,7 +30,7 @@ export function researchChatTurns(chat, values) {
 }
 
 export function renderResearchApproval(chat, values, stopped) {
-  if (stopped || chat.awaiting_event_date) return '';
+  if (stopped || Object.keys(chat.pending_details || {}).length || chat.awaiting_event_date) return '';
   const sources = {
     public:'Saved pages in the approved public supplier index.',
     case:'Permitted evidence in this case.',
@@ -66,6 +66,16 @@ export function renderResearchApproval(chat, values, stopped) {
 }
 
 export function renderResearchSuggestions(chat, locked) {
+  const pending = chat.pending_details;
+  if (!locked && pending && Object.keys(pending).length) {
+    const choices = pending.spelling ? [['Use ' + pending.spelling.join(', '), 'Use suggested spelling'], ['Keep my spelling', 'Keep my spelling']]
+      : [pending.area && ['Search across the UAE', 'Search UAE-wide'],
+         pending.date && ['The date is not set yet', 'Date still open'],
+         pending.hours && ['Timing is flexible', 'Flexible timing']].filter(Boolean);
+    return '<div class="explore-suggestions" role="group" aria-label="Suggested replies">' +
+      choices.map(([message, label]) => '<button type="submit" form="research-chat-reply" name="suggestion" formnovalidate value="' +
+        e(message) + '">' + e(label) + ' <span aria-hidden="true">↗</span></button>').join('') + '</div>';
+  }
   if (!locked && chat.awaiting_event_date) return `<div class="explore-suggestions" role="group" aria-label="Suggested replies">
     <button type="submit" form="research-chat-reply" name="suggestion" formnovalidate value="The event date isn’t set yet">Date isn’t set yet <span aria-hidden="true">↗</span></button>
   </div>`;

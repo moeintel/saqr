@@ -11,7 +11,8 @@ from saqr.controls.budget import operating_amount, budget_view
 from saqr.controls.operations import RuntimeControl
 from saqr.controls.provider_data import ProviderDataPermissions, source_digest
 from saqr.model_service.readiness import assistance_status, require_assistance
-from saqr.storage.database import json_digest, read_json
+from saqr.storage.database import json_digest, read_json, utc_now
+from saqr.workflows.research_subject import DETAIL, case_search
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.storage.working_brief import BriefConflict, workspace
 from saqr.workflows import research_event
@@ -77,6 +78,90 @@ def _event_intake(db, case_id, actor, original, reply, area):
     return conversation, event
 
 
+def _detail_answer(pending, message, stamp):
+    """Only a direct reply to an open question may change the pending scope."""
+    text = message.strip().casefold().rstrip('.!')
+    if not pending or '?' in message or re.match(r'^(?:why|who|where|what|how|can|could|would|is|are|do)\b', text):
+        return {}
+    answer = {}
+    if pending.get('spelling'):
+        suggested = ', '.join(pending['spelling'])
+        if text in (suggested, 'use ' + suggested, 'use the suggested spelling', 'yes', 'yes please'):
+            answer['spelling'] = 'accept'
+        elif text in ('keep my spelling', 'keep original spelling', 'use my spelling'):
+            answer['spelling'] = 'keep'
+    if 'spelling' in answer:
+        return answer
+    if pending.get('area') and not re.search(r'\b(?:not|except|or|avoid)\b', text):
+        place = _area(message)
+        if place:
+            answer['area'] = place
+    if pending.get('date'):
+        chosen = research_event.schedule(message, stamp)
+        if chosen:
+            answer['event'] = chosen
+        elif research_event.date_is_open(message) and not re.search(r'\b(?:time|hours|timing)\b', text):
+            answer['event'] = {'date': None, 'deferred': True}
+    if pending.get('hours') and (research_event.has_hours(message, reply=True) or
+            re.search(r"\b(?:time|hours|timing|schedule)\b.*\b(?:open|flexible|unknown|undecided|tbd|not set)\b", text)):
+        answer['hours_answered'] = True
+    return answer
+
+
+def _details(db, case, actor, original, area, plan, booking):
+    """Replay only locally recorded answers to this exact buyer request."""
+    stamp = plan.get('created_at') or case['created_at']
+    turn_id = plan.get('turn_id') or json_digest(original)
+    event = research_event.schedule(original, stamp) if booking or research_event.event_request(original) else None
+    if booking and not event:
+        event = {'date': None, 'deferred': False}
+    needs_hours = booking and not research_event.has_hours(original)
+    needs_place = booking or 'onsite' in plan['kinds']
+    spelling = plan.get('suggestion', [])
+    turns = [{'role': 'buyer', 'text': original}]
+    goal = original
+    rows = db.fetch_all("""SELECT detail_json FROM audit_log WHERE case_id=? AND actor=? AND event_type=?
+        AND json_extract(detail_json,'$.turn_id')=? ORDER BY rowid""", (case['id'], actor, DETAIL, turn_id))
+    for record in [*rows, None]:
+        pending = {}
+        questions = []
+        if spelling:
+            pending['spelling'] = spelling
+            questions.append('Did you mean “' + ', '.join(spelling) + '”?')
+        if needs_place and not area:
+            pending['area'] = True
+        if event and not (event['date'] or event['deferred']):
+            pending['date'] = True
+        if needs_hours:
+            pending['hours'] = True
+        gaps = [label for key,label in [('area','city'),('date','date'),('hours','hours')] if key in pending]
+        if gaps:
+            when = ' for ' + event['date'] if event and event.get('date_passage') else ''
+            fields = ', '.join(gaps[:-1]) + ' and ' + gaps[-1] if len(gaps) > 1 else gaps[0]
+            questions.append(f'Which {fields} should I use{when}?')
+        if questions:
+            turns.append({'role':'saqr', 'text':' '.join(questions)})
+        if not record:
+            if not questions and booking:
+                when = ' for ' + event['date'] if event['date'] else ''
+                turns.append({'role': 'saqr', 'text': f'Supplier availability{when} still needs confirmation.'})
+            break
+        reply = read_json(record['detail_json'])
+        turns.append({'role':'buyer', 'text':reply['message']})
+        goal += '\nBuyer reply: ' + reply['message']
+        if reply.get('spelling'):
+            spelling = []
+        area = reply.get('area') or area
+        event = reply.get('event') or event
+        if reply.get('hours_answered'):
+            needs_hours = False
+    if event and event.get('date_passage'):
+        goal += '\nCalendar date in Dubai: ' + event['date']
+    if not pending and not area and not needs_place:
+        area = 'UAE'
+    return turns, event, goal, area, pending, turn_id
+
+
 def _scope_pattern(purchase):
     return re.compile(r'\b' + re.escape(scope_phrase(purchase).removesuffix('s')) + r's?\b')
 
@@ -92,15 +177,25 @@ def _summary(repository, case_id, model, actor):
     goal = original + ('\nBuyer reply: ' + reply['message'] if reply else '')
     event = None
     conversation = _location_turns(original, reply, area)
-    if research_event.event_request(original):
+    with db.read_snapshot() as connection:
+        plan = case_search(connection, case_id, original)
+    per_item = len(plan['items']) > 1
+    pending, detail_turn = {}, None
+    occasion = research_event.event_request(original)
+    booking = 'booking' in plan['kinds'] or (occasion and 'onsite' in plan['kinds'])
+    if any(kind != 'product' for kind in plan['kinds']) or plan.get('suggestion') or (occasion and plan.get('typed')):
+        conversation, event, goal, area, pending, detail_turn = _details(
+            db, case, actor, original, area, plan, booking)
+        if plan.get('owner', actor) != actor:
+            pending = {'owner': True}
+            conversation = [{'role': 'buyer', 'text': original},
+                            {'role':'saqr', 'text':'The original buyer needs to complete this request.'}]
+    elif occasion:
         conversation, event = _event_intake(db, case_id, actor, original, reply, area)
         if event['date'] and event['date'] not in goal:
             goal += '\nEvent date provided by buyer: ' + event['date']
     awaiting_event_date = bool(area and event and not (event['date'] or event['deferred']))
     config_id, index = SupplierIndex(db).configuration()
-    from saqr.workflows.research_subject import case_items
-    with db.read_snapshot() as connection:
-        per_item = len(case_items(connection, case_id, original)) > 1
     conflict = False
     try:
         wanted = infer_mode(goal)
@@ -124,7 +219,7 @@ def _summary(repository, case_id, model, actor):
     index_only = bool(not mixed and not eligible_public and source_mode in {'all', 'saved'} and reviewed)
     provider = None if index_only or mixed else assistance_status(repository, model, case_id, actor=actor, task=TASKS[0])
     permission = provider['permission_review'] if provider else None
-    saved_blocked = conflict or mixed or len(original) < 10 or len(goal) > 4000
+    saved_blocked = bool(pending) or conflict or mixed or len(original) < 10 or len(goal) > 4000
     blockers = [b['detail'] for b in provider['blockers'] if b['code'] not in {'provider_permission', 'case_budget'}] if provider else []
     if mixed:
         blockers.append('This request matches more than one reviewed purchase. Use New research task for each purchase.')
@@ -152,10 +247,12 @@ def _summary(repository, case_id, model, actor):
                            'provider': 'native-index' if index_only else model.binding_id, 'goal': goal, 'area': area, 'mode': source_mode,
                            'public': eligible_public, 'cap_aed': CAP_AED, 'tasks': TASKS,
                            **({'event': event} if event else {}),
+                           **({'turn': detail_turn, 'items': plan['items'], 'pending': pending} if detail_turn else {}),
                            'index_revision': db.fetch_one("SELECT revision FROM research_corpus_revisions WHERE pool='public_index'"),
                            'sources': [(doc['id'], doc['content_hash'], doc['freshness']) for doc in documents]})
     return {'original': original, 'reply': reply.get('message'), 'area': area, 'goal': goal,
             'basis': binding, 'blockers': blockers, 'source_mode': source_mode, 'index_only': index_only,
+            'pending_details': pending, 'needs_scope_answers': bool(detail_turn),
             'event': event, 'awaiting_event_date': awaiting_event_date, 'conversation': conversation,
             'can_check_saved': bool(area and not saved_blocked and not awaiting_event_date), 'explicit_source_mode': wanted,
             'model': permission['model'] if permission else None, 'provider': permission['provider'] if permission else None,
@@ -185,6 +282,19 @@ def reply(repository, case_id, model, actor, message, *, require_current_actor=F
                 raise BriefConflict('This case is stopped.')
             RuntimeControl(repository.database).require_accepting(connection)
             current = _summary(repository, case_id, model, actor)
+            if current['needs_scope_answers']:
+                if current['pending_details'].get('owner'):
+                    raise PermissionError('Only the original buyer can answer this request.')
+                answer = _detail_answer(current['pending_details'], message, utc_now())
+                if not answer or len(message) > 400:
+                    raise ValueError('Please answer the open question in a short reply.')
+                if len(current['goal']) + len(message) + 64 > 4000:
+                    raise ValueError('Shorten your reply to stay within the research request limit.')
+                plan = case_search(connection, case_id, current['original'])
+                turn_id = plan.get('turn_id') or json_digest(current['original'])
+                repository._audit(connection, case_id, actor, DETAIL, {
+                    'turn_id': turn_id, 'message': message, **answer})
+                return _summary(repository, case_id, model, actor)
             date = research_event.exact_date(message) if current['awaiting_event_date'] else None
             if current['awaiting_event_date'] and (date or not area):
                 repository._audit(connection, case_id, actor, 'research_chat_event_date', {
@@ -212,6 +322,8 @@ def approve(flow, case_id, actor, payload):
         setup = _summary(repository, case_id, flow.model, actor)
         if setup['basis'] != payload.expected_basis:
             raise BriefConflict('Your request, model or sources changed. Review the updated approval in chat.')
+        if setup['pending_details']:
+            raise BriefConflict('Answer the open research question before starting.')
         if setup['awaiting_event_date']:
             raise BriefConflict('Reply with the event date or say it isn’t set yet.')
         if payload.saved_records_only:

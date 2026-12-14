@@ -193,7 +193,8 @@ class SpecialistConversations:
                 subject = validate_subject(message, result['search_subject'])
                 items = validate_items(message, subject, result.get('search_items', []))
                 self.repository._audit(con, thread['case_id'], actor, EVENT,
-                    {'turn_id': turn_id, 'message_digest': json_digest(message), 'subject': subject, 'items': items})
+                    {'turn_id': turn_id, 'message_digest': json_digest(message), 'subject': subject, 'items': items,
+                     'item_kinds': result.get('item_kinds', []), 'spelling': result.get('spelling', [])})
             con.execute('UPDATE specialist_conversations SET updated_at=? WHERE id=?', (utc_now(), ident))
 
     def fail(self, ident, turn_id, error):

@@ -19,3 +19,22 @@ test('an existing buyer area never causes pilot normalization or another reply',
   const result=await prepareSavedDiscovery({replyToResearchChat:()=>assert.fail('Unexpected scope rewrite')},'case',chat);
   assert.equal(result,chat);
 });
+
+test('open service or spelling questions prevent both the broad scope reply and premature start',async()=>{
+  const {startSavedResearch}=await import('../src/agents/research-discovery.js');
+  const {renderResearchApproval,renderResearchSuggestions}=await import('../src/agents/research-chat.js');
+  const api={replyToResearchChat:()=>assert.fail('synthetic answer'), approveResearchChat:()=>assert.fail('early start')};
+  for(const pending_details of [{area:true},{hours:true},{spelling:['interpreters']}]) {
+    const chat={basis:'bound',original,area:pending_details.area?'':'Dubai',pending_details,index_only:true,blockers:[],can_check_saved:true};
+    assert.equal(await prepareSavedDiscovery(api,'case',chat),chat);
+    assert.equal(await startSavedResearch(api,'case',chat),false);
+    assert.equal(renderResearchApproval(chat,{},false),'');
+    const actions=renderResearchSuggestions(chat,false);
+    assert.match(actions,/name="suggestion"/);
+    if(pending_details.spelling){
+      assert.match(actions,/value="Use interpreters"/);
+      assert.match(actions,/Keep my spelling/);
+    }
+    assert.equal(renderResearchSuggestions(chat,true),'');
+  }
+});

@@ -440,6 +440,18 @@ class AccountedModelService:
                 elif data.get('finish_reason')=='tool_calls':
                     completed=True
             try:
+                if (request.case_id is None and request.task == 'agent_conversation'
+                        and data.get('http_status') == 401 and not self.accounting_blocked):
+                    from saqr.model_service.providers.openai import OpenAIProvider
+                    if isinstance(self._provider, OpenAIProvider):
+                        with self.repository.database.read_snapshot(fresh=True) as con:
+                            current = con.execute("""SELECT * FROM runtime_operations
+                                WHERE id=? AND state='running' AND attempt_id=? AND actor_id=? AND owner_id=?""",
+                                (operation, data.get('attempt_id'), actor, self.execution_owner_id)).fetchone()
+                            if current and self.receipts.chat_auth_rejection(con, current):
+                                # The request ended at authentication. Keep all
+                                # unknown costs and the full rolling reservation.
+                                completed = True
                 runtime.finish(operation,state='failed' if actual is not None or completed else 'uncertain',units=actual)
                 if span:end_span(self.repository,span,'failed' if isinstance(exc,Exception) else 'interrupted')
             except Exception as cleanup:

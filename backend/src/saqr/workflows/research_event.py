@@ -1,6 +1,7 @@
 """Buyer scheduling facts for event sourcing in Explore."""
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 DATE_QUESTION = 'What date is the event? If you’re still deciding, I can look for suppliers and leave availability open.'
 _EVENT = re.compile(r"\b(?:for|at)\s+(?:[\w’'-]+\s+){0,6}(?:events?|(?:student|campus) even|wedding|gala|reception|conference|party|festival)\b", re.I)
@@ -18,8 +19,47 @@ _BOOKING = re.compile(r'\b(?:availab\w*|free|book\w*|slot\w*)\b', re.I)
 _EVENT_TIME = re.compile(r'\b(?:event|booking|date|day|schedule)\b', re.I)
 
 
+_OCCASION = re.compile(r"\b(?:event|wedding|gala|reception|conference|party|festival)\b", re.I)
+_RELATIVE = re.compile(r'\b(today|tomorrow)\b', re.I)
+_HOURS = re.compile(
+    r'\b(?:[01]?\d|2[0-3])(?::[0-5]\d)?\s*(?:am|pm|a\.m\.|p\.m\.)\b|'
+    r'\b(?:[01]?\d|2[0-3]):[0-5]\d\b|\b(?:noon|midnight|morning|evening|afternoon|all day)\b', re.I)
+_HOUR_RANGE = re.compile(r'(?<![\d/.-])\b(?:[01]?\d|2[0-3])\s*(?:to|–|-)\s*(?:[01]?\d|2[0-3])\b(?![-/]\d)', re.I)
+
+
 def event_request(goal):
-    return bool(_EVENT.search(goal))
+    return bool(_EVENT.search(goal) or (
+        _OCCASION.search(goal) and re.search(r'\b(?:upcoming|tomorrow|today|organising|organizing|hosting|planning|scheduled)\b', goal, re.I)))
+
+
+def schedule(text, created_at):
+    """Resolve one relative date against its saved turn, never the time the case is reopened."""
+    relative = list(_RELATIVE.finditer(text))
+    if not relative:
+        explicit = exact_date(text)
+        return {'date': explicit, 'deferred': False} if explicit else None
+    if len(relative) != 1 or _DATE.search(text) or re.search(
+            r'\b(?:maybe|possibly|or|instead|tentative|day after|next week|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b', text, re.I):
+        return None
+    span = relative[0]
+    if _DATE_REJECTION_BEFORE.search(text[:span.start()]) or _DATE_REJECTION_AFTER.match(text[span.end():]):
+        return None
+    day = datetime.fromisoformat(created_at).astimezone(ZoneInfo('Asia/Dubai')).date()
+    if span[0].casefold() == 'tomorrow':
+        day += timedelta(days=1)
+    return {'date': f'{day.day} {day:%B %Y}', 'date_passage': span[0], 'deferred': False}
+
+
+def has_hours(text, *, reply=False):
+    text = _DATE.sub('', text)
+    if re.search(r'\b(?:not|except|avoid|or)\b', text, re.I):
+        return False
+    if _HOURS.search(text):
+        return True
+    # A quantity range before a requested item is not a work schedule.
+    return any((reply or re.search(r'\b(?:from|hours|time)\s*$', text[:span.start()], re.I))
+               and re.match(r'^\s*(?:$|[,.!]|(?:in|on|at|today|tomorrow|hours)\b)', text[span.end():], re.I)
+               for span in _HOUR_RANGE.finditer(text))
 
 
 def date_is_open(text):
