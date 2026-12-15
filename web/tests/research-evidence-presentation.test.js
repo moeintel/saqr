@@ -91,3 +91,49 @@ test('private allowance review stays case bound and country pages do not promise
   assert.match(renderResearchEvidence(spec,'t'),/Branded pens<\/q>/);
   assert.match(researchEvidenceSource(spec,'native-page'),/Local delivery and service unconfirmed/);
 });
+
+test('research history separates original and current requests and preserves literal buyer text',()=>{
+  const turn={id:'recap',case_context_id:'case-one',status:'local',message:'What changed?',
+    reply:'Original request — 4 <brackets>\n\nCurrent request — 12 **brackets** & 9 clips\n\nPlease clarify.\n- Which finish?',
+    content:{type:'research_note',purpose:'request',case_id:'case-one',version:1}};
+  const html=renderResearchHistory({case_id:'case-one',turns:[turn]});
+  assert.match(html,/<strong>Original request<\/strong><br>4 &lt;brackets&gt;/);
+  assert.match(html,/<strong>Current request<\/strong><br>12 \*\*brackets\*\* &amp; 9 clips/);
+  assert.match(html,/<li>Which finish\?<\/li>/);
+  assert.doesNotMatch(html,/<brackets>|Review working limits/);
+});
+
+test('a delivery question shows the actual offering and does not infer a delivery commitment',()=>{
+  const page={...source,facts:{offering:'Supply & installation',saved_page:true,broader_area:true}};
+  const html=renderResearchEvidence({...content,purpose:'delivery',groups:[{item:'Panels',sources:[page]}]},'d');
+  assert.match(html,/Supply &amp; installation/);
+  assert.match(html,/Delivery coverage unconfirmed/);
+  assert.doesNotMatch(html,/Price not listed/);
+});
+
+test('the Research header identifies the case items without repeating stale counts',async()=>{
+  const {renderResearch}=await import('../src/agents/research.js');
+  const data={id:'case',goal_first:{},title:'We need 40 branded',description:'Original request',
+    requirements:{requirements:[]},suppliers:[],activity:[],research_web_search:{items:[{item:'shirts'},{item:'lanyards'}]}};
+  const html=renderResearch(data,{model_configured:true,search:{configured:false}});
+  assert.match(html,/id="research-chat-title">shirts · lanyards · Working brief</);
+  const single={...data,research_web_search:null,research_saved_pages:[{...source,item:'steel fittings'}]};
+  const out=renderResearch(single,{model_configured:true,search:{configured:false}});
+  assert.match(out,/id="research-chat-title">steel fittings · Working brief</);
+});
+
+
+test('a rejected opening keeps its usage visible and offers a manual way forward',()=>{
+  const turn={id:'failed',status:'failed',message:'We need 4 desks and 8 lamps.',
+    error:'The AI reply could not be read. The request usage is saved.'};
+  const html=renderResearchHistory({turns:[turn]});
+  assert.match(html,/failed validation.*usage are saved.*No retry started/);
+  assert.match(html,/listing the items together/);
+  assert.doesNotMatch(renderResearchHistory({turns:[{...turn,case_context_id:'c'}]}),/listing the items together/);
+});
+
+test('a complete quoted sentence has no duplicate stop',()=>{
+  const page={...source,facts:{offering:'Delivery on request.'}};
+  const html=renderResearchEvidence({...content,purpose:'delivery',groups:[{item:'Seats',sources:[page]}]},'d');
+  assert.match(html,/Delivery on request\.<\/q><\/p>/);
+});

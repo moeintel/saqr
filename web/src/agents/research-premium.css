@@ -5,15 +5,31 @@
     --research-meta:calc(11px + var(--reading-step,0px)*.5);
   }
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first
-  :is(.explore-chat-head,.research-details-head) {padding:12px 18px 8px;background:var(--white);border-bottom:1px solid var(--line)}
+  :is(.explore-chat-head,.research-details-head) {padding:9px 18px;background:var(--white);border-bottom:1px solid var(--line)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first
   .explore-chat-layout :is(.explore-chat-head :is(#agent-heading,#research-entry-heading),.research-details-head h2) {font-size:18px;line-height:1.3;letter-spacing:-.025em;color:var(--ink);font-weight:650;margin:0}
-  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .explore-chat-context {font-size:12px;line-height:1.45;margin-top:5px;color:var(--muted)}
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .explore-chat-context {font-size:12px;line-height:1.45;margin:0;color:var(--muted)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-details-head {padding:7px 18px 0;gap:2px}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .explore-details-nav {gap:9px;margin-top:0;border:0;background:none;padding:0}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .agent-work-column .explore-details-nav button {border:0;border-radius:0;background:transparent;padding:5px 0 8px;font-size:11px;line-height:1.2;min-height:29px;color:var(--muted);white-space:nowrap;text-align:center}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .explore-details-nav :is([aria-current=page],[aria-expanded=true]) {color:var(--red);font-weight:650;box-shadow:inset 0 -2px var(--red);background:transparent}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .agent-work-column .sheet-viewport {padding:16px 18px}
+  /* Keep normal messages short, but give tabular results the space beside the avatar. */
+  #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-conversation {
+    & .explore-chat-head {grid-template-rows:auto auto;align-content:center;row-gap:3px}
+    & .conversation-turn .chat-content {max-width:min(75%,calc(100% - 34px))}
+    & .chat-content:has(.research-evidence-reply) {max-width:min(84%,calc(100% - 34px));width:100%}
+    & .chat-content:has(.research-supplier-comparison,.explore-online-result,.explore-chat-approval) {max-width:calc(100% - 34px)}
+    & .chat-bubble {overflow-wrap:anywhere;word-break:normal}
+    & .chat-bubble :is(code,blockquote,pre) {white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+    & .chat-bubble blockquote {font:400 var(--research-copy)/1.5 SaqrIntroSans,Arial,sans-serif;color:var(--ink);margin:6px 0;padding-inline-start:10px;border-inline-start:2px solid var(--line)}
+    & .research-evidence-intro {white-space:pre-line}
+    & .research-evidence-item>header {flex-wrap:wrap}
+    & .research-evidence-supplier-head strong, & .research-evidence-facts dd {min-width:0;overflow-wrap:anywhere}
+    & .research-supplier-comparison .research-supplier-meta {grid-template-columns:minmax(0,1fr);row-gap:5px}
+    & .research-supplier-comparison .research-supplier-meta strong {display:block;overflow:visible;line-height:1.35}
+    & .research-supplier-comparison .research-supplier-meta a {justify-self:center}
+  }
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-evidence-reply {padding:2px 0 0;background:transparent}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .chat-bubble:has(>.research-evidence-reply) {background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;width:100%}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first p.research-evidence-intro {font-size:14px;line-height:1.5;color:var(--ink);margin:0 0 13px}

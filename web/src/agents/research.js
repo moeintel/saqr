@@ -242,7 +242,7 @@ function renderIndustryChoices(online) {
 function savedPublicPages(pages) {
   if(!pages?.length)return '';
   return `<section class="research-panel-section"><h3>Saved public pages (${pages.length})</h3>
-    <p>Research automatically includes eligible saved pages. A question about “those suppliers” keeps the earlier sources.</p>
+    <p>Research automatically includes eligible saved pages. Name an item to check it, or ask about “those suppliers” to keep the previous sources.</p>
     ${pages.map(page=>`<article class="research-evidence-supplier">
       <strong>${researchSourceLink(page.url,page.name)}</strong>
       <p class="small-note">${e(page.item)} · Checked ${e(shortDate(page.checked_at))}</p>
@@ -391,6 +391,15 @@ function renderOnlineDetails(online) {
 }
 
 function researchChatTitle(data, purchase, location) {
+  if (data.goal_first) {
+    // The adjacent brief label already contains its location. A truncated first
+    // message can display an obsolete quantity after the buyer changes it.
+    const items = (data.research_web_search?.items || []).map(row=>row.item).filter(Boolean);
+    if (items.length) return [...new Set(items)].join(' · ');
+    if (purchase || data.research_online?.scope) return purchase || data.research_online.scope;
+    const savedItems = [...new Set((data.research_saved_pages || []).map(page=>page.item).filter(Boolean))];
+    if (savedItems.length) return savedItems.join(' · ');
+  }
   if (purchase && location) return `${purchase} for ${location}`;
   return purchase || data.title || 'Research chat';
 }

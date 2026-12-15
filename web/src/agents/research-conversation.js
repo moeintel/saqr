@@ -2,8 +2,18 @@ import {formatReply, renderMessage} from './conversation.js';
 import {renderResearchEvidence} from './research-evidence.js';
 import {escapeHtml as e} from '../comparisons/table.js';
 
+function formatResearchReply(turn) {
+  if(turn.content?.type!=='research_note'||turn.content.purpose!=='request')return formatReply(turn.reply);
+  return String(turn.reply).split(/\n\n/).map(part=>{
+    const summary=part.match(/^(Original request|Current request) — ([\s\S]+)$/);
+    return summary ? `<p><strong>${e(summary[1])}</strong><br>${e(summary[2])}</p>` : formatReply(part);
+  }).join('');
+}
+
 // The server owns history. Its positions wrap the native Research result.
 function failedReply(turn) {
+  if (!turn.case_context_id && turn.error === 'The AI reply could not be read. The request usage is saved.')
+    return '<p>The AI reply failed validation. Your message and usage are saved. No retry started.</p><p>To continue, try listing the items together, then give quantities and dates in a separate sentence.</p>';
   if (!turn.case_context_id && /^OpenAI request failed: HTTP 401(?: |$)/.test(turn.error || ''))
     return '<p>OpenAI rejected the API key (401). Check the configured key before sending another message. No retry started.</p>';
   if (turn.error === 'Active or uncertain work occupies the account/shared capacity')
@@ -32,7 +42,7 @@ export function renderResearchHistory(thread, values={}, {phase='all', formId='r
     const legacy=turn.status==='local'&&turn.shareable===false&&turn.reply?.length>1500&&/^Source: https:\/\//m.test(turn.reply);
     const reply=turn.reply?(structured|| (legacy
       ? `<section class="research-saved-prose"><button type="button" class="text-button" data-explore-gap="research-legacy-${e(turn.id)}" aria-controls="research-legacy-${e(turn.id)}" aria-expanded="false">Earlier saved comparison <span>Read original reply</span></button><div id="research-legacy-${e(turn.id)}" hidden>${formatReply(turn.reply)}</div></section>`
-      : `<div data-reply-prose>${formatReply(turn.reply)}</div>`))+action+review:turn.status==='pending'
+      : `<div data-reply-prose>${formatResearchReply(turn)}</div>`))+action+review:turn.status==='pending'
       ? '<p>Reply pending. Your message is saved; no second request was sent.</p>'
       : failedReply(turn);
     return renderMessage('research',values,formatReply(turn.message),{buyer:true,key:turn.id+'-buyer'})+

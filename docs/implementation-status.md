@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Research revision checks · 15 December 2026
+
+A further three-case development check on main at `36de11a4` found six automatically reused pages. The recap retained a replaced attribute and two superseded item counts. Another recap conflated the buyer location with the delivery destination. Direct service and feature questions could reach an allowance notice before displaying the available wording.
+
+The successor matches named changes within the private thread and shows original and current requests on demand. A targeted evidence question can use the relevant item’s checked wording at AED 0. Research text bubbles have a narrower reading width, with separate room for evidence. Focused checks cover reordered quantities, repeated corrections, conflicting edits, relative dates and missing features. A longer conversation exposed a missed units-per-box revision when the buyer also asked for a recap. Regression tests cover repeated edits to the same pack size, incompatible containers and an opening with counts between items. A separate live opening failed response validation. Its record does not identify the rejected field. The recap reads grouped digits as one value and keeps proposed alternatives separate. Ranges and fractional unit counts require clarification before a total. These development examples leave unfamiliar language, supplier fit and independent performance open.
+
 ## Research conversation follow-ups · 15 December 2026
 
 Research reconstructs proposed changes from the owner’s attached thread. Local recaps, single-pack arithmetic and specification questions can work within a zero case allowance. The public checkpoint also considers UAE-wide discovery pages for supported local requests. It retains the confirmed area and labels wider coverage as unconfirmed. If a priced AI response would exceed the settled allowance, a local note offers review before any dispatch. Focused checks exercised changes to quantities, dates, measurements and cities, exact source references and unchanged commercial controls. Ambiguous edits and unsupported offer terms still need confirmation. These checks do not establish general language accuracy, supplier suitability or release readiness.
