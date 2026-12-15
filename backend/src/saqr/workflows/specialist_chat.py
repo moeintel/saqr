@@ -254,7 +254,7 @@ def turn(repository, model, actor, payload):
         thread = chats.owned(actor, ident)
         publish_check = None
         setup = _scope_reply(repository, model, actor, thread, payload.message)
-        contextual = None if setup else _saved_evidence_reply(repository, actor, thread, payload.message)
+        contextual = None if setup else _saved_evidence_reply(repository, actor, thread, payload.message, model)
         if setup:
             result = {'intent':'sourcing', 'reply':None, 'research_setup':setup,
                       'provider':'local', 'model':None, 'shareable':False}
@@ -278,7 +278,7 @@ def turn(repository, model, actor, payload):
                      'or describe the product or service you want to source.')
             result = {'intent': 'conversation', 'reply': reply, 'provider': 'local', 'model': None}
         def check_evidence():
-            if _saved_evidence_reply(repository, actor, thread, payload.message) != contextual:
+            if _saved_evidence_reply(repository, actor, thread, payload.message, model) != contextual:
                 raise ValueError('The checked supplier evidence changed before publication. Ask again using the current sources.')
         chats.finish(actor, ident, turn_id, result,
                      local=not payload.use_model or contextual is not None or setup is not None
@@ -316,16 +316,22 @@ def _scope_reply(repository, model, actor, thread, message):
         return None
     date_answer = current['awaiting_event_date'] and (
         research_event.exact_date(message) or research_event.date_is_open(message))
-    area_answer = not current['area'] and research_chat._area(message)
+    area_answer = not current['area'] and research_chat._detail_answer({'area': True}, message, '')
     if date_answer or area_answer:
         return research_chat.reply(repository, thread['case_id'], model, actor, message, require_current_actor=True)
     return None
 
 
-def _saved_evidence_reply(repository, actor, thread, message):
+def _saved_evidence_reply(repository, actor, thread, message, model=None):
     from saqr.workflows.research_evidence_reply import reply, supplied_offer
     from saqr.workflows import research_memory
     if thread['capability'] == 'research' and thread['case_id'] and not supplied_offer(message):
+        import re
+        if re.fullmatch(r"(?:not sure(?: yet)?|undecided|i don['’]t know(?: yet)?|tbd|maybe later)[.! ]*", message.strip(), re.I):
+            from saqr.workflows import research_chat
+            current = research_chat.project(repository, thread['case_id'], model, actor)
+            if current and not current['area'] and (not current['needs_scope_answers'] or current['pending_details'].get('area')):
+                return {'reply': 'Tell me a city or emirate to narrow the search, or choose Search UAE-wide. We can confirm the exact location later.'}
         note = research_memory.reply(repository.database, thread, message)
         if note:
             return {'reply': note, 'content': {'type': 'research_note', 'version': 1,

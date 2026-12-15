@@ -193,6 +193,11 @@ def _swap(text, match):
     new = match['new'].strip()
     if not old or not new or max(len(old.split()), len(new.split())) > 7 or _MONEY.search(match[0]):
         return None
+    if research_event.exact_date(old) == old and research_event.exact_date(new) == new:
+        current = research_event.exact_date(text)
+        if current not in (old, new):
+            return None
+        return text.replace(current, new, 1)
     # A pack correction can name the container only on the right. Match
     # both nouns and edit just the per-pack number, never the order count.
     desired = _PACK.fullmatch(new)
@@ -308,7 +313,8 @@ def _revise(text, change, stamp):
     if moved is None:
         return None
     result = _replace_numbers(moved, rest, previous=exclusion[1] if exclusion else None)
-    if result == before and not paired and not re.search(_NUMBER, rest):
+    # Repeating a date already applied by a relative shift confirms that value.
+    if result == before and not paired and rest == change and not re.search(_NUMBER, rest):
         return None
     return result
 
@@ -325,6 +331,16 @@ def current_request(rows):
     notes = []
     for row in rows[1:]:
         message = row['message'].strip()
+        if row.get('setup_answer'):
+            # After the attached opening these are buyer answers, not edits to an
+            # earlier count. Never include model replies or an inferred default.
+            if message.casefold() not in {'yes', 'yes please', 'keep my spelling', 'use suggested spelling'}:
+                date = _date(message, row['created_at'])
+                if date:
+                    span, day = date
+                    message = message.replace(span, f'{day.day} {day:%B %Y}', 1)
+                text = text.rstrip() + (' ' if text.endswith(('.', '?', '!')) else '. ') + message
+            continue
         if _SUPPLIER.match(message) or question(message) or not (revision(message) or row['intent'] == 'sourcing'):
             continue
         change = re.split(r'(?<=[.!])\s+(?=(?:can|could|do|does|would|will|is|are|how|why)\b)', message, flags=re.I)[0]
@@ -382,7 +398,8 @@ def calculate(text):
 
 
 def _rows(database, thread):
-    rows = database.fetch_all("""SELECT message, created_at, intent FROM specialist_chat_turns
+    rows = database.fetch_all("""SELECT message, created_at, intent,
+        (intent='sourcing' AND status='local' AND reply IS NULL) AS setup_answer FROM specialist_chat_turns
         WHERE conversation_id=? AND case_context_id=? AND status IN ('local','succeeded')
         ORDER BY rowid LIMIT 201""", (thread['id'], thread['case_id']))
     if not rows or rows[0]['intent'] != 'sourcing':

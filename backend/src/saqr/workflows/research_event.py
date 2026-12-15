@@ -80,7 +80,10 @@ def exact_date(text):
         return None
     if re.search(r"\b(?:maybe|tentative(?:ly)?|possibly|not (?:sure|confirmed))\b", text, re.I):
         return None
-    if re.search(r'\b(?:or|to|through|and)\s+\d{1,2}\b', text[spans[0].end():], re.I):
+    # A marked clock time ("to 8 pm" or "to 20:00") is not a second day.
+    # Leave unmarked numbers intact so abbreviated date ranges still need review.
+    tail = _HOURS.sub(' ', text[span.end():])
+    if re.search(r'\b(?:or|to|through|and)\s+\d{1,2}\b', tail, re.I):
         return None
     try:
         if value[0].isdigit() and '-' in value:

@@ -16,7 +16,16 @@
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .agent-work-column .sheet-viewport {padding:16px 18px}
   /* Keep normal messages short, but give tabular results the space beside the avatar. */
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-conversation {
-    & .explore-chat-head {grid-template-rows:auto auto;align-content:center;row-gap:3px}
+    & .explore-chat-head {grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-content:center;row-gap:3px}
+    & .explore-chat-context {grid-column:1 / span 2;grid-row:2}
+    & .explore-chat-head .agent-context-help {grid-column:3}
+    & .research-status {display:flex;align-items:center;gap:6px;align-self:center;grid-column:2;grid-row:1;font:600 12px/1.4 var(--saqr-ui-font);color:var(--muted)}
+    & .research-status:empty {display:none}
+    & .research-status[data-phase="working"] {color:var(--red)}
+    & .research-status[data-phase="working"]::before {content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--line);border-top-color:currentColor;border-inline-end-color:currentColor;animation:research-progress-spin 1s linear infinite}
+    & .research-status:is([data-phase="attention"],[data-phase="waiting"],[data-phase="offline"]) {color:var(--gold,#89651f)}
+    & .research-status[data-phase="done"]::before {content:"✓"}
+    @media (prefers-reduced-motion:reduce) {& .research-status[data-phase="working"]::before {animation:none}}
     & .conversation-turn .chat-content {max-width:min(75%,calc(100% - 34px))}
     & .chat-content:has(.research-evidence-reply) {max-width:min(84%,calc(100% - 34px));width:100%}
     & .chat-content:has(.research-supplier-comparison,.explore-online-result,.explore-chat-approval) {max-width:calc(100% - 34px)}
@@ -108,3 +117,5 @@
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-evidence-inspection blockquote {font-size:13px;line-height:1.6;margin:12px 0;padding-inline-start:12px;border-inline-start:2px solid var(--line)}
   #workspace #workspace-content :is(#tab-content,#agent-new-conversation-slot) .explore-chat-first .research-evidence-inspection a.research-source-link {text-decoration:none;font-size:11px;border:1px solid var(--line);padding:5px 9px;border-radius:4px}
 }
+
+@keyframes research-progress-spin {to {transform:rotate(1turn)}}

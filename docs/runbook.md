@@ -1,5 +1,11 @@
 # Saqr operating and recovery runbook
 
+## Starting a supplier search · 15 December 2026
+
+1. State the item or service. If the location is missing for delivery or on-site work, give one city or emirate, or choose **Search UAE-wide**. Include the quantity and delivery date if known. For a booking, answer the remaining timing questions or leave timing open. If the request has one date, “move the event two days later” keeps the hours. Ask for a recap to verify the new date. A changed date still needs supplier confirmation.
+2. Watch the chat header. **Waiting for your reply** means you have a decision to make. A saved lead can appear while public checks continue. Page progress counts processed pages, including unsuccessful checks.
+3. For **Finished with gaps**, open **Research details** and review the individual checks. Keep unverified delivery, stock and availability open. If the connection drops, reopen the same case to read the saved state without submitting another request.
+
 ## Checking a revised Research request · 15 December 2026
 
 1. Name each item and its new quantity. For a change in specification, give both values, such as “Replace matte with satin.” A single known deadline can move by a stated number of days or weeks. To change a pack size, name the contents and container, such as “Change from 12 tiles to 15 tiles per crate.”
@@ -685,7 +691,7 @@ A real buying need inside an event or business sentence follows the same path; n
 
 For a multi-item request, keep the whole list in one Research conversation. Each item is matched separately; no supplier must advertise unrelated items to become a lead. One shared Working limits approval covers all eligible searches, page checks and photos. The comparison labels which item each checked supplier covers, prefers its actual collected photo, and shows listed area, delivery and prices without inventing missing facts. First-party product images may use public cache/sizing URL parameters or image endpoints without a file extension. Credential URLs and cross-origin images stay blocked. Missing cached photos require a fresh eligible check under the current case allowance. No site-by-site approval or automatic supplier message follows.
 
-For goods with no delivery location, discovery uses UAE-wide scope while leaving the actual city open. For local services, answer the area question or explicitly choose UAE-wide coverage. A supplier pilot's area or product does not replace the buyer's request. Existing saved scopes and original failed attempts remain unchanged; use a fresh request to verify this behavior.
+For goods with no delivery location, answer the location question or choose **Search UAE-wide** to leave the city open. For local services, answer the area question or explicitly choose UAE-wide coverage. A supplier pilot's area or product does not replace the buyer's request. Existing saved scopes and original failed attempts remain unchanged; use a fresh request to verify this behavior.
 
 Continue a purchase in its current case. New research task starts another conversation and preserves the old one. Source-derived contact replies are resolved locally from the current checked pages rather than sent to the language model as history. A valid date or delivery-area answer enters the pending native question; casual replies leave that question open. A failed AI turn keeps the message and usage. Inspect the saved result before another attempt; no automatic retry runs. Once attached, typed AI chat uses the case operating budget as well as the existing per-reply bound. Public research still requires the case’s finite public limits, and supplier sending still requires approval.
 

@@ -98,7 +98,7 @@ export function renderResearchChatResult(data, values={}, {offerEvidence=false}=
   const area = report?.request?.area || research.state?.location;
   const where = area ? ` for ${area}` : '';
   const summary = rows.length
-    ? `I found ${rows.length} possible supplier${rows.length === 1 ? '' : 's'}${where}.`
+    ? `Saved records · I found ${rows.length} possible supplier${rows.length === 1 ? '' : 's'}${where}.`
     : publicIndexOutOfScope(research)
       ? `The saved public index didn’t cover this request${where}. Here’s what the saved records returned.`
       : coverage.length
@@ -549,7 +549,43 @@ function renderResearchUsage(data, interpretationLimits, id = "research-run-usag
 
 const researchEntryMessages = '<div data-research-intake-replies role="status"></div><div data-research-entry-pending hidden></div>';
 
-function renderResearchLayout({messages = '', composer, details, title = '', context = '', draft = false, data = null}) {
+// A saved match is an intermediate result while public checks are in flight.
+// Derive the visible phase from the case so reloads never restart a timer or job.
+export function researchProgress(data, starting=false) {
+  if (!data) return ['idle',''];
+  const {research, research_chat:chat, research_online:online, research_web_search:web}=data;
+  if (data.status==='stopped'||research?.status==='stopped') return ['attention','Stopped'];
+  if (chat) {
+    if (chat.awaiting_event_date || !chat.area || Object.keys(chat.pending_details||{}).length)
+      return ['waiting','Waiting for your reply'];
+    if (starting && chat.can_check_saved) return ['working','Checking saved records'];
+    return ['waiting',chat.can_check_saved?'Ready to check records':'Review search setup'];
+  }
+  if (['queued','running'].includes(research?.status))
+    return ['working',research.status==='queued'?'Research queued':research.state?.index_only?'Checking saved records':'Checking evidence'];
+  if (web?.status==='running') return ['working','Finding supplier pages'];
+  if (online?.status==='running') {
+    const checks=online.checks||[];
+    const done=checks.filter(c=>!['queued','running'].includes(c.status)).length;
+    return ['working','Checking pages'+(checks.length?' · '+done+' of '+checks.length+' done':'')];
+  }
+  if (online?.status==='available' && online.automatic) return ['working','Preparing page checks'];
+  if (['failed','paused','limit','unavailable','needs_review','changed'].includes(research?.status))
+    return ['attention',research.status==='paused'?'Research paused':'Research needs review'];
+  if (online?.status==='blocked') return ['attention','Public checks blocked'];
+  if (online?.status==='available') return ['waiting','Review public checks'];
+  if (web && ['failed','interrupted','expired','quota_exhausted','insufficient_requests','setup_required','needs_public_terms'].includes(web.status))
+    return ['attention','Public search incomplete'];
+  if (online?.status==='partial'||web?.status==='partial') return ['attention','Finished with gaps'];
+  if (online?.status==='completed'||web?.status==='zero') return ['done','Checks finished'];
+  if (web?.status==='completed') return ['done','Search finished'];
+  if (research?.status==='needs_detail') return ['waiting','Waiting for your reply'];
+  if (research?.state?.index_only) return ['done','Saved records checked'];
+  return ['idle',''];
+}
+
+function renderResearchLayout({messages = '', composer, details, title = '', context = '', draft = false, data = null, progress = researchProgress(data)}) {
+  const [phase, label]=progress;
   const prefix = draft ? 'entry-' : '';
   const sources = prefix + 'research-sources';
   const usage = prefix + 'research-run-usage';
@@ -558,6 +594,7 @@ function renderResearchLayout({messages = '', composer, details, title = '', con
   const chat = `<section class="research-conversation specialist-conversation" aria-labelledby="${headingId}">
       <header class="agent-conversation-head explore-chat-head">
         <h2 id="${headingId}" tabindex="-1">${e(roleLabel('research'))} chat</h2>
+        <span class="research-status" data-research-progress data-phase="${phase}" role="status" aria-live="polite" aria-atomic="true">${e(label)}</span>
         <p class="explore-chat-context" id="${prefix}research-chat-title">${e([title, context].filter(Boolean).join(' · ') || 'New research')}</p>
         ${renderConversationHelp(prefix+'research-conversation-help', 'Enter sends; Shift+Enter adds a line. Sources and run details stay beside the conversation.')}
       </header>
@@ -621,6 +658,7 @@ export function renderResearch(data, health={}, values={}) {
     (research.actions||[]).some(action=>action.request_key===research.request_key&&action.status==='running');
   const busy=active||settling;
   const chat=data.research_chat;
+  const starting=Boolean(health.researchStarting && chat?.can_check_saved && data.status!=='stopped');
   const researchReady=data.research_assistance?.can_send===true;
   const searchScope=health.search?.scope;
   const stopped=data.status==='stopped';
@@ -663,7 +701,9 @@ export function renderResearch(data, health={}, values={}) {
     (expired||budgetHeld||['failed','limit','unavailable','diminishing_returns','ready_for_qualification','no_candidates','answer_ready','stopped'].includes(research.status));
   const blockers=(data.research_assistance?.blockers || []).filter(b=>b.code!=='budget_uncertain');
   const showAssistance=!freshSearch&&!researchReady&&!busy&&!expired&&(!budgetHeld||blockers.length>0);
-  const offerEvidence = freshSearch && researchLeads(data).length > 0;
+  const chatProgress=researchProgress(data,starting);
+  const showNextStep=freshSearch && chatProgress[0]!=='working';
+  const offerEvidence = showNextStep && researchLeads(data).length > 0;
   const comparisonShown = data.goal_first && data.research_online?.sources?.some(source=>source.kind==='supplier'&&source.comparison);
   const showReason=!budgetHeld||!/(usage|charge|spend|budget)/i.test(research?.reason||'');
   const attention=['needs_review','failed','limit','unavailable','changed','paused','stopped'].includes(research?.status)&&research?.reason
@@ -674,7 +714,7 @@ export function renderResearch(data, health={}, values={}) {
   const messages=`
       <div data-research-history="before">${renderResearchHistory(data.specialist_chats?.research,values,{phase:'before'})}</div>
       ${chat?researchChatTurns(turns.length?{...chat,conversation:turns}:chat,values):turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):`${originalGoal?renderMessage('research',values,researchReply(originalGoal),{buyer:true,label:'Your saved request',key:'research-saved-request'}):''}<div class="conversation-empty"><h3>Start with what you know.</h3><p>${longGoal?'Your full request is saved above. Write a focused instruction of up to 4,000 characters.':'Tell me what you want to research. I’ll ask only what changes the next useful step.'}</p></div>`}
-      ${chat?renderResearchApproval(chat,values,stopped):''}
+      ${chat&&!starting?renderResearchApproval(chat,values,stopped):''}
       ${renderResearchChatResult(data,values,{offerEvidence})}
       ${data.research_saved_pages?.length?renderMessage('research',values,savedPublicPages(data.research_saved_pages),{key:'research-saved-public-pages'}):''}
       ${renderExploreOnline(data,values)}
@@ -688,7 +728,7 @@ export function renderResearch(data, health={}, values={}) {
       ${offerEvidence&&!comparisonShown?renderExploreChoices():''}
       <div data-research-intake-replies role="status" data-research-history="after">${renderResearchHistory(data.specialist_chats?.research,values,{phase:'after'})}</div><div data-research-entry-pending hidden></div>
       ${chat&&!stopped?renderResearchSuggestions(chat,busy).replaceAll('form="research-chat-reply"',data.goal_first?'form="research-fresh-form"':'form="research-chat-reply"'):''}
-      ${freshSearch&&research?.report&&!researchLeads(data).length&&!data.research_online&&!data.research_browser_search
+      ${showNextStep&&research?.report&&!researchLeads(data).length&&!data.research_online&&!data.research_browser_search
         ? renderExploreNextStep() : ''}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
   `;
   const composer=`${data.goal_first&&!stopped?renderNewResearchComposer({fresh:true}):chat?renderResearchChat(chat,stopped,busy):freshSearch?renderNewResearchComposer({fresh:true}):`<div class="agent-composer-dock">${showAssistance?renderAssistanceStatus(data.research_assistance?.blockers?{...data.research_assistance,blockers}:data.research_assistance):''}${selfServe&&searchScope&&!research?`<p class="small-note">Public index coverage: ${e(searchScope.purchase)} · ${e(searchScope.area)}. Other searches can use permitted saved records.</p>`:''} ${conversationReadOnly||reviewStopped&&(expired||budgetHeld)?`<p class="research-readonly">${conversationReadOnly?'Saved conversation · earlier findings remain available for review.':'This run is saved. A new search starts in a separate conversation.'}</p>`:`<form id="research-prepare-form" class="agent-composer">
@@ -729,7 +769,7 @@ export function renderResearch(data, health={}, values={}) {
     ${renderResearchOrder(data)}${methods}</div></section>
     </div>`;
   return renderResearchLayout({
-    messages, composer, details, title, data,
+    messages, composer, details, title, data, progress:chatProgress,
     context:data.goal_first?[location||chat?.area, data.goal_first.confirmed_requirement_version?'Brief confirmed':'Working brief'].filter(Boolean).join(' · '):'',
   });
 }
