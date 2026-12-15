@@ -73,21 +73,7 @@ export async function resolveResearchMessage(message, {record, ask} = {}) {
   };
 }
 
-export function discoveryScope(_config, message, area) {
-  const requestedArea = area || (/\b(?:in|to)\s+ad[.!?]?\s*$/i.test(message) ? 'Abu Dhabi' : '');
-  // Supplier coverage is not buyer intent: never infer delivery or narrow a list from a pilot profile.
-  return {area: requestedArea || 'UAE', purchase: ''};
-}
-
-export async function prepareSavedDiscovery(api, id, chat, { remaining = () => {} } = {}) {
-  if (!chat?.basis || Object.keys(chat.pending_details || {}).length || chat.awaiting_event_date || !chat.original?.trim() || researchIntakeReply(chat.original)) return chat;
-  if (chat.area) return chat;
-  const scope = discoveryScope(null, chat.original, chat.area);
-  const message = `Saqr discovery scope: check suppliers in ${scope.area}. The delivery city is still undecided.`;
-  remaining();
-  return api.replyToResearchChat(id, { message });
-}
-
+// A missing location is a buyer decision. Only a ready native setup can start a check.
 export async function startSavedResearch(api, id, chat, onStart = () => {}) {
   if (!chat?.area || !chat.basis || Object.keys(chat.pending_details || {}).length || chat.awaiting_event_date) return false;
   const savedOnly = chat.can_check_saved === true;
@@ -112,7 +98,7 @@ async function waitForCase(api, id, pending, remaining, timeoutMs) {
   return record;
 }
 
-export async function runSupplierDiscovery(api, message, key, remaining, onCase = () => {}, {fetchIndex} = {}) {
+export async function runSupplierDiscovery(api, message, key, remaining, onCase = () => {}) {
   const goal = researchRequestGoal(message);
   if (!goal) throw new Error('Describe the product or service you want to source.');
   remaining();
@@ -121,7 +107,7 @@ export async function runSupplierDiscovery(api, message, key, remaining, onCase 
   });
   onCase(created.id);
   const record = await api.getCase(created.id);
-  const setup = await prepareSavedDiscovery(api, created.id, record.research_chat, {remaining,fetchIndex});
+  const setup = record.research_chat;
   if (!await startSavedResearch(api, created.id, setup, remaining)) return record;
   const saved = await waitForCase(api, created.id,
     result => !result.research || ['queued', 'running'].includes(result.research.status), remaining, 12000);

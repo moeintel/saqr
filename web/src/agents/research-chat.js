@@ -11,7 +11,7 @@ export function researchVisibleTurns(conversation) {
     const scope = candidate => candidate?.role === 'buyer' &&
       candidate.text.startsWith('Saqr discovery scope: check suppliers in ');
     return !scope(turn) &&
-      !(turn.role !== 'buyer' && turn.text === 'Where should the suppliers deliver?' &&
+      !(turn.role !== 'buyer' && turn.text?.startsWith('Where should the suppliers deliver?') &&
         scope(conversation[index + 1]));
   });
 }
@@ -82,8 +82,8 @@ export function renderResearchSuggestions(chat, locked) {
   if (locked || chat.area) return '';
   return `<div class="explore-suggestions" role="group" aria-label="Suggested replies">
     <button type="submit" form="research-chat-reply" name="suggestion" formnovalidate
-      value="Search saved supplier records across the UAE for now. The delivery city is still undecided.">
-      Check saved records across the UAE <span aria-hidden="true">↗</span></button>
+      value="Search across the UAE">
+      Search UAE-wide <span aria-hidden="true">↗</span></button>
   </div>`;
 }
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {takeChatDraft,restoreChatDraft} from '../src/agents/conversation.js';
-import {renderResearch,renderResearchEntry} from '../src/agents/research.js';
+import {renderResearch,renderResearchEntry,researchProgress} from '../src/agents/research.js';
 import {renderResearchHistory,mergeResearchHistory} from '../src/agents/research-conversation.js';
 const thread={id:'conversation_0123456789abcdef',case_id:'case',earlier_before:null,turns:[
   {id:'one',message:'How are you?',reply:'Doing well. We can talk here.',status:'succeeded',case_context_id:null},
@@ -119,4 +119,37 @@ test('a service acknowledgement stays between the original request and its nativ
   assert.equal(turns.length,2);
   const foreign={...pending,specialist_chats:{research:{...session.specialist_chats.research,case_id:'other'}}};
   assert.ok(!renderResearch(foreign,{}).includes(acknowledgement));
+});
+
+test('the chat header reports real progress until checks end, including partial results and explicit waits',()=>{
+  const stage=(state,starting)=>researchProgress(state,starting);
+  const chat={research_chat:{area:'',can_check_saved:false}};
+  assert.match(renderResearchEntry(),/data-research-progress data-phase="idle" role="status" aria-live="polite"/);
+  assert.deepEqual(stage(chat,true),['waiting','Waiting for your reply']);
+  const ready={research_chat:{area:'Dubai',can_check_saved:true}};
+  assert.equal(stage(ready)[0],'waiting');
+  assert.deepEqual(stage(ready,true),['working','Checking saved records']);
+  const online=(status,other={})=>({research_online:{status,...other}});
+  const checking=online('running',{checks:[{status:'saved'},{status:'running'},{status:'queued'}]});
+  assert.deepEqual(stage({...checking,research_web_search:{status:'completed'}}),['working','Checking pages · 1 of 3 done']);
+  assert.equal(stage({status:'stopped',...checking})[0],'attention');
+  assert.equal(stage(online('available',{automatic:true}))[0],'working');
+  assert.equal(stage(online('available'))[0],'waiting');
+  assert.equal(stage(online('completed'))[0],'done');
+  for(const status of ['partial','blocked']) assert.equal(stage(online(status))[0],'attention');
+  assert.equal(stage({research_web_search:{status:'running'}})[0],'working');
+  assert.equal(stage({research_web_search:{status:'failed'}})[0],'attention');
+  for(const status of ['queued','running']) assert.equal(stage({research:{status}})[0],'working');
+});
+
+test('a saved result does not prompt a new search while supplier pages are still being found',()=>{
+  const research={status:'diminishing_returns',usage:{requests:1},actions:[],state:{
+    goal:'flags',location:'UAE',limits:{max_requests:20},sources:[],candidates:[{name:'Flag shop',gaps:[]}],findings:[]}};
+  const chat=status=>renderResearch({...record,research,local_research_available:true,
+    research_web_search:{status,links:[]}},{goal_first_entry:true}).split('<aside class="agent-work-column')[0];
+  const active=chat('running');
+  assert.match(active,/Finding supplier pages/);
+  assert.match(active,/Flag shop/);
+  assert.doesNotMatch(active,/Start a fresh search/);
+  assert.match(chat('zero'),/Start a fresh search/);
 });

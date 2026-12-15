@@ -684,3 +684,35 @@ def test_grouped_pack_counts_and_exact_measurements():
     target = 'We need 2 cases, 12 bottles per case, 200 ml each.'
     for text in ['12 bottles of 1,200 ml', '1,012 bottles of 200 ml', '12 bottles of 200.5 ml']:
         assert 'No single' in check_sizes(target, [('juice', [source('juice', 'A', offering=text)])])
+
+
+@pytest.mark.parametrize('hours', ['4 pm to 8 pm', '16:00 to 20:00', '9:30 AM to 11:15 AM'])
+def test_one_date_with_hours_survives_setup_shift_and_repeated_clarification(hours):
+    from saqr.workflows.research_memory import current_request
+    from saqr.workflows.research_event import exact_date
+    goal = 'We need two event photographers.'
+    day = 'Abu Dhabi on 20 March 2027.'
+    timing = f'From {hours}. We need candid shots.'
+    assert exact_date(day + ' ' + timing) == '20 March 2027'
+    rows = buyer_rows(goal, day, timing)
+    for row in rows[1:]:
+        row.update(intent='sourcing', setup_answer=True)
+    for change in ('Move the event two days later.',
+                   'Change the event date from 20 March 2027 to 22 March 2027.',
+                   'Change the date to 22 March 2027.'):
+        rows.append(buyer_rows('', change)[1])
+        assert current_request(rows) == (f'{goal} Abu Dhabi on 22 March 2027. {timing}', [])
+
+
+def test_corrected_date_requires_one_matching_original_and_does_not_guess_between_dates():
+    from saqr.workflows.research_memory import current_request
+    from saqr.workflows.research_event import exact_date
+    old = 'Service in Dubai on 10 May 2027, 8 am to 10 am.'
+    change = 'Change the date from 10 May 2027 to 12 May 2027.'
+    assert current_request(buyer_rows(old, change)) == (old.replace('10 May', '12 May'), [])
+    mismatch = change.replace('10 May', '9 May')
+    assert current_request(buyer_rows(old, mismatch)) == (old, [mismatch])
+    for ending in ('or 11 May 2027', 'or 11', 'through 12', 'and 13', 'to 15'):
+        unclear = 'Service on 10 May 2027 ' + ending + ' from 4 pm to 8 pm.'
+        assert exact_date(unclear) is None
+        assert current_request(buyer_rows(unclear, change)) == (unclear, [change])

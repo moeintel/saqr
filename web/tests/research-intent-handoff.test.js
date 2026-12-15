@@ -78,3 +78,35 @@ test('new conversation Connections reflects online setup without inheriting the 
   assert.match(html,/Saved knowledge first/);assert.match(html,/Online · within case limits/);
   assert.doesNotMatch(html,/Branded cupcakes|Abu Dhabi|Local index only/);
 });
+
+test('a pending clarification can be answered immediately after a suggested reply redraws the case',async()=>{
+  const fresh={inert:false}, tab={setAttribute(){},querySelector:()=>null,
+    querySelectorAll:s=>s.includes('[data-goal-workspace] form')?[fresh]:[]};
+  const context=vm.createContext({window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],
+    document:{getElementById:id=>id==='tab-content'?tab:id==='research-fresh-form'?fresh:null,querySelector:()=>null},createBriefWork:()=>({begin(){},sync(){},finish(){}})});
+  vm.runInContext(source+`
+    state.current={id:'research',goal_first:{}};
+    state.tab='agent-research';state.busy=false;
+    clearResearchPending=clearAgentPending=()=>{};
+    this.submit=mutation;
+    this.draw=()=>setGoalBusy(state.busy);
+  `,context);
+  const previous={id:'research-fresh-form',querySelectorAll:()=>[]};
+  let during;
+  await context.submit(null,previous,async()=>{context.draw();during=fresh.inert;},{conversation:true});
+  assert.equal(during,true);
+  assert.equal(fresh.inert,false);
+});
+
+test('side questions stay before a later setup answer and results on every redraw',()=>{
+  const context=vm.createContext({window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[]});
+  vm.runInContext(source+'\nthis.order=orderResearchClarifications;',context);
+  const setup=message=>({message,case_context_id:'c',status:'local',intent:'sourcing'});
+  const thread={case_id:'c',turns:[setup('order'),{id:'q',case_context_id:'c'},setup('Dubai'),{id:'later',case_context_id:'c'}]};
+  const moved=[];
+  const answers=['order','Dubai'].map(text=>({querySelector:()=>({textContent:text}),before:node=>moved.push([text,node.dataset.messageKey])}));
+  const root={querySelectorAll:s=>s==='[data-during-setup]'?[]:answers};
+  const transcript={querySelectorAll:()=>['q-buyer','q-reply','later-buyer','later-reply'].map(messageKey=>({dataset:{messageKey}}))};
+  context.order(root,transcript,thread);
+  assert.deepEqual(moved,[['Dubai','q-buyer'],['Dubai','q-reply']]);
+});

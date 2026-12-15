@@ -26,9 +26,9 @@ import { personaDialog, avatarContent } from './agents/personas.js?v=20261017-co
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-command-final';
 import { api, setAuthenticationHandler, invalidateAuthentication } from "./api.js?v=20261020-local-login";
 import { mountAuthGate, signOut, removePrivateOverlays } from './auth.js?v=20261020-local-login';
-import { researchSource, researchActivity, researchAllowance, researchPending, syncResearchPlan } from "./agents/research.js?v=20261011-icon-placement";
+import { researchSource, researchActivity, researchAllowance, researchPending, researchProgress, syncResearchPlan } from "./agents/research.js?v=20261011-icon-placement";
 import { deliveryAreaUndecided } from "./agents/research-chat.js";
-import { prepareSavedDiscovery, researchRequestGoal, startSavedResearch } from "./agents/research-discovery.js";
+import { researchRequestGoal, startSavedResearch } from "./agents/research-discovery.js";
 import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob, renderAdvisorySource, renderSpecialistSearch } from "./agents/workspace.js?v=20261207-direct-images";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
 import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261108-descriptive-headings";
@@ -869,6 +869,35 @@ async function restoreResearchConversation(root) {
     if(slot)slot.textContent='Conversation history could not be loaded. '+error.message;
   }
 }
+// A buyer can chat between a question and its answer. Keep those exchanges
+// beside the matching setup answer when the native results replace the setup.
+function orderResearchClarifications(root, transcript, thread) {
+  if (!thread?.case_id || !root.querySelectorAll) return;
+  for (const old of root.querySelectorAll('[data-during-setup]')) old.remove();
+  const messages=new Map([...transcript.querySelectorAll('[data-message-key]')].map(node=>[node.dataset.messageKey,node]));
+  const answers=[...root.querySelectorAll('.buyer-message:is([data-message-key^="explore-intake-"],[data-message-key^="research-"])')];
+  const between=[];
+  for (const turn of thread.turns) {
+    if (turn.case_context_id!==thread.case_id) continue;
+    if (turn.intent==='sourcing' && turn.status==='local' && !turn.reply) {
+      const index=answers.findIndex(node=>node.querySelector('.chat-bubble')?.textContent.trim()===turn.message.trim());
+      if (index>=0) {
+        const answer=answers.splice(0,index+1).at(-1);
+        for (const node of between) {
+          node.dataset.duringSetup='';
+          answer.before(node);
+        }
+      }
+      between.length=0;
+    } else {
+      for (const suffix of ['-buyer','-reply']) {
+        const node=messages.get(turn.id+suffix);
+        if (node) between.push(node);
+      }
+    }
+  }
+}
+
 function renderResearchIntakeTurns(root, caseId) {
   const transcript = root?.querySelector('[data-research-intake-replies]');
   if (!transcript) return null;
@@ -876,6 +905,7 @@ function renderResearchIntakeTurns(root, caseId) {
   const before=root.querySelector('[data-research-history="before"]');
   if(before)before.innerHTML=renderResearchHistory(thread,values,{phase:'before'});
   transcript.innerHTML=renderResearchHistory(thread,values,{phase:caseId?'after':'all',formId:caseId?'research-fresh-form':'agent-direct-form'});
+  if(caseId)orderResearchClarifications(root,transcript,thread);
   return transcript;
 }
 function finishResearchReply(form, layout, caseId, result) {
@@ -893,11 +923,32 @@ function finishResearchReply(form, layout, caseId, result) {
   if(form.contains(document.activeElement)||document.activeElement===document.body)field.focus({preventScroll:true});
 }
 
+function researchIndicator(root, phase, label) {
+  const node=root?.querySelector?.('[data-research-progress]');
+  if(!node?.dataset)return ()=>{};
+  const previous=[node.dataset.phase,node.textContent];
+  node.dataset.phase=phase;
+  node.textContent=label;
+  return ()=>{
+    if(node.isConnected && node.textContent===label) {
+      node.dataset.phase=previous[0];node.textContent=previous[1];
+    }
+  };
+}
+
 async function startResearchRequest(form, button, message, files=[]) {
   if(state.busy)return;
   researchConversationLoad+=1;
   const caseId=form.id==='research-fresh-form'?state.current.id:null;
   const layout=form.closest('.explore-chat-layout'), record=caseId?state.current:null;
+  // On short desktops centring the input can tuck the status under Command.
+  // Only move the page on send, and only if the whole chat still fits.
+  const box=layout?.querySelector('.research-conversation')?.getBoundingClientRect?.();
+  if (box) {
+    const top=($('workspace-header')?.getBoundingClientRect().bottom||0)+8;
+    if (box.top<top && box.height+top<=window.innerHeight)
+      window.scrollBy({top:box.top-top,behavior:'instant'});
+  }
   let thread=researchConversation(caseId);
   const confirmed=button?.value==='confirm-research-topic'?thread?.turns.at(-1):null;
   if(button?.value==='confirm-research-topic'&&!confirmed)return;
@@ -907,6 +958,7 @@ async function startResearchRequest(form, button, message, files=[]) {
     await mutation(button,form,async()=>{
       const pending=layout.querySelector('[data-research-entry-pending]');
       const draft=takeChatDraft(form,message);markComposerUnsaved(form);
+      const restoreStage=researchIndicator(layout,'working','Reading your message');
       pending.innerHTML=renderMessage('research',state.preferences?.values,formatReply(message),{buyer:true})+renderPending('Replying…','research',state.preferences?.values);
       pending.hidden=false;
       const pane=layout.querySelector('.conversation-messages');pane.scrollTop=pane.scrollHeight;
@@ -931,7 +983,7 @@ async function startResearchRequest(form, button, message, files=[]) {
         }else restoreChatDraft(draft,form);
         if(/case operating budget|approved specialist chat limit/i.test(error.message))error.message='AI reply paused. Review the operating allowance in Working limits on the right. Your message is saved.';
         throw error;
-      } finally {pending.hidden=true;pending.replaceChildren();}
+      } finally {restoreStage();pending.hidden=true;pending.replaceChildren();}
     },{conversation:true});
     if(!goal)return;
   }
@@ -939,7 +991,8 @@ async function startResearchRequest(form, button, message, files=[]) {
     await mutation(button,form,async()=>{
       const pending=layout.querySelector('[data-research-entry-pending]'),draft=takeChatDraft(form,goal);
       markComposerUnsaved(form);
-      pending.innerHTML=renderMessage('research',state.preferences?.values,formatReply(goal),{buyer:true})+renderPending('Checking saved knowledge…','research',state.preferences?.values);pending.hidden=false;
+      const restoreStage=researchIndicator(layout,'working','Preparing your search');
+      pending.innerHTML=renderMessage('research',state.preferences?.values,formatReply(goal),{buyer:true})+renderPending('Preparing your search…','research',state.preferences?.values);pending.hidden=false;
       const pane=layout.querySelector('.conversation-messages');pane.scrollTop=pane.scrollHeight;
       try {
       if(record.research_chat) {
@@ -952,7 +1005,7 @@ async function startResearchRequest(form, button, message, files=[]) {
       }
       await refreshCurrent({deferCaseList:true});
       }catch(error){restoreChatDraft(draft,form);throw error;}
-      finally{pending.hidden=true;pending.replaceChildren();}
+      finally{restoreStage();pending.hidden=true;pending.replaceChildren();}
     },{conversation:true});
     return;
   }
@@ -963,7 +1016,8 @@ async function startResearchRequest(form, button, message, files=[]) {
     if(goal.length>4000)throw new Error('Keep your research request under 4,000 characters.');
     const viewport=researchViewport(layout),pending=layout.querySelector('[data-research-entry-pending]');
     const draft=takeChatDraft(form,goal);markComposerUnsaved(form);
-    pending.innerHTML=renderMessage('research',state.preferences?.values,formatReply(goal),{buyer:true})+renderPending('Checking saved knowledge…','research',state.preferences?.values);
+    const restoreStage=researchIndicator(layout,'working','Preparing your search');
+    pending.innerHTML=renderMessage('research',state.preferences?.values,formatReply(goal),{buyer:true})+renderPending('Preparing your search…','research',state.preferences?.values);
     pending.hidden=false;
     const pane=layout.querySelector('.conversation-messages');pane.scrollTop=pane.scrollHeight;
     try {
@@ -980,7 +1034,7 @@ async function startResearchRequest(form, button, message, files=[]) {
       if(!savedCaseId){restoreChatDraft(draft,form);renderResearchIntakeTurns(layout,null);}
       throw error;
     }
-    finally {pending.hidden=true;pending.replaceChildren();}
+    finally {restoreStage();pending.hidden=true;pending.replaceChildren();}
   });
   if(form.isConnected)(form.elements.message||form.elements.description)?.focus({preventScroll:true});
   else if(savedCaseId&&state.current?.id===savedCaseId&&state.tab==='agent-research'&&document.activeElement===document.body)focusResearchComposer();
@@ -1591,7 +1645,10 @@ function startApprovedCrawl(caseId, online) {
   if (!status || online?.automatic !== true || online.status !== 'available') return;
   const key = [caseId, online.basis, online.offer_basis].join(':');
   if (approvedCrawlAttempts.has(key)) {
-    if (approvedCrawlAttempts.get(key)) status.textContent = approvedCrawlAttempts.get(key);
+    if (approvedCrawlAttempts.get(key)) {
+      status.textContent = approvedCrawlAttempts.get(key);
+      researchIndicator($('tab-content'),'attention','Page checks could not start');
+    }
     return;
   }
   approvedCrawlAttempts.set(key, '');
@@ -1604,7 +1661,10 @@ function startApprovedCrawl(caseId, online) {
     approvedCrawlAttempts.set(key, message);
     if (state.current?.id === caseId && state.current.research_online?.offer_basis === online.offer_basis) {
       const latest = document.querySelector('[data-approved-crawl-status]');
-      if (latest) latest.textContent = message;
+      if (latest) {
+        latest.textContent = message;
+        researchIndicator($('tab-content'),'attention','Page checks could not start');
+      }
     }
   });
 }
@@ -1641,7 +1701,7 @@ function renderCase() {
   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
   if(state.current.goal_first&&['desk','agent-brief'].includes(state.tab))$('tab-content').setAttribute('aria-labelledby','goal-workspace-heading');
   $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current,{preferences:state.preferences?.values,health:state.health}):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values,
-    health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+    health: {...state.health, researchStarting:state.researchHandoff?.id===state.current.id, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
   if (state.tab === 'agent-research') renderResearchIntakeTurns($('tab-content'), state.current.id);
   restorePricingQuery($('tab-content'),state.current.pricing);
   const researchPane=$('research-work-scroll');
@@ -2984,7 +3044,10 @@ async function mutation(button, container, operation, {conversation=false}={}) {
   }
   finally {
     state.busy = false;
-    if(state.current?.goal_first&&!conversation)setGoalBusy(false);
+    // A scope answer can redraw Research during this send. Release the new
+    // composer through the same editor-aware guard that locked it on render.
+    const lockedResearch=container?.id==='research-fresh-form' && $('research-fresh-form')?.inert;
+    if(state.current?.goal_first&&(!conversation||lockedResearch))setGoalBusy(false);
     if(!operationFailed&&state.current?.goal_first&&['goal-chat-form','goal-ai-form','goal-ai-editor-form'].includes(container?.id)) {
       const next=$('goal-ai-form')?.querySelector('input[name="terms"]')||$('goal-message');
       next?.focus({preventScroll:true});
@@ -3435,9 +3498,10 @@ function restoreOfferReviewForm() {
 async function checkSavedResearch(id, setup) {
   if(state.current?.id!==id || state.tab!=='agent-research')return false;
   try {
-    const discovery = setup && !setup.reply ? await prepareSavedDiscovery(api, id, setup) : setup;
-    if (state.current?.id !== id) return false;
-    return await startSavedResearch(api, id, discovery, () => showResearchPending('Checking saved records'));
+    return await startSavedResearch(api, id, setup, () => {
+      researchIndicator($('tab-content'),'working','Checking saved records');
+      showResearchPending('Checking saved records');
+    });
   } catch(error) {
     if (state.current?.id === id) await refreshCurrent().catch(() => {});
     throw error;
@@ -3580,7 +3644,7 @@ async function contentSubmit(event) {
       const chat=state.current?.research_chat;
       if(!suggestion && chat && !chat.area && deliveryAreaUndecided(message)){
         const help=form.querySelector('[data-delivery-help]');
-        help.textContent='The delivery city can stay undecided. Choose Check saved records across the UAE to see possible leads.';
+        help.textContent='Choose Search UAE-wide if the delivery city is still undecided.';
         help.hidden=false;
         return;
       }
@@ -4292,8 +4356,15 @@ async function poll() {
     const changed = JSON.stringify(fresh.research_online)!==JSON.stringify(state.current.research_online) ||
       JSON.stringify(fresh.research_web_search)!==JSON.stringify(state.current.research_web_search) ||
       goalProjectionSignature(fresh.goal_first)!==goalProjectionSignature(state.current.goal_first) || JSON.stringify(fresh.ai_assistance)!==JSON.stringify(state.current.ai_assistance) || JSON.stringify(fresh.research_assistance)!==JSON.stringify(state.current.research_assistance) || JSON.stringify(fresh.agent_conversations) !== JSON.stringify(state.current.agent_conversations) || (state.current.goal_first?goalResearchSignature(fresh.research)!==goalResearchSignature(state.current.research):JSON.stringify(fresh.research)!==JSON.stringify(state.current.research)) || fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
+    if (state.tab==='agent-research' && $('tab-content')?.querySelector?.('[data-research-progress][data-phase="offline"]')) {
+      researchIndicator($('tab-content'),...researchProgress(fresh));
+    }
     if (!changed) return;
     if (state.dirty || $("agent-ai-setup-view")?.hidden === false || (state.current.goal_first && $("goal-case-editor")?.hidden === false)) {
+      if(state.tab==='agent-research' && $('tab-content')?.querySelector?.('[data-research-progress][data-phase="working"]')) {
+        const [phase,label]=researchProgress(fresh);
+        researchIndicator($('tab-content'),phase,phase==='working'?label:'Updates ready · refresh');
+      }
       const materialChange=fresh.context_fingerprint!==state.current.context_fingerprint;
       if(materialChange){
         state.current=markResultsStale(state.current);
@@ -4308,6 +4379,9 @@ async function poll() {
     renderCase(); restoreView(view); await refreshCases({ silent: true }); setTimeout(() => (state.motion = {}), 1800);
   } catch {
     if(!state.session?.authenticated)return;
+    if (!state.busy && state.tab==='agent-research' && $('tab-content')?.querySelector?.('[data-research-progress][data-phase="working"]')) {
+      researchIndicator($('tab-content'),'offline','Reconnecting…');
+    }
     state.pollFailures += 1;
     state.nextPollAt = Date.now() + [6000, 12000, 30000][Math.min(state.pollFailures - 1, 2)];
     state.healthRecoveryPending=true;

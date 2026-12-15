@@ -1,5 +1,9 @@
 # Saqr implementation status
 
+## Research location and progress · 15 December 2026
+
+The Desktop change on main at `d10bb2ab` removes the automatic UAE reply for missing delivery areas, retains buyer answers for private recaps and shows progress and incomplete checks in the conversation header. The search area can still be explicitly UAE-wide. Existing case permissions, usage accounting, collection limits and buyer approval rules continue to apply. In three local development conversations the missing delivery area stopped the initial supplier search, the booking asked for the remaining hours, and a complete order proceeded directly. Two orders reused five saved page references between them. Every public check run had gaps. The booking recap kept its original date when a time range followed it. The follow-up repair distinguishes clock times from possible dates and checks explicit replacements. These are software observations with no independent supplier or study result.
+
 ## Research revision checks · 15 December 2026
 
 A further three-case development check on main at `36de11a4` found six automatically reused pages. The recap retained a replaced attribute and two superseded item counts. Another recap conflated the buyer location with the delivery destination. Direct service and feature questions could reach an allowance notice before displaying the available wording.

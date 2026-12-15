@@ -42,13 +42,28 @@ def _area(text):
     choices = {AREA_LABELS[match[0].casefold()] for match in AREA_NAMES.finditer(text)}
     if len(choices - {'UAE'}) == 1:
         return next(iter(choices - {'UAE'}))
+    if not choices and re.search(r'(?:^|\b(?:in|to)\s+)ad[.!]?\s*$', text.strip(), re.I):
+        return 'Abu Dhabi'
     return next(iter(choices)) if len(choices) == 1 else ''
+
+
+def _delivery_question(original):
+    """Offer useful details in one turn. Only the search area is required."""
+    question = 'Where should the suppliers deliver?'
+    day = research_event.exact_date(original)
+    other = original.replace(day, '') if day else original
+    quantity = re.search(r'\b(?:\d[\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|dozen|hundred|thousand)\b', other, re.I)
+    timing = day or re.search(r'\b(?:today|tomorrow|next week|next month|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b', original, re.I)
+    optional = [label for label, known in [('quantity', quantity), ('delivery date', timing)] if not known]
+    if optional:
+        question += ' You can include the ' + ' and '.join(optional) + ' if you know ' + ('them.' if len(optional) == 2 else 'it.')
+    return question
 
 
 def _location_turns(original, reply, area):
     turns = [{'role': 'buyer', 'text': original}]
     if reply or not area:
-        turns.append({'role': 'saqr', 'text': 'Where should the suppliers deliver?'})
+        turns.append({'role': 'saqr', 'text': _delivery_question(original)})
     if reply:
         turns.append({'role': 'buyer', 'text': reply['message']})
     return turns
@@ -92,7 +107,7 @@ def _detail_answer(pending, message, stamp):
             answer['spelling'] = 'keep'
     if 'spelling' in answer:
         return answer
-    if pending.get('area') and not re.search(r'\b(?:not|except|or|avoid)\b', text):
+    if pending.get('area') and not re.search(r"\b(?:not|except|or|avoid|maybe|possibly|don['’]t)\b", text):
         place = _area(message)
         if place:
             answer['area'] = place
@@ -116,7 +131,7 @@ def _details(db, case, actor, original, area, plan, booking):
     if booking and not event:
         event = {'date': None, 'deferred': False}
     needs_hours = booking and not research_event.has_hours(original)
-    needs_place = booking or 'onsite' in plan['kinds']
+    needs_place = booking or any(kind in {'product', 'onsite'} for kind in plan['kinds'])
     spelling = plan.get('suggestion', [])
     turns = [{'role': 'buyer', 'text': original}]
     goal = original
@@ -138,7 +153,10 @@ def _details(db, case, actor, original, area, plan, booking):
         if gaps:
             when = ' for ' + event['date'] if event and event.get('date_passage') else ''
             fields = ', '.join(gaps[:-1]) + ' and ' + gaps[-1] if len(gaps) > 1 else gaps[0]
-            questions.append(f'Which {fields} should I use{when}?')
+            if gaps == ['city'] and set(plan['kinds']) == {'product'}:
+                questions.append(_delivery_question(original))
+            else:
+                questions.append(f'Which {fields} should I use{when}?')
         if questions:
             turns.append({'role':'saqr', 'text':' '.join(questions)})
         if not record:

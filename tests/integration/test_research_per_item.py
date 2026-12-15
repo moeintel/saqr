@@ -244,7 +244,7 @@ def test_booking_question_correction_and_service_search_in_one_thread(client, mo
     ('We need accountants for remote support', ['accountants'], ['service'], {}),
     ('We need desks and installers', ['desks','installers'], ['product','onsite'], {'area':True}),
     ('I need monitors in Dubai', ['monitors'], ['product'], {}),
-    ('I need badges for an event tomorrow', ['badges'], ['product'], {}),
+    ('I need badges for an event tomorrow', ['badges'], ['product'], {'area':True}),
     ('I need 2-3 interpreters tomorrow in Dubai', ['interpreters'], ['booking'], {'hours':True}),
     ('I need tutors tomorrow in Sharjah from 4 to 6 pm', ['tutors'], ['booking'], {}),
     ('I need interpreters in Dubai', ['interpreters'], ['booking'], {'hours':True,'date':True}),
@@ -254,7 +254,7 @@ def test_material_details_are_request_specific(client,monkeypatch,wording,items,
     case, thread, sent = request_case(client,monkeypatch,wording,items,kinds)
     assert case['research_chat']['pending_details']==pending
     if items == ['badges']:
-        assert case['research_chat']['can_check_saved'] and case['research_chat']['event']['date_passage']=='tomorrow'
+        assert not case['research_chat']['can_check_saved'] and case['research_chat']['event']['date_passage']=='tomorrow'
     if kinds == ['service']:
         assert case['research_chat']['can_check_saved'] and case['research_chat']['area']=='UAE'
     assert case['research'] is None and len(sent)==1
@@ -442,3 +442,49 @@ def test_private_request_recap_after_intervening_turns_at_zero_allowance(
     assert view['description'] == restored['description'] and view['mandate'] == restored['mandate']
     assert len(sent) == 1 and before == db.fetch_all('SELECT * FROM model_calls')
     assert not db.fetch_all('SELECT * FROM outbox') and not db.fetch_all('SELECT * FROM budget_reservations')
+
+
+@pytest.mark.parametrize('goal,item,ask,omit',[
+    ('suupliers who cell branded cupcake', 'branded cupcake', ['quantity','date'], []),
+    ('We need 180 recycled notebooks', 'recycled notebooks', ['date'], ['quantity']),
+    ('We need floor tiles by 23 February 2027', 'floor tiles', ['quantity'], ['date']),
+    ('I need 15 crates by 21 March 2027', 'crates', [], ['quantity','date']),
+])
+def test_goods_ask_one_delivery_question_and_retain_the_answer(client,monkeypatch,goal,item,ask,omit):
+    from saqr.workflows.research_memory import details
+    prepare_case(client,monkeypatch)
+    case,thread,sent=request_case(client,monkeypatch,goal,[item],['product'])
+    setup=case['research_chat']
+    assert not setup['can_check_saved'] and not setup['area'] and not case['research']
+    question=setup['conversation'][-1]
+    assert question['role']=='saqr' and 'deliver' in question['text'].lower()
+    assert all(term in question['text'] for term in ask)
+    assert not any(term in question['text'] for term in omit)
+    cid=case['id']
+    answer='Dubai, 120 units by 15 March 2027.' if len(ask)==2 else 'Sharjah'
+    reply=chat(client,answer,thread,case_id=cid,terms_confirmed=True,use_model=True).raise_for_status().json()
+    setup=reply['research_setup']
+    assert setup['can_check_saved'] and setup['area']==('Dubai' if len(ask)==2 else 'Sharjah')
+    assert reply['provider']=='local' and len(sent)==1
+    reopened=client.get('/api/cases/'+cid).raise_for_status().json()
+    assert reopened['research_chat']['conversation']==setup['conversation']
+    assert reopened['description']==goal and reopened['research'] is None
+    current,notes=details(client.app.state.database,dict(id=thread,case_id=cid))
+    assert not notes and goal in current and answer in current
+    assert len(sent)==1 and not client.app.state.database.fetch_all('SELECT * FROM outbox')
+
+
+def test_broad_area_is_buyer_selected_and_not_an_automatic_turn(client,monkeypatch):
+    prepare_case(client,monkeypatch)
+    case,thread,sent=request_case(client,monkeypatch,'We need safety signs',['safety signs'],['product'])
+    cid=case['id']
+    for msg in ('Could they deliver to Dubai?', 'Dubai or Sharjah', 'Not Dubai', 'not sure yet'):
+        reply=chat(client,msg,thread,case_id=cid).raise_for_status().json()
+        assert 'research_setup' not in reply
+        if msg=='not sure yet':
+            assert 'Search UAE-wide' in reply['reply'] and reply['provider']=='local'
+        assert not client.get('/api/cases/'+cid).json()['research_chat']['area']
+    msg='Search across the UAE'
+    setup=chat(client,msg,thread,case_id=cid).raise_for_status().json()['research_setup']
+    assert setup['area']=='UAE' and setup['can_check_saved'] and setup['conversation'][-1]['text']==msg
+    assert len(sent)==1 and 'Saqr discovery scope' not in setup['goal']
