@@ -72,7 +72,8 @@ def test_semantic_sourcing_keeps_its_original_thread_and_exact_buyer_request(cli
     assert 'cannot see saved case data' not in prompt
     assert 'A stated present buying need is sourcing' in prompt
     assert 'Do not ask whether to start' in prompt
-    assert db.fetch_one('SELECT prompt_version FROM model_calls')['prompt_version']=='specialist-chat-v7'
+    assert 'Keep intervening counts in search_subject only' in prompt
+    assert db.fetch_one('SELECT prompt_version FROM model_calls')['prompt_version']=='specialist-chat-v8'
     from saqr.workflows.research_subject import case_subject
     from saqr.workflows.research_web_search import public_query
     with db.read_snapshot() as con:
@@ -321,3 +322,18 @@ def test_late_case_operating_revocation_withholds_model_reply(client,monkeypatch
     assert result.status_code in {403,503},result.text
     assert 'We can keep talking here' not in result.text
     assert repo.database.fetch_one('SELECT status FROM specialist_chat_turns ORDER BY rowid DESC LIMIT 1')['status']=='failed'
+
+
+@pytest.mark.parametrize('subject,expected', [
+    ('branded shirts and 60 branded lanyards',200),
+    ('branded shirts and branded lanyards',409),
+])
+def test_count_between_items_must_stay_in_the_literal_subject(client,monkeypatch,subject,expected):
+    enable(client)
+    sent=offline_model(client,monkeypatch,intent='sourcing',search_subject=subject,
+        search_items=['branded shirts','branded lanyards'],item_kinds=['product','product'])
+    response=chat(client,'We need 40 branded shirts and 60 branded lanyards by 10 March 2027.',
+                  terms_confirmed=True,use_model=True)
+    assert response.status_code==expected, response.text
+    assert len(sent)==1
+    assert not client.app.state.database.fetch_all('SELECT * FROM cases')

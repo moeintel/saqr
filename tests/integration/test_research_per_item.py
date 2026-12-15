@@ -411,7 +411,7 @@ def test_repeat_case_rechecks_only_selected_public_pages_without_new_search_on_f
     ('I need a new tablet with at least 256 GB of storage and local support in Dubai.', 'tablet',
      'What if I can accept 128 GB instead, but still need the other conditions? Would that work?',
      'Quick recap. What is my minimum storage and what else do I require?',
-     ['128 GB', 'new tablet', 'local support'], ['256 GB']),
+     ['256 GB', 'new tablet', 'local support', '128 GB'], []),
     ('We need 4 interpreters in Sharjah by 2027-03-22.', 'interpreters',
      'Change the quantity to 7 and move it to Dubai instead.',
      'What is my revised quantity and location?', ['7 interpreters', 'Dubai'], ['4 interpreters', 'Sharjah']),
@@ -435,6 +435,9 @@ def test_private_request_recap_after_intervening_turns_at_zero_allowance(
     assert result['provider'] == 'local' and result['content']['purpose'] == 'request'
     assert all(term in result['reply'] for term in expected), result['reply']
     assert all(term not in result['reply'] for term in old), result['reply']
+    if item == 'tablet':
+        current, pending = result['reply'].split('Please clarify')
+        assert '256 GB' in current and '128 GB' not in current and '128 GB' in pending
     assert ask('Give me some general sourcing advice')['content']['purpose'] == 'allowance'
     assert view['description'] == restored['description'] and view['mandate'] == restored['mandate']
     assert len(sent) == 1 and before == db.fetch_all('SELECT * FROM model_calls')

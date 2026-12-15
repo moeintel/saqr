@@ -13,8 +13,8 @@ from saqr.model_service.service import ModelRequest, model_attribution
 from saqr.storage.database import json_digest, json_text, read_json
 
 LEGACY_PROMPT_VERSION = 'specialist-chat-v1'
-PREVIOUS_PROMPT_VERSIONS = {'specialist-chat-v2', 'specialist-chat-v3', 'specialist-chat-v4', 'specialist-chat-v5', 'specialist-chat-v6'}
-PROMPT_VERSION = 'specialist-chat-v7'
+PREVIOUS_PROMPT_VERSIONS = {'specialist-chat-v2', 'specialist-chat-v3', 'specialist-chat-v4', 'specialist-chat-v5', 'specialist-chat-v6', 'specialist-chat-v7'}
+PROMPT_VERSION = 'specialist-chat-v8'
 EVENT = 'specialist_message_approved'
 MAX_OUTPUT_TOKENS = 256
 RESEARCH_OUTPUT_TOKENS = 512
@@ -44,6 +44,9 @@ SPECIALISTS = {
         'Also return search_items: one ordered literal phrase per distinct requested product or service, '
         'including every item, at most six. Copy contiguous phrases from search_subject; do not repeat a shared '
         'modifier on items where the buyer did not repeat it. A multi-item need stays in one case and conversation. '
+        'Keep intervening counts in search_subject only. For "4 desks and 8 lamps", copy "desks and 8 lamps" '
+        'as search_subject and ["desks", "lamps"] as search_items. Never join separated fragments into one phrase. '
+        'If no safe literal subject covers all items, return null and empty lists. '
         'Return item_kinds in the same order. product means goods, service means remote or location independent, '
         'onsite needs a location, booking needs a location, date and hours. Treat people needed at an event as a booking. '
         'Exclude counts, dates and places from items. Keep typos in the literal fields. For a clear typo only, put the '
@@ -113,7 +116,7 @@ def require_permission(repository, request, provider, *, approval_id=None):
             or request.task != 'agent_conversation' or request.capability not in SPECIALISTS
             or not request.requested_by or not request.operation_key
             or not 1 <= request.max_output_tokens <= (RESEARCH_OUTPUT_TOKENS
-                if request.prompt_version in {PROMPT_VERSION, 'specialist-chat-v6'} and request.capability == 'research' else MAX_OUTPUT_TOKENS)
+                if request.prompt_version in {PROMPT_VERSION, 'specialist-chat-v7', 'specialist-chat-v6'} and request.capability == 'research' else MAX_OUTPUT_TOKENS)
             or not request.timeout_seconds or request.timeout_seconds > TIMEOUT_SECONDS
             or len(request.prompt.encode()) > 6800):
         raise PermissionError('This request has no pre-case specialist chat permission')
@@ -306,6 +309,10 @@ def _scope_reply(repository, model, actor, thread, message):
         from saqr.storage.database import utc_now
         if research_chat._detail_answer(current['pending_details'], message, utc_now()):
             return research_chat.reply(repository, thread['case_id'], model, actor, message, require_current_actor=True)
+        return None
+    # A city or date inside an evidence question is not a setup answer.
+    from saqr.workflows.research_evidence_reply import _purpose
+    if '?' in message or _purpose(message) is not None:
         return None
     date_answer = current['awaiting_event_date'] and (
         research_event.exact_date(message) or research_event.date_is_open(message))

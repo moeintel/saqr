@@ -16,22 +16,39 @@ _RECALL = re.compile(
     r"(?:i|we) (?:asked for|settled on|agreed on|decided on)|what(?:'s| is) (?:the )?(?:revised|updated|latest)\b)", re.I)
 _CALC = re.compile(r"\b(?:how many|work out|calculate|add up|total (?:number|volume|weight|mass|pieces|units|count)|altogether)\b", re.I)
 _REVISION = re.compile(
-    r"\b(?:instead|correction|make (?:it|that)|change (?:it|that|the|my|our)|"
-    r"(?:increase|reduce|switch|move|extend|push back|bring forward|replace|drop|raise|lower|update|add|remove)\b|"
+    r"\b(?:instead|correction|make (?:it|that)|change (?:it|that|the|my|our|from)|(?:i|we) meant|change [\w-]+ to|"
+    r"(?:increase|reduce|switch(?:ed)?|move(?:d)?|extend|push(?:ed)?|bring|replace|drop|raise|lower|update|add|remove)\b|"
     r"(?:now|only) (?:need|want|require)|(?:i|we) can (?:wait|accept|take|use|allow)|"
-    r"(?:optional|no longer|rather than|more days?|extra weeks?|what if))\b", re.I)
+    r"(?:(?:new|revised|updated) (?:delivery date|deadline|quantity)|optional|no longer|rather than|more days?|extra weeks?|what if))\b", re.I)
 _ACTION = re.compile(r"^(?:(?:can|could|would) you )?(?:please )?(?:send|email|contact|call|find|search|source|buy|purchase|order|book|place|message)\b", re.I)
-_COUNT = re.compile(r"\b(?:need|want|require|order of|looking for|sourc(?:e|ing)|for|buy|order|supply|quote for)\s+(?:only |about |around |another |at least )?(\d{1,9})\b", re.I)
-_NUMBER = r"(?<![\w.,])\d{1,9}(?:\.\d{1,6})?(?![\w]|[.,]\d)"
-_PACK = re.compile(r"\b(\d{1,7})\s+([a-z]+)\s+(?:per|in each|in a|to a)\s+([a-z]+)\b", re.I)
+# Match a whole value, including thousands separators. A suffix of 1,200 or
+# 2.5 must never become a separate count or an independent size match.
+_INTEGER = r'(?:\d{1,3}(?:,\d{3}){1,2}|\d{1,9})'
+_START = r'(?<![\w.,+\-−–—/])'
+_NUMBER = rf'{_START}{_INTEGER}(?:\.\d{{1,6}})?(?!\w|[.,]\d)'
+_COUNT = re.compile(rf"\b(?:need|want|require|order of|looking for|sourc(?:e|ing)|for|buy|order|supply|quote for)\s+(?:only |another )?({_NUMBER})", re.I)
+_PACK = re.compile(rf"({_NUMBER})\s+([a-z]+)\s+(?:per|in each|in a|to a)\s+([a-z]+)\b", re.I)
+_INEXACT = re.compile(
+    r"\d\s*(?:[-/–—]|\b(?:to|or|through)\b)\s*\d|(?<!\w)[+\-−]\s*\d|"
+    r"\b(?:at least|at most|up to|about|around|roughly|approximately|between|more than|less than)\s+\d|[~≈<>]\s*\d", re.I)
+_SUPPLIER = re.compile(r"^(?:(?:could|can|would|will|do|did|does|are|is)\s+)?"
+                       r"(?:(?:a|the|our|this|that|these|those)\s+)?(?:suppliers?|vendors?|they)\b", re.I)
 _MEASURE = re.compile(rf"({_NUMBER})\s*(ml|millilitres?|milliliters?|l|litres?|liters?|mg|g|grams?|kg|kilograms?)\b", re.I)
 _SHIFT = re.compile(r"\b(?:(?:an?|one|two|three|four|\d{1,3})\s+)?(?:extra|more|additional)\s+(?:days?|weeks?)\b|"
-                    r"\b(?:an?|one|two|three|four|\d{1,3})\s+(?:days?|weeks?)\s+(?:later|earlier|more|sooner|extra)\b", re.I)
+                    r"\b(?:an?|one|two|three|four|\d{1,3})\s+(?:days?|weeks?)\s+(?:later|earlier|more|sooner|extra)\b|"
+                    r"\b(?:back|forward|later|earlier|postpone|delay)\s+(?:it\s+)?(?:by\s+)?"
+                    r"((?:an?|one|two|three|four|\d{1,3})\s+(?:days?|weeks?))\b", re.I)
+
+
+_HISTORY = re.compile(r"\b(?:what (?:else )?(?:did (?:we|i) change|changed|was (?:my|our|the) original)|"
+                      r"(?:we|i) (?:started with|originally (?:asked|wanted|needed))|"
+                      r"(?:original|previous|initial) (?:request|order|city|location|delivery|quantity|date|deadline)|"
+                      r"how (?:has|did) (?:my|our|the) (?:order|request|brief) change)\b", re.I)
 
 
 def revision(text):
     text = text.strip()
-    if _ACTION.match(text) or re.match(r"^(?:who|where|why|how|which|when|recap|remind|what (?!if))\b", text, re.I):
+    if _ACTION.match(text) or re.match(r"^(?:who|where|why|how|which|when|recap|remind|(?:do|does|can|could|would|will) (?:the|these|those|they|any|a|this|that|either)|what (?!if))\b", text, re.I):
         return False
     return bool(_REVISION.search(text) or re.match(
         r"^(?:actually|sorry|update)[, :]+(?:(?:i|we)\b|\d)|^(?:i|we) (?:now |only )?(?:need|want) .+ now\b", text, re.I))
@@ -45,11 +62,18 @@ def question(text):
     if re.search(r"\b(?:supplier|vendor|they|them|their|these|those|page|listings?|directory|cost|prices?|pay|quotes?)s?\b", text, re.I):
         if not re.search(r"\b(?:recap|summari[sz]e|remind me) (?:my|our|how many|what (?:i|we))", text, re.I):
             return None
-    if re.match(r'^(?:actually|change|make|reduce|raise|lower|instead|update|increase)\b', text, re.I) and revision(text):
+    if revision(text) and (_PAIR.search(text) or _INSTEAD.search(text)):
+        return None  # A clear edit can end with a request for a recap.
+    if revision(text) and re.search(
+            r'^(?:actually|change|make|reduce|raise|lower|instead|update|increase)\b|'
+            r'\b(?:new|revised|updated) (?:quantity|deadline|delivery date) (?:is|will be)\b', text, re.I):
         return None
+    if re.search(r"\bhow many\b.*\b(?:altogether|in total)\b", text, re.I) and not revision(text):
+        return 'calculate'
     if re.search(r"\b(?:how many|which)\b.*\b(?:did (?:we|i)|are we|do (?:i|we))\b", text, re.I):
         return 'recap'
-    if _RECALL.search(text):
+    if _RECALL.search(text) or _HISTORY.search(text) or re.search(
+            r"\b(?:what|which) (?:is|are) (?:my|our|the) (?:new|current|final|updated|revised) [\w-]+", text, re.I):
         return 'recap'
     if _CALC.search(text) and not revision(text):
         return 'calculate'
@@ -78,66 +102,219 @@ def _replace_dates(text, change, stamp):
         return text, change
     span, day = old
     new = _date(change, stamp)
-    shift = _SHIFT.search(change)
     if new:
         token, day = new
-    elif shift and not re.search(r"\b(?:not|cannot|can't|or|maybe)\b", change, re.I):
-        token = shift[0]
-        first = token.split()[0].casefold()
-        amount = int(first) if first.isdigit() else {'two': 2, 'three': 3, 'four': 4}.get(first, 1)
-        if 'week' in token.casefold():
-            amount *= 7
-        if re.search(r'earlier|sooner', token, re.I):
-            amount *= -1
+        change = change.replace(token, '', 1)
+    else:
+        shifts = set()
+        for shift in _SHIFT.finditer(change):
+            first = (shift[1] or shift[0]).split()[0].casefold()
+            amount = int(first) if first.isdigit() else {'two': 2, 'three': 3, 'four': 4}.get(first, 1)
+            if 'week' in shift[0].casefold():
+                amount *= 7
+            if re.search(r'earlier|sooner|forward', shift[0], re.I):
+                amount *= -1
+            shifts.add(amount)
+        if len(shifts) != 1:
+            return text, change
         try:
-            day += timedelta(days=amount)
+            day += timedelta(days=shifts.pop())
         except OverflowError:
             return text, change
-    else:
-        return text, change
-    return text.replace(span, f'{day.day} {day:%B %Y}', 1), change.replace(token, '', 1)
+        change = _SHIFT.sub(' ', change)
+    return text.replace(span, f'{day.day} {day:%B %Y}', 1), change
 
 
-def _replace_number(text, change):
-    # Prefer a literal shared unit or noun. A bare figure needs one unambiguous order count.
+# Bind an edit to an exact phrase, or to a unique shorter noun in a quantity
+# description. Match all edits against the same version before applying any.
+_LABEL_END = re.compile(r"\b(?:and|plus|or|by|from|at|for|in|to|per|with|of|instead|now|please|"
+                        r"but|then|the|on|as|before|after|this|each|only|delivered|needed|due)\b|[,.;!?\n]", re.I)
+_MONEY = re.compile(r"\b(?:aed|usd|eur|gbp|budget|price|cost|discount|percent)\b|[$€£%]", re.I)
+_UNCERTAIN = re.compile(r"\b(?:or|maybe|possibly|tentative|either|except|unless|might|don['’]t|cannot|can['’]t)\b|(?<!\d)[-−+]\s*\d", re.I)
+
+
+def _inexact(text):
+    # A scheduled delivery date is not a range of pack sizes.
+    return _INEXACT.search(re.sub(r'\b\d{4}-\d{2}-\d{2}\b', ' ', text))
+
+
+def _label(tail):
+    return _LABEL_END.split(tail, 1)[0].strip().casefold().split()
+
+
+def _replace_numbers(text, change, previous=None):
     numbers = list(re.finditer(_NUMBER, change))
-    if re.search(r'\b(?:add|remove|drop|another|extra|additional|more|less|not|except|or|maybe)\b', change, re.I):
+    if not numbers:
         return text
-    if len(numbers) > 1:
-        # Multiple items need their own literal nouns. Never distribute an unlabelled total.
-        parts = re.split(r'\s+(?:and|plus)\s+|,\s+', change, flags=re.I)
-        numbered = [part for part in parts if re.search(_NUMBER, part)]
-        if len(numbered) == len(numbers) and all(re.search(_NUMBER + r'\s+[a-zA-Z]+', part) for part in numbered):
-            updated = text
-            for part in numbered:
-                result = _replace_number(updated, part)
-                if result == updated:
-                    return text
-                updated = result
-            return updated
+    if _inexact(text) or _inexact(change):
+        return None
+    if _MONEY.search(change) or re.search(
+            r'\b(?:add|remove|drop|another|extra|additional|more|less|not|minus|fewer|between)\b|\d[-–:/]\d', change, re.I):
+        return None
+    targets = [(num.span(), _label(text[num.end():])) for num in re.finditer(_NUMBER, text)
+               if not re.search(r'(?:\b(?:aed|usd|gbp|eur)|[$€£])\s*$', text[:num.start()], re.I)]
+    replacements = {}
+    for number in numbers:
+        if '.' in number[0] and not _MEASURE.match(change, number.start()):
+            return None
+        label = _label(change[number.end():])
+        if label:
+            matches = [span for span, name in targets if any(
+                name[i:i+len(label)] == label for i in range(len(name)-len(label)+1))]
+        else:
+            if len(numbers) != 1 or '.' in number[0] or re.search(r"\b(?:and|plus|or)\s+\d", text, re.I):
+                return None
+            matches = [m.span(1) for m in _COUNT.finditer(text)]
+        if len(matches) != 1 or matches[0] in replacements:
+            return None
+        if previous and text[slice(*matches[0])] != previous:
+            return None
+        replacements[matches[0]] = number[0]
+    for (start, end), value in sorted(replacements.items(), reverse=True):
+        text = text[:start] + value + text[end:]
+    return text
+
+
+# Buyer-provided pairs supply the vocabulary. Never infer a replacement from
+# a catalogue of products, positions in a list, or an unrelated supplier answer.
+_PAIR = re.compile(
+    r"\b(?:(?:switch(?:ed)?|chang(?:e|ed)|mov(?:e|ed))\s+(?:(?:(?:the|our|my)\s+)?(?:[\w-]+\s+){0,3}from\s+)"
+    r"(?P<old>[^!?;]{1,96}?)\s+to\s+|"
+    r"change\s+(?P<literal>(?!(?:it|the|that|my|our|from)\b)[\w-]+)\s+to\s+|"
+    r"replace\s+(?P<replace>[^!?;]{1,96}?)\s+with\s+|"
+    r"remove\s+(?P<remove>[^.,!?]+)[.,]\s*(?:i|we)\s+(?:want|need|require)\s+)"
+    r"(?P<new>.+?)(?=\s+(?:and|only|instead|please|but|while|for|this time)\b|[.,!?;](?!\d)|$)", re.I)
+_INSTEAD = re.compile(r"\b(?:use|make (?:it|that)|go with|choose|want|need|prefer)(?: it)?\s+"
+                      r"(?P<new>[^.,!?;]+?)\s+instead of\s+(?P<old>[^.,!?;]+?)(?=[.,!?;]|$)", re.I)
+
+
+def _swap(text, match):
+    old = next(v for k, v in match.groupdict().items() if k != 'new' and v).strip()
+    new = match['new'].strip()
+    if not old or not new or max(len(old.split()), len(new.split())) > 7 or _MONEY.search(match[0]):
+        return None
+    # A pack correction can name the container only on the right. Match
+    # both nouns and edit just the per-pack number, never the order count.
+    desired = _PACK.fullmatch(new)
+    if desired:
+        prior = re.fullmatch(rf'({_INTEGER})(?:\s+([a-z]+))?(?:\s+per\s+([a-z]+))?', old, re.I)
+        if '.' in desired[1] or not prior or any(prior[i] and prior[i].lower() != desired[i].lower() for i in (2, 3)):
+            return None
+        packs = [m for m in _PACK.finditer(text) if all(m[i].lower() == desired[i].lower() for i in (2, 3))]
+        if len(packs) != 1 or packs[0][1] not in (prior[1], desired[1]):
+            return None
+        start, end = packs[0].span(1)
+        return text[:start] + desired[1] + text[end:]
+    if re.fullmatch(_INTEGER, old) and re.fullmatch(_INTEGER + r'(?: [\w-]+)?', new):
+        # "from 3 to 6 baskets" must match both the old value and the named item.
+        return _replace_numbers(text, new, previous=old)
+    if re.search(r'\d', old+new):
+        # A size or quantity pair must retain its unit. Never rewrite part of a date.
+        units = [re.fullmatch(rf'{_NUMBER}\s*([a-z]+)', x, re.I) for x in (old, new)]
+        if not all(units) or units[0][1].lower() != units[1][1].lower():
+            return None
+        if '.' in new and not _MEASURE.fullmatch(new):
+            return None
+    start = _START if old[0].isdigit() else r'(?<!\w)'
+    places = list(re.finditer(start + re.escape(old) + r'(?!\w)', text, re.I))
+    if not places:
+        if re.search(start + re.escape(new) + r'(?!\w)', text, re.I):
+            return text  # A repeated correction already holds.
+        # "20 shirts" can refer to "20 white shirts" only when the noun
+        # uniquely selects that line and the previous count is correct.
+        if re.match(r'\d+\s', old):
+            return _replace_numbers(text, new, previous=old.split()[0])
+        return None
+    if len(places) != 1:
+        return None
+    pos, = places
+    return text[:pos.start()] + new + text[pos.end():]
+
+
+_DESTINATION = re.compile(r'\b(?:deliver(?:y|ed)?|ship(?:ping|ped)?|send|destination|drop.off)\b', re.I)
+
+
+def _move(text, change):
+    from saqr.workflows.research_chat import _area, AREA_NAMES
+    area = _area(change)
+    if not area:
         return text
-    if len(numbers) != 1 or re.search(r"\b(?:not|or|maybe|except|more|less|another|additional|extra)\b", change, re.I):
-        return text
-    number, = numbers
-    unit = re.match(r"\s*([a-zA-Z]+)\b", change[number.end():])
-    if re.search(r'\b(?:aed|usd|budget|price|cost|discount)\b|[$€£%]', change, re.I):
-        return text
-    if unit and unit[1].lower() not in {'instead', 'now', 'please', 'but', 'and', 'by', 'for', 'in', 'to', 'this'}:
-        candidates = list(re.finditer(rf"({_NUMBER})(?=\s*{re.escape(unit[1])}\b)", text, re.I))
-    else:
-        if '.' in number[0] or re.search(r'\bpercent\b', change, re.I):
-            return text
-        candidates = list(_COUNT.finditer(text))
-        if len(candidates) == 1 and re.search(r"\b(?:and|plus|or)\s+\d", text, re.I):
-            return text
-    if len(candidates) != 1:
-        return text
-    start, end = candidates[0].span(1)
-    return text[:start] + number[0] + text[end:]
+    places = list(AREA_NAMES.finditer(text))
+    if _DESTINATION.search(change):
+        destinations = [p for p in places if _DESTINATION.search(re.split(r'[.?!]', text[:p.start()])[-1])]
+        if not destinations:
+            return text.rstrip() + ' Delivery to ' + area + '.'
+        places = destinations
+    if len(places) != 1:
+        return None
+    pos, = places
+    return text[:pos.start()] + area + text[pos.end():]
+
+
+def _named_counts(change):
+    """Normalize complete named instructions before resolving all targets at once."""
+    command = re.fullmatch(
+        r'(?:(?:can|could|would) you )?(?:please )?(?:change|increase|reduce|raise|lower|update) (.+?)[.?!]*',
+        change.strip(), re.I)
+    noun = r'(?:(?:the|my|our) )?([^\W\d_][\w-]*(?: [^\W\d_][\w-]*){0,4})'
+    if command:
+        parts = re.split(r'\s+and\s+|,(?!\d)\s*', command[1], flags=re.I)
+        edits = []
+        for part in parts:
+            target = re.fullmatch(noun + rf' to ({_INTEGER})', part, re.I)
+            if not target or target[1].lower() in {'it','that','quantity','order','count'}:
+                return change
+            edits.append(f'{target[2]} {target[1]}')
+        return ' and '.join(edits)
+    target = re.fullmatch(rf'make (?:it|that) ({_INTEGER}) for ' + noun + r'[.?!]*', change.strip(), re.I)
+    return f'{target[1]} {target[2]}' if target else change
+
+
+def _revise(text, change, stamp):
+    exclusion = re.search(r',\s*not\s+(\d+)[.!]?$', change, re.I)
+    if exclusion:
+        change = change[:exclusion.start()]
+        if len(re.findall(_NUMBER, change)) != 1:
+            return None
+    if (_UNCERTAIN.search(change) or re.search(r"\b(?:not|what if|suppose|perhaps)\b", change, re.I)
+            or re.search(r"\b(?:increase|reduce|decrease|raise|lower|cut)\b[^\d.!?]*\bby\s+\d", change, re.I)):
+        return None
+    change = _named_counts(change)
+    paired = False
+    for pattern in (_PAIR, _INSTEAD):
+        for match in list(pattern.finditer(change)):
+            # Quantity instructions such as "replace the old quantities with ..."
+            # are matched by the item labels below.
+            if re.search(r'\b(?:quantities|counts|numbers)\b', match[0], re.I):
+                continue
+            if _DESTINATION.search(match[0]):
+                # A delivery change does not move a site mentioned elsewhere in the request.
+                from saqr.workflows.research_chat import _area
+                destination = _area(match['new'])
+                if not destination:
+                    return None
+                text = _move(text, 'Delivery to ' + destination)
+            else:
+                text = _swap(text, match)
+            if text is None:
+                return None
+            paired = True
+            change = change.replace(match[0], ' ', 1)
+    before = text
+    text, rest = _replace_dates(text, change, stamp)
+    if _SHIFT.search(rest) or research_event.exact_date(rest):
+        return None
+    moved = _move(text, rest)
+    if moved is None:
+        return None
+    result = _replace_numbers(moved, rest, previous=exclusion[1] if exclusion else None)
+    if result == before and not paired and not re.search(_NUMBER, rest):
+        return None
+    return result
 
 
 def current_request(rows):
-    """Apply only uniquely supported edits. Keep ambiguous changes visible in the buyer's words."""
+    """Replay only this buyer's accepted turns. A revision never writes a confirmed requirement."""
     if not rows:
         return '', []
     text = rows[0]['message'].strip()
@@ -146,28 +323,34 @@ def current_request(rows):
         span, day = initial
         text = text.replace(span, f'{day.day} {day:%B %Y}', 1)
     notes = []
-    from saqr.workflows.research_chat import _area, AREA_NAMES
     for row in rows[1:]:
         message = row['message'].strip()
-        if question(message) or not (revision(message) or row['intent'] == 'sourcing'):
+        if _SUPPLIER.match(message) or question(message) or not (revision(message) or row['intent'] == 'sourcing'):
             continue
-        before = text
         change = re.split(r'(?<=[.!])\s+(?=(?:can|could|do|does|would|will|is|are|how|why)\b)', message, flags=re.I)[0]
-        text, numeric = _replace_dates(text, change, row['created_at'])
-        area = _area(change)
-        prior = list(AREA_NAMES.finditer(text))
-        if area and len(prior) == 1 and not re.search(r'\b(?:not|or|except)\b', change, re.I):
-            text = AREA_NAMES.sub(area, text, count=1)
-        numbered = _replace_number(text, numeric)
-        uncertain = numbered == text and re.search(_NUMBER, numeric)
-        text = numbered
-        qualifier = re.search(r'\b(?:with|without|must|also|ideally|prefer|optional|no longer|require)\b', change, re.I)
-        if (uncertain or qualifier or text == before) and change not in text:
-            notes.append(change)
+        revised = _revise(text, change, row['created_at'])
+        if revised is not None:
+            text = revised
+            # A later named value can disambiguate a bare number. Do not clear
+            # unrelated notes or infer which item the buyer meant by position.
+            for value in re.findall(_NUMBER, change):
+                if re.search(r'\b' + re.escape(value) + r'\s+[a-z]', change, re.I) and value in re.findall(_NUMBER, text):
+                    bare = rf'(?:make (?:it|that)|change (?:it|that) to)\s+{re.escape(value)}(?: instead)?[.!]?'
+                    notes = [n for n in notes if not re.fullmatch(bare, n, re.I)]
+        qualifier = re.search(r'\b(?:without|must|should be|also|ideally|prefer|optional|no longer|require|with(?!\s+\d))\b', change, re.I)
+        # Keep additional conditions in the buyer's own words. A successful
+        # count change alone says nothing about lid colour or another feature.
+        extra = re.search(r'\bkeep\s+(?![^.!?]*(?:the same|unchanged)\b)|'
+                          r'\bchange (?:the )?(?:colou?r|material|finish) to\b', change, re.I)
+        if revised is None or ((qualifier or extra) and not _PAIR.search(change)):
+            if change not in notes and change not in text:
+                notes.append(change)
     return text, notes
 
 
 def calculate(text):
+    if _inexact(text):
+        return None
     packs = list(_PACK.finditer(text))
     if len(packs) != 1:
         return None
@@ -175,16 +358,19 @@ def calculate(text):
     per, unit, pack = match.groups()
     plural = pack + ('es' if pack.lower().endswith(('s','x','z','ch','sh')) else 's')
     counts = re.findall(rf"({_NUMBER})\s+(?:{re.escape(pack)}|{re.escape(plural)})\b", text, re.I)
-    if len(counts) != 1 or not counts[0].isdigit() or not int(counts[0]) or not int(per):
+    if len(counts) != 1:
         return None
-    units = int(counts[0]) * int(per)
-    result = f'{counts[0]} × {per} = {units} {unit}'
+    count, per = counts[0].replace(',', ''), per.replace(',', '')
+    if not count.isdigit() or not per.isdigit() or not int(count) or not int(per):
+        return None
+    units = int(count) * int(per)
+    result = f'{count} × {per} = {units} {unit}'
     measures = _MEASURE.findall(text)
     if len(measures) == 1 and re.search(
             _MEASURE.pattern + r'\s*(?:each|per (?:unit|' + re.escape(unit.removesuffix('s')) + r'))\b', text, re.I):
         raw, label = measures[0]
         scale = label.casefold()
-        value = Decimal(raw) * units
+        value = Decimal(raw.replace(',', '')) * units
         if scale.startswith(('ml','millil')):
             value /= 1000
             label = 'litres'
@@ -195,25 +381,61 @@ def calculate(text):
     return result + '.'
 
 
-def details(database, thread):
+def _rows(database, thread):
     rows = database.fetch_all("""SELECT message, created_at, intent FROM specialist_chat_turns
         WHERE conversation_id=? AND case_context_id=? AND status IN ('local','succeeded')
         ORDER BY rowid LIMIT 201""", (thread['id'], thread['case_id']))
     if not rows or rows[0]['intent'] != 'sourcing':
         return None
+    return rows
+
+
+_TOO_LONG = 'This thread is too long to reconstruct reliably. Please restate the current requirements.'
+
+
+def details(database, thread):
+    rows = _rows(database, thread)
+    if not rows:
+        return None
     if len(rows) > 200:
-        return '', ['This thread is too long to reconstruct reliably. Please restate the current requirements.']
+        return '', [_TOO_LONG]
     return current_request(rows)
+
+
+def preview(database, thread, message):
+    """Include only the in-flight buyer message, using its stored Dubai date anchor."""
+    pending = database.fetch_one("""SELECT message,created_at,intent FROM specialist_chat_turns
+        WHERE conversation_id=? AND case_context_id=? AND status='pending' AND message=?""",
+        (thread['id'], thread['case_id'], message))
+    if not pending or not revision(message):
+        return ''
+    rows = _rows(database, thread)
+    if not rows:
+        return ''
+    if len(rows) >= 200:
+        return _TOO_LONG
+    proposed, notes = current_request([*rows, pending])
+    if notes:
+        return 'Please specify the item and its new value so I can resolve the open changes.'
+    return 'Current request — ' + summary(proposed)
+
+
+def summary(text):
+    # Keep the buyer's original constraints even when their wording is unfamiliar.
+    parts = re.split(r'(?<=[.!?])\s+', text)
+    return ' '.join(p for p in parts if not p.endswith('?') or re.search(r'\d|\b(?:need|want|require)\b', p, re.I)) or text
 
 
 def reply(database, thread, message):
     purpose = question(message)
     if not purpose:
         return None
-    request = details(database, thread)
-    if not request:
+    rows = _rows(database, thread)
+    if not rows:
         return None
-    text, notes = request
+    if len(rows) > 200:
+        return _TOO_LONG
+    text, notes = current_request(rows)
     if not text:
         return notes[0]
     if purpose == 'calculate':
@@ -222,12 +444,13 @@ def reply(database, thread, message):
             return result
         if re.search(r'\b(?:calculate|work out|total|altogether)\b', message, re.I):
             return 'I need one clear quantity, units per pack and size per unit to calculate that reliably.'
-    # Keep the buyer's original constraints even when their wording is unfamiliar.
-    parts = re.split(r'(?<=[.!?])\s+', text)
-    summary = ' '.join(p for p in parts if not p.endswith('?') or re.search(r'\d|\b(?:need|want|require)\b', p, re.I)) or text
+    answer = 'Current request — ' + summary(text)
+    if _HISTORY.search(message):
+        original = rows[0]['message'].strip()
+        answer = 'Original request — ' + original + '\n\n' + answer
     if notes:
-        return 'Your starting request with the changes I could apply — ' + summary + '\nOther details to confirm — ' + ' • '.join(notes)
-    return 'Your request in this conversation — ' + summary
+        answer += '\n\nPlease clarify which item or detail should change.\n' + '\n'.join('- ' + n for n in notes)
+    return answer
 
 
 def check_sizes(text, groups):
@@ -235,6 +458,8 @@ def check_sizes(text, groups):
     pack = _PACK.search(text)
     sizes = list(_MEASURE.finditer(text))
     needed = []
+    if _inexact(text) or (pack and '.' in pack[1]):
+        return 'Confirm the exact configuration and terms with the supplier.'
     if pack:
         needed.append(pack[1] + ' ' + pack[2])
     if len(sizes) == 1:
@@ -244,7 +469,7 @@ def check_sizes(text, groups):
     for _, pages in groups:
         for page in pages:
             wording = (page.get('comparison') or {}).get('offering') or ''
-            if wording and all(re.search(r'\b' + re.escape(size).replace(r'\ ', r'\s*') + r'\b', wording, re.I)
+            if wording and not _inexact(wording) and all(re.search(_START + re.escape(size).replace(r'\ ', r'\s*') + r'\b', wording, re.I)
                                for size in needed):
                 return f"{page['name']} mentions {' and '.join(needed)}. Confirm that these apply to one offer."
     return 'No single displayed description confirms ' + ' and '.join(needed) + '.'

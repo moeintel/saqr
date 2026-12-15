@@ -392,3 +392,295 @@ def test_request_memory_distinguishes_buyer_language_from_supplier_questions():
     assert '12 boxes' in text and 'handles' in notes[0]
     text, notes = current_request([request, row('Add 5 boxes.')])
     assert '15 boxes' in text and notes
+
+
+def buyer_rows(*messages):
+    return [dict(message=message, created_at='2026-12-15T18:00:00+00:00',
+                 intent='sourcing' if i == 0 else 'conversation') for i, message in enumerate(messages)]
+
+
+@pytest.mark.parametrize('goal,changes,expected,obsolete', [
+    ('We need 8 boxes of branded cupcakes, 12 cupcakes per box, all vanilla with our logo.',
+     ['Actually, make that 10 boxes instead. We’ve switched from vanilla to chocolate. Keep the logo and the morning delivery time.',
+      'No, remove vanilla. I want chocolate only. Everything else stays the same.'],
+     ['10 boxes', '12 cupcakes', 'chocolate', 'our logo'], ['vanilla', '8 boxes']),
+    ('We need 40 branded shirts and 60 branded lanyards by 10 March 2027. The shirts must be navy.',
+     ['Our headcount changed. Make it 55 shirts and 75 lanyards instead. Same colours, clips and destination.',
+      'The warehouse opening got pushed back a week. Move our delivery deadline back by one week too, please.'],
+     ['55 branded shirts', '75 branded lanyards', '17 March 2027', 'navy'], ['40 branded', '60 branded', '10 March']),
+    ('We need 40 branded shirts and 60 branded lanyards by 10 March 2027.',
+     ['Let me clarify. Replace the old quantities with 55 branded shirts and 75 branded lanyards. The new delivery date is 17 March 2027.'],
+     ['55 branded shirts', '75 branded lanyards', '17 March 2027'], ['40 branded', '60 branded']),
+    ('I need 10 steel brackets and 11 steel hooks in Ajman by 2 January 2028.',
+     ['Switch from steel brackets to brass brackets.', 'Make it 20 hooks and 12 brackets instead.',
+      'Bring the deadline forward by 3 days.'], ['12 brass brackets', '20 steel hooks', '30 December 2027'], ['10 steel', '11 steel']),
+    ('We need 2 blue chairs and 3 red chairs delivered to Dubai.',
+     ['Make that 5 red chairs and 8 blue chairs.'], ['8 blue chairs', '5 red chairs'], ['2 blue', '3 red']),
+    ('We need 14 keyboards in Dubai. The finish must be matte.',
+     ['Use gloss instead of matte.', 'Replace gloss with satin.'], ['14 keyboards', 'satin'], ['matte', 'gloss']),
+    ('We need 6 cases of water, 10 bottles per case, 250 ml each by 28 February 2028.',
+     ['Change that to 7 cases. Move the deadline back by 1 day.', 'Switch from 250 ml to 330 ml.'],
+     ['7 cases', '10 bottles', '330 ml', '29 February 2028'], ['250 ml', '28 February']),
+])
+def test_item_specific_successive_corrections(goal, changes, expected, obsolete):
+    from saqr.workflows.research_memory import current_request
+    text, notes = current_request(buyer_rows(goal, *changes))
+    assert not notes and all(value in text for value in expected), (text, notes)
+    assert not any(value in text for value in obsolete)
+
+
+@pytest.mark.parametrize('change', [
+    'Make it 12 chairs.', 'Make it 14 instead.', 'Make it 9 blue chairs and 7 stools.',
+    'Change it to 11 or 13 red chairs.', 'Maybe move delivery back by a week.',
+    'Change the budget to AED 350.', 'Change the delivery date to 31 February 2027.',
+    'Make it 11 red chairs and 12 red chairs.', 'Switch from red to blue or green.',
+])
+def test_unresolved_corrections_do_not_overwrite_the_request(change):
+    from saqr.workflows.research_memory import current_request
+    goal = 'We need 2 blue chairs and 3 red chairs by 10 March 2027.'
+    text, notes = current_request(buyer_rows(goal, change))
+    assert text == goal and notes
+
+
+def test_history_distinguishes_delivery_from_the_buyers_location():
+    from saqr.workflows.research_memory import reply
+    rows = buyer_rows('Our call centre in Abu Dhabi is too noisy. I need 3 acoustic pods installed by 18 February 2027.',
+                      'Change of plan. Make that 5 instead and move delivery to Dubai. Same deadline. Can they manage that?')
+    class Store:
+        def fetch_all(self, *_):
+            return rows
+    def ask(message):
+        return reply(Store(), {'id':'thread', 'case_id':'case'}, message)
+    current = ask('What are my latest requirements?')
+    assert '5 acoustic pods' in current and 'Dubai' in current and 'call centre in Dubai' not in current
+    history = ask('And can you remind me which city we started with and what changed?')
+    assert all(s in history for s in ('Abu Dhabi', 'Dubai', '3 acoustic pods', '5 acoustic pods'))
+
+
+@pytest.mark.parametrize('question,focus,other', [
+    ('Does the pen supplier specifically mention a breakaway clip?', 'branded pens', 'Bakery'),
+    ('What do the listings actually say about the shirts and their fabric?', 'branded shirts', 'Stationer'),
+    ('Which of those suppliers actually mention installation in Dubai?', 'installed in Dubai', None),
+    ('Can a single supplier cover both items or should we split the order?', 'one supplier', None),
+])
+def test_direct_evidence_question_is_local_and_specific(client, monkeypatch, question, focus, other):
+    _, view, thread, sources = setup(client, monkeypatch)
+    sources[1]['comparison']['area'] = 'Supplied and installed in Dubai'
+    result = chat(client, question, thread, case_id=view['id'], terms_confirmed=True, use_model=True).raise_for_status().json()
+    assert result['provider'] == 'local' and result['content']['type'] == 'research_evidence'
+    assert focus in result['reply'] and (not other or other not in result['reply'])
+    if 'clip' in question:
+        assert 'breakaway clip' in result['content']['intro'] and 'unconfirmed' in result['content']['intro']
+    assert not client.app.state.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?',(view['id'],))
+
+
+def test_long_thread_reordered_lines_and_duplicate_wording():
+    from itertools import permutations
+    from saqr.workflows.research_memory import current_request
+    for names in (('valves','motors','seals'), ('interpreters','guides','drivers'), ('coats','gloves','boots')):
+        goal = 'We need ' + ' and '.join(f'{i+1} new {name}' for i, name in enumerate(names)) + ' by 7 May 2027.'
+        for order in permutations(names):
+            changes = []
+            for n in range(10, 40):
+                changes.append('Change the order to ' + ' and '.join(f'{n+names.index(item)} {item}' for item in order) + '.')
+                changes.append('Does the supplier have 900 units available instead?')
+            current, notes = current_request(buyer_rows(goal, *changes))
+            assert not notes and '7 May 2027' in current
+            assert all(f'{39+i} new {name}' in current for i, name in enumerate(names))
+
+
+def test_unsupported_changes_and_source_questions_cannot_silently_change_buyer_facts():
+    from saqr.workflows.research_memory import current_request
+    goal = 'We need 6 medical trolleys in Sharjah by 5 May 2027.'
+    for question in ('Can they deliver 12 in Ajman instead?', 'Does this supplier have 8 trolleys?',
+                     'Which of these include installation in Dubai?', 'What did we originally ask for?'):
+        assert current_request(buyer_rows(goal, question)) == (goal, [])
+    for change in ('Move the deadline back by two days or three weeks.',
+                   'Push it back by 2 days and bring it forward by 3 days.', 'Make it -4 instead.'):
+        text, notes = current_request(buyer_rows(goal, change))
+        assert text == goal and notes
+
+
+def test_direct_scope_reply_and_item_change_remain_independent(client, monkeypatch):
+    _, view, thread, sources = setup(client, monkeypatch)
+    def ask(question):
+        return chat(client, question, thread, case_id=view['id'], terms_confirmed=True, use_model=True).raise_for_status().json()
+    assert 'research_setup' not in ask('Which suppliers mention installation in Dubai?')
+    assert ask('Ajman')['research_setup']['area'] == 'Ajman'
+    assert 'Bakery' in ask('Does the cupcake supplier mention chocolate?')['reply']
+    assert 'Printer' in ask('Does the pen supplier mention a warranty?')['reply']
+    assert 'Bakery' not in ask('What are their prices?')['reply']
+
+
+@pytest.mark.parametrize('changes,expected', [
+    (['Make it 10 baskets. Change the colour from navy to sand.'], '10 sand baskets'),
+    (['Change from 3 to 6 baskets.'], '6 navy baskets'),
+    (['I meant 5 baskets.'], '5 navy baskets'),
+    (['I want 4 baskets instead and change navy to red.'], '4 red baskets'),
+    (['Actually, we need 5 baskets, not 3.'], '5 navy baskets'),
+    (['I want it red instead of navy.'], '3 red baskets'),
+    (['Switch from navy to green.','Use red instead of green.','Switch from red to navy.'], '3 navy baskets'),
+])
+def test_corrections_in_conversational_phrasing(changes, expected):
+    from saqr.workflows.research_memory import current_request
+    text, notes = current_request(buyer_rows('We need 3 navy baskets in Dubai by 18 March 2027.', *changes))
+    assert not notes and text == f'We need {expected} in Dubai by 18 March 2027.'
+
+
+@pytest.mark.parametrize('question,purpose', [
+    ('Does it have a safety clip?', 'specification'), ('Do any mention installation?', 'delivery'),
+    ('What about delivery?', 'delivery'), ('Any minimum order?', 'availability'),
+    ('What about local installation?', 'delivery'), ('What is the new colour?', 'recap'),
+])
+def test_terse_followups_before_allowance(question, purpose):
+    from saqr.workflows import research_memory, research_evidence_reply
+    assert (research_memory.question(question) or research_evidence_reply._purpose(question)) == purpose
+
+
+def test_explicit_resolution_retires_only_the_matching_ambiguity():
+    from saqr.workflows.research_memory import current_request
+    text, notes = current_request(buyer_rows('We need 2 blue chairs and 3 red chairs by 10 March 2027.',
+        'Change our budget to AED 93.', 'Make that 7 instead.', 'I meant 7 red chairs.'))
+    assert text == 'We need 2 blue chairs and 7 red chairs by 10 March 2027.'
+    assert notes == ['Change our budget to AED 93.']
+
+
+def test_multiple_features_keep_separate_evidence_and_unknowns(client, monkeypatch):
+    _, view, thread, sources = setup(client, monkeypatch)
+    sources[1]['comparison']['offering'] = 'Includes ventilation. Supplied and installed in Dubai.'
+    question = 'Which of these have both ventilation and power sockets? And do they include installation?'
+    result = chat(client, question, thread, case_id=view['id'], terms_confirmed=True, use_model=True).raise_for_status().json()
+    answer = result['content']['intro']
+    assert '“ventilation” is mentioned by Printer' in answer and '“installation” is mentioned by Printer' in answer
+    assert '“power sockets” unconfirmed' in answer
+    assert not result['shareable']
+    sources[0]['comparison']['offering'] = 'Cupcakes with company logo'
+    other = chat(client, 'Can they print our logo and deliver before breakfast?', thread, case_id=view['id']).raise_for_status().json()
+    assert other['content']['support_changed'] and 'Bakery' not in other['reply']
+
+
+def test_updated_deadline_and_dispatch_location_are_changes_not_history_questions():
+    from saqr.workflows.research_memory import current_request
+    goal = 'Our shop is in Abu Dhabi. We need 4 fans, 12 cm each by 4 March 2027.'
+    text, notes = current_request(buyer_rows(goal, 'The new deadline is 25 March 2027.',
+        'The new quantity is 7.', 'Move delivery from Abu Dhabi to Dubai.', 'Change delivery to Ajman.'))
+    assert not notes
+    assert text == 'Our shop is in Abu Dhabi. We need 7 fans, 12 cm each by 25 March 2027. Delivery to Ajman.'
+    text, notes = current_request(buyer_rows(goal, 'Switch from 4 to 7.'))
+    assert not notes and '7 fans' in text and '4 March' in text
+    text, notes = current_request(buyer_rows(goal, 'Change it to 6. The colour should be blue.'))
+    assert '6 fans' in text and 'blue' in notes[0]
+
+
+@pytest.mark.parametrize('unit,pack,containers', [('cupcakes','box','boxes'),('bolts','bag','bags'),('tiles','crate','crates')])
+def test_pack_correction_binds_the_container_and_replays_combined_recap(unit, pack, containers):
+    from saqr.workflows.research_memory import current_request, reply
+    goal = f'We need 10 {containers}, 12 {unit} per {pack}, all grey by 25 February 2027.'
+    first = f'HR revised our plan. Change the pack size from 12 {unit} to 15 {unit} per {pack} and use black instead of grey. Keep the number of {containers} the same.'
+    second = f'Let me be precise. Change from 12 {unit} to 15 {unit} per {pack}. Use black instead of grey. Can you recap it?'
+    expected = f'We need 10 {containers}, 15 {unit} per {pack}, all black by 25 February 2027.'
+    class DB:
+        def fetch_all(self, *_):
+            return buyer_rows(goal, first, second)
+    for turns in ([first], [second], [first,second]):
+        assert current_request(buyer_rows(goal,*turns)) == (expected, [])
+    assert reply(DB(), {'case_id':'c','id':'t'}, f'How many {unit} do we now need altogether?') == f'10 × 15 = 150 {unit}.'
+    for wrong in ('differentunit', 'othercontainer'):
+        change = first.replace('15 '+unit, '15 '+wrong) if wrong=='differentunit' else first.replace('per '+pack, 'per '+wrong)
+        text, notes = current_request(buyer_rows(goal, change))
+        assert text == goal and notes
+
+
+@pytest.mark.parametrize('change', [
+    'Change the shirts to 25 and hoodies to 35.',
+    'Please increase the hoodies to 35 and the shirts to 25.',
+    'Make it 25 shirts and 35 hoodies.',
+    'Change from 20 shirts to 25 shirts. Change from 30 hoodies to 35 hoodies.',
+])
+def test_item_quantity_accepts_both_word_orders(change):
+    from saqr.workflows.research_memory import current_request
+    goal = 'We need 20 white shirts and 30 black hoodies by 9 April 2027.'
+    expected = 'We need 25 white shirts and 35 black hoodies by 9 April 2027.'
+    assert current_request(buyer_rows(goal,change)) == (expected,[])
+
+
+def test_named_target_never_falls_back_to_an_unrelated_count():
+    from saqr.workflows.research_memory import current_request
+    goal = 'We need 20 white shirts and 30 black hoodies by 9 April 2027.'
+    for change in ('Can you change the shirts to 25?', 'Make that 25 for the shirts.'):
+        assert current_request(buyer_rows(goal, change)) == (goal.replace('20 white','25 white'), [])
+    for original, change in [
+        (goal, 'Change the shirts to 25 and shirts to 40.'),
+        (goal, 'Change the shirts to 25 and socks to 40.'),
+        (goal, 'Change from 19 shirts to 25 shirts.'),
+        ('We need 20 white shirts and 15 black shirts.', 'Change the shirts to 25.'),
+        ('We need 20 white shirts.', 'Change the hoodies to 30.'),
+        ('We need 20 white shirts.', 'Change the deadline to 25.'),
+    ]:
+        request, notes = current_request(buyer_rows(original, change))
+        assert request == original and notes
+    assert current_request(buyer_rows(goal, 'Can the supplier change the shirts to 30?')) == (goal, [])
+
+
+def recall_example(original, change):
+    from saqr.workflows.research_memory import current_request
+    return current_request([
+        {'message': original, 'created_at': '2026-12-15T09:00:00+00:00', 'intent': 'sourcing'},
+        {'message': change, 'created_at': '2026-12-15T09:01:00+00:00', 'intent': 'conversation'},
+    ])
+
+
+@pytest.mark.parametrize('change', [
+    'Reduce by 3 boxes.', 'Increase the order by 3 boxes.', 'Make it 2-4 boxes instead.',
+    'What if we only need 4 boxes instead?', 'Maybe move it to Ajman.',
+    'Make that -5 boxes.', 'Make it 2.5 boxes instead.',
+])
+def test_uncertain_or_relative_edits_require_confirmation(change):
+    original = 'We need 12 boxes in Dubai.'
+    request, notes = recall_example(original, change)
+    assert request == original and change in notes
+
+
+@pytest.mark.parametrize('change', [
+    'Could they supply 8 boxes instead?', 'The supplier can only supply 7 boxes instead.',
+    'Can the vendor deliver to Ajman instead?', 'They can deliver two weeks later instead.',
+])
+def test_supplier_wording_cannot_revise_the_buyer_request(change):
+    original = 'We need 12 boxes in Dubai by 10 January 2027.'
+    assert recall_example(original, change) == (original, [])
+
+
+def test_grouped_digits_and_qualifiers_survive_a_recap():
+    original = 'We need 1,200 boxes in Dubai.'
+    assert recall_example(original, 'Make it 8 instead.') == ('We need 8 boxes in Dubai.', [])
+    original = 'We need 12 boxes in Dubai.'
+    updated, notes = recall_example(original, 'Make it 6 boxes instead. Keep the lids red.')
+    assert '6 boxes' in updated and 'Keep the lids red' in ' '.join(notes)
+    updated, notes = recall_example(original, 'Make it 6 boxes instead and keep the lids red.')
+    assert '6 boxes' in updated and 'keep the lids red' in ' '.join(notes)
+    assert recall_example(original, 'Reduce to 3 boxes.') == ('We need 3 boxes in Dubai.', [])
+    updated, notes = recall_example(original, 'Move to Abu Dhabi and change the colour to red.')
+    assert 'Abu Dhabi' in updated and 'colour to red' in ' '.join(notes)
+
+
+@pytest.mark.parametrize('request_text', [
+    'We need 2-4 boxes, 8 bars per box, 40 g each.',
+    'We need 2 boxes, 2.5 bars per box, 40 g each.',
+    'We need 2 boxes, 2–5 bars per box, 40 g each.',
+    'We need 2 boxes, 2 to 5 bars per box, 40 g each.',
+    'We need 2 boxes, -5 bars per box, 40 g each.',
+    'We need about 4 boxes, 8 bars per box.',
+    'We need 2 boxes, 0 bars per box.',
+])
+def test_unsupported_pack_numbers_do_not_produce_a_point_total(request_text):
+    from saqr.workflows.research_memory import calculate
+    assert calculate(request_text) is None
+
+
+def test_grouped_pack_counts_and_exact_measurements():
+    from saqr.workflows.research_memory import calculate, check_sizes
+    assert '2400 clips' in calculate('I need 2 boxes, 1,200 clips per box.')
+    assert '2.4 litres' in calculate('I need 2 cases, 6 bottles per case, 0.2 litres each.')
+    target = 'We need 2 cases, 12 bottles per case, 200 ml each.'
+    for text in ['12 bottles of 1,200 ml', '1,012 bottles of 200 ml', '12 bottles of 200.5 ml']:
+        assert 'No single' in check_sizes(target, [('juice', [source('juice', 'A', offering=text)])])

@@ -1,5 +1,14 @@
 # Saqr operating and recovery runbook
 
+## Checking a revised Research request · 15 December 2026
+
+1. Name each item and its new quantity. For a change in specification, give both values, such as “Replace matte with satin.” A single known deadline can move by a stated number of days or weeks. To change a pack size, name the contents and container, such as “Change from 12 tiles to 15 tiles per crate.”
+2. Ask “What changed?” to compare the original request with the current proposal. For a change from 12 boxes to 9, say “reduce to 9 boxes”. A relative instruction such as “reduce by 3” stays open for confirmation. Check any unresolved details. The private recap leaves the confirmed case intact. Use **Review the brief** to change it.
+3. Ask whether the supplier mentions the feature, naming the item if several were requested. Review the listing and original check time. A page mention alone cannot confirm the exact configuration, local delivery or a deadline.
+4. At AED 0, check the recap, supported totals and saved evidence first. If a question still needs AI, **Review working limits** is optional. It does not retry the message or approve spending.
+
+If an opening reply fails validation, check the retained turn and usage. No automatic retry runs. To continue in the same chat, list the items together and give quantities and dates in a separate sentence. A new message can use the existing allowance.
+
 ## Following up in Research · 15 December 2026
 
 1. Enter a request, then suggest a change in the same conversation. Ask “What did we settle on?” or “How many units is that altogether?” Use an explicit count, units per pack and size per unit for totals. Check ambiguous edits before relying on the recap. Use **Review the brief** to change confirmed requirements.

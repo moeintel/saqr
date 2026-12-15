@@ -38,6 +38,16 @@ def supplied_offer(message):
 _SAVED_PAGES = re.compile(r'\b(?:saved|previously checked|earlier) (?:public )?(?:pages?|results?|sources?|matches|links?)\b', re.I)
 
 
+_COMBINED = re.compile(r"\b(?:(?:one|single|same) (?:supplier|vendor|company|provider)|"
+                       r"split (?:it|the order)|(?:cover|supply|do|provide|handle) (?:both|all (?:the )?items))\b", re.I)
+_MENTION = re.compile(r"\b(?:mentions?|offers?|includes?|lists?|provides?|supports?|features?|"
+                      r"specif(?:y|ies)|say about|show|says?|comes? with|has|have)\b", re.I)
+_REFERENT = re.compile(r"\b(?:(?:the|which|any|those|these|this|that) (?:[\w-]+ ){0,4}"
+                       r"(?:supplier|vendor|company|listing|page|provider|option)s?|"
+                       r"who (?:offers|provides|mentions|lists|includes)|any of (?:them|these|those))\b", re.I)
+_INSTALL = re.compile(r"\binstall(?:s|ed|er|ers|ation|ations|ing)?\b", re.I)
+
+
 def _purpose(message):
     """Classify an evidence question, never an instruction to acquire or send."""
     text = message.strip().casefold().replace('’', "'")
@@ -67,6 +77,15 @@ def _purpose(message):
                   r'\b(?:pages|results|links|sources) (?:you|we) (?:checked|found|saved)|'
                   r'\b(?:for (?:my|our|this) (?:request|case|order|needs?|event)|on (?:the|your) list)\b', text))
     saved_reference = _SAVED_PAGES.search(text)
+    if _COMBINED.search(text):
+        return 'comparison'
+    if re.fullmatch(r'(?:what about |how about |any )?(?:a )?(?:minimum order(?: quantity)?|lead time|stock)[?.! ]*', text):
+        return 'availability'
+    if re.fullmatch(r'(?:what about |how about |any )?(?:local )?(?:delivery|shipping|installation)[?.! ]*', text):
+        return 'delivery'
+    if (_REFERENT.search(text) or re.match(r'^(?:do|does|can|will|is|are) (?:it|any|anyone)\b', text)) and (
+            _MENTION.search(text) or _INSTALL.search(text)):
+        referenced = True
     # "How much" can be a measurement. Prefer the actual object of the question.
     measurement = re.search(r"\bhow much\s+(?!(?:are|is|do|does|did|would|will|could|can|for|to|money|per|each|should)\b)[a-z]+", text)
     if measurement or (referenced and words & {'warranty','guarantee','specification','specifications',
@@ -87,12 +106,16 @@ def _purpose(message):
     delivery = bool(words & {'delivery','deliver','shipping','ship','location','locations','where','area','arrive'})
     availability = bool(words & {'available','availability','stock','provide','supply','accommodate','capacity','book','free','handle','meet','fulfil','fulfill'}) or bool(
         re.search(r'\b(?:can|could|would) (?:they|these|either|both|any of them) (?:do|make|cover|manage|take)\b', text))
+    if _INSTALL.search(text) and not price:
+        return 'delivery'
     if availability or (delivery and price):
         return 'availability'
     if price:
         return 'price'
     if delivery:
         return 'delivery'
+    if _MENTION.search(text) and not words & {'why', 'evidence', 'reason', 'fit', 'match'}:
+        return 'specification'
     if words & {'why', 'reason', 'reasons', 'basis', 'evidence', 'supports', 'support', 'fit', 'match', 'matches', 'included', 'selected', 'chosen', 'chose','specs','features','requirements','suitable','have'}:
         return 'rationale'
     if words & {'compare', 'comparison', 'best', 'better', 'cheapest', 'fastest', 'choose', 'recommend', 'prefer','pick','recommendation'}:
@@ -254,6 +277,68 @@ def _comparison_text(groups):
     return '\n'.join(lines)
 
 
+def _focus_items(message, items):
+    """Resolve an explicit item by its distinctive words, never its order in a list."""
+    def tokens(value):
+        return {word.removesuffix('s') for word in re.findall(r"[\w-]+", value.casefold()) if len(word) > 2}
+    terms = tokens(message)
+    labels = [(item, tokens(item)) for item in items]
+    return {item for item, words in labels if any(
+        sum(word in other for _, other in labels) == 1 for word in terms & words)}
+
+
+def _topics(message):
+    """Use the buyer's terms and keep separate conditions separate."""
+    terms = {}
+    for question in re.split(r'[.?!;]', message):
+        marker = _MENTION.search(question) or re.search(r"\b(?:they|it) \w+ (?=our |my |a |an )", question, re.I)
+        if not marker:
+            continue
+        for fragment in re.split(r',|\s+(?:and|or|plus)\s+', question[marker.end():].strip(), flags=re.I):
+            topic = re.split(r'\s+(?:for|in|at|on|with|by|before|after)\s+', fragment.strip(), maxsplit=1, flags=re.I)[0]
+            topic = re.sub(r'^(?:(?:an?|the|our|their|my|both|also)\s+)+', '', topic, flags=re.I).strip()
+            if not topic or len(topic.split()) > 6 or len(topic) > 70 or re.search(
+                    r"\b(?:they|it|them|i|we|that|these|those|which|actually|deliver|ship|can|do|is|are|does)\b", topic, re.I):
+                continue
+            if _INSTALL.search(topic):
+                terms['installation'] = _INSTALL
+            else:
+                terms[topic.casefold()] = re.compile(r'(?<!\w)' + re.escape(topic) + r'(?!\w)', re.I)
+    if _INSTALL.search(message):
+        terms['installation'] = _INSTALL
+    return terms
+
+
+def _answer_focus(message, purpose, groups):
+    """Describe only what the displayed, bound passages say. Never infer a term from a supplier name."""
+    if purpose == 'availability' and re.search(r'\b(?:minimum order|lead time)\b', message, re.I):
+        return 'Check the minimum order and lead time directly before relying on a listing.'
+    if purpose == 'comparison' and _COMBINED.search(message):
+        return 'These listings do not confirm one supplier can fulfil the whole order. Check each item separately.'
+    if purpose in ('price', 'availability') and re.search(r'\b(?:per|each|included|includes?)\b', message, re.I):
+        return 'Verify the price unit and any delivery fee before using a listed amount as the order total.'
+    if purpose not in {'specification', 'delivery', 'rationale'}:
+        return ''
+    topics = _topics(message)
+    if len(topics) > 8:
+        return 'Please check the requirements in smaller groups so each can be tied to its wording.'
+    answers = []
+    for topic, pattern in topics.items():
+        matches = []
+        for _, pages in groups:
+            for page in pages:
+                facts = _facts(page)
+                wording = [facts.get(key) for key in ('offering', 'area', 'delivery')]
+                wording.extend(facts.get('excerpts', []))
+                if any(part and pattern.search(part) for part in wording):
+                    matches.append(page['name'])
+        if matches:
+            answers.append(f'“{topic}” is mentioned by ' + ', '.join(dict.fromkeys(matches)) + '.')
+        else:
+            answers.append(f'The displayed wording leaves “{topic}” unconfirmed.')
+    return '\n'.join(answers)
+
+
 def reply(repository, actor, thread, message):
     purpose = _purpose(message) if thread['capability'] == 'research' else None
     if not purpose:
@@ -296,7 +381,15 @@ def reply(repository, actor, thread, message):
         if purpose != 'contacts':
             sources.extend(s for s in online.get('partial_sources', []) if s.get('kind') == 'partial')
         saved = [s for s in saved if purpose != 'contacts' or s['kind'] == 'supplier']
-        sources, changed = _referenced_sources(prior, sources + saved, case['id'])
+        focus = _focus_items(message, items) if purpose not in {'comparison', 'contacts', 'refinement'} else set()
+        available = sources + saved
+        sources, changed = _referenced_sources(prior, available, case['id'])
+        # A named different item can use its own case sources. A pronoun stays
+        # pinned to the answer, and changed evidence never gets a substitute.
+        if focus and prior and not changed and not re.search(r'\b(?:those|these|they|them|their|either)\b', message, re.I):
+            previous = {g['item'] for g in (read_json(prior['reply_content_json']) or {}).get('groups', [])}
+            if previous:
+                sources.extend(s for s in available if s.get('item') in focus - previous)
         # Keep pronouns pinned. A new comparison of the case can include additional
         # eligible saved pages, but never replace changed or missing support.
         refresh = purpose in {'comparison', 'refinement'} and not re.search(
@@ -311,6 +404,8 @@ def reply(repository, actor, thread, message):
                        and (s.get('comparison') or (s.get('kind') == 'partial' and s.get('excerpts')))]
             groups = []
         for item in items if purpose != 'contacts' else []:
+            if focus and item not in focus:
+                continue
             seen, matches = set(), []
             for source in sources:
                 if str(source.get('item') or '').casefold() != item.casefold() and not (
@@ -324,11 +419,18 @@ def reply(repository, actor, thread, message):
             groups.append((item, matches))
 
         content = _content(case, purpose, groups, online, prior, changed)
+        focus_answer = _answer_focus(message, purpose, groups)
+        if focus_answer:
+            content['intro'] = focus_answer + '\n\n' + content['intro']
+        if purpose == 'refinement':
+            preview = research_memory.preview(database, thread, message)
+            if preview:
+                content['intro'] = preview + '\n\n' + content['intro']
         if purpose == 'specification' and any(rows for _, rows in groups):
             request = research_memory.details(database, thread)
-            if request and not request[1]:
+            if request and not request[1] and (not focus_answer or re.search(r'\b(?:pack|size|weight|volume)\b', message, re.I)):
                 content['intro'] += ' ' + research_memory.check_sizes(request[0], groups)
-        if purpose == 'comparison' and all(
+        if purpose == 'comparison' and not focus_answer and all(
                 not s.get('saved_page') and not s.get('service') and s['kind'] != 'partial' and not s['comparison'].get('rate_note')
                 for _, rows in groups for s in rows):
             text = _comparison_text(groups)
@@ -354,7 +456,7 @@ def reply(repository, actor, thread, message):
                     if facts.get('partial'):
                         lines.append('Partial match only. These excerpts may describe different options.')
                         lines.extend(facts['excerpts'])
-                    if not facts.get('partial') and (purpose in {'rationale', 'specification'} or facts.get('service')):
+                    if not facts.get('partial') and (purpose in {'rationale', 'specification'} or purpose == 'delivery' or facts.get('service')):
                         lines.append('The checked page lists: ' + (facts.get('offering') or 'Product match not established.'))
                     for key, label in (('area','Area'),('delivery','Delivery'),('price','Listed price')):
                         if key == 'delivery' and facts.get('service'):

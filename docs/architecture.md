@@ -1,5 +1,16 @@
 # Saqr architecture
 
+## Research revisions and evidence questions · 15 December 2026
+
+1. **Read the private request.** Research replays the owner’s attached sourcing request and successful or local turns in order. The 200-turn bound still applies. Only the current message can preview a pending revision. The confirmed brief, original words and previous answers remain intact.
+2. **Apply clear changes.** Match the complete item label or a unique shorter name against the same earlier request before changing a group of quantities. Replace a distinctly named attribute, keep a delivery destination separate from the buyer’s location, and resolve a clear calendar shift against a single known date. A supplier’s alternative leaves the buyer’s count intact. Hypothetical and relative count changes stay visible for clarification. Pack totals require exact, positive whole counts. Fractional measures are supported. The buyer can compare the original and current request.
+3. **Answer from checked wording.** A question containing a city or date does not answer setup. A named item can select its own checked sources. Pronouns retain earlier source identities. Changed support, partial matches and unconfirmed local coverage remain explicit. A mention does not establish fulfilment. The local answer is checked again at publication.
+4. **Keep the same limits.** Recaps, supported arithmetic and evidence questions run locally before considering a model response. The existing permission, allowance and admission checks still govern a model turn.
+
+The v8 specialist prompt tells Research to copy one literal phrase, retaining counts between item names in that phrase and leaving them out of the individual items. The application still checks the original wording, privacy, order and product coverage. A rejected response keeps its usage record and does not start a search or an automatic retry. The buyer may put a count before or after the named item. A pack-size correction changes only the number within a unique matching unit and container.
+
+The chat uses the shared desktop canvas. Normal messages occupy up to three quarters of a row. Source cards and comparisons have separate room for facts and controls.
+
 ## Research conversation memory and saved evidence · 15 December 2026
 
 1. **Keep proposed changes private.** Research reads the signed-in buyer’s attached conversation in case order. It uses the original request and successful buyer turns to reconstruct unambiguous corrections to counts, units, delivery area and dates. Relative dates use the saved turn in Dubai time. Ambiguous changes remain visible for confirmation. A thread over 200 case turns needs a restatement. Local recaps, calculations and evidence replies stay out of the assistant history sent to AI. The buyer’s brief, sourcing scope and previous replies stay intact.
