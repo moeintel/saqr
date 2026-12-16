@@ -1,8 +1,10 @@
 # Saqr agent presentation
 
+**16 December review.** The current two-page summaries and About and Settings use the same shortlist example. Research and Qualification remain separately callable. The source review records current anchors and retains the earlier figures as dated results.
+
 The Fall 2026 SAQR’s Agents reader presents each of the four roles in two A4 pages. Supplier Intelligence retains separate Research and Qualification tools; the team overview uses the same two-page composition. Page one contains scope, outputs, buyer authority, How it works and the vertical workflow. Page two contains built/open status, the next useful step, changes/questions, an example, shared controls and dated evidence links.
 
-The editable summary is `web/src/ai-project/agent-presentation.js`. Existing shared guide content, complete About/Settings notes, role contract and proposal remain separate and unchanged. This is a derived presentation summary, not a new specification or operating permission. [Exact reconciliation](RECONCILIATION.json) binds every reviewed source, all 139 current code anchors across the existing 40-row matrix, the selected 14 Done / 8 Remaining ledger and the original dated CI/OCR evidence.
+The editable summary is `web/src/ai-project/agent-presentation.js`. The shared guides explain the implementation. The role contract and proposal remain unchanged. This is a derived presentation summary, not a new specification or operating permission. [Exact reconciliation](RECONCILIATION.json) binds every reviewed source, all 139 current code anchors across the existing 40-row matrix, the selected 14 Done / 8 Remaining ledger and the original dated CI/OCR evidence.
 
 Review all claim sources again when behavior changes. Keep the displayed review date and dated test scope accurate; source identity tests reject unreviewed drift. The 10 December CI result is not a fresh run of later presentation edits. The separate pending ANLP diagnostic work supplies no independent study result. Original proposals, frozen methods, failure logs, archives, PDF exports, live permissions and private cases are preserved.
 

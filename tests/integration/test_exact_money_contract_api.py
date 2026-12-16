@@ -2,6 +2,7 @@
 from copy import deepcopy
 import json
 
+from saqr.storage.database import utc_now
 import pytest
 
 from conftest import create_case
@@ -314,7 +315,7 @@ def test_saved_money_results_need_refresh_without_rewriting_history_or_nonfinanc
         document=uploaded.json()['id']
     with db.transaction() as con:
         repo._add_evidence(con,ident,dict(supplier_id=supplier,document_id=document,claim_key='price',claim_type='commercial_terms',evidence_status='supplier_stated',
-            source_label='Fictional predecessor source',passage=passage,scope='case',value=value))
+            source_label='Fictional predecessor source',observed_at=None if money else utc_now(),passage=passage,scope='case',value=value))
     current=repo.context_fingerprint(ident);old_context=contexts[-1]
     assert old_context['commercial_controls_revision']==('2026-11-23-exact-money-source-controls-r9' if money else '2026-11-02-source-bound-current-results-r7')
     old_context.pop('money_sources',None)

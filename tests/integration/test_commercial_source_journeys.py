@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from hashlib import sha256
 
+from saqr.storage.database import utc_now
 import pytest
 
 from saqr.model_service.service import ReplayModelService
@@ -31,7 +32,7 @@ def financial_pair(client, *, tco=False, prices=('100','110'), minimum=2, period
     second = client.post(base+'/suppliers',json={'name':'Premium fictional supplier'}).json()['id']
     for sid, price in zip((first,second),prices):
         repo.add_evidence(cid,dict(supplier_id=sid,claim_key='available',claim_type='availability',value=True,
-            evidence_status='supported',source_label='Fictional availability',passage='Available.'))
+            evidence_status='supported',source_label='Fictional availability',passage='Available.',observed_at=utc_now()))
         raw, text = financial_offer(price)
         doc=retained_document(client,base,sid,text)
         evidence = repo.add_evidence(cid,dict(supplier_id=sid,document_id=doc,claim_key='quotation',claim_type='commercial_terms',

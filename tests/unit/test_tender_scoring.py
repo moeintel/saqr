@@ -1,6 +1,7 @@
 """Constructed scoring counterexamples, not supplier-quality labels."""
 from copy import deepcopy
 from decimal import Decimal
+from saqr.storage.database import utc_now
 import pytest
 from pydantic import ValidationError
 from saqr.contracts.tender import TenderPolicy, CriterionAssessment, technical_result
@@ -22,8 +23,13 @@ def assessment(scores):
 def inputs(scores=('75','95'), prices=('100','110')):
     suppliers=[{'id':'supplier-'+str(i),'name':'Constructed '+str(i)} for i in range(len(scores))]
     quotes=[dict(id='quote-'+s['id'],supplier_id=s['id'],revision=1,currency='AED',unit_price=prices[i],quantity=1,delivery_charge='0',source_evidence_id='source-'+s['id']) for i,s in enumerate(suppliers)]
-    evidence=[dict(id=q['source_evidence_id'],supplier_id=q['supplier_id'],claim_key='licence',value=True,evidence_status='supported') for q in quotes]
+    evidence=[dict(id=q['source_evidence_id'],supplier_id=q['supplier_id'],claim_key='quotation',value={},evidence_status='supported') for q in quotes]
     reviewed_terms(quotes,evidence)
+    for supplier in suppliers:
+        evidence.append(dict(id='issuer-'+supplier['id'], supplier_id=supplier['id'], claim_key='licence',
+            value=True, evidence_status='supported', observed_at=utc_now(),
+            passage=supplier['name']+' holds the required licence.',
+            review_origin=dict(family='issuer', verified=True, supplier_name=supplier['name'])))
     return dict(requirements=[dict(key='licence',label='Required licence',mandatory=True,operator='true',value=True)],
         suppliers=suppliers,quotations=quotes,evidence=evidence,minimum_comparable_quotes=1,minimum_qualified_suppliers=1,
         completion={'tender_scoring':policy()},tender_assessments=[dict(supplier_id=s['id'],quotation_id=quotes[i]['id'],assessment=assessment([score]*6),assessment_id='review-'+str(i),is_stale=False) for i,(s,score) in enumerate(zip(suppliers,scores))])
@@ -70,7 +76,8 @@ def test_ineligible_lowest_cost_does_not_distort_the_commercial_baseline(failure
     data=inputs(scores=('74','80'),prices=('1','100'))
     if failure=='mandatory':
         data['tender_assessments'][0]['assessment']=assessment(['100']*6)
-        data['evidence'][0]['value']=False
+        licence=next(row for row in data['evidence'] if row['id']=='issuer-supplier-0')
+        licence.update(value=False, passage='Constructed 0 does not hold the required licence.')
     result=compare(**data)
     assert result['recommendation']['supplier_id']=='supplier-1'
     assert Decimal(result['comparison'][1]['tender_scoring']['commercial_score'])==100

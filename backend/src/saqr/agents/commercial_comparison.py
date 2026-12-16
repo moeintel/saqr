@@ -9,7 +9,7 @@ from saqr.contracts.money import admitted, financial_context, MoneyPrecision
 from typing import Any
 
 from saqr.domain.models import GateResult, GateStatus, QuoteValue, SupplierComparison
-from saqr.agents.qualification import evidence_gates, expired
+from saqr.agents.qualification import evidence_gates, expired, supplier_status
 from saqr.contracts.commercial import CommercialOffer
 from saqr.agents.commercial_analysis import analyse_offer
 from saqr.agents.commercial_ranking import preference_scores, lifecycle_cost, rank, rank_tender
@@ -246,8 +246,7 @@ def compare(
     eligible_rows = [] if unresolved_lifecycle or unresolved_applicability else rank_tender(rows, metrics, policy) if policy else rank(rows, metrics, completion.get("price_weight", 1))
     minimum_qualified_suppliers = (int(completion.get('minimum_qualified_suppliers', 2))
                                    if minimum_qualified_suppliers is None else minimum_qualified_suppliers)
-    qualified_count = len({row.supplier_id for row in rows if row.gates
-                           and all(gate.status is GateStatus.PASS for gate in row.gates)})
+    qualified_count = len({row.supplier_id for row in rows if supplier_status(row.gates) == 'qualified'})
     comparable_count = len({row.supplier_id for row in eligible_rows})
     shortfalls = []
     if qualified_count < minimum_qualified_suppliers:

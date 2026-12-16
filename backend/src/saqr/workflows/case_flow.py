@@ -13,7 +13,7 @@ from contextlib import nullcontext
 from saqr.contracts.roles import OWNERS, TASK_CAPABILITIES
 from saqr.agents.commercial_comparison import compare
 from saqr.agents.sourcing_brief import prepare_brief
-from saqr.agents.qualification import qualification_row
+from saqr.agents.qualification import qualification_row, supplier_status
 from saqr.domain.validity import clock
 from saqr.integrations.search.owned_index import configured_discovery
 from saqr.workflows.market_research import ResearchFlow
@@ -720,19 +720,11 @@ class CaseFlow:
                 "DELETE FROM commercial_conditions WHERE case_id=?", (case_id,)
             )
             for row in rows:
-                supplier_status = (
-                    "qualified"
-                    if row["gates"] and all(gate["status"] == "pass" for gate in row["gates"])
-                    else (
-                        "failed"
-                        if any(gate["status"] == "fail" for gate in row["gates"])
-                        else "unknown"
-                    )
-                )
+                status = supplier_status(row["gates"])
                 connection.execute(
                     """UPDATE suppliers SET qualification_status=?, updated_at=?, qualification_fingerprint=?,
                        qualification_gates_json=?,qualification_checked_at=? WHERE id=? AND case_id=?""",
-                    (supplier_status, now, fingerprint, json_text(row["gates"]), now, row["supplier_id"], case_id),
+                    (status, now, fingerprint, json_text(row["gates"]), now, row["supplier_id"], case_id),
                 )
                 for gate in row["gates"]:
                     connection.execute(
@@ -978,6 +970,7 @@ class CaseFlow:
                     "value": "EN 1335",
                     "evidence_status": "supplier_stated",
                     "source_label": f"Development fixture quotation {label}",
+                    "observed_at": clock().isoformat(),  # The synthetic supplier issues this offer in this demo.
                     "passage": reviewed_b_passage if label == "B" else "Quoted chair model states compliance with EN 1335.",
                     "scope": "case",
                     "version": 1,

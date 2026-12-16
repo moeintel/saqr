@@ -87,7 +87,12 @@ test('all 139 reviewed code anchors and every claim-source identity remain exact
     assert.ok(line.includes(anchor.needle),anchor.path+':'+anchor.line);
   }
   assert.equal(sha(read('docs/refactor-journey/catalogue.json')),review.historical_catalogue_sha256);
-  assert.equal(review.preservation.original_shared_agent_guides_unchanged,true);
+  assert.equal(review.preservation.original_shared_agent_guides_unchanged,false);
+  assert.equal(review.preservation.shared_guide_predecessor,review.source_base_commit);
+  for (const path of ['web/src/agents/guide-content.js','web/src/agents/guide-architecture.js','web/src/agents/supplier-shortlist.js'])
+    assert.equal(sha(read(path)),review.reviewed_claim_sources[path]);
+  assert.match(renderProjectAgentReading('research'),/shortlist/i);
+  assert.match(renderProjectAgentReading('qualification'),/shortlist/i);
   assert.equal(review.preservation.locked_proposal_and_protocols_unchanged,true);
 });
 

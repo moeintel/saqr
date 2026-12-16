@@ -1,0 +1,189 @@
+{
+  "title": "Saqr · Fall 2026",
+  "author": "Mohammad Abu Jafar",
+  "edition": "Supplier Intelligence · isolated review, 16 December 2026",
+  "source_base": "4f1f1bde7e8bd0680136d280d044cb965f75e622",
+  "file": "web/src/ai-project/assets/supplier-intelligence/Saqr_Fall_2026.pptx",
+  "sha256": "992217555da8ec35b4e03134aa086cf2632b5b70795cfec5786a7459e90b46b5",
+  "previous": {
+    "file": "docs/exports/autonomous-sourcing-presentation.pptx",
+    "sha256": "1903bdf5839d1a56a8a1c77aebf94bd0188121a404454acf903949a72cdb3231"
+  },
+  "assets": {
+    "brand/saqr-paper-relief.png": "37b9edc9ae5bee33433f36d537babc243a8e82211c50896e30365a3dc6794478",
+    "brand/saqr-signature-al-hurr.png": "4c056bd39d9d20ce5b5f040249f179186176cbdec25c081b7c8410cdbd11553a"
+  },
+  "scope": "The order is fictional. Category matches measure discovery only. No change to live operation, the submitted report, assessment methods or master ledger.",
+  "slides": [
+    {
+      "number": 1,
+      "title": "Which supplier can deliver 200 chairs in ten days?",
+      "content": [
+        "Mohammad Abu Jafar",
+        "Fall 2026"
+      ],
+      "notes": [
+        "I can find a chair seller in seconds. The harder question is whether I can promise my buyer 200 chairs by day ten.",
+        "I will follow one fictional order through Saqr and then show what my supplier search experiment measured."
+      ],
+      "sources": [
+        "Saqr Fall 2026 project proposal, Supplier Intelligence.",
+        "Artem presentation, slides 2 to 5. Cover art and signature from the Saqr brand library."
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Four roles share one sourcing case",
+      "content": [
+        "The buyer confirms the order. Each specialist uses the same requirements and saved evidence",
+        "01   Sourcing Lead",
+        "Confirm the order for 200 chairs and the ten-day deadline.",
+        "02   Supplier Intelligence",
+        "Research finds companies. Qualification checks the evidence for this order.",
+        "03   Supplier Engagement & Negotiation",
+        "Draft a question for a missing fact. Contact needs permission.",
+        "04   Commercial Intelligence",
+        "Compare complete offers and explain any gaps to the buyer."
+      ],
+      "notes": [
+        "These steps illustrate a typical order. I can use a specialist independently.",
+        "Two of the five capabilities belong to Supplier Intelligence. That is why there are four roles.",
+        "If a reply changes a promise, I return to the same case and check it again."
+      ],
+      "sources": [
+        "Saqr agent role contract, roles and capability_owner.",
+        "Saqr architecture, Supplier evidence and the shortlist."
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Research finds companies worth contacting",
+      "content": [
+        "A company catalogue can show a buyer where to start",
+        "“We supply office chairs.”",
+        "Fictional supplier catalogue",
+        "What I save",
+        "I keep the company name, the passage and its source together.",
+        "What I still need",
+        "Can this supplier deliver all 200 chairs within ten days?"
+      ],
+      "notes": [
+        "Research looks at permitted saved records first. A later public check needs permission and a specific gap.",
+        "A match earns a place for review. It gives me no evidence about stock or delivery."
+      ],
+      "sources": [
+        "Saqr Research workflow, save_candidate and save_passage.",
+        "The catalogue line illustrates a fictional source."
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The same shortlist supports two ways to start",
+      "content": [
+        "In the proposed workflow, the buyer chooses when to check every saved supplier",
+        "01   Start from Research or a known supplier",
+        "Save a lead with its source, or open a known supplier directly in Qualification.",
+        "02   Review the evidence once",
+        "Link an existing fact or confirm the exact passage and its date.",
+        "03   Run Qualification",
+        "Check each requirement for this supplier and this order.",
+        "04   Resolve a gap",
+        "If a promise is unclear, ask about that condition and check the answer again."
+      ],
+      "notes": [
+        "The buyer sees one row for the supplier. Saving that row never launches a search or a check.",
+        "A company website can describe what the firm sells. Distributor status needs an applicable issuer or manufacturer record naming the company.",
+        "If the same sentence appears in two sources, I keep both citations."
+      ],
+      "sources": [
+        "Saqr shortlist candidate, supplier-shortlist.js and supplier_evidence_links.py.",
+        "Fictional tests in test_supplier_evidence_links.py."
+      ]
+    },
+    {
+      "number": 5,
+      "title": "A ten-day promise can depend on the quantity",
+      "content": [
+        "The same delivery rule gives three different answers for an order of 200 chairs",
+        "Unknown",
+        "The supplier promises ten days for 500 chairs. The buyer still needs a date for 200.",
+        "Pass",
+        "The supplier confirms eight days for all 200 chairs. That meets the delivery condition.",
+        "Fail",
+        "The earliest date for 200 chairs is day 14. The supplier misses the deadline."
+      ],
+      "notes": [
+        "The 500 figure belongs to a particular delivery promise. I cannot turn that sentence alone into a minimum order.",
+        "I would ask when the supplier can deliver all 200 chairs. These examples change one condition to illustrate the rule."
+      ],
+      "sources": [
+        "Artem presentation, slide 5 and the worked supplier example.",
+        "Saqr shortlist lifecycle test, exact quantity and unit checks."
+      ]
+    },
+    {
+      "number": 6,
+      "title": "A supplier can meet the brief and still lack a complete price",
+      "content": [
+        "In a separate fictional comparison, only supplier B had a complete eligible offer",
+        "Supplier A",
+        "A passed the quantity check. Delivery for 200 remained unknown and the offer required a minimum of 500.",
+        "Supplier B",
+        "The chairs cost AED 82,000 (200 at AED 410 each). Delivery cost AED 1,200, bringing the total to AED 83,200.",
+        "Supplier C",
+        "The quantity, timing and standard met the brief. Freight was missing and the terms still needed review."
+      ],
+      "notes": [
+        "I used the saved commercial comparison for this example. It differs from the single sentence in the language test.",
+        "A missing delivery charge could change the order of offers. Treating it as zero would give C an unfair advantage."
+      ],
+      "sources": [
+        "Fictional chair review, observed.json, comparison rows A to C.",
+        "Artem presentation, slide 15. The arithmetic is 200 × 410 + 1,200 = 83,200 AED."
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The search experiment measures category matches",
+      "content": [
+        "I ranked 450 supplier profiles using the titles of their government agreements",
+        "16 of 20",
+        "requests had a supplier in the right category among the first three results.",
+        "What I compared",
+        "I combined keyword and meaning searches. A second model reordered the results and found a match in 13 of 20 requests.",
+        "What the catalogue can prove",
+        "The category tells me who might supply the chairs. I still need current proof of delivery."
+      ],
+      "notes": [
+        "The two methods saw the same 20 requests. I counted whether any of the first three suppliers had the recorded category.",
+        "The second model helped some requests and hurt others. Twenty requests do not establish a general winner.",
+        "The separate Amazon experiment tested product matches. This experiment ranked companies. Neither measures qualification accuracy."
+      ],
+      "sources": [
+        "CanadaBuys diagnostic, review/summary.json, test-buyer, hybrid.top3 and tiny_all.top3.",
+        "Artem presentation, slides 9 to 11."
+      ]
+    },
+    {
+      "number": 8,
+      "title": "The buyer decides what happens next",
+      "content": [
+        "The shortlist helps the buyer see what each supplier can prove and where the decision must wait",
+        "For this order",
+        "Ask A to confirm a date and price for 200. Ask C for freight and complete terms. Review B’s eligible total before any decision.",
+        "What I checked",
+        "In isolation, both ways into the shortlist use the same saved evidence. The running app still uses the earlier version.",
+        "What I still need",
+        "Independent reviewers should judge new supplier cases against the same requirements and original sources."
+      ],
+      "notes": [
+        "I would keep discovery and qualification separate because a good match can still miss a deadline. The supplier record lets me reuse the evidence.",
+        "I tested the software on fictional cases. This does not establish supplier accuracy in the field. No supplier contact or purchase follows automatically."
+      ],
+      "sources": [
+        "Saqr implementation status, Supplier Intelligence review candidate.",
+        "Software Review, Handoff and demo, master completion ledger of 8 December 2026."
+      ]
+    }
+  ]
+}

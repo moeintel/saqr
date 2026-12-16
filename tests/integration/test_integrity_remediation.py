@@ -1,6 +1,7 @@
 """Authored counterexamples for the approved integrity repairs, not quality labels."""
 from copy import deepcopy
 
+from saqr.storage.database import utc_now
 import pytest
 
 
@@ -25,7 +26,7 @@ def sourcing_case(client, requirements=None):
 def fact(repo, case_id, supplier, value=80, **changes):
     record = dict(
         supplier_id=supplier, claim_key='capacity', claim_type='capability', value=value,
-        evidence_status='supported', source_label='Authored source', passage=f'Capacity {value}',
+        evidence_status='supported', source_label='Authored source', passage=f'Capacity {value}', observed_at=utc_now(),
         scope='case')
     record.update(changes)
     return repo.add_evidence(case_id, record)

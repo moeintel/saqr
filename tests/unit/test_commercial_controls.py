@@ -1,4 +1,5 @@
 from decimal import Decimal
+from saqr.storage.database import utc_now
 import pytest
 
 from saqr.agents.commercial_comparison import compare
@@ -9,6 +10,9 @@ from saqr.language.matching.gates import evaluate_gate
 
 def reviewed_terms(quotations, evidence):
     """Positive ranking fixtures need reviewed terms, not legacy flat quotes."""
+    for row in evidence:
+        if row['claim_key'] == 'available':
+            row['observed_at'] = utc_now()
     for quote in quotations:
         price, quantity = quote['unit_price'], quote['quantity']
         amount = str(Decimal(price) * quantity)
@@ -85,7 +89,9 @@ def test_zero_total_is_cheapest_and_unconfirmed_licence_blocks_selection() -> No
     requirements = [{"key": "licence", "label": "Required licence", "operator": "true", "value": True, "mandatory": True},
                     {"key": "quantity", "label": "Quantity", "operator": "gte", "value": 1.0, "mandatory": True}]
     evidence = [
-        {"id": supplier["id"], "supplier_id": supplier["id"], "claim_key": "licence", "value": True, "evidence_status": "supported"}
+        {"id": supplier["id"], "supplier_id": supplier["id"], "claim_key": "licence", "value": True, "evidence_status": "supported",
+         "observed_at": utc_now(), "passage": supplier["name"] + " holds the required licence.",
+         "review_origin": {"family": "issuer", "verified": True, "supplier_name": supplier["name"]}}
         for supplier in suppliers
     ]
     evidence.extend(

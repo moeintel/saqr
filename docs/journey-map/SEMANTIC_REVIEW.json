@@ -8,7 +8,7 @@
       "path": "backend/src/saqr/agents/commercial_comparison.py",
       "predecessor_sha256": "c842cf39041ba83a0a1850f07681d61b2c0e0d605273e37a0842f45f622d8ef0",
       "merged_baseline_sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
-      "successor_source_sha256": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+      "successor_source_sha256": "acbbedfc077dc32a3ded17de1a985d954e524a388bdd3ae712069fb9313b14d6",
       "reviewed_functions": [
         {
           "function": "compare",
@@ -46,15 +46,15 @@
       "path": "backend/src/saqr/agents/qualification.py",
       "predecessor_sha256": "1d4f425d91359e170d25b7fab757eb2c442b964d92b62ba146c392c47b3646ce",
       "merged_baseline_sha256": "6224989256d90f82e221d94936138bddd956ba934e1947cd506ea1c66c63b4a2",
-      "successor_source_sha256": "6224989256d90f82e221d94936138bddd956ba934e1947cd506ea1c66c63b4a2",
+      "successor_source_sha256": "31801919ebf7bf19db234e75ab9b855ba0838593bde57267fd2ad4cda2d6c03a",
       "reviewed_functions": [
         {
           "function": "evidence_gates",
-          "line": 14
+          "line": 15
         },
         {
           "function": "qualification_row",
-          "line": 103
+          "line": 116
         }
       ],
       "decision": "Qualification consumes bound_value with governing Money source context and rejects Money/nonfinancial mismatch. Preserve independent Supplier Intelligence tool and Unknown rather than inferred pass/exclusion."
@@ -195,39 +195,39 @@
       "path": "backend/src/saqr/storage/repository.py",
       "predecessor_sha256": "7f6f95a8abaf88b372931ec51abb3f718da8b2a8e6da6d41762e0455fe01275d",
       "merged_baseline_sha256": "530b30413d7f2fbc3fc43847ed686d854177957d55240da87262bd0f3420c370",
-      "successor_source_sha256": "d488e3fd5ff038e966daa6cfd31ab81f732419e590114fa18e822132f37f8644",
+      "successor_source_sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
       "reviewed_functions": [
         {
           "function": "reconciled_money_document_text",
-          "line": 1712
+          "line": 1714
         },
         {
           "function": "retained_financial_source",
-          "line": 1743
+          "line": 1745
         },
         {
           "function": "money_source_context",
-          "line": 1815
+          "line": 1817
         },
         {
           "function": "financial_source_contexts",
-          "line": 1921,
+          "line": 1923,
           "previous_line": 1890,
           "pre_direct_images_line": 1910
         },
         {
           "function": "_context_fingerprint",
-          "line": 2493,
+          "line": 2495,
           "previous_line": 2432,
           "pre_direct_images_line": 2452
         },
         {
           "function": "verified_document_pages",
-          "line": 1836
+          "line": 1838
         },
         {
           "function": "add_quotation",
-          "line": 2084
+          "line": 2086
         }
       ],
       "decision": "Current same-case reply/offer/source, exact financial context and complete original verification remain authority. Added Engagement attention is a projection for buyer intervention, never a new commitment or readiness criterion. Historical financial/source invariants and immutable observations remain. OR-01 completion dependency review,5December: Reviewed the minimal diff: require_result_read gains keyword-only timeout=10 and forwards it to a fresh permission snapshot. verified_document_pages gains keyword-only read_timeout=10, forwarding only to its existing initial/final current-rights proofs. Ordinary callers retain the same10-second defaults, original-byte/page verification and finance/qualification contracts. The Research-origin helper supplies the narrower50ms bound.",
@@ -329,7 +329,7 @@
       "path": "backend/src/saqr/workflows/case_flow.py",
       "predecessor_sha256": "f91b24de258c5eb6ae111eca51586ee8e8640cc8ae533cf9bcea1f65cf618903",
       "merged_baseline_sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
-      "successor_source_sha256": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+      "successor_source_sha256": "9a4f30a65d2a929a5d61573124b19315953df11b27b05d8dc33be96ac96b0b25",
       "reviewed_functions": [
         {
           "function": "_evaluation_inputs",
@@ -398,7 +398,7 @@
       "path": "backend/src/saqr/workflows/market_research.py",
       "predecessor_sha256": "ba200c37f7b3dafc057d35e13317c16d996913fd7036cf0e7a3fa9a7e6237348",
       "merged_baseline_sha256": "350725fbfde32c32d1fc1822bc2d8215bc8c8908b3b9a55247d9ca71fc618ef5",
-      "successor_source_sha256": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+      "successor_source_sha256": "8d9b451d727de17a844900ec8a3946809626f7b21d35737c07127ed7713b46d8",
       "reviewed_functions": [
         {
           "function": "_direct_review_limit",
@@ -519,7 +519,7 @@
       "path": "docs/architecture.md",
       "predecessor_sha256": "10143766773681f2fbcc2b24804f9a9d61c312a701adfa02b8b25d8fcb2fe378",
       "merged_baseline_sha256": "f5f6b0c8524f79b4f4e6ec0bc9d763c0b92e3cab35fb157c94fb8cc8f9392897",
-      "successor_source_sha256": "ba08db478e09bd91e6b3203e7cffcfe2c769adb59f9f0a95dd19d5c9a583ecd6",
+      "successor_source_sha256": "9b753ac25ee9e3282fb603134da9964aaf549a44135461a0cd404ffdc226291f",
       "reviewed_functions": [],
       "decision": "Reviewed the dated finite Engagement, optional controlled mail/MIME/recovery and separate benchmark/history additions against current code. Preserve one case/four roles/five capabilities, shared replaceable Model Service/ACC, original source/money/access/accounting invariants and buyer authority. Controlled software tests do not establish live service qualification or independent results. Dialogue v3 source-review/resume and fresh instruction-bound processing consent are explained without resetting original limits or changing buyer authority. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December six-repair successor review: Reviewed the new six-repair/status introduction against current source. Historical excerpts remain exact and move twelve lines; current wording preserves roles/architecture, unchanged local workflow restrictions and unqualified exact image/host/OCR/research gates. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -561,7 +561,7 @@
       "path": "docs/implementation-status.md",
       "predecessor_sha256": "eb03d20326f2dffa4362b429ccd4b434823f8e0b0290a74aecae8aab6ec79c01",
       "merged_baseline_sha256": "b02f67d9fe6f002a71502878075bf836ba23109ab8175895fa8d5d54e1f920b3",
-      "successor_source_sha256": "077ceca00204aeadceba71c7111f1d2196ba62010b70ba6bc10dc80e193cdfe2",
+      "successor_source_sha256": "b025c80736ace1e27548af3da20dee30a5b969efb9b9498e1925b52f2d84137b",
       "reviewed_functions": [],
       "decision": "Reviewed the 3 December current-source record and its exact implementation/setup/drafting/recovery/MIME/pricing/journey checkpoints. Software implementation, controlled checks, final verification/publication and missing operational/independent evidence are explicitly distinct. Earlier trial results and frozen studies retain event-time meaning. Final software record: full backend/frontend and controlled automatic-worker evidence now point to merged PR182. Preserve historical gate acceptance and original diagram geometry; no live/research promotion follows. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December professor handoff: clean macOS installation, source-only test prerequisites and successful document-review marker repair explained; architecture and diagram unchanged. 5 December six-repair successor review: Reviewed the added six-repair table, seven remaining groups and17-area limits against source/status. The two retained quotation development-result excerpts are exact at+19 lines and retain their historical evidence dates. Candidate/full-check/merge/activation evidence stays separately owned. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -603,7 +603,7 @@
       "path": "docs/runbook.md",
       "predecessor_sha256": "598bc327a279446b86d1bf5840f7cd9cec3a2802025b078805b006b9fc886330",
       "merged_baseline_sha256": "7a8638ab1f06180d48e72041c49b0887104361c1cf40f69150cdf4ff32e54702",
-      "successor_source_sha256": "5da482ed63f9b6133a914722348fed86214edd42496c2256c78c0fc3469e68ca",
+      "successor_source_sha256": "01e43e22f0c7853a0f45b419bebf65cc1ed0802ce354aa8603aed8b88ea36126",
       "reviewed_functions": [],
       "decision": "Reviewed actual native approval/monitoring/recheck/recovery controls and separate feed/history workflow. Sandbox/default-off operation, exact receiving-service/source permissions, original deadlines/cost holds, no automatic resend, normal-store drain/backup/owner-exit migration controls and buyer commitments remain binding. Dialogue v3 source-review/resume and fresh instruction-bound processing consent are explained without resetting original limits or changing buyer authority. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December professor handoff: clean macOS installation, source-only test prerequisites and successful document-review marker repair explained; architecture and diagram unchanged. 5 December six-repair successor review: Reviewed the new bounded operating section: original-message/Stop publication, historical quotation origins, numerical duplicate support, native container shutdown and production Secure cookies. Personal login remains loopback-only; new image/host qualification and unchanged live/source/accounting permissions remain gates. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -1116,7 +1116,7 @@
     },
     {
       "path": "backend/src/saqr/language/matching/facts.py",
-      "sha256": "d70e42caa6ce01e33241abcc0a23dd699bfe584d7371278b2a715ea3442bf827",
+      "sha256": "2541b76c5acba9d3c64cdc6d675e813303baa88313ffe22b2a9f03cf7a9d6470",
       "reviewed_functions": [
         {
           "function": "unit_name",
@@ -1128,27 +1128,27 @@
         },
         {
           "function": "value_signature",
-          "line": 35
+          "line": 104
         },
         {
           "function": "unknown_gate",
-          "line": 46
+          "line": 115
         },
         {
           "function": "bound_value",
-          "line": 55
+          "line": 124
         },
         {
           "function": "combine_gates",
-          "line": 100
+          "line": 169
         },
         {
           "function": "line_units",
-          "line": 132
+          "line": 205
         },
         {
           "function": "structured_quantity",
-          "line": 160
+          "line": 233
         }
       ],
       "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
@@ -1314,39 +1314,39 @@
     },
     {
       "path": "backend/src/saqr/workflows/research_requirements.py",
-      "sha256": "e3a06fa51e71e9a7feb4c8f6b20c39e3203c18d834e4cb763f1dc5dcd481f34a",
+      "sha256": "490480a116d5ce0bddc6813629ac5265cce9f47833594a3dc2e2468bb29e74bb",
       "reviewed_functions": [
         {
           "function": "enabled",
-          "line": 28
+          "line": 30
         },
         {
           "function": "current",
-          "line": 33
+          "line": 35
         },
         {
           "function": "pool_name",
-          "line": 43
+          "line": 45
         },
         {
           "function": "subject",
-          "line": 47
+          "line": 49
         },
         {
           "function": "selected_check",
-          "line": 51
+          "line": 53
         },
         {
           "function": "identity_matches",
-          "line": 62
+          "line": 64
         },
         {
           "function": "handover_allowed",
-          "line": 70
+          "line": 72
         },
         {
           "function": "unknown_check",
-          "line": 77
+          "line": 79
         }
       ],
       "decision": "Reviewed as an additional source inside the existing role/workflow, under current source/access/accounting/financial and buyer-authority controls. The corresponding current node and 3 December execution records explain its behavior and observed limits."
@@ -1375,7 +1375,7 @@
     },
     {
       "path": "backend/src/saqr/workflows/research_policy.py",
-      "sha256": "1943481f2c40655bd9572f51d5230c29e32119e3445f5a8f12b1fd38483ce5b0",
+      "sha256": "7729a1c17cdfe208b95dbf1313dac1790dbca2ef0f237f8e8dfbb90dc64c18ba",
       "reviewed_functions": [
         {
           "function": "source_check",
@@ -1416,7 +1416,7 @@
     },
     {
       "path": "backend/src/saqr/api/app.py",
-      "sha256": "ea7c6e9ca3723fa7628bf78321f0450b8bf60a548898de6818887a1f4d2ca7d5",
+      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
       "reviewed_functions": [
         {
           "function": "create_app",
@@ -1424,7 +1424,7 @@
         },
         {
           "function": "run",
-          "line": 1973,
+          "line": 1978,
           "pre_independent_reopening_line": 1967,
           "pre_direct_images_line": 1969,
           "pre_v011_line": 1970
@@ -1609,7 +1609,7 @@
     },
     {
       "path": "web/src/ai-project/project-workspace.js",
-      "sha256": "418b34301c1a336b9b333cfba589ca0e74c1fa16aa9ca4bc1cb68b69b436df8b",
+      "sha256": "cff4d56f9bcf1e410e4d8df9f83781755f6955c9acc75e2e4124e7431880d259",
       "reviewed_functions": [],
       "decision": "Reviewed the owned navigation/render/selection diff and current route controls. Two peer Fall document tiles follow Course map, assignment IDs/orders and old routes remain, new static hosts have no generated PDF action. Frozen editorial bodies and source package binding remain; presentation creates no operating authority. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change.",
       "dependency_successors": [
@@ -1664,7 +1664,7 @@
     },
     {
       "path": "docs/handoff/reader-sections.json",
-      "sha256": "9214647e4b93a71f050e28e849d79063e20f398470b02e6f508fc1669d8886cb",
+      "sha256": "ffcbcda62e0f552ec08813c94814fcf0ca8bcd8ef355bd14c5ca026893f262e5",
       "reviewed_functions": [],
       "decision": "Reviewed every declared five-section/22-block boundary against the complete source guide. Twenty prose blocks reflow and two command blocks retain exact literal newlines; no inferred meaning, rewritten prose or invented status. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -1689,7 +1689,7 @@
     },
     {
       "path": "web/src/ai-project/assets/handoff/content.json",
-      "sha256": "65720c105d67709f933e2429c8faeb5a3debd6a4ce162f948a6564dfbeed666f",
+      "sha256": "c9c68bdc3f5b1c67e9705f011a15d5eb5c12c7b99676b0137b0c80de059b4e4f",
       "reviewed_functions": [],
       "decision": "Reviewed complete generated static payload and source hashes against maintained HTML/README/section manifest; all five stage bodies round-trip exactly. Existing source wording is retained and cannot establish current candidate quality, package adoption or execution authority. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -1721,7 +1721,7 @@
     },
     {
       "path": "docs/handoff/index.html",
-      "sha256": "d63daed607b4dfdc5c99d31672136e486b5bd5d7bd6b233fb680d4778fa4f04b",
+      "sha256": "9274c5a096b8641ec8bc9cac7eaf894b2392524c4062ff8b0fc62a693bc6a260",
       "reviewed_functions": [],
       "decision": "Reviewed complete maintained HTML and semantic hooks. Existing introduction/resources/plain source remain exact apart from necessary Fall route instruction. Current Handoff has no clickable fixture anchors; verified existing fixture URLs stay separate and no allowlist was expanded. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -1748,7 +1748,7 @@
     },
     {
       "path": "web/src/agents/guide-content.js",
-      "sha256": "1c5ff62706005689562e1d51a20b23be06ad7de51fc04941a4d16c564b1187b3",
+      "sha256": "0b8f31fb39f053dcf3be354a9cc22c2bf3add0022ec903fc8545b755720e014b",
       "reviewed_functions": [],
       "decision": "Reviewed all maintained role/capability built/pending copy and exact diff. Current source behavior is separated from v9 wrong-item quality, pending v10 verification, independent evidence and seven deployment/research groups. Four-role/five-capability ownership remains from the single native contract; no supplier/GPU action or acceptance follows. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change.",
       "dependency_successors": [
@@ -1867,7 +1867,7 @@
     },
     {
       "path": "web/src/app.js",
-      "sha256": "df8e9cb521ea5054face6c4f77a9fc1f1a6e5011402f61ef5670bbbaa32cc8ce",
+      "sha256": "e4f05c1fb07e0066defc407eb6ace6c74aafb9e9c62eb27ffb3881727fa2eae1",
       "reviewed_functions": [],
       "decision": "Reviewed the typed-withholding transport consumer, attempt restoration/history, explicit-new-review branch and mutation cleanup in current app context. Only the typed terminal code locks the old key. Full already-retained inputs remain in the same session boundary; history adds safe status/reason only, never model/checker output. Fallback or readable successor requires deliberate fresh action/confirmation/new key. Other unknown/error same-key protections remain. Terminal reason scrolls into view; Usage opens separately. Native final-source fixture verifies old request/calls unchanged and current deterministicHOLD without a new provider invocation.",
       "pre_independent_reopening_source_sha256": "21070230b3faa2cb6cd88c7992bf16e76109f4764b580e5dc24f94309890b451",
@@ -1902,7 +1902,7 @@
     },
     {
       "path": "web/src/agents/workspace.js",
-      "sha256": "e0ee87d9f55fccf77063999375acb07c151a1f39a838c581eb5c372beeff82f8",
+      "sha256": "40cde9f3fdcdfeab703babc926abb13282781bbdbfee951f33c49eed48beda68",
       "reviewed_functions": [],
       "decision": "Reviewed the current comparison upload/review form and exact help diff. Contextual help describes a separately accounted automatic source/usefulness check for nonempty AI batches, possible cost even when withheld and no independent quality claim. Its explicit fallback statement is scoped to withholding because legacy ModelUnavailable financial fallback remains. Existing source/method/diagnostic inputs remain; only typed terminal status, Usage and the existing deliberate fresh-review controls are used.",
       "pre_direct_images_source_sha256": "693d209ba5fd8291f1662cbef1b1d9178478c510581a4547071aa46d72f179a8",
@@ -1920,7 +1920,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "ee866f90579e2cb982dcb2a53a47425f8e695ae68bd04874c9dbcdfe1e4ea936",
+      "sha256": "41f7e6d0556ed2edab28bc2a18f32b2a71358e825c7203f2dfe1d55f8a0b0e37",
       "reviewed_functions": [],
       "decision": "Reviewed the current adopted-v3/closed-partial preface and dated-body boundary. It acknowledges generated reading content separately from final software/native UI, merge, activation, exact archive and independent quality; old records remain history. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -1945,7 +1945,7 @@
     },
     {
       "path": "docs/REPOSITORY_AUTHORITY.md",
-      "sha256": "6c66368126912218260509e4db16c33d746ea79f2c1f5f785c6b11f65989dc47",
+      "sha256": "1644795c763e3954db4d6ddb1209ccf82500e07b0237761817597a44e8f50f70",
       "reviewed_functions": [],
       "decision": "Reviewed current authority/adoption/one-master prefaces and preserved historical proposal/capstone bodies. Current v3 content publication is separate from runtime/main/activation and receiving-host authority; no locked proposal or assessed protocol changed. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -1970,7 +1970,7 @@
     },
     {
       "path": "docs/software-review/README.md",
-      "sha256": "eacfad4ddaaf652270c17973b6ee113397bef3a7a8f5e7c484fa901cb39bce17",
+      "sha256": "723fd2ec2c52e5d2d8b7d0b3961236b2115394ca605990651695235b9eaa2c6c",
       "reviewed_functions": [],
       "decision": "Reviewed current adopted-v3 publication and peer-placement instructions. Software Review and Professor Handoff are Fall peers; old direct links remain compatible. Original references/cells/source audit retain their dates and current partial results are not quality acceptance. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -1994,7 +1994,7 @@
     },
     {
       "path": "docs/journey-map/README.md",
-      "sha256": "9113307c009651aee5c831db022d7ef5ea139ee086f20055f6229b2480f57930",
+      "sha256": "f992570dd1aa1c4d9caf01c2d4e035e3df66afadd81bdeac494802c7dcb59ded",
       "reviewed_functions": [],
       "decision": "Reviewed current adoption-label preface and dated explanation. The rendered journey still preserves its accepted diagram/architecture baseline; current source/publication followups are explicitly separate from final runtime and quality proof.",
       "dependency_successors": [
@@ -2106,7 +2106,7 @@
     },
     {
       "path": "docs/software-review/content.json",
-      "sha256": "f9bfa26ff8cbd45c7bf9a91e49f951dc02e4523b0029f2a7d09d4883fc232187",
+      "sha256": "04afe246c29c8cfd2193f4680b39365b68961410c8dbae12a7368ae19743c60a",
       "reviewed_functions": [],
       "decision": "Reviewed adopted current rows6/17/20/26, current action copy and evidence boundaries against root partial receipt. All32original source_record objects,192locked cells, originalMAIN and proposed product gates remain exact. Reading ZIP/install archive and source publication/runtime/quality are distinct; original one-request gate is neither revised nor satisfied by2callchecking. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "pre_recovery_source_sha256": "0c8a7fd0dc720231917bdaa223f824e55f9a6f15bf9b82ee15435fce106657ce",
@@ -2124,28 +2124,28 @@
     },
     {
       "path": "docs/software-review/build.py",
-      "sha256": "15c75badcab2e5f1d7fc504b2be82606738625d60b919bdd987637a910021d0f",
+      "sha256": "28f92e2021a7f3cdb40655d2345ea6a5c800b856ac14ee8c64b20f397562cfef",
       "reviewed_functions": [
         {
           "function": "all_tab_reconciliation",
-          "line": 108,
+          "line": 110,
           "pre_direct_images_line": 98,
           "pre_v011_line": 104
         },
         {
           "function": "sprint_checklist",
-          "line": 31,
+          "line": 33,
           "pre_direct_images_line": 29
         },
         {
           "function": "overview",
-          "line": 81,
+          "line": 83,
           "pre_direct_images_line": 71,
           "pre_v011_line": 77
         },
         {
           "function": "full_project",
-          "line": 137,
+          "line": 139,
           "pre_direct_images_line": 127,
           "pre_v011_line": 133
         }
@@ -2238,7 +2238,7 @@
     },
     {
       "path": "web/src/software-review/report.html",
-      "sha256": "caa8be2a854583a083d1b631fe861c44fc089baf0b21a4158790b9148741378e",
+      "sha256": "1c045a3ad3b15ecdd042c58d9fa8f0db0284de653ef069d7909ca126131f5a56",
       "reviewed_functions": [],
       "decision": "Reviewed generated current source-data payload and12finding table against current source/A3/status, while preserving32source records/192cells/readerCSS and dated original evidence. New body is an intentional content successor, not a layout/architecture or independent quality claim. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -2266,7 +2266,7 @@
     },
     {
       "path": "web/src/software-review/evidence/review-data.json",
-      "sha256": "e48f92c79865b0eed1b8b94240d3ddac7b1db3da77838bfb115547f80ec13e58",
+      "sha256": "e0bf1b765e208d7342f22b025e5aa20f213d0630d2890c9bdd2382634ff9956c",
       "reviewed_functions": [],
       "decision": "Reviewed generated comparison data against maintained32rows, their exact original source records and locked cells. Current annotations do not change the original architecture/methods or promote partial known-source results.",
       "pre_recovery_source_sha256": "513fdf6a856c648adef2f3f3c3f508ccbb002942fbc885814e90a1929ffb096b",
@@ -2788,7 +2788,7 @@
     },
     {
       "path": "web/src/ai-project/assets/handoff/current-status.json",
-      "sha256": "a909711e19de9a389657b55e57bf26a231098589cb2acf5c36aa307886669400",
+      "sha256": "c9e1f7f7a1d63157efa5be3dad77c9f656bf5383fd2eb8d0d1d3528a511cedbd",
       "reviewed_functions": [],
       "decision": "Reviewed bounded native Handoff source projection and presentation. Exact status/adoption/guide semantics remain; no case/model/policy/architecture or independent evidence promotion. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "pre_v011_source_sha256": "6a1f09fef607d8dd0513b80d3342e02617e20f2ba59971341b929141cae2df96",
@@ -2893,7 +2893,7 @@
     },
     {
       "path": "web/src/ai-project/agent-presentation.js",
-      "sha256": "a9c01c3fd58aa3f4f7e071b576bdec7aca017866b7276ca88a5697d8d7433b2b",
+      "sha256": "3d73e23b049cb9781dfd03f26aeccf2e0447b4b1f947bc106aa735fe5d42ed4e",
       "decision": "Derived two-page Fall 2026 agent presentation and reviewed source/evidence reconciliation only; roles, implementation, locked proposal/studies, technical-map geometry and runtime remain unchanged.",
       "reviewed_functions": []
     },
@@ -2911,19 +2911,19 @@
     },
     {
       "path": "docs/agents-presentation/RECONCILIATION.json",
-      "sha256": "8b8cd51baddaf2d793344f18e4dafbe36f48fd3cceff97ed0cdb3108caa05e26",
+      "sha256": "36c332deb758717ee73d36298cead1471f0058f84039287a9d5ca5462e16be10",
       "decision": "Derived two-page Fall 2026 agent presentation and reviewed source/evidence reconciliation only; roles, implementation, locked proposal/studies, technical-map geometry and runtime remain unchanged.",
       "reviewed_functions": []
     },
     {
       "path": "docs/agents-presentation/README.md",
-      "sha256": "88d756e4f96e7e427f9aca2f327de44b4c56c419e0560cce1f705e53f064c1f3",
+      "sha256": "1ee8c0a18ea146d66c29baeef9369d738340a848c031db719ab69ad06a10953e",
       "decision": "Derived two-page Fall 2026 agent presentation and reviewed source/evidence reconciliation only; roles, implementation, locked proposal/studies, technical-map geometry and runtime remain unchanged.",
       "reviewed_functions": []
     },
     {
       "path": "web/tests/agent-presentation.test.js",
-      "sha256": "64837f947993408facb3c11e632e93ae4ad49bbe42af3f74807c252cba83c8e5",
+      "sha256": "86da6c67f282807c983f4f59e84155fd154fef10beb8336548e27919b2a34f07",
       "decision": "Read-only presentation regression for two-sheet content, source-bound dated evidence, preserved buyer/role boundaries, all 139 code anchors and fail-closed source drift.",
       "reviewed_functions": []
     },
@@ -2935,13 +2935,13 @@
     },
     {
       "path": "docs/refactor-journey/README.md",
-      "sha256": "633e4d1eb81142beada012da0b354948c8b8b5361b64f5d649762ccc53afb751",
+      "sha256": "f51f4fbba6cedfbd34bd853a63565b23b6d40bc3cdf6b5a6543b71b7b8ba5f61",
       "reviewed_functions": [],
       "decision": "Software Review journey integration: preserve original records and permissions while moving the timeline into the review topic and retaining old links and saved tab order."
     },
     {
       "path": "docs/runbook.md",
-      "sha256": "5da482ed63f9b6133a914722348fed86214edd42496c2256c78c0fc3469e68ca",
+      "sha256": "01e43e22f0c7853a0f45b419bebf65cc1ed0802ce354aa8603aed8b88ea36126",
       "reviewed_functions": [],
       "decision": "Software Review journey integration: preserve original records and permissions while moving the timeline into the review topic and retaining old links and saved tab order."
     },
@@ -3050,6 +3050,44 @@
         }
       ],
       "decision": "Match saved evidence questions against the displayed item and checked wording. Supplier statements do not revise a request."
+    },
+    {
+      "path": "backend/src/saqr/language/matching/supplier_evidence.py",
+      "sha256": "3206fa6341487c5edd0eb5dee32703ab147face52b216087d13608a89df44ac4",
+      "decision": "Current source authority, observation dates and expiry.",
+      "reviewed_functions": [
+        {
+          "function": "assessment",
+          "line": 25
+        },
+        {
+          "function": "restriction",
+          "line": 50
+        },
+        {
+          "function": "evidence_state",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "path": "backend/src/saqr/storage/supplier_evidence_links.py",
+      "sha256": "a94d6ae18ac6dd271f918227ac313ac50f31c284d66140c20165c0da87c0fec2",
+      "decision": "Retained passages, explicit confirmation and open conflicts.",
+      "reviewed_functions": [
+        {
+          "function": "save_passage",
+          "line": 39
+        },
+        {
+          "function": "review_source",
+          "line": 246
+        },
+        {
+          "function": "attach",
+          "line": 118
+        }
+      ]
     }
   ],
   "source_base_main": "3b367604f3c2ede365985d5c545d10bd42cfb7b4",
@@ -3362,7 +3400,7 @@
       },
       {
         "path": "backend/src/saqr/storage/repository.py",
-        "sha256": "d488e3fd5ff038e966daa6cfd31ab81f732419e590114fa18e822132f37f8644",
+        "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
         "previous_reviewed_sha256": [
           "e1c600e3f88f3d3cab874f053ab25b0c5ebe20393dfbbffd3501269cf203e55b"
         ],
@@ -6551,5 +6589,46 @@
     "reviewed_on": "2026-12-15",
     "scope": "Private recaps distinguish one explicit date from clock hours and retain buyer corrections without changing the confirmed case. Ambiguous dates stay unresolved.",
     "predecessor_review_sha256": "ba23397ed57f4e6db5de50bfb52b551f10166d7214844b69c46d61f6320b462d"
+  },
+  "supplier_evidence_review": {
+    "reviewed_on": "2026-12-16",
+    "base": "4f1f1bde7e8bd0680136d280d044cb965f75e622",
+    "predecessor_review_sha256": "160de6ee946e0076e9c4632b244bb12bbec7c499c6429b6413980c7887cacd28",
+    "prior_sources": {
+      "backend/src/saqr/agents/commercial_comparison.py": "68bb11ac39f442aac78ea5770ffa1d652bbcf8769e5d7527e193290167d2c1c3",
+      "backend/src/saqr/agents/qualification.py": "6224989256d90f82e221d94936138bddd956ba934e1947cd506ea1c66c63b4a2",
+      "backend/src/saqr/storage/repository.py": "d488e3fd5ff038e966daa6cfd31ab81f732419e590114fa18e822132f37f8644",
+      "backend/src/saqr/workflows/case_flow.py": "201bb70e20d755d46c7727e65b966df5cebfd0d435b654db0f977522874e69d0",
+      "backend/src/saqr/workflows/market_research.py": "0547614f982ca8fd07aa1fbc40e36a3242d2e7da7b663c78aff329287aa7b65e",
+      "docs/architecture.md": "ba08db478e09bd91e6b3203e7cffcfe2c769adb59f9f0a95dd19d5c9a583ecd6",
+      "docs/implementation-status.md": "077ceca00204aeadceba71c7111f1d2196ba62010b70ba6bc10dc80e193cdfe2",
+      "docs/runbook.md": "5da482ed63f9b6133a914722348fed86214edd42496c2256c78c0fc3469e68ca",
+      "backend/src/saqr/language/matching/facts.py": "d70e42caa6ce01e33241abcc0a23dd699bfe584d7371278b2a715ea3442bf827",
+      "backend/src/saqr/workflows/research_requirements.py": "e3a06fa51e71e9a7feb4c8f6b20c39e3203c18d834e4cb763f1dc5dcd481f34a",
+      "backend/src/saqr/workflows/research_policy.py": "1943481f2c40655bd9572f51d5230c29e32119e3445f5a8f12b1fd38483ce5b0",
+      "backend/src/saqr/api/app.py": "ea7c6e9ca3723fa7628bf78321f0450b8bf60a548898de6818887a1f4d2ca7d5",
+      "web/src/ai-project/project-workspace.js": "418b34301c1a336b9b333cfba589ca0e74c1fa16aa9ca4bc1cb68b69b436df8b",
+      "docs/handoff/reader-sections.json": "9214647e4b93a71f050e28e849d79063e20f398470b02e6f508fc1669d8886cb",
+      "web/src/ai-project/assets/handoff/content.json": "65720c105d67709f933e2429c8faeb5a3debd6a4ce162f948a6564dfbeed666f",
+      "docs/handoff/index.html": "d63daed607b4dfdc5c99d31672136e486b5bd5d7bd6b233fb680d4778fa4f04b",
+      "web/src/agents/guide-content.js": "1c5ff62706005689562e1d51a20b23be06ad7de51fc04941a4d16c564b1187b3",
+      "web/src/app.js": "df8e9cb521ea5054face6c4f77a9fc1f1a6e5011402f61ef5670bbbaa32cc8ce",
+      "web/src/agents/workspace.js": "e0ee87d9f55fccf77063999375acb07c151a1f39a838c581eb5c372beeff82f8",
+      "README.md": "ee866f90579e2cb982dcb2a53a47425f8e695ae68bd04874c9dbcdfe1e4ea936",
+      "docs/REPOSITORY_AUTHORITY.md": "6c66368126912218260509e4db16c33d746ea79f2c1f5f785c6b11f65989dc47",
+      "docs/software-review/README.md": "eacfad4ddaaf652270c17973b6ee113397bef3a7a8f5e7c484fa901cb39bce17",
+      "docs/journey-map/README.md": "9113307c009651aee5c831db022d7ef5ea139ee086f20055f6229b2480f57930",
+      "docs/software-review/content.json": "f9bfa26ff8cbd45c7bf9a91e49f951dc02e4523b0029f2a7d09d4883fc232187",
+      "docs/software-review/build.py": "15c75badcab2e5f1d7fc504b2be82606738625d60b919bdd987637a910021d0f",
+      "web/src/software-review/report.html": "caa8be2a854583a083d1b631fe861c44fc089baf0b21a4158790b9148741378e",
+      "web/src/software-review/evidence/review-data.json": "e48f92c79865b0eed1b8b94240d3ddac7b1db3da77838bfb115547f80ec13e58",
+      "web/src/ai-project/assets/handoff/current-status.json": "a909711e19de9a389657b55e57bf26a231098589cb2acf5c36aa307886669400",
+      "web/src/ai-project/agent-presentation.js": "a9c01c3fd58aa3f4f7e071b576bdec7aca017866b7276ca88a5697d8d7433b2b",
+      "docs/agents-presentation/RECONCILIATION.json": "8b8cd51baddaf2d793344f18e4dafbe36f48fd3cceff97ed0cdb3108caa05e26",
+      "docs/agents-presentation/README.md": "88d756e4f96e7e427f9aca2f327de44b4c56c419e0560cce1f705e53f064c1f3",
+      "web/tests/agent-presentation.test.js": "64837f947993408facb3c11e632e93ae4ad49bbe42af3f74807c252cba83c8e5",
+      "docs/refactor-journey/README.md": "633e4d1eb81142beada012da0b354948c8b8b5361b64f5d649762ccc53afb751"
+    },
+    "scope": "One shortlist with two entry points and explicit evidence review. Source checks only. No operating authority, research changes or master closure."
   }
 }

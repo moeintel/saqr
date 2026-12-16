@@ -811,7 +811,12 @@
         ${supportingNavigation('academic')}${academicDocument(i,standalone)}
       </section>
       <section class="sourcing-panel sourcing-presentation-panel" role="tabpanel" id="sourcing-panel-presentation" aria-label="Sourcing presentation" tabindex="0" data-sourcing-panel="presentation" ${active==='presentation'?'':'hidden'}><div data-sourcing-deck></div></section>
-      <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-implementation" aria-labelledby="sourcing-tab-implementation" tabindex="0" data-sourcing-panel="implementation" ${active==='implementation'?'':'hidden'}>${window.MAAI_PROJECT_PRESENTATION.completeProposal(i,{inlineDocument:true})}${i.completeProposal.format==='approved-master-v2'?'':`<section data-record-section class="sourcing-study sourcing-references"><h3 class="record-section-heading">Supporting research references </h3><p>These sources inform the supporting study. They do not establish novelty or measured advantage.</p><ul>${i.sources.map(s=>`<li><a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join('')}</ul></section>`}</section>
+      <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-implementation" aria-labelledby="sourcing-tab-implementation" tabindex="0" data-sourcing-panel="implementation" ${active==='implementation'?'':'hidden'}>
+        <div class="project-implementation-note">
+          <button type="button" class="text-button" aria-expanded="false" aria-controls="implementation-practice" data-implementation-practice>Current implementation <span aria-hidden="true">⌄</span></button>
+          <div id="implementation-practice" hidden><p>Research finds suppliers and saves their evidence. Qualification checks the shortlist against this order. You can also check a known supplier directly.</p>
+          <a class="sourcing-button" href="/src/ai-project/assets/supplier-intelligence/Saqr_Fall_2026.pptx" download="Saqr_Fall_2026.pptx">Project PowerPoint</a></div>
+        </div>${window.MAAI_PROJECT_PRESENTATION.completeProposal(i,{inlineDocument:true})}${i.completeProposal.format==='approved-master-v2'?'':`<section data-record-section class="sourcing-study sourcing-references"><h3 class="record-section-heading">Supporting research references </h3><p>These sources inform the supporting study. They do not establish novelty or measured advantage.</p><ul>${i.sources.map(s=>`<li><a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join('')}</ul></section>`}</section>
       <section class="sourcing-panel production-proposal-panel" role="tabpanel" id="sourcing-panel-production-proposal" ${supportingLabel('Historical AI in Production course companion')} tabindex="0" data-sourcing-panel="production-proposal" ${active==='production-proposal'?'':'hidden'}>${supportingNavigation('production-proposal')}${productionDocument()}</section>
       <section class="sourcing-panel nlp-proposal-panel" role="${tileRail ? 'region' : 'tabpanel'}" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
       <section class="sourcing-panel project-document-panel" role="${tileRail?'region':'tabpanel'}" id="sourcing-panel-anlp-final-report" aria-labelledby="sourcing-tab-anlp-final-report" tabindex="0" data-sourcing-panel="anlp-final-report" ${active==='anlp-final-report'?'':'hidden'}><div data-project-anlp-final-report></div></section>
@@ -1011,6 +1016,13 @@
       if(tab)select(tab.dataset.sourcingTab);
     });
     root.addEventListener('click', async event => {
+      const practice=event.target.closest('[data-implementation-practice]');
+      if(practice){
+        const current=root.querySelector('#implementation-practice');
+        current.hidden=!current.hidden;
+        practice.setAttribute('aria-expanded',String(!current.hidden));
+        return;
+      }
       const supporting=event.target.closest('[data-supporting-document]');
       if(supporting){event.preventDefault();select(supporting.dataset.supportingDocument);return;}
       const accJump=event.target.closest('.production-editorial .acc-reference-index a,.implementation-acc-reference .acc-reference-index a');

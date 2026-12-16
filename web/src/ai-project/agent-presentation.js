@@ -4,7 +4,7 @@ import {agentGuide} from '../agents/guide-content.js';
 // Full source notes remain in About; this reader grants no operating authority.
 export const agentPresentation = {
   "team": {
-    "summary": "Four roles share one case. Use any specialist directly. The buyer makes the final decision.",
+    "summary": "Four roles share one case. Supplier Intelligence has two tools. The buyer makes the final decision.",
     "purpose": "Start with one specialist, or ask the Sourcing Lead to coordinate an agreed amount of work. Everyone uses the same requirements, sources and saved progress.",
     "built": [
       "Five specialist tools share one saved case. Lead coordination needs explicit buyer approval and fixed limits.",
@@ -83,7 +83,7 @@ export const agentPresentation = {
     ]
   },
   "research": {
-    "summary": "Finds suppliers and supporting sources. Research finds options; Qualification checks supplier fit.",
+    "summary": "Research finds suppliers worth contacting. Check the shortlist here or open Qualification directly.",
     "purpose": "Search permitted saved cases, the private directory and saved public sources first. Check gaps only within the case’s current permissions and original limits.",
     "boundary": "A search match does not prove capability, availability or qualification. A formal handoff needs a complete current review. A sourced lead can enter Qualification with its gaps still open; the buyer confirms the conditions.",
     "method": [
@@ -115,18 +115,18 @@ export const agentPresentation = {
       "A shortlist or Partial result is not supplier qualification or an accepted handoff.",
       "Public sources and real feeds still need current rights, approved sources and remaining limits."
     ],
-    "next": "Agree permitted source pools and independent reference labels before testing search quality. Send unresolved supplier conditions to Qualification.",
+    "next": "Agree sources and independent labels before measuring search quality. For an open condition, check saved evidence first.",
     "loop": "When permitted new sources or supplier answers arrive, search again explicitly and repeat the affected checks. Stop or return an incomplete answer when the original limits are reached. Reopening never resets the allowance.",
     "technical": "Search methods: BM25 matches words; local vectors match meaning; RRF combines ranked lists; optional TinyBERT reranks passages. Default: BM25/off.",
     "outputs": [
-      "Supplier options linked to exact source passages.",
+      "One shortlist with each source, the checks completed and the gaps left to resolve.",
       "A result for each requirement, including missing facts.",
       "Questions for the buyer or supplier and a clear research outcome."
     ]
   },
   "qualification": {
-    "summary": "Checks each supplier against the buyer’s confirmed conditions and current evidence.",
-    "purpose": "Record pass, fail or unknown for every required condition. Missing or conflicting support stays visible. Research findings do not approve a supplier.",
+    "summary": "Check a known supplier directly or use the same check on the Research shortlist.",
+    "purpose": "Check a known supplier or the Research shortlist. Reuse the passage to show pass, fail or unknown for each must-have. Flag missing or disputed proof.",
     "built": [
       "Each finding keeps its supplier, case or offer, requirement version and required unit.",
       "Offer facts need current quotation validity and complete supporting sources. Conflicts stay Unknown; a reviewed replacement keeps the older claim as history.",
@@ -137,7 +137,7 @@ export const agentPresentation = {
       "A matching excerpt, Research result or AI suggestion cannot prove complete support or waive a buyer condition.",
       "Supplier suitability, offer comparability and buyer approval remain separate decisions."
     ],
-    "next": "Obtain the missing supplier evidence. Independently check each required condition against the complete original source."
+    "next": "Resolve the specific gap. A supplier can confirm its delivery date. A manufacturer or issuer must confirm authorization."
   },
   "outreach": {
     "summary": "Prepares supplier questions and reviews saved replies. Any wider exchange needs explicit buyer approval.",
@@ -293,5 +293,5 @@ export function renderProjectAgentReading(group='team') {
   if(!Object.hasOwn(agentPresentation,group))group='team';
   const item=agentGuide[group],copy=agentPresentation[group];
   return `<div class="agent-presentation-page agent-presentation-main" data-agent-reading-page="1" data-agent-presentation="${group}"><div class="project-agent-overview"><div class="project-agent-explanation">${section('purpose','What this covers',`<p>${escape(copy.purpose)}</p>`)}${section('outputs','What you get',list(copy.outputs||item.outputs))}${section('authority','The buyer decides',`<p>${escape(copy.boundary||item.boundary)}</p>`,'agent-guide-authority')}${section('method','How it works',pairs(copy.method||item.method))}</div>${architecture(group,item,copy)}</div></div>
-  <div class="agent-presentation-page agent-presentation-detail" data-agent-reading-page="2"><header class="agent-presentation-detail-heading"><p class="agent-guide-eyebrow">${escape(item.title)} / current build and remaining work</p><h3 id="agent-guide-status">Built and still open</h3><p>Evidence reviewed 13 December 2026. Test dates and their limits are shown below.</p></header><div class="agent-presentation-status"><section aria-labelledby="agent-presentation-built"><h4 id="agent-presentation-built">Built</h4>${list(copy.built)}</section><section aria-labelledby="agent-presentation-open"><h4 id="agent-presentation-open">Still open</h4>${list(copy.pending)}<div class="agent-presentation-next"><h4>Next step</h4><p>${escape(copy.next)}</p></div></section></div><div class="agent-presentation-notes">${section('return-title','When things change',`<p>${escape(copy.loop||item.loop)}</p>`)}${section('questions','If an answer is missing',pairs(copy.returns||item.returns))}${section('example','Example',`<p>${escape(item.example)}</p>`)}</div>${copy.technical?`<p class="agent-presentation-terms">${escape(copy.technical)}</p>`:''}<section class="agent-presentation-shared" aria-labelledby="agent-presentation-support"><h3 id="agent-presentation-support">What all four roles share</h3><div><section><h4>One saved case</h4><p>Requirements, originals, earlier versions and open work stay together. Access is checked again before reuse.</p></section><section><h4>Shared AI service</h4><p>Model Service handles AI requests. Code checks rights, costs, calculations and actions. External processing needs current permission.</p></section><section><h4>When information changes</h4><p>The context controller (ACC) can refresh, find support, ask questions, refer or stop. Actions still need permission; not every path uses ACC.</p></section></div></section><footer class="agent-presentation-evidence"><p><strong>Evidence:</strong> 10 December Linux run: 5,668 application and 1,645 interface tests passed; two known skips. The separate 8 December images passed 107 text-reading checks (OCR). These are software checks; sourcing quality remains unproven.</p><p><strong>Master checklist: 14 Done / 8 Remaining.</strong> Local passes do not prove independent accuracy, target-machine readiness or faculty acceptance.</p><nav aria-label="Supporting evidence"><a href="#view=projects&amp;project=software-review">Software Review</a><a href="#view=projects&amp;project=software-review&amp;topic=journey">Refactor Journey</a><a href="#view=projects&amp;project=software-review&amp;topic=handoff">Handoff &amp; demo</a><a href="/?view=about&amp;section=agents&amp;agent=${group}&amp;mode=explanation">Complete technical notes</a></nav></footer></div>`;
+  <div class="agent-presentation-page agent-presentation-detail" data-agent-reading-page="2"><header class="agent-presentation-detail-heading"><p class="agent-guide-eyebrow">${escape(item.title)} / current build and remaining work</p><h3 id="agent-guide-status">Built and still open</h3><p>Evidence reviewed 16 December 2026. Test dates and their limits are shown below.</p></header><div class="agent-presentation-status"><section aria-labelledby="agent-presentation-built"><h4 id="agent-presentation-built">Built</h4>${list(copy.built)}</section><section aria-labelledby="agent-presentation-open"><h4 id="agent-presentation-open">Still open</h4>${list(copy.pending)}<div class="agent-presentation-next"><h4>Next step</h4><p>${escape(copy.next)}</p></div></section></div><div class="agent-presentation-notes">${section('return-title','When things change',`<p>${escape(copy.loop||item.loop)}</p>`)}${section('questions','If an answer is missing',pairs(copy.returns||item.returns))}${section('example','Example',`<p>${escape(item.example)}</p>`)}</div>${copy.technical?`<p class="agent-presentation-terms">${escape(copy.technical)}</p>`:''}<section class="agent-presentation-shared" aria-labelledby="agent-presentation-support"><h3 id="agent-presentation-support">What all four roles share</h3><div><section><h4>One saved case</h4><p>Requirements, originals, earlier versions and open work stay together. Access is checked again before reuse.</p></section><section><h4>Shared AI service</h4><p>Model Service handles AI requests. Code checks rights, costs, calculations and actions. External processing needs current permission.</p></section><section><h4>When information changes</h4><p>The context controller (ACC) can refresh, find support, ask questions, refer or stop. Actions still need permission; not every path uses ACC.</p></section></div></section><footer class="agent-presentation-evidence"><p><strong>Evidence:</strong> 10 December Linux run: 5,668 application and 1,645 interface tests passed; two known skips. The separate 8 December images passed 107 text-reading checks (OCR). These are software checks; sourcing quality remains unproven.</p><p><strong>Master checklist: 14 Done / 8 Remaining.</strong> Local passes do not prove independent accuracy, target-machine readiness or faculty acceptance.</p><nav aria-label="Supporting evidence"><a href="#view=projects&amp;project=software-review">Software Review</a><a href="#view=projects&amp;project=software-review&amp;topic=journey">Refactor Journey</a><a href="#view=projects&amp;project=software-review&amp;topic=handoff">Handoff &amp; demo</a><a href="/?view=about&amp;section=agents&amp;agent=${group}&amp;mode=explanation">Complete technical notes</a></nav></footer></div>`;
 }

@@ -46,7 +46,7 @@
     "supplier_intelligence": {
       "heading": "Supplier Intelligence",
       "owner": "supplier_intelligence",
-      "purpose": "One specialist role contains two independently usable tools: Research and Qualification. The internal handoff retains case, versions, source authority, evidence and gaps.",
+      "purpose": "One shortlist, two tools. Research finds possible suppliers. Qualification checks their evidence for this order. Start with a known supplier or a saved lead.",
       "features": [
         [
           "Research",
@@ -100,6 +100,10 @@
         [
           "Separate benchmark collection",
           "Reviewed flat JSON/CSV feed profiles can run an explicitly finite capture: at most 3 requests, 1 MiB and 60 seconds, one endpoint and no recursion. Retain the complete original and every record; reject unsupported or oversized captures rather than silently truncating. Collection opens no buyer case, model or mailbox."
+        ],
+        [
+          "Keep the source",
+          "Save the supplier with each exact passage. Two sources can use the same wording. Saving changes no verdict."
         ]
       ],
       "boundary": "A new index timestamp is not a source observation date. Local ranking, source counts and a successful review do not prove supplier truth or independent quality. Unknown buyer details block dependent claims, not all saved-record exploration.",
@@ -135,6 +139,10 @@
         [
           "Controlled gaps",
           "Supplier-only evidence questions can pass to Engagement; buyer decisions return to the buyer. Recorded replies and revisions trigger affected checks again."
+        ],
+        [
+          "Check the same shortlist",
+          "Select a current passage or link a matching fact. Check who issued it, when it was observed, and which supplier, quantity and offer it covers. Resolve conflicting claims explicitly."
         ]
       ],
       "boundary": "Similarity, supplier counts, suffix/location hints and model assertions cannot waive a mandatory condition. No standalone Qualification Agent exists in the current role contract.",
@@ -145,7 +153,9 @@
         "backend/src/saqr/storage/document_coverage.py",
         "backend/src/saqr/contracts/money.py",
         "backend/src/saqr/language/matching/facts.py",
-        "backend/src/saqr/storage/repository.py"
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/language/matching/supplier_evidence.py",
+        "backend/src/saqr/storage/supplier_evidence_links.py"
       ]
     },
     "supplier_engagement": {

@@ -32,12 +32,81 @@ def finite_scalar(requirement, value):
     return value is None or isinstance(value, (str, bool, int, float))
 
 
+NUMBER = re.compile(r'(?<![\w.,+-])[-+]?\d+(?:\.\d+)?(?!\w|[.,]\d)')
+
+
+def check_number_and_unit(passage, value, unit):
+    """Check the adjacent unit. Never borrow a number from another measurement."""
+    expected = unit_name(unit)
+    matches = []
+    for number in NUMBER.finditer(passage):
+        tail = passage[number.end():]
+        if not expected:
+            if not re.match(r'\s*(?:$|[.,;:])', tail):
+                continue
+        else:
+            # Match the full basis. A weight per desk is not a total weight.
+            word = re.match(r'[\s-]*([^\W\d_]+)', tail)
+            if word and unit_name(word.group(1)) == expected:
+                end = word.end()
+            else:
+                exact = re.match(r'[\s-]*' + re.escape(expected) + r'(?!\w)', tail.casefold())
+                if not exact:
+                    continue
+                end = exact.end()
+            if re.match(r'\s*(?:/|per\b)', tail[end:], re.I):
+                continue
+        matches.append(Decimal(number.group()))
+    if not matches or any(amount != Decimal(str(value)) for amount in matches):
+        raise ValueError('Check the exact number and its unit in the source passage')
+
+
+def measurement_error(rule, value, passage, *, reviewing=False):
+    """A key such as warranty_years constrains an otherwise unlabelled number."""
+    if rule.get('value_type') == 'money':
+        return None
+    if rule.get('value_type') != 'number' and rule.get('operator') not in ('gte', 'lte'):
+        return None
+    suffix = rule['key'].removeprefix('req:').casefold().rpartition('_')[2]
+    keyed = unit_name(suffix) if suffix in UNIT_FORMS or suffix in UNIT_FORMS.values() else ''
+    declared = unit_name(rule.get('unit'))
+    if declared and keyed and declared != keyed:
+        return 'Confirm the conflicting units in this requirement'
+    unit = declared or keyed
+    text = passage or ''
+    if not reviewing:
+        # Existing structured facts retain their own binding. Check for an
+        # incompatible measurement, including legacy keys without a unit field.
+        if not unit:
+            for match in NUMBER.finditer(text):
+                word = re.match(r'[\s-]*([^\W\d_]+)', text[match.end():])
+                if word and unit_name(word.group(1)) in UNIT_FORMS.values():
+                    return 'Confirm the missing unit before comparing a measured value'
+            return None
+        # Typed native records can carry the unit in a separate field. The
+        # comparators still require that exact field. A contradictory inline
+        # measurement blocks reuse, and a new passage review always needs proof.
+        if declared and not any(re.match(r'[\s-]*[^\W\d_]', text[m.end():]) for m in NUMBER.finditer(text)):
+            return None
+        if not NUMBER.search(text):
+            if keyed and not declared and not any(unit_name(w) == keyed for w in re.findall(r'[^\W\d_]+', text)):
+                return 'The source does not establish the unit required by this condition'
+            return None
+    if not finite_scalar(rule, value):
+        return 'Confirm an exact finite number'
+    try:
+        check_number_and_unit(text, value, unit)
+    except (InvalidOperation, ValueError):
+        return 'Check the exact number and its unit in the source passage'
+    return None
+
+
 def value_signature(value, unit=None):
     if not isinstance(value, bool) and isinstance(value, (str, int, float)):
         try:
             number = Decimal(str(value))
             if number.is_finite():
-                return ('number', str(number.normalize()), unit_name(unit))
+                return ('number', number, unit_name(unit))
         except (InvalidOperation, ValueError):
             pass
     return (type(value).__name__, json.dumps(value, sort_keys=True), unit_name(unit))
@@ -99,11 +168,15 @@ def bound_value(row, *, case_id, requirement_version, quote=None, source_context
 
 def combine_gates(requirement, candidates, *, as_of=None):
     """Keep all current conflict references; supersession is resolved upstream."""
-    ids = list(dict.fromkeys(row['id'] for row, _value, _unit, _reason in candidates))
+    ids = list(dict.fromkeys(ref for row, *_ in candidates
+                             for ref in [row['id'], *row.get('review_source_ids', [])]))
     if not candidates:
         return unknown_gate(requirement, 'No current applicable evidence is available', as_of=as_of)
     reasons = list(dict.fromkeys(reason for _row, _value, _unit, reason in candidates if reason))
     if reasons:
+        values = {value_signature(value, unit) for _, value, unit, _ in candidates if value is not None}
+        if len(values) > 1:
+            reasons.insert(0, 'Current evidence conflicts')
         return unknown_gate(requirement, '; '.join(reasons), ids, as_of=as_of)
     if requirement.get('value_type') == 'money':
         try:

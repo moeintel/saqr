@@ -1,5 +1,11 @@
 # Saqr implementation status
 
+## Supplier Intelligence · 16 December 2026 · isolated candidate
+
+The shared shortlist retains source identity across Research, direct Qualification and comparison-first checks. Sixty-four fictional checks covered source dates, withdrawal, exact units, quantity, conflicting claims, retry, access and recovery from the previous schema. A three-month warranty could not satisfy a three-year condition. A generic heading could not turn a supplier’s own insurance statement into proof from the issuer. A promise at 500 units did not establish delivery at 200. One confirmed offer for 200 met the supplier conditions yet remained commercially incomplete.
+
+These are software checks. They provide no independent supplier-quality result, deployment evidence or acceptance. This candidate changes no experiment, approval or master disposition. See the [architecture](architecture.md#supplier-evidence-and-the-shortlist) and [rehearsal](runbook.md#check-a-supplier-once).
+
 ## Research location and progress · 15 December 2026
 
 The Desktop change on main at `d10bb2ab` removes the automatic UAE reply for missing delivery areas, retains buyer answers for private recaps and shows progress and incomplete checks in the conversation header. The search area can still be explicitly UAE-wide. Existing case permissions, usage accounting, collection limits and buyer approval rules continue to apply. In three local development conversations the missing delivery area stopped the initial supplier search, the booking asked for the remaining hours, and a complete order proceeded directly. Two orders reused five saved page references between them. Every public check run had gaps. The booking recap kept its original date when a time range followed it. The follow-up repair distinguishes clock times from possible dates and checks explicit replacements. These are software observations with no independent supplier or study result.

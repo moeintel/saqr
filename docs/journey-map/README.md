@@ -1,6 +1,10 @@
 # Saqr technical journey mind map
 
-**Current status companion:** [7 December](../reference/fall-2026-software-status-2026-12-07/index.html) and the [single master projection](../history/reviews/2026-12-07-direct-images-engage-warnings/sprint.json) record bounded source/native results and the complete checklist. The [6 December v6 predecessor](../reference/fall-2026-software-status-2026-12-06-v6/index.html) and all earlier results remain exact dated history.
+**16 December candidate.** Within Supplier Intelligence the buyer can save a Research lead or begin with a known supplier. Both use the same sources and the same explicit Qualification check. The vertical map keeps the reviewed role structure. The dated verification file stays byte-identical to its archived edition. Current source checks are recorded separately in the semantic review.
+
+**Selected checklist.** Software Review → Handoff & demo → Full checklist uses the [8 December status](../reference/fall-2026-software-status-2026-12-08-res02-local/index.html) and [master projection](../history/reviews/2026-12-08-res02-local-binding/sprint.json). The isolated shortlist work leaves 14 Done / 8 Remaining.
+
+**Earlier evidence.** [7 December](../reference/fall-2026-software-status-2026-12-07/index.html) and the [dated projection](../history/reviews/2026-12-07-direct-images-engage-warnings/sprint.json) record bounded source/native results and the complete checklist. The [6 December v6 predecessor](../reference/fall-2026-software-status-2026-12-06-v6/index.html) and all earlier results remain exact dated history.
 
 Bounded original-image input and complete Engage draft warnings are implemented and checked in the actual native app. The three known authored examples returned current results; original/source checks, manual review and HOLD remain. The mixed PDF visual reading is incomplete. These are bounded functional checks, not independent accuracy or buying approval.
 

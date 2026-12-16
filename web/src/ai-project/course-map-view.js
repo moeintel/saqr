@@ -42,6 +42,7 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
 :host([data-course-paper]) #course-map{padding-inline:var(--project-course-gutter)}
 :host([data-course-paper]) #course-map table{min-width:0}
 .course-topic-navigation{display:flex;align-items:center;gap:10px;max-width:var(--project-course-topic-width,720px);color:var(--navy);font-size:var(--body-size)}
+.course-map-records-example{max-width:72ch;line-height:1.5;padding:8px 0;border-block:1px solid var(--rule)}
 .course-topic-navigation label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .course-topic-navigation select{flex:1;min-width:0;height:34px;padding:5px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--ivory);color:var(--navy);font:inherit;cursor:pointer}
 .course-topic-controls{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--rule);border-radius:3px;background:var(--ivory)}
@@ -72,6 +73,10 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
   const rows=[...root.querySelectorAll('.topic-row[data-concept]')],ids=rows.map(row=>row.dataset.concept);
   // Keep the dated source notes intact, after the selected course table.
   const table=root.querySelector('#course-map table'),records=root.querySelector('#current-records');
+  const example=document.createElement('p');
+  example.className='course-map-records-example';
+  example.textContent='A company can sell chairs and still have no confirmed delivery date for 200. Measure how well search finds companies separately from how well the system checks each requirement.';
+  table.before(example);
   records.prepend(header);table.after(root.querySelector('.course-map-records'),records);
   const courseChoices=[...host.closest('[data-sourcing-workspace]').querySelectorAll('[data-course-choice]')];
   const navigator=document.createElement('div');navigator.className='course-topic-navigation';navigator.setAttribute('role','group');navigator.setAttribute('aria-label','Topic number navigation');
