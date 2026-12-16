@@ -53,7 +53,7 @@
   },
   "semantic_review": {
     "path": "docs/journey-map/SEMANTIC_REVIEW.json",
-    "sha256": "6577f8bf2d05890a62b3c270522129f36a40f84d5af5a3b71043de1aa1374e3d"
+    "sha256": "a54bd6ad05ac9793510b2b92109b3fc89d787263cf41d550efd24da88a86b39d"
   },
   "predecessor": "docs/history/journey-map/2026-11-03/EDITION.json",
   "historical_master_crosswalk": {
@@ -172,8 +172,8 @@
     "deploy/Dockerfile": "0fc78705aa98d1655086010a2dfaadc81f4f62916db18bc8b52b80173884c307",
     "docs/REPOSITORY_AUTHORITY.md": "6a198e8e49d2b362f21967d1a4be11f9f6e5be388c5a05463cd2fae3b64e71c4",
     "docs/agents-presentation/README.md": "91fe5c4a136b8db81e39140f64738d91c0fe3f3dc62f649c971ef7e3f7e8e807",
-    "docs/agents-presentation/RECONCILIATION.json": "3b9b3c3d6846afc6d02ee0f9bf36edf7dd5801159e3de13bdfc7895b5358de62",
-    "docs/architecture.md": "9b753ac25ee9e3282fb603134da9964aaf549a44135461a0cd404ffdc226291f",
+    "docs/agents-presentation/RECONCILIATION.json": "831f996298b9fc46b84e7b28a2336d28fdf5e95af9d62fc0b5825ddf924ec2e5",
+    "docs/architecture.md": "cd84e3023bbc519faeb178b23f37ef6d322e6f03929561d6cec87e46f5595828",
     "docs/assessments/applied_nlp/proposal-draft.md": "c690fd2e92aa78cb525f744efd1cdab96c984b6e38ea0d843bc4dc2918363f23",
     "docs/design/architecture-style/STYLE_LOCK.json": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae",
     "docs/design/handoff-clarity-2026-12-07/REVIEW.json": "903015293713fa22560cf52ca13147d9e3bbedc5c7919eacf61c704bbab6055b",
@@ -248,7 +248,7 @@
     "docs/reference/fall-2026-successor-v0.10/saqr-fall-2026-v0.10-architecture-r1.pdf": "87da0e5f9c5ff0eb1ac920276ee98fdd2b420b25d04e6fdf958962722f457a7a",
     "docs/reference/fall-2026-successor-v0.12/proposal.txt": "730d7e14cc456cf5a6c860e91365915695ee439fe7a17983631faec87a7ba6de",
     "docs/reference/fall-2026/saqr-fall-2026-final.pdf": "a158807f7d19333455e11095b6c4e87f2cc911170ff61d837e09e1eecf6625c8",
-    "docs/runbook.md": "fdf9ec09d94b8950f1bc2d66a8c5a3bb2e606594c567a28d51aacc977efa6c37",
+    "docs/runbook.md": "287b9c4806bf6f71f06f473051b079dce47fca2c5bb67584d8fe702a3184be85",
     "docs/software-review/README.md": "9785bfa444eb5e5b3ba91d05dfcc3eaff245799c497b063ef38a719b5b63eceb",
     "docs/software-review/build.py": "28f92e2021a7f3cdb40655d2345ea6a5c800b856ac14ee8c64b20f397562cfef",
     "docs/software-review/checklist.py": "227e7e713c510960f68be8bb795fa1ef81c78c10765f7408ca835e130270a927",
@@ -273,12 +273,12 @@
     "web/src/ai-project/handoff-view.js": "022f144bfa11770335eb328b585ac8416394ee47e5861bef8caddbe1235e4c59",
     "web/src/ai-project/index.html": "527c7509aba6b12c0fcdd0fc360042c464667bfdf3771ab30a1faeabcc2664d4",
     "web/src/ai-project/project-data.js": "0f2c1fa324fcb587ebba1017dddfbc2c98e8303f2728d357b931e5c36dcc460d",
-    "web/src/ai-project/project-document-navigation.js": "b76f6ffa3eaacc7fab5d0667691cc6a0e02dedd60fca268762a7cad2c215ef87",
-    "web/src/ai-project/project-document-views.js": "7d304303c0d99cd06bd4bf09f83db555c82774994c3126aff2f1cb92aa85a2b5",
+    "web/src/ai-project/project-document-navigation.js": "b8d735866001b4b9ff0ed3a760bc86ca529d7e5d0cbc5ab26949f262445bc9dc",
+    "web/src/ai-project/project-document-views.js": "daa180e02196f7eddd5a92b4495ba40da4c26fdf797431510fcb6c83d74b1c68",
     "web/src/ai-project/project-presentation.js": "89ebad7ef159a07da70d42a43022481c4b475ddbf8d5b765252e49974bcb6a01",
     "web/src/ai-project/project-reference-views.css": "9613a232bb93839f61bc352388a0076afb01c7b4c95bb9354811a1136fb841d2",
     "web/src/ai-project/project-reference-views.js": "df7d0e939eb90411727e27cc66ea1fbd68662e9cb1b1ea2850d01beaf9822e2b",
-    "web/src/ai-project/project-workspace.js": "cff4d56f9bcf1e410e4d8df9f83781755f6955c9acc75e2e4124e7431880d259",
+    "web/src/ai-project/project-workspace.js": "28b1c64989f95ac3bc44d49bf0ea1d403db014508ec8b2777770d65e794d600a",
     "web/src/ai-project/proposal-current-status.js": "a49af6c3cac0888baefdfe02b321cef509a91b5e9caf80834cae42033c90b60c",
     "web/src/ai-project/refactor-journey-view.css": "ae9b45824f6186e868170ef03af1c778561aa831a288bbf7c51e72f1a9c68cd5",
     "web/src/ai-project/refactor-journey-view.js": "28d5395e4265c54cf4a0d56e2069889a18edc4c56bc4a57bb31fe048da328fcb",
@@ -307,11 +307,11 @@
     "web/src/software-review/view.js": "fc8d965d41a05c90247cb598b066a059349fc9f184fbcdeade0c538106d812da",
     "web/src/styles.css": "d34b38ae3558368e9fb122e37fb1ad8d9ba445d681df12d198cd7d791d64daa0",
     "web/tests/agent-presentation.test.js": "3301028aaabc4e5f9f4ed1144f5eb7ab207b6f4a2d3464cab868e76330a89ba0",
-    "web/tests/capstone.test.js": "a201212b8e04ab5d200573c2c3092ad175bfdd83e9cb7072d48a59917a45337f",
+    "web/tests/capstone.test.js": "44d1802055561e3400891c346cc1bc76c610ba56586b813b76a659f47696bd75",
     "web/tests/documentation-navigation.test.js": "d4eedb421750c072ce86094169a3fcb9dea8d51988e01e7d61f42379e5b9c107",
-    "web/tests/fall-document-tabs.test.js": "a173009b8c6dbb9ca20d3638cedffe6f7d38bd96ecfa43fb7faa635740dded6d",
+    "web/tests/fall-document-tabs.test.js": "290685a7a0642ff1895545efcbd4de8963065a3e36e8811b09b5425cea1602e6",
     "web/tests/handoff-current-status.test.js": "83b2c09592a3166271f810818fec787ce5e523d499ba4b0ed348b1be61da281c",
-    "web/tests/project-reference-views.test.js": "9a9e24fef84df9f6da70b87dccab0174d4b2af5f1bc16618ef6fb6b96e51a129",
+    "web/tests/project-reference-views.test.js": "2f1e225683000502073257c5dad668745fd49f4117e461c0d4a1a0274ce2c76a",
     "web/tests/refactor-journey.test.js": "acd23bb005da93d1fb5c19a1f6c282000b8399adc6c74c6bc27a7998e9873644",
     "web/tests/software-review-handoff.test.js": "4c1581fbcbca479066895532ac57d06de745bacbb313f248a47204380ce731d9",
     "web/tests/software-review-journey.test.js": "fbb946d741285ccd7535b9cd0c5e6e695b977f7849f94ac77ff495390860369d"
@@ -322,6 +322,6 @@
     "styles.css": "575d6921112adad69f6579a57cf5e38475a0a5f7c1b07248fccf2fd71088401f",
     "journey.js": "1f278a1c14e8025b4a765e084438fd0154c603ec926b4f2e5efdbd3bf89e5330",
     "README.md": "e427283cc466ab5b819e229bfccfbde7327258956e394d5aed35501225da8461",
-    "SEMANTIC_REVIEW.json": "6577f8bf2d05890a62b3c270522129f36a40f84d5af5a3b71043de1aa1374e3d"
+    "SEMANTIC_REVIEW.json": "a54bd6ad05ac9793510b2b92109b3fc89d787263cf41d550efd24da88a86b39d"
   }
 }

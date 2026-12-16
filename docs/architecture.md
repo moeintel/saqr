@@ -775,7 +775,9 @@ Successor requests are `sourcing-intake-v4-exact-money`, `goal-first-brief-v22-e
 
 Research Money screening remains Unknown with `exclusion_applied=false`. Read-only expected-currency and exact-tolerance annotations require the correct permitted case, active requirement version and requirement key. This is not Money-aware Research exclusion or qualification. Frozen research assets and identities remain historical evidence; changed backend implementation digests require a separately approved successor development freeze before any new research execution.
 
-The read-only **Fall 2026 Project → ANLP Submission** destination adds a four-page academic report, references, reproduction appendix and separate submission guide. It uses the existing document lifecycle and shared desktop canvas. Cover r3 removes both displayed cover title blocks and uses the approved larger, burgundy four-line paragraph. All eighteen non-cover pages, full names, figures and frozen methods remain exact to Cover r2; previous editions stay preserved. Neither view starts case work, changes a method or adds an academic result.
+**Fall 2026 Project → ANLP Presentation** loads the saved HTML on demand. The reader checks the file hash and displays the slides and submitted pages in an isolated document panel. The app handles navigation locally and never runs the embedded script. The offline download retains the original file.
+
+The read-only **Fall 2026 Project → Assignments → ANLP Submission** destination adds a four-page academic report, references, reproduction appendix and separate submission guide. It uses the existing document lifecycle and shared desktop canvas. Cover r3 removes both displayed cover title blocks and uses the approved larger, burgundy four-line paragraph. All eighteen non-cover pages, full names, figures and frozen methods remain exact to Cover r2; previous editions stay preserved. Neither view starts case work, changes a method or adds an academic result.
 
 ## Current Project Proposal PDF · 9 December 2026
 

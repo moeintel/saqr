@@ -1,7 +1,7 @@
 {
   "schema_version": "saqr-agents-presentation-review-v1",
   "reviewed_on": "2026-12-17",
-  "source_base_commit": "03fe6fe7cd935730a73608ff55bdfd8441651943",
+  "source_base_commit": "2ece8b94bfd3b9d6c51c8d38bf7669953f22a24d",
   "source_scope": "Desktop supplier checks on one shared shortlist. The dated CI run and formal research retain their original scope.",
   "role_contract": {
     "roles": 4,
@@ -110,7 +110,7 @@
     "backend/src/saqr/contracts/commercial.py": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
     "backend/src/saqr/language/extraction/price_tables.py": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
     "backend/src/saqr/agents/commercial_comparison.py": "acbbedfc077dc32a3ded17de1a985d954e524a388bdd3ae712069fb9313b14d6",
-    "docs/architecture.md": "9b753ac25ee9e3282fb603134da9964aaf549a44135461a0cd404ffdc226291f",
+    "docs/architecture.md": "cd84e3023bbc519faeb178b23f37ef6d322e6f03929561d6cec87e46f5595828",
     "web/src/agents/workspace.js": "40cde9f3fdcdfeab703babc926abb13282781bbdbfee951f33c49eed48beda68",
     "backend/src/saqr/agents/commercial_analysis.py": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
     "backend/src/saqr/agents/commercial_ranking.py": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
@@ -136,7 +136,7 @@
     "backend/src/saqr/model_service/service.py": "09a661b3514e5d5aacaf70b2d6599a39f0990c4d992e98aae95ee6f074051589",
     "README.md": "f236fc50c322b0a09f1da62167b8c08b963e309669fd70d8ea42ffd1e7bf4dd9",
     "docs/REPOSITORY_AUTHORITY.md": "6a198e8e49d2b362f21967d1a4be11f9f6e5be388c5a05463cd2fae3b64e71c4",
-    "docs/runbook.md": "fdf9ec09d94b8950f1bc2d66a8c5a3bb2e606594c567a28d51aacc977efa6c37",
+    "docs/runbook.md": "287b9c4806bf6f71f06f473051b079dce47fca2c5bb67584d8fe702a3184be85",
     "backend/src/saqr/contracts/agent_roles.json": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
     "backend/src/saqr/model_service/local_workspace.py": "d93455fe8ba7b03f400b809027cd8d9b9b0208765ef5a1c0cc568482f2efa3e8",
     "backend/src/saqr/controls/local_workspace.py": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1",
@@ -165,7 +165,7 @@
     "web/src/ai-project/agent-presentation.js": "56a42d7213bc3e574593cfc13d4f15409739cfb80e3ffde628acc59dcbb158d7",
     "web/src/ai-project/project-reference-views.js": "df7d0e939eb90411727e27cc66ea1fbd68662e9cb1b1ea2850d01beaf9822e2b",
     "web/src/ai-project/project-reference-views.css": "9613a232bb93839f61bc352388a0076afb01c7b4c95bb9354811a1136fb841d2",
-    "web/src/ai-project/project-workspace.js": "cff4d56f9bcf1e410e4d8df9f83781755f6955c9acc75e2e4124e7431880d259",
+    "web/src/ai-project/project-workspace.js": "28b1c64989f95ac3bc44d49bf0ea1d403db014508ec8b2777770d65e794d600a",
     "docs/assessments/applied_nlp/diagnostic-pilot-methods.md": "ff3b97e4098dcb0116cd7786941d59b3620fea0699c70da04a39971f49cdb3e8",
     "backend/src/saqr/storage/supplier_evidence_links.py": "a94d6ae18ac6dd271f918227ac313ac50f31c284d66140c20165c0da87c0fec2",
     "web/src/agents/supplier-shortlist.js": "39177e01927fb22e01de4ea0fbd5236cbf876c51e9d2357a1241fb423233f3dd",
@@ -1015,7 +1015,7 @@
     "PDFs_and_submission_packages_unchanged": true,
     "runtime_or_live_case_change": false,
     "normal_restart": false,
-    "shared_guide_predecessor": "03fe6fe7cd935730a73608ff55bdfd8441651943"
+    "shared_guide_predecessor": "2ece8b94bfd3b9d6c51c8d38bf7669953f22a24d"
   },
   "compact_plain_language_followup": {
     "reviewed_on": "2026-12-13",
@@ -1101,5 +1101,5 @@
     "source_sha256": "78a64cf331c0564cb1b9ba2d2a4d2cc9d7a96f87c4fcd29722354cd98627e8bb",
     "scope": "Recover the completed diagnostic and exact report; no role, agent guide body, independent-quality or master change."
   },
-  "predecessor_sha256": "36c332deb758717ee73d36298cead1471f0058f84039287a9d5ca5462e16be10"
+  "predecessor_sha256": "3b9b3c3d6846afc6d02ee0f9bf36edf7dd5801159e3de13bdfc7895b5358de62"
 }

@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {createHash} from 'node:crypto';
+import {mountAnlpPresentation} from '../src/ai-project/anlp-presentation-view.js';
 import {projectEntryPath} from '../src/ai-project/navigation.js';
 import {projectDocumentHash,projectDocumentSelection} from '../src/ai-project/project-document-navigation.js';
 import {loadTileOrder,tileOrderKey} from '../src/ai-project/tile-order.js';
@@ -29,6 +31,36 @@ function mounts(options={}) {
   return {controller,review,handoff,reads,events,readers,setParams:value=>{params=new URLSearchParams(value);}};
 }
 
+test('ANLP Presentation preserves the complete reviewed standalone edition',()=>{
+  const bytes=readFileSync(new URL('web/src/ai-project/assets/anlp-presentation/Saqr_ANLP_Presentation.html',root));
+  const html=bytes.toString('utf8');
+  const hash=createHash('sha256').update(bytes).digest('hex');
+  assert.equal(hash,'b2e587689c480b864f8fba18b180f37df4f203e8d2079e180a75f4df74a2cdf2');
+  assert.ok(read('web/src/ai-project/anlp-presentation-view.js').includes(hash));
+  assert.equal(html.match(/<article class="slide/g).length,16);
+  assert.equal(html.match(/<summary>Questions /g).length,16);
+  assert.equal(html.match(/<h3>/g).length,39);
+  assert.equal(html.match(/<figure aria-label="Final report, page /g).length,7);
+  assert.deepEqual([...html.matchAll(/data-demo="(\w+)"/g)].map(m=>m[1]),['mover','fee']);
+});
+
+test('ANLP Presentation rejects an altered download before reading its markup',async t=>{
+  t.mock.method(globalThis,'fetch',async()=>new Response('<html>Another edition</html>'));
+  await assert.rejects(mountAnlpPresentation({}),/does not match the reviewed edition/);
+});
+
+test('the ANLP Presentation link opens slides and keeps saved tab and assignment order',()=>{
+  const route=projectDocumentHash('anlp-presentation');
+  const params=new URLSearchParams(route.slice(1));
+  assert.equal(params.get('project'),'anlp-presentation');
+  assert.equal(projectDocumentSelection('anlp-presentation',params),'slides');
+  const assignments=['nlp-proposal','anlp-final-report','assignment-2','assignment-3'];
+  const defaults=['implementation','agents','course-map','software-review','anlp-presentation',...assignments];
+  const saved=['agents','software-review','implementation','course-map','anlp-final-report','nlp-proposal','assignment-3','assignment-2'];
+  const order=loadTileOrder(defaults,{getItem:()=>JSON.stringify(saved)},assignments);
+  assert.deepEqual(order,[...saved.slice(0,4),'anlp-presentation',...saved.slice(4)]);
+});
+
 test('Fall document hashes preserve the exact topic/section and safe return destination',()=>{
   const review=projectDocumentHash('software-review','d20-source & scope');
   assert.equal(new URLSearchParams(review.slice(1)).get('topic'),'d20-source & scope');
@@ -54,11 +86,11 @@ test('both native peers are real labelled panels while old assignments and sourc
   const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
   for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
   const workspace=context.window.MAAI_PROJECT_WORKSPACE;
-  for(const section of ['software-review']) {
+  for(const section of ['software-review','anlp-presentation']) {
     assert.equal(workspace.sectionId(section),section);
     const html=workspace.render({standalone:true,section,tileRail:true});
     const rail=html.match(/<aside class="project-tile-rail">([\s\S]+?)<\/aside>/)[1];
-    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','agents','course-map','software-review']);
+    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','agents','course-map','software-review','anlp-presentation']);
     assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*aria-labelledby="sourcing-tab-'+section+'"[^>]*(?<! hidden)>'));
     assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
     for(const id of ['nlp-proposal','anlp-final-report','assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));
@@ -71,13 +103,13 @@ test('the main keyboard tab group wraps while ANLP Submission remains in Assignm
   const source=read('web/src/ai-project/project-workspace.js');
   const start=source.indexOf("    tabEvents.addEventListener('keydown',event=>{");
   const end=source.indexOf("    tabEvents.addEventListener('click'",start);
-  const ids=['implementation','agents','course-map','software-review'],selected=[];let handler;
+  const ids=['implementation','agents','course-map','software-review','anlp-presentation'],selected=[];let handler;
   const list={getAttribute:()=> 'horizontal',querySelectorAll:()=>ids.map(id=>({dataset:{sourcingTab:id}}))};
   const context=vm.createContext({tabEvents:{addEventListener:(type,fn)=>{handler=fn;}},select:id=>selected.push(id)});
   vm.runInContext(source.slice(start,end),context);
   function key(id,value){let prevented=false;const tab={dataset:{sourcingTab:id},closest:()=>list};handler({key:value,target:{closest:()=>tab},preventDefault:()=>{prevented=true;}});return prevented;}
-  assert.ok(key('implementation','ArrowRight'));assert.ok(key('agents','ArrowLeft'));assert.ok(key('software-review','ArrowRight'));assert.ok(key('implementation','ArrowLeft'));assert.ok(key('software-review','Home'));assert.ok(key('implementation','End'));
-  assert.deepEqual(selected,['agents','implementation','implementation','software-review','implementation','software-review']);
+  assert.ok(key('implementation','ArrowRight'));assert.ok(key('agents','ArrowLeft'));assert.ok(key('software-review','ArrowRight'));assert.ok(key('anlp-presentation','ArrowRight'));assert.ok(key('implementation','ArrowLeft'));assert.ok(key('software-review','Home'));assert.ok(key('implementation','End'));
+  assert.deepEqual(selected,['agents','implementation','anlp-presentation','implementation','anlp-presentation','implementation','anlp-presentation']);
   assert.equal(key('agents','Enter'),false);
 });
 
