@@ -1,6 +1,6 @@
 # Refactor Journey
 
-**16 December candidate.** Chapter six adds the isolated supplier example after the dated Linux and submission records. The original catalogue, six chapters, logs and recorded publication remain in place. Current checks do not extend the dated CI result.
+**Supplier Intelligence on Desktop · 16 December 2026.** Chapter six records the fictional supplier check after the dated Linux and submission records. The original catalogue, six chapters, logs and recorded publication remain in place. Current checks do not extend the dated CI result.
 
 The native Fall 2026 Project → Software Review → Refactor Journey topic, immediately above Overview, connects the locked 32-decision architecture to every located phase and later engineering edition through 8 December 2026. The compact vertical cards and complete registers share Software Review’s reading column. The former standalone tab is removed; saved journey and register links open their matching Software Review topic. It is the sprint/ledger/log history; the technical journey mind map remains a separate implementation explainer.
 

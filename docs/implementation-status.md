@@ -1,10 +1,10 @@
 # Saqr implementation status
 
-## Supplier Intelligence · 16 December 2026 · isolated candidate
+## Supplier Intelligence · 16 December 2026 · Desktop
 
 The shared shortlist retains source identity across Research, direct Qualification and comparison-first checks. Sixty-four fictional checks covered source dates, withdrawal, exact units, quantity, conflicting claims, retry, access and recovery from the previous schema. A three-month warranty could not satisfy a three-year condition. A generic heading could not turn a supplier’s own insurance statement into proof from the issuer. A promise at 500 units did not establish delivery at 200. One confirmed offer for 200 met the supplier conditions yet remained commercially incomplete.
 
-These are software checks. They provide no independent supplier-quality result, deployment evidence or acceptance. This candidate changes no experiment, approval or master disposition. See the [architecture](architecture.md#supplier-evidence-and-the-shortlist) and [rehearsal](runbook.md#check-a-supplier-once).
+Desktop runs the shared shortlist from [PR 232](https://github.com/moeintel/saqr/pull/232), merged as `03fe6fe7`. These local checks leave independent supplier accuracy, target deployment and acceptance open. The experiments and master checklist are unchanged. See the [architecture](architecture.md#supplier-evidence-and-the-shortlist) and [rehearsal](runbook.md#check-a-supplier-once).
 
 ## Research location and progress · 15 December 2026
 

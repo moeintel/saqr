@@ -91,7 +91,11 @@ test('all 139 reviewed code anchors and every claim-source identity remain exact
   assert.equal(review.preservation.shared_guide_predecessor,review.source_base_commit);
   for (const path of ['web/src/agents/guide-content.js','web/src/agents/guide-architecture.js','web/src/agents/supplier-shortlist.js'])
     assert.equal(sha(read(path)),review.reviewed_claim_sources[path]);
-  assert.match(renderProjectAgentReading('research'),/shortlist/i);
+  const research=renderProjectAgentReading('research');
+  assert.match(research,/shortlist/i);
+  assert.match(research,/Select “Check all” here to run Qualification/);
+  assert.doesNotMatch(research,/transfer to Qualification|search again explicitly/i);
+  assert.match(renderProjectAgentReading('qualification'),/known supplier or the Research shortlist/i);
   assert.match(renderProjectAgentReading('qualification'),/shortlist/i);
   assert.equal(review.preservation.locked_proposal_and_protocols_unchanged,true);
 });

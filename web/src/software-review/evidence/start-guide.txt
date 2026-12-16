@@ -54,7 +54,15 @@ that demonstration with its history and native owner-exit/recovery checks. Never
 it at your private buyer store. An occupied port or a non-demo folder is refused.
 Keep the normal buyer app's port 4310 and saved workspace separate.
 
-2. SHOW THE BUYING DECISION, THEN THE QUOTATION READER
+2. CHECK SUPPLIERS, THEN COMPARE OFFERS
+Supplier Intelligence on Desktop. Use a separate fictional case with the shared shortlist.
+Confirm 200 chairs within ten days. In Research, save a supplier and show the source.
+Select “Check all”. A ten-day promise for 500 chairs leaves delivery for 200 unknown.
+A missing source date also leaves the check open. Link a dated answer for 200 and
+check again. For a known supplier, open Qualification directly. Both views reuse the
+same evidence. No second search is needed. Compare only complete, eligible offers.
+
+For the delivered archive, use its original fictional case and follow steps A to E.
 A. In Commercial Intelligence choose Open decision. Choose Refresh comparison and wait
    until Working finishes. Fixture Supplier B has the supported AED 83,200.00 total;
    the two incomplete alternatives stay not comparable. Inspect their exact open terms,

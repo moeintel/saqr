@@ -1,8 +1,8 @@
 {
   "schema_version": "saqr-agents-presentation-review-v1",
-  "reviewed_on": "2026-12-16",
-  "source_base_commit": "4f1f1bde7e8bd0680136d280d044cb965f75e622",
-  "source_scope": "Isolated shortlist candidate. Existing CI evidence and formal research retain their dated scope.",
+  "reviewed_on": "2026-12-17",
+  "source_base_commit": "03fe6fe7cd935730a73608ff55bdfd8441651943",
+  "source_scope": "Desktop supplier checks on one shared shortlist. The dated CI run and formal research retain their original scope.",
   "role_contract": {
     "roles": 4,
     "independent_specialist_tools": 5,
@@ -75,7 +75,7 @@
     "backend/src/saqr/integrations/search/directory_reader.py": "97c05f9f4a27ff99937fec8408daa438f2ea6451e3ec8ca4802a656d068fb9e0",
     "backend/src/saqr/integrations/documents/parser.py": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
     "backend/pyproject.toml": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1",
-    "docs/implementation-status.md": "b025c80736ace1e27548af3da20dee30a5b969efb9b9498e1925b52f2d84137b",
+    "docs/implementation-status.md": "b4c8cea58b6796c0e33ac7e6d05b04f703625a594639da861369f4bef69dba8e",
     "backend/src/saqr/integrations/documents/ocr.py": "99b3537fb06dcfffe2dd476b2a232b2d46d28e0213ccae00d02a8663179688c9",
     "backend/src/saqr/storage/repository.py": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
     "backend/src/saqr/contracts/retrieval.py": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
@@ -134,9 +134,9 @@
     "backend/src/saqr/language/retrieval/baselines.py": "69e4c434d9cf6372a53f0f2ecb141ca7c309d5137e67ceccd8cc01d2bed175f8",
     "evaluations/research/reranking.py": "0dd85cea7158b8e93dba1df2a69d9c2032c2bb3e9153bf011321cca44a9e5d1d",
     "backend/src/saqr/model_service/service.py": "09a661b3514e5d5aacaf70b2d6599a39f0990c4d992e98aae95ee6f074051589",
-    "README.md": "41f7e6d0556ed2edab28bc2a18f32b2a71358e825c7203f2dfe1d55f8a0b0e37",
-    "docs/REPOSITORY_AUTHORITY.md": "1644795c763e3954db4d6ddb1209ccf82500e07b0237761817597a44e8f50f70",
-    "docs/runbook.md": "01e43e22f0c7853a0f45b419bebf65cc1ed0802ce354aa8603aed8b88ea36126",
+    "README.md": "f236fc50c322b0a09f1da62167b8c08b963e309669fd70d8ea42ffd1e7bf4dd9",
+    "docs/REPOSITORY_AUTHORITY.md": "6a198e8e49d2b362f21967d1a4be11f9f6e5be388c5a05463cd2fae3b64e71c4",
+    "docs/runbook.md": "fdf9ec09d94b8950f1bc2d66a8c5a3bb2e606594c567a28d51aacc977efa6c37",
     "backend/src/saqr/contracts/agent_roles.json": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
     "backend/src/saqr/model_service/local_workspace.py": "d93455fe8ba7b03f400b809027cd8d9b9b0208765ef5a1c0cc568482f2efa3e8",
     "backend/src/saqr/controls/local_workspace.py": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1",
@@ -147,8 +147,8 @@
     "docs/governance/fall-2026-successor-v0.12/SOURCE_LOCK.json": "8558a95f46b2d91bed82590d8a25f31df2bb7e7cccbffc88c30f2d92af70e165",
     "docs/exports/fall-2026-v0.12-cover-r3/READER.json": "f3113b89a638dfd4914ad615c4eee1c3ef9137cdc98e3e1215814953e2864692",
     "docs/exports/fall-2026-v0.12-cover-r3/EXPORT.json": "18de6f652aace54ed3ceae6f89e23262c4cbb9ffa00a65df4aa93dc178970094",
-    "docs/software-review/content.json": "04afe246c29c8cfd2193f4680b39365b68961410c8dbae12a7368ae19743c60a",
-    "web/src/ai-project/assets/handoff/current-status.json": "c9e1f7f7a1d63157efa5be3dad77c9f656bf5383fd2eb8d0d1d3528a511cedbd",
+    "docs/software-review/content.json": "bf3e2d1f7a0cfc3482a356f5e2045866f47d0bcfddc7876a0aaa05060ff9b64b",
+    "web/src/ai-project/assets/handoff/current-status.json": "743761b9041016bbad7e6895d0af5d74f299d94d0bbf42b2e0637ee2f17c350b",
     "docs/refactor-journey/catalogue.json": "ab0c8b2d56cb62ba393565d7d188f96a666ecc59d1cf302ae8ccfd8503ca9f22",
     "docs/refactor-journey/presentation.json": "dd56da75dac3b7546daaeff2a70805daa663a73f0718cba30be5d17f91331320",
     "docs/course-map/2026-10-24/map.json": "7c74e468d0a90812ebfa910cf01414d96731303920e48eb3be4caf3f8b8f583a",
@@ -159,10 +159,10 @@
     "docs/assessments/ai_in_production/final-submission-2026-12-10/hosted-ci.json": "5117cbb317e22075b9850ca9e5a40c0ed4b2e2f6e94e8826cc6162497aa89010",
     "docs/assessments/ai_in_production/final-submission-2026-12-10/report.md": "b30d2a66ab9703b9727cf50e2880be4808cd3e1b791408027d2aeb50e3830184",
     "docs/assessments/ai_in_production/final-submission-2026-12-10/traceability.json": "ef8377ad644e7466cfc021d43e3dfb20fa84bdd175c4242c4b13386db2d81737",
-    "web/src/agents/guide-content.js": "0b8f31fb39f053dcf3be354a9cc22c2bf3add0022ec903fc8545b755720e014b",
+    "web/src/agents/guide-content.js": "e7c0f6de0cd51c74ed7d31652c33e2fe2873d8cbbc900c0192159a9455e33a5a",
     "web/src/agents/guide-architecture.js": "a5000fd25ab42b9ce4e562e1477bafe160071723a3f46874cf56294364a28807",
     "web/src/agents/guide-view.js": "22b3e6651c6d98e9d248f3d78efee1831606d7b0958d301014855114c95693e4",
-    "web/src/ai-project/agent-presentation.js": "3d73e23b049cb9781dfd03f26aeccf2e0447b4b1f947bc106aa735fe5d42ed4e",
+    "web/src/ai-project/agent-presentation.js": "56a42d7213bc3e574593cfc13d4f15409739cfb80e3ffde628acc59dcbb158d7",
     "web/src/ai-project/project-reference-views.js": "df7d0e939eb90411727e27cc66ea1fbd68662e9cb1b1ea2850d01beaf9822e2b",
     "web/src/ai-project/project-reference-views.css": "9613a232bb93839f61bc352388a0076afb01c7b4c95bb9354811a1136fb841d2",
     "web/src/ai-project/project-workspace.js": "cff4d56f9bcf1e410e4d8df9f83781755f6955c9acc75e2e4124e7431880d259",
@@ -1015,7 +1015,7 @@
     "PDFs_and_submission_packages_unchanged": true,
     "runtime_or_live_case_change": false,
     "normal_restart": false,
-    "shared_guide_predecessor": "4f1f1bde7e8bd0680136d280d044cb965f75e622"
+    "shared_guide_predecessor": "03fe6fe7cd935730a73608ff55bdfd8441651943"
   },
   "compact_plain_language_followup": {
     "reviewed_on": "2026-12-13",
@@ -1101,5 +1101,5 @@
     "source_sha256": "78a64cf331c0564cb1b9ba2d2a4d2cc9d7a96f87c4fcd29722354cd98627e8bb",
     "scope": "Recover the completed diagnostic and exact report; no role, agent guide body, independent-quality or master change."
   },
-  "predecessor_sha256": "8b8cd51baddaf2d793344f18e4dafbe36f48fd3cceff97ed0cdb3108caa05e26"
+  "predecessor_sha256": "36c332deb758717ee73d36298cead1471f0058f84039287a9d5ca5462e16be10"
 }
