@@ -388,7 +388,42 @@ class SupplierInput(BaseModel):
     )
 
 
+class ReviewedScalar(StrictInput):
+    """The buyer confirms the exact saved passage and its subject."""
+    value: bool | int | float | str
+    unit: str | None = Field(default=None, min_length=1, max_length=64)
+    subject_kind: Literal["company", "case", "offer"]
+    subject_ref: str = Field(min_length=1, max_length=160)
+    applies_to_quantity: int | None = Field(default=None, strict=True, gt=0)
+
+
+class SourceReview(StrictInput):
+    operation: Literal["review_source"]
+    supplier_id: str = Field(min_length=1, max_length=160)
+    claim_key: str = Field(min_length=1, max_length=100)
+    requirement_version: int = Field(strict=True, ge=1)
+    expected_context: str = Field(pattern=r"^[0-9a-f]{64}$")
+    source_evidence_id: str = Field(min_length=1, max_length=160)
+    expected_source_version: int = Field(strict=True, ge=1)
+    lead_evidence_id: str | None = Field(default=None, min_length=1, max_length=160)
+    existing_fact_id: str | None = Field(default=None, min_length=1, max_length=160)
+    fact: ReviewedScalar | None = None
+
+    @model_validator(mode="after")
+    def one_fact(self):
+        if (self.fact is None) == (self.existing_fact_id is None):
+            raise ValueError("Choose one existing fact or confirm one new fact")
+        return self
+
+
 class EvidenceInput(BaseModel):
+    @model_validator(mode="before")
+    @classmethod
+    def reject_operation(cls, data):
+        if isinstance(data, dict) and "operation" in data:
+            raise ValueError("Use the strict saved-source review contract")
+        return data
+
     @model_validator(mode='after')
     def exact_money(self):
         if isinstance(self.value, dict) and self.value.get('value_type') == 'money':

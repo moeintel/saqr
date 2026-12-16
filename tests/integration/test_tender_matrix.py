@@ -2,6 +2,10 @@
 from copy import deepcopy
 from decimal import Decimal
 import pytest
+from saqr.storage.supplier_index import SupplierIndex
+from saqr.storage.supplier_evidence_links import review_source
+from integration.test_supplier_index import profile
+from integration.test_supplier_evidence_links import passage, review
 from unit.test_tender_scoring import policy
 from unit.test_commercial_controls import reviewed_terms
 from integration.test_integrity_remediation import record_offer
@@ -14,11 +18,16 @@ def prepare(client):
         completion={'minimum_qualified_suppliers':2,'minimum_comparable_quotes':2,'tender_scoring':policy()},
         requirements=[{'key':'licence','label':'Required licence','mandatory':True,'operator':'true','value':True}],
         unresolved=[],data_label='development_fixture')
+    profile(SupplierIndex(repo.database), family='issuer', seed_urls=['https://example.com/'])
     suppliers=[]
     for number,price in enumerate(('100','110')):
-        sid=repo.add_supplier(cid,name='Constructed bidder '+str(number),website=None)
-        proof=repo.add_evidence(cid,dict(supplier_id=sid,claim_key='licence',claim_type='capability',value=True,
-            evidence_status='supported',source_label='Authored evaluation record',passage='Constructed licence and evaluation evidence. Senior leadership attended the authored presentation.',scope='case'))
+        name='Constructed bidder '+str(number)
+        sid=repo.add_supplier(cid,name=name,website=None,data_label='development_fixture')
+        text=name+' holds the required licence. Constructed licence and evaluation evidence. Senior leadership attended the authored presentation.'
+        eid=passage(repo,cid,sid,text,name='register-'+str(number),key='licence',family='issuer',
+                    source_profile_id='photo-hub',source_profile_version=1)
+        proof=review_source(repo,cid,review(repo,cid,sid,eid,claim_key='licence',
+            fact=dict(value=True,subject_kind='company',subject_ref=sid)))['id']
         quote=dict(supplier_id=sid,revision=1,currency='AED',unit_price=price,quantity=1,delivery_charge='0',source_evidence_id='temporary')
         source=dict(id='temporary',supplier_id=sid,claim_key='quotation',value={},evidence_status='supplier_stated')
         reviewed_terms([quote],[source])

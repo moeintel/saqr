@@ -179,7 +179,7 @@ def assemble(row,database=None):
             'evidence':[{'source_id':s['id'],'origin':'private' if s.get('directory_record_id') else 'case' if s.get('source_case_id') else 'public',
                 'url':s.get('url'),'observed_at':s.get('retrieved_at'),'checked_at':s.get('checked_at'),'content_hash':s.get('content_hash'),
                 'source_version':s.get('source_profile_version'),'expired':bool(s.get('expired'))} for s in sources]},
-        'recommendation':{'next_step':'Review the supported public shortlist and select any Qualification handover.' if ready else 'Review the possible leads and unresolved requirements. Additional evidence or a material decision is still needed.',
+        'recommendation':{'next_step':'Select reviewed public leads to save. Qualification checks the saved evidence separately.' if ready else 'Review the possible leads and unresolved requirements. Additional evidence or a material decision is still needed.',
             'reason':' '.join(reasons),'handover_available':ready,'review_fingerprint':review_fingerprint(state) if ready else None,
             'qualification_package':[{'name':c['name'],'website':c['website'],'source_id':c['source_id'],'passage':c['passage'],
                 'claims':c.get('claims',[]),'questions':c.get('questions',[])} for c in public_candidates] if ready else [],

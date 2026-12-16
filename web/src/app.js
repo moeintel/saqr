@@ -1,3 +1,4 @@
+import {sourceReviewBody} from "./agents/supplier-shortlist.js";
 import {pricingPayload, populateFeedForms, populateRecordedConditions, restorePricingQuery, feedReviewRequestKey} from './cases/pricing.js';
 import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
 import {researchEvidenceSource,currentResearchSource} from './agents/research-evidence.js';
@@ -3230,10 +3231,33 @@ function showAgentSection(pane,section,{targetId}={}) {
   $(research?'research-work-content':'agent-work-content').hidden=false;
   openWorkSection(pane,section,{targetId});
 }
+async function refreshShortlist(id, epoch, supplierId) {
+  const current = () => state.current?.id===id && state.openEpoch===epoch;
+  if (!current() || !(await refreshCurrent({isCurrent:current})) || !current()) return;
+  const research = $("research-work-scroll");
+  showAgentSection(research || $("agent-work-scroll"), research?"research-saved-tools":"agent-work-tools", {targetId:"supplier-shortlist"});
+  const list = $("supplier-shortlist");
+  const row = [...(list?.querySelectorAll("[data-shortlist-id]") || [])].find(x=>x.dataset.shortlistId===supplierId);
+  const heading=row?.querySelector(".si-heading");
+  if (heading) {
+    heading.setAttribute("aria-expanded","true");
+    heading.nextElementSibling.hidden=false;
+  }
+  const target = heading || list?.querySelector('[data-action="qualify"]');
+  target?.focus({preventScroll:true});
+  target?.scrollIntoView({block:"nearest"});
+}
+
 async function contentClick(event) {
   if(state.current?.goal_first&&await goalFirst.click(event))return;
   const button = event.target.closest("button");
   if (!button || !state.current) return;
+  if (button.dataset.siExpand!==undefined) {
+    const panel=button.nextElementSibling;
+    panel.hidden=!panel.hidden;
+    button.setAttribute("aria-expanded",String(!panel.hidden));
+    return;
+  }
   if (button.dataset.evidence) {
     const item = state.current.evidence.find((evidence) => evidence.id === button.dataset.evidence);
     if (item) openSource(renderEvidenceSource(item, state.current), button);
@@ -3346,21 +3370,22 @@ async function contentClick(event) {
   }
   if(button.dataset.onlineLead) {
     await mutation(button,null,async()=>{
-      const saved = await api.saveOnlineLead(state.current.id, {
+      const {current,openEpoch}=state;
+      const saved = await api.saveOnlineLead(current.id, {
         expected_basis: state.current.research_online.basis, lead_id: button.dataset.onlineLead,
       });
-      state.dirty = false;
-      await openCase(state.current.id, 'agent-qualification', false, saved.id);
-      toast('Lead and sources saved for Qualification.');
+      await refreshShortlist(current.id,openEpoch,saved.id);
+      toast('Lead and sources saved. Run the check when ready.');
     });return;
   }
   if(button.dataset.action==='research-handoff') {
     const selected=[...$("tab-content").querySelectorAll('[data-research-select]:checked')].map(node=>state.current.research.state.candidates[Number(node.value)]);
     if(!selected.length)return;
     await mutation(button,null,async()=>{
+      const {current,openEpoch}=state;
       let first=null;
-      for(const candidate of selected) {const saved=await api.saveResearchCandidate(state.current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit,handoff_to:'qualification',expected_review_fingerprint:state.current.research?.state.review_fingerprint});first ||= saved.id;}
-      state.dirty=false; await openCase(state.current.id,'agent-qualification',false,first);toast('Selected candidates and sources saved. Qualification remains a separate check.');
+      for(const candidate of selected) {const saved=await api.saveResearchCandidate(current.id,{name:candidate.name,website:candidate.website,source_id:candidate.source_id,passage:candidate.passage,summary:candidate.summary,fit:candidate.fit,handoff_to:'qualification',expected_review_fingerprint:current.research?.state.review_fingerprint});first ||= saved.id;}
+      await refreshShortlist(current.id,openEpoch,first);toast('Selected candidates and sources saved. Qualification remains a separate check.');
     });return;
   }
   if (button.dataset.analysisSource) {
@@ -3373,10 +3398,19 @@ async function contentClick(event) {
     const search = state.current.activity.find((item) => item.id === button.dataset.researchResult);
     const candidate = search.detail.candidates[Number(button.dataset.candidateIndex)];
     await mutation(button, button.closest("article"), async () => {
-      const supplier = await api.addSupplier(state.current.id, { name: candidate.name, website: candidate.website || null, data_label: candidate.data_label || "permitted_public" });
-      const current = await api.getCase(state.current.id);
-      if (!current.evidence.some((item) => item.supplier_id === supplier.id && item.claim_key === "discovery" && item.passage === candidate.passage)) await api.addEvidence(state.current.id, { supplier_id: supplier.id, claim_key: "discovery", claim_type: "supplier_identity", value: candidate.name, evidence_status: "unresolved", source_uri: candidate.source_uri || null, source_label: candidate.source_label, passage: candidate.passage, scope: "candidate_only" });
-      state.dirty = false; await refreshCurrent(); toast("Candidate and source saved. Qualification still needs checking.");
+      const {current,openEpoch}=state;
+      const supplier = await api.addSupplier(current.id, { name: candidate.name, website: candidate.website || null, data_label: candidate.data_label || "permitted_public" });
+      const saved = await api.getCase(current.id);
+      const uri = candidate.source_uri || null;
+      const present = saved.evidence.some(item=>item.supplier_id===supplier.id && item.claim_key==="discovery"
+        && item.passage===candidate.passage && item.source_uri===uri && item.source_label===candidate.source_label);
+      if (!present) await api.addEvidence(current.id, { supplier_id: supplier.id, claim_key: "discovery", claim_type: "supplier_identity",
+        value: candidate.name, evidence_status: "unresolved", source_uri: uri, source_label: candidate.source_label,
+        passage: candidate.passage, scope: "candidate_only" });
+      if (state.current?.id!==current.id || state.openEpoch!==openEpoch) return;
+      state.dirty=false;
+      await refreshShortlist(current.id,openEpoch,supplier.id);
+      toast("Candidate and source saved. Qualification still needs checking.");
     }); return;
   }
   if(button.dataset.advisorySource) {
@@ -3408,7 +3442,9 @@ async function contentClick(event) {
     await openCase(state.current.id, button.dataset.view, true, button.dataset.supplier || null); return;
   }
   const action = button.dataset.action;
-  if (action === "qualify") { await mutation(button, null, async () => { await api.qualify(state.current.id); await refreshCurrent(); toast("Supplier conditions checked against the current brief."); }); return; }
+  if (action === "qualify") { await mutation(button, null, async () => { const {current,openEpoch}=state;
+    const selected=$("supplier-shortlist")?.querySelector('.si-heading[aria-expanded="true"]')?.parentElement.dataset.shortlistId;
+    await api.qualify(current.id); await refreshShortlist(current.id,openEpoch,selected); toast("Supplier conditions checked against the current brief."); }); return; }
   if (action === "open-workflow") {
     if (!$("case-workflow")) await openCase(state.current.id, "desk");
     revealCaseSection("case-workflow");
@@ -3514,6 +3550,18 @@ async function contentSubmit(event) {
   event.preventDefault();
   if(state.current?.goal_first&&await goalFirst.submit(event))return;
   const form = event.target; const data = new FormData(form); const id = state.current.id;
+  if (form.dataset?.reviewSource) {
+    const epoch=state.openEpoch;
+    await mutation(event.submitter,form,async()=>{
+      const request=sourceReviewBody(state.current,form,data);
+      const saved=await api.addEvidence(id,request);
+      if (state.current?.id!==id || state.openEpoch!==epoch) return;
+      state.dirty=false;
+      await refreshShortlist(id,epoch,request.supplier_id);
+      toast(saved.replayed?"This review is already saved.":"Fact linked. Run the check again to see the result.");
+    });
+    return;
+  }
   if (form.dataset?.pricingForm) {
     const current = state.current, epoch = state.openEpoch;
     const kind = event.submitter?.dataset.pricingOperation || form.dataset.pricingForm;
@@ -3765,7 +3813,18 @@ async function contentSubmit(event) {
     } else if (form.id === "authority-form") {
       await api.reviseAuthority(id, authorityReview);
     } else if (form.dataset.question) await api.resolveQuestion(id, form.dataset.question, data.get("answer"));
-    else if (form.id === "supplier-form") { const supplier = await api.addSupplier(id, { name: data.get("name"), website: data.get("website") || null }); state.supplier = supplier.id; }
+    else if (form.id === "supplier-form") {
+      const epoch=state.openEpoch;
+      const supplier = await api.addSupplier(id, { name: data.get("name"), website: data.get("website") || null });
+      if (state.current?.id!==id || state.openEpoch!==epoch) return;
+      state.supplier=supplier.id;
+      if (["agent-research","agent-qualification"].includes(state.tab)) {
+        state.dirty=false;
+        await refreshShortlist(id,epoch,supplier.id);
+        toast("Supplier saved. Check the available evidence when ready.");
+        return;
+      }
+    }
     else if (form.id === "document-form") await api.uploadDocument(id, data.get("file"), data.get('supplier_id') ? {agent:'comparison', supplier_id:data.get('supplier_id')} : {});
     else if (form.id === "lifecycle-cost-form") {
       const component = state.current.completion.tco.components.find(c => c.key === data.get('component'));
@@ -3781,7 +3840,12 @@ async function contentSubmit(event) {
     else if (form.id === "evidence-form") {
       const old = state.current.evidence.find((item) => item.id === data.get("supersedes_id"));
       const selectedRule=state.current.requirements?.requirements?.find(r=>r.key===data.get('claim_key')&&r.value_type==='money');
-      const evidenceValue=selectedRule?{...decodeValue(data.get('value'),{value_type:'money',unit:(selectedRule.currency||'')+(selectedRule.unit?' / '+selectedRule.unit:'')}),subject_kind:'case',subject_ref:data.get('supplier_id'),case_id:id,requirement_version:state.current.active_requirement_version}:scalar(data.get('value'));
+      const sourceUnit=data.get('source_unit')?.trim();
+      if (sourceUnit && !selectedRule && (!data.get('supplier_id') || !['case','company'].includes(data.get('scope')))) throw Error('Choose the supplier and a case or company scope. Use the quotation for offer terms.');
+      const evidenceValue=selectedRule?{...decodeValue(data.get('value'),{value_type:'money',unit:(selectedRule.currency||'')+(selectedRule.unit?' / '+selectedRule.unit:'')}),subject_kind:'case',subject_ref:data.get('supplier_id'),case_id:id,requirement_version:state.current.active_requirement_version}:sourceUnit?{
+        value:data.get("value").trim(), unit:sourceUnit, subject_ref:data.get("supplier_id"),subject_kind:data.get("scope"),
+        ...(data.get("scope")==="case"?{case_id:id,requirement_version:state.current.active_requirement_version}:{})
+      }:scalar(data.get('value'));
       await api.addEvidence(id, { supplier_id: data.get("supplier_id") || null, document_id: data.get("document_id") || null, claim_key: data.get("claim_key"), claim_type: data.get("claim_type") || "sourcing_claim", confidentiality: data.get("confidentiality") || "case", value: evidenceValue, evidence_status: data.get("evidence_status"), source_label: data.get("source_label"), passage: data.get("passage"), scope: data.get("scope"), observed_at: data.get("observed_at") ? `${data.get("observed_at")}T00:00:00+00:00` : null, valid_until: data.get("valid_until") ? `${data.get("valid_until")}T23:59:59+00:00` : null, supersedes_id: old?.id || null, version: old ? old.version + 1 : 1 });
     } else if (form.id === "reply-form") {
       const payload = { supplier_id: form.dataset.supplier, subject: data.get("subject"), body: data.get("body") };

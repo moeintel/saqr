@@ -1090,16 +1090,15 @@ def save_lead(repository, case_id, actor, payload):
                              'EIAC certificate ' + certificate['reference'], sector['page']))
         evidence_ids = []
         for key, passage, source_uri, source_label, page in evidence:
-            existing = connection.execute('''SELECT id FROM evidence WHERE case_id=? AND supplier_id=?
-                AND claim_key=? AND source_uri=? AND passage=? AND evidence_status='unresolved' ''',
-                (case_id, supplier_id, key, source_uri, passage)).fetchone()
-            evidence_ids.append(existing['id'] if existing else repository._add_evidence(connection, case_id, {
-                'supplier_id': supplier_id, 'claim_key': key, 'claim_type': 'research_claim',
-                'value': passage, 'passage': passage, 'evidence_status': 'unresolved',
-                'source_uri': source_uri, 'source_label': source_label,
-                'scope': 'candidate_only', 'page': page,
-                'valid_until': certificate['recheck_by'] if key == 'registry_certificate_sector' else None,
-            }))
+            from saqr.storage.supplier_evidence_links import save_passage
+            document_id = (certificate['document_id'] if key == 'registry_certificate_sector'
+                           else detail_document if key.startswith('registry_detail_') else lead['document_id'])
+            source = dict(id=document_id, index_document_id=document_id, title=source_label,
+                          url=source_uri, type='page', retrieved_at=lead.get('checked_at'),
+                          valid_until=certificate['recheck_by'] if key == 'registry_certificate_sector' else None)
+            evidence_ids.append(save_passage(repository, connection, case_id, supplier_id,
+                                              case['active_requirement_version'], source, key=key,
+                                              passage=passage, value=passage, page=page))
         repository.record_agent_entry(connection, case_id, 'qualification', 'workflow_handoff',
                                       source_agent='research', reference=supplier_id,
                                       requirement_version=case['active_requirement_version'])

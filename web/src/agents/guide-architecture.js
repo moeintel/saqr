@@ -15,6 +15,6 @@ export const researchArchitecture = {
     {title:'5. Permitted public checks',frame:'optional',text:'After saved sources, check eligible public pages within current case permission and limits.',detail:'Keep source receipts and repeat affected checks. Separate bulk collection needs its own approval.',note:'Optional · No new allowance · Live supplier messages disabled'},
     {title:'6. Explain and review',text:'Model Service + source and requirement checks',detail:'Private supplier text and derived private names stay local.'},
   ],
-  output: ['Supplier candidates with evidence and gaps', 'Requirement checks · sources · unanswered questions · draft supplier questions'],
-  outputNote: 'Ready / Partial / Blocked · You select any transfer to Qualification',
+  output: ['Supplier shortlist with evidence and open conditions', 'Requirement checks · sources · unanswered questions · draft supplier questions'],
+  outputNote: 'Ready / Partial / Blocked describes Research. Check the shortlist here or open Qualification directly.',
 };

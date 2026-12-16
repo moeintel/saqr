@@ -1,4 +1,5 @@
 from decimal import Decimal
+from saqr.storage.database import utc_now
 from test_commercial_controls import reviewed_terms
 from saqr.agents.commercial_comparison import compare
 
@@ -8,7 +9,7 @@ def inputs():
         {'supplier_id':key,'revision':1,'currency':'AED','unit_price':cost,'quantity':1,'delivery_charge':'0','source_evidence_id':key+'-quote'}
         for key,cost in [('basic','100'),('premium','110')]
     ],[{'id':key+'-quote','supplier_id':key,'claim_key':'available','value':True,'evidence_status':'supported'} for key in ['basic','premium']])
-    sources.extend({'id':key+'-quality','supplier_id':key,'claim_key':'quality','value':quality,'evidence_status':'supported'} for key,quality in [('basic','standard'),('premium','premium')])
+    sources.extend({'id':key+'-quality','supplier_id':key,'claim_key':'quality','value':quality,'observed_at':utc_now(),'evidence_status':'supported'} for key,quality in [('basic','standard'),('premium','premium')])
     return dict(requirements=[{'key':'available','label':'Available','value':True,'operator':'true','mandatory':True}],suppliers=[{'id':key,'name':key} for key in ['basic','premium']],quotations=quotes,evidence=sources,minimum_comparable_quotes=2)
 
 

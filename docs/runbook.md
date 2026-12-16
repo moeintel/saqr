@@ -1,5 +1,16 @@
 # Saqr operating and recovery runbook
 
+## Check a supplier once
+
+Use a fictional case in an isolated workspace with confirmed mandatory requirements. Leave collection, outbound work and paid models disabled.
+
+1. Save a reviewed Research candidate to the shortlist. Verify the exact source and **Not checked**. Open the same supplier in Qualification. A known supplier may start here directly.
+2. Inspect the condition. A brochure listing chairs supports discovery. It cannot promise delivery of 200 chairs within ten days. Reuse a matching fact or confirm one saved passage, its unit and scope. Leave gaps unresolved.
+3. Choose **Check all**. Compare the saved source, date and reason from either entry point. Resolve a contradiction explicitly. Refresh expired evidence. Run the same check again after a change.
+4. Open Commercial Intelligence. A price without a known delivery charge can remain incomplete even when all supplier conditions pass. Only the buyer can decide.
+
+**Upgrade and recovery.** Migration 049 adds an append-only link table. No backfill is required. Before any separately approved activation, drain and stop, verify a consistent private backup and a restore, and start paused. Check access, case, evidence and usage continuity before accepting work. If verification fails, stay paused. Restore the verified pre-change release and its matching snapshot in isolation first. Preserve any newer records for reconciliation. Never remove link history from an active workspace.
+
 ## Starting a supplier search · 15 December 2026
 
 1. State the item or service. If the location is missing for delivery or on-site work, give one city or emirate, or choose **Search UAE-wide**. Include the quantity and delivery date if known. For a booking, answer the remaining timing questions or leave timing open. If the request has one date, “move the event two days later” keeps the hours. Ask for a recap to verify the new date. A changed date still needs supplier confirmation.

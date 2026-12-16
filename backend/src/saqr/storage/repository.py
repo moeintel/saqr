@@ -1117,7 +1117,7 @@ class CaseRepository:
             supplier["context_fingerprint"] = self.context_fingerprint(
                 case_id, supplier["id"], as_of=as_of
             )
-        case["evidence"] = self.evidence(case_id)
+        case["evidence"] = self.evidence(case_id, as_of=as_of)
         if case['completion'].get('tender_scoring'):
             from saqr.storage.tender_scoring import projection as tender_projection
             case['tender_scoring'] = tender_projection(self, case_id, as_of=as_of)
@@ -1693,7 +1693,7 @@ class CaseRepository:
         return evidence_id
 
     def evidence(
-        self, case_id: str, supplier_id: str | None = None
+        self, case_id: str, supplier_id: str | None = None, *, as_of=None
     ) -> list[dict[str, Any]]:
         if supplier_id:
             self.require_supplier(case_id, supplier_id)
@@ -1706,7 +1706,9 @@ class CaseRepository:
                 "SELECT * FROM evidence WHERE case_id=? ORDER BY created_at DESC,rowid DESC",
                 (case_id,),
             )
-        return [self._decode_json_fields(row, "value_json") for row in rows]
+        from saqr.storage.supplier_evidence_links import attach
+        return attach(self.database, case_id, [self._decode_json_fields(row, "value_json") for row in rows],
+                      as_of=as_of or clock())
 
     @staticmethod
     def reconciled_money_document_text(document, passage, page=None):
@@ -2495,7 +2497,7 @@ class CaseRepository:
         case = self.require_case(case_id)
         evidence = [
             record
-            for record in self.evidence(case_id)
+            for record in self.evidence(case_id, as_of=as_of)
             if not supplier_id or record["supplier_id"] in (None, supplier_id)
         ]
         quotes = [
@@ -2536,6 +2538,14 @@ class CaseRepository:
                 (case_id, supplier_id, supplier_id),
             ) if _include_replies else [],
         }
+        if evidence:
+            from saqr.language.matching.supplier_evidence import evidence_state
+            requirements = next((v['requirements'] for v in self.requirement_versions(case_id)
+                                 if v['version'] == case['active_requirement_version']), [])
+            validity = evidence_state(evidence, requirements, as_of=as_of)
+            if validity:
+                inputs['supplier_evidence'] = validity
+
         if (any(isinstance(row.get('value'), dict) and row['value'].get('value_type') == 'money' for row in evidence)
                 or any(rule.get('value_type') == 'money' for version in self.requirement_versions(case_id)
                        if version['version'] == case['active_requirement_version'] for rule in version['requirements'])):

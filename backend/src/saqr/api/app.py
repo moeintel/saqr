@@ -41,7 +41,7 @@ from saqr.contracts.schemas import (
     EngageDraftEdit,
     IntakeInterpretationInput,
     QuestionResolution,
-    EvidenceInput,
+    EvidenceInput, SourceReview,
     EventInput,
     MessageInput,
     MessageReviewInput,
@@ -1783,8 +1783,13 @@ def create_app(
 
     @app.post("/api/cases/{case_id}/evidence", status_code=201)
     def add_evidence(request: Request,
-        case_id: str, payload: EvidenceInput, repository: Repo
+        case_id: str, payload: SourceReview | EvidenceInput, repository: Repo
     ) -> dict[str, Any]:
+        if isinstance(payload, SourceReview):
+            from saqr.storage.supplier_evidence_links import review_source
+            result = review_source(repository, case_id, payload)
+            repository.require_result_read(case_id)
+            return project_money(result, request.headers.get(MONEY_HEADER))
         evidence_id = repository.add_evidence(case_id, payload.model_dump())
         return project_money(next(
             item for item in repository.evidence(case_id) if item["id"] == evidence_id

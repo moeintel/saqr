@@ -13,7 +13,9 @@ from saqr.contracts.goal_first import MAX_WORKING_FACTS
 from saqr.language.matching.gates import evaluate_gate
 from saqr.storage.database import json_digest, json_text, read_json
 from saqr.storage.vector_index import source_id
-from saqr.workflows.research_policy import source_check, claim_purpose, freshness_days
+from saqr.workflows.research_policy import claim_purpose
+from saqr.language.matching.facts import measurement_error, unit_name, value_signature
+from saqr.language.matching.supplier_evidence import assessment
 
 POLICY = 'requirement-screen-v1'
 MAX_SOURCES = 5000
@@ -81,14 +83,14 @@ def unknown_check(rule, reason='No admissible, exactly bound structured fact is 
             'source_refs': [], 'fact_refs': [], 'exclusion_applied': False}
 
 
-def compare(rule, value, unit, *, source_ref, fact_ref):
+def compare(rule, value, unit, *, source_ref, fact_ref, as_of=None):
     """Reuse the existing comparator only after explicit type/unit validation."""
     result = unknown_check(rule)
     result.update(actual=value, actual_unit=unit, source_refs=[source_ref], fact_refs=[fact_ref])
     expected = rule.get('expected')
     kind = rule.get('value_type') or ('boolean' if isinstance(expected, bool) else 'number' if isinstance(expected, (int, float)) else 'text' if isinstance(expected, str) else '')
-    expected_unit = (rule.get('unit') or '').strip().casefold()
-    actual_unit = (unit or '').strip().casefold()
+    expected_unit = unit_name(rule.get('unit'))
+    actual_unit = unit_name(unit)
     if expected_unit != actual_unit:
         result['reason'] = 'Units are missing or different; no conversion or assumption was applied'
         return result
@@ -118,7 +120,7 @@ def compare(rule, value, unit, *, source_ref, fact_ref):
     requirement = {'key': rule['key'], 'label': rule['text'], 'value': expected, 'value_type': kind,
                    **{k: rule.get(k) for k in ('operator', 'unit', 'tolerance', 'valid_until') if rule.get(k) is not None}}
     try:
-        gate = evaluate_gate(requirement, value, fact_ref)
+        gate = evaluate_gate(requirement, value, fact_ref, as_of=as_of)
         result.update(status=gate.status.value, reason=gate.explanation)
     except (ValueError, TypeError, InvalidOperation, OverflowError):
         result['reason'] = 'The recorded values cannot be compared safely'
@@ -133,10 +135,10 @@ def combine(rule, checks):
     first['fact_refs'] = list(dict.fromkeys(ref for c in checks for ref in c['fact_refs']))[:8]
     def signature(c):
         value = c['actual']
-        if (rule.get('value_type') == 'number' or isinstance(rule.get('expected'), (int, float))) and not isinstance(value, bool):
-            try: value = str(Decimal(str(value)).normalize())
-            except (InvalidOperation, ValueError): pass
-        return json_text([value, c.get('actual_unit'), c['status']])
+        unit = unit_name(c.get('actual_unit'))
+        if rule.get('value_type') == 'number' or type(rule.get('expected')) in (int, float):
+            return value_signature(value, unit), c['status']
+        return json_text([value, unit, c['status']])
     if any(c['status'] == 'unknown' for c in checks) or len({signature(c) for c in checks}) != 1:
         first.update(status='unknown', actual=None, reason='Current facts conflict or cannot be compared in the same exact context')
     return first
@@ -146,6 +148,7 @@ class RequirementScreen:
     """One bounded action-local selection; no durable store or authority of its own."""
     def __init__(self, database, state, case_id, *, deadline):
         self.database = database; self.state = state; self.case_id = case_id
+        self.as_of = datetime.now(UTC)
         self.started = monotonic(); self.deadline = min(deadline, self.started + SCREEN_SECONDS)
         self.rules = [r for r in state.get('research_conditions', []) if r['key'].startswith('req:')]
         self.rules_by_key = {r['key'].removeprefix('req:'): r for r in self.rules}
@@ -180,13 +183,16 @@ class RequirementScreen:
         rule = self.rules_by_key[row['claim_key']]
         if pool=='internal_directory' and not (source.get('supplier_name') and source.get('supplier_website')):
             return
-        native = {'type': 'saved_record' if row['case_id'] == self.case_id else 'historical_record',
-                  'text': row['passage'], 'retrieved_at': row['observed_at'], 'valid_until': row['valid_until'],
-                  'evidence_status': row['evidence_status'], 'source_family': 'supplier'}
-        purpose=claim_purpose(self.state, row['claim_key'], rule['text'])
-        if not row['supplier_id'] or source_check(native, purpose)['status'] != 'usable':
+        purpose = claim_purpose(self.state, row['claim_key'], rule['text'])
+        source_type = 'saved_record' if row['case_id'] == self.case_id else 'historical_record'
+        if not row['supplier_id'] or row.get('review_resolved'):
             return
-        raw = read_json(row['value_json']); unit = None; scope = row['scope']; target = subject(source)
+        raw = read_json(row['value_json'])
+        check_source = assessment(dict(row, value=raw), purpose, as_of=self.as_of, source_type=source_type,
+                entity=(row.get('review_origin') or {}).get('supplier_name') or source.get('supplier_name') or '')
+        if check_source['status'] != 'usable':
+            return
+        unit = None; scope = row['scope']; target = subject(source)
         value = raw; kind = 'company'; ref = row['supplier_id']
         if isinstance(raw, dict):
             # Native evidence accepts structured values already; this is a narrow,
@@ -210,9 +216,12 @@ class RequirementScreen:
             return
         if not target or unit is not None and not isinstance(unit, str): return
         if not isinstance(value, (str, bool, int, float)) or isinstance(value, str) and len(value) > 600: return
-        check = compare(rule, value, unit, source_ref=source_id(source), fact_ref=row['id'])
+        check = compare(rule, value, unit, source_ref=source_id(source), fact_ref=row['id'], as_of=self.as_of)
+        problem = measurement_error(rule, value, row.get('passage'))
+        if problem:
+            check.update(status='unknown', actual=None, reason=problem)
         self.groups.setdefault((pool, target, rule['key']), []).append(check)
-        stamp = datetime.fromisoformat(row['observed_at']).replace(tzinfo=datetime.fromisoformat(row['observed_at']).tzinfo or UTC) + timedelta(days=freshness_days(purpose))
+        stamp = datetime.fromisoformat(check_source['valid_through'])
         dates = [stamp]
         for value in (row['valid_until'], rule.get('valid_until')):
             if value:
@@ -247,6 +256,9 @@ class RequirementScreen:
                 by_id = {source_id(s): s for s in sources}
                 rows = self._native_rows(pool, sources)
                 if len(rows) > MAX_FACTS: raise ScreeningUnavailable('Screening fact inventory exceeds its bound')
+                from saqr.storage.supplier_evidence_links import attach
+                attach(self.database, self.case_id, [r for r in rows if r['case_id'] == self.case_id],
+                       as_of=self.as_of, requirement_version=self.state['requirement_version'])
                 for i, row in enumerate(rows):
                     if i % 16 == 0: self._time()
                     self._fact(pool, row, by_id[row['screen_source_id']])

@@ -43,7 +43,7 @@ def freshness_days(key):
     return 180 if 'portfolio' in key.casefold() and not regulated_purpose(key) else 30
 
 
-def source_check(source,key='',*,entity=''):
+def source_check(source,key='',*,entity='',as_of=None):
     origin = source.get('quotation_origin')
     if origin and origin['status'] != 'current':
         return {'status':'lead_only','reason':origin['reason']}
@@ -51,7 +51,7 @@ def source_check(source,key='',*,entity=''):
         return {'status':'unresolved','reason':'Expired, superseded or contradicted evidence'}
     if source.get('type') not in {'page','saved_record','recorded_reply'}:
         return {'status':'lead_only','reason':'Discovery or historical input requires current investigation'}
-    now=datetime.now(UTC)
+    now=as_of or datetime.now(UTC)
     try:
         stamp=datetime.fromisoformat(source.get('retrieved_at') or '')
         stamp=stamp.replace(tzinfo=stamp.tzinfo or UTC)

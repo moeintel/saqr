@@ -1,5 +1,7 @@
 # Preserved approved exports
 
+**16 December review candidate.** The editable [Fall 2026 presentation](../../web/src/ai-project/assets/supplier-intelligence/Saqr_Fall_2026.pptx) explains the four roles and five capabilities with one worked example. Its [source record](supplier-intelligence/PRESENTATION.json) distinguishes this successor from the original eight-slide export. Keep the previous file, its link and every submitted PDF unchanged.
+
 The current Project Proposal download is the [19-page v0.12 / Cover r3 PDF](../../web/src/ai-project/assets/fall-2026-v0.12-cover-r3-pdf/Saqr_Project_Proposal_Mohammad_Abu_Jafar_v0.12_Cover_r3.pdf), bound to the current native reader by its [export record](fall-2026-v0.12-cover-r3/EXPORT.json). It preserves the approved cover, all proposal/annex pages, source text and document links. The current completion checklist remains in Professor Handoff; submission and faculty acceptance are unconfirmed.
 
 ## Preserved v0.10 / Architecture r1 export

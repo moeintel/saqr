@@ -1,4 +1,5 @@
 """Regression checks for the 9 October cross-surface audit, using isolated cases."""
+from saqr.storage.database import utc_now
 import pytest
 
 from conftest import create_case
@@ -69,7 +70,7 @@ def test_qualification_is_independent_and_portfolio_invalidates_changed_brief(cl
     source_id = repo.add_evidence(case, dict(supplier_id=supplier, claim_key='lead_time_days', claim_type='capability',
         value={'value':5, 'unit':'days', 'subject_kind':'case', 'subject_ref':supplier,
                'case_id':case, 'requirement_version':1}, scope='case', evidence_status='supported',
-        source_label='Synthetic fixture', passage='Delivery in 5 days'))
+        source_label='Synthetic fixture', passage='Delivery in 5 days', observed_at=utc_now()))
     base = f"/api/cases/{case}"
     response = client.post(base + "/qualify")
     assert response.status_code == 200, response.text
@@ -86,7 +87,7 @@ def test_qualification_is_independent_and_portfolio_invalidates_changed_brief(cl
     repo.add_evidence(case, dict(supplier_id=supplier, claim_key='lead_time_days', claim_type='capability',
         value={'value':5, 'unit':'days', 'subject_kind':'case', 'subject_ref':supplier,
                'case_id':case, 'requirement_version':2}, scope='case', evidence_status='supported',
-        source_label='Reviewed synthetic fixture', passage='Delivery in 5 days', supersedes_id=source_id))
+        source_label='Reviewed synthetic fixture', passage='Delivery in 5 days', observed_at=utc_now(), supersedes_id=source_id))
     assert client.post(base + "/qualify").json()["assessments"][0]["qualification_status"] == "failed"
 
 

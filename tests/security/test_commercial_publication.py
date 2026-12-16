@@ -1,4 +1,5 @@
 """Commercial proposals and buyer recording obey current native authority."""
+from saqr.storage.database import utc_now
 import pytest
 
 from conftest import create_case
@@ -122,7 +123,7 @@ def test_verified_financial_source_cannot_publish_after_native_rights_revocation
         repo.revise_authority(cid,{**case['mandate'],'allowed_actions':['compare_offers']},completion,'Authored source-authority control',1)
         sid=repo.add_supplier(cid,name='Protected financial source supplier',website=None)
         repo.add_evidence(cid,dict(supplier_id=sid,claim_key='available',claim_type='availability',value=True,
-            evidence_status='supported',source_label='Authored availability',passage='Available.'))
+            evidence_status='supported',source_label='Authored availability',passage='Available.',observed_at=utc_now()))
         _,csrf=sign_in(client,subject='financial-source-buyer',role='buyer',case_id=cid,access_level='owner')
         client.headers['X-CSRF-Token']=csrf
         principal=repo.database.fetch_one("SELECT id FROM principals WHERE subject='financial-source-buyer'")['id']

@@ -2320,17 +2320,13 @@ class ResearchFlow:
                 raise ValueError('Research changed. Refresh the reviewed candidate before saving it')
             supplier_id = self.repository._add_supplier(connection, case_id, name=name, website=website, identity_key=f"index:{source['index_supplier_id']}" if source.get('index_supplier_id') else f'research:{name.casefold()}:{website}',
                                                        data_label='development_fixture' if source.get('fixture') or getattr(self.search, 'fixture', False) or getattr(self.search, 'provider', '') == 'replay' else 'user_supplied' if source['type'] in {'saved_record','historical_record'} else 'permitted_public')
-            if not any(item['supplier_id'] == supplier_id and item['passage'] == passage for item in [dict(row) for row in connection.execute('SELECT * FROM evidence WHERE case_id=?', (case_id,))]):
-                self.repository._add_evidence(connection, case_id, {'supplier_id': supplier_id, 'claim_key': 'discovery', 'claim_type': 'supplier_identity', 'value': name,
-                    'evidence_status': 'unresolved', 'source_label': source['title'][:200], 'source_uri': source['url'] or None, 'passage': passage, 'scope': 'candidate_only',
-                    'observed_at': source.get('retrieved_at'), 'valid_until': source.get('valid_until')})
+            from saqr.storage.supplier_evidence_links import save_passage
+            save_passage(self.repository, connection, case_id, supplier_id, view['requirement_version'],
+                         source, key='discovery', passage=passage, value=name, claim_type='supplier_identity')
             for claim in candidate.get('claims', []):
                 claim_source = next(item for item in view['state']['sources'] if item['id'] == claim['source_id'])
-                if not any(e['supplier_id'] == supplier_id and e['claim_key'] == claim['claim_key'] and e['passage'] == claim['passage'] for e in [dict(row) for row in connection.execute('SELECT * FROM evidence WHERE case_id=?', (case_id,))]):
-                    self.repository._add_evidence(connection, case_id, {'supplier_id': supplier_id, 'claim_key': claim['claim_key'],
-                        'claim_type': 'research_claim', 'value': claim['statement'], 'evidence_status': 'unresolved',
-                        'source_label': claim_source['title'][:200], 'source_uri': claim_source['url'] or None,
-                        'passage': claim['passage'], 'scope': 'candidate_only', 'observed_at': claim_source.get('retrieved_at'), 'valid_until': claim_source.get('valid_until')})
+                save_passage(self.repository, connection, case_id, supplier_id, view['requirement_version'],
+                             claim_source, key=claim['claim_key'], passage=claim['passage'], value=claim['statement'])
             save_questions(self.repository, case_id, supplier_id, candidate, view['requirement_version'], view['request_key'], connection=connection)
             if handoff_to:
                 self.repository.record_agent_entry(connection, case_id, handoff_to, 'workflow_handoff', source_agent='research', reference=supplier_id, requirement_version=view['requirement_version'])

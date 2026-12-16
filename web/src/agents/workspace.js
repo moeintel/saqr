@@ -336,7 +336,7 @@ function capabilityChoices(data,stage,supplierId) {
     return renderChatChoices('What would you like to do?',[
       ...supplierReplyChoice(data,supplierId),
       ...(currentQualification(data,supplierId).length?[{title:'Open supplier evidence map',detail:'See what each supplier still needs to demonstrate',attributes:'data-agent-section="agent-result-map"'}]:[]),
-      {title:'Open supplier checks',detail:'Review the current requirements and evidence',attributes:'data-agent-section="agent-work-tools"'},
+      {title:'Open supplier checks',detail:'Check the Research shortlist or add a known supplier here',attributes:'data-agent-section="agent-work-tools"'},
     ]);
   }
   if(stage==='comparison'){
@@ -353,7 +353,7 @@ function capabilityUpdate(data,stage,supplierId) {
     const rows=currentQualification(data,supplierId);
     const supplier = (data.suppliers || []).find(item => item.id === supplierId);
     const handoff = supplier && (data.evidence || []).filter(item => item.supplier_id === supplierId
-      && item.scope === 'candidate_only' && item.evidence_status === 'unresolved');
+      && item.scope === 'candidate_only' && item.evidence_status === 'unresolved' && !item.review_resolved);
     if (!rows.length && handoff?.length) {
       const labels = {discovery:'Discovery source',registry_scope:'Listed scope',registry_listing:'Registration',
         registry_location:'Directory address',registry_status:'Status in register',

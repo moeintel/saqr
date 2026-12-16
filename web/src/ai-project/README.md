@@ -1,5 +1,7 @@
 # Saqr AI Project workspace
 
+**Current implementation.** On Project Proposal, expand Current implementation to download the editable [Project PowerPoint](assets/supplier-intelligence/Saqr_Fall_2026.pptx). The approved A4 pages and download keep their original files. The Agents reader, Course map example and Software Review use one supplier shortlist. Software Review contains the journey, Install & demo and the complete checklist.
+
 The **Capstone** destination follows **Fall 2026 Project** in the sidebar. The **Proposal** tab on `project=inference-autopilot` serves the approved AIXORA demand and capacity edition. Its cover and six portrait A4 sheets match the [toolbar PDF](assets/aixora/demand-capacity/AIXORA_Capstone_Proposal.pdf). The editable [manuscript](assets/aixora/demand-capacity/proposal.md) and [header](assets/aixora/demand-capacity/header.md) are separate from the [original manuscript](assets/aixora/proposal.md). The **Slides** tab serves the separate six-slide deck.
 
 The [v0.10 successor source](../../../docs/reference/fall-2026-successor-v0.10/proposal.txt) records the editorial proposal under its explicit versioned adoption receipt. The [original Fall 2026 Final Proposal](../../../docs/reference/fall-2026/saqr-fall-2026-final.pdf) remains the preserved source for unchanged frozen study methods and its existing export. Its [source lock](../../../docs/governance/fall-2026-final/SOURCE_LOCK.json) preserves the exact 19 A4 pages, including the Architecture Deliverable Annex on physical pages 13–19.

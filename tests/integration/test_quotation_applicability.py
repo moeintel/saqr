@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from xml.sax.saxutils import escape
 
+from saqr.storage.database import utc_now
 import pytest
 
 from saqr.model_service.service import ReplayModelService
@@ -69,7 +70,7 @@ def prepare(client, *, requirements=None, quantity='1'):
         value=True,mandatory=True,operator='true')])
     if requirements is None:
         repo.add_evidence(cid,dict(supplier_id=sid,claim_key='available',value=True,
-            claim_type='availability',evidence_status='supported',source_label='Authored source',passage='Available.'))
+            claim_type='availability',evidence_status='supported',source_label='Authored source',passage='Available.',observed_at=utc_now()))
     raw,text = financial_offer('100',quantity=quantity)
     return repo,cid,base,sid,raw,text
 

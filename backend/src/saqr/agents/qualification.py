@@ -6,6 +6,7 @@ from dataclasses import asdict, replace
 from decimal import Decimal
 
 from saqr.domain.models import GateStatus
+from saqr.language.matching.supplier_evidence import restriction
 from saqr.language.matching.gates import evaluate_gate
 from saqr.language.matching.facts import bound_value, combine_gates, structured_quantity, unit_name, unknown_gate
 from saqr.domain.validity import clock, expired, quotation_validity
@@ -40,6 +41,8 @@ def evidence_gates(requirements, supplier_id, evidence, quote=None, *, case_id=N
         for item in evidence:
             if item.get('supplier_id') != supplier_id or item['claim_key'] != key or item['evidence_status'] == 'superseded':
                 continue
+            if item.get('review_resolved') and item.get('scope') == 'candidate_only' and item['evidence_status'] == 'unresolved':
+                continue
             if expired(item.get('valid_until'), as_of=as_of):
                 continue
             value, unit, reason = None, None, None
@@ -56,6 +59,9 @@ def evidence_gates(requirements, supplier_id, evidence, quote=None, *, case_id=N
                         raise ValueError(offer_error)
                 if item['evidence_status'] not in {'supported', 'supplier_stated'}:
                     raise ValueError('Current evidence is contradicted or unresolved')
+                problem = restriction(item, requirement, as_of=as_of, quote=quote)
+                if problem:
+                    raise ValueError(problem)
             except ValueError as exc:
                 reason = str(exc)
             candidates.append((item, value, unit, reason))
@@ -100,8 +106,15 @@ def evidence_gates(requirements, supplier_id, evidence, quote=None, *, case_id=N
     return gates, current_source
 
 
+def supplier_status(gates):
+    statuses = [gate['status'] if isinstance(gate, dict) else gate.status.value for gate in gates]
+    if 'fail' in statuses:
+        return 'failed'
+    return 'qualified' if statuses and all(value == 'pass' for value in statuses) else 'unknown'
+
+
 def qualification_row(requirements, supplier, evidence, quote=None, **context):
     gates, _ = evidence_gates(requirements, supplier["id"], evidence, quote, **context)
-    status = "failed" if any(g.status is GateStatus.FAIL for g in gates) else "unknown" if not gates or any(g.status is GateStatus.UNKNOWN for g in gates) else "qualified"
+    status = supplier_status(gates)
     return {"supplier_id": supplier["id"], "supplier_name": supplier["name"],
             "qualification_status": status, "gates": [asdict(gate) for gate in gates]}

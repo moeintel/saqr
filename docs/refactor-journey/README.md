@@ -1,5 +1,7 @@
 # Refactor Journey
 
+**16 December candidate.** Chapter six adds the isolated supplier example after the dated Linux and submission records. The original catalogue, six chapters, logs and recorded publication remain in place. Current checks do not extend the dated CI result.
+
 The native Fall 2026 Project → Software Review → Refactor Journey topic, immediately above Overview, connects the locked 32-decision architecture to every located phase and later engineering edition through 8 December 2026. The compact vertical cards and complete registers share Software Review’s reading column. The former standalone tab is removed; saved journey and register links open their matching Software Review topic. It is the sprint/ledger/log history; the technical journey mind map remains a separate implementation explainer.
 
 1. Journey: one continuous vertical timeline of six milestones, followed by the complete original register of 19 phases, including Master Closure Sprints 01–04 and Execution Sprints 05–07, then 27 acceptance/publication/repair editions and 41 merged source events.

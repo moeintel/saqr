@@ -1,5 +1,17 @@
 # Saqr architecture
 
+## Supplier evidence and the shortlist
+
+The four roles still own five capabilities. Supplier Intelligence owns two separate operations. Both open the same case and the same [shortlist](../web/src/agents/supplier-shortlist.js).
+
+1. **Find a possible supplier.** Research searches authorised records first. A buyer can keep a reviewed company with its original passages, or enter a known supplier directly in Qualification. Saving a lead makes no decision.
+2. **Review a specific claim.** Follow the exact passage to a condition and its subject. Use a matching fact if one exists. The [review transaction](../backend/src/saqr/storage/supplier_evidence_links.py) records one relationship, reviewer, source version and requirement version. A retry returns the same result. Identical words on two pages keep both citations.
+3. **Check all saved suppliers on request.** [Source checks](../backend/src/saqr/language/matching/supplier_evidence.py) use the required authority, source date, expiry, identity and context. A supplier cannot grant itself a distributor licence. The wording of a claim can require stronger evidence even when the heading is vague. The number and unit must agree with the condition. For example, three months cannot satisfy a three-year warranty. Ordinary statements have a 30-day window and an unregulated portfolio can have 180 days. A missing date stays unknown. A current offer has separate validity and source requirements. Research never excludes a company on a price condition.
+4. **Return for a missing fact.** Ten days for 500 chairs leaves delivery of 200 unknown. Confirm the response for 200, its unit and the current quote. A conflicting claim needs explicit resolution. Changed inputs or time expiry can require a new check without any data edit. No automatic search, message or approval follows.
+5. **Compare offers.** A proven mandatory mismatch fails. Any remaining unknown stops a pass. All required conditions and applicable source review must be complete. Commercial Intelligence uses the same checks before offer eligibility, exact costs and ranking. The buyer decides.
+
+The shared list is a view of saved suppliers, evidence and current results. It creates no second supplier directory, ranking engine or approval state. The [additive relationship table](../backend/migrations/049_supplier_evidence_links.sql) carries no second copy of a passage. Earlier evidence and verdicts stay in history.
+
 ## Research location and progress · 15 December 2026
 
 1. **Clarify scope.** Research checks the buyer’s request and existing area. Goods and on-site work wait for a missing area. Bookings retain their own date and time questions. Remote services can proceed without a delivery question. Discovery cannot submit a location on the buyer’s behalf.
