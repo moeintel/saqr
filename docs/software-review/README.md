@@ -1,8 +1,8 @@
 # Native Software review
 
-**Supplier Intelligence.** Decisions 3, 15, 22 and 24 describe the shared shortlist and the separate commercial and buyer checks. The [candidate reference index](../../web/src/software-review/evidence/supplier-intelligence-alignment.json) pairs current line checks with their dated evidence. Run `python3 docs/software-review/check_alignment.py` from a checkout with the full source history so Git can read the dated files. The 192 locked cells, earlier receipts and master remain intact.
+**Supplier Intelligence.** Decisions 3, 15, 22 and 24 describe the shared shortlist and the separate commercial and buyer checks. The [implementation reference index](../../web/src/software-review/evidence/supplier-intelligence-alignment.json) pairs current line checks with their dated evidence. Run `python3 docs/software-review/check_alignment.py` from a checkout with the full source history so Git can read the dated files. The 192 locked cells, earlier receipts and master remain intact.
 
-**Selected checklist.** Software Review → Handoff & demo → Full checklist uses the [8 December status](../reference/fall-2026-software-status-2026-12-08-res02-local/index.html) and [master projection](../history/reviews/2026-12-08-res02-local-binding/sprint.json). The isolated shortlist work leaves 14 Done / 8 Remaining.
+**Selected checklist.** Software Review → Handoff & demo → Full checklist uses the [8 December status](../reference/fall-2026-software-status-2026-12-08-res02-local/index.html) and [master projection](../history/reviews/2026-12-08-res02-local-binding/sprint.json). The shared shortlist leaves the checklist at 14 Done / 8 Remaining.
 
 **Earlier evidence.** [7 December](../reference/fall-2026-software-status-2026-12-07-v3/index.html) and the [dated projection](../history/reviews/2026-12-07-handoff-restart-crisp/sprint.json) record bounded source/native results and the complete checklist. The [6 December v6 predecessor](../reference/fall-2026-software-status-2026-12-06-v6/index.html) and all earlier results remain exact dated history.
 

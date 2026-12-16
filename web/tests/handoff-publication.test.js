@@ -14,7 +14,16 @@ test('the maintained source projects every original guide line, intro and resour
   const payload=handoffProjection(html,guide,JSON.parse(manifest));
   assert.equal(payload.preface+payload.sections.map(item=>item.text).join(''),guide);
   assert.equal(payload.sections.length,5);
-  assert.equal(payload.sections.flatMap(item=>item.blocks).length,22);
+  const demo=payload.sections.find(item=>item.id==='demonstrate');
+  const rehearsal=demo.blocks[0];
+  assert.equal(rehearsal.type,'prose');
+  assert.match(rehearsal.text,/^Supplier Intelligence on Desktop.*fictional case/s);
+  assert.match(rehearsal.text,/In Research.*Select “Check all”.*500 chairs.*200 unknown.*Qualification directly/s);
+  assert.doesNotMatch(payload.introduction_html,/fictional rehearsal|Supplier Intelligence on Desktop/);
+  assert.deepEqual(demo.blocks.slice(1,6).map(block=>block.text.slice(0,2)),['A.','B.','C.','D.','E.']);
+  const blocks=payload.sections.flatMap(item=>item.blocks);
+  assert.equal(blocks.filter(block=>block!==rehearsal).length,22);
+  assert.equal(blocks.filter(block=>block.text.includes('Supplier Intelligence on Desktop')).length,1);
   assert.equal(payload.sections.flatMap(item=>item.blocks).filter(item=>item.type==='command').length,2);
   for(const section of payload.sections)assert.equal(section.heading+'\n'+section.blocks.map(item=>item.text).join(''),section.text);
   assert.match(payload.introduction_html,/Run the checked macOS demonstration/);

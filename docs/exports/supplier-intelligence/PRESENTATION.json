@@ -1,10 +1,10 @@
 {
   "title": "Saqr · Fall 2026",
   "author": "Mohammad Abu Jafar",
-  "edition": "Supplier Intelligence · isolated review, 16 December 2026",
-  "source_base": "4f1f1bde7e8bd0680136d280d044cb965f75e622",
+  "edition": "Supplier Intelligence on Desktop, 17 December 2026",
+  "source_base": "03fe6fe7cd935730a73608ff55bdfd8441651943",
   "file": "web/src/ai-project/assets/supplier-intelligence/Saqr_Fall_2026.pptx",
-  "sha256": "992217555da8ec35b4e03134aa086cf2632b5b70795cfec5786a7459e90b46b5",
+  "sha256": "694e83b26e2f1302b83e11c31fa7d035ac18d31c477e9300800835fe288bab86",
   "previous": {
     "file": "docs/exports/autonomous-sourcing-presentation.pptx",
     "sha256": "1903bdf5839d1a56a8a1c77aebf94bd0188121a404454acf903949a72cdb3231"
@@ -80,23 +80,23 @@
       "number": 4,
       "title": "The same shortlist supports two ways to start",
       "content": [
-        "In the proposed workflow, the buyer chooses when to check every saved supplier",
-        "01   Start from Research or a known supplier",
-        "Save a lead with its source, or open a known supplier directly in Qualification.",
-        "02   Review the evidence once",
+        "Check the shortlist in Research or start with a known supplier in Qualification",
+        "01   Choose a supplier",
+        "Save a company and its source in Research, or add a supplier you already know.",
+        "02   Review the saved evidence",
         "Link an existing fact or confirm the exact passage and its date.",
-        "03   Run Qualification",
-        "Check each requirement for this supplier and this order.",
+        "03   Select “Check all”",
+        "Saqr checks each saved supplier against the requirements you confirmed.",
         "04   Resolve a gap",
-        "If a promise is unclear, ask about that condition and check the answer again."
+        "If delivery for 200 is unknown, check the supplier’s reply when it arrives."
       ],
       "notes": [
-        "The buyer sees one row for the supplier. Saving that row never launches a search or a check.",
+        "I can run Qualification from Research. Both views use the same shortlist. I choose when to check it, and Saqr reuses the evidence without another search.",
         "A company website can describe what the firm sells. Distributor status needs an applicable issuer or manufacturer record naming the company.",
         "If the same sentence appears in two sources, I keep both citations."
       ],
       "sources": [
-        "Saqr shortlist candidate, supplier-shortlist.js and supplier_evidence_links.py.",
+        "Saqr shared shortlist, web/src/agents/supplier-shortlist.js and backend/src/saqr/storage/supplier_evidence_links.py.",
         "Fictional tests in test_supplier_evidence_links.py."
       ]
     },
@@ -172,18 +172,23 @@
         "For this order",
         "Ask A to confirm a date and price for 200. Ask C for freight and complete terms. Review B’s eligible total before any decision.",
         "What I checked",
-        "In isolation, both ways into the shortlist use the same saved evidence. The running app still uses the earlier version.",
+        "I tested both routes on fictional cases. Research and Qualification reuse the same evidence on Desktop.",
         "What I still need",
         "Independent reviewers should judge new supplier cases against the same requirements and original sources."
       ],
       "notes": [
-        "I would keep discovery and qualification separate because a good match can still miss a deadline. The supplier record lets me reuse the evidence.",
+        "Research found a chair seller. Qualification checked whether the delivery promise covered our 200 chairs. A promise for 500 left that question open.",
         "I tested the software on fictional cases. This does not establish supplier accuracy in the field. No supplier contact or purchase follows automatically."
       ],
       "sources": [
-        "Saqr implementation status, Supplier Intelligence review candidate.",
+        "Saqr implementation status, Supplier Intelligence, 16 December 2026. Local merge 03fe6fe7, pull request 232.",
         "Software Review, Handoff and demo, master completion ledger of 8 December 2026."
       ]
     }
-  ]
+  ],
+  "previous_edition": {
+    "source_commit": "03fe6fe7cd935730a73608ff55bdfd8441651943",
+    "file": "web/src/ai-project/assets/supplier-intelligence/Saqr_Fall_2026.pptx",
+    "sha256": "992217555da8ec35b4e03134aa086cf2632b5b70795cfec5786a7459e90b46b5"
+  }
 }

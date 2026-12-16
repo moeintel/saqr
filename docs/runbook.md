@@ -4,7 +4,7 @@
 
 Use a fictional case in an isolated workspace with confirmed mandatory requirements. Leave collection, outbound work and paid models disabled.
 
-1. Save a reviewed Research candidate to the shortlist. Verify the exact source and **Not checked**. Open the same supplier in Qualification. A known supplier may start here directly.
+1. Save a reviewed Research candidate to the shortlist. Verify the exact source and **Not checked**. Stay in Research to check the shortlist. For a supplier you already know, you can start in Qualification instead.
 2. Inspect the condition. A brochure listing chairs supports discovery. It cannot promise delivery of 200 chairs within ten days. Reuse a matching fact or confirm one saved passage, its unit and scope. Leave gaps unresolved.
 3. Choose **Check all**. Compare the saved source, date and reason from either entry point. Resolve a contradiction explicitly. Refresh expired evidence. Run the same check again after a change.
 4. Open Commercial Intelligence. A price without a known delivery charge can remain incomplete even when all supplier conditions pass. Only the buyer can decide.
