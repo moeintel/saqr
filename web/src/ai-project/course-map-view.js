@@ -34,22 +34,36 @@ export function courseApplicationSections(id) {
     copy.kind === 'class' || copy.kind === 'later' ? 'What I know so far' : 'What I checked';
   const boundary = copy.keepRule;
   return [
-    {title: position, lines: [['now', copy.now]]},
-    {title: evidence, lines: [
+    {title: position, lead: 'now', icon: 'M4 5h16v14H4zM4 10h16M10 10v9',
+      lines: [['now', copy.now]]},
+    {title: evidence, lead: 'gain', summary: 'Checks and limits',
+      icon: 'M6 5H4v16h16V5h-2M8 3h8v4H8zM8 13l3 3 5-5', lines: [
       ['gap', copy.checked],
       ['gain', copy.learned, 'What I learned'],
       ['cost', copy.gap, 'Still to prove'],
     ]},
-    {title: nextStep, lines: [
+    {title: nextStep, lead: 'action', summary: 'How I’ll know',
+      icon: 'M4 12h15m-6-6 6 6-6 6', lines: [
       ['action', copy.action],
       ['done', copy.done, 'Done when'],
     ]},
-    {title: 'What I left out', lines: [
+    {title: 'What I left out', lead: 'leave', summary: 'Why I left it out',
+      icon: 'M4 5h16v14H4zM8 12h8', lines: [
       ['leave', copy.leave],
       ['why', copy.why, 'Why'],
       ['revisit', copy.revisit, boundary ? 'Rule to keep' : 'When to reconsider'],
     ]},
   ];
+}
+
+function cardIcon(d) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  path.setAttribute('d', d);
+  svg.append(path);
+  return svg;
 }
 
 function updateReading(row, note, copy) {
@@ -73,19 +87,28 @@ function updateReading(row, note, copy) {
   row.querySelector('[data-field="connection"]').replaceChildren(questions);
   const plan = row.querySelector('.topic-experience');
   plan.classList.add('course-steps');
-  const sections = courseApplicationSections(id).map(({title, lines}, index) => {
+  const sections = courseApplicationSections(id).map(({title, icon, lead, summary, lines}) => {
     const section = document.createElement('section');
     const heading = make('h4', title);
-    if (index === 2) heading.dataset.field = 'choice';
-    section.append(heading);
+    heading.prepend(cardIcon(icon));
+    if (lead === 'action') heading.dataset.field = 'choice';
+    const body = make('div', '', 'card-copy');
+    const details = document.createElement('details');
+    if (summary) {
+      const toggle = document.createElement('summary');
+      toggle.append(make('span', summary), make('span', 'Hide details'), cardIcon('M6 9l6 6 6-6'));
+      details.append(toggle);
+    }
     for (const [field, text, label] of lines) {
       const paragraph = document.createElement('p');
       if (label) paragraph.append(make('strong', label), ' ');
       const value = make('span', text);
       value.dataset.field = field;
       paragraph.append(value);
-      section.append(paragraph);
+      (field === lead ? body : details).append(paragraph);
     }
+    if (summary) body.append(details);
+    section.append(heading, body);
     return section;
   });
   plan.replaceChildren(...sections);
@@ -170,20 +193,50 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
 #course-map .omission-decision>.cell-notes{min-width:0;margin:0;padding:0;border:0}
 #course-map .omission-decision .band-heading{color:var(--navy)}
 #course-map .omission-decision [data-field="why"] li{display:inline}
-/* The dated review reads top to bottom, even after resizing the table. */
-#course-map .course-steps{display:block;counter-reset:step;font-size:var(--body-size);line-height:1.44;overflow-wrap:anywhere}
-#course-map .course-steps>section{display:block;counter-increment:step;position:relative;padding:0 0 0 9px;margin:0}
-#course-map .course-steps>section::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--action)}
-#course-map .course-steps>section+section::before{top:8px}
-#course-map .course-steps>section:first-child::before{background:var(--works)}
-#course-map .course-steps>section:nth-child(2)::before{background:var(--pending)}
-#course-map .course-steps>section:nth-child(3)::before{background:var(--class)}
-#course-map .course-steps>section+section{margin-top:9px;padding-top:8px;border-top:1px solid var(--rule)}
-#course-map .course-steps h4{display:flex;align-items:baseline;gap:7px;font-size:var(--cell-heading-size);line-height:1.3;font-weight:700;color:var(--navy);margin:0 0 4px}
-#course-map .course-steps h4::before{content:counter(step,decimal-leading-zero);font:600 .85em/1 ui-monospace,monospace;color:var(--burgundy)}
-#course-map .course-steps p{margin:0;font:inherit;color:inherit}
-#course-map .course-steps p+p{margin-top:4px}
-#course-map .course-steps strong{margin-right:3px;font-weight:650;color:var(--navy)}
+/* December only. The workspace scales these cards along with the 1,040 px canvas. */
+/* Match the concept heading baseline, including the card border and title padding. */
+#course-map .topic-row>.recommend-cell:has(.course-steps){padding-top:6px}
+@media(max-width:1100px){#course-map .topic-row>.recommend-cell:has(.course-steps){padding-top:4px}}
+#course-map .course-steps{
+  display:block;font-size:var(--body-size);line-height:1.45;overflow-wrap:anywhere;
+}
+#course-map .course-steps>section{
+  --stripe:var(--works);--wash:#ecf3ea;--tint:#146442;
+  display:block;margin:0;padding:0;background:#fffdf9;border:1px solid var(--rule);
+  border-left:3px solid var(--stripe);border-radius:3px;
+}
+#course-map .course-steps>section+section{margin-top:8px}
+#course-map .course-steps>section:nth-child(2){--stripe:var(--pending);--wash:#faf0dc;--tint:#855008}
+#course-map .course-steps>section:nth-child(3){--stripe:var(--class);--wash:#e9f0f6;--tint:#195780}
+#course-map .course-steps>section:nth-child(4){--stripe:var(--action);--wash:#f7ebee;--tint:#812d45}
+#course-map .course-steps h4{
+  display:flex;align-items:center;gap:6px;margin:0;padding:5px 9px;
+  color:var(--tint);background:var(--wash);font-size:var(--cell-heading-size);line-height:var(--heading-line);font-weight:750;letter-spacing:-.02em;
+}
+#course-map .course-steps svg{
+  width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#course-map .course-steps .card-copy{padding:7px 9px 8px}
+#course-map .course-steps p{margin:0;font:inherit;color:inherit;text-wrap:pretty}
+#course-map .course-steps .card-copy>p:has([data-field="gain"]){color:var(--navy);font-weight:570}
+#course-map .course-steps .card-copy>p>strong{
+  display:block;font:550 .91em/1.4 ui-monospace,monospace;text-transform:uppercase;
+  letter-spacing:.055em;color:var(--gold);margin-bottom:3px;
+}
+#course-map .course-steps summary{
+  display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;margin-top:6px;
+  color:var(--tint);font-size:inherit;line-height:1.45;font-weight:620;cursor:pointer;list-style:none;
+}
+#course-map .course-steps summary::-webkit-details-marker{display:none}
+#course-map .course-steps summary:hover{text-decoration:underline;text-underline-offset:3px}
+#course-map .course-steps summary:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px}
+#course-map .course-steps details:not([open]) summary span:last-of-type,
+#course-map .course-steps details[open] summary span:first-of-type{display:none}
+#course-map .course-steps details[open] svg{transform:rotate(180deg)}
+#course-map .course-steps details p{margin-top:6px}
+#course-map .course-steps summary+p{border-top:1px solid #e5e4dd;padding-top:6px}
+#course-map .course-steps details strong{color:var(--tint);font-size:inherit;font-weight:660;margin-right:4px}
 #course-map .week-label>a>span{font-size:var(--subheading-size)}
 #course-map .week-label>a>strong{font-size:calc(var(--cell-heading-size) * 2)}
 #course-map .concept-heading>.topic-icon{margin:6px 0 0}

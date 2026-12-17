@@ -89,3 +89,15 @@ test('all topics read in four sections with each piece of evidence and each deci
   assert.equal(courseApplicationSections('N01.01')[3].lines[2][2], 'Rule to keep');
   assert.equal(courseApplicationSections('N02.02')[3].lines[2][2], 'When to reconsider');
 });
+
+test('the four cards show the key points and keep all supporting details under the right controls', () => {
+  for (const [id, topic] of Object.entries(topics)) {
+    const cards = courseApplicationSections(id);
+    assert.deepEqual(cards.map(card => card.lines.find(([key]) => key === card.lead)?.[1]),
+      [topic.now, topic.learned, topic.action, topic.leave], id);
+    assert.deepEqual(cards.map(card => card.summary),
+      [undefined, 'Checks and limits', 'How I’ll know', 'Why I left it out'], id);
+    assert.deepEqual(cards.map(card => card.lines.filter(([key]) => key !== card.lead).map(([,text]) => text)),
+      [[], [topic.checked, topic.gap], [topic.done], [topic.why, topic.revisit]], id);
+  }
+});
