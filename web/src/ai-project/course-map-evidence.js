@@ -791,7 +791,7 @@ export const courseEvidence = {
     kind: "app",
     source: "deck",
     questions: ["What did the experiment establish?", "Which parts can I demonstrate today?"],
-    now: "ANLP Presentation contains the submitted seven-page report, 10 slides and 60 questions.",
+    now: "ANLP Presentation contains the submitted seven-page report, 11 slides and 60 questions.",
     checked: "The submitted pilot used examples I prepared. The public product, supplier and quotation tests came later.",
     learned: "A strong score can hide a missed exclusion or a misunderstood fee.",
     gap: "Independent judgments and the formal NLP and Production studies.",
