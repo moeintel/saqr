@@ -2774,7 +2774,7 @@
     },
     {
       "path": "web/tests/fall-document-tabs.test.js",
-      "sha256": "6728cb7a3546f6366e0da4770775f8e13fa7c4861cf8a6c2994a38d61af8592e",
+      "sha256": "0f8cacee21a58b06c0bca41f27b701a0b74aa9efdad5d21d50aa84dbef8c1785",
       "reviewed_functions": [],
       "decision": "Reviewed bounded native Handoff source projection and presentation. Exact status/adoption/guide semantics remain; no case/model/policy/architecture or independent evidence promotion.",
       "pre_v011_source_sha256": "de4ed27adc7380bfdbcf17a214fa37c72a84d5da5fc5dbe6868cf2533b5f8857",
@@ -6728,6 +6728,15 @@
       "docs/architecture.md": "30e2db9d8fadca9925951946a0fe89905eebd19440bbba216b5d30f01f9e4b5f",
       "web/tests/fall-document-tabs.test.js": "f2753776f7db191a0f43b22606e41b1734eb1eea98cbb5044301d0c7ebce325c",
       "docs/agents-presentation/RECONCILIATION.json": "d7ca05c213dcfd8d35782dba7d58d1afe0edc58304d0c05389bea82ccd0f8de5"
+    }
+  },
+  "anlp_slide_three_followup": {
+    "reviewed_on": "2026-12-17",
+    "source_base": "baf32162a535c30496a9466a0d917d3d7132d156",
+    "predecessor_sha256": "b7d2c4c6e90e34be1f9f6161f795f00c8453eb4bed7228934f8fafb3c0a93f00",
+    "scope": "Add two small agent workflows beneath the original comparison on slide 3. The example, report, experiments and buyer controls remain unchanged.",
+    "prior_sources": {
+      "web/tests/fall-document-tabs.test.js": "6728cb7a3546f6366e0da4770775f8e13fa7c4861cf8a6c2994a38d61af8592e"
     }
   }
 }
