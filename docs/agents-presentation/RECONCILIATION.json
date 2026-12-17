@@ -1,7 +1,7 @@
 {
   "schema_version": "saqr-agents-presentation-review-v1",
   "reviewed_on": "2026-12-17",
-  "source_base_commit": "c3ea243a800375723e5bf6740eed54f26f9eb1f3",
+  "source_base_commit": "34cf002719ceec6364fc8bf03e6c55b44299b8a8",
   "source_scope": "Desktop supplier checks on one shared shortlist. The dated CI run and formal research retain their original scope.",
   "role_contract": {
     "roles": 4,
@@ -110,7 +110,7 @@
     "backend/src/saqr/contracts/commercial.py": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
     "backend/src/saqr/language/extraction/price_tables.py": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
     "backend/src/saqr/agents/commercial_comparison.py": "acbbedfc077dc32a3ded17de1a985d954e524a388bdd3ae712069fb9313b14d6",
-    "docs/architecture.md": "6073598034471d134ca2a27b839770f19a3d539608a1b5056cdb91ce0641488c",
+    "docs/architecture.md": "30e2db9d8fadca9925951946a0fe89905eebd19440bbba216b5d30f01f9e4b5f",
     "web/src/agents/workspace.js": "40cde9f3fdcdfeab703babc926abb13282781bbdbfee951f33c49eed48beda68",
     "backend/src/saqr/agents/commercial_analysis.py": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
     "backend/src/saqr/agents/commercial_ranking.py": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
@@ -136,7 +136,7 @@
     "backend/src/saqr/model_service/service.py": "09a661b3514e5d5aacaf70b2d6599a39f0990c4d992e98aae95ee6f074051589",
     "README.md": "f236fc50c322b0a09f1da62167b8c08b963e309669fd70d8ea42ffd1e7bf4dd9",
     "docs/REPOSITORY_AUTHORITY.md": "6a198e8e49d2b362f21967d1a4be11f9f6e5be388c5a05463cd2fae3b64e71c4",
-    "docs/runbook.md": "668358ae1ab6daebbc861eab759762e42010af14b20526bca24eb23045732d1d",
+    "docs/runbook.md": "a981e193a140232a2cd8e41652ffda8d15015425cb8e17b819073b8e9baa6fb5",
     "backend/src/saqr/contracts/agent_roles.json": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
     "backend/src/saqr/model_service/local_workspace.py": "d93455fe8ba7b03f400b809027cd8d9b9b0208765ef5a1c0cc568482f2efa3e8",
     "backend/src/saqr/controls/local_workspace.py": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1",
@@ -1015,7 +1015,7 @@
     "PDFs_and_submission_packages_unchanged": true,
     "runtime_or_live_case_change": false,
     "normal_restart": false,
-    "shared_guide_predecessor": "c3ea243a800375723e5bf6740eed54f26f9eb1f3"
+    "shared_guide_predecessor": "34cf002719ceec6364fc8bf03e6c55b44299b8a8"
   },
   "compact_plain_language_followup": {
     "reviewed_on": "2026-12-13",
@@ -1101,5 +1101,5 @@
     "source_sha256": "78a64cf331c0564cb1b9ba2d2a4d2cc9d7a96f87c4fcd29722354cd98627e8bb",
     "scope": "Recover the completed diagnostic and exact report; no role, agent guide body, independent-quality or master change."
   },
-  "predecessor_sha256": "831f996298b9fc46b84e7b28a2336d28fdf5e95af9d62fc0b5825ddf924ec2e5"
+  "predecessor_sha256": "91cd94198040dd159ed6759248f7c51f24ed2f7528070d11f9cc31a5f9e5fa83"
 }

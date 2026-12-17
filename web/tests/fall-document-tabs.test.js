@@ -35,11 +35,11 @@ test('ANLP Presentation preserves the complete reviewed standalone edition',()=>
   const bytes=readFileSync(new URL('web/src/ai-project/assets/anlp-presentation/Saqr_ANLP_Presentation.html',root));
   const html=bytes.toString('utf8');
   const hash=createHash('sha256').update(bytes).digest('hex');
-  assert.equal(hash,'b2e587689c480b864f8fba18b180f37df4f203e8d2079e180a75f4df74a2cdf2');
+  assert.equal(hash,'54eadbc863be88fe7c8cf63f8b110373dfb97a44ddb5605da04c9dadca82697e');
   assert.ok(read('web/src/ai-project/anlp-presentation-view.js').includes(hash));
-  assert.equal(html.match(/<article class="slide/g).length,16);
-  assert.equal(html.match(/<summary>Questions /g).length,16);
-  assert.equal(html.match(/<h3>/g).length,39);
+  assert.equal(html.match(/<article class="slide/g).length,10);
+  assert.equal(html.match(/<summary>Questions /g).length,10);
+  assert.equal(html.match(/<h3>/g).length,60);
   assert.equal(html.match(/<figure aria-label="Final report, page /g).length,7);
   assert.deepEqual([...html.matchAll(/data-demo="(\w+)"/g)].map(m=>m[1]),['mover','fee']);
 });
@@ -68,10 +68,25 @@ test('the submitted PDF and architecture diagram are the originals inside the re
     'e2af79146e6058e196f2d3fde14f084e2f512fa3e0c30f18e1b892921582a09d');
   assert.ok(html.includes('page 7 of 7 · System architecture diagram'));
   const groups=[...html.matchAll(/<template>([\s\S]*?)<\/template>/g)];
-  assert.equal(groups.length,16);
+  assert.equal(groups.length,10);
   const pairs=groups.map(([,group])=>[...group.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<\/p>/g)].length);
   assert.ok(pairs.every(n=>n>0));
-  assert.equal(pairs.reduce((a,b)=>a+b,0),39);
+  assert.equal(pairs.reduce((a,b)=>a+b,0),60);
+  const counts=groups.map(([,group])=>Number(group.match(/<summary>Questions <span>(\d+)<\/span>/)[1]));
+  assert.deepEqual(counts,pairs);
+  assert.ok(html.includes('I tested two sets of rules. One matched phrases.'));
+  const studies=[...html.matchAll(/<article class="slide[^>]*>([\s\S]*?)<template>/g)].map(m=>m[1]);
+  assert.deepEqual(studies.slice(2,6).map(s=>s.match(/<div class="phase">([^<]+)/)[1].trim()),[
+    ...Array(2).fill('Study 1 / Retrieval'), ...Array(2).fill('Study 2 / Extraction')
+  ]);
+  assert.ok(studies.slice(6,9).every(s=>s.includes('After submission / ')));
+  assert.ok(studies[3].includes('0.5631') && studies[3].includes('0.9250'));
+  assert.ok(studies[4].includes('19 / 20') && studies[4].includes('91.7%'));
+  assert.ok(studies[8].includes('10 / 16'));
+  assert.ok(!html.toLowerCase().includes('both readers'));
+  const questions=[...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m=>m[1]);
+  assert.equal(new Set(questions).size,60);
+  assert.deepEqual(questions.slice(0,3),['What is the value of Saqr to a buyer?', 'How accurate is Saqr?', 'Where exactly is the NLP in this project?']);
 });
 
 test('ANLP links open the correct section, including older report and guide links',()=>{

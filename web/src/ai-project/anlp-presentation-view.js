@@ -2,7 +2,7 @@ import {mountAnlpFinalReport} from './anlp-final-report-view.js';
 
 // Import only the reviewed markup. The standalone script stays in the offline download.
 const file = new URL('./assets/anlp-presentation/Saqr_ANLP_Presentation.html', import.meta.url);
-const expected = 'b2e587689c480b864f8fba18b180f37df4f203e8d2079e180a75f4df74a2cdf2';
+const expected = '54eadbc863be88fe7c8cf63f8b110373dfb97a44ddb5605da04c9dadca82697e';
 
 // Build the question index from the same templates used by the offline deck.
 function mountQuestions(panel, slides) {
