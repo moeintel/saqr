@@ -1,7 +1,7 @@
 {
   "schema_version": "saqr-agents-presentation-review-v1",
   "reviewed_on": "2026-12-17",
-  "source_base_commit": "d8ba03c60e2bba7fbf3db2c38625e5f2a0cafaf6",
+  "source_base_commit": "34cf002719ceec6364fc8bf03e6c55b44299b8a8",
   "source_scope": "Desktop supplier checks on one shared shortlist. The dated CI run and formal research retain their original scope.",
   "role_contract": {
     "roles": 4,
@@ -110,7 +110,7 @@
     "backend/src/saqr/contracts/commercial.py": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
     "backend/src/saqr/language/extraction/price_tables.py": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
     "backend/src/saqr/agents/commercial_comparison.py": "acbbedfc077dc32a3ded17de1a985d954e524a388bdd3ae712069fb9313b14d6",
-    "docs/architecture.md": "1a335ee189dd6791dc489f320f20986d989f32b124ff143718c2ad866d6496eb",
+    "docs/architecture.md": "30e2db9d8fadca9925951946a0fe89905eebd19440bbba216b5d30f01f9e4b5f",
     "web/src/agents/workspace.js": "40cde9f3fdcdfeab703babc926abb13282781bbdbfee951f33c49eed48beda68",
     "backend/src/saqr/agents/commercial_analysis.py": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
     "backend/src/saqr/agents/commercial_ranking.py": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
@@ -1015,7 +1015,7 @@
     "PDFs_and_submission_packages_unchanged": true,
     "runtime_or_live_case_change": false,
     "normal_restart": false,
-    "shared_guide_predecessor": "d8ba03c60e2bba7fbf3db2c38625e5f2a0cafaf6"
+    "shared_guide_predecessor": "34cf002719ceec6364fc8bf03e6c55b44299b8a8"
   },
   "compact_plain_language_followup": {
     "reviewed_on": "2026-12-13",
@@ -1101,5 +1101,5 @@
     "source_sha256": "78a64cf331c0564cb1b9ba2d2a4d2cc9d7a96f87c4fcd29722354cd98627e8bb",
     "scope": "Recover the completed diagnostic and exact report; no role, agent guide body, independent-quality or master change."
   },
-  "predecessor_sha256": "cb82b258a1923869143121feb31b790118360cfceeaace3a2c95914277247572"
+  "predecessor_sha256": "91cd94198040dd159ed6759248f7c51f24ed2f7528070d11f9cc31a5f9e5fa83"
 }
