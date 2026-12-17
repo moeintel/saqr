@@ -1,13 +1,11 @@
 import {mountAnlpPresentation} from './anlp-presentation-view.js';
-import {mountAnlpFinalReport} from './anlp-final-report-view.js';
 import {mountSoftwareReview} from '../software-review/view.js';
 import {projectDocumentHash,projectDocumentSelection} from './project-document-navigation.js?v=20261206-fall-documents';
 
 // Fall documents share the existing lifecycle; no case or model operation.
-export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new URLSearchParams(location.hash.slice(1)),mountReview=mountSoftwareReview,mountReport=mountAnlpFinalReport}={}) {
+export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new URLSearchParams(location.hash.slice(1)),mountReview=mountSoftwareReview,mountPresentation=mountAnlpPresentation}={}) {
   const records={
-    'anlp-presentation':{host:root.querySelector('[data-project-anlp-presentation]'),mount:mountAnlpPresentation,value:'slides'},
-    'anlp-final-report':{host:root.querySelector('[data-project-anlp-final-report]'),mount:mountReport,value:'report'},
+    'anlp-presentation':{host:root.querySelector('[data-project-anlp-presentation]'),mount:mountPresentation,value:'report'},
     'software-review':{host:root.querySelector('[data-project-software-review]'),mount:mountReview,value:'overview'},
   };
   let active='',destroyed=false,epoch=0;

@@ -1,6 +1,7 @@
 // Document selections stay in the Fall hash. Legacy root review URLs remain valid.
-const documents=Object.freeze({'anlp-presentation':{key:'section',fallback:'slides'},'anlp-final-report':{key:'section',fallback:'report'},'software-review':{key:'topic',fallback:'overview'},'professor-handoff':{key:'section',fallback:'status'},'refactor-journey':{key:'section',fallback:'journey'}});
+const documents=Object.freeze({'anlp-presentation':{key:'section',fallback:'report'},'software-review':{key:'topic',fallback:'overview'},'professor-handoff':{key:'section',fallback:'status'},'refactor-journey':{key:'section',fallback:'journey'}});
 export function projectDocumentHash(project, value='') {
+  if(project==='anlp-final-report')return projectDocumentHash('anlp-presentation',value==='submission'?'guide':'report');
   if(project==='professor-handoff')return projectDocumentHash('software-review',handoffTopic(value||'install'));
   if(project==='refactor-journey')return projectDocumentHash('software-review',journeyTopic(value||'journey'));
   const key=documents[project]?.key;
@@ -10,6 +11,11 @@ export function projectDocumentHash(project, value='') {
   return '#'+params;
 }
 export function projectDocumentSelection(project,params) {
+  if(project==='anlp-presentation'){
+    if(params.get('project')==='anlp-final-report')return params.get('section')==='submission'?'guide':'report';
+    const section=params.get('project')===project?params.get('section'):null;
+    return ['slides','questions','guide'].includes(section)?section:'report';
+  }
   if(project==='software-review'&&params.get('project')==='professor-handoff')return handoffTopic(params.get('section')||'install');
   if(project==='software-review'&&params.get('project')==='refactor-journey')return journeyTopic(params.get('section')||'journey');
   const {key,fallback}=documents[project]||{key:'section',fallback:'status'};
@@ -39,4 +45,12 @@ export function handoffSection(topic) {
 export function normalizeHandoffHash(hash) {
   const params=new URLSearchParams(hash.replace(/^#/,''));
   return params.get('project')==='professor-handoff'?projectDocumentHash('professor-handoff',params.get('section')||'install'):hash;
+}
+
+export function normalizeAnlpHash(hash) {
+  const params=new URLSearchParams(hash.replace(/^#/,''));
+  if(params.get('project')!=='anlp-final-report')return hash;
+  params.set('section',projectDocumentSelection('anlp-presentation',params));
+  params.set('project','anlp-presentation');
+  return '#'+params;
 }

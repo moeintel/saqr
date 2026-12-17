@@ -57,14 +57,14 @@ test('the academic style uses exact A4, margins and required type rather than th
   assert.equal(html.includes('proposal-cover'),false);
 });
 test('the report has its own deep links and older saved tab orders retain all existing choices',()=>{
-  assert.equal(projectDocumentHash('anlp-final-report','submission'),'#view=projects&project=anlp-final-report&section=submission');
-  assert.equal(projectDocumentSelection('anlp-final-report',new URLSearchParams('project=anlp-final-report')),'report');
+  assert.equal(projectDocumentHash('anlp-final-report','submission'),'#view=projects&project=anlp-presentation&section=guide');
+  assert.equal(projectDocumentSelection('anlp-presentation',new URLSearchParams('project=anlp-final-report')),'report');
   const old=['implementation','agents','course-map','software-review','refactor-journey','professor-handoff','nlp-proposal','assignment-2','assignment-3'];
   const current=[...old.slice(0,7),'anlp-final-report',...old.slice(7)];
   const result=normalizeTileOrder(old,current,['nlp-proposal','anlp-final-report','assignment-2','assignment-3']);
   assert.deepEqual(result.filter(x=>x!=='anlp-final-report'),old);
   assert.equal(new Set(result).size,10);
-  assert.match(read('web/src/ai-project/project-workspace.js'),/data-project-anlp-final-report/);
+  assert.match(read('web/src/ai-project/anlp-presentation-view.js'),/data-project-anlp-final-report/);
 });
 test('an unavailable static report rejects before touching a host or any case API',async()=>{
   const original=globalThis.fetch;const requests=[];
