@@ -32,6 +32,37 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
 #course-map :is(thead th,.cell-lead,.week-topic){font-size:var(--cell-heading-size)}
 #course-map :is(.status-prefix,.label-gap,.decision-title,.band-heading,.omission-heading,.cell-label,.label-done,.tradeoff-pro,.tradeoff-con){font-size:var(--subheading-size)}
 #course-map .excluded-concept{font-size:var(--body-size)}
+/* Align the evidence, action and scope decision to the same two reading columns. */
+#course-map .topic-experience{grid-template-columns:minmax(0,1fr)}
+#course-map .topic-experience>section,
+#course-map .addition-decision :is(.tradeoff-notes,.pros-cons,.plan-completion,[data-field="done"],[data-field="done"]>.sub-bullets){
+  grid-column:1 / -1;display:grid;grid-template-columns:subgrid;row-gap:7px;align-items:start;
+}
+#course-map .application-decision>.pending-block{margin-top:0}
+#course-map .addition-decision,#course-map .omission-decision{
+  padding:0 0 0 7px;border:0;border-left:2px solid var(--action);
+}
+#course-map .addition-decision{container-type:normal}
+#course-map .addition-decision:has(.action-class){border-color:var(--class)}
+#course-map .addition-decision:has(.action-later){border-color:var(--pending)}
+#course-map .addition-decision>.action-group{grid-column:1 / -1;padding:0;border:0;color:var(--navy)}
+#course-map .action-group>.decision-title,#course-map .omission-heading{margin-bottom:3px}
+#course-map .addition-decision>.cell-notes{margin:0}
+#course-map .addition-decision .pros-cons{background:none;border:0;column-gap:normal}
+#course-map .addition-decision .pros-cons>li{padding:0;border:0}
+#course-map .addition-decision :is(.tradeoff-pro,.tradeoff-con){display:block;margin:0 0 3px}
+#course-map .plan-completion>.band-heading{grid-column:1 / -1;color:var(--navy);margin:0}
+#course-map .addition-decision :is(.plan-completion,[data-field="done"]>.sub-bullets){row-gap:3px}
+#course-map .plan-completion .sub-bullets>li{grid-column:1 / -1;margin:0}
+#course-map .omission-decision>.exclusion-body{grid-column:1 / -1}
+#course-map .omission-decision>.cell-notes{min-width:0;margin:0;padding:0;border:0}
+#course-map .omission-decision .band-heading{color:var(--navy)}
+#course-map .omission-decision [data-field="why"] li{display:inline}
+@container saqr-application (min-width:380px){
+  #course-map .topic-experience{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #course-map .addition-decision .pros-cons>li+li,#course-map .omission-decision>.plan-boundary{padding-left:8px;border-left:1px solid #e3e1d9}
+  #course-map .plan-completion .sub-bullets:has(>li:nth-child(2):last-child)>li{grid-column:auto}
+}
 #course-map .week-label>a>span{font-size:var(--subheading-size)}
 #course-map .week-label>a>strong{font-size:calc(var(--cell-heading-size) * 2)}
 #course-map .concept-heading>.topic-icon{margin:6px 0 0}
